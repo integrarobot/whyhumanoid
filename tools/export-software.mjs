@@ -12,6 +12,9 @@
 //       Rebuild data/software/atlas.json from the committed enrichment.json (no workbook needed).
 //   node --no-warnings tools/export-software.mjs --check
 //       Rebuild in memory and fail if the committed atlas differs or any invariant breaks (CI).
+//   node --no-warnings tools/export-software.mjs --check --from <private export>
+//       Fail if the workbook's directory (A:F) or enrichment block (H:W) differs from what is published, so a source
+//       correction cannot stay invisible behind a green CI. Writes nothing. D1 does not store H:W.
 //
 // Matching is by exact list, name and URL, never by a row position. A task or type is an editorial classification of a
 // catalogue description, not a primary-source verification; a profile's sources are citations, not an independent
@@ -174,6 +177,20 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (differ) throw new Error('The directory of this export differs from data/preview/software.json: run export-database --only software with the same export first.');
     const rows = enrichmentRowsFromValues(values);
     if (!rows) throw new Error('This export has no Software enrichment block (H:W).');
+    if (process.argv.includes('--check')) {
+      // Drift check against a workbook export (weekly flow): a change to A:F or H:W that is not yet published fails here
+      // even when data/preview/software.json and CI are unchanged. Nothing is written.
+      const committed = existsSync(new URL(ENRICHMENT, root)) ? read(ENRICHMENT).rows : null;
+      const cells = rows.map((r) => r.cells);
+      if (JSON.stringify(committed) !== JSON.stringify(cells)) {
+        const changed = committed ? cells.filter((c, i) => JSON.stringify(c) !== JSON.stringify(committed[i])).length + Math.max(0, committed.length - cells.length) : cells.length;
+        console.error(`The workbook Software block H:W differs from ${ENRICHMENT} (${changed} row${changed === 1 ? '' : 's'}): run export-database --only software, then export-software --from with the same export and --exported-at, then build-pages and build-site.`);
+        process.exit(1);
+      }
+      buildSoftwareAtlas({ preview, enrichment: read(ENRICHMENT), review: read('tools/software-review.json') });
+      console.log(`Software is current with this export: directory row for row and all ${cells.length} enrichment rows (H:W) as published.`);
+      process.exit(0);
+    }
     const enrichment = { note: 'Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.', snapshot: arg('--exported-at') ?? new Date().toISOString(), headers: ENRICHMENT_HEADERS, rows: rows.map((r) => r.cells) };
     const atlas = buildSoftwareAtlas({ preview, enrichment, review: read('tools/software-review.json') });
     mkdirSync(new URL('data/software/', root), { recursive: true });

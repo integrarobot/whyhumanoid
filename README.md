@@ -33,6 +33,17 @@ Refresh: the site preview with `node --no-warnings tools/export-database.mjs --f
 `tools/build-app.mjs`; the full data with the
 `Import private workbook` workflow (target `production`). The private export stays outside Git.
 
+Software (since 30 Nov 2026): a change to the Software tab, in its lists (A:F) or in its enrichment block (H:W), is
+published only by regenerating both from the same export, before the pages:
+1. `node --no-warnings tools/export-database.mjs --from <export> --only software --snapshot <ISO>`;
+2. `node --no-warnings tools/export-software.mjs --from <export> --exported-at <the same ISO>`;
+3. `tools/build-pages.mjs` and `tools/build-site.mjs`;
+4. `node --no-warnings tools/export-software.mjs --check --from <export>` and `--check`, then
+   `node tools/verify-software.mjs --base <url>` on the published site.
+
+D1 does not store H:W and CI only checks the committed snapshot. So `--check --from` is what detects an H:W change that
+leaves `data/preview/software.json` unchanged; run it on every workbook export.
+
 The full rows published between 16 Nov 2026 (open database) and the paywall stay in this repository's history and in
 copies made then; they cannot be made secret again. See DEPLOYMENT.md, "Exposure of the open-database period".
 

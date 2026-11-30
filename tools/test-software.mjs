@@ -402,3 +402,30 @@ test('pages: the comparison shows both profiles cell by cell with sources, Gazeb
   assert.match(page, /Gazebo Harmonic<\/a>, with its own reviewed profile\. It is not part of this comparison/);
   assert.doesNotMatch(page, /<td[^>]*data-label="Gazebo/);
 });
+
+test('refresh contract: --check --from fails on an unpublished A:F or H:W change, even with the preview unchanged', { skip: !published }, async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(`${tmpdir()}/sw-drift-`);
+  const run = (values) => {
+    const file = `${dir}/export.json`;
+    writeFileSync(file, JSON.stringify({ Software: values }));
+    return spawnSync(process.execPath, ['--no-warnings', 'tools/export-software.mjs', '--check', '--from', file], { cwd: new URL('../', import.meta.url), encoding: 'utf8' });
+  };
+  try {
+    const rows = read('data/software/enrichment.json').rows;
+    assert.equal(run(enrichedTab(rows)).status, 0);
+    const changed = clone(rows);
+    const g = changed.findIndex((r) => r[7] === 'gazebo');
+    changed[g][11] = `${changed[g][11]} Corrected.`;
+    const r = run(enrichedTab(changed));
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /H:W differs from data\/software\/enrichment\.json \(1 row\)/);
+    const moved = enrichedTab(rows);
+    moved[2][2] = `${moved[2][2]} (edited)`;
+    assert.notEqual(run(moved).status, 0, 'a changed list description fails too');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
