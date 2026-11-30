@@ -1,0 +1,157 @@
+.simulators-lab .humanoid .viewer {
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+}
+
+.simulators-lab :is(.calvin-presets, .calvin-playback .transport, .calvin-legend, .calvin-outcome) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.simulators-lab :is(.calvin-presets, .calvin-playback) button {
+  flex: 1 1 auto;
+  font-size: var(--fs-small);
+}
+
+.simulators-lab .calvin-playback {
+  padding: 10px var(--lab-inset) 14px;
+  border-top: 1px solid var(--line-2);
+}
+
+.simulators-lab :is(.calvin-playback label, .calvin-outcome label) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+}
+
+.simulators-lab .calvin-playback #humanoid-reset {
+  width: auto;
+  margin: 0;
+}
+
+.simulators-lab #humanoid-replay {
+  margin-bottom: 6px;
+}
+
+.simulators-lab .controls #humanoid-compare {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.simulators-lab .humanoid-metrics {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.simulators-lab .humanoid-metrics .metric:nth-child(4) {
+  border-right: 1px solid var(--line);
+}
+
+.simulators-lab .humanoid-metrics .metric:last-child {
+  border-right: 0;
+}
+
+.simulators-lab .calvin-results {
+  min-width: 0;
+  padding: var(--lab-inset);
+  border-top: 1px solid var(--line-2);
+}
+
+.simulators-lab .calvin-legend[hidden] {
+  display: none;
+}
+
+.simulators-lab .calvin-legend {
+  margin: 8px 0;
+  padding: 0;
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+  list-style: none;
+}
+
+.simulators-lab .calvin-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.simulators-lab .calvin-legend li::before {
+  content: "";
+  width: 18px;
+  border-top: 2px solid var(--amber-hi);
+}
+
+.simulators-lab .calvin-legend li:nth-child(2)::before {
+  border-color: var(--ok);
+  border-top-style: dashed;
+}
+
+.simulators-lab .calvin-chart {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: clamp(196px, 30vw, 260px);
+  border: 1px solid var(--line);
+  background: var(--ink-0);
+}
+
+.simulators-lab .calvin-outcome {
+  margin-bottom: 8px;
+}
+
+.simulators-lab .calvin-outcome h3 {
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.simulators-lab .calvin-outcome select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.simulators-lab #humanoid-summary {
+  margin-top: 12px;
+}
+
+.simulators-lab #humanoid-summary :is(th, td) {
+  display: table-cell;
+  position: static;
+  padding: 8px clamp(4px, 2vw, 12px);
+}
+
+.simulators-lab #humanoid-summary td {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .simulators-lab .humanoid-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .simulators-lab .humanoid-metrics .metric:nth-child(3n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .simulators-lab .humanoid-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simulators-lab .humanoid-metrics .metric:nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+
+  .simulators-lab .humanoid-metrics .metric:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .simulators-lab .calvin-outcome h3 {
+    flex-basis: 100%;
+  }
+}

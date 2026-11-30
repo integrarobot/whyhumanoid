@@ -827,9 +827,10 @@ const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy', 'rwm-lite'];
 const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/lab.css?v=${assetVersion('simulators/assets/lab.css')}">\n`;
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
-  const landingHead = simulatorStyle() +
-    ['lab', 'newton-playback', 'humanoid'].map((name) =>
-      `<script type="module" src="/simulators/assets/${name}.js"></script>`).join('\n');
+  const calvinAssets = `<link rel="stylesheet" href="/simulators/assets/calvin.css?v=${assetVersion('simulators/assets/calvin.css')}">
+<script type="module" src="/simulators/assets/humanoid.js?v=${assetVersion('simulators/assets/humanoid.js')}"></script>`;
+  const landingHead = simulatorStyle() + ['lab', 'newton-playback'].map((name) =>
+    `<script type="module" src="/simulators/assets/${name}.js"></script>`).concat(calvinAssets).join('\n');
   files.set('simulators/index.html', page({
     title: 'Simulators: run and compare robot physics · Why Humanoid?',
     description: 'Run real MuJoCo experiments, compare native simulator output and explore source-linked simulator profiles.',
