@@ -1,0 +1,4 @@
+.reachy-actions { margin-top: 1rem; grid-template-columns: 1.4fr 1fr; }
+figure { margin: .85rem 0 0; }
+#chart { display: block; width: 100%; max-height: 100px; background: #0c202a; border-radius: .4rem; overflow: hidden; }
+figcaption { margin-top: .3rem; color: var(--muted); font-size: .82rem; }

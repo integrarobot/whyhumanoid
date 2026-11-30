@@ -818,7 +818,7 @@ export const softwarePaths = () => (softwareAtlasExists() ? (() => {
   ];
 })() : []);
 
-const simulatorLabs = ['native', 'uaibot', 'bambot'];
+const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy'];
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
   const landingHead = '<link rel="stylesheet" href="/simulators/assets/lab.css">\n' +

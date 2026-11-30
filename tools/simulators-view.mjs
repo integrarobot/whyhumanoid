@@ -43,6 +43,7 @@ export const experimentPaths = {
   gazebo: ["/simulators/labs/native/?engine=gazebo", "Inspect the Gazebo ramp", "Recorded DART run"],
   uaibot: ["/simulators/labs/uaibot/", "Run the UAIbot kinematics lab", "Runs in your browser"],
   bambot: ["/simulators/labs/bambot/", "Run the BamBot drive lab", "Runs in your browser"],
+  "reachy-2": ["/simulators/labs/reachy/", "Run the official Reachy 2 model", "Runs in your browser via MuJoCo"],
 };
 
 export const movedSoftware = new Map([
@@ -104,19 +105,26 @@ const legacySimulatorNames = new Map([
   ["NVIDIA Isaac Sim", "https://developer.nvidia.com/isaac/sim"],
   ["Genesis", "https://genesis-embodied-ai.github.io/"],
   ["Newton", "https://github.com/newton-physics/newton"],
+  ["NVIDIA Newton", "https://newton-physics.github.io/newton/stable/guide/overview.html"],
   ["Reachy Pollen Robotics", "https://hub.docker.com/r/pollenrobotics/reachy2"],
+  ["Reachy", "https://hub.docker.com/r/pollenrobotics/reachy2"],
   ["Robot Simulators", "https://github.com/knmcguire/best-of-robot-simulators"],
   ["Legge Robotics", "https://github.com/leggedrobotics/robotic_world_model"],
+  ["Bambot", "https://bambot.org/"],
+  ["Gazebo", "https://gazebosim.org/"],
+  ["ABB RobotStudio", "https://new.abb.com/products/robotics/es/software-y-digital/robotstudio"],
+  ["Matlab Simulink", "https://es.mathworks.com/products/simulink.html"],
+  ["Lucky Robots", "https://luckyrobots.com/download"],
+  ["Robotics Pick and Place", "https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place?showPreview=true&showAssistant=true&linkId=47334046"],
+  ["AUIbot", "https://uaibot.github.io/"],
 ]);
 const retainedSoftwareInOldGroup = new Set(["Agibot", "Blueprint", "Articraft", "Lelab"]);
 
-// Web projection during the source migration. The reviewed Software export stays readable by existing consumers.
+// Web projection during the source migration. Match reviewed names and URLs so new or revised records remain visible.
 export function remainingSoftware(atlas) {
-  const entries = atlas.entries.filter((entry) =>
-    (entry.group !== "Simulators" || retainedSoftwareInOldGroup.has(entry.name)) &&
-    legacySimulatorNames.get(entry.name) !== entry.url &&
-    !(entry.name.toLowerCase() === "auibot" && new URL(entry.url).hostname === "uaibot.github.io"))
-    .map((entry) => entry.group !== "Simulators" ? entry : { ...entry, group: null });
+  const entries = atlas.entries.filter((entry) => legacySimulatorNames.get(entry.name) !== entry.url)
+    .map((entry) => entry.group === "Simulators" && retainedSoftwareInOldGroup.has(entry.name)
+      ? { ...entry, group: null } : entry);
   const identities = (test) => new Set(entries.filter(test).map((entry) => entry.identity)).size;
   const profiles = atlas.profiles.filter((profile) => !movedSoftware.has(`/software/${profile.id}/`));
   const comparisons = atlas.comparisons.filter((comparison) =>
