@@ -2922,7 +2922,7 @@
     "path": "/benchmarks/",
     "type": "panels",
     "title": "Physics-IQ scores by the date each was added",
-    "subtitle": "8 source-reported results in 2 comparability groups, each on its own scale. The only groups in the atlas with results added on more than one date.",
+    "subtitle": "8 source-reported results in 2 selected Physics-IQ comparability groups, each on its own scale, by the date each result was added.",
     "meaning": "Date each result was added to the public Physics-IQ leaderboard, as recorded (not the experiment date). Plotted only within one comparability group: same benchmark version, track, metric and configuration.",
     "unit": "%",
     "precision": "day",
@@ -3078,7 +3078,7 @@
      "unit": "results",
      "excluded": [
       {
-       "reason": "Dated results in groups with a single date (158 groups, including every PAW group: leaderboard export date)",
+       "reason": "Dated results outside the displayed groups (158 groups)",
        "count": 1207
       },
       {
@@ -3089,7 +3089,7 @@
      "note": "No result is compared across groups, versions, tracks or benchmarks."
     },
     "status": "partial",
-    "status_note": "Partial: 8 of 2657 results, from the one benchmark with results added on more than one date.",
+    "status_note": "Partial: 8 of 2657 results, from the two selected Physics-IQ groups.",
     "sources": [
      {
       "label": "Physics-IQ leaderboard (as transcribed)",
