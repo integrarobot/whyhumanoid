@@ -1,0 +1,89 @@
+{
+  "id": "WH-20261130-1711-tarjeta-social-logo",
+  "tarea": "Corregir la tarjeta para compartir (Open Graph y X) que seguía mostrando el cuadrado antiguo: tarjeta v2 de 1200 × 630 con el logo aprobado, fuente SVG editable y metadatos OG/Twitter coherentes en todas las páginas",
+  "origen": "Javier (30/11/2026: al compartir /deployments/ en X sigue saliendo el logo viejo; autoriza la corrección y una fuente SVG reproducible), coordinado y revisado por Codex",
+  "fecha": "2026-11-30T17:11:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "PR 274 (cabeza revisada 5a8dbd7, merge f299ab4; el árbol de main tras la fusión es idéntico a la cabeza revisada).",
+    "Fuente editable tools/og-card/whyhumanoid-og-v2.svg, reconstruida desde la v1 (que solo existía como PNG). Conserva texto, jerarquía, marco, fondo y paleta; el cuadrado ámbar se sustituye por el dibujo del logo aprobado, copiado byte a byte de assets/whyhumanoid-logo.svg (#000000, #F0A23B, #121212).",
+    "La marca mide 78 px, igual que la altura de mayúsculas del título (y 145 a 223), para que los ojos se lean a unos 600 px de ancho. El título empieza 51 px más a la derecha y termina en x 1050, dentro de la columna del divisor. Ningún otro elemento se mueve.",
+    "Comando de renderizado reproducible tools/og-card.mjs (Chromium, 1200 × 630) con las familias del propio sitio fijadas en tools/package.json: @fontsource-variable/instrument-sans, @fontsource/instrument-serif y @fontsource-variable/jetbrains-mono, 5.3.0. Con --check comprueba que la marca es idéntica al logo aprobado y que el PNG publicado coincide con un renderizado nuevo.",
+    "Activo nuevo assets/og/whyhumanoid-og-v2.png (1200 × 630, 77 624 bytes, SHA-256 7f9523dab61c3ad33443859c99a68c283ab49d6dbde24743395c6e342e969c0c) en URL nueva; la v1 se conserva como histórico.",
+    "Helper compartido tools/social-view.mjs con URL, tipo, dimensiones y alt de la tarjeta. build-pages.mjs añade a cada página generada og:image:secure_url, type, width, height y alt, y twitter:image y twitter:image:alt explícitos; build-site.mjs reescribe in situ los campos de imagen de la portada. Canonical, og:url, títulos y descripciones siguen siendo los de cada ruta.",
+    "2887 HTML regenerados con los generadores, sin edición manual: 0 archivos con cambios fuera de las líneas og:image*, twitter:card y twitter:image*. Sin cambios en datos, instantáneas, contenido editorial, recuentos, precios, acceso, app, Worker, D1, API, MCP, DNS ni automatizaciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR 274",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/274"
+    },
+    {
+      "etiqueta": "Traspaso de Claude a Codex en el PR 274",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/274#issuecomment-7284048129"
+    },
+    {
+      "etiqueta": "CI de la cabeza 5a8dbd7",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46457393904"
+    },
+    {
+      "etiqueta": "CI de main en f299ab4",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46458037723"
+    },
+    {
+      "etiqueta": "Pages de f299ab4",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46458036808"
+    },
+    {
+      "etiqueta": "Tarjeta v2",
+      "url": "https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png"
+    },
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Humanoids",
+      "url": "https://whyhumanoid.com/humanoids/"
+    },
+    {
+      "etiqueta": "Tesla",
+      "url": "https://whyhumanoid.com/companies/tesla/"
+    },
+    {
+      "etiqueta": "Software",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "About",
+      "url": "https://whyhumanoid.com/about/"
+    }
+  ],
+  "despliegue": [
+    "PR 274 fusionado por Claude fijando la cabeza 5a8dbd7e9e5ead854008ac8a59f6ade0c60e44bf (merge f299ab4d827fb8e3cba541591892dc63056e1844), después de la aceptación técnica de Codex de esa cabeza exacta y con la CI 46457393904 del PR en verde.",
+    "GitHub Pages 46458036808 y CI de main 46458037723 en verde sobre f299ab4.",
+    "Producción verificada de forma independiente por Codex, después de Pages, con User-Agent Twitterbot/1.0: /, /deployments/, /humanoids/, /companies/tesla/, /software/ y /about/ responden HTTP 200, con og:image y twitter:image en la v2, summary_large_image, 1200 × 630, alt de OG y de Twitter iguales, canonical y og:url correctos y títulos y descripciones conservados.",
+    "Activo público verificado por Codex: HTTP 200, image/png, 77 624 bytes, 1200 × 630 y SHA-256 idéntico al del candidato revisado.",
+    "El contenedor de Claude no alcanza whyhumanoid.com: la verificación de producción es de Codex, no de Claude."
+  ],
+  "verificaciones": [
+    "Claude: medición de la v1 píxel a píxel (fondo #0B0C0E, marco #262627, esquinas, divisor y cuadrado) y ajuste de las tipografías del sitio. Fuera del bloque de marca y título, la diferencia media con la v1 es 1,12/255, solo antialiasing de bordes, con las cajas de texto a ±1 px.",
+    "Claude: inspección de la v2 a tamaño real y a 600 px de ancho; los ojos del logo se distinguen.",
+    "Claude, sobre la cabeza 5a8dbd7: build-site --check, build-pages --check, build-app --check, check-public, export-public --check, test-frame 6/6, test-coherence 10/10, verify-site, verify-pages (código de salida 0), verify-editorial, og-card --check, entregas --check y git diff --check, todo en verde.",
+    "Claude: paridad de OG y Twitter (imagen, tipo, dimensiones, alt, summary_large_image y og:url igual a canonical) en /, /deployments/, /humanoids/, /humanoids/tesla-optimus-gen-2-86/, /companies/tesla/ y /about/ del HTML generado; 0 de los 2887 HTML con cambios fuera de los metadatos sociales.",
+    "Claude: el árbol de main en f299ab4 es idéntico a la cabeza aceptada 5a8dbd7.",
+    "Codex: aceptación técnica de la cabeza exacta 5a8dbd7, con lectura de fuentes y generadores, SVG del logo idéntico, PNG inspeccionado (dimensiones y píxeles #F0A23B, #121212 y #000000), auditoría de los 2887 HTML y paridad OG/Twitter sin duplicados; segunda revisión de código por subagente sin hallazgos accionables; build-site --check, build-pages --check, build-app --check, check-public, verify-site, checkSource y git diff --check correctos.",
+    "Codex, en producción: verificación HTTP con Twitterbot/1.0 de seis rutas y del PNG público, con hash idéntico al candidato.",
+    "No observado: cómo muestra X la tarjeta ni cuándo renueva su caché para URL ya compartidas."
+  ],
+  "pendientes": [
+    "La vista real en X no se ha observado. X puede tardar en renovar la tarjeta de una URL ya compartida; no hay un plazo conocido."
+  ],
+  "siguiente_accion": "Codex revisa este cierre y avisa a Javier. El sitio ya sirve la v2 en todas las páginas; si Javier sigue viendo la tarjeta antigua en X para una URL ya compartida, puede deberse a la caché de X, que no se ha observado."
+}
