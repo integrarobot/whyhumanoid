@@ -188,6 +188,30 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       process.exit(1);
     }
     console.log(`data/preview is valid: ${index.tabs.length} tabs, ${index.tabs.reduce((n, t) => n + t.preview_entries, 0)} public rows of ${index.tabs.reduce((n, t) => n + t.entries_total, 0)} (subscription tabs at their public fields only), no internal fields`);
+  } else if (arg('--only') && arg('--add-ids')) {
+    // Id-scoped addition (30 Nov 2026): the published Components preview plus only the named new products of the export,
+    // at their public fields. Every published row stays as it is and none is removed, whatever else the workbook's
+    // product table holds or lacks (PX-6AX, the unreviewed batch). The whole workbook is still imported in memory.
+    if (arg('--only') !== 'hardware') throw new Error('--add-ids works with --only hardware');
+    const ids = arg('--add-ids').split(',').map((x) => x.trim()).filter(Boolean);
+    const fresh = await build(arg('--from'), arg('--snapshot') ?? new Date().toISOString());
+    const current = readDatabase();
+    const tab = current.tabs.hardware;
+    const published = new Set(tab.rows.map((r) => r.component_id));
+    const added = ids.map((id) => {
+      if (published.has(id)) throw new Error(`${id} is already published: --add-ids only adds new products`);
+      const row = fresh.tabs.hardware.rows.find((r) => r.component_id === id);
+      if (!row) throw new Error(`${id} is not in the export's product table`);
+      return row;
+    });
+    const next = { ...tab, rows: [...tab.rows, ...added] };
+    const index = { ...current.index, tabs: current.index.tabs.map((t) => (t.id === 'hardware' ? { ...t, entries_total: t.entries_total + added.length, source_rows_total: t.source_rows_total + added.length, preview_entries: t.preview_entries + added.length, preview_source_rows: t.preview_source_rows + added.length, additions: [...(t.additions ?? []), { ids, snapshot: arg('--snapshot') ?? null }] } : t)) };
+    const tabs = { ...current.tabs, hardware: next };
+    const problems = validateDatabase(index, tabs);
+    if (problems.length) throw new Error(problems.join('; '));
+    writeFileSync(new URL('index.json', DIR), `${JSON.stringify(index, null, 1)}\n`);
+    writeFileSync(new URL('hardware.json', DIR), `${JSON.stringify(next)}\n`);
+    console.log(`hardware: added ${ids.join(', ')}; ${next.rows.length} public products.`);
   } else if (arg('--only')) {
     // A controlled refresh (Components, 23 Nov 2026): rebuild only the named tabs from the export (the whole workbook
     // is still imported and validated in memory, exactly as production would) and keep every other committed preview,

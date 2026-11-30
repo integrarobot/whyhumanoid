@@ -30,6 +30,9 @@ const problems = [];
 const requested = DATASETS.map((d) => d.tab);
 const live = {};
 for (const spec of DATASETS) {
+  // Optional tabs (30 Nov 2026: Component Classification, Component Robot Relations): absent is valid; the import keeps
+  // what D1 holds for them. Present, they are checked like any other tab.
+  if (!exported[spec.tab] && spec.optional) { console.log(`optional tab "${spec.tab}" (${spec.id}) is not in this workbook: valid, the import keeps what it holds`); continue; }
   if (!exported[spec.tab]) {
     const former = (spec.formerTabs ?? []).find((t) => exported[t]);
     problems.push(`tab "${spec.tab}" (${spec.id}) is not in the workbook${former ? `; it still has the former title "${former}", which the live import would not request` : ''}`);

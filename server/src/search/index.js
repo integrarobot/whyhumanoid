@@ -157,6 +157,8 @@ export function searchStatements(db, { rowsOf, config, projection = null }) {
   for (const scope of ['full', 'preview']) {
     const docs = companyDocs(projection, scope);
     for (const spec of DATASETS) {
+      // Supporting tabs that describe other rows (component classification and relations) are read on those rows' pages.
+      if (spec.search === false) continue;
       for (const row of rowsOf(spec.id, scope)) {
         const extra = spec.id === 'humanoids' ? humanoidExtra(row.data) : {};
         docs.push(searchDoc(spec.id, row, extra, scope === 'full' ? unmapped : []));

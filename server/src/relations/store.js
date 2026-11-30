@@ -1,3 +1,4 @@
+import { relationView } from '../components/links.js';
 // Relation graphs in D1: built at import time, in the same transaction as the rows, from the imported rows and the
 // reviewed config (tools/relations-aliases.json plus the public robot index) that the import workflow sends.
 
@@ -57,4 +58,21 @@ export async function relationStatements(db, { config, rowsOf, snapshotId, now }
 export async function readGraph(db, scope) {
   const row = await db.prepare('SELECT data FROM relation_graphs WHERE scope = ?').bind(scope).first();
   return row ? row.data : null;
+}
+
+// The relations graph with the documented component-robot relations (30 Nov 2026, server/src/components/links.js):
+// the same reviewed rows for every reader, as their public fields allow (they are public in full), with the component
+// and robot names joined for reading. Unverified and internal rows are never stored as customer rows, so never read.
+export async function readRelations(db, scope) {
+  const graph = await readGraph(db, scope);
+  if (!graph) return null;
+  const rows = (dataset) => db.prepare("SELECT row_id, data, preview_data FROM premium_rows WHERE dataset = ? AND visibility = 'customer' ORDER BY position").bind(dataset).all().then((r) => r.results ?? []);
+  const relationRows = await rows('component-robot-relations');
+  const products = new Map((await rows('hardware')).map((r) => { const d = JSON.parse(r.preview_data ?? r.data); return [d.component_id, d]; }));
+  const catalogue = (await loadConfig(db))?.config?.catalogue ?? [];
+  const robots = new Map(catalogue.map((c) => [String(c.id), { lab: c.Lab ?? '', name: c.Robot ?? '' }]));
+  const relations = relationRows.map((r) => relationView(JSON.parse(scope === 'full' ? r.data : (r.preview_data ?? r.data)), { components: products, robots }));
+  const out = JSON.parse(graph);
+  out.component_robot = { note: 'Documented uses of a component on a catalogue robot (documented_use), or of a technology without a named part (mechanism_only). Each relation is one edge with its sources and limits; a robot version or subsystem the sources do not state is null.', relations };
+  return JSON.stringify(out);
 }

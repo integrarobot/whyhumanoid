@@ -8,7 +8,7 @@
 // Nothing beyond the public fields reaches these pages: the full passports render only after sign-in
 // (assets/components.js asks the API with the visitor's own session, and the server checks the subscription).
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { componentsCore } from './export-components.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -32,7 +32,40 @@ export function componentsModel() {
   for (const rel of cfg.related) if (!publicIds.has(rel.from) || !publicIds.has(rel.to)) throw new Error(`tools/components-makers.json: related ${rel.from} -> ${rel.to} is not between public rows`);
   for (const id of publicIds) if (![...coverage.ids.products, ...coverage.ids.software].includes(id)) throw new Error(`coverage.json does not list public row ${id}`);
   const meta = index.find((t) => t.id === 'hardware');
-  return { products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, total: coverage.counts.products };
+  // Mechanical classification and documented robot relations (30 Nov 2026, tools/export-component-links.mjs), once
+  // published: the public facets join each classified product; a product without a row stays unclassified.
+  const classification = existsSync(new URL('data/components/classification.json', root)) ? read('data/components/classification.json') : null;
+  const relations = existsSync(new URL('data/components/robot-relations.json', root)) ? read('data/components/robot-relations.json') : null;
+  const facets = new Map((classification?.rows ?? []).map((r) => [r.component_id, r]));
+  for (const id of facets.keys()) if (!products.some((p) => p.component_id === id)) throw new Error(`classification.json classifies ${id}, which is not a public product`);
+  for (const r of products) if (facets.has(r.component_id)) Object.assign(r, { product_type: facets.get(r.component_id).product_type, transmission_mechanism: facets.get(r.component_id).transmission_mechanism, output_motion: facets.get(r.component_id).output_motion });
+  return { products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
+}
+const labelOf = (cm, facet, id) => cm.linkVocab?.[facet]?.find((v) => v.id === id)?.label ?? String(id ?? '').replace(/_/g, ' ');
+// The documented relations of one product, or of one robot (catalogue id), as published.
+export const relationsOfComponent = (cm, id) => cm.relations.filter((r) => r.component_id === id);
+export const relationsOfRobot = (cm, robotId) => cm.relations.filter((r) => String(r.robot_model_id) === String(robotId));
+const relationLine = (cm, r, side) => {
+  const dash = '<span class="na">Not documented</span>';
+  const part = r.component_id ? `<a href="${esc(r.component_path)}">${esc(r.component_name ?? r.component_id)}</a>` : `${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))} <span class="dim">(technology only, no part named)</span>`;
+  const robot = r.robot_path ? `<a href="${esc(r.robot_path)}">${esc(r.robot_name ?? `Robot ${r.robot_model_id}`)}</a>` : esc(r.robot_name ?? `Robot ${r.robot_model_id}`);
+  return `<li class="crr" id="${esc(r.relation_id)}"><p class="crr-h">${side === 'component' ? robot : part} <span class="crr-st">${esc(labelOf(cm, 'evidence_status', r.evidence_status))}</span></p>
+<dl class="crr-kv"><dt>Robot version</dt><dd>${r.robot_version ? esc(r.robot_version) : dash}</dd><dt>Subsystem or joint</dt><dd>${r.joint_or_subsystem ? esc(r.joint_or_subsystem) : dash}</dd><dt>Configuration</dt><dd>${r.configuration_kind ? esc(labelOf(cm, 'configuration_kind', r.configuration_kind)) : dash}</dd>${r.transmission_mechanism && r.component_id ? `<dt>Mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd>` : ''}<dt>Evidence date</dt><dd>${r.evidence_date ? esc(r.evidence_date) : '<span class="na">Not documented</span>'}</dd><dt>Limits</dt><dd>${r.limitations ? esc(r.limitations) : dash}</dd><dt>${r.sources.length === 1 ? 'Source' : 'Sources'}</dt><dd>${r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>${s.locator ? ` <span class="dim">${esc(s.locator)}</span>` : ''}`).join('<br>')}<br><span class="dim">Checked ${esc(r.checked_at)} · ${esc(r.relation_id)}</span></dd></dl></li>`;
+};
+// "Robots documented to use it" on a component page; "Components documented on this robot" on a robot page.
+export function componentRobotsSection(cm, id) {
+  if (!cm.relations) return '';
+  const list = relationsOfComponent(cm, id);
+  return `<section class="pp-sec" id="sec-robots"><h2>Documented use in robots</h2>${list.length ? `<ul class="crrs">${list.map((r) => relationLine(cm, r, 'component')).join('')}</ul><p class="crr-note">Each relation covers what its sources show, on the robot and configuration named, and nothing more.</p>` : '<p class="na">No documented use in the catalogue.</p>'}</section>`;
+}
+export function robotComponentsSection(cm, robotId) {
+  const list = relationsOfRobot(cm, robotId);
+  if (!list.length) return '';
+  return `<section id="components"><h2>Documented components</h2><ul class="crrs">${list.map((r) => relationLine(cm, r, 'robot')).join('')}</ul><p class="key">From the <a href="/components/">Components</a> category: each relation covers what its sources show, on the configuration named. A research team's modification is not the factory robot.</p></section>`;
+}
+export function classificationHtml(cm, r) {
+  if (!r.product_type) return '';
+  return `<dl class="pp-kv cx-class"><dt>Product type</dt><dd>${esc(labelOf(cm, 'product_type', r.product_type))}</dd><dt>Transmission mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd><dt>Output motion</dt><dd>${esc(labelOf(cm, 'output_motion', r.output_motion))}</dd><dt>Stages and source</dt><dd id="cx-class-paid"><span class="na">The ordered transmission stages, the source of this classification and its check date come with the data subscription.</span></dd></dl>`;
 }
 
 const makersHtml = (cm, id, companyPath) => (cm.makers[id] ?? []).map((m) => {
@@ -190,6 +223,17 @@ function approaches(cm, companyPath) {
 <ul class="aps">${cards}</ul></section>`;
 }
 
+// Product type and transmission mechanism (30 Nov 2026): facets of the reviewed mechanical products only. "Any" shows
+// every product, classified or not; a facet value shows the products classified with it.
+function mechFilters(cm, sel, opt) {
+  if (!cm.classification?.rows.length) return '';
+  const count = (f, v) => cm.products.filter((p) => p[f] === v).length;
+  const opts = (f) => (cm.linkVocab[f] ?? []).filter((v) => count(f, v.id)).map((v) => opt(v.id, `${v.label} (${count(f, v.id)})`)).join('');
+  return `${sel('f-pt', 'Product type', 'Any product type', opts('product_type'))}
+${sel('f-mech', 'Transmission mechanism', 'Any mechanism', opts('transmission_mechanism'))}
+`;
+}
+
 function catalogue(cm, companyPath) {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
   const sel = (id, label, all, opts) => `<label class="fsel"><span class="fl">${label}</span><select id="${id}" data-f="${id.slice(2)}"><option value="">${all}</option>${opts}</select></label>`;
@@ -206,7 +250,7 @@ ${sel('f-fam', 'Family', 'Any family', W.FAMILY_ORDER.filter((k) => famCounts(cm
 ${sel('f-class', 'Availability', 'Any availability', W.CLASS_ORDER.filter((k) => k !== 'software').map((k) => opt(k, W.CLASS_LABEL[k])).join(''))}
 ${sel('f-principle', 'Touch sensing approach', 'Any approach', W.PRINCIPLES.filter((p) => p.key !== 'simulation').map((p) => opt(p.key, p.label)).join(''))}
 ${sel('f-q2', 'Mentions', 'Any quantity', W.QUANTITIES.map((q) => opt(q.key, q.label)).join(''))}
-${adv(sel('f-if', 'Interface', 'Any interface', W.INTERFACES.filter((i) => i.key !== 'library').map((i) => opt(i.key, i.label)).join('')))}
+${mechFilters(cm, sel, opt)}${adv(sel('f-if', 'Interface', 'Any interface', W.INTERFACES.filter((i) => i.key !== 'library').map((i) => opt(i.key, i.label)).join('')))}
 ${adv(sel('f-ros', 'ROS', 'Any', Object.entries(W.ROS_LABEL).map(([k, l]) => opt(k, l)).join('')))}
 ${adv(sel('f-licence', 'Licence', 'Any licence', Object.entries(W.LICENCE_LABEL).map(([k, l]) => opt(k, l)).join('')))}
 <button type="button" class="clear-f" id="f-clear">Clear</button>
@@ -272,7 +316,7 @@ function method(cm) {
 
 // afterExplorer: HTML placed right after the explorer (the page's offer), so the order is evolution chart, explorer, offer.
 export function renderComponentsCategory(cm, c, companyPath, apiOrigin, afterExplorer = '') {
-  const json = JSON.stringify({ products: cm.products, software: cm.software, makers: cm.makers, total: cm.total }).replace(/</g, '\\u003c');
+  const json = JSON.stringify({ products: cm.products, software: cm.software, makers: cm.makers, total: cm.total, classification: Object.fromEntries((cm.classification?.rows ?? []).map((r) => [r.component_id, r])) }).replace(/</g, '\\u003c');
   return `<div class="cx" id="cx" data-api="${esc(apiOrigin)}">
 ${head(cm, c)}
 ${explorer(cm)}
@@ -309,7 +353,9 @@ ${sw ? '<p class="cx-ev">Software, not a physical component: it is not counted i
 <p class="cx-ev pp-access">${W.reviewBadge(r)} Public summary: values as the sources state them; the full passport is with the subscription.</p>
 <nav class="views" aria-label="On this page">${W.sectionsFor(r).map((s) => `<a href="#sec-${s.key}">${esc(s.title)}</a>`).join('')}<a href="#sec-sources">Sources</a></nav>
 </header>
+${classificationHtml(cm, r) ? `<section class="pp-sec" id="sec-mechanics"><h2>Mechanical classification</h2>${classificationHtml(cm, r)}</section>` : ''}
 ${W.passportHtml(r, { level: 2 }).replace(/<section class="pp-sec" data-sec="([a-z]+)">/g, '<section class="pp-sec" data-sec="$1" id="sec-$1">')}
+${sw ? '' : componentRobotsSection(cm, r.component_id)}
 <aside class="pp-lockbox" aria-label="Full passport"><p><b>Public summary.</b> The full technical passport of ${esc(r.name)} (every specification with its conditions and units, interfaces and software, prices and BOM estimates with currency and date, papers, users, advantages and drawbacks, uncertainties and the source of every field) comes with the data subscription. Subscribers see it on this page after signing in.</p><p><a class="btn" href="/subscribe/">See the subscription</a> <a href="/app/">Sign in</a></p></aside>
 ${related.length ? `<section class="pp-sec"><h2>Related</h2><ul class="rel">${related.join('')}</ul></section>` : ''}
 <p class="pp-acts">${sw ? '' : `<a href="/components/?cmp=${esc(r.component_id)}#compare">Compare with other products</a> · `}<a href="/components/">All components</a></p>

@@ -44,18 +44,29 @@ export async function getAccessToken({ clientEmail, privateKeyPem, now, fetchImp
   return accessToken;
 }
 
-// Returns { [tabName]: string[][] } for the requested tabs.
-export async function fetchWorkbookValues({ sheetId, tabs, clientEmail, privateKeyPem, now, accessToken, fetchImpl = fetch }) {
+// Returns { [tabName]: string[][] } for the requested tabs. optionalTabs are read one by one after them: a tab the
+// workbook does not have (the Sheets API answers 400 for an unknown range) is left out of the result; any other error
+// stops the read, as for a required tab.
+export async function fetchWorkbookValues({ sheetId, tabs, optionalTabs = [], clientEmail, privateKeyPem, now, accessToken, fetchImpl = fetch }) {
   const token = accessToken ?? await getAccessToken({ clientEmail, privateKeyPem, now, fetchImpl });
-  const params = new URLSearchParams({ valueRenderOption: 'FORMATTED_VALUE', majorDimension: 'ROWS' });
-  for (const tab of tabs) params.append('ranges', `'${tab.replace(/'/g, "''")}'`);
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values:batchGet?${params}`;
-  const response = await fetchImpl(url, { headers: { authorization: `Bearer ${token}` } });
+  const read = async (names) => {
+    const params = new URLSearchParams({ valueRenderOption: 'FORMATTED_VALUE', majorDimension: 'ROWS' });
+    for (const tab of names) params.append('ranges', `'${tab.replace(/'/g, "''")}'`);
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values:batchGet?${params}`;
+    return fetchImpl(url, { headers: { authorization: `Bearer ${token}` } });
+  };
+  const response = await read(tabs);
   if (!response.ok) throw new Error(`Sheets API returned ${response.status}`);
   const body = await response.json();
   const result = {};
   (body.valueRanges ?? []).forEach((range, i) => {
     result[tabs[i]] = range.values ?? [];
   });
+  for (const tab of optionalTabs) {
+    const r = await read([tab]);
+    if (r.status === 400) continue;
+    if (!r.ok) throw new Error(`Sheets API returned ${r.status} for the optional tab ${tab}`);
+    result[tab] = (await r.json()).valueRanges?.[0]?.values ?? [];
+  }
   return result;
 }

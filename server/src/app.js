@@ -17,7 +17,7 @@ import { canReadFull, publicMatrix } from './access/matrix.js';
 import { buildTaskPlan, validateInputs } from './agent/task-plan.js';
 import { sha256Hex } from './crypto.js';
 import { verifyImportToken } from './import/github-oidc.js';
-import { readGraph } from './relations/store.js';
+import { readRelations } from './relations/store.js';
 import { search } from './search/index.js';
 import { SUPPORT_EMAIL } from './support.js';
 import { BEFORE_PAYMENT, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
@@ -72,7 +72,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     if (waitUntil) waitUntil(job);
     else await job;
   }
-  const checkoutStatus = () => checkoutState({ config, gateway, db, mailer, datasetCount: DATASETS.length });
+  const checkoutStatus = () => checkoutState({ config, gateway, db, mailer, datasetCount: DATASETS.filter((d) => !d.optional).length });
   const customerOf = async (accountId) =>
     (await db.prepare('SELECT stripe_customer_id FROM accounts WHERE id = ?').bind(accountId).first())?.stripe_customer_id ?? null;
 
@@ -182,7 +182,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'GET',
       /^\/v1\/relations\/preview$/,
       async () => {
-        const data = await readGraph(db, 'preview');
+        const data = await readRelations(db, 'preview');
         if (!data) throw new HttpError(503, 'relations_not_ready');
         return new Response(data, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff' } });
       },
@@ -192,7 +192,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       /^\/v1\/relations$/,
       async (request, now) => {
         await requireAccess(request, now);
-        const data = await readGraph(db, 'full');
+        const data = await readRelations(db, 'full');
         if (!data) throw new HttpError(503, 'relations_not_ready');
         return new Response(data, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store', vary: 'Authorization', 'x-content-type-options': 'nosniff' } });
       },
@@ -330,7 +330,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         if (entitlement && ['past_due', 'unpaid', 'incomplete'].includes(entitlement.status) && Number(entitlement.current_period_end) > now) {
           throw new HttpError(409, 'payment_pending');
         }
-        return json(200, await startCheckout({ config, gateway, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, now, log, db, mailer, datasetCount: DATASETS.length }));
+        return json(200, await startCheckout({ config, gateway, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, now, log, db, mailer, datasetCount: DATASETS.filter((d) => !d.optional).length }));
       },
     ],
 
@@ -388,7 +388,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         if ('dry_run' in body && typeof body.dry_run !== 'boolean') throw new HttpError(400, 'invalid_dry_run');
         if ('datasets' in body && (!Array.isArray(body.datasets) || !body.datasets.length || body.datasets.some((d) => typeof d !== 'string' || !d))) throw new HttpError(400, 'invalid_scope');
         if (body.dry_run === true && !('datasets' in body)) throw new HttpError(400, 'dry_run_requires_scope');
-        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true } : null;
+        // An id-scoped Components import names its products in "component_ids" (server/src/import/scoped.js).
+        if ('component_ids' in body && !('datasets' in body)) throw new HttpError(400, 'component_ids_require_scope');
+        if ('component_ids' in body && (!Array.isArray(body.component_ids) || !body.component_ids.length || body.component_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_component_ids');
+        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null } : null;
         const result = await importNow(accessToken, body.relations_config ?? null, scoped);
         return json(result.ok ? 200 : 422, {
           ok: result.ok,
@@ -397,7 +400,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           warnings: result.warnings?.length ?? 0,
           relations: result.relations ? { ok: result.relations.ok, error: result.relations.error, config_version: result.relations.config_version, coverage: result.relations.coverage } : undefined,
           search: result.search,
-          ...(scoped ? { scope: result.scope ?? scoped.datasets, dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
+          ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
         });
       },
     ],

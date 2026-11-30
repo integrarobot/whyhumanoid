@@ -59,15 +59,20 @@ export async function importFromWorkbook(env, now = Math.floor(Date.now() / 1000
   }
   if (scoped) {
     // Scoped import: reads only the tabs in scope and writes only what changed (server/src/import/scoped.js).
-    if (!validScopedDatasets(scoped.datasets)) return { ok: false, error: 'invalid_scope' };
+    if (!validScopedDatasets(scoped.datasets, scoped.componentIds ?? null)) return { ok: false, error: 'invalid_scope' };
     const specs = scoped.datasets.map((id) => DATASETS.find((d) => d.id === id));
     if (specs.some((s) => !s)) return { ok: false, error: 'invalid_scope' };
     const values = await fetchWorkbookValues({ sheetId: env.WORKBOOK_ID, tabs: specs.map((d) => d.tab), clientEmail: env.GOOGLE_SA_EMAIL, privateKeyPem: env.GOOGLE_SA_PRIVATE_KEY, now, accessToken });
-    return runScopedImport(env.DB, values, now, { datasets: scoped.datasets, relationsConfig, dryRun: scoped.dryRun });
+    return runScopedImport(env.DB, values, now, { datasets: scoped.datasets, relationsConfig, dryRun: scoped.dryRun, componentIds: scoped.componentIds ?? null });
   }
+  // Optional tabs (30 Nov 2026) are read apart, each on its own: a workbook without one still imports, and the import
+  // keeps what D1 holds for it (server/src/import/run.js).
+  const required = [...new Set(DATASETS.filter((d) => !d.optional).map((d) => d.tab))];
+  const optional = [...new Set(DATASETS.filter((d) => d.optional).map((d) => d.tab))];
   const values = await fetchWorkbookValues({
     sheetId: env.WORKBOOK_ID,
-    tabs: DATASETS.map((d) => d.tab),
+    tabs: required,
+    optionalTabs: optional,
     clientEmail: env.GOOGLE_SA_EMAIL,
     privateKeyPem: env.GOOGLE_SA_PRIVATE_KEY,
     now,

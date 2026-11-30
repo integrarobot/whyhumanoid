@@ -45,7 +45,7 @@ export const CATEGORIES = Object.freeze([
   {
     // Product catalogue since 23 Nov 2026 (server/src/components/catalogue.js); the related software block is supporting.
     id: 'components', label: 'Components', path: '/components/', access: 'subscription', datasets: ['hardware'],
-    supporting: ['component-software'], service: 'component-manufacturing-study',
+    supporting: ['component-software', 'component-classification', 'component-robot-relations'], service: 'component-manufacturing-study',
     summary: 'The building blocks of embodied intelligence: products, how they sense, what they measure, and their constraints.',
     gap: 'Detailed coverage currently focuses on touch: tactile sensors and one tactile research hand. Actuators, reducers, batteries, compute and other families have not been researched for this catalogue yet.',
   },
@@ -97,6 +97,10 @@ export const DATASET_ACCESS = Object.freeze({
   hardware: { category: 'components', access: 'subscription' },
   // Related software block of the Components tab (TACTO), with the Components category and its access.
   'component-software': { category: 'components', access: 'subscription', supporting: true },
+  // Optional tabs next to Components (30 Nov 2026, server/src/components/links.js): the mechanical classification of
+  // reviewed products and the documented component-robot relations. Public at their allowlisted fields (fields.js).
+  'component-classification': { category: 'components', access: 'subscription', supporting: true },
+  'component-robot-relations': { category: 'components', access: 'subscription', supporting: true },
   integrators: { category: 'integrators', access: 'free' },
   software: { category: 'software', access: 'free' },
   datasets: { category: 'datasets', access: 'free' },

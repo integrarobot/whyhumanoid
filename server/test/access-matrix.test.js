@@ -37,7 +37,7 @@ test('the nine confirmed categories, in order, then Reports, each at its own add
   // have not been researched yet (23 Nov 2026), and its related software block supports the category.
   assert.match(CATEGORIES.find((c) => c.id === 'investment').gap, /no separate deal-by-deal list/);
   assert.match(CATEGORIES.find((c) => c.id === 'components').gap, /focuses on touch.*not been researched/);
-  assert.deepEqual(CATEGORIES.find((c) => c.id === 'components').supporting, ['component-software']);
+  assert.deepEqual(CATEGORIES.find((c) => c.id === 'components').supporting, ['component-software', 'component-classification', 'component-robot-relations']);
   // Benchmarks has its own tabs since 23 Nov 2026 and states the gap it has: most resources have no extracted results.
   assert.deepEqual(CATEGORIES.find((c) => c.id === 'benchmarks').datasets, ['benchmarks', 'benchmark-results']);
   assert.match(CATEGORIES.find((c) => c.id === 'benchmarks').gap, /extracted/);

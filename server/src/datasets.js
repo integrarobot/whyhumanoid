@@ -10,10 +10,12 @@ import { HUMANOIDS_FIELDS } from './humanoids-fields.js';
 import editorial from './editorial/humanoids.json' with { type: 'json' };
 import { scrubEditorial } from './data-atlas/atlas.js';
 import { PUBLIC_DATE_HEADERS } from './public-dates.js';
+import { CLASSIFICATION_HEADERS, CLASSIFICATION_TAB, RELATION_HEADERS, RELATIONS_TAB, publishedRelation } from './components/links.js';
 import { LIST_HEADERS as SOFTWARE_LIST_HEADERS, SOFTWARE_HEADERS, enrichmentRowsFromValues, readSoftwareEnrichment } from './catalogue/software-enrichment.js';
 import { INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators } from './integrators/catalogue.js';
 import { COMPONENT_BASE_HEADERS, COMPONENT_FIELDS, COMPONENT_HEADERS, COMPONENT_WITHHELD, scrubComponentText, selectProducts, selectSoftware } from './components/catalogue.js';
 import { DATASET_ACCESS, PREVIEW_ROWS, categoryOfDataset, isFreeDataset, publicFieldsFor } from './access/matrix.js';
+import { COMPONENT_FACETS } from './access/fields.js';
 
 // Access comes from the central access matrix (server/src/access/matrix.js, 23 Nov 2026), never from this file.
 export { PREVIEW_ROWS };
@@ -340,6 +342,37 @@ export const DATASETS = [
     scrub: scrubComponentText,
   },
   {
+    // Optional tab (30 Nov 2026, server/src/components/links.js): the mechanical classification of reviewed Components
+    // products. When the workbook has no such tab, imports keep what D1 holds; it is never required.
+    id: 'component-classification',
+    tab: CLASSIFICATION_TAB,
+    optional: true,
+    title: 'Components: mechanical classification',
+    description: 'Product type, dominant transmission mechanism and output motion of reviewed component products, with ordered stages and sources.',
+    kind: 'table',
+    headers: CLASSIFICATION_HEADERS,
+    fields: CLASSIFICATION_HEADERS,
+    idFields: ['component_id'],
+    search: false,
+    publicSnapshot: 'data/components/classification.json',
+  },
+  {
+    // Optional tab (30 Nov 2026): documented relations between a component and a catalogue robot. Unverified and
+    // internal rows stay in the workbook: stored as internal provenance, never served.
+    id: 'component-robot-relations',
+    tab: RELATIONS_TAB,
+    optional: true,
+    title: 'Components: robots documented to use them',
+    description: 'Documented uses of a component on a catalogue robot, or of a technology without a named part, with sources and limits.',
+    kind: 'table',
+    headers: RELATION_HEADERS,
+    fields: RELATION_HEADERS,
+    idFields: ['relation_id'],
+    internalRow: (d) => !publishedRelation(d),
+    search: false,
+    publicSnapshot: 'data/components/robot-relations.json',
+  },
+  {
     id: 'other-robots',
     tab: 'Other Robots',
     title: 'Other robots',
@@ -406,6 +439,19 @@ const CANONICAL_SQL = "CASE WHEN json_extract(data, '$.canonical') = 0 THEN 0 EL
 const INTERNAL_KEYS = new Set(['identity_status', 'source_rows']);
 const toRow = (r) => ({ id: r.row_id, ...Object.fromEntries(Object.entries(JSON.parse(r.data)).filter(([k]) => !INTERNAL_KEYS.has(k))) });
 
+// Mechanical facets on Components rows (30 Nov 2026, Codex review): the three public facets of the classification,
+// joined by component_id from its stored public values (preview_data) only, never its stages, source or dates, onto the
+// rows of the product table, for every reader alike. An unclassified product gets none; related software is untouched.
+async function withMechanicalFacets(db, datasetId, rows) {
+  if (datasetId !== 'hardware' || !rows.length) return rows;
+  const res = await db.prepare("SELECT preview_data FROM premium_rows WHERE dataset = 'component-classification' AND visibility = 'customer' AND preview_data IS NOT NULL").all();
+  const byId = new Map((res.results ?? []).map((r) => JSON.parse(r.preview_data)).map((c) => [c.component_id, c]));
+  return rows.map((r) => {
+    const c = byId.get(r.component_id);
+    return c ? { ...r, ...Object.fromEntries(COMPONENT_FACETS.map((f) => [f, c[f] ?? null])) } : r;
+  });
+}
+
 // Public rows: every customer row of a tab in workbook order, at its public values (all values of a free tab, the
 // allowlisted fields of a subscription tab); none for a tab that is counted only. No search, no paging.
 export async function queryPreview(db, spec) {
@@ -426,7 +472,7 @@ export async function queryPreview(db, spec) {
   const results = page.results ?? [];
   // entries: the canonical entries of a directory tab (server/src/catalogue/directory.js); a topical membership row (the
   // same entity in a second list) is listed but not counted again. Equal to total_rows for every other tab.
-  return { snapshot: results[0]?.snapshot_id ?? null, total_rows: Number(total?.n ?? 0), entries: Number(total?.e ?? total?.n ?? 0), rows: results.map(toRow) };
+  return { snapshot: results[0]?.snapshot_id ?? null, total_rows: Number(total?.n ?? 0), entries: Number(total?.e ?? total?.n ?? 0), rows: await withMechanicalFacets(db, datasetId, results.map(toRow)) };
 }
 
 // Paged rows of a tab. publicValues: the public values (free tabs read without a subscription); otherwise the full
@@ -440,6 +486,6 @@ export async function queryDatasetRows(db, datasetId, { limit, offset, q, public
     .prepare(`SELECT row_id, ${col} AS data, snapshot_id FROM premium_rows WHERE ${where} ORDER BY position LIMIT ? OFFSET ?`)
     .bind(...params, limit, offset)
     .all();
-  const rows = (page.results ?? []).map(toRow);
+  const rows = await withMechanicalFacets(db, datasetId, (page.results ?? []).map(toRow));
   return { total: Number(total?.n ?? 0), entries: Number(total?.e ?? total?.n ?? 0), snapshot: page.results?.[0]?.snapshot_id ?? null, rows };
 }

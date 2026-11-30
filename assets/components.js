@@ -55,6 +55,19 @@
       if (!r || !pp) return;
       pp.outerHTML = W.passportHtml(r, { level: 2 }).replace(/<section class="pp-sec" data-sec="([a-z]+)">/g, '<section class="pp-sec" data-sec="$1" id="sec-$1">');
       var box = $('.pp-lockbox'); if (box) box.hidden = true;
+      // The ordered stages and the source of the mechanical classification, with the subscription.
+      var paid = $('#cx-class-paid');
+      if (paid) {
+        fetch(API + '/v1/datasets/component-classification?limit=500', { headers: { authorization: 'Bearer ' + session }, cache: 'no-store' })
+          .then(function (x) { return x.status === 200 ? x.json() : null; })
+          .then(function (b) {
+            var c = b && Array.isArray(b.rows) ? b.rows.filter(function (x) { return x.component_id === pid; })[0] : null;
+            if (!c) return;
+            var st = c.transmission_stages;
+            var stages = st === 'not_applicable' ? 'Not applicable' : (!st || st === 'unknown') ? 'Not documented' : (function () { try { return JSON.parse(st).map(function (m) { return W.MECH_LABEL[m] || m; }).join(', then '); } catch (e) { return st; } })();
+            paid.innerHTML = '<span class="val">Stages: ' + esc(stages) + '</span><small class="cond"><a href="' + esc(c.source_url) + '" rel="noopener noreferrer">source</a>' + (c.source_locator ? ', ' + esc(c.source_locator) : '') + '; checked ' + esc(c.checked_at) + '</small>';
+          }).catch(function () {});
+      }
       var acc = $('.pp-access'); if (acc) acc.textContent = 'Subscriber view: the full passport, from the complete Components category.';
     }).catch(fail);
     return;
@@ -68,7 +81,9 @@
     var params = new URLSearchParams(location.search);
     var save = function () { var q = params.toString(); try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* sandboxed */ } };
     var setParam = function (k, v) { if (!v) params.delete(k); else params.set(k, v); save(); };
-    var F = ['fam', 'class', 'principle', 'q2', 'if', 'ros', 'licence'];
+    var F = ['fam', 'class', 'principle', 'q2', 'if', 'ros', 'licence', 'pt', 'mech'];
+    // Mechanical facets travel with the public data: merged again into the complete rows a subscriber loads.
+    var withFacets = function (rows) { return rows.map(function (r) { var c = (data.classification || {})[r.component_id]; return c ? Object.assign({}, r, { product_type: c.product_type, transmission_mechanism: c.transmission_mechanism, output_motion: c.output_motion }) : r; }); };
     var state = { q: params.get('q') || '' };
     F.forEach(function (k) { state[k] = params.get(k) || ''; });
 
@@ -99,7 +114,9 @@
           && (!state.q2 || el.getAttribute('data-q').split(' ').indexOf(state.q2) >= 0)
           && (!state['if'] || el.getAttribute('data-if').split(' ').indexOf(state['if']) >= 0)
           && (!state.ros || el.getAttribute('data-ros') === state.ros)
-          && (!state.licence || el.getAttribute('data-licence') === state.licence);
+          && (!state.licence || el.getAttribute('data-licence') === state.licence)
+          && (!state.pt || el.getAttribute('data-pt') === state.pt)
+          && (!state.mech || el.getAttribute('data-mech') === state.mech);
         el.hidden = !ok;
         if (ok) shown += 1;
       });
@@ -111,12 +128,20 @@
       $('#pcs-empty').hidden = shown > 0;
     }
 
+    // A filter choice is a step in the history: Back returns to the previous filters; typing only replaces the address.
+    var push = function () { var q = params.toString(); try { history.pushState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* sandboxed */ } };
     $$('.cx-filters select').forEach(function (s) {
-      s.addEventListener('change', function () { state[s.getAttribute('data-f')] = s.value; setParam(s.getAttribute('data-f'), s.value); apply(); });
+      s.addEventListener('change', function () { var k = s.getAttribute('data-f'); state[k] = s.value; if (s.value) params.set(k, s.value); else params.delete(k); push(); apply(); });
+    });
+    window.addEventListener('popstate', function () {
+      params = new URLSearchParams(location.search);
+      state.q = params.get('q') || '';
+      F.forEach(function (k) { state[k] = params.get(k) || ''; });
+      apply();
     });
     var qInput = $('#f-q');
     qInput.addEventListener('input', function () { state.q = qInput.value; setParam('q', qInput.value.trim()); apply(); });
-    $('#f-clear').addEventListener('click', function () { state.q = ''; setParam('q', ''); F.forEach(function (k) { state[k] = ''; setParam(k, ''); }); apply(); });
+    $('#f-clear').addEventListener('click', function () { state.q = ''; params.delete('q'); F.forEach(function (k) { state[k] = ''; params.delete(k); }); push(); apply(); var first = $('#f-q'); if (first) first.focus(); });
 
     // ---------- comparison ----------
     var selects = $$('.cmp-s');
@@ -160,7 +185,7 @@
     if (session) {
       Promise.all([fetchRows('hardware'), fetchRows('component-software')]).then(function (res) {
         if (!res[0] || !res[0].length) return;
-        products = res[0];
+        products = withFacets(res[0]);
         full = true;
         var keep = currentIds();
         fillSelects(keep);

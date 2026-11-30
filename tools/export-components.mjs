@@ -72,8 +72,45 @@ export function coverageFromExport(values, { exportedAt }) {
   return coverage;
 }
 
+// Id-scoped addition (30 Nov 2026): the published coverage plus only the named new products of the export, counted the
+// same way. Nothing already published is recounted or removed, so products the workbook dropped or added besides them
+// (PX-6AX, the unreviewed batch) stay exactly as published.
+export function addToCoverage(current, values, ids, { exportedAt }) {
+  const W = componentsCore();
+  const rows = (id) => normalizeTab(DATASETS_BY_ID.get(id), tabValues(values, DATASETS_BY_ID.get(id))).rows.map((r) => r.data);
+  const fresh = new Map(rows('hardware').map((r) => [r.component_id, r]));
+  const out = JSON.parse(JSON.stringify(current));
+  for (const id of ids) {
+    if (out.ids.products.includes(id)) throw new Error(`${id} is already published: an id-scoped addition only adds new products`);
+    const r = fresh.get(id);
+    if (!r) throw new Error(`${id} is not in the export's product table`);
+    const problems = componentProblems([...rows('hardware')], rows('component-software'));
+    if (problems.length) throw new Error(`Components validation failed:\n- ${problems.join('\n- ')}`);
+    const inc = (k, key) => { out.counts[k][key] = (out.counts[k][key] ?? 0) + 1; };
+    out.counts.products += 1;
+    out.counts.references += W.parseSources(r.sources).length;
+    inc('by_class', W.classOf(r.group));
+    inc('by_principle', W.facetsOf(r).principle);
+    inc('by_family', r.family);
+    inc('by_component_class', W.familyOf(r));
+    inc('by_review', W.reviewState(r));
+    out.ids.products.push(id);
+  }
+  out.snapshot = { ...out.snapshot, additions: [...(out.snapshot.additions ?? []), { ids, exported_at: exportedAt }] };
+  const bad = coverageProblems(out);
+  if (bad.length) throw new Error(`coverage outside the allowlist:\n- ${bad.join('\n- ')}`);
+  return out;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (arg('--from')) {
+  if (arg('--from') && arg('--add-ids')) {
+    const exportedAt = arg('--exported-at');
+    if (!exportedAt || Number.isNaN(Date.parse(exportedAt))) { console.error('--exported-at <ISO time of the workbook export> is required'); process.exit(2); }
+    const ids = arg('--add-ids').split(',').map((x) => x.trim()).filter(Boolean);
+    const c = addToCoverage(JSON.parse(readFileSync(FILE, 'utf8')), JSON.parse(readFileSync(arg('--from'), 'utf8')), ids, { exportedAt: new Date(exportedAt).toISOString() });
+    writeFileSync(FILE, `${JSON.stringify(c, null, 1)}\n`);
+    console.log(`Updated data/components/coverage.json: added ${ids.join(', ')}; ${c.counts.products} products.`);
+  } else if (arg('--from')) {
     const exportedAt = arg('--exported-at');
     if (!exportedAt || Number.isNaN(Date.parse(exportedAt))) { console.error('--exported-at <ISO time of the workbook export> is required'); process.exit(2); }
     const c = coverageFromExport(JSON.parse(readFileSync(arg('--from'), 'utf8')), { exportedAt: new Date(exportedAt).toISOString() });

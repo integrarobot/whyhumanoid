@@ -151,7 +151,7 @@
   {
     "name": "get_relations",
     "title": "Read the relations graph",
-    "description": "Links between deployment records, catalogue robots and companies. Subscribers get the full graph; others the graph built from public values.",
+    "description": "Links between deployment records, catalogue robots and companies, and the documented component-robot relations (component_robot: relation id, component and robot ids, evidence status, sources and limits). Subscribers get the full deployments graph; others the graph built from public values.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
