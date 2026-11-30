@@ -71,3 +71,30 @@ test('the benchmark select switches to another new resource and All restores the
   assert.equal(new URL(dom.window.location.href).searchParams.has('bm'), false);
   dom.window.close();
 });
+
+test('AA-Robotics-Sim v0.1: the two GPT-6.2 Sol configurations are told apart by their configuration field, never merged', () => {
+  const dom = new JSDOM(html);
+  const d = dom.window.document;
+  const sol = atlas.results.filter((r) => r.benchmark_id === 'bm-aa-robotics-sim' && r.model === 'GPT-6.2 Sol' && r.comparability_group === 'aa-robotics-sim-v01-index-score');
+  assert.deepEqual(sol.map((r) => r.model_configuration).sort(), ['max reasoning effort; OpenAI', 'xhigh reasoning effort; OpenAI']);
+  for (const r of sol) {
+    const row = d.getElementById(r.id);
+    assert.ok(row, `${r.id} is in the static table`);
+    assert.ok(row.querySelector('th').textContent.includes(r.model_configuration), `${r.id}: the configuration is shown with the model`);
+    assert.ok(row.textContent.includes(`${r.value} ${r.unit}`), `${r.id}: native value and unit`);
+    assert.ok(row.querySelector('a[href^="https://artificialanalysis.ai/articles/aa-robotics-sim"]'), `${r.id}: its source`);
+  }
+  // In the comparison of that group (its <template>, shown by the Comparison select), each configuration is its own line.
+  const group = 'aa-robotics-sim-v01-index-score';
+  const linesOf = (root) => [...root.querySelectorAll('.pr[data-model="GPT-6.2 Sol"] .pr-name small')].map((x) => x.textContent).sort();
+  assert.deepEqual(linesOf(d.getElementById(`cmp-${group}`).content), ['max reasoning effort; OpenAI', 'xhigh reasoning effort; OpenAI'], 'both configurations in the static comparison');
+  dom.window.close();
+  const live = enhanced();
+  const ld = live.window.document;
+  const select = ld.getElementById('cmp-group');
+  assert.ok([...select.options].some((o) => o.value === group), 'the group is offered in the Comparison select');
+  select.value = group;
+  select.dispatchEvent(new live.window.Event('change', { bubbles: true }));
+  assert.deepEqual(linesOf(ld.getElementById('cmp-out')), ['max reasoning effort; OpenAI', 'xhigh reasoning effort; OpenAI'], 'both configurations once selected');
+  live.window.close();
+});
