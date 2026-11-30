@@ -1,7 +1,7 @@
-// Real-browser check of the Why Humanoid? Wiki (30 Nov 2026), locally or in production.
+// Real-browser check of the Why Humanoid? Wiki (30 Nov 2026; course expansion, 28 articles), locally or in production.
 //   node tools/verify-wiki.mjs                         serves this checkout on 127.0.0.1
 //   node tools/verify-wiki.mjs --base https://whyhumanoid.com [--shots <dir>]
-// At 320, 390, 768 and 1366 px: no page overflow on the main page, a long article and a category; on wide screens the
+// At 320, 390, 768 and 1366 px: no page overflow on the main page, a long article, a course article and two categories; on wide screens the
 // contents rail left of the article and the infobox right of the lead; on narrow screens the contents closed in a native
 // disclosure and the lead before the infobox. Keyboard: search, a contents link, a citation and its back link. Search by
 // title and alias, empty state, ?q=. With JavaScript disabled: the whole article, contents open and every article listed.
@@ -34,15 +34,18 @@ if (!base) {
 base = base.replace(/\/$/, '');
 const results = [];
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
-const browser = await chromium.launch();
+// Behind an HTTPS proxy (a sandbox), a remote base is reached through it; a local server never is.
+const browser = await chromium.launch(server || !process.env.HTTPS_PROXY ? {} : { proxy: { server: process.env.HTTPS_PROXY } });
 const LONG = '/wiki/planetary-roller-screw/';
+const COURSE = '/wiki/vision-language-action-model/';
+const TOTAL = 28;
 
 for (const width of [320, 390, 768, 1366]) {
   const ctx = await browser.newContext({ viewport: { width, height: width > 800 ? 900 : 844 }, deviceScaleFactor: shots ? 2 : 1 });
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(String(e)));
-  for (const path of ['/wiki/', LONG, '/wiki/category/actuation/']) {
+  for (const path of ['/wiki/', LONG, COURSE, '/wiki/category/actuation/', '/wiki/category/robot-learning/']) {
     const r = await p.goto(base + path, { waitUntil: 'networkidle' });
     check(r.status() === 200, `${width}px ${path}: HTTP 200`);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -87,15 +90,17 @@ for (const width of [320, 390, 768, 1366]) {
   const p = await browser.newPage({ viewport: { width: 1366, height: 900 } });
   await p.goto(`${base}/wiki/`, { waitUntil: 'networkidle' });
   const visible = () => p.$$eval('[data-wiki-list] li', (li) => li.filter((x) => !x.hidden).map((x) => x.querySelector('a').textContent));
-  check((await visible()).length === 10, 'main page lists ten articles');
+  check((await visible()).length === TOTAL, `main page lists ${TOTAL} articles`);
   await p.fill('#wiki-q', 'Cycloidal drive');
   check(JSON.stringify(await visible()) === '["Cycloidal drive"]', 'search by title');
   await p.fill('#wiki-q', 'harmonic reducer');
   check(JSON.stringify(await visible()) === '["Strain-wave gearing"]', 'search by alias');
+  await p.fill('#wiki-q', 'IMU');
+  check((await visible()).includes('Inertial measurement unit'), 'search a course concept by alias');
   await p.fill('#wiki-q', 'qqqq');
   check((await visible()).length === 0 && await p.isVisible('[data-wiki-empty]'), 'empty state shown');
   await p.fill('#wiki-q', '');
-  check((await visible()).length === 10 && !(await p.isVisible('[data-wiki-empty]')), 'clearing restores all');
+  check((await visible()).length === TOTAL && !(await p.isVisible('[data-wiki-empty]')), 'clearing restores all');
   await p.goto(`${base}/wiki/?q=backdriv`, { waitUntil: 'networkidle' });
   check(JSON.stringify(await visible()) === '["Backdrivability"]', '?q= applied');
   await p.goto(`${base}${LONG}`, { waitUntil: 'networkidle' });
@@ -162,7 +167,7 @@ for (const width of [320, 390, 768, 1366]) {
   check(await p.$$eval('.wiki-references li', (x) => x.length) > 0, 'no JS: references present');
   check(await p.$eval('.wiki-print', (b) => b.hidden), 'no JS: no dead Print control');
   await p.goto(`${base}/wiki/`, { waitUntil: 'load' });
-  check(await p.$$eval('[data-wiki-list] li', (x) => x.filter((li) => li.offsetParent !== null).length) === 10, 'no JS: all ten articles listed');
+  check(await p.$$eval('[data-wiki-list] li', (x) => x.filter((li) => li.offsetParent !== null).length) === TOTAL, `no JS: all ${TOTAL} articles listed`);
   await ctx.close();
 }
 

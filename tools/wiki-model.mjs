@@ -2,22 +2,33 @@
 // structure (lead, contents, infobox, sections, numbered references, see also, categories) inside the existing site
 // and its native black design. Free to read, without an account or JavaScript.
 //
-// Source: knowledge/wiki/actuators.json, outside the published site (_config.yml), byte-identical to the reviewed
-// packet ops/wiki/2026-11-30/articles.en.json. This module loads and validates it; tools/wiki-view.mjs renders it.
+// Source: knowledge/wiki/articles.json, outside the published site (_config.yml), byte-identical to the reviewed packet
+// ops/wiki/2026-11-30-course/articles.en.json (course expansion, 30 Nov 2026: 28 articles). The first collection's packet,
+// ops/wiki/2026-11-30/articles.en.json (10 actuation articles), stays as history; its articles and sources are unchanged
+// in the combined corpus. This module loads and validates it; tools/wiki-view.mjs renders it.
 // Validation is separate from rendering and fails on anything a reader could not follow: invalid or duplicate slugs and
 // section ids, unknown or empty citations, unsafe source URLs, unknown concept links, related articles or categories.
 // The wiki is general technical explanation with its own sources; it never carries catalogue data.
 
 import { readFileSync } from 'node:fs';
 
-export const WIKI_SOURCE = 'knowledge/wiki/actuators.json';
-export const WIKI_PACKET = 'ops/wiki/2026-11-30/articles.en.json';
+export const WIKI_SOURCE = 'knowledge/wiki/articles.json';
+export const WIKI_PACKET = 'ops/wiki/2026-11-30-course/articles.en.json';
+// The first reviewed collection (10 actuation articles, 17 sources), kept as history.
+export const WIKI_FIRST_PACKET = 'ops/wiki/2026-11-30/articles.en.json';
+export const WIKI_CATEGORIES_PACKET = 'ops/wiki/2026-11-30-course/categories.en.json';
 export const WIKI_BASE = '/wiki/';
 
-// Category identities: the name the articles use, its permanent slug and a one-line description for its page.
+// Category identities: the name the articles use, its permanent slug and a one-line description for its page. The first
+// two identities are stable since the first collection; the course expansion adds four (ops/wiki/2026-11-30-course/
+// categories.en.json, which tools/test-wiki.mjs checks this list against).
 export const WIKI_CATEGORIES = Object.freeze([
   { name: 'Actuation', slug: 'actuation', description: 'How robots produce force and motion: actuators and the mechanical transmissions that adapt torque, speed and force to a joint.' },
-  { name: 'Humanoid robotics', slug: 'humanoid-robotics', description: 'Concepts for understanding how humanoid robots are built and how their joints move.' },
+  { name: 'Humanoid robotics', slug: 'humanoid-robotics', description: 'Foundations of humanoid robot bodies, perception, movement, control and learning.' },
+  { name: 'Robot mechanics', slug: 'robot-mechanics', description: 'Robot configurations, mechanical freedoms and the tools that interact with objects.' },
+  { name: 'Perception and sensing', slug: 'perception-and-sensing', description: 'How robots measure their own motion and estimate properties of their surroundings.' },
+  { name: 'Locomotion and control', slug: 'locomotion-and-control', description: 'How legged robots coordinate contact, body motion and balance.' },
+  { name: 'Robot learning', slug: 'robot-learning', description: 'How robot policies and predictive models are trained, demonstrated and transferred to physical systems.' },
 ]);
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

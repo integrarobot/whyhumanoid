@@ -42,7 +42,7 @@ function llms(site, api, mcp) {
     { label: 'Companies', path: '/companies/', summary: 'Public company profiles with links to robots and deployment evidence.' },
     { label: 'Blog', path: '/blog/', summary: 'Integrarobot articles about humanoids and physical AI.' },
     { label: 'News', path: '/news/', summary: 'Dated news briefs with links to the original reporting.' },
-    { label: 'Wiki', path: '/wiki/', summary: 'Robotics concepts with numbered references, starting with humanoid robot actuators and mechanical transmissions.' },
+    { label: 'Wiki', path: '/wiki/', summary: 'Robotics concepts with numbered references: actuation, robot mechanics, perception and sensing, locomotion and control, and robot learning.' },
   ];
   const entries = (items) => items.map(({ label, path, summary }) => `- [${label}](${site}${path}): ${summary}`).join('\n');
   return `# Why Humanoid?

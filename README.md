@@ -46,7 +46,8 @@ Component Robot Relations are published, without touching the rest of Components
 3. `node --no-warnings tools/export-component-links.mjs --check --from <export>` fails while the workbook differs from what
    is published.
 
-Wiki (since 30 Nov 2026): the articles live in `knowledge/wiki/actuators.json` (not published). After a reviewed
+Wiki (since 30 Nov 2026): the articles live in `knowledge/wiki/articles.json` (not published), byte-identical to the
+latest reviewed packet (`ops/wiki/2026-11-30-course/articles.en.json`; the first packet stays in `ops/wiki/2026-11-30/`). After a reviewed
 content change, run `node tools/build-pages.mjs` (validates and renders `/wiki/`, the sitemap, the page registry and
 `llms.txt`) and update the reviewed hash in `tools/test-wiki.mjs`.
 

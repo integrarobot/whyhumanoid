@@ -1,5 +1,5 @@
 // Why Humanoid? Wiki pages (Javier, 30 Nov 2026), rendered inside the shared page shell of tools/build-pages.mjs: the
-// site header with the ten categories, the approved logo, the shared footer and the native black design of
+// site header with the catalogue categories, the approved logo, the shared footer and the native black design of
 // assets/pages.css. Wikipedia informs the reading structure only: lead, contents, infobox, sections, see also, numbered
 // references with links back to every citation, categories and the review date. Every page reads in full without
 // JavaScript; assets/wiki.js only filters the article list, prints and closes the contents on narrow screens.
@@ -15,6 +15,9 @@ const firstSentence = (s) => { const m = s.match(/^(.+?[.!?])(\s|$)/); return m 
 const clip = (s, n = 158) => { s = s.replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const cut = s.slice(0, n - 1); return `${cut.slice(0, cut.lastIndexOf(' ') > 80 ? cut.lastIndexOf(' ') : cut.length).replace(/[,;:.\s]+$/, '')}…`; };
 
 // Original conceptual schematics (from the approved preview): not to scale, decorative, the text carries the meaning.
+// They depict actuation mechanisms, so only the first collection's actuation articles carry one; the other articles have
+// no figure rather than a drive-train drawing that would not show their concept.
+const DIAGRAM_SLUGS = new Set(['actuator', 'rotary-actuator', 'linear-actuator', 'mechanical-transmission', 'gear-ratio', 'strain-wave-gearing', 'planetary-gearbox', 'planetary-roller-screw', 'cycloidal-drive', 'backdrivability']);
 function diagram(slug) {
   const st = 'fill="none" stroke="currentColor" stroke-width="2"';
   const svg = (body) => `<svg viewBox="0 0 280 120" focusable="false">${body}</svg>`;
@@ -36,7 +39,7 @@ export function wikiPages(model, { page, crumbs, assetVersion }) {
   const tail = `\n<script src="/assets/wiki.js?v=${assetVersion('assets/wiki.js')}" defer></script>`;
   const inline = (text) => esc(text).replace(LINK, (_, slug, label) => `<a href="${articlePath(slug)}">${label ? label : esc(titles.get(slug))}</a>`);
   const plain = (text) => plainText(text, titles);
-  const searchForm = (id, label, { query = false, placeholder = 'Actuator, planetary gearbox, backdrivability…' } = {}) => `<form class="wiki-search" action="${WIKI_BASE}" method="get" role="search"><label for="${id}">${esc(label)}</label><div class="wiki-search-row"><input id="${id}" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(placeholder)}"${query ? ' data-wiki-filter' : ''}><button type="submit">Search</button></div></form>`;
+  const searchForm = (id, label, { query = false, placeholder = 'Actuator, lidar, imitation learning…' } = {}) => `<form class="wiki-search" action="${WIKI_BASE}" method="get" role="search"><label for="${id}">${esc(label)}</label><div class="wiki-search-row"><input id="${id}" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(placeholder)}"${query ? ' data-wiki-filter' : ''}><button type="submit">Search</button></div></form>`;
   const searchKey = (a) => [a.title, ...a.aliases, plain(a.summary), ...a.categories].join(' ');
 
   // ---------- article ----------
@@ -53,7 +56,8 @@ export function wikiPages(model, { page, crumbs, assetVersion }) {
       occurrences.set(id, list);
       return `<sup class="wiki-cite" id="${anchor}"><a href="#ref-${n}" aria-label="Reference ${n}">[${n}]</a></sup>`;
     }).join('');
-    const infobox = `<aside class="wiki-infobox" aria-labelledby="infobox-title"><p class="wiki-infobox-title" id="infobox-title">${esc(a.title)}</p><figure class="wiki-diagram"><div aria-hidden="true">${diagram(a.slug)}</div><figcaption>Conceptual schematic, not to scale</figcaption></figure><dl>${a.infobox.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}${cite(r.sourceIds)}</dd></div>`).join('')}</dl></aside>`;
+    const figure = DIAGRAM_SLUGS.has(a.slug) ? `<figure class="wiki-diagram"><div aria-hidden="true">${diagram(a.slug)}</div><figcaption>Conceptual schematic, not to scale</figcaption></figure>` : '';
+    const infobox = `<aside class="wiki-infobox" aria-labelledby="infobox-title"><p class="wiki-infobox-title" id="infobox-title">${esc(a.title)}</p>${figure}<dl>${a.infobox.map((r) => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}${cite(r.sourceIds)}</dd></div>`).join('')}</dl></aside>`;
     const lead = `<p class="wiki-lead">${inline(a.summary)}${cite(a.summarySourceIds)}</p>`;
     const sections = a.sections.map((s) => {
       const h = s.level === 3 ? 'h3' : 'h2';
@@ -92,15 +96,16 @@ ${categories}
   // ---------- main page and categories ----------
   const list = (items) => `<ul class="wiki-list" data-wiki-list>${items.map((a) => `<li data-search="${esc(searchKey(a))}"><a class="wiki-list-title" href="${articlePath(a.slug)}">${esc(a.title)}</a>${a.aliases.length ? `<span class="wiki-aka">Also: ${esc(a.aliases.join(', '))}</span>` : ''}<p>${esc(plain(firstSentence(a.summary)))}</p></li>`).join('')}</ul>
 <p class="wiki-status" role="status" aria-live="polite" data-wiki-status>${items.length} articles</p>
-<p class="wiki-empty" data-wiki-empty hidden>No article matches this search. Search looks at titles, alternative names, summaries and categories; try a broader term such as actuator or gear.</p>`;
+<p class="wiki-empty" data-wiki-empty hidden>No article matches this search. Search looks at titles, alternative names, summaries and categories; try a broader term such as actuator, sensor or learning.</p>`;
   const catNav = `<nav class="wiki-cat-nav" aria-labelledby="wiki-cats"><h2 id="wiki-cats">Categories</h2><ul>${cats.map((c) => `<li><a href="${categoryPath(c.slug)}">${esc(c.name)}</a> <span class="wiki-count">${model.articles.filter((a) => a.categories.includes(c.name)).length} articles</span></li>`).join('')}</ul></nav>`;
   const seed = sources.get(model.seedSourceId);
+  const firstCollection = model.articles.filter((a) => a.categories.includes('Actuation'));
   const indexBody = `<div class="wh-wiki wiki-index">
 <p class="kicker">Wiki</p>
 <h1>Robotics concepts</h1>
-<p class="lede">Understand the mechanisms that make humanoid robots move. Start with actuators, then explore the transmissions that shape torque, speed and force.</p>
-<p class="wiki-scope">The first collection covers actuation; it is not a complete map of robotics. Each article has numbered references to its sources, and manufacturer statements describe their own technologies rather than independent tests.</p>
-<div class="wiki-seed"><p class="wiki-seed-title">First collection: humanoid robot actuators</p><p>The topics follow ${esc(seed.author)}’s <a href="${esc(safeUrl(seed.url))}" rel="noopener noreferrer">${esc(seed.title)}</a>. The explanations are original and checked against engineering and manufacturer sources; the articles cite those sources, not this one.</p><p class="wiki-seed-source">${esc(seed.kind)}. Accessed ${esc(seed.accessed)}. ${esc(seed.accessNote ?? '')}</p></div>
+<p class="lede">Understand how humanoid robots are built, sense, move and learn: from actuators and transmissions to sensors, balance, teleoperation, robot learning and world models.</p>
+<p class="wiki-scope">${model.articles.length} articles in ${cats.length} categories; the collection is growing and is not a complete map of robotics. Each article has numbered references to its own sources, and manufacturer or research statements describe their own technologies and experiments rather than independent tests.</p>
+<div class="wiki-seed"><p class="wiki-seed-title">History: the first collection, humanoid robot actuators</p><p>The topics of the first ${firstCollection.length} articles, on actuation, follow ${esc(seed.author)}’s <a href="${esc(safeUrl(seed.url))}" rel="noopener noreferrer">${esc(seed.title)}</a>. Their explanations are original and checked against engineering and manufacturer sources; those articles cite those sources, not this one, and it does not support the articles added later.</p><p class="wiki-seed-source">${esc(seed.kind)}. Accessed ${esc(seed.accessed)}. ${esc(seed.accessNote ?? '')}</p></div>
 ${searchForm('wiki-q', 'Search the wiki', { query: true })}
 <section aria-labelledby="wiki-all"><h2 id="wiki-all">All articles, A to Z</h2>
 ${list(articles)}
@@ -108,7 +113,7 @@ ${list(articles)}
 ${catNav}
 <p class="wiki-date">Content checked ${esc(model.articles.map((a) => a.reviewedOn).sort().at(-1))}. For real products and robots, see <a href="/components/">Components</a> and <a href="/humanoids/">Humanoids</a>.</p>
 </div>`;
-  files.set('wiki/index.html', page({ title: 'Wiki: robotics concepts, starting with humanoid actuators · Why Humanoid?', description: 'A free encyclopedia of robotics concepts, starting with humanoid robot actuators and mechanical transmissions, with numbered references to engineering and manufacturer sources.', path: WIKI_BASE, body: indexBody, head: head(), tail }));
+  files.set('wiki/index.html', page({ title: 'Wiki: robotics concepts for humanoid robots · Why Humanoid?', description: 'A free encyclopedia of robotics concepts: actuation, robot mechanics, perception and sensing, locomotion and control, and robot learning, with numbered references to public technical sources.', path: WIKI_BASE, body: indexBody, head: head(), tail }));
 
   for (const c of cats) {
     const items = articles.filter((a) => a.categories.includes(c.name));
