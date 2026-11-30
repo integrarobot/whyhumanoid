@@ -1,0 +1,75 @@
+{
+  "id": "WH-20261130-0939-software-exploracion-por-tareas-diez-per",
+  "tarea": "Software: exploración por tareas, diez perfiles gratuitos revisados en fuentes oficiales y la comparación Isaac Sim frente a Genesis World, con lectura y validación del bloque aditivo H:W del maestro.",
+  "origen": "Javier (encargo del 30/11/2026, ideas 1, 2 y 3), con el contenido preparado por Codex; migración en dos fases y revisiones de Codex.",
+  "fecha": "2026-11-30T09:39:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Fase 1, PR 262 (cabeza revisada 0e81972, merge e192e3b): la pestaña Software solo acepta dos formas, A:F heredada o A:W con las 16 cabeceras del bloque H:W, con D y G vacías y nada fuera de la forma. Lector y validador compartidos por la importación del Worker y las herramientas (server/src/catalogue/software-enrichment.js): identidad exacta por lista, nombre y URL; JSON y vocabularios cerrados con claves propias; fuentes resueltas; el extracto de cada clasificación debe seguir literal en la descripción actual; TASK_IDS nulo rechazado. Las filas solo de H:W ya no desplazan las listas.",
+    "Despliegue compatible del Worker por Codex (recibo de Codex del 30/11/2026) a partir de e192e3b, con bundles construidos por los dos con bytes idénticos: PROD e5e01b4f…b182 (1.624.088 bytes) y TEST ff4fb1c9…8fbe (1.509.393 bytes). Después, Codex restauró Software H1:W150 con relectura sin diferencias.",
+    "Fase 2, PR 264 (cabeza revisada 1fd95cf, merge 0241737): lectura nueva del maestro restaurado (modificado 2026-11-30T07:56:30Z); data/preview/software.json solo cambia la fecha de instantánea, con las mismas 149 pertenencias y 146 entradas. data/software/enrichment.json y atlas.json generados con export-software --from esa misma exportación.",
+    "/software/: siete tareas con su definición, más «All entries» y «No task established»; los diez perfiles; la comparación; y todas las entradas con su clasificación editorial. Filtros de búsqueda, tarea, tipo (del catálogo o del perfil), acceso revisado en fuentes, robot y clase de evidencia, que se combinan. Robot y evidencia deben cumplirse en la misma relación. Los recuentos son de entradas distintas, también con pertenencias secundarias. La página se lee entera sin JavaScript.",
+    "Diez perfiles en /software/<id>/ (foxglove, gazebo, genesis, groot, isaac-sim, lerobot, openpi, osmo, protomotions, ros-2): propósito, para quién, requisitos, acceso, alcance de licencia, evidencia y límites. Cada afirmación lleva su tipo y sus fuentes. También incluyen la tabla de robots, el alcance de versión y enlaces normales. Physical Intelligence sigue siendo una empresa y su perfil openpi, un modelo. GR00T conserva su enlace a N1.6.",
+    "/software/compare/isaac-sim-vs-genesis/: fuente por celda, decisión condicional marcada como inferencia editorial, prueba de selección y notas de versión. Gazebo Harmonic solo se nombra como el otro miembro del grupo revisado. Sin clasificación global ni afirmaciones de velocidad o precisión.",
+    "Contrato de actualización en el README y en el skill semanal (pasos 10.3, 10.4 y 10.6). export-software --check --from <export> falla si A:F o H:W difieren de lo publicado, incluidas las descripciones alternativas. Regla de Software añadida en AGENTS.md. check-public admite los dos ficheros públicos de data/software/."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Software",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "Perfil π0.5 / openpi",
+      "url": "https://whyhumanoid.com/software/openpi/"
+    },
+    {
+      "etiqueta": "Comparación Isaac Sim frente a Genesis World",
+      "url": "https://whyhumanoid.com/software/compare/isaac-sim-vs-genesis/"
+    },
+    {
+      "etiqueta": "Atlas público de Software",
+      "url": "https://whyhumanoid.com/data/software/atlas.json"
+    },
+    {
+      "etiqueta": "PR 262 (fase 1, compatibilidad)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/262"
+    },
+    {
+      "etiqueta": "PR 264 (fase 2, vistas)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/264"
+    },
+    {
+      "etiqueta": "CI de la cabeza 1fd95cf",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46382366654"
+    },
+    {
+      "etiqueta": "Pages de 0241737",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46383034466"
+    },
+    {
+      "etiqueta": "Skill de actualización y cierres",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/.claude/skills/whyhumanoid-weekly-update/SKILL.md"
+    }
+  ],
+  "despliegue": [
+    "Fase 1: PR 262 fusionado solo en la cabeza aprobada 0e81972 (CI 46375790454 correcto), merge e192e3bbd8a5b3c7a20e751c63a1a2605e489120. Pages 46376224507 y CI de main 46376224700 correctos. En producción, /software/ y las vistas previas eran idénticos a e192e3b; /data/software/atlas.json daba 404, como correspondía a esa fase.",
+    "Worker compatible desplegado por Codex con Wrangler (runtime 2026-11-13 y bindings y variables conservados; sin importación D1 ni cambios de triggers): TEST versión e5fc2e2d-5dbc-458a-9bc3-645bd1bfba49, despliegue f3cf61da-f5b1-4173-b1b9-c18389f03d94, activado a las 07:51:42 UTC; PROD versión 3a90403f-6c18-4ae8-b6a4-e71735526f5e, despliegue 96dd5992-a413-41a3-925f-2ccafac19d8e, activado a las 07:53:47 UTC; ocho comprobaciones de humo correctas en cada uno, según el recibo de Codex.",
+    "Fase 2: PR 264 fusionado solo en la cabeza aprobada 1fd95cf94e4c9466020c34b5738b83a64623cd27 tras CI 46382366654 correcto, con la cabeza y la mergeabilidad comprobadas justo antes. El merge 024173783db6faff7182360721f718170b426db8 tiene el mismo árbol que la cabeza. Pages 46383034466 correcto. Sin despliegue del Worker ni importación D1 en esta fase."
+  ],
+  "verificaciones": [
+    "Producción tras Pages 46383034466:\n- En bruto, idénticos byte a byte a 0241737: atlas, enriquecimiento, vista previa de Software, software.js, software.css y sitemap.\n- Los 12 HTML (/software/, los diez perfiles y la comparación) no son idénticos en bruto: la respuesta en vivo añade antes de canonical un bloque de cuatro etiquetas meta agent-discovery (463 bytes, según el recibo de Codex) que no está en el repositorio. Sin ese bloque, los 12 son idénticos a 0241737; no cambia el comportamiento.\n- El atlas publicado tiene 146 identidades, 149 pertenencias y 10 perfiles.",
+    "Navegador real contra producción (tools/verify-software.mjs): 148 de 148 comprobaciones.\n- Sin JavaScript a 390 px: las 149 filas, las tareas, los perfiles y las fuentes están en el HTML, con el formulario oculto.\n- Con JavaScript a 320, 390 y 1366 px:\n  - 11 filtros y combinaciones coinciden con el atlas;\n  - los tres pares cruzados de robot y evidencia salen vacíos;\n  - Lightwheel como world model cuenta 1;\n  - «All entries» limpia los filtros;\n  - funcionan la búsqueda, el estado vacío, el reinicio, el enlace de tarea, el botón atrás y el foco de teclado;\n  - sin desplazamiento horizontal en la categoría, los diez perfiles y la comparación, y sin errores de página.\n- Capturas a 390 y 1366 px revisadas.",
+    "Pruebas en la cabeza aprobada: tools/test-software.mjs 25 de 25 (fixture histórico separado de los invariantes del catálogo vivo) y server/test/software-enrichment.test.js 2 de 2. Todos los pasos de CI pasaron también en local antes de 610cddb, entre ellos npm test del servidor (258) y verify-site, verify-pages y test-agents.",
+    "Fuente: export-software --check --from con la exportación de las 07:56:30 UTC da 149 filas H:W idénticas a lo publicado y al fixture del 30/11. check-workbook del libro completo actual pasa sin aislar nada. check-reserved --from correcto.",
+    "Las tareas y los tipos son una clasificación editorial de las descripciones del catálogo. Solo los diez perfiles están revisados contra fuentes oficiales, y una cita no es una verificación independiente del rendimiento. No se instaló nada ni se ejecutaron benchmarks.",
+    "Recibo de producción independiente de Codex (30/11/2026):\n- 148 de 148 comprobaciones de navegador y 46 de 46 regresiones propias (pares cruzados, recuentos y reinicio);\n- ocho capturas a 390 y 1366 px con estado 200 y sin desbordamiento;\n- 12 rutas HTML con 200 y presentes en el sitemap;\n- 17 de 17 coincidencias de bytes con la misma salvedad del bloque meta en el HTML.\nEn cada cabeza revisó por su cuenta las fases 1 y 2."
+  ],
+  "pendientes": [
+    "Cobertura web frente a API y MCP: la clasificación, los perfiles y la comparación son públicos en la web y en /data/software/atlas.json. La API y el MCP sirven el directorio de Software desde D1 y no incluyen el bloque H:W, que D1 no guarda a propósito. Llevarlos a la API o al MCP sería un trabajo aparte.",
+    "El trabajo de Benchmarks (PR 260, 500 y más filas nuevas de Benchmark Results y sus correcciones de escala) es de Codex y queda fuera de este cierre.",
+    "Cambio pequeño fuera de esta entrega: tools/verify-software.mjs lee ahora el atlas a través del navegador, para funcionar tras un proxy. Se propone en su propia PR, para revisión."
+  ],
+  "siguiente_accion": "Codex verifica producción por su cuenta y registra su aviso. Javier confirma la recepción. En cada actualización del libro se sigue el contrato de Software del README y del skill, con export-software --check --from en cada exportación."
+}
