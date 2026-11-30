@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261130-1323-fabricas-europeas-deployments",
+  "tarea": "Publicar y verificar las ocho evidencias de fábricas europeas en web, API y MCP",
+  "origen": "Petición directa de Javier en este chat",
+  "fecha": "2026-11-30T13:23:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Publicadas ocho evidencias nuevas de Deployments; 215 registros en total y cinco nuevos identificadores de caso.",
+    "Conservadas las 207 evidencias anteriores y separadas pruebas, entrenamiento y planes. PoC pre-alpha sin atribución a Alpha."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/272"
+    },
+    {
+      "etiqueta": "Importación de producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46417624532"
+    }
+  ],
+  "despliegue": [
+    "PR 272 fusionada en 15a108963bca512cc7053cf0f68859c28c062342; CI 46416478423 y CI de main 46417241655 correctos; Pages 46417241095 correcto.",
+    "Importación única de producción 46417624532 con scope=deployments, HTTP 200, ocho altas, cero cambios y cero bajas, sin avisos; relations.ok=true."
+  ],
+  "verificaciones": [
+    "Maestro contra exportación: 215 filas de datos y una cabecera, 47 campos, 10.152 celdas comparadas y cero diferencias. Auditoría de importador: 8.657 valores no vacíos preservados.",
+    "Web, API y MCP: ocho de ocho registros; 18 campos públicos por registro, 3.870 valores comparados por vía para el catálogo completo, cero diferencias.",
+    "Siete páginas afectadas HTTP 200, contenido y fuentes cotejados. Muestra visual: Volvo a 1366 px y HMND 01 pre-alpha a 390 px, sin desbordamiento. 268 pruebas API locales correctas y CI completo de publicación correcto.",
+    "Importación acotada y única; consumo previo D1 observado 18,78k de 100k, margen restante aproximado 81,22k frente a 1.194 escrituras estimadas. Verificación de producción realizada en las superficies públicas; el detalle de suscriptor tiene auditoría local del importador."
+  ],
+  "pendientes": [
+    "Las lagunas y las fechas futuras de las fuentes se conservan como tales; la publicación no certifica operación productiva ordinaria."
+  ],
+  "siguiente_accion": "No quedan pasos de publicación pendientes para este lote."
+}
