@@ -1,0 +1,115 @@
+/* Why Humanoid? Wiki (tools/wiki-view.mjs, 30 Nov 2026). Wikipedia's reading arrangement, the site's own design: every
+   colour, font and size comes from the tokens of assets/pages.css (ink background, bone text, amber links and focus,
+   Instrument Sans, Instrument Serif, JetBrains Mono, the 1380 px frame). Layout rules only, scoped to .wh-wiki. */
+.wh-wiki{--wiki-rail:13.5rem;--wiki-box:19rem}
+.wh-wiki [id]{scroll-margin-top:96px}
+.wh-wiki :target{outline:1px solid var(--amber);outline-offset:3px;background:var(--amber-3)}
+
+/* Search: the site's native control (label in mono caps, square field, amber focus). */
+.wiki-search{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0 0 18px;max-width:560px}
+.wiki-search label{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase;color:var(--bone-3)}
+.wiki-search-row{display:flex;gap:8px}
+.wiki-search input{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:var(--fs-control);padding:10px 12px;min-height:44px;background:transparent;color:var(--bone);border:1px solid var(--line-2);border-radius:0;box-sizing:border-box}
+.wiki-search input::placeholder{color:var(--bone-3);opacity:1}
+.wiki-search button,.wiki-print{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:8px 14px;background:transparent;color:var(--bone-2);border:1px solid var(--line-2);border-radius:0;cursor:pointer}
+.wiki-search button:hover,.wiki-print:hover{color:var(--amber-hi);border-color:var(--amber)}
+.wiki-search input:focus-visible,.wiki-search button:focus-visible,.wiki-print:focus-visible,.wh-wiki summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* Article: crumbs, then the left rail (search and contents) beside the heading and body on wide screens. */
+.wiki-article{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"crumbs" "head" "rail" "body"}
+.wiki-article > .crumbs{grid-area:crumbs}
+.wiki-head{grid-area:head;padding-bottom:14px;border-bottom:1px solid var(--line-2);margin-bottom:22px}
+.wiki-from{font-family:var(--f-mono);font-size:var(--fs-label);color:var(--bone-3);margin:0 0 12px;letter-spacing:.02em}
+.wiki-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase}
+.wiki-actions a{color:var(--bone-2);display:inline-block;padding:10px 0}
+.wiki-actions a:hover{color:var(--amber-hi)}
+.wiki-rail{grid-area:rail;min-width:0}
+.wiki-body{grid-area:body;min-width:0}
+.wiki-toc{margin:0 0 26px}
+.wiki-toc summary{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--bone-2);cursor:pointer;padding:10px 0;border-bottom:1px solid var(--line-2);min-height:44px;box-sizing:border-box}
+.wiki-toc ol{list-style:none;margin:8px 0 0;padding:0;font-family:var(--f-mono);font-size:var(--fs-label);line-height:1.5}
+.wiki-toc li{padding:2px 0}
+.wiki-toc a{display:inline-block;padding:5px 0;color:var(--bone-2);text-decoration:none}
+.wiki-toc a:hover,.wiki-toc a:focus-visible{color:var(--amber-hi);text-decoration:underline}
+@media (min-width:1000px){
+  .wiki-article{grid-template-columns:var(--wiki-rail) minmax(0,1fr);column-gap:clamp(28px,3vw,48px);grid-template-areas:"crumbs crumbs" "rail head" "rail body"}
+  .wiki-rail{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin;padding-right:4px}
+  .wiki-rail .wiki-search-row{flex-direction:column}
+  }
+
+/* Body: lead in the intro size, sections with the native mono headings, a reading measure beside the infobox. */
+.wiki-body{max-width:76rem}
+.wiki-lead{font-size:var(--fs-intro);line-height:1.5;color:var(--bone);margin:0 0 22px}
+.wiki-section{margin:28px 0}
+.wiki-section > p{max-width:88ch;overflow-wrap:break-word}
+.wiki-section h3{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase;color:var(--bone-3);font-weight:400;margin:22px 0 6px}
+.wiki-cite{font-size:.72em;line-height:0;vertical-align:super;white-space:nowrap;margin-left:.08em;font-family:var(--f-mono)}
+.wiki-cite a{text-decoration:none;padding:0 1px}
+
+/* Infobox: a native panel, right of the lead on wide screens, in the reading flow on narrow ones. */
+.wiki-infobox{border:1px solid var(--line-2);background:var(--ink-1);padding:14px;margin:0 0 24px;font-size:var(--fs-small);line-height:1.5}
+.wiki-infobox-title{font-family:var(--f-serif);font-size:var(--fs-card);line-height:1.15;color:var(--bone);text-align:center;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.wiki-diagram{margin:0 0 10px;color:var(--amber)}
+.wiki-diagram svg{display:block;width:100%;height:auto;max-height:140px}
+.wiki-diagram figcaption{font-family:var(--f-mono);font-size:var(--fs-caption);color:var(--bone-3);text-align:center;margin-top:6px}
+.wiki-infobox dl{margin:0;border-top:1px solid var(--line)}
+.wiki-infobox dl > div{display:grid;grid-template-columns:38% minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.wiki-infobox dt{font-family:var(--f-mono);font-size:var(--fs-caption);letter-spacing:.04em;text-transform:uppercase;color:var(--bone-3);padding-top:2px}
+.wiki-infobox dd{margin:0;overflow-wrap:anywhere}
+@media (min-width:760px){.wiki-infobox{float:right;clear:right;width:var(--wiki-box);margin:0 0 24px 28px}}
+/* Narrow screens: the lead first, then the infobox in the reading flow (the infobox stays first in the HTML so its
+   citations number first, as on wide screens). */
+@media (max-width:759px){.wiki-body{display:flex;flex-direction:column}.wiki-body > .wiki-lead{order:-1}}
+
+/* See also, references, categories. */
+.wiki-see-also,.wiki-references,.wiki-categories,.wiki-date{clear:both}
+.wiki-see-also ul{margin:0;padding-left:20px;columns:2 14rem;column-gap:32px}
+.wiki-see-also li{break-inside:avoid;margin:4px 0}
+.wiki-references ol{margin:0;padding-left:26px;font-size:var(--fs-small);line-height:1.55;columns:2 26rem;column-gap:36px}
+.wiki-references li{break-inside:avoid;margin:0 0 12px;overflow-wrap:anywhere;color:var(--bone-2)}
+.wiki-back{font-family:var(--f-mono);font-size:var(--fs-label);margin-right:2px}
+.wiki-back a{text-decoration:none;padding:0 2px}
+.wiki-kind,.wiki-accessed{color:var(--bone-3)}
+.wiki-access-note{display:block;color:var(--bone-3);font-size:var(--fs-meta);margin-top:2px}
+.wiki-categories{margin:30px 0 0;padding:12px 14px;border:1px solid var(--line-2);background:var(--ink-1);font-family:var(--f-mono);font-size:var(--fs-label);line-height:1.65;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.wiki-categories > span{color:var(--bone-3);letter-spacing:.06em;text-transform:uppercase}
+.wiki-date{color:var(--bone-3);font-size:var(--fs-meta);margin:14px 0 0;max-width:88ch}
+
+/* Main page and categories. */
+.wiki-scope{max-width:88ch;color:var(--bone-2);margin:0 0 18px}
+.wiki-seed{max-width:88ch;margin:0 0 26px;padding:12px 16px;border:1px solid var(--line);border-left:2px solid var(--amber);background:var(--amber-3);font-size:var(--fs-small);color:var(--bone-2)}
+.wiki-seed p{margin:0}
+.wiki-seed .wiki-seed-source{margin-top:6px;font-size:var(--fs-meta);color:var(--bone-3)}
+.wiki-seed .wiki-seed-title{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase;color:var(--bone);margin-bottom:6px}
+.wiki-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 32px}
+.wiki-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.wiki-list li[hidden]{display:none}
+.wiki-list-title{font-family:var(--f-serif);font-size:var(--fs-card);line-height:1.15;color:var(--bone);text-decoration:none}
+.wiki-list-title:hover,.wiki-list-title:focus-visible{color:var(--amber-hi);text-decoration:underline}
+.wiki-aka{display:block;font-family:var(--f-mono);font-size:var(--fs-caption);letter-spacing:.04em;color:var(--bone-3);margin-top:4px}
+.wiki-list p{margin:6px 0 0;font-size:var(--fs-card-body);color:var(--bone-2)}
+.wiki-status{font-family:var(--f-mono);font-size:var(--fs-label);color:var(--bone-3);margin:12px 0 0}
+.wiki-empty{color:var(--bone);border:1px solid var(--line-2);padding:12px 14px;max-width:88ch}
+.wiki-empty[hidden]{display:none}
+.wiki-cat-nav{margin:32px 0 0}
+.wiki-cat-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+.wiki-cat-nav a{display:inline-block;padding:8px 0}
+.wiki-count{font-family:var(--f-mono);font-size:var(--fs-caption);color:var(--bone-3)}
+.wh-wiki section > h2,.wiki-cat-nav h2{margin-top:8px}
+
+@media (max-width:640px){
+  .wiki-see-also ul,.wiki-references ol{columns:1}
+  .wiki-references ol{padding-left:22px}
+}
+@media (prefers-reduced-motion:no-preference){html:has(.wh-wiki){scroll-behavior:smooth}}
+/* Print: the same native tokens, switched to dark ink on white paper, so every role (lead, headings, infobox, metadata,
+   categories, links, schematics) stays readable. */
+@media print{
+  :root{--ink-0:#fff;--ink-1:#fff;--ink-2:#fff;--ink-3:#fff;--bone:#111;--bone-2:#333;--bone-3:#555;--line:#ccc;--line-2:#999;--amber:#111;--amber-hi:#111;--amber-3:transparent}
+  .top,.foot,.wiki-rail,.wiki-actions,.wiki-search,.crumbs{display:none !important}
+  html,body{background:#fff !important;color:#111 !important}
+  .wh-wiki a{color:#111;text-decoration:underline}
+  .wh-wiki :target{outline:0;background:none}
+  .wiki-references ol,.wiki-see-also ul{columns:1}
+  .wiki-infobox,.wiki-references li{break-inside:avoid}
+}

@@ -32,6 +32,20 @@ Public access needs no account or key. The free catalogue is available in full. 
 - [Companies](https://whyhumanoid.com/companies/): Public company profiles with links to robots and deployment evidence.
 - [Blog](https://whyhumanoid.com/blog/): Integrarobot articles about humanoids and physical AI.
 - [News](https://whyhumanoid.com/news/): Dated news briefs with links to the original reporting.
+- [Wiki](https://whyhumanoid.com/wiki/): Robotics concepts with numbered references, starting with humanoid robot actuators and mechanical transmissions.
+
+## Wiki articles
+
+- [Actuator](https://whyhumanoid.com/wiki/actuator/): An actuator converts supplied energy into mechanical force or motion.
+- [Backdrivability](https://whyhumanoid.com/wiki/backdrivability/): Backdrivability is the ability of a transmission’s output to drive its input when an external load is applied.
+- [Cycloidal drive](https://whyhumanoid.com/wiki/cycloidal-drive/): A cycloidal drive is a rotary transmission that uses eccentric motion and engagement between a lobed disc or gear and surrounding pins or rollers to obtain speed reduction.
+- [Gear ratio](https://whyhumanoid.com/wiki/gear-ratio/): Gear ratio describes the relationship between the speeds of connected rotating elements.
+- [Linear actuator](https://whyhumanoid.com/wiki/linear-actuator/): A linear actuator produces force and displacement along a straight axis.
+- [Mechanical transmission](https://whyhumanoid.com/wiki/mechanical-transmission/): A mechanical transmission carries motion and forces between a drive and a load.
+- [Planetary gearbox](https://whyhumanoid.com/wiki/planetary-gearbox/): A planetary gearbox is an epicyclic transmission containing a central sun gear, planet gears, an outer ring gear and a carrier supporting the planets.
+- [Planetary roller screw](https://whyhumanoid.com/wiki/planetary-roller-screw/): A planetary roller screw converts relative rotary motion into axial motion using threaded rollers between a threaded shaft and a nut.
+- [Rotary actuator](https://whyhumanoid.com/wiki/rotary-actuator/): A rotary actuator produces torque and angular motion about an axis.
+- [Strain-wave gearing](https://whyhumanoid.com/wiki/strain-wave-gearing/): Strain-wave gearing is a transmission principle in which controlled elastic deformation moves the engagement between a flexible toothed member and a rigid toothed ring.
 
 ## Optional
 

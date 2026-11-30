@@ -65,7 +65,7 @@ for (const file of tracked.filter(isText)) {
 }
 
 // Rule 4: published server, tooling and test code must stay out of the Pages artifact.
-for (const dir of ['server', 'tools', '.github', 'ops']) {
+for (const dir of ['server', 'tools', '.github', 'ops', 'editorial', 'knowledge']) {
   if (tracked.some((f) => f.startsWith(`${dir}/`) && isPublished(f))) fail('_config.yml', `does not exclude ${dir}/`);
 }
 // Agent instructions and the delivery register (ops/entregas) are internal too.

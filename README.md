@@ -46,6 +46,10 @@ Component Robot Relations are published, without touching the rest of Components
 3. `node --no-warnings tools/export-component-links.mjs --check --from <export>` fails while the workbook differs from what
    is published.
 
+Wiki (since 30 Nov 2026): the articles live in `knowledge/wiki/actuators.json` (not published). After a reviewed
+content change, run `node tools/build-pages.mjs` (validates and renders `/wiki/`, the sitemap, the page registry and
+`llms.txt`) and update the reviewed hash in `tools/test-wiki.mjs`.
+
 Software (since 30 Nov 2026): a change to the Software tab, in its lists (A:F) or in its enrichment block (H:W), is
 published only by regenerating both from the same export, before the pages:
 1. `node --no-warnings tools/export-database.mjs --from <export> --only software --snapshot <ISO>`;
