@@ -33,6 +33,19 @@ Refresh: the site preview with `node --no-warnings tools/export-database.mjs --f
 `tools/build-app.mjs`; the full data with the
 `Import private workbook` workflow (target `production`). The private export stays outside Git.
 
+Components classification and robot relations (since 30 Nov 2026): the optional tabs Component Classification and
+Component Robot Relations are published, without touching the rest of Components, by:
+1. `node --no-warnings tools/export-component-links.mjs --from <export> --exported-at <ISO>` (public facets and documented
+   relations only, checked against the published Components and Humanoids catalogues), then `build-pages` and `build-site`;
+2. the import workflow with scope `component-links` (dry run first). A new product that arrives with its classification
+   is added by id only: `node --no-warnings tools/export-database.mjs --from <export> --only hardware --add-ids <IDs>
+   --snapshot <ISO>` and `node --no-warnings tools/export-components.mjs --from <export> --add-ids <IDs> --exported-at
+   <ISO>`, a reviewed maker in `tools/components-makers.json`, and the scope `component-links-products` with those
+   `component_ids`. Never the whole-tab `components` scope or a full import while the workbook's product table and the
+   published catalogue differ: they would remove published products and publish unreviewed ones.
+3. `node --no-warnings tools/export-component-links.mjs --check --from <export>` fails while the workbook differs from what
+   is published.
+
 Software (since 30 Nov 2026): a change to the Software tab, in its lists (A:F) or in its enrichment block (H:W), is
 published only by regenerating both from the same export, before the pages:
 1. `node --no-warnings tools/export-database.mjs --from <export> --only software --snapshot <ISO>`;

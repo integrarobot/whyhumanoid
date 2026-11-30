@@ -82,6 +82,13 @@
     inner_diameter: 'Inner diameter', outer_diameter: 'Outer diameter', width: 'Width', dynamic_load_rating: 'Basic dynamic load rating', static_load_rating: 'Basic static load rating',
     lead: 'Lead', stroke: 'Stroke', lost_motion: 'Lost motion', allowable_acceleration_deceleration_torque: 'Allowable acceleration and deceleration torque'
   };
+  // Mechanical classification labels (30 Nov 2026), the vocabulary of server/src/components/links.js.
+  var MECH_LABEL = {
+    integrated_actuator: 'Integrated actuator', reducer: 'Reducer', reducer_component_set: 'Reducer component set', screw: 'Screw drive',
+    planetary_gear: 'Planetary gear', strain_wave: 'Strain wave', cycloidal: 'Cycloidal', spur_gear: 'Spur gear', ball_screw: 'Ball screw',
+    roller_screw: 'Roller screw', inverted_planetary_roller_screw: 'Inverted planetary roller screw', direct_drive: 'Direct drive',
+    unknown: 'Not stated by the source', not_applicable: 'Not applicable', rotary: 'Rotary', linear: 'Linear'
+  };
   // The regime a figure is stated for (30 Nov 2026). Figures of different regimes or variants are never one row.
   var QUALIFIER_LABEL = {
     rated: 'rated', peak: 'peak', repeated_peak: 'repeated peak', momentary: 'momentary', allowable_acceleration_deceleration: 'allowable at acceleration and deceleration',
@@ -487,8 +494,11 @@
     }).join('');
     var p = priceOf(r.list_price);
     var touch = f.principle !== 'not_applicable';
-    return '<li class="pc" data-id="' + esc(r.component_id) + '" data-fam="' + f.fam + '" data-class="' + f.cls + '" data-principle="' + f.principle + '" data-q="' + f.quantities.join(' ') + '" data-if="' + f.interfaces.join(' ') + '" data-ros="' + f.ros + '" data-licence="' + f.licence + '">'
-      + '<p class="pc-k"><span class="fam-l">' + esc(familyLabel(f.fam)) + '</span><span class="cls cls-' + f.cls + '">' + esc(CLASS_LABEL[f.cls]) + '</span>' + (touch ? '<span>' + esc(principleLabel(f.principle)) + '</span>' : '') + '</p>'
+    // Mechanical facets (30 Nov 2026): only on classified products; "none" otherwise, never a guess.
+    var pt = r.product_type || 'none';
+    var mech = r.transmission_mechanism || 'none';
+    return '<li class="pc" data-id="' + esc(r.component_id) + '" data-fam="' + f.fam + '" data-class="' + f.cls + '" data-principle="' + f.principle + '" data-q="' + f.quantities.join(' ') + '" data-if="' + f.interfaces.join(' ') + '" data-ros="' + f.ros + '" data-licence="' + f.licence + '" data-pt="' + esc(pt) + '" data-mech="' + esc(mech) + '">'
+      + '<p class="pc-k"><span class="fam-l">' + esc(familyLabel(f.fam)) + '</span><span class="cls cls-' + f.cls + '">' + esc(CLASS_LABEL[f.cls]) + '</span>' + (touch ? '<span>' + esc(principleLabel(f.principle)) + '</span>' : '') + (r.product_type ? '<span class="pc-mech">' + esc(MECH_LABEL[r.product_type] || r.product_type) + ' · ' + esc(MECH_LABEL[r.transmission_mechanism] || r.transmission_mechanism) + '</span>' : '') + '</p>'
       + '<h3><a href="' + pathOf(r.component_id) + '">' + esc(r.name) + '</a></h3>'
       + '<p class="pc-m">' + (makers || esc(r.manufacturer || 'Maker not recorded')) + '</p>'
       + '<p class="pc-q">' + esc(clip(r['function'] || r.measured, 170)) + '</p>'
@@ -508,7 +518,7 @@
     PRODUCT_CAUTIONS: PRODUCT_CAUTIONS, PUBLIC_CAUTIONS: PUBLIC_CAUTIONS, isSummary: isSummary, cautionOf: cautionOf, valueHtml: valueHtml, parseSources: parseSources, reviewBadge: reviewBadge, passportHtml: passportHtml,
     facetsOf: facetsOf, compareHtml: compareHtml,
     FAMILIES: FAMILIES, FAMILY_ORDER: FAMILY_ORDER, COMMON_METRICS: COMMON_METRICS, familyOf: familyOf, familyLabel: familyLabel, isTactile: isTactile,
-    METRIC_LABEL: METRIC_LABEL, metricLabel: metricLabel, parseSpecs: parseSpecs, specsHtml: specsHtml, EVIDENCE_LABEL: EVIDENCE_LABEL, scopeHtml: scopeHtml,
+    METRIC_LABEL: METRIC_LABEL, MECH_LABEL: MECH_LABEL, QUALIFIER_LABEL: QUALIFIER_LABEL, metricLabel: metricLabel, parseSpecs: parseSpecs, specsHtml: specsHtml, EVIDENCE_LABEL: EVIDENCE_LABEL, scopeHtml: scopeHtml,
     reviewState: reviewState, sectionsFor: sectionsFor
   };
 }(typeof window !== 'undefined' ? window : globalThis));
