@@ -44,6 +44,7 @@ import { readStore as readEditorialStore } from './editorial-model.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { BRAND_HEAD, renderBrandMark } from './brand-view.mjs';
+import { SOCIAL_IMAGE_OG, SOCIAL_IMAGE_TWITTER } from './social-view.mjs';
 import { agentDiscoveryFiles, robotMarkdownPath, renderRobotMarkdown } from './agent-discovery.mjs';
 import { buildVerificationView, validateLedger } from '../server/src/verification/standard.js';
 import { renderVerificationProfile, renderVerificationComparison, renderVerificationStandard, renderVerificationMarkdown, renderVerificationReport } from './verification-view.mjs';
@@ -327,8 +328,8 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}${refresh ? `<meta h
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/assets/og/whyhumanoid-og-v1.png">
-<meta name="twitter:card" content="summary_large_image">
+${SOCIAL_IMAGE_OG}
+${SOCIAL_IMAGE_TWITTER}
 ${BRAND_HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

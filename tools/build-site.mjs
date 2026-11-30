@@ -24,6 +24,7 @@ import { CATEGORIES, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.
 import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { applyBrand } from './brand-view.mjs';
+import { applySocialImage } from './social-view.mjs';
 import { countryNames } from '../server/src/search/vocabulary.js';
 import { renderAdoption } from './adoption-view.mjs';
 import { renderEvolutionCarousel } from './evolution-view.mjs';
@@ -301,7 +302,7 @@ export function renderFooterHelp() {
   return `<!-- footer-help:start --><style>${FOOTER_CSS}.foot .site-foot{margin:0;flex-basis:100%}</style>${renderSiteFooterNav()}<!-- footer-help:end -->`;
 }
 export function renderIndex(html, data) {
-  html = applyBrand(html);
+  html = applySocialImage(applyBrand(html));
   // Preserve the legacy values, but do not present ambiguous load/endurance as normalised metrics.
   html = html.replace("readout('Payload', F(m, 'Payload/carry (kg)'), 'kg')", "readout('Payload claim', F(m, 'Payload/carry (kg)'), 'kg')")
     .replace("readout('Runtime', F(m, 'Power (hours)'), 'h')", "readout('Runtime claim', F(m, 'Power (hours)'), 'h')");
