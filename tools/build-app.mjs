@@ -10,8 +10,11 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { PUBLIC_FIELDS } from '../server/src/access/fields.js';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { pageLinks } from './build-pages.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
+import { applyBrand } from './brand-view.mjs';
 
 export const APP_URL = 'https://whyhumanoid.com/app/';
 // Until whyhumanoid.com's DNS moves to Cloudflare (DEPLOYMENT.md, section 0.1), the API keeps its workers.dev address.
@@ -32,7 +35,7 @@ const CSP = [
 ].join('; ');
 
 export function buildApp() {
-  const html = src('index.html');
+  const html = applyBrand(src('index.html'), { app: true });
   const anchor = '<meta charset="utf-8">';
   if (!html.includes(anchor)) throw new Error('server/public/index.html: <meta charset="utf-8"> not found');
   const head = [
@@ -62,7 +65,7 @@ export function buildApp() {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const files = buildApp();
   const dir = new URL('app/', root);
   if (process.argv.includes('--check')) {
