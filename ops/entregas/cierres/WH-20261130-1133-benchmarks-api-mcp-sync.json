@@ -1,0 +1,70 @@
+{
+  "id": "WH-20261130-1133-benchmarks-api-mcp-sync",
+  "tarea": "Complete the row-based API/MCP synchronization of all 2345 Benchmarks observations through a scoped import and full verification.",
+  "origen": "Javier; continuation authorized after the free Atlas closeout, including explicit approval of native Chrome for the two reviewed workflows without expanding OAuth scopes.",
+  "fecha": "2026-11-30T11:33:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex and collaborating validation/publication agents",
+  "cambios": [
+    "Merged PR267 at ec51f2a2171aec15ec2f6f7b4d5802c962a1488b after CI709 passed on reviewed head 98625731a835409e1b54d7fae78a33547eb4120b; both workflow blobs match the approved files. CI710 and Pages268 also passed.",
+    "Added the paired Benchmarks workflow selector and wired the four existing UI checks into CI, preserving concurrent Software checks and existing permissions.",
+    "Completed the production scoped import 46400134279 on the same reviewed main commit: 22 catalogue rows and 2345 observations, snapshot 2026-11-30T10:27:36.000Z; 2311 new results, 34 unchanged legacy results, no deletions, warnings or identity changes.",
+    "Reused the already-active Test/Prod Worker code after exact byte/hash equality against main 3d21033; no upload, activation or rollback was necessary or performed in this continuation."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Reviewed workflow PR267",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/267"
+    },
+    {
+      "etiqueta": "Merged source",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/ec51f2a2171aec15ec2f6f7b4d5802c962a1488b"
+    },
+    {
+      "etiqueta": "CI709 reviewed head",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46398570263"
+    },
+    {
+      "etiqueta": "CI710 merged main",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46399397603"
+    },
+    {
+      "etiqueta": "Pages268",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46399396992"
+    },
+    {
+      "etiqueta": "Production dry-run",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46399500678"
+    },
+    {
+      "etiqueta": "Production real import",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46400134279"
+    },
+    {
+      "etiqueta": "Previously completed free Atlas",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    }
+  ],
+  "despliegue": [
+    "No new Worker deployment: active Test/Prod entrypoints were byte-identical to rebuilt reviewed main 3d21033, including paired-scoping validation and concurrent Software enrichment. Old prepared bundles were not used.",
+    "PR267 merged at ec51f2a2171aec15ec2f6f7b4d5802c962a1488b with exact reviewed workflow blobs. CI709, postmerge CI710 and Pages268 completed successfully.",
+    "Dry-run 46399500678 completed successfully on that exact commit with dry_run=true and only benchmarks/benchmark-results. Planner estimate 28010 D1 row writes; this estimate is not measured consumption.",
+    "Real import 46400134279 completed successfully on the same commit with dry_run=false and the same exact two-table scope, yielding snapshot 2026-11-30T10:27:36.000Z. No full-import fallback was used."
+  ],
+  "verificaciones": [
+    "Preparatory validation passed 34 scope/Atlas tests and 4 UI tests. YAML/public guards and preservation of the concurrent Software CI step passed. CI709 on the reviewed head and postmerge CI710 both completed successfully.",
+    "Production receipt: 2311 results added, 34 unchanged, no deletions; 20 catalogue rows changed and 2 unchanged. No warnings or identity insertions/updates; relations were not imported. Search receipt: 4662 upserts, no deletions and 72 unchanged documents.",
+    "Exhaustive connected MCP readback passed all 25 pages: 22 catalogue rows and 2345 result rows, with 64019 served field/ID values compared against the current formatted master and zero differences. Every page reported snapshot 2026-11-30T10:27:36.000Z. Comparison used the server normalization/redaction rules, no numeric conversion or tolerance; it does not assert raw private workbook byte equality.",
+    "All 34 legacy result rows also passed 918 field/ID comparisons against the previous master capture. The exhaustive current-master/MCP comparison confirms those preserved values are served.",
+    "Search probes passed for all 22 benchmark resources; probes are samples rather than an exhaustive search-index digest.",
+    "The full connected MCP Atlas response remained byte-identical to the published Atlas: SHA256 65998f9f90ab935e75f60b73f63318c7faa9faa3afb970cb6a4f3d156421a2b0, 22 resources with results, 2345 observations, 384 comparison groups and zero resources awaiting extraction.",
+    "Available public metadata for 14 out-of-scope categories was unchanged. The reviewed paired-scope implementation and import receipt complement this check. Count-only categories expose no counts/snapshots here; some public-field routes expose totals without snapshots; sampled snapshots are from the first row. This does not independently prove equality of every private out-of-scope value.",
+    "Direct HTTP probes returned 403 in this environment, so exhaustive served-row verification used the authorized connected MCP route. An independent private D1 all-row digest was unavailable under existing authentication; no scopes, billing or access settings were expanded.",
+    "No private master export, source workbook link/identifier, credentials, raw logs or unrelated document content is included in this closeout. The earlier WH-20261130-0849-benchmarks-resultados-atlas closeout is unchanged."
+  ],
+  "pendientes": [
+    "No implementation or row-synchronization work remains within this authorized continuation. Direct HTTP 403 and the unavailable independent private out-of-scope digest remain verification limits, not claims of additional completed coverage."
+  ],
+  "siguiente_accion": "Codex registers and presents this additional immutable closeout after the ops-only PR passes CI and is reviewed and merged. Continue ordinary maintenance from the synchronized master/API/MCP/Atlas state; retain the stated access and out-of-scope verification limits. Do not rewrite the earlier closeout or deploy an unnecessary Worker."
+}
