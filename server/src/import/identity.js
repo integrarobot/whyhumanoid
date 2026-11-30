@@ -7,9 +7,15 @@
 // (pending_<dataset>_r<row>_<list>) would change whenever a row is inserted above it, as when Qualia moved the second
 // Reachy entry from sheet row 128 to 129. An unresolved row keeps the pending id D1 serves for exactly the same
 // (list, name, URL) tuple, compared as written (never by URL alone, position or alias), when that tuple names exactly
-// one served pending row and exactly one incoming unresolved row. Any other unresolved row takes the sheet-row form, or,
-// if that id is already kept by another row, a fresh suffixed one (_2, _3...), so no two rows ever share an id. Such
-// rows stay unresolved and identity_registry is never written for them. Still one D1 read per tab, none per row.
+// one served pending row and exactly one incoming unresolved row; only that match may reuse a served id. This policy
+// covers rows with a directory tuple (list, name and URL: Software, Other Robots). Reserved before any id is formed:
+// every pending id D1 serves for such a row (kept this time or not), every id an incoming row already carries and each id
+// assigned in this import. An unmatched directory row takes the sheet-row form, or its first unused suffix (_2, _3...)
+// when that form is reserved, so it never recovers a historical id by its position (a rename or a changed URL in the
+// same row, an ambiguous served tuple). Rows without such a tuple (Humanoids without a page, Container handling) keep the
+// earlier sheet-row form, suffixed only on a collision with a reserved id, so an unchanged import keeps their ids. No two
+// rows ever share an id; pending rows stay unresolved and identity_registry is never written for them. Still one D1 read
+// per tab, none per row.
 
 import { newId } from '../crypto.js';
 
@@ -52,14 +58,18 @@ export async function resolveIdentities(db, dataset, prefix, rows, now) {
   // Served pending ids by exact (list, name, URL); only tuples naming exactly one served row count.
   const tuple = (d) => (d?.name && d?.url ? JSON.stringify([d.list ?? '', String(d.name), String(d.url)]) : null);
   const servedBy = new Map();
+  // Reserved before any id is formed: every pending id D1 serves for a directory row and every id an incoming row carries.
+  const reserved = new Set();
   for (const r of results.filter((x) => x.kind === 'pending')) {
     const t = tuple(JSON.parse(r.aliases));
-    if (t) servedBy.set(t, servedBy.has(t) ? null : r.id);
+    if (!t) continue;
+    reserved.add(r.id);
+    servedBy.set(t, servedBy.has(t) ? null : r.id);
   }
+  for (const row of rows) if (row.id) reserved.add(row.id);
   const unresolved = rows.filter((row) => !row.id && (!row.naturalKey || keysInTab.get(row.naturalKey) > 1));
   const incoming = new Map();
   for (const row of unresolved) { const t = tuple(row.data); if (t) incoming.set(t, (incoming.get(t) ?? 0) + 1); }
-  const kept = new Set();
   const formed = [];
 
   for (const row of rows) {
@@ -68,8 +78,8 @@ export async function resolveIdentities(db, dataset, prefix, rows, now) {
       const t = tuple(row.data);
       const served = t && incoming.get(t) === 1 ? servedBy.get(t) : null;
       if (served) {
+        // The validated unique match reuses its own served id (reserved, but its own).
         row.id = served;
-        kept.add(served);
       } else {
         formed.push(row);
       }
@@ -98,13 +108,13 @@ export async function resolveIdentities(db, dataset, prefix, rows, now) {
     }
     row.data.identity_status = 'resolved';
   }
-  // New pending ids after the kept ones are known: the sheet-row form, suffixed when a kept id already holds it.
+  // New pending ids, in sheet order, after every reservation is known: the sheet-row form, or its first unused suffix.
   for (const row of formed) {
     const base = `pending_${dataset}_r${row.sheetRow}${row.data.list ? `_${row.data.list}` : ''}`;
     let id = base;
-    for (let n = 2; kept.has(id); n += 1) id = `${base}_${n}`;
+    for (let n = 2; reserved.has(id); n += 1) id = `${base}_${n}`;
     row.id = id;
-    kept.add(id);
+    reserved.add(id);
   }
   for (const row of rows) {
     if (row.data.identity_status !== 'unresolved') continue;

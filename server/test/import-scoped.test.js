@@ -819,3 +819,72 @@ test('pending ids match only the exact (list, name, URL) tuple, and the identity
     assert.equal(new Set(rows.map((r) => r.id)).size, n, `${n} rows: unique ids`);
   }
 });
+
+// Codex review of 61005d0 (30 Nov 2026): an unmatched directory row never recovers a historical id by its position.
+test('an unmatched rename or URL change in the same row gets a fresh id; an unchanged second import changes nothing', async () => {
+  for (const change of ['name', 'url']) {
+    const db = createTestDb();
+    assert.equal((await runImport(db, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+    const before = await pendingRows(db);
+    const [a, b] = before;
+    const edited = withRepeat(base());
+    const t = edited[swSpec.tab];
+    const row = t.findIndex((r) => r[0] === 'Example repeat B');
+    if (change === 'name') t[row][0] = 'Example repeat B renamed';
+    else t[row][1] = `${REPEAT_URL}/`; // the same address for directoryKey, not the same written URL
+    const r1 = await runScopedImport(db, edited, T0 + 60, { datasets: ['software'], relationsConfig: config });
+    assert.equal(r1.ok, true, r1.error);
+    const after = await pendingRows(db);
+    assert.equal(after.find((x) => x.name === 'Example repeat A').id, a.id, `${change}: A unchanged keeps its id`);
+    const moved = after.find((x) => x.sheet_row === b.sheet_row);
+    assert.notEqual(moved.id, b.id, `${change}: the changed row does not recover ${b.id} by its position`);
+    assert.equal(moved.id, `${b.id}_2`, `${change}: a fresh collision-safe id`);
+    assert.equal(moved.status, 'unresolved');
+    // Idempotent: the same workbook again keeps every id and changes no row.
+    const r2 = await runScopedImport(db, edited, T0 + 120, { datasets: ['software'], relationsConfig: config });
+    assert.equal(r2.ok, true, r2.error);
+    assert.deepEqual([r2.changes.software.added, r2.changes.software.changed, r2.changes.software.removed], [0, 0, 0], `${change}: nothing changes the second time`);
+    assert.deepEqual(await pendingRows(db), after, `${change}: the same ids, including the suffixed one`);
+    assert.ok(!(await registryRows(db)).some((x) => x.natural_key === 'software|repeat.example.com/app'), `${change}: never registered`);
+  }
+});
+
+test('an ambiguous served tuple and an incoming id collision never hand out a reserved id', async () => {
+  const { resolveIdentities } = await import('../src/import/identity.js');
+  const db = createTestDb();
+  // Two served pending rows with the very same (list, name, URL): ambiguous, so neither id can be matched.
+  const served = (id, position, sheet) => db.prepare('INSERT INTO premium_rows (dataset, row_id, position, sheet_row, preview_rank, visibility, data, preview_data, snapshot_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind('software', id, position, sheet, position, 'customer', JSON.stringify({ list: 'software', name: 'Twin', url: 'https://twin.example.com/', identity_status: 'unresolved' }), null, 'snap').run();
+  await served('pending_software_r5_software', 0, 5);
+  await served('pending_software_r9_software', 1, 9);
+  const key = 'software|twin.example.com';
+  const rows = [
+    { sheetRow: 5, naturalKey: key, data: { list: 'software', name: 'Twin', url: 'https://twin.example.com/' } },
+    { sheetRow: 6, naturalKey: key, data: { list: 'software', name: 'Twin sibling', url: 'https://twin.example.com/' } },
+    // An incoming row that already carries an id (as a row with an id column would): that id is reserved too.
+    { sheetRow: 7, id: 'pending_software_r6_software', naturalKey: 'software|other.example.com', data: { list: 'software', name: 'Carries its id', url: 'https://other.example.com/' } },
+  ];
+  await resolveIdentities(db, 'software', 'sw', rows, T0);
+  assert.equal(rows[0].id, 'pending_software_r5_software_2', 'the ambiguous tuple recovers no served id by position');
+  assert.equal(rows[1].id, 'pending_software_r6_software_2', 'an id an incoming row carries is never handed out');
+  assert.equal(rows[2].id, 'pending_software_r6_software');
+  assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
+  assert.ok(rows.slice(0, 2).every((r) => r.data.identity_status === 'unresolved'));
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM identity_registry').first()).n, 0, 'no definitive identity');
+});
+
+test('pending rows without a directory tuple keep the sheet-row form across unchanged imports (Humanoids, Container handling)', async () => {
+  const db = createTestDb();
+  const values = base();
+  assert.equal((await runImport(db, values, T0, { relationsConfig: config })).ok, true);
+  const pendingOf = async () => (await table(db, "SELECT dataset, row_id FROM premium_rows WHERE row_id LIKE 'pending%' AND dataset <> 'software' ORDER BY dataset, row_id")).map((r) => `${r.dataset}:${r.row_id}`);
+  const first = await pendingOf();
+  assert.ok(first.some((x) => x.startsWith('container-handling:pending_container-handling_r')), 'the fixture has pending rows without a tuple');
+  assert.ok(first.every((x) => /_r\d+$/.test(x)), 'sheet-row form, no suffix');
+  assert.equal((await runImport(db, values, T0 + 60, { relationsConfig: config })).ok, true);
+  assert.deepEqual(await pendingOf(), first, 'a second unchanged full import keeps every id');
+  const scoped = await runScopedImport(db, values, T0 + 120, { datasets: ['stocks', 'humanoids'], relationsConfig: config });
+  assert.equal(scoped.ok, true, scoped.error);
+  assert.deepEqual([scoped.changes.humanoids.added, scoped.changes.humanoids.removed], [0, 0], 'an unchanged scoped Humanoids import adds and removes nothing');
+  assert.deepEqual(await pendingOf(), first, 'and keeps every id');
+});
