@@ -51,7 +51,8 @@ test('a missing value stays null, never zero; text is not a number', () => {
 
 test('percentages keep the native 0 to 100 scale', () => {
   assert.ok(atlasProblems(catalogue, [res({ value: '120' })]).some((p) => /outside 0 to 100/.test(p)));
-  assert.ok(atlasProblems(catalogue, [res({ value: '0.65' }), res({ model: 'B', value: '0.4' })]).some((p) => /0 to 100, not 0 to 1/.test(p)));
+  assert.deepEqual(atlasProblems(catalogue, [res({ value: '0.65' }), res({ model: 'B', value: '0.4' })]), [], 'published sub-1% values are valid percentages');
+  assert.deepEqual(atlasProblems(catalogue, [res({ value: '0' }), res({ model: 'B', value: '0' })]), [], 'a group can legitimately have no successful trials');
   assert.deepEqual(atlasProblems(catalogue, [res({ value: '65' }), res({ model: 'B', value: '0.4' })]), []);
 });
 
@@ -122,11 +123,11 @@ test('an inconsistent Benchmark Results tab makes the whole import fail', async 
   assert.match(result.error, /Benchmarks: .*not in the Benchmarks catalogue/);
 });
 
-test('the committed snapshot matches the master of 25 Nov 2026: 22 resources, 34 observations from 2, 20 awaiting, 21 dated', () => {
+test('the committed 30 Nov 2026 snapshot covers all 22 resources with 2345 observations and preserves the original 34', () => {
   const atlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
   assert.deepEqual(snapshotProblems(atlas), []);
   const c = atlas.counts;
-  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [22, 2, 34, 20]);
+  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [22, 22, 2345, 0]);
   const ids = atlas.benchmarks.map((b) => b.id);
   for (const id of ['bm-libero', 'bm-calvin', 'bm-roboeval', 'bm-roboarena', 'bm-polaris', 'bm-realm', 'bm-physics-iq', 'bm-robodojo', 'bm-paw', 'bm-robocolosseum', 'bm-molmospaces', 'bm-spatialbench', 'bm-rlbench', 'bm-simpler', 'bm-maniskill3', 'bm-vlabench', 'bm-robotwin2', 'bm-behavior1k', 'bm-gensim2', 'bm-openeqa', 'bm-humanoidbench', 'bm-arnold']) assert.ok(ids.includes(id), id);
   const paw = atlas.results.filter((r) => r.benchmark_id === 'bm-paw');
@@ -137,10 +138,61 @@ test('the committed snapshot matches the master of 25 Nov 2026: 22 resources, 34
   assert.ok(paw.filter((r) => !/Overall/.test(r.track)).every((r) => r.n_evals === null));
   assert.deepEqual([piq.filter((r) => r.benchmark_version === 'Original').length, piq.filter((r) => r.benchmark_version === 'Verified').length], [8, 2]);
   for (const g of new Set(piq.map((r) => r.comparability_group))) assert.equal(new Set(piq.filter((r) => r.comparability_group === g).map((r) => r.benchmark_version)).size, 1, `${g} mixes variants`);
-  assert.ok(atlas.results.every((r) => r.value === null || (r.unit === '%' && r.value > 1 && r.value <= 100)), 'native percentage scale');
+  const nativeUnits = new Set(['%', 'fraction', 'fraction (native success-derived score)', 'PS points (native published table scale)', 'rating points', 'return', 'score [0,1]', 'score points', 'seconds', 'source-native units', 'tasks']);
+  for (const r of atlas.results) {
+    assert.ok(nativeUnits.has(r.unit), `${r.id}: reviewed source-native unit`);
+    assert.equal(typeof r.value, 'number', `${r.id}: a transcribed numerical observation`);
+    if (r.unit === '%') assert.ok(r.value >= 0 && r.value <= 100, `${r.id}: percentages use 0–100, including legitimate values below 1%`);
+    if (r.unit.startsWith('fraction') || r.unit === 'score [0,1]') assert.ok(r.value >= 0 && r.value <= 1, `${r.id}: native fraction is not converted to percent`);
+  }
+  const newResources = ids.filter((id) => !['bm-paw', 'bm-physics-iq'].includes(id));
+  assert.equal(newResources.length, 20);
+  for (const id of newResources) {
+    assert.ok(atlas.benchmarks.find((b) => b.id === id).observations > 0, `${id}: pending resource now has numerical results`);
+    assert.ok(atlas.results.filter((r) => r.benchmark_id === id).every((r) => r.checked_at === '2026-11-30'), `${id}: source-check date is explicit`);
+  }
+  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 384);
+  const originalValues = {
+  "res-paw-agentic-d10-1-1": 65,
+  "res-paw-agentic-d10-1-2": 73,
+  "res-paw-agentic-d10-1-3": 69,
+  "res-paw-agentic-d10-1-4": 52,
+  "res-paw-agentic-d10-2-1": 45,
+  "res-paw-agentic-d10-2-2": 47,
+  "res-paw-agentic-d10-2-3": 49,
+  "res-paw-agentic-d10-2-4": 38,
+  "res-paw-agentic-d10-3-1": 39,
+  "res-paw-agentic-d10-3-2": 44,
+  "res-paw-agentic-d10-3-3": 48,
+  "res-paw-agentic-d10-3-4": 26,
+  "res-paw-agentic-d10-4-1": 35,
+  "res-paw-agentic-d10-4-2": 41,
+  "res-paw-agentic-d10-4-3": 40,
+  "res-paw-agentic-d10-4-4": 23,
+  "res-paw-agentic-d10-5-1": 34,
+  "res-paw-agentic-d10-5-2": 35,
+  "res-paw-agentic-d10-5-3": 41,
+  "res-paw-agentic-d10-5-4": 25,
+  "res-paw-agentic-d10-6-1": 7,
+  "res-paw-agentic-d10-6-2": 8,
+  "res-paw-agentic-d10-6-3": 11,
+  "res-paw-agentic-d10-6-4": 2,
+  "res-physics-original-1": 59.7,
+  "res-physics-original-2": 56,
+  "res-physics-original-3": 50.2,
+  "res-physics-original-4": 43.8,
+  "res-physics-original-5": 42.3,
+  "res-physics-original-6": 40.2,
+  "res-physics-original-7": 38.3,
+  "res-physics-original-8": 30.2,
+  "res-physics-verified-1": 50.8,
+  "res-physics-verified-2": 43
+};
+  for (const [id, value] of Object.entries(originalValues)) assert.equal(atlas.results.find((r) => r.id === id)?.value, value, `${id}: original published value preserved`);
+  assert.equal(Object.keys(originalValues).length, 34);
   assert.equal(atlas.results.find((r) => r.id === 'res-paw-agentic-d10-1-1').value, 65);
   for (const b of atlas.benchmarks) assert.deepEqual(b.capabilities, capabilitiesOf(b.capability_tags), `${b.id}: groups follow the reviewed vocabulary`);
-  assert.equal(atlas.snapshot.exported_at, '2026-11-25T05:32:22.000Z');
+  assert.equal(atlas.snapshot.exported_at, '2026-11-30T07:19:23.596Z');
   // First public dates (25 Nov 2026): 21 of 22, SpatialBench undated; each with its meaning and source.
   const dated = atlas.benchmarks.filter((b) => b.public_date);
   assert.equal(dated.length, 21);

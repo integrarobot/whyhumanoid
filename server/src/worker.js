@@ -8,7 +8,7 @@ import { createResendMailer, disabledMailer } from './mailer.js';
 import { DATASETS } from './datasets.js';
 import { fetchWorkbookValues } from './import/google-sheets.js';
 import { runImport } from './import/run.js';
-import { SCOPED_DATASETS, runScopedImport } from './import/scoped.js';
+import { runScopedImport, validScopedDatasets } from './import/scoped.js';
 import { deliverOutbox } from './orders/orders.js';
 import { INVESTMENT_THESIS_ID } from './orders/services.js';
 
@@ -59,8 +59,9 @@ export async function importFromWorkbook(env, now = Math.floor(Date.now() / 1000
   }
   if (scoped) {
     // Scoped import: reads only the tabs in scope and writes only what changed (server/src/import/scoped.js).
+    if (!validScopedDatasets(scoped.datasets)) return { ok: false, error: 'invalid_scope' };
     const specs = scoped.datasets.map((id) => DATASETS.find((d) => d.id === id));
-    if (specs.some((s) => !s) || scoped.datasets.some((id) => !SCOPED_DATASETS.includes(id))) return { ok: false, error: 'invalid_scope' };
+    if (specs.some((s) => !s)) return { ok: false, error: 'invalid_scope' };
     const values = await fetchWorkbookValues({ sheetId: env.WORKBOOK_ID, tabs: specs.map((d) => d.tab), clientEmail: env.GOOGLE_SA_EMAIL, privateKeyPem: env.GOOGLE_SA_PRIVATE_KEY, now, accessToken });
     return runScopedImport(env.DB, values, now, { datasets: scoped.datasets, relationsConfig, dryRun: scoped.dryRun });
   }
