@@ -4,12 +4,13 @@
 // because every tab and the whole search index are deleted and rewritten) would not fit. Since 26 Nov 2026 the Investment
 // tab (stocks) can be scoped too, alone: its rows and their search documents only, with the relation graphs, the public
 // projection and the company dossiers left untouched, because none of them reads it. The same holds for Humanoids,
-// Integrators and (27 Nov 2026) the Components tab.
+// Integrators and (27 Nov 2026) the Components tab. Since 30 Nov 2026 Benchmarks and Benchmark Results can be scoped
+// together, validating their Dataset links against the rows D1 already serves without importing the Datasets tab.
 //
 // Same rules as the full import (server/src/import/run.js): the same normalisation and validation per tab, the same
 // relation graphs (rebuilt from the imported Deployments and Clean Entities rows, the other one read from D1 when it is
 // not in scope), the same public projection and the same search documents; all in one transaction, so a failure
-// changes nothing. Other tabs are not read and not touched.
+// changes nothing. Other workbook tabs are not read or replaced; stored D1 rows may be read as validation inputs.
 //
 // dry_run: normalises and compares with what D1 holds, writes nothing (not even an import_runs row), and returns the
 // changes and an estimate of the rows D1 would write, for checking against the day's remaining allowance first.
@@ -22,6 +23,7 @@ import { companyDocs, humanoidAliases, searchDoc } from '../search/index.js';
 import { resolveIdentities } from './identity.js';
 import { publicProjection } from '../public/projection.js';
 import { componentProblems } from '../components/catalogue.js';
+import { atlasProblems } from '../benchmarks/atlas.js';
 
 // Tabs a scoped import may replace: the inputs of the Deployments relation graph and its evidence links, and (26 Nov
 // 2026) the Investment tab of listed companies and the Humanoids catalogue, free tabs no graph or projection reads.
@@ -33,7 +35,10 @@ export const GRAPH_DATASETS = ['deployments', 'entities', 'evidence-links'];
 // reads them; the import validates them together with componentProblems, exactly as the full import does, with the block
 // not in scope read from D1.
 export const COMPONENT_DATASETS = ['hardware', 'component-software'];
-export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS];
+// The evaluation catalogue and its observations are one import scope: validating a replacement against an old half
+// could accept a snapshot that never existed in the workbook. Datasets is read from D1 only to validate both-way links.
+export const BENCHMARK_DATASETS = ['benchmarks', 'benchmark-results'];
+export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS];
 
 // Rows D1 writes per statement, counting the table and each index (premium_rows: primary key and two indexes;
 // search_docs and relation_graphs: primary key). snapshot_id is in no index (premium_rows_order is dataset and
@@ -46,11 +51,17 @@ const same = (a, b) => a.position === b.position && a.sheet_row === b.sheet_row 
   && a.visibility === b.visibility && a.data === b.data && a.preview_data === b.preview_data;
 const DOC_FIELDS = ['position', 'title', 'subtitle', 'names', 'haystack', 'tags', 'link'];
 
+export function validScopedDatasets(datasets) {
+  return Array.isArray(datasets) && datasets.length > 0
+    && datasets.every((id) => SCOPED_DATASETS.includes(id))
+    && (!datasets.some((id) => BENCHMARK_DATASETS.includes(id)) || BENCHMARK_DATASETS.every((id) => datasets.includes(id)));
+}
+
 export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false } = {}) {
-  const ids = [...new Set(datasets ?? [])];
-  if (!ids.length || ids.some((id) => !SCOPED_DATASETS.includes(id))) {
+  if (!validScopedDatasets(datasets)) {
     return { ok: false, error: 'invalid_scope', allowed: SCOPED_DATASETS };
   }
+  const ids = [...new Set(datasets)];
   const snapshotId = new Date(now * 1000).toISOString();
   const runId = newId('imp');
   const fail = async (error) => {
@@ -92,15 +103,25 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
     throw error;
   }
 
-  // 1b. Components: the product table and the related software are validated together, as in the full import
+  const customer = async (id) => (imported.has(id)
+    ? imported.get(id).rows.filter((r) => r.visibility === 'customer').map((r) => r.data)
+    : ((await db.prepare("SELECT data FROM premium_rows WHERE dataset = ? AND visibility = 'customer' ORDER BY position").bind(id).all()).results ?? []).map((r) => JSON.parse(r.data)));
+  const first = (problems) => `${problems.slice(0, 5).join('; ')}${problems.length > 5 ? ` (and ${problems.length - 5} more)` : ''}`;
+
+  // 1b. Evaluation Atlas: use the full import's cross-table validation before planning any row/search writes. Only the
+  // two incoming tabs are replaced. Dataset links are checked against the currently served D1 catalogue, so a scoped
+  // import cannot publish a dangling or one-way link by reading unrelated workbook changes that it will not import.
+  if (ids.some((id) => BENCHMARK_DATASETS.includes(id))) {
+    const problems = atlasProblems(await customer('benchmarks'), await customer('benchmark-results'), await customer('datasets'));
+    if (problems.length) return fail(`Benchmarks: ${first(problems)}`);
+  }
+
+  // 1c. Components: the product table and the related software are validated together, as in the full import
   // (server/src/import/run.js): product ids and prefixes, the reviewed vocabularies, specification lines, sources and
   // software kept out of the product table. A block not in scope is read from D1. Any problem stops here.
   if (ids.some((id) => COMPONENT_DATASETS.includes(id))) {
-    const customer = async (id) => (imported.has(id)
-      ? imported.get(id).rows.filter((r) => r.visibility === 'customer').map((r) => r.data)
-      : ((await db.prepare("SELECT data FROM premium_rows WHERE dataset = ? AND visibility = 'customer' ORDER BY position").bind(id).all()).results ?? []).map((r) => JSON.parse(r.data)));
     const problems = componentProblems(await customer('hardware'), await customer('component-software'));
-    if (problems.length) return fail(`Components: ${problems.slice(0, 5).join('; ')}${problems.length > 5 ? ` (and ${problems.length - 5} more)` : ''}`);
+    if (problems.length) return fail(`Components: ${first(problems)}`);
   }
 
   // 2. What D1 holds now for those tabs, and the changes row by row.

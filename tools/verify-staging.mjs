@@ -18,6 +18,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { CATEGORIES } from '../server/src/access/matrix.js';
 import { robotPresentation } from './robot-presentation.mjs';
 const DATA_ATLAS = JSON.parse(readFileSync(new URL('../data/datasets/atlas.json', import.meta.url), 'utf8'));
+const BENCHMARK_ATLAS = JSON.parse(readFileSync(new URL('../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
 const COMPONENTS = JSON.parse(readFileSync(new URL('../data/components/coverage.json', import.meta.url), 'utf8'));
 const COMPONENT_ROWS = JSON.parse(readFileSync(new URL('../data/preview/hardware.json', import.meta.url), 'utf8')).rows;
 const REPORTS = JSON.parse(readFileSync(new URL('../data/reports/atlas.json', import.meta.url), 'utf8'));
@@ -113,7 +114,9 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   // controls, shareable state and no sideways page scroll.
   await page.goto(`${BASE}/benchmarks/`, { waitUntil: 'networkidle' });
   const at = await page.evaluate(() => ({ js: document.getElementById('atlas')?.classList.contains('js'), results: document.getElementById('results').getBoundingClientRect().top - ([...document.querySelectorAll('.evo-sec')].at(-1)?.getBoundingClientRect().bottom ?? 0), overflow: document.documentElement.scrollWidth - innerWidth, counts: [...document.querySelectorAll('.atlas-counts dd')].map((d) => d.textContent).join('/') }));
-  check(at.js && at.counts === '22/2/34/20', `${label} benchmarks: the atlas starts and shows 22 resources, 2 with results, 34 observations, 20 awaiting (${at.counts})`);
+  const bc = BENCHMARK_ATLAS.counts;
+  const expectedBenchCounts = [bc.resources, bc.resources_with_results, bc.observations, bc.resources_awaiting_results].join('/');
+  check(at.js && at.counts === expectedBenchCounts, `${label} benchmarks: coverage matches the published snapshot (${at.counts})`);
   check(at.results < (label === 'phone' ? 1100 : 900), `${label} benchmarks: results start near the top of the atlas, after the evolution charts (${Math.round(at.results)}px)`);
   check(at.overflow <= 1, `${label} benchmarks: no horizontal page scroll (${at.overflow}px)`);
   await page.focus('#panel-paw .dot.ext');

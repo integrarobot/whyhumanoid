@@ -126,9 +126,9 @@ export function atlasProblems(catalogue, results, datasets = null) {
     const configs = rows.map((r) => `${r.model}|${r.model_configuration ?? ''}`);
     const dup = configs.find((c, i) => configs.indexOf(c) !== i);
     if (dup) problems.push(`Comparability group ${g}: the same model and configuration appears twice (${dup.replace('|', ', ')})`);
-    // Native percentage scale: a whole group at or under 1 % is the 0-to-1 scale by mistake.
-    const pct = rows.filter((r) => r.unit === '%').map((r) => parseValue(r.value).value).filter((x) => x !== null);
-    if (pct.length >= 2 && pct.every((x) => x <= 1)) problems.push(`Comparability group ${g}: every percentage is 1 or less; VALUE uses 0 to 100, not 0 to 1`);
+    // UNIT declares the scale. Values below 1% (including a whole group of zeros) are valid;
+    // their magnitude cannot establish whether a transcription accidentally used a fraction.
+    // Percentage bounds are checked per row above; the source locator records the original scale.
   }
   if (datasets) {
     const dsIds = new Map(datasets.map((d) => [d.dataset_id, d]));

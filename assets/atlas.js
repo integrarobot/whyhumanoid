@@ -143,7 +143,7 @@
     var a = e.target.closest('a.bm-sel, a.tile');
     if (a) { e.preventDefault(); var id = a.getAttribute('data-bm'); selectBench(id); if (a.classList.contains('tile')) reveal(document.getElementById('row-' + id)); return; }
     var g = e.target.closest('[data-goto-res]');
-    if (g) { e.preventDefault(); var p = g.getAttribute('data-goto-res') === 'bm-paw' ? $('#panel-paw') : $('#panel-piq'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+    if (g) { e.preventDefault(); var id = g.getAttribute('data-goto-res'); setObs(id); setParam('bm', id); var p = $('#observations'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
   });
   var filt = { set: params.get('set'), cap: params.get('cap'), only: params.get('only') === '1' };
   var onlyRes = $('#only-res'), clearF = $('.clear-f');
@@ -182,7 +182,7 @@
     $$('#obs tbody tr').forEach(function (tr) { tr.hidden = !!id && tr.getAttribute('data-bm') !== id; });
     if (obsSel) obsSel.value = id || '';
   }
-  if (obsSel) obsSel.addEventListener('change', function () { setObs(obsSel.value); });
+  if (obsSel) obsSel.addEventListener('change', function () { setObs(obsSel.value); setParam('bm', obsSel.value || null); });
 
   // ---------- restore state from the URL ----------
   setInt(params.get('int') === '1');
@@ -190,6 +190,7 @@
   applyFilters();
   if (params.get('grp') && document.getElementById('cmp-' + params.get('grp'))) setGroup(params.get('grp'), true);
   if (params.get('bm') && bench[params.get('bm')]) selectBench(params.get('bm'), true);
+  if (params.get('bm') && bench[params.get('bm')]) setObs(params.get('bm'));
   if (params.get('res') && byId[params.get('res')]) {
     var r = byId[params.get('res')];
     // Show the facet that holds the chosen Physics-IQ value.
