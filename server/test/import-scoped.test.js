@@ -1017,3 +1017,50 @@ test('benchmark_ids: validated shape, only with both Benchmarks tabs, never with
   assert.deepEqual(calls, [{ datasets: both, dryRun: true, componentIds: null, benchmarkIds: ['bm-wgo-bench'] }]);
   assert.deepEqual((await res.json()).benchmark_ids, ['bm-wgo-bench']);
 });
+
+// Independent reviewer's checklist (30 Nov 2026).
+test('benchmark_ids: a selected result id that D1 serves under an unselected benchmark is refused, with zero writes', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const everything = await allTables(db);
+  const values = selectionCase();
+  // res-example-13 (selected, under bm-example-13) is renamed to res-example-2, a result D1 serves under bm-example-2.
+  editAtlasRow(values, 'benchmark-results', 'result_id', 'res-example-2', { result_id: 'res-example-2-old' });
+  editAtlasRow(values, 'benchmark-results', 'result_id', 'res-example-13', { result_id: 'res-example-2' });
+  for (const dryRun of [true, false]) {
+    const r = await runScopedImport(db, values, T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'], dryRun });
+    assert.equal(r.ok, false);
+    assert.match(r.error, /res-example-2 already served for an unselected benchmark; not replaced/);
+    const { import_runs: _a, ...rest } = await allTables(db);
+    const { import_runs: _b, ...restBefore } = everything;
+    assert.deepEqual(rest, restBefore, `${dryRun ? 'dry run' : 'import'}: the unrelated result is untouched`);
+  }
+});
+
+test('benchmark_ids: results follow their benchmark_id, never an id prefix; links resolve against the Datasets D1 serves', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  // An unselected result whose id starts like a selected benchmark's results is not taken.
+  const values = selectionCase();
+  editAtlasRow(values, 'benchmark-results', 'result_id', 'res-example-14', { result_id: 'res-example-13-lookalike' });
+  const r = await runScopedImport(db, values, T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'] });
+  assert.equal(r.ok, true, r.error);
+  const ids = (await table(db, "SELECT row_id FROM premium_rows WHERE dataset = 'benchmark-results'")).map((x) => x.row_id);
+  assert.ok(ids.includes('res-example-13') && !ids.includes('res-example-13-lookalike'));
+  // Neither the unselected benchmark nor its results reach search.
+  const docs = (await table(db, "SELECT row_id FROM search_docs WHERE dataset IN ('benchmarks', 'benchmark-results')")).map((x) => x.row_id);
+  assert.ok(!docs.some((x) => /example-14|lookalike/.test(x)), 'unselected rows are not indexed');
+  // A dataset present only in the (newer, unimported) workbook does not satisfy a selected benchmark's link.
+  const db2 = createTestDb();
+  assert.equal((await runImport(db2, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const newer = selectionCase();
+  editAtlasRow(newer, 'datasets', 'dataset_id', 'ds-example-2', { dataset_id: 'ds-example-new', related_benchmark_ids: 'bm-example-13' });
+  editAtlasRow(newer, 'benchmarks', 'benchmark_id', 'bm-example-13', { related_dataset_ids: 'ds-example-new' });
+  const before = await allTables(db2);
+  const refused = await runScopedImport(db2, newer, T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'] });
+  assert.equal(refused.ok, false);
+  assert.match(refused.error, /ds-example-new/);
+  const { import_runs: _a, ...rest } = await allTables(db2);
+  const { import_runs: _b, ...restBefore } = before;
+  assert.deepEqual(rest, restBefore, 'checked against the Datasets D1 serves; nothing written');
+});

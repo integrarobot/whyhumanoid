@@ -86,11 +86,14 @@ export function validBenchmarkIds(datasets, componentIds, benchmarkIds) {
 }
 // D1's rows of a tab with only the selected ones taken from the workbook: a stored selected row is replaced in place (its
 // position and preview rank kept) or dropped if the workbook no longer has it; a new selected row is appended; every
-// unselected stored row is kept as D1 holds it.
+// unselected stored row is kept as D1 holds it. A selected incoming row whose id belongs to an unselected stored row (a
+// result id reused under another benchmark) stops the import: it never replaces that row and is never dropped silently.
 async function overlaySelected(db, id, incomingRows, selected) {
   const storedRows = ((await db.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset = ? ORDER BY position').bind(id).all()).results ?? [])
     .map((r) => ({ id: r.row_id, position: r.position, sheetRow: r.sheet_row, previewRank: r.preview_rank, visibility: r.visibility, data: JSON.parse(r.data), previewData: r.preview_data ? JSON.parse(r.preview_data) : null }));
   const incoming = new Map(incomingRows.filter((r) => selected(r)).map((r) => [r.id, r]));
+  const clash = storedRows.filter((r) => !selected(r) && incoming.has(r.id)).map((r) => r.id);
+  if (clash.length) throw new ImportError(`${DATASETS_BY_ID.get(id).tab}: ${clash.join(', ')} already served for an unselected benchmark; not replaced`);
   let next = Math.max(-1, ...storedRows.map((r) => r.position)) + 1;
   let rank = Math.max(0, ...storedRows.map((r) => r.previewRank ?? 0)) + 1;
   const rows = [];
