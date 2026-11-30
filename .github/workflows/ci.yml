@@ -44,6 +44,8 @@ jobs:
         run: node tools/export-components.mjs --check
       - name: Integrators atlas is the build of the public preview and the reviewed reading, which still matches every cell it cites
         run: node tools/export-integrators.mjs --check && node --no-warnings --test tools/test-integrators.mjs
+      - name: Software tab accepted in its legacy A:F and enriched A:W forms; enrichment block validated by exact identity; snapshot current
+        run: node --no-warnings tools/export-software.mjs --check && node --no-warnings --test tools/test-software.mjs
       - name: Evolution charts are the build of the public snapshots and the reviewed dates, values match their sources
         run: node tools/export-evolution.mjs --check && node --no-warnings --test tools/test-evolution.mjs
       - name: Investment desk snapshot holds the 98 sanitised thesis records, per-capability market-data statuses and the news allowlist
