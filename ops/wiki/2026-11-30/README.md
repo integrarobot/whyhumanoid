@@ -2,7 +2,13 @@
 
 Prepared on 2026-11-30. Status: reviewed preparation and local prototype; not a website release.
 
-Javier selected Wikipedia article structure and appearance inside the current website, and subsequently confirmed that Claude should retain implementation and publishing ownership. This package is ready for that existing implementation workflow.
+Javier selected Wikipedia article structure inside the current website and confirmed that Claude retains implementation and publishing ownership. This package is prepared for that existing implementation workflow.
+
+## Visual correction, 2026-11-30
+
+Javier's subsequent instruction requires a black background and all styles consistent with Why Humanoid?. The encyclopedia keeps its contents, infobox, article sections and numbered references while adopting the site's native palette, typography, controls, spacing, frame, header and footer throughout. This instruction governs the revised brief and local prototype.
+
+The owning reference is the product's `assets/pages.css`: ink background `#0B0C0E`, warm text `#EAE6DD`, amber `#F0A23B`, native muted/border variants, Instrument Sans, Instrument Serif and JetBrains Mono, with the existing type scale and 1,380 px frame. The [implementation brief](implementation-brief.md#visual-correction-from-javier-2026-11-30) and [architecture](architecture.md#visual-correction-from-javier-2026-11-30) contain the detailed mapping. This update changes the package and preview; Claude remains responsible for implementation and publication.
 
 ## Contents
 

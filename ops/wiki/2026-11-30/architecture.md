@@ -6,7 +6,7 @@ Status: implementation brief, not a deployed feature.
 
 ## Governing decision
 
-Javier clarified the request on 2026-11-30: **Wikipedia structure and appearance inside the existing website**. Build a static, public encyclopedia of robotics concepts at `https://whyhumanoid.com/wiki/`, starting with humanoid actuation. Keep the product in English.
+Javier clarified the request on 2026-11-30: **Wikipedia article structure inside the existing website**. His subsequent visual correction on the same date requires **a black background and all styles consistent with the current Why Humanoid? website**. This later instruction governs the visual design. Build a static, public encyclopedia of robotics concepts at `https://whyhumanoid.com/wiki/`, starting with humanoid actuation. Keep the product in English.
 
 Use the current website generator and hosting. MediaWiki, a PHP server, a new database, an extra hosting subscription and a `/w/` endpoint are outside this clarified scope. Do not describe the result as running Wikipedia or MediaWiki software. It reproduces the article reading structure, using Why Humanoid? branding and original implementation.
 
@@ -22,7 +22,7 @@ Sources: [page generator](https://github.com/integrarobot/whyhumanoid/blob/main/
 
 ## Article reading structure
 
-Use the recognizable Vector 2022 reading arrangement: site header and search, a contents navigation on the left, a main article, and a compact infobox floated or aligned to the upper right of that article. The contents rail is separate from the infobox. At desktop widths, avoid turning the article into a dashboard of cards.
+Use the recognizable encyclopedic reading arrangement: site header and search, a contents navigation on the left, a main article, and a compact infobox floated or aligned to the upper right of that article. Vector 2022 informs this arrangement. The contents rail is separate from the infobox. At desktop widths, avoid turning the article into a dashboard of cards.
 
 An article contains, in order:
 
@@ -40,9 +40,29 @@ This follows the reading conventions described in Wikipedia's [article layout gu
 
 ## Visual and interaction contract
 
-Use a white article surface, dark text, restrained gray borders, blue article links, a serif article title, and a legible sans-serif body. Retain the approved Why Humanoid? logo, site identity and site navigation. Keep styling scoped to `.wh-wiki` or an equivalent root so the wiki's reading surface does not alter catalogue pages.
+### Visual correction from Javier, 2026-11-30
 
-Desktop layout should use an approximately 12 to 14 rem contents rail and a readable article measure. The infobox should occupy approximately 17 to 20 rem beside the lead when available space allows, with text wrapping or a grid that gives the body sufficient width. These are implementation starting points, not claims of exact Wikipedia pixel dimensions. Match the reference arrangement, typography hierarchy, links, section borders, contents and infobox, then verify visually.
+Apply the site's native black background, warm text, amber accents, typography, spacing, borders, controls, header and footer throughout the wiki. `assets/pages.css` in the implementation branch is the owning visual source. Reuse its variables and shared components so future site-wide style changes also reach the wiki. Keep wiki-specific layout rules scoped to `.wh-wiki` or an equivalent root.
+
+The inspected site tokens and roles are:
+
+| Native token or role | Required treatment |
+|---|---|
+| `--ink-0` | `#0B0C0E` for the page background. |
+| `--ink-1`, `--ink-2`, `--ink-3` | `#111316`, `#171A1E`, `#20242A` for the site's existing panel and state roles. |
+| `--bone` | `#EAE6DD` for primary text; derive muted text from `--bone-2` and `--bone-3`. |
+| `--amber`, `--amber-hi` | `#F0A23B`, `#FFBA5E` for native emphasis, article links, hover and focus behavior according to the shared rules. |
+| `--line`, `--line-2` | Existing warm text-derived borders at 10% and 22%; reuse the shared variables. |
+| `--f-sans` | Instrument Sans for body, lead, tables and controls. |
+| `--f-serif` | Instrument Serif for display titles and the existing feature, panel and card title roles. |
+| `--f-mono` | JetBrains Mono for section headings, navigation, labels and captions. |
+| `--page-max`, `--page-gutter` | `1380px` and `clamp(16px, 4vw, 40px)` for the shared outer frame. |
+| Display and introduction | `--fs-display: clamp(40px, 5.6vw, 72px)` and `--fs-intro: clamp(17px, 1.6vw, 21px)`. |
+| Body, section and control | `--fs-body: 16px`, `--fs-section: 13px`, `--fs-label: 12px`, `--fs-control: 15px`; use the existing roles and responsive overrides. |
+
+Apply these roles to the contents rail, infobox, search, buttons, category navigation, references, inline citations and schematic SVGs as well as the article. Retain the approved logo and shared website navigation/footer. Source the remaining type sizes, line heights, text transforms, weights, spacing and responsive rules from the current native stylesheet rather than introducing a separate wiki design system.
+
+Within that shared frame, desktop layout should use an approximately 12 to 14 rem contents rail and a readable article measure. The infobox should occupy approximately 17 to 20 rem beside the lead when available space allows, with text wrapping or a grid that gives the body sufficient width. These are layout starting points, not claims of exact Wikipedia pixel dimensions. Preserve the encyclopedic arrangement while applying the site's native typography and visual hierarchy, then verify visually against representative Why Humanoid? pages.
 
 On narrow screens, use one reading column. Place a collapsible Contents control after the lead/header area; place the infobox in normal flow, with no content hidden by default. Tables may scroll within a labeled container; the page itself must not overflow horizontally. Avoid a permanently fixed sidebar or floating infobox at mobile widths.
 
@@ -50,7 +70,7 @@ Only expose working actions. `Read`, `Contents`, `References`, `Print` and a can
 
 Contents links work without JavaScript. An optional IntersectionObserver can highlight the active section; headings must have `scroll-margin-top` so the site header does not obscure them. Every control needs a visible focus state, an accessible name and keyboard behavior. Respect reduced motion.
 
-Vector 2022 is the visual reference, documented by [MediaWiki](https://www.mediawiki.org/wiki/Skin:Vector). If implementation copies any actual Vector code or other third-party assets, record the exact upstream files, version and license and preserve required notices. An original scoped layout is sufficient for the user's clarified request. The Wikipedia name and puzzle-globe identity are not Why Humanoid? branding.
+Vector 2022, documented by [MediaWiki](https://www.mediawiki.org/wiki/Skin:Vector), is a reference for the article arrangement; Why Humanoid?'s current stylesheet governs visual styling. If implementation copies actual third-party code or assets, record the exact upstream files, version and license and preserve required notices. An original scoped layout is sufficient for the user's clarified request. Use the approved Why Humanoid? identity.
 
 ## Routes and navigation
 
@@ -152,7 +172,7 @@ The landing page always contains a complete alphabetical list and category navig
 | `knowledge/wiki/categories.json` or categories in the tranche file | Category identity and navigation. |
 | `tools/wiki-model.mjs` | Load, normalize and validate the public model and all references. |
 | `tools/wiki-view.mjs` | Render landing page, category pages and articles with scoped templates. |
-| `assets/wiki.css` | Wikipedia-style reading surface, responsive behavior and print rules. |
+| `assets/wiki.css` | Encyclopedic layout integrated with native Why Humanoid? tokens, responsive behavior and print rules. |
 | `assets/wiki.js` | Progressive enhancement for search, contents and optional appearance controls. |
 | `tools/build-pages.mjs` | Register `wiki`, generate pages through `wikiPages`, update sitemap and page registry, and support `--check`. |
 | Owning shared navigation module | Add Wiki without changing catalogue order or branding. |
@@ -165,7 +185,7 @@ Use the existing site's shared brand and footer helpers rather than hardcoding a
 
 1. Build the entire site and run its required checks. A second build/check produces zero differences. Confirm generated wiki URLs appear in the sitemap and page registry.
 2. Validate unique IDs/slugs, dates, section anchors, source references and URLs; all concept, See also, category and citation/backlink targets resolve. No internal project notes or reserved catalogue fields enter public outputs.
-3. At desktop width, compare an article visually against the Vector 2022 arrangement: contents left, readable article center, infobox upper right, lead before body, blue inline links, restrained sections and numbered references. Verify the site identity is clearly Why Humanoid?.
+3. At desktop width, verify contents left, readable article center, infobox upper right, lead before body and numbered references. Compare styling with the current Why Humanoid? pages: native black background, warm text, amber links, approved logo, shared frame, fonts, type roles, controls, spacing and borders. The 2026-11-30 visual correction must be satisfied across every wiki reading component.
 4. At 390 px and 768 px, check real reading flow, Contents, infobox, equations and wide tables. No page-level horizontal scrolling, overlaps, clipped text or touch controls obscuring the article.
 5. Use keyboard navigation through search, contents, a concept link, a citation and its return link. Check visible focus, heading order, landmark names and document language.
 6. From `/wiki/`, search a title and an alias, open an article, follow a related concept, return through a category, and try an empty and unmatched query. Search claims match the actual indexed fields.

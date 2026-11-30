@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261130-1717-wiki-estilo-whyhumanoid",
+  "tarea": "Adaptar la maqueta de la wiki al fondo negro y los estilos nativos de Why Humanoid?",
+  "origen": "Corrección expresa de Javier, 2026-11-30",
+  "fecha": "2026-11-30T17:17:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Maqueta de portada, artículos y categorías con fondo tinta, superficies oscuras, texto hueso y acentos ámbar de Why Humanoid?.",
+    "Tipografías y escala nativas: Instrument Sans, Instrument Serif y JetBrains Mono, con marco y controles coherentes con la web.",
+    "Encargo y arquitectura para Claude actualizados con la corrección visual; estructura enciclopédica preservada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Paquete para Claude",
+      "url": "https://github.com/integrarobot/whyhumanoid/tree/codex/wiki-actuators-2026-11-30/ops/wiki/2026-11-30"
+    }
+  ],
+  "despliegue": [
+    "No aplica: actualización de maqueta y paquete interno; integración y publicación permanecen asignadas a Claude."
+  ],
+  "verificaciones": [
+    "Tokens de diseño cotejados contra assets/pages.css del main actual; mismo blob que la fuente local.",
+    "Regeneración de las catorce páginas y comprobaciones existentes de enlaces, referencias e interacciones.",
+    "Corpus técnico conservado con SHA-256 b31348705ea0bd71f94ee0fc055ec993805fd17c7656b2e1d187bb7d5d7e0832."
+  ],
+  "pendientes": [
+    "Claude integra y publica siguiendo el flujo habitual; Codex verifica producción.",
+    "Revisión visual real de navegador pendiente por el fallo previamente documentado de la herramienta de ordenador."
+  ],
+  "siguiente_accion": "Claude utiliza el paquete actualizado y aplica los estilos nativos al incorporar la wiki.",
+  "corrige": "WH-20261130-1652-paquete-wiki-actuadores"
+}

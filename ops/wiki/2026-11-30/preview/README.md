@@ -2,7 +2,13 @@
 
 Status: review artifact only. No product repository, hosting, production data, DNS or deployed page has been changed by this preview.
 
-This prototype demonstrates the article structure Javier selected: a Wikipedia-like article with a lead, contents, infobox, sections, numbered references, backlinks, related concepts and categories. It uses original CSS and original schematic SVG drawings, not MediaWiki or Wikimedia branding. It is an independent local artifact for Claude's integration into the existing Why Humanoid? website.
+This prototype demonstrates the article structure Javier selected: an encyclopedia article with a lead, contents, infobox, sections, numbered references, backlinks, related concepts and categories. It uses original CSS, the approved Why Humanoid? identity and original schematic SVG drawings. It is an independent local artifact for Claude's integration into the existing Why Humanoid? website.
+
+## Visual correction, 2026-11-30
+
+Javier's subsequent instruction requires a black background and all styles consistent with the current Why Humanoid? website. The revised prototype applies the native `assets/pages.css` design: ink page background `#0B0C0E`, warm text `#EAE6DD`, amber `#F0A23B` and the site's existing muted, panel, border, link and focus roles. It uses Instrument Sans for body and controls, Instrument Serif for display/panel/card titles, and JetBrains Mono for section headings, labels, captions and navigation, with the native type scale, 1,380 px frame and responsive gutter.
+
+This treatment covers the reading page, contents, infobox, search, categories, references and schematics. Wikipedia informs the article arrangement, and Why Humanoid? supplies the visual design. See the [implementation brief](../implementation-brief.md#visual-correction-from-javier-2026-11-30) and [architecture](../architecture.md#visual-correction-from-javier-2026-11-30). Claude retains implementation and publication ownership.
 
 ## Build and open
 
