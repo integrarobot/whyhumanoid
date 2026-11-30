@@ -586,7 +586,7 @@ function redirectPage(to, label) {
   return page({ title: `Moved: ${label} · Why Humanoid?`, description: `The page for ${label} has moved.`, path: to, body, noindex: true, refresh: to });
 }
 function gonePage(path, kind) {
-  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : ['/companies/', 'companies'];
+  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : kind === 'wiki article' ? ['/wiki/', 'Wiki articles'] : ['/companies/', 'companies'];
   const body = `<h1>No longer in the public catalogue</h1><p class="lede">This ${kind} page is no longer published. See all <a href="${index[0]}">${index[1]}</a>.</p>`;
   return page({ title: `Not in the public catalogue · Why Humanoid?`, description: `This ${kind} is no longer in the public catalogue.`, path, body, noindex: true });
 }

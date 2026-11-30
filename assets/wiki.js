@@ -35,7 +35,13 @@
     b.hidden = false;
     b.addEventListener('click', function () { window.print(); });
   });
-  if (window.matchMedia && window.matchMedia('(max-width: 999px)').matches) {
-    Array.prototype.forEach.call(document.querySelectorAll('.wiki-toc details'), function (d) { d.open = false; });
+  // Contents: open beside the article on wide screens, closed under the heading on narrow ones, re-applied whenever the
+  // width crosses 1000 px; the summary stays a working control at every width.
+  var toc = document.querySelectorAll('.wiki-toc details');
+  if (toc.length && window.matchMedia) {
+    var wide = window.matchMedia('(min-width: 1000px)');
+    var apply = function () { Array.prototype.forEach.call(toc, function (d) { d.open = wide.matches; }); };
+    apply();
+    if (wide.addEventListener) wide.addEventListener('change', apply); else if (wide.addListener) wide.addListener(apply);
   }
 })();

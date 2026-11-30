@@ -23,8 +23,10 @@ export const WIKI_CATEGORIES = Object.freeze([
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const LINK = /\[\[([^\]|]*)(?:\|([^\]]*))?\]\]/g;
-// Anchors the renderer owns on every article page; a section may not take one of them.
-const RESERVED_IDS = new Set(['top', 'contents', 'see-also', 'references', 'categories', 'content']);
+// Ids the renderer and the shared page shell own on an article page; a section may not take one of them, nor any id with
+// a renderer prefix (cite-N-M, ref-N, wiki-…, wh-…). tools/test-wiki.mjs checks every generated fixed id is covered.
+export const RESERVED_IDS = new Set(['top', 'contents', 'see-also', 'references', 'categories', 'content', 'infobox-title', 'cat-toggle', 'cat-menu']);
+export const RESERVED_PREFIX = /^(cite|ref|wiki|wh)-/;
 const BLOCK_TYPES = new Set(['paragraph']);
 
 const root = new URL('../', import.meta.url);
@@ -109,7 +111,7 @@ export function validateWiki(model) {
     const sectionIds = new Set();
     for (const s of a.sections ?? []) {
       const sat = `${at}#${s?.id ?? '?'}`;
-      if (typeof s?.id !== 'string' || !SLUG.test(s.id) || RESERVED_IDS.has(s.id) || /^(cite|ref)-/.test(s.id)) p(`${sat}: invalid or reserved section id`);
+      if (typeof s?.id !== 'string' || !SLUG.test(s.id) || RESERVED_IDS.has(s.id) || RESERVED_PREFIX.test(s.id)) p(`${sat}: invalid or reserved section id`);
       if (sectionIds.has(s?.id)) p(`${sat}: duplicate section id`);
       sectionIds.add(s?.id);
       if (typeof s?.title !== 'string' || !s.title.trim()) p(`${sat}: missing title`);

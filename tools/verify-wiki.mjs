@@ -114,6 +114,44 @@ for (const width of [320, 390, 768, 1366]) {
   await p.close();
 }
 
+// One page resized across the breakpoint (Codex review of 412dc5b): contents follow the width both ways and the summary
+// still opens and closes at desktop width.
+{
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await p.goto(`${base}${LONG}`, { waitUntil: 'networkidle' });
+  const open = () => p.$eval('.wiki-toc details', (d) => d.open);
+  check(!(await open()), 'resize: closed at 390 px');
+  await p.setViewportSize({ width: 1366, height: 900 });
+  await p.waitForTimeout(200);
+  check(await open(), 'resize: open after 390 -> 1366');
+  check(await p.isVisible('.wiki-toc a[href="#references"]'), 'resize: contents links visible at 1366');
+  await p.click('.wiki-toc summary');
+  check(!(await open()), 'resize: summary closes at 1366');
+  await p.click('.wiki-toc summary');
+  check(await open(), 'resize: summary reopens at 1366');
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.waitForTimeout(200);
+  check(!(await open()), 'resize: closed again after 1366 -> 390');
+  await p.close();
+}
+
+// Print (Codex review of 412dc5b): dark ink on white paper for every reading role.
+{
+  const p = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  await p.goto(`${base}/wiki/actuator/`, { waitUntil: 'networkidle' });
+  await p.emulateMedia({ media: 'print' });
+  const colours = await p.evaluate(() => {
+    const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+    const ratio = (el) => { const a = lum(getComputedStyle(el).color); const b = lum(bgOf(el)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+    const sel = { lead: '.wiki-lead', heading: '.wiki-section h2', infobox: '.wiki-infobox-title', infoLabel: '.wiki-infobox dt', meta: '.wiki-date', categoryLabel: '.wiki-categories > span', categoryLink: '.wiki-categories a', reference: '.wiki-references li', referenceKind: '.wiki-kind', link: '.wiki-lead a', title: 'h1' };
+    return { page: getComputedStyle(document.body).backgroundColor, ratios: Object.fromEntries(Object.entries(sel).map(([k, s]) => [k, Math.round(ratio(document.querySelector(s)) * 10) / 10])) };
+  });
+  check(colours.page === 'rgb(255, 255, 255)', `print: white paper (${colours.page})`);
+  for (const [k, r] of Object.entries(colours.ratios)) check(r >= 4.5, `print: ${k} contrast ${r}:1`);
+  await p.close();
+}
+
 // Without JavaScript.
 {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });

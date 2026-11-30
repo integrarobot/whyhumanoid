@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { WIKI_CATEGORIES, WIKI_PACKET, WIKI_SOURCE, articlePath, readWikiModel, validateWiki, wikiUrls } from './wiki-model.mjs';
+import { RESERVED_IDS, RESERVED_PREFIX, WIKI_CATEGORIES, WIKI_PACKET, WIKI_SOURCE, articlePath, readWikiModel, validateWiki, wikiUrls } from './wiki-model.mjs';
+import { buildPages } from './build-pages.mjs';
 
 const root = new URL('../', import.meta.url);
 const file = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -49,6 +50,9 @@ test('the validator fails on anything a reader could not follow', () => {
   bad((m) => { m.articles[0].relatedSlugs.push('torque'); }, /related article "torque" does not exist/);
   bad((m) => { m.articles[0].categories = ['Robotics']; }, /unknown category/);
   bad((m) => { m.articles[0].sections[0].id = 'references'; }, /reserved section id/);
+  // Codex review of 412dc5b: a section named like the infobox heading would duplicate its id and the contents would
+  // point at the infobox. Every renderer-owned id and prefix is refused.
+  for (const id of ['infobox-title', 'cat-menu', 'cat-toggle', 'wiki-q-actuator', 'wiki-all', 'cite-1-1', 'ref-2', 'wh-brand-style']) bad((m) => { m.articles[0].sections[0].id = id; }, /reserved section id/);
   bad((m) => { m.articles[0].sections[1].id = m.articles[0].sections[0].id; }, /duplicate section id/);
   bad((m) => { m.articles[0].sections[0].paragraphs = ['old']; }, /legacy field paragraphs/);
   bad((m) => { m.articles[0].sections[0].blocks[0].type = 'html'; }, /unsupported type html/);
@@ -129,6 +133,9 @@ test('articles: lead, infobox, contents, sections, see also, numbered references
       if (s.locator) assert.ok(ref.textContent.includes(s.locator), `${at}: ${s.id} locator`);
     }
     assert.deepEqual([...d.querySelectorAll('.wiki-see-also a')].map((x) => x.getAttribute('href')), a.relatedSlugs.map(articlePath), at);
+    // Every id the renderer or the page shell writes is one the validator refuses for a section.
+    const sectionIds = new Set(a.sections.map((s) => s.id));
+    for (const el of d.querySelectorAll('[id]')) if (!sectionIds.has(el.id)) assert.ok(RESERVED_IDS.has(el.id) || RESERVED_PREFIX.test(el.id), `${at}: renderer id ${el.id} is not reserved`);
     assert.deepEqual([...d.querySelectorAll('.wiki-categories a')].map((x) => x.textContent), a.categories, at);
     concept += d.querySelectorAll('.wiki-lead a[href^="/wiki/"], .wiki-section:not(.wiki-see-also):not(.wiki-references) > p a[href^="/wiki/"]').length;
     const ld = JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent);
@@ -183,4 +190,17 @@ test('main page and categories: every article in HTML, search by title, alias, s
   // The print control exists only with JavaScript.
   const art = new JSDOM(file('wiki/actuator/index.html')).window.document;
   assert.equal(art.querySelector('.wiki-print').hidden, true);
+});
+
+test('a withdrawn wiki address keeps answering: a retired, noindex page that points back to the Wiki', () => {
+  const registry = JSON.parse(file('tools/permalinks.json'));
+  registry.wiki = [...registry.wiki, '/wiki/withdrawn-concept/'];
+  const { files, registry: next } = buildPages(registry);
+  const html = files.get('wiki/withdrawn-concept/index.html');
+  assert.ok(html, 'the retired address is generated');
+  const d = new JSDOM(html).window.document;
+  assert.equal(d.querySelector('meta[name=robots]')?.content, 'noindex');
+  assert.ok(d.querySelector('main a[href="/wiki/"]'), 'links back to the Wiki');
+  assert.equal(d.querySelector('main a[href="/companies/"]'), null, 'not to Companies');
+  assert.ok(next.wiki.includes('/wiki/withdrawn-concept/'), 'the address stays in the registry');
 });

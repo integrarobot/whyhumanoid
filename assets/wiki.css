@@ -35,9 +35,7 @@
   .wiki-article{grid-template-columns:var(--wiki-rail) minmax(0,1fr);column-gap:clamp(28px,3vw,48px);grid-template-areas:"crumbs crumbs" "rail head" "rail body"}
   .wiki-rail{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin;padding-right:4px}
   .wiki-rail .wiki-search-row{flex-direction:column}
-  .wiki-toc summary{pointer-events:none;list-style:none}
-  .wiki-toc summary::-webkit-details-marker{display:none}
-}
+  }
 
 /* Body: lead in the intro size, sections with the native mono headings, a reading measure beside the infobox. */
 .wiki-body{max-width:76rem}
@@ -104,10 +102,14 @@
   .wiki-references ol{padding-left:22px}
 }
 @media (prefers-reduced-motion:no-preference){html:has(.wh-wiki){scroll-behavior:smooth}}
+/* Print: the same native tokens, switched to dark ink on white paper, so every role (lead, headings, infobox, metadata,
+   categories, links, schematics) stays readable. */
 @media print{
+  :root{--ink-0:#fff;--ink-1:#fff;--ink-2:#fff;--ink-3:#fff;--bone:#111;--bone-2:#333;--bone-3:#555;--line:#ccc;--line-2:#999;--amber:#111;--amber-hi:#111;--amber-3:transparent}
   .top,.foot,.wiki-rail,.wiki-actions,.wiki-search,.crumbs{display:none !important}
-  html,body{background:#fff;color:#000}
-  .wh-wiki a{color:#000}
-  .wiki-infobox{background:#fff;border-color:#999}
-  .wiki-references ol{columns:1}
+  html,body{background:#fff !important;color:#111 !important}
+  .wh-wiki a{color:#111;text-decoration:underline}
+  .wh-wiki :target{outline:0;background:none}
+  .wiki-references ol,.wiki-see-also ul{columns:1}
+  .wiki-infobox,.wiki-references li{break-inside:avoid}
 }
