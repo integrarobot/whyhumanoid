@@ -1204,8 +1204,8 @@
         }
       ],
       "availability": {
-        "mode": "Recorded engine output",
-        "path": "/simulators/robotic-world-model/#learned-run"
+        "mode": "Runs in browser",
+        "path": "/simulators/labs/rwm-lite/"
       },
       "reviewedAt": "2026-11-30"
     }

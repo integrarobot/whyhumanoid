@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RWM-U Lite lab · Why Humanoid?</title>
+<meta name="description" content="Run ETH Zürich&#39;s published RWM-U Lite learned dynamics checkpoint in your browser and compare its short ANYmal D forecasts with one of three published trajectory excerpts.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/labs/rwm-lite/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/labs/rwm-lite/">
+<meta property="og:title" content="RWM-U Lite lab · Why Humanoid?">
+<meta property="og:description" content="Run ETH Zürich&#39;s published RWM-U Lite learned dynamics checkpoint in your browser and compare its short ANYmal D forecasts with one of three published trajectory excerpts.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=e6a5f277ac">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=daf67eba0d">
+<link rel="stylesheet" href="forecast.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">RWM-U Lite lab</span></nav>
+<div class="simulator-workbench simulator-rwm-lite"><header class="intro">
+      <p class="eyebrow">RWM-U Lite</p>
+      <h1>Run the learned dynamics model</h1>
+      <p>RWM-U Lite predicts how the ANYmal D quadruped moves. Choose a recorded history and compare the model's next eight steps with the published trajectory.</p>
+    </header>
+
+    <section class="panel forecast-panel" aria-labelledby="experiment">
+      <div class="forecast-head">
+        <h2 id="experiment">Forecast body velocity</h2>
+        <span class="status-tag">Runs in your browser</span>
+      </div>
+      <form class="controls">
+        <label for="history">Published history
+          <select id="history">
+            <option value="0">History A</option>
+            <option value="2000">History B</option>
+            <option value="6000">History C</option>
+          </select>
+        </label>
+        <label for="axis">Velocity axis
+          <select id="axis">
+            <option value="0">X · forward</option>
+            <option value="1">Y · sideways</option>
+            <option value="2">Z · vertical</option>
+          </select>
+        </label>
+        <button type="submit" class="run" id="run">Run forecast</button>
+      </form>
+      <p id="status" role="status">The first forecast loads the 8 MB checkpoint.</p>
+      <div id="result" hidden>
+        <div class="key" aria-hidden="true"><span class="estimate">Predicted</span><span class="trajectory">Reference trajectory</span></div>
+        <canvas id="chart" aria-hidden="true"></canvas>
+        <div class="scroll forecast-data" tabindex="0" role="region" aria-label="Forecast data table">
+          <table>
+            <caption>Body-frame velocity and ensemble disagreement for each forecast step</caption>
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Predicted (m/s)</th><th scope="col">Reference (m/s)</th><th scope="col">Ensemble disagreement</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <button type="button" class="secondary" id="download">Download forecast JSON</button>
+      </div>
+      <noscript><p>JavaScript is required to run the checkpoint in this lab.</p></noscript>
+    </section>
+
+    <section class="method">
+      <h2>How to read the forecast</h2>
+      <p>Each run warms the recurrent model with 32 recorded steps and feeds its predictions back for the next eight. It uses ETH Zürich’s published flat-ground ANYmal D checkpoint at iteration 5,000. The disagreement in the table sums the standard deviation across the five heads in normalized state units. These experiments show the model’s fit to the selected excerpts in its released dataset.</p>
+      <p><a href="/simulators/robotic-world-model/#learned-run">Inspect the recorded Python comparison</a></p>
+      <p><a href="https://github.com/leggedrobotics/robotic_world_model_lite/tree/13a798e9d35dabf12c0e6e02977b25ec64dfb2bd">RWM-U Lite checkpoint and data</a> · <a href="https://github.com/leggedrobotics/rsl_rl_rwm/tree/18eebcdd7145284c8d5eed5d8ed1a4b96c649693">Inference algorithm</a> · <a href="LICENSE-rwm-lite.txt">Apache 2.0</a> · <a href="LICENSE-rsl-rl.txt">BSD 3-Clause</a></p>
+    </section></div>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/about/">About</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="/about/#contact">Contact</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

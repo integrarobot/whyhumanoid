@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RWM-U Lite lab · Why Humanoid?</title>
+  <meta name="description" content="Run ETH Zürich's published RWM-U Lite learned dynamics checkpoint in your browser and compare its short ANYmal D forecasts with one of three published trajectory excerpts.">
+  <link rel="stylesheet" href="forecast.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">RWM-U Lite</p>
+      <h1>Run the learned dynamics model</h1>
+      <p>RWM-U Lite predicts how the ANYmal D quadruped moves. Choose a recorded history and compare the model's next eight steps with the published trajectory.</p>
+    </header>
+
+    <section class="panel forecast-panel" aria-labelledby="experiment">
+      <div class="forecast-head">
+        <h2 id="experiment">Forecast body velocity</h2>
+        <span class="status-tag">Runs in your browser</span>
+      </div>
+      <form class="controls">
+        <label for="history">Published history
+          <select id="history">
+            <option value="0">History A</option>
+            <option value="2000">History B</option>
+            <option value="6000">History C</option>
+          </select>
+        </label>
+        <label for="axis">Velocity axis
+          <select id="axis">
+            <option value="0">X · forward</option>
+            <option value="1">Y · sideways</option>
+            <option value="2">Z · vertical</option>
+          </select>
+        </label>
+        <button type="submit" class="run" id="run">Run forecast</button>
+      </form>
+      <p id="status" role="status">The first forecast loads the 8 MB checkpoint.</p>
+      <div id="result" hidden>
+        <div class="key" aria-hidden="true"><span class="estimate">Predicted</span><span class="trajectory">Reference trajectory</span></div>
+        <canvas id="chart" aria-hidden="true"></canvas>
+        <div class="scroll forecast-data" tabindex="0" role="region" aria-label="Forecast data table">
+          <table>
+            <caption>Body-frame velocity and ensemble disagreement for each forecast step</caption>
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Predicted (m/s)</th><th scope="col">Reference (m/s)</th><th scope="col">Ensemble disagreement</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <button type="button" class="secondary" id="download">Download forecast JSON</button>
+      </div>
+      <noscript><p>JavaScript is required to run the checkpoint in this lab.</p></noscript>
+    </section>
+
+    <section class="method">
+      <h2>How to read the forecast</h2>
+      <p>Each run warms the recurrent model with 32 recorded steps and feeds its predictions back for the next eight. It uses ETH Zürich’s published flat-ground ANYmal D checkpoint at iteration 5,000. The disagreement in the table sums the standard deviation across the five heads in normalized state units. These experiments show the model’s fit to the selected excerpts in its released dataset.</p>
+      <p><a href="/simulators/robotic-world-model/#learned-run">Inspect the recorded Python comparison</a></p>
+      <p><a href="https://github.com/leggedrobotics/robotic_world_model_lite/tree/13a798e9d35dabf12c0e6e02977b25ec64dfb2bd">RWM-U Lite checkpoint and data</a> · <a href="https://github.com/leggedrobotics/rsl_rl_rwm/tree/18eebcdd7145284c8d5eed5d8ed1a4b96c649693">Inference algorithm</a> · <a href="LICENSE-rwm-lite.txt">Apache 2.0</a> · <a href="LICENSE-rsl-rl.txt">BSD 3-Clause</a></p>
+    </section>
+  </main>
+</body>
+</html>
