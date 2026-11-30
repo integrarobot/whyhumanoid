@@ -23,6 +23,10 @@ on:
         description: 'component-links-products only: Component IDs to add or replace, comma-separated (CMP-XXX-000,CMP-YYY-001)'
         type: string
         default: ''
+      benchmark_ids:
+        description: 'benchmarks or software-benchmarks only, optional: Benchmark IDs to take from the workbook with all their results, comma-separated (bm-example,bm-other); every other benchmark and result stays as D1 holds it'
+        type: string
+        default: ''
   # Nightly production import (03:17 UTC): switched on once Google accepts the production identity
   # (DEPLOYMENT.md 4.1). Until then it would fail every night.
   # schedule:
@@ -56,6 +60,7 @@ jobs:
           SCOPE: ${{ inputs.scope || 'all' }}
           DRY_RUN: ${{ inputs.dry_run == true }}
           COMPONENT_IDS: ${{ inputs.component_ids }}
+          BENCHMARK_IDS: ${{ inputs.benchmark_ids }}
         run: |
           # Only the scopes listed here exist; anything else stops before any request. The scoped ones name their tabs
           # (server/src/import/scoped.js): the Deployments graph tabs, the Investment tab, Investment with Humanoids, the
@@ -95,10 +100,21 @@ jobs:
           elif [ -n "$COMPONENT_IDS" ]; then
             echo "component_ids are only for component-links-products; nothing was imported"; exit 1
           fi
+          # Benchmark ids: optional for benchmarks and software-benchmarks, refused by every other scope.
+          if [ -n "$BENCHMARK_IDS" ]; then
+            case "$SCOPE" in
+              benchmarks|software-benchmarks) ;;
+              *) echo "benchmark_ids are only for benchmarks or software-benchmarks; nothing was imported"; exit 1 ;;
+            esac
+            bids=$(printf '%s' "$BENCHMARK_IDS" | tr -d ' ' | jq -R -c 'split(",") | map(select(length > 0))')
+            echo "$bids" | jq -e 'length > 0 and length <= 50 and all(test("^bm-[a-z0-9]+(-[a-z0-9]+)*$")) and (unique | length) == length' > /dev/null \
+              || { echo "benchmark_ids must be 1 to 50 distinct Benchmark IDs (bm-example), comma-separated; nothing was imported"; exit 1; }
+            jq -c --argjson ids "$bids" '. + {benchmark_ids: $ids}' relations-body.json > body.tmp && mv body.tmp relations-body.json
+          fi
           # The request body must say what was asked: a scoped body for a scoped scope, and never a dry run without one.
           jq -e --arg scope "$SCOPE" --argjson dry "$DRY_RUN" 'if $scope == "all" then (has("datasets") | not) and (has("dry_run") | not) else (.datasets | type == "array" and length > 0) and .dry_run == $dry end' relations-body.json > /dev/null \
             || { echo "request body does not match scope '$SCOPE'; nothing was imported"; exit 1; }
-          jq -c '{datasets, dry_run, component_ids}' relations-body.json
+          jq -c '{datasets, dry_run, component_ids, benchmark_ids}' relations-body.json
           jq -r '"aliases: \(.relations_config.aliases.makers | length) makers, \(.relations_config.aliases.robots | length) robots; catalogue: \(.relations_config.catalogue | length) robots"' relations-body.json
       - name: Show the identity claims presented to Google (no token)
         run: |
@@ -142,6 +158,6 @@ jobs:
             --header "Content-Type: application/json" --data @relations-body.json \
             --request POST "https://${worker}.javier-198.workers.dev/v1/admin/import")
           echo "HTTP $status"
-          jq '{ok, error, warnings, counts, relations, search, scope, dry_run, changes, identities, estimated_rows_written, snapshot}' result.json || true
+          jq '{ok, error, warnings, counts, relations, search, scope, benchmark_ids, dry_run, changes, identities, estimated_rows_written, snapshot}' result.json || true
           rm -f result.json
           test "$status" = 200
