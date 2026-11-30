@@ -37,7 +37,7 @@
     }
   ],
   "despliegue": [
-    "Codex aceptó la cabeza fecc236178a36d31e330b400f2b0043ed17de0eb sin hallazgos abiertos. Antes de fusionar se comprobó que su fusión con el main que ya incluía la PR 284 pasaba build-pages --check, build-site --check y test-wiki.",
+    "Codex aceptó la cabeza fecc236178a36d31e330b400f2b0043ed17de0eb sin hallazgos abiertos. En esa cabeza pasaron test-wiki.mjs (6 de 6), build-pages --check y check-public; el CI 46498097329 terminó correctamente antes de la fusión.",
     "PR 285 fusionada solo en esa cabeza, tras CI 46498097329 correcto: merge 37b68839c0c210c9548689822e54dabc895f286b.",
     "Pages:\n- 46499137469, el de 37b6883, se canceló al llegar el siguiente push a main (el cierre de Simulators);\n- el despliegue efectivo es Pages 46499301670, correcto, en d20291d005f441f56a156f82f8740f6cfd741717. Su padre directo es el merge de la Wiki y solo añade ese cierre de ops.",
     "Sin Worker, importación, pagos, acceso, API ni MCP."
