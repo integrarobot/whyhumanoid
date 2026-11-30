@@ -192,7 +192,7 @@ test('the committed 30 Nov 2026 snapshot covers all 22 resources with 2345 obser
   assert.equal(Object.keys(originalValues).length, 34);
   assert.equal(atlas.results.find((r) => r.id === 'res-paw-agentic-d10-1-1').value, 65);
   for (const b of atlas.benchmarks) assert.deepEqual(b.capabilities, capabilitiesOf(b.capability_tags), `${b.id}: groups follow the reviewed vocabulary`);
-  assert.equal(atlas.snapshot.exported_at, '2026-11-30T07:19:23.596Z');
+  assert.equal(atlas.snapshot.exported_at, '2026-11-30T07:31:43.172Z');
   // First public dates (25 Nov 2026): 21 of 22, SpatialBench undated; each with its meaning and source.
   const dated = atlas.benchmarks.filter((b) => b.public_date);
   assert.equal(dated.length, 21);

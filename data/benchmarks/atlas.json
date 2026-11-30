@@ -2,8 +2,8 @@
  "title": "Robotics Evaluation Atlas",
  "note": "Benchmarks catalogue and selected source-reported results from the Why Humanoid? master workbook. Results are transcribed from public sources and not independently replicated; selected results are not complete leaderboards; values use each source's native scale. Comparability groups are editorial aids, not proof of equal compute, data or statistical significance.",
  "snapshot": {
-  "exported_at": "2026-11-30T07:19:23.596Z",
-  "built_at": "2026-11-30T07:20:39.771Z"
+  "exported_at": "2026-11-30T07:31:43.172Z",
+  "built_at": "2026-11-30T07:32:37.085Z"
  },
  "vocabulary": {
   "capability_groups": [
