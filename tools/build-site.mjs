@@ -307,6 +307,18 @@ export function renderFooterHelp() {
 }
 export function renderIndex(html, data) {
   html = applySocialImage(applyBrand(html));
+  const links = CATEGORIES.map((category) => `<a href="${category.path}">${escHtml(category.label)}${category.access === 'subscription'
+    ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
+  html = html.replace(/(<nav class="hud-nav cats" id="cat-menu" aria-label="Categories">)[\s\S]*?(<\/nav>)/,
+    (_, open, close) => `${open}\n      ${links}\n    ${close}`);
+  html = html.replace(/(>Categories<span class="n">)\d+(<\/span>)/,
+    (_, open, close) => `${open}${CATEGORIES.length}${close}`);
+  html = html.replace(/Integrarobot database · (?:ten|\d+) categories/g, `Integrarobot database · ${CATEGORIES.length} categories`);
+  html = html.replace(`var item = function (id, n, what, note) { return '<li><a href="' + href(id)`,
+    `var item = function (id, n, what, note, link) { return '<li><a href="' + (link || href(id))`);
+  html = html.replace(/    if \(byId\.software\) items\.push\(item\('software'[^\n]*\n/,
+    "    if (DATA.softwareDirectory) items.push(item('software', DATA.softwareDirectory.entries, 'software entries', null, '/software/'));\n" +
+    "    if (DATA.simulatorDirectory) items.push(item('simulators', DATA.simulatorDirectory.entries, 'simulator profiles', 'experiments and capabilities', '/simulators/'));\n");
   // Preserve the legacy values, but do not present ambiguous load/endurance as normalised metrics.
   html = html.replace("readout('Payload', F(m, 'Payload/carry (kg)'), 'kg')", "readout('Payload claim', F(m, 'Payload/carry (kg)'), 'kg')")
     .replace("readout('Runtime', F(m, 'Power (hours)'), 'h')", "readout('Runtime claim', F(m, 'Power (hours)'), 'h')");
@@ -386,6 +398,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   data.database = JSON.parse(readFileSync(new URL('data/preview/index.json', root), 'utf8'));
   // Datasets left the previews for its own snapshot (Robot Learning Data Atlas, 23 Nov 2026): the panel links to it.
   data.dataAtlas = dataAtlasSummary();
+  data.softwareDirectory = { entries: remainingSoftware(readSoftwareAtlas()).counts.entries };
+  data.simulatorDirectory = { entries: simulatorsAtlas().simulators.length };
   // Relations for the free robot panels: the public fields of every Deployments row (tools/relations.mjs).
   data.relations = pageRelations();
   // Addresses of the permanent robot and company pages (tools/build-pages.mjs), for links from the catalogue.

@@ -11,6 +11,8 @@
 //   - deployment status filters count only what operational_status supports
 // Usage: cd tools && npm ci && node verify-site.mjs
 
+import { remainingSoftware, simulatorsAtlas } from './simulators-view.mjs';
+import { readSoftwareAtlas } from './software-view.mjs';
 import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -78,11 +80,14 @@ expect(text('#h-n') === String(manifest.record_count - classified.length), `hero
   for (const [id, path] of [['software', '/software/'], ['other-robots', '/other-robots/']]) {
     const t = idx.tabs.find((x) => x.id === id);
     const entries = String(t.canonical_entries ?? t.entries_total);
-    const hero = document.querySelector(`#eco a[href="#db-${id}"] b`)?.textContent;
+    const publicCount = id === 'software' ? String(remainingSoftware(readSoftwareAtlas()).counts.entries) : entries;
+    const heroLink = id === 'software' ? '/software/' : `#db-${id}`;
+    const hero = document.querySelector(`#eco a[href="${heroLink}"] b`)?.textContent;
     const nav = document.querySelector(`a[data-id="${id}"] .n`)?.textContent;
     const card = new RegExp(`<li><a href="${path}">[^<]*</a><p>[^<]*</p><span class="meta"><b>(\\d+)</b>`).exec(html)?.[1];
-    expect(hero === entries && nav === entries && card === entries, `${id}: hero ${hero}, index ${nav}, card ${card}; canonical entries ${entries}`);
+    expect(hero === publicCount && nav === entries && card === publicCount, `${id}: hero ${hero}, index ${nav}, card ${card}; canonical entries ${entries}`);
   }
+  expect(document.querySelector('#eco a[href="/simulators/"] b')?.textContent === String(simulatorsAtlas().simulators.length), 'hero simulator count matches the published atlas');
   expect(/software entries/.test(text('#eco')) && !/software and AI models/.test(text('#eco')), 'hero software label is not "software entries"');
 }
 expect(/complete catalogue is free/i.test(text('#preview-note')), 'notice does not say the catalogue is free');
@@ -206,7 +211,7 @@ dbq.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
 expect(document.querySelectorAll('#db-rows tr.r').length === 0, 'database search for a missing entry still shows rows');
 // Hero: real counts linking to their categories, and the two calls to action.
 const eco = [...document.querySelectorAll('#eco a')];
-expect(eco.length >= 8 && eco.every((a) => /^(#(humanoids|db-[a-z-]+)|\/datasets\/)$/.test(a.getAttribute('href'))), `hero counts: ${eco.length}`);
+expect(eco.length >= 8 && eco.every((a) => /^(#(humanoids|db-[a-z-]+)|\/(datasets|software|simulators)\/)$/.test(a.getAttribute('href'))), `hero counts: ${eco.length}`);
 const ecoAtlas = eco.find((a) => a.getAttribute('href') === '/datasets/');
 expect(ecoAtlas?.querySelector('b')?.textContent === String(pageData.dataAtlas?.resources), 'hero count for Datasets is not the atlas count');
 for (const a of eco.filter((x) => x.getAttribute('href').startsWith('#db-'))) {
@@ -256,8 +261,8 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
 // Navigation (23 Nov 2026): the nine confirmed categories, in order, each at its own address.
 const { CATEGORIES } = await import('../server/src/access/matrix.js');
 const navLinks = [...document.querySelectorAll('.hud-nav a')];
-expect(JSON.stringify(navLinks.map((a) => [a.textContent.trim(), a.getAttribute('href')])) === JSON.stringify(CATEGORIES.map((c) => [c.label, c.path])), `navigation is not the nine categories in order: ${navLinks.map((a) => a.textContent.trim()).join(', ')}`);
-expect([...document.querySelectorAll('#categories .catgrid a')].map((a) => a.getAttribute('href')).join() === CATEGORIES.map((c) => c.path).join(), 'home page categories block is not the nine categories in order');
+expect(JSON.stringify(navLinks.map((a) => [a.textContent.trim(), a.getAttribute('href')])) === JSON.stringify(CATEGORIES.map((c) => [c.label, c.path])), `navigation is not the confirmed categories in order: ${navLinks.map((a) => a.textContent.trim()).join(', ')}`);
+expect([...document.querySelectorAll('#categories .catgrid a')].map((a) => a.getAttribute('href')).join() === CATEGORIES.map((c) => c.path).join(), 'home page categories block is not the confirmed categories in order');
 expect([...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '#database'), 'no link to the database section');
 // Opening a shared category URL restores it.
 const shared = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://whyhumanoid.com/#db-stocks', beforeParse(w) {
