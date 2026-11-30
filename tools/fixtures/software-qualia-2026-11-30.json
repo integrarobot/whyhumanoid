@@ -1,0 +1,33 @@
+{
+ "note": "The eleventh reviewed Software profile (Qualia), as written to the workbook and read back on 30 Nov 2026: its directory entry and its H:W enrichment row. Kept apart from the historical ten-profile fixture, which is not rewritten; tools/test-software.mjs adds it to that fixture to check that reviewed profiles are added, never substituted.",
+ "entry": {
+  "list": "software",
+  "name": "Qualia",
+  "url": "https://qualia.dev/",
+  "description": "Qualia: robot-data understanding and curation platform for segmenting and describing recordings, detecting failures, assessing task progress and selecting training data. Provides a web application, API, Python SDK and CLI, with documented LeRobot and MCAP/ROS 2 exports. Published performance comparisons are provider-reported.",
+  "group": null,
+  "canonical": true,
+  "also_listed_as": [],
+  "other_names": [],
+  "other_descriptions": [],
+  "other_groups": []
+ },
+ "enrichment_row": [
+  "swe_efa057885b96e5c0",
+  "software",
+  "Qualia",
+  "https://qualia.dev/",
+  "[\"robot-learning\",\"data-collection\",\"evaluation-safety\"]",
+  "data-tool",
+  "{\"kind\":\"catalogue-description\",\"excerpt\":\"Qualia: robot-data understanding and curation platform for segmenting and describing recordings, detecting failures, assessing task progress and selecting training data. Provides a web application, API, Python SDK and CLI, with documented LeRobot and MCAP/ROS 2 exports. Published performance comparisons are provider-reported.\",\"reason\":\"The description explicitly covers preparing robot-learning data, segmenting and annotating recordings, failure detection and task-outcome evaluation. It describes a data tool rather than a robot-control policy.\",\"canonical\":true,\"access_tags\":[\"hosted-service\",\"package\",\"cli\"],\"profile_resource_type\":\"Robot-data understanding and curation platform\",\"profile_filter_type\":\"data-tool\",\"profile_task_ids\":[\"robot-learning\",\"data-collection\",\"evaluation-safety\"],\"profile_classification_source_ids\":[\"qualia-product\",\"qualia-cli\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}",
+  "qualia",
+  "Qualia",
+  "Qualia",
+  "Qualia platform and public CLI documentation reviewed on 2026-11-30. The platform version and benchmarked system build are not disclosed in the reviewed sources; no model weights or SDK release were installed or tested.",
+  "A platform for reviewing robot recordings, identifying task steps and failures, and selecting training data. Its web application, API, Python SDK and CLI expose data-review and evaluation workflows.",
+  "{\"purpose\":[{\"text\":\"The provider describes automatic task grouping, temporal segmentation, action descriptions, episode-level checks and failure findings to support training-data curation and rollout review.\",\"kind\":\"provider-claim\",\"source_ids\":[\"qualia-product\"]}],\"best_for\":[{\"text\":\"Teams that already collect robot recordings and need to inspect task outcomes, select episodes and retain reasons for data-review decisions. The reviewed evidence supports evaluating it as data infrastructure rather than treating it as a validated robot-control policy.\",\"kind\":\"editorial-inference\",\"source_ids\":[\"qualia-product\"]}],\"requirements\":[{\"text\":\"The documented CLI requires Python 3.10 or newer and qualia-sdk 0.8.0. API and CLI use an authenticated account. The documentation illustrates dataset exports in LeRobot and MCAP/ROS 2 formats; this review did not test those conversions.\",\"kind\":\"documented\",\"source_ids\":[\"qualia-cli\"]}],\"availability\":[{\"text\":\"A hosted application, API, Python SDK and installable CLI are documented. The product page also advertises enterprise setup within a customer's cloud; availability and suitability of that offering were not independently tested.\",\"kind\":\"documented\",\"source_ids\":[\"qualia-product\",\"qualia-cli\"]}],\"license\":[{\"text\":\"A licence for the complete platform, underlying models and redistribution of outputs was not established in this review. An installable client does not establish that the service or models are open source; confirm the applicable commercial terms with Qualia.\",\"kind\":\"not-verified\",\"source_ids\":[\"qualia-product\",\"qualia-cli\"]}],\"evidence\":[{\"text\":\"The provider publishes five comparisons across WGO-Bench, RobometerBench and RoboRewardBench. Qualia and GPT-6.2 Astra were run by Qualia on 2026-11-20; the Flora values are attributed to NVIDIA's paper. These observations are provider-reported and do not constitute an independently reproduced ranking.\",\"kind\":\"provider-claim\",\"source_ids\":[\"qualia-product\"]},{\"text\":\"Public CLI documentation provides commands for dataset versioning, exports, account access and robot-data workflows. Documentation availability establishes an inspectable interface, not a successful integration in this review.\",\"kind\":\"documented\",\"source_ids\":[\"qualia-cli\"]}],\"limitations\":[{\"text\":\"The announcement does not identify customer deployments, and the reviewed sources do not disclose the benchmarked Qualia build. No independent replication, installation, robot-control capability, customer ROI or throughput guarantee was verified here.\",\"kind\":\"not-verified\",\"source_ids\":[\"qualia-announcement\",\"qualia-product\",\"qualia-cli\"]}]}",
+  "[]",
+  "[{\"id\":\"qualia-product\",\"url\":\"https://qualia.dev/\",\"title\":\"Qualia product page\",\"accessed\":\"2026-11-30\",\"locator\":\"How it works; Subtasks; API; Benchmarks; For enterprise\"},{\"id\":\"qualia-cli\",\"url\":\"https://docs.qualia.dev/cli/overview/\",\"title\":\"Qualia CLI overview\",\"accessed\":\"2026-11-30\",\"locator\":\"Overview; Installation; Authentication; Quick Start; Requirements\"},{\"id\":\"qualia-announcement\",\"url\":\"https://x.com/Fabian13Kerj/status/2127309938662027460\",\"title\":\"Fabian Kerj announces Qualia funding and product\",\"accessed\":\"2026-11-30\",\"locator\":\"Post dated 2026-11-30, retrieved through FxTwitter after direct X access failed\"}]",
+  "2026-11-30"
+ ]
+}

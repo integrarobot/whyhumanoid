@@ -16,7 +16,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { DATASETS } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
 import { ENRICHMENT_HEADERS, LIST_HEADERS, SOFTWARE_HEADERS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment } from '../server/src/catalogue/software-enrichment.js';
-import { buildSoftwareAtlas, EXPECTED_PROFILES } from './export-software.mjs';
+import { buildSoftwareAtlas, BASELINE_PROFILE_IDS } from './export-software.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -237,9 +237,10 @@ test('unknown stays unknown: empty tasks and the unknown type are valid values, 
   assert.ok(bare.entries.every((e) => !e.classified && e.resource_type === null && !e.task_ids.length));
 });
 
-test('profiles: exactly ten regenerate in full, and a catalogue entry keeps its own type', () => {
+test('profiles: the historical ten regenerate in full, and a catalogue entry keeps its own type', () => {
   const atlas = atlasWith(fixture.rows);
-  assert.equal(atlas.profiles.length, EXPECTED_PROFILES);
+  assert.equal(atlas.profiles.length, BASELINE_PROFILE_IDS.length);
+  assert.deepEqual(atlas.profiles.map((p) => p.id).sort(), [...BASELINE_PROFILE_IDS].sort());
   assert.deepEqual(atlas.profiles.map((p) => p.id).sort(), ['foxglove', 'gazebo', 'genesis', 'groot', 'isaac-sim', 'lerobot', 'openpi', 'osmo', 'protomotions', 'ros-2']);
   assert.deepEqual(atlas.counts, { memberships: 149, entries: 146, classified: 149, not_classified: 0, with_task: 115, without_task: 31, type_unknown: 50, profiles: 10 });
   // Counts are of entries (identities): the three world-model memberships with no description count with their entry.
@@ -334,11 +335,13 @@ const rowsOfPage = () => [...html('software/index.html').matchAll(/<tr (data-key
 test('pages: the published atlas is the build of the published directory and enrichment', { skip: !published }, () => {
   const atlas = read('data/software/atlas.json');
   assert.deepEqual(atlas, buildSoftwareAtlas({ preview: livePreview, enrichment: read('data/software/enrichment.json'), review }));
-  // Live invariants, derived from the live directory: every membership listed, every entry counted once, ten profiles.
+  // Live invariants, derived from the live directory: every membership listed, every entry counted once, every
+  // baseline profile kept and one profile per reviewed profile row of the enrichment block (eleven since Qualia).
   assert.equal(atlas.counts.memberships, livePreview.rows.length);
   assert.equal(atlas.counts.entries, livePreview.rows.filter((r) => r.canonical !== false).length);
   assert.equal(new Set(atlas.entries.map((e) => e.identity)).size, atlas.counts.entries);
-  assert.equal(atlas.profiles.length, 10);
+  for (const id of BASELINE_PROFILE_IDS) assert.ok(atlas.profiles.some((p) => p.id === id), id);
+  assert.equal(atlas.profiles.length, new Set(read('data/software/enrichment.json').rows.map((r) => r[7]).filter(Boolean)).size);
 });
 
 test('live growth: a new catalogue entry without enrichment stays listed, unclassified and reachable', { skip: !published }, () => {
@@ -350,7 +353,7 @@ test('live growth: a new catalogue entry without enrichment stays listed, unclas
   assert.ok(e && !e.classified && e.no_task && e.resource_type === null && e.key === null);
   assert.equal(atlas.counts.entries, livePreview.rows.filter((r) => r.canonical !== false).length + 1);
   assert.equal(atlas.counts.not_classified, baseline.counts.not_classified + 1);
-  assert.equal(atlas.profiles.length, 10);
+  assert.equal(atlas.profiles.length, baseline.profiles.length, 'an entry without enrichment adds no profile');
 });
 
 test('pages: /software/ holds every entry, task, profile and the comparison in its HTML, without JavaScript', { skip: !published }, () => {
@@ -527,3 +530,33 @@ test('refresh contract: the command runs from a checkout path with spaces and a 
     rmSync(base, { recursive: true, force: true });
   }
 });
+
+// The eleventh reviewed profile (Qualia, 30 Nov 2026), from its own fixture: added beside the historical ten, which
+// regenerate unchanged; dropping a baseline profile or reusing a profile id stops the export.
+test('profiles are added, never substituted: an eleventh reviewed profile beside the historical ten', () => {
+  const q = read('tools/fixtures/software-qualia-2026-11-30.json');
+  const withQualia = { snapshot: historic.snapshot, rows: [...historic.rows, { _row: Math.max(...historic.rows.map((r) => r._row)) + 1, ...q.entry }] };
+  const build = (rows) => buildSoftwareAtlas({ preview: withQualia, enrichment: { ...fixture, rows }, review });
+  const ten = atlasWith(fixture.rows);
+  const eleven = build([...fixture.rows, q.enrichment_row]);
+  assert.equal(eleven.profiles.length, 11);
+  assert.deepEqual(eleven.profiles.map((p) => p.id).sort(), [...BASELINE_PROFILE_IDS, 'qualia'].sort());
+  for (const p of ten.profiles) assert.deepEqual(eleven.profiles.find((x) => x.id === p.id), p, `${p.id} unchanged`);
+  assert.deepEqual(eleven.comparisons, ten.comparisons, 'the reviewed comparison is unchanged');
+  assert.deepEqual({ ...eleven.counts }, { ...ten.counts, memberships: 150, entries: 147, classified: 150, with_task: 116, profiles: 11 });
+  const qualia = eleven.profiles.find((p) => p.id === 'qualia');
+  assert.equal(qualia.filter_type ?? qualia.profile_filter_type ?? eleven.entries.find((e) => e.profile === 'qualia').profile_type, 'data-tool');
+  assert.deepEqual(qualia.task_ids, ['robot-learning', 'data-collection', 'evaluation-safety']);
+  for (const k of ['purpose', 'best_for', 'requirements', 'availability', 'license', 'evidence', 'limitations']) assert.ok(qualia.facts[k].length, `qualia: ${k}`);
+  assert.ok(qualia.facts.license.every((f) => f.kind === 'not-verified'), 'licence not established is said as such');
+  assert.deepEqual(qualia.robot_relations, [], 'no robot relation without a reviewed source');
+  const entry = eleven.entries.find((e) => e.name === 'Qualia');
+  assert.equal(entry.group, null, 'inserted before the Unitree heading: no Simulators group inherited');
+  // A baseline profile cannot disappear behind a new one.
+  const isaac = fixture.rows.findIndex((r) => r[7] === 'isaac-sim');
+  assert.throws(() => build([...fixture.rows.filter((_, i) => i !== isaac), q.enrichment_row]), /isaac-sim is missing|comparison group|no profile isaac-sim/);
+  // Nor can it be overwritten under the same id.
+  const dup = [...q.enrichment_row]; dup[7] = 'genesis';
+  assert.throws(() => build([...fixture.rows, dup]), /duplicate PROFILE_ID genesis/);
+});
+

@@ -1,5 +1,5 @@
 // Software (Javier, 30 Nov 2026): the static HTML of /software/ (task access, reviewed profiles, the comparison and every
-// directory entry with its classification), of the ten /software/<id>/ profiles and of /software/compare/<id>/, from the
+// directory entry with its classification), of the reviewed /software/<id>/ profiles and of /software/compare/<id>/, from the
 // public snapshot data/software/atlas.json (tools/export-software.mjs). Free in full. Every page is complete without
 // JavaScript; assets/software.js only filters the entries already on the page.
 //
@@ -60,9 +60,12 @@ ${tags(p.task_ids, Object.fromEntries(Object.entries(v.task).map(([k, t]) => [k,
 <p class="sw-pc-a"><span class="dim">Access, as reviewed:</span> ${esc(p.access_tags.map((t) => v.access[t]).join(' · '))}</p>
 <p class="sw-pc-l"><a href="${esc(profilePath(p.id))}">Profile, sources and limits</a><span class="dim">Reviewed ${esc(p.reviewed_at)}</span></p></li>`;
 }
+// The number of reviewed profiles in words (it grows by addition: ten on 30 Nov 2026, then Qualia).
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
+const countWord = (n) => WORDS[n] ?? String(n);
 function profilesSection(atlas, v) {
   return `<section class="atlas-sec" id="profiles" aria-labelledby="profiles-h">
-<div class="sec-h"><h2 id="profiles-h">Source-reviewed profiles</h2><p>Ten resources with a profile written from official public documentation: what each is for, what it needs, how it can be obtained, its licence scope, its evidence and its limits, each statement with its source. A cited source is not an independent verification of performance; no installation or shared benchmark was run.</p></div>
+<div class="sec-h"><h2 id="profiles-h">Source-reviewed profiles</h2><p>${countWord(atlas.profiles.length)} resources with a profile written from official public documentation: what each is for, what it needs, how it can be obtained, its licence scope, its evidence and its limits, each statement with its source. A cited source is not an independent verification of performance; no installation or shared benchmark was run.</p></div>
 <ul class="sw-pcs">${atlas.profiles.map((p) => profileCard(p, v)).join('')}</ul>
 </section>`;
 }
@@ -149,7 +152,7 @@ function method(atlas) {
 <li><b>Entries.</b> ${n.entries} entries in ${n.memberships} list memberships: an entry listed both as software and as a world model appears in both lists and is counted once. Similar names stay separate entries; nothing is merged without an identity decision. How the list is kept: <a href="/method/#directories">method</a>.</li>
 <li><b>Tasks and types.</b> An editorial reading of each catalogue description, with the phrase it rests on; not a verification against primary sources. Where the description does not establish a workflow or a type, the entry shows “No task established” or “Type not established”, never a guess from its name, address or list.</li>
 <li><b>Catalogue type and profile type.</b> A catalogue entry keeps its own type. A reviewed profile can cover a named model or release related to it (π0.5 / openpi for Physical Intelligence, GR00T N1.7 for the GR00T entry); the entry and its original link stay as they are.</li>
-<li><b>Access.</b> Reviewed only for the ten profiles, from their sources. Source code, model weights, an application download, a hosted service and a gated dependency are separate tags; an entry can have several, and code, weights, assets and services can carry different licences.</li>
+<li><b>Access.</b> Reviewed only for the ${countWord(atlas.profiles.length).toLowerCase()} source-reviewed profiles, from their sources. Source code, model weights, an application download, a hosted service and a gated dependency are separate tags; an entry can have several, and code, weights, assets and services can carry different licences.</li>
 <li><b>Robots.</b> Only robots named in a reviewed profile’s sources, with what the source shows: a virtual asset or simulation, a documented hardware integration, a provider’s demonstration on a physical robot or a published adapted checkpoint. A list heading such as “Software for Unitree” does not establish compatibility.</li>
 <li><b>Sources.</b> Official public pages, accessed ${esc(atlas.reviewed_at)}. A citation is not an independent performance verification; Why Humanoid? installed nothing and ran no shared benchmark.</li>
 <li><b>Free.</b> The whole category, every profile and the comparison, with no account.</li>

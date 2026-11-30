@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-11-30T07:56:30Z",
+   "snapshot": "2026-11-30T17:13:41Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 149,
-   "canonical_entries": 146,
+   "entries_total": 150,
+   "canonical_entries": 147,
    "memberships": 3,
-   "source_rows_total": 129,
-   "preview_entries": 149,
-   "preview_source_rows": 129,
+   "source_rows_total": 130,
+   "preview_entries": 150,
+   "preview_source_rows": 130,
    "fields": [
     "list",
     "name",
@@ -308,34 +308,34 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 129,
+    "software": 130,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 156,
-    "rows": 149,
-    "entries": 146,
+    "source_entries": 157,
+    "rows": 150,
+    "entries": 147,
     "excluded": [
      {
-      "sheet_row": 85,
+      "sheet_row": 86,
       "list": "software",
       "name": "SOFTWARE FOR UNITREE",
       "reason": "section heading: the rows below it are grouped as \"Software for Unitree\""
      },
      {
-      "sheet_row": 86,
+      "sheet_row": 87,
       "list": "software",
       "name": "SOFTWARE",
       "reason": "repeated header row"
      },
      {
-      "sheet_row": 125,
+      "sheet_row": 126,
       "list": "software",
       "name": "SIMULATORS",
       "reason": "section heading: the rows below it are grouped as \"Simulators\""
      },
      {
-      "sheet_row": 126,
+      "sheet_row": 127,
       "list": "software",
       "name": "SIMULATOR",
       "reason": "repeated header row"
@@ -355,7 +355,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 102,
+      "sheet_row": 103,
       "list": "software",
       "name": "PyRoki",
       "group": "Software for Unitree",
@@ -367,7 +367,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 119,
+      "sheet_row": 120,
       "list": "software",
       "name": "Latent",
       "group": "Software for Unitree",
@@ -419,7 +419,7 @@
         "url": "https://hub.docker.com/r/pollenrobotics/reachy2"
        },
        {
-        "sheet_row": 128,
+        "sheet_row": 129,
         "list": "software",
         "name": "Reachy",
         "url": "https://hub.docker.com/r/pollenrobotics/reachy2"
@@ -431,7 +431,7 @@
       "name": "NVIDIA DreamDojo",
       "entries": [
        {
-        "sheet_row": 89,
+        "sheet_row": 90,
         "list": "software",
         "name": "DreamDojo (NVIDIA)",
         "url": "https://dreamdojo-world.github.io/"
@@ -527,7 +527,7 @@
         "url": "https://arxiv.org/abs/2511.04679"
        },
        {
-        "sheet_row": 107,
+        "sheet_row": 108,
         "list": "software",
         "name": "GentleHumanoid",
         "url": "https://gentle-humanoid.axell.top/"
