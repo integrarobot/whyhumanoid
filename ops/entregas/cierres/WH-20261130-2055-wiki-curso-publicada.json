@@ -1,0 +1,56 @@
+{
+  "id": "WH-20261130-2055-wiki-curso-publicada",
+  "tarea": "Ampliación de la Wiki con conceptos del curso de robótica humanoide de Javier: 18 artículos nuevos de mecánica, percepción, locomoción y aprendizaje, hasta 28 en total, con seis categorías y 35 direcciones públicas.",
+  "origen": "Javier (revisar su curso y empezar a añadir conceptos a la Wiki; autorizó que Codex redacte las definiciones, 30/11/2026), con el paquete revisado de Codex (rama codex/wiki-course-concepts-2026-11-30, commit 9b1c914a, ops/wiki/2026-11-30-course/).",
+  "fecha": "2026-11-30T20:55:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Corpus en knowledge/wiki/articles.json, renombrado desde actuators.json. Es idéntico byte a byte al paquete revisado (SHA-256 fe9030f6440885cc06fa8f58626ba49bd9a4cdb2fcdd53fc8c9c410dab34b914): 28 artículos, 67 fuentes, 199 bloques citados, 134 campos de ficha y 70 enlaces contextuales.\n- Los 18 nuevos: humanoid robot, degrees of freedom, end effector, computer vision, inertial measurement unit, lidar, SLAM, bipedal locomotion, center of mass, support polygon, Physical AI, teleoperation, imitation learning, reinforcement learning, sim-to-real transfer, domain randomization, vision-language-action model y world model.\n- El paquete de la primera entrega (ops/wiki/2026-11-30/, SHA-256 b31348705ea0…e0832) se conserva como historia. Una prueba exige que sus 10 artículos y 17 fuentes sigan idénticos campo a campo.",
+    "Seis categorías: Actuation y Humanoid robotics, con la misma identidad, más Robot mechanics, Perception and sensing, Locomotion and control y Robot learning. Se comprueban contra el paquete.",
+    "Portada de la Wiki, metadatos y llms.txt describen ya la colección ampliada. La fuente semilla de la primera entrega figura como historia y la portada dice que no respalda los artículos añadidos después. Los materiales privados del curso (enlaces, identificadores, extractos e imágenes) no están en Git ni en la web.",
+    "Los esquemas de actuación solo aparecen en los 10 artículos de actuación; los 18 nuevos llevan la ficha de texto. Las 10 páginas de artículo anteriores salen byte a byte iguales.",
+    "Direcciones: se añaden 22 al registro permanente, solo al final, hasta 35 en el sitemap. llms.txt enlaza 29: la portada de la Wiki y los 28 artículos, sin las seis categorías.",
+    "Pruebas: test-wiki.mjs comprueba el hash nuevo, los recuentos, la conservación de la primera entrega, las categorías, las 35 rutas, el registro solo de adición, el alcance de los esquemas y la búsqueda por los alias nuevos. Las referencias se identifican por URL y título, porque dos registros citan la misma página. verify-wiki.mjs añade un artículo nuevo y una categoría nueva."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Wiki",
+      "url": "https://whyhumanoid.com/wiki/"
+    },
+    {
+      "etiqueta": "Artículo: vision-language-action model",
+      "url": "https://whyhumanoid.com/wiki/vision-language-action-model/"
+    },
+    {
+      "etiqueta": "Categoría: Robot learning",
+      "url": "https://whyhumanoid.com/wiki/category/robot-learning/"
+    },
+    {
+      "etiqueta": "PR 285",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/285"
+    },
+    {
+      "etiqueta": "Pages efectivo (d20291d)",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46499301670"
+    }
+  ],
+  "despliegue": [
+    "Codex aceptó la cabeza fecc236178a36d31e330b400f2b0043ed17de0eb sin hallazgos abiertos. En esa cabeza pasaron test-wiki.mjs (6 de 6), build-pages --check y check-public; el CI 46498097329 terminó correctamente antes de la fusión.",
+    "PR 285 fusionada solo en esa cabeza, tras CI 46498097329 correcto: merge 37b68839c0c210c9548689822e54dabc895f286b.",
+    "Pages:\n- 46499137469, el de 37b6883, se canceló al llegar el siguiente push a main (el cierre de Simulators);\n- el despliegue efectivo es Pages 46499301670, correcto, en d20291d005f441f56a156f82f8740f6cfd741717. Su padre directo es el merge de la Wiki y solo añade ese cierre de ops.",
+    "Sin Worker, importación, pagos, acceso, API ni MCP."
+  ],
+  "verificaciones": [
+    "Antes de publicar: CI local completa 23 de 23, test-wiki.mjs 6 de 6, verify-wiki.mjs en Chromium 140 de 140 y búsqueda de referencias privadas del curso sin resultados.",
+    "Producción, verificación de Claude:\n- las 35 rutas coinciden con main una vez quitadas las etiquetas meta agent:* que inyecta el borde de Cloudflare;\n- wiki.css, wiki.js, sitemap.xml y llms.txt coinciden byte a byte;\n- verify-wiki.mjs --base https://whyhumanoid.com pasa 140 de 140 a 320, 390, 768 y 1366 px;\n- el índice muestra «28 articles».",
+    "Producción, verificación semántica de Codex a las 19:50:49 UTC, sin vista previa ni canonical forzado:\n- 35 de 35 rutas con 200 y 28 entradillas completas;\n- 199 bloques, 134 campos de ficha y 70 enlaces contextuales;\n- las 124 referencias de fuentes por artículo, con título, URL, autor, localizador, tipo y fecha de acceso;\n- citas y enlaces de vuelta, 1.608 enlaces de la Wiki, 1.154 fragmentos y 83 descripciones de listado fieles, con 0 errores.",
+    "Navegador aislado de Codex:\n- cinco rutas representativas a 390 y 1366 px, con colores oscuros nativos y las tres fuentes, sin desbordamiento;\n- índice adaptable, contraste de impresión legible y botón Imprimir;\n- búsquedas antiguas y nuevas, ?q=, estado vacío y vuelta a los 28 resultados;\n- ida y vuelta de las citas;\n- las páginas nuevas sin esquemas mecánicos ajenos, y el esquema de Actuator intacto;\n- descubrimiento: 28 enlaces a artículos en el índice, 35 rutas en el sitemap y 29 enlaces únicos de la Wiki en llms.txt;\n- la navegación y el CSS y JS de Simulators se conservan."
+  ],
+  "pendientes": [
+    "Dos registros de fuente (course-a-underactuation y course-b-underactuated-intro) citan la misma página de Underactuated Robotics con autor y tipo distintos. No es inválido y cada artículo cita solo uno, pero se puede unificar en una revisión futura del corpus.",
+    "La Wiki no cubre toda la robótica. Los artículos nuevos necesitan su propia revisión técnica y el hash nuevo en tools/test-wiki.mjs."
+  ],
+  "siguiente_accion": "Codex registra su aviso y Javier confirma la recepción."
+}
