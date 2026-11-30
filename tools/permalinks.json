@@ -5524,6 +5524,24 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_fill_maschinenbau": {
+      "slugs": [
+        "fill-maschinenbau"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_fill_maschinenbau"
+      ]
+    },
+    "org_volvo_cars": {
+      "slugs": [
+        "volvo-cars"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_volvo_cars"
+      ]
     }
   },
   "other_robots": {
@@ -7643,6 +7661,21 @@
     ],
     "dep_bleckmann_europe_humanoid_training_plan": [
       "bleckmann-europe-humanoid-training-plan"
+    ],
+    "dep_hexagon_aeon_volvo_ghent_2026": [
+      "hexagon-aeon-volvo-ghent-2026"
+    ],
+    "dep_hexagon_aeon_fill_gurten_2026": [
+      "hexagon-aeon-fill-gurten-2026"
+    ],
+    "dep_hexagon_aeon_schaeffler_global_2026": [
+      "hexagon-aeon-schaeffler-global-2026"
+    ],
+    "dep_hexagon_aeon_schaeffler_erlangen_gym_2026": [
+      "hexagon-aeon-schaeffler-erlangen-gym-2026"
+    ],
+    "dep_humanoid_schaeffler_erlangen_poc_2025": [
+      "humanoid-schaeffler-erlangen-poc-2025"
     ]
   },
   "software": [

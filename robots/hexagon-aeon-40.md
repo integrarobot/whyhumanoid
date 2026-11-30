@@ -49,6 +49,10 @@ Compare 8 kg continuous carry; 15 kg is a temporary load
 - [Schaeffler Group](https://whyhumanoid.com/deployments/hexagon-aeon-schaeffler-pilot-2025/)
 - [Pilatus](https://whyhumanoid.com/deployments/hexagon-aeon-pilatus-pilot-2025/)
 - [BMW Group (Plant Leipzig)](https://whyhumanoid.com/deployments/hexagon-aeon-bmw-leipzig-2025/)
+- [Volvo Cars](https://whyhumanoid.com/deployments/hexagon-aeon-volvo-ghent-2026/)
+- [Fill Maschinenbau](https://whyhumanoid.com/deployments/hexagon-aeon-fill-gurten-2026/)
+- [Schaeffler Group](https://whyhumanoid.com/deployments/hexagon-aeon-schaeffler-global-2026/)
+- [Schaeffler Group](https://whyhumanoid.com/deployments/hexagon-aeon-schaeffler-erlangen-gym-2026/)
 
 ## Sources and checks
 
