@@ -64,11 +64,42 @@ const same = (a, b) => a.position === b.position && a.sheet_row === b.sheet_row 
   && a.visibility === b.visibility && a.data === b.data && a.preview_data === b.preview_data;
 const DOC_FIELDS = ['position', 'title', 'subtitle', 'names', 'haystack', 'tags', 'link'];
 
-export function validScopedDatasets(datasets, componentIds = null) {
+export function validScopedDatasets(datasets, componentIds = null, benchmarkIds = null) {
   return Array.isArray(datasets) && datasets.length > 0
     && datasets.every((id) => SCOPED_DATASETS.includes(id))
     && (!datasets.some((id) => BENCHMARK_DATASETS.includes(id)) || BENCHMARK_DATASETS.every((id) => datasets.includes(id)))
-    && validComponentIds(datasets, componentIds);
+    && validComponentIds(datasets, componentIds)
+    && validBenchmarkIds(datasets, componentIds, benchmarkIds);
+}
+// A benchmark-scoped import (30 Nov 2026, Qualia batch, Codex): a non-empty list of distinct benchmark ids, only with
+// both Benchmarks tabs in scope and never with component_ids. Those benchmarks and all their results are taken from
+// the workbook (added, replaced, or removed within the selection); every other benchmark and result D1 holds stays
+// exactly as it is, whatever the workbook holds besides them. Without benchmark_ids the scope behaves as before.
+const BENCHMARK_ID = /^bm-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export function validBenchmarkIds(datasets, componentIds, benchmarkIds) {
+  if (benchmarkIds === null || benchmarkIds === undefined) return true;
+  return Array.isArray(benchmarkIds) && benchmarkIds.length > 0 && benchmarkIds.length <= 50
+    && benchmarkIds.every((id) => typeof id === 'string' && BENCHMARK_ID.test(id))
+    && new Set(benchmarkIds).size === benchmarkIds.length
+    && BENCHMARK_DATASETS.every((id) => datasets.includes(id))
+    && (componentIds === null || componentIds === undefined);
+}
+// D1's rows of a tab with only the selected ones taken from the workbook: a stored selected row is replaced in place (its
+// position and preview rank kept) or dropped if the workbook no longer has it; a new selected row is appended; every
+// unselected stored row is kept as D1 holds it.
+async function overlaySelected(db, id, incomingRows, selected) {
+  const storedRows = ((await db.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset = ? ORDER BY position').bind(id).all()).results ?? [])
+    .map((r) => ({ id: r.row_id, position: r.position, sheetRow: r.sheet_row, previewRank: r.preview_rank, visibility: r.visibility, data: JSON.parse(r.data), previewData: r.preview_data ? JSON.parse(r.preview_data) : null }));
+  const incoming = new Map(incomingRows.filter((r) => selected(r)).map((r) => [r.id, r]));
+  let next = Math.max(-1, ...storedRows.map((r) => r.position)) + 1;
+  let rank = Math.max(0, ...storedRows.map((r) => r.previewRank ?? 0)) + 1;
+  const rows = [];
+  for (const r of storedRows) {
+    if (!selected(r)) rows.push(r);
+    else if (incoming.has(r.id)) rows.push({ ...incoming.get(r.id), position: r.position, previewRank: r.previewRank });
+  }
+  for (const [rid, r] of incoming) if (!storedRows.some((x) => x.id === rid)) rows.push({ ...r, position: next++, previewRank: r.previewRank === null ? null : rank++ });
+  return { rows, incoming };
 }
 // An id-scoped Components import (30 Nov 2026): a non-empty list of distinct Component IDs, only with the product table
 // in scope. Those products are added or replaced from the workbook; every other product D1 holds stays as it is and
@@ -84,8 +115,8 @@ export function validComponentIds(datasets, componentIds) {
     && datasets.includes('hardware') && !datasets.includes('component-software');
 }
 
-export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false, componentIds = null } = {}) {
-  if (!validScopedDatasets(datasets, componentIds)) {
+export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false, componentIds = null, benchmarkIds = null } = {}) {
+  if (!validScopedDatasets(datasets, componentIds, benchmarkIds)) {
     return { ok: false, error: 'invalid_scope', allowed: SCOPED_DATASETS };
   }
   const ids = [...new Set(datasets)];
@@ -136,6 +167,21 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
         imported.set(id, { spec, rows: overlay });
         warnings.push(...result.warnings);
         review.push(...result.review.filter((r) => componentIds.some((cid) => incoming.get(cid)?.sheetRow === r.sheetRow)).map((r) => ({ dataset: id, ...r })));
+        continue;
+      }
+      // Benchmark-scoped: D1's benchmarks and results, with only the selected benchmarks and their results from the
+      // workbook. Nothing else of either tab is read into the import.
+      if (benchmarkIds && BENCHMARK_DATASETS.includes(id)) {
+        const selected = id === 'benchmarks' ? (r) => benchmarkIds.includes(r.id) : (r) => benchmarkIds.includes(r.data?.benchmark_id);
+        const { rows, incoming } = await overlaySelected(db, id, result.rows, selected);
+        if (id === 'benchmarks') {
+          const missing = benchmarkIds.filter((bid) => !incoming.has(bid));
+          if (missing.length) throw new ImportError(`Benchmarks: ${missing.join(', ')} not in the workbook's catalogue`);
+        }
+        const sheetRows = new Set([...incoming.values()].map((r) => r.sheetRow));
+        imported.set(id, { spec, rows });
+        warnings.push(...result.warnings);
+        review.push(...result.review.filter((r) => sheetRows.has(r.sheetRow)).map((r) => ({ dataset: id, ...r })));
         continue;
       }
       imported.set(id, { spec, rows: result.rows });
@@ -287,7 +333,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   }
 
   writes += WRITES.run;
-  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), changes, identities: planned, search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
+  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), ...(benchmarkIds ? { benchmark_ids: benchmarkIds } : {}), changes, identities: planned, search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
   if (dryRun) return { ok: true, dryRun: true, snapshotId, ...report, warnings, review };
 
   const counts = Object.fromEntries([...imported].map(([id, { rows }]) => [id, rows.filter((r) => r.visibility === 'customer').length]));

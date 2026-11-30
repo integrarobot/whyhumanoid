@@ -129,7 +129,7 @@ test('the admin route passes the scope and dry run to the import and returns the
   const res = await app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: JSON.stringify({ datasets: ['deployments'], dry_run: true }) }));
   assert.equal(res.status, 200);
   const body = await res.json();
-  assert.deepEqual(calls, [{ datasets: ['deployments'], dryRun: true, componentIds: null }]);
+  assert.deepEqual(calls, [{ datasets: ['deployments'], dryRun: true, componentIds: null, benchmarkIds: null }]);
   assert.deepEqual([body.scope, body.dry_run, body.estimated_rows_written], [['deployments'], true, 420]);
   await app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture' } }));
   assert.deepEqual(calls[1], null, 'without datasets the full import runs as before');
@@ -233,6 +233,19 @@ test('the workflow step that builds the request refuses unknown scopes and never
     assert.equal(r.status, 1, `component ids "${COMPONENT_IDS}" must stop`);
     assert.equal(r.body?.component_ids, undefined);
   }
+  // Benchmark-scoped (30 Nov 2026): optional for benchmarks and software-benchmarks only, validated before any request.
+  for (const SCOPE of ['software-benchmarks', 'benchmarks']) {
+    const sel = run({ SCOPE, DRY_RUN: 'true', BENCHMARK_IDS: 'bm-wgo-bench, bm-robometerbench,bm-roborewardbench' });
+    assert.equal(sel.status, 0, sel.stdout);
+    assert.deepEqual(sel.body.benchmark_ids, ['bm-wgo-bench', 'bm-robometerbench', 'bm-roborewardbench'], SCOPE);
+    assert.ok(!('benchmark_ids' in run({ SCOPE, DRY_RUN: 'true' }).body), `${SCOPE} without ids is the unchanged route`);
+    for (const BENCHMARK_IDS of [' , ', 'bm-a,bm-a', 'BM-A', 'wgo-bench', 'bm-a;rm -rf /', Array.from({ length: 51 }, (_, i) => `bm-x${i}`).join(',')]) {
+      const r = run({ SCOPE, DRY_RUN: 'false', BENCHMARK_IDS });
+      assert.equal(r.status, 1, `${SCOPE}: benchmark ids "${BENCHMARK_IDS}" must stop`);
+      assert.equal(r.body?.benchmark_ids, undefined);
+    }
+  }
+  for (const SCOPE of ['software', 'components', 'deployments', 'all', 'component-links']) assert.equal(run({ SCOPE, DRY_RUN: 'false', BENCHMARK_IDS: 'bm-wgo-bench' }).status, 1, `${SCOPE} refuses benchmark ids`);
 });
 
 // Scoped import of the Investment tab (stocks) alone, 26 Nov 2026: one listed company added and one corrected.
@@ -887,4 +900,120 @@ test('pending rows without a directory tuple keep the sheet-row form across unch
   assert.equal(scoped.ok, true, scoped.error);
   assert.deepEqual([scoped.changes.humanoids.added, scoped.changes.humanoids.removed], [0, 0], 'an unchanged scoped Humanoids import adds and removes nothing');
   assert.deepEqual(await pendingOf(), first, 'and keeps every id');
+});
+
+// Benchmark-scoped import (30 Nov 2026, Qualia batch, Codex): with benchmark_ids, only those benchmarks and their results
+// come from the workbook; every other benchmark and result D1 holds stays as it is, even when the workbook has changed
+// them, added new ones (as the separate AA-Robotics batch did) or dropped them. Same overlay for the dry run and the import.
+const { validScopedDatasets: validScope } = await import('../src/import/scoped.js');
+const selectionCase = () => {
+  // Workbook after D1: bm-example-1 and its result res-example-1 edited, bm-example-12 replaced by bm-example-13 (new,
+  // with res-example-13), and a second new benchmark bm-example-14 (an unrelated batch) taking the row of bm-example-11.
+  const values = benchmarksEdited();
+  editAtlasRow(values, 'benchmarks', 'benchmark_id', 'bm-example-11', { benchmark_id: 'bm-example-14', name: 'Unrelated batch ZQY', related_dataset_ids: '' });
+  editAtlasRow(values, 'benchmark-results', 'result_id', 'res-example-11', { result_id: 'res-example-14', benchmark_id: 'bm-example-14', model: 'Unrelated policy ZQY', comparability_group: 'unrelated-group', value: '12' });
+  return values;
+};
+const bmRows = async (db) => new Map((await table(db, "SELECT dataset, row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset IN ('benchmarks', 'benchmark-results') ORDER BY dataset, row_id")).map((r) => [`${r.dataset}|${r.row_id}`, r]));
+const bmDocs = async (db) => new Map((await table(db, "SELECT scope, dataset, row_id, position, title, subtitle, names, haystack, tags, link FROM search_docs WHERE dataset IN ('benchmarks', 'benchmark-results') ORDER BY scope, dataset, row_id")).map((d) => [`${d.scope}|${d.dataset}|${d.row_id}`, d]));
+
+test('benchmark_ids: only the selected benchmarks and their results come from the workbook; dry run and import agree', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const rowsBefore = await bmRows(db);
+  const docsBefore = await bmDocs(db);
+  const outsideBefore = await outsideBenchmarks(db);
+  const everything = await allTables(db);
+  const opts = { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'] };
+  const dry = await runScopedImport(db, selectionCase(), T0 + 60, { ...opts, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual(dry.changes, {
+    benchmarks: { added: 1, changed: 0, removed: 0, unchanged: rowsBefore.size - [...rowsBefore.keys()].filter((k) => k.startsWith('benchmark-results|')).length },
+    'benchmark-results': { added: 1, changed: 0, removed: 0, unchanged: [...rowsBefore.keys()].filter((k) => k.startsWith('benchmark-results|')).length },
+  });
+  assert.deepEqual(dry.benchmark_ids, ['bm-example-13']);
+  assert.deepEqual(await allTables(db), everything, 'the dry run writes nothing at all');
+  const real = await runScopedImport(db, selectionCase(), T0 + 60, opts);
+  assert.equal(real.ok, true, real.error);
+  assert.deepEqual(real.changes, dry.changes, 'the import does what the dry run planned');
+  assert.deepEqual(real.search, dry.search);
+  assert.equal(real.estimated_rows_written, dry.estimated_rows_written);
+  // Every unselected row and document is exactly as before: the edits to bm-example-1 and res-example-1, the dropped
+  // bm-example-12 and the unrelated bm-example-14 never reach D1.
+  const rowsAfter = await bmRows(db);
+  for (const [k, r] of rowsBefore) assert.deepEqual(rowsAfter.get(k), r, `${k} unchanged`);
+  assert.deepEqual([...rowsAfter.keys()].filter((k) => !rowsBefore.has(k)).sort(), ['benchmark-results|res-example-13', 'benchmarks|bm-example-13']);
+  for (const id of ['benchmarks|bm-example-14', 'benchmark-results|res-example-14']) assert.ok(!rowsAfter.has(id), `${id} (unselected) not imported`);
+  const docsAfter = await bmDocs(db);
+  for (const [k, d] of docsBefore) assert.deepEqual(docsAfter.get(k), d, `${k} document unchanged`);
+  assert.deepEqual(await outsideBenchmarks(db), outsideBefore, 'every other dataset, identity and graph unchanged');
+  // The selected result references its selected benchmark, and the merged atlas still validates.
+  const res13 = JSON.parse(rowsAfter.get('benchmark-results|res-example-13').data);
+  assert.equal(res13.benchmark_id, 'bm-example-13');
+  // The same import again finds nothing to change.
+  const again = await runScopedImport(db, selectionCase(), T0 + 120, { ...opts, dryRun: true });
+  assert.deepEqual(Object.values(again.changes).map((c) => c.added + c.changed + c.removed), [0, 0]);
+});
+
+test('benchmark_ids: an existing benchmark is replaced with exactly its results; a missing id or a broken reference changes nothing', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const everything = await allTables(db);
+  // A requested id absent from the workbook: refused before any write, as a dry run and as an import.
+  for (const dryRun of [true, false]) {
+    const r = await runScopedImport(db, selectionCase(), T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13', 'bm-not-there'], dryRun });
+    assert.equal(r.ok, false);
+    assert.match(r.error, /bm-not-there not in the workbook's catalogue/);
+    const { import_runs: runsAfter, ...rest } = await allTables(db);
+    const { import_runs: runsBefore, ...restBefore } = everything;
+    assert.deepEqual(rest, restBefore, `missing id (${dryRun ? 'dry run' : 'import'}): no data written`);
+    if (dryRun) assert.deepEqual(runsAfter, runsBefore, 'the dry run does not even log a run');
+  }
+  // The merged atlas is validated before any write: a selected benchmark with a broken reference stops the import.
+  const broken = selectionCase();
+  editAtlasRow(broken, 'benchmarks', 'benchmark_id', 'bm-example-13', { related_dataset_ids: 'ds-missing' });
+  for (const dryRun of [true, false]) {
+    const r = await runScopedImport(db, broken, T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'], dryRun });
+    assert.equal(r.ok, false);
+    assert.match(r.error, /^Benchmarks: .*ds-missing/);
+    const { import_runs: _a, ...rest } = await allTables(db);
+    const { import_runs: _b, ...restBefore } = everything;
+    assert.deepEqual(rest, restBefore, 'a broken selection writes no data');
+  }
+  // Selecting an existing benchmark replaces it and exactly its results; nothing else of the tab changes.
+  const sel = await runScopedImport(db, selectionCase(), T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-1'] });
+  assert.equal(sel.ok, true, sel.error);
+  assert.deepEqual([sel.changes.benchmarks.changed, sel.changes.benchmarks.added, sel.changes.benchmarks.removed], [1, 0, 0]);
+  assert.deepEqual([sel.changes['benchmark-results'].changed, sel.changes['benchmark-results'].added, sel.changes['benchmark-results'].removed], [1, 0, 0]);
+  const name = JSON.parse((await table(db, "SELECT data FROM premium_rows WHERE dataset = 'benchmarks' AND row_id = 'bm-example-1'"))[0].data).name;
+  assert.equal(name, 'Scoped benchmark revised ZQX');
+  assert.equal((await table(db, "SELECT row_id FROM premium_rows WHERE dataset = 'benchmarks' AND row_id IN ('bm-example-12', 'bm-example-13', 'bm-example-14')")).map((r) => r.row_id).join(), 'bm-example-12', 'unselected: kept, and nothing new');
+});
+
+test('benchmark_ids: validated shape, only with both Benchmarks tabs, never with component_ids; the old route is unchanged', async () => {
+  const both = ['software', 'benchmarks', 'benchmark-results'];
+  assert.equal(validScope(both, null, ['bm-wgo-bench', 'bm-robometerbench', 'bm-roborewardbench']), true);
+  assert.equal(validScope(BENCHMARK_DATASETS, null, ['bm-wgo-bench']), true);
+  assert.equal(validScope(both, null, null), true, 'without ids: as before');
+  assert.equal(validScope(both, null, undefined), true);
+  for (const ids of [[], ['bm-a', 'bm-a'], ['BM-A'], ['wgo'], [''], [1], 'bm-a', Array.from({ length: 51 }, (_, i) => `bm-x${i}`)]) assert.equal(validScope(both, null, ids), false, JSON.stringify(ids));
+  assert.equal(validScope(['software'], null, ['bm-a']), false, 'not without the Benchmarks tabs');
+  assert.equal(validScope(['stocks'], null, ['bm-a']), false);
+  assert.equal(validScope(['hardware'], ['CMP-TST-001'], ['bm-a']), false, 'never with component ids');
+  const db = createTestDb();
+  assert.equal((await runScopedImport(db, benchmarkBase(), T0, { datasets: ['software'], benchmarkIds: ['bm-a'] })).error, 'invalid_scope');
+  // The admin route refuses a malformed list and an id list without a scope, before the import runs.
+  const calls = [];
+  const app = createApp({ db, config: { allowedOrigins: [], adminToken: 'admin-fixture' }, gateway: {}, mailer: {}, importNow: async (t, r, scoped) => { calls.push(scoped); return { ok: true, warnings: [], scope: scoped?.datasets, changes: {}, snapshotId: 's' }; }, clock: () => T0, log: { error() {}, warn() {} } });
+  const post = (body) => app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: JSON.stringify(body) }));
+  for (const [body, error] of [[{ benchmark_ids: ['bm-a'] }, 'benchmark_ids_require_scope'], [{ datasets: both, benchmark_ids: [] }, 'invalid_benchmark_ids'], [{ datasets: both, benchmark_ids: null }, 'invalid_benchmark_ids'], [{ datasets: both, benchmark_ids: [''] }, 'invalid_benchmark_ids']]) {
+    const res = await post(body);
+    assert.equal(res.status, 400, JSON.stringify(body));
+    assert.equal((await res.json()).error, error);
+  }
+  assert.deepEqual(calls, []);
+  const res = await post({ datasets: both, dry_run: true, benchmark_ids: ['bm-wgo-bench'] });
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, [{ datasets: both, dryRun: true, componentIds: null, benchmarkIds: ['bm-wgo-bench'] }]);
+  assert.deepEqual((await res.json()).benchmark_ids, ['bm-wgo-bench']);
 });
