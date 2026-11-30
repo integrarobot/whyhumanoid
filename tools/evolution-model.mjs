@@ -414,13 +414,19 @@ function benchmarkResults(atlas, review) {
   });
   const allResults = atlas.results.length;
   const plotted = panels.reduce((a, p) => a + p.points.length, 0);
-  const groups = countBy(atlas.results, (x) => x.comparability_group);
-  const singleDate = [...groups.keys()].filter((g) => new Set(atlas.results.filter((x) => x.comparability_group === g).map((x) => x.result_date)).size < 2);
+  // Results outside the plotted groups, told apart by whether their source gives a result date (AA-Robotics-Sim v0.1,
+  // 30 Nov 2026). Dated results outside the chart include groups with several dates: the chart is a reviewed selection.
+  const plottedGroups = new Set(panels.map((p) => p.key));
+  const outside = atlas.results.filter((x) => !plottedGroups.has(x.comparability_group));
+  const undated = outside.filter((x) => !x.result_date);
+  const dated = outside.filter((x) => x.result_date);
+  const groupsOf = (xs) => new Set(xs.map((x) => x.comparability_group)).size;
+  if (dated.length + undated.length !== allResults - plotted) fail('Benchmarks: excluded results do not add up');
   const dates = panels.flatMap((p) => p.points.map((x) => x.date)).sort();
   return {
     id: 'benchmarks-results', label: 'Benchmarks', path: '/benchmarks/', type: 'panels',
     title: 'Physics-IQ scores by the date each was added',
-    subtitle: `${plotted} source-reported results in ${panels.length} comparability groups, each on its own scale. The only groups in the atlas with results added on more than one date.`,
+    subtitle: `${plotted} source-reported results in ${panels.length} selected Physics-IQ comparability groups, each on its own scale, by the date each result was added.`,
     meaning: r.meaning, unit: '%', precision: 'day',
     domain: { start: `${dates[0].slice(0, 4)}-01-01`, end: snapshot }, panels,
     final: Object.fromEntries(panels.map((p) => [p.key, Object.fromEntries(p.points.map((x) => [x.id, x.y]))])),
@@ -428,11 +434,12 @@ function benchmarkResults(atlas, review) {
     coverage: {
       included: plotted, total: allResults, unit: 'results',
       excluded: [
-        { reason: `Results in groups with a single date (${singleDate.length} groups, including every PAW group: leaderboard export date)`, count: allResults - plotted },
+        { reason: `Dated results outside the displayed groups (${groupsOf(dated)} groups)`, count: dated.length },
+        ...(undated.length ? [{ reason: `Results without a result date from their source (${groupsOf(undated)} groups)`, count: undated.length }] : []),
       ],
       note: 'No result is compared across groups, versions, tracks or benchmarks.',
     },
-    status: 'partial', status_note: `Partial: ${plotted} of ${allResults} results, from the one benchmark with results added on more than one date.`,
+    status: 'partial', status_note: `Partial: ${plotted} of ${allResults} results, from the two selected Physics-IQ groups.`,
     sources: [{ label: 'Physics-IQ leaderboard (as transcribed)', url: panels[0] && atlas.results.find((x) => x.comparability_group === panels[0].key).source_url }, { label: `Robotics Evaluation Atlas, snapshot ${snapshot}`, url: '/data/benchmarks/atlas.json' }],
     table: { head: ['Date added', 'Model', 'Score', 'Group'], rows: panels.flatMap((p) => p.points.map((x) => [x.date, x.label, x.value, p.label])) },
   };
