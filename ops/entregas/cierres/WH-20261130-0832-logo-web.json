@@ -1,0 +1,91 @@
+{
+  "id": "WH-20261130-0832-logo-web",
+  "tarea": "Publicar en whyhumanoid.com el logo aprobado de Why Humanoid? (cara de robot inclinada, ámbar #F0A23B sobre fondo negro) en la cabecera de portada, páginas públicas y app, como favicon SVG y como icono PNG de 256 px en su URL estable",
+  "origen": "Javier («ahora ponlo en la web», 30/11/2026, logo aprobado con fondo negro y el ámbar de la marca), coordinado y revisado por Codex",
+  "fecha": "2026-11-30T08:32:00+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "PR 259 (cabeza revisada 2ed6ebe, merge 33e4c2a; el árbol de main tras la fusión es idéntico a la cabeza revisada): sustituye el cuadrado naranja de la cabecera por la marca aprobada en la portada, las páginas públicas generadas y la app de suscriptores. La implementación la preparó Codex; Claude la revisó de forma independiente sin añadir commits.",
+    "Activo nuevo assets/whyhumanoid-logo.svg, byte a byte idéntico al SVG aprobado (SHA-256 0b1e73e54c9b8a3c2aa861745cd5634caa03a93e16415617d42184dbe99f1fc4; rellenos #000000, #F0A23B y #121212; viewBox 58 18 160 160).",
+    "assets/whyhumanoid-icon-256.png sustituido en su URL estable por un PNG real de 256 × 256 rasterizado del mismo SVG (SHA-256 b43bc537097492ef8b2af389137e80bcedc59c7e22edb3f24922740362b624b7), con fondo negro. Sin cambios en el registro MCP, manifiestos, endpoints ni herramientas.",
+    "Favicon SVG con hash de contenido (/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b) en portada, páginas y app; sustituye al favicon en línea del cuadrado.",
+    "Origen: helper compartido tools/brand-view.mjs (imagen decorativa de 32 px con alt vacío junto al texto «Why Humanoid?», favicon y estilo acotado a .brand) usado por tools/build-site.mjs, tools/build-pages.mjs y tools/build-app.mjs. build-app compara rutas normalizadas del sistema de archivos para funcionar en un directorio cuyo nombre contiene «?». Los 2868 HTML se regeneraron, no se editaron a mano.",
+    "Sin cambios en server/, datos, instantáneas, acceso, precios, Worker, D1, DNS ni automatizaciones. La regla global .mark de las esquinas de la portada queda intacta."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR 259",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/259"
+    },
+    {
+      "etiqueta": "Revisión de Claude en el PR 259",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/259#issuecomment-7271735849"
+    },
+    {
+      "etiqueta": "CI de la cabeza 2ed6ebe",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46372979748"
+    },
+    {
+      "etiqueta": "CI de main en 33e4c2a",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46373756980"
+    },
+    {
+      "etiqueta": "Pages de 33e4c2a",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46373756273"
+    },
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Humanoids",
+      "url": "https://whyhumanoid.com/humanoids/"
+    },
+    {
+      "etiqueta": "Tesla",
+      "url": "https://whyhumanoid.com/companies/tesla/"
+    },
+    {
+      "etiqueta": "About",
+      "url": "https://whyhumanoid.com/about/"
+    },
+    {
+      "etiqueta": "App de suscriptores",
+      "url": "https://whyhumanoid.com/app/"
+    },
+    {
+      "etiqueta": "Logo SVG",
+      "url": "https://whyhumanoid.com/assets/whyhumanoid-logo.svg"
+    },
+    {
+      "etiqueta": "Icono PNG 256",
+      "url": "https://whyhumanoid.com/assets/whyhumanoid-icon-256.png"
+    }
+  ],
+  "despliegue": [
+    "PR 259 fusionado por Claude fijando la cabeza revisada 2ed6ebe2db222bbc0365f41e4e9bffa8c29d0c73 (merge 33e4c2a4df96b71fbb1ccd086e9eeac149df0d38), tras la aceptación técnica de Codex de esa cabeza exacta.",
+    "CI del PR 46372979748 en verde sobre 2ed6ebe; CI de main 46373756980 (job 141696372788) en verde sobre 33e4c2a.",
+    "GitHub Pages 46373756273 (build, deploy y report-build-status) en verde sobre 33e4c2a.",
+    "Producción verificada de forma independiente por Codex: HTTP 7/7 (SVG, PNG, /, /humanoids/, /companies/tesla/, /about/, /app/), MIME correctos, hashes del SVG y del PNG idénticos a los del candidato revisado y PNG de 256 × 256.",
+    "Navegador en producción, también Codex: 10/10 combinaciones de ruta y vista a 390 × 844 y 1366 × 900 más el menú móvil de la portada, sin desbordamiento horizontal; Codex aceptó la publicación como verificada.",
+    "El contenedor de Claude no alcanza whyhumanoid.com, así que la verificación de producción es de Codex, no de Claude."
+  ],
+  "verificaciones": [
+    "Claude, sobre la cabeza 2ed6ebe: build-site --check (paridad de 213 registros), build-pages --check, build-app --check, check-public (5037 archivos), test-frame 6/6, test-coherence 10/10, entregas --check y git diff --check, todo en verde; CI del PR en verde.",
+    "Claude: SVG del repositorio comparado byte a byte con el SVG aprobado de la especificación: idéntico.",
+    "Claude: PNG comparado píxel a píxel con el SVG renderizado por Chromium a 256 px: diferencia media 0,42/255, solo en bordes antialiasados, sin desplazamiento de geometría; esquina #000000 y cuerpo #F0A23B (RGB 240, 162, 59).",
+    "Claude: los 2868 HTML cambiados, normalizando favicon, estilo de marca y marca antigua y nueva, tienen 0 diferencias fuera de la identidad.",
+    "Claude, en local con Chromium: 390 × 844 y 1366 × 900 en /, /humanoids/, /robots/tesla-optimus-gen-2-86/, /about/ y /app/; logo de 32 × 32 cargado, nombre del enlace «Why Humanoid?» y sin desbordamiento horizontal (10/10). La app no se autenticó contra el backend.",
+    "Claude: el árbol de main en 33e4c2a es idéntico a la cabeza revisada 2ed6ebe.",
+    "Codex: aceptación técnica de la cabeza exacta 2ed6ebe antes de la fusión, con lectura del helper y los generadores, SVG byte a byte, colores del PNG y capturas de Chrome.",
+    "Codex, en producción: HTTP 7/7, MIME correctos, hashes del SVG y del PNG iguales al candidato, PNG 256 × 256 y logo y favicon con hash en las cinco páginas HTML.",
+    "Codex, en producción con Chrome: 10/10 combinaciones de ruta y vista (/, /humanoids/, /companies/tesla/, /about/ y /app/ a 390 × 844 y 1366 × 900) más el menú móvil de la portada; logo de 32 px cargado y alineado, favicon correcto, ancho del documento igual al de la ventana y sin desbordamiento horizontal; 11 capturas públicas revisadas. La app se comprobó sin sesión (pantalla de acceso normal): cabecera y maquetación, no el flujo de suscriptor. Sin cambios de producto."
+  ],
+  "pendientes": [
+    "Imagen Open Graph sin cambiar (assets/og/whyhumanoid-og-v1.png sigue mostrando el cuadrado antiguo): no hay una fuente reproducible para sustituir solo la marca sin rediseñar la tarjeta. Queda fuera de este parche.",
+    "Reglas CSS ya sin uso (.brand .sq en portada y app, .mark del encabezado en assets/pages.css): inertes; se pueden limpiar en un cambio aparte."
+  ],
+  "siguiente_accion": "Codex revisa este cierre y avisa a Javier. Para actualizar la tarjeta Open Graph con el logo nuevo hace falta una fuente editable o que Javier decida rehacerla."
+}
