@@ -304,9 +304,14 @@ async function start(paired) {
   stopAnimation();
   phase = "loading";
   setControls();
+  if (matchMedia("(max-width: 760px)").matches) {
+    mount.focus({ preventScroll: true });
+    mount.scrollIntoView({ block: "start" });
+  }
   try {
     if (!data) {
       find("status").textContent = "Loading humanoid and engine";
+      find("state").textContent = "Loading the experiment";
       await initialize();
     }
     find("status").textContent = `MuJoCo ${engine.mj_versionString()} · live in browser`;
