@@ -42,6 +42,7 @@ import { editorialPages, editorialUrls } from './editorial-view.mjs';
 import { readStore as readEditorialStore } from './editorial-model.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
+import { BRAND_HEAD, renderBrandMark } from './brand-view.mjs';
 import { agentDiscoveryFiles, robotMarkdownPath, renderRobotMarkdown } from './agent-discovery.mjs';
 import { buildVerificationView, validateLedger } from '../server/src/verification/standard.js';
 import { renderVerificationProfile, renderVerificationComparison, renderVerificationStandard, renderVerificationMarkdown, renderVerificationReport } from './verification-view.mjs';
@@ -309,7 +310,6 @@ export function publicModel(registry = readRegistry()) {
 // The ten categories, in the confirmed order, on every page.
 const nav = (section) => CATEGORIES.map((c) => `<a href="${c.path}"${c.id === section ? ' aria-current="page"' : ''}>${esc(c.label)}${c.access === 'subscription' ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap';
-const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0C0E'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23F0A23B'/%3E%3C/svg%3E";
 function page({ title, description, path, body, type = 'website', noindex = false, refresh = null, section = null, head = '', wide = false, tail = '' }) {
   const url = SITE + path;
   return `<!doctype html>
@@ -328,14 +328,14 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}${refresh ? `<meta h
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}/assets/og/whyhumanoid-og-v1.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${ICON}">
+${BRAND_HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="/assets/pages.css?v=${CSS_VERSION}">
 ${head}</head>
 <body>
-<header class="top"><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories">${nav(section)}</nav></header>
+<header class="top"><a class="brand" href="/">${renderBrandMark()}Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories">${nav(section)}</nav></header>
 <main${wide ? ' class="wide"' : ''}>
 ${body}
 </main>${tail}
