@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "pages": 14,
+  "internalLinks": 597,
+  "citationLinks": 161,
+  "references": 52,
+  "browserLogic": {
+    "status": "passed",
+    "checks": [
+      "Search matches, no matches and reset",
+      "Search label",
+      "Native mobile contents state",
+      "One page title per article",
+      "References present",
+      "Print action"
+    ]
+  },
+  "visualBrowserQA": "not run: CUA runtime unavailable",
+  "production": "not deployed: local review artifact"
+}
