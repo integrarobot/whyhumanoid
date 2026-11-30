@@ -20,7 +20,7 @@ const root = new URL('../', import.meta.url);
 const CLI = fileURLToPath(new URL('agents/whyhumanoid.mjs', root));
 
 const ctx = await setup();
-for (const name of ['reports', 'datasets', 'benchmarks', 'integrators']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
+for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
 const server = createServer(async (req, res) => {
   const chunks = [];
   for await (const c of req) chunks.push(c);
@@ -109,6 +109,11 @@ test('MCP over HTTP with the official client: subscriber, visitor, then the same
   assert.equal(json(await visitor.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 1 } })).fields, 'public');
   const reports = json(await visitor.callTool({ name: 'get_atlas', arguments: { name: 'reports' } }));
   assert.ok(reports.title);
+  const simulations = json(await visitor.callTool({ name: 'get_atlas', arguments: { name: 'simulators' } }));
+  assert.ok(simulations.simulators.some((entry) => entry.id === 'sim_mujoco'));
+  const cliSimulations = await cli(['atlas', 'simulators']);
+  assert.equal(cliSimulations.code, 0);
+  assert.deepEqual(JSON.parse(cliSimulations.out), simulations);
   await visitor.close();
   const id = (await (await ctx.call('GET', '/v1/api-keys', { token: buyer.session })).json()).keys[0].id;
   await ctx.call('POST', `/v1/api-keys/${id}/revoke`, { token: buyer.session });

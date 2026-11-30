@@ -115,7 +115,7 @@
   {
     "name": "get_atlas",
     "title": "Read a published atlas",
-    "description": "A published snapshot: datasets, benchmarks, reports (research conclusions), integrators or evolution (the seven charts). Public for everyone.",
+    "description": "A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators or evolution (the seven charts). Public for everyone.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -124,11 +124,12 @@
           "enum": [
             "datasets",
             "benchmarks",
+            "simulators",
             "reports",
             "integrators",
             "evolution"
           ],
-          "description": "Atlas to read: datasets, benchmarks, reports, integrators, evolution"
+          "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution"
         }
       },
       "required": [

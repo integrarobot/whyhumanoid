@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { remainingSoftware, simulatorsAtlas } from './simulators-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 
 const root = new URL('../', import.meta.url);
@@ -14,12 +15,14 @@ const index = json('data/preview/index.json');
 const tab = (id) => index.tabs.find((t) => t.id === id);
 const card = (path) => Number(new RegExp(`<li><a href="${path}">[^<]*</a><p>[^<]*</p><span class="meta"><b>(\\d+)</b>`).exec(home)?.[1]);
 
-test('directory tabs: the home card, the category page and the index count the same canonical entries', () => {
+test('directory tabs: canonical counts match the relevant website projection', () => {
+  assert.equal(card('/simulators/'), simulatorsAtlas().simulators.length);
   for (const [id, path] of [['software', '/software/'], ['other-robots', '/other-robots/']]) {
     const t = tab(id);
     const entries = t.canonical_entries ?? t.entries_total;
-    assert.equal(card(path), entries, `${id} home card`);
-    assert.match(read(`${path.slice(1)}index.html`), new RegExp(`All ${entries} entries`), `${id} page`);
+    const projectedCount = id === 'software' ? remainingSoftware(json('data/software/atlas.json')).counts.entries : entries;
+    assert.equal(card(path), projectedCount, `${id} home card`);
+    assert.match(read(`${path.slice(1)}index.html`), new RegExp(`All ${projectedCount} entries`), `${id} page`);
     const rows = json(`data/preview/${id}.json`).rows;
     assert.equal(rows.length, t.entries_total);
     assert.equal(rows.filter((r) => r.canonical !== false).length, entries);

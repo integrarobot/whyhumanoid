@@ -53,7 +53,7 @@ curl &quot;https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deploy
 
 # Without a key: the public rows of Deployments
 curl https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployments/preview</code></pre>
-<p>Published atlases (Datasets, Benchmarks, Reports, Integrators and the evolution charts) are public JSON files on this site, for example <code>https://whyhumanoid.com/data/reports/atlas.json</code>.</p></section>
+<p>Published atlases (Datasets, Benchmarks, Simulators, Reports, Integrators and the evolution charts) are public JSON files on this site, for example <code>https://whyhumanoid.com/data/reports/atlas.json</code>.</p></section>
 <section id="mcp"><h2>MCP server</h2><p>A remote MCP server (Streamable HTTP) at <code>https://whyhumanoid-premium.javier-198.workers.dev/mcp</code>, with read-only tools: <code>list_categories</code>, <code>search_catalogue</code>, <code>get_rows</code>, <code>get_atlas</code>, <code>get_relations</code> and <code>account_status</code>. Add it to any client that supports remote MCP servers with a custom header, for example in a JSON configuration:</p>
 <pre class="code"><code>{
   &quot;mcpServers&quot;: {
@@ -72,6 +72,7 @@ node whyhumanoid.mjs categories
 node whyhumanoid.mjs search pallet --category deployments
 node whyhumanoid.mjs rows deployments --limit 5
 node whyhumanoid.mjs atlas reports
+node whyhumanoid.mjs atlas simulators
 node whyhumanoid.mjs account</code></pre>
 <p>Output is JSON. Run <code>node whyhumanoid.mjs --help</code> for every option.</p></section>
 <section><h2>Good to know</h2><p>Records are claims as their sources state them, not verified facts; missing values stay missing. Custom company reports are ordered by people, in <a href="/subscribe/#reports">the app</a>, not through these tools.</p></section>
