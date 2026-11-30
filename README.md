@@ -56,6 +56,9 @@ published only by regenerating both from the same export, before the pages:
 
 D1 does not store H:W and CI only checks the committed snapshot. So `--check --from` is what detects an H:W change that
 leaves `data/preview/software.json` unchanged; run it on every workbook export.
+The API and MCP serve the Software directory from D1: publish it with the import workflow's `software` scope, or
+`software-benchmarks` when the Benchmarks tabs change in the same batch (dry run first), never a full import while
+Components is published by id.
 
 The full rows published between 16 Nov 2026 (open database) and the paywall stay in this repository's history and in
 copies made then; they cannot be made secret again. See DEPLOYMENT.md, "Exposure of the open-database period".

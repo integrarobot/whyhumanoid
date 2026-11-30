@@ -123,13 +123,13 @@ test('an inconsistent Benchmark Results tab makes the whole import fail', async 
   assert.match(result.error, /Benchmarks: .*not in the Benchmarks catalogue/);
 });
 
-test('the committed 30 Nov 2026 snapshot covers all 22 resources with 2345 observations and preserves the original 34', () => {
+test('the committed snapshot covers all 25 resources with 2350 observations: the 22 of 30 Nov 2026 unchanged, the original 34 values and the Qualia batch', () => {
   const atlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
   assert.deepEqual(snapshotProblems(atlas), []);
   const c = atlas.counts;
-  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [22, 22, 2345, 0]);
+  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [25, 25, 2350, 0]);
   const ids = atlas.benchmarks.map((b) => b.id);
-  for (const id of ['bm-libero', 'bm-calvin', 'bm-roboeval', 'bm-roboarena', 'bm-polaris', 'bm-realm', 'bm-physics-iq', 'bm-robodojo', 'bm-paw', 'bm-robocolosseum', 'bm-molmospaces', 'bm-spatialbench', 'bm-rlbench', 'bm-simpler', 'bm-maniskill3', 'bm-vlabench', 'bm-robotwin2', 'bm-behavior1k', 'bm-gensim2', 'bm-openeqa', 'bm-humanoidbench', 'bm-arnold']) assert.ok(ids.includes(id), id);
+  for (const id of ['bm-libero', 'bm-calvin', 'bm-roboeval', 'bm-roboarena', 'bm-polaris', 'bm-realm', 'bm-physics-iq', 'bm-robodojo', 'bm-paw', 'bm-robocolosseum', 'bm-molmospaces', 'bm-spatialbench', 'bm-rlbench', 'bm-simpler', 'bm-maniskill3', 'bm-vlabench', 'bm-robotwin2', 'bm-behavior1k', 'bm-gensim2', 'bm-openeqa', 'bm-humanoidbench', 'bm-arnold', 'bm-wgo-bench', 'bm-robometerbench', 'bm-roborewardbench']) assert.ok(ids.includes(id), id);
   const paw = atlas.results.filter((r) => r.benchmark_id === 'bm-paw');
   const piq = atlas.results.filter((r) => r.benchmark_id === 'bm-physics-iq');
   assert.equal(paw.length, 24);
@@ -138,7 +138,7 @@ test('the committed 30 Nov 2026 snapshot covers all 22 resources with 2345 obser
   assert.ok(paw.filter((r) => !/Overall/.test(r.track)).every((r) => r.n_evals === null));
   assert.deepEqual([piq.filter((r) => r.benchmark_version === 'Original').length, piq.filter((r) => r.benchmark_version === 'Verified').length], [8, 2]);
   for (const g of new Set(piq.map((r) => r.comparability_group))) assert.equal(new Set(piq.filter((r) => r.comparability_group === g).map((r) => r.benchmark_version)).size, 1, `${g} mixes variants`);
-  const nativeUnits = new Set(['%', 'fraction', 'fraction (native success-derived score)', 'PS points (native published table scale)', 'rating points', 'return', 'score [0,1]', 'score points', 'seconds', 'source-native units', 'tasks']);
+  const nativeUnits = new Set(['%', 'fraction', 'fraction (native success-derived score)', 'PS points (native published table scale)', 'rating points', 'return', 'score [0,1]', 'score points', 'seconds', 'source-native units', 'tasks', 'Kendall tau-a x100', 'MAE x100 on 1-5 reward scale']);
   for (const r of atlas.results) {
     assert.ok(nativeUnits.has(r.unit), `${r.id}: reviewed source-native unit`);
     assert.equal(typeof r.value, 'number', `${r.id}: a transcribed numerical observation`);
@@ -146,12 +146,12 @@ test('the committed 30 Nov 2026 snapshot covers all 22 resources with 2345 obser
     if (r.unit.startsWith('fraction') || r.unit === 'score [0,1]') assert.ok(r.value >= 0 && r.value <= 1, `${r.id}: native fraction is not converted to percent`);
   }
   const newResources = ids.filter((id) => !['bm-paw', 'bm-physics-iq'].includes(id));
-  assert.equal(newResources.length, 20);
+  assert.equal(newResources.length, 23);
   for (const id of newResources) {
     assert.ok(atlas.benchmarks.find((b) => b.id === id).observations > 0, `${id}: pending resource now has numerical results`);
     assert.ok(atlas.results.filter((r) => r.benchmark_id === id).every((r) => r.checked_at === '2026-11-30'), `${id}: source-check date is explicit`);
   }
-  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 384);
+  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 389);
   const originalValues = {
   "res-paw-agentic-d10-1-1": 65,
   "res-paw-agentic-d10-1-2": 73,
@@ -192,11 +192,48 @@ test('the committed 30 Nov 2026 snapshot covers all 22 resources with 2345 obser
   assert.equal(Object.keys(originalValues).length, 34);
   assert.equal(atlas.results.find((r) => r.id === 'res-paw-agentic-d10-1-1').value, 65);
   for (const b of atlas.benchmarks) assert.deepEqual(b.capabilities, capabilitiesOf(b.capability_tags), `${b.id}: groups follow the reviewed vocabulary`);
-  assert.equal(atlas.snapshot.exported_at, '2026-11-30T07:31:43.172Z');
-  // First public dates (25 Nov 2026): 21 of 22, SpatialBench undated; each with its meaning and source.
+  assert.equal(atlas.snapshot.exported_at, '2026-11-30T17:13:41.000Z');
+  // First public dates (25 Nov 2026): 21 of the first 22, SpatialBench undated; the three of the Qualia batch dated; each
+  // with its meaning and source.
   const dated = atlas.benchmarks.filter((b) => b.public_date);
-  assert.equal(dated.length, 21);
+  assert.equal(dated.length, 24);
   assert.equal(atlas.benchmarks.find((b) => b.id === 'bm-spatialbench').public_date, null);
   assert.ok(dated.every((b) => b.public_date_meaning && b.public_date_source_url && b.public_date_checked_at));
   assert.deepEqual([atlas.benchmarks.find((b) => b.id === 'bm-openeqa').public_date_precision, atlas.benchmarks.find((b) => b.id === 'bm-paw').public_date_meaning], ['year', 'official_announcement']);
 });
+
+test('the Qualia batch (30 Nov 2026): three video-evaluation protocols and five source-reported results, values and scales exact', () => {
+  const atlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
+  const bench = (id) => atlas.benchmarks.find((b) => b.id === id);
+  for (const id of ['bm-wgo-bench', 'bm-robometerbench', 'bm-roborewardbench']) {
+    const b = bench(id);
+    assert.equal(b.environment, 'Video evaluation', id);
+    assert.equal(b.setting, 'observation', id);
+    assert.ok(b.capability_tags.includes('semantics'), id);
+  }
+  assert.deepEqual(bench('bm-robometerbench').capability_tags, ['semantics', 'generalization']);
+  // WGO: the author's research post, explicitly not the first release of the benchmark.
+  const wgo = bench('bm-wgo-bench');
+  assert.deepEqual([wgo.public_date, wgo.public_date_meaning], ['2026-06-25', 'official_announcement']);
+  assert.match(wgo.public_date_note, /not established as the first release/);
+  assert.deepEqual([bench('bm-robometerbench').public_date_meaning, bench('bm-roborewardbench').public_date_meaning], ['associated_paper_first_arxiv_submission', 'associated_paper_first_arxiv_submission']);
+  const q = atlas.results.filter((r) => r.model === 'Qualia');
+  const expected = {
+    'res-qualia-20261120-wgo-seg-f1': ['bm-wgo-bench', 61.4, '%', 'higher', 100],
+    'res-qualia-20261120-wgo-caption-accuracy': ['bm-wgo-bench', 85.8, '%', 'higher', 100],
+    'res-qualia-20261120-wgo-joint-f1': ['bm-wgo-bench', 52.4, '%', 'higher', 100],
+    'res-qualia-20261120-robometer-ood-kendall': ['bm-robometerbench', 91.3, 'Kendall tau-a x100', 'higher', 567],
+    'res-qualia-20261120-roboreward-outcome-mae': ['bm-roborewardbench', 37.7, 'MAE x100 on 1-5 reward scale', 'lower', 2831],
+  };
+  assert.deepEqual(q.map((r) => r.id).sort(), Object.keys(expected).sort());
+  for (const r of q) {
+    assert.deepEqual([r.benchmark_id, r.value, r.unit, r.direction, r.n_evals], expected[r.id], r.id);
+    assert.equal(r.result_date, '2026-11-20', r.id);
+    assert.match(r.evidence_status, /Vendor-reported result/, r.id);
+    assert.match(r.model_configuration, /undisclosed/, r.id);
+    assert.equal(atlas.results.filter((x) => x.comparability_group === r.comparability_group).length, 1, `${r.id}: its own comparability group`);
+  }
+  // 37.7 is an error on the 1-5 reward scale (MAE 0.377), never a success percentage.
+  assert.match(q.find((r) => r.unit.startsWith('MAE')).conditions, /MAE 0\.377, not 37\.7% success/);
+});
+

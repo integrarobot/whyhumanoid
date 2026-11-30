@@ -6,6 +6,8 @@
 // projection and the company dossiers left untouched, because none of them reads it. The same holds for Humanoids,
 // Integrators and (27 Nov 2026) the Components tab. Since 30 Nov 2026 Benchmarks and Benchmark Results can be scoped
 // together, validating their Dataset links against the rows D1 already serves without importing the Datasets tab.
+// Since 30 Nov 2026 the Software directory too (alone or with Benchmarks): its canonical entries, their identities and
+// search documents, with the enrichment block H:W validated exactly as in the full import and never stored.
 //
 // Same rules as the full import (server/src/import/run.js): the same normalisation and validation per tab, the same
 // relation graphs (rebuilt from the imported Deployments and Clean Entities rows, the other one read from D1 when it is
@@ -43,7 +45,12 @@ export const BENCHMARK_DATASETS = ['benchmarks', 'benchmark-results'];
 // classification and the component-robot relations. Each replaces only its own rows, checked against the Components
 // catalogue (D1, or the incoming rows when Components is in the same import) and the reviewed Humanoids catalogue.
 export const LINK_DATASETS = ['component-classification', 'component-robot-relations'];
-export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS];
+// Since 30 Nov 2026 the Software directory (Qualia batch): a free tab no relation graph, public projection, company
+// dossier or other tab's validation reads. normalizeTab applies the full import's rules: the canonical directory
+// (header and section rows out, exact identities merged, reconciliation reported), identities from identity_registry
+// (prefix sw) and the enrichment block H:W, whose problems stop the import; H:W itself is never stored in D1.
+export const DIRECTORY_DATASETS = ['software'];
+export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS];
 const COMPONENT_ID = /^CMP-[A-Z]{3}-\d{3,}$/;
 
 // Rows D1 writes per statement, counting the table and each index (premium_rows: primary key and two indexes;
