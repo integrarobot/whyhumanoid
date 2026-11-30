@@ -47,8 +47,8 @@ function draw() {
   const x = (meters) => width / 2 + meters * scale - 0.35 * scale;
   const z = (meters) => height / 2 - (meters - 1) * scale;
 
-  context.strokeStyle = "#213746";
-  context.fillStyle = "#bacbd4";
+  context.strokeStyle = "#35332F";
+  context.fillStyle = "#C3BEB6";
   context.font = "12px ui-monospace, monospace";
   context.textAlign = "center";
   const tickStep = width < 400 ? 1 : 0.5;
@@ -73,15 +73,15 @@ function draw() {
     context.lineTo(x(localX * cos + localZ * sin), z(1.1 - localX * sin + localZ * cos));
   }
   context.closePath();
-  context.fillStyle = "#426574";
-  context.strokeStyle = "#84a0ad";
+  context.fillStyle = "#554D44";
+  context.strokeStyle = "#AAA49A";
   context.fill();
   context.stroke();
 
   context.beginPath();
   context.moveTo(x(start.x), z(start.z));
   for (const pose of trace.frames.slice(1, index + 1)) context.lineTo(x(pose.x), z(pose.z));
-  context.strokeStyle = "#7de5d5";
+  context.strokeStyle = "#FFBA5E";
   context.lineWidth = 2;
   context.stroke();
 
@@ -91,8 +91,8 @@ function draw() {
   context.save();
   context.translate(x(sample.x), z(sample.z));
   context.rotate(pitch);
-  context.fillStyle = "#ffc592";
-  context.strokeStyle = "#fff1d8";
+  context.fillStyle = "#EAE6DD";
+  context.strokeStyle = "#EAE6DD";
   context.fillRect(-half, -half, 2 * half, 2 * half);
   context.strokeRect(-half, -half, 2 * half, 2 * half);
   context.restore();

@@ -1,95 +1,533 @@
-:root{color-scheme:dark;--bg:#0a1017;--panel:#101b25;--edge:#2b3b49;--text:#eef5fa;--muted:#a6b6c3;--cyan:#71f6e4;--amber:#ffc28b;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--sans)}
-a{color:var(--cyan);text-underline-offset:4px}
-button,input{font:inherit}
-button{min-height:42px;border:1px solid #455c6c;border-radius:.38rem;background:#162531;color:var(--text);padding:.45rem .7rem;cursor:pointer}
-button:hover:not(:disabled),button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
-button:disabled{cursor:default;opacity:.45}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-.site-header,footer{display:flex;justify-content:space-between;gap:1.4rem;border-bottom:1px solid var(--edge);padding:1rem max(1.25rem,calc((100vw - 1280px)/2));align-items:center}
-.site-header nav,footer{display:flex;flex-wrap:wrap;gap:1.15rem}
-.site-header nav a,footer a{color:var(--muted);font-size:.9rem;text-decoration:none}
-.site-header nav a:hover,footer a:hover{color:var(--cyan);text-decoration:underline}
-.wordmark{font-weight:800;color:var(--text);text-decoration:none;white-space:nowrap}
-.wordmark span{color:var(--cyan)}
-.page{width:min(1280px,calc(100% - 2.5rem));margin:auto}
-.hero{padding:clamp(2.7rem,6vw,5.6rem) 0 clamp(2rem,4vw,3.8rem);display:grid;grid-template-columns:2.15fr 1fr;align-items:end;gap:2rem}
-h1,h2,h3,p{margin:0}
-h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;line-height:.94}
-h1{font-size:clamp(3.55rem,8.6vw,8.4rem)}
-h2{font-size:clamp(2.5rem,5.2vw,4.4rem)}
-.hero p:not(.eyebrow){color:#bdcedb;max-width:36rem;margin:1.2rem 0 0}
-.eyebrow{font:600 .76rem/1.4 var(--mono);letter-spacing:.13em;color:var(--cyan);margin-bottom:.65rem}
-.hero-note{border-left:1px solid #71f6e482;padding:.6rem 0 .6rem 1.25rem}
-.hero-note strong{font-size:1.2rem}
-.hero .hero-note p{margin-top:.38rem}
-.experiment{border:1px solid #39505f;background:var(--panel);border-radius:.8rem;overflow:hidden;box-shadow:0 16px 65px #0007}
-.experiment-header{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding:1.2rem clamp(1rem,2vw,1.8rem);border-bottom:1px solid var(--edge)}
-.experiment-header h2{font-size:clamp(2rem,4vw,3.4rem)}
-.status{font:500 .78rem/1.5 var(--mono);color:var(--cyan);border:1px solid #44625f;border-radius:100px;padding:.38rem .8rem}
-.experiment-body{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(258px,1fr)}
-.viewer{min-width:0;background:#0a1520;position:relative;display:grid;grid-template-rows:1fr auto}
-.viewport{width:100%;height:clamp(300px,38vw,485px);position:relative}
-.viewport canvas{display:block;width:100%;height:100%}
-.viewer-caption{display:flex;gap:.7rem;justify-content:space-between;color:var(--muted);padding:.75rem 1rem;letter-spacing:.045em;font:500 .74rem/1.5 var(--mono);border-top:1px solid var(--edge)}
-.controls{padding:1.3rem clamp(.95rem,2.4vw,1.8rem);border-left:1px solid var(--edge)}
-.controls label{display:flex;justify-content:space-between;align-items:center;margin:1.15rem 0 .15rem}
-.controls output{color:var(--cyan);font:.96rem var(--mono)}
-.controls input{width:100%;accent-color:var(--cyan);min-height:25px;display:block;margin:0}
-.presets,.transport{display:flex;flex-wrap:wrap;gap:.4rem}
-.presets button,.transport button{font-size:.83rem;flex:1 1 auto}
-.threshold{color:var(--muted);font-size:.82rem;margin:.5rem 0 1.15rem}
-.primary{width:100%;color:#06181a;background:var(--cyan);font-weight:750;border-color:var(--cyan)}
-.primary:hover:not(:disabled){color:#06181a;background:#a8fff4}
-.transport{margin-top:.55rem}
-#run-error{color:#ffb5ad;margin-top:.65rem}
-.telemetry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--edge)}
-.metric{margin:0;padding:.85rem clamp(.65rem,2.4vw,1.7rem);border-bottom:1px solid var(--edge);border-right:1px solid var(--edge);min-width:0}
-.metric:nth-child(4){border-right:0}
-.metric dt{font-size:.82rem;color:var(--muted)}
-.metric dd{font:500 clamp(1.05rem,2.4vw,1.82rem)/1.4 var(--mono);margin:0;color:var(--cyan)}
-.metric small{font:.72rem var(--mono);color:var(--muted);white-space:nowrap}
-.signal{grid-column:1/-1;padding:.8rem 1rem .35rem}
-.signal-label{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:var(--muted);font-size:.82rem}
-.signal-label span{font-size:.76rem}
-.signal-label i{display:inline-block;width:.45rem;height:.45rem;background:var(--cyan);vertical-align:middle;border-radius:50%;margin:0 .23rem 0 .4rem}
-.signal-label i:nth-child(2){background:var(--amber)}
-.signal canvas{display:block;width:100%;height:110px}
-.library,.method{padding:4.2rem 0 0}
-.library header>p:last-child,.method>p{color:#bdcedb;margin-top:.85rem;max-width:62ch}
-.engine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));margin-top:1.65rem;gap:.85rem}
-.engine{min-width:0;background:#101923;border:1px solid var(--edge);padding:1.1rem 1.2rem 1rem;border-radius:.6rem}
-.engine h3{font-size:1.25rem;margin:.15rem 0 .45rem}
-.engine p{color:#bdcedb;font-size:.92rem;line-height:1.55}
-.engine .mode{color:var(--cyan);font:600 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.engine details{margin-top:.85rem;border-top:1px solid var(--edge);padding-top:.6rem;color:var(--muted);font-size:.91rem}
-.engine summary{cursor:pointer;color:var(--text)}
-.engine details p{margin:.6rem 0}
-.engine .sources{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 0;font-size:.82rem}
-.method{padding-bottom:3.8rem}
-footer{border-top:1px solid var(--edge);border-bottom:0;justify-content:flex-start}
-@media(max-width:720px){.hero{grid-template-columns:1fr;gap:1rem}.hero-note{padding-left:.75rem}.experiment-body{grid-template-columns:1fr}.controls{border-left:0;border-top:1px solid var(--edge)}.site-header{align-items:flex-start;flex-direction:column;gap:.45rem}.metric dt{line-height:1.25}.viewer-caption{font-size:.67rem}}
-@media(max-width:370px){.page{width:calc(100% - 1.25rem)}.telemetry{grid-template-columns:repeat(2,1fr)}.experiment-header{align-items:flex-start;flex-direction:column;gap:.5rem}.metric:nth-child(2){border-right:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.recording{margin-top:1.8rem}
-.recording .controls>p:not(.eyebrow),#newton-metrics{color:var(--muted);font-size:.9rem;margin-bottom:.75rem}
-.recording .controls .transport{align-items:center;font-size:.82rem}
-.recording select{width:100%;padding:.5rem;background:#14232e;border:1px solid #455c6c;color:var(--text);border-radius:.4rem}
-#newton-view{display:block;width:100%;height:315px}
-.humanoid{margin-bottom:1.8rem}
-.humanoid .controls>p:not(.eyebrow){color:var(--muted);font-size:.9rem}
-.humanoid .controls .check{display:flex;justify-content:flex-start;gap:.55rem;margin:1rem 0}
-.humanoid .check input{width:auto;min-height:0}
-#humanoid-reset{margin-top:.4rem;width:100%}
-.humanoid-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.model-source{padding:.7rem 1rem;color:var(--muted);font-size:.84rem}
-@media(max-width:440px){.humanoid-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.comparison{margin-top:1.8rem}
-.comparison>p{padding:.85rem clamp(1rem,2vw,1.8rem);color:var(--muted);max-width:78ch;font-size:.91rem}
-.comparison-scroll{overflow:auto}
-.comparison table{width:100%;border-collapse:collapse;text-align:left;min-width:640px}
-.comparison th,.comparison td{border-block:1px solid var(--edge);padding:.65rem clamp(.6rem,2vw,1.4rem);font-size:.89rem}
-.comparison th{color:var(--text)}
-.comparison td{font-family:var(--mono);color:var(--cyan);white-space:nowrap}
+/* Simulation pages use the same frame and design tokens as the catalogue. */
+:where(.simulators-lab, .simulator-workbench, .simulator-profile) :is(.kicker, .badge, th) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, .foot) nav {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:is(.simulators-lab, .simulator-workbench, .simulator-profile) h2 {
+  color: var(--bone);
+  font: 400 var(--fs-panel)/1.16 var(--f-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:is(.simulators-lab, .simulator-workbench, .simulator-profile) h3 {
+  color: var(--bone);
+  font: 400 var(--fs-card-sub)/1.18 var(--f-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:is(.simulators-lab, .simulator-workbench) {
+  --lab-inset: clamp(14px, 2.4vw, 24px);
+  --lab-space: clamp(24px, 4vw, 52px);
+}
+
+:is(.simulators-lab, .simulator-workbench) [id] {
+  scroll-margin-top: 85px;
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(.eyebrow, .caption, .engine-intro) {
+  color: var(--amber-hi);
+  font: 500 var(--fs-label)/1.45 var(--f-mono);
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0 0 8px;
+}
+
+:is(.simulators-lab, .simulator-workbench) button,
+:is(.simulators-lab, .simulator-workbench) select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--ink-2);
+  color: var(--bone);
+  font: inherit;
+  font-size: var(--fs-control);
+  border-radius: 0;
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(button, select):enabled {
+  cursor: pointer;
+}
+
+:is(.simulators-lab, .simulator-workbench) button:disabled {
+  opacity: .52;
+}
+
+:is(.simulators-lab, .simulator-workbench) button:enabled:hover,
+:is(.simulators-lab, .simulator-workbench) button[aria-pressed="true"] {
+  border-color: var(--amber);
+  color: var(--amber-hi);
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(button.primary, button.run) {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--ink-0);
+  font-weight: 650;
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(button.primary, button.run):enabled:hover {
+  background: var(--amber-hi);
+  color: var(--ink-0);
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--amber-hi);
+  outline-offset: 3px;
+}
+
+:is(.simulators-lab, .simulator-workbench) input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 2px 0 10px;
+  accent-color: var(--amber);
+}
+
+:is(.simulators-lab, .simulator-workbench) output {
+  color: var(--amber-hi);
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.simulators-lab .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  align-items: end;
+  gap: var(--lab-inset);
+  padding: var(--lab-inset) 0 var(--lab-space);
+}
+
+.simulators-lab .hero p:not(.eyebrow) {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--bone-2);
+  font-size: var(--fs-intro);
+}
+
+.simulators-lab .hero-note {
+  padding: 8px 0 8px 16px;
+  border-left: 2px solid var(--amber);
+}
+
+.simulators-lab .hero-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--bone);
+  font: 400 var(--fs-card-sub)/1.12 var(--f-serif);
+}
+
+.simulators-lab .hero .hero-note p {
+  font-size: var(--fs-small);
+}
+
+.simulators-lab .experiment {
+  margin: 0 0 24px;
+  border: 1px solid var(--line-2);
+  background: var(--ink-1);
+}
+
+.simulators-lab .experiment-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding: var(--lab-inset);
+  border-bottom: 1px solid var(--line-2);
+}
+
+.simulators-lab :is(.experiment-header h2, .engine h3) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.simulators-lab .status {
+  color: var(--bone-2);
+  font: 400 var(--fs-label)/1.5 var(--f-mono);
+  padding: 5px 8px;
+  border: 1px solid var(--line-2);
+}
+
+.simulators-lab .experiment-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(258px, 1fr);
+}
+
+.simulators-lab .viewer {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  background: var(--ink-0);
+}
+
+.simulators-lab .viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 38vw, 485px);
+}
+
+.simulators-lab .viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.simulators-lab .viewer-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line-2);
+  color: var(--bone-2);
+  font: 400 var(--fs-caption)/1.5 var(--f-mono);
+}
+
+.simulators-lab .controls {
+  padding: var(--lab-inset);
+  border-left: 1px solid var(--line-2);
+}
+
+.simulators-lab .controls label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 3px;
+}
+
+.simulators-lab .controls .check {
+  justify-content: flex-start;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.simulators-lab .controls input[type="checkbox"] {
+  accent-color: var(--amber);
+}
+
+.simulators-lab .controls :is(.presets, .transport) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.simulators-lab .controls :is(.presets, .transport) button {
+  flex: 1 1 auto;
+  font-size: var(--fs-small);
+}
+
+.simulators-lab :is(.controls .primary, .controls select, #humanoid-reset) {
+  width: 100%;
+}
+
+.simulators-lab :is(.controls .transport, #humanoid-reset) {
+  margin-top: 8px;
+}
+
+.simulators-lab .controls > p:not(.eyebrow),
+.simulators-lab :is(#newton-metrics, .threshold, .model-source) {
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+  margin: 8px 0 12px;
+}
+
+.simulators-lab #run-error {
+  color: var(--crit);
+}
+
+.simulators-lab :is(.telemetry, .humanoid-metrics) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-2);
+}
+
+.simulators-lab .metric {
+  min-width: 0;
+  margin: 0;
+  padding: 12px var(--lab-inset);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.simulators-lab .metric:nth-child(4) {
+  border-right: 0;
+}
+
+.simulators-lab .metric dt,
+.simulators-lab .signal-label {
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+}
+
+.simulators-lab .metric dd {
+  margin: 0;
+  color: var(--amber-hi);
+  font: 400 clamp(1.02rem, 2vw, 1.65rem)/1.4 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.simulators-lab .metric small {
+  color: var(--bone-2);
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+}
+
+.simulators-lab .signal {
+  min-width: 0;
+  grid-column: 1 / -1;
+  padding: 12px var(--lab-inset) 6px;
+}
+
+.simulators-lab .signal-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.simulators-lab .signal-label i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 6px;
+  background: var(--amber-hi);
+  vertical-align: middle;
+}
+
+.simulators-lab .signal-label i:nth-child(2) {
+  background: var(--ok);
+}
+
+.simulators-lab .signal canvas,
+.simulators-lab #newton-view {
+  display: block;
+  width: 100%;
+}
+
+.simulators-lab .signal canvas {
+  height: 110px;
+}
+
+.simulators-lab #newton-view {
+  height: 315px;
+}
+
+.simulators-lab .model-source {
+  padding-inline: var(--lab-inset);
+}
+
+.simulators-lab .comparison > p {
+  max-width: 82ch;
+  margin: 0;
+  padding: 12px var(--lab-inset);
+  color: var(--bone-2);
+}
+
+.simulators-lab .comparison-scroll {
+  overflow: auto;
+  border-block: 1px solid var(--line);
+}
+
+.simulators-lab .comparison table {
+  min-width: 610px;
+}
+
+.simulators-lab .comparison :is(th, td) {
+  padding: 10px var(--lab-inset);
+  background: transparent;
+}
+
+.simulators-lab .comparison :is(th, td):nth-child(4),
+.simulator-profile .scroll :is(th, td):nth-child(4) {
+  display: table-cell;
+}
+
+.simulators-lab .comparison td {
+  font-family: var(--f-mono);
+  white-space: nowrap;
+}
+
+.simulators-lab :is(.library, .method) {
+  margin: var(--lab-space) 0 0;
+}
+
+.simulators-lab :is(.library header > p:last-child, .method > p) {
+  max-width: 72ch;
+  margin: 8px 0 0;
+  color: var(--bone-2);
+}
+
+.simulators-lab .engine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 273px), 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.simulators-lab .engine {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  background: var(--ink-1);
+}
+
+.simulators-lab .engine p {
+  margin: 8px 0 0;
+  color: var(--bone-2);
+  font-size: var(--fs-card-body);
+}
+
+.simulators-lab .engine .mode {
+  margin: 0 0 4px;
+  color: var(--bone-3);
+  font: 400 var(--fs-meta)/1.45 var(--f-sans);
+}
+
+.simulators-lab .engine .sources {
+  padding-left: 0;
+}
+
+.simulator-workbench .intro {
+  max-width: 68ch;
+  margin: 0 0 24px;
+}
+
+.simulator-workbench .intro p:last-child {
+  color: var(--bone-2);
+  font-size: var(--fs-intro);
+}
+
+.simulator-workbench .workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(275px, .85fr);
+  gap: 12px;
+}
+
+.simulator-workbench .workbench > :is(.viewport, #viewport, .panel) {
+  margin: 0;
+  border: 1px solid var(--line-2);
+  background: var(--ink-1);
+}
+
+.simulator-workbench .workbench > :is(.viewport, #viewport) {
+  position: relative;
+  min-height: 365px;
+}
+
+.simulator-workbench .workbench > :is(.viewport, #viewport) canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.simulator-workbench .panel {
+  padding: var(--lab-inset);
+}
+
+.simulator-workbench .panel h2 {
+  padding: 0;
+  border: 0;
+}
+
+.simulator-workbench .panel :is(.presets, .actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.simulator-workbench .panel :is(.presets, .actions) button {
+  flex: 1 1 auto;
+}
+
+.simulator-workbench .panel label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 3px;
+}
+
+.simulator-workbench .panel #status {
+  color: var(--amber-hi);
+  min-height: 1.5em;
+}
+
+.simulator-workbench .panel dl {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulator-workbench .panel dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+
+.simulator-workbench .panel dl :is(dt, dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.simulator-workbench :is(.panel dt, figcaption, .method) {
+  color: var(--bone-2);
+}
+
+.simulator-workbench .method {
+  max-width: 78ch;
+  margin: 24px 0;
+}
+
+.simulator-workbench #view-note {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  margin: 0;
+  padding: 5px 8px;
+  background: var(--ink-0);
+  color: var(--bone-2);
+  font-size: var(--fs-caption);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .simulators-lab :is(.hero, .experiment-body),
+  .simulator-workbench .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simulators-lab .controls {
+    border-left: 0;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .simulator-workbench .workbench > :is(.viewport, #viewport) {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 550px) {
+  .simulators-lab :is(.telemetry, .humanoid-metrics) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simulators-lab .metric:nth-child(2) {
+    border-right: 0;
+  }
+}

@@ -11,6 +11,12 @@ User decision, 2026-11-30, Europe/Madrid. Give simulators a first-class free cat
 - Open a fair comparison only for the same physical question and aligned starting geometry, duration and units. Dynamic interaction, replay inspection and evidence links can share a results interface. Keep a coefficient-of-friction comparison separate from a published performance or fidelity ranking. Report solver friction mixing and contact handling if they differ. Do not compare the Newton level-floor drop as if it were the ramp result.
 - GPU compute, per-user streaming, hosting spend and vendor licences need the applicable entitlement and approved recurring budgets. The existing GitHub Pages site does not execute native or long-lived simulation sessions. A Worker may broker bounded presets to an isolated runner. Engine workers should accept a fixed scenario ID and validated parameters, never arbitrary files, scripts or outbound URLs on a public endpoint. Start with a private CPU runner isolated from catalogue data, and keep experiment submission separate from the catalogue API.
 
+## Master cutover on 30 November 2026
+
+The native Simulators tab now contains twelve simulator records and two related resources. The former fifteen Software rows and their exact enrichment values are preserved on the destination records. Four legacy members that are still software were retained in the Software list. The Software source has 132 canonical entries, 135 memberships and eight versioned profiles. The three older simulator reviews and their comparison continue under Simulators.
+
+Generate the atlas from the same verified workbook export used for Software. Run `node tools/export-simulators.mjs --from <workbook.json>` and the existing scoped Software export. Verify both with `--check --from <workbook.json>` before rebuilding the site. Simulators is published as the source-linked static atlas. Use the existing Software-only Worker import to update the legacy Software table after release. The MCP Worker separately needs the atlas registration in this change.
+
 ## Projection and migrations
 
 1. Re-read the current main and deployed website. Use a feature branch, preserve in-flight PRs, run CI and verify the release independently. Preview artifacts in this handoff use only public sources and original experiments.

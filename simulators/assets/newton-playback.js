@@ -26,15 +26,15 @@ function draw() {
   const z = (meters) => ground - meters * Math.min(230, spacing * 2.5);
   context.font = "12px monospace";
   for (let meter = 0; meter <= 5; meter++) {
-    context.strokeStyle = "#284253";
+    context.strokeStyle = "#35332F";
     context.beginPath();
     context.moveTo(x(meter), 35);
     context.lineTo(x(meter), ground + 8);
     context.stroke();
-    context.fillStyle = "#a6b6c3";
+    context.fillStyle = "#C3BEB6";
     context.fillText(`${meter} m`, x(meter) - 9, ground + 26);
   }
-  context.strokeStyle = "#7896a7";
+  context.strokeStyle = "#AAA49A";
   context.beginPath(); context.moveTo(8, ground); context.lineTo(width - 8, ground); context.stroke();
   if (!trace) return;
 
@@ -43,7 +43,7 @@ function draw() {
   const frame = run.frames[frameIndex];
   const [positionX, , positionZ] = frame.positionM;
 
-  context.strokeStyle = "#71f6e4";
+  context.strokeStyle = "#FFBA5E";
   context.beginPath();
   run.frames.slice(0, frameIndex + 1).forEach(({ positionM }, index) => {
     const horizontal = x(positionM[0]), vertical = z(positionM[2]);
@@ -51,7 +51,7 @@ function draw() {
     else context.lineTo(horizontal, vertical);
   });
   context.stroke();
-  context.fillStyle = "#ffc28b";
+  context.fillStyle = "#EAE6DD";
   const [halfX, , halfZ] = trace.setup.halfExtentsM;
   const boxWidth = x(halfX) - x(0);
   const boxHeight = z(0) - z(halfZ);

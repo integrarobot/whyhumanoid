@@ -16,7 +16,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { DATASETS } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
 import { ENRICHMENT_HEADERS, LIST_HEADERS, SOFTWARE_HEADERS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment } from '../server/src/catalogue/software-enrichment.js';
-import { movedSoftware, remainingSoftware, simulatorsAtlas } from './simulators-view.mjs';
+import { movedSoftware, remainingSoftware, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
 import { buildSoftwareAtlas, BASELINE_PROFILE_IDS } from './export-software.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -42,9 +42,9 @@ function legacyTab(dir = historic) {
   // The ranks the published lists skip, in order, are the reported rows, in sheet order; a jump in the sheet row is a
   // blank row of the lists (sheet row 124 on 30 Nov 2026), reproduced as such.
   const reported = [...reconciliation.excluded, ...reconciliation.merged].sort((a, b) => a.sheet_row - b.sheet_row);
-  const max = Math.max(...preview.rows.map((r) => r._row)) + reported.filter((x) => x.sheet_row > Math.max(...preview.rows.map((r) => r._row))).length;
+  const max = byRank.size + reported.length;
   const skipped = [];
-  for (let rank = 1; rank <= max; rank += 1) if (!byRank.get(rank)?.software) skipped.push(rank);
+  for (let rank = 1; rank <= max; rank += 1) if (!byRank.has(rank)) skipped.push(rank);
   const atRank = new Map(skipped.map((rank, i) => [rank, reported[i]]));
   const rows = [];
   for (let rank = 1; rank <= max; rank += 1) {
@@ -58,7 +58,7 @@ function legacyTab(dir = historic) {
     else if (x?.into_name) {
       const into = preview.rows.find((r) => r.list === x.into_list && r.name === x.into_name);
       [row[0], row[1], row[2]] = [x.name, into.url, x.description === 'identical' ? into.description : into.other_descriptions[0]];
-    } else throw new Error(`no published row for rank ${rank}`);
+    } else if (!at.world_model) throw new Error(`no published row for rank ${rank}`);
     if (at.world_model) [row[4], row[5]] = [at.world_model.name, at.world_model.url];
     rows.push(row);
   }
@@ -341,7 +341,7 @@ test('pages: the published atlas is the build of the published directory and enr
   assert.equal(atlas.counts.memberships, livePreview.rows.length);
   assert.equal(atlas.counts.entries, livePreview.rows.filter((r) => r.canonical !== false).length);
   assert.equal(new Set(atlas.entries.map((e) => e.identity)).size, atlas.counts.entries);
-  for (const id of BASELINE_PROFILE_IDS) assert.ok(atlas.profiles.some((p) => p.id === id), id);
+  for (const id of BASELINE_PROFILE_IDS) assert.ok([...atlas.profiles, ...versionedSimulatorReviews().profiles].some((p) => p.id === id), id);
   assert.equal(atlas.profiles.length, new Set(read('data/software/enrichment.json').rows.map((r) => r[7]).filter(Boolean)).size);
 });
 
@@ -452,7 +452,7 @@ test('pages: counts are of distinct entries, so a secondary list membership on i
 
 test('pages: profiles keep every fact, kind, source and scope, including moved simulator reviews', { skip: !published }, () => {
   const atlas = read('data/software/atlas.json');
-  for (const p of atlas.profiles) {
+  for (const p of [...atlas.profiles, ...versionedSimulatorReviews().profiles]) {
     const oldPath = `/software/${p.id}/`;
     const path = movedSoftware.get(oldPath) ?? oldPath;
     const page = html(`${path.slice(1)}index.html`);
@@ -471,7 +471,7 @@ test('pages: profiles keep every fact, kind, source and scope, including moved s
 
 test('pages: the comparison shows both profiles cell by cell with sources, Gazebo only as the same group', { skip: !published }, () => {
   const atlas = read('data/software/atlas.json');
-  const c = atlas.comparisons[0];
+  const c = versionedSimulatorReviews().comparisons[0];
   assert.match(html('software/compare/isaac-sim-vs-genesis/index.html'), /This page has moved/);
   const page = html('simulators/compare/isaac-sim-vs-genesis/index.html');
   for (const r of c.rows) for (const id of c.profile_ids) {
@@ -505,7 +505,7 @@ test('refresh contract: --check --from fails on any unpublished A:F or H:W chang
   assert.equal((await runExportCli(tab(rows))).status, 0);
   // H:W only: a profile summary corrected in the workbook.
   const changed = clone(rows);
-  const g = changed.findIndex((r) => r[7] === 'gazebo');
+  const g = changed.findIndex((r) => r[7] === 'foxglove');
   changed[g][11] = `${changed[g][11]} Corrected.`;
   const r = await runExportCli(tab(changed));
   assert.equal(r.status, 1);

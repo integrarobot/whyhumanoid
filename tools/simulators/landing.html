@@ -19,27 +19,27 @@
     <header class="hero">
       <div>
         <p class="eyebrow kicker">Simulators <span class="badge">Free</span></p>
-        <h1>Robotics Simulation Lab</h1>
+        <h1>Robotics simulation lab</h1>
         <p>Run a physics experiment, change the conditions and watch what the engine computes. Then explore the tools behind robot training, control and virtual test environments.</p>
       </div>
       <aside class="hero-note"><strong>Can this surface hold?</strong><p>A robot relies on the answer every time a foot lands or a gripper takes a load. Start with one object, one slope and a question you can test.</p></aside>
     </header>
     <section id="humanoid" class="experiment humanoid" aria-labelledby="humanoid-title">
       <div class="experiment-header">
-        <div><p class="eyebrow">ARTICULATED DYNAMICS</p><h2 id="humanoid-title">Perturb a humanoid.</h2></div>
+        <div><p class="eyebrow">Articulated dynamics</p><h2 id="humanoid-title">Perturb Calvin</h2></div>
         <div id="humanoid-status" class="status" role="status">MuJoCo · starts on demand</div>
       </div>
       <div class="experiment-body">
-        <div class="viewer"><div id="humanoid-view" class="viewport" aria-label="Official MuJoCo humanoid model, rendered from simulated body geometry"></div>
-          <div class="viewer-caption"><span id="humanoid-state">Google DeepMind example model</span><span>WORLD Z UP</span></div>
+        <div class="viewer"><div id="humanoid-view" class="viewport" aria-label="Calvin-inspired illustration animated with MuJoCo dynamics"></div>
+          <div class="viewer-caption"><span id="humanoid-state">Calvin-inspired illustration</span><span>Z up</span></div>
         </div>
         <div class="controls">
-          <p class="eyebrow">IMPULSE SETUP</p>
+          <p class="eyebrow">Impulse setup</p>
           <p>Apply a short horizontal force to the torso. Compare zero motor input with a controller that holds the initial joint angles.</p>
           <label for="humanoid-force"><span>Torso force</span><output id="humanoid-force-value" for="humanoid-force">180 N</output></label>
           <input type="range" id="humanoid-force" min="0" max="400" step="10" value="180">
           <label for="humanoid-hold" class="check"><input type="checkbox" id="humanoid-hold" checked> Hold initial joint angles</label>
-          <button id="humanoid-run" class="primary" type="button">Run humanoid</button>
+          <button id="humanoid-run" class="primary" type="button">Run experiment</button>
           <button id="humanoid-reset" type="button" disabled>Reset pose</button>
           <p class="threshold">The controller uses joint angles and velocities. It does not use balance or stepping control.</p>
         </div>
@@ -50,21 +50,21 @@
         <dl class="metric"><dt>Torso tilt</dt><dd id="humanoid-tilt">0°</dd></dl>
         <dl class="metric"><dt>Contacts</dt><dd id="humanoid-contacts">0</dd></dl>
       </div>
-      <p class="model-source"><a href="https://github.com/google-deepmind/mujoco/blob/4.0.1/model/humanoid/humanoid.xml">Official model and licence</a> · 21 actuated joints · Force applied at 0.15–0.23 seconds.</p>
+      <p class="model-source">The Calvin-40 illustration is adapted from the <a href="/components/#explore">Components explorer</a>. <a href="https://github.com/google-deepmind/mujoco/blob/4.0.1/model/humanoid/humanoid.xml">MuJoCo’s example humanoid</a> supplies joint motion and contact physics for this experiment.</p>
     </section>
     <section id="experiment" class="experiment" aria-labelledby="experiment-title">
       <div class="experiment-header">
-        <div><p class="eyebrow">PHYSICS LAB</p><h2 id="experiment-title">The friction threshold</h2></div>
+        <div><p class="eyebrow">Physics lab</p><h2 id="experiment-title">The friction threshold</h2></div>
         <div class="status" id="engine-status" role="status">MuJoCo · starts on first run</div>
       </div>
       <div class="experiment-body">
         <div class="viewer">
           <div id="viewport" class="viewport" aria-label="3D scene showing a cube on a sloped surface"></div>
-          <div class="viewer-caption"><span id="run-state">Initial conditions</span><span>WORLD Z UP · SI UNITS</span></div>
+          <div class="viewer-caption"><span id="run-state">Initial conditions</span><span>Z up · SI units</span></div>
           <noscript><p>Enable JavaScript to run MuJoCo and inspect the 3D scene. The experiment and engine documentation remain available below.</p></noscript>
         </div>
         <div class="controls">
-          <p class="eyebrow">EXPERIMENT SETUP</p>
+          <p class="eyebrow">Experiment setup</p>
           <div class="presets" aria-label="Starting conditions">
             <button type="button" data-preset="slide">Slip</button>
             <button type="button" data-preset="grip">Grip</button>
@@ -94,7 +94,7 @@
     </section>
     <section id="comparison" class="comparison experiment" aria-labelledby="comparison-title">
       <div class="experiment-header">
-        <div><p class="eyebrow">CONTROLLED COMPARISON</p><h2 id="comparison-title">One ramp, three engines.</h2></div>
+        <div><p class="eyebrow">Controlled comparison</p><h2 id="comparison-title">One ramp, three engines</h2></div>
       </div>
       <p>Signed downslope travel after 1.2 s. Each engine ran the same geometry and initial conditions at a 20° slope. Solver and friction rules remain engine-specific.</p>
       <div class="comparison-scroll" tabindex="0" aria-label="Recorded downslope results by friction coefficient">
@@ -111,16 +111,16 @@
     </section>
     <section id="newton" class="experiment recording" aria-labelledby="newton-title">
       <div class="experiment-header">
-        <div><p class="eyebrow">NEWTON EXPERIMENT</p><h2 id="newton-title">Drop, contact, slide.</h2></div>
+        <div><p class="eyebrow">Newton experiment</p><h2 id="newton-title">Drop, contact, slide</h2></div>
         <div class="status">Recorded on CPU · Newton 1.1.0</div>
       </div>
       <div class="experiment-body">
         <div class="viewer">
           <canvas id="newton-view" height="300" aria-label="Side projection of a recorded Newton block sliding on a level surface"></canvas>
-          <div class="viewer-caption"><span id="newton-state" role="status">Load trace to inspect the run</span><span>SIDE VIEW · METRES</span></div>
+          <div class="viewer-caption"><span id="newton-state" role="status">Load trace to inspect the run</span><span>Side view · metres</span></div>
         </div>
         <div class="controls">
-          <p class="eyebrow">VERIFIED TRACE</p>
+          <p class="eyebrow">Verified trace</p>
           <p>Same starting speed and drop height. Four measured outcomes, changing only the friction setting in the recorded scene.</p>
           <button id="load-newton" class="primary" type="button">Load Newton traces</button>
           <div id="newton-controls" hidden>
@@ -135,12 +135,12 @@
       </div>
     </section>
     <section id="engines" class="library" aria-labelledby="library-title">
-      <header><p class="eyebrow">ENGINE LIBRARY</p><h2 id="library-title">Choose what to simulate.</h2><p>Compare the engine, workflow and execution requirements behind each simulator.</p></header>
+      <header><p class="eyebrow">Engine library</p><h2 id="library-title">Choose what to simulate</h2><p>Compare the engine, workflow and execution requirements behind each simulator.</p></header>
       <div id="engine-grid" class="engine-grid"></div>
       <noscript><p><a href="https://mujoco.org/">MuJoCo</a> · <a href="https://newton-physics.github.io/newton/stable/">Newton</a> · <a href="https://docs.isaacsim.omniverse.nvidia.com/">Isaac Sim</a> · <a href="https://genesis-world.readthedocs.io/">Genesis World</a> · <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic</a></p></noscript>
     </section>
     <section id="method" class="method">
-      <header><p class="eyebrow">EXPERIMENT METHOD</p><h2>What did we measure?</h2></header>
+      <header><p class="eyebrow">Experiment method</p><h2>What did we measure?</h2></header>
       <p>A 0.20 kg cube, 12 cm on each side, starts 2 mm above a rigid ramp. MuJoCo integrates 600 steps of 2 ms under Earth gravity. Downslope travel projects the centre of mass displacement onto the ramp axis. The ideal sticking threshold is the tangent of the ramp angle. Solver settings, contact geometry and friction rules affect the measured outcome.</p>
       <p>The previous run stays in the chart to compare one changed condition at a time. JSON exports include the input, the MuJoCo version, the scene XML and every recorded step. The scene tests passive contact. It gives no estimate of robot grip performance by itself.</p>
       <p><a href="https://mujoco.readthedocs.io/en/4.0.1/computation/index.html">MuJoCo computation and contacts</a> · <a href="https://github.com/google-deepmind/mujoco/tree/4.0.1/wasm">MuJoCo WebAssembly bindings</a></p>

@@ -35,6 +35,8 @@ export function simulatorsAtlas() {
   return atlas;
 }
 
+export const versionedSimulatorReviews = () => JSON.parse(read("data/simulators/versioned-reviews.json"));
+
 export const simulatorPath = (slug) => `/simulators/${slug}/`;
 export const experimentPaths = {
   mujoco: ["/simulators/#humanoid", "Run the MuJoCo experiment", "Runs in your browser"],
@@ -64,7 +66,7 @@ export function simulatorProfile(record, reviewedAt) {
   const fact = ({ text, sourceIds }) => `${escape(text)} ${sourceIds.map((id) =>
     `<a href="#source-${sources.get(id)}" aria-label="Source ${sources.get(id)}">[${sources.get(id)}]</a>`).join(" ")}`;
   const runtime = experimentPaths[record.slug];
-  return `<article class="entity">
+  return `<article class="entity simulator-profile">
 <p class="kicker">${escape(record.type)}</p><h1>${escape(record.name)}</h1>
 <p class="meta">${escape(record.providers.join(" · "))} · Sources reviewed ${escape(reviewedAt)}</p>
 <p class="lede">${fact(record.functioning)}</p>
@@ -93,14 +95,18 @@ ${runtime ? `<p class="sources"><a href="${escape(runtime[0])}">${escape(runtime
     .replace('<div id="engine-grid" class="engine-grid"></div>', `<div id="engine-grid" class="engine-grid">${cards}</div>`)
     .replaceAll('./assets/', '/simulators/assets/')
     .replaceAll('./native/', '/simulators/labs/native/').trim()}
-<section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · <a href="https://github.com/knmcguire/best-of-robot-simulators">Best of Robot Simulators</a> · <a href="https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place">Google AI Studio pick-and-place demo</a></p></section>
+<section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · ${(atlas.resources ?? []).map(({ url, name }) => `<a href="${escape(url)}">${escape(name)}</a>`).join(" · ")}</p></section>
 </div>`;
 }
 
 export function simulatorLabPage(name) {
   const prototype = read(`tools/simulators/${name}.html`);
-  if (!prototype.includes("<!doctype html>")) throw new Error(`Invalid ${name} lab page.`);
-  return prototype.replace(/<head>/i, `<head>\n  <link rel="canonical" href="https://whyhumanoid.com/simulators/labs/${name}/">`);
+  const [, title] = prototype.match(/<title>([^<]+)<\/title>/) ?? [];
+  const [, description] = prototype.match(/<meta name="description" content="([^"]+)">/) ?? [];
+  const [, body] = prototype.match(/<main>([\s\S]*?)<\/main>/) ?? [];
+  if (!title || !description || !body) throw new Error(`Invalid ${name} lab page.`);
+  const head = prototype.match(/<(?:link rel="stylesheet"[^>]+>|script [^>]+><\/script>)/g)?.join("\n") ?? "";
+  return { title, description, head, body: `<div class="simulator-workbench simulator-${name}">${body.trim()}</div>` };
 }
 
 const legacySimulatorNames = new Map([

@@ -1,0 +1,1291 @@
+{
+  "tasks": [
+    {
+      "id": "simulation",
+      "label": "Simulate robots",
+      "definition": "Simulation environments, engines, simulation assets and explicit simulation tools; a model merely trained in simulation is not automatically a simulator.",
+      "count": 23
+    },
+    {
+      "id": "robot-learning",
+      "label": "Train robot models",
+      "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
+      "count": 61
+    },
+    {
+      "id": "motion-control",
+      "label": "Control motion",
+      "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
+      "count": 60
+    },
+    {
+      "id": "data-collection",
+      "label": "Collect and prepare data",
+      "definition": "Robot data collection, annotation, datasets, synthetic data and teleoperation workflows.",
+      "count": 20
+    },
+    {
+      "id": "fleet-operations",
+      "label": "Operate and inspect fleets",
+      "definition": "Explicit fleet management, mission orchestration or fleet-data operations. OSMO workload orchestration is excluded from this task.",
+      "count": 5
+    },
+    {
+      "id": "development",
+      "label": "Develop robot software",
+      "definition": "Frameworks, SDKs, IDEs, authoring tools and development/testing infrastructure.",
+      "count": 26
+    },
+    {
+      "id": "evaluation-safety",
+      "label": "Evaluate behaviour",
+      "definition": "Explicit benchmarks, evaluation tools and failure detection. Compliance-control research alone is not a safety certification.",
+      "count": 6
+    }
+  ],
+  "types": [
+    {
+      "id": "model",
+      "count": 17,
+      "label": "Model"
+    },
+    {
+      "id": "framework",
+      "count": 25,
+      "label": "Framework or library"
+    },
+    {
+      "id": "simulator",
+      "count": 9,
+      "label": "Simulator"
+    },
+    {
+      "id": "simulation-asset",
+      "count": 2,
+      "label": "Simulation asset"
+    },
+    {
+      "id": "data-tool",
+      "count": 6,
+      "label": "Data tool"
+    },
+    {
+      "id": "operations-platform",
+      "count": 4,
+      "label": "Operations platform"
+    },
+    {
+      "id": "company",
+      "count": 20,
+      "label": "Company"
+    },
+    {
+      "id": "research-project",
+      "count": 11,
+      "label": "Research project"
+    },
+    {
+      "id": "research-paper",
+      "count": 2,
+      "label": "Research paper"
+    },
+    {
+      "id": "hardware-project",
+      "count": 4,
+      "label": "Hardware project"
+    },
+    {
+      "id": "directory",
+      "count": 1,
+      "label": "Directory or list"
+    },
+    {
+      "id": "unknown",
+      "count": 50,
+      "label": "Type not established"
+    }
+  ],
+  "access_tags": [
+    {
+      "id": "source-code",
+      "label": "Source code",
+      "count": 9
+    },
+    {
+      "id": "sdk-source-code",
+      "label": "SDK source code",
+      "count": 1
+    },
+    {
+      "id": "package",
+      "label": "Installable package",
+      "count": 5
+    },
+    {
+      "id": "cli",
+      "label": "Command-line client",
+      "count": 2
+    },
+    {
+      "id": "application",
+      "label": "Application download",
+      "count": 2
+    },
+    {
+      "id": "hosted-service",
+      "label": "Hosted service",
+      "count": 2
+    },
+    {
+      "id": "self-hosted",
+      "label": "Self-hosted option",
+      "count": 2
+    },
+    {
+      "id": "model-weights",
+      "label": "Model weights",
+      "count": 3
+    },
+    {
+      "id": "gated-dependency",
+      "label": "Gated dependency",
+      "count": 1
+    }
+  ],
+  "relationships": [
+    {
+      "id": "simulation-example",
+      "label": "Simulation example",
+      "classes": [
+        "virtual"
+      ]
+    },
+    {
+      "id": "simulation-asset",
+      "label": "Simulation asset",
+      "classes": [
+        "virtual"
+      ]
+    },
+    {
+      "id": "documented-simulation-model",
+      "label": "Documented simulation model",
+      "classes": [
+        "virtual"
+      ]
+    },
+    {
+      "id": "documented-hardware-integration",
+      "label": "Documented hardware integration",
+      "classes": [
+        "hardware"
+      ]
+    },
+    {
+      "id": "documented-hardware-and-simulation-integration",
+      "label": "Documented hardware and simulation integration",
+      "classes": [
+        "hardware",
+        "virtual"
+      ]
+    },
+    {
+      "id": "documented-hardware-integration-with-feature-limits",
+      "label": "Documented hardware integration, with feature limits",
+      "classes": [
+        "hardware"
+      ]
+    },
+    {
+      "id": "documented-embodiment-and-provider-demo",
+      "label": "Documented embodiment and provider demonstration",
+      "classes": [
+        "hardware",
+        "demo"
+      ]
+    },
+    {
+      "id": "published-adapted-checkpoint",
+      "label": "Published adapted checkpoint",
+      "classes": [
+        "checkpoint"
+      ]
+    },
+    {
+      "id": "simulation-assets-and-provider-hardware-demo",
+      "label": "Simulation assets and provider hardware demonstration",
+      "classes": [
+        "virtual",
+        "demo"
+      ]
+    }
+  ],
+  "relation_classes": [
+    {
+      "id": "virtual",
+      "label": "Virtual asset or simulation",
+      "count": 4
+    },
+    {
+      "id": "hardware",
+      "label": "Documented hardware integration",
+      "count": 2
+    },
+    {
+      "id": "demo",
+      "label": "Provider demonstration on a physical robot",
+      "count": 2
+    },
+    {
+      "id": "checkpoint",
+      "label": "Published adapted checkpoint",
+      "count": 1
+    }
+  ],
+  "fact_sections": [
+    {
+      "id": "purpose",
+      "label": "Purpose"
+    },
+    {
+      "id": "best_for",
+      "label": "Best for"
+    },
+    {
+      "id": "requirements",
+      "label": "Requirements"
+    },
+    {
+      "id": "availability",
+      "label": "Access"
+    },
+    {
+      "id": "license",
+      "label": "Licence scope"
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence"
+    },
+    {
+      "id": "limitations",
+      "label": "Limits"
+    }
+  ],
+  "fact_kinds": [
+    {
+      "id": "documented",
+      "label": "Documented"
+    },
+    {
+      "id": "editorial-inference",
+      "label": "Editorial inference"
+    },
+    {
+      "id": "not-verified",
+      "label": "Not verified"
+    },
+    {
+      "id": "research-demo",
+      "label": "Research demonstration"
+    },
+    {
+      "id": "provider-claim",
+      "label": "Provider claim"
+    }
+  ],
+  "scope_relationships": [
+    {
+      "id": "versioned-profile-of-catalogue-resource",
+      "label": "Versioned profile of this catalogue entry"
+    },
+    {
+      "id": "specific-model-release-related-to-catalogue-entry",
+      "label": "Named model or release related to this catalogue entry"
+    }
+  ],
+  "groups": [
+    {
+      "id": "simulation-environment",
+      "label": "Simulation environments",
+      "profile_ids": [
+        "isaac-sim",
+        "genesis",
+        "gazebo"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "isaac-sim-vs-genesis",
+      "group": "simulation-environment",
+      "profile_ids": [
+        "isaac-sim",
+        "genesis"
+      ],
+      "title": "Isaac Sim vs Genesis World: which simulation workflow fits your project?",
+      "reviewed_at": "2026-11-30",
+      "scope": "Isaac Sim 6.2 documentation; Genesis World v1.4.7 package metadata and licence, supplemented by its rolling documentation. This is a documented feature comparison. Neither installation nor a shared performance benchmark was run.",
+      "sources": [
+        {
+          "id": "isaac-version-file",
+          "url": "https://raw.githubusercontent.com/isaac-sim/IsaacSim/release/6.3/VERSION",
+          "title": "Isaac Sim release/6.3 VERSION file",
+          "accessed": "2026-11-30",
+          "locator": "Version string"
+        },
+        {
+          "id": "genesis-main-metadata",
+          "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/main/pyproject.toml",
+          "title": "Genesis World main-branch package metadata",
+          "accessed": "2026-11-30",
+          "locator": "project.version"
+        }
+      ],
+      "decision": [
+        {
+          "profile": "isaac-sim",
+          "lead": "Investigate Isaac Sim first",
+          "text": "when your project needs the documented combination of Omniverse scenes, RTX sensor simulation, synthetic-data workflows and NVIDIA robotics tooling. Confirm that your workstation meets its requirements and that the assets you need have suitable terms.",
+          "kind": "editorial-inference",
+          "cites": [
+            {
+              "owner": "isaac-sim",
+              "id": "isaac-repo",
+              "url": "https://github.com/isaac-sim/IsaacSim",
+              "title": "NVIDIA Isaac Sim repository",
+              "accessed": "2026-11-30",
+              "locator": "README: overview, workflows and installation"
+            },
+            {
+              "owner": "isaac-sim",
+              "id": "isaac-requirements",
+              "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html",
+              "title": "Isaac Sim requirements",
+              "accessed": "2026-11-30",
+              "locator": "x86 minimum specifications and notes"
+            }
+          ]
+        },
+        {
+          "profile": "genesis",
+          "lead": "Investigate Genesis World first",
+          "text": "when you want a Python simulation environment you can inspect and extend, or need to explore CPU, Apple Silicon or AMD backends. Verify the exact backend and optional solver you plan to use: the current installation guide marks AMD simulation experimental.",
+          "kind": "editorial-inference",
+          "cites": [
+            {
+              "owner": "genesis",
+              "id": "genesis-repo",
+              "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+              "title": "Genesis World repository",
+              "accessed": "2026-11-30",
+              "locator": "README: project layers, runnable examples, installation"
+            },
+            {
+              "owner": "genesis",
+              "id": "genesis-install",
+              "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
+              "title": "Genesis World installation",
+              "accessed": "2026-11-30",
+              "locator": "Prerequisites, backend matrix and optional IPC coupler"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "criterion": "Main documented workflow",
+          "cells": {
+            "isaac-sim": {
+              "text": "Virtual robot scenes, physics, sensor simulation, ROS integration and synthetic-data generation.",
+              "cites": [
+                {
+                  "owner": "isaac-sim",
+                  "id": "isaac-repo",
+                  "url": "https://github.com/isaac-sim/IsaacSim",
+                  "title": "NVIDIA Isaac Sim repository",
+                  "accessed": "2026-11-30",
+                  "locator": "README: overview, workflows and installation"
+                }
+              ]
+            },
+            "genesis": {
+              "text": "Programmable robotics simulation with physics solvers, rendering, control examples and parallel environments.",
+              "cites": [
+                {
+                  "owner": "genesis",
+                  "id": "genesis-repo",
+                  "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+                  "title": "Genesis World repository",
+                  "accessed": "2026-11-30",
+                  "locator": "README: project layers, runnable examples, installation"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criterion": "Development environment",
+          "cells": {
+            "isaac-sim": {
+              "text": "Omniverse-based application with robot import, extensions and programming workflows.",
+              "cites": [
+                {
+                  "owner": "isaac-sim",
+                  "id": "isaac-repo",
+                  "url": "https://github.com/isaac-sim/IsaacSim",
+                  "title": "NVIDIA Isaac Sim repository",
+                  "accessed": "2026-11-30",
+                  "locator": "README: overview, workflows and installation"
+                }
+              ]
+            },
+            "genesis": {
+              "text": "Python package; v1.4.7 metadata requires Python 3.12 to 3.14, with PyTorch installed for the target platform.",
+              "cites": [
+                {
+                  "owner": "genesis",
+                  "id": "genesis-package",
+                  "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/v1.4.7/pyproject.toml",
+                  "title": "Genesis World v1.4.7 package metadata",
+                  "accessed": "2026-11-30",
+                  "locator": "project.version and requires-python"
+                },
+                {
+                  "owner": "genesis",
+                  "id": "genesis-install",
+                  "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
+                  "title": "Genesis World installation",
+                  "accessed": "2026-11-30",
+                  "locator": "Prerequisites, backend matrix and optional IPC coupler"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criterion": "Hardware and platform gate",
+          "cells": {
+            "isaac-sim": {
+              "text": "Current x86 requirements list Ubuntu 22.04/24.04 or Windows 11 and a minimum of 32 GB RAM. GPUs without RT Cores are unsupported; containers are Linux-only.",
+              "cites": [
+                {
+                  "owner": "isaac-sim",
+                  "id": "isaac-requirements",
+                  "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html",
+                  "title": "Isaac Sim requirements",
+                  "accessed": "2026-11-30",
+                  "locator": "x86 minimum specifications and notes"
+                }
+              ]
+            },
+            "genesis": {
+              "text": "Current docs list CPU, NVIDIA CUDA, AMD ROCm and Apple Metal. AMD simulation is experimental; optional IPC needs an NVIDIA GPU on Linux/Windows x86.",
+              "cites": [
+                {
+                  "owner": "genesis",
+                  "id": "genesis-install",
+                  "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
+                  "title": "Genesis World installation",
+                  "accessed": "2026-11-30",
+                  "locator": "Prerequisites, backend matrix and optional IPC coupler"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criterion": "Source licence",
+          "cells": {
+            "isaac-sim": {
+              "text": "Apache-2.0 for repository code. Kit SDK, additional components and 3D materials have separate terms.",
+              "cites": [
+                {
+                  "owner": "isaac-sim",
+                  "id": "isaac-license",
+                  "url": "https://raw.githubusercontent.com/isaac-sim/IsaacSim/release/6.3/LICENSE",
+                  "title": "Isaac Sim repository licence",
+                  "accessed": "2026-11-30",
+                  "locator": "Opening licence scope, additional software and materials"
+                }
+              ]
+            },
+            "genesis": {
+              "text": "Apache-2.0 for the reviewed v1.4.7 source. That establishes the code licence, not the terms of every imported asset.",
+              "cites": [
+                {
+                  "owner": "genesis",
+                  "id": "genesis-license",
+                  "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/v1.4.7/LICENSE",
+                  "title": "Genesis World v1.4.7 licence",
+                  "accessed": "2026-11-30",
+                  "locator": "Apache License 2.0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criterion": "Concrete robot evidence in this review",
+          "cells": {
+            "isaac-sim": {
+              "text": "Official Unitree G1 and H1 simulation asset listings. These are virtual representations.",
+              "cites": [
+                {
+                  "owner": "isaac-sim",
+                  "id": "isaac-humanoids",
+                  "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/assets/usd_assets_robots_humanoid.html",
+                  "title": "Humanoid robot assets",
+                  "accessed": "2026-11-30",
+                  "locator": "Unitree: H1, G1_23dof and G1"
+                }
+              ]
+            },
+            "genesis": {
+              "text": "Official Franka Panda simulation-control tutorial. This establishes a simulated example.",
+              "cites": [
+                {
+                  "owner": "genesis",
+                  "id": "genesis-control",
+                  "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/getting_started/control_your_robot.html",
+                  "title": "Genesis World: Control your robot",
+                  "accessed": "2026-11-30",
+                  "locator": "Franka scene, joint control and force limits"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criterion": "What still needs your own test",
+          "editorial": true,
+          "cells": {
+            "isaac-sim": {
+              "text": "Scene fit, memory use, sensor behaviour, robot-model calibration and the real system's integration.",
+              "cites": []
+            },
+            "genesis": {
+              "text": "Required backend and solver support, model behaviour, rendering and the real system's integration.",
+              "cites": []
+            }
+          }
+        }
+      ],
+      "editorial_row_note": "The final row is an editorial evaluation plan, not a finding that either simulator has passed those checks.",
+      "selection_test": [
+        "Try the same small task in each candidate: load your robot model, reproduce the sensors you need and run one representative controller. Record installation effort, feature gaps, memory and execution time under the same scene and hardware conditions. The absence of a shared test in this review prevents a defensible speed or accuracy ranking.",
+        "A robot asset or successful simulation does not establish successful transfer to the physical robot. The decision is which environment best supports your next experiment and integration work."
+      ],
+      "version_notes": [
+        {
+          "text": "The current Isaac Sim release notes describe 6.2.0, while the default repository branch is release/6.3 and its VERSION file reports 6.2.0-rc.14. The branch name is not a stable-release claim.",
+          "cites": [
+            {
+              "owner": "isaac-sim",
+              "id": "isaac-release-notes",
+              "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/overview/release_notes.html",
+              "title": "Isaac Sim release notes",
+              "accessed": "2026-11-30",
+              "locator": "6.2.0 release notes"
+            },
+            {
+              "owner": "comparison",
+              "id": "isaac-version-file",
+              "url": "https://raw.githubusercontent.com/isaac-sim/IsaacSim/release/6.3/VERSION",
+              "title": "Isaac Sim release/6.3 VERSION file",
+              "accessed": "2026-11-30",
+              "locator": "Version string"
+            }
+          ]
+        },
+        {
+          "text": "Genesis main-branch metadata reads 1.5.0 while the reviewed release tag is v1.4.7. This comparison keeps the tag and the rolling-documentation scope; main is not substituted for the pinned version.",
+          "cites": [
+            {
+              "owner": "genesis",
+              "id": "genesis-release",
+              "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.4.7",
+              "title": "Genesis World v1.4.7 release",
+              "accessed": "2026-11-30",
+              "locator": "Versioned release and fixes"
+            },
+            {
+              "owner": "comparison",
+              "id": "genesis-main-metadata",
+              "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/main/pyproject.toml",
+              "title": "Genesis World main-branch package metadata",
+              "accessed": "2026-11-30",
+              "locator": "project.version"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "gazebo",
+      "name": "Gazebo Harmonic",
+      "provider": "Open Robotics and Gazebo contributors",
+      "version_scope": "Gazebo Harmonic LTS, including Gazebo Sim 8; reviewed 2026-11-30. This profile does not describe Gazebo Classic.",
+      "summary": "An open robotics simulator for constructing worlds, modelling sensors and testing robot software, with documented ROS 2 integration.",
+      "resource_type_label": "Simulator",
+      "filter_type": "simulator",
+      "task_ids": [
+        "simulation",
+        "development",
+        "evaluation-safety"
+      ],
+      "classification_source_ids": [
+        "gazebo-repo"
+      ],
+      "scope_relationship": "versioned-profile-of-catalogue-resource",
+      "access_tags": [
+        "source-code",
+        "package"
+      ],
+      "facts": {
+        "purpose": [
+          {
+            "text": "Combines physics, rendering and sensor models with a graphical interface, plugins and message-based interfaces.",
+            "kind": "documented",
+            "source_ids": [
+              "gazebo-repo"
+            ]
+          }
+        ],
+        "best_for": [
+          {
+            "text": "Teams developing ROS 2 robot software who need repeatable virtual worlds and want a simulator release aligned with their ROS distribution.",
+            "kind": "editorial-inference",
+            "source_ids": [
+              "gazebo-ros",
+              "gazebo-start"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Harmonic binary packages are provided for Ubuntu 22.04 and 24.04. The documented official pairing for ROS 2 Jazzy is Gazebo Harmonic.",
+            "kind": "documented",
+            "source_ids": [
+              "gazebo-install",
+              "gazebo-ros"
+            ]
+          },
+          {
+            "text": "Custom worlds and robot models use SDFormat; users can operate through tools and plugins, while developers can extend C++ libraries.",
+            "kind": "documented",
+            "source_ids": [
+              "gazebo-start"
+            ]
+          }
+        ],
+        "availability": [
+          {
+            "text": "Source and binary installation paths are public. The release schedule lists Harmonic as LTS with end of life in May 2029.",
+            "kind": "documented",
+            "source_ids": [
+              "gazebo-install",
+              "gazebo-releases"
+            ]
+          }
+        ],
+        "license": [
+          {
+            "text": "Gazebo Sim 8 source is Apache-2.0. The simulator code licence does not establish the licence of separately downloaded robot models or worlds.",
+            "kind": "documented",
+            "source_ids": [
+              "gazebo-license"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "text": "Official tutorials explain how to build a simulated robot and connect Gazebo to ROS. This review establishes documented tooling, not a particular humanoid deployment.",
+            "kind": "documented",
+            "source_ids": [
+              "gazebo-start",
+              "gazebo-ros"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Gazebo and ROS releases have specific supported pairings; alternative combinations may require non-official packages or source builds. Harmonic also has installation conflicts with Gazebo Classic by default.",
+            "kind": "documented",
+            "source_ids": [
+              "gazebo-ros",
+              "gazebo-install"
+            ]
+          },
+          {
+            "text": "No named humanoid compatibility or installation benchmark was verified for this profile.",
+            "kind": "not-verified",
+            "source_ids": [
+              "gazebo-start"
+            ]
+          }
+        ]
+      },
+      "robot_relations": [],
+      "sources": [
+        {
+          "id": "gazebo-repo",
+          "url": "https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8/README.md",
+          "title": "Gazebo Sim 8 repository",
+          "accessed": "2026-11-30",
+          "locator": "Overview"
+        },
+        {
+          "id": "gazebo-start",
+          "url": "https://gazebosim.org/docs/harmonic/getstarted/",
+          "title": "Gazebo Harmonic getting started",
+          "accessed": "2026-11-30",
+          "locator": "User/developer workflows and installation choices"
+        },
+        {
+          "id": "gazebo-install",
+          "url": "https://gazebosim.org/docs/harmonic/install_ubuntu/",
+          "title": "Gazebo Harmonic Ubuntu binary installation",
+          "accessed": "2026-11-30",
+          "locator": "Supported Ubuntu versions and Gazebo Classic conflict"
+        },
+        {
+          "id": "gazebo-ros",
+          "url": "https://gazebosim.org/docs/harmonic/ros_installation/",
+          "title": "Installing Gazebo with ROS",
+          "accessed": "2026-11-30",
+          "locator": "Recommended ROS/Gazebo pairings and alternatives"
+        },
+        {
+          "id": "gazebo-releases",
+          "url": "https://gazebosim.org/docs/harmonic/releases/",
+          "title": "Gazebo releases",
+          "accessed": "2026-11-30",
+          "locator": "Release list and Harmonic LTS end of life"
+        },
+        {
+          "id": "gazebo-license",
+          "url": "https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8/LICENSE",
+          "title": "Gazebo Sim 8 licence",
+          "accessed": "2026-11-30",
+          "locator": "Apache License 2.0"
+        }
+      ],
+      "enrichment_id": "swe_a37d09d770bfc34a",
+      "reviewed_at": "2026-11-30",
+      "catalogue": {
+        "list": "software",
+        "name": "Gazebo",
+        "url": "https://gazebosim.org/",
+        "description": "Gazebo: open-source robot simulator (Open Robotics) to iterate on designs and control strategies, widely used with ROS.",
+        "group": "Simulators",
+        "resource_type": "simulator",
+        "task_ids": [
+          "simulation",
+          "development",
+          "evaluation-safety"
+        ]
+      }
+    },
+    {
+      "id": "genesis",
+      "name": "Genesis World",
+      "provider": "Genesis-Embodied-AI contributors",
+      "version_scope": "v1.4.7 code and licence; rolling documentation reviewed on 2026-11-30. Documentation may describe changes beyond that tag.",
+      "summary": "A Python simulation platform for robotics and embodied-AI experiments, with physics solvers, rendering and parallel-environment tools.",
+      "resource_type_label": "Simulator",
+      "filter_type": "simulator",
+      "task_ids": [
+        "simulation",
+        "robot-learning",
+        "motion-control",
+        "development"
+      ],
+      "classification_source_ids": [
+        "genesis-repo"
+      ],
+      "scope_relationship": "versioned-profile-of-catalogue-resource",
+      "access_tags": [
+        "source-code",
+        "package"
+      ],
+      "facts": {
+        "purpose": [
+          {
+            "text": "Provides a programmable simulation interface, physics solvers and robot-control examples for research and development.",
+            "kind": "documented",
+            "source_ids": [
+              "genesis-repo"
+            ]
+          }
+        ],
+        "best_for": [
+          {
+            "text": "Researchers who want to build scripted simulation experiments and inspect or extend the implementation.",
+            "kind": "editorial-inference",
+            "source_ids": [
+              "genesis-repo"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "text": "The v1.4.7 package requires Python 3.12 to 3.14. The installation guide instructs users to install a platform-appropriate PyTorch build first.",
+            "kind": "documented",
+            "source_ids": [
+              "genesis-package",
+              "genesis-install"
+            ]
+          },
+          {
+            "text": "Current docs list CPU, NVIDIA CUDA, AMD ROCm and Apple Metal backends. AMD GPU simulation is marked experimental, especially on Windows.",
+            "kind": "documented",
+            "source_ids": [
+              "genesis-install"
+            ]
+          }
+        ],
+        "availability": [
+          {
+            "text": "Public source, a versioned release and a PyPI package are available. Pin a release and check optional components when reproducing an experiment.",
+            "kind": "documented",
+            "source_ids": [
+              "genesis-release",
+              "genesis-repo"
+            ]
+          }
+        ],
+        "license": [
+          {
+            "text": "The v1.4.7 source licence is Apache-2.0. Imported robot assets and optional dependencies require their own licence checks.",
+            "kind": "documented",
+            "source_ids": [
+              "genesis-license"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "text": "The official control tutorial loads a Franka Panda model and demonstrates simulated position, velocity and force control. This is a simulation example.",
+            "kind": "documented",
+            "source_ids": [
+              "genesis-control"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Cross-platform support varies by backend and optional component. The IPC coupler needs an extra package and an NVIDIA GPU on Linux or Windows x86.",
+            "kind": "documented",
+            "source_ids": [
+              "genesis-install"
+            ]
+          },
+          {
+            "text": "No physical-robot transfer, installation test or like-for-like speed comparison is established by this review.",
+            "kind": "not-verified",
+            "source_ids": [
+              "genesis-control"
+            ]
+          }
+        ]
+      },
+      "robot_relations": [
+        {
+          "robot": "Franka Emika Panda",
+          "relationship": "simulation-example",
+          "evidence": "The official control tutorial loads xml/franka_emika_panda/panda.xml and runs joint-control examples.",
+          "source_ids": [
+            "genesis-control"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "genesis-repo",
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+          "title": "Genesis World repository",
+          "accessed": "2026-11-30",
+          "locator": "README: project layers, runnable examples, installation"
+        },
+        {
+          "id": "genesis-package",
+          "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/v1.4.7/pyproject.toml",
+          "title": "Genesis World v1.4.7 package metadata",
+          "accessed": "2026-11-30",
+          "locator": "project.version and requires-python"
+        },
+        {
+          "id": "genesis-install",
+          "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
+          "title": "Genesis World installation",
+          "accessed": "2026-11-30",
+          "locator": "Prerequisites, backend matrix and optional IPC coupler"
+        },
+        {
+          "id": "genesis-release",
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.4.7",
+          "title": "Genesis World v1.4.7 release",
+          "accessed": "2026-11-30",
+          "locator": "Versioned release and fixes"
+        },
+        {
+          "id": "genesis-license",
+          "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/v1.4.7/LICENSE",
+          "title": "Genesis World v1.4.7 licence",
+          "accessed": "2026-11-30",
+          "locator": "Apache License 2.0"
+        },
+        {
+          "id": "genesis-control",
+          "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/getting_started/control_your_robot.html",
+          "title": "Genesis World: Control your robot",
+          "accessed": "2026-11-30",
+          "locator": "Franka scene, joint control and force limits"
+        }
+      ],
+      "enrichment_id": "swe_137a1098a2cebec3",
+      "reviewed_at": "2026-11-30",
+      "catalogue": {
+        "list": "software",
+        "name": "Genesis",
+        "url": "https://genesis-embodied-ai.github.io/",
+        "description": "Genesis World (formerly Genesis): open-source simulation platform for physical AI combining a multi-physics engine, photo-realistic renderer and cross-platform compiler behind a Python API. Started as an academic project in Dec 2024, now supported by Genesis AI.",
+        "group": null,
+        "resource_type": "simulator",
+        "task_ids": [
+          "simulation",
+          "robot-learning",
+          "motion-control",
+          "development"
+        ]
+      }
+    },
+    {
+      "id": "isaac-sim",
+      "name": "NVIDIA Isaac Sim",
+      "provider": "NVIDIA",
+      "version_scope": "Isaac Sim 6.2 documentation reviewed on 2026-11-30; repository licence checked on release/6.3. No latest-stable or installation-tested claim.",
+      "summary": "A robotics simulation application on Omniverse for building virtual robot scenes, testing sensor and control pipelines, and generating synthetic data.",
+      "resource_type_label": "Simulator",
+      "filter_type": "simulator",
+      "task_ids": [
+        "simulation",
+        "data-collection",
+        "robot-learning",
+        "development"
+      ],
+      "classification_source_ids": [
+        "isaac-repo"
+      ],
+      "scope_relationship": "versioned-profile-of-catalogue-resource",
+      "access_tags": [
+        "source-code",
+        "application"
+      ],
+      "facts": {
+        "purpose": [
+          {
+            "text": "Imports robot descriptions and provides simulated physics, sensors, robot-control interfaces and synthetic-data workflows.",
+            "kind": "documented",
+            "source_ids": [
+              "isaac-repo"
+            ]
+          }
+        ],
+        "best_for": [
+          {
+            "text": "Teams evaluating robot behaviour and perception in virtual scenes, especially when their workflow already uses NVIDIA simulation infrastructure.",
+            "kind": "editorial-inference",
+            "source_ids": [
+              "isaac-repo"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Current x86 requirements list Ubuntu 22.04/24.04 or Windows 11 and 32 GB RAM minimum. GPUs without RT Cores, including A100 and H100, are not supported.",
+            "kind": "documented",
+            "source_ids": [
+              "isaac-requirements"
+            ]
+          },
+          {
+            "text": "Containers are supported on Linux only; online assets and some extensions require internet access.",
+            "kind": "documented",
+            "source_ids": [
+              "isaac-requirements"
+            ]
+          }
+        ],
+        "availability": [
+          {
+            "text": "Public application source and documentation are available. Installation and hardware compatibility must be checked for the chosen release.",
+            "kind": "documented",
+            "source_ids": [
+              "isaac-repo",
+              "isaac-requirements"
+            ]
+          }
+        ],
+        "license": [
+          {
+            "text": "Repository code is Apache-2.0. Omniverse Kit, additional NVIDIA components, models and textures may have separate terms; the code licence does not cover every asset.",
+            "kind": "documented",
+            "source_ids": [
+              "isaac-license"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "text": "Official documentation lists Unitree G1 and H1 simulation assets. An asset listing establishes a simulated representation, not physical-robot deployment.",
+            "kind": "documented",
+            "source_ids": [
+              "isaac-humanoids"
+            ]
+          }
+        ],
+        "limitations": [
+          {
+            "text": "Sensor-heavy scenes and Isaac Lab training can need more memory than the minimum. Simulation assets and virtual tests do not establish real-robot performance.",
+            "kind": "editorial-inference",
+            "source_ids": [
+              "isaac-requirements",
+              "isaac-humanoids"
+            ]
+          },
+          {
+            "text": "This review covers documentation and source availability; no installation or comparative benchmark was run.",
+            "kind": "not-verified",
+            "source_ids": [
+              "isaac-repo"
+            ]
+          }
+        ]
+      },
+      "robot_relations": [
+        {
+          "robot": "Unitree G1",
+          "relationship": "simulation-asset",
+          "evidence": "Official humanoid asset documentation lists G1 and G1_23dof USD assets; not a claim of physical deployment.",
+          "source_ids": [
+            "isaac-humanoids"
+          ]
+        },
+        {
+          "robot": "Unitree H1",
+          "relationship": "simulation-asset",
+          "evidence": "Official humanoid asset documentation lists Unitree/H1/h1.usd.",
+          "source_ids": [
+            "isaac-humanoids"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "isaac-repo",
+          "url": "https://github.com/isaac-sim/IsaacSim",
+          "title": "NVIDIA Isaac Sim repository",
+          "accessed": "2026-11-30",
+          "locator": "README: overview, workflows and installation"
+        },
+        {
+          "id": "isaac-requirements",
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html",
+          "title": "Isaac Sim requirements",
+          "accessed": "2026-11-30",
+          "locator": "x86 minimum specifications and notes"
+        },
+        {
+          "id": "isaac-license",
+          "url": "https://raw.githubusercontent.com/isaac-sim/IsaacSim/release/6.3/LICENSE",
+          "title": "Isaac Sim repository licence",
+          "accessed": "2026-11-30",
+          "locator": "Opening licence scope, additional software and materials"
+        },
+        {
+          "id": "isaac-humanoids",
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/assets/usd_assets_robots_humanoid.html",
+          "title": "Humanoid robot assets",
+          "accessed": "2026-11-30",
+          "locator": "Unitree: H1, G1_23dof and G1"
+        },
+        {
+          "id": "isaac-release-notes",
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/overview/release_notes.html",
+          "title": "Isaac Sim release notes",
+          "accessed": "2026-11-30",
+          "locator": "6.2.0 release notes"
+        }
+      ],
+      "enrichment_id": "swe_1aa1064122b6a3b6",
+      "reviewed_at": "2026-11-30",
+      "catalogue": {
+        "list": "software",
+        "name": "NVIDIA Isaac Sim",
+        "url": "https://developer.nvidia.com/isaac/sim",
+        "description": "NVIDIA Isaac Sim: reference application to design, simulate, test and train AI-based robots in physically based virtual environments, including synthetic data generation.",
+        "group": null,
+        "resource_type": "simulator",
+        "task_ids": [
+          "simulation",
+          "data-collection",
+          "robot-learning",
+          "development"
+        ]
+      }
+    }
+  ],
+  "entries": [
+    {
+      "key": "swe_1aa1064122b6a3b6",
+      "list": "software",
+      "name": "NVIDIA Isaac Sim",
+      "url": "https://developer.nvidia.com/isaac/sim",
+      "description": "NVIDIA Isaac Sim: reference application to design, simulate, test and train AI-based robots in physically based virtual environments, including synthetic data generation.",
+      "group": null,
+      "canonical": true,
+      "also_listed_as": [],
+      "other_names": [],
+      "other_descriptions": [],
+      "other_groups": [],
+      "classified": true,
+      "task_ids": [
+        "simulation",
+        "data-collection",
+        "robot-learning",
+        "development"
+      ],
+      "resource_type": "simulator",
+      "basis": {
+        "kind": "catalogue-description",
+        "excerpt": "NVIDIA Isaac Sim: reference application to design, simulate, test and train AI-based robots in physically based virtual environments, including synthetic data generation.",
+        "reason": "The description explicitly covers simulation, robot training and synthetic data generation."
+      },
+      "classified_at": "2026-11-30",
+      "profile": "isaac-sim",
+      "profile_type": "simulator",
+      "profile_task_ids": [
+        "simulation",
+        "data-collection",
+        "robot-learning",
+        "development"
+      ],
+      "access_tags": [
+        "source-code",
+        "application"
+      ],
+      "robots": [
+        {
+          "robot": "Unitree G1",
+          "relationship": "simulation-asset",
+          "classes": [
+            "virtual"
+          ]
+        },
+        {
+          "robot": "Unitree H1",
+          "relationship": "simulation-asset",
+          "classes": [
+            "virtual"
+          ]
+        }
+      ],
+      "identity": "e6",
+      "no_task": false
+    },
+    {
+      "key": "swe_137a1098a2cebec3",
+      "list": "software",
+      "name": "Genesis",
+      "url": "https://genesis-embodied-ai.github.io/",
+      "description": "Genesis World (formerly Genesis): open-source simulation platform for physical AI combining a multi-physics engine, photo-realistic renderer and cross-platform compiler behind a Python API. Started as an academic project in Dec 2024, now supported by Genesis AI.",
+      "group": null,
+      "canonical": true,
+      "also_listed_as": [],
+      "other_names": [],
+      "other_descriptions": [],
+      "other_groups": [],
+      "classified": true,
+      "task_ids": [
+        "simulation",
+        "robot-learning",
+        "motion-control",
+        "development"
+      ],
+      "resource_type": "simulator",
+      "basis": {
+        "kind": "catalogue-description",
+        "excerpt": "Genesis World (formerly Genesis): open-source simulation platform for physical AI combining a multi-physics engine, photo-realistic renderer and cross-platform compiler behind a Python API. Started as an academic project in Dec",
+        "reason": "The entry explicitly identifies a simulation platform and physics engine."
+      },
+      "classified_at": "2026-11-30",
+      "profile": "genesis",
+      "profile_type": "simulator",
+      "profile_task_ids": [
+        "simulation",
+        "robot-learning",
+        "motion-control",
+        "development"
+      ],
+      "access_tags": [
+        "source-code",
+        "package"
+      ],
+      "robots": [
+        {
+          "robot": "Franka Emika Panda",
+          "relationship": "simulation-example",
+          "classes": [
+            "virtual"
+          ]
+        }
+      ],
+      "identity": "e21",
+      "no_task": false
+    },
+    {
+      "key": "swe_a37d09d770bfc34a",
+      "list": "software",
+      "name": "Gazebo",
+      "url": "https://gazebosim.org/",
+      "description": "Gazebo: open-source robot simulator (Open Robotics) to iterate on designs and control strategies, widely used with ROS.",
+      "group": "Simulators",
+      "canonical": true,
+      "also_listed_as": [],
+      "other_names": [],
+      "other_descriptions": [],
+      "other_groups": [],
+      "classified": true,
+      "task_ids": [
+        "simulation",
+        "development",
+        "evaluation-safety"
+      ],
+      "resource_type": "simulator",
+      "basis": {
+        "kind": "catalogue-description",
+        "excerpt": "Gazebo: open-source robot simulator (Open Robotics) to iterate on designs and control strategies, widely used with ROS.",
+        "reason": "The text explicitly identifies a robot simulator for iterating on designs and control strategies."
+      },
+      "classified_at": "2026-11-30",
+      "profile": "gazebo",
+      "profile_type": "simulator",
+      "profile_task_ids": [
+        "simulation",
+        "development",
+        "evaluation-safety"
+      ],
+      "access_tags": [
+        "source-code",
+        "package"
+      ],
+      "robots": [],
+      "identity": "e140",
+      "no_task": false
+    }
+  ]
+}

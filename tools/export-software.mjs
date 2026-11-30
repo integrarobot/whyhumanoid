@@ -106,16 +106,19 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
     reviewed_at: record.reviewed_at,
     catalogue: { list: entry.list, name: entry.name, url: entry.url, description: entry.description ?? null, group: entry.group ?? null, resource_type: record.resource_type, task_ids: record.task_ids },
   })).sort((a, b) => a.name.localeCompare(b.name));
+  const moved = new Set(review.moved_simulator_profiles ?? []);
+  const movedToSimulators = moved.size > 0 && [...moved].every((id) => !profilesById.has(id));
   if (enrichment) {
     const ids = new Set(profiles.map((p) => p.id));
-    for (const id of BASELINE_PROFILE_IDS) if (!ids.has(id)) problems.push(`reviewed profile ${id} is missing: profiles are added, never dropped`);
+    for (const id of BASELINE_PROFILE_IDS) if (!ids.has(id) && !(movedToSimulators && moved.has(id))) problems.push(`reviewed profile ${id} is missing: profiles are added, never dropped`);
   }
 
   // Comparisons: profiles of one reviewed group; every cited source resolves to a profile source or a listed one.
   // Without the enrichment block there are no profiles, so no comparison can be built: the directory is still complete.
-  const groups = enrichment ? review.comparison_groups ?? [] : [];
+  const groups = enrichment ? (review.comparison_groups ?? []).filter((group) => !movedToSimulators || !group.profile_ids.every((id) => moved.has(id))) : [];
   for (const g of groups) for (const id of g.profile_ids) if (!profilesById.has(id)) problems.push(`comparison group ${g.id}: no profile ${id}`);
-  const comparisons = (enrichment ? review.comparisons ?? [] : []).map((c) => {
+  const comparisons = (enrichment ? review.comparisons ?? [] : [])
+    .filter((comparison) => !movedToSimulators || !comparison.profile_ids.every((id) => moved.has(id))).map((c) => {
     const g = groups.find((x) => x.id === c.group);
     if (!g) problems.push(`comparison ${c.id}: unknown group ${c.group}`);
     if (c.profile_ids.length < 2 || c.profile_ids.length > 3) problems.push(`comparison ${c.id}: compares 2 or 3 profiles`);

@@ -57,11 +57,11 @@ function drawChart() {
   context.setTransform(density, 0, 0, density, 0, 0);
   context.clearRect(0, 0, width, height);
   const left = 51, right = width - 11, top = 10, bottom = height - 22;
-  const traces = [[previous, "#ffc28b"], [record, "#71f6e4"]];
+  const traces = [[previous, "#8CC7A1"], [record, "#FFBA5E"]];
   const max = Math.max(.05, ...traces.flatMap(([run]) => run?.frames.map((frame) => frame.travel) ?? []));
-  context.font = "11px monospace";
-  context.fillStyle = "#a6b6c3";
-  context.strokeStyle = "#334956";
+  context.font = '11px "JetBrains Mono", monospace';
+  context.fillStyle = "#C3BEB6";
+  context.strokeStyle = "#34332F";
   for (const share of [0, 0.5, 1]) {
     const y = bottom - (bottom - top) * share;
     context.beginPath(); context.moveTo(left, y); context.lineTo(right, y); context.stroke();

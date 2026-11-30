@@ -1,4 +1,5 @@
 import * as THREE from "./vendor/three/three.module.min.js";
+import { createCalvinIllustration } from "./calvin-illustration.js";
 import { loadEngine } from "./engine-loader.js";
 
 const find = (id) => document.getElementById(`humanoid-${id}`);
@@ -7,27 +8,24 @@ const run = find("run");
 const reset = find("reset");
 const hold = find("hold");
 const mount = find("view");
-let renderer, camera, scene, robot, model, data, engine, torso, targets;
+let renderer, camera, scene, illustration, model, data, engine, torso, targets;
 let animation;
+const focus = new THREE.Vector3();
 
 function createView() {
   scene = new THREE.Scene();
   renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setClearColor(0x0a1520);
+  renderer.setClearColor(0x0e1013);
   mount.append(renderer.domElement);
   camera = new THREE.PerspectiveCamera(33, 1, .05, 40);
   camera.up.set(0, 0, 1);
-  camera.position.set(2.9, -3.5, 2.06);
-  const grid = new THREE.GridHelper(10, 40, 0x4c6d80, 0x264353);
+  const grid = new THREE.GridHelper(10, 40, 0x5b5750, 0x323135);
   grid.rotation.x = Math.PI / 2;
-  scene.add(grid, new THREE.HemisphereLight(0xccecff, 0x39546c, 2.25));
+  scene.add(grid, new THREE.HemisphereLight(0xf7ede1, 0x56514e, 2.1));
   const light = new THREE.DirectionalLight(0xffecce, 2.75);
   light.position.set(1, -2, 4);
   scene.add(light);
-  robot = new THREE.Group();
-  scene.add(robot);
-  camera.lookAt(.2, 0, .72);
   new ResizeObserver(() => {
     if (!mount.clientWidth || !mount.clientHeight) return;
     const aspect = mount.clientWidth / mount.clientHeight;
@@ -35,47 +33,28 @@ function createView() {
     camera.fov = aspect < 1 ? 47 : 33;
     camera.updateProjectionMatrix();
     renderer.setSize(mount.clientWidth, mount.clientHeight, false);
-    renderer.render(scene, camera);
+    render();
   }).observe(mount);
 }
 
-function addGeometry(geometry) {
-  const material = new THREE.MeshStandardMaterial({ color: 0x71d8d1, metalness: .45, roughness: .36 });
-  const head = new THREE.MeshStandardMaterial({ color: 0xffc28b, metalness: .38, roughness: .4 });
-  for (const { index, shape, size, name } of geometry) {
-    let part;
-    if (shape === "mjGEOM_CAPSULE") {
-      part = new THREE.CapsuleGeometry(size[0], 2 * size[1], 8, 14);
-      part.rotateX(Math.PI / 2);
-    }
-    if (shape === "mjGEOM_SPHERE") part = new THREE.SphereGeometry(size[0], 24, 16);
-    if (shape === "mjGEOM_BOX") part = new THREE.BoxGeometry(...size.map((value) => 2 * value));
-    if (!part) continue;
-    const mesh = new THREE.Mesh(part, name === "head" ? head : material);
-    mesh.userData.geometry = index;
-    robot.add(mesh);
-  }
+function render() {
+  if (!renderer) return;
+  if (illustration) illustration.center(focus);
+  const deadZone = Math.min(.38, camera.aspect * .16);
+  const followX = focus.x - THREE.MathUtils.clamp(focus.x, -deadZone, deadZone);
+  const followY = focus.y - THREE.MathUtils.clamp(focus.y, -deadZone, deadZone);
+  camera.position.set(3.75 + followX, -1.05 + followY, 1.68);
+  camera.lookAt(followX, followY, .78);
+  renderer.render(scene, camera);
 }
 
-function updateGeometry(poses, orientations) {
-  const matrix = new THREE.Matrix4();
-  for (const mesh of robot?.children ?? []) {
-    const k = mesh.userData.geometry;
-    mesh.position.fromArray(poses, 3 * k);
-    const m = 9 * k;
-    matrix.set(
-      orientations[m], orientations[m + 1], orientations[m + 2], 0,
-      orientations[m + 3], orientations[m + 4], orientations[m + 5], 0,
-      orientations[m + 6], orientations[m + 7], orientations[m + 8], 0,
-      0, 0, 0, 1,
-    );
-    mesh.quaternion.setFromRotationMatrix(matrix);
-  }
-  renderer?.render(scene, camera);
+function updateIllustration(positions, orientations) {
+  illustration?.follow(positions, orientations);
+  render();
 }
 
 function present() {
-  updateGeometry(data.geom_xpos, data.geom_xmat);
+  updateIllustration(data.geom_xpos, data.geom_xmat);
   find("time").textContent = `${data.time.toFixed(2)} s`;
   find("height").textContent = `${data.xpos[3 * torso + 2].toFixed(2)} m`;
   const upright = Math.max(-1, Math.min(1, data.xmat[9 * torso + 8]));
@@ -122,8 +101,9 @@ const preview = (async () => {
     if (!response.ok) throw new Error("The initial pose could not be loaded.");
     const initial = await response.json();
     createView();
-    addGeometry(initial.geometry);
-    updateGeometry(initial.positions, initial.orientations);
+    illustration = createCalvinIllustration(initial);
+    scene.add(illustration.model);
+    updateIllustration(initial.positions, initial.orientations);
   } catch (error) {
     mount.textContent = "The 3D preview is unavailable. The engine can still run and report telemetry below.";
   }

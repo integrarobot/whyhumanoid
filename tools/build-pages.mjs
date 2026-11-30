@@ -33,7 +33,7 @@ import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerH
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategory, renderNamedBy } from './integrators-view.mjs';
 import { comparisonPath, profilePath, readSoftwareAtlas, renderSoftwareCategory, renderSoftwareComparison, renderSoftwareProfile, softwareAtlasExists } from './software-view.mjs';
-import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas } from './simulators-view.mjs';
+import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 import { API_ORIGIN } from './build-app.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
@@ -798,14 +798,16 @@ ${renderSoftwareProfile(p, atlas)}
 </article>`;
     out.set(`${path.slice(1)}index.html`, page({ title: `${p.name}: source-reviewed profile · Why Humanoid?`, description: clip(`${p.summary} Purpose, requirements, access, licence scope, evidence and limits, each with its official source. Scope: ${p.version_scope}`), path, body: pbody, section: 'software', head: softwareHead() }));
   }
-  for (const cmp of allSoftware.comparisons) {
+  const simulatorReviews = versionedSimulatorReviews();
+  const comparisons = [...allSoftware.comparisons.filter((cmp) => !movedSoftware.has(comparisonPath(cmp.id))), ...simulatorReviews.comparisons];
+  for (const cmp of comparisons) {
     const from = comparisonPath(cmp.id);
     const path = movedSoftware.get(from) ?? from;
     const cbody = `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], ['/simulators/#comparison', 'Compare'], [null, cmp.title.split(':')[0]]])}
-<article class="entity sw-compare">
-${renderSoftwareComparison(cmp, allSoftware)}
+<article class="entity sw-compare${movedSoftware.has(from) ? ' simulator-profile' : ''}">
+${renderSoftwareComparison(cmp, movedSoftware.has(from) ? simulatorReviews : allSoftware)}
 </article>`;
-    out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · Why Humanoid?`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: movedSoftware.has(from) ? 'simulators' : 'software', head: softwareHead() }));
+    out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · Why Humanoid?`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: movedSoftware.has(from) ? 'simulators' : 'software', head: softwareHead() + (movedSoftware.has(from) ? simulatorStyle() : '') }));
   }
   for (const [from, to] of movedSoftware) {
     out.set(`${from.slice(1)}index.html`, redirectPage(to, 'the Simulators category'));
@@ -816,14 +818,16 @@ export const softwarePaths = () => (softwareAtlasExists() ? (() => {
   const a = readSoftwareAtlas();
   return [
     ...a.profiles.map((p) => profilePath(p.id)).filter((path) => !movedSoftware.has(path)),
-    ...a.comparisons.map((c) => movedSoftware.get(comparisonPath(c.id)) ?? comparisonPath(c.id)),
+    ...a.comparisons.map((c) => comparisonPath(c.id)).filter((path) => !movedSoftware.has(path)),
+    ...versionedSimulatorReviews().comparisons.map((c) => movedSoftware.get(comparisonPath(c.id))),
   ];
 })() : []);
 
 const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy'];
+const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/lab.css?v=${assetVersion('simulators/assets/lab.css')}">\n`;
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
-  const landingHead = '<link rel="stylesheet" href="/simulators/assets/lab.css">\n' +
+  const landingHead = simulatorStyle() +
     ['lab', 'newton-playback', 'humanoid'].map((name) =>
       `<script type="module" src="/simulators/assets/${name}.js"></script>`).join('\n');
   files.set('simulators/index.html', page({
@@ -831,11 +835,11 @@ function simulatorPages(files) {
     description: 'Run real MuJoCo experiments, compare native simulator output and explore source-linked simulator profiles.',
     path: '/simulators/', section: 'simulators', body: simulatorLanding(atlas), head: landingHead, wide: true,
   }));
-  const software = softwareAtlasExists() ? readSoftwareAtlas() : null;
+  const software = versionedSimulatorReviews();
   for (const entry of atlas.simulators) {
     const path = simulatorPath(entry.slug);
     const previous = software?.profiles.find((profile) => movedSoftware.get(profilePath(profile.id)) === path);
-    const review = previous ? `<article class="entity sw-profile" id="versioned-review">
+    const review = previous ? `<article class="entity sw-profile simulator-profile" id="versioned-review">
 ${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 · versioned review</h2>')
   .replace('In the <a href="/software/">Software</a> catalogue as', 'Originally recorded as')
   .replace('Why Humanoid? installed nothing and ran no shared benchmark.', 'This review relies on documentation. See the lab for separately recorded runs.')}
@@ -845,11 +849,16 @@ ${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 �
       description: clip(entry.functioning.text), path, section: 'simulators',
       body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, entry.name]])}
 ${simulatorProfile(entry, atlas.reviewedAt)}
-${review}`, head: previous ? softwareHead() : '',
+${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
     }));
   }
   for (const name of simulatorLabs) {
-    files.set(`simulators/labs/${name}/index.html`, simulatorLabPage(name));
+    const { title, description, head, body } = simulatorLabPage(name);
+    const path = `/simulators/labs/${name}/`;
+    files.set(`simulators/labs/${name}/index.html`, page({
+      title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + head + '\n',
+      body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}`,
+    }));
   }
 }
 

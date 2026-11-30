@@ -1,6 +1,7 @@
 {
   "note": "Reviewed reading for the Software explorer, profiles and comparison (Javier, 30 Nov 2026; content prepared by Codex from the public Why Humanoid? Software catalogue and official public documentation, reviewed 2026-11-30). The task and type classification and the ten profiles live in the master workbook (Software tab, block H:W) and are exported by tools/export-software.mjs; this file holds only what the workbook does not: the task definitions and the comparison. Every comparison cell cites a source of a reviewed profile or a source listed here. No private workbook link, id or value.",
   "reviewed_at": "2026-11-30",
+  "moved_simulator_profiles": ["gazebo", "genesis", "isaac-sim"],
   "tasks": [
     { "id": "simulation", "label": "Simulate robots", "definition": "Simulation environments, engines, simulation assets and explicit simulation tools; a model merely trained in simulation is not automatically a simulator." },
     { "id": "robot-learning", "label": "Train robot models", "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue." },
