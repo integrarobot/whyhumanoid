@@ -15,7 +15,7 @@ import { LIST_HEADERS as SOFTWARE_LIST_HEADERS, SOFTWARE_HEADERS, enrichmentRows
 import { INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators } from './integrators/catalogue.js';
 import { COMPONENT_BASE_HEADERS, COMPONENT_FIELDS, COMPONENT_HEADERS, COMPONENT_WITHHELD, scrubComponentText, selectProducts, selectSoftware } from './components/catalogue.js';
 import { DATASET_ACCESS, PREVIEW_ROWS, categoryOfDataset, isFreeDataset, publicFieldsFor } from './access/matrix.js';
-import { CLASSIFICATION_PUBLIC } from './access/fields.js';
+import { COMPONENT_FACETS } from './access/fields.js';
 
 // Access comes from the central access matrix (server/src/access/matrix.js, 23 Nov 2026), never from this file.
 export { PREVIEW_ROWS };
@@ -442,14 +442,13 @@ const toRow = (r) => ({ id: r.row_id, ...Object.fromEntries(Object.entries(JSON.
 // Mechanical facets on Components rows (30 Nov 2026, Codex review): the three public facets of the classification,
 // joined by component_id from its stored public values (preview_data) only, never its stages, source or dates, onto the
 // rows of the product table, for every reader alike. An unclassified product gets none; related software is untouched.
-const FACETS = CLASSIFICATION_PUBLIC.filter((f) => f !== 'component_id');
 async function withMechanicalFacets(db, datasetId, rows) {
   if (datasetId !== 'hardware' || !rows.length) return rows;
   const res = await db.prepare("SELECT preview_data FROM premium_rows WHERE dataset = 'component-classification' AND visibility = 'customer' AND preview_data IS NOT NULL").all();
   const byId = new Map((res.results ?? []).map((r) => JSON.parse(r.preview_data)).map((c) => [c.component_id, c]));
   return rows.map((r) => {
     const c = byId.get(r.component_id);
-    return c ? { ...r, ...Object.fromEntries(FACETS.map((f) => [f, c[f] ?? null])) } : r;
+    return c ? { ...r, ...Object.fromEntries(COMPONENT_FACETS.map((f) => [f, c[f] ?? null])) } : r;
   });
 }
 

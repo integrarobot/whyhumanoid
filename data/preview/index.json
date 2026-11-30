@@ -613,7 +613,10 @@
     "evidence_scope",
     "checked_at",
     "licence",
-    "repository"
+    "repository",
+    "product_type",
+    "transmission_mechanism",
+    "output_motion"
    ]
   },
   {

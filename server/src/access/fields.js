@@ -39,6 +39,9 @@ export const isOpenComponent = (d) => d.group === 'Research / open hardware' || 
 // Component classification (30 Nov 2026): the three mechanical facets are public, hardware only; the ordered stages,
 // the source, its locator and the check date go with the paid passport.
 export const CLASSIFICATION_PUBLIC = Object.freeze(['component_id', 'product_type', 'transmission_mechanism', 'output_motion']);
+// The same three facets on a hardware row (derived): joined at read time from the classification's public values
+// (server/src/datasets.js), never read from the product row itself. Hardware only, never related software.
+export const COMPONENT_FACETS = Object.freeze(CLASSIFICATION_PUBLIC.filter((f) => f !== 'component_id'));
 // Component-robot relations (30 Nov 2026): a documented relationship is public in full, with its limits and sources.
 // Unverified and internal rows are never stored for any reader (server/src/components/links.js).
 export const RELATIONS_PUBLIC = Object.freeze(['relation_id', 'component_id', 'robot_model_id', 'robot_version', 'configuration_kind', 'joint_or_subsystem', 'evidence_status', 'transmission_mechanism', 'source_url', 'source_locator', 'evidence_date', 'checked_at', 'limitations']);
@@ -48,7 +51,7 @@ export const PUBLIC_FIELDS = Object.freeze({
   'component-robot-relations': RELATIONS_PUBLIC,
   deployments: DEPLOYMENTS_PUBLIC,
   entities: ENTITIES_PUBLIC,
-  hardware: [...COMPONENTS_PUBLIC, ...COMPONENTS_OPEN_PUBLIC],
+  hardware: [...COMPONENTS_PUBLIC, ...COMPONENTS_OPEN_PUBLIC, ...COMPONENT_FACETS],
   'component-software': [...COMPONENTS_PUBLIC, ...COMPONENTS_OPEN_PUBLIC],
   // Claim-to-evidence links are paid detail of Deployments; the other two are outside the offer.
   'evidence-links': [],
@@ -64,6 +67,7 @@ export function publicValues(datasetId, data) {
   const out = {};
   for (const f of fields) {
     if (COMPONENTS_OPEN_PUBLIC.includes(f) && (datasetId === 'hardware' || datasetId === 'component-software') && !isOpenComponent(data)) continue;
+    if (datasetId === 'hardware' && COMPONENT_FACETS.includes(f)) continue; // derived at read time, never from the row
     if (f in data) out[f] = data[f] ?? null;
   }
   return out;

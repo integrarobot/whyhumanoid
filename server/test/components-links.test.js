@@ -10,6 +10,7 @@ import { runScopedImport, validScopedDatasets } from '../src/import/scoped.js';
 import { CLASSIFICATION_HEADERS, CLASSIFICATION_TAB, RELATION_HEADERS, RELATIONS_TAB, classificationProblems, linkProblems, relationProblems, relationSources } from '../src/components/links.js';
 import { parseSpecs } from '../src/components/catalogue.js';
 import { robotSlug } from '../src/relations/graph.js';
+import { publicValues } from '../src/access/fields.js';
 
 const catalogue = [
   { id: 1, Lab: 'Example Labs 1', Robot: 'Strider 5 (in development)' },
@@ -230,6 +231,26 @@ test('hardware rows carry the three public facets in the API preview and MCP get
   // Related software is untouched.
   const soft = await (await ctx.call('GET', '/v1/datasets/component-software/preview')).json();
   assert.ok(soft.rows.every((r) => !('product_type' in r)));
+  // The metadata says the same as the rows: the three derived facets are public hardware fields wherever the contract
+  // is published (preview, MCP get_rows, /v1/access, the dataset list); related software and the paid stages are not.
+  const FACETS = ['product_type', 'transmission_mechanism', 'output_motion'];
+  const matrix = await (await ctx.call('GET', '/v1/access')).json();
+  const { datasets } = await (await ctx.call('GET', '/v1/datasets')).json();
+  const listed = (id) => datasets.find((d) => d.id === id).access.public_fields;
+  for (const [where, fields] of [['preview', preview.public_fields], ['MCP get_rows', mcp.public_fields], ['/v1/access', matrix.datasets.hardware.public_fields], ['/v1/datasets', listed('hardware')]]) {
+    for (const f of FACETS) assert.ok(fields.includes(f), `${where}: ${f} is a public hardware field`);
+    for (const f of ['transmission_stages', 'source_url', 'source_locator']) assert.ok(!fields.includes(f), `${where}: ${f} stays paid`);
+    for (const k of Object.keys(row)) assert.ok(k === 'id' || fields.includes(k), `${where}: row field ${k} is declared public`);
+  }
+  for (const fields of [soft.public_fields, matrix.datasets['component-software'].public_fields, listed('component-software')]) for (const f of FACETS) assert.ok(!fields.includes(f), `component-software: ${f} is not public`);
+});
+
+test('derived facets come only from the classification, never from a hardware row that happens to hold the same column', () => {
+  const data = { component_id: 'CMP-TST-001', name: 'Example', group: 'Commercial', product_type: 'reducer', transmission_mechanism: 'cycloidal', output_motion: 'rotary' };
+  const pub = publicValues('hardware', data);
+  assert.equal(pub.name, 'Example');
+  for (const f of ['product_type', 'transmission_mechanism', 'output_motion']) assert.ok(!(f in pub), f);
+  assert.deepEqual(publicValues('component-classification', data), { component_id: 'CMP-TST-001', product_type: 'reducer', transmission_mechanism: 'cycloidal', output_motion: 'rotary' });
 });
 
 test('id scope fails closed: the product table with a link tab needs a non-empty id list; an explicit null is refused', async () => {
