@@ -1,0 +1,64 @@
+{
+  "id": "WH-20261130-1949-qualia-software-benchmarks-news",
+  "tarea": "Lote Qualia: perfil de Software, tres benchmarks (WGO-Bench, RobometerBench y RoboRewardBench) con cinco resultados declarados por la fuente y una noticia en News, publicados en la web y en la API y el MCP.",
+  "origen": "Javier (autorización del 30/11/2026), con los registros públicos escritos en el maestro y releídos por Codex; revisiones y despliegues de Codex.",
+  "fecha": "2026-11-30T19:49:02+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "PR 277 (cabeza revisada 541b5dbb731df5255a27dcb162fe1c6fe171cfbc, merge 6309a0156a4465d84f5b74dad130469b27e38f43):\n- Software: perfil revisado /software/qualia/ y su clasificación. Quedan 147 entradas, 150 pertenencias y 11 perfiles. Los diez perfiles anteriores, la comparación y las 149 entradas previas no cambian.\n- export-software exige los diez perfiles de referencia y acepta perfiles añadidos; el fixture histórico conserva sus diez.\n- Benchmarks: WGO-Bench, RobometerBench y RoboRewardBench, con cinco resultados. Quedan 25 recursos y 2350 observaciones; los 22 y 2345 anteriores no cambian.\n- News: noticia editorial independiente roundup-2026-11-30-qualia-robot-data, sin edición de Blog ni de newsletter inventada.\n- Importación: el directorio de Software entra en la importación acotada, con los ámbitos software y software-benchmarks.",
+    "Los cinco resultados son declaraciones de la fuente (source_reported), con fecha de ejecución 2026-11-20 según Qualia. No son una replicación independiente.\n\n| Benchmark | Resultado | Valor |\n|---|---|---|\n| WGO-Bench | Segmentation F1@0.75 | 61.4 % |\n| WGO-Bench | Gold-window caption accuracy | 85.8 % |\n| WGO-Bench | Joint semantic F1@0.75 | 52.4 % |\n| RobometerBench | OOD Kendall tau-a | 91.3, en Kendall tau-a x100 |\n| RoboRewardBench | Outcome MAE | 37.7, en MAE x100 en escala 1-5 (menor es mejor) |",
+    "PR 278 (cabeza revisada dc15a3c940448e5bf210ff6b050b80b9de251f56, merge 82def1f265effb58398291aea319b83a04800d8d): conservación de los identificadores pendientes.\n- Una fila sin resolver conserva el id que D1 ya sirve si su tupla exacta (lista, nombre, URL) es única tanto en lo servido como en lo entrante.\n- Los ids servidos y los que ya traen las filas entrantes quedan reservados antes de formar uno nuevo; sin coincidencia, un sufijo libre.\n- Las filas sin tupla de directorio mantienen el comportamiento anterior.\n- Reachy conserva pending_software_r128_software (ahora en la fila 129), y Reachy Pollen Robotics conserva pending_software_r23_software.",
+    "PR 279 (cabeza revisada 22166a0bf9263dea1ead4a4a8c05e13031c4d1da, merge 3cc5631c96d589b3e6c42ae475d8328bcaeecc56): selector opcional benchmark_ids.\n- Solo se toman del maestro los benchmarks seleccionados y sus resultados; todo lo demás queda como lo tiene D1.\n- El lote AA-Robotics-Sim, ya presente en las pestañas del maestro, quedó fuera.\n- Un id ausente, la colisión de un RESULT_ID con un benchmark no seleccionado o un enlace roto paran la importación sin escribir nada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Perfil Qualia",
+      "url": "https://whyhumanoid.com/software/qualia/"
+    },
+    {
+      "etiqueta": "Noticia",
+      "url": "https://whyhumanoid.com/news/roundup-2026-11-30-qualia-robot-data/01/"
+    },
+    {
+      "etiqueta": "Benchmarks",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    },
+    {
+      "etiqueta": "PR 277",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/277"
+    },
+    {
+      "etiqueta": "PR 278",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/278"
+    },
+    {
+      "etiqueta": "PR 279",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/279"
+    },
+    {
+      "etiqueta": "Simulación PROD #46",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46486311631"
+    },
+    {
+      "etiqueta": "Importación PROD #47",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46487281195"
+    }
+  ],
+  "despliegue": [
+    "Fusiones y Pages:\n\n| PR | CI de la cabeza | CI de main | Pages |\n|---|---|---|---|\n| PR 277 | 731 / 46473711697 | 732 / 46475257204 | 277 / 46475257016 |\n| PR 278 | 734 / 46480673796 | 735 / 46481857842 | 278 / 46481858430 |\n| PR 279 | 736 / 46484824562 | 737 / 46485473172 | 279 / 46485472292 |\n\nTodas correctas.",
+    "Workers finales, activos al 100 % con 8 de 8 comprobaciones de humo de Codex; runtime, bindings y variables conservados:\n- TEST 3c8608b2-4ca0-4030-b426-f7b25eb62e59;\n- PROD 09dc15ca-71a2-4c85-8758-71a7f5b31f23.\nBundles del merge revisado (esbuild 0.27.7), iguales a los de Codex:\n- TEST 1.528.209 bytes, SHA-256 966eded10c3cbb5ee2c082af80f1923556c07570bf0cd4be5a8b9a71e22cd30a;\n- PROD 1.642.911 bytes, SHA-256 a0a74e6d9e8579b06097744e8b4ef7aef9b3feea9021c1068bb2269d8ba4de34.",
+    "Importación acotada en producción desde main 3cc5631, ámbito software-benchmarks con benchmark_ids=bm-wgo-bench,bm-robometerbench,bm-roborewardbench:\n- simulación #46 (46486311631), aceptada por Codex;\n- una sola importación real #47 (46487281195, job 142090134928), snapshot 2026-11-30T18:43:05Z.\nLas dos dieron el mismo plan:\n\n| Conjunto | Añadidos | Cambiados | Eliminados | Sin cambios |\n|---|---|---|---|---|\n| Software | 1 | 47 | 0 | 102 |\n| Benchmarks | 3 | 0 | 0 | 22 |\n| Resultados | 5 | 0 | 0 | 2345 |\n\n- Búsqueda: 112 actualizaciones, 0 borrados.\n- 3.293 filas estimadas (cota del estimador, no el consumo real de Cloudflare).\n- Dos avisos: las ambigüedades conocidas de Reachy.\nSin ámbito all ni otras pestañas."
+  ],
+  "verificaciones": [
+    "API de producción, comparación campo a campo de Codex: 14 de 14.\n- Todos los campos públicos de los 149 registros anteriores de Software, los 22 benchmarks y los 2345 resultados están sin cambios.\n- Los 31 campos de benchmark y los 26 de resultado de los 3 + 5 ids nuevos coinciden con el maestro.\n- Recuentos 150 / 25 / 2350.\n- Se conservan los dos ids de Reachy y AA queda excluido.",
+    "MCP, verificación de Codex: 223 campos sin diferencias (93 del catálogo de benchmarks y 130 de resultados), snapshot uniforme 2026-11-30T18:43:05Z.\n- source_reported, unidades, N_EVALS y fecha correctos.\n- La búsqueda devuelve exactamente 9 entradas: Qualia, 3 benchmarks y 5 resultados.",
+    "Web: 218 comprobaciones independientes de Codex (65 específicas y 153 de Software) y 5 de 5 finales en vivo, con los hashes del atlas idénticos.\n- Components sigue en 52 productos, con la clasificación (4) y la relación (1) sin cambios.\n- Comprobado por mí:\n  - la API y el get_rows del MCP devuelven Qualia y los cinco valores exactos con sus unidades y fecha;\n  - las búsquedas de AA-Robotics devuelven 0."
+  ],
+  "pendientes": [
+    "AA-Robotics-Sim v0.1 es un lote aparte. Su publicación en la web se tramita en otra PR y su importación al backend no está autorizada en este lote.",
+    "Las ambigüedades de Reachy (misma URL con dos nombres) siguen siendo pendientes por diseño, sin entrar en el registro de identidades. Resolverlas corresponde al maestro y está fuera de este lote."
+  ],
+  "siguiente_accion": "Codex registra su aviso y Javier confirma la recepción."
+}
