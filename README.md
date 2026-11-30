@@ -46,6 +46,10 @@ Component Robot Relations are published, without touching the rest of Components
 3. `node --no-warnings tools/export-component-links.mjs --check --from <export>` fails while the workbook differs from what
    is published.
 
+Wiki (since 30 Nov 2026): the articles live in `knowledge/wiki/actuators.json` (not published). After a reviewed
+content change, run `node tools/build-pages.mjs` (validates and renders `/wiki/`, the sitemap, the page registry and
+`llms.txt`) and update the reviewed hash in `tools/test-wiki.mjs`.
+
 Software (since 30 Nov 2026): a change to the Software tab, in its lists (A:F) or in its enrichment block (H:W), is
 published only by regenerating both from the same export, before the pages:
 1. `node --no-warnings tools/export-database.mjs --from <export> --only software --snapshot <ISO>`;
@@ -59,6 +63,9 @@ leaves `data/preview/software.json` unchanged; run it on every workbook export.
 The API and MCP serve the Software directory from D1: publish it with the import workflow's `software` scope, or
 `software-benchmarks` when the Benchmarks tabs change in the same batch (dry run first), never a full import while
 Components is published by id.
+Both `benchmarks` and `software-benchmarks` accept an optional `benchmark_ids` input (1 to 50 distinct ids): only
+those benchmarks and their results are taken from the workbook, and every other benchmark and result stays as D1 holds
+it, so one reviewed batch can be published while another one is still being reviewed in the same tabs.
 
 The full rows published between 16 Nov 2026 (open database) and the paywall stay in this repository's history and in
 copies made then; they cannot be made secret again. See DEPLOYMENT.md, "Exposure of the open-database period".

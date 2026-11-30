@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { CATEGORIES } from '../server/src/access/matrix.js';
 import { USAGE_LIMITS } from '../server/src/usage.js';
+import { loadWiki } from './wiki-model.mjs';
+import { wikiLlmsEntries } from './wiki-view.mjs';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const registry = readJson('../ops/mcp-registry/server.json');
@@ -40,6 +42,7 @@ function llms(site, api, mcp) {
     { label: 'Companies', path: '/companies/', summary: 'Public company profiles with links to robots and deployment evidence.' },
     { label: 'Blog', path: '/blog/', summary: 'Integrarobot articles about humanoids and physical AI.' },
     { label: 'News', path: '/news/', summary: 'Dated news briefs with links to the original reporting.' },
+    { label: 'Wiki', path: '/wiki/', summary: 'Robotics concepts with numbered references, starting with humanoid robot actuators and mechanical transmissions.' },
   ];
   const entries = (items) => items.map(({ label, path, summary }) => `- [${label}](${site}${path}): ${summary}`).join('\n');
   return `# Why Humanoid?
@@ -65,6 +68,10 @@ ${entries(CATEGORIES.map((category) => ({ ...category, summary: summaries[catego
 ## Additional public collections
 
 ${entries(additional)}
+
+## Wiki articles
+
+${entries(wikiLlmsEntries(loadWiki()))}
 
 ## Optional
 

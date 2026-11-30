@@ -391,7 +391,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         // An id-scoped Components import names its products in "component_ids" (server/src/import/scoped.js).
         if ('component_ids' in body && !('datasets' in body)) throw new HttpError(400, 'component_ids_require_scope');
         if ('component_ids' in body && (!Array.isArray(body.component_ids) || !body.component_ids.length || body.component_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_component_ids');
-        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null } : null;
+        // A benchmark-scoped import names its benchmarks in "benchmark_ids" (server/src/import/scoped.js).
+        if ('benchmark_ids' in body && !('datasets' in body)) throw new HttpError(400, 'benchmark_ids_require_scope');
+        if ('benchmark_ids' in body && (!Array.isArray(body.benchmark_ids) || !body.benchmark_ids.length || body.benchmark_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_benchmark_ids');
+        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null, benchmarkIds: 'benchmark_ids' in body ? body.benchmark_ids : null } : null;
         const result = await importNow(accessToken, body.relations_config ?? null, scoped);
         return json(result.ok ? 200 : 422, {
           ok: result.ok,
@@ -400,7 +403,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           warnings: result.warnings?.length ?? 0,
           relations: result.relations ? { ok: result.relations.ok, error: result.relations.error, config_version: result.relations.config_version, coverage: result.relations.coverage } : undefined,
           search: result.search,
-          ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
+          ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), ...(scoped.benchmarkIds ? { benchmark_ids: scoped.benchmarkIds } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
         });
       },
     ],
