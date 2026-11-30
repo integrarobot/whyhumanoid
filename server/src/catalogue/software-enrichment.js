@@ -97,6 +97,8 @@ const str = (v) => (blank(v) ? '' : String(v).trim());
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonEmpty = (v) => typeof v === 'string' && v.trim() !== '';
+// Vocabulary membership by own keys only: inherited names such as "constructor" or "toString" are not values.
+const own = (vocab, key) => typeof key === 'string' && Object.hasOwn(vocab, key);
 const httpsUrl = (v) => { try { return new URL(v).protocol === 'https:'; } catch { return false; } };
 
 export class EnrichmentError extends Error {
@@ -135,7 +137,7 @@ const taskList = (v, at, field, problems) => {
 };
 const tagList = (v, at, field, problems) => {
   if (!Array.isArray(v) || v.some((t) => typeof t !== 'string')) { problems.push(`${at}: ${field} must be an array of access tags`); return []; }
-  for (const t of v) if (!ACCESS_TAGS[t]) problems.push(`${at}: ${field} has an unknown access tag "${t}"`);
+  for (const t of v) if (!own(ACCESS_TAGS, t)) problems.push(`${at}: ${field} has an unknown access tag "${t}"`);
   if (new Set(v).size !== v.length) problems.push(`${at}: ${field} repeats a tag`);
   return v;
 };
@@ -148,8 +150,10 @@ export function parseEnrichmentRow(cells, at, problems) {
   if (!LISTS.includes(c.CATALOGUE_LIST)) problems.push(`${at}: CATALOGUE_LIST "${c.CATALOGUE_LIST}" is not one of ${LISTS.join(', ')}`);
   if (!c.CATALOGUE_NAME) problems.push(`${at}: CATALOGUE_NAME is empty`);
   if (!c.CATALOGUE_URL) problems.push(`${at}: CATALOGUE_URL is empty`);
-  const taskIds = taskList(parseJson(c.TASK_IDS, at, 'TASK_IDS', problems) ?? [], at, 'TASK_IDS', problems);
-  if (!RESOURCE_TYPES[c.RESOURCE_TYPE]) problems.push(`${at}: RESOURCE_TYPE "${c.RESOURCE_TYPE}" is not in the vocabulary`);
+  // JSON null is not a task list: only a parse failure (already reported) falls back to an empty list.
+  const parsedTasks = parseJson(c.TASK_IDS, at, 'TASK_IDS', problems);
+  const taskIds = taskList(parsedTasks === undefined ? [] : parsedTasks, at, 'TASK_IDS', problems);
+  if (!own(RESOURCE_TYPES, c.RESOURCE_TYPE)) problems.push(`${at}: RESOURCE_TYPE "${c.RESOURCE_TYPE}" is not in the vocabulary`);
   if (!ISO_DATE.test(c.REVIEWED_AT)) problems.push(`${at}: REVIEWED_AT "${c.REVIEWED_AT}" is not a YYYY-MM-DD date`);
 
   const basis = parseJson(c.CLASSIFICATION_BASIS_JSON, at, 'CLASSIFICATION_BASIS_JSON', problems);
@@ -160,7 +164,7 @@ export function parseEnrichmentRow(cells, at, problems) {
   if (b.kind === 'catalogue-description' && !nonEmpty(b.excerpt)) problems.push(`${at}: a catalogue-description classification needs its excerpt`);
   if (!nonEmpty(b.reason)) problems.push(`${at}: classification reason is empty`);
   if (typeof b.canonical !== 'boolean') problems.push(`${at}: classification canonical must be true or false`);
-  const accessTags = tagList(b.access_tags ?? [], at, 'access_tags', problems);
+  const accessTags = isObject(basis) ? tagList(b.access_tags, at, 'access_tags', problems) : [];
 
   const record = {
     id,
@@ -210,13 +214,13 @@ export function parseEnrichmentRow(cells, at, problems) {
   const factsRaw = parseJson(c.FACTS_JSON, at, 'FACTS_JSON', problems);
   const facts = isObject(factsRaw) ? factsRaw : {};
   if (factsRaw !== undefined && !isObject(factsRaw)) problems.push(`${at}: FACTS_JSON must be an object`);
-  for (const k of Object.keys(facts)) if (!FACT_SECTIONS[k]) problems.push(`${at}: FACTS_JSON has an unknown section "${k}"`);
+  for (const k of Object.keys(facts)) if (!own(FACT_SECTIONS, k)) problems.push(`${at}: FACTS_JSON has an unknown section "${k}"`);
   for (const k of Object.keys(FACT_SECTIONS)) {
     const items = facts[k];
     if (!Array.isArray(items) || !items.length) { problems.push(`${at}: FACTS_JSON section ${k} is missing or empty`); continue; }
     items.forEach((f, i) => {
       if (!isObject(f) || !nonEmpty(f.text)) problems.push(`${at}: ${k}[${i}] has no text`);
-      if (!FACT_KINDS[f?.kind]) problems.push(`${at}: ${k}[${i}] has an unknown kind "${f?.kind}"`);
+      if (!own(FACT_KINDS, f?.kind)) problems.push(`${at}: ${k}[${i}] has an unknown kind "${f?.kind}"`);
       cite(f?.source_ids, `${k}[${i}]`);
     });
   }
@@ -226,16 +230,16 @@ export function parseEnrichmentRow(cells, at, problems) {
   if (relRaw !== undefined && !Array.isArray(relRaw)) problems.push(`${at}: ROBOT_RELATIONS_JSON must be an array`);
   relations.forEach((r, i) => {
     if (!isObject(r) || !nonEmpty(r.robot)) problems.push(`${at}: robot relation ${i} names no robot`);
-    if (!ROBOT_RELATIONSHIPS[r?.relationship]) problems.push(`${at}: robot relation ${i} has an unknown relationship "${r?.relationship}"`);
+    if (!own(ROBOT_RELATIONSHIPS, r?.relationship)) problems.push(`${at}: robot relation ${i} has an unknown relationship "${r?.relationship}"`);
     if (!nonEmpty(r?.evidence)) problems.push(`${at}: robot relation ${i} has no evidence text`);
     cite(r?.source_ids, `robot relation ${i}`);
   });
 
   if (!nonEmpty(b.profile_resource_type)) problems.push(`${at}: profile_resource_type is empty for profile ${slug}`);
-  if (!RESOURCE_TYPES[b.profile_filter_type] || b.profile_filter_type === 'unknown') problems.push(`${at}: profile_filter_type "${b.profile_filter_type}" is not a reviewed type`);
+  if (!own(RESOURCE_TYPES, b.profile_filter_type) || b.profile_filter_type === 'unknown') problems.push(`${at}: profile_filter_type "${b.profile_filter_type}" is not a reviewed type`);
   const profileTasks = taskList(b.profile_task_ids ?? null, at, 'profile_task_ids', problems);
   cite(b.profile_classification_source_ids, 'profile classification');
-  if (!SCOPE_RELATIONSHIPS[b.profile_scope_relationship]) problems.push(`${at}: profile_scope_relationship "${b.profile_scope_relationship}" is not in the vocabulary`);
+  if (!own(SCOPE_RELATIONSHIPS, b.profile_scope_relationship)) problems.push(`${at}: profile_scope_relationship "${b.profile_scope_relationship}" is not in the vocabulary`);
   if (!accessTags.length) problems.push(`${at}: profile ${slug} has no reviewed access tags`);
 
   record.profile = {
@@ -318,6 +322,12 @@ export function readSoftwareEnrichment(rows, entries) {
     if (byEntry.has(i)) { problems.push(`${r.at}: ${r.list} "${r.name}" already has enrichment ${byEntry.get(i).id}`); continue; }
     if (typeof r.canonical === 'boolean' && r.canonical !== (entries[i].canonical !== false)) problems.push(`${r.at}: canonical ${r.canonical} disagrees with the catalogue entry`);
     if (entries[i].canonical === false && r.profile) problems.push(`${r.at}: a profile must sit on a canonical entry, not on a membership`);
+    // The classification rests on the catalogue description as it stands: a non-empty excerpt must occur in it verbatim,
+    // and an empty excerpt (nothing recorded) is valid only while the entry still has no description. A changed or
+    // removed description stops the import until the classification is reviewed again; old tags are never kept silently.
+    const description = str(entries[i].description);
+    if (r.basis.excerpt !== '' && !description.includes(r.basis.excerpt)) problems.push(`${r.at}: the classification excerpt no longer occurs in the catalogue description of ${r.list} "${r.name}": review the classification`);
+    if (r.basis.excerpt === '' && description !== '') problems.push(`${r.at}: ${r.list} "${r.name}" now has a description but its classification rests on none: review the classification`);
     byEntry.set(i, r);
   }
   if (problems.length) throw new EnrichmentError(problems);

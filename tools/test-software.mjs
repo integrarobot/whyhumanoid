@@ -164,6 +164,58 @@ test('validation: malformed JSON, duplicate ids, unknown vocabulary and dangling
   rejects((r) => { r[isaac][15] = '30/11/2026'; }, /REVIEWED_AT/);
 });
 
+test('vocabularies are own keys only: inherited names are rejected', () => {
+  const at = (name) => fixture.rows.findIndex((r) => r[7] === name);
+  const rejects = (mutate, re) => { const r = clone(fixture.rows); mutate(r); assert.throws(() => enrichmentOf(enrichedTab(r)), re); };
+  const isaac = at('isaac-sim');
+  const basis = (r, f) => { const b = JSON.parse(r[isaac][6]); f(b); r[isaac][6] = JSON.stringify(b); };
+  const facts = (r, f) => { const x = JSON.parse(r[isaac][12]); f(x); r[isaac][12] = JSON.stringify(x); };
+  for (const key of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+    rejects((r) => { r[0][5] = key; }, /RESOURCE_TYPE .* is not in the vocabulary/);
+    rejects((r) => basis(r, (b) => { b.access_tags = [key]; }), /unknown access tag/);
+    rejects((r) => basis(r, (b) => { b.profile_filter_type = key; }), /profile_filter_type .* is not a reviewed type/);
+    rejects((r) => basis(r, (b) => { b.profile_scope_relationship = key; }), /profile_scope_relationship .* is not in the vocabulary/);
+    rejects((r) => facts(r, (f) => { f.purpose[0].kind = key; }), /unknown kind/);
+    rejects((r) => { const x = JSON.parse(r[isaac][13]); x[0].relationship = key; r[isaac][13] = JSON.stringify(x); }, /unknown relationship/);
+  }
+  rejects((r) => { r[isaac][12] = r[isaac][12].replace('{"purpose"', '{"constructor": [], "purpose"'); }, /unknown section "constructor"/);
+  rejects((r) => { r[isaac][12] = r[isaac][12].replace('{"purpose"', '{"__proto__": [], "purpose"'); }, /unknown section "__proto__"/);
+});
+
+test('task lists: an empty array is valid, JSON null or a missing access list is not', () => {
+  const rejects = (mutate, re) => { const r = clone(fixture.rows); mutate(r); assert.throws(() => enrichmentOf(enrichedTab(r)), re); };
+  rejects((r) => { r[0][4] = 'null'; }, /TASK_IDS must be a JSON array/);
+  rejects((r) => { r[0][4] = '"simulation"'; }, /TASK_IDS must be a JSON array/);
+  rejects((r) => { const b = JSON.parse(r[0][6]); b.access_tags = null; r[0][6] = JSON.stringify(b); }, /access_tags must be an array/);
+  rejects((r) => { const b = JSON.parse(r[0][6]); delete b.access_tags; r[0][6] = JSON.stringify(b); }, /access_tags must be an array/);
+  const ok = clone(fixture.rows);
+  ok[0][4] = '[]';
+  assert.equal(enrichmentOf(enrichedTab(ok)).records[0].task_ids.length, 0);
+});
+
+test('source drift: a changed or removed catalogue description stops the import until the classification is reviewed', () => {
+  const rows = enrichmentRowsFromValues(enrichedTab());
+  const entries = directory(legacyTab());
+  assert.ok(readSoftwareEnrichment(rows, entries).records.length === 149);
+  const g = entries.findIndex((e) => e.list === 'software' && e.name === 'Gazebo');
+  const changed = clone(entries);
+  changed[g].description = 'Gazebo: a robot simulator.';
+  assert.throws(() => readSoftwareEnrichment(rows, changed), /excerpt no longer occurs in the catalogue description of software "Gazebo"/);
+  const removed = clone(entries);
+  removed[g].description = null;
+  assert.throws(() => readSoftwareEnrichment(rows, removed), /excerpt no longer occurs/);
+  // Text added around the excerpt keeps it verbatim: the classification still rests on what it cites.
+  const extended = clone(entries);
+  extended[g].description = `${extended[g].description} Harmonic is an LTS release.`;
+  assert.equal(readSoftwareEnrichment(rows, extended).byEntry.size, 149);
+  // An entry classified on no description (empty excerpt) that gains one must be reviewed again.
+  const w = entries.findIndex((e) => e.list === 'world_model' && e.name === 'World Labs');
+  assert.equal(entries[w].description, null);
+  const described = clone(entries);
+  described[w].description = 'World Labs: spatial intelligence models.';
+  assert.throws(() => readSoftwareEnrichment(rows, described), /now has a description but its classification rests on none/);
+});
+
 test('unknown stays unknown: empty tasks and the unknown type are valid values, never filled', () => {
   const atlas = atlasWith(fixture.rows);
   const unknown = atlas.entries.filter((e) => e.resource_type === 'unknown');

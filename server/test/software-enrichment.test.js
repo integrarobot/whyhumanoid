@@ -51,6 +51,9 @@ test('Software: a broken enrichment block stops the import before any write', as
     [enrichmentRow({ TASK_IDS: '["simulation"' }), /TASK_IDS is not valid JSON/],
     [enrichmentRow({ CATALOGUE_NAME: 'Example software 99' }), /matches no catalogue entry/],
     [enrichmentRow({ RESOURCE_TYPE: 'robot' }), /RESOURCE_TYPE "robot"/],
+    [enrichmentRow({ RESOURCE_TYPE: 'constructor' }), /RESOURCE_TYPE "constructor"/],
+    [enrichmentRow({ TASK_IDS: 'null' }), /TASK_IDS must be a JSON array/],
+    [enrichmentRow({ CLASSIFICATION_BASIS_JSON: basis({ excerpt: 'A description that is not in the catalogue' }) }), /excerpt no longer occurs/],
   ]) {
     const result = await runImport(db, enriched([cells]), T0 + 60);
     assert.equal(result.ok, false);
