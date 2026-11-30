@@ -1,0 +1,46 @@
+{
+  "note": "Reviewed benchmark profiles (Javier, 30 Nov 2026). A profile selects compatible observations of one benchmark from the public Robotics Evaluation Atlas (data/benchmarks/atlas.json) by comparability group, and says which sections to show. It holds no result values: every number on a profile page is read from the Atlas observation it cites. Explanatory protocol text is editorial and cites the source locator it follows. Rendered by tools/benchmark-profile-view.mjs; validated by tools/test-benchmark-profile.mjs.",
+  "profiles": [
+    {
+      "benchmark_id": "bm-aa-robotics-sim",
+      "slug": "aa-robotics-sim",
+      "version": "AA-Robotics-Sim v0.1",
+      "reviewed_at": "2026-11-30",
+      "summary": "How Artificial Analysis tests language-model agents controlling a simulated Unitree G1 humanoid, and what ten model configurations achieved on ten tasks, as published in the v0.1 research preview.",
+      "protocol": {
+        "points": [
+          { "label": "Simulated robot", "text": "Every run uses the same simulated Unitree G1 humanoid in NVIDIA Isaac Sim: 29 joints, Dex3 three-finger hands and one color and depth (RGB-D) camera in the head. No physical robot is involved.", "source_locator": "How AA-Robotics-Sim works" },
+          { "label": "Control stack", "text": "Low-level control is supplied, not learned by the model: NVIDIA SONIC whole-body control, an arm planner and a helper that turns an image pixel into a 3D point. The model writes Python that calls these tools.", "source_locator": "How AA-Robotics-Sim works" },
+          { "label": "Common harness", "text": "Every model runs in the same agent harness (Stirrup) with the same prompts, so the comparison is of model plus harness plus supplied control software on one embodiment, not of models alone.", "source_locator": "How AA-Robotics-Sim works" },
+          { "label": "Practice, then frozen files", "text": "For each task the agent first works on five practice episodes. The files from practice are then frozen and copied into independent runs on ten held-out evaluation episodes per task and configuration.", "source_locator": "How AA-Robotics-Sim works" },
+          { "label": "Two measures", "text": "Each episode earns a score from 0 to 100, with partial credit for partial progress; the mean task score averages them. A full success is an episode scored 100. The mean score and the count of full successes are different measures and are never merged here.", "source_locator": "How AA-Robotics-Sim works; Results" },
+          { "label": "Index", "text": "The AA-Robotics-Sim index gives equal weight to the ten core tasks (100 evaluation episodes per configuration). The fragile-dishwasher bonus task is reported separately and is not part of the index.", "source_locator": "Results; Bonus task" }
+        ],
+        "headline": { "score_group": "aa-robotics-sim-v01-index-score", "success_group": "aa-robotics-sim-v01-index-full-success" }
+      },
+      "matrix": {
+        "capability_groups": ["aa-robotics-sim-v01-reasoning-score", "aa-robotics-sim-v01-pick-place-score", "aa-robotics-sim-v01-assembly-tools-score", "aa-robotics-sim-v01-mobility-score"],
+        "tasks": [
+          { "score_group": "aa-robotics-sim-v01-piano-score", "success_group": "aa-robotics-sim-v01-piano-full-success" },
+          { "score_group": "aa-robotics-sim-v01-chess-score", "success_group": "aa-robotics-sim-v01-chess-full-success" },
+          { "score_group": "aa-robotics-sim-v01-abacus-score", "success_group": "aa-robotics-sim-v01-abacus-full-success" },
+          { "score_group": "aa-robotics-sim-v01-shelf-place-score", "success_group": "aa-robotics-sim-v01-shelf-place-full-success" },
+          { "score_group": "aa-robotics-sim-v01-load-dishwasher-score", "success_group": "aa-robotics-sim-v01-load-dishwasher-full-success" },
+          { "score_group": "aa-robotics-sim-v01-load-laundry-score", "success_group": "aa-robotics-sim-v01-load-laundry-full-success" },
+          { "score_group": "aa-robotics-sim-v01-conveyor-score", "success_group": "aa-robotics-sim-v01-conveyor-full-success" },
+          { "score_group": "aa-robotics-sim-v01-pour-over-water-score", "success_group": "aa-robotics-sim-v01-pour-over-water-full-success" },
+          { "score_group": "aa-robotics-sim-v01-water-plants-score", "success_group": "aa-robotics-sim-v01-water-plants-full-success" },
+          { "score_group": "aa-robotics-sim-v01-warehouse-navigation-score", "success_group": "aa-robotics-sim-v01-warehouse-navigation-full-success" }
+        ]
+      },
+      "outcomes": {
+        "success_group": "aa-robotics-sim-v01-load-dishwasher-fragile-full-success",
+        "incident_group": "aa-robotics-sim-v01-load-dishwasher-fragile-breakage",
+        "incident_label": "Dish broken",
+        "explanation": "A stress test with a breakable dish, reported by Artificial Analysis as a bonus task. It is outside the main benchmark index: these episodes do not change the index or the ten-task matrix above.",
+        "source_locator": "Bonus task"
+      },
+      "score_decimals": 1
+    }
+  ]
+}

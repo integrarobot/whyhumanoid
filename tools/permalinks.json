@@ -7729,5 +7729,8 @@
     "/wiki/category/perception-and-sensing/",
     "/wiki/category/locomotion-and-control/",
     "/wiki/category/robot-learning/"
+  ],
+  "benchmarks": [
+    "/benchmarks/aa-robotics-sim/"
   ]
 }
