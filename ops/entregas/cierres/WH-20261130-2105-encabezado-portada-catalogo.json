@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261130-2105-encabezado-portada-catalogo",
+  "tarea": "Encabezado de la sección de categorías de la portada: «Browse the catalogue» sustituye a «Ten categories», que había quedado desfasado al añadirse Simulators como undécima categoría (PR 291).",
+  "origen": "Codex (PR 291), a partir del pendiente señalado por Claude en el cierre WH-20261130-2055-rwm-lite-y-boton-portada, con la instrucción de publicación de Javier vigente.",
+  "fecha": "2026-11-30T21:05:50+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "PR 291 (Codex): el encabezado pasa a «Browse <em>the catalogue</em>» y conserva su estilo y su id cats-h. Cambia el generador, tools/build-site.mjs, y su salida, index.html; nada más.",
+    "Sin cambios de datos, API, MCP ni Worker. Este cierre es independiente de WH-20261130-2055-rwm-lite-y-boton-portada (PR 290) y de WH-20261130-2042-simulators-publicado (PR 280), que no cambian."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada, categorías",
+      "url": "https://whyhumanoid.com/#categories"
+    },
+    {
+      "etiqueta": "PR 291",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/291"
+    },
+    {
+      "etiqueta": "Pages de ff9f4c0",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46501944660"
+    }
+  ],
+  "despliegue": [
+    "PR 291 fusionada solo en la cabeza revisada d37dec15f5ef5d2d62d70dbd2f1159d301761fbb, tras CI 46501047860 correcto. La PR seguía fusionable y sin conflicto en el generador: merge ff9f4c06ec7d0229f296711277173db19514c6c8.",
+    "Pages 46501944660 correcto."
+  ],
+  "verificaciones": [
+    "Relectura de Claude sin caché:\n- <h2 class=\"h2\" id=\"cats-h\">Browse <em>the catalogue</em></h2>;\n- las 11 categorías en orden: Humanoids, Deployments, Components, Integrators, Software, Simulators, Datasets, Benchmarks, Investment, Other Robots y Reports;\n- el botón sigue diciendo «Explore the catalogue»;\n- ni «Ten categories» ni «See the ten categories» aparecen.",
+    "Verificación de Codex en producción:\n- sin caché, HTTP 200, encabezado accesible «Browse the catalogue» (cats-h), exactamente 11 tarjetas de categoría enlazadas con /simulators/, y el botón «Explore the catalogue» enlazando a #categories, sin el recuento antiguo;\n- en Chromium a 390 px, al pulsar el botón se llega a https://whyhumanoid.com/#categories, con el encabezado accesible correcto y las 11 tarjetas enlazadas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Codex prepara el informe a partir del registro fusionado, registra su aviso y Javier confirma la recepción."
+}
