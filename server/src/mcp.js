@@ -11,7 +11,7 @@ import { HttpError } from './http.js';
 import { DATASETS_BY_ID, publicDatasetList, publicRowLimit, queryDatasetRows, queryPreview } from './datasets.js';
 import { canReadFull } from './access/matrix.js';
 import { search } from './search/index.js';
-import { readGraph } from './relations/store.js';
+import { readRelations } from './relations/store.js';
 import { SUPPORT_EMAIL } from './support.js';
 import { USAGE_LIMITS } from './usage.js';
 import { publicVerificationStandard, verificationForRows } from './verification/snapshot.js';
@@ -113,10 +113,10 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
 
   server.registerTool('get_relations', {
     ...readOnly('Read the relations graph'),
-    description: 'Links between deployment records, catalogue robots and companies. Subscribers get the full graph; others the graph built from public values.',
+    description: 'Links between deployment records, catalogue robots and companies, and the documented component-robot relations (component_robot: relation id, component and robot ids, evidence status, sources and limits). Subscribers get the full deployments graph; others the graph built from public values.',
     inputSchema: {},
   }, async () => {
-    const data = await readGraph(db, entitled ? 'full' : 'preview');
+    const data = await readRelations(db, entitled ? 'full' : 'preview');
     return data ? { content: [{ type: 'text', text: data }] } : text({ error: 'relations_not_ready' });
   });
 

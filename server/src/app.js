@@ -17,7 +17,7 @@ import { canReadFull, publicMatrix } from './access/matrix.js';
 import { buildTaskPlan, validateInputs } from './agent/task-plan.js';
 import { sha256Hex } from './crypto.js';
 import { verifyImportToken } from './import/github-oidc.js';
-import { readGraph } from './relations/store.js';
+import { readRelations } from './relations/store.js';
 import { search } from './search/index.js';
 import { SUPPORT_EMAIL } from './support.js';
 import { BEFORE_PAYMENT, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
@@ -182,7 +182,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'GET',
       /^\/v1\/relations\/preview$/,
       async () => {
-        const data = await readGraph(db, 'preview');
+        const data = await readRelations(db, 'preview');
         if (!data) throw new HttpError(503, 'relations_not_ready');
         return new Response(data, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff' } });
       },
@@ -192,7 +192,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       /^\/v1\/relations$/,
       async (request, now) => {
         await requireAccess(request, now);
-        const data = await readGraph(db, 'full');
+        const data = await readRelations(db, 'full');
         if (!data) throw new HttpError(503, 'relations_not_ready');
         return new Response(data, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store', vary: 'Authorization', 'x-content-type-options': 'nosniff' } });
       },
