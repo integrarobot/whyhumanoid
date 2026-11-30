@@ -3078,8 +3078,12 @@
      "unit": "results",
      "excluded": [
       {
-       "reason": "Results in groups with a single date (363 groups, including every PAW group: leaderboard export date)",
-       "count": 2649
+       "reason": "Dated results in groups with a single date (158 groups, including every PAW group: leaderboard export date)",
+       "count": 1207
+      },
+      {
+       "reason": "Results without a result date from their source (289 groups)",
+       "count": 1442
       }
      ],
      "note": "No result is compared across groups, versions, tracks or benchmarks."

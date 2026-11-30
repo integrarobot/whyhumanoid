@@ -143,6 +143,19 @@ test('Benchmarks: dated papers and announcements from the master, each with its 
 
 test('Benchmarks results: points only inside one comparability group, values as transcribed', () => {
   const c = chart('benchmarks').secondary;
+  // Coverage (Codex review of PR 283): results outside the plotted groups are split by why they are not placed in time.
+  // A result without a result date is never described as being in a group with a single date.
+  const plotted = new Set(c.panels.map((p) => p.key));
+  const outside = src.benchmarks.results.filter((r) => !plotted.has(r.comparability_group));
+  const [dated, undated] = [outside.filter((r) => r.result_date), outside.filter((r) => !r.result_date)];
+  assert.equal(c.coverage.excluded.reduce((n, e) => n + e.count, 0), c.coverage.total - c.coverage.included);
+  assert.match(c.coverage.excluded[0].reason, /^Dated results in groups with a single date/);
+  assert.equal(c.coverage.excluded[0].count, dated.length);
+  if (undated.length) {
+    assert.match(c.coverage.excluded[1].reason, /^Results without a result date/);
+    assert.equal(c.coverage.excluded[1].count, undated.length);
+  }
+  assert.ok(src.benchmarks.results.filter((r) => r.benchmark_id === 'bm-aa-robotics-sim').every((r) => !r.result_date), 'AA-Robotics-Sim results are counted as undated');
   for (const p of c.panels) {
     const rs = src.benchmarks.results.filter((r) => r.comparability_group === p.key);
     assert.equal(p.points.length, rs.length);

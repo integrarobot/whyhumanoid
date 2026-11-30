@@ -414,8 +414,14 @@ function benchmarkResults(atlas, review) {
   });
   const allResults = atlas.results.length;
   const plotted = panels.reduce((a, p) => a + p.points.length, 0);
-  const groups = countBy(atlas.results, (x) => x.comparability_group);
-  const singleDate = [...groups.keys()].filter((g) => new Set(atlas.results.filter((x) => x.comparability_group === g).map((x) => x.result_date)).size < 2);
+  // Results outside the plotted groups, told apart by why they are not placed in time: dated results in a group that
+  // has a single date, and results the source gives no result date for (AA-Robotics-Sim v0.1, 30 Nov 2026).
+  const plottedGroups = new Set(panels.map((p) => p.key));
+  const outside = atlas.results.filter((x) => !plottedGroups.has(x.comparability_group));
+  const undated = outside.filter((x) => !x.result_date);
+  const dated = outside.filter((x) => x.result_date);
+  const groupsOf = (xs) => new Set(xs.map((x) => x.comparability_group)).size;
+  if (dated.length + undated.length !== allResults - plotted) fail('Benchmarks: excluded results do not add up');
   const dates = panels.flatMap((p) => p.points.map((x) => x.date)).sort();
   return {
     id: 'benchmarks-results', label: 'Benchmarks', path: '/benchmarks/', type: 'panels',
@@ -428,7 +434,8 @@ function benchmarkResults(atlas, review) {
     coverage: {
       included: plotted, total: allResults, unit: 'results',
       excluded: [
-        { reason: `Results in groups with a single date (${singleDate.length} groups, including every PAW group: leaderboard export date)`, count: allResults - plotted },
+        { reason: `Dated results in groups with a single date (${groupsOf(dated)} groups, including every PAW group: leaderboard export date)`, count: dated.length },
+        ...(undated.length ? [{ reason: `Results without a result date from their source (${groupsOf(undated)} groups)`, count: undated.length }] : []),
       ],
       note: 'No result is compared across groups, versions, tracks or benchmarks.',
     },
