@@ -55,7 +55,11 @@ export const CATEGORIES = Object.freeze([
   },
   {
     id: 'software', label: 'Software', path: '/software/', access: 'free', datasets: ['software'],
-    summary: 'Find the models and software that make robots work: robot foundation models, vision-language-action models, world models, simulators and tools.',
+    summary: 'Find the models and software that make robots work: robot foundation models, vision-language-action models, world models and tools.',
+  },
+  {
+    id: 'simulators', label: 'Simulators', path: '/simulators/', access: 'free', datasets: [], source: 'data/simulators/atlas.json',
+    summary: 'Run robotics physics in your browser, compare recorded outputs and explore engine capabilities, requirements and licences.',
   },
   {
     // Robot Learning Data Atlas (23 Nov 2026): the Datasets catalogue and the reported quantities of Dataset Metrics.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://whyhumanoid.com/simulators/labs/bambot/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drive the BamBot B0 mobile base in MuJoCo and inspect how three omni wheels respond to translation and steering.">
+  <title>BamBot B0 drive lab · Why Humanoid?</title>
+  <link rel="stylesheet" href="./drive.css">
+  <script type="module" src="./drive.js"></script>
+</head>
+<body>
+  <header><a href="/simulators/">Simulators</a><span>Why Humanoid?</span></header>
+  <main>
+    <div class="intro">
+      <p class="engine">BamBot B0 base · MuJoCo</p>
+      <h1>Three wheels, any direction</h1>
+      <p>Send the same base forward, sideways or into a turn. See how each wheel changes speed and direction as the chassis moves.</p>
+    </div>
+    <div class="workbench">
+      <div id="viewport" role="img" aria-label="BamBot B0 three-wheel base and its simulated trajectory">
+        <p id="view-note">The trajectory marks the position of the chassis.</p>
+      </div>
+      <section aria-labelledby="command-heading" class="panel">
+        <h2 id="command-heading">Drive command</h2>
+        <div class="presets" aria-label="Movement">
+          <button type="button" data-movement="forward" aria-pressed="true">Forward</button>
+          <button type="button" data-movement="strafe" aria-pressed="false">Strafe</button>
+          <button type="button" data-movement="pivot" aria-pressed="false">Pivot</button>
+          <button type="button" data-movement="arc" aria-pressed="false">Arc</button>
+        </div>
+        <label for="speed">Speed scale <output id="speed-label" for="speed">100%</output></label>
+        <input id="speed" type="range" min="25" max="125" step="5" value="100">
+        <div class="actions">
+          <button id="run" class="run" type="button" disabled>Run drive</button>
+          <button id="reset" type="button" disabled>Reset</button>
+        </div>
+        <p id="status" role="status">Loading MuJoCo…</p>
+        <dl class="metrics">
+          <div><dt>Position</dt><dd id="position">—</dd></div>
+          <div><dt>Heading</dt><dd id="heading">—</dd></div>
+          <div><dt>Wheel speeds</dt><dd id="wheels">—</dd></div>
+          <div><dt>Simulation time</dt><dd id="time">—</dd></div>
+        </dl>
+        <noscript><p>Enable JavaScript to run the physics engine.</p></noscript>
+      </section>
+    </div>
+    <section class="method">
+      <h2>What the model does</h2>
+      <p>The three wheel axes and relative mounting positions come from the BamBot B0 base URDF. The command sets an ideal chassis velocity and calculates the corresponding omni-wheel speeds. MuJoCo integrates the chassis and wheel joints. The geometry, mass and speed limits are laboratory parameters. Ground contact, traction and real motor behavior are outside the scope of this model.</p>
+      <p><a href="./bambot_v0_base.urdf" download>Download upstream URDF</a> · <a href="./model.xml" download>Download lab model</a> · <a href="https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b">BamBot source</a> · <a href="./BamBot-LICENSE.txt">Apache 2.0 license</a></p>
+    </section>
+  </main>
+</body>
+</html>

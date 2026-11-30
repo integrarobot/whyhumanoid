@@ -14,6 +14,7 @@ const root = new URL('../', import.meta.url);
 export const softwareAtlasExists = () => existsSync(new URL('data/software/atlas.json', root));
 export const readSoftwareAtlas = () => JSON.parse(readFileSync(new URL('data/software/atlas.json', root), 'utf8'));
 export const profilePath = (id) => `/software/${id}/`;
+const linkedProfile = (id) => ({ 'isaac-sim': '/simulators/isaac-sim/', genesis: '/simulators/genesis-world/', gazebo: '/simulators/gazebo/' })[id] ?? profilePath(id);
 export const comparisonPath = (id) => `/software/compare/${id}/`;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -53,12 +54,12 @@ ${card('?task=none#explore', 'No task established', n.without_task, 'Entries who
 
 function profileCard(p, v) {
   return `<li class="sw-pc"><p class="eyebrow">${esc(p.resource_type_label)} · ${esc(p.provider)}</p>
-<h3><a href="${esc(profilePath(p.id))}">${esc(p.name)}</a></h3>
+<h3><a href="${esc(linkedProfile(p.id))}">${esc(p.name)}</a></h3>
 <p class="sw-pc-s">${esc(p.summary)}</p>
 <p class="sw-pc-v"><span class="dim">Scope:</span> ${esc(p.version_scope)}</p>
 ${tags(p.task_ids, Object.fromEntries(Object.entries(v.task).map(([k, t]) => [k, t.label])))}
 <p class="sw-pc-a"><span class="dim">Access, as reviewed:</span> ${esc(p.access_tags.map((t) => v.access[t]).join(' · '))}</p>
-<p class="sw-pc-l"><a href="${esc(profilePath(p.id))}">Profile, sources and limits</a><span class="dim">Reviewed ${esc(p.reviewed_at)}</span></p></li>`;
+<p class="sw-pc-l"><a href="${esc(linkedProfile(p.id))}">Profile, sources and limits</a><span class="dim">Reviewed ${esc(p.reviewed_at)}</span></p></li>`;
 }
 // The number of reviewed profiles in words (it grows by addition: ten on 30 Nov 2026, then Qualia).
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
@@ -76,7 +77,7 @@ function compareSection(atlas) {
 <div class="sec-h"><h2 id="compare-h">Compare in context</h2><p>Comparisons only within one reviewed group, criterion by criterion, each cell with its source. No global ranking and no speed or accuracy claim without a shared test.</p></div>
 <ul class="sw-cmps">${atlas.comparisons.map((c) => {
     const g = atlas.groups.find((x) => x.id === c.group);
-    return `<li class="sw-cmp"><p class="eyebrow">${esc(g?.label ?? '')}</p><h3><a href="${esc(comparisonPath(c.id))}">${esc(c.title)}</a></h3><p>${esc(c.profile_ids.map((id) => byId[id].name).join(' and '))}: workflow, development environment, hardware and platform gate, source licence and concrete robot evidence, then a selection test you can run yourself.</p><p class="dim">${esc(c.scope)}</p></li>`;
+    return `<li class="sw-cmp"><p class="eyebrow">${esc(g?.label ?? '')}</p><h3><a href="${esc(c.id === "isaac-sim-vs-genesis" ? "/simulators/compare/isaac-sim-vs-genesis/" : comparisonPath(c.id))}">${esc(c.title)}</a></h3><p>${esc(c.profile_ids.map((id) => byId[id].name).join(' and '))}: workflow, development environment, hardware and platform gate, source licence and concrete robot evidence, then a selection test you can run yourself.</p><p class="dim">${esc(c.scope)}</p></li>`;
   }).join('')}</ul>
 </section>`;
 }
@@ -98,7 +99,7 @@ function entryRow(e, atlas, v) {
   ].filter(Boolean).join('<br>');
   const tasksHtml = taskIds(e).length ? tags(taskIds(e), Object.fromEntries(Object.entries(v.task).map(([k, t]) => [k, t.label]))) : `<span class="na">${!e.classified ? 'Not yet classified' : e.no_task ? 'No task established' : 'No task in this listing (see its other list)'}</span>`;
   const typeHtml = e.classified ? `<span class="sw-type${e.resource_type === 'unknown' ? ' na' : ''}">${esc(v.type[e.resource_type])}</span>` : '<span class="na">Type not yet classified</span>';
-  const profileHtml = p ? `<a class="sw-prof" href="${esc(profilePath(p.id))}">Reviewed profile: ${esc(p.name)}</a><span class="dim"> ${esc(p.resource_type_label)}${p.filter_type !== e.resource_type ? ` (the catalogue entry is a ${esc(lower(v.type[e.resource_type]))})` : ''}</span>` : '';
+  const profileHtml = p ? `<a class="sw-prof" href="${esc(linkedProfile(p.id))}">Reviewed profile: ${esc(p.name)}</a><span class="dim"> ${esc(p.resource_type_label)}${p.filter_type !== e.resource_type ? ` (the catalogue entry is a ${esc(lower(v.type[e.resource_type]))})` : ''}</span>` : '';
   const robots = e.robots.length ? `<span class="dim">Robots in reviewed sources: ${esc(e.robots.map((r) => `${r.robot} (${lower(v.rel[r.relationship].label)})`).join('; '))}</span>` : '';
   const desc = e.description ? esc(e.description) : '<span class="na">No description recorded</span>';
   return `<tr ${entryAttrs(e, atlas, v)}>
@@ -155,7 +156,7 @@ function method(atlas) {
 <li><b>Access.</b> Reviewed only for the ${countWord(atlas.profiles.length).toLowerCase()} source-reviewed profiles, from their sources. Source code, model weights, an application download, a hosted service and a gated dependency are separate tags; an entry can have several, and code, weights, assets and services can carry different licences.</li>
 <li><b>Robots.</b> Only robots named in a reviewed profile’s sources, with what the source shows: a virtual asset or simulation, a documented hardware integration, a provider’s demonstration on a physical robot or a published adapted checkpoint. A list heading such as “Software for Unitree” does not establish compatibility.</li>
 <li><b>Sources.</b> Official public pages, accessed ${esc(atlas.reviewed_at)}. A citation is not an independent performance verification; Why Humanoid? installed nothing and ran no shared benchmark.</li>
-<li><b>Free.</b> The whole category, every profile and the comparison, with no account.</li>
+<li><b>Free.</b> The whole category and every profile, with no account.</li>
 </ul>
 <p class="meta">Directory snapshot ${esc(String(atlas.directory_snapshot).slice(0, 10))}; editorial classification and source-reviewed profiles dated ${esc(atlas.reviewed_at)}.</p>
 </section>`;
@@ -173,14 +174,14 @@ export function renderSoftwareCategory(atlas, { index, total, badgeHtml }) {
 <div><dt>Entries</dt><dd>${n.entries}</dd></div>
 <div><dt>With a task established</dt><dd>${n.with_task}</dd></div>
 <div><dt>Source-reviewed profiles</dt><dd>${n.profiles}</dd></div>
-<div><dt>Comparisons</dt><dd>${atlas.comparisons.length}</dd></div>
+<div><dt>Simulators</dt><dd><a href="/simulators/">Explore</a></dd></div>
 </dl>
 <p class="ip-caveat"><b>Tasks and types are an editorial reading of each catalogue description, not a verification.</b> ${n.profiles} resources have a source-reviewed profile with a source for every statement; citations are not independent performance tests. Entries with no task or type established stay listed as such.</p>
-<nav class="views" aria-label="Sections"><a href="#tasks">By task</a><a href="#profiles">Source-reviewed profiles</a><a href="#compare">Compare</a><a href="#explore">All entries</a><a href="#method">How to read this</a></nav>
+<nav class="views" aria-label="Sections"><a href="#tasks">By task</a><a href="#profiles">Source-reviewed profiles</a><a href="/simulators/#comparison">Simulators</a><a href="#explore">All entries</a><a href="#method">How to read this</a></nav>
 </header>
 ${taskSection(atlas, v)}
 ${profilesSection(atlas, v)}
-${compareSection(atlas)}
+${atlas.comparisons.length ? compareSection(atlas) : ""}
 ${explorer(atlas, v)}
 ${method(atlas)}
 </div>`;
@@ -235,7 +236,7 @@ export function renderSoftwareProfile(p, atlas) {
 <p class="note"><b>${esc(v.scope[p.scope_relationship])}.</b> In the <a href="/software/">Software</a> catalogue as “${esc(p.catalogue.name)}” (${esc(listName(p.catalogue.list))}), a ${esc(lower(entryType))}, with its original link ${ext(p.catalogue.url)}.${sameType ? '' : ` That entry stays a ${esc(lower(entryType))}; this profile covers a ${esc(lower(p.resource_type_label))}.`} Statements below are labelled as documented, editorial inference, provider claim, research demonstration or not verified, each with its sources. A citation is not an independent performance verification; Why Humanoid? installed nothing and ran no shared benchmark.</p>
 ${facts}
 ${relations}
-${comps.length ? `<section id="compare"><h2>Compare</h2><ul class="links">${comps.map((c) => `<li><a href="${esc(comparisonPath(c.id))}">${esc(c.title)}</a></li>`).join('')}</ul>${group ? `<p class="key">Same reviewed group (${esc(group.label.toLowerCase())}): ${group.profile_ids.filter((id) => id !== p.id).map((id) => { const o = atlas.profiles.find((x) => x.id === id); return `<a href="${esc(profilePath(id))}">${esc(o.name)}</a>`; }).join(', ')}.</p>` : ''}</section>` : group ? `<section id="compare"><h2>Same reviewed group</h2><p>${esc(group.label)}: ${group.profile_ids.filter((id) => id !== p.id).map((id) => { const o = atlas.profiles.find((x) => x.id === id); return `<a href="${esc(profilePath(id))}">${esc(o.name)}</a>`; }).join(', ')}. ${atlas.comparisons.filter((c) => c.group === group.id).map((c) => `See <a href="${esc(comparisonPath(c.id))}">${esc(c.title.split(':')[0])}</a>.`).join(' ')}</p></section>` : ''}
+${comps.length ? `<section id="compare"><h2>Compare</h2><ul class="links">${comps.map((c) => `<li><a href="${esc(c.id === "isaac-sim-vs-genesis" ? "/simulators/compare/isaac-sim-vs-genesis/" : comparisonPath(c.id))}">${esc(c.title)}</a></li>`).join('')}</ul>${group ? `<p class="key">Same reviewed group (${esc(group.label.toLowerCase())}): ${group.profile_ids.filter((id) => id !== p.id).map((id) => { const o = atlas.profiles.find((x) => x.id === id); return `<a href="${esc(linkedProfile(id))}">${esc(o.name)}</a>`; }).join(', ')}.</p>` : ''}</section>` : group ? `<section id="compare"><h2>Same reviewed group</h2><p>${esc(group.label)}: ${group.profile_ids.filter((id) => id !== p.id).map((id) => { const o = atlas.profiles.find((x) => x.id === id); return `<a href="${esc(linkedProfile(id))}">${esc(o.name)}</a>`; }).join(', ')}. ${atlas.comparisons.filter((c) => c.group === group.id).map((c) => `See <a href="${esc(c.id === "isaac-sim-vs-genesis" ? "/simulators/compare/isaac-sim-vs-genesis/" : comparisonPath(c.id))}">${esc(c.title.split(':')[0])}</a>.`).join(' ')}</p></section>` : ''}
 <section id="sources" aria-labelledby="h-sources"><h2 id="h-sources">Sources</h2>
 <ol class="sources sw-sources">${p.sources.map((s) => `<li id="${esc(srcAnchor(s.id))}">${ext(s.url, s.title)} <span class="dim">${esc(s.locator)}. Accessed ${esc(s.accessed)}.</span></li>`).join('')}</ol>
 <p class="key">Official public pages only. <a href="/software/#profiles">All reviewed profiles</a> · <a href="/software/#explore">All Software entries</a>.</p></section>`;
@@ -250,12 +251,12 @@ export function renderSoftwareComparison(c, atlas) {
   const ps = c.profile_ids.map((id) => byId[id]);
   const group = atlas.groups.find((g) => g.id === c.group);
   const others = group.profile_ids.filter((id) => !c.profile_ids.includes(id)).map((id) => byId[id]);
-  const head = `<tr><th scope="col">Criterion</th>${ps.map((p) => `<th scope="col"><a href="${esc(profilePath(p.id))}">${esc(p.name)}</a></th>`).join('')}</tr>`;
+  const head = `<tr><th scope="col">Criterion</th>${ps.map((p) => `<th scope="col"><a href="${esc(linkedProfile(p.id))}">${esc(p.name)}</a></th>`).join('')}</tr>`;
   const rows = c.rows.map((r) => `<tr${r.editorial ? ' class="sw-ed"' : ''}><th scope="row">${esc(r.criterion)}${r.editorial ? '<br><span class="dim">Editorial evaluation plan</span>' : ''}</th>${ps.map((p) => `<td data-label="${esc(p.name)}"><p>${esc(r.cells[p.id].text)}</p>${cellCites(r.cells[p.id].cites)}</td>`).join('')}</tr>`).join('');
   return `<p class="kicker">Compare in context<span class="badge">Free</span></p>
 <h1>${esc(c.title)}</h1>
 <p class="sw-scope"><b>Reviewed ${esc(c.reviewed_at)}.</b> ${esc(c.scope)}</p>
-<ul class="sw-cmp-p">${ps.map((p) => `<li><a href="${esc(profilePath(p.id))}">${esc(p.name)}</a><span class="dim">${esc(p.version_scope)}</span></li>`).join('')}</ul>
+<ul class="sw-cmp-p">${ps.map((p) => `<li><a href="${esc(linkedProfile(p.id))}">${esc(p.name)}</a><span class="dim">${esc(p.version_scope)}</span></li>`).join('')}</ul>
 <section id="decision" aria-labelledby="h-decision"><h2 id="h-decision">Quick decision</h2>
 ${c.decision.map((d) => `<p class="sw-dec"><b>${esc(d.lead)}</b> ${esc(d.text)} <span class="sw-meta"><span class="sw-kind sw-kind-${esc(d.kind)}">${esc(v.kind[d.kind] ?? d.kind)}</span>${cellCites(d.cites)}</span></p>`).join('\n')}
 <p class="key">Conditional advice, not a ranking: the right choice depends on your robot, sensors, hardware and next experiment.</p></section>
@@ -264,6 +265,6 @@ ${c.decision.map((d) => `<p class="sw-dec"><b>${esc(d.lead)}</b> ${esc(d.text)} 
 <p class="key">${esc(c.editorial_row_note)}</p></section>
 <section id="selection-test" aria-labelledby="h-test"><h2 id="h-test">A useful selection test</h2>${c.selection_test.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
 <section id="version-scope" aria-labelledby="h-version"><h2 id="h-version">Version and scope notes</h2><ul class="sw-vn">${c.version_notes.map((n) => `<li><p>${esc(n.text)}</p>${cellCites(n.cites)}</li>`).join('')}</ul></section>
-${others.length ? `<section id="group"><h2>Same reviewed group</h2><p>${esc(group.label)} also includes ${others.map((p) => `<a href="${esc(profilePath(p.id))}">${esc(p.name)}</a>`).join(', ')}, with its own reviewed profile. It is not part of this comparison: no cell here was reviewed for it.</p></section>` : ''}
-<p class="key"><a href="/software/#compare">All comparisons</a> · <a href="/software/#profiles">All reviewed profiles</a> · <a href="/software/">Software</a></p>`;
+${others.length ? `<section id="group"><h2>Same reviewed group</h2><p>${esc(group.label)} also includes ${others.map((p) => `<a href="${esc(linkedProfile(p.id))}">${esc(p.name)}</a>`).join(', ')}, with its own reviewed profile. It is not part of this comparison: no cell here was reviewed for it.</p></section>` : ''}
+<p class="key"><a href="/simulators/#comparison">Simulators and experiments</a> · <a href="/software/#profiles">All reviewed profiles</a> · <a href="/software/">Software</a></p>`;
 }

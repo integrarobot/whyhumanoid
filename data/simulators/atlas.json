@@ -1,0 +1,1129 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-30",
+  "simulators": [
+    {
+      "id": "sim_mujoco",
+      "slug": "mujoco",
+      "name": "MuJoCo",
+      "type": "Physics engine",
+      "providers": [
+        "Google DeepMind"
+      ],
+      "aliases": [
+        "Multi-Joint dynamics with Contact"
+      ],
+      "functioning": {
+        "text": "MuJoCo advances a multibody model in time. An MJCF model defines bodies, joints, actuators, contact geometry and sensors. The engine computes forces and constraints before integrating the next state.",
+        "sourceIds": [
+          "overview"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Simulates articulated systems with contact, joint and actuator dynamics, tendons, equality constraints and force, torque, inertial and range sensors.",
+          "sourceIds": [
+            "overview"
+          ]
+        },
+        {
+          "text": "Deformable flex objects include one-, two- and three-dimensional meshes whose elements can participate in collisions.",
+          "sourceIds": [
+            "overview"
+          ]
+        },
+        {
+          "text": "Offers a C API, native Python bindings and an official JavaScript/WebAssembly package.",
+          "sourceIds": [
+            "code",
+            "wasm"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The browser bindings are under active development. The standard package and the multithreaded package have different browser requirements.",
+          "sourceIds": [
+            "wasm"
+          ]
+        },
+        {
+          "text": "Contact and friction settings are model parameters. The engine documents solver and model choices, so a simulation result is conditional on the supplied geometry, parameters and timestep.",
+          "sourceIds": [
+            "overview"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Native releases cover Linux x86-64/AArch64, Windows x86-64 and universal macOS.",
+          "sourceIds": [
+            "code"
+          ]
+        },
+        {
+          "text": "The single-threaded WebAssembly package works in modern browsers without special headers. The multithreaded build uses SharedArrayBuffer and requires cross-origin isolation.",
+          "sourceIds": [
+            "wasm"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Engine source is Apache-2.0. The upstream documentation directory applies CC BY 4.0 to documentation, images and videos. A model or third-party asset can carry its own terms.",
+          "sourceIds": [
+            "code",
+            "assets"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "overview",
+          "title": "MuJoCo documentation",
+          "url": "https://mujoco.readthedocs.io/en/stable/overview.html",
+          "locator": "Model instances and data, contact, engine pipeline, sensors and flex objects"
+        },
+        {
+          "id": "code",
+          "title": "MuJoCo source project",
+          "url": "https://github.com/google-deepmind/mujoco",
+          "locator": "Installation and license sections"
+        },
+        {
+          "id": "wasm",
+          "title": "Official MuJoCo Wasm bindings",
+          "url": "https://github.com/google-deepmind/mujoco/blob/main/wasm/README.md",
+          "locator": "NPM package, single-/multithreaded options and future work"
+        },
+        {
+          "id": "assets",
+          "title": "MuJoCo Menagerie",
+          "url": "https://github.com/google-deepmind/mujoco_menagerie",
+          "locator": "Repository license and individual model directories"
+        }
+      ]
+    },
+    {
+      "id": "sim_newton",
+      "slug": "newton",
+      "name": "Newton",
+      "type": "Physics engine",
+      "providers": [
+        "NVIDIA",
+        "Google DeepMind",
+        "Disney Research",
+        "Linux Foundation"
+      ],
+      "aliases": [
+        "NVIDIA Newton",
+        "Newton Physics"
+      ],
+      "functioning": {
+        "text": "Newton uses NVIDIA Warp to represent simulated worlds, articulations, collisions and solvers behind a common Python interface. The selected solver advances the model and writes the next simulation state.",
+        "sourceIds": [
+          "overview",
+          "faq"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Offers several solver families, including MuJoCo, Featherstone, XPBD, VBD and others, with different coverage for rigid and deformable systems.",
+          "sourceIds": [
+            "overview",
+            "solvers"
+          ]
+        },
+        {
+          "text": "Supports OpenUSD, URDF and MJCF asset formats and exposes contact, sensor and actuator APIs.",
+          "sourceIds": [
+            "overview",
+            "faq"
+          ]
+        },
+        {
+          "text": "Supports GPU-accelerated and differentiable use cases. Applicability depends on the selected solver and workflow.",
+          "sourceIds": [
+            "overview",
+            "solvers"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Capabilities and supported devices depend on the solver. A demonstration on CPU does not establish GPU performance or support for every solver.",
+          "sourceIds": [
+            "install",
+            "solvers"
+          ]
+        },
+        {
+          "text": "The Newton project incorporates MuJoCo Warp as a solver option. A run should identify the chosen backend when reporting its output.",
+          "sourceIds": [
+            "faq",
+            "solvers"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Current install documentation lists Linux and Windows targets and CPU-only operation on macOS. GPU driver and architecture requirements depend on the Warp build.",
+          "sourceIds": [
+            "install"
+          ]
+        },
+        {
+          "text": "Record the package, Warp and solver versions when reproducing an experiment.",
+          "sourceIds": [
+            "install",
+            "solvers"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The Newton project is Apache-2.0. A deployed viewer and any imported scene assets bring their own license scope.",
+          "sourceIds": [
+            "faq"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "overview",
+          "title": "Newton overview",
+          "url": "https://newton-physics.github.io/newton/stable/guide/overview.html",
+          "locator": "Overview and key features"
+        },
+        {
+          "id": "faq",
+          "title": "Newton FAQ",
+          "url": "https://newton-physics.github.io/newton/stable/faq.html",
+          "locator": "Project ownership, MuJoCo Warp, model formats and license"
+        },
+        {
+          "id": "install",
+          "title": "Newton installation guide",
+          "url": "https://newton-physics.github.io/newton/stable/guide/installation.html",
+          "locator": "System requirements and GPU support"
+        },
+        {
+          "id": "solvers",
+          "title": "Newton solver guide",
+          "url": "https://newton-physics.github.io/newton/stable/solvers/index.html",
+          "locator": "Solver choices and characteristics"
+        }
+      ]
+    },
+    {
+      "id": "sim_isaac_sim",
+      "slug": "isaac-sim",
+      "name": "NVIDIA Isaac Sim",
+      "type": "Simulation environment",
+      "providers": [
+        "NVIDIA"
+      ],
+      "aliases": [
+        "Isaac Sim"
+      ],
+      "functioning": {
+        "text": "Isaac Sim combines USD-based scene composition, physics, rendering and robot integration in an Omniverse application. The physics backend updates the scene and sensor models provide synthetic observations to scripts or a robot stack.",
+        "sourceIds": [
+          "overview"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Imports robots and scenes from URDF, MJCF, Onshape CAD and USD in the current documentation.",
+          "sourceIds": [
+            "overview"
+          ]
+        },
+        {
+          "text": "Supports ROS 2 integration, RTX and physics sensors, synthetic data generation, and workflows that use Isaac Lab for robot learning.",
+          "sourceIds": [
+            "overview"
+          ]
+        },
+        {
+          "text": "Provides NVIDIA PhysX and Newton options in the current documentation and a supported livestream path for remote interaction.",
+          "sourceIds": [
+            "overview",
+            "stream"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Some accelerated rendering and streaming features depend on a compatible GPU, drivers and deployment settings.",
+          "sourceIds": [
+            "req",
+            "stream"
+          ]
+        },
+        {
+          "text": "The platform’s production readiness for a particular robot or task depends on validated assets, sensors and scene configuration.",
+          "sourceIds": [
+            "overview"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Use the documented driver, operating system, memory and GPU requirements for the chosen release. The documented container route is Linux.",
+          "sourceIds": [
+            "req",
+            "container"
+          ]
+        },
+        {
+          "text": "A browser client requires a separately running Isaac Sim instance and compatible network setup.",
+          "sourceIds": [
+            "stream"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Review the source license, the additional software and materials terms, and the WebRTC client license separately. Imported assets can carry further terms.",
+          "sourceIds": [
+            "legal"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "overview",
+          "title": "What is Isaac Sim?",
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/index.html",
+          "locator": "Simulation loop, robot import, sensors, ROS 2 and supported backends"
+        },
+        {
+          "id": "req",
+          "title": "Isaac Sim requirements",
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html",
+          "locator": "System requirements and driver guidance for the documented release"
+        },
+        {
+          "id": "container",
+          "title": "Isaac Sim Docker installation",
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/install_container.html",
+          "locator": "Container requirements and deployment"
+        },
+        {
+          "id": "stream",
+          "title": "Isaac Sim livestream clients",
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/manual_livestream_clients.html",
+          "locator": "Livestream prerequisites, client and connection requirements"
+        },
+        {
+          "id": "legal",
+          "title": "Isaac Sim legal notices",
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/common/legal.html",
+          "locator": "Source release, added materials and streaming client agreements"
+        }
+      ]
+    },
+    {
+      "id": "sim_genesis_world",
+      "slug": "genesis-world",
+      "name": "Genesis World",
+      "type": "Simulation environment",
+      "providers": [
+        "Genesis World contributors",
+        "Genesis AI"
+      ],
+      "aliases": [
+        "Genesis"
+      ],
+      "functioning": {
+        "text": "Genesis World exposes a unified multiphysics simulation and rendering stack through Python. Its Quadrants compiler targets different compute backends. The simulation updates scene state across its configured solvers, and Nyx provides a photorealistic rendering option.",
+        "sourceIds": [
+          "overview",
+          "code"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Supports physics and rendering in a Python scene API for robotics and embodied AI workflows.",
+          "sourceIds": [
+            "overview",
+            "code"
+          ]
+        },
+        {
+          "text": "Documents CPU and multiple GPU backends, along with precision, seed and reproducibility settings.",
+          "sourceIds": [
+            "init",
+            "install"
+          ]
+        },
+        {
+          "text": "Documents rigid-body and soft-body solver configuration, with availability depending on the chosen device and features.",
+          "sourceIds": [
+            "install",
+            "init"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Select a backend and feature set explicitly when comparing results. A CPU run does not establish GPU throughput.",
+          "sourceIds": [
+            "init",
+            "install"
+          ]
+        },
+        {
+          "text": "Pin the Python package and its documentation version for reproducibility. An optimized scene using a particular renderer or solver is evidence only for the selected configuration.",
+          "sourceIds": [
+            "init",
+            "install"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Install platform-compatible PyTorch and the genesis-world package. Current documentation lists Linux, macOS and Windows, with CPU, NVIDIA, AMD and Apple Silicon options.",
+          "sourceIds": [
+            "install"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The main repository is Apache-2.0. Device libraries and rendered robot or scene assets can have separate terms.",
+          "sourceIds": [
+            "code"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "overview",
+          "title": "Genesis World documentation",
+          "url": "https://genesis-world.readthedocs.io/en/latest/",
+          "locator": "Overview, backend architecture and official project history"
+        },
+        {
+          "id": "code",
+          "title": "Genesis World source",
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+          "locator": "Project overview, features and license"
+        },
+        {
+          "id": "install",
+          "title": "Genesis World installation",
+          "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
+          "locator": "Supported platforms, PyTorch and accelerator instructions"
+        },
+        {
+          "id": "init",
+          "title": "Genesis World initialization and backends",
+          "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/configuration/initialization.html",
+          "locator": "Backend, precision and reproducibility configuration"
+        }
+      ]
+    },
+    {
+      "id": "sim_gazebo",
+      "slug": "gazebo",
+      "name": "Gazebo",
+      "type": "Simulation environment",
+      "providers": [
+        "Open Robotics",
+        "Gazebo community"
+      ],
+      "aliases": [
+        "Gazebo Sim",
+        "Ignition Gazebo"
+      ],
+      "functioning": {
+        "text": "Gazebo loads a world and robot models from SDF. A server runs simulation systems such as physics and sensors. A separate GUI can display state while plugins and ROS 2 bridges connect controllers and other software.",
+        "sourceIds": [
+          "guide",
+          "ros"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Supports robot models, articulated movement, scene objects, plugin-based systems and sensor examples for cameras, lidar and contact.",
+          "sourceIds": [
+            "guide",
+            "sensors"
+          ]
+        },
+        {
+          "text": "Supports ROS integration through documented package and distribution pairings.",
+          "sourceIds": [
+            "ros"
+          ]
+        },
+        {
+          "text": "Harmonic has host and source installation paths, and a server can run separately from the GUI.",
+          "sourceIds": [
+            "install",
+            "guide"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Declare the release, physics backend and SDF/plugin versions before comparing runs. Gazebo Classic has a distinct migration path.",
+          "sourceIds": [
+            "guide"
+          ]
+        },
+        {
+          "text": "The sensor and ROS bridge behaviour is determined by the model, plugin and distribution used.",
+          "sourceIds": [
+            "sensors",
+            "ros"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Follow the Harmonic install instructions for the host. Use the documented matching ROS release and vendor packages if running a ROS 2 stack.",
+          "sourceIds": [
+            "install",
+            "ros"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The main gz-sim repository is Apache-2.0. Confirm the terms of assets downloaded through Gazebo Fuel and third-party plugins separately.",
+          "sourceIds": [
+            "code",
+            "guide"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "guide",
+          "title": "Gazebo Harmonic getting started",
+          "url": "https://gazebosim.org/docs/harmonic/getstarted/",
+          "locator": "Tutorials, architecture, SDF and migration"
+        },
+        {
+          "id": "sensors",
+          "title": "Gazebo Harmonic sensors",
+          "url": "https://gazebosim.org/docs/harmonic/sensors/",
+          "locator": "Sensor types and example worlds"
+        },
+        {
+          "id": "ros",
+          "title": "Gazebo and ROS installation",
+          "url": "https://gazebosim.org/docs/harmonic/ros_installation/",
+          "locator": "Recommended combinations and vendor packages"
+        },
+        {
+          "id": "install",
+          "title": "Gazebo Harmonic installation",
+          "url": "https://gazebosim.org/docs/harmonic/install/",
+          "locator": "Binary and source installation"
+        },
+        {
+          "id": "code",
+          "title": "Gazebo Sim source repository",
+          "url": "https://github.com/gazebosim/gz-sim",
+          "locator": "Project license and dependencies"
+        }
+      ]
+    },
+    {
+      "id": "sim_uaibot",
+      "slug": "uaibot",
+      "name": "UAIbot",
+      "type": "Educational simulator",
+      "providers": [
+        "UAIbot project contributors"
+      ],
+      "aliases": [
+        "AUIbot",
+        "UAIbotJS",
+        "UAIbotPy"
+      ],
+      "functioning": {
+        "text": "UAIbot presents robots and geometric objects in interactive 3D. In UAIbotJS, link configuration and transforms define the robot pose, and the animation loop renders scenes that can respond to user input.",
+        "sourceIds": [
+          "overview",
+          "quick"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Provides JavaScript and Python versions for robotics teaching and prototyping.",
+          "sourceIds": [
+            "overview"
+          ]
+        },
+        {
+          "text": "Documents manipulator forward and inverse kinematics, robot geometry and interactive animation through examples.",
+          "sourceIds": [
+            "overview",
+            "quick"
+          ]
+        },
+        {
+          "text": "Web scenes can be shared as HTML, and the JavaScript API allows reactions to user input.",
+          "sourceIds": [
+            "overview",
+            "quick"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The interactive animation and inverse-kinematics examples document motion and geometry. They do not establish fidelity for contact dynamics.",
+          "sourceIds": [
+            "quick"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Interactive JavaScript 3D needs a modern browser with WebGL. The Python examples use the separate UAIbotPy setup.",
+          "sourceIds": [
+            "overview",
+            "quick"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The UAIbotJS 1.0.1 code has an MIT license. Apply the terms of additional model and runtime dependencies separately.",
+          "sourceIds": [
+            "lic"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "overview",
+          "title": "UAIbot project",
+          "url": "https://uaibot.github.io/",
+          "locator": "JavaScript and Python guides, robot gallery and kinematic examples"
+        },
+        {
+          "id": "quick",
+          "title": "UAIbotJS quickstart",
+          "url": "https://uaibot.github.io/docs/User_Guide/UAIbotJS_quickstart.html",
+          "locator": "Creating a simulation, transforms, animation and interactivity"
+        },
+        {
+          "id": "lic",
+          "title": "UAIbotJS 1.0.1 license",
+          "url": "https://github.com/UAIbot/UAIbotJS/blob/v1.0.1/LICENSE.md",
+          "locator": "MIT copyright and permission notice"
+        }
+      ]
+    },
+    {
+      "id": "sim_bambot",
+      "slug": "bambot",
+      "name": "BamBot",
+      "type": "Robot-specific browser simulator",
+      "providers": [
+        "BamBot project contributors"
+      ],
+      "aliases": [
+        "Bambot"
+      ],
+      "functioning": {
+        "text": "BamBot offers browser scenes selected by robot model. The project connects simulated scenes, low-cost robot designs and assembly guides so users can explore a model before building hardware.",
+        "sourceIds": [
+          "site",
+          "code"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Offers Play scenes for SO-ARM100, BamBot variants, the STS3215, Unitree Go2 and Unitree G1.",
+          "sourceIds": [
+            "site"
+          ]
+        },
+        {
+          "text": "The project pairs some Play scenes with Assembly routes for the associated open hardware designs or walkthroughs.",
+          "sourceIds": [
+            "site",
+            "code"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Capabilities and controls are scene-specific. The public listing does not establish a common physics backend or validation protocol for all models.",
+          "sourceIds": [
+            "site",
+            "code"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Use a modern browser capable of rendering the published scene. Pin the source and robot assets before mirroring a particular scene.",
+          "sourceIds": [
+            "site",
+            "code"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The source repository is Apache-2.0. Check robot model and asset terms before redistributing a scene.",
+          "sourceIds": [
+            "code"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "site",
+          "title": "BamBot scenes and assembly",
+          "url": "https://bambot.org/",
+          "locator": "Play and Assemble cards, including SO-ARM100, Go2 and G1"
+        },
+        {
+          "id": "code",
+          "title": "BamBot source repository",
+          "url": "https://github.com/timqian/bambot",
+          "locator": "Project description, source layout and Apache-2.0 license"
+        }
+      ]
+    },
+    {
+      "id": "sim_reachy_2",
+      "slug": "reachy-2",
+      "name": "Reachy 2 Simulation",
+      "type": "Robot-specific simulator package",
+      "providers": [
+        "Pollen Robotics"
+      ],
+      "aliases": [
+        "Reachy",
+        "Reachy Pollen Robotics",
+        "pollenrobotics/reachy2"
+      ],
+      "functioning": {
+        "text": "Pollen Robotics provides a standalone Reachy 2 container. Its launch configuration starts a simulated robot and exposes interfaces to view and program it. The provider documents Gazebo and MuJoCo launch examples.",
+        "sourceIds": [
+          "container"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Provides a simulation package for the specific Reachy 2 robot, with Gazebo and MuJoCo options documented by the provider.",
+          "sourceIds": [
+            "container"
+          ]
+        },
+        {
+          "text": "Documents a browser-accessible visualization session, notebooks and a separate control service.",
+          "sourceIds": [
+            "container"
+          ]
+        },
+        {
+          "text": "The related Unity digital twin mirrors the state of a real or fake Reachy 2 and can be treated as a viewer for that stack.",
+          "sourceIds": [
+            "twin"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "This package is specific to Reachy 2. The difference between imitation of robot state, visualization and physics execution depends on the chosen launch flags.",
+          "sourceIds": [
+            "container",
+            "twin"
+          ]
+        },
+        {
+          "text": "Although the image is publicly downloadable, that does not establish redistribution terms for all bundled assets and components.",
+          "sourceIds": [
+            "container"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The published image targets linux/amd64. The provider documents Docker and Apple Silicon emulation through Docker Desktop and Rosetta.",
+          "sourceIds": [
+            "container"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The provider makes the image publicly accessible. Verify the license scope of the ROS packages, physics components and robot assets before redistribution or offering shared sessions.",
+          "sourceIds": [
+            "container"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "container",
+          "title": "Reachy 2 official container",
+          "url": "https://hub.docker.com/r/pollenrobotics/reachy2",
+          "locator": "Prerequisites, Gazebo/MuJoCo launch, display and SDK services"
+        },
+        {
+          "id": "twin",
+          "title": "Reachy 2 Unity Digital Twin",
+          "url": "https://github.com/pollen-robotics/Reachy2-UnityDigitalTwin",
+          "locator": "Purpose and mirror-state configuration"
+        }
+      ]
+    },
+    {
+      "id": "sim_lucky_engine",
+      "slug": "lucky-engine",
+      "name": "Lucky Engine",
+      "type": "Simulation environment",
+      "providers": [
+        "Lucky Robots"
+      ],
+      "aliases": [
+        "Lucky Robots",
+        "Lucky Editor"
+      ],
+      "functioning": {
+        "text": "Lucky Engine combines a desktop scene editor and MuJoCo physics. The editor assembles robots and objects, launches the scene and supports a vendor workflow for recording simulation data.",
+        "sourceIds": [
+          "download",
+          "start"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Includes a visual editor, a bundled welcome scene and project templates for creating new simulation scenes.",
+          "sourceIds": [
+            "start"
+          ]
+        },
+        {
+          "text": "Offers rasterized rendering and optional path-traced rendering on compatible hardware.",
+          "sourceIds": [
+            "start"
+          ]
+        },
+        {
+          "text": "Editor sign-in is optional for running the welcome scene and is required to record datasets in the documented workflow.",
+          "sourceIds": [
+            "start"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The documented product is a local editor. The public installation documentation does not establish visitor embedding or redistribution rights.",
+          "sourceIds": [
+            "download",
+            "start"
+          ]
+        },
+        {
+          "text": "The provider labels macOS builds experimental and documents no path-traced rendering on that platform.",
+          "sourceIds": [
+            "start"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The 2026.3 install guide lists Windows 10 version 1809 or later and 64-bit Linux, with .NET 9 SDK or higher. Hardware ray tracing is needed for the path-traced mode.",
+          "sourceIds": [
+            "start"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Review Lucky Robots product terms before hosting, redistributing or sharing public sessions. MuJoCo’s Apache-2.0 engine license has separate scope from the complete Lucky Engine application.",
+          "sourceIds": [
+            "download",
+            "mujoco"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "download",
+          "title": "Lucky Engine download",
+          "url": "https://luckyrobots.com/download",
+          "locator": "Engine, visual editor and available builds"
+        },
+        {
+          "id": "start",
+          "title": "Lucky Engine getting started",
+          "url": "https://docs.luckyrobots.com/stable/get-started/",
+          "locator": "2026.3 release, platform requirements, sign-in and first simulation"
+        },
+        {
+          "id": "mujoco",
+          "title": "MuJoCo upstream license",
+          "url": "https://github.com/google-deepmind/mujoco",
+          "locator": "Source and documentation license notices"
+        }
+      ]
+    },
+    {
+      "id": "sim_abb_robotstudio",
+      "slug": "abb-robotstudio",
+      "name": "ABB RobotStudio",
+      "type": "Industrial simulation and commissioning",
+      "providers": [
+        "ABB Robotics"
+      ],
+      "aliases": [
+        "RobotStudio",
+        "RobotStudio Cloud"
+      ],
+      "functioning": {
+        "text": "RobotStudio models industrial robot cells and uses ABB virtual controllers to run and check robot programs before commissioning. The cloud product provides browser access and collaboration with the desktop workflow.",
+        "sourceIds": [
+          "product",
+          "cloud"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Supports offline programming, realistic cell setup, testing and virtual commissioning for ABB workflows.",
+          "sourceIds": [
+            "product"
+          ]
+        },
+        {
+          "text": "RobotStudio Cloud offers collaborative program review and updates, with virtual controller fidelity as described by ABB.",
+          "sourceIds": [
+            "cloud"
+          ]
+        },
+        {
+          "text": "The suite also includes an AR viewer for placing visualized solutions in a physical context.",
+          "sourceIds": [
+            "cloud"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Robot coverage and controller features depend on the ABB robot and software configuration used.",
+          "sourceIds": [
+            "product"
+          ]
+        },
+        {
+          "text": "Cloud project sharing is a provider workflow. Public embedded execution or anonymous sessions require confirmation for the chosen license and delivery route.",
+          "sourceIds": [
+            "cloud"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Desktop and Cloud have different delivery requirements. Use the ABB system requirements and eligible license corresponding to the selected edition.",
+          "sourceIds": [
+            "product",
+            "cloud"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "RobotStudio is distributed under ABB terms. The provider documents licensing for Cloud and Desktop. World, robot and controller assets inherit their applicable terms.",
+          "sourceIds": [
+            "product",
+            "cloud"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "product",
+          "title": "ABB RobotStudio product page",
+          "url": "https://one.robotics.abb.com/en/software/p/RobotStudio",
+          "locator": "Offline simulation, programming and product information"
+        },
+        {
+          "id": "cloud",
+          "title": "ABB RobotStudio Cloud",
+          "url": "https://www.abb.com/global/en/areas/robotics/products/software/robotstudio-suite/robotstudio-cloud",
+          "locator": "Virtual controller, cloud collaboration and RobotStudio license"
+        }
+      ]
+    },
+    {
+      "id": "sim_simulink",
+      "slug": "simulink",
+      "name": "Simulink",
+      "type": "Engineering simulation environment",
+      "providers": [
+        "MathWorks"
+      ],
+      "aliases": [
+        "MATLAB Simulink",
+        "Matlab Simulink",
+        "Simulink Online"
+      ],
+      "functioning": {
+        "text": "Simulink models dynamic systems as block diagrams. Simulation evaluates blocks and model states along a time axis using a configured solver. Robotics applications typically specify a plant, controller, signals and required toolboxes.",
+        "sourceIds": [
+          "main",
+          "simulation"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Supports model-based design, verification and engineering simulations for control systems, robotics and other application domains.",
+          "sourceIds": [
+            "main"
+          ]
+        },
+        {
+          "text": "Simulation configuration can select fixed- or variable-step solvers and configure timing and data output.",
+          "sourceIds": [
+            "simulation"
+          ]
+        },
+        {
+          "text": "MathWorks offers additional workflows for code generation and hardware-in-the-loop. Determine which products and models are required for each use case.",
+          "sourceIds": [
+            "main"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Simulink Online requires sign-in to MATLAB Online. Supported products and limitations are documented separately.",
+          "sourceIds": [
+            "online"
+          ]
+        },
+        {
+          "text": "The physical fidelity of a robotics example depends on the plant model, solver, simulation step and any robotics or physical-modeling products used.",
+          "sourceIds": [
+            "simulation",
+            "main"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Use a compatible MATLAB and Simulink installation with required products, or sign in to a supported Simulink Online configuration.",
+          "sourceIds": [
+            "online",
+            "main"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Simulink is distributed under MathWorks terms. Verify product and toolbox entitlements for any offered execution or distribution path.",
+          "sourceIds": [
+            "online"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "main",
+          "title": "Simulink product overview",
+          "url": "https://www.mathworks.com/products/simulink.html",
+          "locator": "Model-based design, application domains, simulation and code generation"
+        },
+        {
+          "id": "simulation",
+          "title": "Simulink simulation concepts",
+          "url": "https://www.mathworks.com/help/simulink/slref/simulink-concepts-simulation.html",
+          "locator": "Simulation configuration, execution, timing and data"
+        },
+        {
+          "id": "online",
+          "title": "Simulink Online",
+          "url": "https://www.mathworks.com/products/simulink-online.html",
+          "locator": "Sign-in, eligible licences and product limitations"
+        }
+      ]
+    },
+    {
+      "id": "sim_robotic_world_model",
+      "slug": "robotic-world-model",
+      "name": "Robotic World Model",
+      "type": "Learned research simulator",
+      "providers": [
+        "Robotic Systems Lab, ETH Zurich"
+      ],
+      "aliases": [
+        "Legge Robotics",
+        "Robotic World Model (ETH Zurich)"
+      ],
+      "functioning": {
+        "text": "The published research models learn to predict robot-state transitions from data. Predicted rollouts provide a simulation environment for robust policy optimization and offline model-based reinforcement learning in the tasks studied.",
+        "sourceIds": [
+          "repo",
+          "project"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Authors provide code corresponding to a neural-network simulator and a related uncertainty-aware offline reinforcement-learning study.",
+          "sourceIds": [
+            "repo"
+          ]
+        },
+        {
+          "text": "Provides a simulation approach for optimizing control policies trained in the documented research setup, with real-robot evidence scoped to the authors’ experiments.",
+          "sourceIds": [
+            "project",
+            "repo"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The learned transition model is tied to the training data and experiment. Generalization to arbitrary robots, scenes or contacts is outside the cited evidence.",
+          "sourceIds": [
+            "project",
+            "repo"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Reproduction follows the repository’s instructions and requires the matching task, dependencies and training assets or checkpoint.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The software repository is Apache-2.0. Check the terms attached to any separate weights, training datasets or environment assets before reuse.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "title": "Robotic World Model source",
+          "url": "https://github.com/leggedrobotics/robotic_world_model",
+          "locator": "Repository scope, corresponding papers, reproduction instructions and license"
+        },
+        {
+          "id": "project",
+          "title": "Robotic World Model research site",
+          "url": "https://sites.google.com/view/roboticworldmodel",
+          "locator": "Neural simulator, robust policy optimization and research results"
+        }
+      ]
+    }
+  ]
+}

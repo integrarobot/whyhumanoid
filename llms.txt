@@ -21,6 +21,7 @@ Public access needs no account or key. The free catalogue is available in full. 
 - [Components](https://whyhumanoid.com/components/): Hardware and software building blocks, specifications and documented constraints.
 - [Integrators](https://whyhumanoid.com/integrators/): Providers, supported platforms, territories and evidence of integration capabilities.
 - [Software](https://whyhumanoid.com/software/): Robot foundation models, vision-language-action models, world models, simulators and tools.
+- [Simulators](https://whyhumanoid.com/simulators/): Run robotics physics in your browser, compare recorded outputs and explore engine capabilities, requirements and licences.
 - [Datasets](https://whyhumanoid.com/datasets/): Robot learning datasets, what they contain and their terms of use where known.
 - [Benchmarks](https://whyhumanoid.com/benchmarks/): Robotics evaluations, reported results and the evidence behind them.
 - [Investment](https://whyhumanoid.com/investment/): Listed companies with robotics exposure and recorded humanoid-maker funding.

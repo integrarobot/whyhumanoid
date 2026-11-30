@@ -20,6 +20,7 @@ import { publicVerificationStandard, verificationForRows } from './verification/
 export const ATLASES = Object.freeze({
   datasets: { title: 'Robot Learning Data Atlas', path: '/data/datasets/atlas.json' },
   benchmarks: { title: 'Robotics Evaluation Atlas', path: '/data/benchmarks/atlas.json' },
+  simulators: { title: 'Robotics Simulators', path: '/data/simulators/atlas.json' },
   reports: { title: 'Research Conclusions Atlas', path: '/data/reports/atlas.json' },
   integrators: { title: 'Integrators atlas', path: '/data/integrators/atlas.json' },
   evolution: { title: 'Evolution charts (seven categories)', path: '/data/evolution/charts.json' },
@@ -102,7 +103,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
 
   server.registerTool('get_atlas', {
     ...readOnly('Read a published atlas'),
-    description: 'A published snapshot: datasets, benchmarks, reports (research conclusions), integrators or evolution (the seven charts). Public for everyone.',
+    description: 'A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators or evolution (the seven charts). Public for everyone.',
     inputSchema: { name: z.enum(Object.keys(ATLASES)).describe(`Atlas to read: ${Object.keys(ATLASES).join(', ')}`) },
   }, async ({ name }) => {
     if (!fetchPublic) return text({ error: 'atlas_unavailable' });

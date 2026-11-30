@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://whyhumanoid.com/simulators/labs/uaibot/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move a two-joint arm with UAIbotJS and see how an inverse-kinematics solver reaches or stalls at your target.">
+  <title>UAIbot reach lab · Why Humanoid?</title>
+  <link rel="stylesheet" href="./reach.css">
+  <script src="./vendor/math.js" defer></script>
+  <script type="module" src="./reach.js"></script>
+</head>
+<body>
+  <header class="page-header"><a href="/simulators/">Simulators</a><span>Why Humanoid?</span></header>
+  <main>
+    <div class="intro">
+      <p class="caption">UAIbotJS 1.0.1 · Runs in your browser</p>
+      <h1>Reach a target</h1>
+      <p>Place the target and run inverse kinematics. Watch how the arm finds the joint angles, and what happens when the target sits outside its reach.</p>
+    </div>
+    <div class="workbench">
+      <section aria-label="Interactive arm scene" class="viewport">
+        <canvas id="scene" aria-label="Two-link robot arm, target marker and reachable workspace" role="img"></canvas>
+        <div class="legend" aria-hidden="true"><span>Arm tip</span><span>Target</span><span>Reach limit</span></div>
+        <p class="view-hint">Drag to orbit · Scroll or pinch to zoom</p>
+      </section>
+      <section class="panel" aria-labelledby="target-heading">
+        <h2 id="target-heading">Choose a target</h2>
+        <div class="presets">
+          <button type="button" data-preset="0.54,0.46">Within reach</button>
+          <button type="button" data-preset="1.12,0.46">Beyond reach</button>
+        </div>
+        <label for="target-x">Target X <output id="x-value" for="target-x">0.54 m</output></label>
+        <input id="target-x" type="range" min="-1.2" max="1.2" value="0.54" step="0.01">
+        <label for="target-y">Target Y <output id="y-value" for="target-y">0.46 m</output></label>
+        <input id="target-y" type="range" min="-1.2" max="1.2" value="0.46" step="0.01">
+        <div class="actions">
+          <button type="button" class="run" id="run" disabled>Run solver</button>
+          <button type="button" id="reset">Reset arm</button>
+        </div>
+        <p role="status" id="status">Loading UAIbotJS…</p>
+        <dl>
+          <div><dt>Position error</dt><dd id="error">—</dd></div>
+          <div><dt>Iterations</dt><dd id="iterations">0</dd></div>
+          <div><dt>Joint angles</dt><dd id="joints">—</dd></div>
+        </dl>
+        <noscript><p>Enable JavaScript to run the arm simulation.</p></noscript>
+      </section>
+    </div>
+    <section class="method">
+      <h2>What this experiment measures</h2>
+      <p>UAIbotJS computes the arm’s position from two rotary joints. The solver changes their angles to reduce the straight-line distance between the tip and the target. Success means the tip is within 2 mm. With 0.58 m and 0.43 m links, the maximum reach is 1.01 m. This experiment models position and geometry. Forces, contact and joint limits are outside its scope.</p>
+      <p><a href="https://uaibot.github.io/docs/User_Guide/UAIbotJS_quickstart.html">UAIbotJS documentation</a> · <a href="./vendor/UAIbot-LICENSE.md">UAIbotJS license</a></p>
+    </section>
+  </main>
+</body>
+</html>

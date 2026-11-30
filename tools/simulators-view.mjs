@@ -1,0 +1,146 @@
+import { readFileSync } from "node:fs";
+
+const root = new URL("../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const escape = (value) => String(value).replace(/[&<>"']/g, (character) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+
+export function simulatorsAtlas() {
+  const atlas = JSON.parse(read("data/simulators/atlas.json"));
+  const unique = new Set();
+  if (atlas.schemaVersion !== 1 || !Array.isArray(atlas.simulators) || !atlas.simulators.length) {
+    throw new Error("Invalid simulator atlas.");
+  }
+  for (const simulator of atlas.simulators) {
+    if (!/^sim_[a-z0-9_]+$/.test(simulator.id) || !/^[a-z0-9-]+$/.test(simulator.slug)
+        || unique.has(simulator.id) || unique.has(simulator.slug) || !simulator.providers?.length) {
+      throw new Error(`Invalid simulator identity: ${simulator.id}`);
+    }
+    unique.add(simulator.id);
+    unique.add(simulator.slug);
+    const sources = new Set();
+    for (const { id, url, locator } of simulator.sources) {
+      if (sources.has(id) || new URL(url).protocol !== "https:" || !locator) {
+        throw new Error(`Invalid source ${simulator.id}: ${id}`);
+      }
+      sources.add(id);
+    }
+    for (const fact of [simulator.functioning, ...simulator.capabilities,
+      ...simulator.limitations, ...simulator.requirements, ...simulator.licence]) {
+      if (!fact.text || !fact.sourceIds?.length || fact.sourceIds.some((id) => !sources.has(id))) {
+        throw new Error(`Unreferenced fact in ${simulator.id}.`);
+      }
+    }
+  }
+  return atlas;
+}
+
+export const simulatorPath = (slug) => `/simulators/${slug}/`;
+export const experimentPaths = {
+  mujoco: ["/simulators/#humanoid", "Run the MuJoCo experiment", "Runs in your browser"],
+  newton: ["/simulators/#newton", "Inspect Newton CPU output", "Recorded CPU run"],
+  "genesis-world": ["/simulators/labs/native/?engine=genesis", "Inspect the Genesis ramp", "Recorded CPU run"],
+  gazebo: ["/simulators/labs/native/?engine=gazebo", "Inspect the Gazebo ramp", "Recorded DART run"],
+  uaibot: ["/simulators/labs/uaibot/", "Run the UAIbot kinematics lab", "Runs in your browser"],
+  bambot: ["/simulators/labs/bambot/", "Run the BamBot drive lab", "Runs in your browser"],
+};
+
+export const movedSoftware = new Map([
+  ["/software/isaac-sim/", "/simulators/isaac-sim/"],
+  ["/software/genesis/", "/simulators/genesis-world/"],
+  ["/software/gazebo/", "/simulators/gazebo/"],
+  ["/software/compare/isaac-sim-vs-genesis/", "/simulators/compare/isaac-sim-vs-genesis/"],
+]);
+
+const sections = [
+  ["Capabilities", "capabilities"], ["Runtime requirements", "requirements"],
+  ["Limits", "limitations"], ["Licence and access", "licence"],
+];
+
+export function simulatorProfile(record, reviewedAt) {
+  const sources = new Map(record.sources.map((source, index) => [source.id, index + 1]));
+  const fact = ({ text, sourceIds }) => `${escape(text)} ${sourceIds.map((id) =>
+    `<a href="#source-${sources.get(id)}" aria-label="Source ${sources.get(id)}">[${sources.get(id)}]</a>`).join(" ")}`;
+  const runtime = experimentPaths[record.slug];
+  return `<article class="entity">
+<p class="kicker">${escape(record.type)}</p><h1>${escape(record.name)}</h1>
+<p class="meta">${escape(record.providers.join(" · "))} · Sources reviewed ${escape(reviewedAt)}</p>
+<p class="lede">${fact(record.functioning)}</p>
+${runtime ? `<p class="cta"><a href="${escape(runtime[0])}">${escape(runtime[1])}</a> · ${escape(runtime[2])}</p>` : ""}
+${sections.map(([heading, field]) => `<section><h2>${heading}</h2><ul>${record[field].map((value) =>
+    `<li>${fact(value)}</li>`).join("")}</ul></section>`).join("\n")}
+<section><h2>Official sources</h2><ol>${record.sources.map(({ title, url, locator }, index) =>
+    `<li id="source-${index + 1}"><a href="${escape(url)}">${escape(title)}</a> · ${escape(locator)}</li>`).join("")}</ol></section>
+<p><a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+</article>`;
+}
+
+export function simulatorLanding(atlas) {
+  const prototype = read("tools/simulators/landing.html");
+  const hero = /<main class="page">([\s\S]*?)<\/main>/.exec(prototype)?.[1];
+  if (!hero) throw new Error("Simulators landing source has no main element.");
+  const cards = atlas.simulators.map((record) => {
+    const runtime = experimentPaths[record.slug];
+    return `<article class="engine"><p class="mode">${escape(runtime?.[2] ?? record.type)}</p>
+<h3><a href="${simulatorPath(record.slug)}">${escape(record.name)}</a></h3>
+<p>${escape(record.functioning.text)}</p>
+${runtime ? `<p class="sources"><a href="${escape(runtime[0])}">${escape(runtime[1])}</a></p>` : ""}</article>`;
+  }).join("\n");
+  return `<div class="page simulators-lab">${hero
+    .replace('<div id="engine-grid" class="engine-grid"></div>', `<div id="engine-grid" class="engine-grid">${cards}</div>`)
+    .replaceAll('./assets/', '/simulators/assets/')
+    .replaceAll('./native/', '/simulators/labs/native/')}
+<section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · <a href="https://github.com/knmcguire/best-of-robot-simulators">Best of Robot Simulators</a> · <a href="https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place">Google AI Studio pick-and-place demo</a></p></section>
+</div>`;
+}
+
+export function simulatorLabPage(name) {
+  const prototype = read(`tools/simulators/${name}.html`);
+  if (!prototype.includes("<!doctype html>")) throw new Error(`Invalid ${name} lab page.`);
+  return prototype.replace(/<head>/i, `<head>\n  <link rel="canonical" href="https://whyhumanoid.com/simulators/labs/${name}/">`);
+}
+
+const legacySimulatorNames = new Map([
+  ["NVIDIA Isaac Sim", "https://developer.nvidia.com/isaac/sim"],
+  ["Genesis", "https://genesis-embodied-ai.github.io/"],
+  ["Newton", "https://github.com/newton-physics/newton"],
+  ["Reachy Pollen Robotics", "https://hub.docker.com/r/pollenrobotics/reachy2"],
+  ["Robot Simulators", "https://github.com/knmcguire/best-of-robot-simulators"],
+  ["Legge Robotics", "https://github.com/leggedrobotics/robotic_world_model"],
+]);
+const retainedSoftwareInOldGroup = new Set(["Agibot", "Blueprint", "Articraft", "Lelab"]);
+
+// Web projection during the source migration. The reviewed Software export stays readable by existing consumers.
+export function remainingSoftware(atlas) {
+  const entries = atlas.entries.filter((entry) =>
+    (entry.group !== "Simulators" || retainedSoftwareInOldGroup.has(entry.name)) &&
+    legacySimulatorNames.get(entry.name) !== entry.url &&
+    !(entry.name.toLowerCase() === "auibot" && new URL(entry.url).hostname === "uaibot.github.io"))
+    .map((entry) => entry.group !== "Simulators" ? entry : { ...entry, group: null });
+  const identities = (test) => new Set(entries.filter(test).map((entry) => entry.identity)).size;
+  const profiles = atlas.profiles.filter((profile) => !movedSoftware.has(`/software/${profile.id}/`));
+  const comparisons = atlas.comparisons.filter((comparison) =>
+    !movedSoftware.has(`/software/compare/${comparison.id}/`));
+  const tasks = (entry) => [...entry.task_ids, ...entry.profile_task_ids];
+  const recount = (items, matches) => items.map((item) => ({
+    ...item, count: identities((entry) => matches(entry, item)),
+  })).filter((item) => item.count > 0);
+  return {
+    ...atlas, entries, profiles, comparisons,
+    counts: {
+      entries: identities(() => true),
+      memberships: entries.length,
+      profiles: profiles.length,
+      with_task: identities((entry) => tasks(entry).length > 0),
+      without_task: identities((entry) => entry.no_task),
+      classified: entries.filter((entry) => entry.classified).length,
+      not_classified: entries.filter((entry) => !entry.classified).length,
+      type_unknown: identities((entry) => !entry.resource_type || entry.resource_type === "unknown"),
+    },
+    tasks: atlas.tasks.map((task) => ({ ...task, count: identities((entry) => tasks(entry).includes(task.id)) })),
+    types: recount(atlas.types, (entry, item) => entry.resource_type === item.id || entry.profile_type === item.id),
+    access_tags: recount(atlas.access_tags, (entry, item) => entry.access_tags.includes(item.id)),
+    relation_classes: recount(atlas.relation_classes, (entry, item) => entry.robots.some((robot) => robot.classes.includes(item.id))),
+    robots: recount(atlas.robots, (entry, item) => entry.robots.some((robot) => robot.robot === item.robot)),
+  };
+}

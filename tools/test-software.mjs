@@ -16,6 +16,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { DATASETS } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
 import { ENRICHMENT_HEADERS, LIST_HEADERS, SOFTWARE_HEADERS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment } from '../server/src/catalogue/software-enrichment.js';
+import { movedSoftware, remainingSoftware, simulatorsAtlas } from './simulators-view.mjs';
 import { buildSoftwareAtlas, BASELINE_PROFILE_IDS } from './export-software.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -356,8 +357,8 @@ test('live growth: a new catalogue entry without enrichment stays listed, unclas
   assert.equal(atlas.profiles.length, baseline.profiles.length, 'an entry without enrichment adds no profile');
 });
 
-test('pages: /software/ holds every entry, task, profile and the comparison in its HTML, without JavaScript', { skip: !published }, () => {
-  const atlas = read('data/software/atlas.json');
+test('pages: /software/ holds every remaining entry, task and profile in its HTML, without JavaScript', { skip: !published }, () => {
+  const atlas = remainingSoftware(read('data/software/atlas.json'));
   const page = html('software/index.html');
   const rows = rowsOfPage();
   assert.equal(rows.length, atlas.entries.length);
@@ -367,7 +368,11 @@ test('pages: /software/ holds every entry, task, profile and the comparison in i
   assert.ok(page.includes('?task=none#explore'), 'the no-task group stays reachable');
   assert.ok(page.includes('<a href="/software/#explore"><span class="sw-task-l">All entries</span>'), 'All entries clears the query');
   for (const p of atlas.profiles) assert.ok(page.includes(`href="/software/${p.id}/"`), p.id);
-  assert.ok(page.includes('href="/software/compare/isaac-sim-vs-genesis/"'));
+  assert.ok(page.includes('href="/simulators/#comparison"'));
+  const simulatorNames = simulatorsAtlas().simulators.map((entry) => entry.slug);
+  assert.ok(simulatorNames.includes("mujoco") && simulatorNames.includes("newton"));
+  assert.ok(!atlas.entries.some((entry) => entry.group === "Simulators"));
+  assert.ok(atlas.entries.some((entry) => entry.name === "Genesis" && entry.list === "world_model"));
   // The filter form only appears with the script; the entries are all there without it.
   assert.match(page, /<form class="if sw-if" id="sf" role="search" aria-label="Filter software entries" hidden>/);
   for (const id of ['sf-q', 'sf-task', 'sf-type', 'sf-access', 'sf-robot', 'sf-evidence']) assert.match(page, new RegExp(`<label class="if-f[^"]*" for="${id}">`), id);
@@ -389,7 +394,7 @@ const filterPage = (rows, f) => {
 const nameOf = (atlas, identity) => atlas.entries.find((e) => e.identity === identity && e.canonical).name;
 
 test('pages: filters compose (all must match) and agree with the atlas', { skip: !published }, () => {
-  const atlas = read('data/software/atlas.json');
+  const atlas = remainingSoftware(read('data/software/atlas.json'));
   const rows = rowsOfPage();
   const ids = (pred) => new Set(atlas.entries.filter(pred).map((e) => e.identity));
   const tasks = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
@@ -445,17 +450,20 @@ test('pages: counts are of distinct entries, so a secondary list membership on i
   assert.equal(filterPage(rows, { task: 'none', q: 'lightwheel' }).rows.length, 0);
 });
 
-test('pages: ten profiles carry every fact, kind, source and scope in their HTML', { skip: !published }, () => {
+test('pages: profiles keep every fact, kind, source and scope, including moved simulator reviews', { skip: !published }, () => {
   const atlas = read('data/software/atlas.json');
   for (const p of atlas.profiles) {
-    const page = html(`software/${p.id}/index.html`);
-    assert.match(page, new RegExp(`<link rel="canonical" href="https://whyhumanoid.com/software/${p.id}/">`));
+    const oldPath = `/software/${p.id}/`;
+    const path = movedSoftware.get(oldPath) ?? oldPath;
+    const page = html(`${path.slice(1)}index.html`);
+    assert.ok(page.includes(`<link rel="canonical" href="https://whyhumanoid.com${path}">`));
+    if (path !== oldPath) assert.match(html(`${oldPath.slice(1)}index.html`), /This page has moved/);
     for (const f of Object.values(p.facts).flat()) assert.ok(page.includes(esc(f.text)), `${p.id}: ${f.text.slice(0, 40)}`);
     for (const s of p.sources) assert.ok(page.includes(`id="src-${s.id}"`) && page.includes(`href="${esc(s.url)}"`), `${p.id}: ${s.id}`);
     assert.ok(page.includes(esc(p.version_scope)));
     assert.ok(page.includes(`href="${esc(p.catalogue.url)}"`), `${p.id}: original catalogue link`);
     for (const r of p.robot_relations) assert.ok(page.includes(esc(r.evidence)));
-    assert.match(page, /installed nothing and ran no shared benchmark/);
+    assert.match(page, path === oldPath ? /installed nothing and ran no shared benchmark/ : /This review relies on documentation/);
   }
   assert.match(html('software/openpi/index.html'), /That entry stays a company; this profile covers a foundation model\./);
   assert.match(html('software/groot/index.html'), /research\.nvidia\.com\/labs\/gear\/gr00t-n1_6\//);
@@ -464,7 +472,8 @@ test('pages: ten profiles carry every fact, kind, source and scope in their HTML
 test('pages: the comparison shows both profiles cell by cell with sources, Gazebo only as the same group', { skip: !published }, () => {
   const atlas = read('data/software/atlas.json');
   const c = atlas.comparisons[0];
-  const page = html('software/compare/isaac-sim-vs-genesis/index.html');
+  assert.match(html('software/compare/isaac-sim-vs-genesis/index.html'), /This page has moved/);
+  const page = html('simulators/compare/isaac-sim-vs-genesis/index.html');
   for (const r of c.rows) for (const id of c.profile_ids) {
     assert.ok(page.includes(esc(r.cells[id].text)), `${r.criterion}/${id}`);
     for (const s of r.cells[id].cites) assert.ok(page.includes(`href="${esc(s.url)}"`));
