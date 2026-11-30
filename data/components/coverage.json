@@ -2,14 +2,22 @@
  "title": "Components coverage",
  "note": "Counts only, from every row of the Components tab; product details are for subscribers except the public first rows. Classes and sensing approaches come from explicit rules over the recorded text (assets/components-core.js).",
  "snapshot": {
-  "exported_at": "2026-11-26T09:16:57.000Z"
+  "exported_at": "2026-11-26T09:16:57.000Z",
+  "additions": [
+   {
+    "ids": [
+     "CMP-SCR-001"
+    ],
+    "exported_at": "2026-11-30T11:19:41.000Z"
+   }
+  ]
  },
  "counts": {
-  "products": 51,
+  "products": 52,
   "software": 1,
-  "references": 154,
+  "references": 156,
   "by_class": {
-   "commercial": 38,
+   "commercial": 39,
    "early_access": 1,
    "discontinued": 1,
    "research": 11
@@ -22,7 +30,7 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 32
+   "not_applicable": 33
   },
   "by_family": {
    "Tactile sensor": 18,
@@ -47,7 +55,8 @@
    "Off-axis absolute magnetic encoder": 1,
    "On-axis absolute magnetic angle sensor IC": 1,
    "Cylindrical lithium-ion cell": 1,
-   "Battery monitoring and protection IC": 1
+   "Battery monitoring and protection IC": 1,
+   "Inverted planetary roller screw": 1
   },
   "by_component_class": {
    "tactile_sensor": 18,
@@ -61,12 +70,13 @@
    "vision_sensor": 6,
    "compute_module": 3,
    "encoder": 2,
-   "power_battery": 2
+   "power_battery": 2,
+   "screw": 1
   },
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 32
+   "checked": 33
   },
   "notes_rows": 24
  },
@@ -122,7 +132,8 @@
    "CMP-ENC-001",
    "CMP-ENC-002",
    "CMP-PWR-001",
-   "CMP-PWR-002"
+   "CMP-PWR-002",
+   "CMP-SCR-001"
   ],
   "software": [
    "CMP-TAC-008"

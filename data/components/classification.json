@@ -1,0 +1,110 @@
+{
+ "note": "Mechanical classification of reviewed Components products: product type, dominant transmission mechanism and output motion, three independent facets. \"unknown\" means the source does not say; \"not_applicable\" that the facet does not apply. Ordered stages, sources and check dates are part of the passport with the data subscription. A product without a row is not classified, not unknown.",
+ "snapshot": "2026-11-30T11:19:41Z",
+ "vocabulary": {
+  "product_type": [
+   {
+    "id": "integrated_actuator",
+    "label": "Integrated actuator"
+   },
+   {
+    "id": "reducer",
+    "label": "Reducer"
+   },
+   {
+    "id": "reducer_component_set",
+    "label": "Reducer component set"
+   },
+   {
+    "id": "screw",
+    "label": "Screw drive"
+   }
+  ],
+  "transmission_mechanism": [
+   {
+    "id": "planetary_gear",
+    "label": "Planetary gear"
+   },
+   {
+    "id": "strain_wave",
+    "label": "Strain wave"
+   },
+   {
+    "id": "cycloidal",
+    "label": "Cycloidal"
+   },
+   {
+    "id": "spur_gear",
+    "label": "Spur gear"
+   },
+   {
+    "id": "ball_screw",
+    "label": "Ball screw"
+   },
+   {
+    "id": "roller_screw",
+    "label": "Roller screw"
+   },
+   {
+    "id": "inverted_planetary_roller_screw",
+    "label": "Inverted planetary roller screw"
+   },
+   {
+    "id": "direct_drive",
+    "label": "Direct drive"
+   },
+   {
+    "id": "unknown",
+    "label": "Not documented"
+   },
+   {
+    "id": "not_applicable",
+    "label": "Not applicable"
+   }
+  ],
+  "output_motion": [
+   {
+    "id": "rotary",
+    "label": "Rotary"
+   },
+   {
+    "id": "linear",
+    "label": "Linear"
+   },
+   {
+    "id": "unknown",
+    "label": "Not documented"
+   },
+   {
+    "id": "not_applicable",
+    "label": "Not applicable"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "component_id": "CMP-ACT-001",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary"
+  },
+  {
+   "component_id": "CMP-RED-001",
+   "product_type": "reducer_component_set",
+   "transmission_mechanism": "strain_wave",
+   "output_motion": "rotary"
+  },
+  {
+   "component_id": "CMP-RED-003",
+   "product_type": "reducer",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary"
+  },
+  {
+   "component_id": "CMP-SCR-001",
+   "product_type": "screw",
+   "transmission_mechanism": "inverted_planetary_roller_screw",
+   "output_motion": "linear"
+  }
+ ]
+}

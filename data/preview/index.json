@@ -543,10 +543,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 51,
-   "source_rows_total": 51,
-   "preview_entries": 51,
-   "preview_source_rows": 51,
+   "entries_total": 52,
+   "source_rows_total": 52,
+   "preview_entries": 52,
+   "preview_source_rows": 52,
    "fields": [
     "name",
     "group",
@@ -617,6 +617,14 @@
     "product_type",
     "transmission_mechanism",
     "output_motion"
+   ],
+   "additions": [
+    {
+     "ids": [
+      "CMP-SCR-001"
+     ],
+     "snapshot": "2026-11-30T11:19:41Z"
+    }
    ]
   },
   {

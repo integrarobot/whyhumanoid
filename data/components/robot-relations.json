@@ -1,0 +1,105 @@
+{
+ "note": "Documented relations between a Components product and a catalogue robot (documented_use), or a robot and a technology without a named part (mechanism_only), as the cited sources state them. A relation covers what its sources show and nothing more: a robot version or subsystem the sources do not state is null.",
+ "snapshot": "2026-11-30T11:19:41Z",
+ "vocabulary": {
+  "evidence_status": [
+   {
+    "id": "documented_use",
+    "label": "Documented use"
+   },
+   {
+    "id": "mechanism_only",
+    "label": "Technology only, no part named"
+   }
+  ],
+  "configuration_kind": [
+   {
+    "id": "factory_default",
+    "label": "Factory configuration"
+   },
+   {
+    "id": "factory_option",
+    "label": "Factory option"
+   },
+   {
+    "id": "customer_custom",
+    "label": "Customer modification"
+   },
+   {
+    "id": "research_custom",
+    "label": "Research team modification"
+   },
+   {
+    "id": "unknown",
+    "label": "Configuration not documented"
+   }
+  ],
+  "transmission_mechanism": [
+   {
+    "id": "planetary_gear",
+    "label": "Planetary gear"
+   },
+   {
+    "id": "strain_wave",
+    "label": "Strain wave"
+   },
+   {
+    "id": "cycloidal",
+    "label": "Cycloidal"
+   },
+   {
+    "id": "spur_gear",
+    "label": "Spur gear"
+   },
+   {
+    "id": "ball_screw",
+    "label": "Ball screw"
+   },
+   {
+    "id": "roller_screw",
+    "label": "Roller screw"
+   },
+   {
+    "id": "inverted_planetary_roller_screw",
+    "label": "Inverted planetary roller screw"
+   },
+   {
+    "id": "direct_drive",
+    "label": "Direct drive"
+   },
+   {
+    "id": "unknown",
+    "label": "Not documented"
+   },
+   {
+    "id": "not_applicable",
+    "label": "Not applicable"
+   }
+  ]
+ },
+ "relations": [
+  {
+   "relation_id": "CRR-001",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-VIS-001",
+   "component_name": "RealSense D455",
+   "robot_model_id": "138",
+   "robot_name": "Unitree G1",
+   "robot_version": null,
+   "configuration_kind": "research_custom",
+   "joint_or_subsystem": "Custom active head / perception",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://lmzpai.github.io/SaPaVe/",
+     "locator": "Real-World Evaluation, hardware description"
+    }
+   ],
+   "evidence_date": null,
+   "checked_at": "2026-11-30",
+   "limitations": "Scope limited to the physical Unitree G1 configured by the SaPaVe authors. Factory hardware variant and applicability to other units are undocumented.",
+   "robot_path": "/humanoids/unitree-g1-138/",
+   "component_path": "/components/cmp-vis-001/"
+  }
+ ]
+}
