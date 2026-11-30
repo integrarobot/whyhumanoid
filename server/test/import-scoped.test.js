@@ -96,7 +96,7 @@ test('an unchanged tab rewrites no row and no search document', async () => {
 });
 
 test('only reviewed dataset scopes can be imported; a bad tab or bad config changes nothing', async () => {
-  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results']);
+  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations']);
   assert.deepEqual(GRAPH_DATASETS, ['deployments', 'entities', 'evidence-links']);
   const db = createTestDb();
   await runImport(db, base(), T0, { relationsConfig: config });
@@ -129,7 +129,7 @@ test('the admin route passes the scope and dry run to the import and returns the
   const res = await app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: JSON.stringify({ datasets: ['deployments'], dry_run: true }) }));
   assert.equal(res.status, 200);
   const body = await res.json();
-  assert.deepEqual(calls, [{ datasets: ['deployments'], dryRun: true }]);
+  assert.deepEqual(calls, [{ datasets: ['deployments'], dryRun: true, componentIds: null }]);
   assert.deepEqual([body.scope, body.dry_run, body.estimated_rows_written], [['deployments'], true, 420]);
   await app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture' } }));
   assert.deepEqual(calls[1], null, 'without datasets the full import runs as before');

@@ -10,6 +10,7 @@ import { HUMANOIDS_FIELDS } from './humanoids-fields.js';
 import editorial from './editorial/humanoids.json' with { type: 'json' };
 import { scrubEditorial } from './data-atlas/atlas.js';
 import { PUBLIC_DATE_HEADERS } from './public-dates.js';
+import { CLASSIFICATION_HEADERS, CLASSIFICATION_TAB, RELATION_HEADERS, RELATIONS_TAB, publishedRelation } from './components/links.js';
 import { LIST_HEADERS as SOFTWARE_LIST_HEADERS, SOFTWARE_HEADERS, enrichmentRowsFromValues, readSoftwareEnrichment } from './catalogue/software-enrichment.js';
 import { INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators } from './integrators/catalogue.js';
 import { COMPONENT_BASE_HEADERS, COMPONENT_FIELDS, COMPONENT_HEADERS, COMPONENT_WITHHELD, scrubComponentText, selectProducts, selectSoftware } from './components/catalogue.js';
@@ -338,6 +339,37 @@ export const DATASETS = [
     idFields: ['component_id'],
     withheld: COMPONENT_WITHHELD,
     scrub: scrubComponentText,
+  },
+  {
+    // Optional tab (30 Nov 2026, server/src/components/links.js): the mechanical classification of reviewed Components
+    // products. When the workbook has no such tab, imports keep what D1 holds; it is never required.
+    id: 'component-classification',
+    tab: CLASSIFICATION_TAB,
+    optional: true,
+    title: 'Components: mechanical classification',
+    description: 'Product type, dominant transmission mechanism and output motion of reviewed component products, with ordered stages and sources.',
+    kind: 'table',
+    headers: CLASSIFICATION_HEADERS,
+    fields: CLASSIFICATION_HEADERS,
+    idFields: ['component_id'],
+    search: false,
+    publicSnapshot: 'data/components/classification.json',
+  },
+  {
+    // Optional tab (30 Nov 2026): documented relations between a component and a catalogue robot. Unverified and
+    // internal rows stay in the workbook: stored as internal provenance, never served.
+    id: 'component-robot-relations',
+    tab: RELATIONS_TAB,
+    optional: true,
+    title: 'Components: robots documented to use them',
+    description: 'Documented uses of a component on a catalogue robot, or of a technology without a named part, with sources and limits.',
+    kind: 'table',
+    headers: RELATION_HEADERS,
+    fields: RELATION_HEADERS,
+    idFields: ['relation_id'],
+    internalRow: (d) => !publishedRelation(d),
+    search: false,
+    publicSnapshot: 'data/components/robot-relations.json',
   },
   {
     id: 'other-robots',

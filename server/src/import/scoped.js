@@ -23,6 +23,7 @@ import { companyDocs, humanoidAliases, searchDoc } from '../search/index.js';
 import { resolveIdentities } from './identity.js';
 import { publicProjection } from '../public/projection.js';
 import { componentProblems } from '../components/catalogue.js';
+import { linkProblems } from '../components/links.js';
 import { atlasProblems } from '../benchmarks/atlas.js';
 
 // Tabs a scoped import may replace: the inputs of the Deployments relation graph and its evidence links, and (26 Nov
@@ -38,7 +39,12 @@ export const COMPONENT_DATASETS = ['hardware', 'component-software'];
 // The evaluation catalogue and its observations are one import scope: validating a replacement against an old half
 // could accept a snapshot that never existed in the workbook. Datasets is read from D1 only to validate both-way links.
 export const BENCHMARK_DATASETS = ['benchmarks', 'benchmark-results'];
-export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS];
+// Since 30 Nov 2026 the two optional tabs next to Components (server/src/components/links.js): the mechanical
+// classification and the component-robot relations. Each replaces only its own rows, checked against the Components
+// catalogue (D1, or the incoming rows when Components is in the same import) and the reviewed Humanoids catalogue.
+export const LINK_DATASETS = ['component-classification', 'component-robot-relations'];
+export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS];
+const COMPONENT_ID = /^CMP-[A-Z]{3}-\d{3,}$/;
 
 // Rows D1 writes per statement, counting the table and each index (premium_rows: primary key and two indexes;
 // search_docs and relation_graphs: primary key). snapshot_id is in no index (premium_rows_order is dataset and
@@ -51,14 +57,25 @@ const same = (a, b) => a.position === b.position && a.sheet_row === b.sheet_row 
   && a.visibility === b.visibility && a.data === b.data && a.preview_data === b.preview_data;
 const DOC_FIELDS = ['position', 'title', 'subtitle', 'names', 'haystack', 'tags', 'link'];
 
-export function validScopedDatasets(datasets) {
+export function validScopedDatasets(datasets, componentIds = null) {
   return Array.isArray(datasets) && datasets.length > 0
     && datasets.every((id) => SCOPED_DATASETS.includes(id))
-    && (!datasets.some((id) => BENCHMARK_DATASETS.includes(id)) || BENCHMARK_DATASETS.every((id) => datasets.includes(id)));
+    && (!datasets.some((id) => BENCHMARK_DATASETS.includes(id)) || BENCHMARK_DATASETS.every((id) => datasets.includes(id)))
+    && validComponentIds(datasets, componentIds);
+}
+// An id-scoped Components import (30 Nov 2026): a non-empty list of distinct Component IDs, only with the product table
+// in scope. Those products are added or replaced from the workbook; every other product D1 holds stays as it is and
+// none is removed, whatever the workbook's product table holds besides them.
+export function validComponentIds(datasets, componentIds) {
+  if (componentIds === null || componentIds === undefined) return true;
+  return Array.isArray(componentIds) && componentIds.length > 0 && componentIds.length <= 50
+    && componentIds.every((id) => typeof id === 'string' && COMPONENT_ID.test(id))
+    && new Set(componentIds).size === componentIds.length
+    && datasets.includes('hardware') && !datasets.includes('component-software');
 }
 
-export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false } = {}) {
-  if (!validScopedDatasets(datasets)) {
+export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false, componentIds = null } = {}) {
+  if (!validScopedDatasets(datasets, componentIds)) {
     return { ok: false, error: 'invalid_scope', allowed: SCOPED_DATASETS };
   }
   const ids = [...new Set(datasets)];
@@ -94,6 +111,23 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
         planned.inserted += identities.inserted;
         planned.updated += identities.updated;
       }
+      // Id-scoped Components: D1's products, with only the listed ones taken from the workbook (replaced in place or
+      // appended). Nothing else of the workbook's product table is read into the import.
+      if (id === 'hardware' && componentIds) {
+        const incoming = new Map(result.rows.map((r) => [r.id, r]));
+        const missing = componentIds.filter((cid) => !incoming.has(cid));
+        if (missing.length) throw new ImportError(`Components: ${missing.join(', ')} not in the workbook's product table`);
+        const storedRows = ((await db.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset = ? ORDER BY position').bind(id).all()).results ?? [])
+          .map((r) => ({ id: r.row_id, position: r.position, sheetRow: r.sheet_row, previewRank: r.preview_rank, visibility: r.visibility, data: JSON.parse(r.data), previewData: r.preview_data ? JSON.parse(r.preview_data) : null }));
+        let next = Math.max(-1, ...storedRows.map((r) => r.position)) + 1;
+        let rank = Math.max(0, ...storedRows.map((r) => r.previewRank ?? 0)) + 1;
+        const overlay = storedRows.map((r) => (componentIds.includes(r.id) ? { ...incoming.get(r.id), position: r.position, previewRank: r.previewRank } : r));
+        for (const cid of componentIds) if (!storedRows.some((r) => r.id === cid)) overlay.push({ ...incoming.get(cid), position: next++, previewRank: incoming.get(cid).previewRank === null ? null : rank++ });
+        imported.set(id, { spec, rows: overlay });
+        warnings.push(...result.warnings);
+        review.push(...result.review.filter((r) => componentIds.some((cid) => incoming.get(cid)?.sheetRow === r.sheetRow)).map((r) => ({ dataset: id, ...r })));
+        continue;
+      }
       imported.set(id, { spec, rows: result.rows });
       warnings.push(...result.warnings);
       review.push(...result.review.map((r) => ({ dataset: id, ...r })));
@@ -122,6 +156,16 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   if (ids.some((id) => COMPONENT_DATASETS.includes(id))) {
     const problems = componentProblems(await customer('hardware'), await customer('component-software'));
     if (problems.length) return fail(`Components: ${first(problems)}`);
+  }
+
+  // 1d. Component classification and relations: against the Components catalogue this import leaves in place (the
+  // incoming rows if in scope, D1 otherwise) and the reviewed Humanoids catalogue (the relations config). Checked
+  // whenever either side is in scope, so a Components import cannot leave a classification or a relation dangling.
+  if (ids.some((id) => COMPONENT_DATASETS.includes(id) || LINK_DATASETS.includes(id))) {
+    const relationRows = imported.has('component-robot-relations') ? imported.get('component-robot-relations').rows.map((r) => r.data) : await customer('component-robot-relations');
+    const catalogue = validConfig(relationsConfig) ? relationsConfig.catalogue : (await loadConfig(db))?.config?.catalogue ?? null;
+    const problems = linkProblems({ hardware: await customer('hardware'), software: await customer('component-software'), classification: await customer('component-classification'), relations: relationRows, catalogue });
+    if (problems.length) return fail(`Components links: ${first(problems)}`);
   }
 
   // 2. What D1 holds now for those tabs, and the changes row by row.
@@ -205,7 +249,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   const unmapped = [];
   for (const scope of ['full', 'preview']) {
     if (projection) docs[scope].push(...companyDocs(projection, scope));
-    for (const id of ids) for (const row of cache[`${id}|${scope}`]) docs[scope].push(searchDoc(id, row, id === 'humanoids' ? humanoidExtra(row.data) : {}, scope === 'full' ? unmapped : []));
+    for (const id of ids) if (DATASETS_BY_ID.get(id).search !== false) for (const row of cache[`${id}|${scope}`]) docs[scope].push(searchDoc(id, row, id === 'humanoids' ? humanoidExtra(row.data) : {}, scope === 'full' ? unmapped : []));
   }
   const placeholders = docSets.map(() => '?').join(', ');
   const before = new Map(((await db.prepare(`SELECT scope, dataset, row_id, ${DOC_FIELDS.join(', ')} FROM search_docs WHERE dataset IN (${placeholders})`).bind(...docSets).all()).results ?? [])
@@ -233,7 +277,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   }
 
   writes += WRITES.run;
-  const report = { scope: ids, changes, identities: planned, search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
+  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), changes, identities: planned, search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
   if (dryRun) return { ok: true, dryRun: true, snapshotId, ...report, warnings, review };
 
   const counts = Object.fromEntries([...imported].map(([id, { rows }]) => [id, rows.filter((r) => r.visibility === 'customer').length]));

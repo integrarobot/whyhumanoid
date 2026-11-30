@@ -36,7 +36,16 @@ export const COMPONENTS_PUBLIC = Object.freeze([
 export const COMPONENTS_OPEN_PUBLIC = Object.freeze(['licence', 'repository']);
 export const isOpenComponent = (d) => d.group === 'Research / open hardware' || OPEN.test(String(d.status ?? '')) || (/software/i.test(String(d.group ?? '')) && OPEN.test(String(d.licence ?? '')));
 
+// Component classification (30 Nov 2026): the three mechanical facets are public, hardware only; the ordered stages,
+// the source, its locator and the check date go with the paid passport.
+export const CLASSIFICATION_PUBLIC = Object.freeze(['component_id', 'product_type', 'transmission_mechanism', 'output_motion']);
+// Component-robot relations (30 Nov 2026): a documented relationship is public in full, with its limits and sources.
+// Unverified and internal rows are never stored for any reader (server/src/components/links.js).
+export const RELATIONS_PUBLIC = Object.freeze(['relation_id', 'component_id', 'robot_model_id', 'robot_version', 'configuration_kind', 'joint_or_subsystem', 'evidence_status', 'transmission_mechanism', 'source_url', 'source_locator', 'evidence_date', 'checked_at', 'limitations']);
+
 export const PUBLIC_FIELDS = Object.freeze({
+  'component-classification': CLASSIFICATION_PUBLIC,
+  'component-robot-relations': RELATIONS_PUBLIC,
   deployments: DEPLOYMENTS_PUBLIC,
   entities: ENTITIES_PUBLIC,
   hardware: [...COMPONENTS_PUBLIC, ...COMPONENTS_OPEN_PUBLIC],

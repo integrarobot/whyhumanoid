@@ -1,3 +1,4 @@
+import { DATASETS } from './datasets.js';
 // Stripe Checkout and webhook handling.
 // Rules: checkout is off unless CHECKOUT_ENABLED=true; the key must match STRIPE_MODE (test and live
 // credentials never mix); live also needs ALLOW_LIVE_CHECKOUT=true; the Stripe price must match the plan
@@ -121,8 +122,11 @@ export async function checkoutState({ config, gateway, db, mailer, datasetCount 
   const readiness = checkoutReadiness({ config, gateway });
   if (readiness !== 'ready') return readiness;
   if (!mailer?.configured) return 'email_not_configured';
-  const loaded = await db.prepare("SELECT COUNT(DISTINCT dataset) AS n FROM premium_rows WHERE visibility = 'customer'").first();
-  if (Number(loaded?.n ?? 0) < datasetCount) return 'data_not_imported';
+  // Required tabs only (30 Nov 2026): an optional tab (component classification or relations) may legitimately hold no
+  // rows, and must not stand in for a required one that is missing.
+  const required = DATASETS.filter((d) => !d.optional).map((d) => d.id);
+  const loaded = await db.prepare(`SELECT COUNT(DISTINCT dataset) AS n FROM premium_rows WHERE visibility = 'customer' AND dataset IN (${required.map(() => '?').join(', ')})`).bind(...required).first();
+  if (Number(loaded?.n ?? 0) < Math.min(datasetCount, required.length)) return 'data_not_imported';
   return 'ready';
 }
 

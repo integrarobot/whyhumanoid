@@ -33,7 +33,7 @@ export const MECHANISMS = Object.freeze({
   spur_gear: 'Spur gear',
   ball_screw: 'Ball screw',
   roller_screw: 'Roller screw',
-  inverted_roller_screw: 'Inverted roller screw',
+  inverted_planetary_roller_screw: 'Inverted planetary roller screw',
   direct_drive: 'Direct drive',
   unknown: 'Not stated by the source',
   not_applicable: 'Not applicable',
@@ -55,7 +55,7 @@ export const EVIDENCE_STATUSES = Object.freeze({
 // Only these reach any reader (web, API, MCP, subscribers included).
 export const PUBLISHED_STATUSES = Object.freeze(['documented_use', 'mechanism_only']);
 // Reviewed sources that name technologies or sell parts, never evidence of an installation on a given robot.
-export const NOT_INSTALLATION_EVIDENCE = Object.freeze([/^https:\/\/(www\.)?emag\.com\/blog\//i]);
+export const NOT_INSTALLATION_EVIDENCE = Object.freeze(['https://www.emag.com/blog/en/humanoid-robots-why-actuators-are-the-mechanical-bottleneck/']);
 
 const blank = (v) => v === null || v === undefined || String(v).trim() === '';
 const str = (v) => (blank(v) ? '' : String(v).trim());
@@ -103,7 +103,7 @@ export function classificationProblems(rows, components) {
     if (stages.problem) problems.push(`${at}: ${stages.problem}`);
     if (Array.isArray(stages.value) && own(MECHANISMS, r.transmission_mechanism) && !stages.value.includes(r.transmission_mechanism)) problems.push(`${at}: the dominant mechanism ${r.transmission_mechanism} is not one of its stages`);
     // A screw is not an actuator; a rotary reducer is not a linear drive.
-    if (r.product_type === 'screw' && !['ball_screw', 'roller_screw', 'inverted_roller_screw', 'unknown'].includes(r.transmission_mechanism)) problems.push(`${at}: a screw drive takes a screw mechanism`);
+    if (r.product_type === 'screw' && !['ball_screw', 'roller_screw', 'inverted_planetary_roller_screw', 'unknown'].includes(r.transmission_mechanism)) problems.push(`${at}: a screw drive takes a screw mechanism`);
     if (r.product_type === 'screw' && c && c.component_class && c.component_class !== 'screw') problems.push(`${at}: a screw drive must not carry the catalogue class ${c.component_class}`);
     if (!HTTPS.test(str(r.source_url))) problems.push(`${at}: source_url must be one https link`);
     if (blank(r.source_locator)) problems.push(`${at}: source_locator is empty`);
@@ -113,11 +113,14 @@ export function classificationProblems(rows, components) {
   return problems;
 }
 
-// The relation's sources: one https link per line, each with its locator on the same line of source_locator.
+// The relation's sources: one https link per line, each with its locator on the same line of source_locator. Lines
+// are paired by position, blank lines included, so a blank line never shifts a locator onto another source; only
+// trailing blank lines are ignored.
+const positional = (v) => { const xs = String(v ?? '').split('\n').map((l) => l.trim()); while (xs.length && xs[xs.length - 1] === '') xs.pop(); return xs; };
 export function relationSources(r) {
-  const urls = lines(r.source_url);
-  const locs = lines(r.source_locator);
-  return urls.map((url, i) => ({ url, locator: locs[i] ?? null }));
+  const urls = positional(r.source_url);
+  const locs = positional(r.source_locator);
+  return urls.map((url, i) => ({ url, locator: locs[i] || null })).filter((s) => s.url);
 }
 
 // rows: objects with RELATION_HEADERS keys. components: Map(component_id -> row data with `sources`/`main_source_url`);
@@ -155,15 +158,18 @@ export function relationProblems(rows, components, robots) {
       if (blank(r.transmission_mechanism) || ['unknown', 'not_applicable'].includes(r.transmission_mechanism)) problems.push(`${at}: mechanism only names the technology`);
     }
     if (!sources.length) problems.push(`${at}: at least one source`);
-    if (lines(r.source_locator).length !== sources.length) problems.push(`${at}: one locator per source line`);
+    const urlLines = positional(r.source_url);
+    const locLines = positional(r.source_locator);
+    if (urlLines.length !== locLines.length || urlLines.some((u, i) => !u !== !locLines[i])) problems.push(`${at}: source_url and source_locator must pair line by line (one locator on the line of each source, blank lines alike)`);
     for (const s of sources) {
       if (!HTTPS.test(s.url)) problems.push(`${at}: source "${s.url}" is not an https link`);
       if (!s.locator) problems.push(`${at}: source ${s.url} has no locator`);
-      if (NOT_INSTALLATION_EVIDENCE.some((re) => re.test(s.url))) problems.push(`${at}: ${s.url} is a reviewed technology overview, not evidence of a part on this robot`);
+      if (NOT_INSTALLATION_EVIDENCE.some((u) => sameUrl(u, s.url))) problems.push(`${at}: ${s.url} is a reviewed technology overview, not evidence of a part on this robot`);
       const c = components.get(component);
       if (c && [c.main_source_url, ...String(c.sources ?? '').split(/\s+/).filter((x) => /^https?:\/\//.test(x))].filter(Boolean).some((u) => sameUrl(u, s.url))) problems.push(`${at}: ${s.url} is the part's own product or listing page, not evidence of use on this robot`);
     }
-    const key = `${component}|${robot}|${str(r.robot_version)}|${str(r.joint_or_subsystem)}|${str(r.configuration_kind)}`;
+    // One edge per part (or, without a part, per technology) on one robot, version, subsystem and configuration.
+    const key = `${status === 'mechanism_only' ? `mechanism:${str(r.transmission_mechanism)}` : component}|${robot}|${str(r.robot_version)}|${str(r.joint_or_subsystem)}|${str(r.configuration_kind)}`;
     if (pairs.has(key)) problems.push(`${at}: the same relationship as ${pairs.get(key)}; list its sources on one row`);
     pairs.set(key, id);
   }
@@ -192,4 +198,20 @@ export function relationView(r, { components = new Map(), robots = new Map() } =
     checked_at: str(r.checked_at),
     limitations: str(r.limitations) || null,
   };
+}
+
+// Every cross-table problem of the two optional tabs against the catalogues they point to. hardware and software are
+// Components row data; classification and relations their own rows (null when there is nothing to check); catalogue the
+// Humanoids catalogue entries [{ id, Lab, Robot }] (the relations config in the Worker, data/humanoids-catalogue.json in
+// the tools). A relation's robot is checked only when a catalogue is known.
+export function linkProblems({ hardware = [], software = [], classification = null, relations = null, catalogue = null }) {
+  const components = new Map([...hardware, ...software].map((r) => [r.component_id, r]));
+  const robots = new Map((catalogue ?? []).map((c) => [String(c.id), { id: c.id, lab: c.Lab ?? c.lab ?? '', name: c.Robot ?? c.robot ?? '' }]));
+  const problems = [];
+  if (classification) problems.push(...classificationProblems(classification, components));
+  if (relations) {
+    const rp = relationProblems(relations, components, catalogue ? robots : { has: () => true, get: () => null });
+    problems.push(...rp);
+  }
+  return problems;
 }

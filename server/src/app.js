@@ -72,7 +72,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     if (waitUntil) waitUntil(job);
     else await job;
   }
-  const checkoutStatus = () => checkoutState({ config, gateway, db, mailer, datasetCount: DATASETS.length });
+  const checkoutStatus = () => checkoutState({ config, gateway, db, mailer, datasetCount: DATASETS.filter((d) => !d.optional).length });
   const customerOf = async (accountId) =>
     (await db.prepare('SELECT stripe_customer_id FROM accounts WHERE id = ?').bind(accountId).first())?.stripe_customer_id ?? null;
 
@@ -330,7 +330,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         if (entitlement && ['past_due', 'unpaid', 'incomplete'].includes(entitlement.status) && Number(entitlement.current_period_end) > now) {
           throw new HttpError(409, 'payment_pending');
         }
-        return json(200, await startCheckout({ config, gateway, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, now, log, db, mailer, datasetCount: DATASETS.length }));
+        return json(200, await startCheckout({ config, gateway, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, now, log, db, mailer, datasetCount: DATASETS.filter((d) => !d.optional).length }));
       },
     ],
 
@@ -388,7 +388,9 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         if ('dry_run' in body && typeof body.dry_run !== 'boolean') throw new HttpError(400, 'invalid_dry_run');
         if ('datasets' in body && (!Array.isArray(body.datasets) || !body.datasets.length || body.datasets.some((d) => typeof d !== 'string' || !d))) throw new HttpError(400, 'invalid_scope');
         if (body.dry_run === true && !('datasets' in body)) throw new HttpError(400, 'dry_run_requires_scope');
-        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true } : null;
+        // An id-scoped Components import names its products in "component_ids" (server/src/import/scoped.js).
+        if ('component_ids' in body && !('datasets' in body)) throw new HttpError(400, 'component_ids_require_scope');
+        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null } : null;
         const result = await importNow(accessToken, body.relations_config ?? null, scoped);
         return json(result.ok ? 200 : 422, {
           ok: result.ok,
@@ -397,7 +399,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           warnings: result.warnings?.length ?? 0,
           relations: result.relations ? { ok: result.relations.ok, error: result.relations.error, config_version: result.relations.config_version, coverage: result.relations.coverage } : undefined,
           search: result.search,
-          ...(scoped ? { scope: result.scope ?? scoped.datasets, dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
+          ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
         });
       },
     ],

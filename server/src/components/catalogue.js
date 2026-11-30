@@ -71,7 +71,7 @@ export const COMPONENT_CLASSES = Object.freeze({
 // Optional eighth and ninth fields of a specification line (30 Nov 2026): the variant the figure belongs to (an exact
 // ratio, size or configuration, or "base model" as the maker lists it) and the regime it is stated for. Figures with
 // different qualifiers or variants are different quantities and are never compared with each other.
-export const SPEC_QUALIFIERS = Object.freeze(['rated', 'peak', 'momentary', 'allowable_acceleration_deceleration', 'average', 'typical', 'nominal', 'maximum', 'minimum']);
+export const SPEC_QUALIFIERS = Object.freeze(['rated', 'peak', 'repeated_peak', 'momentary', 'allowable_acceleration_deceleration', 'average', 'typical', 'nominal', 'maximum', 'minimum']);
 export const EVIDENCE_SCOPES = Object.freeze(['manufacturer_datasheet', 'manufacturer_webpage', 'manufacturer_manual', 'peer_reviewed_paper', 'preprint', 'independent_test', 'distributor_listing']);
 // Columns that describe touch sensing only: a product of another class leaves them empty or "N/A".
 export const TACTILE_ONLY = Object.freeze(['resolution_count', 'spatial_resolution', 'force_range', 'force_resolution', 'surface', 'durability']);

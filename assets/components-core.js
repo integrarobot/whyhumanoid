@@ -52,9 +52,10 @@
     power_battery: { label: 'Battery, cell or power part', plural: 'Batteries, cells and power parts', metrics: ['capacity', 'nominal_voltage', 'chemistry', 'max_discharge_current', 'cycle_life'],
       note: 'A cell or a battery-management chip is a part, not a ready robot battery pack: pack capacity, safety and certification depend on the pack design.' },
     encoder: { label: 'Encoder', plural: 'Encoders', metrics: ['resolution', 'accuracy', 'max_speed'] },
-    bearing: { label: 'Bearing', plural: 'Bearings', metrics: ['inner_diameter', 'outer_diameter', 'width', 'dynamic_load_rating', 'static_load_rating'] }
+    bearing: { label: 'Bearing', plural: 'Bearings', metrics: ['inner_diameter', 'outer_diameter', 'width', 'dynamic_load_rating', 'static_load_rating'] },
+    screw: { label: 'Screw drive', plural: 'Screw drives', metrics: ['lead', 'dynamic_load_rating', 'static_load_rating', 'stroke'] }
   };
-  var FAMILY_ORDER = ['tactile_sensor', 'tactile_hand', 'dexterous_hand', 'gripper', 'actuator', 'motor_drive', 'reducer', 'bearing', 'encoder', 'force_torque_sensor', 'vision_sensor', 'compute_module', 'motion_controller', 'power_battery'];
+  var FAMILY_ORDER = ['tactile_sensor', 'tactile_hand', 'dexterous_hand', 'gripper', 'actuator', 'motor_drive', 'reducer', 'screw', 'bearing', 'encoder', 'force_torque_sensor', 'vision_sensor', 'compute_module', 'motion_controller', 'power_battery'];
   var LEGACY_FAMILY = { 'Tactile sensor': 'tactile_sensor', 'Tactile robotic hand': 'tactile_hand' };
   var familyOf = function (r) {
     if (r && r.component_class && FAMILIES[r.component_class]) return r.component_class;
@@ -78,14 +79,27 @@
     ai_performance: 'AI performance', cpu: 'CPU', gpu: 'GPU', memory: 'Memory', power_range: 'Power range', control_loop_rate: 'Control loop rate', axes: 'Axes',
     capacity: 'Capacity', nominal_voltage: 'Nominal voltage', chemistry: 'Chemistry', max_discharge_current: 'Maximum discharge current', cycle_life: 'Cycle life',
     resolution: 'Resolution', accuracy: 'Accuracy',
-    inner_diameter: 'Inner diameter', outer_diameter: 'Outer diameter', width: 'Width', dynamic_load_rating: 'Basic dynamic load rating', static_load_rating: 'Basic static load rating'
+    inner_diameter: 'Inner diameter', outer_diameter: 'Outer diameter', width: 'Width', dynamic_load_rating: 'Basic dynamic load rating', static_load_rating: 'Basic static load rating',
+    lead: 'Lead', stroke: 'Stroke', lost_motion: 'Lost motion', allowable_acceleration_deceleration_torque: 'Allowable acceleration and deceleration torque'
   };
+  // The regime a figure is stated for (30 Nov 2026). Figures of different regimes or variants are never one row.
+  var QUALIFIER_LABEL = {
+    rated: 'rated', peak: 'peak', repeated_peak: 'repeated peak', momentary: 'momentary', allowable_acceleration_deceleration: 'allowable at acceleration and deceleration',
+    average: 'average', typical: 'typical', nominal: 'nominal', maximum: 'maximum', minimum: 'minimum'
+  };
+  var regimeOf = function (x) { return (x.qualifier ? QUALIFIER_LABEL[x.qualifier] || x.qualifier : '') + (x.variant ? (x.qualifier ? ', ' : '') + x.variant : ''); };
+  var specKey = function (x) { return x.metric + '|' + (x.qualifier || '') + '|' + (x.variant || ''); };
+  var specLabel = function (x) { var r = regimeOf(x); return metricLabel(x.metric) + (r ? ' (' + r + ')' : ''); };
   var metricLabel = function (k) { return METRIC_LABEL[k] || String(k).replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }); };
-  // TECHNICAL_SPECIFICATIONS: "metric | value | unit | conditions | source_url | locator | checked_at", one per line.
+  // TECHNICAL_SPECIFICATIONS: "metric | value | unit | conditions | source_url | locator | checked_at", one per line; since
+  // 30 Nov 2026 optionally "| variant | qualifier" (server/src/components/catalogue.js).
   var parseSpecs = function (text) {
     return String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
       var p = l.split('|').map(function (x) { return x.trim(); });
-      return p.length === 7 ? { metric: p[0], value: p[1], unit: p[2] || null, conditions: p[3] || null, source_url: p[4], locator: p[5] || null, checked_at: p[6] } : null;
+      if (p.length !== 7 && p.length !== 9) return null;
+      var x = { metric: p[0], value: p[1], unit: p[2] || null, conditions: p[3] || null, source_url: p[4], locator: p[5] || null, checked_at: p[6] };
+      if (p.length === 9) { x.variant = p[7] || null; x.qualifier = p[8] || null; }
+      return x;
     }).filter(Boolean);
   };
   var EVIDENCE_LABEL = {
@@ -309,7 +323,7 @@
     if (!specs.length) return '<p class="na">No structured specifications recorded.</p>';
     return '<div class="spec-wrap"><table class="specs"><thead><tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Conditions</th><th scope="col">Source</th></tr></thead><tbody>'
       + specs.map(function (x) {
-        return '<tr><th scope="row">' + esc(metricLabel(x.metric)) + '</th><td><b>' + esc(x.value) + '</b>' + (x.unit ? ' ' + esc(x.unit) : '') + '</td><td>' + (x.conditions ? esc(x.conditions) : '<span class="na">Not stated</span>') + '</td><td><a href="' + esc(x.source_url) + '" rel="noopener noreferrer">' + esc(x.source_url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>' + (x.locator ? '<small>' + esc(x.locator) + '</small>' : '') + '<small>checked ' + esc(x.checked_at) + '</small></td></tr>';
+        return '<tr><th scope="row">' + esc(specLabel(x)) + '</th><td><b>' + esc(x.value) + '</b>' + (x.unit ? ' ' + esc(x.unit) : '') + '</td><td>' + (x.conditions ? esc(x.conditions) : '<span class="na">Not stated</span>') + '</td><td><a href="' + esc(x.source_url) + '" rel="noopener noreferrer">' + esc(x.source_url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>' + (x.locator ? '<small>' + esc(x.locator) + '</small>' : '') + '<small>checked ' + esc(x.checked_at) + '</small></td></tr>';
       }).join('') + '</tbody></table></div>';
   };
 
@@ -396,9 +410,10 @@
   // A metric cell: the value with its unit and conditions, or why there is none.
   var metricCell = function (r, key) {
     if (isSummary(r) && !('technical_specifications' in r)) return LOCK;
-    var m = parseSpecs(r.technical_specifications).filter(function (x) { return x.metric === key; });
+    // key: a metric (every regime of it, each labelled) or metric|qualifier|variant (that regime only).
+    var m = parseSpecs(r.technical_specifications).filter(function (x) { return key.indexOf('|') >= 0 ? specKey(x) === key : x.metric === key; });
     if (!m.length) return '<span class="na">Not recorded</span>';
-    return m.map(function (x) { return '<span class="val">' + esc(x.value) + (x.unit ? ' ' + esc(x.unit) : '') + '</span>' + (x.conditions ? '<small class="cond">' + esc(x.conditions) + '</small>' : '') + '<small class="cond"><a href="' + esc(x.source_url) + '" rel="noopener noreferrer">source</a>' + (x.locator ? ', ' + esc(x.locator) : '') + '</small>'; }).join('<br>');
+    return m.map(function (x) { return (key.indexOf('|') < 0 && regimeOf(x) ? '<small class="cond">' + esc(regimeOf(x)) + '</small>' : '') + '<span class="val">' + esc(x.value) + (x.unit ? ' ' + esc(x.unit) : '') + '</span>' + (x.conditions ? '<small class="cond">' + esc(x.conditions) + '</small>' : '') + '<small class="cond"><a href="' + esc(x.source_url) + '" rel="noopener noreferrer">source</a>' + (x.locator ? ', ' + esc(x.locator) : '') + '</small>'; }).join('<br>');
   };
   var compareHtml = function (rows) {
     if (!rows.length) return '<p class="empty">Choose up to three products to compare.</p>';
@@ -415,9 +430,10 @@
     var fieldRow = function (f) { return '<tr><th scope="row" class="ck">' + esc(f[1]) + '</th>' + rows.map(function (r) { return '<td data-p="' + esc(r.name) + '">' + valueHtml(f[0], r[f[0]], r) + '</td>'; }).join('') + '</tr>'; };
     var has = function (f) { return rows.some(function (r) { return (isSummary(r) && !(f in r)) || r[f]; }); };
     var metrics = [];
-    rows.forEach(function (r) { parseSpecs(r.technical_specifications).forEach(function (x) { if (metrics.indexOf(x.metric) < 0) metrics.push(x.metric); }); });
+    var labels = {};
+    rows.forEach(function (r) { parseSpecs(r.technical_specifications).forEach(function (x) { var k = specKey(x); labels[k] = specLabel(x); if (metrics.indexOf(k) < 0) metrics.push(k); }); });
     var extra = group('What it does', [['function', 'Function'], ['applications', 'Applications, as stated by the source']].filter(function (f) { return has(f[0]); }).map(fieldRow))
-      + group('Structured figures', metrics.map(function (k) { return '<tr><th scope="row" class="ck">' + esc(metricLabel(k)) + '</th>' + rows.map(function (r) { return '<td data-p="' + esc(r.name) + '">' + metricCell(r, k) + '</td>'; }).join('') + '</tr>'; }))
+      + group('Structured figures', metrics.map(function (k) { return '<tr><th scope="row" class="ck">' + esc(labels[k]) + '</th>' + rows.map(function (r) { return '<td data-p="' + esc(r.name) + '">' + metricCell(r, k) + '</td>'; }).join('') + '</tr>'; }))
       + group('Integration and limits', [['integration_requirements', 'Integration requirements'], ['limitations', 'Documented limitations'], ['comparison_summary', 'Comparison notes']].filter(function (f) { return has(f[0]); }).map(fieldRow));
     var cautions = rows.filter(function (r) { return cautionOf(r); }).map(function (r) { return '<li><b>' + esc(r.name) + ':</b> ' + esc(cautionOf(r)) + '</li>'; }).join('');
     return (cautions ? '<ul class="cmp-cautions">' + cautions + '</ul>' : '') + '<table class="cmp"><caption class="sr">Products compared field by field, as recorded</caption>' + head + body + extra + '</table>';
@@ -429,14 +445,20 @@
     var fams = rows.map(familyOf).filter(function (f, i, a) { return a.indexOf(f) === i; });
     var same = fams.length === 1 && FAMILIES[fams[0]];
     var metrics = (same ? FAMILIES[fams[0]].metrics : []).concat(COMMON_METRICS);
-    var used = metrics.filter(function (k) { return rows.some(function (r) { return isSummary(r) || parseSpecs(r.technical_specifications).some(function (x) { return x.metric === k; }); }); });
+    // One row per metric and regime: a rated and a momentary torque, or two variants, are never set side by side as one.
+    var labels = {};
+    var used = [];
+    metrics.forEach(function (k) {
+      if (rows.some(function (r) { return isSummary(r) && !('technical_specifications' in r); }) && !rows.some(function (r) { return parseSpecs(r.technical_specifications).some(function (x) { return x.metric === k; }); })) { if (used.indexOf(k) < 0) { used.push(k); labels[k] = metricLabel(k); } return; }
+      rows.forEach(function (r) { parseSpecs(r.technical_specifications).forEach(function (x) { if (x.metric !== k) return; var key = specKey(x); if (used.indexOf(key) < 0) { used.push(key); labels[key] = specLabel(x); } }); });
+    });
     var head = '<thead><tr><th scope="col" class="ck">Field</th>' + rows.map(function (r) { return '<th scope="col"><a href="' + pathOf(r.component_id) + '">' + esc(r.name) + '</a><small>' + esc(familyLabel(familyOf(r))) + ' · ' + esc(CLASS_LABEL[classOf(r.group)]) + '</small></th>'; }).join('') + '</tr></thead>';
     var basic = [['manufacturer', 'Manufacturer or laboratory'], ['status', 'Current status'], ['function', 'Function'], ['principle', 'Technology or operating principle'], ['interface', 'Interface and connectivity'], ['weight', 'Weight as recorded'], ['list_price', 'List price (currency, date, source)'], ['bom_cost', 'Estimated BOM or material cost'], ['integration_requirements', 'Integration requirements'], ['limitations', 'Documented limitations']];
     var body = '<tbody><tr class="cg"><th scope="colgroup" colspan="' + (rows.length + 1) + '">Identity and use</th></tr>' + basic.map(function (f) {
       return '<tr><th scope="row" class="ck">' + esc(f[1]) + '</th>' + rows.map(function (r) { return '<td data-p="' + esc(r.name) + '">' + valueHtml(f[0], r[f[0]], r) + '</td>'; }).join('') + '</tr>';
     }).join('') + '</tbody>'
       + (used.length ? '<tbody><tr class="cg"><th scope="colgroup" colspan="' + (rows.length + 1) + '">' + (same ? esc(FAMILIES[fams[0]].label) + ' figures' : 'Figures every family can have') + '</th></tr>' + used.map(function (k) {
-        return '<tr><th scope="row" class="ck">' + esc(metricLabel(k)) + '</th>' + rows.map(function (r) { return '<td data-p="' + esc(r.name) + '">' + metricCell(r, k) + '</td>'; }).join('') + '</tr>';
+        return '<tr><th scope="row" class="ck">' + esc(labels[k]) + '</th>' + rows.map(function (r) { return '<td data-p="' + esc(r.name) + '">' + metricCell(r, k) + '</td>'; }).join('') + '</tr>';
       }).join('') + '</tbody>' : '');
     var note = same ? '<p class="cmp-note">Figures as each maker or paper states them, with their conditions. Different conditions (momentary or continuous, voltage, precision) make two numbers not comparable even in the same row.</p>'
       : '<p class="cmp-note">These products are of different families (' + esc(fams.map(familyLabel).join(', ')) + '): only the fields they share are compared. Compare products of one family to see its figures side by side.</p>';

@@ -168,6 +168,9 @@ export function integratorFixtureRow(i) {
 export function fixtureWorkbook({ rowsPerTab = 12 } = {}) {
   const values = {};
   for (const spec of DATASETS) {
+    // Optional tabs (Component Classification, Component Robot Relations) are absent from the base fixture, as from a
+    // workbook that predates them; their tests add them.
+    if (spec.optional) continue;
     if (spec.tab === 'Components') { values.Components ??= componentsTab(spec, rowsPerTab); continue; }
     const rows = [[...spec.headers]];
     for (let i = 1; i <= rowsPerTab; i += 1) {

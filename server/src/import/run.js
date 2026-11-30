@@ -8,12 +8,13 @@ import { DATASETS, publicRowLimit, tabValues } from '../datasets.js';
 import { newId } from '../crypto.js';
 import { ImportError, normalizeTab } from './normalize.js';
 import { resolveIdentities } from './identity.js';
-import { relationStatements } from '../relations/store.js';
+import { loadConfig, relationStatements, validConfig } from '../relations/store.js';
 import { searchStatements } from '../search/index.js';
 import { publicProjection } from '../public/projection.js';
 import { atlasProblems } from '../benchmarks/atlas.js';
 import { atlasProblems as dataAtlasProblems } from '../data-atlas/atlas.js';
 import { componentProblems } from '../components/catalogue.js';
+import { linkProblems } from '../components/links.js';
 import { ledgerFromWorkbook } from '../verification/standard.js';
 
 export async function runImport(db, valuesByTab, now, { relationsConfig = null } = {}) {
@@ -22,6 +23,7 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
   await db.prepare('INSERT INTO import_runs (id, started_at, status) VALUES (?, ?, ?)').bind(runId, now, 'running').run();
 
   const normalised = [];
+  const skipped = [];
   const warnings = [];
   const review = [];
   const reconciliation = {};
@@ -30,7 +32,10 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
     // converting them into replace-on-import premium rows or changing the existing catalogue access matrix.
     try { ledgerFromWorkbook(valuesByTab); } catch (error) { throw new ImportError(error.message); }
     for (const spec of DATASETS) {
-      const result = normalizeTab(spec, tabValues(valuesByTab, spec));
+      const values = tabValues(valuesByTab, spec);
+      // An optional tab the workbook does not have (yet) is not imported and what D1 holds for it is kept as it is.
+      if (spec.optional && !values) { skipped.push(spec.id); continue; }
+      const result = normalizeTab(spec, values);
       normalised.push({ spec, rows: result.rows });
       warnings.push(...result.warnings);
       review.push(...result.review.map((r) => ({ dataset: spec.id, ...r })));
@@ -52,6 +57,20 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
     if (products) {
       const problems = componentProblems(products, rowsOf('component-software') ?? []);
       if (problems.length) throw new ImportError(`Components: ${first(problems)}`);
+    }
+    // Component classification and component-robot relations (30 Nov 2026): checked against the imported Components
+    // catalogue and the reviewed Humanoids catalogue; an optional tab left out of this import is checked from D1.
+    {
+      const stored = async (id) => ((await db.prepare("SELECT data FROM premium_rows WHERE dataset = ? AND visibility = 'customer'").bind(id).all()).results ?? []).map((r) => JSON.parse(r.data));
+      const linkRows = async (id) => (skipped.includes(id) ? stored(id) : rowsOf(id) ?? []);
+      const allRows = (id) => normalised.find((n) => n.spec.id === id)?.rows.map((r) => r.data);
+      const relationRows = skipped.includes('component-robot-relations') ? await stored('component-robot-relations') : allRows('component-robot-relations') ?? [];
+      const problems = linkProblems({
+        hardware: products ?? [], software: rowsOf('component-software') ?? [],
+        classification: await linkRows('component-classification'), relations: relationRows,
+        catalogue: validConfig(relationsConfig) ? relationsConfig.catalogue : (await loadConfig(db))?.config?.catalogue ?? null,
+      });
+      if (problems.length) throw new ImportError(`Components links: ${first(problems)}`);
     }
     // Robot Learning Data Atlas: the Datasets catalogue and Dataset Metrics, validated together the same way.
     if (datasets) {
