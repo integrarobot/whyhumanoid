@@ -1,0 +1,999 @@
+{
+  "sources": [
+    {
+      "id": "course-b-physical-ai",
+      "title": "What Is Physical AI?",
+      "author": "NVIDIA",
+      "kind": "Manufacturer technical explanation",
+      "url": "https://www.nvidia.com/en-us/glossary/generative-physical-ai/",
+      "accessed": "2026-11-30",
+      "locator": "Definition; How Does Physical AI Work?; Challenges and Solutions"
+    },
+    {
+      "id": "course-b-underactuated-intro",
+      "title": "Fully-actuated vs Underactuated Systems",
+      "author": "Russ Tedrake, MIT",
+      "kind": "University teaching material",
+      "url": "https://underactuated.mit.edu/intro.html",
+      "accessed": "2026-11-30",
+      "locator": "Opening discussion; mechanical-system dynamics and optimization"
+    },
+    {
+      "id": "course-b-control-overview",
+      "title": "11.1. Control System Overview",
+      "author": "Kevin M. Lynch and Frank C. Park, Modern Robotics",
+      "kind": "University textbook supplement",
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/",
+      "accessed": "2026-11-30",
+      "locator": "Description and transcript: feedback, motion control, force control and impedance"
+    },
+    {
+      "id": "course-b-telerobotics",
+      "title": "Unified Telerobotic Architecture Project: Standard Interface Environment, NISTIR 5658",
+      "author": "Ronald Lumia et al., NIST and NASA JPL",
+      "kind": "Government research report",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5658.pdf",
+      "accessed": "2026-11-30",
+      "locator": "Printed pp. 6–7, telerobotics and control modes; p. 17, supervisory and shared control"
+    },
+    {
+      "id": "course-b-aloha-act",
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+      "author": "Tony Z. Zhao, Vikash Kumar, Sergey Levine and Chelsea Finn",
+      "kind": "Original research paper",
+      "url": "https://arxiv.org/html/2304.13705v1",
+      "accessed": "2026-11-30",
+      "locator": "Sections III–IV, teleoperation and ACT; Section VI-C, teleoperation frequency; Section VII, limitations",
+      "published": "2023-04-23"
+    },
+    {
+      "id": "course-b-mobile-aloha",
+      "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
+      "author": "Zipeng Fu, Tony Z. Zhao and Chelsea Finn",
+      "kind": "Original research paper",
+      "url": "https://arxiv.org/abs/2401.02117",
+      "accessed": "2026-11-30",
+      "locator": "Abstract: whole-body teleoperation, data collection and behavior cloning",
+      "published": "2024-01-04"
+    },
+    {
+      "id": "course-b-imitation-notes",
+      "title": "Imitation Learning",
+      "author": "Russ Tedrake, MIT",
+      "kind": "University teaching material",
+      "url": "https://underactuated.mit.edu/imitation.html",
+      "accessed": "2026-11-30",
+      "locator": "Introduction; Behavior cloning; Supervised learning in a feedback loop"
+    },
+    {
+      "id": "course-b-dagger",
+      "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "author": "Stéphane Ross, Geoffrey J. Gordon and J. Andrew Bagnell",
+      "kind": "Original research paper",
+      "url": "https://arxiv.org/abs/1011.0686",
+      "accessed": "2026-11-30",
+      "locator": "Abstract and sequential-prediction formulation; AISTATS 2011 version",
+      "published": "2011-03-16"
+    },
+    {
+      "id": "course-b-rl-concepts",
+      "title": "Part 1: Key Concepts in RL",
+      "author": "OpenAI Spinning Up",
+      "kind": "Research software documentation",
+      "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+      "accessed": "2026-11-30",
+      "locator": "Agent–environment interaction; states and observations; policies; return and the RL problem"
+    },
+    {
+      "id": "course-b-policy-search",
+      "title": "Model-Free Policy Search",
+      "author": "Russ Tedrake, MIT",
+      "kind": "University teaching material",
+      "url": "https://underactuated.mit.edu/rl_policy_search.html",
+      "accessed": "2026-11-30",
+      "locator": "Introduction; sample complexity; black-box optimization of control policies"
+    },
+    {
+      "id": "course-b-rl-algorithms",
+      "title": "Part 2: Kinds of RL Algorithms",
+      "author": "OpenAI Spinning Up",
+      "kind": "Research software documentation",
+      "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html",
+      "accessed": "2026-11-30",
+      "locator": "Model-Free vs Model-Based RL; What to Learn; model bias"
+    },
+    {
+      "id": "course-b-rt2",
+      "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      "author": "Anthony Brohan et al., Google DeepMind",
+      "kind": "Original research paper",
+      "url": "https://arxiv.org/html/2307.15818v1",
+      "accessed": "2026-11-30",
+      "locator": "Section 3, VLA models and robot-action fine-tuning; Section 5, limitations",
+      "published": "2023-07-28"
+    },
+    {
+      "id": "course-b-openvla",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "author": "Moo Jin Kim et al.",
+      "kind": "Original research paper",
+      "url": "https://arxiv.org/html/2406.09246v3",
+      "accessed": "2026-11-30",
+      "locator": "Sections 3.1–3.3, model and training; Section 6, discussion and limitations",
+      "published": "2024-09-05"
+    },
+    {
+      "id": "course-b-world-models",
+      "title": "World Models",
+      "author": "David Ha and Jürgen Schmidhuber",
+      "kind": "Original research project and paper",
+      "url": "https://worldmodels.github.io/",
+      "accessed": "2026-11-30",
+      "locator": "Agent Model; MDN-RNN; Controller; Cheating the World Model",
+      "published": "2018-03-27"
+    },
+    {
+      "id": "course-b-dreamerv3",
+      "title": "Mastering Diverse Domains through World Models",
+      "author": "Danijar Hafner, Jurgis Pasukonis, Jimmy Ba and Timothy Lillicrap",
+      "kind": "Original research paper",
+      "url": "https://arxiv.org/abs/2301.04104",
+      "accessed": "2026-11-30",
+      "locator": "Abstract: learning an environment model and improving behavior through imagined trajectories",
+      "published": "2024-04-17"
+    },
+    {
+      "id": "course-b-vjepa2",
+      "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+      "author": "Mido Assran et al., Meta FAIR",
+      "kind": "Original research paper",
+      "url": "https://arxiv.org/html/2506.09985v1",
+      "accessed": "2026-11-30",
+      "locator": "Section 3, action-conditioned world model and planning; Section 4.3, camera sensitivity and long-horizon limitations",
+      "published": "2025-06-11"
+    },
+    {
+      "id": "course-b-diffusion-policy",
+      "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "author": "Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin Burchfiel, Russ Tedrake and Shuran Song",
+      "kind": "Original research paper",
+      "url": "https://arxiv.org/html/2303.04137v5",
+      "accessed": "2026-11-30",
+      "published": "2024-03-14",
+      "locator": "Sections 2.3 and 4.3, action sequences and receding-horizon execution; Sections 5–7, evaluation; Section 9, limitations"
+    }
+  ],
+  "articles": [
+    {
+      "id": "physical-ai",
+      "slug": "physical-ai",
+      "title": "Physical AI",
+      "aliases": [
+        "Physical artificial intelligence"
+      ],
+      "categories": [
+        "Robot learning",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "summary": "Physical AI is an umbrella term for artificial-intelligence systems that use observations to guide action in the physical world. It covers applications such as robots and automated vehicles rather than one model architecture. In a [[humanoid-robot|humanoid robot]], useful behavior depends on how learned components interact with sensors, controllers, [[actuator|actuators]] and the mechanical body.",
+      "summarySourceIds": [
+        "course-b-physical-ai",
+        "course-b-underactuated-intro"
+      ],
+      "infobox": [
+        {
+          "label": "Scope",
+          "value": "AI-enabled perception and action in physical systems",
+          "sourceIds": [
+            "course-b-physical-ai"
+          ]
+        },
+        {
+          "label": "Physical interface",
+          "value": "Sensors, controllers and actuators",
+          "sourceIds": [
+            "course-b-control-overview"
+          ]
+        },
+        {
+          "label": "Possible methods",
+          "value": "Learned perception, policies, prediction and simulation",
+          "sourceIds": [
+            "course-b-physical-ai"
+          ]
+        },
+        {
+          "label": "Key constraint",
+          "value": "The body and environment shape achievable behavior",
+          "sourceIds": [
+            "course-b-underactuated-intro"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "scope",
+          "title": "Scope of the term",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The term groups technologies by their application to physical interaction. NVIDIA uses it for machines that interpret their surroundings and act within them, including factory robots and automated vehicles. A system can combine learned components with established control methods.",
+              "citations": [
+                "course-b-physical-ai"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Physical AI should therefore be read as a description of a system or development approach. Naming a product this way does not specify its training data, action interface, supported tasks or measured autonomy. Those properties require separate technical descriptions.",
+              "citations": [
+                "course-b-physical-ai"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physical-action-loop",
+          "title": "The physical action loop",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A controller repeatedly obtains measurements and updates commands to produce a desired behavior. Depending on the task, it may regulate motion, contact force or the relationship between them. The resulting action changes what the sensors observe next.",
+              "citations": [
+                "course-b-control-overview"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The mechanical body contributes to that loop. Mass, available actuation and natural dynamics affect which movements are possible and how difficult they are to control. More expressive software cannot remove missing actuator authority or an unsuitable mechanical design.",
+              "citations": [
+                "course-b-underactuated-intro"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "learning-and-simulation",
+          "title": "Learning and simulation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Developers may use real robot data, synthetic data and simulation to train or assess components before deployment. Their value depends on whether the examples and scenarios represent the intended operating environment, including uncommon conditions that matter to the task.",
+              "citations": [
+                "course-b-physical-ai"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Optimization and learning can help exploit a robot’s dynamics rather than treating the body as a passive mechanism. This does not make learned control automatically more dependable than established methods; the appropriate approach depends on the system and objective.",
+              "citations": [
+                "course-b-underactuated-intro"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "interpreting-capability",
+          "title": "Interpreting capability",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A language-driven demonstration establishes only the behavior actually observed under its conditions. Perception, command selection and physical execution remain distinct engineering concerns, even when a model combines several of them. A system description should explain the boundaries between those components.",
+              "citations": [
+                "course-b-physical-ai",
+                "course-b-control-overview"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "For a practical assessment, identify the robot body, the task, the sensed information and the control objective. Then examine performance under the relevant operating conditions. The umbrella label is useful for organizing the field; it is not itself a capability measurement.",
+              "citations": [
+                "course-b-underactuated-intro",
+                "course-b-control-overview"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "humanoid-robot",
+        "vision-language-action-model",
+        "world-model",
+        "reinforcement-learning",
+        "actuator"
+      ]
+    },
+    {
+      "id": "teleoperation",
+      "slug": "teleoperation",
+      "title": "Teleoperation",
+      "aliases": [
+        "Remote robot operation",
+        "Human teleoperation"
+      ],
+      "categories": [
+        "Robot learning",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "summary": "Teleoperation is the operation of a robot through commands supplied by a human at a separate control interface. The person may directly guide motion or share control with automated components. It can be used to perform a task or collect demonstrations for [[imitation-learning|imitation learning]]. Observing a teleoperated robot does not, by itself, demonstrate autonomous task execution.",
+      "summarySourceIds": [
+        "course-b-telerobotics",
+        "course-b-mobile-aloha"
+      ],
+      "infobox": [
+        {
+          "label": "Command source",
+          "value": "A human operator through an interface",
+          "sourceIds": [
+            "course-b-telerobotics"
+          ]
+        },
+        {
+          "label": "Control modes",
+          "value": "Manual, shared or supervisory arrangements",
+          "sourceIds": [
+            "course-b-telerobotics"
+          ]
+        },
+        {
+          "label": "Learning use",
+          "value": "Collection of robot demonstrations",
+          "sourceIds": [
+            "course-b-mobile-aloha"
+          ]
+        },
+        {
+          "label": "Example interface",
+          "value": "Leader–follower robot arms",
+          "sourceIds": [
+            "course-b-aloha-act"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "control-arrangements",
+          "title": "Control arrangements",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In direct teleoperation, an operator continuously specifies the robot’s motion. In shared or supervisory arrangements, software can contribute commands or execute selected steps. These distinctions concern who supplies decisions during operation, rather than whether the machine contains sophisticated software.",
+              "citations": [
+                "course-b-telerobotics"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A local controller may still convert a person’s command into actuator behavior. Consequently, human guidance and automatic regulation can coexist. A description should state which parts of the task the operator controls and which are executed by the robot system.",
+              "citations": [
+                "course-b-telerobotics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "interfaces-and-mapping",
+          "title": "Interfaces and motion mapping",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The ALOHA research system illustrates a leader–follower interface: the operator moves smaller robot arms, and a mapping transfers their joint motion to working arms. Other interfaces can command an [[end-effector|end-effector]] pose or other motion quantities instead of reproducing identical joint angles.",
+              "citations": [
+                "course-b-aloha-act"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "An interface must fit the robot and the task. Control frequency, camera views and the effort required to move the input device can affect how an operator performs contact-rich manipulation. These are engineering properties to measure, not consequences of the teleoperation label.",
+              "citations": [
+                "course-b-aloha-act"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "demonstration-data",
+          "title": "Demonstration data",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "When observations and commands are recorded together, teleoperation can produce examples for training a policy. Mobile ALOHA extends this idea to coordinated mobile manipulation, collecting demonstrations that include movement of the base as well as manipulation by two arms.",
+              "citations": [
+                "course-b-mobile-aloha"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Collecting a demonstration and learning to reproduce its behavior are different stages. Mobile ALOHA uses supervised behavior cloning after data collection. The human-guided recording is evidence about the interface and dataset; autonomous evaluation is evidence about the resulting learned policy.",
+              "citations": [
+                "course-b-mobile-aloha"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "interpreting-a-demonstration",
+          "title": "Interpreting a demonstration",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "When reviewing a robot video or trial, establish whether a person supplied continuous motion commands, occasional interventions or only an initial objective. Shared control should be described at the level actually used, rather than compressed into a simple autonomous-or-manual label.",
+              "citations": [
+                "course-b-telerobotics"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A successful human-guided task does not establish that the trained robot can recover from its own errors. ALOHA and ACT explicitly separate the teleoperation setup from the learning method and report limitations of both. Those distinctions remain relevant when the body resembles a person.",
+              "citations": [
+                "course-b-aloha-act"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "imitation-learning",
+        "humanoid-robot",
+        "end-effector",
+        "degrees-of-freedom"
+      ]
+    },
+    {
+      "id": "imitation-learning",
+      "slug": "imitation-learning",
+      "title": "Imitation learning",
+      "aliases": [
+        "Learning from demonstration",
+        "LfD"
+      ],
+      "categories": [
+        "Robot learning",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "summary": "Imitation learning is the learning of a policy from demonstrations of behavior. In robotics, examples may pair sensor observations or robot states with actions recorded during [[teleoperation|teleoperation]] or another demonstration process. The learner attempts to reproduce useful behavior from those examples. This differs from [[reinforcement-learning|reinforcement learning]], where behavior is optimized against a reward-based objective.",
+      "summarySourceIds": [
+        "course-b-imitation-notes",
+        "course-b-aloha-act"
+      ],
+      "infobox": [
+        {
+          "label": "Training evidence",
+          "value": "Demonstrated observation–action or state–action sequences",
+          "sourceIds": [
+            "course-b-imitation-notes"
+          ]
+        },
+        {
+          "label": "Common approach",
+          "value": "Supervised behavior cloning",
+          "sourceIds": [
+            "course-b-imitation-notes"
+          ]
+        },
+        {
+          "label": "Related approach",
+          "value": "Inferring an objective through inverse reinforcement learning",
+          "sourceIds": [
+            "course-b-imitation-notes"
+          ]
+        },
+        {
+          "label": "Important limitation",
+          "value": "The learner can visit situations absent from its examples",
+          "sourceIds": [
+            "course-b-dagger"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "from-examples-to-policy",
+          "title": "From examples to a policy",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A demonstration dataset records what happened and which action accompanied an observation. Behavior cloning treats this relationship as a supervised-learning problem. After training, the policy predicts actions from its own observations rather than asking the demonstrator to choose every action.",
+              "citations": [
+                "course-b-imitation-notes"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The action representation matters. A policy can predict an individual control target or a sequence of future actions. Diffusion Policy studies learning a distribution over action sequences conditioned on visual observations, rather than treating every observation as having one inevitable next action.",
+              "citations": [
+                "course-b-diffusion-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "approaches",
+          "title": "Approaches",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Direct behavior cloning learns the policy itself. Inverse reinforcement learning instead seeks an objective that could explain the demonstrations, then uses that objective to construct behavior. Both draw information from examples, but they solve different intermediate problems.",
+              "citations": [
+                "course-b-imitation-notes"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Diffusion Policy provides an example of sequence generation through iterative denoising in action space. It combines predicted sequences with receding-horizon execution, periodically obtaining new observations and replanning. This changes how actions are represented and executed; demonstrations remain the source of training examples.",
+              "citations": [
+                "course-b-diffusion-policy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "distribution-shift",
+          "title": "Distribution shift",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A robot’s next observation depends partly on its previous action. If a small prediction error moves it away from a demonstrated trajectory, later inputs may differ from the training examples. Successful prediction on recorded data therefore does not automatically imply successful closed-loop execution.",
+              "citations": [
+                "course-b-dagger"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The DAgger research addresses this sequential-learning problem by gathering expert guidance on states encountered by the learner. Its guarantees depend on stated assumptions. The broader lesson is that the learner’s own induced distribution matters, not only the original expert dataset.",
+              "citations": [
+                "course-b-dagger"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "title": "Evaluation and scope",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Useful evaluation asks whether the learned policy completes the task from specified initial conditions and how it behaves when observations or outcomes vary. Diffusion Policy reports particular manipulation experiments and limitations. Such results do not define a universal number of demonstrations needed to learn a skill.",
+              "citations": [
+                "course-b-diffusion-policy"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Imitation learning may provide an initial policy that is later refined by other methods. It should not be equated with copying a video’s visible appearance: the robot must ultimately obtain actions compatible with its sensing and control interface, and be evaluated while executing them.",
+              "citations": [
+                "course-b-imitation-notes",
+                "course-b-aloha-act"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "teleoperation",
+        "reinforcement-learning",
+        "vision-language-action-model",
+        "sim-to-real-transfer",
+        "end-effector"
+      ]
+    },
+    {
+      "id": "reinforcement-learning",
+      "slug": "reinforcement-learning",
+      "title": "Reinforcement learning",
+      "aliases": [
+        "RL",
+        "Reward-based learning"
+      ],
+      "categories": [
+        "Robot learning",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "summary": "Reinforcement learning is a framework for learning behavior that maximizes expected accumulated reward through interaction with an environment. A policy selects actions from observations or states, and experience informs subsequent improvement. For a robot, the environment can be simulated or physical. Reward-based learning differs from directly matching demonstrations in [[imitation-learning|imitation learning]], although the two can be combined.",
+      "summarySourceIds": [
+        "course-b-rl-concepts",
+        "course-b-policy-search"
+      ],
+      "infobox": [
+        {
+          "label": "Learning objective",
+          "value": "Expected accumulated reward, or return",
+          "sourceIds": [
+            "course-b-rl-concepts"
+          ]
+        },
+        {
+          "label": "Decision rule",
+          "value": "A policy over actions",
+          "sourceIds": [
+            "course-b-rl-concepts"
+          ]
+        },
+        {
+          "label": "Experience",
+          "value": "Observations, actions, rewards and subsequent outcomes",
+          "sourceIds": [
+            "course-b-rl-concepts"
+          ]
+        },
+        {
+          "label": "Model choice",
+          "value": "Model-based or model-free methods",
+          "sourceIds": [
+            "course-b-rl-algorithms"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "interaction-and-return",
+          "title": "Interaction and return",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The learning problem links actions to consequences over time. An agent observes information, acts, receives reward and continues interacting. The objective concerns return across a trajectory, so a locally attractive action can be inferior if it leads to poor later outcomes.",
+              "citations": [
+                "course-b-rl-concepts"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "An observation need not reveal the complete physical state. Likewise, the available action variables depend on the robot interface. Specifying observations, actions and reward is therefore part of defining the learning problem, rather than a minor implementation detail.",
+              "citations": [
+                "course-b-rl-concepts"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "policy-optimization",
+          "title": "Policy optimization",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "One approach represents a family of policies using adjustable parameters and searches for settings that reduce expected cost or increase return. Model-free policy search can use sampled outcomes without requiring an explicit differentiable model of the underlying physical dynamics.",
+              "citations": [
+                "course-b-policy-search"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Different algorithms learn different objects, including policies, value estimates and action-value estimates. A value estimate concerns expected future return; it is not an actuator command. These distinctions help explain why two systems described as reinforcement learning can have substantially different training procedures.",
+              "citations": [
+                "course-b-rl-algorithms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "models-and-experience",
+          "title": "Models and experience",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Model-based methods use a supplied or learned model to predict consequences and support planning or training. Model-free methods do not require such a model for their updates. A learned [[world-model|world model]] can therefore be part of reinforcement learning without being the policy itself.",
+              "citations": [
+                "course-b-rl-algorithms"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A model can make imagined experience useful, but prediction errors introduce bias. An agent may find actions that score well inside an inaccurate model and perform poorly in the actual environment. More simulation or model training alone does not logically remove that mismatch.",
+              "citations": [
+                "course-b-rl-algorithms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physical-robot-considerations",
+          "title": "Physical robot considerations",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Each physical evaluation can consume time and require resetting a robot or task. Sample efficiency matters because the cost is not only computation: learning may require many actual executions. A method’s optimization progress must be considered alongside the cost of obtaining its experience.",
+              "citations": [
+                "course-b-policy-search"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The reward defines the optimization target, not a complete guarantee about operation. Report the task, constraints and evaluation conditions alongside return. A policy that improves its training objective still needs assessment as a controller on the intended robot and environment.",
+              "citations": [
+                "course-b-rl-concepts",
+                "course-b-policy-search"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "imitation-learning",
+        "world-model",
+        "sim-to-real-transfer",
+        "domain-randomization",
+        "bipedal-locomotion"
+      ]
+    },
+    {
+      "id": "vision-language-action-model",
+      "slug": "vision-language-action-model",
+      "title": "Vision-language-action model",
+      "aliases": [
+        "VLA",
+        "Vision language action model"
+      ],
+      "categories": [
+        "Robot learning",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "summary": "A vision-language-action model, or VLA, is a learned robot policy that combines visual observations and language instructions to predict actions. It connects a requested task with what the robot sees and with its action interface. VLA identifies a class of models, not a guarantee of general-purpose reasoning, whole-body control or reliable execution on every [[humanoid-robot|humanoid robot]].",
+      "summarySourceIds": [
+        "course-b-rt2",
+        "course-b-openvla"
+      ],
+      "infobox": [
+        {
+          "label": "Inputs",
+          "value": "Visual observations and language instructions",
+          "sourceIds": [
+            "course-b-rt2"
+          ]
+        },
+        {
+          "label": "Output",
+          "value": "Robot actions in a specified representation",
+          "sourceIds": [
+            "course-b-rt2"
+          ]
+        },
+        {
+          "label": "Typical training",
+          "value": "Vision-language pretraining plus robot trajectory data",
+          "sourceIds": [
+            "course-b-openvla"
+          ]
+        },
+        {
+          "label": "Scope limit",
+          "value": "Capabilities depend on embodiment, data and evaluation",
+          "sourceIds": [
+            "course-b-rt2",
+            "course-b-openvla"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "observations-to-actions",
+          "title": "From observations to actions",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A VLA is trained to connect a visual situation and an instruction with robot behavior. It therefore differs from a model that only describes an image or supplies a high-level text plan. The predicted output must be converted into a command the robot can execute.",
+              "citations": [
+                "course-b-rt2"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "RT-2 demonstrates one design: it represents actions using discrete tokens and trains on robot trajectories alongside vision-language tasks. This is a particular action encoding, not a requirement that every VLA produce ordinary prose or use the same token format.",
+              "citations": [
+                "course-b-rt2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "training-and-adaptation",
+          "title": "Training and adaptation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Vision-language pretraining supplies representations learned from visual and textual data. Robot demonstrations connect them to a physical action interface. OpenVLA studies this combination and releases a model and tools for adapting policies to specified robot setups.",
+              "citations": [
+                "course-b-openvla"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Adaptation matters because sensors and action spaces can differ between systems. OpenVLA’s 2024 paper documents a particular input arrangement and discusses extensions to richer sensor inputs and observation history. Those limitations belong to that model version.",
+              "citations": [
+                "course-b-openvla"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "place-in-a-robot",
+          "title": "Place in a robot system",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Producing a useful action prediction is only one part of operating a robot. The model must interact with a controller that realizes commands through physical [[actuator|actuators]]. Control objectives such as motion or force regulation remain relevant even when the policy accepts natural-language instructions.",
+              "citations": [
+                "course-b-control-overview"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A manipulation policy evaluated on a robot arm should not be assumed to provide balance, leg coordination or a complete humanoid control system. Its documented action representation and evaluated embodiments establish a narrower claim than the general VLA label.",
+              "citations": [
+                "course-b-openvla"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "capabilities-and-limits",
+          "title": "Capabilities and limits",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "RT-2 reports improved use of semantic and visual knowledge, while explicitly noting that web pretraining did not supply new physical motions beyond the robot training distribution. Recognizing an unfamiliar requested object and possessing a new motor skill are different capabilities.",
+              "citations": [
+                "course-b-rt2"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Assessment should identify the exact model, robot, tasks and test conditions. Fine-tuning results or semantic reasoning demonstrations support those experiments; they do not establish human-like understanding or universal task reliability. A VLA can remain one component in a broader system.",
+              "citations": [
+                "course-b-openvla"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "humanoid-robot",
+        "imitation-learning",
+        "world-model",
+        "computer-vision",
+        "actuator"
+      ]
+    },
+    {
+      "id": "world-model",
+      "slug": "world-model",
+      "title": "World model",
+      "aliases": [
+        "Learned world model",
+        "Learned dynamics model"
+      ],
+      "categories": [
+        "Robot learning",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "summary": "In learned robotics and artificial intelligence, a world model predicts aspects of how an environment evolves, often using compressed representations of observations and, where available, actions. It can support prediction, planning or policy learning. A world model is not necessarily a policy, a graphical simulator or a synchronized digital replica of a particular machine; these roles describe different functions.",
+      "summarySourceIds": [
+        "course-b-world-models",
+        "course-b-vjepa2"
+      ],
+      "infobox": [
+        {
+          "label": "Core role",
+          "value": "Predicting environment evolution or future representations",
+          "sourceIds": [
+            "course-b-world-models"
+          ]
+        },
+        {
+          "label": "Possible conditioning",
+          "value": "Observation history and candidate actions",
+          "sourceIds": [
+            "course-b-vjepa2"
+          ]
+        },
+        {
+          "label": "Control use",
+          "value": "Planning or training a separate policy",
+          "sourceIds": [
+            "course-b-dreamerv3"
+          ]
+        },
+        {
+          "label": "Key limitation",
+          "value": "Model error can mislead action selection",
+          "sourceIds": [
+            "course-b-world-models"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "learned-prediction",
+          "title": "Learned prediction",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A predictive model can encode observations into a compact state and learn how that representation changes. The World Models research separates visual compression, temporal prediction and a controller. This illustrates why learning a model of change and selecting an action are distinct computational roles.",
+              "citations": [
+                "course-b-world-models"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Predictions need not be rendered as a photorealistic video. V-JEPA 2 investigates prediction in representation space, then develops an action-conditioned model for robotic planning. A useful internal representation can support decisions without requiring an image generator as its output.",
+              "citations": [
+                "course-b-vjepa2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "using-the-model",
+          "title": "Using the model",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A controller can use features produced by a world model, or a planner can compare predicted outcomes for candidate actions. Learning a predictor alone does not specify a task objective or establish which available action should be preferred.",
+              "citations": [
+                "course-b-world-models",
+                "course-b-vjepa2"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "DreamerV3 provides another arrangement: it learns an environment model and improves behavior using imagined future trajectories. This connects world models with [[reinforcement-learning|reinforcement learning]]. The model supplies predicted experience, while behavior improvement remains a separate part of the learning system.",
+              "citations": [
+                "course-b-dreamerv3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "relationship-to-simulation",
+          "title": "Relationship to simulation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A learned model estimates regularities from data. A conventional simulator may instead apply explicitly specified geometry and physical equations. Both can predict consequences, but a detailed 3D scene is not, merely by being visual, evidence that its dynamics were learned.",
+              "citations": [
+                "course-b-world-models"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "World-model methods also differ from directly predicting actions with a [[vision-language-action-model|vision-language-action policy]]. Prediction and action generation can be combined, but neither label implies that one architecture must replace the other. The system’s actual use of predictions determines the relationship.",
+              "citations": [
+                "course-b-vjepa2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "limitations-and-evaluation",
+          "title": "Limitations and evaluation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Model errors can accumulate across predicted steps or create outcomes that a controller exploits but the real environment cannot reproduce. The World Models paper demonstrates this kind of model exploitation. Good performance inside a learned environment therefore needs a separate external check.",
+              "citations": [
+                "course-b-world-models"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Robotic evaluation must also consider sensing and planning conditions. V-JEPA 2 reports sensitivity to camera positioning and increasing difficulty over long prediction horizons. These findings support task-specific limits, rather than a claim that video training alone produces universally correct physical understanding.",
+              "citations": [
+                "course-b-vjepa2"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "reinforcement-learning",
+        "vision-language-action-model",
+        "sim-to-real-transfer",
+        "physical-ai"
+      ]
+    }
+  ]
+}

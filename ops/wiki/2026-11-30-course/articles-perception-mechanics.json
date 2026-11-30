@@ -1,0 +1,1072 @@
+{
+  "sources": [
+    {
+      "id": "course-a-rigid-body-dof",
+      "title": "Modern Robotics 2.1: Degrees of Freedom of a Rigid Body",
+      "author": "Kevin M. Lynch and Frank C. Park",
+      "kind": "Academic textbook",
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-1-degrees-of-freedom-of-a-rigid-body/",
+      "accessed": "2026-11-30",
+      "locator": "Official transcript: configuration-space dimension and rigid-body freedoms"
+    },
+    {
+      "id": "course-a-robot-dof",
+      "title": "Modern Robotics 2.2: Degrees of Freedom of a Robot",
+      "author": "Kevin M. Lynch and Frank C. Park",
+      "kind": "Academic textbook",
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-2-degrees-of-freedom-of-a-robot/",
+      "accessed": "2026-11-30",
+      "locator": "Official transcript: joint freedoms, closed chains and independence of constraints"
+    },
+    {
+      "id": "course-a-task-space",
+      "title": "Modern Robotics 2.5: Task Space and Workspace",
+      "author": "Kevin M. Lynch and Frank C. Park",
+      "kind": "Academic textbook",
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-5-task-space-and-workspace/",
+      "accessed": "2026-11-30",
+      "locator": "Official transcript: task coordinates, reachable positions and orientations"
+    },
+    {
+      "id": "course-a-underactuation",
+      "title": "Underactuated Robotics: Fully-actuated vs Underactuated Systems",
+      "author": "Russ Tedrake",
+      "kind": "Academic textbook",
+      "url": "https://underactuated.mit.edu/intro.html",
+      "accessed": "2026-11-30",
+      "locator": "Underactuated robotics: legged machines with N joints and six floating-base freedoms"
+    },
+    {
+      "id": "course-a-robot-hands",
+      "title": "Robotic Manipulation: Let’s get you a robot",
+      "author": "Russ Tedrake",
+      "kind": "Academic textbook",
+      "url": "https://manipulation.csail.mit.edu/robot.html",
+      "accessed": "2026-11-30",
+      "locator": "Robot hands; Underactuated hands; Other end effectors"
+    },
+    {
+      "id": "course-a-contact-control",
+      "title": "Robotic Manipulation: Manipulator Control",
+      "author": "Russ Tedrake",
+      "kind": "Academic textbook",
+      "url": "https://manipulation.csail.mit.edu/force.html",
+      "accessed": "2026-11-30",
+      "locator": "Introduction; Direct force control; Indirect force control"
+    },
+    {
+      "id": "course-a-moveit-model",
+      "title": "MoveIt 2: URDF and SRDF",
+      "author": "MoveIt project contributors",
+      "kind": "Official software documentation",
+      "url": "https://moveit.picknik.ai/main/doc/examples/urdf_srdf/urdf_srdf_tutorial.html",
+      "accessed": "2026-11-30",
+      "locator": "SRDF: Passive Joints; Groups; End-Effectors"
+    },
+    {
+      "id": "course-a-vision-scope",
+      "title": "Foundations of Computer Vision: The Challenge of Vision",
+      "author": "Antonio Torralba, Phillip Isola and William T. Freeman",
+      "kind": "Academic textbook",
+      "url": "https://visionbook.mit.edu/taxonomy.html",
+      "accessed": "2026-11-30",
+      "locator": "Sections 1.2 and 1.3.7–1.3.8: visual inference and task representations"
+    },
+    {
+      "id": "course-a-vision-methods",
+      "title": "Introduction to Robotics and Perception 5.4: Computer Vision 101",
+      "author": "Frank Dellaert and Seth Hutchinson",
+      "kind": "Academic textbook",
+      "url": "https://www.roboticsbook.org/S54_diffdrive_perception.html",
+      "accessed": "2026-11-30",
+      "locator": "Filtering, features, perceptrons and convolutional neural networks"
+    },
+    {
+      "id": "course-a-vision-calibration",
+      "title": "Foundations of Computer Vision: Camera Modeling and Calibration",
+      "author": "Antonio Torralba, Phillip Isola and William T. Freeman",
+      "kind": "Academic textbook",
+      "url": "https://visionbook.mit.edu/imaging_geometry.html",
+      "accessed": "2026-11-30",
+      "locator": "Sections 39.3–39.5 and 39.7: intrinsics, extrinsics and calibration"
+    },
+    {
+      "id": "course-a-vision-shift",
+      "title": "Foundations of Computer Vision: Data Bias and Shift",
+      "author": "Antonio Torralba, Phillip Isola and William T. Freeman",
+      "kind": "Academic textbook",
+      "url": "https://visionbook.mit.edu/bias_and_shift.html",
+      "accessed": "2026-11-30",
+      "locator": "Section 35.2: out-of-distribution generalization"
+    },
+    {
+      "id": "course-a-rep145",
+      "title": "REP 145: Conventions for IMU Sensor Drivers",
+      "author": "Paul Bovbel",
+      "kind": "Original ROS informational proposal",
+      "url": "https://raw.githubusercontent.com/ros-infrastructure/rep/master/rep-0145.rst",
+      "accessed": "2026-11-30",
+      "locator": "Frame Conventions; Data Reporting; Data Sources",
+      "documentStatus": "Draft informational REP"
+    },
+    {
+      "id": "course-a-inertial-estimation",
+      "title": "Using Inertial Sensors for Position and Orientation Estimation",
+      "author": "Manon Kok, Jeroen D. Hol and Thomas B. Schön",
+      "kind": "Research tutorial",
+      "url": "https://arxiv.org/html/1704.06053v2",
+      "accessed": "2026-11-30",
+      "locator": "Sections 1.2, 2.1–2.4 and 3.4: integration, specific force, frames and errors",
+      "published": "2018-06-10"
+    },
+    {
+      "id": "course-a-imu-noise",
+      "title": "Kalibr: IMU Noise Model",
+      "author": "ETH Zürich Autonomous Systems Lab and Kalibr contributors",
+      "kind": "Research software documentation",
+      "url": "https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model",
+      "accessed": "2026-11-30",
+      "locator": "The IMU Noise Model; Bias; IMU Noise Parameters in Practice"
+    },
+    {
+      "id": "course-a-lidar-basics",
+      "title": "Lidar 101: An Introduction to Lidar Technology, Data, and Applications",
+      "author": "NOAA Coastal Services Center",
+      "kind": "Government technical guide",
+      "url": "https://coast.noaa.gov/data/digitalcoast/pdf/lidar-101.pdf",
+      "accessed": "2026-11-30",
+      "locator": "Published November 2012. Section 2, What Is Lidar? and Basic Terminology; printed pages 3–6"
+    },
+    {
+      "id": "course-a-laser-scan",
+      "title": "sensor_msgs/LaserScan message definition",
+      "author": "ROS 2 common_interfaces contributors",
+      "kind": "Official software interface definition",
+      "url": "https://raw.githubusercontent.com/ros2/common_interfaces/rolling/sensor_msgs/msg/LaserScan.msg",
+      "accessed": "2026-11-30",
+      "locator": "Header timestamp, angular increments, time_increment, range limits and intensity units"
+    },
+    {
+      "id": "course-a-lidar-data",
+      "title": "Ouster Sensor Docs: Lidar Data, firmware 3.2",
+      "author": "Ouster",
+      "kind": "Manufacturer technical documentation",
+      "url": "https://docs.ouster.com/sensor-docs/firmware/3.2/lidar-data",
+      "accessed": "2026-11-30",
+      "locator": "Column Header; Channel Block; single/dual returns and range/signal/reflectivity fields"
+    },
+    {
+      "id": "course-a-slam-survey",
+      "title": "Past, Present, and Future of Simultaneous Localization And Mapping: Towards the Robust-Perception Age",
+      "author": "Cesar Cadena, Luca Carlone, Henry Carrillo, Yasir Latif, Davide Scaramuzza, Jose Neira, Ian Reid and John J. Leonard",
+      "kind": "Research survey and tutorial",
+      "url": "https://arxiv.org/html/1606.05830v4",
+      "accessed": "2026-11-30",
+      "locator": "Sections I–III and V–VI: problem, front/back end, data association and map representations",
+      "published": "2017-01-30"
+    },
+    {
+      "id": "course-a-slam-graph",
+      "title": "Introduction to Robotics and Perception 6.4: SLAM",
+      "author": "Frank Dellaert and Seth Hutchinson",
+      "kind": "Academic textbook",
+      "url": "https://www.roboticsbook.org/S64_driving_perception.html",
+      "accessed": "2026-11-30",
+      "locator": "Sections 6.4.4 and 6.4.8–6.4.9: pose factors, loop closures and landmark estimates"
+    }
+  ],
+  "articles": [
+    {
+      "id": "degrees-of-freedom",
+      "slug": "degrees-of-freedom",
+      "title": "Degrees of freedom",
+      "summary": "The number of degrees of freedom (DOF) of a robot is the number of independent coordinates needed to describe its configuration. The count belongs to a mechanical model and its constraints; it is not simply the number of motors. For a [[humanoid-robot|humanoid robot]], the count must specify whether the body is fixed, freely moving or constrained by contact.",
+      "summarySourceIds": [
+        "course-a-rigid-body-dof",
+        "course-a-robot-dof",
+        "course-a-underactuation"
+      ],
+      "aliases": [
+        "DOF",
+        "Robot degrees of freedom"
+      ],
+      "categories": [
+        "Robot mechanics",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "infobox": [
+        {
+          "label": "Meaning",
+          "value": "Number of independent configuration variables",
+          "sourceIds": [
+            "course-a-rigid-body-dof"
+          ]
+        },
+        {
+          "label": "Free spatial rigid body",
+          "value": "Six degrees of freedom",
+          "sourceIds": [
+            "course-a-rigid-body-dof"
+          ]
+        },
+        {
+          "label": "Common single-axis joints",
+          "value": "Revolute and prismatic",
+          "sourceIds": [
+            "course-a-robot-dof"
+          ]
+        },
+        {
+          "label": "Distinct from",
+          "value": "Number of actuators",
+          "sourceIds": [
+            "course-a-underactuation"
+          ]
+        },
+        {
+          "label": "Counting assumption",
+          "value": "Independent constraints",
+          "sourceIds": [
+            "course-a-robot-dof"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "configuration",
+          "title": "Configuration and joint motion",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A configuration specifies the arrangement of the robot’s parts. Its degrees of freedom describe how many independent choices are needed to determine that arrangement locally. A free rigid body in three-dimensional space has three translational and three rotational freedoms; a planar rigid body has two translations and one rotation.",
+              "citations": [
+                "course-a-rigid-body-dof"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A revolute joint permits one relative rotation, while a prismatic joint permits one relative translation. Other joints permit more motion: a spherical joint allows three rotational freedoms. Joint travel limits restrict the available range without normally changing how many independent coordinates describe motion within that range.",
+              "citations": [
+                "course-a-robot-dof"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "constraints",
+          "title": "Mechanisms and constraints",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For an open serial chain with a fixed base and independent joint coordinates, adding the joint freedoms gives its configuration-space dimension. Closing a linkage loop imposes relationships among those coordinates. Counting links and joints alone can give the wrong answer when the assumed constraints are dependent.",
+              "citations": [
+                "course-a-robot-dof"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A humanoid’s unconstrained floating-base model includes the pose of its body relative to the world as well as its internal joints. A maintained foot contact introduces additional constraints. The free-space model and a contact-constrained model therefore describe different sets of admissible motion.",
+              "citations": [
+                "course-a-underactuation",
+                "course-a-robot-dof"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "actuation",
+          "title": "Degrees of freedom and actuation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "An [[actuator|actuator]] supplies an input; a degree of freedom describes possible motion. Some joints are passive, and mechanisms can couple several joint motions to fewer inputs. Conversely, multiple actuators may act on a mechanism without creating an equal number of independent configuration variables.",
+              "citations": [
+                "course-a-moveit-model",
+                "course-a-robot-hands"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A legged robot with one actuator at each internal joint still has unactuated floating-base motion when it is not fixed to the world. Contact forces and internal movements help control that motion. This is why a motor count cannot establish whether the full system is fully actuated.",
+              "citations": [
+                "course-a-underactuation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tasks",
+          "title": "Relation to task capability",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The coordinates needed for a task may differ from those describing the entire robot. Placing an [[end-effector|end effector]] at a point requires a different task description from controlling both its position and orientation. Additional joints can provide alternative configurations for a given task rather than additional task dimensions.",
+              "citations": [
+                "course-a-task-space"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A useful specification states what the count includes: fingers, wrist, body joints, passive motion and floating base. A larger count alone does not establish a larger reachable workspace, greater force or reliable task completion. Those properties require the mechanism, limits and task to be examined together.",
+              "citations": [
+                "course-a-task-space",
+                "course-a-robot-dof"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "humanoid-robot",
+        "end-effector",
+        "actuator",
+        "bipedal-locomotion"
+      ]
+    },
+    {
+      "id": "end-effector",
+      "slug": "end-effector",
+      "title": "End effector",
+      "summary": "An end effector is the working device at the end of a robot manipulator that acts on an object or its surroundings. It may be a hand, a gripper or a task-specific tool. In a [[humanoid-robot|humanoid robot]], the arm positions the device, while its contact surfaces, mechanisms and controls determine how the intended interaction is achieved.",
+      "summarySourceIds": [
+        "course-a-robot-hands",
+        "course-a-task-space"
+      ],
+      "aliases": [
+        "Robot end effector",
+        "End-effector"
+      ],
+      "categories": [
+        "Robot mechanics",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "infobox": [
+        {
+          "label": "Role",
+          "value": "Interaction at a manipulator’s working end",
+          "sourceIds": [
+            "course-a-robot-hands"
+          ]
+        },
+        {
+          "label": "Common forms",
+          "value": "Hand, gripper, suction device or tool",
+          "sourceIds": [
+            "course-a-robot-hands"
+          ]
+        },
+        {
+          "label": "Motion description",
+          "value": "Position and, when needed, orientation",
+          "sourceIds": [
+            "course-a-task-space"
+          ]
+        },
+        {
+          "label": "Model boundary",
+          "value": "Distinguish arm and end-effector mechanism",
+          "sourceIds": [
+            "course-a-moveit-model"
+          ]
+        },
+        {
+          "label": "Contact requirement",
+          "value": "Task-dependent motion and force control",
+          "sourceIds": [
+            "course-a-contact-control"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "forms",
+          "title": "Hands, grippers and tools",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A hand provides several contact locations that can support different grasp shapes and manipulation strategies. A simpler gripper may be sufficient for a narrower set of objects. Suction devices use a pressure difference rather than opposing fingers; tool changers allow the manipulator to use different task-specific devices.",
+              "citations": [
+                "course-a-robot-hands"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "These options solve different contact problems. A suction cup needs suitable contact and sealing conditions, while a fingered grasp depends on geometry and interaction forces. Reproducing human anatomy is one design approach; the relevant comparison is whether a device performs the required interactions with the intended objects.",
+              "citations": [
+                "course-a-robot-hands",
+                "course-a-contact-control"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "motion",
+          "title": "Positioning the working device",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The arm’s joint configuration determines where its end effector can be placed. The task may require only a position, such as a tool tip reaching a point, or both position and orientation. The workspace describes reachable configurations of the end effector; it does not by itself establish that every contact operation is achievable there.",
+              "citations": [
+                "course-a-task-space"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The end effector can have internal [[degrees-of-freedom|degrees of freedom]] in addition to the arm’s joints. Robot models distinguish these links and joints so that arm positioning and hand motion can be planned together or separately. An attachment at the wrist does not imply that the attached mechanism is internally rigid.",
+              "citations": [
+                "course-a-moveit-model"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "interaction",
+          "title": "Contact and control",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Moving to a commanded pose is only part of many manipulation tasks. Closing a grasp, pushing a surface or inserting a tool also creates forces and may change which motions are possible. Manipulator controllers can regulate motion, interaction force or a desired compliant response, depending on their design and sensing.",
+              "citations": [
+                "course-a-contact-control"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The [[actuator|actuators]] drive the mechanism, but their ratings do not directly describe the contact force available at every point. Configuration and contact conditions matter. A useful evaluation observes both what the device moves and how it interacts with the object throughout the required operation.",
+              "citations": [
+                "course-a-contact-control"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "selection",
+          "title": "Choosing an end effector",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Selection starts with the object and operation: accessible contact surfaces, shape variation, required reorientation and the use of tools. An elaborate hand can offer useful flexibility, while a dedicated device can simplify a well-defined operation. These are engineering choices rather than a universal ranking by finger count.",
+              "citations": [
+                "course-a-robot-hands"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A grasp demonstration establishes performance only for its tested object and conditions. Completing a broader task also depends on positioning, perception and control. End-effector capability should therefore be described with the objects, contact strategy and successful operation, rather than inferred solely from its appearance.",
+              "citations": [
+                "course-a-robot-hands",
+                "course-a-contact-control"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "humanoid-robot",
+        "degrees-of-freedom",
+        "actuator",
+        "computer-vision",
+        "teleoperation"
+      ]
+    },
+    {
+      "id": "computer-vision",
+      "slug": "computer-vision",
+      "title": "Computer vision",
+      "summary": "Computer vision uses computational methods to infer information about a scene from images or image sequences. A robot may use it to identify objects, estimate geometry or track motion. The images are measurements; object labels, positions and motion estimates are interpretations that must be related to the robot’s task and coordinate frames.",
+      "summarySourceIds": [
+        "course-a-vision-scope",
+        "course-a-vision-calibration"
+      ],
+      "aliases": [
+        "CV"
+      ],
+      "categories": [
+        "Perception and sensing",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "infobox": [
+        {
+          "label": "Input",
+          "value": "Images or image sequences",
+          "sourceIds": [
+            "course-a-vision-scope"
+          ]
+        },
+        {
+          "label": "Typical outputs",
+          "value": "Object, geometry and motion estimates",
+          "sourceIds": [
+            "course-a-vision-scope"
+          ]
+        },
+        {
+          "label": "Geometric requirement",
+          "value": "An appropriate camera model",
+          "sourceIds": [
+            "course-a-vision-calibration"
+          ]
+        },
+        {
+          "label": "Method families",
+          "value": "Geometric, image-processing and learned methods",
+          "sourceIds": [
+            "course-a-vision-methods"
+          ]
+        },
+        {
+          "label": "Evaluation concern",
+          "value": "Accuracy under intended operating conditions",
+          "sourceIds": [
+            "course-a-vision-shift"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "measurements",
+          "title": "From images to estimates",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "An image records light through a camera’s optics and sampling process. It does not directly provide a complete three-dimensional description of the world. Projection maps scene points to image locations, so converting pixel measurements into spatial quantities requires an imaging model and relevant geometric information.",
+              "citations": [
+                "course-a-vision-calibration"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Calibration estimates parameters such as focal geometry, lens distortion and the camera’s pose relative to another frame. For a robot, this connection matters when an image-based estimate is used to position an [[end-effector|end effector]]. An image location and a location expressed in the robot’s coordinates are different representations.",
+              "citations": [
+                "course-a-vision-calibration",
+                "course-a-task-space"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tasks",
+          "title": "Visual tasks and methods",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Different vision tasks ask different questions. Recognition assigns an identity or category; detection locates an object in an image; segmentation assigns regions or pixels; motion estimation relates observations over time. A system can perform one of these tasks well without solving all of the others.",
+              "citations": [
+                "course-a-vision-scope"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Methods include image filtering, hand-designed features, geometric estimation and learned representations. Neural networks can learn features from data, but the choice of representation and objective remains tied to the task. The label “computer vision” therefore does not identify a single model architecture or guarantee a particular performance level.",
+              "citations": [
+                "course-a-vision-methods"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "robotics",
+          "title": "Use in a robotic system",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Visual estimates can guide object approach, track a moving target or contribute to [[slam|SLAM]]. These are inputs to wider estimation and control systems. Recognizing an object does not itself specify the forces, joint motion or contact strategy required to manipulate it.",
+              "citations": [
+                "course-a-vision-scope",
+                "course-a-contact-control",
+                "course-a-slam-survey"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Images can also be combined with inertial or range measurements. This combines information with different measurement properties, rather than making visual inference exact. Sensor frames, measurement times and uncertainty must remain consistent when estimates from several sources are used together.",
+              "citations": [
+                "course-a-rep145",
+                "course-a-inertial-estimation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Limits and evaluation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Learned visual models may face a distribution shift when the deployment images differ from training data. Changes in the scene or acquisition conditions can therefore change error rates. A good result on a particular test set should be interpreted within the conditions and task that the test represents.",
+              "citations": [
+                "course-a-vision-shift"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Evaluation should match the downstream need. Correct object labels, accurate spatial estimates and successful manipulation are different outcomes. A [[humanoid-robot|humanoid robot]] that must grasp a partly hidden object needs evidence relevant to that situation; a broad claim that it can “see” leaves the operational capability unspecified.",
+              "citations": [
+                "course-a-vision-scope",
+                "course-a-vision-shift",
+                "course-a-contact-control"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "humanoid-robot",
+        "end-effector",
+        "inertial-measurement-unit",
+        "lidar",
+        "slam",
+        "vision-language-action-model"
+      ]
+    },
+    {
+      "id": "inertial-measurement-unit",
+      "slug": "inertial-measurement-unit",
+      "title": "Inertial measurement unit",
+      "summary": "An inertial measurement unit (IMU) combines inertial sensors, commonly three-axis accelerometers and gyroscopes, to report specific force and angular velocity. Some devices also include magnetic measurements or provide a fused orientation estimate. An IMU does not directly measure absolute position; estimates of motion and orientation require models, initial conditions and processing of its measurements.",
+      "summarySourceIds": [
+        "course-a-rep145",
+        "course-a-inertial-estimation"
+      ],
+      "aliases": [
+        "IMU",
+        "Inertial sensor unit"
+      ],
+      "categories": [
+        "Perception and sensing",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "infobox": [
+        {
+          "label": "Primary measurements",
+          "value": "Specific force and angular velocity",
+          "sourceIds": [
+            "course-a-rep145"
+          ]
+        },
+        {
+          "label": "Typical units",
+          "value": "m/s² and rad/s",
+          "sourceIds": [
+            "course-a-rep145"
+          ]
+        },
+        {
+          "label": "Optional output",
+          "value": "Fused orientation estimate",
+          "sourceIds": [
+            "course-a-rep145"
+          ]
+        },
+        {
+          "label": "Not a direct measurement",
+          "value": "Absolute position",
+          "sourceIds": [
+            "course-a-inertial-estimation"
+          ]
+        },
+        {
+          "label": "Important error sources",
+          "value": "Bias and measurement noise",
+          "sourceIds": [
+            "course-a-imu-noise"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "signals",
+          "title": "What the sensors measure",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A gyroscope reports angular velocity: how quickly the sensor frame is rotating. An accelerometer reports specific force expressed along its sensing axes. This quantity is related to acceleration and gravity; it is not simply the second derivative of the robot’s position in a world frame.",
+              "citations": [
+                "course-a-rep145",
+                "course-a-inertial-estimation"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A supported, stationary accelerometer can report a signal with magnitude near local gravitational acceleration. Under the ROS convention, an upright sensor with its z-axis pointing upward reports positive g on that axis. Interpreting this as upward acceleration of the robot would confuse specific force with world-frame motion.",
+              "citations": [
+                "course-a-rep145"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "estimation",
+          "title": "From inertial data to motion estimates",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Integrating angular-rate measurements provides information about orientation. To estimate translation, processing must account for orientation and gravity before integrating acceleration into velocity and position. The result depends on initial conditions and the measurement model; the sensor does not supply an absolute position simply by producing acceleration samples.",
+              "citations": [
+                "course-a-inertial-estimation"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Bias and noise accumulate through integration, producing drift. Other observations can constrain this drift, such as those from [[computer-vision|computer vision]] or a ranging system. Fusion combines imperfect information and its assumptions; it does not remove all error or make every motion equally observable.",
+              "citations": [
+                "course-a-inertial-estimation",
+                "course-a-imu-noise"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "integration",
+          "title": "Frames, timing and calibration",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Measurements are expressed in the sensor’s frame, whose mounting relative to the robot must be known. An orientation output also refers to a particular world-frame convention. A useful data interface preserves the coordinate frame, timestamp and uncertainty information needed to interpret and combine the signals.",
+              "citations": [
+                "course-a-rep145"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Three accelerometer axes and three gyroscope axes are sometimes marketed as “six-axis” sensing. This describes measured channels, not six independently measured pose coordinates or six robot [[degrees-of-freedom|degrees of freedom]]. An orientation estimate may also have an arbitrary heading when no absolute heading reference is available.",
+              "citations": [
+                "course-a-rep145",
+                "course-a-rigid-body-dof"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "humanoids",
+          "title": "Use in humanoid robots",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In a moving body, inertial measurements help estimate rotational motion and orientation between observations from other sensors. They can support locomotion state estimation and visual-inertial navigation. Their usefulness depends on how the sensor is mounted and how its signals are incorporated into the state estimator.",
+              "citations": [
+                "course-a-inertial-estimation"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Characterization should distinguish sampling rate, noise, bias and calibration rather than treating an IMU as a perfect orientation source. Kalibr’s documentation also notes that a simple stationary, constant-temperature noise model omits some real errors. Testing under the intended conditions remains necessary to interpret estimation performance.",
+              "citations": [
+                "course-a-imu-noise"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "humanoid-robot",
+        "degrees-of-freedom",
+        "computer-vision",
+        "slam",
+        "bipedal-locomotion"
+      ]
+    },
+    {
+      "id": "lidar",
+      "slug": "lidar",
+      "title": "Lidar",
+      "summary": "Lidar, short for light detection and ranging, is an active sensing technique that uses emitted laser light and detected returns to measure distance. In robotics, ranges associated with known beam directions provide geometric observations of nearby surfaces. Depending on the sensor, measurements can form a planar scan or a three-dimensional point cloud for perception, localization and mapping.",
+      "summarySourceIds": [
+        "course-a-lidar-basics",
+        "course-a-laser-scan"
+      ],
+      "aliases": [
+        "LiDAR",
+        "Light detection and ranging"
+      ],
+      "categories": [
+        "Perception and sensing",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "infobox": [
+        {
+          "label": "Principle",
+          "value": "Active optical ranging",
+          "sourceIds": [
+            "course-a-lidar-basics"
+          ]
+        },
+        {
+          "label": "Basic observation",
+          "value": "Range along a known direction",
+          "sourceIds": [
+            "course-a-lidar-basics"
+          ]
+        },
+        {
+          "label": "Common representations",
+          "value": "Planar scan or 3D point cloud",
+          "sourceIds": [
+            "course-a-laser-scan",
+            "course-a-lidar-basics"
+          ]
+        },
+        {
+          "label": "Range unit",
+          "value": "Metre, with protocol-specific encoding",
+          "sourceIds": [
+            "course-a-laser-scan",
+            "course-a-lidar-data"
+          ]
+        },
+        {
+          "label": "Additional data",
+          "value": "May include return intensity or reflectivity",
+          "sourceIds": [
+            "course-a-laser-scan",
+            "course-a-lidar-data"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "ranging",
+          "title": "From light to range",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A pulsed time-of-flight instrument emits light and measures the delay before a return is detected. In a simplified model, range is approximately half the round-trip travel time multiplied by the propagation speed of light. Instrument delays and calibration must be accounted for when turning this principle into a measurement.",
+              "citations": [
+                "course-a-lidar-basics"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A range is initially tied to a beam direction and sensor pose. Combining these quantities gives a point in a chosen coordinate frame. A collection of such points describes sampled surfaces; it does not directly identify every object or explain what task the robot should perform.",
+              "citations": [
+                "course-a-lidar-basics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Scans, returns and timing",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A planar range finder samples directions within a scan plane. A three-dimensional sensor samples a wider set of directions to form a point cloud. Angular spacing and field of view determine where observations are taken, so dense sampling in one region does not establish complete coverage elsewhere.",
+              "citations": [
+                "course-a-laser-scan",
+                "course-a-lidar-basics"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Measurements within a scan need not be simultaneous. ROS’s LaserScan definition records the first-ray timestamp and time between rays so motion can be considered during reconstruction. On a moving robot, ignoring these timing differences can make surfaces appear displaced or distorted in a combined scan.",
+              "citations": [
+                "course-a-laser-scan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "robotics",
+          "title": "Role in robot perception",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Geometric observations can contribute to obstacle representation and [[slam|SLAM]]. The system must relate scans to robot motion and distinguish repeated observations of the same surroundings. A lidar supplies measurements; localization and mapping are estimation processes built around those measurements.",
+              "citations": [
+                "course-a-slam-survey",
+                "course-a-lidar-basics"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Some sensors provide additional fields such as signal strength, reflectivity or multiple returns. These quantities have different meanings and device-specific encodings. For example, return signal and ambient near-infrared light are separate fields in Ouster’s documented data format; neither should be silently treated as an ordinary color image.",
+              "citations": [
+                "course-a-lidar-data"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Measurement limits",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A detected return depends on the interaction of emitted light with the scene and on the receiver. Atmospheric conditions, surface response and obstructions can affect the measurements. The relevant limits must be assessed for the sensor, wavelength and operating environment rather than inferred from the word lidar alone.",
+              "citations": [
+                "course-a-lidar-basics"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Missing returns must be distinguished from measured distances. Sensor formats can report absence of detection or invalid ranges, and a processing system must preserve that distinction. Combining lidar with [[computer-vision|vision]] or an [[inertial-measurement-unit|IMU]] can add information, while calibration, timing and estimation errors remain part of the resulting system.",
+              "citations": [
+                "course-a-lidar-data",
+                "course-a-laser-scan",
+                "course-a-rep145"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "humanoid-robot",
+        "computer-vision",
+        "inertial-measurement-unit",
+        "slam"
+      ]
+    },
+    {
+      "id": "slam",
+      "slug": "slam",
+      "title": "Simultaneous localization and mapping",
+      "summary": "Simultaneous localization and mapping (SLAM) is the joint estimation of a moving robot’s or sensor’s state and a representation of its surroundings. It addresses a coupled problem: measurements are interpreted using an estimated pose, while the map helps constrain that pose. SLAM can use cameras, lidar and other sensing; it is not itself a complete navigation or scene-understanding system.",
+      "summarySourceIds": [
+        "course-a-slam-survey"
+      ],
+      "aliases": [
+        "SLAM",
+        "Simultaneous localisation and mapping"
+      ],
+      "categories": [
+        "Perception and sensing",
+        "Humanoid robotics"
+      ],
+      "reviewedOn": "2026-11-30",
+      "infobox": [
+        {
+          "label": "Estimated quantities",
+          "value": "Robot or sensor state and an environment map",
+          "sourceIds": [
+            "course-a-slam-survey"
+          ]
+        },
+        {
+          "label": "Possible inputs",
+          "value": "Camera, lidar and other sensor observations",
+          "sourceIds": [
+            "course-a-slam-survey"
+          ]
+        },
+        {
+          "label": "Key operation",
+          "value": "Associating observations with the same places or landmarks",
+          "sourceIds": [
+            "course-a-slam-survey"
+          ]
+        },
+        {
+          "label": "Common representation",
+          "value": "Pose constraints and, optionally, landmarks",
+          "sourceIds": [
+            "course-a-slam-graph"
+          ]
+        },
+        {
+          "label": "Distinct task",
+          "value": "Localization in an already fixed map",
+          "sourceIds": [
+            "course-a-slam-survey"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "coupling",
+          "title": "Why pose and map are coupled",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "An observation is made from the sensor’s current location and orientation. If that pose is uncertain, the inferred location of the observed surface or landmark is uncertain too. Later observations constrain both the map and the robot trajectory, rather than acting as independent measurements of an already known world.",
+              "citations": [
+                "course-a-slam-survey"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The map can contain landmarks, surfaces or relationships between places, depending on the formulation. Its coordinates need a reference convention. Localizing against an existing, fixed map estimates the robot state without the same requirement to estimate that map jointly. The two operations may occur in different phases of a deployed system.",
+              "citations": [
+                "course-a-slam-survey",
+                "course-a-slam-graph"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipeline",
+          "title": "Measurements and estimation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A typical front end processes observations and proposes correspondences, such as image features or matched laser scans. A back end estimates states that best explain the accepted information under its models. The split is useful conceptually, although actual systems can exchange information between these components.",
+              "citations": [
+                "course-a-slam-survey"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A factor-graph formulation represents unknown poses and landmarks as variables and measurements as constraints. Relationships between successive poses describe local motion; additional observations connect other parts of the trajectory. Optimization combines these constraints while accounting for their uncertainty rather than treating every measurement as exact.",
+              "citations": [
+                "course-a-slam-graph"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "loops",
+          "title": "Loop closure and accumulated error",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Recognizing a previously visited place can add a loop-closure constraint between distant parts of the estimated trajectory. This information can reduce accumulated inconsistency. It differs from merely integrating successive motion estimates, because the new observation links the present estimate to an earlier part of the map.",
+              "citations": [
+                "course-a-slam-graph"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A false correspondence can also distort an estimate. Repeated-looking places, changing surroundings and moving objects complicate data association. Loop-closure candidates therefore need validation; recognizing a visually similar scene is not sufficient evidence that the robot has returned to the same location.",
+              "citations": [
+                "course-a-slam-survey"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "title": "Role and limits in humanoid robots",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "[[computer-vision|Visual processing]] and [[lidar|lidar]] can supply geometric observations, while an [[inertial-measurement-unit|IMU]] can contribute motion information. Combining these sources introduces calibration, timing and noise considerations. A consistent-looking trajectory remains an estimate whose quality depends on the available information and model assumptions.",
+              "citations": [
+                "course-a-inertial-estimation",
+                "course-a-slam-survey"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A geometric map does not automatically provide object meaning, traversability or a safe action plan. Semantic map information can be added, but task planning and motion control remain additional functions. Evaluation should examine trajectory and map error, failure conditions and recovery, rather than inferring general autonomy from a successful mapping run.",
+              "citations": [
+                "course-a-slam-survey"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "computer-vision",
+        "lidar",
+        "inertial-measurement-unit",
+        "humanoid-robot",
+        "world-model",
+        "bipedal-locomotion"
+      ]
+    }
+  ]
+}

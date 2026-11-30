@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Actuation",
+    "slug": "actuation",
+    "description": "How robots produce force and motion: actuators and the mechanical transmissions that adapt torque, speed and force to a joint."
+  },
+  {
+    "name": "Humanoid robotics",
+    "slug": "humanoid-robotics",
+    "description": "Foundations of humanoid robot bodies, perception, movement, control and learning."
+  },
+  {
+    "name": "Robot mechanics",
+    "slug": "robot-mechanics",
+    "description": "Robot configurations, mechanical freedoms and the tools that interact with objects."
+  },
+  {
+    "name": "Perception and sensing",
+    "slug": "perception-and-sensing",
+    "description": "How robots measure their own motion and estimate properties of their surroundings."
+  },
+  {
+    "name": "Locomotion and control",
+    "slug": "locomotion-and-control",
+    "description": "How legged robots coordinate contact, body motion and balance."
+  },
+  {
+    "name": "Robot learning",
+    "slug": "robot-learning",
+    "description": "How robot policies and predictive models are trained, demonstrated and transferred to physical systems."
+  }
+]
