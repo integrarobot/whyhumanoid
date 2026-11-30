@@ -43,6 +43,7 @@ export const experimentPaths = {
   gazebo: ["/simulators/labs/native/?engine=gazebo", "Inspect the Gazebo ramp", "Recorded DART run"],
   uaibot: ["/simulators/labs/uaibot/", "Run the UAIbot kinematics lab", "Runs in your browser"],
   bambot: ["/simulators/labs/bambot/", "Run the BamBot drive lab", "Runs in your browser"],
+  "robotic-world-model": ["/simulators/robotic-world-model/#learned-run", "Inspect the learned rollout", "Recorded CPU inference"],
   "reachy-2": ["/simulators/labs/reachy/", "Run the official Reachy 2 model", "Runs in your browser via MuJoCo"],
 };
 
@@ -68,6 +69,7 @@ export function simulatorProfile(record, reviewedAt) {
 <p class="meta">${escape(record.providers.join(" · "))} · Sources reviewed ${escape(reviewedAt)}</p>
 <p class="lede">${fact(record.functioning)}</p>
 ${runtime ? `<p class="cta"><a href="${escape(runtime[0])}">${escape(runtime[1])}</a> · ${escape(runtime[2])}</p>` : ""}
+${record.slug === "robotic-world-model" ? learnedRun() : ""}
 ${sections.map(([heading, field]) => `<section><h2>${heading}</h2><ul>${record[field].map((value) =>
     `<li>${fact(value)}</li>`).join("")}</ul></section>`).join("\n")}
 <section><h2>Official sources</h2><ol>${record.sources.map(({ title, url, locator }, index) =>
@@ -151,4 +153,17 @@ export function remainingSoftware(atlas) {
     relation_classes: recount(atlas.relation_classes, (entry, item) => entry.robots.some((robot) => robot.classes.includes(item.id))),
     robots: recount(atlas.robots, (entry, item) => entry.robots.some((robot) => robot.robot === item.robot)),
   };
+}
+
+function learnedRun() {
+  const output = JSON.parse(read("simulators/assets/rwm-lite-output.json"));
+  const rows = output.predictions.map((sample) => {
+    const predicted = sample.predictedBodyLinearVelocityMps[0];
+    const recorded = sample.recordedBodyLinearVelocityMps[0];
+    return `<tr><th scope="row">${sample.ahead}</th><td>${predicted.toFixed(3)}</td><td>${recorded.toFixed(3)}</td><td>${Math.abs(predicted - recorded).toFixed(3)}</td></tr>`;
+  }).join("");
+  return `<section id="learned-run"><h2>Forecast eight steps for ANYmal D</h2>
+<p>Recorded on Apple Silicon CPU with PyTorch ${escape(output.torch)}. The upstream checkpoint at iteration ${output.checkpointIteration} received ${output.warmupSteps} history steps. Its ${output.ensembleSize} recurrent model heads forecast body-frame velocity for the recorded actions. This is one rollout from the source dataset.</p>
+<div class="scroll"><table class="dir"><caption>Body-frame X velocity in metres per second</caption><thead><tr><th scope="col">Step ahead</th><th scope="col">Predicted</th><th scope="col">Source trajectory</th><th scope="col">Absolute error</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p><a href="/simulators/assets/rwm-lite-output.json" download>Download the recorded model outputs</a></p></section>`;
 }

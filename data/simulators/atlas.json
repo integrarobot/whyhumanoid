@@ -849,6 +849,12 @@
             "download",
             "mujoco"
           ]
+        },
+        {
+          "text": "Standard terms restrict third-party access to the executable. Verify the provider entitlement before offering a Why Humanoid? visitor session. Terms describe rights in outputs from valid licensed use.",
+          "sourceIds": [
+            "eula"
+          ]
         }
       ],
       "sources": [
@@ -869,6 +875,12 @@
           "title": "MuJoCo upstream license",
           "url": "https://github.com/google-deepmind/mujoco",
           "locator": "Source and documentation license notices"
+        },
+        {
+          "id": "eula",
+          "title": "Lucky Engine Software Licence Agreement",
+          "url": "https://luckyrobots.com/license",
+          "locator": "Sections 2 to 5, software grant, third-party access and generated output"
         }
       ]
     },
@@ -1083,6 +1095,12 @@
             "project",
             "repo"
           ]
+        },
+        {
+          "text": "The separate Lite project provides a pretrained dynamics model and recorded state/action history for an ANYmal D flat-ground environment and can run learned rollouts through PyTorch.",
+          "sourceIds": [
+            "rwm-lite"
+          ]
         }
       ],
       "limitations": [
@@ -1122,6 +1140,12 @@
           "title": "Robotic World Model research site",
           "url": "https://sites.google.com/view/roboticworldmodel",
           "locator": "Neural simulator, robust policy optimization and research results"
+        },
+        {
+          "id": "rwm-lite",
+          "title": "ETH Zurich Robotic World Model Lite",
+          "url": "https://github.com/leggedrobotics/robotic_world_model_lite/blob/13a798e9d35dabf12c0e6e02977b25ec64dfb2bd/readme.md",
+          "locator": "Pretrained model, offline dataset and autoregressive world-model use"
         }
       ]
     }
