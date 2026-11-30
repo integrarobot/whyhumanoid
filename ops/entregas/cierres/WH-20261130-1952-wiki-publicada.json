@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261130-1952-wiki-publicada",
+  "tarea": "Wiki de Why Humanoid?: enciclopedia pública de conceptos de robótica en /wiki/, con la estructura de artículo de Wikipedia dentro del sitio y su diseño negro nativo. Diez artículos de actuación y dos categorías, publicados y verificados en producción.",
+  "origen": "Javier (vista previa aprobada y «ahora a montarlo», 30/11/2026), con el paquete revisado de Codex (rama codex/wiki-actuators-2026-11-30, 290a6be); revisiones de Codex.",
+  "fecha": "2026-11-30T19:52:38+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Fuente knowledge/wiki/actuators.json, fuera del sitio publicado. Es idéntica byte a byte al paquete revisado (SHA-256 b31348705ea0bd71f94ee0fc055ec993805fd17c7656b2e1d187bb7d5d7e0832): 10 artículos, 17 fuentes, 26 enlaces contextuales y 67 párrafos citados.",
+    "Validador tools/wiki-model.mjs, separado del renderizador tools/wiki-view.mjs, que invoca build-pages.\n- El validador rechaza slugs, secciones o identificadores reservados inválidos o repetidos; citas vacías o desconocidas; URL no https o con credenciales; enlaces o categorías inexistentes; marcado en el texto; y fuentes sin citar.\n- Las 13 direcciones están en el sitemap, en el registro de direcciones permanentes (lista wiki) y en llms.txt.\n- Wiki se añade al pie compartido después de News, sin cambiar el orden de las diez categorías.",
+    "Estilos y comportamiento:\n- assets/wiki.css solo contiene maquetación y usa los tokens nativos de assets/pages.css; incluye estilos de impresión en tinta sobre papel.\n- assets/wiki.js solo es mejora progresiva: búsqueda con ?q=, Imprimir, e índice que sigue al ancho en los dos sentidos.\n- Todo se lee sin JavaScript.",
+    "Correcciones tras la revisión de Codex de 412dc5b:\n- contraste de impresión;\n- estado del índice al cambiar de ancho;\n- identificadores reservados (infobox-title, cat-menu, cat-toggle y los prefijos cite-, ref-, wiki- y wh-);\n- una página retirada enlaza a /wiki/.",
+    "Se conservan bajo ops/ el paquete revisado y los dos cierres de preparación de Codex (WH-20261130-1652 y WH-20261130-1717), como historia."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Wiki",
+      "url": "https://whyhumanoid.com/wiki/"
+    },
+    {
+      "etiqueta": "Artículo: planetary roller screw",
+      "url": "https://whyhumanoid.com/wiki/planetary-roller-screw/"
+    },
+    {
+      "etiqueta": "Categoría: Actuation",
+      "url": "https://whyhumanoid.com/wiki/category/actuation/"
+    },
+    {
+      "etiqueta": "PR 276",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/276"
+    },
+    {
+      "etiqueta": "Pages de d7912f1",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46488313972"
+    }
+  ],
+  "despliegue": [
+    "Historia de la cabeza revisada:\n- Codex aceptó primero eae2d42 (CI 46467416931).\n- Después se fusionó main 3cc5631 en la rama. El único conflicto fue tools/permalinks.json y se conservaron /software/qualia/ y las 13 direcciones de la Wiki.\n- Las páginas se regeneraron y Codex aceptó la cabeza resultante 2c593f397de8af463cc985d8db67db17506e2e5c: las 13 páginas, CSS, JS, modelo, vista, pruebas y corpus son idénticos a los de eae2d42.",
+    "PR 276 fusionado solo en esa cabeza, tras CI 46487525953 correcto: merge d7912f10c24a9d2a18f06d5951509c052f53b9c5.\n- Pages 46488313972 y CI de main 46488315501 correctos.\n- Sin Worker, datos del catálogo, pagos ni cambios de acceso."
+  ],
+  "verificaciones": [
+    "Antes de publicar:\n- CI local completa en verde;\n- tools/test-wiki.mjs 6 de 6;\n- tools/verify-wiki.mjs en Chromium 107 de 107;\n- verify-footer 198 de 198;\n- en las tres rutas a 320, 390, 768 y 1366 px, innerWidth, clientWidth y scrollWidth coinciden y las tres fuentes están cargadas.",
+    "Producción, verificación independiente de Codex: HTTP 200 a las 18:49:36 UTC y verificación semántica a las 18:49:50 UTC, en https://whyhumanoid.com/wiki/ sin vista previa ni canonical forzado.\n- 13 de 13 rutas con 200 y 10 entradillas completas.\n- 67 bloques, 50 campos de ficha y 26 enlaces contextuales.\n- Fuentes, citas y enlaces de vuelta intactos.\n- 557 enlaces y 402 fragmentos resueltos.\n- Canonical, indexación e identificadores correctos, con 0 errores.\n- El SHA-256 del corpus se conserva.",
+    "Navegador aislado de Codex:\n- 390 y 1366 px, colores nativos oscuros y las tres fuentes, sin desbordamiento;\n- índice adaptable;\n- contraste de impresión entre 12,63 y 18,88:1;\n- búsqueda, estado vacío, restablecer y ?q=;\n- ida y vuelta de las citas y botón Imprimir;\n- la portada y /humanoids/ enlazan a /wiki/, y las 13 URL están en el sitemap;\n- llms.txt, CSS y JS se sirven bien."
+  ],
+  "pendientes": [
+    "Primera entrega limitada a actuación; no cubre toda la robótica. Los artículos nuevos necesitan su propia revisión técnica y el hash nuevo en tools/test-wiki.mjs.",
+    "La Wiki no está en la API ni en el MCP, y no se anuncia allí."
+  ],
+  "siguiente_accion": "Codex registra su aviso y Javier confirma la recepción."
+}
