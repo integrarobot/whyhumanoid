@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261130-2055-rwm-lite-y-boton-portada",
+  "tarea": "Continuación de Simulators: laboratorio RWM-U Lite con inferencia real en el navegador (PR 284) y corrección del botón de la portada, que decía «See the ten categories» con once categorías (PR 288).",
+  "origen": "Javier (seguir añadiendo los motores que funcionan después de la PR 280, 30/11/2026), con las PR 284 y 288 de Codex y su señal de publicación sobre cada cabeza.",
+  "fecha": "2026-11-30T20:55:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "PR 284 (Codex): /simulators/labs/rwm-lite/ ejecuta en el dispositivo del visitante el modelo preentrenado RWM-U Lite de ETH Zurich para ANYmal D, con el checkpoint fijado y tres historias seleccionables. El atlas de Simulators recoge la ruta de ejecución de RWM (SHA-256 93e91573d7ffde246a41538382d0b6f608af4af405df2a411f1d13dd7cc19a74). El laboratorio de Wandercraft Calvin queda fuera de este cambio.",
+    "PR 288 (Codex): el botón de la portada pasa de «See the ten categories» a «Explore the catalogue» y sigue enlazando a #categories. Es el único cambio, en index.html, con la paridad de la construcción verificada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "RWM-U Lite",
+      "url": "https://whyhumanoid.com/simulators/labs/rwm-lite/"
+    },
+    {
+      "etiqueta": "PR 284",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/284"
+    },
+    {
+      "etiqueta": "Pages de cecd768",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46498688912"
+    },
+    {
+      "etiqueta": "PR 288",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/288"
+    },
+    {
+      "etiqueta": "Pages de 035f685",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46499860865"
+    }
+  ],
+  "despliegue": [
+    "PR 284 fusionada solo en la cabeza aff11badf8d32ef6ae07b71912a21f31877a3685, tras CI 46497742734 correcto y con main sin mover: merge cecd7682130dfdae712c1d0b5988b3b4252974ec. Pages 46498688912 correcto.",
+    "PR 288 fusionada solo en la cabeza 53d9a886482b72c994b04812d144c30bf1f075fa, tras CI 46499075837 correcto y con la PR fusionable: merge 035f68503fe74c8940759c1d862c87beadb47310. Pages 46499860865 correcto.",
+    "Sin despliegue de Worker, importación ni cambios en el maestro. El cierre de la publicación original de Simulators y Wandercraft Calvin (PR 280) es WH-20261130-2042-simulators-publicado (PR 287, merge d20291d) y no cambia."
+  ],
+  "verificaciones": [
+    "RWM-U Lite, verificación de Codex en Chromium de producción:\n- inferencia real con el modelo preentrenado de ETH Zurich, ocho pasos en cada una de las tres historias;\n- tiempos de 68, 47 y 39 ms una vez cargados los pesos;\n- error absoluto máximo de 9,071e-7 frente a la ejecución original en Python;\n- descarga real del JSON, manejo de datos corruptos y anchos de 320, 390 y 1366 px correctos;\n- el atlas en producción, por MCP y por CLI, muestra 12 perfiles, 2 recursos y la ruta de ejecución correcta de RWM.",
+    "RWM-U Lite, comprobación de Claude: /simulators/labs/rwm-lite/, /simulators/robotic-world-model/ y /simulators/ responden 200 tras el Pages 46498688912.",
+    "Botón de la portada:\n- relectura de Codex sin caché: HTTP 200, etiqueta exacta «Explore the catalogue», enlace #categories con su destino existente, y el texto antiguo «See the ten categories» ya no aparece;\n- relectura de Claude tras el Pages 46499860865: <a class=\"btn\" href=\"#categories\" id=\"cta-db\">Explore the catalogue."
+  ],
+  "pendientes": [
+    "Newton XPBD: el motor oficial procesó en local tres pares nuevos de ángulo y fricción, con 181 muestras cada uno, y los resultados coinciden exactamente con una ejecución directa por CLI. Su imagen Linux amd64 Basic se probó en local por emulación. El alojamiento público necesita el permiso containers:write, que la CLI de Cloudflare actual no tiene, y la decisión de Javier sobre autorización, derechos y facturación. Mientras tanto la página pública muestra una demostración grabada.",
+    "Genesis y Gazebo generaron en local trazas nativas nuevas a 24° y μ = 0,37 (Gazebo en Linux, Genesis en macOS). La web pública sigue mostrando demostraciones grabadas de ambos.",
+    "Se mantienen las limitaciones de los demás motores nativos y de proveedor. No se activa ningún gasto ni licencia.",
+    "El encabezado de la sección de categorías de la portada sigue diciendo «Ten categories». Lo fija tools/build-site.mjs y su corrección queda por decidir."
+  ],
+  "siguiente_accion": "Codex prepara el informe en el chat a partir del registro fusionado, registra su aviso y Javier confirma la recepción. El alojamiento público de Newton espera la decisión de Javier."
+}
