@@ -15,7 +15,7 @@ const model = readWikiModel();
 // The technical review covers exactly this content (ops/wiki/2026-11-30/review.md). A content change needs a new review
 // and a new hash here.
 const REVIEWED_SHA = 'b31348705ea0bd71f94ee0fc055ec993805fd17c7656b2e1d187bb7d5d7e0832';
-const CATEGORY_ORDER = ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Software', 'Datasets', 'Benchmarks', 'Investment', 'Other Robots', 'Reports'];
+const CATEGORY_ORDER = ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Software', 'Simulators', 'Datasets', 'Benchmarks', 'Investment', 'Other Robots', 'Reports'];
 const clone = () => JSON.parse(JSON.stringify(model));
 const LINK = /\[\[([^\]|]*)(?:\|([^\]]*))?\]\]/g;
 
@@ -63,7 +63,7 @@ test('the validator fails on anything a reader could not follow', () => {
 const pages = wikiUrls(model);
 const dom = (path) => new JSDOM(file(`${path.slice(1)}index.html`)).window.document;
 
-test('thirteen pages in the shared shell: canonical, indexed, one h1, the ten categories in order, Wiki in the footer', () => {
+test('thirteen pages in the shared shell: canonical, indexed, one h1, the confirmed categories in order, Wiki in the footer', () => {
   assert.equal(pages.length, 13);
   const generated = [];
   const walk = (rel) => { for (const e of readdirSync(new URL(rel, root), { withFileTypes: true })) { if (e.isDirectory()) walk(`${rel}${e.name}/`); else generated.push(`/${rel}`); } };
