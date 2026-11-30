@@ -12,15 +12,20 @@
 //       Rebuild data/software/atlas.json from the committed enrichment.json (no workbook needed).
 //   node --no-warnings tools/export-software.mjs --check
 //       Rebuild in memory and fail if the committed atlas differs or any invariant breaks (CI).
+//   node --no-warnings tools/export-software.mjs --check --from <private export>
+//       Fail if the workbook's directory (A:F) or enrichment block (H:W) differs from what is published, so a source
+//       correction cannot stay invisible behind a green CI. Writes nothing. D1 does not store H:W.
 //
 // Matching is by exact list, name and URL, never by a row position. A task or type is an editorial classification of a
 // catalogue description, not a primary-source verification; a profile's sources are citations, not an independent
 // performance verification. The catalogue entry keeps its own type (a company stays a company); a reviewed profile has
 // its own type, and type filters may use either.
 
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, writeFileSync, mkdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { DATASETS } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
+import { exactAddress } from '../server/src/catalogue/directory.js';
 import {
   ACCESS_TAGS, ENRICHMENT_HEADERS, FACT_KINDS, FACT_SECTIONS, RELATION_CLASSES, RESOURCE_TYPES, ROBOT_RELATIONSHIPS,
   SCOPE_RELATIONSHIPS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment,
@@ -32,8 +37,11 @@ const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? pro
 const ENRICHMENT = 'data/software/enrichment.json';
 const ATLAS = 'data/software/atlas.json';
 export const EXPECTED_PROFILES = 10;
-const DIRECTORY_KEYS = ['list', 'name', 'url', 'description', 'group', 'canonical'];
-const sameDirectoryRow = (a, b) => DIRECTORY_KEYS.every((k) => (a[k] ?? null) === (b[k] ?? null));
+// Every public directory field counts (other names, descriptions and groups, the canonical pointer of a membership);
+// only the list position (_row) is left out, so a correction anywhere in A:F is a difference.
+const stable = (v) => (Array.isArray(v) ? v.map(stable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])])) : v ?? null);
+const publicRow = ({ _row, ...r }) => JSON.stringify(stable(r));
+export const sameDirectory = (fresh, published) => fresh.length === published.length && fresh.every((r, i) => publicRow(r) === publicRow(published[i]));
 
 // The atlas from its three inputs. Throws on any broken invariant.
 export function buildSoftwareAtlas({ preview, enrichment, review }) {
@@ -65,11 +73,11 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
       other_names: e.other_names ?? [],
       other_descriptions: e.other_descriptions ?? [],
       other_groups: e.other_groups ?? [],
-      reviewed: Boolean(r),
+      classified: Boolean(r),
       task_ids: r ? r.task_ids : [],
       resource_type: r ? r.resource_type : null,
       basis: r ? r.basis : null,
-      reviewed_at: r?.reviewed_at ?? null,
+      classified_at: r?.reviewed_at ?? null,
       profile: p ? p.id : null,
       profile_type: p ? p.filter_type : null,
       profile_task_ids: p ? p.task_ids : [],
@@ -78,6 +86,17 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
     };
   });
 
+  // One identity per canonical entry: a membership row (the same entry in a second list) shares its canonical entry's
+  // identity, matched by list, name and exact address. Counts are of identities, whichever of their rows matches.
+  outEntries.forEach((e, i) => {
+    if (e.canonical) { e.identity = `e${i}`; return; }
+    const at = outEntries.findIndex((c) => c.canonical && c.list === e.canonical_list && c.name === e.canonical_name && exactAddress(c.url) === exactAddress(e.url));
+    if (at < 0) problems.push(`membership ${e.list} "${e.name}": no canonical entry ${e.canonical_list} "${e.canonical_name}" at the same address`);
+    e.identity = `e${at}`;
+  });
+  // "No task established" belongs to the identity: none of its rows, in either list, establishes a task.
+  const withTask = new Set(outEntries.filter((e) => e.task_ids.length || e.profile_task_ids.length).map((e) => e.identity));
+  for (const e of outEntries) e.no_task = !withTask.has(e.identity);
   const profiles = [...profilesById.values()].map(({ record, entry }) => ({
     ...record.profile,
     enrichment_id: record.id,
@@ -120,10 +139,12 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
 
   const canon = outEntries.filter((e) => e.canonical);
   const taskSet = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
-  const countBy = (ids, test) => ids.map((id) => ({ id, count: canon.filter((e) => test(e, id)).length }));
-  const tasks = review.tasks.map((t) => ({ ...t, count: canon.filter((e) => taskSet(e).has(t.id)).length }));
+  // Identities with at least one row matching: the same count the explorer shows for that filter.
+  const identities = (test) => new Set(outEntries.filter(test).map((e) => e.identity)).size;
+  const countBy = (ids, test) => ids.map((id) => ({ id, count: identities((e) => test(e, id)) }));
+  const tasks = review.tasks.map((t) => ({ ...t, count: identities((e) => taskSet(e).has(t.id)) }));
   const types = countBy(Object.keys(RESOURCE_TYPES), (e, id) => e.resource_type === id || e.profile_type === id).map((t) => ({ ...t, label: RESOURCE_TYPES[t.id] }));
-  const robots = [...new Set(outEntries.flatMap((e) => e.robots.map((r) => r.robot)))].sort().map((robot) => ({ robot, count: canon.filter((e) => e.robots.some((r) => r.robot === robot)).length }));
+  const robots = [...new Set(outEntries.flatMap((e) => e.robots.map((r) => r.robot)))].sort().map((robot) => ({ robot, count: identities((e) => e.robots.some((r) => r.robot === robot)) }));
   if (problems.length) throw new Error(`Software atlas: ${problems.length} problem${problems.length === 1 ? '' : 's'}:\n- ${problems.join('\n- ')}`);
 
   return {
@@ -134,17 +155,17 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
     counts: {
       memberships: outEntries.length,
       entries: canon.length,
-      reviewed: outEntries.filter((e) => e.reviewed).length,
-      not_reviewed: outEntries.filter((e) => !e.reviewed).length,
-      with_task: canon.filter((e) => taskSet(e).size).length,
-      without_task: canon.filter((e) => !taskSet(e).size).length,
-      type_unknown: canon.filter((e) => !e.resource_type || e.resource_type === 'unknown').length,
+      classified: outEntries.filter((e) => e.classified).length,
+      not_classified: outEntries.filter((e) => !e.classified).length,
+      with_task: identities((e) => taskSet(e).size > 0),
+      without_task: identities((e) => e.no_task),
+      type_unknown: identities((e) => !e.resource_type || e.resource_type === 'unknown'),
       profiles: profiles.length,
     },
     tasks,
     types,
-    access_tags: Object.entries(ACCESS_TAGS).map(([id, label]) => ({ id, label, count: canon.filter((e) => e.access_tags.includes(id)).length })),
-    relation_classes: Object.entries(RELATION_CLASSES).map(([id, label]) => ({ id, label, count: canon.filter((e) => e.robots.some((r) => r.classes.includes(id))).length })),
+    access_tags: Object.entries(ACCESS_TAGS).map(([id, label]) => ({ id, label, count: identities((e) => e.access_tags.includes(id)) })),
+    relation_classes: Object.entries(RELATION_CLASSES).map(([id, label]) => ({ id, label, count: identities((e) => e.robots.some((r) => r.classes.includes(id))) })),
     relationships: Object.entries(ROBOT_RELATIONSHIPS).map(([id, v]) => ({ id, ...v })),
     robots,
     fact_sections: Object.entries(FACT_SECTIONS).map(([id, label]) => ({ id, label })),
@@ -160,7 +181,9 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
 const json = (v) => `${JSON.stringify(v, null, 1)}\n`;
 const readInputs = () => ({ preview: read('data/preview/software.json'), enrichment: read(ENRICHMENT), review: read('tools/software-review.json') });
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Run as a command (not imported): compare file URLs, so a checkout path with spaces, "?" or non-ASCII letters still runs.
+const isMain = (() => { try { return Boolean(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })();
+if (isMain) {
   if (arg('--from')) {
     const exported = JSON.parse(readFileSync(arg('--from'), 'utf8'));
     const spec = DATASETS.find((d) => d.id === 'software');
@@ -170,16 +193,30 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     // The directory of this export must be the published one, row for row.
     const tab = normalizeTab(spec, values);
     const fresh = tab.rows.map((r) => r.data);
-    const differ = fresh.length !== preview.rows.length || fresh.some((r, i) => !sameDirectoryRow(r, preview.rows[i]));
+    const differ = !sameDirectory(fresh, preview.rows);
     if (differ) throw new Error('The directory of this export differs from data/preview/software.json: run export-database --only software with the same export first.');
     const rows = enrichmentRowsFromValues(values);
     if (!rows) throw new Error('This export has no Software enrichment block (H:W).');
+    if (process.argv.includes('--check')) {
+      // Drift check against a workbook export (weekly flow): a change to A:F or H:W that is not yet published fails here
+      // even when data/preview/software.json and CI are unchanged. Nothing is written.
+      const committed = existsSync(new URL(ENRICHMENT, root)) ? read(ENRICHMENT).rows : null;
+      const cells = rows.map((r) => r.cells);
+      if (JSON.stringify(committed) !== JSON.stringify(cells)) {
+        const changed = committed ? cells.filter((c, i) => JSON.stringify(c) !== JSON.stringify(committed[i])).length + Math.max(0, committed.length - cells.length) : cells.length;
+        console.error(`The workbook Software block H:W differs from ${ENRICHMENT} (${changed} row${changed === 1 ? '' : 's'}): run export-database --only software, then export-software --from with the same export and --exported-at, then build-pages and build-site.`);
+        process.exit(1);
+      }
+      buildSoftwareAtlas({ preview, enrichment: read(ENRICHMENT), review: read('tools/software-review.json') });
+      console.log(`Software is current with this export: directory row for row and all ${cells.length} enrichment rows (H:W) as published.`);
+      process.exit(0);
+    }
     const enrichment = { note: 'Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.', snapshot: arg('--exported-at') ?? new Date().toISOString(), headers: ENRICHMENT_HEADERS, rows: rows.map((r) => r.cells) };
     const atlas = buildSoftwareAtlas({ preview, enrichment, review: read('tools/software-review.json') });
     mkdirSync(new URL('data/software/', root), { recursive: true });
     writeFileSync(new URL(ENRICHMENT, root), json(enrichment));
     writeFileSync(new URL(ATLAS, root), json(atlas));
-    console.log(`Software: ${rows.length} enrichment rows, ${atlas.counts.reviewed} of ${atlas.counts.memberships} memberships classified, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
+    console.log(`Software: ${rows.length} enrichment rows, ${atlas.counts.classified} of ${atlas.counts.memberships} memberships with an editorial classification, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
   } else if (!existsSync(new URL(ENRICHMENT, root)) && !existsSync(new URL(ATLAS, root))) {
     // Two-phase migration (Codex, 30 Nov 2026): the reader ships first; the snapshot follows once the workbook block is
     // restored and read with --from. Until then nothing is published and there is nothing to check.
@@ -189,7 +226,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (process.argv.includes('--check')) {
       const committed = readFileSync(new URL(ATLAS, root), 'utf8');
       if (committed !== json(atlas)) { console.error(`${ATLAS} is out of date: run node --no-warnings tools/export-software.mjs`); process.exit(1); }
-      console.log(`${ATLAS} is current: ${atlas.counts.entries} entries (${atlas.counts.memberships} list memberships), ${atlas.counts.reviewed} classified, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
+      console.log(`${ATLAS} is current: ${atlas.counts.entries} entries (${atlas.counts.memberships} list memberships), ${atlas.counts.classified} with an editorial classification, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
     } else {
       writeFileSync(new URL(ATLAS, root), json(atlas));
       console.log(`Wrote ${ATLAS}.`);

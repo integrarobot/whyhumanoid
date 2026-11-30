@@ -12,7 +12,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { DATASETS } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
 import { ENRICHMENT_HEADERS, LIST_HEADERS, SOFTWARE_HEADERS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment } from '../server/src/catalogue/software-enrichment.js';
@@ -20,16 +20,22 @@ import { buildSoftwareAtlas, EXPECTED_PROFILES } from './export-software.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
-const preview = read('data/preview/software.json');
+// Historical tests run on the directory the enrichment fixture was read against (frozen on 30 Nov 2026), so their exact
+// counts hold when the live catalogue grows. Live tests below read data/preview/ and derive their counts.
+const historic = read('tools/fixtures/software-directory-2026-11-30.json');
+const preview = { snapshot: historic.snapshot, rows: historic.rows };
+const livePreview = read('data/preview/software.json');
+const liveDirectory = { rows: livePreview.rows, reconciliation: read('data/preview/index.json').tabs.find((t) => t.id === 'software').reconciliation };
 const fixture = read('tools/fixtures/software-enrichment-2026-11-30.json');
 const review = read('tools/software-review.json');
 const spec = DATASETS.find((d) => d.id === 'software');
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
-// A legacy A:F tab that the importer turns back into the published directory: each published row at its list rank, and
-// the heading, repeated header and merged rows the published reconciliation reports (data/preview/index.json) at theirs.
-const reconciliation = read('data/preview/index.json').tabs.find((t) => t.id === 'software').reconciliation;
-function legacyTab() {
+// A legacy A:F tab that the importer turns back into a published directory: each row at its list rank, and the heading,
+// repeated header and merged rows its reconciliation reports at theirs.
+function legacyTab(dir = historic) {
+  const preview = dir;
+  const { reconciliation } = dir;
   const byRank = new Map();
   for (const r of preview.rows) (byRank.get(r._row) ?? byRank.set(r._row, {}).get(r._row))[r.list] = r;
   // The ranks the published lists skip, in order, are the reported rows, in sheet order; a jump in the sheet row is a
@@ -58,8 +64,8 @@ function legacyTab() {
   return [[...LIST_HEADERS], ...rows];
 }
 // The same tab in the enriched form: the fixture's rows written into H:W from row 2, after an empty column G.
-function enrichedTab(enrichmentRows = fixture.rows, { gapRow = null } = {}) {
-  const base = legacyTab();
+function enrichedTab(enrichmentRows = fixture.rows, { gapRow = null, dir = historic } = {}) {
+  const base = legacyTab(dir);
   const values = [[...SOFTWARE_HEADERS], ...base.slice(1).map((r) => [...r])];
   // Optionally a row filled only in H:W in the middle of the lists (as in the workbook): it must not move any rank.
   if (gapRow !== null) values.splice(gapRow, 0, ['', '', '', '', '', '']);
@@ -228,14 +234,15 @@ test('unknown stays unknown: empty tasks and the unknown type are valid values, 
   // Without the block, every entry is listed, not reviewed, with no task or type.
   const bare = buildSoftwareAtlas({ preview, enrichment: null, review });
   assert.equal(bare.entries.length, 149);
-  assert.ok(bare.entries.every((e) => !e.reviewed && e.resource_type === null && !e.task_ids.length));
+  assert.ok(bare.entries.every((e) => !e.classified && e.resource_type === null && !e.task_ids.length));
 });
 
 test('profiles: exactly ten regenerate in full, and a catalogue entry keeps its own type', () => {
   const atlas = atlasWith(fixture.rows);
   assert.equal(atlas.profiles.length, EXPECTED_PROFILES);
   assert.deepEqual(atlas.profiles.map((p) => p.id).sort(), ['foxglove', 'gazebo', 'genesis', 'groot', 'isaac-sim', 'lerobot', 'openpi', 'osmo', 'protomotions', 'ros-2']);
-  assert.deepEqual(atlas.counts, { memberships: 149, entries: 146, reviewed: 149, not_reviewed: 0, with_task: 115, without_task: 31, type_unknown: 47, profiles: 10 });
+  assert.deepEqual(atlas.counts, { memberships: 149, entries: 146, classified: 149, not_classified: 0, with_task: 115, without_task: 31, type_unknown: 50, profiles: 10 });
+  // Counts are of entries (identities): the three world-model memberships with no description count with their entry.
   for (const p of atlas.profiles) {
     for (const k of ['purpose', 'best_for', 'requirements', 'availability', 'license', 'evidence', 'limitations']) assert.ok(p.facts[k].length, `${p.id}: ${k}`);
     const ids = new Set(p.sources.map((s) => s.id));
@@ -314,5 +321,209 @@ test('public content only: no workbook link or identifier in the fixture or the 
   for (const text of [JSON.stringify(fixture), JSON.stringify(review)]) {
     assert.doesNotMatch(text, /docs\.google\.com|drive\.google\.com|spreadsheets\/d\//);
     assert.doesNotMatch(text, /\b1[A-Za-z0-9_-]{40,}\b/);
+  }
+});
+
+// ---------- published pages (tools/build-pages.mjs, tools/software-view.mjs), once data/software/ is published ----------
+const published = existsSync(new URL('data/software/atlas.json', root));
+const html = (p) => readFileSync(new URL(p, root), 'utf8');
+const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const rowsOfPage = () => [...html('software/index.html').matchAll(/<tr (data-key="[^"]*"[^>]*)>/g)].map((m) => Object.fromEntries([...m[1].matchAll(/data-([a-z]+)="([^"]*)"/g)].map(([, k, v]) => [k, unesc(v)])));
+
+test('pages: the published atlas is the build of the published directory and enrichment', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  assert.deepEqual(atlas, buildSoftwareAtlas({ preview: livePreview, enrichment: read('data/software/enrichment.json'), review }));
+  // Live invariants, derived from the live directory: every membership listed, every entry counted once, ten profiles.
+  assert.equal(atlas.counts.memberships, livePreview.rows.length);
+  assert.equal(atlas.counts.entries, livePreview.rows.filter((r) => r.canonical !== false).length);
+  assert.equal(new Set(atlas.entries.map((e) => e.identity)).size, atlas.counts.entries);
+  assert.equal(atlas.profiles.length, 10);
+});
+
+test('live growth: a new catalogue entry without enrichment stays listed, unclassified and reachable', { skip: !published }, () => {
+  const grown = clone(livePreview);
+  grown.rows.push({ _row: 999, list: 'software', name: 'Example new simulator', url: 'https://example.com/new-simulator', description: 'A new robot simulator.', group: null, canonical: true, also_listed_as: [], other_names: [], other_descriptions: [], other_groups: [] });
+  const baseline = buildSoftwareAtlas({ preview: livePreview, enrichment: read('data/software/enrichment.json'), review });
+  const atlas = buildSoftwareAtlas({ preview: grown, enrichment: read('data/software/enrichment.json'), review });
+  const e = atlas.entries.find((x) => x.name === 'Example new simulator');
+  assert.ok(e && !e.classified && e.no_task && e.resource_type === null && e.key === null);
+  assert.equal(atlas.counts.entries, livePreview.rows.filter((r) => r.canonical !== false).length + 1);
+  assert.equal(atlas.counts.not_classified, baseline.counts.not_classified + 1);
+  assert.equal(atlas.profiles.length, 10);
+});
+
+test('pages: /software/ holds every entry, task, profile and the comparison in its HTML, without JavaScript', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  const page = html('software/index.html');
+  const rows = rowsOfPage();
+  assert.equal(rows.length, atlas.entries.length);
+  assert.equal(new Set(rows.map((r) => r.identity)).size, atlas.counts.entries);
+  for (const e of atlas.entries) assert.ok(page.includes(esc(e.name)), e.name);
+  for (const t of atlas.tasks) assert.ok(page.includes(`?task=${t.id}#explore`) && page.includes(esc(t.definition)), t.id);
+  assert.ok(page.includes('?task=none#explore'), 'the no-task group stays reachable');
+  assert.ok(page.includes('<a href="/software/#explore"><span class="sw-task-l">All entries</span>'), 'All entries clears the query');
+  for (const p of atlas.profiles) assert.ok(page.includes(`href="/software/${p.id}/"`), p.id);
+  assert.ok(page.includes('href="/software/compare/isaac-sim-vs-genesis/"'));
+  // The filter form only appears with the script; the entries are all there without it.
+  assert.match(page, /<form class="if sw-if" id="sf" role="search" aria-label="Filter software entries" hidden>/);
+  for (const id of ['sf-q', 'sf-task', 'sf-type', 'sf-access', 'sf-robot', 'sf-evidence']) assert.match(page, new RegExp(`<label class="if-f[^"]*" for="${id}">`), id);
+  assert.match(page, /<button type="reset" class="if-clear" id="sf-clear">Reset filters<\/button>/);
+  assert.match(page, /id="sf-empty" hidden/);
+  // No global count suggests a primary-source review of every entry.
+  assert.doesNotMatch(page, /\d+ reviewed entries|verified entries|\b(149|146) reviewed/i);
+});
+
+// The page's filter semantics (assets/software.js), on the rows' data attributes: every active filter must match, robot
+// and evidence together must hold for one and the same relation, and counts are of distinct entries (identities).
+const filterPage = (rows, f) => {
+  const has = (r, attr, v) => (r[attr] || '').split(' ').includes(v);
+  const shown = rows.filter((r) => Object.entries({ tasks: f.task, types: f.type, access: f.access, robots: f.robot, evidence: f.evidence }).every(([attr, v]) => !v || has(r, attr, v))
+    && (!(f.robot && f.evidence) || has(r, 'pairs', `${f.robot}:${f.evidence}`))
+    && (!f.q || f.q.toLowerCase().split(' ').every((w) => r.q.includes(w))));
+  return { names: new Set(shown.map((r) => r.identity)), rows: shown };
+};
+const nameOf = (atlas, identity) => atlas.entries.find((e) => e.identity === identity && e.canonical).name;
+
+test('pages: filters compose (all must match) and agree with the atlas', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  const rows = rowsOfPage();
+  const ids = (pred) => new Set(atlas.entries.filter(pred).map((e) => e.identity));
+  const tasks = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
+  const same = (f, pred) => assert.deepEqual([...filterPage(rows, f).names].sort(), [...ids(pred)].sort(), JSON.stringify(f));
+  same({ task: 'simulation' }, (e) => tasks(e).has('simulation'));
+  same({ task: 'simulation', type: 'simulator' }, (e) => tasks(e).has('simulation') && (e.resource_type === 'simulator' || e.profile_type === 'simulator'));
+  same({ task: 'none' }, (e) => e.no_task);
+  same({ type: 'unknown' }, (e) => e.resource_type === 'unknown');
+  same({ access: 'model-weights', task: 'robot-learning' }, (e) => e.access_tags.includes('model-weights') && tasks(e).has('robot-learning'));
+  same({ access: 'not-reviewed' }, (e) => !e.access_tags.length);
+  same({ robot: 'Unitree_G1' }, (e) => e.robots.some((r) => r.robot === 'Unitree G1'));
+  same({ robot: 'Unitree_G1', evidence: 'demo' }, (e) => e.robots.some((r) => r.robot === 'Unitree G1' && r.classes.includes('demo')));
+  for (const t of atlas.tasks) assert.equal(filterPage(rows, { task: t.id }).names.size, t.count, `task card ${t.id} = filter count`);
+  assert.equal(filterPage(rows, { task: 'none' }).names.size, atlas.counts.without_task);
+  for (const t of atlas.types) assert.equal(filterPage(rows, { type: t.id }).names.size, t.count, `type ${t.id}`);
+  const pi = atlas.entries.find((e) => e.name === 'Physical Intelligence').identity;
+  assert.ok(filterPage(rows, { type: 'model' }).names.has(pi), 'the company is found as a model through its profile');
+  assert.ok(filterPage(rows, { type: 'company' }).names.has(pi), 'and stays a company');
+  assert.deepEqual([...filterPage(rows, { task: 'fleet-operations', robot: 'Unitree_G1' }).names], []);
+  assert.ok(!filterPage(rows, { task: 'fleet-operations' }).names.has(atlas.entries.find((e) => e.profile === 'osmo').identity));
+});
+
+test('pages: robot and evidence filters must hold for the same relation (Codex review, 30 Nov 2026)', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  const rows = rowsOfPage();
+  const names = (f) => [...filterPage(rows, f).names].map((i) => nameOf(atlas, i)).sort();
+  // H1-2 is a documented simulation model in ProtoMotions; the physical demonstration there is G1's.
+  assert.deepEqual(names({ robot: 'Unitree_H1-2', evidence: 'demo' }), []);
+  assert.deepEqual(names({ robot: 'Unitree_H1-2', evidence: 'virtual' }), ['ProtoMotions']);
+  // DROID is a published adapted checkpoint in GR00T, not a demonstration.
+  assert.deepEqual(names({ robot: 'DROID_platform', evidence: 'demo' }), []);
+  assert.deepEqual(names({ robot: 'DROID_platform', evidence: 'checkpoint' }), ['GR00T (NVIDIA)']);
+  // SO-101 is a documented hardware integration in LeRobot; the virtual evidence there is G1's.
+  assert.deepEqual(names({ robot: 'SO-101', evidence: 'virtual' }), []);
+  assert.deepEqual(names({ robot: 'SO-101', evidence: 'hardware' }), ['Lerobot']);
+  // Either filter alone keeps its own behaviour.
+  assert.deepEqual(names({ robot: 'Unitree_H1-2' }), ['ProtoMotions']);
+  assert.ok(names({ evidence: 'demo' }).includes('ProtoMotions'));
+});
+
+test('pages: counts are of distinct entries, so a secondary list membership on its own counts once', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  const rows = rowsOfPage();
+  for (const name of ['Lightwheel', 'General Intuition', 'Covariant']) {
+    // Only the World models membership is unknown; the software entry is typed. One entry is on screen and counted.
+    const r = filterPage(rows, { type: 'unknown', q: name.toLowerCase() });
+    assert.deepEqual(r.rows.map((x) => x.list), ['world_model'], name);
+    assert.equal(r.names.size, 1, `${name}: counted once`);
+    // Both rows match a search: still one entry.
+    assert.equal(filterPage(rows, { q: name.toLowerCase() }).names.size, 1, `${name}: two rows, one entry`);
+  }
+  // "No task established" belongs to the entry: Lightwheel has tasks in its software row, so neither row matches.
+  assert.equal(filterPage(rows, { task: 'none', q: 'lightwheel' }).rows.length, 0);
+});
+
+test('pages: ten profiles carry every fact, kind, source and scope in their HTML', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  for (const p of atlas.profiles) {
+    const page = html(`software/${p.id}/index.html`);
+    assert.match(page, new RegExp(`<link rel="canonical" href="https://whyhumanoid.com/software/${p.id}/">`));
+    for (const f of Object.values(p.facts).flat()) assert.ok(page.includes(esc(f.text)), `${p.id}: ${f.text.slice(0, 40)}`);
+    for (const s of p.sources) assert.ok(page.includes(`id="src-${s.id}"`) && page.includes(`href="${esc(s.url)}"`), `${p.id}: ${s.id}`);
+    assert.ok(page.includes(esc(p.version_scope)));
+    assert.ok(page.includes(`href="${esc(p.catalogue.url)}"`), `${p.id}: original catalogue link`);
+    for (const r of p.robot_relations) assert.ok(page.includes(esc(r.evidence)));
+    assert.match(page, /installed nothing and ran no shared benchmark/);
+  }
+  assert.match(html('software/openpi/index.html'), /That entry stays a company; this profile covers a foundation model\./);
+  assert.match(html('software/groot/index.html'), /research\.nvidia\.com\/labs\/gear\/gr00t-n1_6\//);
+});
+
+test('pages: the comparison shows both profiles cell by cell with sources, Gazebo only as the same group', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  const c = atlas.comparisons[0];
+  const page = html('software/compare/isaac-sim-vs-genesis/index.html');
+  for (const r of c.rows) for (const id of c.profile_ids) {
+    assert.ok(page.includes(esc(r.cells[id].text)), `${r.criterion}/${id}`);
+    for (const s of r.cells[id].cites) assert.ok(page.includes(`href="${esc(s.url)}"`));
+  }
+  for (const n of c.version_notes) assert.ok(page.includes(esc(n.text)));
+  assert.ok(page.includes(esc(c.scope)));
+  assert.match(page, /Gazebo Harmonic<\/a>, with its own reviewed profile\. It is not part of this comparison/);
+  assert.doesNotMatch(page, /<td[^>]*data-label="Gazebo/);
+});
+
+// The refresh contract, run as the real command against an export of the live directory and the published block.
+async function runExportCli(values, { cwd = new URL('../', import.meta.url), script = 'tools/export-software.mjs', from = null } = {}) {
+  const { spawnSync } = await import('node:child_process');
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(`${tmpdir()}/sw-drift-`);
+  try {
+    const file = from ?? `${dir}/export.json`;
+    if (!from) writeFileSync(file, JSON.stringify({ Software: values }));
+    return spawnSync(process.execPath, ['--no-warnings', script, '--check', '--from', file], { cwd, encoding: 'utf8' });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('refresh contract: --check --from fails on any unpublished A:F or H:W change, even with the preview unchanged', { skip: !published }, async () => {
+  const rows = read('data/software/enrichment.json').rows;
+  const tab = (enrichment, edit) => { const v = enrichedTab(enrichment, { dir: liveDirectory }); edit?.(v); return v; };
+  assert.equal((await runExportCli(tab(rows))).status, 0);
+  // H:W only: a profile summary corrected in the workbook.
+  const changed = clone(rows);
+  const g = changed.findIndex((r) => r[7] === 'gazebo');
+  changed[g][11] = `${changed[g][11]} Corrected.`;
+  const r = await runExportCli(tab(changed));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /H:W differs from data\/software\/enrichment\.json \(1 row\)/);
+  // A:F: a main description, and an alternative description that only reaches other_descriptions (PyRoki).
+  assert.notEqual((await runExportCli(tab(rows, (v) => { v[2][2] = `${v[2][2]} (edited)`; }))).status, 0, 'a changed list description fails');
+  const pyroki = await runExportCli(tab(rows, (v) => {
+    const i = v.findIndex((row, k) => k > 0 && row[0] === 'PyRoki' && row[2] === livePreview.rows.find((x) => x.name === 'PyRoki').other_descriptions[0]);
+    assert.ok(i > 0, 'the merged PyRoki row');
+    v[i][2] = `${v[i][2]} Updated.`;
+  }));
+  assert.notEqual(pyroki.status, 0, 'a changed alternative description fails');
+  assert.match(pyroki.stderr, /directory of this export differs from data\/preview\/software\.json/);
+});
+
+test('refresh contract: the command runs from a checkout path with spaces and a question mark', { skip: !published }, async () => {
+  const { mkdtempSync, mkdirSync, cpSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const base = mkdtempSync(`${tmpdir()}/sw-path-`);
+  const repo = `${base}/Why Humanoid? copy`;
+  try {
+    for (const d of ['tools', 'data/preview', 'data/software', 'server']) mkdirSync(`${repo}/${d}`, { recursive: true });
+    cpSync(new URL('../server/src', import.meta.url), `${repo}/server/src`, { recursive: true });
+    for (const f of ['tools/export-software.mjs', 'tools/software-review.json', 'data/preview/software.json', 'data/software/atlas.json', 'data/software/enrichment.json']) cpSync(new URL(`../${f}`, import.meta.url), `${repo}/${f}`);
+    const missing = await runExportCli(null, { cwd: repo, script: `${repo}/tools/export-software.mjs`, from: `${base}/does-not-exist.json` });
+    assert.notEqual(missing.status, 0, 'a missing export is read and fails, not silently skipped');
+    const ok = await runExportCli(enrichedTab(read('data/software/enrichment.json').rows, { dir: liveDirectory }), { cwd: repo, script: `${repo}/tools/export-software.mjs` });
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.match(ok.stdout, /Software is current with this export/);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
   }
 });
