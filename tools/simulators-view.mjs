@@ -89,7 +89,7 @@ ${runtime ? `<p class="sources"><a href="${escape(runtime[0])}">${escape(runtime
   return `<div class="page simulators-lab">${hero
     .replace('<div id="engine-grid" class="engine-grid"></div>', `<div id="engine-grid" class="engine-grid">${cards}</div>`)
     .replaceAll('./assets/', '/simulators/assets/')
-    .replaceAll('./native/', '/simulators/labs/native/')}
+    .replaceAll('./native/', '/simulators/labs/native/').trim()}
 <section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · <a href="https://github.com/knmcguire/best-of-robot-simulators">Best of Robot Simulators</a> · <a href="https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place">Google AI Studio pick-and-place demo</a></p></section>
 </div>`;
 }

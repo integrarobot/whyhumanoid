@@ -39,29 +39,25 @@ function createView() {
   }).observe(mount);
 }
 
-function addModelGeometry() {
+function addGeometry(geometry) {
   const material = new THREE.MeshStandardMaterial({ color: 0x71d8d1, metalness: .45, roughness: .36 });
   const head = new THREE.MeshStandardMaterial({ color: 0xffc28b, metalness: .38, roughness: .4 });
-  for (let geometry = 1; geometry < model.ngeom; geometry++) {
-    const dimensions = model.geom_size.subarray(geometry * 3, geometry * 3 + 3);
-    const name = engine.mj_id2name(model, engine.mjtObj.mjOBJ_GEOM.value, geometry);
-    const shape = model.geom_type[geometry];
+  for (const { index, shape, size, name } of geometry) {
     let part;
-    if (shape === engine.mjtGeom.mjGEOM_CAPSULE.value) {
-      part = new THREE.CapsuleGeometry(dimensions[0], 2 * dimensions[1], 8, 14);
+    if (shape === "mjGEOM_CAPSULE") {
+      part = new THREE.CapsuleGeometry(size[0], 2 * size[1], 8, 14);
       part.rotateX(Math.PI / 2);
     }
-    if (shape === engine.mjtGeom.mjGEOM_SPHERE.value) part = new THREE.SphereGeometry(dimensions[0], 24, 16);
-    if (shape === engine.mjtGeom.mjGEOM_BOX.value) part = new THREE.BoxGeometry(...Array.from(dimensions, (value) => 2 * value));
+    if (shape === "mjGEOM_SPHERE") part = new THREE.SphereGeometry(size[0], 24, 16);
+    if (shape === "mjGEOM_BOX") part = new THREE.BoxGeometry(...size.map((value) => 2 * value));
     if (!part) continue;
     const mesh = new THREE.Mesh(part, name === "head" ? head : material);
-    mesh.userData.geometry = geometry;
+    mesh.userData.geometry = index;
     robot.add(mesh);
   }
 }
 
-function present() {
-  const poses = data.geom_xpos, orientations = data.geom_xmat;
+function updateGeometry(poses, orientations) {
   const matrix = new THREE.Matrix4();
   for (const mesh of robot?.children ?? []) {
     const k = mesh.userData.geometry;
@@ -75,12 +71,16 @@ function present() {
     );
     mesh.quaternion.setFromRotationMatrix(matrix);
   }
+  renderer?.render(scene, camera);
+}
+
+function present() {
+  updateGeometry(data.geom_xpos, data.geom_xmat);
   find("time").textContent = `${data.time.toFixed(2)} s`;
   find("height").textContent = `${data.xpos[3 * torso + 2].toFixed(2)} m`;
   const upright = Math.max(-1, Math.min(1, data.xmat[9 * torso + 8]));
   find("tilt").textContent = `${Math.round(Math.acos(upright) * 180 / Math.PI)}°`;
   find("contacts").textContent = data.ncon;
-  renderer?.render(scene, camera);
 }
 
 function resetPose() {
@@ -92,9 +92,7 @@ function resetPose() {
 }
 
 async function initialize() {
-  try { createView(); } catch (error) {
-    mount.textContent = "WebGL 2 is required to see the humanoid. Engine telemetry is available below.";
-  }
+  await preview;
   const [loaded, response] = await Promise.all([loadEngine(), fetch(new URL("humanoid.xml", import.meta.url))]);
   if (!response.ok) throw new Error("The model could not be loaded.");
   engine = loaded;
@@ -107,7 +105,6 @@ async function initialize() {
     const velocity = model.jnt_dofadr[joint];
     return { position, velocity, initial: model.qpos0[position] };
   });
-  if (renderer) addModelGeometry();
   resetPose();
   find("status").textContent = `MuJoCo ${engine.mj_versionString()} · live in browser`;
 }
@@ -118,6 +115,19 @@ function setActive(active) {
   run.disabled = active;
   reset.disabled = !model;
 }
+
+const preview = (async () => {
+  try {
+    const response = await fetch(new URL("humanoid-initial-pose.json", import.meta.url));
+    if (!response.ok) throw new Error("The initial pose could not be loaded.");
+    const initial = await response.json();
+    createView();
+    addGeometry(initial.geometry);
+    updateGeometry(initial.positions, initial.orientations);
+  } catch (error) {
+    mount.textContent = "The 3D preview is unavailable. The engine can still run and report telemetry below.";
+  }
+})();
 
 force.addEventListener("input", () => { find("force-value").textContent = `${force.value} N`; });
 run.addEventListener("click", async () => {
@@ -142,6 +152,7 @@ run.addEventListener("click", async () => {
         }
         engine.mj_step(model, data);
       }
+      engine.mj_forward(model, data);
       present();
       if (data.time < 2) animation = requestAnimationFrame(renderRun);
       else {
