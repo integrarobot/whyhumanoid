@@ -1,0 +1,198 @@
+#!/usr/bin/env node
+// Software explorer, profiles and comparison (Javier, 30 Nov 2026): the public snapshot of the Software tab's additive
+// enrichment block H:W (task and type classification, the ten reviewed resource profiles) joined to the published
+// directory (data/preview/software.json) and to the reviewed reading in tools/software-review.json (task definitions and
+// the comparison). Software is free in full.
+//
+//   node --no-warnings tools/export-software.mjs --from <private export> [--exported-at <ISO>]
+//       Read the enrichment block of the workbook export, validate it against the canonical directory of the same export
+//       (which must equal the committed data/preview/software.json: run export-database --only software first), and
+//       write data/software/enrichment.json (the block's cells, all public) and data/software/atlas.json.
+//   node --no-warnings tools/export-software.mjs
+//       Rebuild data/software/atlas.json from the committed enrichment.json (no workbook needed).
+//   node --no-warnings tools/export-software.mjs --check
+//       Rebuild in memory and fail if the committed atlas differs or any invariant breaks (CI).
+//
+// Matching is by exact list, name and URL, never by a row position. A task or type is an editorial classification of a
+// catalogue description, not a primary-source verification; a profile's sources are citations, not an independent
+// performance verification. The catalogue entry keeps its own type (a company stays a company); a reviewed profile has
+// its own type, and type filters may use either.
+
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { DATASETS } from '../server/src/datasets.js';
+import { normalizeTab } from '../server/src/import/normalize.js';
+import {
+  ACCESS_TAGS, ENRICHMENT_HEADERS, FACT_KINDS, FACT_SECTIONS, RELATION_CLASSES, RESOURCE_TYPES, ROBOT_RELATIONSHIPS,
+  SCOPE_RELATIONSHIPS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment,
+} from '../server/src/catalogue/software-enrichment.js';
+
+const root = new URL('../', import.meta.url);
+const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
+const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
+const ENRICHMENT = 'data/software/enrichment.json';
+const ATLAS = 'data/software/atlas.json';
+export const EXPECTED_PROFILES = 10;
+const DIRECTORY_KEYS = ['list', 'name', 'url', 'description', 'group', 'canonical'];
+const sameDirectoryRow = (a, b) => DIRECTORY_KEYS.every((k) => (a[k] ?? null) === (b[k] ?? null));
+
+// The atlas from its three inputs. Throws on any broken invariant.
+export function buildSoftwareAtlas({ preview, enrichment, review }) {
+  const entries = preview.rows;
+  const rows = enrichment ? enrichment.rows.map((cells, i) => ({ sheetRow: null, cells, index: i })) : [];
+  if (enrichment && JSON.stringify(enrichment.headers) !== JSON.stringify(ENRICHMENT_HEADERS)) throw new Error(`${ENRICHMENT}: headers differ from the contract`);
+  const { records, byEntry } = readSoftwareEnrichment(rows, entries);
+  const problems = [];
+
+  // Review file: the tasks are exactly the contract's, in its order.
+  if (JSON.stringify(review.tasks.map((t) => t.id)) !== JSON.stringify(TASK_IDS)) problems.push('tools/software-review.json: tasks differ from the contract task ids');
+  for (const t of review.tasks) if (!t.label || !t.definition) problems.push(`task ${t.id}: label and definition are required`);
+
+  const profilesById = new Map();
+  const outEntries = entries.map((e, i) => {
+    const r = byEntry.get(i) ?? null;
+    const p = r?.profile ?? null;
+    if (p) profilesById.set(p.id, { record: r, entry: e });
+    return {
+      key: r?.id ?? null,
+      list: e.list,
+      name: e.name,
+      url: e.url,
+      description: e.description ?? null,
+      group: e.group ?? null,
+      canonical: e.canonical !== false,
+      ...(e.canonical === false ? { canonical_list: e.canonical_list, canonical_name: e.canonical_name } : {}),
+      also_listed_as: e.also_listed_as ?? [],
+      other_names: e.other_names ?? [],
+      other_descriptions: e.other_descriptions ?? [],
+      other_groups: e.other_groups ?? [],
+      reviewed: Boolean(r),
+      task_ids: r ? r.task_ids : [],
+      resource_type: r ? r.resource_type : null,
+      basis: r ? r.basis : null,
+      reviewed_at: r?.reviewed_at ?? null,
+      profile: p ? p.id : null,
+      profile_type: p ? p.filter_type : null,
+      profile_task_ids: p ? p.task_ids : [],
+      access_tags: p ? p.access_tags : [],
+      robots: p ? p.robot_relations.map((x) => ({ robot: x.robot, relationship: x.relationship, classes: ROBOT_RELATIONSHIPS[x.relationship].classes })) : [],
+    };
+  });
+
+  const profiles = [...profilesById.values()].map(({ record, entry }) => ({
+    ...record.profile,
+    enrichment_id: record.id,
+    reviewed_at: record.reviewed_at,
+    catalogue: { list: entry.list, name: entry.name, url: entry.url, description: entry.description ?? null, group: entry.group ?? null, resource_type: record.resource_type, task_ids: record.task_ids },
+  })).sort((a, b) => a.name.localeCompare(b.name));
+  if (enrichment && profiles.length !== EXPECTED_PROFILES) problems.push(`expected exactly ${EXPECTED_PROFILES} reviewed profiles, found ${profiles.length}`);
+
+  // Comparisons: profiles of one reviewed group; every cited source resolves to a profile source or a listed one.
+  // Without the enrichment block there are no profiles, so no comparison can be built: the directory is still complete.
+  const groups = enrichment ? review.comparison_groups ?? [] : [];
+  for (const g of groups) for (const id of g.profile_ids) if (!profilesById.has(id)) problems.push(`comparison group ${g.id}: no profile ${id}`);
+  const comparisons = (enrichment ? review.comparisons ?? [] : []).map((c) => {
+    const g = groups.find((x) => x.id === c.group);
+    if (!g) problems.push(`comparison ${c.id}: unknown group ${c.group}`);
+    if (c.profile_ids.length < 2 || c.profile_ids.length > 3) problems.push(`comparison ${c.id}: compares 2 or 3 profiles`);
+    for (const id of c.profile_ids) if (!g?.profile_ids.includes(id)) problems.push(`comparison ${c.id}: ${id} is outside the ${c.group} group`);
+    const own = new Map((c.sources ?? []).map((s) => [s.id, s]));
+    const resolve = ([owner, id], where) => {
+      const s = owner === 'comparison' ? own.get(id) : profilesById.get(owner)?.record.profile.sources.find((x) => x.id === id);
+      if (!s) { problems.push(`comparison ${c.id}, ${where}: source ${owner}/${id} does not resolve`); return null; }
+      return { owner, id, url: s.url, title: s.title, accessed: s.accessed, locator: s.locator };
+    };
+    const cites = (list, where) => (list ?? []).map((x) => resolve(x, where)).filter(Boolean);
+    for (const r of c.rows) {
+      for (const id of c.profile_ids) {
+        const cell = r.cells[id];
+        if (!cell?.text) problems.push(`comparison ${c.id}: row "${r.criterion}" has no cell for ${id}`);
+        else if (!r.editorial && !cell.cites?.length) problems.push(`comparison ${c.id}: row "${r.criterion}", ${id} cites no source`);
+      }
+      for (const id of Object.keys(r.cells)) if (!c.profile_ids.includes(id)) problems.push(`comparison ${c.id}: row "${r.criterion}" has a cell for ${id}, outside the comparison`);
+    }
+    return {
+      ...c,
+      decision: c.decision.map((d, i) => ({ ...d, cites: cites(d.cites, `decision ${i + 1}`) })),
+      rows: c.rows.map((r) => ({ ...r, cells: Object.fromEntries(c.profile_ids.map((id) => [id, { text: r.cells[id]?.text ?? '', cites: cites(r.cells[id]?.cites, `${r.criterion}/${id}`) }])) })),
+      version_notes: c.version_notes.map((n, i) => ({ ...n, cites: cites(n.cites, `version note ${i + 1}`) })),
+    };
+  });
+
+  const canon = outEntries.filter((e) => e.canonical);
+  const taskSet = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
+  const countBy = (ids, test) => ids.map((id) => ({ id, count: canon.filter((e) => test(e, id)).length }));
+  const tasks = review.tasks.map((t) => ({ ...t, count: canon.filter((e) => taskSet(e).has(t.id)).length }));
+  const types = countBy(Object.keys(RESOURCE_TYPES), (e, id) => e.resource_type === id || e.profile_type === id).map((t) => ({ ...t, label: RESOURCE_TYPES[t.id] }));
+  const robots = [...new Set(outEntries.flatMap((e) => e.robots.map((r) => r.robot)))].sort().map((robot) => ({ robot, count: canon.filter((e) => e.robots.some((r) => r.robot === robot)).length }));
+  if (problems.length) throw new Error(`Software atlas: ${problems.length} problem${problems.length === 1 ? '' : 's'}:\n- ${problems.join('\n- ')}`);
+
+  return {
+    note: 'Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.',
+    snapshot: enrichment?.snapshot ?? null,
+    directory_snapshot: preview.snapshot,
+    reviewed_at: review.reviewed_at,
+    counts: {
+      memberships: outEntries.length,
+      entries: canon.length,
+      reviewed: outEntries.filter((e) => e.reviewed).length,
+      not_reviewed: outEntries.filter((e) => !e.reviewed).length,
+      with_task: canon.filter((e) => taskSet(e).size).length,
+      without_task: canon.filter((e) => !taskSet(e).size).length,
+      type_unknown: canon.filter((e) => !e.resource_type || e.resource_type === 'unknown').length,
+      profiles: profiles.length,
+    },
+    tasks,
+    types,
+    access_tags: Object.entries(ACCESS_TAGS).map(([id, label]) => ({ id, label, count: canon.filter((e) => e.access_tags.includes(id)).length })),
+    relation_classes: Object.entries(RELATION_CLASSES).map(([id, label]) => ({ id, label, count: canon.filter((e) => e.robots.some((r) => r.classes.includes(id))).length })),
+    relationships: Object.entries(ROBOT_RELATIONSHIPS).map(([id, v]) => ({ id, ...v })),
+    robots,
+    fact_sections: Object.entries(FACT_SECTIONS).map(([id, label]) => ({ id, label })),
+    fact_kinds: Object.entries(FACT_KINDS).map(([id, label]) => ({ id, label })),
+    scope_relationships: Object.entries(SCOPE_RELATIONSHIPS).map(([id, label]) => ({ id, label })),
+    groups,
+    entries: outEntries,
+    profiles,
+    comparisons,
+  };
+}
+
+const json = (v) => `${JSON.stringify(v, null, 1)}\n`;
+const readInputs = () => ({ preview: read('data/preview/software.json'), enrichment: read(ENRICHMENT), review: read('tools/software-review.json') });
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  if (arg('--from')) {
+    const exported = JSON.parse(readFileSync(arg('--from'), 'utf8'));
+    const spec = DATASETS.find((d) => d.id === 'software');
+    const values = exported[spec.tab];
+    if (!values) throw new Error(`--from: no "${spec.tab}" tab in the export`);
+    const preview = read('data/preview/software.json');
+    // The directory of this export must be the published one, row for row.
+    const tab = normalizeTab(spec, values);
+    const fresh = tab.rows.map((r) => r.data);
+    const differ = fresh.length !== preview.rows.length || fresh.some((r, i) => !sameDirectoryRow(r, preview.rows[i]));
+    if (differ) throw new Error('The directory of this export differs from data/preview/software.json: run export-database --only software with the same export first.');
+    const rows = enrichmentRowsFromValues(values);
+    if (!rows) throw new Error('This export has no Software enrichment block (H:W).');
+    const enrichment = { note: 'Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.', snapshot: arg('--exported-at') ?? new Date().toISOString(), headers: ENRICHMENT_HEADERS, rows: rows.map((r) => r.cells) };
+    const atlas = buildSoftwareAtlas({ preview, enrichment, review: read('tools/software-review.json') });
+    mkdirSync(new URL('data/software/', root), { recursive: true });
+    writeFileSync(new URL(ENRICHMENT, root), json(enrichment));
+    writeFileSync(new URL(ATLAS, root), json(atlas));
+    console.log(`Software: ${rows.length} enrichment rows, ${atlas.counts.reviewed} of ${atlas.counts.memberships} memberships classified, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
+  } else if (!existsSync(new URL(ENRICHMENT, root)) && !existsSync(new URL(ATLAS, root))) {
+    // Two-phase migration (Codex, 30 Nov 2026): the reader ships first; the snapshot follows once the workbook block is
+    // restored and read with --from. Until then nothing is published and there is nothing to check.
+    console.log(`${ENRICHMENT} and ${ATLAS} are not published yet: nothing to check (the workbook enrichment block is read with --from).`);
+  } else {
+    const atlas = buildSoftwareAtlas(readInputs());
+    if (process.argv.includes('--check')) {
+      const committed = readFileSync(new URL(ATLAS, root), 'utf8');
+      if (committed !== json(atlas)) { console.error(`${ATLAS} is out of date: run node --no-warnings tools/export-software.mjs`); process.exit(1); }
+      console.log(`${ATLAS} is current: ${atlas.counts.entries} entries (${atlas.counts.memberships} list memberships), ${atlas.counts.reviewed} classified, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
+    } else {
+      writeFileSync(new URL(ATLAS, root), json(atlas));
+      console.log(`Wrote ${ATLAS}.`);
+    }
+  }
+}

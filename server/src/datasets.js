@@ -10,6 +10,7 @@ import { HUMANOIDS_FIELDS } from './humanoids-fields.js';
 import editorial from './editorial/humanoids.json' with { type: 'json' };
 import { scrubEditorial } from './data-atlas/atlas.js';
 import { PUBLIC_DATE_HEADERS } from './public-dates.js';
+import { LIST_HEADERS as SOFTWARE_LIST_HEADERS, SOFTWARE_HEADERS, enrichmentRowsFromValues, readSoftwareEnrichment } from './catalogue/software-enrichment.js';
 import { INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators } from './integrators/catalogue.js';
 import { COMPONENT_BASE_HEADERS, COMPONENT_FIELDS, COMPONENT_HEADERS, COMPONENT_WITHHELD, scrubComponentText, selectProducts, selectSoftware } from './components/catalogue.js';
 import { DATASET_ACCESS, PREVIEW_ROWS, categoryOfDataset, isFreeDataset, publicFieldsFor } from './access/matrix.js';
@@ -249,7 +250,16 @@ export const DATASETS = [
     title: 'Software and world models',
     description: 'Robot foundation models, VLA models, world models and robotics software.',
     kind: 'lists',
-    headers: ['SOFTWARE', 'URL', 'DESCRIPTION', '', 'WORLD MODEL', 'URL'],
+    // Since 30 Nov 2026 the tab also carries the additive enrichment block H:W (task and type classification and the
+    // ten reviewed resource profiles, server/src/catalogue/software-enrichment.js). The six list columns are read as
+    // before; the tab without the block stays valid. The block is validated on every import (exact list, name and URL
+    // matches, JSON shape, vocabularies, sources); its public form is data/software/ (tools/export-software.mjs).
+    headers: SOFTWARE_HEADERS,
+    formerHeaders: [SOFTWARE_LIST_HEADERS],
+    enrichment: (values, entries) => {
+      const rows = enrichmentRowsFromValues(values);
+      return rows ? readSoftwareEnrichment(rows, entries) : null;
+    },
     lists: [
       { list: 'software', columns: { name: 0, url: 1, description: 2 } },
       { list: 'world_model', columns: { name: 4, url: 5 } },

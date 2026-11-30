@@ -49,6 +49,9 @@ export function normalizeTab(spec, values) {
   block.rows.forEach(({ row, sheetRow }) => {
     if (!(row ?? []).some((v) => String(v ?? '').trim() !== '')) return; // empty rows do not count
     if (spec.kind === 'lists') {
+      // Only the list columns make a list row: a row filled only in another block of the tab (the Software enrichment
+      // block H:W, 30 Nov 2026) does not move the rank of the list rows below it.
+      if (!spec.lists.some((def) => Object.values(def.columns).some((c) => String(row?.[c] ?? '').trim() !== ''))) return;
       rank += 1;
       for (const def of spec.lists) {
         const name = cell(row, def.columns.name);
@@ -100,6 +103,17 @@ export function normalizeTab(spec, values) {
     items.splice(0, items.length, ...c.items);
     reconciliation = c.reconciliation;
   }
+  // Additive blocks validated against the canonical entries (Software enrichment, 30 Nov 2026): any problem stops the
+  // import, like header drift. Nothing of the block is stored in the database; its public form is a static snapshot.
+  let enrichment = null;
+  if (spec.enrichment) {
+    try {
+      const e = spec.enrichment(values, items.map((x) => x.data));
+      enrichment = e ? { rows: e.records.length, profiles: e.records.filter((r) => r.profile).length, entries_enriched: e.byEntry.size } : null;
+    } catch (error) {
+      throw new ImportError(`Tab "${spec.tab}": ${error.message}`);
+    }
+  }
 
   const seen = new Set();
   for (const item of items) {
@@ -133,5 +147,6 @@ export function normalizeTab(spec, values) {
     warnings,
     review,
     reconciliation,
+    ...(enrichment ? { enrichment } : {}),
   };
 }
