@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261130-2137-calvin-laboratorio-ampliado",
+  "tarea": "Añadir funciones al laboratorio de Calvin publicado en Why Humanoid?",
+  "origen": "Javier Martín",
+  "fecha": "2026-11-30T21:37:58+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Empujes en cuatro direcciones con fuerza y duración ajustables. Se puede ejecutar un pulso, dos pulsos o un ensayo sin empuje. Una flecha muestra cuándo actúa la fuerza.",
+    "Comparación con cero entrada motora y con mantenimiento de ángulos, partiendo de la misma pose y aplicando el mismo empuje en ambos casos.",
+    "Pausa, reanudación, repetición, línea temporal, gráficas de fuerza, altura e inclinación, tabla de resultados y exportación JSON. Al iniciar desde móvil, el visor aparece en pantalla."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Laboratorio público de Calvin",
+      "url": "https://whyhumanoid.com/simulators/#humanoid"
+    },
+    {
+      "etiqueta": "PR 294",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/294"
+    },
+    {
+      "etiqueta": "Comprobaciones del PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46506733800"
+    },
+    {
+      "etiqueta": "Publicación de GitHub Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46507723157"
+    }
+  ],
+  "despliegue": [
+    "PR 294 fusionado desde 1e92be365bf6cf982dbbce07e779656596343c2a en b9e2571494051997460aa4b9d05797c12cabc251. CI y GitHub Pages correctos. URL pública devuelve 200 y coinciden las huellas SHA-256 de los seis recursos comprobados."
+  ],
+  "verificaciones": [
+    "Chrome en producción ejecutó MuJoCo 4.0.1. Dos pulsos hacia atrás de 310 N y 120 ms produjeron 74,4 N·s y 401 muestras en cada modo. El desplazamiento final fue 0,836 m con entrada cero y 1,610 m al mantener ángulos. El ensayo sin empuje devolvió 0 N·s.",
+    "Verificados en producción la pausa, reanudación, inspección con teclado, repetición, cambio de gráfica, descarga y reinicio del visor. Anchos de 320, 390, 768 y 1440 px sin errores ni desbordamiento de página. Confirmado que al iniciar en móvil se muestra el visor.",
+    "Verificadas las huellas del modelo XML de MuJoCo y de la ilustración de Calvin. La comparación funciona también con WebGL desactivado, comprobado en local."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Entrega publicada y verificada. Se incorpora al seguimiento habitual del sitio."
+}
