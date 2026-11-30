@@ -1,0 +1,81 @@
+{
+  "id": "WH-20261130-1239-components-clasificacion-mecanica-con-fi",
+  "tarea": "Components: clasificación mecánica con filtros combinables, relaciones documentadas entre componentes y robots en las dos direcciones (web, API y MCP) y alta de Rollvis RVI por ID, sin sustituir el catálogo.",
+  "origen": "Javier (plan de Components del 30/11/2026), con las pestañas Component Classification y Component Robot Relations escritas en el maestro por Codex; revisiones y despliegues de Codex.",
+  "fecha": "2026-11-30T12:39:29+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Código, PR 269. Cabeza revisada bf5f5c8, merge 13a3da1.\n- Dos pestañas opcionales del maestro, con lector y validador comunes al Worker y a las herramientas (server/src/components/links.js).\n  - Clasificación: tipo de producto, mecanismo de transmisión dominante y movimiento de salida, como facetas independientes. Las etapas solo se registran si la fuente las nombra. «unknown» y «not_applicable» son valores distintos.\n  - Relaciones: documented_use exige pieza, robot del catálogo y prueba concreta. mechanism_only no nombra pieza. unverified e internal nunca salen a ningún lector. No valen como prueba la página de producto ni el artículo de EMAG.\n- Líneas de especificación: siete campos siguen siendo válidos; «| variant | qualifier» es opcional, con repeated_peak incluido. La comparación no junta regímenes distintos. Nueva clase screw (prefijo SCR).",
+    "Importación sin sustituir el catálogo:\n- La importación completa salta una pestaña opcional ausente y conserva lo que hay en D1.\n- Ámbitos nuevos: component-links y component-links-products.\n- component-links-products lleva component_ids (de 1 a 50) y solo añade o sustituye esos productos. No elimina nada y valida el conjunto resultante.\n- Falla cerrado si los IDs faltan o son nulos.\n- La disponibilidad del checkout cuenta solo las pestañas obligatorias.",
+    "Acceso, API y MCP:\n- Públicas: las tres facetas y las relaciones publicadas. De pago: etapas, fuente y fecha de la clasificación.\n- Las filas de hardware de la vista previa, de la API y de get_rows (MCP) llevan las tres facetas, unidas solo desde los valores públicos de la clasificación y nunca desde la fila del producto.\n- public_fields de hardware las declara en la vista previa, en get_rows, en /v1/access y en la lista de datasets.\n- /v1/relations y get_relations añaden component_robot.",
+    "Web:\n- En el explorador de Components, filtros «Product type» y «Transmission mechanism», combinables con los anteriores y guardados en la dirección: recarga, atrás, borrar y estado vacío accesible.\n- En la ficha de producto, «Mechanical classification». Los suscriptores ven además las etapas y la fuente.\n- Fichas de producto y de robot: «Documented use in robots» y «Documented components», con enlaces en el HTML sin JavaScript.",
+    "Datos, PR 270. Cabeza 23db254, merge 112fbf2, solo datos más la prueba de recuento.\n- data/components/classification.json: cuatro productos (CMP-ACT-001, CMP-RED-001, CMP-RED-003, CMP-SCR-001).\n- data/components/robot-relations.json: CRR-001, D455 (CMP-VIS-001) en el Unitree G1 (138), modificación de investigación de SaPaVe.\n- Rollvis RVI (CMP-SCR-001) añadido solo por ID: 52 productos públicos; las 51 filas anteriores sin cambios, con PX-6AX; ninguno del lote sin revisar.\n- Fabricante revisado Rollvis SA y su página /companies/rollvis-sa/.\n- Páginas, gráfico de evolución, sitio y app regenerados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "Rollvis RVI (CMP-SCR-001)",
+      "url": "https://whyhumanoid.com/components/cmp-scr-001/"
+    },
+    {
+      "etiqueta": "Intel RealSense D455 (CMP-VIS-001)",
+      "url": "https://whyhumanoid.com/components/cmp-vis-001/"
+    },
+    {
+      "etiqueta": "Unitree G1",
+      "url": "https://whyhumanoid.com/humanoids/unitree-g1-138/"
+    },
+    {
+      "etiqueta": "Clasificación pública",
+      "url": "https://whyhumanoid.com/data/components/classification.json"
+    },
+    {
+      "etiqueta": "Relaciones públicas",
+      "url": "https://whyhumanoid.com/data/components/robot-relations.json"
+    },
+    {
+      "etiqueta": "PR 269 (código)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/269"
+    },
+    {
+      "etiqueta": "PR 270 (datos)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/270"
+    },
+    {
+      "etiqueta": "Simulación PROD",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46408519432"
+    },
+    {
+      "etiqueta": "Importación PROD",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46409295832"
+    },
+    {
+      "etiqueta": "Pages de 112fbf2",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46410993372"
+    }
+  ],
+  "despliegue": [
+    "Código: PR 269 fusionado solo en la cabeza aprobada bf5f5c871473e998767bfb79b48a0d91501a317a, tras CI 46406835641 correcto. Merge 13a3da1448e1944d6393185cb28c403cde77a877.\n- Bundles de la fusión con esbuild 0.27.7, iguales a los de Codex y a su simulación de Wrangler:\n  - PROD: 1.639.753 bytes, f730cd89…3a14;\n  - TEST: 1.525.051 bytes, 434b8f22…bd1c.",
+    "Worker desplegado por Codex, activo al 100 %, con bindings y runtime iguales a la versión anterior y ocho comprobaciones de humo correctas en cada uno:\n- TEST: versión c876c477-2cf3-431d-86b1-7a599bb71cc5;\n- PROD: versión ea54c99b-1a02-4b28-9c05-0a79821490a5.",
+    "Libro maestro escrito y releído por Codex:\n- Components AO20, AO23 y AO25 (especificaciones con variante y calificador) y A66:AS66 (Rollvis);\n- Component Classification A1:H5;\n- Component Robot Relations A1:M2.\nNada más cambia. Mi exportación nueva solo difiere en esas filas.",
+    "Importaciones desde main 13a3da1, ámbito component-links-products, IDs CMP-ACT-001, CMP-RED-001, CMP-RED-003 y CMP-SCR-001:\n- TEST 46408189082: rechazada por Google IAM (condición de atributo del entorno test) antes de llegar a D1. Los permisos no se tocaron.\n- Simulación PROD 46408519432: HTTP 200 y 0 avisos. Hardware +1/~3/-0 con 48 sin cambios; clasificación +4; relaciones +1; ningún otro conjunto; 106 escrituras estimadas.\n- Margen de D1: la única importación real del día (benchmarks, 46400134279) escribió unas 28.010 filas; quedaban unas 72.000 de 100.000. Cálculo a partir de los registros, no del panel.\n- Importación PROD 46409295832: el mismo resultado que la simulación, con hardware 52, clasificación 4 y relaciones 1.",
+    "Datos: PR 270 fusionado solo en la cabeza aprobada 23db254787f926a0e003d29ec7bb850ec2dbb82d, tras CI 46410222831 correcto. Merge 112fbf2b19e2efb31e26ffd1278c8380313da019; Pages 46410993372 correcto."
+  ],
+  "verificaciones": [
+    "API de producción tras la importación:\n- La vista previa de hardware tiene los mismos IDs, el mismo orden y los mismos valores públicos que data/preview/hardware.json; las facetas están en los cuatro productos.\n- La vista previa de la clasificación es igual a classification.json.\n- /v1/relations/preview solo contiene CRR-001.\n- Las filas completas de hardware, clasificación y relaciones dan 401 sin credencial.\n- Component software no lleva facetas.\n- MCP: get_rows devuelve CMP-SCR-001 con las facetas, y component_robot de get_relations coincide con la API.",
+    "Web publicada:\n- Los JSON públicos son idénticos byte a byte a main.\n- Las páginas de CMP-SCR-001, CMP-VIS-001, el Unitree G1 y Rollvis SA dan 200, con los enlaces recíprocos en el HTML.",
+    "Pruebas:\n- server/test/components-links.test.js: 10 de 10, con la paridad de facetas y la de public_fields en las cuatro superficies.\n- tools/test-component-links.mjs: 2 de 2.\n- Los 23 pasos de ci.yml pasan en local con las cabezas de las dos PR.\n- export-component-links --check --from con la exportación nueva: correcto.",
+    "Recibo de producción independiente de Codex (30/11/2026):\n- Navegador a 1366 × 900 y 390 × 844:\n  - 52 tarjetas por defecto;\n  - las dos facetas combinadas con un filtro anterior;\n  - recarga y atrás, estado vacío y borrar;\n  - sin desbordamiento horizontal.\n- Las combinaciones de CubeMars, cicloidal (Nabtesco) y Rollvis dan los IDs exactos.\n- Las cuatro fichas estáticas muestran las etiquetas públicas exactas.\n- Sin JavaScript se ven los enlaces D455 y G1 y la fuente SaPaVe, con el alcance de modificación de investigación.\n- La dirección de PX-6AX sigue dando 200.\n- CRR-001 es la única relación publicada.\n- El JSON público, la API HTTP y un cliente MCP real coinciden en las cuatro clasificaciones.\n- Los campos públicos de las 51 filas anteriores coinciden con la base.\n- El hardware completo sin credencial da 401, y los detalles opcionales de la clasificación no son públicos."
+  ],
+  "pendientes": [
+    "La importación de datos en TEST desde main sigue rechazada por la condición de atributo de Google IAM para el entorno test. Cambiarla es una decisión de permisos que no se tomó aquí.",
+    "El libro tiene 14 productos de Components sin revisar que siguen sin publicar. Mientras el libro y el catálogo publicado difieran, solo se publica por ID; nunca con el ámbito components ni con una importación completa.",
+    "La PR 266 (verify-software lee el atlas a través del navegador) sigue pendiente de revisión, aparte de esta entrega."
+  ],
+  "siguiente_accion": "Codex registra su aviso y Javier confirma la recepción. Cada nueva clasificación o relación se publica con component-links. Cada producto nuevo revisado se publica por ID con component-links-products y --add-ids, según el README."
+}
