@@ -1,0 +1,49 @@
+{
+  "id": "WH-20261130-2042-simulators-publicado",
+  "tarea": "Simulators: nueva sección pública /simulators/ con laboratorios que funcionan en el navegador, salidas grabadas de motores etiquetadas como tales y perfiles de 12 simuladores. Incluye la migración de la pestaña Software del maestro, con importación acotada a producción y Worker actualizado.",
+  "origen": "Javier (petición de sacar Simulators del borrador y publicar las experiencias que funcionan, 30/11/2026), con la PR 280 de Codex y su señal de publicación sobre la cabeza revisada.",
+  "fecha": "2026-11-30T20:42:56+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "PR 280 de Codex (rama codex/simulators-laboratory), publicada sin mezclar otras PR ni derechos de publicación de simuladores propietarios:\n- /simulators/ y perfiles de 12 simuladores, más /simulators/compare/isaac-sim-vs-genesis/;\n- laboratorios en el navegador: MuJoCo con la figura de Calvin, UAIbot, BamBot y Reachy;\n- salidas grabadas, etiquetadas como tales: Genesis y Gazebo (fricción), Newton y Robotic World Model;\n- Isaac Sim, Lucky Engine, ABB RobotStudio y Simulink figuran como acceso del proveedor, sin ejecución aquí.",
+    "Wandercraft Calvin: la ilustración original de Claude de la PR 243 (SVG 2D de tools/components-view.mjs, merge 993282f) se adapta para dibujar la figura. La dinámica es la del humanoide genérico de ejemplo de MuJoCo, declarada aparte en la página. No es un modelo físico de Calvin ni un comportamiento validado por el fabricante.",
+    "Software: Isaac Sim, Genesis y Gazebo, con sus perfiles y su comparación, pasan a Simulators. Las direcciones antiguas /software/isaac-sim/, /software/genesis/, /software/gazebo/ y /software/compare/isaac-sim-vs-genesis/ redirigen a sus equivalentes en /simulators/.",
+    "Maestro: Codex migró la pestaña Software con el conector nativo de Google Sheets y lo releyó, y creó la pestaña Simulators (12 perfiles y 2 recursos). Software conserva 132 entradas canónicas, 135 pertenencias a lista y 8 perfiles.",
+    "Worker: la matriz de acceso añade la categoría Simulators, gratuita y servida desde data/simulators/atlas.json; el MCP y la CLI añaden el atlas simulators."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Simulators",
+      "url": "https://whyhumanoid.com/simulators/"
+    },
+    {
+      "etiqueta": "PR 280",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/280"
+    },
+    {
+      "etiqueta": "Pages de 68a9809",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46496248071"
+    },
+    {
+      "etiqueta": "Importación acotada de Software",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46496853101"
+    }
+  ],
+  "despliegue": [
+    "Cabezas anteriores descartadas para publicar:\n- a516464 falló en CI porque el atlas de Integrators dependía de la instantánea de Software;\n- 3df016f entró en conflicto con main tras la PR 283, solo en index.html.\nCodex fusionó main en f0684b90edd4620591e606356657ddbd8561610b. Esa cabeza produce el mismo árbol que la resolución independiente de Claude, que pasó 23 de 23 pasos de la CI local.",
+    "PR 280 marcada como lista y fusionada solo en esa cabeza, tras CI 46495273967 correcto: merge 68a98091d1958b5f310358922458caf927370210. Pages 46496248071 correcto, con sus tres trabajos.",
+    "Worker de producción 52d7bc3b-7f8f-49c2-8a9d-219b055fd992, activo al 100 %, desplegado por Codex con Wrangler y verificado en TEST antes. Conserva el entorno de ejecución y los 20 enlaces (bindings). Los bundles independientes de Claude sobre la cabeza a516464 solo difieren de los de main en los 328 bytes de matrix.js y mcp.js, y las 282 pruebas del servidor pasan.",
+    "Importación acotada de Software a producción (Codex), flujo 46496853101 correcto, tras una simulación previa: 0 altas, 15 bajas previstas, 135 identidades conservadas y actualizadas, 1.811 escrituras estimadas. La lectura propia del maestro migrado que hizo Claude da el mismo resultado: 135 tuplas conservadas sin cambios de descripción, 15 retiradas y ninguna nueva."
+  ],
+  "verificaciones": [
+    "Producción, verificación de Claude (Chromium a 390 y 1366 px, sin caché):\n- 13 de 13 direcciones con 200 y las cuatro redirecciones antiguas correctas;\n- fondo nativo rgb(11, 12, 14), pages.css e Instrument Sans, sin desbordamiento horizontal;\n- el experimento de Calvin se anima al pulsar Run experiment, y la página dice «The Calvin-40 illustration is adapted from the Components explorer. MuJoCo’s example humanoid supplies joint motion and contact physics for this experiment.»;\n- etiquetas: «Runs in your browser» en UAIbot y Reachy; «Recorded engine output» y «Recorded runs» en Genesis y Gazebo; «Recorded CPU run» en Newton; «Recorded CPU inference» en Robotic World Model;\n- sin errores de página; solo falla la baliza de analítica de Cloudflare, bloqueada por la red del entorno de prueba.",
+    "Producción, verificación de Codex:\n- 13 de 13 URL públicas con 200, con los bytes exactos de f0684b9 en el JS de Calvin, el JS de física, el CSS del laboratorio y el atlas;\n- en Chromium: animación y reinicio de Calvin, Reachy, ejercicios nativos, cuatro anchos y ningún error;\n- la portada muestra la figura de Calvin;\n- salud del Worker y acceso heredado verificados;\n- HTTP y MCP devuelven 135 pertenencias de Software, sin las entradas trasladadas;\n- el atlas Simulators, con 12 perfiles y 2 recursos, responde por MCP y por CLI;\n- la migración del maestro y su relectura están verificadas."
+  ],
+  "pendientes": [
+    "Motores que no forman parte de esta publicación: Isaac Sim, Lucky Engine, ABB RobotStudio y Simulink solo tienen perfil y acceso del proveedor. No hay GPU, licencia ni capacidad de pago nuevas para ejecutarlos, y cualquier ejecución futura será un trabajo aparte.",
+    "La portada sigue titulando «Ten categories» y muestra once, con Simulators. Es un ajuste de texto pendiente de decidir."
+  ],
+  "siguiente_accion": "Codex registra su aviso y Javier confirma la recepción."
+}
