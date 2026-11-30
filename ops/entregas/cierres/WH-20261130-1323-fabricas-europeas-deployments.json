@@ -29,10 +29,10 @@
     "Importación única de producción 46417624532 con scope=deployments, HTTP 200, ocho altas, cero cambios y cero bajas, sin avisos; relations.ok=true."
   ],
   "verificaciones": [
-    "Maestro contra exportación: 215 filas, 47 campos y 10.152 celdas comparadas, cero diferencias. Auditoría de importador: 8.657 valores no vacíos preservados.",
+    "Maestro contra exportación: 215 filas de datos y una cabecera, 47 campos, 10.152 celdas comparadas y cero diferencias. Auditoría de importador: 8.657 valores no vacíos preservados.",
     "Web, API y MCP: ocho de ocho registros; 18 campos públicos por registro, 3.870 valores comparados por vía para el catálogo completo, cero diferencias.",
-    "Siete páginas afectadas HTTP 200, contenido y fuentes cotejados; escritorio a 1366 px y móvil a 390 px sin desbordamiento. 268 pruebas API locales correctas y CI completo correcto.",
-    "Importación acotada y única; margen previo D1 observado 18,78k de 100k frente a 1.194 escrituras estimadas. Verificación de producción realizada en las superficies públicas; el detalle de suscriptor tiene auditoría local del importador."
+    "Siete páginas afectadas HTTP 200, contenido y fuentes cotejados. Muestra visual: Volvo a 1366 px y HMND 01 pre-alpha a 390 px, sin desbordamiento. 268 pruebas API locales correctas y CI completo de publicación correcto.",
+    "Importación acotada y única; consumo previo D1 observado 18,78k de 100k, margen restante aproximado 81,22k frente a 1.194 escrituras estimadas. Verificación de producción realizada en las superficies públicas; el detalle de suscriptor tiene auditoría local del importador."
   ],
   "pendientes": [
     "Las lagunas y las fechas futuras de las fuentes se conservan como tales; la publicación no certifica operación productiva ordinaria."
