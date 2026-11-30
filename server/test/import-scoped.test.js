@@ -96,7 +96,7 @@ test('an unchanged tab rewrites no row and no search document', async () => {
 });
 
 test('only reviewed dataset scopes can be imported; a bad tab or bad config changes nothing', async () => {
-  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations']);
+  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations', 'software']);
   assert.deepEqual(GRAPH_DATASETS, ['deployments', 'entities', 'evidence-links']);
   const db = createTestDb();
   await runImport(db, base(), T0, { relationsConfig: config });
@@ -129,7 +129,7 @@ test('the admin route passes the scope and dry run to the import and returns the
   const res = await app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: JSON.stringify({ datasets: ['deployments'], dry_run: true }) }));
   assert.equal(res.status, 200);
   const body = await res.json();
-  assert.deepEqual(calls, [{ datasets: ['deployments'], dryRun: true, componentIds: null }]);
+  assert.deepEqual(calls, [{ datasets: ['deployments'], dryRun: true, componentIds: null, benchmarkIds: null }]);
   assert.deepEqual([body.scope, body.dry_run, body.estimated_rows_written], [['deployments'], true, 420]);
   await app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture' } }));
   assert.deepEqual(calls[1], null, 'without datasets the full import runs as before');
@@ -170,7 +170,7 @@ test('a dry run can never become a full import: every other shape is refused bef
 test('the workflow stops a dry run outside the scoped import; the snapshot column is in no index', async () => {
   const { readFileSync } = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /options: \[all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products\]/);
+  assert.match(wf, /options: \[all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks\]/);
   assert.ok(wf.indexOf('unknown scope') < wf.indexOf('/v1/admin/import'), 'the guards run before the import request');
   const sql = ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql']
     .map((m) => readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8')).join('\n');
@@ -214,7 +214,7 @@ test('the workflow step that builds the request refuses unknown scopes and never
   const full = run({ SCOPE: 'all', DRY_RUN: 'false' });
   assert.equal(full.status, 0, full.stdout);
   assert.ok(!('datasets' in full.body) && !('dry_run' in full.body) && full.body.relations_config);
-  const expected = { deployments: ['deployments', 'entities', 'evidence-links'], stocks: ['stocks'], 'stocks-humanoids': ['stocks', 'humanoids'], integrators: ['integrators'], 'stocks-humanoids-integrators': ['stocks', 'humanoids', 'integrators'], components: ['hardware', 'component-software'], benchmarks: ['benchmarks', 'benchmark-results'], 'component-links': ['component-classification', 'component-robot-relations'] };
+  const expected = { deployments: ['deployments', 'entities', 'evidence-links'], stocks: ['stocks'], 'stocks-humanoids': ['stocks', 'humanoids'], integrators: ['integrators'], 'stocks-humanoids-integrators': ['stocks', 'humanoids', 'integrators'], components: ['hardware', 'component-software'], benchmarks: ['benchmarks', 'benchmark-results'], 'component-links': ['component-classification', 'component-robot-relations'], software: ['software'], 'software-benchmarks': ['software', 'benchmarks', 'benchmark-results'] };
   for (const [SCOPE, datasets] of Object.entries(expected)) {
     for (const dry of [true, false]) {
       const r = run({ SCOPE, DRY_RUN: String(dry) });
@@ -233,6 +233,19 @@ test('the workflow step that builds the request refuses unknown scopes and never
     assert.equal(r.status, 1, `component ids "${COMPONENT_IDS}" must stop`);
     assert.equal(r.body?.component_ids, undefined);
   }
+  // Benchmark-scoped (30 Nov 2026): optional for benchmarks and software-benchmarks only, validated before any request.
+  for (const SCOPE of ['software-benchmarks', 'benchmarks']) {
+    const sel = run({ SCOPE, DRY_RUN: 'true', BENCHMARK_IDS: 'bm-wgo-bench, bm-robometerbench,bm-roborewardbench' });
+    assert.equal(sel.status, 0, sel.stdout);
+    assert.deepEqual(sel.body.benchmark_ids, ['bm-wgo-bench', 'bm-robometerbench', 'bm-roborewardbench'], SCOPE);
+    assert.ok(!('benchmark_ids' in run({ SCOPE, DRY_RUN: 'true' }).body), `${SCOPE} without ids is the unchanged route`);
+    for (const BENCHMARK_IDS of [' , ', 'bm-a,bm-a', 'BM-A', 'wgo-bench', 'bm-a;rm -rf /', Array.from({ length: 51 }, (_, i) => `bm-x${i}`).join(',')]) {
+      const r = run({ SCOPE, DRY_RUN: 'false', BENCHMARK_IDS });
+      assert.equal(r.status, 1, `${SCOPE}: benchmark ids "${BENCHMARK_IDS}" must stop`);
+      assert.equal(r.body?.benchmark_ids, undefined);
+    }
+  }
+  for (const SCOPE of ['software', 'components', 'deployments', 'all', 'component-links']) assert.equal(run({ SCOPE, DRY_RUN: 'false', BENCHMARK_IDS: 'bm-wgo-bench' }).status, 1, `${SCOPE} refuses benchmark ids`);
 });
 
 // Scoped import of the Investment tab (stocks) alone, 26 Nov 2026: one listed company added and one corrected.
@@ -617,4 +630,437 @@ test('joint Benchmarks rejects broken foreign keys, duplicate ids and incompatib
     assert.equal(after.import_runs.length, before.import_runs.length + 1);
     assert.equal(after.import_runs.find((r) => r.id === failed.runId).status, 'failed');
   }
+});
+
+// Scoped import of the Software directory (30 Nov 2026, Qualia batch). A new entry is inserted in the middle of the
+// software list, in A:C only (as Qualia was, before a section heading), so every later software row moves down while the
+// world-model list and the enrichment block H:W stay where they are.
+const swSpec = DATASETS_BY_ID.get('software');
+const softwareEdited = (values = base(), { at = 3, enrichment = null } = {}) => {
+  const tab = values[swSpec.tab].map((r) => [...r]);
+  const width = tab[0].length;
+  for (let i = 1; i < tab.length; i += 1) while (tab[i].length < width) tab[i].push('');
+  const ac = tab.slice(1).map((r) => r.slice(0, 3));
+  ac.splice(at - 1, 0, ['Example inserted software', 'https://inserted.example.com/', 'Synthetic inserted software, added by a scoped import']);
+  while (tab.length - 1 < ac.length) tab.push(Array(width).fill(''));
+  ac.forEach((cells, i) => { tab[i + 1].splice(0, 3, ...cells); });
+  if (enrichment) tab[1].splice(7, 16, ...enrichment);
+  return { ...values, [swSpec.tab]: tab };
+};
+const outsideSoftware = async (db) => ({
+  rows: await table(db, "SELECT dataset, row_id, position, sheet_row, data, preview_data, snapshot_id FROM premium_rows WHERE dataset <> 'software' ORDER BY dataset, row_id"),
+  docs: await table(db, "SELECT scope, dataset, row_id, position, title, subtitle, names, haystack, tags, link FROM search_docs WHERE dataset <> 'software' ORDER BY scope, dataset, row_id"),
+  graphs: await table(db, 'SELECT * FROM relation_graphs ORDER BY scope'),
+  config: await table(db, 'SELECT * FROM relation_config'),
+  identities: await table(db, "SELECT * FROM identity_registry WHERE namespace <> 'software' ORDER BY namespace, natural_key"),
+});
+const softwareRows = async (db) => (await table(db, "SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset = 'software' ORDER BY position"));
+
+test('a scoped Software import ends where a full import ends: one entry added, every identity kept, nothing else touched', async () => {
+  const scoped = createTestDb();
+  assert.equal((await runImport(scoped, base(), T0, { relationsConfig: config })).ok, true);
+  const untouched = await outsideSoftware(scoped);
+  const before = await softwareRows(scoped);
+  const result = await runScopedImport(scoped, softwareEdited(), T0 + 60, { datasets: ['software'], relationsConfig: config });
+  assert.equal(result.ok, true, result.error);
+  assert.equal(result.changes.software.added, 1);
+  assert.equal(result.changes.software.removed, 0);
+  assert.ok(result.changes.software.changed > 0, 'the later software rows moved down');
+  assert.equal(result.relations, null, 'no relation graph rebuilt');
+  assert.deepEqual(await outsideSoftware(scoped), untouched);
+  const after = await softwareRows(scoped);
+  const byName = (rows) => new Map(rows.map((r) => { const d = JSON.parse(r.data); return [`${d.list}|${d.name}`, r.row_id]; }));
+  const [b, a] = [byName(before), byName(after)];
+  for (const [k, id] of b) assert.equal(a.get(k), id, `${k} keeps its id`);
+  assert.ok(a.has('software|Example inserted software') && !b.has('software|Example inserted software'));
+  // Same rows and search documents as a full import of the same workbook (ids come from each registry: compared apart).
+  const full = createTestDb();
+  assert.equal((await runImport(full, softwareEdited(), T0 + 60, { relationsConfig: config })).ok, true);
+  const noId = (rows) => rows.map(({ row_id, ...r }) => r);
+  assert.deepEqual(noId(after), noId(await softwareRows(full)));
+  // The document link carries the row id, random per registry: compared apart, as the rows are.
+  const docs = async (db) => (await table(db, "SELECT scope, position, title, subtitle, names, haystack, tags, link FROM search_docs WHERE dataset = 'software' ORDER BY scope, position")).map(({ link, ...d }) => ({ ...d, link: link.replace(/sw_[\w-]+$/, 'sw_<id>') }));
+  assert.deepEqual(await docs(scoped), await docs(full));
+  const links = await table(scoped, "SELECT d.link, r.row_id FROM search_docs d JOIN premium_rows r ON r.dataset = d.dataset AND r.row_id = d.row_id WHERE d.dataset = 'software'");
+  assert.ok(links.length && links.every((x) => x.link === `software/${x.row_id}`), 'each document links to its own row');
+  assert.equal((await table(scoped, "SELECT row_id FROM search_docs WHERE dataset = 'software' AND scope = 'preview' AND title = 'Example inserted software'")).length, 1, 'public search finds the new entry');
+});
+
+test('Software with Benchmarks in one scoped import; its dry run writes nothing; a broken enrichment block stops it', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, base(), T0, { relationsConfig: config })).ok, true);
+  const snapshot = async () => ({ rows: await table(db, 'SELECT dataset, row_id, position, data, snapshot_id FROM premium_rows ORDER BY dataset, row_id'), docs: await table(db, 'SELECT * FROM search_docs ORDER BY scope, dataset, row_id'), ids: await table(db, 'SELECT * FROM identity_registry ORDER BY namespace, natural_key'), runs: await table(db, 'SELECT id, status FROM import_runs ORDER BY id') });
+  const before = await snapshot();
+  const datasets = ['software', 'benchmarks', 'benchmark-results'];
+  const dry = await runScopedImport(db, softwareEdited(), T0 + 60, { datasets, relationsConfig: config, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual(Object.keys(dry.changes).sort(), ['benchmark-results', 'benchmarks', 'software']);
+  assert.equal(dry.changes.software.added, 1);
+  assert.equal(dry.changes.benchmarks.added + dry.changes.benchmarks.changed + dry.changes.benchmarks.removed, 0, 'benchmarks unchanged');
+  assert.deepEqual(await snapshot(), before, 'a dry run writes nothing');
+  // A row in the enrichment block that names no catalogue entry: the full import's validator stops the scoped one too.
+  const bad = Array(16).fill('');
+  [bad[0], bad[1], bad[2], bad[3]] = ['swe_0000000000000001', 'software', 'No such entry', 'https://nowhere.example.com/'];
+  const failed = await runScopedImport(db, softwareEdited(base(), { enrichment: bad }), T0 + 60, { datasets: ['software'], relationsConfig: config });
+  assert.equal(failed.ok, false);
+  const { runs: _r, ...beforeData } = before;
+  const { runs: _r2, ...afterData } = await snapshot();
+  assert.deepEqual(afterData, beforeData, 'nothing changed');
+  const run = await runScopedImport(db, softwareEdited(), T0 + 120, { datasets, relationsConfig: config });
+  assert.equal(run.ok, true, run.error);
+  assert.deepEqual(Object.keys(run.counts).sort(), ['benchmark-results', 'benchmarks', 'software']);
+  // Software never joins a partial Benchmarks scope or an unknown one.
+  for (const ds of [['software', 'benchmarks'], ['software', 'benchmark-results'], ['software', 'software-benchmarks']]) assert.equal((await runScopedImport(db, softwareEdited(), T0 + 180, { datasets: ds })).error, 'invalid_scope', ds.join(','));
+});
+
+// A served pending id is kept (Codex review of the Qualia batch, 30 Nov 2026). Two software rows share one address with
+// distinct names (as "Reachy Pollen Robotics" at sheet row 23 and "Reachy" at 128): directoryKey (list and address)
+// repeats, so both stay unresolved with pending ids. Inserting a row above the second one (as Qualia did) must keep both
+// served ids, matched by a unique (list, name, address), with no identity_registry write and no alias merge.
+const REPEAT_URL = 'https://repeat.example.com/app';
+const withRepeat = (values, { third = false } = {}) => {
+  const tab = values[swSpec.tab].map((r) => [...r]);
+  tab[2].splice(0, 3, 'Example repeat A', REPEAT_URL, 'Same address, first name');
+  tab[tab.length - 1].splice(0, 3, 'Example repeat B', REPEAT_URL, 'Same address, second name');
+  if (third) tab[4].splice(0, 3, 'Example repeat C', REPEAT_URL, 'Same address, third name');
+  return { ...values, [swSpec.tab]: tab };
+};
+const pendingRows = async (db) => (await table(db, "SELECT row_id, sheet_row, data FROM premium_rows WHERE dataset = 'software' AND row_id LIKE 'pending%' ORDER BY position")).map((r) => ({ id: r.row_id, sheet_row: r.sheet_row, name: JSON.parse(r.data).name, status: JSON.parse(r.data).identity_status }));
+const registryRows = (db) => table(db, "SELECT namespace, natural_key, id, first_seen FROM identity_registry ORDER BY namespace, natural_key");
+
+test('same address, distinct names: inserting a row above the later one keeps both served pending ids (scoped, full, dry run)', async () => {
+  const seed = withRepeat(base());
+  const inserted = softwareEdited(withRepeat(base()), { at: 2 });
+  const prepare = async () => { const db = createTestDb(); assert.equal((await runImport(db, seed, T0, { relationsConfig: config })).ok, true); return db; };
+  const db = await prepare();
+  const before = await pendingRows(db);
+  assert.deepEqual(before.map((r) => [r.name, r.status]), [['Example repeat A', 'unresolved'], ['Example repeat B', 'unresolved']]);
+  assert.ok(before.every((r) => r.id === `pending_software_r${r.sheet_row}_software`), 'served in the sheet-row form');
+  const registry = await registryRows(db);
+  // Dry run: the plan shows one entry added and none removed, and writes nothing at all.
+  const everything = async (x) => ({ rows: await table(x, 'SELECT * FROM premium_rows ORDER BY dataset, row_id'), docs: await table(x, 'SELECT * FROM search_docs ORDER BY scope, dataset, row_id'), ids: await table(x, 'SELECT * FROM identity_registry ORDER BY namespace, natural_key'), runs: await table(x, 'SELECT * FROM import_runs ORDER BY id') });
+  const untouched = await everything(db);
+  const dry = await runScopedImport(db, inserted, T0 + 60, { datasets: ['software'], relationsConfig: config, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual([dry.changes.software.added, dry.changes.software.removed], [1, 0], 'plan: 1 added, 0 removed');
+  assert.deepEqual(await everything(db), untouched, 'the dry run writes nothing');
+  // Scoped import: both ids kept although B moved down one row; still unresolved; no registry row added or rewritten.
+  const scoped = await runScopedImport(db, inserted, T0 + 60, { datasets: ['software'], relationsConfig: config });
+  assert.equal(scoped.ok, true, scoped.error);
+  assert.deepEqual([scoped.changes.software.added, scoped.changes.software.removed], [1, 0]);
+  const after = await pendingRows(db);
+  assert.deepEqual(after.map((r) => [r.id, r.name, r.status]), before.map((r) => [r.id, r.name, r.status]));
+  assert.equal(after[1].sheet_row, before[1].sheet_row + 1, 'B did move down one row');
+  assert.deepEqual((await registryRows(db)).filter((r) => r.natural_key !== 'software|inserted.example.com'), registry, 'only the inserted entry is registered');
+  assert.ok(!(await registryRows(db)).some((r) => r.natural_key === 'software|repeat.example.com/app'), 'the ambiguous address is never registered');
+  // Full import of the same workbook on the same database: the same ids and rows as the scoped import.
+  const full = await prepare();
+  assert.equal((await runImport(full, inserted, T0 + 60, { relationsConfig: config })).ok, true);
+  assert.deepEqual(await pendingRows(full), await pendingRows(db), 'scoped and full imports agree');
+});
+
+test('kept ids follow a unique (list, name, address); a new repeat or a clash is never given a served id', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+  const before = new Map((await pendingRows(db)).map((r) => [r.name, r.id]));
+  // A third name at the same address: A and B keep their ids; C, new, takes the sheet-row form.
+  const third = await runScopedImport(db, withRepeat(base(), { third: true }), T0 + 60, { datasets: ['software'], relationsConfig: config });
+  assert.equal(third.ok, true, third.error);
+  const now = await pendingRows(db);
+  assert.equal(now.find((r) => r.name === 'Example repeat A').id, before.get('Example repeat A'));
+  assert.equal(now.find((r) => r.name === 'Example repeat B').id, before.get('Example repeat B'));
+  const c = now.find((r) => r.name === 'Example repeat C');
+  assert.equal(c.id, `pending_software_r${c.sheet_row}_software`);
+  // A renamed repeat no longer matches: it takes the sheet-row form, never another row's id.
+  const renamed = withRepeat(base());
+  renamed[swSpec.tab][renamed[swSpec.tab].length - 1][0] = 'Example repeat B renamed';
+  const db2 = createTestDb();
+  assert.equal((await runImport(db2, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+  const oldB = (await pendingRows(db2)).find((r) => r.name === 'Example repeat B');
+  const moved = softwareEdited(renamed, { at: 2 });
+  assert.equal((await runScopedImport(db2, moved, T0 + 60, { datasets: ['software'], relationsConfig: config })).ok, true);
+  const newB = (await pendingRows(db2)).find((r) => r.name === 'Example repeat B renamed');
+  assert.notEqual(newB.id, oldB.id);
+  assert.equal(newB.id, `pending_software_r${newB.sheet_row}_software`);
+  // The collision case (Codex, 30 Nov 2026): B keeps its old sheet-row id while a new unresolved row now sits on B's
+  // old row. The new row gets a fresh suffixed pending id, stays unresolved and is never registered; B keeps its id.
+  const db3 = createTestDb();
+  assert.equal((await runImport(db3, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+  const keptB = (await pendingRows(db3)).find((r) => r.name === 'Example repeat B');
+  const clash = softwareEdited(withRepeat(base()), { at: 2 });
+  clash[swSpec.tab][keptB.sheet_row - 1].splice(0, 3, 'Example repeat D', REPEAT_URL, 'Same address, landing on the old row of B');
+  const registered = await registryRows(db3);
+  for (const mode of ['scoped', 'full']) {
+    const x = mode === 'scoped' ? db3 : createTestDb();
+    if (mode === 'full') assert.equal((await runImport(x, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+    const r = mode === 'scoped' ? await runScopedImport(x, clash, T0 + 60, { datasets: ['software'], relationsConfig: config }) : await runImport(x, clash, T0 + 60, { relationsConfig: config });
+    assert.equal(r.ok, true, r.error);
+    const rows = await pendingRows(x);
+    const b = rows.find((row) => row.name === 'Example repeat B');
+    const d = rows.find((row) => row.name === 'Example repeat D');
+    assert.equal(b.id, keptB.id, `${mode}: B keeps ${keptB.id}`);
+    assert.equal(d.sheet_row, keptB.sheet_row, `${mode}: D sits on B's old row`);
+    assert.equal(d.id, `${keptB.id}_2`, `${mode}: D gets a fresh collision-safe id`);
+    assert.equal(d.status, 'unresolved');
+    assert.equal(new Set(rows.map((row) => row.id)).size, rows.length, `${mode}: no two rows share an id`);
+    assert.ok(!(await registryRows(x)).some((row) => row.natural_key === 'software|repeat.example.com/app'), `${mode}: never registered`);
+  }
+  assert.deepEqual((await registryRows(db3)).filter((r) => r.natural_key !== 'software|inserted.example.com'), registered, 'no definitive identity created or rewritten');
+});
+
+test('pending ids match only the exact (list, name, URL) tuple, and the identity step still reads D1 once per tab', async () => {
+  // A URL written differently (trailing slash) is not the same tuple: the row takes the sheet-row form.
+  const db = createTestDb();
+  assert.equal((await runImport(db, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+  const oldB = (await pendingRows(db)).find((r) => r.name === 'Example repeat B');
+  const slash = softwareEdited(withRepeat(base()), { at: 2 });
+  const t = slash[swSpec.tab];
+  const bRow = t.findIndex((row) => row[0] === 'Example repeat B');
+  t[bRow][1] = `${REPEAT_URL}/`;
+  assert.equal((await runScopedImport(db, slash, T0 + 60, { datasets: ['software'], relationsConfig: config })).ok, true);
+  const newB = (await pendingRows(db)).find((r) => r.name === 'Example repeat B');
+  assert.notEqual(newB.id, oldB.id, 'no match from a normalised URL');
+  // D1 reads: identity_registry and the served pending rows in one statement per tab, whatever the number of rows.
+  const { resolveIdentities } = await import('../src/import/identity.js');
+  const counting = (inner) => { const calls = []; return { calls, prepare: (sql) => { calls.push(sql); return inner.prepare(sql); } }; };
+  for (const n of [3, 40]) {
+    const probe = counting(db);
+    const rows = Array.from({ length: n }, (_, i) => ({ sheetRow: i + 2, naturalKey: i % 2 ? `software|dup.example.com/${Math.floor(i / 4)}` : null, data: { list: 'software', name: `Row ${i}`, url: `https://dup.example.com/${Math.floor(i / 4)}` } }));
+    await resolveIdentities(probe, 'software', 'sw', rows, T0 + 120);
+    // The registry writes are only prepared here (committed later with the rows); the reads are what is counted.
+    assert.equal(probe.calls.filter((sql) => /^\s*SELECT/i.test(sql)).length, 1, `${n} rows: one D1 read for the tab, as before`);
+    assert.equal(new Set(rows.map((r) => r.id)).size, n, `${n} rows: unique ids`);
+  }
+});
+
+// Codex review of 61005d0 (30 Nov 2026): an unmatched directory row never recovers a historical id by its position.
+test('an unmatched rename or URL change in the same row gets a fresh id; an unchanged second import changes nothing', async () => {
+  for (const change of ['name', 'url']) {
+    const db = createTestDb();
+    assert.equal((await runImport(db, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+    const before = await pendingRows(db);
+    const [a, b] = before;
+    const edited = withRepeat(base());
+    const t = edited[swSpec.tab];
+    const row = t.findIndex((r) => r[0] === 'Example repeat B');
+    if (change === 'name') t[row][0] = 'Example repeat B renamed';
+    else t[row][1] = `${REPEAT_URL}/`; // the same address for directoryKey, not the same written URL
+    const r1 = await runScopedImport(db, edited, T0 + 60, { datasets: ['software'], relationsConfig: config });
+    assert.equal(r1.ok, true, r1.error);
+    const after = await pendingRows(db);
+    assert.equal(after.find((x) => x.name === 'Example repeat A').id, a.id, `${change}: A unchanged keeps its id`);
+    const moved = after.find((x) => x.sheet_row === b.sheet_row);
+    assert.notEqual(moved.id, b.id, `${change}: the changed row does not recover ${b.id} by its position`);
+    assert.equal(moved.id, `${b.id}_2`, `${change}: a fresh collision-safe id`);
+    assert.equal(moved.status, 'unresolved');
+    // Idempotent: the same workbook again keeps every id and changes no row.
+    const r2 = await runScopedImport(db, edited, T0 + 120, { datasets: ['software'], relationsConfig: config });
+    assert.equal(r2.ok, true, r2.error);
+    assert.deepEqual([r2.changes.software.added, r2.changes.software.changed, r2.changes.software.removed], [0, 0, 0], `${change}: nothing changes the second time`);
+    assert.deepEqual(await pendingRows(db), after, `${change}: the same ids, including the suffixed one`);
+    assert.ok(!(await registryRows(db)).some((x) => x.natural_key === 'software|repeat.example.com/app'), `${change}: never registered`);
+  }
+});
+
+test('an ambiguous served tuple and an incoming id collision never hand out a reserved id', async () => {
+  const { resolveIdentities } = await import('../src/import/identity.js');
+  const db = createTestDb();
+  // Two served pending rows with the very same (list, name, URL): ambiguous, so neither id can be matched.
+  const served = (id, position, sheet) => db.prepare('INSERT INTO premium_rows (dataset, row_id, position, sheet_row, preview_rank, visibility, data, preview_data, snapshot_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind('software', id, position, sheet, position, 'customer', JSON.stringify({ list: 'software', name: 'Twin', url: 'https://twin.example.com/', identity_status: 'unresolved' }), null, 'snap').run();
+  await served('pending_software_r5_software', 0, 5);
+  await served('pending_software_r9_software', 1, 9);
+  const key = 'software|twin.example.com';
+  const rows = [
+    { sheetRow: 5, naturalKey: key, data: { list: 'software', name: 'Twin', url: 'https://twin.example.com/' } },
+    { sheetRow: 6, naturalKey: key, data: { list: 'software', name: 'Twin sibling', url: 'https://twin.example.com/' } },
+    // An incoming row that already carries an id (as a row with an id column would): that id is reserved too.
+    { sheetRow: 7, id: 'pending_software_r6_software', naturalKey: 'software|other.example.com', data: { list: 'software', name: 'Carries its id', url: 'https://other.example.com/' } },
+  ];
+  await resolveIdentities(db, 'software', 'sw', rows, T0);
+  assert.equal(rows[0].id, 'pending_software_r5_software_2', 'the ambiguous tuple recovers no served id by position');
+  assert.equal(rows[1].id, 'pending_software_r6_software_2', 'an id an incoming row carries is never handed out');
+  assert.equal(rows[2].id, 'pending_software_r6_software');
+  assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
+  assert.ok(rows.slice(0, 2).every((r) => r.data.identity_status === 'unresolved'));
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM identity_registry').first()).n, 0, 'no definitive identity');
+});
+
+test('pending rows without a directory tuple keep the sheet-row form across unchanged imports (Humanoids, Container handling)', async () => {
+  const db = createTestDb();
+  const values = base();
+  assert.equal((await runImport(db, values, T0, { relationsConfig: config })).ok, true);
+  const pendingOf = async () => (await table(db, "SELECT dataset, row_id FROM premium_rows WHERE row_id LIKE 'pending%' AND dataset <> 'software' ORDER BY dataset, row_id")).map((r) => `${r.dataset}:${r.row_id}`);
+  const first = await pendingOf();
+  assert.ok(first.some((x) => x.startsWith('container-handling:pending_container-handling_r')), 'the fixture has pending rows without a tuple');
+  assert.ok(first.every((x) => /_r\d+$/.test(x)), 'sheet-row form, no suffix');
+  assert.equal((await runImport(db, values, T0 + 60, { relationsConfig: config })).ok, true);
+  assert.deepEqual(await pendingOf(), first, 'a second unchanged full import keeps every id');
+  const scoped = await runScopedImport(db, values, T0 + 120, { datasets: ['stocks', 'humanoids'], relationsConfig: config });
+  assert.equal(scoped.ok, true, scoped.error);
+  assert.deepEqual([scoped.changes.humanoids.added, scoped.changes.humanoids.removed], [0, 0], 'an unchanged scoped Humanoids import adds and removes nothing');
+  assert.deepEqual(await pendingOf(), first, 'and keeps every id');
+});
+
+// Benchmark-scoped import (30 Nov 2026, Qualia batch, Codex): with benchmark_ids, only those benchmarks and their results
+// come from the workbook; every other benchmark and result D1 holds stays as it is, even when the workbook has changed
+// them, added new ones (as the separate AA-Robotics batch did) or dropped them. Same overlay for the dry run and the import.
+const { validScopedDatasets: validScope } = await import('../src/import/scoped.js');
+const selectionCase = () => {
+  // Workbook after D1: bm-example-1 and its result res-example-1 edited, bm-example-12 replaced by bm-example-13 (new,
+  // with res-example-13), and a second new benchmark bm-example-14 (an unrelated batch) taking the row of bm-example-11.
+  const values = benchmarksEdited();
+  editAtlasRow(values, 'benchmarks', 'benchmark_id', 'bm-example-11', { benchmark_id: 'bm-example-14', name: 'Unrelated batch ZQY', related_dataset_ids: '' });
+  editAtlasRow(values, 'benchmark-results', 'result_id', 'res-example-11', { result_id: 'res-example-14', benchmark_id: 'bm-example-14', model: 'Unrelated policy ZQY', comparability_group: 'unrelated-group', value: '12' });
+  return values;
+};
+const bmRows = async (db) => new Map((await table(db, "SELECT dataset, row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset IN ('benchmarks', 'benchmark-results') ORDER BY dataset, row_id")).map((r) => [`${r.dataset}|${r.row_id}`, r]));
+const bmDocs = async (db) => new Map((await table(db, "SELECT scope, dataset, row_id, position, title, subtitle, names, haystack, tags, link FROM search_docs WHERE dataset IN ('benchmarks', 'benchmark-results') ORDER BY scope, dataset, row_id")).map((d) => [`${d.scope}|${d.dataset}|${d.row_id}`, d]));
+
+test('benchmark_ids: only the selected benchmarks and their results come from the workbook; dry run and import agree', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const rowsBefore = await bmRows(db);
+  const docsBefore = await bmDocs(db);
+  const outsideBefore = await outsideBenchmarks(db);
+  const everything = await allTables(db);
+  const opts = { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'] };
+  const dry = await runScopedImport(db, selectionCase(), T0 + 60, { ...opts, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual(dry.changes, {
+    benchmarks: { added: 1, changed: 0, removed: 0, unchanged: rowsBefore.size - [...rowsBefore.keys()].filter((k) => k.startsWith('benchmark-results|')).length },
+    'benchmark-results': { added: 1, changed: 0, removed: 0, unchanged: [...rowsBefore.keys()].filter((k) => k.startsWith('benchmark-results|')).length },
+  });
+  assert.deepEqual(dry.benchmark_ids, ['bm-example-13']);
+  assert.deepEqual(await allTables(db), everything, 'the dry run writes nothing at all');
+  const real = await runScopedImport(db, selectionCase(), T0 + 60, opts);
+  assert.equal(real.ok, true, real.error);
+  assert.deepEqual(real.changes, dry.changes, 'the import does what the dry run planned');
+  assert.deepEqual(real.search, dry.search);
+  assert.equal(real.estimated_rows_written, dry.estimated_rows_written);
+  // Every unselected row and document is exactly as before: the edits to bm-example-1 and res-example-1, the dropped
+  // bm-example-12 and the unrelated bm-example-14 never reach D1.
+  const rowsAfter = await bmRows(db);
+  for (const [k, r] of rowsBefore) assert.deepEqual(rowsAfter.get(k), r, `${k} unchanged`);
+  assert.deepEqual([...rowsAfter.keys()].filter((k) => !rowsBefore.has(k)).sort(), ['benchmark-results|res-example-13', 'benchmarks|bm-example-13']);
+  for (const id of ['benchmarks|bm-example-14', 'benchmark-results|res-example-14']) assert.ok(!rowsAfter.has(id), `${id} (unselected) not imported`);
+  const docsAfter = await bmDocs(db);
+  for (const [k, d] of docsBefore) assert.deepEqual(docsAfter.get(k), d, `${k} document unchanged`);
+  assert.deepEqual(await outsideBenchmarks(db), outsideBefore, 'every other dataset, identity and graph unchanged');
+  // The selected result references its selected benchmark, and the merged atlas still validates.
+  const res13 = JSON.parse(rowsAfter.get('benchmark-results|res-example-13').data);
+  assert.equal(res13.benchmark_id, 'bm-example-13');
+  // The same import again finds nothing to change.
+  const again = await runScopedImport(db, selectionCase(), T0 + 120, { ...opts, dryRun: true });
+  assert.deepEqual(Object.values(again.changes).map((c) => c.added + c.changed + c.removed), [0, 0]);
+});
+
+test('benchmark_ids: an existing benchmark is replaced with exactly its results; a missing id or a broken reference changes nothing', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const everything = await allTables(db);
+  // A requested id absent from the workbook: refused before any write, as a dry run and as an import.
+  for (const dryRun of [true, false]) {
+    const r = await runScopedImport(db, selectionCase(), T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13', 'bm-not-there'], dryRun });
+    assert.equal(r.ok, false);
+    assert.match(r.error, /bm-not-there not in the workbook's catalogue/);
+    const { import_runs: runsAfter, ...rest } = await allTables(db);
+    const { import_runs: runsBefore, ...restBefore } = everything;
+    assert.deepEqual(rest, restBefore, `missing id (${dryRun ? 'dry run' : 'import'}): no data written`);
+    if (dryRun) assert.deepEqual(runsAfter, runsBefore, 'the dry run does not even log a run');
+  }
+  // The merged atlas is validated before any write: a selected benchmark with a broken reference stops the import.
+  const broken = selectionCase();
+  editAtlasRow(broken, 'benchmarks', 'benchmark_id', 'bm-example-13', { related_dataset_ids: 'ds-missing' });
+  for (const dryRun of [true, false]) {
+    const r = await runScopedImport(db, broken, T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'], dryRun });
+    assert.equal(r.ok, false);
+    assert.match(r.error, /^Benchmarks: .*ds-missing/);
+    const { import_runs: _a, ...rest } = await allTables(db);
+    const { import_runs: _b, ...restBefore } = everything;
+    assert.deepEqual(rest, restBefore, 'a broken selection writes no data');
+  }
+  // Selecting an existing benchmark replaces it and exactly its results; nothing else of the tab changes.
+  const sel = await runScopedImport(db, selectionCase(), T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-1'] });
+  assert.equal(sel.ok, true, sel.error);
+  assert.deepEqual([sel.changes.benchmarks.changed, sel.changes.benchmarks.added, sel.changes.benchmarks.removed], [1, 0, 0]);
+  assert.deepEqual([sel.changes['benchmark-results'].changed, sel.changes['benchmark-results'].added, sel.changes['benchmark-results'].removed], [1, 0, 0]);
+  const name = JSON.parse((await table(db, "SELECT data FROM premium_rows WHERE dataset = 'benchmarks' AND row_id = 'bm-example-1'"))[0].data).name;
+  assert.equal(name, 'Scoped benchmark revised ZQX');
+  assert.equal((await table(db, "SELECT row_id FROM premium_rows WHERE dataset = 'benchmarks' AND row_id IN ('bm-example-12', 'bm-example-13', 'bm-example-14')")).map((r) => r.row_id).join(), 'bm-example-12', 'unselected: kept, and nothing new');
+});
+
+test('benchmark_ids: validated shape, only with both Benchmarks tabs, never with component_ids; the old route is unchanged', async () => {
+  const both = ['software', 'benchmarks', 'benchmark-results'];
+  assert.equal(validScope(both, null, ['bm-wgo-bench', 'bm-robometerbench', 'bm-roborewardbench']), true);
+  assert.equal(validScope(BENCHMARK_DATASETS, null, ['bm-wgo-bench']), true);
+  assert.equal(validScope(both, null, null), true, 'without ids: as before');
+  assert.equal(validScope(both, null, undefined), true);
+  for (const ids of [[], ['bm-a', 'bm-a'], ['BM-A'], ['wgo'], [''], [1], 'bm-a', Array.from({ length: 51 }, (_, i) => `bm-x${i}`)]) assert.equal(validScope(both, null, ids), false, JSON.stringify(ids));
+  assert.equal(validScope(['software'], null, ['bm-a']), false, 'not without the Benchmarks tabs');
+  assert.equal(validScope(['stocks'], null, ['bm-a']), false);
+  assert.equal(validScope(['hardware'], ['CMP-TST-001'], ['bm-a']), false, 'never with component ids');
+  const db = createTestDb();
+  assert.equal((await runScopedImport(db, benchmarkBase(), T0, { datasets: ['software'], benchmarkIds: ['bm-a'] })).error, 'invalid_scope');
+  // The admin route refuses a malformed list and an id list without a scope, before the import runs.
+  const calls = [];
+  const app = createApp({ db, config: { allowedOrigins: [], adminToken: 'admin-fixture' }, gateway: {}, mailer: {}, importNow: async (t, r, scoped) => { calls.push(scoped); return { ok: true, warnings: [], scope: scoped?.datasets, changes: {}, snapshotId: 's' }; }, clock: () => T0, log: { error() {}, warn() {} } });
+  const post = (body) => app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: JSON.stringify(body) }));
+  for (const [body, error] of [[{ benchmark_ids: ['bm-a'] }, 'benchmark_ids_require_scope'], [{ datasets: both, benchmark_ids: [] }, 'invalid_benchmark_ids'], [{ datasets: both, benchmark_ids: null }, 'invalid_benchmark_ids'], [{ datasets: both, benchmark_ids: [''] }, 'invalid_benchmark_ids']]) {
+    const res = await post(body);
+    assert.equal(res.status, 400, JSON.stringify(body));
+    assert.equal((await res.json()).error, error);
+  }
+  assert.deepEqual(calls, []);
+  const res = await post({ datasets: both, dry_run: true, benchmark_ids: ['bm-wgo-bench'] });
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, [{ datasets: both, dryRun: true, componentIds: null, benchmarkIds: ['bm-wgo-bench'] }]);
+  assert.deepEqual((await res.json()).benchmark_ids, ['bm-wgo-bench']);
+});
+
+// Independent reviewer's checklist (30 Nov 2026).
+test('benchmark_ids: a selected result id that D1 serves under an unselected benchmark is refused, with zero writes', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const everything = await allTables(db);
+  const values = selectionCase();
+  // res-example-13 (selected, under bm-example-13) is renamed to res-example-2, a result D1 serves under bm-example-2.
+  editAtlasRow(values, 'benchmark-results', 'result_id', 'res-example-2', { result_id: 'res-example-2-old' });
+  editAtlasRow(values, 'benchmark-results', 'result_id', 'res-example-13', { result_id: 'res-example-2' });
+  for (const dryRun of [true, false]) {
+    const r = await runScopedImport(db, values, T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'], dryRun });
+    assert.equal(r.ok, false);
+    assert.match(r.error, /res-example-2 already served for an unselected benchmark; not replaced/);
+    const { import_runs: _a, ...rest } = await allTables(db);
+    const { import_runs: _b, ...restBefore } = everything;
+    assert.deepEqual(rest, restBefore, `${dryRun ? 'dry run' : 'import'}: the unrelated result is untouched`);
+  }
+});
+
+test('benchmark_ids: results follow their benchmark_id, never an id prefix; links resolve against the Datasets D1 serves', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  // An unselected result whose id starts like a selected benchmark's results is not taken.
+  const values = selectionCase();
+  editAtlasRow(values, 'benchmark-results', 'result_id', 'res-example-14', { result_id: 'res-example-13-lookalike' });
+  const r = await runScopedImport(db, values, T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'] });
+  assert.equal(r.ok, true, r.error);
+  const ids = (await table(db, "SELECT row_id FROM premium_rows WHERE dataset = 'benchmark-results'")).map((x) => x.row_id);
+  assert.ok(ids.includes('res-example-13') && !ids.includes('res-example-13-lookalike'));
+  // Neither the unselected benchmark nor its results reach search.
+  const docs = (await table(db, "SELECT row_id FROM search_docs WHERE dataset IN ('benchmarks', 'benchmark-results')")).map((x) => x.row_id);
+  assert.ok(!docs.some((x) => /example-14|lookalike/.test(x)), 'unselected rows are not indexed');
+  // A dataset present only in the (newer, unimported) workbook does not satisfy a selected benchmark's link.
+  const db2 = createTestDb();
+  assert.equal((await runImport(db2, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const newer = selectionCase();
+  editAtlasRow(newer, 'datasets', 'dataset_id', 'ds-example-2', { dataset_id: 'ds-example-new', related_benchmark_ids: 'bm-example-13' });
+  editAtlasRow(newer, 'benchmarks', 'benchmark_id', 'bm-example-13', { related_dataset_ids: 'ds-example-new' });
+  const before = await allTables(db2);
+  const refused = await runScopedImport(db2, newer, T0 + 60, { datasets: BENCHMARK_DATASETS, relationsConfig: config, benchmarkIds: ['bm-example-13'] });
+  assert.equal(refused.ok, false);
+  assert.match(refused.error, /ds-example-new/);
+  const { import_runs: _a, ...rest } = await allTables(db2);
+  const { import_runs: _b, ...restBefore } = before;
+  assert.deepEqual(rest, restBefore, 'checked against the Datasets D1 serves; nothing written');
 });

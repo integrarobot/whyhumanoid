@@ -2292,14 +2292,14 @@
    "path": "/benchmarks/",
    "type": "lanes",
    "title": "Dated publications and announcements of robotics benchmarks",
-   "subtitle": "21 of 22 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
+   "subtitle": "24 of 25 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
    "meaning": "Each benchmark is placed at the date of its associated paper or official announcement, as the source states it: mostly the first arXiv submission (v1) of the paper; PAW by its official announcement; OpenEQA by the year of its CVPR 2024 publication (day not established). This need not be the benchmark's first public appearance (BEHAVIOR-1K had an earlier CoRL 2022 / PMLR 2023 paper), and it is never the date of a leaderboard result or of the current protocol version.",
    "unit": "benchmarks",
    "precision": "day",
    "hollowLabel": "Dated by an announcement or a publication year, not arXiv",
    "domain": {
     "start": "2019-01-01",
-    "end": "2026-11-25"
+    "end": "2026-11-30"
    },
    "rows": [
     {
@@ -2593,6 +2593,22 @@
      "t": "2025-12-22"
     },
     {
+     "id": "bm-roborewardbench",
+     "label": "RoboRewardBench",
+     "row": "observation",
+     "date": "2026-01-02",
+     "precision": "day",
+     "x": "2026-01-02",
+     "reveal": "2026-01-02",
+     "note": "Associated paper, arXiv v1 2601.00675. Associated paper date, not result date; paper revised 2026-01-08. HELM v0.0.1 page linked by source but table not readable in this review.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-11-30",
+     "href": "https://arxiv.org/abs/2601.00675",
+     "external": true,
+     "hollow": false,
+     "t": "2026-01-02"
+    },
+    {
      "id": "bm-molmospaces",
      "label": "MolmoSpaces-Bench",
      "row": "sim",
@@ -2607,6 +2623,38 @@
      "external": true,
      "hollow": false,
      "t": "2026-02-11"
+    },
+    {
+     "id": "bm-robometerbench",
+     "label": "RobometerBench",
+     "row": "observation",
+     "date": "2026-03-02",
+     "precision": "day",
+     "x": "2026-03-02",
+     "reveal": "2026-03-02",
+     "note": "Associated paper, arXiv v1 2603.02115. Associated paper date, not proof of the evaluation dataset release date; paper revised 2026-05-13.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-11-30",
+     "href": "https://arxiv.org/abs/2603.02115",
+     "external": true,
+     "hollow": false,
+     "t": "2026-03-02"
+    },
+    {
+     "id": "bm-wgo-bench",
+     "label": "WGO-Bench",
+     "row": "observation",
+     "date": "2026-06-25",
+     "precision": "day",
+     "x": "2026-06-25",
+     "reveal": "2026-06-25",
+     "note": "Official announcement. Publication date of the project author's associated research post; not established as the first release of the benchmark or a result date.",
+     "meaning": "official_announcement",
+     "checked_at": "2026-11-30",
+     "href": "https://macrodata.co/blog/annotating-robot-video-subtasks",
+     "external": true,
+     "hollow": true,
+     "t": "2026-06-25"
     },
     {
      "id": "bm-robodojo",
@@ -2658,23 +2706,23 @@
     }
    ],
    "final": {
-    "benchmarks": 21,
+    "benchmarks": 24,
     "by_row": {
      "real": 3,
      "sim": 10,
      "paired": 6,
-     "observation": 2
+     "observation": 5
     },
     "meanings": {
-     "associated_paper_first_arxiv_submission": 19,
+     "associated_paper_first_arxiv_submission": 21,
      "associated_paper_publication": 1,
-     "official_announcement": 1
+     "official_announcement": 2
     }
    },
-   "summary": "21 benchmarks with a dated paper or announcement, from 2019 to 2026: 3 real robot, 10 simulation, 6 simulation with real-robot validation, 2 video or observations, no robot actuation. 10 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
+   "summary": "24 benchmarks with a dated paper or announcement, from 2019 to 2026: 3 real robot, 10 simulation, 6 simulation with real-robot validation, 5 video or observations, no robot actuation. 13 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
    "coverage": {
-    "included": 21,
-    "total": 22,
+    "included": 24,
+    "total": 25,
     "unit": "benchmarks",
     "excluded": [
      {
@@ -2682,13 +2730,13 @@
       "count": 1
      }
     ],
-    "note": "Meanings: 19 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 1 official announcement or project page. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
+    "note": "Meanings: 21 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 2 official announcement or project page. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
    },
    "status": "partial",
-   "status_note": "21 of 22 benchmarks dated; not yet: SpatialBench.",
+   "status_note": "24 of 25 benchmarks dated; not yet: SpatialBench.",
    "sources": [
     {
-     "label": "Dated papers and announcements, checked 2026-11-25",
+     "label": "Dated papers and announcements, checked 2026-11-25 and 2026-11-30",
      "url": "/data/benchmarks/atlas.json"
     }
    ],
@@ -2803,10 +2851,28 @@
       "Associated paper, arXiv v1 2512.19562. Date of associated paper, not leaderboard result or current protocol version."
      ],
      [
+      "2026-01-02",
+      "RoboRewardBench",
+      "Video or observations, no robot actuation",
+      "Associated paper, arXiv v1 2601.00675. Associated paper date, not result date; paper revised 2026-01-08. HELM v0.0.1 page linked by source but table not readable in this review."
+     ],
+     [
       "2026-02-11",
       "MolmoSpaces-Bench",
       "Simulation",
       "Associated paper, arXiv v1 2602.11337. Date of associated paper, not leaderboard result or current protocol version."
+     ],
+     [
+      "2026-03-02",
+      "RobometerBench",
+      "Video or observations, no robot actuation",
+      "Associated paper, arXiv v1 2603.02115. Associated paper date, not proof of the evaluation dataset release date; paper revised 2026-05-13."
+     ],
+     [
+      "2026-06-25",
+      "WGO-Bench",
+      "Video or observations, no robot actuation",
+      "Official announcement. Publication date of the project author's associated research post; not established as the first release of the benchmark or a result date."
      ],
      [
       "2026-07-05",
@@ -2986,18 +3052,18 @@
     "summary": "Physics-IQ score, Original set, i2v: 5 results on 3 dates, from 30.2% to 43.8%. Physics-IQ score, Original set, multiframe (v2v): 3 results on 2 dates, from 50.2% to 59.7%. Results come from different models; the dates are leaderboard additions, not a measured improvement.",
     "coverage": {
      "included": 8,
-     "total": 2345,
+     "total": 2350,
      "unit": "results",
      "excluded": [
       {
-       "reason": "Results in groups with a single date (327 groups, including every PAW group: leaderboard export date)",
-       "count": 2337
+       "reason": "Results in groups with a single date (332 groups, including every PAW group: leaderboard export date)",
+       "count": 2342
       }
      ],
      "note": "No result is compared across groups, versions, tracks or benchmarks."
     },
     "status": "partial",
-    "status_note": "Partial: 8 of 2345 results, from the one benchmark with results added on more than one date.",
+    "status_note": "Partial: 8 of 2350 results, from the one benchmark with results added on more than one date.",
     "sources": [
      {
       "label": "Physics-IQ leaderboard (as transcribed)",

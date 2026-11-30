@@ -36,7 +36,10 @@ const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const ENRICHMENT = 'data/software/enrichment.json';
 const ATLAS = 'data/software/atlas.json';
-export const EXPECTED_PROFILES = 10;
+// The ten profiles reviewed on 30 Nov 2026 (the historical fixture). Reviewed profiles are added, never substituted:
+// every baseline profile must remain, and an added one (Qualia, the eleventh, 30 Nov 2026) passes the same structural
+// validation as the ten (server/src/catalogue/software-enrichment.js). The fixture keeps its ten.
+export const BASELINE_PROFILE_IDS = Object.freeze(['foxglove', 'gazebo', 'genesis', 'groot', 'isaac-sim', 'lerobot', 'openpi', 'osmo', 'protomotions', 'ros-2']);
 // Every public directory field counts (other names, descriptions and groups, the canonical pointer of a membership);
 // only the list position (_row) is left out, so a correction anywhere in A:F is a difference.
 const stable = (v) => (Array.isArray(v) ? v.map(stable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])])) : v ?? null);
@@ -103,7 +106,10 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
     reviewed_at: record.reviewed_at,
     catalogue: { list: entry.list, name: entry.name, url: entry.url, description: entry.description ?? null, group: entry.group ?? null, resource_type: record.resource_type, task_ids: record.task_ids },
   })).sort((a, b) => a.name.localeCompare(b.name));
-  if (enrichment && profiles.length !== EXPECTED_PROFILES) problems.push(`expected exactly ${EXPECTED_PROFILES} reviewed profiles, found ${profiles.length}`);
+  if (enrichment) {
+    const ids = new Set(profiles.map((p) => p.id));
+    for (const id of BASELINE_PROFILE_IDS) if (!ids.has(id)) problems.push(`reviewed profile ${id} is missing: profiles are added, never dropped`);
+  }
 
   // Comparisons: profiles of one reviewed group; every cited source resolves to a profile source or a listed one.
   // Without the enrichment block there are no profiles, so no comparison can be built: the directory is still complete.

@@ -1,0 +1,19 @@
+{
+  "id": "roundup-2026-11-30-qualia-robot-data",
+  "title": "Qualia robot-data platform and funding announcement",
+  "publication": "Integrarobot",
+  "published_on": "2026-11-30",
+  "language": "en",
+  "review": {
+    "status": "reviewed",
+    "by": "Codex",
+    "evidence": "Reviewed on 2026-11-30 against Fabian Kerj's announcement, retrieved through FxTwitter after direct X access failed, and the Qualia product page. Funding amount is attributed without assigning a round stage. Product functions and the provenance of the five benchmark comparisons are retained; universal leadership, independent reproduction and named customer outcomes are not asserted. This is a newly composed English news item, not a translation of an Integrarobot newsletter edition."
+  },
+  "items": [
+    {
+      "position": 1,
+      "headline": "Qualia announces $9 million in funding for robot-data analysis",
+      "body_markdown": "🧠 [Qualia](https://qualia.dev/) has [announced **$9 million in funding**](https://x.com/Fabian13Kerj/status/2127309938662027460) for its robot-data analysis platform. The software examines recordings to identify task steps, describe actions, assess progress and help teams select training data or review robot runs.\n\nThe company reports five results across WGO-Bench, RobometerBench and RoboRewardBench. Its Qualia and GPT-6.2 Astra scores come from company-run tests dated 20 November; the NVIDIA Flora figures are taken from NVIDIA's paper. These are provider-reported comparisons. Independent reproduction and customer-specific outcomes have not been established in this review."
+    }
+  ]
+}

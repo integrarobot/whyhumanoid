@@ -1,17 +1,17 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-11-30T07:56:30Z",
- "directory_snapshot": "2026-11-30T07:56:30Z",
+ "snapshot": "2026-11-30T17:13:41Z",
+ "directory_snapshot": "2026-11-30T17:13:41Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 149,
-  "entries": 146,
-  "classified": 149,
+  "memberships": 150,
+  "entries": 147,
+  "classified": 150,
   "not_classified": 0,
-  "with_task": 115,
+  "with_task": 116,
   "without_task": 31,
   "type_unknown": 50,
-  "profiles": 10
+  "profiles": 11
  },
  "tasks": [
   {
@@ -24,7 +24,7 @@
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 60
+   "count": 61
   },
   {
    "id": "motion-control",
@@ -36,7 +36,7 @@
    "id": "data-collection",
    "label": "Collect and prepare data",
    "definition": "Robot data collection, annotation, datasets, synthetic data and teleoperation workflows.",
-   "count": 19
+   "count": 20
   },
   {
    "id": "fleet-operations",
@@ -54,7 +54,7 @@
    "id": "evaluation-safety",
    "label": "Evaluate behaviour",
    "definition": "Explicit benchmarks, evaluation tools and failure detection. Compliance-control research alone is not a safety certification.",
-   "count": 5
+   "count": 6
   }
  ],
  "types": [
@@ -80,7 +80,7 @@
   },
   {
    "id": "data-tool",
-   "count": 5,
+   "count": 6,
    "label": "Data tool"
   },
   {
@@ -133,12 +133,12 @@
   {
    "id": "package",
    "label": "Installable package",
-   "count": 4
+   "count": 5
   },
   {
    "id": "cli",
    "label": "Command-line client",
-   "count": 1
+   "count": 2
   },
   {
    "id": "application",
@@ -148,7 +148,7 @@
   {
    "id": "hosted-service",
    "label": "Hosted service",
-   "count": 1
+   "count": 2
   },
   {
    "id": "self-hosted",
@@ -3655,6 +3655,47 @@
    "no_task": false
   },
   {
+   "key": "swe_efa057885b96e5c0",
+   "list": "software",
+   "name": "Qualia",
+   "url": "https://qualia.dev/",
+   "description": "Qualia: robot-data understanding and curation platform for segmenting and describing recordings, detecting failures, assessing task progress and selecting training data. Provides a web application, API, Python SDK and CLI, with documented LeRobot and MCAP/ROS 2 exports. Published performance comparisons are provider-reported.",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "data-collection",
+    "evaluation-safety"
+   ],
+   "resource_type": "data-tool",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Qualia: robot-data understanding and curation platform for segmenting and describing recordings, detecting failures, assessing task progress and selecting training data. Provides a web application, API, Python SDK and CLI, with documented LeRobot and MCAP/ROS 2 exports. Published performance comparisons are provider-reported.",
+    "reason": "The description explicitly covers preparing robot-learning data, segmenting and annotating recordings, failure detection and task-outcome evaluation. It describes a data tool rather than a robot-control policy."
+   },
+   "classified_at": "2026-11-30",
+   "profile": "qualia",
+   "profile_type": "data-tool",
+   "profile_task_ids": [
+    "robot-learning",
+    "data-collection",
+    "evaluation-safety"
+   ],
+   "access_tags": [
+    "hosted-service",
+    "package",
+    "cli"
+   ],
+   "robots": [],
+   "identity": "e102",
+   "no_task": false
+  },
+  {
    "key": "swe_10e4731a8f7ade27",
    "list": "software",
    "name": "AHEADance",
@@ -3682,7 +3723,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e102",
+   "identity": "e103",
    "no_task": false
   },
   {
@@ -3713,7 +3754,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e103",
+   "identity": "e104",
    "no_task": false
   },
   {
@@ -3744,7 +3785,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e104",
+   "identity": "e105",
    "no_task": false
   },
   {
@@ -3775,7 +3816,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e105",
+   "identity": "e106",
    "no_task": false
   },
   {
@@ -3828,7 +3869,7 @@
      ]
     }
    ],
-   "identity": "e106",
+   "identity": "e107",
    "no_task": false
   },
   {
@@ -3860,7 +3901,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e107",
+   "identity": "e108",
    "no_task": false
   },
   {
@@ -3891,7 +3932,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e108",
+   "identity": "e109",
    "no_task": false
   },
   {
@@ -3923,7 +3964,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e109",
+   "identity": "e110",
    "no_task": false
   },
   {
@@ -3954,7 +3995,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e110",
+   "identity": "e111",
    "no_task": false
   },
   {
@@ -3986,7 +4027,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e111",
+   "identity": "e112",
    "no_task": false
   },
   {
@@ -4017,7 +4058,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e112",
+   "identity": "e113",
    "no_task": false
   },
   {
@@ -4049,7 +4090,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e113",
+   "identity": "e114",
    "no_task": false
   },
   {
@@ -4081,7 +4122,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e114",
+   "identity": "e115",
    "no_task": false
   },
   {
@@ -4112,7 +4153,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e115",
+   "identity": "e116",
    "no_task": false
   },
   {
@@ -4143,7 +4184,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e116",
+   "identity": "e117",
    "no_task": false
   },
   {
@@ -4172,7 +4213,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e117",
+   "identity": "e118",
    "no_task": true
   },
   {
@@ -4204,7 +4245,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e118",
+   "identity": "e119",
    "no_task": false
   },
   {
@@ -4236,7 +4277,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e119",
+   "identity": "e120",
    "no_task": false
   },
   {
@@ -4268,7 +4309,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e120",
+   "identity": "e121",
    "no_task": false
   },
   {
@@ -4300,7 +4341,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e121",
+   "identity": "e122",
    "no_task": false
   },
   {
@@ -4331,7 +4372,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e122",
+   "identity": "e123",
    "no_task": false
   },
   {
@@ -4362,7 +4403,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e123",
+   "identity": "e124",
    "no_task": false
   },
   {
@@ -4393,7 +4434,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e124",
+   "identity": "e125",
    "no_task": false
   },
   {
@@ -4424,7 +4465,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e125",
+   "identity": "e126",
    "no_task": false
   },
   {
@@ -4455,7 +4496,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e126",
+   "identity": "e127",
    "no_task": false
   },
   {
@@ -4487,7 +4528,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e127",
+   "identity": "e128",
    "no_task": false
   },
   {
@@ -4519,7 +4560,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e128",
+   "identity": "e129",
    "no_task": false
   },
   {
@@ -4551,7 +4592,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e129",
+   "identity": "e130",
    "no_task": false
   },
   {
@@ -4582,7 +4623,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e130",
+   "identity": "e131",
    "no_task": false
   },
   {
@@ -4614,7 +4655,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e131",
+   "identity": "e132",
    "no_task": false
   },
   {
@@ -4646,7 +4687,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e132",
+   "identity": "e133",
    "no_task": false
   },
   {
@@ -4678,7 +4719,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e133",
+   "identity": "e134",
    "no_task": false
   },
   {
@@ -4710,7 +4751,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e134",
+   "identity": "e135",
    "no_task": false
   },
   {
@@ -4741,7 +4782,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e135",
+   "identity": "e136",
    "no_task": false
   },
   {
@@ -4772,7 +4813,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e136",
+   "identity": "e137",
    "no_task": false
   },
   {
@@ -4803,7 +4844,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e137",
+   "identity": "e138",
    "no_task": false
   },
   {
@@ -4834,7 +4875,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e138",
+   "identity": "e139",
    "no_task": false
   },
   {
@@ -4874,7 +4915,7 @@
     "package"
    ],
    "robots": [],
-   "identity": "e139",
+   "identity": "e140",
    "no_task": false
   },
   {
@@ -4906,7 +4947,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e140",
+   "identity": "e141",
    "no_task": false
   },
   {
@@ -4937,7 +4978,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e141",
+   "identity": "e142",
    "no_task": false
   },
   {
@@ -4969,7 +5010,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e142",
+   "identity": "e143",
    "no_task": false
   },
   {
@@ -5001,7 +5042,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e143",
+   "identity": "e144",
    "no_task": false
   },
   {
@@ -5032,7 +5073,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e144",
+   "identity": "e145",
    "no_task": false
   },
   {
@@ -5065,7 +5106,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e145",
+   "identity": "e146",
    "no_task": false
   },
   {
@@ -5097,7 +5138,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e146",
+   "identity": "e147",
    "no_task": false
   },
   {
@@ -5131,7 +5172,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e147",
+   "identity": "e148",
    "no_task": false
   },
   {
@@ -5163,7 +5204,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e148",
+   "identity": "e149",
    "no_task": false
   }
  ],
@@ -6499,6 +6540,145 @@
      "simulation",
      "robot-learning",
      "motion-control"
+    ]
+   }
+  },
+  {
+   "id": "qualia",
+   "name": "Qualia",
+   "provider": "Qualia",
+   "version_scope": "Qualia platform and public CLI documentation reviewed on 2026-11-30. The platform version and benchmarked system build are not disclosed in the reviewed sources; no model weights or SDK release were installed or tested.",
+   "summary": "A platform for reviewing robot recordings, identifying task steps and failures, and selecting training data. Its web application, API, Python SDK and CLI expose data-review and evaluation workflows.",
+   "resource_type_label": "Robot-data understanding and curation platform",
+   "filter_type": "data-tool",
+   "task_ids": [
+    "robot-learning",
+    "data-collection",
+    "evaluation-safety"
+   ],
+   "classification_source_ids": [
+    "qualia-product",
+    "qualia-cli"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "hosted-service",
+    "package",
+    "cli"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "The provider describes automatic task grouping, temporal segmentation, action descriptions, episode-level checks and failure findings to support training-data curation and rollout review.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "qualia-product"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Teams that already collect robot recordings and need to inspect task outcomes, select episodes and retain reasons for data-review decisions. The reviewed evidence supports evaluating it as data infrastructure rather than treating it as a validated robot-control policy.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "qualia-product"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "The documented CLI requires Python 3.10 or newer and qualia-sdk 0.8.0. API and CLI use an authenticated account. The documentation illustrates dataset exports in LeRobot and MCAP/ROS 2 formats; this review did not test those conversions.",
+      "kind": "documented",
+      "source_ids": [
+       "qualia-cli"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "A hosted application, API, Python SDK and installable CLI are documented. The product page also advertises enterprise setup within a customer's cloud; availability and suitability of that offering were not independently tested.",
+      "kind": "documented",
+      "source_ids": [
+       "qualia-product",
+       "qualia-cli"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "A licence for the complete platform, underlying models and redistribution of outputs was not established in this review. An installable client does not establish that the service or models are open source; confirm the applicable commercial terms with Qualia.",
+      "kind": "not-verified",
+      "source_ids": [
+       "qualia-product",
+       "qualia-cli"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The provider publishes five comparisons across WGO-Bench, RobometerBench and RoboRewardBench. Qualia and GPT-6.2 Astra were run by Qualia on 2026-11-20; the Flora values are attributed to NVIDIA's paper. These observations are provider-reported and do not constitute an independently reproduced ranking.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "qualia-product"
+      ]
+     },
+     {
+      "text": "Public CLI documentation provides commands for dataset versioning, exports, account access and robot-data workflows. Documentation availability establishes an inspectable interface, not a successful integration in this review.",
+      "kind": "documented",
+      "source_ids": [
+       "qualia-cli"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The announcement does not identify customer deployments, and the reviewed sources do not disclose the benchmarked Qualia build. No independent replication, installation, robot-control capability, customer ROI or throughput guarantee was verified here.",
+      "kind": "not-verified",
+      "source_ids": [
+       "qualia-announcement",
+       "qualia-product",
+       "qualia-cli"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "qualia-product",
+     "url": "https://qualia.dev/",
+     "title": "Qualia product page",
+     "accessed": "2026-11-30",
+     "locator": "How it works; Subtasks; API; Benchmarks; For enterprise"
+    },
+    {
+     "id": "qualia-cli",
+     "url": "https://docs.qualia.dev/cli/overview/",
+     "title": "Qualia CLI overview",
+     "accessed": "2026-11-30",
+     "locator": "Overview; Installation; Authentication; Quick Start; Requirements"
+    },
+    {
+     "id": "qualia-announcement",
+     "url": "https://x.com/Fabian13Kerj/status/2127309938662027460",
+     "title": "Fabian Kerj announces Qualia funding and product",
+     "accessed": "2026-11-30",
+     "locator": "Post dated 2026-11-30, retrieved through FxTwitter after direct X access failed"
+    }
+   ],
+   "enrichment_id": "swe_efa057885b96e5c0",
+   "reviewed_at": "2026-11-30",
+   "catalogue": {
+    "list": "software",
+    "name": "Qualia",
+    "url": "https://qualia.dev/",
+    "description": "Qualia: robot-data understanding and curation platform for segmenting and describing recordings, detecting failures, assessing task progress and selecting training data. Provides a web application, API, Python SDK and CLI, with documented LeRobot and MCAP/ROS 2 exports. Published performance comparisons are provider-reported.",
+    "group": null,
+    "resource_type": "data-tool",
+    "task_ids": [
+     "robot-learning",
+     "data-collection",
+     "evaluation-safety"
     ]
    }
   },
