@@ -1,0 +1,63 @@
+{
+  "id": "WH-20261130-0849-benchmarks-resultados-atlas",
+  "tarea": "Recopilar resultados de los 20 benchmarks pendientes, incorporarlos al maestro y publicar el Atlas gratuito.",
+  "origen": "Javier, encargo directo tras consultar el significado de esperando extracción.",
+  "fecha": "2026-11-30T08:49:47+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex y agentes colaboradores de investigación, validación y publicación",
+  "cambios": [
+    "Investigados los 20 recursos sin resultados del atlas inicial; incorporadas 2311 observaciones nuevas con fuentes, configuración, protocolo, unidad y limitaciones.",
+    "Maestro verificado con 2345 observaciones de 22 recursos y 384 grupos de comparabilidad. Conservadas las 34 observaciones heredadas, sus valores y formato; cero diferencias en la relectura.",
+    "Preservados 349 archivos de fuentes y sus manifiestos, junto a desgloses complementarios y auditorías cruzadas de los grupos A, B y C.",
+    "Atlas gratuito y filtros actualizados para porcentajes, fracciones, puntos, retornos y otras unidades nativas; sin puntuación global ni mezclas entre protocolos incompatibles.",
+    "Conservadas discrepancias de fuentes, versiones históricas, muestras bajas, autodeclaraciones y advertencias oficiales de integridad; documentado el alcance de tablas completas consultadas sin afirmar SOTA exhaustivo.",
+    "Atlas gratuito publicado mediante PR260, fusionado tras revisar la cabeza 16e16e604 y CI696 correcto; Pages y pruebas finales HTTP/JSON, Chromium y atlas MCP verificados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Atlas gratuito, destino de publicación",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    },
+    {
+      "etiqueta": "Snapshot público del atlas, destino de comprobación",
+      "url": "https://whyhumanoid.com/data/benchmarks/atlas.json"
+    },
+    {
+      "etiqueta": "PR260",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/260"
+    },
+    {
+      "etiqueta": "Commit fusionado",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/8184597db1472d4eb6110ee00672935741ed3c69"
+    },
+    {
+      "etiqueta": "CI696",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46375292690"
+    },
+    {
+      "etiqueta": "GitHub Pages correcto para la fusión PR260",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46375839026"
+    }
+  ],
+  "despliegue": [
+    "PR260 aprobado para la cabeza 16e16e604 y fusionado en 8184597db1472d4eb6110ee00672935741ed3c69 tras CI696 correcto, ejecución 46375292690.",
+    "Pages 46375839026 completado correctamente. HTTP 200 en /benchmarks/ y /data/benchmarks/atlas.json; SHA-256 65998f9f90ab935e75f60b73f63318c7faa9faa3afb970cb6a4f3d156421a2b0 igual al candidato local; HTML embebido idéntico. Recibo final production-publication-verification.json.",
+    "Backend separado de la publicación estática: se prepararon builds y dry-runs locales, sin upload, activación ni importación Worker/D1. No se afirma actualización de todas las vías API/MCP."
+  ],
+  "verificaciones": [
+    "Escritura y relectura completas: 60086 celdas nuevas y 20 de cobertura verificadas; 2311 nuevas, 2345 totales, 22 recursos; cero diferencias. Las 34 observaciones previas y 693 celdas vecinas del catálogo permanecen intactas.",
+    "Tabla nativa de resultados A1:Z2346, 26 columnas y tipos comprobados; relectura final del 30/11/2026 a las 07:31:43.172191 UTC. Interfaz nativa de Sheets no revisada visualmente por fallo de CUA; valores, tabla, tipos y formato comprobados mediante API.",
+    "Auditorías cruzadas: 15/15 celdas A, 1061/1061 valores B y 14/14 celdas C; A/C son muestras y su alcance está documentado, sin equipararlas a auditoría de cada cifra.",
+    "Validación final correcta: 256 pruebas servidor, incluidas 21 de importación scoped, más 4 de interfaz y 11 de evolución; Chromium 1440/390 px sin desbordamiento de página. Fuentes y analítica externas bloqueadas durante esa prueba local.",
+    "Chromium de producción 1440/390 px: cero errores JS, desbordamiento de página cero, 2345 observaciones y cobertura 22/22. LIBERO filtra 156 observaciones y su selección se restaura desde URL; 2345 observaciones disponibles sin JavaScript. Contextos efímeros sin sesión privada, solo analítica bloqueada; no es inspección visual exhaustiva de cada fila.",
+    "Plugin MCP get_atlas(name=benchmarks) verificado por el coordinador: 2345 observaciones, 22 recursos y 384 grupos; comparación completa por fingerprint de cada code unit y SHA-256 HTTP independiente. El endpoint de filas es una vía distinta y sigue pendiente.",
+    "Lectura del endpoint de filas comprobada el 30/11/2026 a las 07:42:10 UTC: aún devuelve 34 resultados, snapshot 2026-11-27T08:21:17.000Z; consulta de REALM nuevo sin filas. El maestro completo no implica backend sincronizado.",
+    "No se cambiaron permisos OAuth, identidad de integraciones ni el ajuste desactivado de JavaScript mediante AppleEvents en Chrome. Ningún despliegue o importación Worker fue ejecutado."
+  ],
+  "pendientes": [
+    "Completar el selector scope=benchmarks de import-workbook.yml y la inclusión de las cuatro pruebas UI locales en ci.yml mediante una vía autorizada: ambos cambios de workflow quedaron fuera del PR por falta del permiso OAuth workflow y rechazo 403 de integración. Los archivos propuestos están preservados fuera del commit.",
+    "Actualizar y verificar las filas del backend API/MCP: siguen 34 con snapshot 2026-11-27T08:21:17.000Z en la comprobación citada. El atlas MCP completo sí está actualizado. No se ha realizado upload, activación o importación Worker/D1."
+  ],
+  "siguiente_accion": "Codex y el ejecutor técnico resolverán una vía autorizada para actualizar ambos workflows, desplegarán el Worker revisado Test→Prod con comparación de configuración y controles, refrescarán la cuota D1 y simularán el scope conjunto benchmarks/benchmark-results. Solo con dry-run correcto y margen suficiente ejecutarán una importación y verificarán las filas API/MCP. La publicación del Atlas gratuito y el maestro están completados; esos pendientes de backend se siguen por separado."
+}
