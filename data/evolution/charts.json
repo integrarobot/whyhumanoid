@@ -2292,7 +2292,7 @@
    "path": "/benchmarks/",
    "type": "lanes",
    "title": "Dated publications and announcements of robotics benchmarks",
-   "subtitle": "24 of 25 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
+   "subtitle": "25 of 26 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
    "meaning": "Each benchmark is placed at the date of its associated paper or official announcement, as the source states it: mostly the first arXiv submission (v1) of the paper; PAW by its official announcement; OpenEQA by the year of its CVPR 2024 publication (day not established). This need not be the benchmark's first public appearance (BEHAVIOR-1K had an earlier CoRL 2022 / PMLR 2023 paper), and it is never the date of a leaderboard result or of the current protocol version.",
    "unit": "benchmarks",
    "precision": "day",
@@ -2703,26 +2703,42 @@
      "external": true,
      "hollow": false,
      "t": "2026-11-02"
+    },
+    {
+     "id": "bm-aa-robotics-sim",
+     "label": "AA-Robotics-Sim",
+     "row": "sim",
+     "date": "2026-11-25",
+     "precision": "day",
+     "x": "2026-11-25",
+     "reveal": "2026-11-25",
+     "note": "Official announcement. Publication of the AA-Robotics-Sim v0.1 research preview. Evaluation run dates are undisclosed.",
+     "meaning": "official_announcement",
+     "checked_at": "2026-11-30",
+     "href": "https://artificialanalysis.ai/articles/aa-robotics-sim",
+     "external": true,
+     "hollow": true,
+     "t": "2026-11-25"
     }
    ],
    "final": {
-    "benchmarks": 24,
+    "benchmarks": 25,
     "by_row": {
      "real": 3,
-     "sim": 10,
+     "sim": 11,
      "paired": 6,
      "observation": 5
     },
     "meanings": {
      "associated_paper_first_arxiv_submission": 21,
      "associated_paper_publication": 1,
-     "official_announcement": 2
+     "official_announcement": 3
     }
    },
-   "summary": "24 benchmarks with a dated paper or announcement, from 2019 to 2026: 3 real robot, 10 simulation, 6 simulation with real-robot validation, 5 video or observations, no robot actuation. 13 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
+   "summary": "25 benchmarks with a dated paper or announcement, from 2019 to 2026: 3 real robot, 11 simulation, 6 simulation with real-robot validation, 5 video or observations, no robot actuation. 14 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
    "coverage": {
-    "included": 24,
-    "total": 25,
+    "included": 25,
+    "total": 26,
     "unit": "benchmarks",
     "excluded": [
      {
@@ -2730,10 +2746,10 @@
       "count": 1
      }
     ],
-    "note": "Meanings: 21 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 2 official announcement or project page. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
+    "note": "Meanings: 21 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 3 official announcement or project page. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
    },
    "status": "partial",
-   "status_note": "24 of 25 benchmarks dated; not yet: SpatialBench.",
+   "status_note": "25 of 26 benchmarks dated; not yet: SpatialBench.",
    "sources": [
     {
      "label": "Dated papers and announcements, checked 2026-11-25 and 2026-11-30",
@@ -2891,6 +2907,12 @@
       "RoboColosseum",
       "Real robot",
       "Associated paper, arXiv v1 2611.02497. Date of associated paper, not leaderboard result or current protocol version."
+     ],
+     [
+      "2026-11-25",
+      "AA-Robotics-Sim",
+      "Simulation",
+      "Official announcement. Publication of the AA-Robotics-Sim v0.1 research preview. Evaluation run dates are undisclosed."
      ]
     ]
    },
@@ -3052,18 +3074,18 @@
     "summary": "Physics-IQ score, Original set, i2v: 5 results on 3 dates, from 30.2% to 43.8%. Physics-IQ score, Original set, multiframe (v2v): 3 results on 2 dates, from 50.2% to 59.7%. Results come from different models; the dates are leaderboard additions, not a measured improvement.",
     "coverage": {
      "included": 8,
-     "total": 2350,
+     "total": 2657,
      "unit": "results",
      "excluded": [
       {
-       "reason": "Results in groups with a single date (332 groups, including every PAW group: leaderboard export date)",
-       "count": 2342
+       "reason": "Results in groups with a single date (363 groups, including every PAW group: leaderboard export date)",
+       "count": 2649
       }
      ],
      "note": "No result is compared across groups, versions, tracks or benchmarks."
     },
     "status": "partial",
-    "status_note": "Partial: 8 of 2350 results, from the one benchmark with results added on more than one date.",
+    "status_note": "Partial: 8 of 2657 results, from the one benchmark with results added on more than one date.",
     "sources": [
      {
       "label": "Physics-IQ leaderboard (as transcribed)",
