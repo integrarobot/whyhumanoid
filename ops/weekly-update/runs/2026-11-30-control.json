@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-30",
+  "kind": "daily check (Codex), newsletter only",
+  "requested_by": "Codex daily check of 2026-11-30 on main cc203610a",
+  "result": "no_news",
+  "scope": "new editions of the Integrarobot newsletter after last_processed_edition, and the single known_pending item; no workbook read, no plan",
+  "feed": {
+    "url": "https://www.integrarobot.com/feed",
+    "codex": "downloaded and parsed on 2026-11-30: 20 entries; latest edition 'Why Humanoid?' of 2026-11-25 11:04:05 GMT, none later",
+    "claude": "own partial reading on 2026-11-30: newest items 'Why Humanoid?' (2026-11-25 11:04:05 GMT), 2026-11-18 and 2026-11-11, none later in the text read (feed ordered newest first); the reading did not cover the whole feed, so the entry count is Codex's"
+  },
+  "editions_found": [],
+  "known_pending_recheck": {
+    "item": "Simplexity Robotics funding transaction",
+    "checked_by": "Codex",
+    "source": "https://www.simplexityrobotics.com/news",
+    "method": "rendered in Chrome",
+    "outcome": "latest announcements still CNC (2026-11-23), Hangcha (2026-11-06) and i7 Pro (2026-10-23); no funding announcement among those shown. A narrow search of the maker and Ant Group found no new official announcement, which does not prove none exists",
+    "status": "unchanged: transaction verification not performed"
+  },
+  "handoffs": "all four published; no write or publication pending",
+  "weekly_runs": "the 2026-11-25 scheduled run is the latest visible one; no other active",
+  "changes": "none to the workbook, the site, public data or the production database; no Sheets write, no data regeneration, no publication, no import",
+  "notification": "none: no material news (Codex)",
+  "close": "WH-20261130-0625-control-newsletter-30-11"
+}

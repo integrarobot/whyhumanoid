@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261130-0625-control-newsletter-30-11",
+  "tarea": "Control diario de Codex del 30/11/2026, solo newsletter: comprobar si hay ediciones nuevas de la newsletter de Integrarobot y revisar el único pendiente, la operación de financiación de Simplexity",
+  "origen": "Control diario de Codex del 30/11/2026 sobre main cc203610a, dentro de la autorización de Javier del 26/11/2026",
+  "fecha": "2026-11-30T06:25:47+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "sin_novedades",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Sin cambios en el libro maestro, la web, los datos públicos ni la base de datos de producción: sin escritura en Sheets, sin regenerar datos, sin publicar y sin importar.",
+    "Solo se registra la comprobación: el fichero de la ejecución ops/weekly-update/runs/2026-11-30-control.json, una entrada nueva en runs de state.json y la fecha de esta revisión en el campo rechecked del pendiente de Simplexity.",
+    "No cambian last_processed_edition, los cuatro traspasos (todos en published), los planes ni los cierres anteriores. El pendiente conserva su redacción: verificación de la operación no realizada por falta de anuncio oficial o registro revisados, una limitación de la evidencia y no la ausencia de una fuente de la empresa (Bloomberg cita al presidente y cofundador Wang Kai)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Fichero de la ejecución",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/runs/2026-11-30-control.json"
+    },
+    {
+      "etiqueta": "Estado",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/state.json"
+    },
+    {
+      "etiqueta": "Feed de la newsletter",
+      "url": "https://www.integrarobot.com/feed"
+    },
+    {
+      "etiqueta": "Última edición (25/11/2026)",
+      "url": "https://www.integrarobot.com/p/why-humanoid"
+    },
+    {
+      "etiqueta": "Noticias oficiales de Simplexity",
+      "url": "https://www.simplexityrobotics.com/news"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin cambios que desplegar. Solo se guardan ficheros de ops/, que GitHub Pages no publica."
+  ],
+  "verificaciones": [
+    "Codex (30/11/2026): main cc203610a, estado, contrato y skill actuales; los cuatro traspasos en published, sin escrituras ni publicaciones pendientes. Feed descargado y analizado: 20 entradas; la última es la edición «Why Humanoid?» del 25/11/2026 a las 11:04:05 GMT, sin ninguna posterior. La única ejecución semanal visible es la del 25/11, sin otra activa.",
+    "Codex, en Chrome, sobre la página de noticias de Simplexity: los últimos anuncios siguen siendo CNC (23/11), Hangcha (6/11) e i7 Pro (23/10), sin novedades de financiación entre los mostrados. Una búsqueda acotada del fabricante y de Ant Group tampoco localiza un anuncio oficial nuevo, lo que no prueba que no exista.",
+    "Claude, lectura propia del feed: la entrada más reciente es «Why Humanoid?» (25/11/2026, 11:04:05 GMT), seguida de las del 18/11 y el 11/11; ninguna posterior en el texto leído, con el feed ordenado de la más reciente a la más antigua. Esa lectura no cubrió el feed entero, así que el recuento de 20 entradas es el de Codex.",
+    "Sin duplicados: en main no había fichero de ejecución ni cierre del 28 al 30/11, y el único PR de cierre abierto (257) es de Components. entregas --check en verde."
+  ],
+  "pendientes": [
+    "Verificación de la operación de financiación de Simplexity con un anuncio oficial o un registro, si llega a publicarse; sigue en known_pending.",
+    "Sin aviso a Javier en este control: según Codex, sin novedad material la automatización termina sin notificar."
+  ],
+  "siguiente_accion": "Ninguna en esta comprobación. El siguiente control de Codex o la tarea semanal del miércoles 2/12/2026 revisan el feed y el pendiente de Simplexity."
+}
