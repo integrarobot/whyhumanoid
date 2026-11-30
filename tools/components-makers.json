@@ -424,6 +424,13 @@
     "role": "Manufacturer",
     "url": null
    }
+  ],
+  "CMP-SCR-001": [
+   {
+    "name": "Rollvis SA",
+    "role": "Manufacturer",
+    "url": "https://rollvis.com/"
+   }
   ]
  },
  "related": [

@@ -5517,6 +5517,13 @@
         216
       ],
       "organization_ids": []
+    },
+    "cmp_rollvis.com": {
+      "slugs": [
+        "rollvis-sa"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
