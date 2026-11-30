@@ -64,7 +64,14 @@ export const COMPONENT_CLASSES = Object.freeze({
   // Bearings (27 Nov 2026, Codex): rolling bearings sold as parts, such as cross-roller rings; dimensions and the maker's
   // basic load ratings are compared within the class; nothing about life or rigidity is inferred.
   bearing: { prefix: 'BRG', label: 'Bearing', metrics: ['inner_diameter', 'outer_diameter', 'width', 'dynamic_load_rating', 'static_load_rating'] },
+  // Screw drives (30 Nov 2026): ball and roller screws sold as parts, never called actuators. A family entry carries no
+  // load, lead or stroke from one reference of the family: those are variant figures.
+  screw: { prefix: 'SCR', label: 'Screw drive', metrics: ['lead', 'dynamic_load_rating', 'static_load_rating', 'stroke'] },
 });
+// Optional eighth and ninth fields of a specification line (30 Nov 2026): the variant the figure belongs to (an exact
+// ratio, size or configuration, or "base model" as the maker lists it) and the regime it is stated for. Figures with
+// different qualifiers or variants are different quantities and are never compared with each other.
+export const SPEC_QUALIFIERS = Object.freeze(['rated', 'peak', 'momentary', 'allowable_acceleration_deceleration', 'average', 'typical', 'nominal', 'maximum', 'minimum']);
 export const EVIDENCE_SCOPES = Object.freeze(['manufacturer_datasheet', 'manufacturer_webpage', 'manufacturer_manual', 'peer_reviewed_paper', 'preprint', 'independent_test', 'distributor_listing']);
 // Columns that describe touch sensing only: a product of another class leaves them empty or "N/A".
 export const TACTILE_ONLY = Object.freeze(['resolution_count', 'spatial_resolution', 'force_range', 'force_resolution', 'surface', 'durability']);
@@ -72,18 +79,21 @@ const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 // TECHNICAL_SPECIFICATIONS: one metric per line, seven fields separated by " | ":
 // metric_key | value | unit | conditions | source_url | locator | checked_at. Values stay as the source states them.
+// Since 30 Nov 2026 a line may add two fields, variant | qualifier (either may be empty); seven-field lines stay valid.
 export function parseSpecs(text) {
   const specs = [];
   const problems = [];
   String(text ?? '').split('\n').map((l) => l.trim()).filter(Boolean).forEach((line, i) => {
     const parts = line.split('|').map((x) => x.trim());
-    if (parts.length !== 7) { problems.push(`specification line ${i + 1} has ${parts.length} fields, not 7`); return; }
-    const [metric, value, unit, conditions, sourceUrl, locator, checkedAt] = parts;
+    if (parts.length !== 7 && parts.length !== 9) { problems.push(`specification line ${i + 1} has ${parts.length} fields, not 7 or 9`); return; }
+    const [metric, value, unit, conditions, sourceUrl, locator, checkedAt, variant = '', qualifier = ''] = parts;
+    if (qualifier && !SPEC_QUALIFIERS.includes(qualifier)) problems.push(`specification line ${i + 1} (${metric}): qualifier "${qualifier}" is not in the vocabulary`);
+    if (parts.length === 9 && !variant && !qualifier) problems.push(`specification line ${i + 1} (${metric}): nine fields but neither a variant nor a qualifier`);
     if (!/^[a-z][a-z0-9_]*$/.test(metric)) problems.push(`specification line ${i + 1}: metric "${metric}" is not snake_case`);
     if (!value) problems.push(`specification line ${i + 1} (${metric}): no value`);
     if (!/^https:\/\/\S+$/.test(sourceUrl)) problems.push(`specification line ${i + 1} (${metric}): source is not an https link`);
     if (!ISO_DAY.test(checkedAt)) problems.push(`specification line ${i + 1} (${metric}): checked date "${checkedAt}" is not YYYY-MM-DD`);
-    specs.push({ metric, value, unit: unit || null, conditions: conditions || null, source_url: sourceUrl, locator: locator || null, checked_at: checkedAt });
+    specs.push({ metric, value, unit: unit || null, conditions: conditions || null, source_url: sourceUrl, locator: locator || null, checked_at: checkedAt, ...(parts.length === 9 ? { variant: variant || null, qualifier: qualifier || null } : {}) });
   });
   return { specs, problems };
 }
