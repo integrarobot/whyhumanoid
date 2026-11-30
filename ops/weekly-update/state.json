@@ -31,7 +31,7 @@
       "plan": "ops/weekly-update/plans/WP-20261125-integrarobot-simplexity-funding.json",
       "outcome": "incorporated: Humanoids iX (public id 216), published and imported 2026-11-27 (PR 222, import run 46018804182)",
       "needs": "transaction verification not performed: no official funding announcement or filing reviewed. A limitation of the evidence, not a sign that no company source exists (Bloomberg quotes chairman and co-founder Wang Kai)",
-      "rechecked": "2026-11-27: official product page names iX (Codex, rendered); official news page has no funding announcement"
+      "rechecked": "2026-11-27: official product page names iX (Codex, rendered); official news page has no funding announcement; 2026-11-30: official news page (Codex, Chrome) still lists CNC 2026-11-23, Hangcha 2026-11-06 and i7 Pro 2026-10-23 as latest, no funding announcement; a narrow search of the maker and Ant Group found no new official announcement, which does not prove none exists"
     }
   ],
   "runs": [
@@ -151,6 +151,15 @@
       "result": "published",
       "plan": "ops/weekly-update/plans/WP-20261125-integrarobot-simplexity-funding.json",
       "file": "ops/weekly-update/runs/2026-11-27-simplexity.json"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "daily check (Codex), newsletter only",
+      "subject": "Feed checked: no edition after 2026-11-25; Simplexity known_pending rechecked on the official news page, no funding announcement",
+      "editions": [],
+      "result": "no_news",
+      "file": "ops/weekly-update/runs/2026-11-30-control.json",
+      "close": "WH-20261130-0625-control-newsletter-30-11"
     }
   ],
   "handoffs": [
