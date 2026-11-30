@@ -344,11 +344,12 @@ test('pages: the published atlas is the build of the published directory and enr
 test('live growth: a new catalogue entry without enrichment stays listed, unclassified and reachable', { skip: !published }, () => {
   const grown = clone(livePreview);
   grown.rows.push({ _row: 999, list: 'software', name: 'Example new simulator', url: 'https://example.com/new-simulator', description: 'A new robot simulator.', group: null, canonical: true, also_listed_as: [], other_names: [], other_descriptions: [], other_groups: [] });
+  const baseline = buildSoftwareAtlas({ preview: livePreview, enrichment: read('data/software/enrichment.json'), review });
   const atlas = buildSoftwareAtlas({ preview: grown, enrichment: read('data/software/enrichment.json'), review });
   const e = atlas.entries.find((x) => x.name === 'Example new simulator');
   assert.ok(e && !e.classified && e.no_task && e.resource_type === null && e.key === null);
   assert.equal(atlas.counts.entries, livePreview.rows.filter((r) => r.canonical !== false).length + 1);
-  assert.equal(atlas.counts.not_classified, 1);
+  assert.equal(atlas.counts.not_classified, baseline.counts.not_classified + 1);
   assert.equal(atlas.profiles.length, 10);
 });
 
