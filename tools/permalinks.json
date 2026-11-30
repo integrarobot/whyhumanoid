@@ -7690,5 +7690,20 @@
     "/software/ros-2/",
     "/software/openpi/",
     "/software/compare/isaac-sim-vs-genesis/"
+  ],
+  "wiki": [
+    "/wiki/",
+    "/wiki/actuator/",
+    "/wiki/rotary-actuator/",
+    "/wiki/linear-actuator/",
+    "/wiki/mechanical-transmission/",
+    "/wiki/gear-ratio/",
+    "/wiki/strain-wave-gearing/",
+    "/wiki/planetary-gearbox/",
+    "/wiki/planetary-roller-screw/",
+    "/wiki/cycloidal-drive/",
+    "/wiki/backdrivability/",
+    "/wiki/category/actuation/",
+    "/wiki/category/humanoid-robotics/"
   ]
 }

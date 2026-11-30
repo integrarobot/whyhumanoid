@@ -6,6 +6,7 @@ exclude:
   - tools
   - ops
   - editorial
+  - knowledge
   - README.md
   - SECURITY.md
   - DEPLOYMENT.md

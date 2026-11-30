@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261130-1652-paquete-wiki-actuadores",
+  "tarea": "Preparar para Claude una wiki de conceptos con estructura Wikipedia y diez artículos de actuadores",
+  "origen": "Javier, petición y aclaraciones del 2026-11-30",
+  "fecha": "2026-11-30T16:52:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Paquete original en inglés: diez conceptos, diecisiete fuentes y enlaces contextuales.",
+    "Arquitectura de integración estática, encargo operativo y revisión técnica independiente.",
+    "Prototipo local navegable de catorce páginas con logo oficial, referencias, categorías e índice.",
+    "Javier confirma conservar a Claude como responsable de implementar y publicar; se prepara el paquete sin cambiar la web."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Artículo aportado",
+      "url": "https://x.com/CernBasher/status/2126545405399679111"
+    },
+    {
+      "etiqueta": "Rama del paquete de revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/tree/codex/wiki-actuators-2026-11-30/ops/wiki/2026-11-30"
+    }
+  ],
+  "despliegue": [
+    "No aplica: preparación y prototipo local; no se ha integrado ni publicado la wiki."
+  ],
+  "verificaciones": [
+    "Revisión técnica independiente de fuentes, fórmulas, unidades y distinciones de mecanismos; cinco correcciones aplicadas.",
+    "Prototipo: catorce páginas, quinientos noventa y siete enlaces internos, ciento sesenta y una citas y cincuenta y dos referencias resueltas.",
+    "Comprobados con DOM búsqueda, ausencia de resultados, reinicio, etiquetas, índice móvil nativo, título único y acción de impresión.",
+    "La revisión visual en navegador y las pruebas en producción siguen pendientes."
+  ],
+  "pendientes": [
+    "Claude debe incorporar el paquete al generador actual, revisar CI y publicar mediante el flujo habitual.",
+    "Codex debe verificar la publicación real después de la implementación.",
+    "No se observó entrega a la sesión de Claude: el acceso de ordenador falla al arrancar por un error del analizador de permisos de la ruta."
+  ],
+  "siguiente_accion": "Claude toma ops/wiki/2026-11-30 y realiza la integración; Codex revisa y verifica antes de declarar la wiki publicada."
+}
