@@ -15,7 +15,7 @@ const cat = {
     { component_id: 'CMP-TST-003', name: 'Example actuator', group: 'Commercial', main_source_url: 'https://actuator.example.com/product' },
   ],
   software: [],
-  humanoids: [{ id: 7, Lab: 'Example Labs', Robot: 'Walker' }],
+  humanoids: [{ id: 7, Lab: 'Example Labs', Robot: 'Walker (in development)', lab: 'Example Labs', robot: 'Walker', slug: 'r-example-labs-walker-7' }],
 };
 const cls = (o) => ({ component_id: 'CMP-TST-002', product_type: 'reducer', transmission_mechanism: 'cycloidal', output_motion: 'rotary', transmission_stages: '["spur_gear","cycloidal"]', source_url: 'https://reducer.example.com/guide.pdf', source_locator: 'Operating principle', checked_at: '2026-11-30', ...o });
 const rel = (o) => ({ relation_id: 'CRR-001', component_id: 'CMP-TST-001', robot_model_id: '7', robot_version: '', configuration_kind: 'research_custom', joint_or_subsystem: 'custom head', evidence_status: 'documented_use', transmission_mechanism: '', source_url: 'https://lab.example.org/project/', source_locator: 'Hardware', evidence_date: '', checked_at: '2026-11-30', limitations: 'One research robot.', ...o });
@@ -49,15 +49,15 @@ test('views: facets with labels, paid detail held back; the limits a source leav
   assert.doesNotMatch(html, /Spur gear|guide\.pdf/);
   assert.equal(classificationHtml(cm, {}), '', 'an unclassified product shows no classification, not an unknown one');
   const comp = componentRobotsSection(cm, 'CMP-TST-001');
-  assert.match(comp, /Robots documented to use it/);
+  assert.match(comp, /Documented use in robots/);
   assert.match(comp, /href="\/humanoids\/example-labs-walker-7\/"/);
-  assert.match(comp, /Robot version<\/dt><dd><span class="na">Not stated<\/span>/);
-  assert.match(comp, /Not dated by the source/);
+  assert.match(comp, /Robot version<\/dt><dd><span class="na">Not documented<\/span>/);
+  assert.match(comp, /Evidence date<\/dt><dd><span class="na">Not documented<\/span>/);
   assert.match(comp, /One research robot\./);
   assert.match(comp, /Research team modification/);
   assert.match(componentRobotsSection(cm, 'CMP-TST-003'), /No documented use in the catalogue\./);
   const robot = robotComponentsSection(cm, 7);
-  assert.match(robot, /Components documented on this robot/);
+  assert.match(robot, /Documented components/);
   assert.match(robot, /href="\/components\/cmp-tst-001\/">Example camera<\/a>/);
   assert.equal(robotComponentsSection(cm, 8), '', 'a robot without a documented component gets no section');
   // Mechanism only: the technology, never a part.

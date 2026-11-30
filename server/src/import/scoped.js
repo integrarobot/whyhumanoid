@@ -67,7 +67,10 @@ export function validScopedDatasets(datasets, componentIds = null) {
 // in scope. Those products are added or replaced from the workbook; every other product D1 holds stays as it is and
 // none is removed, whatever the workbook's product table holds besides them.
 export function validComponentIds(datasets, componentIds) {
-  if (componentIds === null || componentIds === undefined) return true;
+  // Fail closed (Codex review, 30 Nov 2026): the product table together with a link tab is only ever id-scoped, so a
+  // missing or null id list can never become a replacement of every product.
+  const mixed = datasets.includes('hardware') && datasets.some((id) => LINK_DATASETS.includes(id));
+  if (componentIds === null || componentIds === undefined) return !mixed;
   return Array.isArray(componentIds) && componentIds.length > 0 && componentIds.length <= 50
     && componentIds.every((id) => typeof id === 'string' && COMPONENT_ID.test(id))
     && new Set(componentIds).size === componentIds.length

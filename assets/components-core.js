@@ -87,7 +87,7 @@
     integrated_actuator: 'Integrated actuator', reducer: 'Reducer', reducer_component_set: 'Reducer component set', screw: 'Screw drive',
     planetary_gear: 'Planetary gear', strain_wave: 'Strain wave', cycloidal: 'Cycloidal', spur_gear: 'Spur gear', ball_screw: 'Ball screw',
     roller_screw: 'Roller screw', inverted_planetary_roller_screw: 'Inverted planetary roller screw', direct_drive: 'Direct drive',
-    unknown: 'Not stated by the source', not_applicable: 'Not applicable', rotary: 'Rotary', linear: 'Linear'
+    unknown: 'Not documented', not_applicable: 'Not applicable', rotary: 'Rotary', linear: 'Linear'
   };
   // The regime a figure is stated for (30 Nov 2026). Figures of different regimes or variants are never one row.
   var QUALIFIER_LABEL = {

@@ -16,6 +16,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, realpathSync } from
 import { pathToFileURL } from 'node:url';
 import { DATASETS_BY_ID, tabValues } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
+import { catalogueIndex } from './relations.mjs';
+import { robotPath } from './build-pages.mjs';
 import { CLASSIFICATION_PUBLIC, RELATIONS_PUBLIC } from '../server/src/access/fields.js';
 import { CONFIGURATION_KINDS, EVIDENCE_STATUSES, MECHANISMS, OUTPUT_MOTIONS, PRODUCT_TYPES, PUBLISHED_STATUSES, linkProblems, publishedRelation, relationView } from '../server/src/components/links.js';
 
@@ -30,17 +32,19 @@ const json = (v) => `${JSON.stringify(v, null, 1)}\n`;
 export function publishedCatalogues() {
   const hardware = read('data/preview/hardware.json').rows;
   const software = existsSync(new URL('data/preview/component-software.json', root)) ? read('data/preview/component-software.json').rows : [];
-  const humanoids = read('data/humanoids-catalogue.json').records.map((r) => ({ id: r.id, Lab: r.Lab, Robot: r.Robot }));
+  // The public robot index the robot pages are built from (tools/relations.mjs): canonical slug and display names.
+  const humanoids = catalogueIndex();
   return { hardware, software, humanoids };
 }
-const robotPath = (r) => `/humanoids/${`${r.Lab ?? ''}-${r.Robot ?? ''}`.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)}-${r.id}/`;
+// The permanent robot address, exactly as tools/build-pages.mjs publishes it (robotPath of the canonical slug).
+const pathOfRobot = (r) => (r.slug ? robotPath(r.slug) : null);
 
 // The public snapshots from the two tabs' rows (objects with the tab headers as keys).
 export function buildLinks({ classification, relations, snapshot }, cat = publishedCatalogues()) {
   const problems = linkProblems({ hardware: cat.hardware, software: cat.software, classification, relations, catalogue: cat.humanoids });
   if (problems.length) throw new Error(`Component links: ${problems.length} problem${problems.length === 1 ? '' : 's'}:\n- ${problems.join('\n- ')}`);
   const products = new Map([...cat.hardware, ...cat.software].map((r) => [r.component_id, r]));
-  const robots = new Map(cat.humanoids.map((r) => [String(r.id), { lab: r.Lab, name: r.Robot, path: robotPath(r) }]));
+  const robots = new Map(cat.humanoids.map((r) => [String(r.id), { lab: r.lab ?? r.Lab, name: r.robot ?? r.Robot, path: pathOfRobot(r) }]));
   const order = new Map(cat.hardware.map((r, i) => [r.component_id, i]));
   const rows = [...classification].sort((a, b) => (order.get(a.component_id) ?? 1e9) - (order.get(b.component_id) ?? 1e9))
     .map((r) => Object.fromEntries(CLASSIFICATION_PUBLIC.map((f) => [f, r[f]])));

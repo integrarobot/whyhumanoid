@@ -177,7 +177,7 @@ for (const problem of dataSnapshotProblems(JSON.parse(read('data/datasets/atlas.
 // rows (every product and the related software at their public fields) never carry the research workbook link, the
 // import history or the compilation's prompt notes.
 const { coverageProblems } = await import('./export-components.mjs');
-for (const problem of coverageProblems(JSON.parse(read('data/components/coverage.json')))) fail('data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', problem);
+for (const problem of coverageProblems(JSON.parse(read('data/components/coverage.json')))) fail('data/components/coverage.json', problem);
 for (const f of ['data/preview/hardware.json', 'data/preview/component-software.json']) {
   const t = read(f);
   if (/"(no|source_workbook)":/.test(t)) fail(f, 'publishes a withheld Components column');

@@ -46,22 +46,22 @@ const labelOf = (cm, facet, id) => cm.linkVocab?.[facet]?.find((v) => v.id === i
 export const relationsOfComponent = (cm, id) => cm.relations.filter((r) => r.component_id === id);
 export const relationsOfRobot = (cm, robotId) => cm.relations.filter((r) => String(r.robot_model_id) === String(robotId));
 const relationLine = (cm, r, side) => {
-  const dash = '<span class="na">Not stated</span>';
+  const dash = '<span class="na">Not documented</span>';
   const part = r.component_id ? `<a href="${esc(r.component_path)}">${esc(r.component_name ?? r.component_id)}</a>` : `${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))} <span class="dim">(technology only, no part named)</span>`;
   const robot = r.robot_path ? `<a href="${esc(r.robot_path)}">${esc(r.robot_name ?? `Robot ${r.robot_model_id}`)}</a>` : esc(r.robot_name ?? `Robot ${r.robot_model_id}`);
   return `<li class="crr" id="${esc(r.relation_id)}"><p class="crr-h">${side === 'component' ? robot : part} <span class="crr-st">${esc(labelOf(cm, 'evidence_status', r.evidence_status))}</span></p>
-<dl class="crr-kv"><dt>Robot version</dt><dd>${r.robot_version ? esc(r.robot_version) : dash}</dd><dt>Subsystem or joint</dt><dd>${r.joint_or_subsystem ? esc(r.joint_or_subsystem) : dash}</dd><dt>Configuration</dt><dd>${r.configuration_kind ? esc(labelOf(cm, 'configuration_kind', r.configuration_kind)) : dash}</dd>${r.transmission_mechanism && r.component_id ? `<dt>Mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd>` : ''}<dt>Evidence date</dt><dd>${r.evidence_date ? esc(r.evidence_date) : '<span class="na">Not dated by the source</span>'}</dd><dt>Limits</dt><dd>${r.limitations ? esc(r.limitations) : dash}</dd><dt>${r.sources.length === 1 ? 'Source' : 'Sources'}</dt><dd>${r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>${s.locator ? ` <span class="dim">${esc(s.locator)}</span>` : ''}`).join('<br>')}<br><span class="dim">Checked ${esc(r.checked_at)} · ${esc(r.relation_id)}</span></dd></dl></li>`;
+<dl class="crr-kv"><dt>Robot version</dt><dd>${r.robot_version ? esc(r.robot_version) : dash}</dd><dt>Subsystem or joint</dt><dd>${r.joint_or_subsystem ? esc(r.joint_or_subsystem) : dash}</dd><dt>Configuration</dt><dd>${r.configuration_kind ? esc(labelOf(cm, 'configuration_kind', r.configuration_kind)) : dash}</dd>${r.transmission_mechanism && r.component_id ? `<dt>Mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd>` : ''}<dt>Evidence date</dt><dd>${r.evidence_date ? esc(r.evidence_date) : '<span class="na">Not documented</span>'}</dd><dt>Limits</dt><dd>${r.limitations ? esc(r.limitations) : dash}</dd><dt>${r.sources.length === 1 ? 'Source' : 'Sources'}</dt><dd>${r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>${s.locator ? ` <span class="dim">${esc(s.locator)}</span>` : ''}`).join('<br>')}<br><span class="dim">Checked ${esc(r.checked_at)} · ${esc(r.relation_id)}</span></dd></dl></li>`;
 };
 // "Robots documented to use it" on a component page; "Components documented on this robot" on a robot page.
 export function componentRobotsSection(cm, id) {
   if (!cm.relations) return '';
   const list = relationsOfComponent(cm, id);
-  return `<section class="pp-sec" id="sec-robots"><h2>Robots documented to use it</h2>${list.length ? `<ul class="crrs">${list.map((r) => relationLine(cm, r, 'component')).join('')}</ul><p class="crr-note">Each relation covers what its sources show, on the robot and configuration named, and nothing more.</p>` : '<p class="na">No documented use in the catalogue.</p>'}</section>`;
+  return `<section class="pp-sec" id="sec-robots"><h2>Documented use in robots</h2>${list.length ? `<ul class="crrs">${list.map((r) => relationLine(cm, r, 'component')).join('')}</ul><p class="crr-note">Each relation covers what its sources show, on the robot and configuration named, and nothing more.</p>` : '<p class="na">No documented use in the catalogue.</p>'}</section>`;
 }
 export function robotComponentsSection(cm, robotId) {
   const list = relationsOfRobot(cm, robotId);
   if (!list.length) return '';
-  return `<section id="components"><h2>Components documented on this robot</h2><ul class="crrs">${list.map((r) => relationLine(cm, r, 'robot')).join('')}</ul><p class="key">From the <a href="/components/">Components</a> category: each relation covers what its sources show, on the configuration named. A research team's modification is not the factory robot.</p></section>`;
+  return `<section id="components"><h2>Documented components</h2><ul class="crrs">${list.map((r) => relationLine(cm, r, 'robot')).join('')}</ul><p class="key">From the <a href="/components/">Components</a> category: each relation covers what its sources show, on the configuration named. A research team's modification is not the factory robot.</p></section>`;
 }
 export function classificationHtml(cm, r) {
   if (!r.product_type) return '';

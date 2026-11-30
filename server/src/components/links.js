@@ -35,16 +35,16 @@ export const MECHANISMS = Object.freeze({
   roller_screw: 'Roller screw',
   inverted_planetary_roller_screw: 'Inverted planetary roller screw',
   direct_drive: 'Direct drive',
-  unknown: 'Not stated by the source',
+  unknown: 'Not documented',
   not_applicable: 'Not applicable',
 });
-export const OUTPUT_MOTIONS = Object.freeze({ rotary: 'Rotary', linear: 'Linear', unknown: 'Not stated by the source', not_applicable: 'Not applicable' });
+export const OUTPUT_MOTIONS = Object.freeze({ rotary: 'Rotary', linear: 'Linear', unknown: 'Not documented', not_applicable: 'Not applicable' });
 export const CONFIGURATION_KINDS = Object.freeze({
   factory_default: 'Factory configuration',
   factory_option: 'Factory option',
   customer_custom: 'Customer modification',
   research_custom: 'Research team modification',
-  unknown: 'Configuration not stated',
+  unknown: 'Configuration not documented',
 });
 export const EVIDENCE_STATUSES = Object.freeze({
   documented_use: 'Documented use',

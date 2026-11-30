@@ -64,7 +64,7 @@
             var c = b && Array.isArray(b.rows) ? b.rows.filter(function (x) { return x.component_id === pid; })[0] : null;
             if (!c) return;
             var st = c.transmission_stages;
-            var stages = st === 'not_applicable' ? 'Not applicable' : (!st || st === 'unknown') ? 'Not stated by the source' : (function () { try { return JSON.parse(st).map(function (m) { return W.MECH_LABEL[m] || m; }).join(', then '); } catch (e) { return st; } })();
+            var stages = st === 'not_applicable' ? 'Not applicable' : (!st || st === 'unknown') ? 'Not documented' : (function () { try { return JSON.parse(st).map(function (m) { return W.MECH_LABEL[m] || m; }).join(', then '); } catch (e) { return st; } })();
             paid.innerHTML = '<span class="val">Stages: ' + esc(stages) + '</span><small class="cond"><a href="' + esc(c.source_url) + '" rel="noopener noreferrer">source</a>' + (c.source_locator ? ', ' + esc(c.source_locator) : '') + '; checked ' + esc(c.checked_at) + '</small>';
           }).catch(function () {});
       }

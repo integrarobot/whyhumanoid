@@ -206,3 +206,54 @@ test('API and MCP: the same documented relations for everyone; the classificatio
   const mcp = JSON.parse((await client.callTool({ name: 'get_relations', arguments: {} })).content[0].text);
   assert.deepEqual(mcp.component_robot.relations, preview.component_robot.relations);
 });
+
+test('hardware rows carry the three public facets in the API preview and MCP get_rows alike, nothing else of the classification', async () => {
+  const values = withLinks(fixtureWorkbook(), { classification: [cls({ transmission_stages: '["planetary_gear"]', checked_at: '2026-11-29' })], relations: [] });
+  const ctx = await setup({ workbook: values });
+  const preview = await (await ctx.call('GET', '/v1/datasets/hardware/preview')).json();
+  const row = preview.rows.find((r) => r.component_id === 'CMP-TST-001');
+  assert.deepEqual([row.product_type, row.transmission_mechanism, row.output_motion], ['integrated_actuator', 'planetary_gear', 'rotary']);
+  for (const k of ['transmission_stages', 'source_url', 'source_locator']) assert.ok(!(k in row), `${k} is not on a hardware row`);
+  assert.notEqual(row.checked_at, '2026-11-29', 'the classification check date never replaces the product row\'s own');
+  const other = preview.rows.find((r) => r.component_id === 'CMP-TST-002');
+  assert.ok(!('product_type' in other), 'an unclassified product gets no facet');
+  // The paged public rows and MCP get_rows hold the same row.
+  const paged = await (await ctx.call('GET', '/v1/datasets/hardware?limit=50')).status;
+  assert.equal(paged, 401, 'Components rows in full stay behind the subscription');
+  const fetchImpl = async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: Object.fromEntries(new Headers(init.headers).entries()) });
+  const client = new Client({ name: 'test-agent', version: '1.0.0' });
+  await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), { fetch: fetchImpl }));
+  const mcp = JSON.parse((await client.callTool({ name: 'get_rows', arguments: { table: 'hardware', limit: 50 } })).content[0].text);
+  const mrow = mcp.rows.find((r) => r.component_id === 'CMP-TST-001');
+  assert.deepEqual(mrow, row);
+  assert.doesNotMatch(JSON.stringify(mcp), /planetary_gear"\]|Specifications table|maker\.example\.com\/a/);
+  // Related software is untouched.
+  const soft = await (await ctx.call('GET', '/v1/datasets/component-software/preview')).json();
+  assert.ok(soft.rows.every((r) => !('product_type' in r)));
+});
+
+test('id scope fails closed: the product table with a link tab needs a non-empty id list; an explicit null is refused', async () => {
+  for (const ids of [null, undefined]) {
+    assert.equal(validScopedDatasets(['hardware', 'component-classification', 'component-robot-relations'], ids), false);
+    assert.equal(validScopedDatasets(['hardware', 'component-classification'], ids), false);
+  }
+  assert.equal(validScopedDatasets(['hardware', 'component-classification'], []), false);
+  assert.equal(validScopedDatasets(['hardware', 'component-classification', 'component-robot-relations'], ['CMP-TST-001']), true);
+  assert.equal(validScopedDatasets(['hardware', 'component-software']), true, 'the whole-tab Components scope keeps its behaviour');
+  assert.equal(validScopedDatasets(['component-classification', 'component-robot-relations']), true);
+  const db = createTestDb();
+  assert.equal((await runImport(db, withLinks(fixtureWorkbook()), T0, { relationsConfig: config })).ok, true);
+  const before = await rowsOf(db, 'hardware');
+  const r = await runScopedImport(db, withLinks(fixtureWorkbook()), T0 + 60, { datasets: ['hardware', 'component-classification', 'component-robot-relations'], relationsConfig: config });
+  assert.equal(r.error, 'invalid_scope');
+  assert.deepEqual(await rowsOf(db, 'hardware'), before);
+  // The admin route refuses an explicit null or a malformed list before any import runs.
+  const calls = [];
+  const { createApp } = await import('../src/app.js');
+  const app = createApp({ db, config: { allowedOrigins: [], adminToken: 'admin-fixture' }, gateway: {}, mailer: {}, importNow: async (...a) => { calls.push(a); return { ok: true }; }, clock: () => T0, log: { error() {}, warn() {} } });
+  for (const component_ids of [null, [], [''], 'CMP-TST-001', [3]]) {
+    const res = await app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: JSON.stringify({ datasets: ['hardware', 'component-classification', 'component-robot-relations'], component_ids }) }));
+    assert.equal(res.status, 400, JSON.stringify(component_ids));
+  }
+  assert.equal(calls.length, 0);
+});

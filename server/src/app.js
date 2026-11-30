@@ -390,6 +390,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         if (body.dry_run === true && !('datasets' in body)) throw new HttpError(400, 'dry_run_requires_scope');
         // An id-scoped Components import names its products in "component_ids" (server/src/import/scoped.js).
         if ('component_ids' in body && !('datasets' in body)) throw new HttpError(400, 'component_ids_require_scope');
+        if ('component_ids' in body && (!Array.isArray(body.component_ids) || !body.component_ids.length || body.component_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_component_ids');
         const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null } : null;
         const result = await importNow(accessToken, body.relations_config ?? null, scoped);
         return json(result.ok ? 200 : 422, {
