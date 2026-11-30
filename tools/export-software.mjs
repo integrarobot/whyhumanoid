@@ -21,9 +21,11 @@
 // performance verification. The catalogue entry keeps its own type (a company stays a company); a reviewed profile has
 // its own type, and type filters may use either.
 
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, writeFileSync, mkdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { DATASETS } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
+import { exactAddress } from '../server/src/catalogue/directory.js';
 import {
   ACCESS_TAGS, ENRICHMENT_HEADERS, FACT_KINDS, FACT_SECTIONS, RELATION_CLASSES, RESOURCE_TYPES, ROBOT_RELATIONSHIPS,
   SCOPE_RELATIONSHIPS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment,
@@ -35,8 +37,11 @@ const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? pro
 const ENRICHMENT = 'data/software/enrichment.json';
 const ATLAS = 'data/software/atlas.json';
 export const EXPECTED_PROFILES = 10;
-const DIRECTORY_KEYS = ['list', 'name', 'url', 'description', 'group', 'canonical'];
-const sameDirectoryRow = (a, b) => DIRECTORY_KEYS.every((k) => (a[k] ?? null) === (b[k] ?? null));
+// Every public directory field counts (other names, descriptions and groups, the canonical pointer of a membership);
+// only the list position (_row) is left out, so a correction anywhere in A:F is a difference.
+const stable = (v) => (Array.isArray(v) ? v.map(stable) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])])) : v ?? null);
+const publicRow = ({ _row, ...r }) => JSON.stringify(stable(r));
+export const sameDirectory = (fresh, published) => fresh.length === published.length && fresh.every((r, i) => publicRow(r) === publicRow(published[i]));
 
 // The atlas from its three inputs. Throws on any broken invariant.
 export function buildSoftwareAtlas({ preview, enrichment, review }) {
@@ -81,6 +86,17 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
     };
   });
 
+  // One identity per canonical entry: a membership row (the same entry in a second list) shares its canonical entry's
+  // identity, matched by list, name and exact address. Counts are of identities, whichever of their rows matches.
+  outEntries.forEach((e, i) => {
+    if (e.canonical) { e.identity = `e${i}`; return; }
+    const at = outEntries.findIndex((c) => c.canonical && c.list === e.canonical_list && c.name === e.canonical_name && exactAddress(c.url) === exactAddress(e.url));
+    if (at < 0) problems.push(`membership ${e.list} "${e.name}": no canonical entry ${e.canonical_list} "${e.canonical_name}" at the same address`);
+    e.identity = `e${at}`;
+  });
+  // "No task established" belongs to the identity: none of its rows, in either list, establishes a task.
+  const withTask = new Set(outEntries.filter((e) => e.task_ids.length || e.profile_task_ids.length).map((e) => e.identity));
+  for (const e of outEntries) e.no_task = !withTask.has(e.identity);
   const profiles = [...profilesById.values()].map(({ record, entry }) => ({
     ...record.profile,
     enrichment_id: record.id,
@@ -123,10 +139,12 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
 
   const canon = outEntries.filter((e) => e.canonical);
   const taskSet = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
-  const countBy = (ids, test) => ids.map((id) => ({ id, count: canon.filter((e) => test(e, id)).length }));
-  const tasks = review.tasks.map((t) => ({ ...t, count: canon.filter((e) => taskSet(e).has(t.id)).length }));
+  // Identities with at least one row matching: the same count the explorer shows for that filter.
+  const identities = (test) => new Set(outEntries.filter(test).map((e) => e.identity)).size;
+  const countBy = (ids, test) => ids.map((id) => ({ id, count: identities((e) => test(e, id)) }));
+  const tasks = review.tasks.map((t) => ({ ...t, count: identities((e) => taskSet(e).has(t.id)) }));
   const types = countBy(Object.keys(RESOURCE_TYPES), (e, id) => e.resource_type === id || e.profile_type === id).map((t) => ({ ...t, label: RESOURCE_TYPES[t.id] }));
-  const robots = [...new Set(outEntries.flatMap((e) => e.robots.map((r) => r.robot)))].sort().map((robot) => ({ robot, count: canon.filter((e) => e.robots.some((r) => r.robot === robot)).length }));
+  const robots = [...new Set(outEntries.flatMap((e) => e.robots.map((r) => r.robot)))].sort().map((robot) => ({ robot, count: identities((e) => e.robots.some((r) => r.robot === robot)) }));
   if (problems.length) throw new Error(`Software atlas: ${problems.length} problem${problems.length === 1 ? '' : 's'}:\n- ${problems.join('\n- ')}`);
 
   return {
@@ -139,15 +157,15 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
       entries: canon.length,
       classified: outEntries.filter((e) => e.classified).length,
       not_classified: outEntries.filter((e) => !e.classified).length,
-      with_task: canon.filter((e) => taskSet(e).size).length,
-      without_task: canon.filter((e) => !taskSet(e).size).length,
-      type_unknown: canon.filter((e) => !e.resource_type || e.resource_type === 'unknown').length,
+      with_task: identities((e) => taskSet(e).size > 0),
+      without_task: identities((e) => e.no_task),
+      type_unknown: identities((e) => !e.resource_type || e.resource_type === 'unknown'),
       profiles: profiles.length,
     },
     tasks,
     types,
-    access_tags: Object.entries(ACCESS_TAGS).map(([id, label]) => ({ id, label, count: canon.filter((e) => e.access_tags.includes(id)).length })),
-    relation_classes: Object.entries(RELATION_CLASSES).map(([id, label]) => ({ id, label, count: canon.filter((e) => e.robots.some((r) => r.classes.includes(id))).length })),
+    access_tags: Object.entries(ACCESS_TAGS).map(([id, label]) => ({ id, label, count: identities((e) => e.access_tags.includes(id)) })),
+    relation_classes: Object.entries(RELATION_CLASSES).map(([id, label]) => ({ id, label, count: identities((e) => e.robots.some((r) => r.classes.includes(id))) })),
     relationships: Object.entries(ROBOT_RELATIONSHIPS).map(([id, v]) => ({ id, ...v })),
     robots,
     fact_sections: Object.entries(FACT_SECTIONS).map(([id, label]) => ({ id, label })),
@@ -163,7 +181,9 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
 const json = (v) => `${JSON.stringify(v, null, 1)}\n`;
 const readInputs = () => ({ preview: read('data/preview/software.json'), enrichment: read(ENRICHMENT), review: read('tools/software-review.json') });
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Run as a command (not imported): compare file URLs, so a checkout path with spaces, "?" or non-ASCII letters still runs.
+const isMain = (() => { try { return Boolean(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })();
+if (isMain) {
   if (arg('--from')) {
     const exported = JSON.parse(readFileSync(arg('--from'), 'utf8'));
     const spec = DATASETS.find((d) => d.id === 'software');
@@ -173,7 +193,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     // The directory of this export must be the published one, row for row.
     const tab = normalizeTab(spec, values);
     const fresh = tab.rows.map((r) => r.data);
-    const differ = fresh.length !== preview.rows.length || fresh.some((r, i) => !sameDirectoryRow(r, preview.rows[i]));
+    const differ = !sameDirectory(fresh, preview.rows);
     if (differ) throw new Error('The directory of this export differs from data/preview/software.json: run export-database --only software with the same export first.');
     const rows = enrichmentRowsFromValues(values);
     if (!rows) throw new Error('This export has no Software enrichment block (H:W).');

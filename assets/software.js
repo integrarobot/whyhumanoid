@@ -7,7 +7,8 @@
   const rows = [...document.querySelectorAll('tr[data-key]')];
   const count = document.getElementById('sf-count');
   const empty = document.getElementById('sf-empty');
-  const total = rows.filter((r) => r.dataset.canonical === '1').length;
+  // Counts are of entries (identities): a row and its membership in a second list count once, whichever is visible.
+  const total = new Set(rows.map((r) => r.dataset.identity)).size;
   // Each filter: the form field and the data attribute it reads (space-separated values).
   const KEYS = { task: 'tasks', type: 'types', access: 'access', robot: 'robots', evidence: 'evidence' };
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
@@ -23,6 +24,8 @@
       if (!f[k]) continue;
       if (!(el.dataset[attr] || '').split(' ').includes(f[k])) return false;
     }
+    // Robot and evidence together: one and the same documented relation must hold both (not G1's demo for H1-2).
+    if (f.robot && f.evidence && !(el.dataset.pairs || '').split(' ').includes(`${f.robot}:${f.evidence}`)) return false;
     if (f.q && !f.q.split(' ').every((w) => el.dataset.qn.includes(w))) return false;
     return true;
   };
@@ -35,12 +38,13 @@
   };
   const apply = (push) => {
     const f = read();
-    let shown = 0;
+    const visible = new Set();
     for (const el of rows) {
       const ok = matches(el, f);
       el.hidden = !ok;
-      if (ok && el.dataset.canonical === '1') shown += 1;
+      if (ok) visible.add(el.dataset.identity);
     }
+    const shown = visible.size;
     for (const list of ['software', 'world_model']) {
       const any = rows.some((el) => !el.hidden && el.dataset.list === list);
       for (const el of document.querySelectorAll(`[data-list-h="${list}"], [data-list-t="${list}"]`)) (el.closest('.sw-scroll') || el).hidden = !any;

@@ -19,11 +19,15 @@ const check = (ok, label) => { if (ok) passed += 1; else failed.push(label); };
 const atlas = await (await fetch(`${BASE}/data/software/atlas.json?v=${Date.now()}`)).json();
 const canon = atlas.entries.filter((e) => e.canonical);
 const tasksOf = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
-const expect = (f) => canon.filter((e) => (!f.task || (f.task === 'none' ? tasksOf(e).size === 0 : tasksOf(e).has(f.task)))
+const key = (name) => name.replace(/\s+/g, '_');
+// Distinct entries (identities) with at least one row matching every active filter; robot and evidence together must
+// hold for one and the same documented relation.
+const expect = (f) => new Set(atlas.entries.filter((e) => (!f.task || (f.task === 'none' ? e.no_task : tasksOf(e).has(f.task)))
   && (!f.type || e.resource_type === f.type || e.profile_type === f.type)
   && (!f.access || (f.access === 'not-reviewed' ? !e.access_tags.length : e.access_tags.includes(f.access)))
-  && (!f.robot || e.robots.some((r) => r.robot.replace(/\s+/g, '_') === f.robot))
-  && (!f.evidence || e.robots.some((r) => r.classes.includes(f.evidence)))).length;
+  && (!f.robot || e.robots.some((r) => key(r.robot) === f.robot))
+  && (!f.evidence || e.robots.some((r) => r.classes.includes(f.evidence)))
+  && (!(f.robot && f.evidence) || e.robots.some((r) => key(r.robot) === f.robot && r.classes.includes(f.evidence)))).map((e) => e.identity)).size;
 const v = `v=${Date.now()}`;
 
 const browser = await chromium.launch();
@@ -55,7 +59,7 @@ for (const [w, h] of [[320, 700], [390, 844], [1366, 900]]) {
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
   const ov = async (label) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}px ${label}: no horizontal scroll`);
-  const count = async () => p.evaluate(() => [...document.querySelectorAll('tr[data-key]')].filter((r) => !r.hidden && r.dataset.canonical === '1').length);
+  const count = async () => p.evaluate(() => new Set([...document.querySelectorAll('tr[data-key]')].filter((r) => !r.hidden).map((r) => r.dataset.identity)).size);
   const set = async (f) => {
     await p.goto(`${BASE}/software/?${new URLSearchParams(f)}#explore`);
     await p.waitForSelector('#sf:not([hidden])');
@@ -66,10 +70,21 @@ for (const [w, h] of [[320, 700], [390, 844], [1366, 900]]) {
   check(await count() === canon.length, `${w}px: all ${canon.length} entries shown`);
   check((await p.textContent('#sf-count')).trim() === `${canon.length} entries`, `${w}px: count text`);
   for (const f of [{ task: 'simulation' }, { task: 'none' }, { type: 'model' }, { type: 'unknown' }, { access: 'model-weights' }, { access: 'not-reviewed' }, { robot: 'Unitree_G1' }, { evidence: 'demo' },
-    { task: 'simulation', type: 'simulator' }, { task: 'robot-learning', access: 'model-weights' }, { robot: 'Unitree_G1', evidence: 'virtual' }]) {
+    { task: 'simulation', type: 'simulator' }, { task: 'robot-learning', access: 'model-weights' }, { robot: 'Unitree_G1', evidence: 'virtual' },
+    // Robot and evidence must hold for the same relation (Codex review): each of these is empty.
+    { robot: 'Unitree_H1-2', evidence: 'demo' }, { robot: 'DROID_platform', evidence: 'demo' }, { robot: 'SO-101', evidence: 'virtual' }]) {
     await set(f);
     check(await count() === expect(f), `${w}px filter ${JSON.stringify(f)}: ${expect(f)} expected, ${await count()} shown`);
   }
+  for (const f of [{ robot: 'Unitree_H1-2', evidence: 'demo' }, { robot: 'DROID_platform', evidence: 'demo' }, { robot: 'SO-101', evidence: 'virtual' }]) check(expect(f) === 0, `cross pair ${JSON.stringify(f)} is empty in the atlas`);
+  // A secondary list membership on its own: one entry on screen, counted once.
+  await set({ type: 'unknown', q: 'Lightwheel' });
+  check(await count() === 1 && (await p.textContent('#sf-count')).trim() === `Showing 1 of ${canon.length} entries`, `${w}px Lightwheel world-model membership counted once`);
+  // All entries from a filtered view clears every filter.
+  await set({ task: 'simulation', type: 'simulator' });
+  await p.click('.sw-task-all a');
+  await p.waitForTimeout(150);
+  check(await count() === canon.length && !new URL(p.url()).search, `${w}px "All entries" clears the filters`);
   // Search and a combination with no result: the empty state and its reset.
   await set({ q: 'genesis' });
   const g = await p.evaluate(() => [...document.querySelectorAll('tr[data-key]')].filter((r) => !r.hidden).map((r) => r.querySelector('td a')?.textContent));

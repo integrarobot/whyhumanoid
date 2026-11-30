@@ -34,6 +34,8 @@ const vocab = (atlas) => ({
   scope: Object.fromEntries(atlas.scope_relationships.map((s) => [s.id, s.label])),
 });
 const tags = (ids, labels, cls = '') => (ids.length ? `<ul class="sw-tags ${cls}">${ids.map((id) => `<li>${esc(labels[id] ?? id)}</li>`).join('')}</ul>` : '');
+// A robot name as one filter token; robot and evidence filters together must hold for the same relation (data-pairs).
+export const robotKey = (name) => String(name).replace(/\s+/g, '_');
 const taskIds = (e) => [...new Set([...e.task_ids, ...e.profile_task_ids])];
 
 // ---------- /software/ ----------
@@ -43,7 +45,7 @@ function taskSection(atlas, v) {
   return `<section class="atlas-sec" id="tasks" aria-labelledby="tasks-h">
 <div class="sec-h"><h2 id="tasks-h">Find software by task</h2><p>Start from what you need to do. Each task opens the entries whose catalogue description, or reviewed profile, describes that work. An entry can serve several tasks. The definitions say what counts.</p></div>
 <ul class="sw-tasks">${atlas.tasks.map((t) => card(`?task=${t.id}#explore`, t.label, t.count, t.definition)).join('')}
-${card('#explore', 'All entries', n.entries, 'Every entry in the catalogue, classified or not.', ' sw-task-all')}
+${card('/software/#explore', 'All entries', n.entries, 'Every entry in the catalogue, classified or not.', ' sw-task-all')}
 ${card('?task=none#explore', 'No task established', n.without_task, 'Entries whose description does not establish a task workflow, or has none recorded. They stay listed; nothing is inferred from a name, an address or a list.', ' sw-task-none')}</ul>
 <p class="sw-fine">Tasks are an editorial reading of each catalogue description, not a verification against primary sources. Counts are of the ${n.entries} entries; an entry listed both as software and as a world model counts once.</p>
 </section>`;
@@ -80,7 +82,7 @@ function entryAttrs(e, atlas, v) {
   const p = e.profile ? atlas.profiles.find((x) => x.id === e.profile) : null;
   const text = [e.name, e.description, ...e.other_names, ...e.other_descriptions, e.group, listName(e.list), p?.name, p?.provider, p?.summary, ...taskIds(e).map((t) => v.task[t]?.label), v.type[e.resource_type], p ? p.resource_type_label : '', ...e.robots.map((r) => r.robot)].filter(Boolean).join(' ');
   const types = [...new Set([e.resource_type ?? 'not-classified', e.profile_type].filter(Boolean))];
-  return `data-key="${esc(e.key ?? '')}" data-list="${esc(e.list)}" data-canonical="${e.canonical ? '1' : '0'}" data-tasks="${esc(taskIds(e).join(' ') || 'none')}" data-types="${esc(types.join(' '))}" data-access="${esc(e.access_tags.join(' ') || 'not-reviewed')}" data-robots="${esc(e.robots.map((r) => r.robot.replace(/\s+/g, '_')).join(' '))}" data-evidence="${esc([...new Set(e.robots.flatMap((r) => r.classes))].join(' '))}" data-q="${esc(lower(text).replace(/\s+/g, ' '))}"`;
+  return `data-key="${esc(e.key ?? '')}" data-list="${esc(e.list)}" data-canonical="${e.canonical ? '1' : '0'}" data-identity="${esc(e.identity)}" data-tasks="${esc([...taskIds(e), ...(e.no_task ? ['none'] : [])].join(' '))}" data-types="${esc(types.join(' '))}" data-access="${esc(e.access_tags.join(' ') || 'not-reviewed')}" data-robots="${esc(e.robots.map((r) => robotKey(r.robot)).join(' '))}" data-evidence="${esc([...new Set(e.robots.flatMap((r) => r.classes))].join(' '))}" data-pairs="${esc([...new Set(e.robots.flatMap((r) => r.classes.map((c) => `${robotKey(r.robot)}:${c}`)))].join(' '))}" data-q="${esc(lower(text).replace(/\s+/g, ' '))}"`;
 }
 function entryRow(e, atlas, v) {
   const p = e.profile ? atlas.profiles.find((x) => x.id === e.profile) : null;
@@ -91,7 +93,7 @@ function entryRow(e, atlas, v) {
     e.also_listed_as.length ? `<span class="dim">Also listed as: ${esc(e.also_listed_as.map(listName).join(', '))}</span>` : '',
     !e.canonical ? `<span class="dim">Same entry as “${esc(e.canonical_name)}” (${esc(listName(e.canonical_list))}): listed here, counted once</span>` : '',
   ].filter(Boolean).join('<br>');
-  const tasksHtml = taskIds(e).length ? tags(taskIds(e), Object.fromEntries(Object.entries(v.task).map(([k, t]) => [k, t.label]))) : `<span class="na">${e.classified ? 'No task established' : 'Not yet classified'}</span>`;
+  const tasksHtml = taskIds(e).length ? tags(taskIds(e), Object.fromEntries(Object.entries(v.task).map(([k, t]) => [k, t.label]))) : `<span class="na">${!e.classified ? 'Not yet classified' : e.no_task ? 'No task established' : 'No task in this listing (see its other list)'}</span>`;
   const typeHtml = e.classified ? `<span class="sw-type${e.resource_type === 'unknown' ? ' na' : ''}">${esc(v.type[e.resource_type])}</span>` : '<span class="na">Type not yet classified</span>';
   const profileHtml = p ? `<a class="sw-prof" href="${esc(profilePath(p.id))}">Reviewed profile: ${esc(p.name)}</a><span class="dim"> ${esc(p.resource_type_label)}${p.filter_type !== e.resource_type ? ` (the catalogue entry is a ${esc(lower(v.type[e.resource_type]))})` : ''}</span>` : '';
   const robots = e.robots.length ? `<span class="dim">Robots in reviewed sources: ${esc(e.robots.map((r) => `${r.robot} (${lower(v.rel[r.relationship].label)})`).join('; '))}</span>` : '';
@@ -107,11 +109,12 @@ function filterForm(atlas, v) {
   const canon = atlas.entries.filter((e) => e.canonical);
   const opt = (value, label, count) => `<option value="${esc(value)}">${esc(label)} (${count})</option>`;
   const sel = (id, label, options, any = 'Any') => `<label class="if-f" for="sf-${id}"><span>${esc(label)}</span><select id="sf-${id}" name="${id}"><option value="">${esc(any)}</option>${options}</select></label>`;
-  const notClassified = canon.filter((e) => !e.classified).length;
+  const ids = (test) => new Set(atlas.entries.filter(test).map((e) => e.identity)).size;
+  const notClassified = ids((e) => !e.classified);
   const taskOpts = atlas.tasks.map((t) => opt(t.id, t.label, t.count)).join('') + opt('none', 'No task established', atlas.counts.without_task);
   const typeOpts = atlas.types.filter((t) => t.count).map((t) => opt(t.id, t.label, t.count)).join('') + (notClassified ? opt('not-classified', 'Not yet classified', notClassified) : '');
-  const accessOpts = atlas.access_tags.filter((t) => t.count).map((t) => opt(t.id, t.label, t.count)).join('') + opt('not-reviewed', 'Access not reviewed', canon.filter((e) => !e.access_tags.length).length);
-  const robotOpts = atlas.robots.map((r) => opt(r.robot.replace(/\s+/g, '_'), r.robot, r.count)).join('');
+  const accessOpts = atlas.access_tags.filter((t) => t.count).map((t) => opt(t.id, t.label, t.count)).join('') + opt('not-reviewed', 'Access not reviewed', ids((e) => !e.access_tags.length));
+  const robotOpts = atlas.robots.map((r) => opt(robotKey(r.robot), r.robot, r.count)).join('');
   const evOpts = atlas.relation_classes.filter((c) => c.count).map((c) => opt(c.id, c.label, c.count)).join('');
   return `<form class="if sw-if" id="sf" role="search" aria-label="Filter software entries" hidden>
 <label class="if-f if-q" for="sf-q"><span>Search</span><input id="sf-q" name="q" type="search" autocomplete="off" placeholder="Name, description, provider, robot"></label>
@@ -132,7 +135,7 @@ function explorer(atlas, v) {
 <div class="scroll sw-scroll"><table class="dir sw-t" data-list-t="${esc(list)}">${head}<tbody>${rows.map((e) => entryRow(e, atlas, v)).join('')}</tbody></table></div>`;
   }).join('\n');
   return `<section class="atlas-sec" id="explore" aria-labelledby="explore-h">
-<div class="sec-h"><h2 id="explore-h">All entries</h2><p>Every entry of the catalogue with its description as recorded, its type and tasks as classified, and its reviewed profile where there is one. Filters combine: an entry shows when it matches all of them. Type filters find an entry by its catalogue type or by its reviewed profile’s type, so Physical Intelligence stays a company and its π0.5 / openpi profile is found as a model.</p></div>
+<div class="sec-h"><h2 id="explore-h">All entries</h2><p>All ${atlas.counts.entries} entries, free, each with its link, its description as recorded, its editorial type and tasks, and its source-reviewed profile where there is one. An entry listed both as software and as a world model appears in both lists and is counted once. Filters combine: an entry shows when it matches all of them. Type filters find an entry by its catalogue type or by its reviewed profile’s type, so Physical Intelligence stays a company and its π0.5 / openpi profile is found as a model.</p></div>
 ${filterForm(atlas, v)}
 <div id="sf-lists">${lists}</div>
 <div class="empty" id="sf-empty" hidden><p>No entry matches these filters. Try fewer filters, or reset them to see all ${atlas.counts.entries} entries.</p><button type="button" class="if-clear" data-sf-clear>Reset filters</button></div>
