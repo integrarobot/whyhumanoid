@@ -1,0 +1,92 @@
+.simulator-rwm-lite .forecast-panel {
+  background: var(--ink-1);
+  border: 1px solid var(--line-2);
+}
+
+.simulator-rwm-lite :is(.forecast-head, .controls, .key) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.simulator-rwm-lite .forecast-head {
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.simulator-rwm-lite .forecast-head h2 {
+  margin: 0;
+}
+
+.simulator-rwm-lite .status-tag {
+  padding: 5px 8px;
+  border: 1px solid var(--line-2);
+  color: var(--bone-2);
+  font: 400 var(--fs-label)/1.5 var(--f-mono);
+}
+
+.simulator-rwm-lite .controls {
+  align-items: end;
+}
+
+.simulator-rwm-lite .controls label {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.simulator-rwm-lite .key span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.2rem;
+  margin-right: .4rem;
+  border-top: 2px solid;
+}
+
+.simulator-rwm-lite .key .estimate {
+  color: var(--amber-hi);
+}
+
+.simulator-rwm-lite .key .trajectory::before {
+  border-top-style: dashed;
+}
+
+.simulator-rwm-lite #chart {
+  --lab-amber: var(--amber-hi);
+  --lab-muted: var(--bone-2);
+  --lab-line: var(--line-2);
+  display: block;
+  width: 100%;
+  height: clamp(185px, 26vw, 285px);
+  margin-bottom: 12px;
+}
+
+.simulator-rwm-lite .forecast-data {
+  overflow: auto;
+  margin-bottom: 10px;
+}
+
+.simulator-rwm-lite table {
+  min-width: 430px;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulator-rwm-lite .forecast-data :is(th, td):nth-child(4) {
+  display: table-cell;
+}
+
+.simulator-rwm-lite caption {
+  padding: 8px 12px;
+  color: var(--bone-2);
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .simulator-rwm-lite .controls label {
+    flex: 1 1 100%;
+  }
+}

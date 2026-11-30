@@ -45,7 +45,7 @@ export const experimentPaths = {
   gazebo: ["/simulators/labs/native/?engine=gazebo", "Inspect the Gazebo ramp", "Recorded DART run"],
   uaibot: ["/simulators/labs/uaibot/", "Run the UAIbot kinematics lab", "Runs in your browser"],
   bambot: ["/simulators/labs/bambot/", "Run the BamBot drive lab", "Runs in your browser"],
-  "robotic-world-model": ["/simulators/robotic-world-model/#learned-run", "Inspect the learned rollout", "Recorded CPU inference"],
+  "robotic-world-model": ["/simulators/labs/rwm-lite/", "Run the RWM-U Lite forecast", "Runs in your browser"],
   "reachy-2": ["/simulators/labs/reachy/", "Run the official Reachy 2 model", "Runs in your browser via MuJoCo"],
 };
 
@@ -171,5 +171,5 @@ function learnedRun() {
   return `<section id="learned-run"><h2>Forecast eight steps for ANYmal D</h2>
 <p>Recorded on Apple Silicon CPU with PyTorch ${escape(output.torch)}. The upstream checkpoint at iteration ${output.checkpointIteration} received ${output.warmupSteps} history steps. Its ${output.ensembleSize} recurrent model heads forecast body-frame velocity for the recorded actions. This is one rollout from the source dataset.</p>
 <div class="scroll"><table class="dir"><caption>Body-frame X velocity in metres per second</caption><thead><tr><th scope="col">Step ahead</th><th scope="col">Predicted</th><th scope="col">Source trajectory</th><th scope="col">Absolute error</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p><a href="/simulators/assets/rwm-lite-output.json" download>Download the recorded model outputs</a></p></section>`;
+<p><a href="/simulators/assets/rwm-lite-output.json" download>Download the recorded model outputs</a> · <a href="/simulators/labs/rwm-lite/">Run the checkpoint in your browser</a></p></section>`;
 }
