@@ -699,3 +699,123 @@ test('Software with Benchmarks in one scoped import; its dry run writes nothing;
   // Software never joins a partial Benchmarks scope or an unknown one.
   for (const ds of [['software', 'benchmarks'], ['software', 'benchmark-results'], ['software', 'software-benchmarks']]) assert.equal((await runScopedImport(db, softwareEdited(), T0 + 180, { datasets: ds })).error, 'invalid_scope', ds.join(','));
 });
+
+// A served pending id is kept (Codex review of the Qualia batch, 30 Nov 2026). Two software rows share one address with
+// distinct names (as "Reachy Pollen Robotics" at sheet row 23 and "Reachy" at 128): directoryKey (list and address)
+// repeats, so both stay unresolved with pending ids. Inserting a row above the second one (as Qualia did) must keep both
+// served ids, matched by a unique (list, name, address), with no identity_registry write and no alias merge.
+const REPEAT_URL = 'https://repeat.example.com/app';
+const withRepeat = (values, { third = false } = {}) => {
+  const tab = values[swSpec.tab].map((r) => [...r]);
+  tab[2].splice(0, 3, 'Example repeat A', REPEAT_URL, 'Same address, first name');
+  tab[tab.length - 1].splice(0, 3, 'Example repeat B', REPEAT_URL, 'Same address, second name');
+  if (third) tab[4].splice(0, 3, 'Example repeat C', REPEAT_URL, 'Same address, third name');
+  return { ...values, [swSpec.tab]: tab };
+};
+const pendingRows = async (db) => (await table(db, "SELECT row_id, sheet_row, data FROM premium_rows WHERE dataset = 'software' AND row_id LIKE 'pending%' ORDER BY position")).map((r) => ({ id: r.row_id, sheet_row: r.sheet_row, name: JSON.parse(r.data).name, status: JSON.parse(r.data).identity_status }));
+const registryRows = (db) => table(db, "SELECT namespace, natural_key, id, first_seen FROM identity_registry ORDER BY namespace, natural_key");
+
+test('same address, distinct names: inserting a row above the later one keeps both served pending ids (scoped, full, dry run)', async () => {
+  const seed = withRepeat(base());
+  const inserted = softwareEdited(withRepeat(base()), { at: 2 });
+  const prepare = async () => { const db = createTestDb(); assert.equal((await runImport(db, seed, T0, { relationsConfig: config })).ok, true); return db; };
+  const db = await prepare();
+  const before = await pendingRows(db);
+  assert.deepEqual(before.map((r) => [r.name, r.status]), [['Example repeat A', 'unresolved'], ['Example repeat B', 'unresolved']]);
+  assert.ok(before.every((r) => r.id === `pending_software_r${r.sheet_row}_software`), 'served in the sheet-row form');
+  const registry = await registryRows(db);
+  // Dry run: the plan shows one entry added and none removed, and writes nothing at all.
+  const everything = async (x) => ({ rows: await table(x, 'SELECT * FROM premium_rows ORDER BY dataset, row_id'), docs: await table(x, 'SELECT * FROM search_docs ORDER BY scope, dataset, row_id'), ids: await table(x, 'SELECT * FROM identity_registry ORDER BY namespace, natural_key'), runs: await table(x, 'SELECT * FROM import_runs ORDER BY id') });
+  const untouched = await everything(db);
+  const dry = await runScopedImport(db, inserted, T0 + 60, { datasets: ['software'], relationsConfig: config, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual([dry.changes.software.added, dry.changes.software.removed], [1, 0], 'plan: 1 added, 0 removed');
+  assert.deepEqual(await everything(db), untouched, 'the dry run writes nothing');
+  // Scoped import: both ids kept although B moved down one row; still unresolved; no registry row added or rewritten.
+  const scoped = await runScopedImport(db, inserted, T0 + 60, { datasets: ['software'], relationsConfig: config });
+  assert.equal(scoped.ok, true, scoped.error);
+  assert.deepEqual([scoped.changes.software.added, scoped.changes.software.removed], [1, 0]);
+  const after = await pendingRows(db);
+  assert.deepEqual(after.map((r) => [r.id, r.name, r.status]), before.map((r) => [r.id, r.name, r.status]));
+  assert.equal(after[1].sheet_row, before[1].sheet_row + 1, 'B did move down one row');
+  assert.deepEqual((await registryRows(db)).filter((r) => r.natural_key !== 'software|inserted.example.com'), registry, 'only the inserted entry is registered');
+  assert.ok(!(await registryRows(db)).some((r) => r.natural_key === 'software|repeat.example.com/app'), 'the ambiguous address is never registered');
+  // Full import of the same workbook on the same database: the same ids and rows as the scoped import.
+  const full = await prepare();
+  assert.equal((await runImport(full, inserted, T0 + 60, { relationsConfig: config })).ok, true);
+  assert.deepEqual(await pendingRows(full), await pendingRows(db), 'scoped and full imports agree');
+});
+
+test('kept ids follow a unique (list, name, address); a new repeat or a clash is never given a served id', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+  const before = new Map((await pendingRows(db)).map((r) => [r.name, r.id]));
+  // A third name at the same address: A and B keep their ids; C, new, takes the sheet-row form.
+  const third = await runScopedImport(db, withRepeat(base(), { third: true }), T0 + 60, { datasets: ['software'], relationsConfig: config });
+  assert.equal(third.ok, true, third.error);
+  const now = await pendingRows(db);
+  assert.equal(now.find((r) => r.name === 'Example repeat A').id, before.get('Example repeat A'));
+  assert.equal(now.find((r) => r.name === 'Example repeat B').id, before.get('Example repeat B'));
+  const c = now.find((r) => r.name === 'Example repeat C');
+  assert.equal(c.id, `pending_software_r${c.sheet_row}_software`);
+  // A renamed repeat no longer matches: it takes the sheet-row form, never another row's id.
+  const renamed = withRepeat(base());
+  renamed[swSpec.tab][renamed[swSpec.tab].length - 1][0] = 'Example repeat B renamed';
+  const db2 = createTestDb();
+  assert.equal((await runImport(db2, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+  const oldB = (await pendingRows(db2)).find((r) => r.name === 'Example repeat B');
+  const moved = softwareEdited(renamed, { at: 2 });
+  assert.equal((await runScopedImport(db2, moved, T0 + 60, { datasets: ['software'], relationsConfig: config })).ok, true);
+  const newB = (await pendingRows(db2)).find((r) => r.name === 'Example repeat B renamed');
+  assert.notEqual(newB.id, oldB.id);
+  assert.equal(newB.id, `pending_software_r${newB.sheet_row}_software`);
+  // The collision case (Codex, 30 Nov 2026): B keeps its old sheet-row id while a new unresolved row now sits on B's
+  // old row. The new row gets a fresh suffixed pending id, stays unresolved and is never registered; B keeps its id.
+  const db3 = createTestDb();
+  assert.equal((await runImport(db3, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+  const keptB = (await pendingRows(db3)).find((r) => r.name === 'Example repeat B');
+  const clash = softwareEdited(withRepeat(base()), { at: 2 });
+  clash[swSpec.tab][keptB.sheet_row - 1].splice(0, 3, 'Example repeat D', REPEAT_URL, 'Same address, landing on the old row of B');
+  const registered = await registryRows(db3);
+  for (const mode of ['scoped', 'full']) {
+    const x = mode === 'scoped' ? db3 : createTestDb();
+    if (mode === 'full') assert.equal((await runImport(x, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+    const r = mode === 'scoped' ? await runScopedImport(x, clash, T0 + 60, { datasets: ['software'], relationsConfig: config }) : await runImport(x, clash, T0 + 60, { relationsConfig: config });
+    assert.equal(r.ok, true, r.error);
+    const rows = await pendingRows(x);
+    const b = rows.find((row) => row.name === 'Example repeat B');
+    const d = rows.find((row) => row.name === 'Example repeat D');
+    assert.equal(b.id, keptB.id, `${mode}: B keeps ${keptB.id}`);
+    assert.equal(d.sheet_row, keptB.sheet_row, `${mode}: D sits on B's old row`);
+    assert.equal(d.id, `${keptB.id}_2`, `${mode}: D gets a fresh collision-safe id`);
+    assert.equal(d.status, 'unresolved');
+    assert.equal(new Set(rows.map((row) => row.id)).size, rows.length, `${mode}: no two rows share an id`);
+    assert.ok(!(await registryRows(x)).some((row) => row.natural_key === 'software|repeat.example.com/app'), `${mode}: never registered`);
+  }
+  assert.deepEqual((await registryRows(db3)).filter((r) => r.natural_key !== 'software|inserted.example.com'), registered, 'no definitive identity created or rewritten');
+});
+
+test('pending ids match only the exact (list, name, URL) tuple, and the identity step still reads D1 once per tab', async () => {
+  // A URL written differently (trailing slash) is not the same tuple: the row takes the sheet-row form.
+  const db = createTestDb();
+  assert.equal((await runImport(db, withRepeat(base()), T0, { relationsConfig: config })).ok, true);
+  const oldB = (await pendingRows(db)).find((r) => r.name === 'Example repeat B');
+  const slash = softwareEdited(withRepeat(base()), { at: 2 });
+  const t = slash[swSpec.tab];
+  const bRow = t.findIndex((row) => row[0] === 'Example repeat B');
+  t[bRow][1] = `${REPEAT_URL}/`;
+  assert.equal((await runScopedImport(db, slash, T0 + 60, { datasets: ['software'], relationsConfig: config })).ok, true);
+  const newB = (await pendingRows(db)).find((r) => r.name === 'Example repeat B');
+  assert.notEqual(newB.id, oldB.id, 'no match from a normalised URL');
+  // D1 reads: identity_registry and the served pending rows in one statement per tab, whatever the number of rows.
+  const { resolveIdentities } = await import('../src/import/identity.js');
+  const counting = (inner) => { const calls = []; return { calls, prepare: (sql) => { calls.push(sql); return inner.prepare(sql); } }; };
+  for (const n of [3, 40]) {
+    const probe = counting(db);
+    const rows = Array.from({ length: n }, (_, i) => ({ sheetRow: i + 2, naturalKey: i % 2 ? `software|dup.example.com/${Math.floor(i / 4)}` : null, data: { list: 'software', name: `Row ${i}`, url: `https://dup.example.com/${Math.floor(i / 4)}` } }));
+    await resolveIdentities(probe, 'software', 'sw', rows, T0 + 120);
+    // The registry writes are only prepared here (committed later with the rows); the reads are what is counted.
+    assert.equal(probe.calls.filter((sql) => /^\s*SELECT/i.test(sql)).length, 1, `${n} rows: one D1 read for the tab, as before`);
+    assert.equal(new Set(rows.map((r) => r.id)).size, n, `${n} rows: unique ids`);
+  }
+});
