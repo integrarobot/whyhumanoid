@@ -7637,5 +7637,18 @@
     "dep_bleckmann_europe_humanoid_training_plan": [
       "bleckmann-europe-humanoid-training-plan"
     ]
-  }
+  },
+  "software": [
+    "/software/foxglove/",
+    "/software/gazebo/",
+    "/software/genesis/",
+    "/software/lerobot/",
+    "/software/groot/",
+    "/software/isaac-sim/",
+    "/software/osmo/",
+    "/software/protomotions/",
+    "/software/ros-2/",
+    "/software/openpi/",
+    "/software/compare/isaac-sim-vs-genesis/"
+  ]
 }

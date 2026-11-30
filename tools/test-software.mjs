@@ -12,7 +12,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { DATASETS } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
 import { ENRICHMENT_HEADERS, LIST_HEADERS, SOFTWARE_HEADERS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment } from '../server/src/catalogue/software-enrichment.js';
@@ -228,14 +228,14 @@ test('unknown stays unknown: empty tasks and the unknown type are valid values, 
   // Without the block, every entry is listed, not reviewed, with no task or type.
   const bare = buildSoftwareAtlas({ preview, enrichment: null, review });
   assert.equal(bare.entries.length, 149);
-  assert.ok(bare.entries.every((e) => !e.reviewed && e.resource_type === null && !e.task_ids.length));
+  assert.ok(bare.entries.every((e) => !e.classified && e.resource_type === null && !e.task_ids.length));
 });
 
 test('profiles: exactly ten regenerate in full, and a catalogue entry keeps its own type', () => {
   const atlas = atlasWith(fixture.rows);
   assert.equal(atlas.profiles.length, EXPECTED_PROFILES);
   assert.deepEqual(atlas.profiles.map((p) => p.id).sort(), ['foxglove', 'gazebo', 'genesis', 'groot', 'isaac-sim', 'lerobot', 'openpi', 'osmo', 'protomotions', 'ros-2']);
-  assert.deepEqual(atlas.counts, { memberships: 149, entries: 146, reviewed: 149, not_reviewed: 0, with_task: 115, without_task: 31, type_unknown: 47, profiles: 10 });
+  assert.deepEqual(atlas.counts, { memberships: 149, entries: 146, classified: 149, not_classified: 0, with_task: 115, without_task: 31, type_unknown: 47, profiles: 10 });
   for (const p of atlas.profiles) {
     for (const k of ['purpose', 'best_for', 'requirements', 'availability', 'license', 'evidence', 'limitations']) assert.ok(p.facts[k].length, `${p.id}: ${k}`);
     const ids = new Set(p.sources.map((s) => s.id));
@@ -315,4 +315,90 @@ test('public content only: no workbook link or identifier in the fixture or the 
     assert.doesNotMatch(text, /docs\.google\.com|drive\.google\.com|spreadsheets\/d\//);
     assert.doesNotMatch(text, /\b1[A-Za-z0-9_-]{40,}\b/);
   }
+});
+
+// ---------- published pages (tools/build-pages.mjs, tools/software-view.mjs), once data/software/ is published ----------
+const published = existsSync(new URL('data/software/atlas.json', root));
+const html = (p) => readFileSync(new URL(p, root), 'utf8');
+const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const rowsOfPage = () => [...html('software/index.html').matchAll(/<tr (data-key="[^"]*"[^>]*)>/g)].map((m) => Object.fromEntries([...m[1].matchAll(/data-([a-z]+)="([^"]*)"/g)].map(([, k, v]) => [k, unesc(v)])));
+
+test('pages: the published atlas is the build of the published directory and enrichment', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  assert.deepEqual(atlas, buildSoftwareAtlas({ preview, enrichment: read('data/software/enrichment.json'), review }));
+  assert.equal(atlas.counts.entries, 146);
+  assert.equal(atlas.counts.memberships, 149);
+  assert.equal(atlas.profiles.length, 10);
+});
+
+test('pages: /software/ holds every entry, task, profile and the comparison in its HTML, without JavaScript', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  const page = html('software/index.html');
+  const rows = rowsOfPage();
+  assert.equal(rows.length, 149);
+  assert.equal(rows.filter((r) => r.canonical === '1').length, 146);
+  for (const e of atlas.entries) assert.ok(page.includes(`>${esc(e.name)}</a>`) || page.includes(esc(e.name)), e.name);
+  for (const t of atlas.tasks) assert.ok(page.includes(`?task=${t.id}#explore`) && page.includes(esc(t.definition)), t.id);
+  assert.ok(page.includes('?task=none#explore'), 'the no-task group stays reachable');
+  for (const p of atlas.profiles) assert.ok(page.includes(`href="/software/${p.id}/"`), p.id);
+  assert.ok(page.includes('href="/software/compare/isaac-sim-vs-genesis/"'));
+  // The filter form only appears with the script; the entries are all there without it.
+  assert.match(page, /<form class="if sw-if" id="sf" role="search" aria-label="Filter software entries" hidden>/);
+  for (const id of ['sf-q', 'sf-task', 'sf-type', 'sf-access', 'sf-robot', 'sf-evidence']) assert.match(page, new RegExp(`<label class="if-f[^"]*" for="${id}">`), id);
+  assert.match(page, /<button type="reset" class="if-clear" id="sf-clear">Reset filters<\/button>/);
+  assert.match(page, /id="sf-empty" hidden/);
+  // No global count suggests a primary-source review of every entry.
+  assert.doesNotMatch(page, /149 reviewed|146 reviewed|reviewed entries|verified entries/i);
+});
+
+test('pages: filters compose (all must match) and agree with the atlas', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  const rows = rowsOfPage();
+  const has = (r, attr, v) => (r[attr] || '').split(' ').includes(v);
+  const show = (f) => rows.filter((r) => Object.entries(f).every(([attr, v]) => has(r, attr, v))).map((r) => r.key).sort();
+  const expect = (pred) => atlas.entries.filter(pred).map((e) => e.key).sort();
+  const tasks = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
+  assert.deepEqual(show({ tasks: 'simulation' }), expect((e) => tasks(e).has('simulation')));
+  assert.deepEqual(show({ tasks: 'simulation', types: 'simulator' }), expect((e) => tasks(e).has('simulation') && (e.resource_type === 'simulator' || e.profile_type === 'simulator')));
+  assert.deepEqual(show({ tasks: 'none' }), expect((e) => tasks(e).size === 0));
+  assert.deepEqual(show({ types: 'unknown' }), expect((e) => e.resource_type === 'unknown'));
+  assert.ok(show({ types: 'model' }).includes(atlas.entries.find((e) => e.name === 'Physical Intelligence').key), 'the company is found as a model through its profile');
+  assert.ok(show({ types: 'company' }).includes(atlas.entries.find((e) => e.name === 'Physical Intelligence').key), 'and stays a company');
+  assert.deepEqual(show({ access: 'model-weights', tasks: 'robot-learning' }).length, 3);
+  assert.equal(show({ access: 'not-reviewed' }).length, 149 - 10);
+  assert.deepEqual(show({ robots: 'Unitree_G1' }).length, 3);
+  assert.deepEqual(show({ robots: 'Unitree_G1', evidence: 'demo' }).length, 2);
+  assert.deepEqual(show({ tasks: 'fleet-operations', robots: 'Unitree_G1' }), []);
+  assert.ok(!show({ tasks: 'fleet-operations' }).includes(atlas.entries.find((e) => e.profile === 'osmo').key));
+});
+
+test('pages: ten profiles carry every fact, kind, source and scope in their HTML', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  for (const p of atlas.profiles) {
+    const page = html(`software/${p.id}/index.html`);
+    assert.match(page, new RegExp(`<link rel="canonical" href="https://whyhumanoid.com/software/${p.id}/">`));
+    for (const f of Object.values(p.facts).flat()) assert.ok(page.includes(esc(f.text)), `${p.id}: ${f.text.slice(0, 40)}`);
+    for (const s of p.sources) assert.ok(page.includes(`id="src-${s.id}"`) && page.includes(`href="${esc(s.url)}"`), `${p.id}: ${s.id}`);
+    assert.ok(page.includes(esc(p.version_scope)));
+    assert.ok(page.includes(`href="${esc(p.catalogue.url)}"`), `${p.id}: original catalogue link`);
+    for (const r of p.robot_relations) assert.ok(page.includes(esc(r.evidence)));
+    assert.match(page, /installed nothing and ran no shared benchmark/);
+  }
+  assert.match(html('software/openpi/index.html'), /That entry stays a company; this profile covers a foundation model\./);
+  assert.match(html('software/groot/index.html'), /research\.nvidia\.com\/labs\/gear\/gr00t-n1_6\//);
+});
+
+test('pages: the comparison shows both profiles cell by cell with sources, Gazebo only as the same group', { skip: !published }, () => {
+  const atlas = read('data/software/atlas.json');
+  const c = atlas.comparisons[0];
+  const page = html('software/compare/isaac-sim-vs-genesis/index.html');
+  for (const r of c.rows) for (const id of c.profile_ids) {
+    assert.ok(page.includes(esc(r.cells[id].text)), `${r.criterion}/${id}`);
+    for (const s of r.cells[id].cites) assert.ok(page.includes(`href="${esc(s.url)}"`));
+  }
+  for (const n of c.version_notes) assert.ok(page.includes(esc(n.text)));
+  assert.ok(page.includes(esc(c.scope)));
+  assert.match(page, /Gazebo Harmonic<\/a>, with its own reviewed profile\. It is not part of this comparison/);
+  assert.doesNotMatch(page, /<td[^>]*data-label="Gazebo/);
 });

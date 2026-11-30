@@ -32,6 +32,7 @@ import { casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from '
 import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategory, renderNamedBy } from './integrators-view.mjs';
+import { comparisonPath, profilePath, readSoftwareAtlas, renderSoftwareCategory, renderSoftwareComparison, renderSoftwareProfile, softwareAtlasExists } from './software-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 import { API_ORIGIN } from './build-app.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
@@ -582,7 +583,7 @@ function redirectPage(to, label) {
   return page({ title: `Moved: ${label} · Why Humanoid?`, description: `The page for ${label} has moved.`, path: to, body, noindex: true, refresh: to });
 }
 function gonePage(path, kind) {
-  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : ['/companies/', 'companies'];
+  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : ['/companies/', 'companies'];
   const body = `<h1>No longer in the public catalogue</h1><p class="lede">This ${kind} page is no longer published. See all <a href="${index[0]}">${index[1]}</a>.</p>`;
   return page({ title: `Not in the public catalogue · Why Humanoid?`, description: `This ${kind} is no longer in the public catalogue.`, path, body, noindex: true });
 }
@@ -765,6 +766,44 @@ ${sections}
 <p class="meta">Snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}. Entries as recorded, with their links.</p>`;
   return catPage(c, model, body, `${c.summary} ${counted(meta)}, free.`);
 }
+
+// Software (Javier, 30 Nov 2026): task-led discovery, every entry with its editorial classification, ten free
+// source-reviewed profiles at /software/<id>/ and the Isaac Sim vs Genesis World comparison, from data/software/atlas.json
+// (tools/export-software.mjs, tools/software-view.mjs). Complete without JavaScript; assets/software.js only filters.
+const softwareHead = () => `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n<link rel="stylesheet" href="/assets/software.css?v=${assetVersion('assets/software.css')}">\n`;
+function softwarePages(model) {
+  const c = CATEGORIES_BY_ID.get('software');
+  const atlas = readSoftwareAtlas();
+  const out = new Map();
+  const n = atlas.counts;
+  const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+<article class="entity atlas-page">
+${renderSoftwareCategory(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badgeHtml: accessBadge(c) })}`;
+  out.set('software/index.html', catPage(c, model, body, `Find robot software by task: ${n.entries} entries of models, simulators, frameworks and tools, each with its editorial task and type classification, ${n.profiles} free source-reviewed profiles and a contextual Isaac Sim vs Genesis World comparison.`, {
+    title: 'Software: find the models and software that make robots work, by task · Why Humanoid?',
+    head: softwareHead(),
+    tail: `\n<script src="/assets/software.js?v=${assetVersion('assets/software.js')}" defer></script>`,
+    wide: true,
+  }));
+  for (const p of atlas.profiles) {
+    const path = profilePath(p.id);
+    const pbody = `${crumbs([['/', 'Why Humanoid?'], ['/software/', 'Software'], [null, p.name]])}
+<article class="entity sw-profile">
+${renderSoftwareProfile(p, atlas)}
+</article>`;
+    out.set(`${path.slice(1)}index.html`, page({ title: `${p.name}: source-reviewed profile · Why Humanoid?`, description: clip(`${p.summary} Purpose, requirements, access, licence scope, evidence and limits, each with its official source. Scope: ${p.version_scope}`), path, body: pbody, section: 'software', head: softwareHead() }));
+  }
+  for (const cmp of atlas.comparisons) {
+    const path = comparisonPath(cmp.id);
+    const cbody = `${crumbs([['/', 'Why Humanoid?'], ['/software/', 'Software'], ['/software/#compare', 'Compare'], [null, cmp.title.split(':')[0]]])}
+<article class="entity sw-compare">
+${renderSoftwareComparison(cmp, atlas)}
+</article>`;
+    out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · Why Humanoid?`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: 'software', head: softwareHead() }));
+  }
+  return out;
+}
+export const softwarePaths = () => (softwareAtlasExists() ? (() => { const a = readSoftwareAtlas(); return [...a.profiles.map((p) => profilePath(p.id)), ...a.comparisons.map((c) => comparisonPath(c.id))]; })() : []);
 
 // Integrators (Javier, 24 Nov 2026): the provider directory, capability comparison, named projects and overview, from
 // data/integrators/atlas.json (tools/export-integrators.mjs). Free in full; every profile lives on its company page.
@@ -1116,7 +1155,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root))];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), '/companies/', '/subscribe/', '/agents/', '/agents/demo/', '/about/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath)];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), '/companies/', '/subscribe/', '/agents/', '/agents/demo/', '/about/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath)];
 }
 function sitemap(model) {
   const lastmod = String(model.snapshot).slice(0, 10);
@@ -1158,7 +1197,10 @@ export function buildPages(registry = readRegistry()) {
   files.set('components/index.html', componentsCategory(model));
   for (const [f, html] of componentPages(model)) files.set(f, html);
   files.set('integrators/index.html', integratorsCategory(model));
-  files.set('software/index.html', directoryCategory('software', 'software', model, { lists: [['software', 'Software and robot foundation models'], ['world_model', 'World models']] }));
+  // Software (30 Nov 2026): the explorer, the ten source-reviewed profiles and the comparison once data/software/ is
+  // published (tools/export-software.mjs); until then, the plain directory.
+  if (softwareAtlasExists()) for (const [f, html] of softwarePages(model)) files.set(f, html);
+  else files.set('software/index.html', directoryCategory('software', 'software', model, { lists: [['software', 'Software and robot foundation models'], ['world_model', 'World models']] }));
   files.set('datasets/index.html', datasetsCategory());
   files.set('benchmarks/index.html', benchmarksCategory(model));
   files.set('investment/index.html', investmentCategory(model));
@@ -1192,6 +1234,8 @@ export function buildPages(registry = readRegistry()) {
   for (const [id, v] of Object.entries(registry.companies ?? {})) next.companies[id] = { slugs: [...v.slugs], robots: [...(v.robots ?? [])], organization_ids: [...(v.organization_ids ?? [])] };
   for (const [key, slugs] of Object.entries(registry.other_robots ?? {})) next.other_robots[key] = [...slugs];
   for (const r of model.otherRobots) { (next.other_robots[r.key] ??= []).includes(r.slug) || next.other_robots[r.key].push(r.slug); }
+  // Software profiles and comparisons (30 Nov 2026): every address ever published stays answering.
+  next.software = [...new Set([...(registry.software ?? []), ...softwarePaths()])];
   for (const rb of model.robots) { const s = rb.path.split('/')[2]; (next.robots[rb.id] ??= []).includes(s) || next.robots[rb.id].push(s); }
   for (const c of model.companies) {
     const e = (next.companies[c.id] ??= { slugs: [], robots: [], organization_ids: [] });
@@ -1266,6 +1310,7 @@ export function buildPages(registry = readRegistry()) {
       add(`other-robots/${s}/index.html`, r ? redirectPage(r.path, r.name) : move ? redirectPage(move.to, move.label) : gonePage(`/other-robots/${s}/`, 'other robot'));
     }
   }
+  for (const path of next.software) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'software profile'));
   for (const key of Object.keys(moves)) if (otherByKey.has(key)) throw new Error(`other-robots move ${key}: the entry is still listed in Other Robots`);
   return { files, registry: next, model };
 }

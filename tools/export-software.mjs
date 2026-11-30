@@ -65,11 +65,11 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
       other_names: e.other_names ?? [],
       other_descriptions: e.other_descriptions ?? [],
       other_groups: e.other_groups ?? [],
-      reviewed: Boolean(r),
+      classified: Boolean(r),
       task_ids: r ? r.task_ids : [],
       resource_type: r ? r.resource_type : null,
       basis: r ? r.basis : null,
-      reviewed_at: r?.reviewed_at ?? null,
+      classified_at: r?.reviewed_at ?? null,
       profile: p ? p.id : null,
       profile_type: p ? p.filter_type : null,
       profile_task_ids: p ? p.task_ids : [],
@@ -134,8 +134,8 @@ export function buildSoftwareAtlas({ preview, enrichment, review }) {
     counts: {
       memberships: outEntries.length,
       entries: canon.length,
-      reviewed: outEntries.filter((e) => e.reviewed).length,
-      not_reviewed: outEntries.filter((e) => !e.reviewed).length,
+      classified: outEntries.filter((e) => e.classified).length,
+      not_classified: outEntries.filter((e) => !e.classified).length,
       with_task: canon.filter((e) => taskSet(e).size).length,
       without_task: canon.filter((e) => !taskSet(e).size).length,
       type_unknown: canon.filter((e) => !e.resource_type || e.resource_type === 'unknown').length,
@@ -179,7 +179,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     mkdirSync(new URL('data/software/', root), { recursive: true });
     writeFileSync(new URL(ENRICHMENT, root), json(enrichment));
     writeFileSync(new URL(ATLAS, root), json(atlas));
-    console.log(`Software: ${rows.length} enrichment rows, ${atlas.counts.reviewed} of ${atlas.counts.memberships} memberships classified, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
+    console.log(`Software: ${rows.length} enrichment rows, ${atlas.counts.classified} of ${atlas.counts.memberships} memberships with an editorial classification, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
   } else if (!existsSync(new URL(ENRICHMENT, root)) && !existsSync(new URL(ATLAS, root))) {
     // Two-phase migration (Codex, 30 Nov 2026): the reader ships first; the snapshot follows once the workbook block is
     // restored and read with --from. Until then nothing is published and there is nothing to check.
@@ -189,7 +189,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (process.argv.includes('--check')) {
       const committed = readFileSync(new URL(ATLAS, root), 'utf8');
       if (committed !== json(atlas)) { console.error(`${ATLAS} is out of date: run node --no-warnings tools/export-software.mjs`); process.exit(1); }
-      console.log(`${ATLAS} is current: ${atlas.counts.entries} entries (${atlas.counts.memberships} list memberships), ${atlas.counts.reviewed} classified, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
+      console.log(`${ATLAS} is current: ${atlas.counts.entries} entries (${atlas.counts.memberships} list memberships), ${atlas.counts.classified} with an editorial classification, ${atlas.counts.profiles} profiles, ${atlas.comparisons.length} comparison.`);
     } else {
       writeFileSync(new URL(ATLAS, root), json(atlas));
       console.log(`Wrote ${ATLAS}.`);
