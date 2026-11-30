@@ -333,7 +333,7 @@
    "precision": "quarter",
    "domain": {
     "start": "2022-01-01",
-    "end": "2026-11-27"
+    "end": "2026-11-30"
    },
    "series": [
     {
@@ -545,11 +545,11 @@
      "label": "",
      "long": "Q4 2025",
      "t": "2025-12-31",
-     "value": 47,
+     "value": 48,
      "segments": {
       "ann": 15,
       "unc": 9,
-      "pilot": 19,
+      "pilot": 20,
       "op": 4
      },
      "partial": false
@@ -559,11 +559,11 @@
      "label": "2026",
      "long": "Q1 2026",
      "t": "2026-03-31",
-     "value": 59,
+     "value": 60,
      "segments": {
       "ann": 18,
       "unc": 10,
-      "pilot": 27,
+      "pilot": 28,
       "op": 4
      },
      "partial": false
@@ -573,11 +573,11 @@
      "label": "",
      "long": "Q2 2026",
      "t": "2026-06-30",
-     "value": 75,
+     "value": 78,
      "segments": {
       "ann": 21,
       "unc": 15,
-      "pilot": 33,
+      "pilot": 36,
       "op": 6
      },
      "partial": false
@@ -587,11 +587,11 @@
      "label": "",
      "long": "Q3 2026",
      "t": "2026-09-30",
-     "value": 88,
+     "value": 91,
      "segments": {
       "ann": 22,
       "unc": 20,
-      "pilot": 39,
+      "pilot": 42,
       "op": 7
      },
      "partial": false
@@ -599,13 +599,13 @@
     {
      "key": "2026-Q4",
      "label": "",
-     "long": "Q4 2026 (to 2026-11-27)",
-     "t": "2026-11-27",
-     "value": 122,
+     "long": "Q4 2026 (to 2026-11-30)",
+     "t": "2026-11-30",
+     "value": 127,
      "segments": {
-      "ann": 34,
+      "ann": 33,
       "unc": 27,
-      "pilot": 53,
+      "pilot": 59,
       "op": 8
      },
      "partial": true
@@ -614,7 +614,7 @@
    "undated": {
     "label": "Date unknown",
     "cases": 6,
-    "records": 18,
+    "records": 19,
     "segments": {
      "ann": 0,
      "unc": 3,
@@ -623,24 +623,24 @@
     }
    },
    "final": {
-    "cases": 122,
+    "cases": 127,
     "segments": {
-     "ann": 34,
+     "ann": 33,
      "unc": 27,
-     "pilot": 53,
+     "pilot": 59,
      "op": 8
     },
     "all_records_now": {
-     "ann": 34,
+     "ann": 33,
      "unc": 30,
-     "pilot": 55,
+     "pilot": 61,
      "op": 9
     }
    },
-   "summary": "By 2026-11-27, 122 of 128 cases have a dated source: 8 in operation, 53 pilot or trial, 27 unconfirmed, 34 announced.",
+   "summary": "By 2026-11-30, 127 of 133 cases have a dated source: 8 in operation, 59 pilot or trial, 27 unconfirmed, 33 announced.",
    "coverage": {
-    "included": 122,
-    "total": 128,
+    "included": 127,
+    "total": 133,
     "unit": "cases",
     "excluded": [
      {
@@ -648,17 +648,17 @@
       "count": 6
      },
      {
-      "reason": "Records without a publication date (of 207)",
-      "count": 18
+      "reason": "Records without a publication date (of 215)",
+      "count": 19
      }
     ],
-    "note": "5 records dated only by the current year or month count from the snapshot date. 8 placed cases also have undated records, which are left out of their status. This chart counts the most advanced status documented by each date; the current summaries on the home page and in the Deployments section use each case's latest dated source instead, so their totals differ: currently 7 in operation, 53 pilot or trial, 27 unconfirmed, 35 announced among the 122 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "3 records dated only by the current year or month count from the snapshot date. 9 placed cases also have undated records, which are left out of their status. This chart counts the most advanced status documented by each date; the current summaries on the home page and in the Deployments section use each case's latest dated source instead, so their totals differ: currently 7 in operation, 59 pilot or trial, 27 unconfirmed, 34 announced among the 127 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "122 of 128 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "127 of 133 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
-     "label": "Deployments public summaries, snapshot 2026-11-27",
+     "label": "Deployments public summaries, snapshot 2026-11-30",
      "url": "/data/preview/deployments.json"
     }
    ],
@@ -779,42 +779,42 @@
      [
       "Q4 2025",
       "4",
-      "19",
+      "20",
       "9",
       "15",
-      "47"
+      "48"
      ],
      [
       "Q1 2026",
       "4",
-      "27",
+      "28",
       "10",
       "18",
-      "59"
+      "60"
      ],
      [
       "Q2 2026",
       "6",
-      "33",
+      "36",
       "15",
       "21",
-      "75"
+      "78"
      ],
      [
       "Q3 2026",
       "7",
-      "39",
+      "42",
       "20",
       "22",
-      "88"
+      "91"
      ],
      [
-      "Q4 2026 (to 2026-11-27)",
+      "Q4 2026 (to 2026-11-30)",
       "8",
-      "53",
+      "59",
       "27",
-      "34",
-      "122"
+      "33",
+      "127"
      ]
     ]
    }

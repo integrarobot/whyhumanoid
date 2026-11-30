@@ -1,31 +1,31 @@
 {
  "version": 1,
- "snapshot": "2026-11-27T08:03:44Z",
+ "snapshot": "2026-11-30T12:02:29.000Z",
  "totals": {
-  "records": 207,
-  "deployments": 128,
-  "organisations": 88
+  "records": 215,
+  "deployments": 133,
+  "organisations": 90
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 14,
-   "pilot": 88,
-   "ann": 45,
+   "pilot": 95,
+   "ann": 46,
    "unc": 60
   },
   "by_sector": [
    {
     "key": "automotive_manufacturing",
-    "records": 47
+    "records": 48
+   },
+   {
+    "key": "manufacturing",
+    "records": 30
    },
    {
     "key": "logistics",
     "records": 25
-   },
-   {
-    "key": "manufacturing",
-    "records": 23
    },
    {
     "key": "automotive_components",
@@ -99,11 +99,11 @@
    },
    {
     "key": "Germany",
-    "records": 24
+    "records": 27
    },
    {
     "key": "Multiple countries (not named)",
-    "records": 9
+    "records": 10
    },
    {
     "key": "Canada",
@@ -127,7 +127,7 @@
    },
    {
     "key": "other",
-    "records": 40
+    "records": 44
    }
   ],
   "by_year": [
@@ -145,15 +145,15 @@
    },
    {
     "key": "2025",
-    "records": 48
+    "records": 50
    },
    {
     "key": "2026",
-    "records": 115
+    "records": 120
    },
    {
     "key": "other",
-    "records": 12
+    "records": 13
    }
   ]
  },
@@ -1020,6 +1020,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_fill_maschinenbau",
+    "name": "Fill Maschinenbau"
+   },
+   "maker": {
+    "company": "mfr_hexagon",
+    "name": "Hexagon Robotics"
+   },
+   "robot_recorded": "Hexagon Robotics AEON",
+   "robot": 40,
+   "level": "model",
+   "sector": "manufacturing",
+   "countries": [
+    "Austria"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 7,
     "ann": 0,
     "unc": 0
@@ -1780,6 +1813,39 @@
    "status": {
     "op": 0,
     "pilot": 1,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_pilatus",
+    "name": "Pilatus"
+   },
+   "maker": {
+    "company": "mfr_hexagon",
+    "name": "Hexagon Robotics"
+   },
+   "robot_recorded": "Hexagon Robotics AEON",
+   "robot": 40,
+   "level": "model",
+   "sector": "manufacturing",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
     "ann": 0,
     "unc": 0
    },
@@ -1864,6 +1930,105 @@
    "sector": "automotive_manufacturing",
    "countries": [
     "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_schaeffler",
+    "name": "Schaeffler Group"
+   },
+   "maker": {
+    "company": "mfr_hexagon",
+    "name": "Hexagon Robotics"
+   },
+   "robot_recorded": "Hexagon Robotics AEON",
+   "robot": 40,
+   "level": "model",
+   "sector": "manufacturing",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_schaeffler",
+    "name": "Schaeffler Group"
+   },
+   "maker": {
+    "company": "mfr_hexagon",
+    "name": "Hexagon Robotics"
+   },
+   "robot_recorded": "Hexagon Robotics AEON",
+   "robot": 40,
+   "level": "model",
+   "sector": "manufacturing",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 2,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_schaeffler",
+    "name": "Schaeffler Group"
+   },
+   "maker": {
+    "company": "org_humanoid",
+    "name": "Humanoid (The Humanoid)"
+   },
+   "robot_recorded": "Humanoid HMND 01 pre-alpha",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "Germany"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -2128,6 +2293,39 @@
    "sector": "logistics",
    "countries": [
     "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_volvo_cars",
+    "name": "Volvo Cars"
+   },
+   "maker": {
+    "company": "mfr_hexagon",
+    "name": "Hexagon Robotics"
+   },
+   "robot_recorded": "Hexagon Robotics AEON",
+   "robot": 40,
+   "level": "model",
+   "sector": "automotive_manufacturing",
+   "countries": [
+    "Belgium"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -4020,39 +4218,6 @@
    },
    "records": 1,
    "organisation": {
-    "company": "org_pilatus",
-    "name": "Pilatus"
-   },
-   "maker": {
-    "company": "mfr_hexagon",
-    "name": "Hexagon Robotics"
-   },
-   "robot_recorded": "Hexagon Robotics AEON",
-   "robot": 40,
-   "level": "model",
-   "sector": "manufacturing",
-   "countries": [],
-   "country_notes": [
-    "Not disclosed"
-   ],
-   "country_multiple": false,
-   "years": [
-    2025,
-    2025
-   ]
-  },
-  {
-   "stage": "ann",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 0,
-    "ann": 1,
-    "unc": 0
-   },
-   "records": 1,
-   "organisation": {
     "company": "org_pos_malaysia",
     "name": "Pos Malaysia"
    },
@@ -4164,13 +4329,11 @@
    "level": "model",
    "sector": "manufacturing",
    "countries": [],
-   "country_notes": [
-    "Not disclosed"
-   ],
-   "country_multiple": false,
+   "country_notes": [],
+   "country_multiple": true,
    "years": [
-    2025,
-    2025
+    2026,
+    2026
    ]
   },
   {
@@ -6086,7 +6249,7 @@
    "name": "Hexagon Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 4
+    "maker": 10
    },
    "countries": [],
    "robots": [
@@ -6095,11 +6258,11 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 4,
+    "records": 10,
     "status": {
      "op": 0,
-     "pilot": 2,
-     "ann": 2,
+     "pilot": 7,
+     "ann": 3,
      "unc": 0
     },
     "sectors": [
@@ -6107,13 +6270,33 @@
      "manufacturing"
     ],
     "site_countries": [
+     "Austria",
+     "Belgium",
      "Germany"
     ],
     "years": [
      2025,
-     2025
+     2026
     ],
     "counterparts": [
+     {
+      "name": "Schaeffler Group",
+      "company": "org_schaeffler",
+      "robot_recorded": "Hexagon Robotics AEON",
+      "robot": 40,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2026
+      ],
+      "records": 4
+     },
      {
       "name": "BMW Group",
       "company": "org_bmw_group",
@@ -6140,31 +6323,49 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 0,
+       "pilot": 1,
        "ann": 1,
        "unc": 0
       },
       "years": [
        2025,
-       2025
+       2026
       ],
-      "records": 1
+      "records": 2
      },
      {
-      "name": "Schaeffler Group",
-      "company": "org_schaeffler",
+      "name": "Fill Maschinenbau",
+      "company": "org_fill_maschinenbau",
       "robot_recorded": "Hexagon Robotics AEON",
       "robot": 40,
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 0,
-       "ann": 1,
+       "pilot": 1,
+       "ann": 0,
        "unc": 0
       },
       "years": [
-       2025,
-       2025
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Volvo Cars",
+      "company": "org_volvo_cars",
+      "robot_recorded": "Hexagon Robotics AEON",
+      "robot": 40,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      }
@@ -6172,14 +6373,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "BMW Group (Plant Leipzig)",
+    "organization_name": "Volvo Cars",
     "robot_recorded": "Hexagon Robotics AEON",
-    "country": "Germany",
+    "country": "Belgium",
     "status": "pilot",
     "verification_status": "customer_confirmed",
-    "source_publisher": "BMW Group",
-    "source_url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
-    "publication_date": "2026-02-27"
+    "source_publisher": "Volvo Cars",
+    "source_url": "https://www.volvocars.com/intl/media/press-releases/CC9EB8A9723DD536/",
+    "publication_date": "2026-11-26"
    }
   },
   {
@@ -7713,7 +7914,7 @@
    "name": "Humanoid (The Humanoid)",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 24
+    "maker": 26
    },
    "countries": [],
    "robots": [
@@ -7727,10 +7928,10 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 24,
+    "records": 26,
     "status": {
      "op": 0,
-     "pilot": 18,
+     "pilot": 20,
      "ann": 4,
      "unc": 2
     },
@@ -7837,6 +8038,24 @@
       "years": [
        2025,
        2026
+      ],
+      "records": 2
+     },
+     {
+      "name": "Schaeffler Group",
+      "company": "org_schaeffler",
+      "robot_recorded": "Humanoid HMND 01 pre-alpha",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
       ],
       "records": 2
      },
@@ -11095,7 +11314,7 @@
    "identity": "sheet_organization_id",
    "roles": {
     "customer_investor": 4,
-    "customer_operator": 8
+    "customer_operator": 13
    },
    "countries": [
     "Germany"
@@ -11107,11 +11326,11 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 12,
+    "records": 17,
     "status": {
      "op": 6,
-     "pilot": 1,
-     "ann": 5,
+     "pilot": 5,
+     "ann": 6,
      "unc": 0
     },
     "sectors": [
@@ -11119,6 +11338,7 @@
     ],
     "site_countries": [
      "China",
+     "Germany",
      "United States"
     ],
     "years": [
@@ -11126,6 +11346,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "Hexagon Robotics",
+      "company": "mfr_hexagon",
+      "robot_recorded": "Hexagon Robotics AEON",
+      "robot": 40,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2026
+      ],
+      "records": 4
+     },
      {
       "name": "Not disclosed",
       "company": null,
@@ -11163,6 +11401,24 @@
       "records": 3
      },
      {
+      "name": "Humanoid (The Humanoid)",
+      "company": "org_humanoid",
+      "robot_recorded": "Humanoid HMND 01 pre-alpha",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 2
+     },
+     {
       "name": "Multiple / not disclosed",
       "company": null,
       "robot_recorded": "Multiple / not disclosed Humanoid systems",
@@ -11179,24 +11435,6 @@
        2026
       ],
       "records": 2
-     },
-     {
-      "name": "Hexagon Robotics",
-      "company": "mfr_hexagon",
-      "robot_recorded": "Hexagon Robotics AEON",
-      "robot": 40,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 1,
-       "unc": 0
-      },
-      "years": [
-       2025,
-       2025
-      ],
-      "records": 1
      },
      {
       "name": "Humanoid (The Humanoid)",
@@ -12835,7 +13073,7 @@
    "name": "Pilatus",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "Switzerland"
@@ -12847,10 +13085,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 0,
+     "pilot": 1,
      "ann": 1,
      "unc": 0
     },
@@ -12860,7 +13098,7 @@
     "site_countries": [],
     "years": [
      2025,
-     2025
+     2026
     ],
     "counterparts": [
      {
@@ -12871,15 +13109,15 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 0,
+       "pilot": 1,
        "ann": 1,
        "unc": 0
       },
       "years": [
        2025,
-       2025
+       2026
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -12887,11 +13125,11 @@
     "organization_name": "Pilatus",
     "robot_recorded": "Hexagon Robotics AEON",
     "country": null,
-    "status": "ann",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Hexagon",
-    "source_url": "https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry",
-    "publication_date": "2025-06-17"
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Pilatus Aircraft Ltd",
+    "source_url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
+    "publication_date": "2026-10-01"
    }
   },
   {
@@ -17107,6 +17345,140 @@
     "source_url": "https://www.bleckmann.com/press/bleckmann-humanoid-robots-warehouses",
     "publication_date": "2026-11-24"
    }
+  },
+  {
+   "id": "org_volvo_cars",
+   "slug": "volvo-cars",
+   "name": "Volvo Cars",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Sweden"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_volvo_cars"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "automotive_manufacturing"
+    ],
+    "site_countries": [
+     "Belgium"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Hexagon Robotics",
+      "company": "mfr_hexagon",
+      "robot_recorded": "Hexagon Robotics AEON",
+      "robot": 40,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Volvo Cars",
+    "robot_recorded": "Hexagon Robotics AEON",
+    "country": "Belgium",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Volvo Cars",
+    "source_url": "https://www.volvocars.com/intl/media/press-releases/CC9EB8A9723DD536/",
+    "publication_date": "2026-11-26"
+   }
+  },
+  {
+   "id": "org_fill_maschinenbau",
+   "slug": "fill-maschinenbau",
+   "name": "Fill Maschinenbau",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Austria"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_fill_maschinenbau"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "Austria"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Hexagon Robotics",
+      "company": "mfr_hexagon",
+      "robot_recorded": "Hexagon Robotics AEON",
+      "robot": 40,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Fill Maschinenbau",
+    "robot_recorded": "Hexagon Robotics AEON",
+    "country": "Austria",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Fill",
+    "source_url": "https://www.fill.co.at/de/news-und-events/presse/fill-und-hexagon-robotics-gehen-strategische-partnerschaft-ein",
+    "publication_date": "2026-04-30"
+   }
   }
  ],
  "robots": {
@@ -17699,11 +18071,11 @@
    }
   },
   "40": {
-   "records": 4,
+   "records": 10,
    "status": {
     "op": 0,
-    "pilot": 2,
-    "ann": 2,
+    "pilot": 7,
+    "ann": 3,
     "unc": 0
    },
    "sectors": [
@@ -17711,13 +18083,33 @@
     "manufacturing"
    ],
    "site_countries": [
+    "Austria",
+    "Belgium",
     "Germany"
    ],
    "years": [
     2025,
-    2025
+    2026
    ],
    "counterparts": [
+    {
+     "name": "Schaeffler Group",
+     "company": "org_schaeffler",
+     "robot_recorded": "Hexagon Robotics AEON",
+     "robot": 40,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 2,
+      "ann": 2,
+      "unc": 0
+     },
+     "years": [
+      2025,
+      2026
+     ],
+     "records": 4
+    },
     {
      "name": "BMW Group",
      "company": "org_bmw_group",
@@ -17744,45 +18136,63 @@
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 0,
+      "pilot": 1,
       "ann": 1,
       "unc": 0
      },
      "years": [
       2025,
-      2025
+      2026
      ],
-     "records": 1
+     "records": 2
     },
     {
-     "name": "Schaeffler Group",
-     "company": "org_schaeffler",
+     "name": "Fill Maschinenbau",
+     "company": "org_fill_maschinenbau",
      "robot_recorded": "Hexagon Robotics AEON",
      "robot": 40,
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 0,
-      "ann": 1,
+      "pilot": 1,
+      "ann": 0,
       "unc": 0
      },
      "years": [
-      2025,
-      2025
+      2026,
+      2026
+     ],
+     "records": 1
+    },
+    {
+     "name": "Volvo Cars",
+     "company": "org_volvo_cars",
+     "robot_recorded": "Hexagon Robotics AEON",
+     "robot": 40,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
      ],
      "records": 1
     }
    ],
    "model_line_only": false,
    "evidence": {
-    "organization_name": "BMW Group (Plant Leipzig)",
+    "organization_name": "Volvo Cars",
     "robot_recorded": "Hexagon Robotics AEON",
-    "country": "Germany",
+    "country": "Belgium",
     "status": "pilot",
     "verification_status": "customer_confirmed",
-    "source_publisher": "BMW Group",
-    "source_url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
-    "publication_date": "2026-02-27"
+    "source_publisher": "Volvo Cars",
+    "source_url": "https://www.volvocars.com/intl/media/press-releases/CC9EB8A9723DD536/",
+    "publication_date": "2026-11-26"
    }
   },
   "49": {
