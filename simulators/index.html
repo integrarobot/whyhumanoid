@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulators: run and compare robot physics · Why Humanoid?</title>
+<meta name="description" content="Run real MuJoCo experiments, compare native simulator output and explore source-linked simulator profiles.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/">
+<meta property="og:title" content="Simulators: run and compare robot physics · Why Humanoid?">
+<meta property="og:description" content="Run real MuJoCo experiments, compare native simulator output and explore source-linked simulator profiles.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=e6a5f277ac">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=daf67eba0d">
+<script type="module" src="/simulators/assets/lab.js"></script>
+<script type="module" src="/simulators/assets/newton-playback.js"></script>
+<script type="module" src="/simulators/assets/humanoid.js"></script></head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main class="wide">
+<div class="page simulators-lab"><header class="hero">
+      <div>
+        <p class="eyebrow kicker">Simulators <span class="badge">Free</span></p>
+        <h1>Robotics simulation lab</h1>
+        <p>Run a physics experiment, change the conditions and watch what the engine computes. Then explore the tools behind robot training, control and virtual test environments.</p>
+      </div>
+      <aside class="hero-note"><strong>Can this surface hold?</strong><p>A robot relies on the answer every time a foot lands or a gripper takes a load. Start with one object, one slope and a question you can test.</p></aside>
+    </header>
+    <section id="humanoid" class="experiment humanoid" aria-labelledby="humanoid-title">
+      <div class="experiment-header">
+        <div><p class="eyebrow">Articulated dynamics</p><h2 id="humanoid-title">Perturb Calvin</h2></div>
+        <div id="humanoid-status" class="status" role="status">MuJoCo · starts on demand</div>
+      </div>
+      <div class="experiment-body">
+        <div class="viewer"><div id="humanoid-view" class="viewport" aria-label="Calvin-inspired illustration animated with MuJoCo dynamics"></div>
+          <div class="viewer-caption"><span id="humanoid-state">Calvin-inspired illustration</span><span>Z up</span></div>
+        </div>
+        <div class="controls">
+          <p class="eyebrow">Impulse setup</p>
+          <p>Apply a short horizontal force to the torso. Compare zero motor input with a controller that holds the initial joint angles.</p>
+          <label for="humanoid-force"><span>Torso force</span><output id="humanoid-force-value" for="humanoid-force">180 N</output></label>
+          <input type="range" id="humanoid-force" min="0" max="400" step="10" value="180">
+          <label for="humanoid-hold" class="check"><input type="checkbox" id="humanoid-hold" checked> Hold initial joint angles</label>
+          <button id="humanoid-run" class="primary" type="button">Run experiment</button>
+          <button id="humanoid-reset" type="button" disabled>Reset pose</button>
+          <p class="threshold">The controller uses joint angles and velocities. It does not use balance or stepping control.</p>
+        </div>
+      </div>
+      <div class="humanoid-metrics">
+        <dl class="metric"><dt>Simulation time</dt><dd id="humanoid-time">0.00 s</dd></dl>
+        <dl class="metric"><dt>Torso height</dt><dd id="humanoid-height">1.28 m</dd></dl>
+        <dl class="metric"><dt>Torso tilt</dt><dd id="humanoid-tilt">0°</dd></dl>
+        <dl class="metric"><dt>Contacts</dt><dd id="humanoid-contacts">0</dd></dl>
+      </div>
+      <p class="model-source">The Calvin-40 illustration is adapted from the <a href="/components/#explore">Components explorer</a>. <a href="https://github.com/google-deepmind/mujoco/blob/4.0.1/model/humanoid/humanoid.xml">MuJoCo’s example humanoid</a> supplies joint motion and contact physics for this experiment.</p>
+    </section>
+    <section id="experiment" class="experiment" aria-labelledby="experiment-title">
+      <div class="experiment-header">
+        <div><p class="eyebrow">Physics lab</p><h2 id="experiment-title">The friction threshold</h2></div>
+        <div class="status" id="engine-status" role="status">MuJoCo · starts on first run</div>
+      </div>
+      <div class="experiment-body">
+        <div class="viewer">
+          <div id="viewport" class="viewport" aria-label="3D scene showing a cube on a sloped surface"></div>
+          <div class="viewer-caption"><span id="run-state">Initial conditions</span><span>Z up · SI units</span></div>
+          <noscript><p>Enable JavaScript to run MuJoCo and inspect the 3D scene. The experiment and engine documentation remain available below.</p></noscript>
+        </div>
+        <div class="controls">
+          <p class="eyebrow">Experiment setup</p>
+          <div class="presets" aria-label="Starting conditions">
+            <button type="button" data-preset="slide">Slip</button>
+            <button type="button" data-preset="grip">Grip</button>
+            <button type="button" data-preset="edge">Near threshold</button>
+          </div>
+          <label for="friction"><span>Sliding friction</span><output id="friction-value" for="friction">0.25</output></label>
+          <input type="range" id="friction" min=".01" max="2" step=".01" value=".25">
+          <label for="angle"><span>Ramp angle</span><output id="angle-value" for="angle">20°</output></label>
+          <input type="range" id="angle" min="5" max="35" step="1" value="20">
+          <p class="threshold" id="threshold">Ideal sticking threshold μ ≈ 0.36</p>
+          <button id="run" class="primary" type="button">Run physics</button>
+          <div class="transport">
+            <button id="pause" type="button" disabled>Pause</button>
+            <button id="reset" type="button" disabled>Reset</button>
+            <button id="export" type="button" disabled>Export JSON</button>
+          </div>
+          <p id="run-error" role="alert" hidden></p>
+        </div>
+      </div>
+      <div class="telemetry">
+        <dl class="metric"><dt>Simulation time</dt><dd id="metric-time">0.000 <small>s</small></dd></dl>
+        <dl class="metric"><dt>Downslope travel</dt><dd id="metric-distance">0.000 <small>m</small></dd></dl>
+        <dl class="metric"><dt>Speed</dt><dd id="metric-speed">0.00 <small>m/s</small></dd></dl>
+        <dl class="metric"><dt>Contact points</dt><dd id="metric-contacts">0</dd></dl>
+        <div class="signal"><div class="signal-label">Downslope travel over time <span><i></i> Last run <i></i> Previous</span></div><canvas id="chart" height="110" aria-label="Graph of downslope travel over time for the last two runs"></canvas></div>
+      </div>
+    </section>
+    <section id="comparison" class="comparison experiment" aria-labelledby="comparison-title">
+      <div class="experiment-header">
+        <div><p class="eyebrow">Controlled comparison</p><h2 id="comparison-title">One ramp, three engines</h2></div>
+      </div>
+      <p>Signed downslope travel after 1.2 s. Each engine ran the same geometry and initial conditions at a 20° slope. Solver and friction rules remain engine-specific.</p>
+      <div class="comparison-scroll" tabindex="0" aria-label="Recorded downslope results by friction coefficient">
+        <table>
+          <thead><tr><th scope="col">Engine and backend</th><th scope="col">μ 0.10</th><th scope="col">μ 0.25</th><th scope="col">μ 0.60</th><th scope="col">Experiment</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MuJoCo 4.0.1 · WebAssembly</th><td>1.7551 m</td><td>0.7582 m</td><td>0.0031 m</td><td><a href="#experiment">Run live</a> · <a href="/simulators/assets/mujoco-comparison.json" download>Data</a></td></tr>
+            <tr><th scope="row">Genesis World 1.4.6 · CPU</th><td>1.7551 m</td><td>0.7580 m</td><td>0.0019 m</td><td><a href="/simulators/labs/native/?engine=genesis">Inspect trace</a></td></tr>
+            <tr><th scope="row">Gazebo Sim 8.15.0 · DART</th><td>1.7552 m</td><td>0.7582 m</td><td>0.0007 m</td><td><a href="/simulators/labs/native/?engine=gazebo">Inspect trace</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The engines agree closely on sliding distance at low friction in this scene. At high friction all three keep the cube near its starting position. The results describe the ramp experiment, with no physical measurement to establish absolute accuracy.</p>
+    </section>
+    <section id="newton" class="experiment recording" aria-labelledby="newton-title">
+      <div class="experiment-header">
+        <div><p class="eyebrow">Newton experiment</p><h2 id="newton-title">Drop, contact, slide</h2></div>
+        <div class="status">Recorded on CPU · Newton 1.1.0</div>
+      </div>
+      <div class="experiment-body">
+        <div class="viewer">
+          <canvas id="newton-view" height="300" aria-label="Side projection of a recorded Newton block sliding on a level surface"></canvas>
+          <div class="viewer-caption"><span id="newton-state" role="status">Load trace to inspect the run</span><span>Side view · metres</span></div>
+        </div>
+        <div class="controls">
+          <p class="eyebrow">Verified trace</p>
+          <p>Same starting speed and drop height. Four measured outcomes, changing only the friction setting in the recorded scene.</p>
+          <button id="load-newton" class="primary" type="button">Load Newton traces</button>
+          <div id="newton-controls" hidden>
+            <label for="newton-preset">Friction preset</label>
+            <select id="newton-preset"></select>
+            <label for="newton-time"><span>Trace time</span><output id="newton-time-value" for="newton-time">0.000 s</output></label>
+            <input type="range" id="newton-time" min="0" max="180" value="0" step="1">
+            <p id="newton-metrics"></p>
+            <div class="transport"><button id="newton-play" type="button">Play trace</button><a href="/simulators/assets/newton-traces.json" download>Download trace data</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="engines" class="library" aria-labelledby="library-title">
+      <header><p class="eyebrow">Engine library</p><h2 id="library-title">Choose what to simulate</h2><p>Compare the engine, workflow and execution requirements behind each simulator.</p></header>
+      <div id="engine-grid" class="engine-grid"><article class="engine"><p class="mode">Runs in your browser</p>
+<h3><a href="/simulators/mujoco/">MuJoCo</a></h3>
+<p>MuJoCo advances a multibody model in time. An MJCF model defines bodies, joints, actuators, contact geometry and sensors. The engine computes forces and constraints before integrating the next state.</p>
+<p class="sources"><a href="/simulators/#humanoid">Run the MuJoCo experiment</a></p></article>
+<article class="engine"><p class="mode">Recorded CPU run</p>
+<h3><a href="/simulators/newton/">Newton</a></h3>
+<p>Newton uses NVIDIA Warp to represent simulated worlds, articulations, collisions and solvers behind a common Python interface. The selected solver advances the model and writes the next simulation state.</p>
+<p class="sources"><a href="/simulators/#newton">Inspect Newton CPU output</a></p></article>
+<article class="engine"><p class="mode">Simulation environment</p>
+<h3><a href="/simulators/isaac-sim/">NVIDIA Isaac Sim</a></h3>
+<p>Isaac Sim combines USD-based scene composition, physics, rendering and robot integration in an Omniverse application. The physics backend updates the scene and sensor models provide synthetic observations to scripts or a robot stack.</p>
+</article>
+<article class="engine"><p class="mode">Recorded CPU run</p>
+<h3><a href="/simulators/genesis-world/">Genesis World</a></h3>
+<p>Genesis World exposes a unified multiphysics simulation and rendering stack through Python. Its Quadrants compiler targets different compute backends. The simulation updates scene state across its configured solvers, and Nyx provides a photorealistic rendering option.</p>
+<p class="sources"><a href="/simulators/labs/native/?engine=genesis">Inspect the Genesis ramp</a></p></article>
+<article class="engine"><p class="mode">Recorded DART run</p>
+<h3><a href="/simulators/gazebo/">Gazebo</a></h3>
+<p>Gazebo loads a world and robot models from SDF. A server runs simulation systems such as physics and sensors. A separate GUI can display state while plugins and ROS 2 bridges connect controllers and other software.</p>
+<p class="sources"><a href="/simulators/labs/native/?engine=gazebo">Inspect the Gazebo ramp</a></p></article>
+<article class="engine"><p class="mode">Runs in your browser</p>
+<h3><a href="/simulators/uaibot/">UAIbot</a></h3>
+<p>UAIbot presents robots and geometric objects in interactive 3D. In UAIbotJS, link configuration and transforms define the robot pose, and the animation loop renders scenes that can respond to user input.</p>
+<p class="sources"><a href="/simulators/labs/uaibot/">Run the UAIbot kinematics lab</a></p></article>
+<article class="engine"><p class="mode">Runs in your browser</p>
+<h3><a href="/simulators/bambot/">BamBot</a></h3>
+<p>BamBot offers browser scenes selected by robot model. The project connects simulated scenes, low-cost robot designs and assembly guides so users can explore a model before building hardware.</p>
+<p class="sources"><a href="/simulators/labs/bambot/">Run the BamBot drive lab</a></p></article>
+<article class="engine"><p class="mode">Runs in your browser via MuJoCo</p>
+<h3><a href="/simulators/reachy-2/">Reachy 2 Simulation</a></h3>
+<p>Pollen Robotics provides a standalone Reachy 2 container. Its launch configuration starts a simulated robot and exposes interfaces to view and program it. The provider documents Gazebo and MuJoCo launch examples.</p>
+<p class="sources"><a href="/simulators/labs/reachy/">Run the official Reachy 2 model</a></p></article>
+<article class="engine"><p class="mode">Simulation environment</p>
+<h3><a href="/simulators/lucky-engine/">Lucky Engine</a></h3>
+<p>Lucky Engine combines a desktop scene editor and MuJoCo physics. The editor assembles robots and objects, launches the scene and supports a vendor workflow for recording simulation data.</p>
+</article>
+<article class="engine"><p class="mode">Industrial simulation and commissioning</p>
+<h3><a href="/simulators/abb-robotstudio/">ABB RobotStudio</a></h3>
+<p>RobotStudio models industrial robot cells and uses ABB virtual controllers to run and check robot programs before commissioning. The cloud product provides browser access and collaboration with the desktop workflow.</p>
+</article>
+<article class="engine"><p class="mode">Engineering simulation environment</p>
+<h3><a href="/simulators/simulink/">Simulink</a></h3>
+<p>Simulink models dynamic systems as block diagrams. Simulation evaluates blocks and model states along a time axis using a configured solver. Robotics applications typically specify a plant, controller, signals and required toolboxes.</p>
+</article>
+<article class="engine"><p class="mode">Recorded CPU inference</p>
+<h3><a href="/simulators/robotic-world-model/">Robotic World Model</a></h3>
+<p>The published research models learn to predict robot-state transitions from data. Predicted rollouts provide a simulation environment for robust policy optimization and offline model-based reinforcement learning in the tasks studied.</p>
+<p class="sources"><a href="/simulators/robotic-world-model/#learned-run">Inspect the learned rollout</a></p></article></div>
+      <noscript><p><a href="https://mujoco.org/">MuJoCo</a> · <a href="https://newton-physics.github.io/newton/stable/">Newton</a> · <a href="https://docs.isaacsim.omniverse.nvidia.com/">Isaac Sim</a> · <a href="https://genesis-world.readthedocs.io/">Genesis World</a> · <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic</a></p></noscript>
+    </section>
+    <section id="method" class="method">
+      <header><p class="eyebrow">Experiment method</p><h2>What did we measure?</h2></header>
+      <p>A 0.20 kg cube, 12 cm on each side, starts 2 mm above a rigid ramp. MuJoCo integrates 600 steps of 2 ms under Earth gravity. Downslope travel projects the centre of mass displacement onto the ramp axis. The ideal sticking threshold is the tangent of the ramp angle. Solver settings, contact geometry and friction rules affect the measured outcome.</p>
+      <p>The previous run stays in the chart to compare one changed condition at a time. JSON exports include the input, the MuJoCo version, the scene XML and every recorded step. The scene tests passive contact. It gives no estimate of robot grip performance by itself.</p>
+      <p><a href="https://mujoco.readthedocs.io/en/4.0.1/computation/index.html">MuJoCo computation and contacts</a> · <a href="https://github.com/google-deepmind/mujoco/tree/4.0.1/wasm">MuJoCo WebAssembly bindings</a></p>
+    </section>
+<section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · <a href="https://github.com/knmcguire/best-of-robot-simulators">Robot Simulators</a> · <a href="https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place?showPreview=true&amp;showAssistant=true&amp;linkId=47334046">Robotics Pick and Place</a></p></section>
+</div>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/about/">About</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="/about/#contact">Contact</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

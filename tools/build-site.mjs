@@ -20,6 +20,8 @@ import { readLegacySnapshot } from './export-humanoids.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { pageRelations } from './relations.mjs';
 import { pageLinks } from './build-pages.mjs';
+import { simulatorsAtlas, remainingSoftware } from './simulators-view.mjs';
+import { readSoftwareAtlas, softwareAtlasExists } from './software-view.mjs';
 import { CATEGORIES, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
 import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
@@ -240,8 +242,10 @@ export function renderCategories(data) {
   const dataAtlas = dataAtlasSummary();
   // Deployments: its public cases (one per deployment id of the public rows); Components: its physical products.
   const cases = new Set(JSON.parse(readFileSync(new URL('data/preview/deployments.json', root), 'utf8')).rows.map((r) => r.deployment_id ?? r.record_id)).size;
-  const count = (c) => (c.id === 'humanoids' ? data.models.length - (data.not_robots ?? []).length - (data.uncertain ?? []).length : c.id === 'reports' ? reports : c.id === 'benchmarks' ? atlas.resources : c.id === 'datasets' ? dataAtlas.resources : c.id === 'deployments' ? cases : c.datasets.reduce((n, id) => n + (tabs.get(id)?.canonical_entries ?? tabs.get(id)?.entries_total ?? 0), 0));
-  const unit = { humanoids: `humanoid robot models${data.uncertain?.length ? ` · ${data.uncertain.length} of uncertain scope` : ''}${data.not_robots?.length ? ` · ${data.not_robots.length} software models listed apart` : ''}`, deployments: 'cases', components: 'products', integrators: 'providers', software: 'entries', datasets: 'data resources', benchmarks: 'resources', investment: 'listed companies', 'other-robots': 'entries', reports: 'external reports + 1 Why Humanoid? analysis' };
+  const softwareCount = softwareAtlasExists() ? remainingSoftware(readSoftwareAtlas()).counts.entries : undefined;
+  const simulatorCount = simulatorsAtlas().simulators.length;
+  const count = (c) => (c.id === 'simulators' ? simulatorCount : c.id === 'software' && softwareCount !== undefined ? softwareCount : c.id === 'humanoids' ? data.models.length - (data.not_robots ?? []).length - (data.uncertain ?? []).length : c.id === 'reports' ? reports : c.id === 'benchmarks' ? atlas.resources : c.id === 'datasets' ? dataAtlas.resources : c.id === 'deployments' ? cases : c.datasets.reduce((n, id) => n + (tabs.get(id)?.canonical_entries ?? tabs.get(id)?.entries_total ?? 0), 0));
+  const unit = { humanoids: `humanoid robot models${data.uncertain?.length ? ` · ${data.uncertain.length} of uncertain scope` : ''}${data.not_robots?.length ? ` · ${data.not_robots.length} software models listed apart` : ''}`, deployments: 'cases', components: 'products', integrators: 'providers', software: 'entries', simulators: 'profiles', datasets: 'data resources', benchmarks: 'resources', investment: 'listed companies', 'other-robots': 'entries', reports: 'external reports + 1 Why Humanoid? analysis' };
   // Freshness per module (25 Nov 2026): the date each category's public data says something about, by kind. A source
   // check (Humanoids records, report originals) is not a workbook copy, and neither is the date this page was built.
   const dmy = (iso) => { const d = new Date(String(iso ?? '').length === 10 ? `${iso}T00:00:00Z` : iso); return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
@@ -303,6 +307,18 @@ export function renderFooterHelp() {
 }
 export function renderIndex(html, data) {
   html = applySocialImage(applyBrand(html));
+  const links = CATEGORIES.map((category) => `<a href="${category.path}">${escHtml(category.label)}${category.access === 'subscription'
+    ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
+  html = html.replace(/(<nav class="hud-nav cats" id="cat-menu" aria-label="Categories">)[\s\S]*?(<\/nav>)/,
+    (_, open, close) => `${open}\n      ${links}\n    ${close}`);
+  html = html.replace(/(>Categories<span class="n">)\d+(<\/span>)/,
+    (_, open, close) => `${open}${CATEGORIES.length}${close}`);
+  html = html.replace(/Integrarobot database · (?:ten|\d+) categories/g, `Integrarobot database · ${CATEGORIES.length} categories`);
+  html = html.replace(`var item = function (id, n, what, note) { return '<li><a href="' + href(id)`,
+    `var item = function (id, n, what, note, link) { return '<li><a href="' + (link || href(id))`);
+  html = html.replace(/    if \(byId\.software\) items\.push\(item\('software'[^\n]*\n/,
+    "    if (DATA.softwareDirectory) items.push(item('software', DATA.softwareDirectory.entries, 'software entries', null, '/software/'));\n" +
+    "    if (DATA.simulatorDirectory) items.push(item('simulators', DATA.simulatorDirectory.entries, 'simulator profiles', 'experiments and capabilities', '/simulators/'));\n");
   // Preserve the legacy values, but do not present ambiguous load/endurance as normalised metrics.
   html = html.replace("readout('Payload', F(m, 'Payload/carry (kg)'), 'kg')", "readout('Payload claim', F(m, 'Payload/carry (kg)'), 'kg')")
     .replace("readout('Runtime', F(m, 'Power (hours)'), 'h')", "readout('Runtime claim', F(m, 'Power (hours)'), 'h')");
@@ -382,6 +398,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   data.database = JSON.parse(readFileSync(new URL('data/preview/index.json', root), 'utf8'));
   // Datasets left the previews for its own snapshot (Robot Learning Data Atlas, 23 Nov 2026): the panel links to it.
   data.dataAtlas = dataAtlasSummary();
+  data.softwareDirectory = { entries: remainingSoftware(readSoftwareAtlas()).counts.entries };
+  data.simulatorDirectory = { entries: simulatorsAtlas().simulators.length };
   // Relations for the free robot panels: the public fields of every Deployments row (tools/relations.mjs).
   data.relations = pageRelations();
   // Addresses of the permanent robot and company pages (tools/build-pages.mjs), for links from the catalogue.

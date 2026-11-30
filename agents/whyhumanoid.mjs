@@ -24,7 +24,7 @@ Commands
                                    Search across categories
   rows <table> [--query text] [--limit n] [--offset n]
                                    Rows of one table (e.g. deployments, hardware, humanoids, software)
-  atlas <datasets|benchmarks|reports|integrators|evolution>
+  atlas <datasets|benchmarks|simulators|reports|integrators|evolution>
                                    A published atlas (public)
   account                          Your access and subscription state (needs a key)
 
@@ -35,7 +35,7 @@ Options
 
 Fair use: 60 requests a minute and 5,000 a day per key. Help: javier@integrarobot.com`;
 
-const ATLASES = { datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json' };
+const ATLASES = { datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json' };
 
 function parse(argv) {
   const positional = [];

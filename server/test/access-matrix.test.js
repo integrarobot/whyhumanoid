@@ -18,10 +18,10 @@ const SUBSCRIPTION_TABS = ['deployments', 'hardware', 'evidence-links', 'entitie
 const COMPONENT_SOFTWARE = 'component-software';
 const FREE_TABS = ['humanoids', 'integrators', 'software', 'datasets', 'task-evaluations', 'stocks', 'other-robots'];
 
-test('the nine confirmed categories, in order, then Reports, each at its own address and mapped to real sources', () => {
+test('the confirmed categories, in order, each at its own address and mapped to real sources', () => {
   assert.deepEqual(CATEGORIES.map((c) => [c.label, c.path]), [
     ['Humanoids', '/humanoids/'], ['Deployments', '/deployments/'], ['Components', '/components/'],
-    ['Integrators', '/integrators/'], ['Software', '/software/'], ['Datasets', '/datasets/'],
+    ['Integrators', '/integrators/'], ['Software', '/software/'], ['Simulators', '/simulators/'], ['Datasets', '/datasets/'],
     ['Benchmarks', '/benchmarks/'], ['Investment', '/investment/'], ['Other Robots', '/other-robots/'],
     ['Reports', '/reports/'],
   ]);

@@ -33,6 +33,7 @@ import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerH
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategory, renderNamedBy } from './integrators-view.mjs';
 import { comparisonPath, profilePath, readSoftwareAtlas, renderSoftwareCategory, renderSoftwareComparison, renderSoftwareProfile, softwareAtlasExists } from './software-view.mjs';
+import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 import { API_ORIGIN } from './build-app.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
@@ -776,13 +777,14 @@ ${sections}
 const softwareHead = () => `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n<link rel="stylesheet" href="/assets/software.css?v=${assetVersion('assets/software.css')}">\n`;
 function softwarePages(model) {
   const c = CATEGORIES_BY_ID.get('software');
-  const atlas = readSoftwareAtlas();
+  const allSoftware = readSoftwareAtlas();
+  const atlas = remainingSoftware(allSoftware);
   const out = new Map();
   const n = atlas.counts;
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
 <article class="entity atlas-page">
 ${renderSoftwareCategory(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badgeHtml: accessBadge(c) })}`;
-  out.set('software/index.html', catPage(c, model, body, `Find robot software by task: ${n.entries} entries of models, simulators, frameworks and tools, each with its editorial task and type classification, ${n.profiles} free source-reviewed profiles and a contextual Isaac Sim vs Genesis World comparison.`, {
+  out.set('software/index.html', catPage(c, model, body, `Find robot software by task: ${n.entries} entries of models, frameworks and tools with editorial classification and ${n.profiles} source-reviewed profiles.`, {
     title: 'Software: find the models and software that make robots work, by task · Why Humanoid?',
     head: softwareHead(),
     tail: `\n<script src="/assets/software.js?v=${assetVersion('assets/software.js')}" defer></script>`,
@@ -796,17 +798,69 @@ ${renderSoftwareProfile(p, atlas)}
 </article>`;
     out.set(`${path.slice(1)}index.html`, page({ title: `${p.name}: source-reviewed profile · Why Humanoid?`, description: clip(`${p.summary} Purpose, requirements, access, licence scope, evidence and limits, each with its official source. Scope: ${p.version_scope}`), path, body: pbody, section: 'software', head: softwareHead() }));
   }
-  for (const cmp of atlas.comparisons) {
-    const path = comparisonPath(cmp.id);
-    const cbody = `${crumbs([['/', 'Why Humanoid?'], ['/software/', 'Software'], ['/software/#compare', 'Compare'], [null, cmp.title.split(':')[0]]])}
-<article class="entity sw-compare">
-${renderSoftwareComparison(cmp, atlas)}
+  const simulatorReviews = versionedSimulatorReviews();
+  const comparisons = [...allSoftware.comparisons.filter((cmp) => !movedSoftware.has(comparisonPath(cmp.id))), ...simulatorReviews.comparisons];
+  for (const cmp of comparisons) {
+    const from = comparisonPath(cmp.id);
+    const path = movedSoftware.get(from) ?? from;
+    const cbody = `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], ['/simulators/#comparison', 'Compare'], [null, cmp.title.split(':')[0]]])}
+<article class="entity sw-compare${movedSoftware.has(from) ? ' simulator-profile' : ''}">
+${renderSoftwareComparison(cmp, movedSoftware.has(from) ? simulatorReviews : allSoftware)}
 </article>`;
-    out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · Why Humanoid?`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: 'software', head: softwareHead() }));
+    out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · Why Humanoid?`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: movedSoftware.has(from) ? 'simulators' : 'software', head: softwareHead() + (movedSoftware.has(from) ? simulatorStyle() : '') }));
+  }
+  for (const [from, to] of movedSoftware) {
+    out.set(`${from.slice(1)}index.html`, redirectPage(to, 'the Simulators category'));
   }
   return out;
 }
-export const softwarePaths = () => (softwareAtlasExists() ? (() => { const a = readSoftwareAtlas(); return [...a.profiles.map((p) => profilePath(p.id)), ...a.comparisons.map((c) => comparisonPath(c.id))]; })() : []);
+export const softwarePaths = () => (softwareAtlasExists() ? (() => {
+  const a = readSoftwareAtlas();
+  return [
+    ...a.profiles.map((p) => profilePath(p.id)).filter((path) => !movedSoftware.has(path)),
+    ...a.comparisons.map((c) => comparisonPath(c.id)).filter((path) => !movedSoftware.has(path)),
+    ...versionedSimulatorReviews().comparisons.map((c) => movedSoftware.get(comparisonPath(c.id))),
+  ];
+})() : []);
+
+const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy'];
+const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/lab.css?v=${assetVersion('simulators/assets/lab.css')}">\n`;
+function simulatorPages(files) {
+  const atlas = simulatorsAtlas();
+  const landingHead = simulatorStyle() +
+    ['lab', 'newton-playback', 'humanoid'].map((name) =>
+      `<script type="module" src="/simulators/assets/${name}.js"></script>`).join('\n');
+  files.set('simulators/index.html', page({
+    title: 'Simulators: run and compare robot physics · Why Humanoid?',
+    description: 'Run real MuJoCo experiments, compare native simulator output and explore source-linked simulator profiles.',
+    path: '/simulators/', section: 'simulators', body: simulatorLanding(atlas), head: landingHead, wide: true,
+  }));
+  const software = versionedSimulatorReviews();
+  for (const entry of atlas.simulators) {
+    const path = simulatorPath(entry.slug);
+    const previous = software?.profiles.find((profile) => movedSoftware.get(profilePath(profile.id)) === path);
+    const review = previous ? `<article class="entity sw-profile simulator-profile" id="versioned-review">
+${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 · versioned review</h2>')
+  .replace('In the <a href="/software/">Software</a> catalogue as', 'Originally recorded as')
+  .replace('Why Humanoid? installed nothing and ran no shared benchmark.', 'This review relies on documentation. See the lab for separately recorded runs.')}
+</article>` : '';
+    files.set(`${path.slice(1)}index.html`, page({
+      title: `${entry.name}: capabilities, requirements and licence · Why Humanoid?`,
+      description: clip(entry.functioning.text), path, section: 'simulators',
+      body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, entry.name]])}
+${simulatorProfile(entry, atlas.reviewedAt)}
+${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
+    }));
+  }
+  for (const name of simulatorLabs) {
+    const { title, description, head, body } = simulatorLabPage(name);
+    const path = `/simulators/labs/${name}/`;
+    files.set(`simulators/labs/${name}/index.html`, page({
+      title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + head + '\n',
+      body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}`,
+    }));
+  }
+}
 
 // Integrators (Javier, 24 Nov 2026): the provider directory, capability comparison, named projects and overview, from
 // data/integrators/atlas.json (tools/export-integrators.mjs). Free in full; every profile lives on its company page.
@@ -985,12 +1039,12 @@ function agentsPage() {
 ${kv([['Fair use', `${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay.toLocaleString('en-GB')} a day per key. Over the limit, requests get HTTP 429 with a Retry-After header; nothing is charged.`], ['What agents can read', 'The published catalogue: every category, and with a subscription every field of Deployments and Components. Not accounts, orders, custom reports or internal tables.'], ['Help', `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`]])}</section>
 <section id="api"><h2>HTTP API</h2><p>JSON over HTTPS at <code>${esc(API_ORIGIN)}</code>. Send the key as a Bearer token.</p>
 ${code(`# Tables and what your access reads from each\ncurl ${API_ORIGIN}/v1/datasets\n\n# Search across categories\ncurl "${API_ORIGIN}/v1/search?q=pallet&category=deployments" -H "Authorization: Bearer YOUR_API_KEY"\n\n# Rows of one table (every field with a subscription)\ncurl "${API_ORIGIN}/v1/datasets/deployments?limit=25&offset=0" -H "Authorization: Bearer YOUR_API_KEY"\n\n# Without a key: the public rows of Deployments\ncurl ${API_ORIGIN}/v1/datasets/deployments/preview`)}
-<p>Published atlases (Datasets, Benchmarks, Reports, Integrators and the evolution charts) are public JSON files on this site, for example <code>https://whyhumanoid.com/data/reports/atlas.json</code>.</p></section>
+<p>Published atlases (Datasets, Benchmarks, Simulators, Reports, Integrators and the evolution charts) are public JSON files on this site, for example <code>https://whyhumanoid.com/data/reports/atlas.json</code>.</p></section>
 <section id="mcp"><h2>MCP server</h2><p>A remote MCP server (Streamable HTTP) at <code>${esc(API_ORIGIN)}/mcp</code>, with read-only tools: <code>list_categories</code>, <code>search_catalogue</code>, <code>get_rows</code>, <code>get_atlas</code>, <code>get_relations</code> and <code>account_status</code>. Add it to any client that supports remote MCP servers with a custom header, for example in a JSON configuration:</p>
 ${code(`{\n  "mcpServers": {\n    "whyhumanoid": {\n      "type": "http",\n      "url": "${API_ORIGIN}/mcp",\n      "headers": { "Authorization": "Bearer YOUR_API_KEY" }\n    }\n  }\n}`)}
 <p>Leave out the header to use the public catalogue only. The exact place for this configuration depends on your client; check its documentation for "remote MCP server" or "HTTP transport". Using the MCP connection is subject to its <a href="/terms/">terms of use</a>.</p></section>
 <section id="cli"><h2>Command-line tool</h2><p>One JavaScript file with no dependencies (Node.js 18 or later). Read it before you run it: <a href="/agents/whyhumanoid.mjs">whyhumanoid.mjs</a>.</p>
-${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHUMANOID_API_KEY=YOUR_API_KEY   # optional: public data needs no key\nnode whyhumanoid.mjs categories\nnode whyhumanoid.mjs search pallet --category deployments\nnode whyhumanoid.mjs rows deployments --limit 5\nnode whyhumanoid.mjs atlas reports\nnode whyhumanoid.mjs account`)}
+${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHUMANOID_API_KEY=YOUR_API_KEY   # optional: public data needs no key\nnode whyhumanoid.mjs categories\nnode whyhumanoid.mjs search pallet --category deployments\nnode whyhumanoid.mjs rows deployments --limit 5\nnode whyhumanoid.mjs atlas reports\nnode whyhumanoid.mjs atlas simulators\nnode whyhumanoid.mjs account`)}
 <p>Output is JSON. Run <code>node whyhumanoid.mjs --help</code> for every option.</p></section>
 <section><h2>Good to know</h2><p>Records are claims as their sources state them, not verified facts; missing values stay missing. Custom company reports are ordered by people, in <a href="/subscribe/#reports">the app</a>, not through these tools.</p></section>
 </article>`;
@@ -1158,7 +1212,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), '/companies/', '/subscribe/', '/agents/', '/agents/demo/', '/about/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath)];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/agents/demo/', '/about/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath)];
 }
 function sitemap(model) {
   const lastmod = String(model.snapshot).slice(0, 10);
@@ -1208,6 +1262,7 @@ export function buildPages(registry = readRegistry()) {
   // published (tools/export-software.mjs); until then, the plain directory.
   if (softwareAtlasExists()) for (const [f, html] of softwarePages(model)) files.set(f, html);
   else files.set('software/index.html', directoryCategory('software', 'software', model, { lists: [['software', 'Software and robot foundation models'], ['world_model', 'World models']] }));
+  simulatorPages(files);
   files.set('datasets/index.html', datasetsCategory());
   files.set('benchmarks/index.html', benchmarksCategory(model));
   files.set('investment/index.html', investmentCategory(model));
@@ -1330,7 +1385,7 @@ function listGenerated() {
   for (const dir of GENERATED_DIRS) {
     const base = new URL(`${dir}/`, root);
     if (!existsSync(base)) continue;
-    const walk = (rel) => { for (const e of readdirSync(new URL(rel, base), { withFileTypes: true })) { const p = `${rel}${e.name}`; if (e.isDirectory()) walk(`${p}/`); else out.push(`${dir}/${p}`); } };
+    const walk = (rel) => { for (const e of readdirSync(new URL(rel, base), { withFileTypes: true })) { const p = `${rel}${e.name}`; if (e.isDirectory()) walk(`${p}/`); else if (dir !== 'simulators' || p.endsWith('index.html')) out.push(`${dir}/${p}`); } };
     walk('');
   }
   return out;

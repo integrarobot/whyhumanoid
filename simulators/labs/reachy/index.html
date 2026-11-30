@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reachy 2 motion lab · Why Humanoid?</title>
+<meta name="description" content="Run Pollen Robotics’ official Reachy 2 model in the browser and measure a head rotation with MuJoCo.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/labs/reachy/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/labs/reachy/">
+<meta property="og:title" content="Reachy 2 motion lab · Why Humanoid?">
+<meta property="og:description" content="Run Pollen Robotics’ official Reachy 2 model in the browser and measure a head rotation with MuJoCo.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=e6a5f277ac">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=daf67eba0d">
+<link rel="stylesheet" href="./reachy.css">
+<script type="module" src="./reachy.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">Reachy 2 motion lab</span></nav>
+<div class="simulator-workbench simulator-reachy"><div class="intro">
+      <p class="engine-intro">Pollen Robotics Reachy 2 · MuJoCo</p>
+      <h1>Give Reachy a heading</h1>
+      <p>Run the official Reachy 2 model. Send a ten-degree neck command and watch the simulated head move toward it.</p>
+    </div>
+    <div class="workbench">
+      <div id="viewport" role="img" aria-label="Pollen Robotics Reachy 2 in the official MuJoCo scene">
+        <p id="view-note">Load the full Reachy 2 model to begin.</p>
+      </div>
+      <section aria-labelledby="command-heading" class="panel">
+        <h2 id="command-heading">Neck yaw command</h2>
+        <div class="presets">
+          <button type="button" data-yaw="10" aria-pressed="true" disabled>Turn +10°</button>
+          <button type="button" data-yaw="-10" aria-pressed="false" disabled>Turn −10°</button>
+        </div>
+        <div class="actions reachy-actions">
+          <button id="run" class="run" type="button">Load model (19 MB)</button>
+          <button id="reset" type="button" disabled>Reset pose</button>
+        </div>
+        <p id="status" role="status">Ready to load the model</p>
+        <dl class="metrics">
+          <div><dt>Target</dt><dd id="target">10.00°</dd></div>
+          <div><dt>Joint position</dt><dd id="angle">—</dd></div>
+          <div><dt>Position error</dt><dd id="error">—</dd></div>
+          <div><dt>Simulation time</dt><dd id="time">—</dd></div>
+        </dl>
+        <figure>
+          <canvas id="chart" width="600" height="176" role="img" aria-label="Neck joint angle sampled over time"></canvas>
+          <figcaption>Neck angle over 2.4 s</figcaption>
+        </figure>
+        <noscript><p>Enable JavaScript to run the physics engine.</p></noscript>
+      </section>
+    </div>
+    <section class="method">
+      <h2>What runs here</h2>
+      <p>Physics runs in your browser using Pollen Robotics’ complete base scene and the original neck-yaw actuator. This experiment measures the simulated joint angle. The Reachy SDK and hardware calibration are outside its scope.</p>
+      <p><a href="https://github.com/pollen-robotics/reachy2_mujoco_assets/tree/bbf3e1c3dd3cc7a211887a3690686920260f2017">Pollen Robotics source</a> · <a href="./Pollen-LICENSE.txt">Apache 2.0 license</a> · <a href="./model-files.json">Model file manifest</a></p>
+    </section></div>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/about/">About</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="/about/#contact">Contact</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,533 @@
+/* Simulation pages use the same frame and design tokens as the catalogue. */
+:where(.simulators-lab, .simulator-workbench, .simulator-profile) :is(.kicker, .badge, th) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, .foot) nav {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:is(.simulators-lab, .simulator-workbench, .simulator-profile) h2 {
+  color: var(--bone);
+  font: 400 var(--fs-panel)/1.16 var(--f-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:is(.simulators-lab, .simulator-workbench, .simulator-profile) h3 {
+  color: var(--bone);
+  font: 400 var(--fs-card-sub)/1.18 var(--f-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:is(.simulators-lab, .simulator-workbench) {
+  --lab-inset: clamp(14px, 2.4vw, 24px);
+  --lab-space: clamp(24px, 4vw, 52px);
+}
+
+:is(.simulators-lab, .simulator-workbench) [id] {
+  scroll-margin-top: 85px;
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(.eyebrow, .caption, .engine-intro) {
+  color: var(--amber-hi);
+  font: 500 var(--fs-label)/1.45 var(--f-mono);
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0 0 8px;
+}
+
+:is(.simulators-lab, .simulator-workbench) button,
+:is(.simulators-lab, .simulator-workbench) select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--ink-2);
+  color: var(--bone);
+  font: inherit;
+  font-size: var(--fs-control);
+  border-radius: 0;
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(button, select):enabled {
+  cursor: pointer;
+}
+
+:is(.simulators-lab, .simulator-workbench) button:disabled {
+  opacity: .52;
+}
+
+:is(.simulators-lab, .simulator-workbench) button:enabled:hover,
+:is(.simulators-lab, .simulator-workbench) button[aria-pressed="true"] {
+  border-color: var(--amber);
+  color: var(--amber-hi);
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(button.primary, button.run) {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--ink-0);
+  font-weight: 650;
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(button.primary, button.run):enabled:hover {
+  background: var(--amber-hi);
+  color: var(--ink-0);
+}
+
+:is(.simulators-lab, .simulator-workbench) :is(button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--amber-hi);
+  outline-offset: 3px;
+}
+
+:is(.simulators-lab, .simulator-workbench) input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 2px 0 10px;
+  accent-color: var(--amber);
+}
+
+:is(.simulators-lab, .simulator-workbench) output {
+  color: var(--amber-hi);
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.simulators-lab .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  align-items: end;
+  gap: var(--lab-inset);
+  padding: var(--lab-inset) 0 var(--lab-space);
+}
+
+.simulators-lab .hero p:not(.eyebrow) {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--bone-2);
+  font-size: var(--fs-intro);
+}
+
+.simulators-lab .hero-note {
+  padding: 8px 0 8px 16px;
+  border-left: 2px solid var(--amber);
+}
+
+.simulators-lab .hero-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--bone);
+  font: 400 var(--fs-card-sub)/1.12 var(--f-serif);
+}
+
+.simulators-lab .hero .hero-note p {
+  font-size: var(--fs-small);
+}
+
+.simulators-lab .experiment {
+  margin: 0 0 24px;
+  border: 1px solid var(--line-2);
+  background: var(--ink-1);
+}
+
+.simulators-lab .experiment-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding: var(--lab-inset);
+  border-bottom: 1px solid var(--line-2);
+}
+
+.simulators-lab :is(.experiment-header h2, .engine h3) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.simulators-lab .status {
+  color: var(--bone-2);
+  font: 400 var(--fs-label)/1.5 var(--f-mono);
+  padding: 5px 8px;
+  border: 1px solid var(--line-2);
+}
+
+.simulators-lab .experiment-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(258px, 1fr);
+}
+
+.simulators-lab .viewer {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  background: var(--ink-0);
+}
+
+.simulators-lab .viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 38vw, 485px);
+}
+
+.simulators-lab .viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.simulators-lab .viewer-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line-2);
+  color: var(--bone-2);
+  font: 400 var(--fs-caption)/1.5 var(--f-mono);
+}
+
+.simulators-lab .controls {
+  padding: var(--lab-inset);
+  border-left: 1px solid var(--line-2);
+}
+
+.simulators-lab .controls label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 3px;
+}
+
+.simulators-lab .controls .check {
+  justify-content: flex-start;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.simulators-lab .controls input[type="checkbox"] {
+  accent-color: var(--amber);
+}
+
+.simulators-lab .controls :is(.presets, .transport) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.simulators-lab .controls :is(.presets, .transport) button {
+  flex: 1 1 auto;
+  font-size: var(--fs-small);
+}
+
+.simulators-lab :is(.controls .primary, .controls select, #humanoid-reset) {
+  width: 100%;
+}
+
+.simulators-lab :is(.controls .transport, #humanoid-reset) {
+  margin-top: 8px;
+}
+
+.simulators-lab .controls > p:not(.eyebrow),
+.simulators-lab :is(#newton-metrics, .threshold, .model-source) {
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+  margin: 8px 0 12px;
+}
+
+.simulators-lab #run-error {
+  color: var(--crit);
+}
+
+.simulators-lab :is(.telemetry, .humanoid-metrics) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-2);
+}
+
+.simulators-lab .metric {
+  min-width: 0;
+  margin: 0;
+  padding: 12px var(--lab-inset);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.simulators-lab .metric:nth-child(4) {
+  border-right: 0;
+}
+
+.simulators-lab .metric dt,
+.simulators-lab .signal-label {
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+}
+
+.simulators-lab .metric dd {
+  margin: 0;
+  color: var(--amber-hi);
+  font: 400 clamp(1.02rem, 2vw, 1.65rem)/1.4 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.simulators-lab .metric small {
+  color: var(--bone-2);
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+}
+
+.simulators-lab .signal {
+  min-width: 0;
+  grid-column: 1 / -1;
+  padding: 12px var(--lab-inset) 6px;
+}
+
+.simulators-lab .signal-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.simulators-lab .signal-label i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 6px;
+  background: var(--amber-hi);
+  vertical-align: middle;
+}
+
+.simulators-lab .signal-label i:nth-child(2) {
+  background: var(--ok);
+}
+
+.simulators-lab .signal canvas,
+.simulators-lab #newton-view {
+  display: block;
+  width: 100%;
+}
+
+.simulators-lab .signal canvas {
+  height: 110px;
+}
+
+.simulators-lab #newton-view {
+  height: 315px;
+}
+
+.simulators-lab .model-source {
+  padding-inline: var(--lab-inset);
+}
+
+.simulators-lab .comparison > p {
+  max-width: 82ch;
+  margin: 0;
+  padding: 12px var(--lab-inset);
+  color: var(--bone-2);
+}
+
+.simulators-lab .comparison-scroll {
+  overflow: auto;
+  border-block: 1px solid var(--line);
+}
+
+.simulators-lab .comparison table {
+  min-width: 610px;
+}
+
+.simulators-lab .comparison :is(th, td) {
+  padding: 10px var(--lab-inset);
+  background: transparent;
+}
+
+.simulators-lab .comparison :is(th, td):nth-child(4),
+.simulator-profile .scroll :is(th, td):nth-child(4) {
+  display: table-cell;
+}
+
+.simulators-lab .comparison td {
+  font-family: var(--f-mono);
+  white-space: nowrap;
+}
+
+.simulators-lab :is(.library, .method) {
+  margin: var(--lab-space) 0 0;
+}
+
+.simulators-lab :is(.library header > p:last-child, .method > p) {
+  max-width: 72ch;
+  margin: 8px 0 0;
+  color: var(--bone-2);
+}
+
+.simulators-lab .engine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 273px), 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.simulators-lab .engine {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  background: var(--ink-1);
+}
+
+.simulators-lab .engine p {
+  margin: 8px 0 0;
+  color: var(--bone-2);
+  font-size: var(--fs-card-body);
+}
+
+.simulators-lab .engine .mode {
+  margin: 0 0 4px;
+  color: var(--bone-3);
+  font: 400 var(--fs-meta)/1.45 var(--f-sans);
+}
+
+.simulators-lab .engine .sources {
+  padding-left: 0;
+}
+
+.simulator-workbench .intro {
+  max-width: 68ch;
+  margin: 0 0 24px;
+}
+
+.simulator-workbench .intro p:last-child {
+  color: var(--bone-2);
+  font-size: var(--fs-intro);
+}
+
+.simulator-workbench .workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(275px, .85fr);
+  gap: 12px;
+}
+
+.simulator-workbench .workbench > :is(.viewport, #viewport, .panel) {
+  margin: 0;
+  border: 1px solid var(--line-2);
+  background: var(--ink-1);
+}
+
+.simulator-workbench .workbench > :is(.viewport, #viewport) {
+  position: relative;
+  min-height: 365px;
+}
+
+.simulator-workbench .workbench > :is(.viewport, #viewport) canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.simulator-workbench .panel {
+  padding: var(--lab-inset);
+}
+
+.simulator-workbench .panel h2 {
+  padding: 0;
+  border: 0;
+}
+
+.simulator-workbench .panel :is(.presets, .actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.simulator-workbench .panel :is(.presets, .actions) button {
+  flex: 1 1 auto;
+}
+
+.simulator-workbench .panel label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 3px;
+}
+
+.simulator-workbench .panel #status {
+  color: var(--amber-hi);
+  min-height: 1.5em;
+}
+
+.simulator-workbench .panel dl {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulator-workbench .panel dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+
+.simulator-workbench .panel dl :is(dt, dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.simulator-workbench :is(.panel dt, figcaption, .method) {
+  color: var(--bone-2);
+}
+
+.simulator-workbench .method {
+  max-width: 78ch;
+  margin: 24px 0;
+}
+
+.simulator-workbench #view-note {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  margin: 0;
+  padding: 5px 8px;
+  background: var(--ink-0);
+  color: var(--bone-2);
+  font-size: var(--fs-caption);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .simulators-lab :is(.hero, .experiment-body),
+  .simulator-workbench .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simulators-lab .controls {
+    border-left: 0;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .simulator-workbench .workbench > :is(.viewport, #viewport) {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 550px) {
+  .simulators-lab :is(.telemetry, .humanoid-metrics) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .simulators-lab .metric:nth-child(2) {
+    border-right: 0;
+  }
+}

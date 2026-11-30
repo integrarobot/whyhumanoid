@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-11-30T17:13:41Z",
+   "snapshot": "2026-11-30T19:15:11.419Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 150,
-   "canonical_entries": 147,
+   "entries_total": 135,
+   "canonical_entries": 132,
    "memberships": 3,
-   "source_rows_total": 130,
-   "preview_entries": 150,
-   "preview_source_rows": 130,
+   "source_rows_total": 117,
+   "preview_entries": 135,
+   "preview_source_rows": 117,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 130,
+    "software": 115,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 157,
-    "rows": 150,
-    "entries": 147,
+    "source_entries": 140,
+    "rows": 135,
+    "entries": 132,
     "excluded": [
      {
       "sheet_row": 86,
@@ -326,18 +326,6 @@
       "sheet_row": 87,
       "list": "software",
       "name": "SOFTWARE",
-      "reason": "repeated header row"
-     },
-     {
-      "sheet_row": 126,
-      "list": "software",
-      "name": "SIMULATORS",
-      "reason": "section heading: the rows below it are grouped as \"Simulators\""
-     },
-     {
-      "sheet_row": 127,
-      "list": "software",
-      "name": "SIMULATOR",
       "reason": "repeated header row"
      }
     ],
@@ -410,24 +398,6 @@
     ],
     "review": [
      {
-      "name": "Reachy",
-      "entries": [
-       {
-        "sheet_row": 23,
-        "list": "software",
-        "name": "Reachy Pollen Robotics",
-        "url": "https://hub.docker.com/r/pollenrobotics/reachy2"
-       },
-       {
-        "sheet_row": 129,
-        "list": "software",
-        "name": "Reachy",
-        "url": "https://hub.docker.com/r/pollenrobotics/reachy2"
-       }
-      ],
-      "reason": "same address under another name: kept as separate entries until an identity decision says they are one"
-     },
-     {
       "name": "NVIDIA DreamDojo",
       "entries": [
        {
@@ -495,24 +465,6 @@
         "list": "world_model",
         "name": "NVIDIA Cosmos",
         "url": "https://github.com/nvidia-cosmos"
-       }
-      ],
-      "reason": "same name, different addresses: kept as separate entries"
-     },
-     {
-      "name": "Genesis",
-      "entries": [
-       {
-        "sheet_row": 12,
-        "list": "world_model",
-        "name": "Genesis",
-        "url": "https://genesis-ai.company/"
-       },
-       {
-        "sheet_row": 13,
-        "list": "software",
-        "name": "Genesis",
-        "url": "https://genesis-embodied-ai.github.io/"
        }
       ],
       "reason": "same name, different addresses: kept as separate entries"

@@ -16,6 +16,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { DATASETS } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
 import { ENRICHMENT_HEADERS, LIST_HEADERS, SOFTWARE_HEADERS, TASK_IDS, enrichmentRowsFromValues, readSoftwareEnrichment } from '../server/src/catalogue/software-enrichment.js';
+import { movedSoftware, remainingSoftware, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
 import { buildSoftwareAtlas, BASELINE_PROFILE_IDS } from './export-software.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -41,9 +42,9 @@ function legacyTab(dir = historic) {
   // The ranks the published lists skip, in order, are the reported rows, in sheet order; a jump in the sheet row is a
   // blank row of the lists (sheet row 124 on 30 Nov 2026), reproduced as such.
   const reported = [...reconciliation.excluded, ...reconciliation.merged].sort((a, b) => a.sheet_row - b.sheet_row);
-  const max = Math.max(...preview.rows.map((r) => r._row)) + reported.filter((x) => x.sheet_row > Math.max(...preview.rows.map((r) => r._row))).length;
+  const max = byRank.size + reported.length;
   const skipped = [];
-  for (let rank = 1; rank <= max; rank += 1) if (!byRank.get(rank)?.software) skipped.push(rank);
+  for (let rank = 1; rank <= max; rank += 1) if (!byRank.has(rank)) skipped.push(rank);
   const atRank = new Map(skipped.map((rank, i) => [rank, reported[i]]));
   const rows = [];
   for (let rank = 1; rank <= max; rank += 1) {
@@ -57,7 +58,7 @@ function legacyTab(dir = historic) {
     else if (x?.into_name) {
       const into = preview.rows.find((r) => r.list === x.into_list && r.name === x.into_name);
       [row[0], row[1], row[2]] = [x.name, into.url, x.description === 'identical' ? into.description : into.other_descriptions[0]];
-    } else throw new Error(`no published row for rank ${rank}`);
+    } else if (!at.world_model) throw new Error(`no published row for rank ${rank}`);
     if (at.world_model) [row[4], row[5]] = [at.world_model.name, at.world_model.url];
     rows.push(row);
   }
@@ -340,7 +341,7 @@ test('pages: the published atlas is the build of the published directory and enr
   assert.equal(atlas.counts.memberships, livePreview.rows.length);
   assert.equal(atlas.counts.entries, livePreview.rows.filter((r) => r.canonical !== false).length);
   assert.equal(new Set(atlas.entries.map((e) => e.identity)).size, atlas.counts.entries);
-  for (const id of BASELINE_PROFILE_IDS) assert.ok(atlas.profiles.some((p) => p.id === id), id);
+  for (const id of BASELINE_PROFILE_IDS) assert.ok([...atlas.profiles, ...versionedSimulatorReviews().profiles].some((p) => p.id === id), id);
   assert.equal(atlas.profiles.length, new Set(read('data/software/enrichment.json').rows.map((r) => r[7]).filter(Boolean)).size);
 });
 
@@ -356,8 +357,8 @@ test('live growth: a new catalogue entry without enrichment stays listed, unclas
   assert.equal(atlas.profiles.length, baseline.profiles.length, 'an entry without enrichment adds no profile');
 });
 
-test('pages: /software/ holds every entry, task, profile and the comparison in its HTML, without JavaScript', { skip: !published }, () => {
-  const atlas = read('data/software/atlas.json');
+test('pages: /software/ holds every remaining entry, task and profile in its HTML, without JavaScript', { skip: !published }, () => {
+  const atlas = remainingSoftware(read('data/software/atlas.json'));
   const page = html('software/index.html');
   const rows = rowsOfPage();
   assert.equal(rows.length, atlas.entries.length);
@@ -367,7 +368,11 @@ test('pages: /software/ holds every entry, task, profile and the comparison in i
   assert.ok(page.includes('?task=none#explore'), 'the no-task group stays reachable');
   assert.ok(page.includes('<a href="/software/#explore"><span class="sw-task-l">All entries</span>'), 'All entries clears the query');
   for (const p of atlas.profiles) assert.ok(page.includes(`href="/software/${p.id}/"`), p.id);
-  assert.ok(page.includes('href="/software/compare/isaac-sim-vs-genesis/"'));
+  assert.ok(page.includes('href="/simulators/#comparison"'));
+  const simulatorNames = simulatorsAtlas().simulators.map((entry) => entry.slug);
+  assert.ok(simulatorNames.includes("mujoco") && simulatorNames.includes("newton"));
+  assert.ok(!atlas.entries.some((entry) => entry.group === "Simulators"));
+  assert.ok(atlas.entries.some((entry) => entry.name === "Genesis" && entry.list === "world_model"));
   // The filter form only appears with the script; the entries are all there without it.
   assert.match(page, /<form class="if sw-if" id="sf" role="search" aria-label="Filter software entries" hidden>/);
   for (const id of ['sf-q', 'sf-task', 'sf-type', 'sf-access', 'sf-robot', 'sf-evidence']) assert.match(page, new RegExp(`<label class="if-f[^"]*" for="${id}">`), id);
@@ -389,7 +394,7 @@ const filterPage = (rows, f) => {
 const nameOf = (atlas, identity) => atlas.entries.find((e) => e.identity === identity && e.canonical).name;
 
 test('pages: filters compose (all must match) and agree with the atlas', { skip: !published }, () => {
-  const atlas = read('data/software/atlas.json');
+  const atlas = remainingSoftware(read('data/software/atlas.json'));
   const rows = rowsOfPage();
   const ids = (pred) => new Set(atlas.entries.filter(pred).map((e) => e.identity));
   const tasks = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
@@ -445,17 +450,20 @@ test('pages: counts are of distinct entries, so a secondary list membership on i
   assert.equal(filterPage(rows, { task: 'none', q: 'lightwheel' }).rows.length, 0);
 });
 
-test('pages: ten profiles carry every fact, kind, source and scope in their HTML', { skip: !published }, () => {
+test('pages: profiles keep every fact, kind, source and scope, including moved simulator reviews', { skip: !published }, () => {
   const atlas = read('data/software/atlas.json');
-  for (const p of atlas.profiles) {
-    const page = html(`software/${p.id}/index.html`);
-    assert.match(page, new RegExp(`<link rel="canonical" href="https://whyhumanoid.com/software/${p.id}/">`));
+  for (const p of [...atlas.profiles, ...versionedSimulatorReviews().profiles]) {
+    const oldPath = `/software/${p.id}/`;
+    const path = movedSoftware.get(oldPath) ?? oldPath;
+    const page = html(`${path.slice(1)}index.html`);
+    assert.ok(page.includes(`<link rel="canonical" href="https://whyhumanoid.com${path}">`));
+    if (path !== oldPath) assert.match(html(`${oldPath.slice(1)}index.html`), /This page has moved/);
     for (const f of Object.values(p.facts).flat()) assert.ok(page.includes(esc(f.text)), `${p.id}: ${f.text.slice(0, 40)}`);
     for (const s of p.sources) assert.ok(page.includes(`id="src-${s.id}"`) && page.includes(`href="${esc(s.url)}"`), `${p.id}: ${s.id}`);
     assert.ok(page.includes(esc(p.version_scope)));
     assert.ok(page.includes(`href="${esc(p.catalogue.url)}"`), `${p.id}: original catalogue link`);
     for (const r of p.robot_relations) assert.ok(page.includes(esc(r.evidence)));
-    assert.match(page, /installed nothing and ran no shared benchmark/);
+    assert.match(page, path === oldPath ? /installed nothing and ran no shared benchmark/ : /This review relies on documentation/);
   }
   assert.match(html('software/openpi/index.html'), /That entry stays a company; this profile covers a foundation model\./);
   assert.match(html('software/groot/index.html'), /research\.nvidia\.com\/labs\/gear\/gr00t-n1_6\//);
@@ -463,8 +471,9 @@ test('pages: ten profiles carry every fact, kind, source and scope in their HTML
 
 test('pages: the comparison shows both profiles cell by cell with sources, Gazebo only as the same group', { skip: !published }, () => {
   const atlas = read('data/software/atlas.json');
-  const c = atlas.comparisons[0];
-  const page = html('software/compare/isaac-sim-vs-genesis/index.html');
+  const c = versionedSimulatorReviews().comparisons[0];
+  assert.match(html('software/compare/isaac-sim-vs-genesis/index.html'), /This page has moved/);
+  const page = html('simulators/compare/isaac-sim-vs-genesis/index.html');
   for (const r of c.rows) for (const id of c.profile_ids) {
     assert.ok(page.includes(esc(r.cells[id].text)), `${r.criterion}/${id}`);
     for (const s of r.cells[id].cites) assert.ok(page.includes(`href="${esc(s.url)}"`));
@@ -496,7 +505,7 @@ test('refresh contract: --check --from fails on any unpublished A:F or H:W chang
   assert.equal((await runExportCli(tab(rows))).status, 0);
   // H:W only: a profile summary corrected in the workbook.
   const changed = clone(rows);
-  const g = changed.findIndex((r) => r[7] === 'gazebo');
+  const g = changed.findIndex((r) => r[7] === 'foxglove');
   changed[g][11] = `${changed[g][11]} Corrected.`;
   const r = await runExportCli(tab(changed));
   assert.equal(r.status, 1);

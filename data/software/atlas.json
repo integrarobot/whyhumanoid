@@ -1,42 +1,42 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-11-30T17:13:41Z",
- "directory_snapshot": "2026-11-30T17:13:41Z",
+ "snapshot": "2026-11-30T19:15:11.462Z",
+ "directory_snapshot": "2026-11-30T19:15:11.419Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 150,
-  "entries": 147,
-  "classified": 150,
+  "memberships": 135,
+  "entries": 132,
+  "classified": 135,
   "not_classified": 0,
-  "with_task": 116,
+  "with_task": 101,
   "without_task": 31,
   "type_unknown": 50,
-  "profiles": 11
+  "profiles": 8
  },
  "tasks": [
   {
    "id": "simulation",
    "label": "Simulate robots",
    "definition": "Simulation environments, engines, simulation assets and explicit simulation tools; a model merely trained in simulation is not automatically a simulator.",
-   "count": 23
+   "count": 10
   },
   {
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 61
+   "count": 58
   },
   {
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 60
+   "count": 57
   },
   {
    "id": "data-collection",
    "label": "Collect and prepare data",
    "definition": "Robot data collection, annotation, datasets, synthetic data and teleoperation workflows.",
-   "count": 20
+   "count": 19
   },
   {
    "id": "fleet-operations",
@@ -48,13 +48,13 @@
    "id": "development",
    "label": "Develop robot software",
    "definition": "Frameworks, SDKs, IDEs, authoring tools and development/testing infrastructure.",
-   "count": 26
+   "count": 18
   },
   {
    "id": "evaluation-safety",
    "label": "Evaluate behaviour",
    "definition": "Explicit benchmarks, evaluation tools and failure detection. Compliance-control research alone is not a safety certification.",
-   "count": 6
+   "count": 5
   }
  ],
  "types": [
@@ -65,12 +65,12 @@
   },
   {
    "id": "framework",
-   "count": 25,
+   "count": 22,
    "label": "Framework or library"
   },
   {
    "id": "simulator",
-   "count": 9,
+   "count": 0,
    "label": "Simulator"
   },
   {
@@ -95,7 +95,7 @@
   },
   {
    "id": "research-project",
-   "count": 11,
+   "count": 10,
    "label": "Research project"
   },
   {
@@ -105,12 +105,12 @@
   },
   {
    "id": "hardware-project",
-   "count": 4,
+   "count": 3,
    "label": "Hardware project"
   },
   {
    "id": "directory",
-   "count": 1,
+   "count": 0,
    "label": "Directory or list"
   },
   {
@@ -123,7 +123,7 @@
   {
    "id": "source-code",
    "label": "Source code",
-   "count": 9
+   "count": 6
   },
   {
    "id": "sdk-source-code",
@@ -133,7 +133,7 @@
   {
    "id": "package",
    "label": "Installable package",
-   "count": 5
+   "count": 3
   },
   {
    "id": "cli",
@@ -143,7 +143,7 @@
   {
    "id": "application",
    "label": "Application download",
-   "count": 2
+   "count": 1
   },
   {
    "id": "hosted-service",
@@ -170,7 +170,7 @@
   {
    "id": "virtual",
    "label": "Virtual asset or simulation",
-   "count": 4
+   "count": 2
   },
   {
    "id": "hardware",
@@ -262,16 +262,12 @@
    "count": 1
   },
   {
-   "robot": "Franka Emika Panda",
-   "count": 1
-  },
-  {
    "robot": "SO-101",
    "count": 1
   },
   {
    "robot": "Unitree G1",
-   "count": 3
+   "count": 2
   },
   {
    "robot": "Unitree G1 (23 DoF)",
@@ -279,10 +275,6 @@
   },
   {
    "robot": "Unitree G1 (29 DoF)",
-   "count": 1
-  },
-  {
-   "robot": "Unitree H1",
    "count": 1
   },
   {
@@ -352,17 +344,7 @@
    "label": "Named model or release related to this catalogue entry"
   }
  ],
- "groups": [
-  {
-   "id": "simulation-environment",
-   "label": "Simulation environments",
-   "profile_ids": [
-    "isaac-sim",
-    "genesis",
-    "gazebo"
-   ]
-  }
- ],
+ "groups": [],
  "entries": [
   {
    "key": "swe_fe03697d07fce6e4",
@@ -544,63 +526,6 @@
    "no_task": true
   },
   {
-   "key": "swe_1aa1064122b6a3b6",
-   "list": "software",
-   "name": "NVIDIA Isaac Sim",
-   "url": "https://developer.nvidia.com/isaac/sim",
-   "description": "NVIDIA Isaac Sim: reference application to design, simulate, test and train AI-based robots in physically based virtual environments, including synthetic data generation.",
-   "group": null,
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "data-collection",
-    "robot-learning",
-    "development"
-   ],
-   "resource_type": "simulator",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "NVIDIA Isaac Sim: reference application to design, simulate, test and train AI-based robots in physically based virtual environments, including synthetic data generation.",
-    "reason": "The description explicitly covers simulation, robot training and synthetic data generation."
-   },
-   "classified_at": "2026-11-30",
-   "profile": "isaac-sim",
-   "profile_type": "simulator",
-   "profile_task_ids": [
-    "simulation",
-    "data-collection",
-    "robot-learning",
-    "development"
-   ],
-   "access_tags": [
-    "source-code",
-    "application"
-   ],
-   "robots": [
-    {
-     "robot": "Unitree G1",
-     "relationship": "simulation-asset",
-     "classes": [
-      "virtual"
-     ]
-    },
-    {
-     "robot": "Unitree H1",
-     "relationship": "simulation-asset",
-     "classes": [
-      "virtual"
-     ]
-    }
-   ],
-   "identity": "e6",
-   "no_task": false
-  },
-  {
    "key": "swe_ae06eca8b2c73fad",
    "list": "world_model",
    "name": "NVIDIA DreamDojo",
@@ -626,7 +551,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e7",
+   "identity": "e6",
    "no_task": true
   },
   {
@@ -667,7 +592,7 @@
     "cli"
    ],
    "robots": [],
-   "identity": "e8",
+   "identity": "e7",
    "no_task": false
   },
   {
@@ -696,7 +621,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e9",
+   "identity": "e8",
    "no_task": true
   },
   {
@@ -728,7 +653,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e10",
+   "identity": "e9",
    "no_task": false
   },
   {
@@ -757,7 +682,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e11",
+   "identity": "e10",
    "no_task": true
   },
   {
@@ -790,7 +715,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e12",
+   "identity": "e11",
    "no_task": false
   },
   {
@@ -853,7 +778,7 @@
      ]
     }
    ],
-   "identity": "e13",
+   "identity": "e12",
    "no_task": false
   },
   {
@@ -882,7 +807,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e14",
+   "identity": "e13",
    "no_task": true
   },
   {
@@ -918,7 +843,7 @@
     "package"
    ],
    "robots": [],
-   "identity": "e15",
+   "identity": "e14",
    "no_task": false
   },
   {
@@ -947,7 +872,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e16",
+   "identity": "e15",
    "no_task": true
   },
   {
@@ -976,7 +901,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e17",
+   "identity": "e16",
    "no_task": true
   },
   {
@@ -1005,7 +930,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e18",
+   "identity": "e17",
    "no_task": true
   },
   {
@@ -1034,7 +959,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e19",
+   "identity": "e18",
    "no_task": true
   },
   {
@@ -1063,58 +988,8 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e20",
+   "identity": "e19",
    "no_task": true
-  },
-  {
-   "key": "swe_137a1098a2cebec3",
-   "list": "software",
-   "name": "Genesis",
-   "url": "https://genesis-embodied-ai.github.io/",
-   "description": "Genesis World (formerly Genesis): open-source simulation platform for physical AI combining a multi-physics engine, photo-realistic renderer and cross-platform compiler behind a Python API. Started as an academic project in Dec 2024, now supported by Genesis AI.",
-   "group": null,
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "robot-learning",
-    "motion-control",
-    "development"
-   ],
-   "resource_type": "simulator",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Genesis World (formerly Genesis): open-source simulation platform for physical AI combining a multi-physics engine, photo-realistic renderer and cross-platform compiler behind a Python API. Started as an academic project in Dec",
-    "reason": "The entry explicitly identifies a simulation platform and physics engine."
-   },
-   "classified_at": "2026-11-30",
-   "profile": "genesis",
-   "profile_type": "simulator",
-   "profile_task_ids": [
-    "simulation",
-    "robot-learning",
-    "motion-control",
-    "development"
-   ],
-   "access_tags": [
-    "source-code",
-    "package"
-   ],
-   "robots": [
-    {
-     "robot": "Franka Emika Panda",
-     "relationship": "simulation-example",
-     "classes": [
-      "virtual"
-     ]
-    }
-   ],
-   "identity": "e21",
-   "no_task": false
   },
   {
    "key": "swe_08093af7f0e4ddc4",
@@ -1144,7 +1019,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e53",
+   "identity": "e50",
    "no_task": false
   },
   {
@@ -1173,7 +1048,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e23",
+   "identity": "e21",
    "no_task": true
   },
   {
@@ -1202,7 +1077,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e24",
+   "identity": "e22",
    "no_task": true
   },
   {
@@ -1234,7 +1109,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e25",
+   "identity": "e23",
    "no_task": false
   },
   {
@@ -1263,7 +1138,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e26",
+   "identity": "e24",
    "no_task": true
   },
   {
@@ -1292,7 +1167,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e27",
+   "identity": "e25",
    "no_task": true
   },
   {
@@ -1323,7 +1198,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e78",
+   "identity": "e75",
    "no_task": false
   },
   {
@@ -1355,7 +1230,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e29",
+   "identity": "e27",
    "no_task": false
   },
   {
@@ -1384,7 +1259,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e30",
+   "identity": "e28",
    "no_task": true
   },
   {
@@ -1413,7 +1288,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e31",
+   "identity": "e29",
    "no_task": true
   },
   {
@@ -1442,7 +1317,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e32",
+   "identity": "e30",
    "no_task": true
   },
   {
@@ -1473,7 +1348,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e33",
+   "identity": "e31",
    "no_task": false
   },
   {
@@ -1504,7 +1379,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e72",
+   "identity": "e69",
    "no_task": false
   },
   {
@@ -1536,7 +1411,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e35",
+   "identity": "e33",
    "no_task": false
   },
   {
@@ -1565,7 +1440,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e36",
+   "identity": "e34",
    "no_task": true
   },
   {
@@ -1594,7 +1469,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e37",
+   "identity": "e35",
    "no_task": true
   },
   {
@@ -1623,7 +1498,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e38",
+   "identity": "e36",
    "no_task": true
   },
   {
@@ -1654,7 +1529,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e39",
+   "identity": "e37",
    "no_task": false
   },
   {
@@ -1683,15 +1558,15 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e40",
+   "identity": "e38",
    "no_task": true
   },
   {
-   "key": "swe_10dcdd5c72e273c0",
+   "key": "swe_a1e254d87f40392d",
    "list": "software",
-   "name": "Reachy Pollen Robotics",
-   "url": "https://hub.docker.com/r/pollenrobotics/reachy2",
-   "description": "Official Pollen Robotics Docker image with a standalone Reachy 2 core, for demos, testing and development without the physical robot.",
+   "name": "Agibot",
+   "url": "https://linkcraft.agibot.com/",
+   "description": "AgiBot LinkCraft: AgiBot platform to choreograph robot motions, audio and expressions with 3D scene preview and a timeline editor, generating content the robot can execute.",
    "group": null,
    "canonical": true,
    "also_listed_as": [],
@@ -1700,13 +1575,14 @@
    "other_groups": [],
    "classified": true,
    "task_ids": [
+    "motion-control",
     "development"
    ],
    "resource_type": "framework",
    "basis": {
     "kind": "catalogue-description",
-    "excerpt": "Official Pollen Robotics Docker image with a standalone Reachy 2 core, for demos, testing and development without the physical robot.",
-    "reason": "The resource is a standalone robot-core Docker image for development and testing, without an explicit physics-simulation claim."
+    "excerpt": "AgiBot LinkCraft: AgiBot platform to choreograph robot motions, audio and expressions with 3D scene preview and a timeline editor, generating content the robot can execute.",
+    "reason": "The platform edits robot motion, audio and expression timelines and generates executable robot content."
    },
    "classified_at": "2026-11-30",
    "profile": null,
@@ -1714,38 +1590,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e41",
-   "no_task": false
-  },
-  {
-   "key": "swe_5c5b769c1db0c399",
-   "list": "software",
-   "name": "Robot Simulators",
-   "url": "https://github.com/knmcguire/best-of-robot-simulators",
-   "description": "Best-of-robot-simulators: curated GitHub list ranking open-source robot simulators, regenerated weekly.",
-   "group": null,
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation"
-   ],
-   "resource_type": "directory",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Best-of-robot-simulators: curated GitHub list ranking open-source robot simulators, regenerated weekly.",
-    "reason": "This is a curated list of simulators, not itself a simulator."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e42",
+   "identity": "e39",
    "no_task": false
   },
   {
@@ -1774,7 +1619,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e43",
+   "identity": "e40",
    "no_task": true
   },
   {
@@ -1810,7 +1655,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e44",
+   "identity": "e41",
    "no_task": false
   },
   {
@@ -1841,7 +1686,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e45",
+   "identity": "e42",
    "no_task": false
   },
   {
@@ -1872,7 +1717,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e46",
+   "identity": "e43",
    "no_task": false
   },
   {
@@ -1901,7 +1746,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e47",
+   "identity": "e44",
    "no_task": true
   },
   {
@@ -1932,15 +1777,15 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e48",
+   "identity": "e45",
    "no_task": false
   },
   {
-   "key": "swe_d96a0f130b9a7b79",
+   "key": "swe_842ee2faa4b52a7c",
    "list": "software",
-   "name": "AUIbot",
-   "url": "https://uaibot.github.io/",
-   "description": "UAIbot: multi-language, web-based 3D robotics simulator for interactive robotics learning and research.",
+   "name": "Blueprint",
+   "url": "https://www.blueprint.am/",
+   "description": "Blueprint: AI hardware design tool that turns a prompt into a buildable hardware project with wiring diagrams, bills of materials and assembly guides.",
    "group": null,
    "canonical": true,
    "also_listed_as": [],
@@ -1949,13 +1794,13 @@
    "other_groups": [],
    "classified": true,
    "task_ids": [
-    "simulation"
+    "development"
    ],
-   "resource_type": "simulator",
+   "resource_type": "framework",
    "basis": {
     "kind": "catalogue-description",
-    "excerpt": "UAIbot: multi-language, web-based 3D robotics simulator for interactive robotics learning and research.",
-    "reason": "The text explicitly identifies a web-based 3D robotics simulator."
+    "excerpt": "Blueprint: AI hardware design tool that turns a prompt into a buildable hardware project with wiring diagrams, bills of materials and assembly guides.",
+    "reason": "The description identifies a hardware-design software tool, rather than a specific hardware project."
    },
    "classified_at": "2026-11-30",
    "profile": null,
@@ -1963,7 +1808,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e49",
+   "identity": "e46",
    "no_task": false
   },
   {
@@ -1994,7 +1839,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e50",
+   "identity": "e47",
    "no_task": false
   },
   {
@@ -2025,15 +1870,15 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e51",
+   "identity": "e48",
    "no_task": false
   },
   {
-   "key": "swe_de2d6e156ef4b287",
+   "key": "swe_1e1e16ad6cf47af2",
    "list": "software",
-   "name": "Newton",
-   "url": "https://github.com/newton-physics/newton",
-   "description": "Newton: open-source, GPU-accelerated physics simulation engine built on NVIDIA Warp, aimed at roboticists and simulation researchers.",
+   "name": "Articraft",
+   "url": "https://articraft3d.github.io/",
+   "description": "Articraft: agentic system where a coding agent generates simulation-ready articulated 3D assets from text descriptions.",
    "group": null,
    "canonical": true,
    "also_listed_as": [],
@@ -2042,13 +1887,14 @@
    "other_groups": [],
    "classified": true,
    "task_ids": [
-    "simulation"
+    "simulation",
+    "development"
    ],
-   "resource_type": "simulator",
+   "resource_type": "unknown",
    "basis": {
     "kind": "catalogue-description",
-    "excerpt": "Newton: open-source, GPU-accelerated physics simulation engine built on NVIDIA Warp, aimed at roboticists and simulation researchers.",
-    "reason": "The resource is explicitly identified as a physics-simulation engine."
+    "excerpt": "Articraft: agentic system where a coding agent generates simulation-ready articulated 3D assets from text descriptions.",
+    "reason": "The described agentic system generates simulation-ready articulated assets; it is a generator rather than one simulation asset, and its artifact type is unspecified."
    },
    "classified_at": "2026-11-30",
    "profile": null,
@@ -2056,7 +1902,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e52",
+   "identity": "e49",
    "no_task": false
   },
   {
@@ -2091,7 +1937,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e53",
+   "identity": "e50",
    "no_task": false
   },
   {
@@ -2122,7 +1968,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e54",
+   "identity": "e51",
    "no_task": false
   },
   {
@@ -2151,7 +1997,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e55",
+   "identity": "e52",
    "no_task": true
   },
   {
@@ -2183,7 +2029,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e56",
+   "identity": "e53",
    "no_task": false
   },
   {
@@ -2225,7 +2071,7 @@
     "sdk-source-code"
    ],
    "robots": [],
-   "identity": "e57",
+   "identity": "e54",
    "no_task": false
   },
   {
@@ -2257,7 +2103,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e58",
+   "identity": "e55",
    "no_task": false
   },
   {
@@ -2290,7 +2136,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e59",
+   "identity": "e56",
    "no_task": false
   },
   {
@@ -2322,7 +2168,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e60",
+   "identity": "e57",
    "no_task": false
   },
   {
@@ -2354,7 +2200,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e61",
+   "identity": "e58",
    "no_task": false
   },
   {
@@ -2387,7 +2233,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e62",
+   "identity": "e59",
    "no_task": false
   },
   {
@@ -2419,15 +2265,15 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e63",
+   "identity": "e60",
    "no_task": false
   },
   {
-   "key": "swe_2bb9d262815d951e",
+   "key": "swe_c1db41d03f821f92",
    "list": "software",
-   "name": "Legge Robotics",
-   "url": "https://github.com/leggedrobotics/robotic_world_model",
-   "description": "Robotic World Model (ETH Zurich Robotic Systems Lab): code for a neural-network simulator used for robust policy optimization and offline model-based RL on real robots.",
+   "name": "Lelab",
+   "url": "https://huggingface.co/docs/lerobot/main/en/lelab",
+   "description": "LeLab (Hugging Face): browser-based GUI for LeRobot covering calibration, teleoperation, dataset recording, training and inference.",
    "group": null,
    "canonical": true,
    "also_listed_as": [],
@@ -2436,14 +2282,16 @@
    "other_groups": [],
    "classified": true,
    "task_ids": [
-    "simulation",
-    "robot-learning"
+    "robot-learning",
+    "data-collection",
+    "motion-control",
+    "development"
    ],
-   "resource_type": "simulator",
+   "resource_type": "framework",
    "basis": {
     "kind": "catalogue-description",
-    "excerpt": "Robotic World Model (ETH Zurich Robotic Systems Lab): code for a neural-network simulator used for robust policy optimization and offline model-based RL on real robots.",
-    "reason": "The code is explicitly a neural-network simulator for policy optimization and model-based reinforcement learning."
+    "excerpt": "LeLab (Hugging Face): browser-based GUI for LeRobot covering calibration, teleoperation, dataset recording, training and inference.",
+    "reason": "The GUI explicitly supports teleoperation, dataset recording, training and inference for LeRobot."
    },
    "classified_at": "2026-11-30",
    "profile": null,
@@ -2451,7 +2299,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e64",
+   "identity": "e61",
    "no_task": false
   },
   {
@@ -2480,7 +2328,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e65",
+   "identity": "e62",
    "no_task": true
   },
   {
@@ -2512,7 +2360,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e66",
+   "identity": "e63",
    "no_task": false
   },
   {
@@ -2543,7 +2391,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e67",
+   "identity": "e64",
    "no_task": false
   },
   {
@@ -2579,7 +2427,7 @@
     "model-weights"
    ],
    "robots": [],
-   "identity": "e68",
+   "identity": "e65",
    "no_task": false
   },
   {
@@ -2610,7 +2458,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e69",
+   "identity": "e66",
    "no_task": false
   },
   {
@@ -2641,7 +2489,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e70",
+   "identity": "e67",
    "no_task": false
   },
   {
@@ -2670,7 +2518,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e71",
+   "identity": "e68",
    "no_task": true
   },
   {
@@ -2704,7 +2552,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e72",
+   "identity": "e69",
    "no_task": false
   },
   {
@@ -2736,7 +2584,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e73",
+   "identity": "e70",
    "no_task": false
   },
   {
@@ -2765,7 +2613,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e74",
+   "identity": "e71",
    "no_task": true
   },
   {
@@ -2821,7 +2669,7 @@
      ]
     }
    ],
-   "identity": "e75",
+   "identity": "e72",
    "no_task": false
   },
   {
@@ -2852,7 +2700,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e76",
+   "identity": "e73",
    "no_task": false
   },
   {
@@ -2883,7 +2731,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e77",
+   "identity": "e74",
    "no_task": false
   },
   {
@@ -2916,7 +2764,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e78",
+   "identity": "e75",
    "no_task": false
   },
   {
@@ -2948,7 +2796,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e79",
+   "identity": "e76",
    "no_task": false
   },
   {
@@ -2980,7 +2828,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e80",
+   "identity": "e77",
    "no_task": false
   },
   {
@@ -3012,7 +2860,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e81",
+   "identity": "e78",
    "no_task": false
   },
   {
@@ -3044,7 +2892,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e82",
+   "identity": "e79",
    "no_task": false
   },
   {
@@ -3075,7 +2923,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e83",
+   "identity": "e80",
    "no_task": false
   },
   {
@@ -3106,7 +2954,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e84",
+   "identity": "e81",
    "no_task": false
   },
   {
@@ -3138,7 +2986,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e85",
+   "identity": "e82",
    "no_task": false
   },
   {
@@ -3171,7 +3019,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e86",
+   "identity": "e83",
    "no_task": false
   },
   {
@@ -3203,7 +3051,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e87",
+   "identity": "e84",
    "no_task": false
   },
   {
@@ -3234,7 +3082,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e88",
+   "identity": "e85",
    "no_task": false
   },
   {
@@ -3270,7 +3118,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e89",
+   "identity": "e86",
    "no_task": false
   },
   {
@@ -3303,7 +3151,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e90",
+   "identity": "e87",
    "no_task": false
   },
   {
@@ -3335,7 +3183,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e91",
+   "identity": "e88",
    "no_task": false
   },
   {
@@ -3367,7 +3215,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e92",
+   "identity": "e89",
    "no_task": false
   },
   {
@@ -3398,7 +3246,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e93",
+   "identity": "e90",
    "no_task": false
   },
   {
@@ -3430,7 +3278,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e94",
+   "identity": "e91",
    "no_task": false
   },
   {
@@ -3461,7 +3309,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e95",
+   "identity": "e92",
    "no_task": false
   },
   {
@@ -3493,7 +3341,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e96",
+   "identity": "e93",
    "no_task": false
   },
   {
@@ -3525,7 +3373,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e97",
+   "identity": "e94",
    "no_task": false
   },
   {
@@ -3556,7 +3404,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e98",
+   "identity": "e95",
    "no_task": false
   },
   {
@@ -3587,7 +3435,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e99",
+   "identity": "e96",
    "no_task": false
   },
   {
@@ -3619,7 +3467,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e100",
+   "identity": "e97",
    "no_task": false
   },
   {
@@ -3651,7 +3499,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e101",
+   "identity": "e98",
    "no_task": false
   },
   {
@@ -3692,7 +3540,7 @@
     "cli"
    ],
    "robots": [],
-   "identity": "e102",
+   "identity": "e99",
    "no_task": false
   },
   {
@@ -3723,7 +3571,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e103",
+   "identity": "e100",
    "no_task": false
   },
   {
@@ -3754,7 +3602,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e104",
+   "identity": "e101",
    "no_task": false
   },
   {
@@ -3785,7 +3633,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e105",
+   "identity": "e102",
    "no_task": false
   },
   {
@@ -3816,7 +3664,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e106",
+   "identity": "e103",
    "no_task": false
   },
   {
@@ -3869,7 +3717,7 @@
      ]
     }
    ],
-   "identity": "e107",
+   "identity": "e104",
    "no_task": false
   },
   {
@@ -3901,7 +3749,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e108",
+   "identity": "e105",
    "no_task": false
   },
   {
@@ -3932,7 +3780,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e109",
+   "identity": "e106",
    "no_task": false
   },
   {
@@ -3964,7 +3812,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e110",
+   "identity": "e107",
    "no_task": false
   },
   {
@@ -3995,7 +3843,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e111",
+   "identity": "e108",
    "no_task": false
   },
   {
@@ -4027,7 +3875,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e112",
+   "identity": "e109",
    "no_task": false
   },
   {
@@ -4058,7 +3906,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e113",
+   "identity": "e110",
    "no_task": false
   },
   {
@@ -4090,7 +3938,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e114",
+   "identity": "e111",
    "no_task": false
   },
   {
@@ -4122,7 +3970,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e115",
+   "identity": "e112",
    "no_task": false
   },
   {
@@ -4153,7 +4001,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e116",
+   "identity": "e113",
    "no_task": false
   },
   {
@@ -4184,7 +4032,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e117",
+   "identity": "e114",
    "no_task": false
   },
   {
@@ -4213,7 +4061,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e118",
+   "identity": "e115",
    "no_task": true
   },
   {
@@ -4245,7 +4093,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e119",
+   "identity": "e116",
    "no_task": false
   },
   {
@@ -4277,7 +4125,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e120",
+   "identity": "e117",
    "no_task": false
   },
   {
@@ -4309,7 +4157,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e121",
+   "identity": "e118",
    "no_task": false
   },
   {
@@ -4341,7 +4189,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e122",
+   "identity": "e119",
    "no_task": false
   },
   {
@@ -4372,7 +4220,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e123",
+   "identity": "e120",
    "no_task": false
   },
   {
@@ -4403,7 +4251,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e124",
+   "identity": "e121",
    "no_task": false
   },
   {
@@ -4434,7 +4282,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e125",
+   "identity": "e122",
    "no_task": false
   },
   {
@@ -4465,7 +4313,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e126",
+   "identity": "e123",
    "no_task": false
   },
   {
@@ -4496,7 +4344,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e127",
+   "identity": "e124",
    "no_task": false
   },
   {
@@ -4528,7 +4376,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e128",
+   "identity": "e125",
    "no_task": false
   },
   {
@@ -4560,7 +4408,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e129",
+   "identity": "e126",
    "no_task": false
   },
   {
@@ -4592,7 +4440,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e130",
+   "identity": "e127",
    "no_task": false
   },
   {
@@ -4623,7 +4471,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e131",
+   "identity": "e128",
    "no_task": false
   },
   {
@@ -4655,7 +4503,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e132",
+   "identity": "e129",
    "no_task": false
   },
   {
@@ -4687,7 +4535,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e133",
+   "identity": "e130",
    "no_task": false
   },
   {
@@ -4719,7 +4567,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e134",
+   "identity": "e131",
    "no_task": false
   },
   {
@@ -4751,7 +4599,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e135",
+   "identity": "e132",
    "no_task": false
   },
   {
@@ -4782,7 +4630,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e136",
+   "identity": "e133",
    "no_task": false
   },
   {
@@ -4813,398 +4661,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e137",
-   "no_task": false
-  },
-  {
-   "key": "swe_6b2c4a38f14d8215",
-   "list": "software",
-   "name": "Bambot",
-   "url": "https://bambot.org/",
-   "description": "BamBot: open-source project with browser-based simulations to play with and assemble low-cost robots (SO-ARM100, BamBot) and Unitree Go2/G1.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation"
-   ],
-   "resource_type": "hardware-project",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "BamBot: open-source project with browser-based simulations to play with and assemble low-cost robots (SO-ARM100, BamBot) and Unitree Go2/G1.",
-    "reason": "The entry describes a robot-building project that includes browser-based simulations; its hardware identity is retained."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e138",
-   "no_task": false
-  },
-  {
-   "key": "swe_65b579c23924d308",
-   "list": "software",
-   "name": "Reachy",
-   "url": "https://hub.docker.com/r/pollenrobotics/reachy2",
-   "description": "Official Pollen Robotics Docker image with a standalone Reachy 2 core, for demos, testing and development without the physical robot.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "development"
-   ],
-   "resource_type": "framework",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Official Pollen Robotics Docker image with a standalone Reachy 2 core, for demos, testing and development without the physical robot.",
-    "reason": "The resource is a standalone robot-core Docker image for development and testing, without an explicit physics-simulation claim."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e139",
-   "no_task": false
-  },
-  {
-   "key": "swe_a37d09d770bfc34a",
-   "list": "software",
-   "name": "Gazebo",
-   "url": "https://gazebosim.org/",
-   "description": "Gazebo: open-source robot simulator (Open Robotics) to iterate on designs and control strategies, widely used with ROS.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "development",
-    "evaluation-safety"
-   ],
-   "resource_type": "simulator",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Gazebo: open-source robot simulator (Open Robotics) to iterate on designs and control strategies, widely used with ROS.",
-    "reason": "The text explicitly identifies a robot simulator for iterating on designs and control strategies."
-   },
-   "classified_at": "2026-11-30",
-   "profile": "gazebo",
-   "profile_type": "simulator",
-   "profile_task_ids": [
-    "simulation",
-    "development",
-    "evaluation-safety"
-   ],
-   "access_tags": [
-    "source-code",
-    "package"
-   ],
-   "robots": [],
-   "identity": "e140",
-   "no_task": false
-  },
-  {
-   "key": "swe_3cab201ebb5c1991",
-   "list": "software",
-   "name": "Robotics Pick and Place",
-   "url": "https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place?showPreview=true&showAssistant=true&linkId=47334046",
-   "description": "Google AI Studio demo app: a Franka arm simulated in the browser with MuJoCo, where Gemini Robotics-ER detects objects and performs pick-and-place from text prompts.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "motion-control"
-   ],
-   "resource_type": "research-project",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Google AI Studio demo app: a Franka arm simulated in the browser with MuJoCo, where Gemini Robotics-ER detects objects and performs pick-and-place from text prompts.",
-    "reason": "The entry is explicitly a browser demonstration app with a simulated robot performing prompted manipulation."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e141",
-   "no_task": false
-  },
-  {
-   "key": "swe_4e51685b2dc5b9a3",
-   "list": "software",
-   "name": "NVIDIA Newton",
-   "url": "https://newton-physics.github.io/newton/stable/guide/overview.html",
-   "description": "NVIDIA Newton: open-source, GPU-accelerated physics engine built on NVIDIA Warp for robotics simulation and research.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation"
-   ],
-   "resource_type": "simulator",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "NVIDIA Newton: open-source, GPU-accelerated physics engine built on NVIDIA Warp for robotics simulation and research.",
-    "reason": "The entry explicitly identifies a physics engine for robot simulation."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e142",
-   "no_task": false
-  },
-  {
-   "key": "swe_a1e254d87f40392d",
-   "list": "software",
-   "name": "Agibot",
-   "url": "https://linkcraft.agibot.com/",
-   "description": "AgiBot LinkCraft: AgiBot platform to choreograph robot motions, audio and expressions with 3D scene preview and a timeline editor, generating content the robot can execute.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control",
-    "development"
-   ],
-   "resource_type": "framework",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "AgiBot LinkCraft: AgiBot platform to choreograph robot motions, audio and expressions with 3D scene preview and a timeline editor, generating content the robot can execute.",
-    "reason": "The platform edits robot motion, audio and expression timelines and generates executable robot content."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e143",
-   "no_task": false
-  },
-  {
-   "key": "swe_63a5717d4b61ace6",
-   "list": "software",
-   "name": "ABB RobotStudio",
-   "url": "https://new.abb.com/products/robotics/es/software-y-digital/robotstudio",
-   "description": "ABB RobotStudio: ABB's offline programming and simulation software to model, program and test robot cells in 3D, using the same virtual controller software as real ABB robots.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "development"
-   ],
-   "resource_type": "simulator",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "ABB RobotStudio: ABB's offline programming and simulation software to model, program and test robot cells in 3D, using the same virtual controller software as real ABB robots.",
-    "reason": "The software explicitly simulates and programs robot cells with a virtual controller."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e144",
-   "no_task": false
-  },
-  {
-   "key": "swe_842ee2faa4b52a7c",
-   "list": "software",
-   "name": "Blueprint",
-   "url": "https://www.blueprint.am/",
-   "description": "Blueprint: AI hardware design tool that turns a prompt into a buildable hardware project with wiring diagrams, bills of materials and assembly guides.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "development"
-   ],
-   "resource_type": "framework",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Blueprint: AI hardware design tool that turns a prompt into a buildable hardware project with wiring diagrams, bills of materials and assembly guides.",
-    "reason": "The description identifies a hardware-design software tool, rather than a specific hardware project."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e145",
-   "no_task": false
-  },
-  {
-   "key": "swe_5c1afe1cd65f04b9",
-   "list": "software",
-   "name": "Matlab Simulink",
-   "url": "https://es.mathworks.com/products/simulink.html",
-   "description": "MATLAB Simulink (MathWorks): block-diagram environment for model-based design and simulation of dynamic systems, used for robot control design and code generation.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "motion-control",
-    "development"
-   ],
-   "resource_type": "framework",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "MATLAB Simulink (MathWorks): block-diagram environment for model-based design and simulation of dynamic systems, used for robot control design and code generation.",
-    "reason": "The block-diagram environment explicitly supports simulation, robot-control design and code generation."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e146",
-   "no_task": false
-  },
-  {
-   "key": "swe_1e1e16ad6cf47af2",
-   "list": "software",
-   "name": "Articraft",
-   "url": "https://articraft3d.github.io/",
-   "description": "Articraft: agentic system where a coding agent generates simulation-ready articulated 3D assets from text descriptions.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "development"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Articraft: agentic system where a coding agent generates simulation-ready articulated 3D assets from text descriptions.",
-    "reason": "The described agentic system generates simulation-ready articulated assets; it is a generator rather than one simulation asset, and its artifact type is unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e147",
-   "no_task": false
-  },
-  {
-   "key": "swe_c1db41d03f821f92",
-   "list": "software",
-   "name": "Lelab",
-   "url": "https://huggingface.co/docs/lerobot/main/en/lelab",
-   "description": "LeLab (Hugging Face): browser-based GUI for LeRobot covering calibration, teleoperation, dataset recording, training and inference.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "data-collection",
-    "motion-control",
-    "development"
-   ],
-   "resource_type": "framework",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "LeLab (Hugging Face): browser-based GUI for LeRobot covering calibration, teleoperation, dataset recording, training and inference.",
-    "reason": "The GUI explicitly supports teleoperation, dataset recording, training and inference for LeRobot."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e148",
-   "no_task": false
-  },
-  {
-   "key": "swe_cdba410cba3c7960",
-   "list": "software",
-   "name": "Lucky Robots",
-   "url": "https://luckyrobots.com/download",
-   "description": "Lucky Engine (Lucky Robots): local robot simulation app combining MuJoCo physics with a visual editor; free for research and personal use.",
-   "group": "Simulators",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "development"
-   ],
-   "resource_type": "simulator",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Lucky Engine (Lucky Robots): local robot simulation app combining MuJoCo physics with a visual editor; free for research and personal use.",
-    "reason": "The described local robot-simulation application combines physics and a visual editor."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e149",
+   "identity": "e134",
    "no_task": false
   }
  ],
@@ -5358,346 +4815,6 @@
     "task_ids": [
      "data-collection",
      "fleet-operations",
-     "development"
-    ]
-   }
-  },
-  {
-   "id": "gazebo",
-   "name": "Gazebo Harmonic",
-   "provider": "Open Robotics and Gazebo contributors",
-   "version_scope": "Gazebo Harmonic LTS, including Gazebo Sim 8; reviewed 2026-11-30. This profile does not describe Gazebo Classic.",
-   "summary": "An open robotics simulator for constructing worlds, modelling sensors and testing robot software, with documented ROS 2 integration.",
-   "resource_type_label": "Simulator",
-   "filter_type": "simulator",
-   "task_ids": [
-    "simulation",
-    "development",
-    "evaluation-safety"
-   ],
-   "classification_source_ids": [
-    "gazebo-repo"
-   ],
-   "scope_relationship": "versioned-profile-of-catalogue-resource",
-   "access_tags": [
-    "source-code",
-    "package"
-   ],
-   "facts": {
-    "purpose": [
-     {
-      "text": "Combines physics, rendering and sensor models with a graphical interface, plugins and message-based interfaces.",
-      "kind": "documented",
-      "source_ids": [
-       "gazebo-repo"
-      ]
-     }
-    ],
-    "best_for": [
-     {
-      "text": "Teams developing ROS 2 robot software who need repeatable virtual worlds and want a simulator release aligned with their ROS distribution.",
-      "kind": "editorial-inference",
-      "source_ids": [
-       "gazebo-ros",
-       "gazebo-start"
-      ]
-     }
-    ],
-    "requirements": [
-     {
-      "text": "Harmonic binary packages are provided for Ubuntu 22.04 and 24.04. The documented official pairing for ROS 2 Jazzy is Gazebo Harmonic.",
-      "kind": "documented",
-      "source_ids": [
-       "gazebo-install",
-       "gazebo-ros"
-      ]
-     },
-     {
-      "text": "Custom worlds and robot models use SDFormat; users can operate through tools and plugins, while developers can extend C++ libraries.",
-      "kind": "documented",
-      "source_ids": [
-       "gazebo-start"
-      ]
-     }
-    ],
-    "availability": [
-     {
-      "text": "Source and binary installation paths are public. The release schedule lists Harmonic as LTS with end of life in May 2029.",
-      "kind": "documented",
-      "source_ids": [
-       "gazebo-install",
-       "gazebo-releases"
-      ]
-     }
-    ],
-    "license": [
-     {
-      "text": "Gazebo Sim 8 source is Apache-2.0. The simulator code licence does not establish the licence of separately downloaded robot models or worlds.",
-      "kind": "documented",
-      "source_ids": [
-       "gazebo-license"
-      ]
-     }
-    ],
-    "evidence": [
-     {
-      "text": "Official tutorials explain how to build a simulated robot and connect Gazebo to ROS. This review establishes documented tooling, not a particular humanoid deployment.",
-      "kind": "documented",
-      "source_ids": [
-       "gazebo-start",
-       "gazebo-ros"
-      ]
-     }
-    ],
-    "limitations": [
-     {
-      "text": "Gazebo and ROS releases have specific supported pairings; alternative combinations may require non-official packages or source builds. Harmonic also has installation conflicts with Gazebo Classic by default.",
-      "kind": "documented",
-      "source_ids": [
-       "gazebo-ros",
-       "gazebo-install"
-      ]
-     },
-     {
-      "text": "No named humanoid compatibility or installation benchmark was verified for this profile.",
-      "kind": "not-verified",
-      "source_ids": [
-       "gazebo-start"
-      ]
-     }
-    ]
-   },
-   "robot_relations": [],
-   "sources": [
-    {
-     "id": "gazebo-repo",
-     "url": "https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8/README.md",
-     "title": "Gazebo Sim 8 repository",
-     "accessed": "2026-11-30",
-     "locator": "Overview"
-    },
-    {
-     "id": "gazebo-start",
-     "url": "https://gazebosim.org/docs/harmonic/getstarted/",
-     "title": "Gazebo Harmonic getting started",
-     "accessed": "2026-11-30",
-     "locator": "User/developer workflows and installation choices"
-    },
-    {
-     "id": "gazebo-install",
-     "url": "https://gazebosim.org/docs/harmonic/install_ubuntu/",
-     "title": "Gazebo Harmonic Ubuntu binary installation",
-     "accessed": "2026-11-30",
-     "locator": "Supported Ubuntu versions and Gazebo Classic conflict"
-    },
-    {
-     "id": "gazebo-ros",
-     "url": "https://gazebosim.org/docs/harmonic/ros_installation/",
-     "title": "Installing Gazebo with ROS",
-     "accessed": "2026-11-30",
-     "locator": "Recommended ROS/Gazebo pairings and alternatives"
-    },
-    {
-     "id": "gazebo-releases",
-     "url": "https://gazebosim.org/docs/harmonic/releases/",
-     "title": "Gazebo releases",
-     "accessed": "2026-11-30",
-     "locator": "Release list and Harmonic LTS end of life"
-    },
-    {
-     "id": "gazebo-license",
-     "url": "https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8/LICENSE",
-     "title": "Gazebo Sim 8 licence",
-     "accessed": "2026-11-30",
-     "locator": "Apache License 2.0"
-    }
-   ],
-   "enrichment_id": "swe_a37d09d770bfc34a",
-   "reviewed_at": "2026-11-30",
-   "catalogue": {
-    "list": "software",
-    "name": "Gazebo",
-    "url": "https://gazebosim.org/",
-    "description": "Gazebo: open-source robot simulator (Open Robotics) to iterate on designs and control strategies, widely used with ROS.",
-    "group": "Simulators",
-    "resource_type": "simulator",
-    "task_ids": [
-     "simulation",
-     "development",
-     "evaluation-safety"
-    ]
-   }
-  },
-  {
-   "id": "genesis",
-   "name": "Genesis World",
-   "provider": "Genesis-Embodied-AI contributors",
-   "version_scope": "v1.4.7 code and licence; rolling documentation reviewed on 2026-11-30. Documentation may describe changes beyond that tag.",
-   "summary": "A Python simulation platform for robotics and embodied-AI experiments, with physics solvers, rendering and parallel-environment tools.",
-   "resource_type_label": "Simulator",
-   "filter_type": "simulator",
-   "task_ids": [
-    "simulation",
-    "robot-learning",
-    "motion-control",
-    "development"
-   ],
-   "classification_source_ids": [
-    "genesis-repo"
-   ],
-   "scope_relationship": "versioned-profile-of-catalogue-resource",
-   "access_tags": [
-    "source-code",
-    "package"
-   ],
-   "facts": {
-    "purpose": [
-     {
-      "text": "Provides a programmable simulation interface, physics solvers and robot-control examples for research and development.",
-      "kind": "documented",
-      "source_ids": [
-       "genesis-repo"
-      ]
-     }
-    ],
-    "best_for": [
-     {
-      "text": "Researchers who want to build scripted simulation experiments and inspect or extend the implementation.",
-      "kind": "editorial-inference",
-      "source_ids": [
-       "genesis-repo"
-      ]
-     }
-    ],
-    "requirements": [
-     {
-      "text": "The v1.4.7 package requires Python 3.12 to 3.14. The installation guide instructs users to install a platform-appropriate PyTorch build first.",
-      "kind": "documented",
-      "source_ids": [
-       "genesis-package",
-       "genesis-install"
-      ]
-     },
-     {
-      "text": "Current docs list CPU, NVIDIA CUDA, AMD ROCm and Apple Metal backends. AMD GPU simulation is marked experimental, especially on Windows.",
-      "kind": "documented",
-      "source_ids": [
-       "genesis-install"
-      ]
-     }
-    ],
-    "availability": [
-     {
-      "text": "Public source, a versioned release and a PyPI package are available. Pin a release and check optional components when reproducing an experiment.",
-      "kind": "documented",
-      "source_ids": [
-       "genesis-release",
-       "genesis-repo"
-      ]
-     }
-    ],
-    "license": [
-     {
-      "text": "The v1.4.7 source licence is Apache-2.0. Imported robot assets and optional dependencies require their own licence checks.",
-      "kind": "documented",
-      "source_ids": [
-       "genesis-license"
-      ]
-     }
-    ],
-    "evidence": [
-     {
-      "text": "The official control tutorial loads a Franka Panda model and demonstrates simulated position, velocity and force control. This is a simulation example.",
-      "kind": "documented",
-      "source_ids": [
-       "genesis-control"
-      ]
-     }
-    ],
-    "limitations": [
-     {
-      "text": "Cross-platform support varies by backend and optional component. The IPC coupler needs an extra package and an NVIDIA GPU on Linux or Windows x86.",
-      "kind": "documented",
-      "source_ids": [
-       "genesis-install"
-      ]
-     },
-     {
-      "text": "No physical-robot transfer, installation test or like-for-like speed comparison is established by this review.",
-      "kind": "not-verified",
-      "source_ids": [
-       "genesis-control"
-      ]
-     }
-    ]
-   },
-   "robot_relations": [
-    {
-     "robot": "Franka Emika Panda",
-     "relationship": "simulation-example",
-     "evidence": "The official control tutorial loads xml/franka_emika_panda/panda.xml and runs joint-control examples.",
-     "source_ids": [
-      "genesis-control"
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "id": "genesis-repo",
-     "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
-     "title": "Genesis World repository",
-     "accessed": "2026-11-30",
-     "locator": "README: project layers, runnable examples, installation"
-    },
-    {
-     "id": "genesis-package",
-     "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/v1.4.7/pyproject.toml",
-     "title": "Genesis World v1.4.7 package metadata",
-     "accessed": "2026-11-30",
-     "locator": "project.version and requires-python"
-    },
-    {
-     "id": "genesis-install",
-     "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
-     "title": "Genesis World installation",
-     "accessed": "2026-11-30",
-     "locator": "Prerequisites, backend matrix and optional IPC coupler"
-    },
-    {
-     "id": "genesis-release",
-     "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.4.7",
-     "title": "Genesis World v1.4.7 release",
-     "accessed": "2026-11-30",
-     "locator": "Versioned release and fixes"
-    },
-    {
-     "id": "genesis-license",
-     "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/v1.4.7/LICENSE",
-     "title": "Genesis World v1.4.7 licence",
-     "accessed": "2026-11-30",
-     "locator": "Apache License 2.0"
-    },
-    {
-     "id": "genesis-control",
-     "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/getting_started/control_your_robot.html",
-     "title": "Genesis World: Control your robot",
-     "accessed": "2026-11-30",
-     "locator": "Franka scene, joint control and force limits"
-    }
-   ],
-   "enrichment_id": "swe_137a1098a2cebec3",
-   "reviewed_at": "2026-11-30",
-   "catalogue": {
-    "list": "software",
-    "name": "Genesis",
-    "url": "https://genesis-embodied-ai.github.io/",
-    "description": "Genesis World (formerly Genesis): open-source simulation platform for physical AI combining a multi-physics engine, photo-realistic renderer and cross-platform compiler behind a Python API. Started as an academic project in Dec 2024, now supported by Genesis AI.",
-    "group": null,
-    "resource_type": "simulator",
-    "task_ids": [
-     "simulation",
-     "robot-learning",
-     "motion-control",
      "development"
     ]
    }
@@ -6048,181 +5165,6 @@
     "resource_type": "model",
     "task_ids": [
      "robot-learning"
-    ]
-   }
-  },
-  {
-   "id": "isaac-sim",
-   "name": "NVIDIA Isaac Sim",
-   "provider": "NVIDIA",
-   "version_scope": "Isaac Sim 6.2 documentation reviewed on 2026-11-30; repository licence checked on release/6.3. No latest-stable or installation-tested claim.",
-   "summary": "A robotics simulation application on Omniverse for building virtual robot scenes, testing sensor and control pipelines, and generating synthetic data.",
-   "resource_type_label": "Simulator",
-   "filter_type": "simulator",
-   "task_ids": [
-    "simulation",
-    "data-collection",
-    "robot-learning",
-    "development"
-   ],
-   "classification_source_ids": [
-    "isaac-repo"
-   ],
-   "scope_relationship": "versioned-profile-of-catalogue-resource",
-   "access_tags": [
-    "source-code",
-    "application"
-   ],
-   "facts": {
-    "purpose": [
-     {
-      "text": "Imports robot descriptions and provides simulated physics, sensors, robot-control interfaces and synthetic-data workflows.",
-      "kind": "documented",
-      "source_ids": [
-       "isaac-repo"
-      ]
-     }
-    ],
-    "best_for": [
-     {
-      "text": "Teams evaluating robot behaviour and perception in virtual scenes, especially when their workflow already uses NVIDIA simulation infrastructure.",
-      "kind": "editorial-inference",
-      "source_ids": [
-       "isaac-repo"
-      ]
-     }
-    ],
-    "requirements": [
-     {
-      "text": "Current x86 requirements list Ubuntu 22.04/24.04 or Windows 11 and 32 GB RAM minimum. GPUs without RT Cores, including A100 and H100, are not supported.",
-      "kind": "documented",
-      "source_ids": [
-       "isaac-requirements"
-      ]
-     },
-     {
-      "text": "Containers are supported on Linux only; online assets and some extensions require internet access.",
-      "kind": "documented",
-      "source_ids": [
-       "isaac-requirements"
-      ]
-     }
-    ],
-    "availability": [
-     {
-      "text": "Public application source and documentation are available. Installation and hardware compatibility must be checked for the chosen release.",
-      "kind": "documented",
-      "source_ids": [
-       "isaac-repo",
-       "isaac-requirements"
-      ]
-     }
-    ],
-    "license": [
-     {
-      "text": "Repository code is Apache-2.0. Omniverse Kit, additional NVIDIA components, models and textures may have separate terms; the code licence does not cover every asset.",
-      "kind": "documented",
-      "source_ids": [
-       "isaac-license"
-      ]
-     }
-    ],
-    "evidence": [
-     {
-      "text": "Official documentation lists Unitree G1 and H1 simulation assets. An asset listing establishes a simulated representation, not physical-robot deployment.",
-      "kind": "documented",
-      "source_ids": [
-       "isaac-humanoids"
-      ]
-     }
-    ],
-    "limitations": [
-     {
-      "text": "Sensor-heavy scenes and Isaac Lab training can need more memory than the minimum. Simulation assets and virtual tests do not establish real-robot performance.",
-      "kind": "editorial-inference",
-      "source_ids": [
-       "isaac-requirements",
-       "isaac-humanoids"
-      ]
-     },
-     {
-      "text": "This review covers documentation and source availability; no installation or comparative benchmark was run.",
-      "kind": "not-verified",
-      "source_ids": [
-       "isaac-repo"
-      ]
-     }
-    ]
-   },
-   "robot_relations": [
-    {
-     "robot": "Unitree G1",
-     "relationship": "simulation-asset",
-     "evidence": "Official humanoid asset documentation lists G1 and G1_23dof USD assets; not a claim of physical deployment.",
-     "source_ids": [
-      "isaac-humanoids"
-     ]
-    },
-    {
-     "robot": "Unitree H1",
-     "relationship": "simulation-asset",
-     "evidence": "Official humanoid asset documentation lists Unitree/H1/h1.usd.",
-     "source_ids": [
-      "isaac-humanoids"
-     ]
-    }
-   ],
-   "sources": [
-    {
-     "id": "isaac-repo",
-     "url": "https://github.com/isaac-sim/IsaacSim",
-     "title": "NVIDIA Isaac Sim repository",
-     "accessed": "2026-11-30",
-     "locator": "README: overview, workflows and installation"
-    },
-    {
-     "id": "isaac-requirements",
-     "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html",
-     "title": "Isaac Sim requirements",
-     "accessed": "2026-11-30",
-     "locator": "x86 minimum specifications and notes"
-    },
-    {
-     "id": "isaac-license",
-     "url": "https://raw.githubusercontent.com/isaac-sim/IsaacSim/release/6.3/LICENSE",
-     "title": "Isaac Sim repository licence",
-     "accessed": "2026-11-30",
-     "locator": "Opening licence scope, additional software and materials"
-    },
-    {
-     "id": "isaac-humanoids",
-     "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/assets/usd_assets_robots_humanoid.html",
-     "title": "Humanoid robot assets",
-     "accessed": "2026-11-30",
-     "locator": "Unitree: H1, G1_23dof and G1"
-    },
-    {
-     "id": "isaac-release-notes",
-     "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/overview/release_notes.html",
-     "title": "Isaac Sim release notes",
-     "accessed": "2026-11-30",
-     "locator": "6.2.0 release notes"
-    }
-   ],
-   "enrichment_id": "swe_1aa1064122b6a3b6",
-   "reviewed_at": "2026-11-30",
-   "catalogue": {
-    "list": "software",
-    "name": "NVIDIA Isaac Sim",
-    "url": "https://developer.nvidia.com/isaac/sim",
-    "description": "NVIDIA Isaac Sim: reference application to design, simulate, test and train AI-based robots in physically based virtual environments, including synthetic data generation.",
-    "group": null,
-    "resource_type": "simulator",
-    "task_ids": [
-     "simulation",
-     "data-collection",
-     "robot-learning",
-     "development"
     ]
    }
   },
@@ -6995,311 +5937,5 @@
    }
   }
  ],
- "comparisons": [
-  {
-   "id": "isaac-sim-vs-genesis",
-   "group": "simulation-environment",
-   "profile_ids": [
-    "isaac-sim",
-    "genesis"
-   ],
-   "title": "Isaac Sim vs Genesis World: which simulation workflow fits your project?",
-   "reviewed_at": "2026-11-30",
-   "scope": "Isaac Sim 6.2 documentation; Genesis World v1.4.7 package metadata and licence, supplemented by its rolling documentation. This is a documented feature comparison. Neither installation nor a shared performance benchmark was run.",
-   "sources": [
-    {
-     "id": "isaac-version-file",
-     "url": "https://raw.githubusercontent.com/isaac-sim/IsaacSim/release/6.3/VERSION",
-     "title": "Isaac Sim release/6.3 VERSION file",
-     "accessed": "2026-11-30",
-     "locator": "Version string"
-    },
-    {
-     "id": "genesis-main-metadata",
-     "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/main/pyproject.toml",
-     "title": "Genesis World main-branch package metadata",
-     "accessed": "2026-11-30",
-     "locator": "project.version"
-    }
-   ],
-   "decision": [
-    {
-     "profile": "isaac-sim",
-     "lead": "Investigate Isaac Sim first",
-     "text": "when your project needs the documented combination of Omniverse scenes, RTX sensor simulation, synthetic-data workflows and NVIDIA robotics tooling. Confirm that your workstation meets its requirements and that the assets you need have suitable terms.",
-     "kind": "editorial-inference",
-     "cites": [
-      {
-       "owner": "isaac-sim",
-       "id": "isaac-repo",
-       "url": "https://github.com/isaac-sim/IsaacSim",
-       "title": "NVIDIA Isaac Sim repository",
-       "accessed": "2026-11-30",
-       "locator": "README: overview, workflows and installation"
-      },
-      {
-       "owner": "isaac-sim",
-       "id": "isaac-requirements",
-       "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html",
-       "title": "Isaac Sim requirements",
-       "accessed": "2026-11-30",
-       "locator": "x86 minimum specifications and notes"
-      }
-     ]
-    },
-    {
-     "profile": "genesis",
-     "lead": "Investigate Genesis World first",
-     "text": "when you want a Python simulation environment you can inspect and extend, or need to explore CPU, Apple Silicon or AMD backends. Verify the exact backend and optional solver you plan to use: the current installation guide marks AMD simulation experimental.",
-     "kind": "editorial-inference",
-     "cites": [
-      {
-       "owner": "genesis",
-       "id": "genesis-repo",
-       "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
-       "title": "Genesis World repository",
-       "accessed": "2026-11-30",
-       "locator": "README: project layers, runnable examples, installation"
-      },
-      {
-       "owner": "genesis",
-       "id": "genesis-install",
-       "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
-       "title": "Genesis World installation",
-       "accessed": "2026-11-30",
-       "locator": "Prerequisites, backend matrix and optional IPC coupler"
-      }
-     ]
-    }
-   ],
-   "rows": [
-    {
-     "criterion": "Main documented workflow",
-     "cells": {
-      "isaac-sim": {
-       "text": "Virtual robot scenes, physics, sensor simulation, ROS integration and synthetic-data generation.",
-       "cites": [
-        {
-         "owner": "isaac-sim",
-         "id": "isaac-repo",
-         "url": "https://github.com/isaac-sim/IsaacSim",
-         "title": "NVIDIA Isaac Sim repository",
-         "accessed": "2026-11-30",
-         "locator": "README: overview, workflows and installation"
-        }
-       ]
-      },
-      "genesis": {
-       "text": "Programmable robotics simulation with physics solvers, rendering, control examples and parallel environments.",
-       "cites": [
-        {
-         "owner": "genesis",
-         "id": "genesis-repo",
-         "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
-         "title": "Genesis World repository",
-         "accessed": "2026-11-30",
-         "locator": "README: project layers, runnable examples, installation"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "criterion": "Development environment",
-     "cells": {
-      "isaac-sim": {
-       "text": "Omniverse-based application with robot import, extensions and programming workflows.",
-       "cites": [
-        {
-         "owner": "isaac-sim",
-         "id": "isaac-repo",
-         "url": "https://github.com/isaac-sim/IsaacSim",
-         "title": "NVIDIA Isaac Sim repository",
-         "accessed": "2026-11-30",
-         "locator": "README: overview, workflows and installation"
-        }
-       ]
-      },
-      "genesis": {
-       "text": "Python package; v1.4.7 metadata requires Python 3.12 to 3.14, with PyTorch installed for the target platform.",
-       "cites": [
-        {
-         "owner": "genesis",
-         "id": "genesis-package",
-         "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/v1.4.7/pyproject.toml",
-         "title": "Genesis World v1.4.7 package metadata",
-         "accessed": "2026-11-30",
-         "locator": "project.version and requires-python"
-        },
-        {
-         "owner": "genesis",
-         "id": "genesis-install",
-         "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
-         "title": "Genesis World installation",
-         "accessed": "2026-11-30",
-         "locator": "Prerequisites, backend matrix and optional IPC coupler"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "criterion": "Hardware and platform gate",
-     "cells": {
-      "isaac-sim": {
-       "text": "Current x86 requirements list Ubuntu 22.04/24.04 or Windows 11 and a minimum of 32 GB RAM. GPUs without RT Cores are unsupported; containers are Linux-only.",
-       "cites": [
-        {
-         "owner": "isaac-sim",
-         "id": "isaac-requirements",
-         "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html",
-         "title": "Isaac Sim requirements",
-         "accessed": "2026-11-30",
-         "locator": "x86 minimum specifications and notes"
-        }
-       ]
-      },
-      "genesis": {
-       "text": "Current docs list CPU, NVIDIA CUDA, AMD ROCm and Apple Metal. AMD simulation is experimental; optional IPC needs an NVIDIA GPU on Linux/Windows x86.",
-       "cites": [
-        {
-         "owner": "genesis",
-         "id": "genesis-install",
-         "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
-         "title": "Genesis World installation",
-         "accessed": "2026-11-30",
-         "locator": "Prerequisites, backend matrix and optional IPC coupler"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "criterion": "Source licence",
-     "cells": {
-      "isaac-sim": {
-       "text": "Apache-2.0 for repository code. Kit SDK, additional components and 3D materials have separate terms.",
-       "cites": [
-        {
-         "owner": "isaac-sim",
-         "id": "isaac-license",
-         "url": "https://raw.githubusercontent.com/isaac-sim/IsaacSim/release/6.3/LICENSE",
-         "title": "Isaac Sim repository licence",
-         "accessed": "2026-11-30",
-         "locator": "Opening licence scope, additional software and materials"
-        }
-       ]
-      },
-      "genesis": {
-       "text": "Apache-2.0 for the reviewed v1.4.7 source. That establishes the code licence, not the terms of every imported asset.",
-       "cites": [
-        {
-         "owner": "genesis",
-         "id": "genesis-license",
-         "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/v1.4.7/LICENSE",
-         "title": "Genesis World v1.4.7 licence",
-         "accessed": "2026-11-30",
-         "locator": "Apache License 2.0"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "criterion": "Concrete robot evidence in this review",
-     "cells": {
-      "isaac-sim": {
-       "text": "Official Unitree G1 and H1 simulation asset listings. These are virtual representations.",
-       "cites": [
-        {
-         "owner": "isaac-sim",
-         "id": "isaac-humanoids",
-         "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/assets/usd_assets_robots_humanoid.html",
-         "title": "Humanoid robot assets",
-         "accessed": "2026-11-30",
-         "locator": "Unitree: H1, G1_23dof and G1"
-        }
-       ]
-      },
-      "genesis": {
-       "text": "Official Franka Panda simulation-control tutorial. This establishes a simulated example.",
-       "cites": [
-        {
-         "owner": "genesis",
-         "id": "genesis-control",
-         "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/getting_started/control_your_robot.html",
-         "title": "Genesis World: Control your robot",
-         "accessed": "2026-11-30",
-         "locator": "Franka scene, joint control and force limits"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "criterion": "What still needs your own test",
-     "editorial": true,
-     "cells": {
-      "isaac-sim": {
-       "text": "Scene fit, memory use, sensor behaviour, robot-model calibration and the real system's integration.",
-       "cites": []
-      },
-      "genesis": {
-       "text": "Required backend and solver support, model behaviour, rendering and the real system's integration.",
-       "cites": []
-      }
-     }
-    }
-   ],
-   "editorial_row_note": "The final row is an editorial evaluation plan, not a finding that either simulator has passed those checks.",
-   "selection_test": [
-    "Try the same small task in each candidate: load your robot model, reproduce the sensors you need and run one representative controller. Record installation effort, feature gaps, memory and execution time under the same scene and hardware conditions. The absence of a shared test in this review prevents a defensible speed or accuracy ranking.",
-    "A robot asset or successful simulation does not establish successful transfer to the physical robot. The decision is which environment best supports your next experiment and integration work."
-   ],
-   "version_notes": [
-    {
-     "text": "The current Isaac Sim release notes describe 6.2.0, while the default repository branch is release/6.3 and its VERSION file reports 6.2.0-rc.14. The branch name is not a stable-release claim.",
-     "cites": [
-      {
-       "owner": "isaac-sim",
-       "id": "isaac-release-notes",
-       "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/overview/release_notes.html",
-       "title": "Isaac Sim release notes",
-       "accessed": "2026-11-30",
-       "locator": "6.2.0 release notes"
-      },
-      {
-       "owner": "comparison",
-       "id": "isaac-version-file",
-       "url": "https://raw.githubusercontent.com/isaac-sim/IsaacSim/release/6.3/VERSION",
-       "title": "Isaac Sim release/6.3 VERSION file",
-       "accessed": "2026-11-30",
-       "locator": "Version string"
-      }
-     ]
-    },
-    {
-     "text": "Genesis main-branch metadata reads 1.5.0 while the reviewed release tag is v1.4.7. This comparison keeps the tag and the rolling-documentation scope; main is not substituted for the pinned version.",
-     "cites": [
-      {
-       "owner": "genesis",
-       "id": "genesis-release",
-       "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.4.7",
-       "title": "Genesis World v1.4.7 release",
-       "accessed": "2026-11-30",
-       "locator": "Versioned release and fixes"
-      },
-      {
-       "owner": "comparison",
-       "id": "genesis-main-metadata",
-       "url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/main/pyproject.toml",
-       "title": "Genesis World main-branch package metadata",
-       "accessed": "2026-11-30",
-       "locator": "project.version"
-      }
-     ]
-    }
-   ]
-  }
- ]
+ "comparisons": []
 }

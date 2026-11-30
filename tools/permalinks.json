@@ -7690,7 +7690,8 @@
     "/software/ros-2/",
     "/software/openpi/",
     "/software/compare/isaac-sim-vs-genesis/",
-    "/software/qualia/"
+    "/software/qualia/",
+    "/simulators/compare/isaac-sim-vs-genesis/"
   ],
   "wiki": [
     "/wiki/",

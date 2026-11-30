@@ -12,7 +12,8 @@
 // requested specialist exception and the records whose humanoid scope is unconfirmed are listed, never counted as
 // humanoid providers. A project shared by several providers (Novares Seseña) is one project.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import {
   COVERAGE_FIELDS, FIELD_LABELS, INTEGRATOR_FIELDS, NO_PLATFORM, NO_TERRITORY, PLATFORMS, ROLE_CLASSES, SECTORS,
   SERVICE_CLASSES, STATUS_CLASSES, TERRITORIES, displayName, isUnknown, sourceUrls, statusClass, tagsOf,
@@ -135,7 +136,7 @@ export function buildAtlas() {
   return { atlas, problems };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const { atlas, problems } = buildAtlas();
   if (problems.length) {
     console.error(`Integrators atlas: the review does not match the sheet:\n- ${problems.join('\n- ')}`);

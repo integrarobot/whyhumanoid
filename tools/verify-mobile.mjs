@@ -5,7 +5,7 @@
 //   - home: title, intro, search, the primary browse action, search-all and quick picks come before the two paths and
 //     the statistics; on phones the search field and the primary action sit in the first viewport (320 x 640: the
 //     search field at least);
-//   - every page header (home and generated pages): all ten categories in order, inline when they fit, otherwise behind
+//   - every page header (home and generated pages): all categories in order, inline when they fit, otherwise behind
 //     an explicit Categories button (aria-expanded, aria-controls) that opens all ten with 44 px targets; keyboard
 //     (Enter, Tab, Escape returns focus), click outside, focus leaving and choosing a link close it;
 //   - no horizontal page overflow at any size, with the menu open or closed;
@@ -17,12 +17,12 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = arg('--base', 'http://localhost:8790').replace(/\/$/, '');
 const SHOTS = arg('--shots', null);
-const CATS = ['/humanoids/', '/deployments/', '/components/', '/integrators/', '/software/', '/datasets/', '/benchmarks/', '/investment/', '/other-robots/', '/reports/'];
+const CATS = ['/humanoids/', '/deployments/', '/components/', '/integrators/', '/software/', '/simulators/', '/datasets/', '/benchmarks/', '/investment/', '/other-robots/', '/reports/'];
 const VIEWPORTS = [[320, 640], [375, 667], [390, 844], [430, 932], [768, 1024], [1366, 900], [1600, 900]];
 // Each sample page with the h1 that proves it is the real page (not a 404 or a redirect stub).
 const PAGES = [
   ['/humanoids/', /^Humanoids$/], ['/deployments/', /^Deployments$/], ['/components/', /^Components$/], ['/integrators/', /^Integrators$/],
-  ['/software/', /^Software$/], ['/datasets/', /^Robot Learning Data Atlas$/], ['/benchmarks/', /^Robotics Evaluation Atlas$/], ['/investment/', /^Investment$/],
+  ['/software/', /^Software$/], ['/simulators/', /^Robotics simulation lab$/], ['/datasets/', /^Robot Learning Data Atlas$/], ['/benchmarks/', /^Robotics Evaluation Atlas$/], ['/investment/', /^Investment$/],
   ['/other-robots/', /^Other Robots$/], ['/reports/', /^Research Conclusions Atlas$/],
   ['/humanoids/1x-neo-home-robot-1/', /NEO/], ['/companies/agility-robotics/', /^Agility Robotics$/], ['/deployments/agility-digit-gxo-spanx/', /GXO Logistics/],
   ['/components/cmp-tac-001/', /^DIGIT/], ['/method/', /^How Why Humanoid\? records/], ['/subscribe/', /subscription/i],
@@ -42,7 +42,7 @@ async function header(p, tag, { home }) {
     const inline = getComputedStyle(n).display !== 'none' && [...n.querySelectorAll('a')].every((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.left >= nr.left - 1 && r.right <= nr.right + 1 && r.right <= innerWidth + 1; });
     return { links, inline, button: b && !b.hidden, aria: b && b.getAttribute('aria-controls') === n.id && b.hasAttribute('aria-expanded') };
   }, sel);
-  check(JSON.stringify(st.links) === JSON.stringify(CATS), `${tag}: the ten categories in order`);
+  check(JSON.stringify(st.links) === JSON.stringify(CATS), `${tag}: the categories in order`);
   check(st.inline || st.button, `${tag}: all ten inline, or behind the Categories button`);
   check(st.aria, `${tag}: the button has aria-expanded and aria-controls`);
   if (!st.button) return st;
@@ -92,7 +92,7 @@ for (const [w, h] of VIEWPORTS) {
   check(await overflow(p) <= 1, `${tag}: no horizontal page overflow`);
   if (SHOTS) await p.screenshot({ path: `${SHOTS}/home_${w}.png` });
   const st = await header(p, tag, { home: true });
-  if (w >= 1366) check(st.inline, `${tag}: on a wide desktop the ten categories fit inline`);
+  if (w >= 1366) check(st.inline, `${tag}: on a wide desktop the categories fit inline`);
   // Inline links never sit under the clock.
   if (st.inline) {
     const clash = await p.evaluate(() => { const c = document.querySelector('.hud-r'); if (!c || getComputedStyle(c).display === 'none') return false; const cr = c.getBoundingClientRect(); return [...document.querySelectorAll('#cat-menu a')].some((a) => { const r = a.getBoundingClientRect(); return r.right > cr.left && r.left < cr.right && r.bottom > cr.top && r.top < cr.bottom; }); });
@@ -120,8 +120,8 @@ for (const [w, h] of VIEWPORTS) {
     check(await overflow(p) <= 1, `${w}x${h} ${path}: no horizontal page overflow`);
     if ((phone || w === 768) && [CATS[1], '/humanoids/1x-neo-home-robot-1/', '/method/', '/subscribe/'].includes(path) || w === 390) await header(p, `${w}x${h} ${path}`, { home: false });
     else {
-      const ok = await p.evaluate(() => { const n = document.querySelector('header.top #cat-menu'), b = document.querySelector('header.top #cat-toggle'); return n.querySelectorAll('a').length === 10 && (!b.hidden || n.scrollWidth <= n.clientWidth + 1); });
-      check(ok, `${w}x${h} ${path}: all ten categories inline or behind the button`);
+      const ok = await p.evaluate((count) => { const n = document.querySelector('header.top #cat-menu'), b = document.querySelector('header.top #cat-toggle'); return n.querySelectorAll('a').length === count && (!b.hidden || n.scrollWidth <= n.clientWidth + 1); }, CATS.length);
+      check(ok, `${w}x${h} ${path}: all categories inline or behind the button`);
     }
   }
   await ctx.close();

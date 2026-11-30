@@ -1,0 +1,42 @@
+.simulator-uaibot #scene {
+  touch-action: none;
+}
+
+.simulator-uaibot :is(.legend, .view-hint) {
+  position: absolute;
+  z-index: 1;
+  color: var(--bone-2);
+  font-size: var(--fs-caption);
+  pointer-events: none;
+}
+
+.simulator-uaibot .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  top: 12px;
+  left: 12px;
+}
+
+.simulator-uaibot .legend span::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-right: .4em;
+  background: #86f7b5;
+}
+
+.simulator-uaibot .legend span:nth-child(2)::before {
+  background: var(--amber-hi);
+}
+
+.simulator-uaibot .legend span:nth-child(3)::before {
+  background: #688b77;
+}
+
+.simulator-uaibot .view-hint {
+  right: 12px;
+  bottom: 10px;
+  margin: 0;
+}

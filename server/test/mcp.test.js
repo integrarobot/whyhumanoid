@@ -77,8 +77,11 @@ test('MCP: published atlases (Reports included) come from the public site files'
   const client = await connect(ctx, null);
   const atlas = parse(await client.callTool({ name: 'get_atlas', arguments: { name: 'reports' } }));
   assert.equal(atlas.title, 'Research Conclusions Atlas');
+  const simulatorAtlas = { schemaVersion: 1, simulators: [{ id: 'sim_mujoco' }] };
+  ctx.publicFiles.set('/data/simulators/atlas.json', JSON.stringify(simulatorAtlas));
+  assert.deepEqual(parse(await client.callTool({ name: 'get_atlas', arguments: { name: 'simulators' } })), simulatorAtlas);
   const cats = parse(await client.callTool({ name: 'list_categories', arguments: {} }));
-  assert.deepEqual(cats.atlases.map((a) => a.id), ['datasets', 'benchmarks', 'reports', 'integrators', 'evolution']);
+  assert.deepEqual(cats.atlases.map((a) => a.id), ['datasets', 'benchmarks', 'simulators', 'reports', 'integrators', 'evolution']);
   await client.close();
 });
 
