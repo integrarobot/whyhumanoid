@@ -221,6 +221,8 @@ export async function setup({
   investmentThesisCheckoutEnabled = false,
   investmentThesisPrice = { ...VALID_REPORT_PRICE, unit_amount: 10000 },
   adminToken = null,
+  // Generous by default so tests that sign in many accounts are not throttled; the abuse tests pass the real limits.
+  loginLimits = { perIp: 10_000, perIpRecipient: 10_000, perRecipient: 10_000, global: 100_000 },
 } = {}) {
   const db = createTestDb();
   let now = T0;
@@ -266,7 +268,7 @@ export async function setup({
     stripePriceId: priceId,
     stripeLegacyPriceIds: legacyPriceIds,
     loginTtlSeconds: 900,
-    loginMaxPerHour: 5,
+    loginLimits,
     sessionTtlSeconds: 30 * 24 * 3600,
     appUrl: 'https://whyhumanoid.com/app/',
     reportsCheckoutEnabled,
@@ -310,11 +312,14 @@ export async function setup({
   };
 }
 
+export const SITE_ORIGIN = 'https://whyhumanoid.com';
+export const fromSite = { origin: SITE_ORIGIN };
+
 export async function signIn(ctx, email = 'buyer@example.com') {
-  const sent = await ctx.call('POST', '/v1/auth/magic-link', { body: { email } });
+  const sent = await ctx.call('POST', '/v1/auth/magic-link', { body: { email }, headers: fromSite });
   if (sent.status !== 202) throw new Error(`magic link failed: ${sent.status}`);
   const token = /#login=(\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];
-  const redeemed = await ctx.call('POST', '/v1/auth/redeem', { body: { token } });
+  const redeemed = await ctx.call('POST', '/v1/auth/redeem', { body: { token }, headers: fromSite });
   const body = await redeemed.json();
   const account = await ctx.db.prepare('SELECT id FROM accounts WHERE email = ?').bind(email).first();
   return { session: body.token, accountId: account.id, loginToken: token };

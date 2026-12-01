@@ -55,7 +55,7 @@ gateway.createReportCheckoutSession = async (args) => {
 gateway.retrieveCheckoutSession = async (id) => ({ ...sessions.get(id) });
 const app = createApp({
   db, mailer, gateway,
-  config: { allowedOrigins: [ORIGIN], premiumUrl: `${ORIGIN}/app/`, appUrl: `${ORIGIN}/app/`, stripeMode: 'test', checkoutEnabled: true, allowLiveCheckout: false, stripePriceId: PRICE, stripeLegacyPriceIds: [LEGACY], loginTtlSeconds: 900, loginMaxPerHour: 50, sessionTtlSeconds: 86400,
+  config: { allowedOrigins: [ORIGIN], premiumUrl: `${ORIGIN}/app/`, appUrl: `${ORIGIN}/app/`, stripeMode: 'test', checkoutEnabled: true, allowLiveCheckout: false, stripePriceId: PRICE, stripeLegacyPriceIds: [LEGACY], loginTtlSeconds: 900, loginLimits: { perIp: 500, perIpRecipient: 100, perRecipient: 100, global: 5000 }, sessionTtlSeconds: 86400,
     reportsCheckoutEnabled: true, reportPriceIds: REPORT_PRICES, operatorEmails: ['operator@example.com'], operatorNotifyEmail: 'orders@example.com' },
   fetchPublic: async (path) => { try { return new Response(await readFile(join(site, path)), { status: 200 }); } catch { return new Response('not found', { status: 404 }); } },
 });
