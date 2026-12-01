@@ -3,7 +3,9 @@
 //
 //   node tools/editorial.mjs ingest --package <package.json> [--dry-run] [--accept-change <id>,...] [--accept-item-change <id>,...]
 //   node tools/editorial.mjs stage-roundup --file <roundup.json> [--dry-run]
-//   node tools/editorial.mjs check                  validate the committed store (CI)
+//   node tools/editorial.mjs check                  validate the committed store and the News headlines (CI)
+//   node tools/editorial.mjs headlines [--missing]  headline lengths and flags; --missing prints a stub to fill in
+//                                                   for every published item still without a reviewed headline
 //   node tools/editorial.mjs report [--json]        coverage by year; never claims completeness on its own
 //   node tools/editorial.mjs template               print an empty package to fill in
 //
@@ -16,7 +18,7 @@
 // must keep pointing at the same stories.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { EDITORIAL_DIR, contentHash, coverage, isDate, isLive, madridToday, readStore, readyEditions, sha256, storeProblems, urlsIn, yearsOf } from './editorial-model.mjs';
+import { EDITORIAL_DIR, HEADLINE_REVIEW_LENGTH, contentHash, coverage, headlineProblems, isDate, isLive, itemTextSha, madridToday, readStore, readyEditions, readyNewsGroups, sha256, storeProblems, urlsIn, yearsOf } from './editorial-model.mjs';
 
 const root = new URL('../', import.meta.url);
 const json = (v) => `${JSON.stringify(v, null, 2)}\n`;
@@ -191,11 +193,27 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
   const store = readStore(root);
   if (cmd === 'check') {
-    const problems = storeProblems(store);
+    const problems = [...storeProblems(store), ...headlineProblems(store)];
     const state = stateOf(store, null);
     if (store.state && JSON.stringify({ ...store.state, last_package_sha256: null }) !== JSON.stringify(state)) problems.push('state.json does not match the store (edit the store only through ingest)');
     if (problems.length) { console.error(`Editorial store check FAILED (${problems.length}):\n- ${problems.join('\n- ')}`); process.exit(1); }
     console.log(`Editorial store ok: ${store.inventory.editions.length} editions listed, ${store.editions.size} ingested, ${readyEditions(store).length} ready to publish; published: ${store.config.published ? 'yes' : 'no'}.`);
+  } else if (cmd === 'headlines') {
+    // The reviewed headlines of the News item pages (editorial/news-headlines.json, ops/editorial/README.md).
+    const entries = store.headlines?.headlines ?? {};
+    const ready = readyEditions(store);
+    if (process.argv.includes('--missing')) {
+      const stubs = Object.fromEntries(ready.flatMap((e) => e.items).filter((it) => !entries[it.id]).map((it) => [it.id, { headline: '', body_sha256: itemTextSha(it) }]));
+      console.log(JSON.stringify(stubs, null, 2));
+    } else {
+      const all = [...Object.values(entries).map((x) => x.headline), ...readyNewsGroups(store, [], madridToday()).flatMap((g) => g.items.map((it) => it.headline))];
+      const lengths = all.map((h) => h.length).sort((a, b) => a - b);
+      const flagged = Object.entries(entries).filter(([, x]) => x.flags?.length);
+      console.log(`${all.length} reviewed headlines (${Object.keys(entries).length} newsletter items, ${all.length - Object.keys(entries).length} roundup items); length ${lengths[0]} to ${lengths.at(-1)}, median ${lengths[Math.floor(lengths.length / 2)]}; ${lengths.filter((n) => n > HEADLINE_REVIEW_LENGTH).length} over ${HEADLINE_REVIEW_LENGTH}.`);
+      for (const [id, x] of flagged) console.log(`- ${id} [${x.flags.join(', ')}] ${x.headline}: ${x.note}`);
+      const problems = headlineProblems(store);
+      if (problems.length) { console.error(`Headline problems (${problems.length}):\n- ${problems.join('\n- ')}`); process.exit(1); }
+    }
   } else if (cmd === 'report') {
     console.log(process.argv.includes('--json') ? JSON.stringify(coverage(store), null, 2) : report(store));
   } else if (cmd === 'template') {
@@ -238,7 +256,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(`${process.argv.includes('--dry-run') ? 'Dry run: would write' : 'Wrote'} ${written.length} files. Editions: ${changes.added.length} added, ${changes.changed.length} changed (${changes.item_identity_changed.length} with News item identity changes), ${changes.unchanged.length} unchanged; ${changes.originals.length} originals archived or updated.`);
     console.log(report(next));
   } else {
-    console.error('usage: node tools/editorial.mjs ingest|stage-roundup|check|report|template');
+    console.error('usage: node tools/editorial.mjs ingest|stage-roundup|check|headlines|report|template');
     process.exit(2);
   }
 }
