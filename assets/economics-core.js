@@ -43,12 +43,14 @@
     F('capacity.accepted_fraction', 'fraction', 'fraction', 'Accepted fraction (Y)'),
     F('capacity.accepted_per_hour', 'units/h', 'nonneg', 'Observed accepted units per scheduled hour'),
     F('support.hours_per_unit', 'h/unit', 'nonneg', 'Support and rework hours per accepted unit'),
+    F('support.internal_share', 'fraction', 'fraction', 'Share of support time from staff already paid'),
     F('support.available_hours', 'h/year', 'nonneg', 'Support hours available', true),
     F('support.incremental_staffing', 'C/year', 'nonneg', 'New staffing cash'),
     F('purchase.equipment', 'C', 'nonneg', 'Equipment'),
     F('purchase.setup', 'C', 'nonneg', 'Integration, setup and commissioning'),
     F('purchase.other_initial', 'C', 'nonneg', 'Training, safety work and site changes'),
     F('purchase.refundable_deposit', 'C', 'nonneg', 'Refundable deposit', true),
+    F('purchase.deposit_refund_month', 'months', 'monthint', 'Month the deposit is refunded', true),
     F('purchase.useful_life_years', 'years', 'pos', 'Useful life'),
     F('purchase.residual_value', 'C', 'nonneg', 'Residual value', true),
     F('purchase.replacement', 'C', 'nonneg', 'Replacement at end of useful life', true),
@@ -59,7 +61,7 @@
     F('operation.maintenance', 'C/year', 'nonneg', 'Maintenance and support contracts'),
     F('operation.energy', 'C/year', 'nonneg', 'Energy and consumables'),
     F('operation.other', 'C/year', 'nonneg', 'Insurance and other operating costs'),
-    F('economics.realization', 'fraction', 'fraction', 'Cash realization of released labour'),
+    F('economics.realization', 'fraction', 'fraction', 'Support-adjusted cash realization'),
     F('economics.other_benefits', 'C/year', 'nonneg', 'Other justified cash benefits', true),
     F('economics.ramp_months', 'months', 'nonnegint', 'Months before benefits start', true),
     F('economics.realization_low', 'fraction', 'fraction', 'Sensitivity: low realization', true),
@@ -80,9 +82,10 @@
     if (check === 'pos') return v > 0;
     if (check === 'posint') return v > 0 && Math.floor(v) === v && v <= 50;
     if (check === 'nonnegint') return v >= 0 && Math.floor(v) === v && v <= 600;
+    if (check === 'monthint') return v >= 1 && Math.floor(v) === v && v <= 600;
     return true;
   }
-  var CHECK_TEXT = { fraction: 'between 0 and 1', nonneg: 'zero or more', pos: 'more than zero', posint: 'a whole number of years from 1 to 50', nonnegint: 'a whole number of months from 0 to 600' };
+  var CHECK_TEXT = { fraction: 'between 0 and 1', nonneg: 'zero or more', pos: 'more than zero', posint: 'a whole number of years from 1 to 50', nonnegint: 'a whole number of months from 0 to 600', monthint: 'a whole month number from 1 to 600' };
   function validText(v, max) { return v === undefined || v === null || (typeof v === 'string' && v.length <= (max || MAX_TEXT)); }
 
   function validateField(spec, field, currency, at, errors) {
@@ -197,21 +200,37 @@
     // Released hours: capacity, not cash.
     var gross = q !== null && need('released', [[h, 'baseline.hours_per_unit']]) ? q * h : null;
     if (q === null) missing.released = (missing.released || []).concat(missing.capacity || []);
+    // Support time is total for capacity. For hours and allocated cost it is split once: the share done by staff already
+    // paid is internal time (valued at the loaded labour cost, deducted from released internal hours); the rest is
+    // covered by the new staffing cash, counted once as cash.
     var supportHours = q !== null ? q * s : null;
-    var net = gross !== null ? gross - supportHours : null;
+    var share = p('support.internal_share');
+    var internalHours = null;
+    if (supportHours !== null) {
+      if (s === 0) internalHours = 0;
+      else if (need('support_split', [[share, sp('support.internal_share')]])) internalHours = supportHours * share;
+    }
+    var net = gross !== null && internalHours !== null ? gross - internalHours : null;
+    if (gross !== null && internalHours === null) missing.released = (missing.released || []).concat(missing.support_split || []);
 
     // Annual cash flows (steady state). Om holds only incremental project cash.
     var opex = [p('operation.software'), p('operation.maintenance'), p('operation.energy'), p('operation.other')];
     var opexPaths = ['operation.software', 'operation.maintenance', 'operation.energy', 'operation.other'].map(sp);
     var staff = p('support.incremental_staffing');
     var cashPairs = opex.map(function (v, i) { return [v, opexPaths[i]]; }).concat([[staff, sp('support.incremental_staffing')]]);
-    var I0 = null, annualFees = 0, allocation = null, allocationBasis = '';
+    var I0 = null, annualFees = 0, allocation = null, allocationBasis = '', deposit = 0, refundMonth = null;
     if (kind === 'purchase') {
       var eq = p('purchase.equipment'), su = p('purchase.setup'), oi = p('purchase.other_initial'), life = p('purchase.useful_life_years');
       var residual = p('purchase.residual_value');
       if (need('cash', [[eq, sp('purchase.equipment')], [su, sp('purchase.setup')], [oi, sp('purchase.other_initial')]])) I0 = eq + su + oi;
       if (residual === null) excluded.push(sp('purchase.residual_value'));
-      if (p('purchase.refundable_deposit') !== null) notes.push('The refundable deposit is cash returned later: it is not part of the initial cost or the allocated cost.');
+      deposit = p('purchase.refundable_deposit');
+      if (deposit !== null && deposit > 0) {
+        refundMonth = p('purchase.deposit_refund_month');
+        need('cash', [[refundMonth, sp('purchase.deposit_refund_month')]]);
+        notes.push('The refundable deposit is paid at the start and returned in month ' + (refundMonth === null ? '(not entered)' : refundMonth) + ': it changes cash required and recovery, not cost, ROI or the allocated cost per task.');
+      } else deposit = 0;
+      if (residual !== null && residual > 0) notes.push('Residual value lowers the allocated cost per task only. No resale receipt is added to the cash flow in this version.');
       if (I0 !== null && need('allocated', [[life, sp('purchase.useful_life_years')]])) {
         allocation = (I0 - (residual || 0)) / life;
         allocationBasis = 'Straight-line allocation of equipment, setup and other initial costs' + (residual ? ' less residual value' : '') + ' over ' + life + ' years.';
@@ -232,27 +251,38 @@
     if (otherBen === null) excluded.push(sp('economics.other_benefits'));
     if (ramp === null) excluded.push(sp('economics.ramp_months'));
     var Bm = null;
-    if (gross !== null && need('cash', [[real, sp('economics.realization')], [rate, 'baseline.labour_rate']])) Bm = real * gross * rate + (otherBen || 0);
+    if (gross !== null && need('cash', [[real, sp('economics.realization')], [rate, 'baseline.labour_rate']])) {
+      Bm = real * gross * rate + (otherBen || 0);
+      // The realization applies to gross released hours and must already be net of internal support and rework time.
+      if (net !== null && gross > 0 && real * gross > Math.max(net, 0) + 1e-9) notes.push('The cash realization (' + round(real, 2) + ') is higher than the share of released hours left after internal support and rework (' + round(Math.max(net, 0) / gross, 2) + '): payroll cannot fall by time people still spend on the robot. Check that the realization is support-adjusted.');
+    }
     else if (gross === null) missing.cash = (missing.cash || []).concat(missing.released || []);
     need('cash', [[N, 'task.horizon_years']]);
 
     var outAnnual = Bm !== null && Om !== null ? ok(Bm - Om, { benefit: Bm, spending: Om }) : ne('cash');
     var flows = null, outNet = ne('cash'), outRoi = ne('cash'), outPayback = ne('cash');
-    if (Bm !== null && Om !== null && I0 !== null && N !== null) {
-      var cf = cashFlows({ I0: I0, Bm: Bm, Om: Om, months: N * 12, ramp: ramp || 0, replacement: kind === 'purchase' ? p('purchase.replacement') : null, life: kind === 'purchase' ? p('purchase.useful_life_years') : null });
+    if (Bm !== null && Om !== null && I0 !== null && N !== null && (deposit === 0 || refundMonth !== null)) {
+      var cf = cashFlows({ I0: I0, Bm: Bm, Om: Om, months: N * 12, ramp: ramp || 0, replacement: kind === 'purchase' ? p('purchase.replacement') : null, life: kind === 'purchase' ? p('purchase.useful_life_years') : null, deposit: deposit, refundMonth: refundMonth });
       flows = cf.monthly;
-      outNet = ok(cf.cumulative, { total_benefit: cf.sumB, total_spending: cf.sumO, initial: I0 });
+      outNet = ok(cf.cumulative, { total_benefit: cf.sumB, total_spending: cf.sumO, initial: I0, deposit: deposit, deposit_outstanding: cf.depositOutstanding, replacements: cf.replacements });
+      if (cf.depositOutstanding) notes.push('The deposit is not returned within the horizon: net cash includes it as cash still tied up.');
       var denom = I0 + cf.sumO;
       outRoi = denom > 0 ? ok((cf.sumB - I0 - cf.sumO) / denom, { formula: '(sum of benefits - initial cash - sum of incremental spending) / (initial cash + sum of incremental spending)' }) : { status: 'undefined', reason: 'Total incremental cash cost is zero.' };
-      outPayback = payback(I0, flows);
+      outPayback = payback(I0 + deposit, flows);
       if (kind === 'purchase' && p('purchase.useful_life_years') !== null && p('purchase.useful_life_years') < N && p('purchase.replacement') === null) notes.push('The horizon is longer than the useful life and no replacement cost was entered: replacement is not modelled.');
+      if (cf.replacements.length) notes.push('Replacement cash in month' + (cf.replacements.length > 1 ? 's ' : ' ') + cf.replacements.join(', ') + ': each is spent in the month after a useful life ends (life × 12 months, rounded down, plus one).');
     }
 
     // Allocated cost per accepted task (separate from cash flow; depreciation documented, not double counted).
     var outBaseCost = D !== null && h !== null && rate !== null ? (D > 0 ? ok((D * h * rate + (otherBase || 0)) / D) : { status: 'not_estimable', missing: [], reason: 'Demand is zero: no accepted task to divide by.' }) : { status: 'not_estimable', missing: [[D, 'task.demand'], [h, 'baseline.hours_per_unit'], [rate, 'baseline.labour_rate']].filter(function (x) { return x[0] === null; }).map(function (x) { return x[1]; }) };
     var robotShare = null;
-    if (allocation !== null && q !== null && rate !== null && need('allocated', cashPairs)) robotShare = allocation + opex.reduce(function (a, b) { return a + b; }, 0) + staff + supportHours * rate;
-    else { if (rate === null) need('allocated', [[rate, 'baseline.labour_rate']]); if (q === null) missing.allocated = (missing.allocated || []).concat(missing.capacity || []); }
+    if (allocation !== null && q !== null && rate !== null && internalHours !== null && need('allocated', cashPairs)) robotShare = allocation + opex.reduce(function (a, b) { return a + b; }, 0) + staff + internalHours * rate;
+    else {
+      if (rate === null) need('allocated', [[rate, 'baseline.labour_rate']]);
+      if (q === null) missing.allocated = (missing.allocated || []).concat(missing.capacity || []);
+      if (q !== null && internalHours === null) missing.allocated = (missing.allocated || []).concat(missing.support_split || []);
+      need('allocated', cashPairs);
+    }
     var outRobotCost = robotShare === null ? ne('allocated') : (q > 0 ? ok(robotShare / q, { annual: robotShare }) : { status: 'not_estimable', missing: [], reason: 'No accepted output: the cost per accepted task cannot be divided.' });
     var outTotalCost;
     if (robotShare !== null && h !== null && D !== null) outTotalCost = D > 0 ? ok((robotShare + fallback * h * rate + (otherBase || 0)) / D, { annual: robotShare + fallback * h * rate + (otherBase || 0) }) : { status: 'not_estimable', missing: [], reason: 'Demand is zero: no accepted task to divide by.' };
@@ -260,13 +290,13 @@
 
     // One-variable sensitivity: realization only. It changes cash benefits, never technical output.
     var sensitivity = [];
-    if (gross !== null && Om !== null && I0 !== null && N !== null && rate !== null) {
+    if (gross !== null && Om !== null && I0 !== null && N !== null && rate !== null && (deposit === 0 || refundMonth !== null)) {
       [['low', p('economics.realization_low')], ['base', real], ['high', p('economics.realization_high')]].forEach(function (x) {
         if (x[1] === null) return;
         var b = x[1] * gross * rate + (otherBen || 0);
-        var cf2 = cashFlows({ I0: I0, Bm: b, Om: Om, months: N * 12, ramp: ramp || 0, replacement: kind === 'purchase' ? p('purchase.replacement') : null, life: kind === 'purchase' ? p('purchase.useful_life_years') : null });
+        var cf2 = cashFlows({ I0: I0, Bm: b, Om: Om, months: N * 12, ramp: ramp || 0, replacement: kind === 'purchase' ? p('purchase.replacement') : null, life: kind === 'purchase' ? p('purchase.useful_life_years') : null, deposit: deposit, refundMonth: refundMonth });
         var d = I0 + cf2.sumO;
-        sensitivity.push({ case: x[0], realization: x[1], annual_net_cash: b - Om, net_cash_over_horizon: cf2.cumulative, roi: d > 0 ? (cf2.sumB - I0 - cf2.sumO) / d : null, recovery: payback(I0, cf2.monthly) });
+        sensitivity.push({ case: x[0], realization: x[1], annual_net_cash: b - Om, net_cash_over_horizon: cf2.cumulative, roi: d > 0 ? (cf2.sumB - I0 - cf2.sumO) / d : null, recovery: payback(I0 + deposit, cf2.monthly) });
       });
     }
 
@@ -276,7 +306,7 @@
         supported_capacity: outCapacity,
         demand_served_by_baseline: fallback === null ? ne('capacity') : ok(fallback),
         gross_released_hours: gross === null ? ne('released') : ok(gross),
-        support_and_rework_hours: supportHours === null ? ne('capacity') : ok(supportHours),
+        support_and_rework_hours: supportHours === null ? ne('capacity') : ok(supportHours, { internal: internalHours, new_staff: internalHours === null ? null : supportHours - internalHours }),
         net_released_internal_hours: net === null ? ne('released') : ok(net),
         annual_net_cash: outAnnual,
         net_cash_over_horizon: outNet,
@@ -287,6 +317,7 @@
         total_cost_per_accepted_task: outTotalCost,
       },
       initial_cash: I0,
+      initial_cash_required: I0 === null ? null : I0 + deposit,
       allocation_basis: allocationBasis,
       monthly_cash_flow: flows,
       sensitivity: sensitivity,
@@ -296,22 +327,28 @@
     };
   }
 
+  // Monthly cash. Replacement rule: each useful life ends at life × 12 months; its replacement cash is spent in the month
+  // after that point (rounded down, plus one), when that month is inside the horizon. A refundable deposit is paid with
+  // the initial cash and returned in its refund month; it is cash, not cost, so it stays out of the benefit and spending
+  // sums that ROI uses.
   function cashFlows(o) {
-    var monthly = [], cum = -o.I0, sumB = 0, sumO = 0;
+    var monthly = [], dep = o.deposit || 0, cum = -o.I0 - dep, sumB = 0, sumO = 0, replacements = [];
+    var replaceAt = {};
+    if (o.replacement && o.life) for (var k = 1; k * o.life * 12 < o.months; k++) { var at = Math.floor(k * o.life * 12 + 1e-9) + 1; if (at <= o.months) { replaceAt[at] = (replaceAt[at] || 0) + 1; replacements.push(at); } }
     for (var m = 1; m <= o.months; m++) {
       var b = m <= o.ramp ? 0 : o.Bm / 12;
-      var spend = o.Om / 12;
-      if (o.replacement && o.life) { var at = o.life * 12; if (m > 1 && Math.abs(((m - 1) % at)) < 1e-9 && m - 1 >= at) spend += o.replacement; }
-      sumB += b; sumO += spend; cum += b - spend;
-      monthly.push({ month: m, benefit: b, spending: spend, net: b - spend, cumulative: cum });
+      var spend = o.Om / 12 + (replaceAt[m] ? replaceAt[m] * o.replacement : 0);
+      var refund = dep && o.refundMonth === m ? dep : 0;
+      sumB += b; sumO += spend; cum += b - spend + refund;
+      monthly.push({ month: m, benefit: b, spending: spend, deposit_refund: refund, net: b - spend + refund, cumulative: cum });
     }
-    return { monthly: monthly, cumulative: cum, sumB: sumB, sumO: sumO };
+    return { monthly: monthly, cumulative: cum, sumB: sumB, sumO: sumO, replacements: replacements, depositOutstanding: !!dep && !(o.refundMonth >= 1 && o.refundMonth <= o.months) };
   }
 
   // First crossing of cumulative cash through zero, interpolated within the month (uniform flow assumed and labelled).
-  function payback(I0, monthly) {
-    if (I0 === 0) return { status: 'no_initial_capital' };
-    var prev = -I0;
+  function payback(initial, monthly) {
+    if (initial === 0) return { status: 'no_initial_capital' };
+    var prev = -initial;
     for (var i = 0; i < monthly.length; i++) {
       var cur = monthly[i].cumulative;
       if (cur >= 0 && prev < 0) return { status: 'recovered', value: i + (-prev) / monthly[i].net, unit: 'months', approximation: 'Interpolated within the month, assuming a uniform cash flow in that month.' };

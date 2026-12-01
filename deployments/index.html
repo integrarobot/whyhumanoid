@@ -120,21 +120,21 @@
 <div class="econ-guide">
 <article><h3>1. Start from one accepted task</h3><p>Define the unit of work, what counts as accepted, the yearly demand, the period and the currency. Every option, including today’s process and non-humanoid automation, must serve the same demand under the same criteria.</p><p class="econ-formula">Cost per accepted task = attributable costs for the period / accepted tasks in the period</p><p>No accepted output means no ratio: the result is not estimable, never a guess.</p></article>
 <article><h3>2. Count capacity once</h3><p>Either enter the accepted units per scheduled hour you have observed, or build capacity from its factors: scheduled hours × availability × productive use × attempts per hour × accepted fraction. Count each loss once. Capacity cannot exceed demand.</p><p>People’s supervision, remote help, resets and rework can limit what a robot delivers; a staffing ratio never creates output. Demand the robot does not serve is delivered by today’s process and costed in the scenario.</p></article>
-<article><h3>3. Count every cost, once</h3><p>Purchase: equipment, integration, setup, training, safety work and site changes, allocated over a useful life. Robots as a service: setup and recurring fees, plus only the costs they do not include. Both: software and AI, maintenance, energy, insurance and new staff.</p><p>Cash flow counts initial cash when it is spent; cost per task allocates it. A refundable deposit is not a cost.</p></article>
-<article><h3>4. Released hours are not savings</h3><p>Hours the robot takes over are capacity: <b>net released hours</b> subtract the support and rework it needs, and can be negative. They become cash only when spending actually falls: fewer hires, less overtime or agency work. The calculator asks for that cash realization explicitly and keeps other benefits separate.</p></article>
-<article><h3>5. Read results as scenarios</h3><p>Results depend entirely on your inputs. Scenario ROI is net benefit divided by total incremental cash cost over the horizon; recovery is the month cumulative cash turns positive. VAT, taxes, financing and discounting are excluded; residual value and replacements count only if you enter them.</p><p>A positive result does not establish technical or safety feasibility. Test it in stages, as in <a href="#agente-outcomes">AGENTE: Evaluate and evolve</a>.</p></article>
+<article><h3>3. Count every cost, once</h3><p>Purchase: equipment, integration, setup, training, safety work and site changes, allocated over a useful life. Robots as a service: setup and recurring fees, plus only the costs they do not include. Both: software and AI, maintenance, energy, insurance and new staff.</p><p>Support time counts once: time from people already paid is an allocated cost, and new staff are a cash cost. Cash flow counts initial cash when it is spent; cost per task allocates it. A refundable deposit is cash tied up until it is returned, not a cost.</p></article>
+<article><h3>4. Released hours are not savings</h3><p>Hours the robot takes over are capacity: <b>net released hours</b> subtract the support and rework existing staff still do, and can be negative. They become cash only when spending actually falls: fewer hires, less overtime or agency work. The calculator asks for that cash realization explicitly, already adjusted for support time, and keeps other benefits separate.</p></article>
+<article><h3>5. Read results as scenarios</h3><p>Results depend entirely on your inputs. Scenario ROI is net benefit divided by total incremental cash cost over the horizon; recovery is the month cumulative cash turns positive. VAT, taxes, financing and discounting are excluded. Replacements count only if you enter them; residual value lowers the allocated cost per task but adds no resale cash.</p><p>A positive result does not establish technical or safety feasibility. Test it in stages, as in <a href="#agente-outcomes">AGENTE: Evaluate and evolve</a>.</p></article>
 </div>
 <details class="econ-calc" id="economics-calculator">
 <summary><span>Open the ROI calculator</span><small>Two editable scenarios, purchase or robots as a service, with JSON export</small></summary>
 <p class="econ-nojs" data-econ-nojs>The calculator needs JavaScript. The guide and formulas above work without it.</p>
 <form class="econ-form" id="econ-form" hidden novalidate aria-describedby="econ-form-note">
-<p class="econ-note" id="econ-form-note">Start empty, or load a fictional example. Unknown values stay blank: outputs that need them say what is missing. Each value can carry its basis (measured, quoted, vendor claim, your assumption or illustrative) and a source.</p>
+<p class="econ-note" id="econ-form-note">Start empty, or load a fictional example. Unknown values stay blank: outputs that need them say what is missing. Each value can carry its basis (measured, quoted, vendor claim, your assumption or illustrative), a source, a date, conditions and a range.</p>
 <div class="econ-actions"><button type="button" data-econ-action="example">Load fictional example</button><button type="button" data-econ-action="clear">Clear all</button><button type="button" data-econ-action="export">Download JSON</button><label class="econ-file">Import JSON<input type="file" accept="application/json,.json" data-econ-action="import"></label></div>
 <div class="econ-errors" id="econ-errors" role="alert" hidden></div>
 <fieldset class="econ-group econ-task"><legend>Task and today’s process</legend>
-<div class="econ-field econ-text"><label for="econ-task-name">Task</label><input id="econ-task-name" type="text" maxlength="500" placeholder="e.g. move totes from inbound to picking" data-econ-task="name"></div>
-<div class="econ-field econ-text"><label for="econ-task-unit">Unit of work</label><input id="econ-task-unit" type="text" maxlength="500" placeholder="e.g. tote" data-econ-task="unit"></div>
-<div class="econ-field econ-text"><label for="econ-task-acceptance">Acceptance criteria</label><input id="econ-task-acceptance" type="text" maxlength="500" placeholder="e.g. placed in the right slot, undamaged, within 10 minutes" data-econ-task="acceptance"></div>
+<div class="econ-field econ-text"><label for="econ-task-name">Task</label><input id="econ-task-name" type="text" maxlength="500" placeholder="e.g. visual inspection of one assembly" data-econ-task="name"></div>
+<div class="econ-field econ-text"><label for="econ-task-unit">Unit of work</label><input id="econ-task-unit" type="text" maxlength="500" placeholder="e.g. inspected assembly" data-econ-task="unit"></div>
+<div class="econ-field econ-text"><label for="econ-task-acceptance">Acceptance criteria</label><input id="econ-task-acceptance" type="text" maxlength="500" placeholder="e.g. inspection complete, result recorded, defects flagged correctly" data-econ-task="acceptance"></div>
 <div class="econ-field econ-text"><label for="econ-currency">Currency</label><input id="econ-currency" type="text" maxlength="3" value="EUR" autocapitalize="characters" pattern="[A-Z]{3}" aria-describedby="econ-currency-h" data-econ-currency><p class="econ-help" id="econ-currency-h">Three-letter code. Every amount uses it; nothing is converted.</p></div>
 <div class="econ-field" data-path="task.demand" data-scope="task">
 <label for="econ-task-demand">Eligible demand</label>
@@ -143,7 +143,11 @@
 <p class="econ-err" id="econ-task-demand-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-task-demand-b">Basis</label><select id="econ-task-demand-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-task-demand-s">Source, date or conditions</label><input id="econ-task-demand-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-task-demand-s">Source or reference</label><input id="econ-task-demand-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-task-demand-d">Date</label><input id="econ-task-demand-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-task-demand-c">Conditions</label><input id="econ-task-demand-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-task-demand-lo">Range, low</label><input id="econ-task-demand-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-task-demand-hi">Range, high</label><input id="econ-task-demand-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="task.horizon_years" data-scope="task">
 <label for="econ-task-horizon_years">Analysis horizon</label>
@@ -152,7 +156,11 @@
 <p class="econ-err" id="econ-task-horizon_years-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-task-horizon_years-b">Basis</label><select id="econ-task-horizon_years-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-task-horizon_years-s">Source, date or conditions</label><input id="econ-task-horizon_years-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-task-horizon_years-s">Source or reference</label><input id="econ-task-horizon_years-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-task-horizon_years-d">Date</label><input id="econ-task-horizon_years-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-task-horizon_years-c">Conditions</label><input id="econ-task-horizon_years-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-task-horizon_years-lo">Range, low</label><input id="econ-task-horizon_years-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-task-horizon_years-hi">Range, high</label><input id="econ-task-horizon_years-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="baseline.hours_per_unit" data-scope="base">
 <label for="econ-baseline-hours_per_unit">Hours per accepted unit today</label>
@@ -161,7 +169,11 @@
 <p class="econ-err" id="econ-baseline-hours_per_unit-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-baseline-hours_per_unit-b">Basis</label><select id="econ-baseline-hours_per_unit-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-baseline-hours_per_unit-s">Source, date or conditions</label><input id="econ-baseline-hours_per_unit-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-baseline-hours_per_unit-s">Source or reference</label><input id="econ-baseline-hours_per_unit-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-baseline-hours_per_unit-d">Date</label><input id="econ-baseline-hours_per_unit-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-baseline-hours_per_unit-c">Conditions</label><input id="econ-baseline-hours_per_unit-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-baseline-hours_per_unit-lo">Range, low</label><input id="econ-baseline-hours_per_unit-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-baseline-hours_per_unit-hi">Range, high</label><input id="econ-baseline-hours_per_unit-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="baseline.labour_rate" data-scope="base">
 <label for="econ-baseline-labour_rate">Loaded labour cost</label>
@@ -170,7 +182,11 @@
 <p class="econ-err" id="econ-baseline-labour_rate-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-baseline-labour_rate-b">Basis</label><select id="econ-baseline-labour_rate-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-baseline-labour_rate-s">Source, date or conditions</label><input id="econ-baseline-labour_rate-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-baseline-labour_rate-s">Source or reference</label><input id="econ-baseline-labour_rate-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-baseline-labour_rate-d">Date</label><input id="econ-baseline-labour_rate-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-baseline-labour_rate-c">Conditions</label><input id="econ-baseline-labour_rate-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-baseline-labour_rate-lo">Range, low</label><input id="econ-baseline-labour_rate-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-baseline-labour_rate-hi">Range, high</label><input id="econ-baseline-labour_rate-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="baseline.other_costs" data-scope="base">
 <label for="econ-baseline-other_costs">Other attributable costs today <span class="econ-opt">optional</span></label>
@@ -179,7 +195,11 @@
 <p class="econ-err" id="econ-baseline-other_costs-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-baseline-other_costs-b">Basis</label><select id="econ-baseline-other_costs-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-baseline-other_costs-s">Source, date or conditions</label><input id="econ-baseline-other_costs-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-baseline-other_costs-s">Source or reference</label><input id="econ-baseline-other_costs-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-baseline-other_costs-d">Date</label><input id="econ-baseline-other_costs-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-baseline-other_costs-c">Conditions</label><input id="econ-baseline-other_costs-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-baseline-other_costs-lo">Range, low</label><input id="econ-baseline-other_costs-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-baseline-other_costs-hi">Range, high</label><input id="econ-baseline-other_costs-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div>
 </fieldset>
@@ -193,7 +213,11 @@
 <p class="econ-err" id="econ-A-capacity-hours-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-capacity-hours-b">Basis</label><select id="econ-A-capacity-hours-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-capacity-hours-s">Source, date or conditions</label><input id="econ-A-capacity-hours-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-capacity-hours-s">Source or reference</label><input id="econ-A-capacity-hours-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-capacity-hours-d">Date</label><input id="econ-A-capacity-hours-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-capacity-hours-c">Conditions</label><input id="econ-A-capacity-hours-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-capacity-hours-lo">Range, low</label><input id="econ-A-capacity-hours-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-capacity-hours-hi">Range, high</label><input id="econ-A-capacity-hours-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="factored" data-path="capacity.availability" data-scope="A">
 <label for="econ-A-capacity-availability">Availability (A)</label>
@@ -202,7 +226,11 @@
 <p class="econ-err" id="econ-A-capacity-availability-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-capacity-availability-b">Basis</label><select id="econ-A-capacity-availability-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-capacity-availability-s">Source, date or conditions</label><input id="econ-A-capacity-availability-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-capacity-availability-s">Source or reference</label><input id="econ-A-capacity-availability-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-capacity-availability-d">Date</label><input id="econ-A-capacity-availability-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-capacity-availability-c">Conditions</label><input id="econ-A-capacity-availability-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-capacity-availability-lo">Range, low</label><input id="econ-A-capacity-availability-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-capacity-availability-hi">Range, high</label><input id="econ-A-capacity-availability-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="factored" data-path="capacity.use" data-scope="A">
 <label for="econ-A-capacity-use">Productive use of available time (U)</label>
@@ -211,7 +239,11 @@
 <p class="econ-err" id="econ-A-capacity-use-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-capacity-use-b">Basis</label><select id="econ-A-capacity-use-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-capacity-use-s">Source, date or conditions</label><input id="econ-A-capacity-use-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-capacity-use-s">Source or reference</label><input id="econ-A-capacity-use-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-capacity-use-d">Date</label><input id="econ-A-capacity-use-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-capacity-use-c">Conditions</label><input id="econ-A-capacity-use-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-capacity-use-lo">Range, low</label><input id="econ-A-capacity-use-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-capacity-use-hi">Range, high</label><input id="econ-A-capacity-use-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="factored" data-path="capacity.attempts_per_hour" data-scope="A">
 <label for="econ-A-capacity-attempts_per_hour">Attempts per productive hour (R)</label>
@@ -220,7 +252,11 @@
 <p class="econ-err" id="econ-A-capacity-attempts_per_hour-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-capacity-attempts_per_hour-b">Basis</label><select id="econ-A-capacity-attempts_per_hour-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-capacity-attempts_per_hour-s">Source, date or conditions</label><input id="econ-A-capacity-attempts_per_hour-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-capacity-attempts_per_hour-s">Source or reference</label><input id="econ-A-capacity-attempts_per_hour-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-capacity-attempts_per_hour-d">Date</label><input id="econ-A-capacity-attempts_per_hour-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-capacity-attempts_per_hour-c">Conditions</label><input id="econ-A-capacity-attempts_per_hour-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-capacity-attempts_per_hour-lo">Range, low</label><input id="econ-A-capacity-attempts_per_hour-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-capacity-attempts_per_hour-hi">Range, high</label><input id="econ-A-capacity-attempts_per_hour-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="factored" data-path="capacity.accepted_fraction" data-scope="A">
 <label for="econ-A-capacity-accepted_fraction">Accepted fraction (Y)</label>
@@ -229,7 +265,11 @@
 <p class="econ-err" id="econ-A-capacity-accepted_fraction-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-capacity-accepted_fraction-b">Basis</label><select id="econ-A-capacity-accepted_fraction-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-capacity-accepted_fraction-s">Source, date or conditions</label><input id="econ-A-capacity-accepted_fraction-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-capacity-accepted_fraction-s">Source or reference</label><input id="econ-A-capacity-accepted_fraction-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-capacity-accepted_fraction-d">Date</label><input id="econ-A-capacity-accepted_fraction-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-capacity-accepted_fraction-c">Conditions</label><input id="econ-A-capacity-accepted_fraction-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-capacity-accepted_fraction-lo">Range, low</label><input id="econ-A-capacity-accepted_fraction-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-capacity-accepted_fraction-hi">Range, high</label><input id="econ-A-capacity-accepted_fraction-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="observed" data-path="capacity.accepted_per_hour" data-scope="A">
 <label for="econ-A-capacity-accepted_per_hour">Observed accepted units per scheduled hour</label>
@@ -238,16 +278,37 @@
 <p class="econ-err" id="econ-A-capacity-accepted_per_hour-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-capacity-accepted_per_hour-b">Basis</label><select id="econ-A-capacity-accepted_per_hour-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-capacity-accepted_per_hour-s">Source, date or conditions</label><input id="econ-A-capacity-accepted_per_hour-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-capacity-accepted_per_hour-s">Source or reference</label><input id="econ-A-capacity-accepted_per_hour-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-capacity-accepted_per_hour-d">Date</label><input id="econ-A-capacity-accepted_per_hour-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-capacity-accepted_per_hour-c">Conditions</label><input id="econ-A-capacity-accepted_per_hour-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-capacity-accepted_per_hour-lo">Range, low</label><input id="econ-A-capacity-accepted_per_hour-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-capacity-accepted_per_hour-hi">Range, high</label><input id="econ-A-capacity-accepted_per_hour-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="support"><legend>Human support</legend><p class="econ-intro">People’s time and new staff the scenario needs. Support can limit capacity; it never adds output.</p><div class="econ-field econ-text"><label for="econ-A-notes">Response and queue constraints <span class="econ-opt">optional</span></label><textarea id="econ-A-notes" rows="2" maxlength="1000" data-econ-notes></textarea></div><div class="econ-field" data-path="support.hours_per_unit" data-scope="A">
 <label for="econ-A-support-hours_per_unit">Support and rework hours per accepted unit</label>
 <div class="econ-in"><input id="econ-A-support-hours_per_unit" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-A-support-hours_per_unit-h econ-A-support-hours_per_unit-e"><span class="econ-unit">h/unit</span></div>
-<p class="econ-help" id="econ-A-support-hours_per_unit-h">People’s time per accepted unit: supervision, remote help, resets and rework. Enter 0 only if none is needed.</p>
+<p class="econ-help" id="econ-A-support-hours_per_unit-h">All people’s time per accepted unit, whoever provides it: supervision, remote help, resets and rework. It limits capacity. Enter 0 only if none is needed.</p>
 <p class="econ-err" id="econ-A-support-hours_per_unit-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-support-hours_per_unit-b">Basis</label><select id="econ-A-support-hours_per_unit-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-support-hours_per_unit-s">Source, date or conditions</label><input id="econ-A-support-hours_per_unit-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-support-hours_per_unit-s">Source or reference</label><input id="econ-A-support-hours_per_unit-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-support-hours_per_unit-d">Date</label><input id="econ-A-support-hours_per_unit-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-support-hours_per_unit-c">Conditions</label><input id="econ-A-support-hours_per_unit-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-support-hours_per_unit-lo">Range, low</label><input id="econ-A-support-hours_per_unit-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-support-hours_per_unit-hi">Range, high</label><input id="econ-A-support-hours_per_unit-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
+</div></details>
+</div><div class="econ-field" data-path="support.internal_share" data-scope="A">
+<label for="econ-A-support-internal_share">Share of support time from staff already paid</label>
+<div class="econ-in"><input id="econ-A-support-internal_share" type="number" inputmode="decimal" step="0.01" min="0" max="1" data-econ-value aria-describedby="econ-A-support-internal_share-h econ-A-support-internal_share-e"><span class="econ-unit">fraction</span></div>
+<p class="econ-help" id="econ-A-support-internal_share-h">Share of that support time done by staff already paid (0 to 1). It is valued at the loaded labour cost and deducted from released hours. The rest is done by new staff paid from the staffing cash below.</p>
+<p class="econ-err" id="econ-A-support-internal_share-e" data-econ-error hidden></p>
+<details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
+<label for="econ-A-support-internal_share-b">Basis</label><select id="econ-A-support-internal_share-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
+<label for="econ-A-support-internal_share-s">Source or reference</label><input id="econ-A-support-internal_share-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-support-internal_share-d">Date</label><input id="econ-A-support-internal_share-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-support-internal_share-c">Conditions</label><input id="econ-A-support-internal_share-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-support-internal_share-lo">Range, low</label><input id="econ-A-support-internal_share-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-support-internal_share-hi">Range, high</label><input id="econ-A-support-internal_share-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="support.available_hours" data-scope="A">
 <label for="econ-A-support-available_hours">Support hours available <span class="econ-opt">optional</span></label>
@@ -256,16 +317,24 @@
 <p class="econ-err" id="econ-A-support-available_hours-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-support-available_hours-b">Basis</label><select id="econ-A-support-available_hours-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-support-available_hours-s">Source, date or conditions</label><input id="econ-A-support-available_hours-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-support-available_hours-s">Source or reference</label><input id="econ-A-support-available_hours-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-support-available_hours-d">Date</label><input id="econ-A-support-available_hours-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-support-available_hours-c">Conditions</label><input id="econ-A-support-available_hours-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-support-available_hours-lo">Range, low</label><input id="econ-A-support-available_hours-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-support-available_hours-hi">Range, high</label><input id="econ-A-support-available_hours-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="support.incremental_staffing" data-scope="A">
 <label for="econ-A-support-incremental_staffing">New staffing cash</label>
 <div class="econ-in"><input id="econ-A-support-incremental_staffing" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-A-support-incremental_staffing-h econ-A-support-incremental_staffing-e"><span class="econ-unit"><span data-econ-cur>EUR</span>/year</span></div>
-<p class="econ-help" id="econ-A-support-incremental_staffing-h">New cash spent on staff for this project. Time of people already paid goes in support hours, not here.</p>
+<p class="econ-help" id="econ-A-support-incremental_staffing-h">New cash per year for staff hired for this project, including the support time not done by existing staff. Counted once, as cash.</p>
 <p class="econ-err" id="econ-A-support-incremental_staffing-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-support-incremental_staffing-b">Basis</label><select id="econ-A-support-incremental_staffing-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-support-incremental_staffing-s">Source, date or conditions</label><input id="econ-A-support-incremental_staffing-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-support-incremental_staffing-s">Source or reference</label><input id="econ-A-support-incremental_staffing-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-support-incremental_staffing-d">Date</label><input id="econ-A-support-incremental_staffing-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-support-incremental_staffing-c">Conditions</label><input id="econ-A-support-incremental_staffing-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-support-incremental_staffing-lo">Range, low</label><input id="econ-A-support-incremental_staffing-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-support-incremental_staffing-hi">Range, high</label><input id="econ-A-support-incremental_staffing-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="purchase" data-econ-kind="purchase"><legend>Purchase costs</legend><p class="econ-intro">Initial cash and how it is allocated per task.</p><div class="econ-field" data-path="purchase.equipment" data-scope="A">
 <label for="econ-A-purchase-equipment">Equipment</label>
@@ -274,7 +343,11 @@
 <p class="econ-err" id="econ-A-purchase-equipment-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-purchase-equipment-b">Basis</label><select id="econ-A-purchase-equipment-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-purchase-equipment-s">Source, date or conditions</label><input id="econ-A-purchase-equipment-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-purchase-equipment-s">Source or reference</label><input id="econ-A-purchase-equipment-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-purchase-equipment-d">Date</label><input id="econ-A-purchase-equipment-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-purchase-equipment-c">Conditions</label><input id="econ-A-purchase-equipment-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-purchase-equipment-lo">Range, low</label><input id="econ-A-purchase-equipment-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-purchase-equipment-hi">Range, high</label><input id="econ-A-purchase-equipment-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.setup" data-scope="A">
 <label for="econ-A-purchase-setup">Integration, setup and commissioning</label>
@@ -283,7 +356,11 @@
 <p class="econ-err" id="econ-A-purchase-setup-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-purchase-setup-b">Basis</label><select id="econ-A-purchase-setup-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-purchase-setup-s">Source, date or conditions</label><input id="econ-A-purchase-setup-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-purchase-setup-s">Source or reference</label><input id="econ-A-purchase-setup-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-purchase-setup-d">Date</label><input id="econ-A-purchase-setup-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-purchase-setup-c">Conditions</label><input id="econ-A-purchase-setup-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-purchase-setup-lo">Range, low</label><input id="econ-A-purchase-setup-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-purchase-setup-hi">Range, high</label><input id="econ-A-purchase-setup-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.other_initial" data-scope="A">
 <label for="econ-A-purchase-other_initial">Training, safety work and site changes</label>
@@ -292,43 +369,76 @@
 <p class="econ-err" id="econ-A-purchase-other_initial-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-purchase-other_initial-b">Basis</label><select id="econ-A-purchase-other_initial-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-purchase-other_initial-s">Source, date or conditions</label><input id="econ-A-purchase-other_initial-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-purchase-other_initial-s">Source or reference</label><input id="econ-A-purchase-other_initial-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-purchase-other_initial-d">Date</label><input id="econ-A-purchase-other_initial-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-purchase-other_initial-c">Conditions</label><input id="econ-A-purchase-other_initial-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-purchase-other_initial-lo">Range, low</label><input id="econ-A-purchase-other_initial-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-purchase-other_initial-hi">Range, high</label><input id="econ-A-purchase-other_initial-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.refundable_deposit" data-scope="A">
 <label for="econ-A-purchase-refundable_deposit">Refundable deposit <span class="econ-opt">optional</span></label>
 <div class="econ-in"><input id="econ-A-purchase-refundable_deposit" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-A-purchase-refundable_deposit-h econ-A-purchase-refundable_deposit-e"><span class="econ-unit"><span data-econ-cur>EUR</span></span></div>
-<p class="econ-help" id="econ-A-purchase-refundable_deposit-h">Optional. Shown apart: cash returned later is not a cost.</p>
+<p class="econ-help" id="econ-A-purchase-refundable_deposit-h">Optional. Paid with the initial cash and returned in its refund month: it changes cash required and recovery, not cost or ROI.</p>
 <p class="econ-err" id="econ-A-purchase-refundable_deposit-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-purchase-refundable_deposit-b">Basis</label><select id="econ-A-purchase-refundable_deposit-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-purchase-refundable_deposit-s">Source, date or conditions</label><input id="econ-A-purchase-refundable_deposit-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-purchase-refundable_deposit-s">Source or reference</label><input id="econ-A-purchase-refundable_deposit-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-purchase-refundable_deposit-d">Date</label><input id="econ-A-purchase-refundable_deposit-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-purchase-refundable_deposit-c">Conditions</label><input id="econ-A-purchase-refundable_deposit-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-purchase-refundable_deposit-lo">Range, low</label><input id="econ-A-purchase-refundable_deposit-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-purchase-refundable_deposit-hi">Range, high</label><input id="econ-A-purchase-refundable_deposit-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
+</div></details>
+</div><div class="econ-field" data-path="purchase.deposit_refund_month" data-scope="A">
+<label for="econ-A-purchase-deposit_refund_month">Month the deposit is refunded <span class="econ-opt">optional</span></label>
+<div class="econ-in"><input id="econ-A-purchase-deposit_refund_month" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-A-purchase-deposit_refund_month-h econ-A-purchase-deposit_refund_month-e"><span class="econ-unit">months</span></div>
+<p class="econ-help" id="econ-A-purchase-deposit_refund_month-h">Needed with a deposit. Month of the horizon when it is returned; a later month leaves it outstanding.</p>
+<p class="econ-err" id="econ-A-purchase-deposit_refund_month-e" data-econ-error hidden></p>
+<details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
+<label for="econ-A-purchase-deposit_refund_month-b">Basis</label><select id="econ-A-purchase-deposit_refund_month-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
+<label for="econ-A-purchase-deposit_refund_month-s">Source or reference</label><input id="econ-A-purchase-deposit_refund_month-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-purchase-deposit_refund_month-d">Date</label><input id="econ-A-purchase-deposit_refund_month-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-purchase-deposit_refund_month-c">Conditions</label><input id="econ-A-purchase-deposit_refund_month-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-purchase-deposit_refund_month-lo">Range, low</label><input id="econ-A-purchase-deposit_refund_month-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-purchase-deposit_refund_month-hi">Range, high</label><input id="econ-A-purchase-deposit_refund_month-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.useful_life_years" data-scope="A">
 <label for="econ-A-purchase-useful_life_years">Useful life</label>
 <div class="econ-in"><input id="econ-A-purchase-useful_life_years" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-A-purchase-useful_life_years-h econ-A-purchase-useful_life_years-e"><span class="econ-unit">years</span></div>
-<p class="econ-help" id="econ-A-purchase-useful_life_years-h">Years over which the initial cost is allocated per task.</p>
+<p class="econ-help" id="econ-A-purchase-useful_life_years-h">Years over which the initial cost is allocated per task. Fractions are allowed.</p>
 <p class="econ-err" id="econ-A-purchase-useful_life_years-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-purchase-useful_life_years-b">Basis</label><select id="econ-A-purchase-useful_life_years-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-purchase-useful_life_years-s">Source, date or conditions</label><input id="econ-A-purchase-useful_life_years-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-purchase-useful_life_years-s">Source or reference</label><input id="econ-A-purchase-useful_life_years-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-purchase-useful_life_years-d">Date</label><input id="econ-A-purchase-useful_life_years-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-purchase-useful_life_years-c">Conditions</label><input id="econ-A-purchase-useful_life_years-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-purchase-useful_life_years-lo">Range, low</label><input id="econ-A-purchase-useful_life_years-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-purchase-useful_life_years-hi">Range, high</label><input id="econ-A-purchase-useful_life_years-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.residual_value" data-scope="A">
 <label for="econ-A-purchase-residual_value">Residual value <span class="econ-opt">optional</span></label>
 <div class="econ-in"><input id="econ-A-purchase-residual_value" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-A-purchase-residual_value-h econ-A-purchase-residual_value-e"><span class="econ-unit"><span data-econ-cur>EUR</span></span></div>
-<p class="econ-help" id="econ-A-purchase-residual_value-h">Optional. Blank: excluded and disclosed.</p>
+<p class="econ-help" id="econ-A-purchase-residual_value-h">Optional. Lowers the allocated cost per task only; no resale receipt is added to cash flow in this version.</p>
 <p class="econ-err" id="econ-A-purchase-residual_value-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-purchase-residual_value-b">Basis</label><select id="econ-A-purchase-residual_value-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-purchase-residual_value-s">Source, date or conditions</label><input id="econ-A-purchase-residual_value-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-purchase-residual_value-s">Source or reference</label><input id="econ-A-purchase-residual_value-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-purchase-residual_value-d">Date</label><input id="econ-A-purchase-residual_value-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-purchase-residual_value-c">Conditions</label><input id="econ-A-purchase-residual_value-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-purchase-residual_value-lo">Range, low</label><input id="econ-A-purchase-residual_value-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-purchase-residual_value-hi">Range, high</label><input id="econ-A-purchase-residual_value-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.replacement" data-scope="A">
 <label for="econ-A-purchase-replacement">Replacement at end of useful life <span class="econ-opt">optional</span></label>
 <div class="econ-in"><input id="econ-A-purchase-replacement" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-A-purchase-replacement-h econ-A-purchase-replacement-e"><span class="econ-unit"><span data-econ-cur>EUR</span></span></div>
-<p class="econ-help" id="econ-A-purchase-replacement-h">Optional. Cash at the end of each useful life inside the horizon.</p>
+<p class="econ-help" id="econ-A-purchase-replacement-h">Optional. Spent in the month after each useful life ends (life × 12 months, rounded down, plus one), inside the horizon.</p>
 <p class="econ-err" id="econ-A-purchase-replacement-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-purchase-replacement-b">Basis</label><select id="econ-A-purchase-replacement-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-purchase-replacement-s">Source, date or conditions</label><input id="econ-A-purchase-replacement-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-purchase-replacement-s">Source or reference</label><input id="econ-A-purchase-replacement-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-purchase-replacement-d">Date</label><input id="econ-A-purchase-replacement-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-purchase-replacement-c">Conditions</label><input id="econ-A-purchase-replacement-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-purchase-replacement-lo">Range, low</label><input id="econ-A-purchase-replacement-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-purchase-replacement-hi">Range, high</label><input id="econ-A-purchase-replacement-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="raas" data-econ-kind="raas"><legend>Robots as a service costs</legend><p class="econ-intro">Setup and recurring fees. Enter only costs the fees do not include.</p><div class="econ-field" data-path="raas.setup_fee" data-scope="A">
 <label for="econ-A-raas-setup_fee">Setup fee</label>
@@ -337,7 +447,11 @@
 <p class="econ-err" id="econ-A-raas-setup_fee-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-raas-setup_fee-b">Basis</label><select id="econ-A-raas-setup_fee-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-raas-setup_fee-s">Source, date or conditions</label><input id="econ-A-raas-setup_fee-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-raas-setup_fee-s">Source or reference</label><input id="econ-A-raas-setup_fee-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-raas-setup_fee-d">Date</label><input id="econ-A-raas-setup_fee-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-raas-setup_fee-c">Conditions</label><input id="econ-A-raas-setup_fee-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-raas-setup_fee-lo">Range, low</label><input id="econ-A-raas-setup_fee-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-raas-setup_fee-hi">Range, high</label><input id="econ-A-raas-setup_fee-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="raas.annual_fees" data-scope="A">
 <label for="econ-A-raas-annual_fees">Recurring fees</label>
@@ -346,7 +460,11 @@
 <p class="econ-err" id="econ-A-raas-annual_fees-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-raas-annual_fees-b">Basis</label><select id="econ-A-raas-annual_fees-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-raas-annual_fees-s">Source, date or conditions</label><input id="econ-A-raas-annual_fees-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-raas-annual_fees-s">Source or reference</label><input id="econ-A-raas-annual_fees-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-raas-annual_fees-d">Date</label><input id="econ-A-raas-annual_fees-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-raas-annual_fees-c">Conditions</label><input id="econ-A-raas-annual_fees-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-raas-annual_fees-lo">Range, low</label><input id="econ-A-raas-annual_fees-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-raas-annual_fees-hi">Range, high</label><input id="econ-A-raas-annual_fees-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="raas.minimum_term_years" data-scope="A">
 <label for="econ-A-raas-minimum_term_years">Minimum term <span class="econ-opt">optional</span></label>
@@ -355,7 +473,11 @@
 <p class="econ-err" id="econ-A-raas-minimum_term_years-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-raas-minimum_term_years-b">Basis</label><select id="econ-A-raas-minimum_term_years-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-raas-minimum_term_years-s">Source, date or conditions</label><input id="econ-A-raas-minimum_term_years-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-raas-minimum_term_years-s">Source or reference</label><input id="econ-A-raas-minimum_term_years-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-raas-minimum_term_years-d">Date</label><input id="econ-A-raas-minimum_term_years-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-raas-minimum_term_years-c">Conditions</label><input id="econ-A-raas-minimum_term_years-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-raas-minimum_term_years-lo">Range, low</label><input id="econ-A-raas-minimum_term_years-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-raas-minimum_term_years-hi">Range, high</label><input id="econ-A-raas-minimum_term_years-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="operation"><legend>Operation</legend><p class="econ-intro">Incremental yearly costs, without overlapping services already in fees.</p><div class="econ-field" data-path="operation.software" data-scope="A">
 <label for="econ-A-operation-software">Software and AI</label>
@@ -364,7 +486,11 @@
 <p class="econ-err" id="econ-A-operation-software-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-operation-software-b">Basis</label><select id="econ-A-operation-software-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-operation-software-s">Source, date or conditions</label><input id="econ-A-operation-software-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-operation-software-s">Source or reference</label><input id="econ-A-operation-software-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-operation-software-d">Date</label><input id="econ-A-operation-software-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-operation-software-c">Conditions</label><input id="econ-A-operation-software-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-operation-software-lo">Range, low</label><input id="econ-A-operation-software-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-operation-software-hi">Range, high</label><input id="econ-A-operation-software-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="operation.maintenance" data-scope="A">
 <label for="econ-A-operation-maintenance">Maintenance and support contracts</label>
@@ -373,7 +499,11 @@
 <p class="econ-err" id="econ-A-operation-maintenance-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-operation-maintenance-b">Basis</label><select id="econ-A-operation-maintenance-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-operation-maintenance-s">Source, date or conditions</label><input id="econ-A-operation-maintenance-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-operation-maintenance-s">Source or reference</label><input id="econ-A-operation-maintenance-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-operation-maintenance-d">Date</label><input id="econ-A-operation-maintenance-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-operation-maintenance-c">Conditions</label><input id="econ-A-operation-maintenance-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-operation-maintenance-lo">Range, low</label><input id="econ-A-operation-maintenance-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-operation-maintenance-hi">Range, high</label><input id="econ-A-operation-maintenance-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="operation.energy" data-scope="A">
 <label for="econ-A-operation-energy">Energy and consumables</label>
@@ -382,7 +512,11 @@
 <p class="econ-err" id="econ-A-operation-energy-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-operation-energy-b">Basis</label><select id="econ-A-operation-energy-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-operation-energy-s">Source, date or conditions</label><input id="econ-A-operation-energy-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-operation-energy-s">Source or reference</label><input id="econ-A-operation-energy-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-operation-energy-d">Date</label><input id="econ-A-operation-energy-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-operation-energy-c">Conditions</label><input id="econ-A-operation-energy-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-operation-energy-lo">Range, low</label><input id="econ-A-operation-energy-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-operation-energy-hi">Range, high</label><input id="econ-A-operation-energy-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="operation.other" data-scope="A">
 <label for="econ-A-operation-other">Insurance and other operating costs</label>
@@ -391,16 +525,24 @@
 <p class="econ-err" id="econ-A-operation-other-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-operation-other-b">Basis</label><select id="econ-A-operation-other-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-operation-other-s">Source, date or conditions</label><input id="econ-A-operation-other-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-operation-other-s">Source or reference</label><input id="econ-A-operation-other-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-operation-other-d">Date</label><input id="econ-A-operation-other-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-operation-other-c">Conditions</label><input id="econ-A-operation-other-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-operation-other-lo">Range, low</label><input id="econ-A-operation-other-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-operation-other-hi">Range, high</label><input id="econ-A-operation-other-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="economics"><legend>Cash benefits and sensitivity</legend><p class="econ-intro">What turns released time into cash, and alternative realizations.</p><div class="econ-field" data-path="economics.realization" data-scope="A">
-<label for="econ-A-economics-realization">Cash realization of released labour</label>
+<label for="econ-A-economics-realization">Support-adjusted cash realization</label>
 <div class="econ-in"><input id="econ-A-economics-realization" type="number" inputmode="decimal" step="0.01" min="0" max="1" data-econ-value aria-describedby="econ-A-economics-realization-h econ-A-economics-realization-e"><span class="econ-unit">fraction</span></div>
-<p class="econ-help" id="econ-A-economics-realization-h">Share of released labour cost actually avoided in cash (0 to 1), after reassignment and staffing limits. Explain its basis.</p>
+<p class="econ-help" id="econ-A-economics-realization-h">Support-adjusted: share of the gross released labour cost actually avoided in cash (0 to 1), after internal support and rework time, reassignment and staffing limits. Explain its basis.</p>
 <p class="econ-err" id="econ-A-economics-realization-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-economics-realization-b">Basis</label><select id="econ-A-economics-realization-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-economics-realization-s">Source, date or conditions</label><input id="econ-A-economics-realization-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-economics-realization-s">Source or reference</label><input id="econ-A-economics-realization-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-economics-realization-d">Date</label><input id="econ-A-economics-realization-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-economics-realization-c">Conditions</label><input id="econ-A-economics-realization-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-economics-realization-lo">Range, low</label><input id="econ-A-economics-realization-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-economics-realization-hi">Range, high</label><input id="econ-A-economics-realization-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="economics.other_benefits" data-scope="A">
 <label for="econ-A-economics-other_benefits">Other justified cash benefits <span class="econ-opt">optional</span></label>
@@ -409,7 +551,11 @@
 <p class="econ-err" id="econ-A-economics-other_benefits-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-economics-other_benefits-b">Basis</label><select id="econ-A-economics-other_benefits-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-economics-other_benefits-s">Source, date or conditions</label><input id="econ-A-economics-other_benefits-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-economics-other_benefits-s">Source or reference</label><input id="econ-A-economics-other_benefits-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-economics-other_benefits-d">Date</label><input id="econ-A-economics-other_benefits-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-economics-other_benefits-c">Conditions</label><input id="econ-A-economics-other_benefits-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-economics-other_benefits-lo">Range, low</label><input id="econ-A-economics-other_benefits-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-economics-other_benefits-hi">Range, high</label><input id="econ-A-economics-other_benefits-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="economics.ramp_months" data-scope="A">
 <label for="econ-A-economics-ramp_months">Months before benefits start <span class="econ-opt">optional</span></label>
@@ -418,7 +564,11 @@
 <p class="econ-err" id="econ-A-economics-ramp_months-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-economics-ramp_months-b">Basis</label><select id="econ-A-economics-ramp_months-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-economics-ramp_months-s">Source, date or conditions</label><input id="econ-A-economics-ramp_months-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-economics-ramp_months-s">Source or reference</label><input id="econ-A-economics-ramp_months-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-economics-ramp_months-d">Date</label><input id="econ-A-economics-ramp_months-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-economics-ramp_months-c">Conditions</label><input id="econ-A-economics-ramp_months-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-economics-ramp_months-lo">Range, low</label><input id="econ-A-economics-ramp_months-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-economics-ramp_months-hi">Range, high</label><input id="econ-A-economics-ramp_months-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="economics.realization_low" data-scope="A">
 <label for="econ-A-economics-realization_low">Sensitivity: low realization <span class="econ-opt">optional</span></label>
@@ -427,7 +577,11 @@
 <p class="econ-err" id="econ-A-economics-realization_low-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-economics-realization_low-b">Basis</label><select id="econ-A-economics-realization_low-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-economics-realization_low-s">Source, date or conditions</label><input id="econ-A-economics-realization_low-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-economics-realization_low-s">Source or reference</label><input id="econ-A-economics-realization_low-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-economics-realization_low-d">Date</label><input id="econ-A-economics-realization_low-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-economics-realization_low-c">Conditions</label><input id="econ-A-economics-realization_low-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-economics-realization_low-lo">Range, low</label><input id="econ-A-economics-realization_low-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-economics-realization_low-hi">Range, high</label><input id="econ-A-economics-realization_low-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="economics.realization_high" data-scope="A">
 <label for="econ-A-economics-realization_high">Sensitivity: high realization <span class="econ-opt">optional</span></label>
@@ -436,7 +590,11 @@
 <p class="econ-err" id="econ-A-economics-realization_high-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-A-economics-realization_high-b">Basis</label><select id="econ-A-economics-realization_high-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-A-economics-realization_high-s">Source, date or conditions</label><input id="econ-A-economics-realization_high-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-A-economics-realization_high-s">Source or reference</label><input id="econ-A-economics-realization_high-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-A-economics-realization_high-d">Date</label><input id="econ-A-economics-realization_high-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-A-economics-realization_high-c">Conditions</label><input id="econ-A-economics-realization_high-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-A-economics-realization_high-lo">Range, low</label><input id="econ-A-economics-realization_high-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-A-economics-realization_high-hi">Range, high</label><input id="econ-A-economics-realization_high-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset>
 </details><details class="econ-scenario" data-econ-scenario="B"><summary><span data-econ-title>Scenario B</span></summary>
@@ -449,7 +607,11 @@
 <p class="econ-err" id="econ-B-capacity-hours-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-capacity-hours-b">Basis</label><select id="econ-B-capacity-hours-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-capacity-hours-s">Source, date or conditions</label><input id="econ-B-capacity-hours-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-capacity-hours-s">Source or reference</label><input id="econ-B-capacity-hours-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-capacity-hours-d">Date</label><input id="econ-B-capacity-hours-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-capacity-hours-c">Conditions</label><input id="econ-B-capacity-hours-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-capacity-hours-lo">Range, low</label><input id="econ-B-capacity-hours-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-capacity-hours-hi">Range, high</label><input id="econ-B-capacity-hours-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="factored" data-path="capacity.availability" data-scope="B">
 <label for="econ-B-capacity-availability">Availability (A)</label>
@@ -458,7 +620,11 @@
 <p class="econ-err" id="econ-B-capacity-availability-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-capacity-availability-b">Basis</label><select id="econ-B-capacity-availability-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-capacity-availability-s">Source, date or conditions</label><input id="econ-B-capacity-availability-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-capacity-availability-s">Source or reference</label><input id="econ-B-capacity-availability-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-capacity-availability-d">Date</label><input id="econ-B-capacity-availability-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-capacity-availability-c">Conditions</label><input id="econ-B-capacity-availability-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-capacity-availability-lo">Range, low</label><input id="econ-B-capacity-availability-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-capacity-availability-hi">Range, high</label><input id="econ-B-capacity-availability-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="factored" data-path="capacity.use" data-scope="B">
 <label for="econ-B-capacity-use">Productive use of available time (U)</label>
@@ -467,7 +633,11 @@
 <p class="econ-err" id="econ-B-capacity-use-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-capacity-use-b">Basis</label><select id="econ-B-capacity-use-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-capacity-use-s">Source, date or conditions</label><input id="econ-B-capacity-use-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-capacity-use-s">Source or reference</label><input id="econ-B-capacity-use-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-capacity-use-d">Date</label><input id="econ-B-capacity-use-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-capacity-use-c">Conditions</label><input id="econ-B-capacity-use-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-capacity-use-lo">Range, low</label><input id="econ-B-capacity-use-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-capacity-use-hi">Range, high</label><input id="econ-B-capacity-use-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="factored" data-path="capacity.attempts_per_hour" data-scope="B">
 <label for="econ-B-capacity-attempts_per_hour">Attempts per productive hour (R)</label>
@@ -476,7 +646,11 @@
 <p class="econ-err" id="econ-B-capacity-attempts_per_hour-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-capacity-attempts_per_hour-b">Basis</label><select id="econ-B-capacity-attempts_per_hour-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-capacity-attempts_per_hour-s">Source, date or conditions</label><input id="econ-B-capacity-attempts_per_hour-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-capacity-attempts_per_hour-s">Source or reference</label><input id="econ-B-capacity-attempts_per_hour-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-capacity-attempts_per_hour-d">Date</label><input id="econ-B-capacity-attempts_per_hour-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-capacity-attempts_per_hour-c">Conditions</label><input id="econ-B-capacity-attempts_per_hour-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-capacity-attempts_per_hour-lo">Range, low</label><input id="econ-B-capacity-attempts_per_hour-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-capacity-attempts_per_hour-hi">Range, high</label><input id="econ-B-capacity-attempts_per_hour-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="factored" data-path="capacity.accepted_fraction" data-scope="B">
 <label for="econ-B-capacity-accepted_fraction">Accepted fraction (Y)</label>
@@ -485,7 +659,11 @@
 <p class="econ-err" id="econ-B-capacity-accepted_fraction-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-capacity-accepted_fraction-b">Basis</label><select id="econ-B-capacity-accepted_fraction-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-capacity-accepted_fraction-s">Source, date or conditions</label><input id="econ-B-capacity-accepted_fraction-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-capacity-accepted_fraction-s">Source or reference</label><input id="econ-B-capacity-accepted_fraction-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-capacity-accepted_fraction-d">Date</label><input id="econ-B-capacity-accepted_fraction-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-capacity-accepted_fraction-c">Conditions</label><input id="econ-B-capacity-accepted_fraction-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-capacity-accepted_fraction-lo">Range, low</label><input id="econ-B-capacity-accepted_fraction-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-capacity-accepted_fraction-hi">Range, high</label><input id="econ-B-capacity-accepted_fraction-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-econ-mode="observed" data-path="capacity.accepted_per_hour" data-scope="B">
 <label for="econ-B-capacity-accepted_per_hour">Observed accepted units per scheduled hour</label>
@@ -494,16 +672,37 @@
 <p class="econ-err" id="econ-B-capacity-accepted_per_hour-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-capacity-accepted_per_hour-b">Basis</label><select id="econ-B-capacity-accepted_per_hour-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-capacity-accepted_per_hour-s">Source, date or conditions</label><input id="econ-B-capacity-accepted_per_hour-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-capacity-accepted_per_hour-s">Source or reference</label><input id="econ-B-capacity-accepted_per_hour-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-capacity-accepted_per_hour-d">Date</label><input id="econ-B-capacity-accepted_per_hour-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-capacity-accepted_per_hour-c">Conditions</label><input id="econ-B-capacity-accepted_per_hour-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-capacity-accepted_per_hour-lo">Range, low</label><input id="econ-B-capacity-accepted_per_hour-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-capacity-accepted_per_hour-hi">Range, high</label><input id="econ-B-capacity-accepted_per_hour-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="support"><legend>Human support</legend><p class="econ-intro">People’s time and new staff the scenario needs. Support can limit capacity; it never adds output.</p><div class="econ-field econ-text"><label for="econ-B-notes">Response and queue constraints <span class="econ-opt">optional</span></label><textarea id="econ-B-notes" rows="2" maxlength="1000" data-econ-notes></textarea></div><div class="econ-field" data-path="support.hours_per_unit" data-scope="B">
 <label for="econ-B-support-hours_per_unit">Support and rework hours per accepted unit</label>
 <div class="econ-in"><input id="econ-B-support-hours_per_unit" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-B-support-hours_per_unit-h econ-B-support-hours_per_unit-e"><span class="econ-unit">h/unit</span></div>
-<p class="econ-help" id="econ-B-support-hours_per_unit-h">People’s time per accepted unit: supervision, remote help, resets and rework. Enter 0 only if none is needed.</p>
+<p class="econ-help" id="econ-B-support-hours_per_unit-h">All people’s time per accepted unit, whoever provides it: supervision, remote help, resets and rework. It limits capacity. Enter 0 only if none is needed.</p>
 <p class="econ-err" id="econ-B-support-hours_per_unit-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-support-hours_per_unit-b">Basis</label><select id="econ-B-support-hours_per_unit-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-support-hours_per_unit-s">Source, date or conditions</label><input id="econ-B-support-hours_per_unit-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-support-hours_per_unit-s">Source or reference</label><input id="econ-B-support-hours_per_unit-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-support-hours_per_unit-d">Date</label><input id="econ-B-support-hours_per_unit-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-support-hours_per_unit-c">Conditions</label><input id="econ-B-support-hours_per_unit-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-support-hours_per_unit-lo">Range, low</label><input id="econ-B-support-hours_per_unit-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-support-hours_per_unit-hi">Range, high</label><input id="econ-B-support-hours_per_unit-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
+</div></details>
+</div><div class="econ-field" data-path="support.internal_share" data-scope="B">
+<label for="econ-B-support-internal_share">Share of support time from staff already paid</label>
+<div class="econ-in"><input id="econ-B-support-internal_share" type="number" inputmode="decimal" step="0.01" min="0" max="1" data-econ-value aria-describedby="econ-B-support-internal_share-h econ-B-support-internal_share-e"><span class="econ-unit">fraction</span></div>
+<p class="econ-help" id="econ-B-support-internal_share-h">Share of that support time done by staff already paid (0 to 1). It is valued at the loaded labour cost and deducted from released hours. The rest is done by new staff paid from the staffing cash below.</p>
+<p class="econ-err" id="econ-B-support-internal_share-e" data-econ-error hidden></p>
+<details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
+<label for="econ-B-support-internal_share-b">Basis</label><select id="econ-B-support-internal_share-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
+<label for="econ-B-support-internal_share-s">Source or reference</label><input id="econ-B-support-internal_share-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-support-internal_share-d">Date</label><input id="econ-B-support-internal_share-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-support-internal_share-c">Conditions</label><input id="econ-B-support-internal_share-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-support-internal_share-lo">Range, low</label><input id="econ-B-support-internal_share-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-support-internal_share-hi">Range, high</label><input id="econ-B-support-internal_share-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="support.available_hours" data-scope="B">
 <label for="econ-B-support-available_hours">Support hours available <span class="econ-opt">optional</span></label>
@@ -512,16 +711,24 @@
 <p class="econ-err" id="econ-B-support-available_hours-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-support-available_hours-b">Basis</label><select id="econ-B-support-available_hours-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-support-available_hours-s">Source, date or conditions</label><input id="econ-B-support-available_hours-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-support-available_hours-s">Source or reference</label><input id="econ-B-support-available_hours-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-support-available_hours-d">Date</label><input id="econ-B-support-available_hours-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-support-available_hours-c">Conditions</label><input id="econ-B-support-available_hours-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-support-available_hours-lo">Range, low</label><input id="econ-B-support-available_hours-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-support-available_hours-hi">Range, high</label><input id="econ-B-support-available_hours-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="support.incremental_staffing" data-scope="B">
 <label for="econ-B-support-incremental_staffing">New staffing cash</label>
 <div class="econ-in"><input id="econ-B-support-incremental_staffing" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-B-support-incremental_staffing-h econ-B-support-incremental_staffing-e"><span class="econ-unit"><span data-econ-cur>EUR</span>/year</span></div>
-<p class="econ-help" id="econ-B-support-incremental_staffing-h">New cash spent on staff for this project. Time of people already paid goes in support hours, not here.</p>
+<p class="econ-help" id="econ-B-support-incremental_staffing-h">New cash per year for staff hired for this project, including the support time not done by existing staff. Counted once, as cash.</p>
 <p class="econ-err" id="econ-B-support-incremental_staffing-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-support-incremental_staffing-b">Basis</label><select id="econ-B-support-incremental_staffing-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-support-incremental_staffing-s">Source, date or conditions</label><input id="econ-B-support-incremental_staffing-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-support-incremental_staffing-s">Source or reference</label><input id="econ-B-support-incremental_staffing-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-support-incremental_staffing-d">Date</label><input id="econ-B-support-incremental_staffing-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-support-incremental_staffing-c">Conditions</label><input id="econ-B-support-incremental_staffing-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-support-incremental_staffing-lo">Range, low</label><input id="econ-B-support-incremental_staffing-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-support-incremental_staffing-hi">Range, high</label><input id="econ-B-support-incremental_staffing-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="purchase" data-econ-kind="purchase"><legend>Purchase costs</legend><p class="econ-intro">Initial cash and how it is allocated per task.</p><div class="econ-field" data-path="purchase.equipment" data-scope="B">
 <label for="econ-B-purchase-equipment">Equipment</label>
@@ -530,7 +737,11 @@
 <p class="econ-err" id="econ-B-purchase-equipment-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-purchase-equipment-b">Basis</label><select id="econ-B-purchase-equipment-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-purchase-equipment-s">Source, date or conditions</label><input id="econ-B-purchase-equipment-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-purchase-equipment-s">Source or reference</label><input id="econ-B-purchase-equipment-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-purchase-equipment-d">Date</label><input id="econ-B-purchase-equipment-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-purchase-equipment-c">Conditions</label><input id="econ-B-purchase-equipment-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-purchase-equipment-lo">Range, low</label><input id="econ-B-purchase-equipment-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-purchase-equipment-hi">Range, high</label><input id="econ-B-purchase-equipment-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.setup" data-scope="B">
 <label for="econ-B-purchase-setup">Integration, setup and commissioning</label>
@@ -539,7 +750,11 @@
 <p class="econ-err" id="econ-B-purchase-setup-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-purchase-setup-b">Basis</label><select id="econ-B-purchase-setup-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-purchase-setup-s">Source, date or conditions</label><input id="econ-B-purchase-setup-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-purchase-setup-s">Source or reference</label><input id="econ-B-purchase-setup-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-purchase-setup-d">Date</label><input id="econ-B-purchase-setup-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-purchase-setup-c">Conditions</label><input id="econ-B-purchase-setup-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-purchase-setup-lo">Range, low</label><input id="econ-B-purchase-setup-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-purchase-setup-hi">Range, high</label><input id="econ-B-purchase-setup-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.other_initial" data-scope="B">
 <label for="econ-B-purchase-other_initial">Training, safety work and site changes</label>
@@ -548,43 +763,76 @@
 <p class="econ-err" id="econ-B-purchase-other_initial-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-purchase-other_initial-b">Basis</label><select id="econ-B-purchase-other_initial-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-purchase-other_initial-s">Source, date or conditions</label><input id="econ-B-purchase-other_initial-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-purchase-other_initial-s">Source or reference</label><input id="econ-B-purchase-other_initial-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-purchase-other_initial-d">Date</label><input id="econ-B-purchase-other_initial-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-purchase-other_initial-c">Conditions</label><input id="econ-B-purchase-other_initial-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-purchase-other_initial-lo">Range, low</label><input id="econ-B-purchase-other_initial-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-purchase-other_initial-hi">Range, high</label><input id="econ-B-purchase-other_initial-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.refundable_deposit" data-scope="B">
 <label for="econ-B-purchase-refundable_deposit">Refundable deposit <span class="econ-opt">optional</span></label>
 <div class="econ-in"><input id="econ-B-purchase-refundable_deposit" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-B-purchase-refundable_deposit-h econ-B-purchase-refundable_deposit-e"><span class="econ-unit"><span data-econ-cur>EUR</span></span></div>
-<p class="econ-help" id="econ-B-purchase-refundable_deposit-h">Optional. Shown apart: cash returned later is not a cost.</p>
+<p class="econ-help" id="econ-B-purchase-refundable_deposit-h">Optional. Paid with the initial cash and returned in its refund month: it changes cash required and recovery, not cost or ROI.</p>
 <p class="econ-err" id="econ-B-purchase-refundable_deposit-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-purchase-refundable_deposit-b">Basis</label><select id="econ-B-purchase-refundable_deposit-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-purchase-refundable_deposit-s">Source, date or conditions</label><input id="econ-B-purchase-refundable_deposit-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-purchase-refundable_deposit-s">Source or reference</label><input id="econ-B-purchase-refundable_deposit-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-purchase-refundable_deposit-d">Date</label><input id="econ-B-purchase-refundable_deposit-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-purchase-refundable_deposit-c">Conditions</label><input id="econ-B-purchase-refundable_deposit-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-purchase-refundable_deposit-lo">Range, low</label><input id="econ-B-purchase-refundable_deposit-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-purchase-refundable_deposit-hi">Range, high</label><input id="econ-B-purchase-refundable_deposit-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
+</div></details>
+</div><div class="econ-field" data-path="purchase.deposit_refund_month" data-scope="B">
+<label for="econ-B-purchase-deposit_refund_month">Month the deposit is refunded <span class="econ-opt">optional</span></label>
+<div class="econ-in"><input id="econ-B-purchase-deposit_refund_month" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-B-purchase-deposit_refund_month-h econ-B-purchase-deposit_refund_month-e"><span class="econ-unit">months</span></div>
+<p class="econ-help" id="econ-B-purchase-deposit_refund_month-h">Needed with a deposit. Month of the horizon when it is returned; a later month leaves it outstanding.</p>
+<p class="econ-err" id="econ-B-purchase-deposit_refund_month-e" data-econ-error hidden></p>
+<details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
+<label for="econ-B-purchase-deposit_refund_month-b">Basis</label><select id="econ-B-purchase-deposit_refund_month-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
+<label for="econ-B-purchase-deposit_refund_month-s">Source or reference</label><input id="econ-B-purchase-deposit_refund_month-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-purchase-deposit_refund_month-d">Date</label><input id="econ-B-purchase-deposit_refund_month-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-purchase-deposit_refund_month-c">Conditions</label><input id="econ-B-purchase-deposit_refund_month-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-purchase-deposit_refund_month-lo">Range, low</label><input id="econ-B-purchase-deposit_refund_month-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-purchase-deposit_refund_month-hi">Range, high</label><input id="econ-B-purchase-deposit_refund_month-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.useful_life_years" data-scope="B">
 <label for="econ-B-purchase-useful_life_years">Useful life</label>
 <div class="econ-in"><input id="econ-B-purchase-useful_life_years" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-B-purchase-useful_life_years-h econ-B-purchase-useful_life_years-e"><span class="econ-unit">years</span></div>
-<p class="econ-help" id="econ-B-purchase-useful_life_years-h">Years over which the initial cost is allocated per task.</p>
+<p class="econ-help" id="econ-B-purchase-useful_life_years-h">Years over which the initial cost is allocated per task. Fractions are allowed.</p>
 <p class="econ-err" id="econ-B-purchase-useful_life_years-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-purchase-useful_life_years-b">Basis</label><select id="econ-B-purchase-useful_life_years-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-purchase-useful_life_years-s">Source, date or conditions</label><input id="econ-B-purchase-useful_life_years-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-purchase-useful_life_years-s">Source or reference</label><input id="econ-B-purchase-useful_life_years-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-purchase-useful_life_years-d">Date</label><input id="econ-B-purchase-useful_life_years-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-purchase-useful_life_years-c">Conditions</label><input id="econ-B-purchase-useful_life_years-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-purchase-useful_life_years-lo">Range, low</label><input id="econ-B-purchase-useful_life_years-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-purchase-useful_life_years-hi">Range, high</label><input id="econ-B-purchase-useful_life_years-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.residual_value" data-scope="B">
 <label for="econ-B-purchase-residual_value">Residual value <span class="econ-opt">optional</span></label>
 <div class="econ-in"><input id="econ-B-purchase-residual_value" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-B-purchase-residual_value-h econ-B-purchase-residual_value-e"><span class="econ-unit"><span data-econ-cur>EUR</span></span></div>
-<p class="econ-help" id="econ-B-purchase-residual_value-h">Optional. Blank: excluded and disclosed.</p>
+<p class="econ-help" id="econ-B-purchase-residual_value-h">Optional. Lowers the allocated cost per task only; no resale receipt is added to cash flow in this version.</p>
 <p class="econ-err" id="econ-B-purchase-residual_value-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-purchase-residual_value-b">Basis</label><select id="econ-B-purchase-residual_value-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-purchase-residual_value-s">Source, date or conditions</label><input id="econ-B-purchase-residual_value-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-purchase-residual_value-s">Source or reference</label><input id="econ-B-purchase-residual_value-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-purchase-residual_value-d">Date</label><input id="econ-B-purchase-residual_value-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-purchase-residual_value-c">Conditions</label><input id="econ-B-purchase-residual_value-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-purchase-residual_value-lo">Range, low</label><input id="econ-B-purchase-residual_value-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-purchase-residual_value-hi">Range, high</label><input id="econ-B-purchase-residual_value-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="purchase.replacement" data-scope="B">
 <label for="econ-B-purchase-replacement">Replacement at end of useful life <span class="econ-opt">optional</span></label>
 <div class="econ-in"><input id="econ-B-purchase-replacement" type="number" inputmode="decimal" step="any" min="0" data-econ-value aria-describedby="econ-B-purchase-replacement-h econ-B-purchase-replacement-e"><span class="econ-unit"><span data-econ-cur>EUR</span></span></div>
-<p class="econ-help" id="econ-B-purchase-replacement-h">Optional. Cash at the end of each useful life inside the horizon.</p>
+<p class="econ-help" id="econ-B-purchase-replacement-h">Optional. Spent in the month after each useful life ends (life × 12 months, rounded down, plus one), inside the horizon.</p>
 <p class="econ-err" id="econ-B-purchase-replacement-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-purchase-replacement-b">Basis</label><select id="econ-B-purchase-replacement-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-purchase-replacement-s">Source, date or conditions</label><input id="econ-B-purchase-replacement-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-purchase-replacement-s">Source or reference</label><input id="econ-B-purchase-replacement-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-purchase-replacement-d">Date</label><input id="econ-B-purchase-replacement-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-purchase-replacement-c">Conditions</label><input id="econ-B-purchase-replacement-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-purchase-replacement-lo">Range, low</label><input id="econ-B-purchase-replacement-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-purchase-replacement-hi">Range, high</label><input id="econ-B-purchase-replacement-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="raas" data-econ-kind="raas"><legend>Robots as a service costs</legend><p class="econ-intro">Setup and recurring fees. Enter only costs the fees do not include.</p><div class="econ-field" data-path="raas.setup_fee" data-scope="B">
 <label for="econ-B-raas-setup_fee">Setup fee</label>
@@ -593,7 +841,11 @@
 <p class="econ-err" id="econ-B-raas-setup_fee-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-raas-setup_fee-b">Basis</label><select id="econ-B-raas-setup_fee-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-raas-setup_fee-s">Source, date or conditions</label><input id="econ-B-raas-setup_fee-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-raas-setup_fee-s">Source or reference</label><input id="econ-B-raas-setup_fee-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-raas-setup_fee-d">Date</label><input id="econ-B-raas-setup_fee-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-raas-setup_fee-c">Conditions</label><input id="econ-B-raas-setup_fee-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-raas-setup_fee-lo">Range, low</label><input id="econ-B-raas-setup_fee-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-raas-setup_fee-hi">Range, high</label><input id="econ-B-raas-setup_fee-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="raas.annual_fees" data-scope="B">
 <label for="econ-B-raas-annual_fees">Recurring fees</label>
@@ -602,7 +854,11 @@
 <p class="econ-err" id="econ-B-raas-annual_fees-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-raas-annual_fees-b">Basis</label><select id="econ-B-raas-annual_fees-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-raas-annual_fees-s">Source, date or conditions</label><input id="econ-B-raas-annual_fees-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-raas-annual_fees-s">Source or reference</label><input id="econ-B-raas-annual_fees-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-raas-annual_fees-d">Date</label><input id="econ-B-raas-annual_fees-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-raas-annual_fees-c">Conditions</label><input id="econ-B-raas-annual_fees-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-raas-annual_fees-lo">Range, low</label><input id="econ-B-raas-annual_fees-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-raas-annual_fees-hi">Range, high</label><input id="econ-B-raas-annual_fees-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="raas.minimum_term_years" data-scope="B">
 <label for="econ-B-raas-minimum_term_years">Minimum term <span class="econ-opt">optional</span></label>
@@ -611,7 +867,11 @@
 <p class="econ-err" id="econ-B-raas-minimum_term_years-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-raas-minimum_term_years-b">Basis</label><select id="econ-B-raas-minimum_term_years-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-raas-minimum_term_years-s">Source, date or conditions</label><input id="econ-B-raas-minimum_term_years-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-raas-minimum_term_years-s">Source or reference</label><input id="econ-B-raas-minimum_term_years-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-raas-minimum_term_years-d">Date</label><input id="econ-B-raas-minimum_term_years-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-raas-minimum_term_years-c">Conditions</label><input id="econ-B-raas-minimum_term_years-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-raas-minimum_term_years-lo">Range, low</label><input id="econ-B-raas-minimum_term_years-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-raas-minimum_term_years-hi">Range, high</label><input id="econ-B-raas-minimum_term_years-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="operation"><legend>Operation</legend><p class="econ-intro">Incremental yearly costs, without overlapping services already in fees.</p><div class="econ-field" data-path="operation.software" data-scope="B">
 <label for="econ-B-operation-software">Software and AI</label>
@@ -620,7 +880,11 @@
 <p class="econ-err" id="econ-B-operation-software-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-operation-software-b">Basis</label><select id="econ-B-operation-software-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-operation-software-s">Source, date or conditions</label><input id="econ-B-operation-software-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-operation-software-s">Source or reference</label><input id="econ-B-operation-software-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-operation-software-d">Date</label><input id="econ-B-operation-software-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-operation-software-c">Conditions</label><input id="econ-B-operation-software-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-operation-software-lo">Range, low</label><input id="econ-B-operation-software-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-operation-software-hi">Range, high</label><input id="econ-B-operation-software-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="operation.maintenance" data-scope="B">
 <label for="econ-B-operation-maintenance">Maintenance and support contracts</label>
@@ -629,7 +893,11 @@
 <p class="econ-err" id="econ-B-operation-maintenance-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-operation-maintenance-b">Basis</label><select id="econ-B-operation-maintenance-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-operation-maintenance-s">Source, date or conditions</label><input id="econ-B-operation-maintenance-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-operation-maintenance-s">Source or reference</label><input id="econ-B-operation-maintenance-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-operation-maintenance-d">Date</label><input id="econ-B-operation-maintenance-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-operation-maintenance-c">Conditions</label><input id="econ-B-operation-maintenance-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-operation-maintenance-lo">Range, low</label><input id="econ-B-operation-maintenance-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-operation-maintenance-hi">Range, high</label><input id="econ-B-operation-maintenance-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="operation.energy" data-scope="B">
 <label for="econ-B-operation-energy">Energy and consumables</label>
@@ -638,7 +906,11 @@
 <p class="econ-err" id="econ-B-operation-energy-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-operation-energy-b">Basis</label><select id="econ-B-operation-energy-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-operation-energy-s">Source, date or conditions</label><input id="econ-B-operation-energy-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-operation-energy-s">Source or reference</label><input id="econ-B-operation-energy-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-operation-energy-d">Date</label><input id="econ-B-operation-energy-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-operation-energy-c">Conditions</label><input id="econ-B-operation-energy-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-operation-energy-lo">Range, low</label><input id="econ-B-operation-energy-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-operation-energy-hi">Range, high</label><input id="econ-B-operation-energy-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="operation.other" data-scope="B">
 <label for="econ-B-operation-other">Insurance and other operating costs</label>
@@ -647,16 +919,24 @@
 <p class="econ-err" id="econ-B-operation-other-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-operation-other-b">Basis</label><select id="econ-B-operation-other-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-operation-other-s">Source, date or conditions</label><input id="econ-B-operation-other-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-operation-other-s">Source or reference</label><input id="econ-B-operation-other-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-operation-other-d">Date</label><input id="econ-B-operation-other-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-operation-other-c">Conditions</label><input id="econ-B-operation-other-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-operation-other-lo">Range, low</label><input id="econ-B-operation-other-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-operation-other-hi">Range, high</label><input id="econ-B-operation-other-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset><fieldset class="econ-group" data-econ-group="economics"><legend>Cash benefits and sensitivity</legend><p class="econ-intro">What turns released time into cash, and alternative realizations.</p><div class="econ-field" data-path="economics.realization" data-scope="B">
-<label for="econ-B-economics-realization">Cash realization of released labour</label>
+<label for="econ-B-economics-realization">Support-adjusted cash realization</label>
 <div class="econ-in"><input id="econ-B-economics-realization" type="number" inputmode="decimal" step="0.01" min="0" max="1" data-econ-value aria-describedby="econ-B-economics-realization-h econ-B-economics-realization-e"><span class="econ-unit">fraction</span></div>
-<p class="econ-help" id="econ-B-economics-realization-h">Share of released labour cost actually avoided in cash (0 to 1), after reassignment and staffing limits. Explain its basis.</p>
+<p class="econ-help" id="econ-B-economics-realization-h">Support-adjusted: share of the gross released labour cost actually avoided in cash (0 to 1), after internal support and rework time, reassignment and staffing limits. Explain its basis.</p>
 <p class="econ-err" id="econ-B-economics-realization-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-economics-realization-b">Basis</label><select id="econ-B-economics-realization-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-economics-realization-s">Source, date or conditions</label><input id="econ-B-economics-realization-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-economics-realization-s">Source or reference</label><input id="econ-B-economics-realization-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-economics-realization-d">Date</label><input id="econ-B-economics-realization-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-economics-realization-c">Conditions</label><input id="econ-B-economics-realization-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-economics-realization-lo">Range, low</label><input id="econ-B-economics-realization-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-economics-realization-hi">Range, high</label><input id="econ-B-economics-realization-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="economics.other_benefits" data-scope="B">
 <label for="econ-B-economics-other_benefits">Other justified cash benefits <span class="econ-opt">optional</span></label>
@@ -665,7 +945,11 @@
 <p class="econ-err" id="econ-B-economics-other_benefits-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-economics-other_benefits-b">Basis</label><select id="econ-B-economics-other_benefits-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-economics-other_benefits-s">Source, date or conditions</label><input id="econ-B-economics-other_benefits-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-economics-other_benefits-s">Source or reference</label><input id="econ-B-economics-other_benefits-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-economics-other_benefits-d">Date</label><input id="econ-B-economics-other_benefits-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-economics-other_benefits-c">Conditions</label><input id="econ-B-economics-other_benefits-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-economics-other_benefits-lo">Range, low</label><input id="econ-B-economics-other_benefits-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-economics-other_benefits-hi">Range, high</label><input id="econ-B-economics-other_benefits-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="economics.ramp_months" data-scope="B">
 <label for="econ-B-economics-ramp_months">Months before benefits start <span class="econ-opt">optional</span></label>
@@ -674,7 +958,11 @@
 <p class="econ-err" id="econ-B-economics-ramp_months-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-economics-ramp_months-b">Basis</label><select id="econ-B-economics-ramp_months-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-economics-ramp_months-s">Source, date or conditions</label><input id="econ-B-economics-ramp_months-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-economics-ramp_months-s">Source or reference</label><input id="econ-B-economics-ramp_months-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-economics-ramp_months-d">Date</label><input id="econ-B-economics-ramp_months-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-economics-ramp_months-c">Conditions</label><input id="econ-B-economics-ramp_months-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-economics-ramp_months-lo">Range, low</label><input id="econ-B-economics-ramp_months-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-economics-ramp_months-hi">Range, high</label><input id="econ-B-economics-ramp_months-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="economics.realization_low" data-scope="B">
 <label for="econ-B-economics-realization_low">Sensitivity: low realization <span class="econ-opt">optional</span></label>
@@ -683,7 +971,11 @@
 <p class="econ-err" id="econ-B-economics-realization_low-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-economics-realization_low-b">Basis</label><select id="econ-B-economics-realization_low-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-economics-realization_low-s">Source, date or conditions</label><input id="econ-B-economics-realization_low-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-economics-realization_low-s">Source or reference</label><input id="econ-B-economics-realization_low-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-economics-realization_low-d">Date</label><input id="econ-B-economics-realization_low-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-economics-realization_low-c">Conditions</label><input id="econ-B-economics-realization_low-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-economics-realization_low-lo">Range, low</label><input id="econ-B-economics-realization_low-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-economics-realization_low-hi">Range, high</label><input id="econ-B-economics-realization_low-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div><div class="econ-field" data-path="economics.realization_high" data-scope="B">
 <label for="econ-B-economics-realization_high">Sensitivity: high realization <span class="econ-opt">optional</span></label>
@@ -692,7 +984,11 @@
 <p class="econ-err" id="econ-B-economics-realization_high-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="econ-B-economics-realization_high-b">Basis</label><select id="econ-B-economics-realization_high-b" data-econ-basis><option value="measured">Measured</option><option value="quoted">Quoted</option><option value="vendor_claim">Vendor claim</option><option value="user_assumption" selected>Your assumption</option><option value="illustrative">Illustrative</option></select>
-<label for="econ-B-economics-realization_high-s">Source, date or conditions</label><input id="econ-B-economics-realization_high-s" type="text" maxlength="500" data-econ-source>
+<label for="econ-B-economics-realization_high-s">Source or reference</label><input id="econ-B-economics-realization_high-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="econ-B-economics-realization_high-d">Date</label><input id="econ-B-economics-realization_high-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="econ-B-economics-realization_high-c">Conditions</label><input id="econ-B-economics-realization_high-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="econ-B-economics-realization_high-lo">Range, low</label><input id="econ-B-economics-realization_high-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="econ-B-economics-realization_high-hi">Range, high</label><input id="econ-B-economics-realization_high-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div></fieldset>
 </details></div>
@@ -2385,8 +2681,8 @@
 </article>
 </main>
 <script src="/assets/deployments.js?v=6cad2009f9" defer></script>
-<script src="/assets/economics-core.js?v=ed093286ef" defer></script>
-<script src="/assets/economics.js?v=2f093df606" defer></script>
+<script src="/assets/economics-core.js?v=818aa87943" defer></script>
+<script src="/assets/economics.js?v=970f0fdc94" defer></script>
 <script src="/assets/evolution.js?v=005971685f" defer></script>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
 <script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>

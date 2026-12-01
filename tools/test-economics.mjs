@@ -111,7 +111,7 @@ test('capacity: demand cap, factored and observed equivalence, support limits wi
 });
 
 test('released hours, fallback cost and realization', () => {
-  const r = run(ref(0.5, { 'support.hours_per_unit': 2 }));
+  const r = run(ref(0.5, { 'support.hours_per_unit': 2, 'support.internal_share': 1 }));
   assert.equal(r.outputs.net_released_internal_hours.value, 3000 - 6000, 'negative: more labour, not zero');
   // Same demand: total delivery includes the baseline cost of demand the robot does not serve.
   const half = run(ref(0.5, { 'capacity.hours': 1000, 'baseline.other_costs': 6000 }));
@@ -142,12 +142,11 @@ test('purchase versus robots as a service; cash flow excludes depreciation; noth
   assert.ok(r.ignored_inputs.includes('scenario.purchase.equipment'));
   close(r.outputs.annual_net_cash.value, 36000 - 20000 - 30000, 'fees are spending');
   close(r.outputs.robot_cost_per_accepted_task.value, (12000 / 3 + 30000 + 20000) / 3000, 'setup spread over the term, no depreciation');
-  // Deposit: disclosed, never a cost. Residual value reduces allocation, not cash flow.
-  const dep = run(ref(0.5, { 'purchase.refundable_deposit': 5000, 'purchase.residual_value': 10000 }));
-  assert.equal(dep.initial_cash, 100000);
-  assert.ok(dep.notes.some((n) => /refundable deposit/.test(n)));
-  close(dep.outputs.robot_cost_per_accepted_task.value, (90000 / 5 + 20000) / 3000, 'residual value in allocation');
-  close(dep.outputs.net_cash_over_horizon.value, -20000, 'not in cash flow');
+  // Residual value reduces allocation only: no resale receipt in cash flow, and the results say so.
+  const res = run(ref(0.5, { 'purchase.residual_value': 10000 }));
+  close(res.outputs.robot_cost_per_accepted_task.value, (90000 / 5 + 20000) / 3000, 'residual value in allocation');
+  close(res.outputs.net_cash_over_horizon.value, -20000, 'no resale cash');
+  assert.ok(res.notes.some((n) => /No resale receipt is added to the cash flow/.test(n)));
   // Replacement: cash when incurred, inside the horizon only.
   const rep = run(ref(0.5, { 'purchase.useful_life_years': 2, 'purchase.replacement': 30000 }));
   close(rep.outputs.net_cash_over_horizon.value, -20000 - 2 * 30000, 'two replacements in five years');
@@ -220,6 +219,84 @@ test('the section on /deployments/: guide without JavaScript, calculator behind 
   // Assets, the fictional-example rule and the sources.
   assert.ok(d.querySelector('script[src^="/assets/economics-core.js"]') && d.querySelector('script[src^="/assets/economics.js"]') && d.querySelector('link[href^="/assets/economics.css"]'));
   assert.match(sec.textContent, /Load fictional example/);
+  assert.doesNotMatch(sec.innerHTML, /\btotes?\b|\bboxes\b/i, 'no generic box-moving example in the page');
+  assert.doesNotMatch(file('assets/economics.js'), /\btotes?\b|\bboxes\b/i, 'nor in the fictional example');
+  assert.match(file('assets/economics.js'), /Fictional example: visual inspection cycle/);
+  assert.match(sec.textContent, /residual value lowers the allocated cost per task but adds no resale cash/);
+  assert.match(sec.textContent, /refundable deposit is cash tied up until it is returned/);
+  for (const k of ['date', 'conditions']) assert.ok(sec.querySelector(`[data-econ-meta="${k}"]`), `structured ${k} control`);
+  assert.ok(sec.querySelector('[data-econ-range="0"]') && sec.querySelector('[data-econ-range="1"]'), 'range controls');
   assert.match(sec.textContent, /illustrative investor scenario, not a measured deployment result/);
   assert.doesNotMatch(sec.textContent, /measured ROI|guaranteed|recommended robot/i);
+});
+
+// Codex review of 56ca3fa (1 Dec 2026): support counted once, fractional useful life, refundable deposit timing.
+test('support time: existing staff, new staff and mixed, each counted once', () => {
+  // D = 3000, 1 h per unit at EUR 24, robot q = 3000, 0.1 support h per unit = 300 h; equipment 100000 over 5 years;
+  // other operating cash 20000. Allocated project cost 47200 = 20000 + 20000 + 7200 in every split.
+  const sup = (share, staffing) => run(ref(0.5, { 'support.hours_per_unit': 0.1, 'support.internal_share': share, 'support.incremental_staffing': staffing }));
+  const cases = [['new staff only', 0, 7200, 3000], ['existing staff only', 1, 0, 2700], ['mixed', 0.5, 3600, 2850]];
+  for (const [label, share, staffing, netHours] of cases) {
+    const r = sup(share, staffing);
+    close(r.outputs.robot_cost_per_accepted_task.value, 47200 / 3000, `${label}: 15.7333 per task, not double counted`);
+    close(r.outputs.net_released_internal_hours.value, netHours, `${label}: internal hours deducted once`);
+    close(r.outputs.support_and_rework_hours.value, 300, `${label}: total support for capacity`);
+    close(r.outputs.support_and_rework_hours.internal, 300 * share, `${label}: existing staff hours`);
+    close(r.outputs.annual_net_cash.spending, 20000 + staffing, `${label}: new staff are cash, once`);
+  }
+  // The split is required when support time exists, not when it is zero; capacity still uses total support.
+  const missing = run(ref(0.5, { 'support.hours_per_unit': 0.1, 'support.available_hours': 150 }));
+  assert.equal(missing.outputs.net_released_internal_hours.status, 'not_estimable');
+  assert.ok(missing.outputs.net_released_internal_hours.missing.includes('scenario.support.internal_share'));
+  assert.ok(missing.outputs.robot_cost_per_accepted_task.missing.includes('scenario.support.internal_share'));
+  close(missing.outputs.supported_capacity.value, 1500, 'total support limits capacity');
+  assert.equal(run(ref(0.5)).outputs.net_released_internal_hours.status, 'ok', 'no split needed without support time');
+  // A realization above the share of hours left after internal support is flagged, not silently accepted.
+  const high = run(ref(0.95, { 'support.hours_per_unit': 0.1, 'support.internal_share': 1, 'support.incremental_staffing': 0 }));
+  assert.ok(high.notes.some((n) => /support-adjusted/.test(n)));
+  assert.ok(!run(ref(0.5, { 'support.hours_per_unit': 0.1, 'support.internal_share': 1, 'support.incremental_staffing': 0 })).notes.some((n) => /support-adjusted/.test(n)));
+});
+
+test('replacements with a fractional useful life follow the documented month rule', () => {
+  // 1.1 years = 13.2 months: lives end at 13.2, 26.4, 39.6, 52.8 months; replacements in months 14, 27, 40, 53.
+  const a = run(ref(0.5, { 'purchase.useful_life_years': 1.1, 'purchase.replacement': 30000 }));
+  assert.deepEqual(a.outputs.net_cash_over_horizon.replacements, [14, 27, 40, 53]);
+  close(a.outputs.net_cash_over_horizon.value, -20000 - 4 * 30000, 'four replacements: EUR 120000');
+  for (const m of [14, 27, 40, 53]) close(a.monthly_cash_flow[m - 1].spending, 20000 / 12 + 30000, `month ${m}`);
+  assert.ok(a.notes.some((n) => /months 14, 27, 40, 53/.test(n)));
+  // 1.25 years = 15 months exactly: months 16, 31, 46; the life ending at month 60 needs no replacement inside.
+  const b = run(ref(0.5, { 'purchase.useful_life_years': 1.25, 'purchase.replacement': 30000 }));
+  assert.deepEqual(b.outputs.net_cash_over_horizon.replacements, [16, 31, 46]);
+  close(b.outputs.net_cash_over_horizon.value, -20000 - 3 * 30000, 'three replacements');
+  // Allocation keeps the fractional life.
+  close(b.outputs.robot_cost_per_accepted_task.value, (100000 / 1.25 + 20000) / 3000, 'allocation over 1.25 years');
+});
+
+test('refundable deposit: cash out and back, never cost or ROI', () => {
+  const base = run(ref(0.75));
+  const back = run(ref(0.75, { 'purchase.refundable_deposit': 50000, 'purchase.deposit_refund_month': 24 }));
+  assert.equal(back.initial_cash, 100000, 'initial cost unchanged');
+  assert.equal(back.initial_cash_required, 150000, 'initial cash required includes the deposit');
+  close(back.monthly_cash_flow[0].cumulative, -150000 + 34000 / 12, 'deposit paid at the start');
+  close(back.monthly_cash_flow[23].deposit_refund, 50000, 'returned in month 24');
+  close(back.outputs.scenario_roi.value, base.outputs.scenario_roi.value, 'ROI unchanged');
+  close(back.outputs.robot_cost_per_accepted_task.value, base.outputs.robot_cost_per_accepted_task.value, 'allocated cost unchanged');
+  close(back.outputs.net_cash_over_horizon.value, 70000, 'returned within the horizon');
+  assert.equal(back.outputs.net_cash_over_horizon.deposit_outstanding, false);
+  // Returned after the horizon: still tied up, recovery later.
+  const late = run(ref(0.75, { 'purchase.refundable_deposit': 50000, 'purchase.deposit_refund_month': 120 }));
+  close(late.outputs.net_cash_over_horizon.value, 20000, 'net cash includes the outstanding deposit');
+  assert.equal(late.outputs.net_cash_over_horizon.deposit_outstanding, true);
+  close(late.outputs.recovery.value, 150000 / (34000 / 12), 'recovery of the cash required');
+  assert.ok(late.outputs.recovery.value > base.outputs.recovery.value, 'a deposit delays recovery');
+  close(late.outputs.scenario_roi.value, 0.35, 'ROI unchanged');
+  // A deposit without its refund month cannot be placed in time: cash outputs not estimable, cost outputs still shown.
+  const noMonth = run(ref(0.75, { 'purchase.refundable_deposit': 50000 }));
+  assert.equal(noMonth.outputs.net_cash_over_horizon.status, 'not_estimable');
+  assert.ok(noMonth.outputs.net_cash_over_horizon.missing.includes('scenario.purchase.deposit_refund_month'));
+  assert.equal(noMonth.outputs.recovery.status, 'not_estimable');
+  assert.equal(noMonth.outputs.robot_cost_per_accepted_task.status, 'ok');
+  // Zero initial cost but a deposit: there is capital to recover.
+  const raas = ref(0.75, { 'raas.setup_fee': 0, 'raas.annual_fees': 0 }); raas.scenarios[0].kind = 'raas';
+  assert.equal(run(raas).outputs.recovery.status, 'no_initial_capital');
 });

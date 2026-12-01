@@ -25,16 +25,18 @@ const HELP = {
   'capacity.attempts_per_hour': 'Attempts per productive hour, with retry time already reflected here or in U, not in both.',
   'capacity.accepted_fraction': 'Share of attempts that meet the acceptance criteria (0 to 1).',
   'capacity.accepted_per_hour': 'Accepted units per scheduled hour, observed under these conditions. Not multiplied by A, U or Y again.',
-  'support.hours_per_unit': 'People’s time per accepted unit: supervision, remote help, resets and rework. Enter 0 only if none is needed.',
+  'support.hours_per_unit': 'All people’s time per accepted unit, whoever provides it: supervision, remote help, resets and rework. It limits capacity. Enter 0 only if none is needed.',
+  'support.internal_share': 'Share of that support time done by staff already paid (0 to 1). It is valued at the loaded labour cost and deducted from released hours. The rest is done by new staff paid from the staffing cash below.',
   'support.available_hours': 'Optional. Support hours people can provide per year. Blank: feasibility not checked.',
-  'support.incremental_staffing': 'New cash spent on staff for this project. Time of people already paid goes in support hours, not here.',
+  'support.incremental_staffing': 'New cash per year for staff hired for this project, including the support time not done by existing staff. Counted once, as cash.',
   'purchase.equipment': 'Robot and equipment purchase price.',
   'purchase.setup': 'Integration, setup, tooling and commissioning.',
   'purchase.other_initial': 'Training, safety work and site changes.',
-  'purchase.refundable_deposit': 'Optional. Shown apart: cash returned later is not a cost.',
-  'purchase.useful_life_years': 'Years over which the initial cost is allocated per task.',
-  'purchase.residual_value': 'Optional. Blank: excluded and disclosed.',
-  'purchase.replacement': 'Optional. Cash at the end of each useful life inside the horizon.',
+  'purchase.refundable_deposit': 'Optional. Paid with the initial cash and returned in its refund month: it changes cash required and recovery, not cost or ROI.',
+  'purchase.deposit_refund_month': 'Needed with a deposit. Month of the horizon when it is returned; a later month leaves it outstanding.',
+  'purchase.useful_life_years': 'Years over which the initial cost is allocated per task. Fractions are allowed.',
+  'purchase.residual_value': 'Optional. Lowers the allocated cost per task only; no resale receipt is added to cash flow in this version.',
+  'purchase.replacement': 'Optional. Spent in the month after each useful life ends (life × 12 months, rounded down, plus one), inside the horizon.',
   'raas.setup_fee': 'One-off setup fee not covered by the subscription.',
   'raas.annual_fees': 'Recurring fees per year, for the hours the task needs.',
   'raas.minimum_term_years': 'Optional. Spreads the setup fee in the cost per task; blank uses the horizon.',
@@ -42,7 +44,7 @@ const HELP = {
   'operation.maintenance': 'Maintenance and support not already included in a subscription.',
   'operation.energy': 'Energy and consumables.',
   'operation.other': 'Insurance and any other incremental operating cost.',
-  'economics.realization': 'Share of released labour cost actually avoided in cash (0 to 1), after reassignment and staffing limits. Explain its basis.',
+  'economics.realization': 'Support-adjusted: share of the gross released labour cost actually avoided in cash (0 to 1), after internal support and rework time, reassignment and staffing limits. Explain its basis.',
   'economics.other_benefits': 'Optional. Justified incremental cash per year, for example contribution after variable costs. Not the same work twice.',
   'economics.ramp_months': 'Optional. Months before benefits start; spending runs from month 1.',
   'economics.realization_low': 'Optional. Low realization for the sensitivity table.',
@@ -72,7 +74,11 @@ function fieldRow(spec, scope) {
 <p class="econ-err" id="${id}-e" data-econ-error hidden></p>
 <details class="econ-prov"><summary>Basis and source</summary><div class="econ-prov-in">
 <label for="${id}-b">Basis</label><select id="${id}-b" data-econ-basis>${core.BASES.map((b) => `<option value="${b}"${b === 'user_assumption' ? ' selected' : ''}>${BASIS_LABELS[b]}</option>`).join('')}</select>
-<label for="${id}-s">Source, date or conditions</label><input id="${id}-s" type="text" maxlength="500" data-econ-source>
+<label for="${id}-s">Source or reference</label><input id="${id}-s" type="text" maxlength="500" data-econ-meta="source">
+<label for="${id}-d">Date</label><input id="${id}-d" type="text" maxlength="40" placeholder="e.g. 2026-11-30" data-econ-meta="date">
+<label for="${id}-c">Conditions</label><input id="${id}-c" type="text" maxlength="500" data-econ-meta="conditions">
+<label for="${id}-lo">Range, low</label><input id="${id}-lo" type="number" inputmode="decimal" step="any" data-econ-range="0">
+<label for="${id}-hi">Range, high</label><input id="${id}-hi" type="number" inputmode="decimal" step="any" data-econ-range="1">
 </div></details>
 </div>`;
 }
@@ -99,21 +105,21 @@ export function renderEconomics() {
 <div class="econ-guide">
 <article><h3>1. Start from one accepted task</h3><p>Define the unit of work, what counts as accepted, the yearly demand, the period and the currency. Every option, including today’s process and non-humanoid automation, must serve the same demand under the same criteria.</p><p class="econ-formula">Cost per accepted task = attributable costs for the period / accepted tasks in the period</p><p>No accepted output means no ratio: the result is not estimable, never a guess.</p></article>
 <article><h3>2. Count capacity once</h3><p>Either enter the accepted units per scheduled hour you have observed, or build capacity from its factors: scheduled hours × availability × productive use × attempts per hour × accepted fraction. Count each loss once. Capacity cannot exceed demand.</p><p>People’s supervision, remote help, resets and rework can limit what a robot delivers; a staffing ratio never creates output. Demand the robot does not serve is delivered by today’s process and costed in the scenario.</p></article>
-<article><h3>3. Count every cost, once</h3><p>Purchase: equipment, integration, setup, training, safety work and site changes, allocated over a useful life. Robots as a service: setup and recurring fees, plus only the costs they do not include. Both: software and AI, maintenance, energy, insurance and new staff.</p><p>Cash flow counts initial cash when it is spent; cost per task allocates it. A refundable deposit is not a cost.</p></article>
-<article><h3>4. Released hours are not savings</h3><p>Hours the robot takes over are capacity: <b>net released hours</b> subtract the support and rework it needs, and can be negative. They become cash only when spending actually falls: fewer hires, less overtime or agency work. The calculator asks for that cash realization explicitly and keeps other benefits separate.</p></article>
-<article><h3>5. Read results as scenarios</h3><p>Results depend entirely on your inputs. Scenario ROI is net benefit divided by total incremental cash cost over the horizon; recovery is the month cumulative cash turns positive. VAT, taxes, financing and discounting are excluded; residual value and replacements count only if you enter them.</p><p>A positive result does not establish technical or safety feasibility. Test it in stages, as in <a href="#agente-outcomes">AGENTE: Evaluate and evolve</a>.</p></article>
+<article><h3>3. Count every cost, once</h3><p>Purchase: equipment, integration, setup, training, safety work and site changes, allocated over a useful life. Robots as a service: setup and recurring fees, plus only the costs they do not include. Both: software and AI, maintenance, energy, insurance and new staff.</p><p>Support time counts once: time from people already paid is an allocated cost, and new staff are a cash cost. Cash flow counts initial cash when it is spent; cost per task allocates it. A refundable deposit is cash tied up until it is returned, not a cost.</p></article>
+<article><h3>4. Released hours are not savings</h3><p>Hours the robot takes over are capacity: <b>net released hours</b> subtract the support and rework existing staff still do, and can be negative. They become cash only when spending actually falls: fewer hires, less overtime or agency work. The calculator asks for that cash realization explicitly, already adjusted for support time, and keeps other benefits separate.</p></article>
+<article><h3>5. Read results as scenarios</h3><p>Results depend entirely on your inputs. Scenario ROI is net benefit divided by total incremental cash cost over the horizon; recovery is the month cumulative cash turns positive. VAT, taxes, financing and discounting are excluded. Replacements count only if you enter them; residual value lowers the allocated cost per task but adds no resale cash.</p><p>A positive result does not establish technical or safety feasibility. Test it in stages, as in <a href="#agente-outcomes">AGENTE: Evaluate and evolve</a>.</p></article>
 </div>
 <details class="econ-calc" id="economics-calculator">
 <summary><span>Open the ROI calculator</span><small>Two editable scenarios, purchase or robots as a service, with JSON export</small></summary>
 <p class="econ-nojs" data-econ-nojs>The calculator needs JavaScript. The guide and formulas above work without it.</p>
 <form class="econ-form" id="econ-form" hidden novalidate aria-describedby="econ-form-note">
-<p class="econ-note" id="econ-form-note">Start empty, or load a fictional example. Unknown values stay blank: outputs that need them say what is missing. Each value can carry its basis (measured, quoted, vendor claim, your assumption or illustrative) and a source.</p>
+<p class="econ-note" id="econ-form-note">Start empty, or load a fictional example. Unknown values stay blank: outputs that need them say what is missing. Each value can carry its basis (measured, quoted, vendor claim, your assumption or illustrative), a source, a date, conditions and a range.</p>
 <div class="econ-actions"><button type="button" data-econ-action="example">Load fictional example</button><button type="button" data-econ-action="clear">Clear all</button><button type="button" data-econ-action="export">Download JSON</button><label class="econ-file">Import JSON<input type="file" accept="application/json,.json" data-econ-action="import"></label></div>
 <div class="econ-errors" id="econ-errors" role="alert" hidden></div>
 <fieldset class="econ-group econ-task"><legend>Task and today’s process</legend>
-<div class="econ-field econ-text"><label for="econ-task-name">Task</label><input id="econ-task-name" type="text" maxlength="500" placeholder="e.g. move totes from inbound to picking" data-econ-task="name"></div>
-<div class="econ-field econ-text"><label for="econ-task-unit">Unit of work</label><input id="econ-task-unit" type="text" maxlength="500" placeholder="e.g. tote" data-econ-task="unit"></div>
-<div class="econ-field econ-text"><label for="econ-task-acceptance">Acceptance criteria</label><input id="econ-task-acceptance" type="text" maxlength="500" placeholder="e.g. placed in the right slot, undamaged, within 10 minutes" data-econ-task="acceptance"></div>
+<div class="econ-field econ-text"><label for="econ-task-name">Task</label><input id="econ-task-name" type="text" maxlength="500" placeholder="e.g. visual inspection of one assembly" data-econ-task="name"></div>
+<div class="econ-field econ-text"><label for="econ-task-unit">Unit of work</label><input id="econ-task-unit" type="text" maxlength="500" placeholder="e.g. inspected assembly" data-econ-task="unit"></div>
+<div class="econ-field econ-text"><label for="econ-task-acceptance">Acceptance criteria</label><input id="econ-task-acceptance" type="text" maxlength="500" placeholder="e.g. inspection complete, result recorded, defects flagged correctly" data-econ-task="acceptance"></div>
 <div class="econ-field econ-text"><label for="econ-currency">Currency</label><input id="econ-currency" type="text" maxlength="3" value="EUR" autocapitalize="characters" pattern="[A-Z]{3}" aria-describedby="econ-currency-h" data-econ-currency><p class="econ-help" id="econ-currency-h">Three-letter code. Every amount uses it; nothing is converted.</p></div>
 ${core.TASK_FIELDS.map((s) => fieldRow(s, 'task')).join('')}${core.BASELINE_FIELDS.map((s) => fieldRow(s, 'base')).join('')}
 </fieldset>

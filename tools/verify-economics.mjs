@@ -81,6 +81,7 @@ for (const width of [320, 390, 768, 1440]) {
   const sens = await p.$$eval('.econ-card:first-child tbody tr', (trs) => trs.map((tr) => [...tr.children].map((td) => td.textContent)));
   check(JSON.stringify(sens.map((r) => r[4])) === JSON.stringify(['-55%', '-10%', '35%']) && sens[2][5] === 'month 35.29', 'sensitivity -55% / -10% / 35%, recovery month 35.29');
   check(await p.isVisible('.econ-badge') && /Scenario based on your inputs/.test(await p.textContent('.econ-badge')), 'results labelled as a scenario of the inputs');
+  check(/inspection cycle/.test(await p.inputValue('#econ-task-name')) && !/tote|box/i.test(await p.inputValue('#econ-task-name')), 'neutral fictional example: an inspection cycle');
   // Download the JSON, then import it back after clearing.
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-econ-action=export]')]);
   const text = readFileSync(await dl.path(), 'utf8');
@@ -98,6 +99,30 @@ for (const width of [320, 390, 768, 1440]) {
   await p.waitForSelector('#econ-results:not([hidden])');
   check(await p.inputValue('#econ-task-demand') === '6000' && await p.inputValue('#econ-A-purchase-equipment') === '80000', 'import restores the values');
   check(await p.evaluate(() => !window.__xss && !document.querySelector('.econ-card img')) && (await p.textContent('.econ-card h4')).startsWith('<img'), 'markup in an imported label is shown as text');
+  // Structured provenance survives the real browser round trip, and editing one number keeps the rest of its field and
+  // every unrelated field (Codex review of 56ca3fa).
+  const prov = structuredClone(exported.inputs);
+  prov.scenarios[0].purchase.equipment = { value: 100000, unit: 'EUR', basis: 'quoted', source: 'Quote Q-1', date: '2026-11-30', conditions: 'ex works', range: [90000, 110000], reviewer_note: 'kept as is' };
+  prov.scenarios[0].purchase.setup = { ...prov.scenarios[0].purchase.setup, conditions: 'site survey included', range: [12000, 18000], reviewer_note: 'untouched field' };
+  writeFileSync(tmp, JSON.stringify(prov));
+  await p.setInputFiles('[data-econ-action=import]', tmp);
+  await p.waitForFunction(() => document.getElementById('econ-A-purchase-equipment').value === '100000');
+  const download = async () => { const [d] = await Promise.all([p.waitForEvent('download'), p.click('[data-econ-action=export]')]); return JSON.parse(readFileSync(await d.path(), 'utf8')).inputs; };
+  const same = await download();
+  check(JSON.stringify(same.scenarios[0].purchase.equipment) === JSON.stringify(prov.scenarios[0].purchase.equipment), 'round trip keeps source, date, conditions, range and extra properties unchanged');
+  check(JSON.stringify(same) === JSON.stringify(prov), 'round trip without edits returns the imported inputs exactly');
+  check(await p.inputValue('#econ-A-purchase-equipment-d') === '2026-11-30' && await p.inputValue('#econ-A-purchase-equipment-c') === 'ex works' && await p.inputValue('#econ-A-purchase-equipment-lo') === '90000' && await p.inputValue('#econ-A-purchase-equipment-hi') === '110000', 'date, conditions and range shown in their own controls');
+  await p.fill('#econ-A-purchase-equipment', '120000');
+  await p.waitForTimeout(400);
+  const edited = await download();
+  const eq = edited.scenarios[0].purchase.equipment;
+  check(eq.value === 120000 && eq.basis === 'quoted' && eq.source === 'Quote Q-1' && eq.date === '2026-11-30' && eq.conditions === 'ex works' && JSON.stringify(eq.range) === '[90000,110000]' && eq.reviewer_note === 'kept as is', 'editing the number keeps the rest of its metadata');
+  check(JSON.stringify(edited.scenarios[0].purchase.setup) === JSON.stringify(prov.scenarios[0].purchase.setup), 'an unrelated field is not touched by the edit');
+  await p.click('.econ-field[data-scope=A][data-path="purchase.equipment"] .econ-prov > summary');
+  await p.fill('#econ-A-purchase-equipment-hi', '80000');
+  await p.waitForSelector('#econ-errors:not([hidden])');
+  check(/ordered/.test(await p.textContent('#econ-errors')), 'an unordered range from the controls is refused');
+  await p.fill('#econ-A-purchase-equipment-hi', '110000');
   writeFileSync(tmp, '{"schema_version":"whyhumanoid.economics-scenario/0.1","currency":"EUR","task":{"demand":{"value":-5}},"scenarios":[{"id":"A","kind":"purchase","capacity_mode":"observed"}]}');
   await p.setInputFiles('[data-econ-action=import]', tmp);
   check(await p.isVisible('#econ-errors') && /zero or more/.test(await p.textContent('#econ-errors')), 'malformed import refused with the reason');
