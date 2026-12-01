@@ -56,7 +56,9 @@ gateway.retrieveCheckoutSession = async (id) => ({ ...sessions.get(id) });
 const app = createApp({
   db, mailer, gateway,
   config: { allowedOrigins: [ORIGIN], premiumUrl: `${ORIGIN}/app/`, appUrl: `${ORIGIN}/app/`, stripeMode: 'test', checkoutEnabled: true, allowLiveCheckout: false, stripePriceId: PRICE, stripeLegacyPriceIds: [LEGACY], loginTtlSeconds: 900, loginLimits: { perIp: 500, perIpRecipient: 100, perRecipient: 100, global: 5000 }, sessionTtlSeconds: 86400,
-    reportsCheckoutEnabled: true, reportPriceIds: REPORT_PRICES, operatorEmails: ['operator@example.com'], operatorNotifyEmail: 'orders@example.com' },
+    reportsCheckoutEnabled: true, reportPriceIds: REPORT_PRICES, operatorEmails: ['operator@example.com'], operatorNotifyEmail: 'orders@example.com',
+    // Operator passkeys (security CY-07), local only: the SHA-256 of a test enrollment code from the environment; absent, the queue stays closed.
+    operatorEnrollCodeSha256: process.env.STAGING_OPERATOR_CODE_SHA256 || null },
   fetchPublic: async (path) => { try { return new Response(await readFile(join(site, path)), { status: 200 }); } catch { return new Response('not found', { status: 404 }); } },
 });
 

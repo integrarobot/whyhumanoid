@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {setup,signIn,sendWebhook,OPERATOR_EMAIL,T0} from './helpers.js';
+import {setup,signIn,sendWebhook,OPERATOR_EMAIL,T0,operatorSignIn} from './helpers.js';
 import {intakeQuestionnaireFor} from '../src/orders/questionnaire.js';
 const services=['humanoid-adoption-assessment','component-manufacturing-study'];
 const full=service=>Object.fromEntries(intakeQuestionnaireFor(service).fields.filter(f=>f.required).map(f=>[f.id,f.kind==='ack'?true:f.kind==='select'?f.options[0][0]:f.kind==='tasks'?['Move containers, 8kg, 100 per hour, current failures unknown']:f.unknown?'Unknown':'Synthetic company information for '+f.id]));
@@ -12,7 +12,7 @@ async function request(ctx,service=services[0],email='requester@example.com') {
 }
 const submit=(ctx,q,answers=q.answers)=>ctx.call('POST',`/v1/reports/requests/${q.id}/submit`,{token:q.session,body:{answers}});
 const checkout=(ctx,q,extra={})=>ctx.call('POST','/v1/reports/orders',{token:q.session,body:{service:q.service,request_id:q.id,...extra}});
-async function reviewer(ctx) {return (await signIn(ctx,OPERATOR_EMAIL)).session;}
+async function reviewer(ctx) {return (await operatorSignIn(ctx)).session;}
 const review=(ctx,q,operator,body={})=>ctx.call('POST',`/v1/ops/requests/${q.id}/review`,{token:operator,body:{action:'approve',revision:1,sufficient:true,...body}});
 const get=(ctx,q)=>ctx.call('GET',`/v1/reports/requests/${q.id}`,{token:q.session}).then(r=>r.json()).then(r=>r.request);
 for(const service of services) test(`${service}: information, email, review, payment, fixed deadline`,async()=>{

@@ -52,7 +52,7 @@ class Statement {
 
 export function createTestDb() {
   const sqlite = new DatabaseSync(':memory:');
-  for (const m of ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql', '0006_report_requests.sql', '0007_deployment_history.sql']) sqlite.exec(readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8'));
+  for (const m of ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql', '0006_report_requests.sql', '0007_deployment_history.sql', '0008_operator_passkeys.sql']) sqlite.exec(readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8'));
   return {
     prepare: (sql) => new Statement(sqlite, sql),
     async batch(statements) {
@@ -281,12 +281,13 @@ export async function setup({
   const publicFiles = new Map();
   const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200, headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));
   const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic });
+  // token: a Bearer credential, or an operator handle from operatorSignIn (its session cookie and the site Origin).
   const call = (method, path, { token, body, headers = {} } = {}) =>
     app(
       new Request(`https://api.test${path}`, {
         method,
         headers: {
-          ...(token ? { authorization: `Bearer ${token}` } : {}),
+          ...(token && typeof token === 'object' ? token.headers : token ? { authorization: `Bearer ${token}` } : {}),
           ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
           ...headers,
         },
@@ -368,4 +369,41 @@ export function subscriptionEvent({
       },
     },
   };
+}
+
+
+// An operator as the queue now requires (security CY-07): the session cookie on the site's own origin (the test API at
+// https://api.test plays whyhumanoid.com), a passkey enrolled with the bootstrap code (software authenticator, test
+// only) and a fresh assertion. Returns { session } so existing calls can keep passing { token: op.session }.
+export const TEST_ENROLL_CODE = 'test-enroll-code-not-a-secret-0001';
+export async function operatorSignIn(ctx, email = OPERATOR_EMAIL) {
+  const { createAuthenticator } = await import('./webauthn-authenticator.js');
+  const { sha256Hex } = await import('../src/crypto.js');
+  const SELF = 'https://api.test';
+  if (!ctx.config.allowedOrigins.includes(SELF)) ctx.config.allowedOrigins.push(SELF);
+  ctx.config.operatorEnrollCodeSha256 ??= await sha256Hex(TEST_ENROLL_CODE);
+  const rpOrigin = new URL(ctx.config.premiumUrl).origin;
+  const same = { origin: SELF };
+  await ctx.call('POST', '/v1/auth/magic-link', { body: { email }, headers: same });
+  const token = /#login=(\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];
+  const redeemed = await ctx.call('POST', '/v1/auth/redeem', { body: { token }, headers: same });
+  const cookie = /__Host-wh_session=([^;]*)/.exec(redeemed.headers.get('set-cookie') ?? '')[1];
+  const handle = { headers: { cookie: `__Host-wh_session=${cookie}`, origin: SELF }, cookie };
+  ctx.operatorKeys ??= new Map();
+  let auth = ctx.operatorKeys.get(email);
+  if (!auth) {
+    auth = await createAuthenticator();
+    const opts = await (await ctx.call('POST', '/v1/ops/mfa/bootstrap/options', { token: handle, body: { code: TEST_ENROLL_CODE } })).json();
+    const done = await ctx.call('POST', '/v1/ops/mfa/bootstrap/verify', { token: handle, body: await auth.register(opts, rpOrigin) });
+    if (done.status !== 200) throw new Error(`operator bootstrap failed: ${done.status} ${await done.text()}`);
+    ctx.operatorKeys.set(email, auth);
+  }
+  handle.stepUp = async () => {
+    const opts = await (await ctx.call('POST', '/v1/ops/mfa/assert/options', { token: handle })).json();
+    const r = await ctx.call('POST', '/v1/ops/mfa/assert/verify', { token: handle, body: await auth.assert(opts, rpOrigin) });
+    if (r.status !== 200) throw new Error(`operator assertion failed: ${r.status} ${await r.text()}`);
+  };
+  await handle.stepUp();
+  const account = await ctx.db.prepare('SELECT id FROM accounts WHERE email = ?').bind(email).first();
+  return { session: handle, accountId: account.id, authenticator: auth };
 }
