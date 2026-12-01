@@ -9,15 +9,34 @@
      "CMP-SCR-001"
     ],
     "exported_at": "2026-11-30T11:19:41.000Z"
+   },
+   {
+    "ids": [
+     "CMP-DRV-001",
+     "CMP-DRV-002",
+     "CMP-DRV-003",
+     "CMP-GRP-003",
+     "CMP-GRP-004",
+     "CMP-GRP-005",
+     "CMP-GRP-006",
+     "CMP-BRG-001",
+     "CMP-BRG-002",
+     "CMP-PWR-003",
+     "CMP-VIS-007",
+     "CMP-VIS-008",
+     "CMP-VIS-009",
+     "CMP-CMU-004"
+    ],
+    "exported_at": "2026-12-01T14:01:19.000Z"
    }
   ]
  },
  "counts": {
-  "products": 52,
+  "products": 66,
   "software": 1,
-  "references": 156,
+  "references": 175,
   "by_class": {
-   "commercial": 39,
+   "commercial": 53,
    "early_access": 1,
    "discontinued": 1,
    "research": 11
@@ -30,7 +49,7 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 33
+   "not_applicable": 47
   },
   "by_family": {
    "Tactile sensor": 18,
@@ -56,7 +75,15 @@
    "On-axis absolute magnetic angle sensor IC": 1,
    "Cylindrical lithium-ion cell": 1,
    "Battery monitoring and protection IC": 1,
-   "Inverted planetary roller screw": 1
+   "Inverted planetary roller screw": 1,
+   "Frameless brushless torque motor": 3,
+   "Multi-finger articulated gripper": 3,
+   "Articulated vacuum gripper": 1,
+   "Cross-roller bearing ring": 2,
+   "Cylindrical rechargeable lithium-ion cell": 1,
+   "Stereo RGB-D camera": 2,
+   "Stereo camera with host-computed depth": 1,
+   "Embedded AI system-on-module": 1
   },
   "by_component_class": {
    "tactile_sensor": 18,
@@ -65,18 +92,20 @@
    "reducer": 4,
    "motion_controller": 1,
    "dexterous_hand": 6,
-   "gripper": 2,
+   "gripper": 6,
    "force_torque_sensor": 3,
-   "vision_sensor": 6,
-   "compute_module": 3,
+   "vision_sensor": 9,
+   "compute_module": 4,
    "encoder": 2,
-   "power_battery": 2,
-   "screw": 1
+   "power_battery": 3,
+   "screw": 1,
+   "motor_drive": 3,
+   "bearing": 2
   },
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 33
+   "checked": 47
   },
   "notes_rows": 24
  },
@@ -133,7 +162,21 @@
    "CMP-ENC-002",
    "CMP-PWR-001",
    "CMP-PWR-002",
-   "CMP-SCR-001"
+   "CMP-SCR-001",
+   "CMP-DRV-001",
+   "CMP-DRV-002",
+   "CMP-DRV-003",
+   "CMP-GRP-003",
+   "CMP-GRP-004",
+   "CMP-GRP-005",
+   "CMP-GRP-006",
+   "CMP-BRG-001",
+   "CMP-BRG-002",
+   "CMP-PWR-003",
+   "CMP-VIS-007",
+   "CMP-VIS-008",
+   "CMP-VIS-009",
+   "CMP-CMU-004"
   ],
   "software": [
    "CMP-TAC-008"
