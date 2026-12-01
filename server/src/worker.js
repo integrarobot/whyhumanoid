@@ -99,7 +99,7 @@ export default {
       mailer: mailerFor(env),
       importNow: (accessToken, relationsConfig, scoped) => importFromWorkbook(env, undefined, accessToken, relationsConfig, scoped),
       waitUntil: ctx?.waitUntil ? (p) => ctx.waitUntil(p) : null,
-      fetchPublic: (path) => fetch(new URL(path, config.siteOrigin)),
+      fetchPublic: (path, init) => fetch(new URL(path, config.siteOrigin), init),
       newsFetch: (url, init) => fetch(url, init),
       newsCache: typeof caches !== 'undefined' ? caches.default : null,
       readSiteVisits: siteVisitsHandler({

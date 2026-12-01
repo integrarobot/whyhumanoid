@@ -53,7 +53,8 @@ curl &quot;https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deploy
 
 # Without a key: the public rows of Deployments
 curl https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployments/preview</code></pre>
-<p>Published atlases (Datasets, Benchmarks, Simulators, Reports, Integrators and the evolution charts) are public JSON files on this site, for example <code>https://whyhumanoid.com/data/reports/atlas.json</code>.</p></section>
+<p>Published atlases (Datasets, Benchmarks, Simulators, Reports, Integrators, Other Robots and the evolution charts) are public JSON files on this site, for example <code>https://whyhumanoid.com/data/reports/atlas.json</code>.</p></section>
+<section id="other-robots"><h2>Structured Other Robots</h2><p>Read the models, cases, providers, links, families and workflows with their sources and limitations. The same public snapshot serves the website, <code>GET /v1/atlases/other-robots</code> and MCP <code>get_atlas</code> with <code>{&quot;name&quot;:&quot;other-robots&quot;}</code>. Its version, export date, counts and content hash travel with the data.</p><p>The full snapshot is returned without search filters or pagination. The legacy <code>other-robots</code> table stays separate. A family-only case does not establish an exact model, and a conceptual workflow is not a deployment. An unavailable or invalid snapshot returns <code>atlas_unavailable</code>; reconnect an existing MCP client to refresh its schema.</p></section>
 <section id="mcp"><h2>MCP server</h2><p>A remote MCP server (Streamable HTTP) at <code>https://whyhumanoid-premium.javier-198.workers.dev/mcp</code>, with read-only tools: <code>list_categories</code>, <code>search_catalogue</code>, <code>get_rows</code>, <code>get_atlas</code>, <code>get_relations</code>, <code>query_evidence</code> and <code>account_status</code>. Add it to any client that supports remote MCP servers with a custom header, for example in a JSON configuration:</p>
 <pre class="code"><code>{
   &quot;mcpServers&quot;: {
@@ -73,6 +74,7 @@ node whyhumanoid.mjs search pallet --category deployments
 node whyhumanoid.mjs rows deployments --limit 5
 node whyhumanoid.mjs atlas reports
 node whyhumanoid.mjs atlas simulators
+node whyhumanoid.mjs atlas other-robots
 node whyhumanoid.mjs account</code></pre>
 <p>Output is JSON. Run <code>node whyhumanoid.mjs --help</code> for every option.</p></section>
 <section><h2>Good to know</h2><p>Records are claims as their sources state them, not verified facts; missing values stay missing. Custom company reports are ordered by people, in <a href="/subscribe/#reports">the app</a>, not through these tools.</p></section>

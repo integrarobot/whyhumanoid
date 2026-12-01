@@ -115,7 +115,7 @@
   {
     "name": "get_atlas",
     "title": "Read a published atlas",
-    "description": "A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators or evolution (the seven charts). Public for everyone.",
+    "description": "A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) or other-robots (structured models, cases, providers, links, families and workflows with sources and limitations). Public for everyone. Legacy Other Robots rows remain in get_rows.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -127,9 +127,10 @@
             "simulators",
             "reports",
             "integrators",
-            "evolution"
+            "evolution",
+            "other-robots"
           ],
-          "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution"
+          "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots"
         }
       },
       "required": [

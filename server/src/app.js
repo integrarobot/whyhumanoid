@@ -35,6 +35,7 @@ import { MUSE_CHALLENGE_TOKEN, museChallenge } from './muse-challenge.js';
 import { companyNews } from './news/yahoo.js';
 import { publicVerificationStandard, verificationForEntity, verificationForRows } from './verification/snapshot.js';
 import { evidenceContract, queryEvidence } from './evidence/service.js';
+import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
 
 const MAX_API_KEYS = 5;
 
@@ -100,6 +101,15 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   }
 
   const routes = [
+    ['GET', /^\/v1\/atlases$/, async (request, now) => {
+      if (request.headers.has('authorization')) await requireAuth(request, now);
+      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization' });
+    }],
+    ['GET', /^\/v1\/atlases\/other-robots$/, async (request, now, _match, url) => {
+      if (request.headers.has('authorization')) await requireAuth(request, now);
+      if ([...url.searchParams].length) throw new HttpError(400, 'unsupported_atlas_parameters');
+      return json(200, await readPublicOtherRobots(fetchPublic), { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization' });
+    }],
     ['GET', /^\/v1\/evidence\/contract$/, async (request, now) => {
       if (request.headers.has('authorization') && !await authed(request,now)) throw new HttpError(401,'authentication_required');
       return privateJson(200, await evidenceContract(db));

@@ -39,6 +39,7 @@ function llms(site, api, mcp) {
     reports: 'Research findings, differences and assumptions across published reports.',
   };
   const additional = [
+    { label: 'Structured Other Robots atlas', path: '/data/other-robots/atlas.json', summary: 'Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.' },
     { label: 'Companies', path: '/companies/', summary: 'Public company profiles with links to robots and deployment evidence.' },
     { label: 'Blog', path: '/blog/', summary: 'Integrarobot articles about humanoids and physical AI.' },
     { label: 'News', path: '/news/', summary: 'Dated news briefs with links to the original reporting.' },
@@ -115,9 +116,16 @@ curl -fsS '${search}'
 curl -fsS '${api}/v1/datasets/humanoids?q=Atlas&limit=10'
 curl -fsS '${api}/v1/datasets/deployments/preview'
 curl -fsS '${api}/v1/verification'
+curl -fsS '${api}/v1/atlases/other-robots'
 ${fence}
 
 ${tagNote} Send free text as \`q\` over HTTP and \`query\` in MCP. Search returns paginated results and the available facets. ${payloadNote}
+
+## Structured Other Robots
+
+Read the complete public snapshot at \`${api}/v1/atlases/other-robots\`, or call MCP \`get_atlas\` with \`{"name":"other-robots"}\`. It contains models, cases, providers, links, families and scenarios, plus \`version\`, \`exported_at\`, \`counts\` and \`content_sha256\`. Web, API and MCP read the same reviewed public snapshot. The legacy \`get_rows\` table and \`/v1/datasets/other-robots\` remain the mixed archive; they are not a list of the structured models.
+
+The full atlas is returned without pagination or search filters. Check model versions, dated case status, control modes, sources and limitations. A case without an exact model stays family-only; conceptual workflows are not deployments. Invalid or unavailable source content returns \`atlas_unavailable\` (HTTP 503 or MCP tool error). These data need no key; an invalid, expired or revoked credential is refused. Reconnect MCP clients to refresh the tool schema when adding this atlas.
 
 ## Attribute verification
 
