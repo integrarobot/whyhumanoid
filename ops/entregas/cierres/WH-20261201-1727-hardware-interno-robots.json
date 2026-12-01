@@ -1,0 +1,54 @@
+{
+  "id": "WH-20261201-1727-hardware-interno-robots",
+  "tarea": "Hardware interno en fichas de robots conectado a Components",
+  "origen": "Encargo directo de Javier del 2026-12-01: brief a Claude, implementación, publicación y comprobación independiente.",
+  "fecha": "2026-12-01T17:27:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude / Opus 5.5 implementa y publica; Codex verifica fuentes, escribe y relee el maestro, sincroniza los dos productos y comprueba la publicación.",
+  "cambios": [
+    "Internal hardware en las 213 fichas: 17 registros iniciales para G1, Reachy 2, NEO y H1; hueco documental explícito en las demás. No acredita hardware completo ni prestaciones ensayadas.",
+    "Registros por versión, configuración, subsistema y aspecto, con fuente primaria, localizador, fecha, evidencia y límites. Catorce datos documentados y tres ausencias en las fuentes consultadas; no se infieren proveedores, SKU ni relaciones de fábrica.",
+    "Orbita 3D y Orbita 2D incorporados a Components con CRR-002/003 para Reachy 2; navegación recíproca hasta el hecho exacto. Los 66 productos previos y CRR-001 de investigación permanecen intactos.",
+    "Contrato opcional Robot Hardware Facts, exportador, validación de relaciones y generación estática sin JavaScript. Las piezas nombradas que carecen de producto propio no reciben enlaces inventados.",
+    "Sincronización de datos acotada a CMP-ACT-004 y CMP-ACT-005 mediante el importador existente; sin despliegue de Worker ni cambio de API/MCP, precios o acceso."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Reachy 2: hardware interno",
+      "url": "https://whyhumanoid.com/humanoids/pollen-reachy-2-67/#hardware"
+    },
+    {
+      "etiqueta": "Unitree G1: hardware interno",
+      "url": "https://whyhumanoid.com/humanoids/unitree-g1-138/#hardware"
+    },
+    {
+      "etiqueta": "Orbita 3D",
+      "url": "https://whyhumanoid.com/components/cmp-act-004/"
+    },
+    {
+      "etiqueta": "Orbita 2D",
+      "url": "https://whyhumanoid.com/components/cmp-act-005/"
+    },
+    {
+      "etiqueta": "Implementación PR337",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/337"
+    }
+  ],
+  "despliegue": [
+    "PR337: cabeza revisada 3002a310474b573b80a8949556bedddb1b722eeb, fusionada como 627cbfac59db3ae744401edb006b17919c784305. Conserva main con PR335/336.",
+    "CI de cabeza 46689283677 correcta; Pages 46690322721 y CI de main 46690325589 correctos sobre la versión publicada.",
+    "Importación de datos única 46690592930 correcta: dos productos y dos relaciones añadidos, cero cambios o bajas. Comparación posterior sin escritura 46690856872 correcta: cero altas, cambios o bajas."
+  ],
+  "verificaciones": [
+    "Fuentes primarias de Unitree, Pollen y 1X comprobadas; SaPaVe confirma la modificación de investigación previa. Candidatos K-Bot excluidos por falta de lectura primaria fiable.",
+    "Maestro nativo: 458 celdas escritas y releídas exactas, más dos celdas de función completadas y releídas. Tablas ampliadas, notas, software, datos anteriores y CRR-001 conservados. Revisión nativa de estructura y formato; render visual de la hoja no disponible.",
+    "Revisión independiente: diez pruebas de contrato/instantánea, exportaciones contra maestro releído, generadores, guardia pública, Components y páginas correctos; 460 controles locales de Chrome.",
+    "Producción: 483 controles de Chrome a 320/390/768/1440 px, 17 vínculos fuente/afirmación/ámbito, enlaces recíprocos, teclado, lectura sin JavaScript, anclas, ningún desbordamiento ni error de script; capturas móviles y escritorio revisadas.",
+    "Ocho recursos públicos idénticos y siete páginas idénticas retirando solo cuatro metaetiquetas de agentes añadidas por Cloudflare. ROI, Safety, enlaces comerciales, reserva de NEO y PX-6AX comprobados.",
+    "API/MCP: 68 productos, cuatro clasificaciones y tres relaciones; 66 productos anteriores idénticos en todos los campos públicos. Dos nuevos productos y todas las relaciones/clasificaciones coinciden con la publicación.",
+    "Comparación completa del backend con el maestro, sin escritura: 68 productos, cuatro clasificaciones y tres relaciones sin diferencias. Flujo de suscriptor comprobado con integración; no se usa una sesión real de suscriptor en el navegador."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Entrega terminada. Ampliar la cobertura de modelos y piezas cuando nuevas fuentes primarias permitan identificar versión, configuración y subsistema."
+}
