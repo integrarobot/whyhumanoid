@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-11-30T19:15:11.419Z",
+   "snapshot": "2026-12-01T09:55:45.842Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 135,
-   "canonical_entries": 132,
+   "entries_total": 136,
+   "canonical_entries": 133,
    "memberships": 3,
-   "source_rows_total": 117,
-   "preview_entries": 135,
-   "preview_source_rows": 117,
+   "source_rows_total": 118,
+   "preview_entries": 136,
+   "preview_source_rows": 118,
    "fields": [
     "list",
     "name",
@@ -308,22 +308,22 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 115,
+    "software": 116,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 140,
-    "rows": 135,
-    "entries": 132,
+    "source_entries": 141,
+    "rows": 136,
+    "entries": 133,
     "excluded": [
      {
-      "sheet_row": 86,
+      "sheet_row": 87,
       "list": "software",
       "name": "SOFTWARE FOR UNITREE",
       "reason": "section heading: the rows below it are grouped as \"Software for Unitree\""
      },
      {
-      "sheet_row": 87,
+      "sheet_row": 88,
       "list": "software",
       "name": "SOFTWARE",
       "reason": "repeated header row"
@@ -343,7 +343,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 103,
+      "sheet_row": 104,
       "list": "software",
       "name": "PyRoki",
       "group": "Software for Unitree",
@@ -355,7 +355,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 120,
+      "sheet_row": 121,
       "list": "software",
       "name": "Latent",
       "group": "Software for Unitree",
@@ -401,7 +401,7 @@
       "name": "NVIDIA DreamDojo",
       "entries": [
        {
-        "sheet_row": 90,
+        "sheet_row": 91,
         "list": "software",
         "name": "DreamDojo (NVIDIA)",
         "url": "https://dreamdojo-world.github.io/"
@@ -479,7 +479,7 @@
         "url": "https://arxiv.org/abs/2511.04679"
        },
        {
-        "sheet_row": 108,
+        "sheet_row": 109,
         "list": "software",
         "name": "GentleHumanoid",
         "url": "https://gentle-humanoid.axell.top/"
