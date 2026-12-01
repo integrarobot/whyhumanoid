@@ -293,6 +293,29 @@ for (const active of [false, true]) {
   if (!/in no established order/.test(caseText) || /Latest milestone:/.test(caseText)) failures.push(`history ${active}: overlapping latest milestones presented as one`);
   if (active && (!/Timeline by source publication/.test(caseText) || !/order is not established/.test(caseText) || !d.querySelector('a[href="#deployments/fx_record_id_1"]'))) failures.push('history: the subscriber timeline, order flags or record drill-down are missing');
   if (!active && /fx_summary_|fx_limitations/.test(caseText)) failures.push('history: a visitor sees the case interpretation');
+  // Labels above their controls in the filter form (one label element per control, text first).
+  w.location.hash = '#deployment-updates';
+  await wait(300);
+  const labels = [...d.querySelectorAll('#upd-f label:not(.upd-check)')];
+  if (labels.length !== 9 || labels.some((l) => l.firstElementChild?.className !== 'lbl' || !l.querySelector('input, select') || /<br>/.test(l.innerHTML))) failures.push(`history ${active}: each filter needs its label above its own control`);
+  dom.window.close();
+}
+// 6b. A milestone link: #case/<deployment_id>/<update_id> scrolls to and highlights that milestone, on navigation and on a
+// fresh load (reload or a new tab); ids are unique; an unknown milestone is said to be unavailable.
+for (const active of [false, true]) {
+  const { w, d, dom } = app({ url: 'https://test.example/#case/fx_dep_1/du_f00000000002', session: 'whs_fake', active });
+  await wait(400);
+  const el = d.getElementById('m-du_f00000000002');
+  if (!el || !el.classList.contains('upd-hl') || d.activeElement !== el) failures.push(`milestone ${active}: a fresh load does not highlight and focus the milestone`);
+  const ids = [...d.querySelectorAll('[id]')].map((x) => x.id);
+  if (new Set(ids).size !== ids.length) failures.push(`milestone ${active}: duplicate DOM ids`);
+  if (!d.querySelector('a.upd-perma[href="#case/fx_dep_1/du_f00000000001"]')) failures.push(`milestone ${active}: no stable link to each milestone`);
+  w.location.hash = '#case/fx_dep_1/du_f00000000001';
+  await wait(300);
+  if (!d.getElementById('m-du_f00000000001')?.classList.contains('upd-hl') || d.getElementById('m-du_f00000000002')?.classList.contains('upd-hl')) failures.push(`milestone ${active}: navigation does not move the highlight`);
+  w.location.hash = '#case/fx_dep_1/du_ffffffffffff';
+  await wait(300);
+  if (!/not in this case's current history/.test(d.body.textContent)) failures.push(`milestone ${active}: an unknown milestone is not explained`);
   dom.window.close();
 }
 

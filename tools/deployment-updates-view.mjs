@@ -31,14 +31,17 @@ export function publicHistory(snapshot, depRows) {
 // The complete explorer: the subscriber app's What changed view, which serves public values without signing in.
 export const EXPLORER = '/app/#deployment-updates';
 export const caseAppLink = (deploymentId) => `/app/#case/${encodeURIComponent(deploymentId)}`;
+// One milestone in the app's case history (scrolled to and highlighted). Entries carry data-update, never an id, so the
+// product and source lists never repeat a DOM id.
+export const milestoneAppLink = (deploymentId, updateId) => `${caseAppLink(deploymentId)}/${encodeURIComponent(updateId)}`;
 
 function entryHtml(row, cases, basis, extra = false) {
   const c = cases.get(row.deployment_id);
   const name = c ? `${c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded'} · ${robotText(c)}` : row.deployment_id;
   const when = basis === 'product' ? `Published on Why Humanoid? ${dayText(String(row.first_published_at).slice(0, 10))}` : sourceDateText(row.source_publication_dates);
-  return `<li class="wc-i${extra ? ' wc-extra' : ''}" data-types="${esc(row.change_types.join('|'))}"><p class="wc-d"><span class="wc-when">${esc(when)}</span> · <span class="dim">${esc(ORIGIN_LABELS[row.origin] ?? row.origin)}</span></p>` +
+  return `<li class="wc-i${extra ? ' wc-extra' : ''}" data-update="${esc(row.update_id)}" data-types="${esc(row.change_types.join('|'))}"><p class="wc-d"><span class="wc-when">${esc(when)}</span> · <span class="dim">${esc(ORIGIN_LABELS[row.origin] ?? row.origin)}</span></p>` +
     `<p class="wc-c">${c ? `<a href="/deployments/${esc(caseSlug(row.deployment_id))}/">${esc(name)}</a>` : esc(name)}</p>` +
-    `<p class="wc-t">${esc(typesText(row.change_types))} <span class="dim">· ${row.record_ids.length} record${row.record_ids.length === 1 ? '' : 's'}</span></p></li>`;
+    `<p class="wc-t">${esc(typesText(row.change_types))} <span class="dim">· ${row.record_ids.length} record${row.record_ids.length === 1 ? '' : 's'}</span> · <a class="wc-open" href="${milestoneAppLink(row.deployment_id, row.update_id)}">Open this update</a></p></li>`;
 }
 const allRows = (model, params) => {
   const out = [];

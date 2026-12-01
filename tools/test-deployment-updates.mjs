@@ -96,6 +96,12 @@ test('web: What changed sits just before the cases, product mode empty state, so
   assert.match(block, /href="\/deployments\/fx-dep-alpha\/"/);
   assert.ok(!block.includes(MARK));
   assert.equal(renderWhatChanged(null, published, cases), '', 'no snapshot, no block');
+  // Each entry opens its own milestone in the app; the two lists repeat entries, never a DOM id.
+  assert.match(block, /<a class="wc-open" href="\/app\/#case\/fx_dep_alpha\/du_a00000000002">Open this update<\/a>/);
+  const ids = [...block.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, 'unique ids');
+  assert.ok(!ids.some((id) => id.startsWith('du_')), 'entries carry data-update, not ids');
+  assert.equal((block.match(/data-update="du_a00000000002"/g) ?? []).length, 1, 'a backfill or unpublished update appears in the source list only');
   const args = { cases, records: published.length, organisations: 4, links: { company: () => null, robots: () => [] }, offer: '', head: '', snapshot: AT };
   const page = renderDeploymentsCategory({ ...args, whatChanged: block });
   assert.ok(page.indexOf('id="what-changed"') < page.indexOf('id="cases"') && page.indexOf('id="what-changed"') > page.indexOf('id="economics"'));

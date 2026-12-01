@@ -271,3 +271,5 @@ A ledger stored from now on records what Why Humanoid? published and when; it do
    and links to the complete explorer in the app (`/app/#deployment-updates`, public values without signing in) with
    the current basis and change type. Each case page links to its own timeline and records in the app
    (`/app/#case/<deployment_id>`), with words that fit its coverage; under review it names no latest update.
+   Every milestone has a stable address in the app, `/app/#case/<deployment_id>/<update_id>`, which scrolls to it below
+   the header, highlights it and survives reload; each public What changed entry links to it.

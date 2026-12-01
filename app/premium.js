@@ -719,7 +719,8 @@
     if ((m = /^reports\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'order', id: m[1] };
     // Deployment case history (1 Dec 2026): the What changed list with its filters, and one case's history.
     if ((m = /^deployment-updates(?:\?(.*))?$/.exec(raw)) || (m = /^deployment-updates\/.+$/.exec(h))) return { view: 'updates', query: m[1] ?? '' };
-    if ((m = /^case\/([A-Za-z0-9_.:-]+)$/.exec(h))) return { view: 'case', id: m[1] };
+    // One milestone of a case: #case/<deployment_id>/<update_id> (stable, survives reload and opens in a new tab).
+    if ((m = /^case\/([A-Za-z0-9_.:-]+?)(?:\/(du_[0-9a-f]{12}))?$/.exec(h))) return { view: 'case', id: m[1], update: m[2] ?? null };
     if (h === 'keys') return { view: 'keys' };
     if (h === 'ops') return { view: 'ops' };
     if ((m = /^ops\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'ops', id: m[1] };
@@ -750,7 +751,7 @@
     else if (r.view === 'request') await showRequest(r.id);
     else if (r.view === 'requestOps') await showRequestOps(r.id);
     else if (r.view === 'updates') await showUpdates(r.query);
-    else if (r.view === 'case') await showCase(r.id);
+    else if (r.view === 'case') await showCase(r.id, r.update);
     else if (r.view === 'keys') await showKeys();
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
@@ -775,12 +776,13 @@
     when.push(u.first_published_at ? 'Published on Why Humanoid? ' + esc(String(u.first_published_at).slice(0, 10)) : u.origin === 'historical_backfill' ? 'Historical backfill: no product publication time' : 'Not yet published on Why Humanoid?');
     if ('event_date_basis' in u) when.push(esc(BASIS[u.event_date_basis] || human(u.event_date_basis || 'not recorded')) + (nz(u.event_date) ? ': ' + esc(u.event_date) : ''));
     const order = u.order === 'not_established' ? '<p class="rel-note">Its source dates overlap another milestone of this case, so their order is not established.</p>' : u.order === 'undated' ? '<p class="rel-note">No source date: listed apart, in no order.</p>' : '';
-    return `<li class="claim upd"><div class="claim-h"><span class="task">${typeList(u.change_types)}</span> <span class="lbl">${esc(ORIGIN[u.origin] || human(u.origin || ''))}${u.match === 'uncertain' ? ' · uncertain date match' : ''}</span></div>` +
+    const perma = `#case/${encodeURIComponent(u.deployment_id)}/${encodeURIComponent(u.update_id)}`;
+    return `<li class="claim upd" data-update="${esc(u.update_id)}"${caseLink ? '' : ` id="m-${esc(u.update_id)}" tabindex="-1"`}><div class="claim-h"><span class="task">${typeList(u.change_types)}</span> <span class="lbl">${esc(ORIGIN[u.origin] || human(u.origin || ''))}${u.match === 'uncertain' ? ' · uncertain date match' : ''}</span></div>` +
       `<p class="facts">${when.join(' · ')}</p>` + order +
       (nz(u.summary) ? `<p class="metric"><b>Summary.</b> ${esc(u.summary)}</p>` : '') +
       (nz(u.limitations) ? `<p class="facts"><b>Limitations.</b> ${esc(u.limitations)}</p>` : '') +
       `<p class="facts">Records: ${recLinks(u.record_ids)}${(u.previous_record_ids || []).length ? ` · follows ${recLinks(u.previous_record_ids)}` : ''}${nz(u.supersedes_update_id) ? ` · corrects ${esc(u.supersedes_update_id)}: ${esc(u.correction_reason || '')}` : ''}</p>` +
-      (caseLink ? `<a class="db-open" href="#case/${encodeURIComponent(u.deployment_id)}">Case history</a>` : '') + '</li>';
+      (caseLink ? `<a class="db-open" href="${perma}">Case history</a>` : `<a class="upd-perma" href="${perma}">Link to this milestone</a>`) + '</li>';
   }
   async function showUpdates(query) {
     mark('deployment-updates');
@@ -799,18 +801,17 @@
     const opt = (v, l, cur) => `<option value="${esc(v)}"${cur === v ? ' selected' : ''}>${esc(l)}</option>`;
     const val = (k) => esc(p.get(k) || '');
     const types = p.getAll('change_type');
-    const form = `<form class="db-filters upd-f" id="upd-f" aria-label="Filter what changed">` +
-      `<label><span class="lbl">Date basis</span><br><select name="basis">${opt('', 'Any (newest source first)', p.get('basis') || '')}${opt('product', 'Published on Why Humanoid?', p.get('basis') || '')}${opt('source', 'Source publication date', p.get('basis') || '')}</select></label> ` +
-      `<label><span class="lbl">From</span><br><input name="from" value="${val('from')}" placeholder="YYYY, YYYY-MM or YYYY-MM-DD" size="12"></label> ` +
-      `<label><span class="lbl">To</span><br><input name="to" value="${val('to')}" placeholder="YYYY-MM" size="12"></label> ` +
-      `<label><span class="lbl">Change type</span><br><select name="change_type"><option value="">Any</option>${Object.entries(CHANGE).map(([k, l]) => opt(k, l, types[0] || '')).join('')}</select></label> ` +
-      `<label><span class="lbl">Company</span><br><input name="company" value="${val('company')}" size="14"></label> ` +
-      `<label><span class="lbl">Robot</span><br><input name="robot" value="${val('robot')}" size="12"></label> ` +
-      `<label><span class="lbl">Sector</span><br><input name="sector" value="${val('sector')}" size="12"></label> ` +
-      `<label><span class="lbl">Country</span><br><input name="country" value="${val('country')}" size="12"></label> ` +
-      `<label><span class="lbl">Text</span><br><input type="search" name="q" value="${val('q')}" size="14"></label> ` +
-      `<label><input type="checkbox" name="include_uncertain" value="false"${p.get('include_uncertain') === 'false' ? ' checked' : ''}> Leave out uncertain date matches</label> ` +
-      `<button type="submit" class="btn">Apply</button> <a href="#deployment-updates">Clear</a></form>`;
+    const field = (name, label, control) => `<label><span class="lbl">${label}</span>${control}</label>`;
+    const text = (name, extra = '') => `<input name="${name}" value="${val(name)}" autocomplete="off"${extra}>`;
+    const form = `<form class="upd-f" id="upd-f" aria-label="Filter what changed">` +
+      field('basis', 'Date basis', `<select name="basis">${opt('', 'Any (newest source first)', p.get('basis') || '')}${opt('product', 'Published on Why Humanoid?', p.get('basis') || '')}${opt('source', 'Source publication date', p.get('basis') || '')}</select>`) +
+      field('from', 'From', text('from', ' placeholder="YYYY, YYYY-MM or YYYY-MM-DD" inputmode="numeric"')) +
+      field('to', 'To', text('to', ' placeholder="YYYY-MM" inputmode="numeric"')) +
+      field('change_type', 'Change type', `<select name="change_type"><option value="">Any</option>${Object.entries(CHANGE).map(([k, l]) => opt(k, l, types[0] || '')).join('')}</select>`) +
+      field('company', 'Company', text('company')) + field('robot', 'Robot', text('robot')) + field('sector', 'Sector', text('sector')) + field('country', 'Country', text('country')) +
+      field('q', 'Text', `<input type="search" name="q" value="${val('q')}" autocomplete="off">`) +
+      `<label class="upd-check"><input type="checkbox" name="include_uncertain" value="false"${p.get('include_uncertain') === 'false' ? ' checked' : ''}> <span>Leave out uncertain date matches</span></label>` +
+      `<div class="upd-act"><button type="submit" class="btn">Apply filters</button><a href="#deployment-updates">Clear</a></div></form>`;
     const intro = `<p>Reviewed milestones of deployment cases. Each groups existing records about one event. Product publication (when Why Humanoid? first published an update) and source publication are separate date bases; historical backfill never counts as a product update. ${sub_ ? 'Summaries and limitations are interpretation of the sources, not verified facts.' : '<b>Public fields only:</b> summaries, limitations and each case history come with the data subscription.'}</p>`;
     let body;
     if (status === 400) body = `<p class="db-empty" role="alert">These filters are not valid: ${esc(data?.detail || data?.error || 'check the dates')}. Dates are YYYY, YYYY-MM or YYYY-MM-DD and need a date basis.</p>`;
@@ -830,8 +831,9 @@
       setHash('deployment-updates' + (x.toString() ? '?' + x : ''), true);
       render(true);
     });
+    revealPanel();
   }
-  async function showCase(depId) {
+  async function showCase(depId, updateId = null) {
     mark('deployment-updates');
     if (dlg && dlg.open) closeDlg();
     const t = claim('Case history');
@@ -856,6 +858,18 @@
     } else body += (d.rows || []).length ? `<ul class="dep upd-l">${d.rows.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ul>` + relLock() : relLock();
     body += records.length ? `<h3>Every record of this case (${records.length})</h3><ul class="dep">${records.map((r) => `<li class="claim"><div class="claim-h"><span class="task">${esc(r.record_id)}</span></div><p class="facts">${esc(r.source_publisher || r.source_title || 'Source')} · ${nz(r.publication_date) ? 'published ' + esc(r.publication_date) : 'publication date not recorded'}</p><a class="db-open" href="#deployments/${encodeURIComponent(r.record_id)}">View all data</a></li>`).join('')}</ul>` : '';
     $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Case history: ${esc(head)}</h2><p class="lbl">${esc(depId)} · <a href="#deployment-updates?deployment_id=${encodeURIComponent(depId)}">This case in What changed</a> · <a href="#deployment-updates">All cases</a></p></div></div>${body}`;
+    // A milestone link: scroll to it below the header, highlight it and move focus there; say so if it is not served.
+    if (updateId) {
+      const el = document.getElementById('m-' + updateId);
+      if (el) { el.classList.add('upd-hl'); el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); }
+      else notice('That milestone is not in this case\'s current history. It may have been corrected, or be under review after a source change.');
+    } else revealPanel();
+  }
+  // After navigation the new heading must not sit under the sticky header.
+  function revealPanel() {
+    const panel = $('db-panel');
+    const top = panel.getBoundingClientRect().top;
+    if (top < (document.querySelector('header')?.offsetHeight ?? 0) || top > innerHeight) panel.scrollIntoView({ block: 'start' });
   }
 
   // ---- Custom reports, agent access and the operator queue (25 Nov 2026) -------------------------------------------
@@ -1255,7 +1269,11 @@
     target.scrollIntoView({ block: 'start' });
   }
 
+  // The sticky header's height, for scroll margins (it wraps on narrow screens).
+  const setHeadHeight = () => document.documentElement.style.setProperty('--head-h', `${document.querySelector('header')?.offsetHeight ?? 56}px`);
+  addEventListener('resize', setHeadHeight);
   async function init() {
+    setHeadHeight();
     // The one-time link is redeemed only on a click, so mail scanners that open links cannot use it up.
     const login = /[#&]login=([^&]+)/.exec(location.hash)?.[1];
     if (login) {
