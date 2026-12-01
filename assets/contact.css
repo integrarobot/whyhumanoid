@@ -1,0 +1,16 @@
+.contact-page{max-width:760px}
+.contact-page form{margin-top:2rem}
+.contact-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.contact-page label{display:block;font-size:1rem;font-weight:600;margin:1.2rem 0 .45rem}
+.contact-page input,.contact-page textarea{box-sizing:border-box;width:100%;min-width:0;background:#111317;border:1px solid #52545b;border-radius:4px;padding:.85rem 1rem;color:var(--bone,#ece9e2);font:inherit;font-size:1rem}
+.contact-page textarea{resize:vertical;min-height:180px}
+.contact-page input:focus-visible,.contact-page textarea:focus-visible,.contact-page button:focus-visible{outline:2px solid var(--amber,#f0a23b);outline-offset:3px}
+.contact-page button{border:0;border-radius:4px;background:var(--amber,#f0a23b);color:#0b0c0e;padding:.9rem 1.4rem;min-height:48px;font:inherit;font-weight:600;cursor:pointer}
+.contact-page button:disabled{opacity:.6;cursor:wait}
+.contact-page .contact-note{font-size:.875rem;line-height:1.6;color:var(--bone-2,#b9b7b0);margin:.65rem 0 1.2rem}
+.contact-page .contact-alternative{font-size:1rem;margin-top:1.5rem}
+.contact-page #contact-status{font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.contact-page #contact-status[data-state="error"]{color:#ffb4a9}
+.contact-page #contact-status[data-state="success"]{color:#b6d6ba}
+.contact-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:540px){.contact-row{grid-template-columns:1fr;gap:0}.contact-page button{width:100%}}

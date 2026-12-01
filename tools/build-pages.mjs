@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { contactBody } from './contact-view.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
 //
@@ -25,6 +26,7 @@ import { buildData } from './build-site.mjs';
 import { PAGE_FIELDS, catalogueIndex, previewGraph } from './relations.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { renderAtlas } from './atlas-view.mjs';
+import { benchmarkProfilePath, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
 import { renderDataAtlas } from './data-atlas-view.mjs';
 import { componentsModel, renderComponentsCategory, renderLockedPage, renderProductPage, robotComponentsSection } from './components-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
@@ -587,7 +589,7 @@ function redirectPage(to, label) {
   return page({ title: `Moved: ${label} · Why Humanoid?`, description: `The page for ${label} has moved.`, path: to, body, noindex: true, refresh: to });
 }
 function gonePage(path, kind) {
-  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : kind === 'wiki article' ? ['/wiki/', 'Wiki articles'] : ['/companies/', 'companies'];
+  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : kind === 'wiki article' ? ['/wiki/', 'Wiki articles'] : kind === 'benchmark profile' ? ['/benchmarks/', 'benchmarks'] : ['/companies/', 'companies'];
   const body = `<h1>No longer in the public catalogue</h1><p class="lede">This ${kind} page is no longer published. See all <a href="${index[0]}">${index[1]}</a>.</p>`;
   return page({ title: `Not in the public catalogue · Why Humanoid?`, description: `This ${kind} is no longer in the public catalogue.`, path, body, noindex: true });
 }
@@ -906,13 +908,37 @@ function benchmarksCategory() {
   const n = atlas.counts;
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
 <article class="entity atlas-page">
-${renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) })}`;
+${renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles: profileLinks() })}`;
   return catPage(c, null, body, `Robotics Evaluation Atlas: what ${n.resources} robotics benchmark resources test, ${n.observations} source-reported model results from ${n.resources_with_results} of them, and where evidence is still missing. Free.`, {
     title: 'Robotics Evaluation Atlas: what robotics benchmarks test and what models achieve · Why Humanoid?',
     head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n`,
     tail: `\n<script src="/assets/atlas.js?v=${assetVersion('assets/atlas.js')}" defer></script>`,
     wide: true,
   });
+}
+
+// Benchmark profiles (Javier, 30 Nov 2026): one page per reviewed benchmark at /benchmarks/<slug>/, built only from the
+// public Atlas snapshot and tools/benchmark-profiles.json (tools/benchmark-profile-view.mjs). Readable without JavaScript;
+// assets/benchmark-profile.js only switches the matrix between its two views.
+const benchmarkProfileSpecs = () => readProfileSpecs();
+export const benchmarkProfilePaths = () => benchmarkProfileSpecs().map((p) => benchmarkProfilePath(p.slug));
+const profileLinks = () => Object.fromEntries(benchmarkProfileSpecs().map((p) => [p.benchmark_id, benchmarkProfilePath(p.slug)]));
+function benchmarkProfilePages() {
+  const atlas = read('data/benchmarks/atlas.json');
+  const out = new Map();
+  for (const spec of benchmarkProfileSpecs()) {
+    const { html, description } = renderBenchmarkProfile(atlas, spec);
+    const path = benchmarkProfilePath(spec.slug);
+    const name = atlas.benchmarks.find((b) => b.id === spec.benchmark_id).name;
+    const body = `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, name]])}
+<article class="entity bp-page">
+${html}
+</article>`;
+    out.set(`${path.slice(1)}index.html`, page({ title: `${name} ${spec.version ? `(${spec.version.replace(`${name} `, '')}) ` : ''}benchmark profile: protocol, results and failures · Why Humanoid?`, description, path, body, section: 'benchmarks', wide: true,
+      head: `<link rel="stylesheet" href="/assets/benchmark-profile.css?v=${assetVersion('assets/benchmark-profile.css')}">\n`,
+      tail: `\n<script src="/assets/benchmark-profile.js?v=${assetVersion('assets/benchmark-profile.js')}" defer></script>` }));
+  }
+  return out;
 }
 
 function investmentCategory(model) {
@@ -1053,6 +1079,12 @@ ${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHU
   return page({ title: 'Agents: API, MCP and command line · Why Humanoid?', description: `Use the Why Humanoid? catalogue from your agents: HTTP API, an MCP server and a command-line tool, with the same subscription (${price()}) and no extra charge. Fair use: ${USAGE_LIMITS.perMinute} requests a minute per key.`, path: '/agents/', body, head: '<link rel="alternate" type="text/markdown" href="/agents.md">\n' });
 }
 
+function contactPage() {
+  return page({ title: 'Contact Javier · Why Humanoid?', description: 'Send Javier Martín at Integrarobot a question, correction or project enquiry.', path: '/contact/', body: contactBody(API_ORIGIN),
+    head: `<link rel="stylesheet" href="/assets/contact.css?v=${assetVersion('assets/contact.css')}">\n`,
+    tail: `<script src="/assets/contact.js?v=${assetVersion('assets/contact.js')}" defer></script>` });
+}
+
 // ---------- about (Javier, 25 Nov 2026): who makes the catalogue and what a record is; no counts or prices ----------
 function aboutPage() {
   const cats = CATEGORIES.map((c) => `<a href="${c.path}">${esc(c.label.charAt(0) + c.label.slice(1).toLowerCase())}</a>`);
@@ -1065,7 +1097,7 @@ function aboutPage() {
 <section id="records"><h2>What a record is</h2><p>Each record compiles claims made in public sources, with a link to the source. Where the evidence allows, records tell demonstrations, trials and pilots, announcements and operations apart.</p><p>A record states what its source says. It is not an independent verification: manufacturer claims are shown as claims, not as verified capabilities, and a missing value stays missing. The <a href="/method/">Method</a> explains the definitions and how records are kept.</p></section>
 <section id="who"><h2>Who makes it</h2><p>Why Humanoid? is made by <a href="https://integrarobot.com">Integrarobot</a>, founded by Javier Martín, an entrepreneur and AI educator in Spain. Integrarobot helps companies understand the value of integrating AI-driven robotics.</p></section>
 <section id="use"><h2>Using it</h2><p>The public catalogue is free to browse. Complete Deployments and Components, and custom company reports, are described on <a href="/subscribe/">Subscription and reports</a>. Software agents can use the same catalogue through the API, the MCP server and the command-line tool: see <a href="/agents/">For agents</a> and the MCP connection's <a href="/terms/">terms of use</a>.</p></section>
-<section id="contact"><h2>Contact</h2><p>Questions and corrections: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p></section>
+<section id="contact"><h2>Contact</h2><p>Questions and corrections: <a href="/contact/">send us a message</a>. You can also email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p></section>
 </article>`;
   return page({ title: 'About Why Humanoid?', description: "Why Humanoid? is Integrarobot's research catalogue of humanoid robots and their ecosystem: source-linked records for people and software agents, with what each record does and does not establish.", path: '/about/', body });
 }
@@ -1138,6 +1170,7 @@ ${kv([
     ['The MCP connection', 'Your client sends the name of the tool it calls and the arguments that tool needs, such as search words or a table name. The server does not need the conversation around the request. The public connection needs no account. The application does not maintain a conversation or catalogue-query history in its database; with an API key, it counts requests per key and records when the key was last used, as described above. Requests are processed on Cloudflare. If a request fails with an unexpected error, the error is written to the service log, and error logs may contain request-related information. Send only the search words you need, and do not put credentials or personal data in tool arguments.'],
     ['Market data and headlines on company pages', 'On the page of a listed company, quotes, charts, financials, profiles and optional stories are TradingView widgets: when you scroll to them, your browser loads them from TradingView, which receives that request (such as your IP address and browser) under its own privacy policy. Recent headlines: your browser asks our API for the headlines of that company only; our server reads them from Yahoo Finance and keeps a shared copy for 30 minutes, and does not store who asked. The links to Google Finance, Yahoo Finance and Google News open those sites.'],
     ['Custom report questionnaires', 'Your answers are stored in your account, visible only to you and to the people preparing your report. We use them only to prepare and deliver your report and to answer you about it. They are not published, not used for the public catalogue and not used for marketing.'],
+    ['Contact form', 'We use your name, email, subject and message to answer your enquiry. The form sends them through Resend to Javier Martín at Integrarobot. Messages are kept in the recipient mailbox, not in the catalogue database, and are not used for marketing. To limit spam, Cloudflare processes your IP address and our database temporarily keeps an hour-specific fingerprint and request counts.'],
     ['Emails', 'Emails about your account and orders are sent through Resend. We do not send marketing emails from this service.'],
     ['Where data is kept', 'The app and its database run on Cloudflare. Payment data stays with Stripe.'],
     ['Your choices', `Ask us at ${SUPPORT_EMAIL} for a copy of your information or to delete it. Deleting an account does not delete payment records that Stripe or we must keep.`],
@@ -1214,7 +1247,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/agents/demo/', '/about/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath)];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath)];
 }
 function sitemap(model) {
   const lastmod = String(model.snapshot).slice(0, 10);
@@ -1267,6 +1300,7 @@ export function buildPages(registry = readRegistry()) {
   simulatorPages(files);
   files.set('datasets/index.html', datasetsCategory());
   files.set('benchmarks/index.html', benchmarksCategory(model));
+  for (const [f, html] of benchmarkProfilePages()) files.set(f, html);
   files.set('investment/index.html', investmentCategory(model));
   files.set('other-robots/index.html', otherRobotsCategory(model));
   files.set('reports/index.html', reportsCategory(model));
@@ -1276,6 +1310,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('agents/demo/index.html', demoPage());
   files.set('privacy/index.html', privacyPage());
   files.set('about/index.html', aboutPage());
+  files.set('contact/index.html', contactPage());
   files.set('terms/index.html', termsPage());
   // /robots/ was the index of robot pages until 23 Nov 2026: it now points to the Humanoids category.
   files.set('robots/index.html', redirectPage('/humanoids/', 'the humanoid robots'));
@@ -1302,6 +1337,8 @@ export function buildPages(registry = readRegistry()) {
   next.software = [...new Set([...(registry.software ?? []), ...softwarePaths()])];
   // Wiki addresses (30 Nov 2026): append-only too; a withdrawn article keeps answering with a retired page.
   next.wiki = [...new Set([...(registry.wiki ?? []), ...wikiUrls(wiki)])];
+  // Benchmark profiles (30 Nov 2026): append-only; a withdrawn profile keeps answering with a retired page.
+  next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths()])];
   for (const rb of model.robots) { const s = rb.path.split('/')[2]; (next.robots[rb.id] ??= []).includes(s) || next.robots[rb.id].push(s); }
   for (const c of model.companies) {
     const e = (next.companies[c.id] ??= { slugs: [], robots: [], organization_ids: [] });
@@ -1378,6 +1415,7 @@ export function buildPages(registry = readRegistry()) {
   }
   for (const path of next.software) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'software profile'));
   for (const path of next.wiki) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'wiki article'));
+  for (const path of next.benchmarks) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'benchmark profile'));
   for (const key of Object.keys(moves)) if (otherByKey.has(key)) throw new Error(`other-robots move ${key}: the entry is still listed in Other Robots`);
   return { files, registry: next, model };
 }

@@ -1,23 +1,23 @@
 {
  "version": 1,
- "snapshot": "2026-11-30T12:02:29.000Z",
+ "snapshot": "2026-12-01T07:28:11Z",
  "totals": {
-  "records": 215,
-  "deployments": 133,
-  "organisations": 90
+  "records": 230,
+  "deployments": 138,
+  "organisations": 92
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 14,
-   "pilot": 95,
+   "op": 16,
+   "pilot": 106,
    "ann": 46,
-   "unc": 60
+   "unc": 62
   },
   "by_sector": [
    {
     "key": "automotive_manufacturing",
-    "records": 48
+    "records": 51
    },
    {
     "key": "manufacturing",
@@ -25,19 +25,27 @@
    },
    {
     "key": "logistics",
-    "records": 25
+    "records": 29
    },
    {
     "key": "automotive_components",
-    "records": 14
+    "records": 15
+   },
+   {
+    "key": "retail",
+    "records": 11
    },
    {
     "key": "semiconductor_manufacturing",
     "records": 11
    },
    {
-    "key": "retail",
-    "records": 10
+    "key": "apparel_manufacturing",
+    "records": 8
+   },
+   {
+    "key": "consumer_electronics_manufacturing",
+    "records": 8
    },
    {
     "key": "electronics_manufacturing",
@@ -48,11 +56,7 @@
     "records": 8
    },
    {
-    "key": "apparel_manufacturing",
-    "records": 7
-   },
-   {
-    "key": "consumer_electronics_manufacturing",
+    "key": "healthcare",
     "records": 7
    },
    {
@@ -65,10 +69,6 @@
    },
    {
     "key": "battery_manufacturing",
-    "records": 5
-   },
-   {
-    "key": "healthcare",
     "records": 5
    },
    {
@@ -85,21 +85,21 @@
    },
    {
     "key": "other",
-    "records": 15
+    "records": 17
    }
   ],
   "by_country": [
    {
     "key": "China",
-    "records": 77
+    "records": 85
    },
    {
     "key": "United States",
-    "records": 46
+    "records": 48
    },
    {
     "key": "Germany",
-    "records": 27
+    "records": 31
    },
    {
     "key": "Multiple countries (not named)",
@@ -111,6 +111,10 @@
    },
    {
     "key": "France",
+    "records": 3
+   },
+   {
+    "key": "Hungary",
     "records": 3
    },
    {
@@ -127,17 +131,17 @@
    },
    {
     "key": "other",
-    "records": 44
+    "records": 42
    }
   ],
   "by_year": [
    {
     "key": "2022",
-    "records": 3
+    "records": 4
    },
    {
     "key": "2023",
-    "records": 8
+    "records": 9
    },
    {
     "key": "2024",
@@ -149,7 +153,7 @@
    },
    {
     "key": "2026",
-    "records": 120
+    "records": 133
    },
    {
     "key": "other",
@@ -321,6 +325,39 @@
    "years": [
     2024,
     2024
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": null,
+    "name": "Not disclosed (Qianhai Shengang Hui business park operator)"
+   },
+   "maker": {
+    "company": "mfr_leju",
+    "name": "Leju"
+   },
+   "robot_recorded": "Leju Kuavo 5",
+   "robot": null,
+   "level": null,
+   "sector": "facilities_management",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -756,11 +793,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 2,
+    "pilot": 3,
     "ann": 0,
     "unc": 0
    },
-   "records": 2,
+   "records": 3,
    "organisation": {
     "company": "org_bmw_group",
     "name": "BMW Group"
@@ -780,7 +817,7 @@
    "country_multiple": false,
    "years": [
     2025,
-    2025
+    2026
    ]
   },
   {
@@ -938,6 +975,39 @@
    "robot": null,
    "level": null,
    "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": true,
+   "status": {
+    "op": 0,
+    "pilot": 3,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 4,
+   "organisation": {
+    "company": "org_china_post_hangzhou",
+    "name": "China Post Hangzhou Postal District Center"
+   },
+   "maker": {
+    "company": "mfr_robotera",
+    "name": "Robotera (Robot Era)"
+   },
+   "robot_recorded": "Robotera",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
    "countries": [
     "China"
    ],
@@ -1323,6 +1393,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_id_logistics",
+    "name": "ID Logistics"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree G1",
+   "robot": 138,
+   "level": "model",
+   "sector": "logistics",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_jcet",
     "name": "JCET Group"
    },
@@ -1512,11 +1615,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 3,
+    "pilot": 4,
     "ann": 0,
     "unc": 0
    },
-   "records": 3,
+   "records": 4,
    "organisation": {
     "company": "org_mercedes_benz",
     "name": "Mercedes-Benz"
@@ -1537,7 +1640,40 @@
    "country_multiple": false,
    "years": [
     2024,
-    2025
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_mercedes_benz",
+    "name": "Mercedes-Benz"
+   },
+   "maker": {
+    "company": "org_apptronik",
+    "name": "Apptronik"
+   },
+   "robot_recorded": "Apptronik Apollo 2",
+   "robot": 7,
+   "level": "model",
+   "sector": "automotive_manufacturing",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -1779,11 +1915,44 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 7,
+    "pilot": 1,
     "ann": 0,
     "unc": 0
    },
-   "records": 7,
+   "records": 1,
+   "organisation": {
+    "company": null,
+    "name": "Not disclosed (Xuhui convenience store operator)"
+   },
+   "maker": {
+    "company": "mfr_agibot",
+    "name": "AgiBot"
+   },
+   "robot_recorded": "AgiBot G2",
+   "robot": 146,
+   "level": "model",
+   "sector": "retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 8,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 8,
    "organisation": {
     "company": "org_peacebird",
     "name": "PEACEBIRD"
@@ -2159,6 +2328,39 @@
    "robot": 58,
    "level": "model",
    "sector": "robotics_research",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_terra_robotics",
+    "name": "Terra Robotics"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree G1",
+   "robot": 138,
+   "level": "model",
+   "sector": "logistics_technology",
    "countries": [
     "Germany"
    ],
@@ -2638,12 +2840,12 @@
    "dated": true,
    "tie": false,
    "status": {
-    "op": 0,
+    "op": 1,
     "pilot": 0,
     "ann": 0,
     "unc": 2
    },
-   "records": 2,
+   "records": 3,
    "organisation": {
     "company": "org_chla",
     "name": "Children's Hospital Los Angeles"
@@ -2662,7 +2864,7 @@
    "country_notes": [],
    "country_multiple": false,
    "years": [
-    2023,
+    2022,
     2023
    ]
   },
@@ -2680,39 +2882,6 @@
    "organisation": {
     "company": "org_china_post_guangdong",
     "name": "China Post Group Guangdong Branch"
-   },
-   "maker": {
-    "company": "mfr_robotera",
-    "name": "Robotera (Robot Era)"
-   },
-   "robot_recorded": "Robotera",
-   "robot": null,
-   "level": null,
-   "sector": "logistics",
-   "countries": [
-    "China"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
-   ]
-  },
-  {
-   "stage": "unc",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 0,
-    "ann": 0,
-    "unc": 1
-   },
-   "records": 1,
-   "organisation": {
-    "company": "org_china_post_hangzhou",
-    "name": "China Post Hangzhou Postal District Center"
    },
    "maker": {
     "company": "mfr_robotera",
@@ -2973,9 +3142,9 @@
     "op": 0,
     "pilot": 0,
     "ann": 0,
-    "unc": 7
+    "unc": 8
    },
-   "records": 7,
+   "records": 8,
    "organisation": {
     "company": "org_longcheer",
     "name": "Longcheer Technology"
@@ -3033,12 +3202,12 @@
    "dated": true,
    "tie": false,
    "status": {
-    "op": 0,
+    "op": 1,
     "pilot": 0,
     "ann": 0,
     "unc": 1
    },
-   "records": 1,
+   "records": 2,
    "organisation": {
     "company": "org_northwestern_medicine",
     "name": "Northwestern Medicine"
@@ -3459,9 +3628,9 @@
     "op": 0,
     "pilot": 0,
     "ann": 1,
-    "unc": 0
+    "unc": 1
    },
-   "records": 1,
+   "records": 2,
    "organisation": {
     "company": "org_aptiv",
     "name": "Aptiv"
@@ -3749,8 +3918,8 @@
    "dated": true,
    "tie": false,
    "status": {
-    "op": 1,
-    "pilot": 0,
+    "op": 0,
+    "pilot": 1,
     "ann": 1,
     "unc": 0
    },
@@ -4651,7 +4820,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 13
+    "maker": 15
    },
    "countries": [],
    "robots": [
@@ -4665,12 +4834,12 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 13,
+    "records": 15,
     "status": {
-     "op": 1,
-     "pilot": 1,
+     "op": 0,
+     "pilot": 3,
      "ann": 2,
-     "unc": 9
+     "unc": 10
     },
     "sectors": [
      "automotive_components",
@@ -4697,13 +4866,13 @@
        "op": 0,
        "pilot": 0,
        "ann": 0,
-       "unc": 7
+       "unc": 8
       },
       "years": [
        2026,
        2026
       ],
-      "records": 7
+      "records": 8
      },
      {
       "name": "ASD",
@@ -4730,8 +4899,8 @@
       "robot": null,
       "level": null,
       "status": {
-       "op": 1,
-       "pilot": 0,
+       "op": 0,
+       "pilot": 1,
        "ann": 1,
        "unc": 0
       },
@@ -4776,19 +4945,37 @@
        2026
       ],
       "records": 1
+     },
+     {
+      "name": "Not disclosed (Xuhui convenience store operator)",
+      "company": null,
+      "robot_recorded": "AgiBot G2",
+      "robot": 146,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "Fulin Precision (富临精工)",
-    "robot_recorded": "Agibot A2-W",
+    "organization_name": null,
+    "robot_recorded": "AgiBot G2",
     "country": "China",
-    "status": "op",
-    "verification_status": "media_reported",
-    "source_publisher": "Yicai (第一财经)",
-    "source_url": "https://www.yicai.com/news/102718732.html",
-    "publication_date": "2025-07-11"
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "AgiBot",
+    "source_url": "https://www.agibot.com/news/newsroom/post-134",
+    "publication_date": "2026-11-06"
    }
   },
   {
@@ -5026,7 +5213,7 @@
    "name": "Apptronik",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 9
+    "maker": 11
    },
    "countries": [],
    "robots": [
@@ -5040,10 +5227,10 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 9,
+    "records": 11,
     "status": {
      "op": 0,
-     "pilot": 6,
+     "pilot": 8,
      "ann": 3,
      "unc": 0
     },
@@ -5097,6 +5284,24 @@
        2025
       ],
       "records": 4
+     },
+     {
+      "name": "Mercedes-Benz",
+      "company": "org_mercedes_benz",
+      "robot_recorded": "Apptronik Apollo 2",
+      "robot": 7,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      },
      {
       "name": "Jabil",
@@ -5467,7 +5672,7 @@
    "name": "Diligent Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 3
+    "maker": 5
    },
    "countries": [],
    "robots": [
@@ -5476,9 +5681,9 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 3,
+    "records": 5,
     "status": {
-     "op": 0,
+     "op": 2,
      "pilot": 0,
      "ann": 0,
      "unc": 3
@@ -5490,7 +5695,7 @@
      "United States"
     ],
     "years": [
-     2023,
+     2022,
      2023
     ],
     "counterparts": [
@@ -5501,16 +5706,16 @@
       "robot": 23,
       "level": "model",
       "status": {
-       "op": 0,
+       "op": 1,
        "pilot": 0,
        "ann": 0,
        "unc": 2
       },
       "years": [
-       2023,
+       2022,
        2023
       ],
-      "records": 2
+      "records": 3
      },
      {
       "name": "Northwestern Medicine",
@@ -5519,7 +5724,7 @@
       "robot": 23,
       "level": "model",
       "status": {
-       "op": 0,
+       "op": 1,
        "pilot": 0,
        "ann": 0,
        "unc": 1
@@ -5528,7 +5733,7 @@
        2023,
        2023
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -5537,11 +5742,11 @@
     "organization_name": "Children's Hospital Los Angeles",
     "robot_recorded": "Diligent Robotics Moxi",
     "country": "United States",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Diligent Robotics",
-    "source_url": "https://www.diligentrobots.com/blog/diligent-robotics-closes-25-million-to-advance-systemwide-expansions-of-socially-intelligent-service-robots-empower-healthcare-professionals",
-    "publication_date": "2023-09-21"
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Children's Hospital Los Angeles",
+    "source_url": "https://www.chla.org/blog/hospital-news/moxi-robot-delivering-meds-and-stealing-hearts",
+    "publication_date": "2023-06-07"
    }
   },
   {
@@ -6249,7 +6454,7 @@
    "name": "Hexagon Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 10
+    "maker": 11
    },
    "countries": [],
    "robots": [
@@ -6258,10 +6463,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 10,
+    "records": 11,
     "status": {
      "op": 0,
-     "pilot": 7,
+     "pilot": 8,
      "ann": 3,
      "unc": 0
     },
@@ -6305,15 +6510,15 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 2,
+       "pilot": 3,
        "ann": 0,
        "unc": 0
       },
       "years": [
        2025,
-       2025
+       2026
       ],
-      "records": 2
+      "records": 3
      },
      {
       "name": "Pilatus",
@@ -6567,7 +6772,7 @@
    "name": "Leju",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 9
+    "maker": 10
    },
    "countries": [],
    "robots": [
@@ -6576,9 +6781,9 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 9,
+    "records": 10,
     "status": {
-     "op": 0,
+     "op": 1,
      "pilot": 3,
      "ann": 0,
      "unc": 6
@@ -6586,6 +6791,7 @@
     "sectors": [
      "automotive_components",
      "automotive_manufacturing",
+     "facilities_management",
      "manufacturing",
      "not_disclosed"
     ],
@@ -6703,6 +6909,24 @@
       "records": 1
      },
      {
+      "name": "Not disclosed (Qianhai Shengang Hui business park operator)",
+      "company": null,
+      "robot_recorded": "Leju Kuavo 5",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
       "name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
       "company": "org_zhaofeng",
       "robot_recorded": "Leju Kuavo",
@@ -6724,14 +6948,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "NIO",
-    "robot_recorded": "Leju Kuavo",
+    "organization_name": null,
+    "robot_recorded": "Leju Kuavo 5",
     "country": "China",
-    "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "IT之家 (IThome)",
-    "source_url": "https://www.ithome.com/0/825/317.htm",
-    "publication_date": "2025-01-17"
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Shenzhen Daily, via Longhua District Government",
+    "source_url": "https://www.szlhq.gov.cn/english/news/content/post_13079244.html",
+    "publication_date": "2026-11-23"
    }
   },
   {
@@ -7464,7 +7688,7 @@
    "name": "Robotera (Robot Era)",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 6
+    "maker": 9
    },
    "countries": [],
    "robots": [
@@ -7473,10 +7697,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 6,
+    "records": 9,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 4,
      "ann": 0,
      "unc": 5
     },
@@ -7491,6 +7715,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "China Post Hangzhou Postal District Center",
+      "company": "org_china_post_hangzhou",
+      "robot_recorded": "Robotera",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 3,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 4
+     },
      {
       "name": "China Post; SF Express",
       "company": "org_china_post_sf_express",
@@ -7528,24 +7770,6 @@
       "records": 1
      },
      {
-      "name": "China Post Hangzhou Postal District Center",
-      "company": "org_china_post_hangzhou",
-      "robot_recorded": "Robotera",
-      "robot": null,
-      "level": null,
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 0,
-       "unc": 1
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
-     },
-     {
       "name": "SF Express",
       "company": "org_sf_express",
       "robot_recorded": "Robotera",
@@ -7567,14 +7791,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "SF Express",
+    "organization_name": "China Post Hangzhou Postal District Center",
     "robot_recorded": "Robotera",
     "country": "China",
     "status": "pilot",
-    "verification_status": "media_reported",
-    "source_publisher": "现代物流 (Modern Logistics magazine)",
-    "source_url": "http://materialflow.com.cn/zixun/6194.html",
-    "publication_date": "2026-11"
+    "verification_status": "vendor_reported",
+    "source_publisher": "ROBOTERA (PR Newswire)",
+    "source_url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
+    "publication_date": "2026-11-26"
    }
   },
   {
@@ -8465,7 +8689,7 @@
    "name": "Unitree Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 7,
+    "maker": 9,
     "customer_operator": 1
    },
    "countries": [
@@ -8483,15 +8707,17 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 7,
+    "records": 9,
     "status": {
      "op": 0,
-     "pilot": 6,
+     "pilot": 8,
      "ann": 1,
      "unc": 0
     },
     "sectors": [
      "electricity_transmission",
+     "logistics",
+     "logistics_technology",
      "multiple",
      "poultry_farming",
      "railway",
@@ -8500,6 +8726,7 @@
     ],
     "site_countries": [
      "China",
+     "Germany",
      "United Kingdom",
      "United States"
     ],
@@ -8581,6 +8808,24 @@
       "records": 1
      },
      {
+      "name": "ID Logistics",
+      "company": "org_id_logistics",
+      "robot_recorded": "Unitree G1",
+      "robot": 138,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
       "name": "Network Rail",
       "company": "org_network_rail",
       "robot_recorded": "Unitree Eric (Unitree quadruped; model not disclosed)",
@@ -8595,6 +8840,24 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "Terra Robotics",
+      "company": "org_terra_robotics",
+      "robot_recorded": "Unitree G1",
+      "robot": 138,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      },
@@ -8620,14 +8883,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "NC State University (AIR Lab)",
-    "robot_recorded": "Unitree Robotics G1",
-    "country": "United States",
+    "organization_name": "ID Logistics",
+    "robot_recorded": "Unitree G1",
+    "country": "Germany",
     "status": "pilot",
     "verification_status": "customer_confirmed",
-    "source_publisher": "NC State College of Agriculture and Life Sciences (CALS Magazine)",
-    "source_url": "https://magazine.cals.ncsu.edu/code-to-coop/",
-    "publication_date": "2026-08-25"
+    "source_publisher": "ID Logistics",
+    "source_url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+    "publication_date": "2026-11"
    }
   },
   {
@@ -10737,19 +11000,19 @@
    "name": "TARSBOT",
    "identity": "name_as_recorded",
    "roles": {
-    "maker": 1
+    "maker": 2
    },
    "countries": [],
    "robots": [],
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
      "pilot": 0,
      "ann": 1,
-     "unc": 0
+     "unc": 1
     },
     "sectors": [
      "automotive_components"
@@ -10772,13 +11035,13 @@
        "op": 0,
        "pilot": 0,
        "ann": 1,
-       "unc": 0
+       "unc": 1
       },
       "years": [
        2026,
        2026
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -10787,11 +11050,11 @@
     "organization_name": "Aptiv",
     "robot_recorded": "TARSBOT A-Series",
     "country": "China",
-    "status": "ann",
-    "verification_status": "partner_reported",
-    "source_publisher": "The Robotics Media",
-    "source_url": "https://theroboticsmedia.com/article/tarsbot-aptiv-100-humanoid-robots-china",
-    "publication_date": "2026-11-17"
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "TARSBOT, via PR Newswire",
+    "source_url": "https://www.prnewswire.co.uk/news-releases/tarsbot-and-aptiv-deepen-strategic-collaboration-on-embodied-ai-302939142.html",
+    "publication_date": "2026-11-16"
    }
   },
   {
@@ -10933,17 +11196,17 @@
    "name": "Aitu Technology",
    "identity": "name_as_recorded",
    "roles": {
-    "maker": 7
+    "maker": 8
    },
    "countries": [],
    "robots": [],
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 7,
+    "records": 8,
     "status": {
      "op": 0,
-     "pilot": 7,
+     "pilot": 8,
      "ann": 0,
      "unc": 0
     },
@@ -10966,7 +11229,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 7,
+       "pilot": 8,
        "ann": 0,
        "unc": 0
       },
@@ -10974,7 +11237,7 @@
        2026,
        2026
       ],
-      "records": 7
+      "records": 8
      }
     ]
    },
@@ -11630,7 +11893,7 @@
    "name": "BMW Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 12
+    "customer_operator": 13
    },
    "countries": [
     "Germany"
@@ -11647,10 +11910,10 @@
    },
    "as_maker": null,
    "as_organisation": {
-    "records": 12,
+    "records": 13,
     "status": {
      "op": 0,
-     "pilot": 10,
+     "pilot": 11,
      "ann": 1,
      "unc": 1
     },
@@ -11710,15 +11973,15 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 2,
+       "pilot": 3,
        "ann": 0,
        "unc": 0
       },
       "years": [
        2025,
-       2025
+       2026
       ],
-      "records": 2
+      "records": 3
      }
     ]
    },
@@ -11740,7 +12003,7 @@
    "identity": "sheet_organization_id",
    "roles": {
     "customer_operator": 1,
-    "customer_investor": 3
+    "customer_investor": 5
    },
    "countries": [
     "Germany"
@@ -11752,10 +12015,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 4,
+    "records": 6,
     "status": {
      "op": 0,
-     "pilot": 3,
+     "pilot": 5,
      "ann": 1,
      "unc": 0
     },
@@ -11768,7 +12031,7 @@
     ],
     "years": [
      2024,
-     2025
+     2026
     ],
     "counterparts": [
      {
@@ -11788,6 +12051,24 @@
        2025
       ],
       "records": 4
+     },
+     {
+      "name": "Apptronik",
+      "company": "org_apptronik",
+      "robot_recorded": "Apptronik Apollo 2",
+      "robot": 7,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      }
     ]
    },
@@ -12103,7 +12384,7 @@
    "name": "Longcheer Technology",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 7
+    "customer_operator": 8
    },
    "countries": [
     "China"
@@ -12115,12 +12396,12 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 7,
+    "records": 8,
     "status": {
      "op": 0,
      "pilot": 0,
      "ann": 0,
-     "unc": 7
+     "unc": 8
     },
     "sectors": [
      "consumer_electronics_manufacturing"
@@ -12143,13 +12424,13 @@
        "op": 0,
        "pilot": 0,
        "ann": 0,
-       "unc": 7
+       "unc": 8
       },
       "years": [
        2026,
        2026
       ],
-      "records": 7
+      "records": 8
      }
     ]
    },
@@ -12874,7 +13155,7 @@
    "name": "Children's Hospital Los Angeles",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 3
    },
    "countries": [
     "United States"
@@ -12886,9 +13167,9 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 3,
     "status": {
-     "op": 0,
+     "op": 1,
      "pilot": 0,
      "ann": 0,
      "unc": 2
@@ -12900,7 +13181,7 @@
      "United States"
     ],
     "years": [
-     2023,
+     2022,
      2023
     ],
     "counterparts": [
@@ -12911,16 +13192,16 @@
       "robot": 23,
       "level": "model",
       "status": {
-       "op": 0,
+       "op": 1,
        "pilot": 0,
        "ann": 0,
        "unc": 2
       },
       "years": [
-       2023,
+       2022,
        2023
       ],
-      "records": 2
+      "records": 3
      }
     ]
    },
@@ -12928,11 +13209,11 @@
     "organization_name": "Children's Hospital Los Angeles",
     "robot_recorded": "Diligent Robotics Moxi",
     "country": "United States",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Diligent Robotics",
-    "source_url": "https://www.diligentrobots.com/blog/diligent-robotics-closes-25-million-to-advance-systemwide-expansions-of-socially-intelligent-service-robots-empower-healthcare-professionals",
-    "publication_date": "2023-09-21"
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Children's Hospital Los Angeles",
+    "source_url": "https://www.chla.org/blog/hospital-news/moxi-robot-delivering-meds-and-stealing-hearts",
+    "publication_date": "2023-06-07"
    }
   },
   {
@@ -12941,7 +13222,7 @@
    "name": "Northwestern Medicine",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "United States"
@@ -12953,9 +13234,9 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
-     "op": 0,
+     "op": 1,
      "pilot": 0,
      "ann": 0,
      "unc": 1
@@ -12978,7 +13259,7 @@
       "robot": 23,
       "level": "model",
       "status": {
-       "op": 0,
+       "op": 1,
        "pilot": 0,
        "ann": 0,
        "unc": 1
@@ -12987,7 +13268,7 @@
        2023,
        2023
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -12995,11 +13276,11 @@
     "organization_name": "Northwestern Medicine",
     "robot_recorded": "Diligent Robotics Moxi",
     "country": "United States",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Diligent Robotics",
-    "source_url": "https://www.diligentrobots.com/blog/diligent-robotics-closes-25-million-to-advance-systemwide-expansions-of-socially-intelligent-service-robots-empower-healthcare-professionals",
-    "publication_date": "2023-09-21"
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Northwestern Medicine",
+    "source_url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+    "publication_date": "2023-02-14"
    }
   },
   {
@@ -14362,7 +14643,7 @@
    "name": "China Post Hangzhou Postal District Center",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 4
    },
    "countries": [
     "China"
@@ -14374,10 +14655,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 4,
     "status": {
      "op": 0,
-     "pilot": 0,
+     "pilot": 3,
      "ann": 0,
      "unc": 1
     },
@@ -14400,7 +14681,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 0,
+       "pilot": 3,
        "ann": 0,
        "unc": 1
       },
@@ -14408,7 +14689,7 @@
        2026,
        2026
       ],
-      "records": 1
+      "records": 4
      }
     ]
    },
@@ -14416,11 +14697,11 @@
     "organization_name": "China Post Hangzhou Postal District Center",
     "robot_recorded": "Robotera",
     "country": "China",
-    "status": "unc",
-    "verification_status": "media_reported",
-    "source_publisher": "现代物流 (Modern Logistics magazine)",
-    "source_url": "http://materialflow.com.cn/zixun/6194.html",
-    "publication_date": "2026-11"
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "ROBOTERA (PR Newswire)",
+    "source_url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
+    "publication_date": "2026-11-26"
    }
   },
   {
@@ -15413,8 +15694,8 @@
    "as_organisation": {
     "records": 2,
     "status": {
-     "op": 1,
-     "pilot": 0,
+     "op": 0,
+     "pilot": 1,
      "ann": 1,
      "unc": 0
     },
@@ -15436,8 +15717,8 @@
       "robot": null,
       "level": null,
       "status": {
-       "op": 1,
-       "pilot": 0,
+       "op": 0,
+       "pilot": 1,
        "ann": 1,
        "unc": 0
       },
@@ -15453,7 +15734,7 @@
     "organization_name": "Fulin Precision (富临精工)",
     "robot_recorded": "Agibot A2-W",
     "country": "China",
-    "status": "op",
+    "status": "pilot",
     "verification_status": "media_reported",
     "source_publisher": "Yicai (第一财经)",
     "source_url": "https://www.yicai.com/news/102718732.html",
@@ -15551,7 +15832,7 @@
    "name": "Aptiv",
    "identity": "sheet_organization_id",
    "roles": {
-    "technology_partner": 1
+    "technology_partner": 2
    },
    "countries": [
     "Ireland"
@@ -15563,12 +15844,12 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
      "pilot": 0,
      "ann": 1,
-     "unc": 0
+     "unc": 1
     },
     "sectors": [
      "automotive_components"
@@ -15591,13 +15872,13 @@
        "op": 0,
        "pilot": 0,
        "ann": 1,
-       "unc": 0
+       "unc": 1
       },
       "years": [
        2026,
        2026
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -15605,11 +15886,11 @@
     "organization_name": "Aptiv",
     "robot_recorded": "TARSBOT A-Series",
     "country": "China",
-    "status": "ann",
-    "verification_status": "partner_reported",
-    "source_publisher": "The Robotics Media",
-    "source_url": "https://theroboticsmedia.com/article/tarsbot-aptiv-100-humanoid-robots-china",
-    "publication_date": "2026-11-17"
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "TARSBOT, via PR Newswire",
+    "source_url": "https://www.prnewswire.co.uk/news-releases/tarsbot-and-aptiv-deepen-strategic-collaboration-on-embodied-ai-302939142.html",
+    "publication_date": "2026-11-16"
    }
   },
   {
@@ -16956,7 +17237,7 @@
    "name": "PEACEBIRD",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 7
+    "customer_operator": 8
    },
    "countries": [
     "China"
@@ -16968,10 +17249,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 7,
+    "records": 8,
     "status": {
      "op": 0,
-     "pilot": 7,
+     "pilot": 8,
      "ann": 0,
      "unc": 0
     },
@@ -16994,7 +17275,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 7,
+       "pilot": 8,
        "ann": 0,
        "unc": 0
       },
@@ -17002,7 +17283,7 @@
        2026,
        2026
       ],
-      "records": 7
+      "records": 8
      }
     ]
    },
@@ -17479,6 +17760,140 @@
     "source_url": "https://www.fill.co.at/de/news-und-events/presse/fill-und-hexagon-robotics-gehen-strategische-partnerschaft-ein",
     "publication_date": "2026-04-30"
    }
+  },
+  {
+   "id": "org_id_logistics",
+   "slug": "id-logistics",
+   "name": "ID Logistics",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_id_logistics"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree G1",
+      "robot": 138,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "ID Logistics",
+    "robot_recorded": "Unitree G1",
+    "country": "Germany",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "ID Logistics",
+    "source_url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+    "publication_date": "2026-11"
+   }
+  },
+  {
+   "id": "org_terra_robotics",
+   "slug": "terra-robotics",
+   "name": "Terra Robotics",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_terra_robotics"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics_technology"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree G1",
+      "robot": 138,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Terra Robotics",
+    "robot_recorded": "Unitree G1",
+    "country": "Germany",
+    "status": "pilot",
+    "verification_status": "partner_reported",
+    "source_publisher": "ID Logistics",
+    "source_url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+    "publication_date": "2026-11"
+   }
   }
  ],
  "robots": {
@@ -17675,10 +18090,10 @@
    }
   },
   "7": {
-   "records": 9,
+   "records": 11,
    "status": {
     "op": 0,
-    "pilot": 6,
+    "pilot": 8,
     "ann": 3,
     "unc": 0
    },
@@ -17734,6 +18149,24 @@
      "records": 4
     },
     {
+     "name": "Mercedes-Benz",
+     "company": "org_mercedes_benz",
+     "robot_recorded": "Apptronik Apollo 2",
+     "robot": 7,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 2,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    },
+    {
      "name": "Jabil",
      "company": "org_jabil",
      "robot_recorded": "Apptronik Apollo",
@@ -17752,7 +18185,7 @@
      "records": 1
     }
    ],
-   "model_line_only": true,
+   "model_line_only": false,
    "evidence": {
     "organization_name": "GXO Logistics",
     "robot_recorded": "Apptronik Apollo",
@@ -17834,9 +18267,9 @@
    }
   },
   "23": {
-   "records": 3,
+   "records": 5,
    "status": {
-    "op": 0,
+    "op": 2,
     "pilot": 0,
     "ann": 0,
     "unc": 3
@@ -17848,7 +18281,7 @@
     "United States"
    ],
    "years": [
-    2023,
+    2022,
     2023
    ],
    "counterparts": [
@@ -17859,16 +18292,16 @@
      "robot": 23,
      "level": "model",
      "status": {
-      "op": 0,
+      "op": 1,
       "pilot": 0,
       "ann": 0,
       "unc": 2
      },
      "years": [
-      2023,
+      2022,
       2023
      ],
-     "records": 2
+     "records": 3
     },
     {
      "name": "Northwestern Medicine",
@@ -17877,7 +18310,7 @@
      "robot": 23,
      "level": "model",
      "status": {
-      "op": 0,
+      "op": 1,
       "pilot": 0,
       "ann": 0,
       "unc": 1
@@ -17886,7 +18319,7 @@
       2023,
       2023
      ],
-     "records": 1
+     "records": 2
     }
    ],
    "model_line_only": false,
@@ -17894,11 +18327,11 @@
     "organization_name": "Children's Hospital Los Angeles",
     "robot_recorded": "Diligent Robotics Moxi",
     "country": "United States",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Diligent Robotics",
-    "source_url": "https://www.diligentrobots.com/blog/diligent-robotics-closes-25-million-to-advance-systemwide-expansions-of-socially-intelligent-service-robots-empower-healthcare-professionals",
-    "publication_date": "2023-09-21"
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Children's Hospital Los Angeles",
+    "source_url": "https://www.chla.org/blog/hospital-news/moxi-robot-delivering-meds-and-stealing-hearts",
+    "publication_date": "2023-06-07"
    }
   },
   "26": {
@@ -18071,10 +18504,10 @@
    }
   },
   "40": {
-   "records": 10,
+   "records": 11,
    "status": {
     "op": 0,
-    "pilot": 7,
+    "pilot": 8,
     "ann": 3,
     "unc": 0
    },
@@ -18118,15 +18551,15 @@
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 2,
+      "pilot": 3,
       "ann": 0,
       "unc": 0
      },
      "years": [
       2025,
-      2025
+      2026
      ],
-     "records": 2
+     "records": 3
     },
     {
      "name": "Pilatus",
@@ -19037,19 +19470,22 @@
    }
   },
   "138": {
-   "records": 3,
+   "records": 5,
    "status": {
     "op": 0,
-    "pilot": 3,
+    "pilot": 5,
     "ann": 0,
     "unc": 0
    },
    "sectors": [
+    "logistics",
+    "logistics_technology",
     "poultry_farming",
     "robot_manufacturing"
    ],
    "site_countries": [
     "China",
+    "Germany",
     "United States"
    ],
    "years": [
@@ -19076,6 +19512,42 @@
      "records": 2
     },
     {
+     "name": "ID Logistics",
+     "company": "org_id_logistics",
+     "robot_recorded": "Unitree G1",
+     "robot": 138,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    },
+    {
+     "name": "Terra Robotics",
+     "company": "org_terra_robotics",
+     "robot_recorded": "Unitree G1",
+     "robot": 138,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    },
+    {
      "name": "Unitree Robotics",
      "company": "mfr_unitree",
      "robot_recorded": "Unitree Robotics G1",
@@ -19096,14 +19568,14 @@
    ],
    "model_line_only": false,
    "evidence": {
-    "organization_name": "NC State University (AIR Lab)",
-    "robot_recorded": "Unitree Robotics G1",
-    "country": "United States",
+    "organization_name": "ID Logistics",
+    "robot_recorded": "Unitree G1",
+    "country": "Germany",
     "status": "pilot",
     "verification_status": "customer_confirmed",
-    "source_publisher": "NC State College of Agriculture and Life Sciences (CALS Magazine)",
-    "source_url": "https://magazine.cals.ncsu.edu/code-to-coop/",
-    "publication_date": "2026-08-25"
+    "source_publisher": "ID Logistics",
+    "source_url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+    "publication_date": "2026-11"
    }
   },
   "139": {
@@ -19332,15 +19804,16 @@
    }
   },
   "146": {
-   "records": 7,
+   "records": 9,
    "status": {
     "op": 0,
-    "pilot": 0,
+    "pilot": 1,
     "ann": 0,
-    "unc": 7
+    "unc": 8
    },
    "sectors": [
-    "consumer_electronics_manufacturing"
+    "consumer_electronics_manufacturing",
+    "retail"
    ],
    "site_countries": [
     "China"
@@ -19360,25 +19833,43 @@
       "op": 0,
       "pilot": 0,
       "ann": 0,
-      "unc": 7
+      "unc": 8
      },
      "years": [
       2026,
       2026
      ],
-     "records": 7
+     "records": 8
+    },
+    {
+     "name": "Not disclosed (Xuhui convenience store operator)",
+     "company": null,
+     "robot_recorded": "AgiBot G2",
+     "robot": 146,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
     }
    ],
    "model_line_only": false,
    "evidence": {
-    "organization_name": "Longcheer Technology",
+    "organization_name": null,
     "robot_recorded": "AgiBot G2",
     "country": "China",
-    "status": "unc",
+    "status": "pilot",
     "verification_status": "vendor_reported",
     "source_publisher": "AgiBot",
-    "source_url": "https://www.agibot.com/article/231/detail/83.html",
-    "publication_date": "2026-06-29"
+    "source_url": "https://www.agibot.com/news/newsroom/post-134",
+    "publication_date": "2026-11-06"
    }
   },
   "151": {

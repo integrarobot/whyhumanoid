@@ -21,6 +21,7 @@
   <url><loc>https://whyhumanoid.com/software/ros-2/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/software/openpi/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/simulators/compare/isaac-sim-vs-genesis/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/aa-robotics-sim/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/simulators/mujoco/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/simulators/newton/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/simulators/isaac-sim/</loc><lastmod>2026-11-27</lastmod></url>
@@ -43,6 +44,7 @@
   <url><loc>https://whyhumanoid.com/agents/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/agents/demo/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/about/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/contact/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/terms/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/privacy/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/reports/deployment-records/</loc><lastmod>2026-11-27</lastmod></url>
@@ -498,6 +500,7 @@
   <url><loc>https://whyhumanoid.com/companies/hyundai-mobis/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/hyundai-motor/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/hyundai-motor-group/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/companies/id-logistics/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/idec/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/igus/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/ihmc-robotics/</loc><lastmod>2026-11-27</lastmod></url>
@@ -789,6 +792,7 @@
   <url><loc>https://whyhumanoid.com/companies/teradata/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/teradyne/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/terra-drone/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/companies/terra-robotics/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/tesla/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/tesollo/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/texas-instruments/</loc><lastmod>2026-11-27</lastmod></url>
@@ -1613,6 +1617,11 @@
   <url><loc>https://whyhumanoid.com/deployments/hexagon-aeon-schaeffler-global-2026/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/deployments/hexagon-aeon-schaeffler-erlangen-gym-2026/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/deployments/humanoid-schaeffler-erlangen-poc-2025/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/deployments/apptronik-apollo2-mercedes-sindelfingen-2026/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/deployments/unitree-g1-idlogistics-griesheim-2026/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/deployments/unitree-g1-terra-loehne-2026/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/deployments/agibot-g2-xuhui-retail-trial-2026/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/deployments/leju-kuavo-qianhai-shenzhen-2026/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/blog/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/news/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/blog/2025/</loc><lastmod>2026-11-27</lastmod></url>
