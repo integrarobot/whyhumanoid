@@ -85,7 +85,8 @@ for (const width of [320, 390, 768, 1440]) {
   await p.keyboard.press('Enter');
   check(await p.locator('#results details[data-orf-group="models"]').evaluate((d) => d.open), 'keyboard: Enter on a group summary opens it');
   await p.keyboard.press('Enter');
-  for (const t of ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn', 'interact']) {
+  check(JSON.stringify(await p.locator('[data-orf-pick]').evaluateAll((a) => a.map((x) => x.getAttribute('data-orf-pick')))) === JSON.stringify(m.tasks), `landing: the task tiles are the published tasks (${m.tasks.join(', ')})`);
+  for (const t of m.tasks) {
     await p.locator(`[data-orf-pick="${t}"]`).click();
     const want = { models: m.models.filter((x) => x.tasks.includes(t)).length, cases: m.cases.filter((c) => c.task === t).length, providers: m.providers.filter((x) => m.tasksOfProvider(x).includes(t)).length };
     const got = { models: await visible('models'), cases: await visible('cases'), providers: await visible('providers') };
@@ -95,7 +96,7 @@ for (const width of [320, 390, 768, 1440]) {
     for (const g of ['models', 'cases', 'providers']) check(await p.locator(`#results [data-orf-group="${g}"] [data-orf-empty]`).isVisible() === (want[g] === 0), `task ${t} ${g}: empty state ${want[g] === 0 ? 'shown' : 'hidden'}`);
   }
   // A task + family pair with no model shows the empty state; reset restores everything.
-  const pair = (() => { for (const t of ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn', 'interact']) for (const f of m.families) if (!m.models.some((x) => x.tasks.includes(t) && x.families.includes(f.id))) return [t, f.id]; return null; })();
+  const pair = (() => { for (const t of m.tasks) for (const f of m.families) if (!m.models.some((x) => x.tasks.includes(t) && x.families.includes(f.id))) return [t, f.id]; return null; })();
   if (pair) {
     await p.selectOption('#results [data-orf-task]', pair[0]);
     await p.selectOption('#results [data-orf-family]', pair[1]);
