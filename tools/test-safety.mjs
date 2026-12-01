@@ -209,3 +209,49 @@ test('the profile renderer keeps a named model free of other scopes for any make
   assert.match(named, /TestCo lists a stop/);
   assert.equal((named.match(/<li>/g) ?? []).length, 1);
 });
+
+test('review 1: a certificate needs its type and listed status together, plus assessor, id and validity', () => {
+  const full = { assessor: 'Test Lab', certificate_id: 'C-1', valid_until: '2027-12-31' };
+  const one = (o) => problemsOf(exportOf([std()], [ev({ ...full, ...o })]));
+  assert.deepEqual(one({ evidence_type: 'third_party_certificate', document_status: 'certificate_listed' }), [], 'a complete certificate passes');
+  assert.ok(one({ evidence_type: 'manufacturer_claim', document_status: 'certificate_listed' }).some((m) => /certificate_listed requires EVIDENCE TYPE third_party_certificate/.test(m)));
+  assert.ok(one({ evidence_type: 'third_party_certificate', document_status: 'source_page_only' }).some((m) => /third_party_certificate requires DOCUMENT STATUS certificate_listed/.test(m)));
+  assert.ok(one({ evidence_type: 'third_party_certificate', document_status: 'certificate_listed', valid_until: '' }).some((m) => /a certificate needs VALID UNTIL/.test(m)));
+  assert.ok(problemsOf(exportOf([std()], [ev({ valid_until: '2027-12-31' })])).some((m) => /VALID UNTIL given without a certificate/.test(m)));
+});
+
+test('review 2: model-scoped reports and certificates stay with their model; site assessments group by site', () => {
+  const x = exportOf([std()], [
+    ev({ evidence_id: 'safe_t_site1', evidence_type: 'manufacturer_reported_assessment', site_scope: 'Site one', document_status: 'report_not_provided' }),
+    ev({ evidence_id: 'safe_t_site2', evidence_type: 'third_party_test_report', assessor: 'Test Lab', site_scope: 'Site two', document_status: 'report_available' }),
+    ev({ evidence_id: 'safe_t_cert', robot_model: 'Bot 2', model_scope: 'named_model', evidence_type: 'third_party_certificate', document_status: 'certificate_listed', assessor: 'Test Lab', certificate_id: 'C-9', valid_until: '2027-12-31', related_robot_path: DIGIT5 }),
+    ev({ evidence_id: 'safe_t_report', robot_model: 'Bot 2', model_scope: 'named_model', evidence_type: 'third_party_test_report', document_status: 'report_available', assessor: 'Test Lab', related_robot_path: DIGIT5 }),
+  ]);
+  const s = safetyFromExport(x, { exportedAt: '2026-12-01T00:00:00.000Z', pages: PAGES });
+  const d = new JSDOM(renderSafetyProfile(s, s.profiles[0]).html).window.document;
+  const sections = [...d.querySelectorAll('section.safe[id]')].filter((n) => n.id !== 'reading');
+  assert.deepEqual(sections.map((n) => [n.id, [...n.querySelectorAll('.safe-ev')].map((a) => a.id)]), [
+    ['site-assessments', ['safe_t_site1']], ['site-assessments-2', ['safe_t_site2']], ['model-bot-2', ['safe_t_cert', 'safe_t_report']],
+  ]);
+  const model = d.getElementById('model-bot-2');
+  assert.equal(model.querySelector('h2').textContent, 'Bot 2', 'a named-model group with a certificate is not titled as development statements');
+  assert.doesNotMatch(model.textContent, /Site assessment|its own site/);
+  assert.equal(model.querySelectorAll('.safe-badge').length, 0);
+  assert.match(d.getElementById('safe_t_cert').textContent, /Certificate\s*C-9, valid until 31 December 2027/);
+  assert.equal(d.querySelector('#site-assessments-2 h2').textContent, 'Site assessment: Site two', 'a third-party site report is not labelled as reported by the maker');
+  const robot = robotSafetyHtml(s, DIGIT5);
+  assert.match(robot, /C-9|Third-party certificate/);
+  assert.doesNotMatch(robot, /still in development/, 'no development notice without a development target');
+});
+
+test('review 3 and 4: careful development wording; under_publication is a known status', () => {
+  for (const p of ['deployments/safety/agility/index.html', `${DIGIT5.slice(1)}index.html`]) {
+    const t = file(p);
+    assert.match(t, /These design statements do not establish delivery, validation under the conditions of your site or completed certification\./);
+    assert.doesNotMatch(t, /not delivered, tested or certified/);
+  }
+  assert.match(doc('deployments/index.html').querySelector('#safety .safe-head p:last-child').textContent, /^Safety depends on the task, site and configuration\./);
+  assert.deepEqual(problemsOf(exportOf([std({ status: 'under_publication', stage: '60.00' })], [ev()])), []);
+  assert.doesNotMatch(snap.note, /\btabs?\b|workbook|\bmaster\b/i, 'the reader-facing note does not describe the bookkeeping');
+  assert.deepEqual(snap.source.tabs, [STANDARD_TAB, EVIDENCE_TAB]);
+});

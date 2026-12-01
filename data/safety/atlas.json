@@ -1,8 +1,8 @@
 {
  "title": "Safety & Standards",
  "version": 1,
- "note": "Normative documents and source-backed safety statements about humanoid robots, from two public tabs of the Why Humanoid? master workbook. A standard page establishes its edition, status and scope, not that any robot complies. Each statement is recorded as its source states it: a manufacturer report is not an independent verification, a development target is not a delivered function, and missing documentation does not prove a function is absent. No ranking, score or certification. Free.",
- "exported_at": "2026-12-01T13:24:59.435Z",
+ "note": "Safety standards and source-backed safety statements about humanoid robots. A standard entry states its edition, status and scope, not that any robot complies. Each statement is recorded as its source states it: a manufacturer report is not an independent verification, a development target does not establish delivery, and missing documentation does not prove a function is absent. No ranking, score or certification. Free.",
+ "exported_at": "2026-12-01T13:25:35.428Z",
  "source": {
   "tabs": [
    "Safety Standards",

@@ -29,11 +29,12 @@ const field = (h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 
 // Reviewed vocabularies with reader-facing labels. A new value fails the export until it is reviewed here.
 export const STANDARD_STATUS = Object.freeze({
-  published: 'Published International Standard',
-  under_revision: 'Published, revision in development',
   committee_draft: 'Committee draft, under development',
   draft_international_standard: 'Draft International Standard, under development',
   final_draft: 'Final draft, under development',
+  under_publication: 'Approved, under publication',
+  published: 'Published International Standard',
+  under_revision: 'Published, revision in development',
   withdrawn: 'Withdrawn',
 });
 export const MODEL_SCOPE = Object.freeze({
@@ -141,10 +142,16 @@ export function safetyProblems(standards, evidence) {
       for (const id of ids) if (!stdIds.has(id)) p(`${at}: STANDARD IDS references unknown standard "${id}"`);
       if (new Set(ids).size !== ids.length) p(`${at}: STANDARD IDS repeats an id`);
     }
-    // A certificate needs its assessor, identifier and validity; a blank one is never a certificate.
-    const cert = e.evidence_type === 'third_party_certificate' || e.document_status === 'certificate_listed';
+    // A certificate is EVIDENCE TYPE third_party_certificate and DOCUMENT STATUS certificate_listed together, with its
+    // assessor, identifier and validity. One without the other contradicts itself; a blank field is never a certificate.
+    const certType = e.evidence_type === 'third_party_certificate';
+    const certListed = e.document_status === 'certificate_listed';
+    if (certType && e.document_status && !certListed) p(`${at}: EVIDENCE TYPE third_party_certificate requires DOCUMENT STATUS certificate_listed`);
+    if (certListed && e.evidence_type && !certType) p(`${at}: DOCUMENT STATUS certificate_listed requires EVIDENCE TYPE third_party_certificate`);
+    const cert = certType || certListed;
     if (cert) for (const f of ['assessor', 'certificate_id', 'valid_until']) if (!e[f]) p(`${at}: a certificate needs ${f.toUpperCase().replace(/_/g, ' ')}`);
     if (!cert && e.certificate_id) p(`${at}: CERTIFICATE ID given without a certificate evidence type and status`);
+    if (!cert && e.valid_until) p(`${at}: VALID UNTIL given without a certificate evidence type and status`);
     if (e.evidence_type === 'third_party_test_report' && !e.assessor) p(`${at}: a third-party test report needs ASSESSOR`);
     // A named model must say so; an unidentified generation can never be attached to a robot page.
     if (e.model_scope === 'unspecified_generation' && e.related_robot_path) p(`${at}: a record whose generation is not identified cannot be linked to a robot page`);
@@ -170,7 +177,7 @@ export function publicSafety(standards, evidence) {
 
 // The public snapshot (data/safety/atlas.json). Built only from the two tabs; the profile list is derived, never typed.
 export const SNAPSHOT_TITLE = 'Safety & Standards';
-export const SNAPSHOT_NOTE = 'Normative documents and source-backed safety statements about humanoid robots, from two public tabs of the Why Humanoid? master workbook. A standard page establishes its edition, status and scope, not that any robot complies. Each statement is recorded as its source states it: a manufacturer report is not an independent verification, a development target is not a delivered function, and missing documentation does not prove a function is absent. No ranking, score or certification. Free.';
+export const SNAPSHOT_NOTE = 'Safety standards and source-backed safety statements about humanoid robots. A standard entry states its edition, status and scope, not that any robot complies. Each statement is recorded as its source states it: a manufacturer report is not an independent verification, a development target does not establish delivery, and missing documentation does not prove a function is absent. No ranking, score or certification. Free.';
 export function buildSafetySnapshot(standards, evidence, { exportedAt }) {
   const pub = publicSafety(standards, evidence);
   const profiles = [];

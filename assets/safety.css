@@ -44,7 +44,7 @@
 .safe-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .safe-tags span{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line-2);padding:4px 8px;color:var(--bone-2)}
 .safe-tags .safe-status{color:var(--bone);border-color:var(--bone-3)}
-.safe-tags .safe-status-committee_draft,.safe-tags .safe-status-draft_international_standard,.safe-tags .safe-status-final_draft,.safe-tags .safe-status-under_revision{color:var(--amber-hi);border-color:var(--amber)}
+.safe-tags .safe-status-committee_draft,.safe-tags .safe-status-under_publication,.safe-tags .safe-status-draft_international_standard,.safe-tags .safe-status-final_draft,.safe-tags .safe-status-under_revision{color:var(--amber-hi);border-color:var(--amber)}
 .safe-dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 14px;margin:0 0 10px;font-size:14px}
 .safe-dl dt{color:var(--bone-3)}
 .safe-dl dd{margin:0;color:var(--bone);overflow-wrap:anywhere}

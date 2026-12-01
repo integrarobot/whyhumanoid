@@ -39,25 +39,42 @@ const GUIDE = [
   ['roles', 'Responsibilities', 'Who carries out the risk assessment, who validates the installation, who approves the pilot and who maintains the safety functions: maker, integrator, operator and site.'],
 ];
 
+// Groups never mix scopes. An assessment, report or certificate with a SITE SCOPE is grouped with others of the same
+// site (first group: #site-assessments). Everything else stays with its robot model and model scope, so a named-model
+// report or certificate is never presented as a site assessment.
 const groupsOf = (records) => {
   const out = [];
-  const assess = records.filter((e) => ASSESSMENT_TYPES.has(e.evidence_type));
-  if (assess.length) out.push({ kind: 'assessment', records: assess });
-  for (const e of records.filter((x) => !ASSESSMENT_TYPES.has(x.evidence_type))) {
+  let sites = 0;
+  for (const e of records) {
+    if (ASSESSMENT_TYPES.has(e.evidence_type) && e.site_scope) {
+      let g = out.find((x) => x.kind === 'assessment' && x.site === e.site_scope);
+      if (!g) { sites += 1; out.push(g = { kind: 'assessment', site: e.site_scope, n: sites, records: [] }); }
+      g.records.push(e);
+    }
+  }
+  for (const e of records) {
+    if (ASSESSMENT_TYPES.has(e.evidence_type) && e.site_scope) continue;
     let g = out.find((x) => x.kind !== 'assessment' && x.model === e.robot_model && x.scope === e.model_scope);
-    if (!g) out.push(g = { kind: e.model_scope === 'named_model' ? 'named' : 'unidentified', model: e.robot_model, scope: e.model_scope, records: [] });
+    if (!g) out.push(g = { kind: { named_model: 'named', model_family: 'family' }[e.model_scope] ?? 'unidentified', model: e.robot_model, scope: e.model_scope, records: [] });
     g.records.push(e);
   }
   return out;
 };
-const groupId = (g) => (g.kind === 'assessment' ? 'site-assessments' : `${g.kind === 'named' ? 'model' : 'unidentified'}-${g.model.toLowerCase().replace(/\(.*?\)/g, '').trim().replace(/[^a-z0-9]+/g, '-')}`);
+const modelSlug = (m) => m.toLowerCase().replace(/\(.*?\)/g, '').trim().replace(/[^a-z0-9]+/g, '-');
+const groupId = (g) => (g.kind === 'assessment' ? `site-assessments${g.n > 1 ? `-${g.n}` : ''}` : `${{ named: 'model', family: 'family', unidentified: 'unidentified' }[g.kind]}-${modelSlug(g.model)}`);
 const isDevelopment = (g) => g.records.some((e) => e.evidence_type === 'development_target');
+const allDevelopment = (g) => g.records.every((e) => e.evidence_type === 'development_target');
 function groupHeading(g, maker) {
-  if (g.kind === 'assessment') return [`Site assessment reported by ${maker}`, `Reported by the manufacturer and not independently verified here. An assessment applies to its own site, task and configuration: it is not linked to any other site in Why Humanoid? and does not extend to other robots or model versions.`];
-  if (g.kind === 'unidentified') return [`Features listed for ${g.model}`, `The source does not say which robot generation these features belong to. They are not attributed to any named version, including the current one.`];
-  return [`${g.model}${isDevelopment(g) ? ': design and development statements' : ''}`, `Statements by ${maker} about ${g.model} by name. They are kept apart from the site assessment and from features whose generation is not identified.`];
+  if (g.kind === 'assessment') {
+    const own = g.records.every((e) => e.evidence_type === 'manufacturer_reported_assessment');
+    return [`Site assessment${own ? ` reported by ${maker}` : ''}${g.n > 1 ? `: ${g.site}` : ''}`, `${own ? 'Reported by the manufacturer and not independently verified here. ' : ''}Each record applies to its own site, task and configuration (${g.site}): it is not linked to any other site in Why Humanoid? and does not extend to other robots or model versions.`];
+  }
+  if (g.kind === 'unidentified') return [`Features listed for ${g.model}`, `The source does not say which robot generation these records belong to. They are not attributed to any named version, including the current one.`];
+  if (g.kind === 'family') return [`Records for the ${g.model} family`, `The source names the model family, not a version. These records are not attributed to any single version.`];
+  return [`${g.model}${allDevelopment(g) ? ': design and development statements' : ''}`, `Records by ${maker}’s sources about ${g.model} by name. They are kept apart from site assessments and from records whose generation is not identified.`];
 }
-const devNotice = (g, maker) => `<p class="safe-dev" role="note"><b>${esc(g.model)} is still in development.</b> ${esc(maker)} states that the robot and certain safety features remain in development and may change. What follows describes intended design, not delivered, tested or certified functions.</p>`;
+const DEV_LIMIT = 'These design statements do not establish delivery, validation under the conditions of your site or completed certification.';
+const devNotice = (g, maker) => `<p class="safe-dev" role="note"><b>${esc(g.model)} is still in development.</b> ${esc(maker)} states that the robot and certain safety features remain in development and may change. ${DEV_LIMIT}</p>`;
 
 function evidenceCard(e, standards, { badge = '' } = {}) {
   const cited = e.standard_ids.map((id) => standards.find((s) => s.standard_id === id)).filter(Boolean);
@@ -109,7 +126,7 @@ export function renderSafetySection(snap) {
   if (!snap) return '';
   return `<section class="safe safe-section" id="${SAFETY_ANCHOR}" aria-labelledby="safe-h">
 <header class="safe-head"><p class="safe-kicker">Guide, standards and evidence</p><h2 id="safe-h">Safety & Standards: what to settle before a pilot</h2>
-<p>A humanoid robot is not safe or unsafe in general: safety is established for one task, one site and one configuration. Use the guide to frame the questions, read what each standard covers and what it leaves out, and check what makers’ own sources say, kept separate by scope. Nothing here certifies a robot or replaces the risk assessment of your site.</p></header>
+<p>Safety depends on the task, site and configuration. Use the guide to frame the questions, read what each standard covers and what it leaves out, and check what makers’ own sources say, kept separate by scope. Nothing here certifies a robot or replaces the risk assessment of your site.</p></header>
 <div class="safe-cards">
 <a class="safe-card safe-card-link" href="${SAFETY_HUB_PATH}#guide"><span class="safe-card-kicker">Guide</span><span class="safe-card-title">Deployment safety guide</span><span class="safe-card-text">Task, environment, people exposed, falls and dropped loads, stopping and recovery, loss of power or network, supervision, change control, evidence and responsibilities.</span><span class="safe-card-go">Read the guide <span aria-hidden="true">→</span></span></a>
 <a class="safe-card safe-card-link" href="${SAFETY_HUB_PATH}#standards"><span class="safe-card-kicker">Standards</span><span class="safe-card-title">${snap.standards.length} standards, with their scope</span><span class="safe-card-text">${snap.standards.map((s) => esc(s.reference)).join(', ')}: edition, status, scope and exclusions, from the official ISO pages.</span><span class="safe-card-go">See the standards <span aria-hidden="true">→</span></span></a>
@@ -123,7 +140,7 @@ const latestReview = (snap) => [...snap.standards.map((s) => s.reviewed_at), ...
 // /deployments/safety/
 export function renderSafetyHub(snap) {
   const html = `<header class="safe-head safe-page-head"><p class="safe-kicker">Deployments · Safety & Standards</p><h1>Safety & Standards for robot deployments</h1>
-<p class="lede">How to frame the safety of one robot deployment, what the main standards cover and leave out, and what makers’ own sources say. Safety is established for a task, a site and a configuration; no standard, profile or statement on this page certifies a robot or approves an installation.</p>
+<p class="lede">How to frame the safety of one robot deployment, what the main standards cover and leave out, and what makers’ own sources say. Safety depends on the task, site and configuration; no standard, profile or statement on this page certifies a robot or approves an installation.</p>
 <nav class="views safe-jump" aria-label="On this page"><a href="#guide">Guide</a><a href="#standards">Standards</a><a href="#profiles">Safety profiles</a><a href="#reading">How to read this page</a></nav></header>
 <section class="safe" id="guide" aria-labelledby="guide-h"><h2 id="guide-h">Deployment safety guide</h2>
 <p class="safe-intro">For each task and site, settle these points with the maker, the integrator and the people who will work next to the robot. Write down the answer, its source and who owns it.</p>
@@ -167,10 +184,9 @@ export function renderSafetyProfile(snap, p) {
 <nav class="views safe-jump" aria-label="On this page">${groups.map((g) => `<a href="#${groupId(g)}">${esc(groupHeading(g, p.maker)[0])}</a>`).join('')}<a href="#reading">How to read this page</a></nav></header>
 ${groups.map((g) => {
     const [h, intro] = groupHeading(g, p.maker);
-    const badge = g.kind === 'assessment' ? `Assessment reported by ${p.maker}` : '';
     return `<section class="safe" id="${groupId(g)}" aria-labelledby="${groupId(g)}-h"><h2 id="${groupId(g)}-h">${esc(h)}</h2>
 ${g.kind === 'named' && isDevelopment(g) ? devNotice(g, p.maker) : ''}<p class="safe-intro">${esc(intro)}</p>
-<div class="safe-evs">${g.records.map((e) => evidenceCard(e, snap.standards, { badge: e.evidence_type === 'manufacturer_reported_assessment' ? badge : '' })).join('\n')}</div>
+<div class="safe-evs">${g.records.map((e) => evidenceCard(e, snap.standards, { badge: e.evidence_type === 'manufacturer_reported_assessment' ? `Assessment reported by ${p.maker}` : '' })).join('\n')}</div>
 </section>`;
   }).join('\n')}
 ${readingNotes()}`;
@@ -181,12 +197,12 @@ ${readingNotes()}`;
 // assessment or from features whose generation the source does not identify.
 export function robotSafetyHtml(snap, robotPath) {
   if (!snap) return '';
-  const recs = snap.evidence.filter((e) => e.related_robot_path === robotPath && e.model_scope === 'named_model');
+  const recs = snap.evidence.filter((e) => e.related_robot_path === robotPath && e.model_scope === 'named_model' && !(ASSESSMENT_TYPES.has(e.evidence_type) && e.site_scope));
   if (!recs.length) return '';
   const p = snap.profiles.find((x) => x.profile_id === recs[0].profile_id);
   const dev = recs.some((e) => e.evidence_type === 'development_target');
   return `<section class="safe-robot" id="safety"><h2>Safety evidence</h2>
-${dev ? `<p class="note"><b>${esc(recs[0].robot_model)} is still in development.</b> ${esc(p.maker)} states that the robot and certain safety features remain in development; these are design statements, not delivered, tested or certified functions.</p>` : ''}
+${dev ? `<p class="note"><b>${esc(recs[0].robot_model)} is still in development.</b> ${esc(p.maker)} states that the robot and certain safety features remain in development and may change. ${DEV_LIMIT}</p>` : ''}
 <ul class="safe-robot-list">${recs.map((e) => `<li><b>${esc(e.safety_function)}.</b> ${esc(e.claim)} <span class="dim">${esc(EVIDENCE_TYPE[e.evidence_type])} · ${ext(e.document_url, e.source_title)}</span></li>`).join('')}</ul>
 <p>Only records that name ${esc(recs[0].robot_model)} are listed here. <a href="${safetyProfilePath(p.slug)}#${groupId({ kind: 'named', model: recs[0].robot_model })}">See them with their limits in the ${esc(p.maker)} safety profile</a>, kept apart from other records of the maker. Not a certification.</p>
 </section>`;
