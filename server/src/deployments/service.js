@@ -7,30 +7,45 @@ import { buildHistory, caseHistory, caseSummary, filterUpdates } from './history
 
 const missingTable = (error) => /no such table/i.test(String(error?.message ?? error));
 
-async function rows(db, dataset, scope) {
-  const col = scope === 'full' ? 'data' : 'preview_data';
-  const res = await db.prepare(`SELECT ${col} AS data, snapshot_id FROM premium_rows WHERE dataset = ? AND visibility = 'customer' AND ${col} IS NOT NULL ORDER BY position`).bind(dataset).all();
-  const list = res.results ?? [];
-  return { rows: list.map((r) => JSON.parse(r.data)), snapshot: list[0]?.snapshot_id ?? null };
-}
-
-// A Worker running before migration 0007 has no receipts and no withheld milestones: an empty answer.
-async function optionalRows(db, sql) {
-  try {
-    return (await db.prepare(sql).all()).results ?? [];
-  } catch (error) {
-    if (missingTable(error)) return [];
-    throw error;
+// One SQL statement (a tagged UNION ALL), so an import committing meanwhile can never mix two snapshots: the milestones
+// and the Deployments rows at the scope's values (preview_data only for the public scope), the publication receipts
+// and the withheld milestone ids. The private revision tables are never read here.
+const COL = { full: 'data', public: 'preview_data' };
+const historySql = (scope, withReceipts) => {
+  const col = COL[scope];
+  const parts = [
+    `SELECT 'u' AS k, position AS pos, ${col} AS v, snapshot_id AS s FROM premium_rows WHERE dataset = 'deployment-updates' AND visibility = 'customer' AND ${col} IS NOT NULL`,
+    `SELECT 'd', position, ${col}, NULL FROM premium_rows WHERE dataset = 'deployments' AND visibility = 'customer' AND ${col} IS NOT NULL`,
+  ];
+  if (withReceipts) {
+    parts.push("SELECT 'p', 0, json_object('update_id', update_id, 'first_published_at', first_published_at), NULL FROM deployment_update_publications");
+    parts.push("SELECT 'x', 0, update_id, NULL FROM deployment_update_stale");
   }
-}
-const publications = (db) => optionalRows(db, 'SELECT update_id, first_published_at FROM deployment_update_publications');
-// Milestones whose records changed after review (server/src/deployments/import.js): ids only, never the revisions.
-const withheld = async (db) => (await optionalRows(db, 'SELECT update_id FROM deployment_update_stale')).map((r) => r.update_id);
+  return `${parts.join(' UNION ALL ')} ORDER BY k, pos`;
+};
 
 export async function loadHistoryModel(db, scope) {
   const s = scope === 'full' ? 'full' : 'public';
-  const [updates, deployments, pubs, held] = await Promise.all([rows(db, 'deployment-updates', s), rows(db, 'deployments', s), publications(db), withheld(db)]);
-  return { model: buildHistory({ updates: updates.rows, deployments: deployments.rows, publications: pubs, scope: s, withheld: held }), snapshot: updates.snapshot };
+  let results;
+  try {
+    results = (await db.prepare(historySql(s, true)).all()).results ?? [];
+  } catch (error) {
+    // A Worker running before migration 0007 has no receipts and no withheld milestones.
+    if (!missingTable(error)) throw error;
+    results = (await db.prepare(historySql(s, false)).all()).results ?? [];
+  }
+  const updates = [];
+  const deployments = [];
+  const pubs = [];
+  const held = [];
+  let snapshot = null;
+  for (const r of results) {
+    if (r.k === 'u') { updates.push(JSON.parse(r.v)); snapshot ??= r.s; }
+    else if (r.k === 'd') deployments.push(JSON.parse(r.v));
+    else if (r.k === 'p') pubs.push(JSON.parse(r.v));
+    else if (r.k === 'x') held.push(r.v);
+  }
+  return { model: buildHistory({ updates, deployments, publications: pubs, scope: s, withheld: held }), snapshot };
 }
 
 // One filtered page for a scope. Naming one deployment_id adds its case summary (coverage and the latest milestone, with

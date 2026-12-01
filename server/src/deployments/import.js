@@ -129,19 +129,43 @@ export function driftProblems(updateRows, { currentRevisions, associations }) {
   return problems;
 }
 
-// What may not change in place under a reviewed update_id: summary, limitations, change types, case and record set.
-const canonicalOf = (row) => {
+// A reviewed milestone is immutable (Codex review, 1 Dec 2026): every field except the editorial receipt time
+// (recorded_at) and its review state keeps its accepted value, canonicalised (trimmed; lists whose order carries no
+// meaning sorted). It stays in the tab, never deleted and never moved back to draft; it may only be withdrawn when a
+// reviewed row of the same tab supersedes it with a correction_reason (the validator checks that row's case).
+const SET_LISTS = ['change_types', 'record_ids', 'previous_record_ids', 'source_ids', 'source_publication_dates'];
+const IMMUTABLE = ['deployment_id', ...SET_LISTS, 'event_date', 'event_date_basis', 'summary', 'limitations', 'origin', 'supersedes_update_id', 'correction_reason', 'prior_revisions'];
+export function canonicalMilestone(row) {
   const u = parseUpdate(row);
-  return JSON.stringify([u.deployment_id, u.summary, u.limitations, [...u.change_types].sort(), [...u.record_ids].sort()]);
-};
-// incoming: every row of the imported tab; held: the reviewed rows D1 holds. A row still reviewed under the same id
-// must keep those values (whitespace and row order aside); a change comes as a superseding correction row.
+  const out = {};
+  for (const f of IMMUTABLE) {
+    if (SET_LISTS.includes(f)) out[f] = [...u[f]].map(String).sort();
+    else if (f === 'prior_revisions') out[f] = u[f].map((x) => JSON.stringify([x?.record_id ?? null, x?.sha256 ?? null])).sort();
+    else out[f] = u[f] ?? null;
+  }
+  return out;
+}
+// incoming: every row of the imported tab; held: the reviewed rows D1 holds (accepted by an earlier import).
 export function inPlaceProblems(incoming, held) {
-  const before = new Map(reviewedRows(held).map((r) => [r.update_id, r]));
+  const rows = new Map((incoming ?? []).map((r) => [r.update_id, r]));
+  const superseders = new Map();
+  for (const r of incoming ?? []) if (r.review_state === 'reviewed' && r.supersedes_update_id) superseders.set(r.supersedes_update_id, r);
   const problems = [];
-  for (const row of reviewedRows(incoming)) {
-    const prev = before.get(row.update_id);
-    if (prev && canonicalOf(prev) !== canonicalOf(row)) problems.push(`${row.update_id}: a reviewed milestone's summary, limitations, change_types, case or record set changed in place; withdraw it and add a superseding row with correction_reason`);
+  for (const prev of reviewedRows(held)) {
+    const id = prev.update_id;
+    const now = rows.get(id);
+    if (!now) { problems.push(`${id}: a reviewed milestone was removed from the tab; it stays, and is withdrawn only by a superseding row with correction_reason`); continue; }
+    const a = canonicalMilestone(prev);
+    const b = canonicalMilestone(now);
+    const changed = IMMUTABLE.filter((f) => JSON.stringify(a[f]) !== JSON.stringify(b[f]));
+    if (changed.length) problems.push(`${id}: a reviewed milestone changed in place (${changed.join(', ')}); withdraw it and add a superseding row with correction_reason`);
+    if (now.review_state === 'draft') problems.push(`${id}: a reviewed milestone cannot move back to draft`);
+    else if (now.review_state === 'withdrawn') {
+      const by = superseders.get(id);
+      if (!by) problems.push(`${id}: a reviewed milestone is withdrawn only when a reviewed row supersedes it (supersedes_update_id) with correction_reason`);
+      else if (!String(by.correction_reason ?? '').trim()) problems.push(`${id}: the row superseding it (${by.update_id}) needs a correction_reason`);
+      else if (by.deployment_id !== prev.deployment_id) problems.push(`${id}: the row superseding it (${by.update_id}) belongs to another case`);
+    }
   }
   return problems;
 }

@@ -32,6 +32,7 @@ import { componentsModel, renderComponentsCategory, renderLockedPage, renderProd
 import { renderRobotHardware } from './robot-hardware-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
 import { casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
+import { caseHistoryLine, publicHistory, renderWhatChanged } from './deployment-updates-view.mjs';
 import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategory, renderNamedBy } from './integrators-view.mjs';
@@ -736,6 +737,14 @@ function safetyPages(model) {
   return out;
 }
 
+// Deployment case history (1 Dec 2026): "What changed" on /deployments/ and the latest-update line of each case page,
+// only from the public snapshot data/deployments/updates.json (tools/export-deployment-updates.mjs). Without it, the
+// pages are exactly as before: no block, no line, no extra asset.
+let historyCache;
+const historySnapshot = () => (historyCache ??= existsSync(new URL('data/deployments/updates.json', root)) ? read('data/deployments/updates.json') : null);
+const historyHead = () => `<link rel="stylesheet" href="/assets/deployment-updates.css?v=${assetVersion('assets/deployment-updates.css')}">\n`;
+const historyTail = () => `\n<script src="/assets/deployment-updates.js?v=${assetVersion('assets/deployment-updates.js')}" defer></script>`;
+
 // Robot economics guide and calculator (1 Dec 2026), on the Deployments category page only (tools/economics-view.mjs).
 const economicsHead = () => `<link rel="stylesheet" href="/assets/economics.css?v=${assetVersion('assets/economics.css')}">\n`;
 const economicsTail = () => `\n<script src="/assets/economics-core.js?v=${assetVersion('assets/economics-core.js')}" defer></script>\n<script src="/assets/economics.js?v=${assetVersion('assets/economics.js')}" defer></script>`;
@@ -744,18 +753,20 @@ function deploymentsCategory(model) {
   const body = renderDeploymentsCategory({
     cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
     head: categoryHead(c, model), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
+    whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}`, tail: `${deploymentsTail()}${economicsTail()}`,
+    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
   });
 }
 function casePages(model) {
   const out = new Map();
+  const history = historySnapshot() ? publicHistory(historySnapshot(), model.depPreview) : null;
   for (const k of model.cases) {
     const name = `${k.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Deployment case'}`;
     const body = `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, name]])}
 <article class="entity">
-${renderCasePage(k, model.caseLinks)}
+${renderCasePage(k, model.caseLinks, { historyLine: caseHistoryLine(historySnapshot(), history, k.id) })}
 ${offerLine()}
 <p class="meta">Public summary of ${k.records} Deployments record${k.records === 1 ? '' : 's'}, snapshot ${esc(String(model.depSnapshot).slice(0, 10))}. <a href="/deployments/">All cases</a>.</p>
 </article>`;

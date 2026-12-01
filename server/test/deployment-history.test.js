@@ -8,6 +8,8 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { T0, createTestDb, fixtureWorkbook, sendWebhook, setup, signIn, subscriptionEvent } from './helpers.js';
 import { runImport } from '../src/import/run.js';
 import { runScopedImport, validScopedDatasets } from '../src/import/scoped.js';
+import { inPlaceProblems } from '../src/deployments/import.js';
+import { loadHistoryModel } from '../src/deployments/service.js';
 import { DEPLOYMENT_HEADERS, canonicalPayload, recordHash } from '../src/deployments/records.js';
 import { UPDATES_TAB, UPDATE_HEADERS, readUpdatesTab, updateProblems } from '../src/deployments/updates.js';
 import { buildHistory, caseSummary, coverage, filterUpdates, latestOf } from '../src/deployments/history.js';
@@ -268,7 +270,7 @@ test('same-record correction: prior_revisions cite the stored before-revision; u
   // In-place text change of a reviewed milestone under the same id: fails closed.
   const edited = UPDATES.map((u) => (u.update_id === 'du_a00000000001' ? { ...u, summary: `${MARK}_EDITED` } : u));
   const inPlace = await runScopedImport(db, workbook({ updates: edited, deployments: corrected }), T0 + 95, { datasets: ['deployment-updates'] });
-  assert.match(inPlace.error, /du_a00000000001: a reviewed milestone's summary, limitations, change_types, case or record set changed in place/);
+  assert.match(inPlace.error, /du_a00000000001: a reviewed milestone changed in place \(summary\)/);
   // The correction: the old row withdrawn, a new row superseding it with the same record and its prior revision.
   const correction = (sha, extra = {}) => [
     ...UPDATES.map((u) => (u.update_id === 'du_a00000000002' ? { ...u, review_state: 'withdrawn' } : u)),
@@ -363,4 +365,53 @@ test('HTTP and MCP: the same model, the same ids in the same order; anonymous ne
   // Search never indexes milestones.
   const found = await (await ctx.call('GET', `/v1/search?q=${MARK}`)).json();
   assert.ok(!JSON.stringify(found).includes(`${MARK}_SUMMARY`));
+});
+
+test('a reviewed milestone is immutable: origin, event date, previous records, deletion and draft fail; supersede and withdraw pass; neutral re-import passes', async () => {
+  const held = rowsOf().filter((r) => r.review_state === 'reviewed');
+  const change = (id, patch) => rowsOf(UPDATES.map((u) => (u.update_id === id ? { ...u, ...patch } : u)));
+  assert.deepEqual(inPlaceProblems(rowsOf(), held), []);
+  assert.match(inPlaceProblems(change('du_a00000000001', { origin: 'product_update' }), held).join(), /changed in place \(origin\)/);
+  assert.match(inPlaceProblems(change('du_a00000000002', { event_date: '2025-02' }), held).join(), /changed in place \(event_date\)/);
+  assert.match(inPlaceProblems(change('du_a00000000002', { event_date: '', event_date_basis: 'not_established_for_this_group' }), held).join(), /event_date, event_date_basis/);
+  assert.match(inPlaceProblems(change('du_a00000000002', { previous_record_ids: J(['fx_rec_a1']) }), held).join(), /changed in place \(previous_record_ids\)/);
+  assert.match(inPlaceProblems(rowsOf(UPDATES.filter((u) => u.update_id !== 'du_b00000000001')), held).join(), /du_b00000000001: a reviewed milestone was removed/);
+  assert.match(inPlaceProblems([], held).join(), /removed from the tab/);
+  assert.match(inPlaceProblems(change('du_b00000000001', { review_state: 'draft' }), held).join(), /cannot move back to draft/);
+  assert.match(inPlaceProblems(change('du_b00000000001', { review_state: 'withdrawn' }), held).join(), /withdrawn only when a reviewed row supersedes it/);
+  const superseded = rowsOf([...UPDATES.map((u) => (u.update_id === 'du_b00000000001' ? { ...u, review_state: 'withdrawn' } : u)), upd({ update_id: 'du_b00000000003', deployment_id: 'fx_dep_beta', change_types: J(['documented_stage_change']), record_ids: J(['fx_rec_b1']), source_ids: J(['fx_src_b1']), source_publication_dates: J(['2025']), supersedes_update_id: 'du_b00000000001', correction_reason: 'Re-reviewed the stage.' })]);
+  assert.deepEqual(inPlaceProblems(superseded, held), []);
+  assert.deepEqual(updateProblems(superseded, { deployments: depData() }), []);
+  // Neutral: whitespace, list order and row order.
+  const neutral = rowsOf(UPDATES.map((u) => ({ ...u, summary: ` ${u.summary} `, record_ids: J([...JSON.parse(u.record_ids)].reverse()), source_ids: J([...JSON.parse(u.source_ids)].reverse()) })).reverse());
+  assert.deepEqual(inPlaceProblems(neutral, held), []);
+  // Through both imports: an origin mutation fails closed; the neutral re-import is accepted.
+  const db = createTestDb();
+  assert.equal((await runImport(db, workbook(), T0)).ok, true);
+  const mutated = UPDATES.map((u) => (u.update_id === 'du_a00000000001' ? { ...u, origin: 'product_update' } : u));
+  assert.match((await runImport(db, workbook({ updates: mutated }), T0 + 60)).error, /changed in place \(origin\)/);
+  assert.match((await runScopedImport(db, workbook({ updates: mutated }), T0 + 60, { datasets: ['deployment-updates'] })).error, /changed in place \(origin\)/);
+  assert.match((await runScopedImport(db, workbook({ updates: UPDATES.filter((u) => u.update_id !== 'du_a00000000001') }), T0 + 60, { datasets: ['deployment-updates'] })).error, /removed from the tab/);
+  assert.equal(await count(db, 'deployment_update_publications'), 2, 'nothing manufactured');
+  const neutralRows = UPDATES.map((u) => ({ ...u, limitations: `${u.limitations}  ` })).reverse();
+  assert.equal((await runScopedImport(db, workbook({ updates: neutralRows }), T0 + 90, { datasets: ['deployment-updates'] })).ok, true);
+  assert.equal((await runImport(db, workbook({ updates: neutralRows }), T0 + 120)).ok, true);
+});
+
+test('the model loader reads milestones, Deployments, receipts and withheld ids in one statement; public scope reads public values only', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, workbook(), T0)).ok, true);
+  const seen = [];
+  const spy = { prepare: (sql) => { seen.push(sql); return db.prepare(sql); }, batch: db.batch };
+  const pub = await loadHistoryModel(spy, 'public');
+  assert.equal(seen.length, 1, 'one SQL statement');
+  assert.match(seen[0], /UNION ALL/);
+  assert.doesNotMatch(seen[0], /\bdata\b(?! *IS)|deployment_record_revisions|deployment_update_record_revisions/, 'public scope: preview_data only, never revisions');
+  assert.ok(!JSON.stringify([pub.model.entries, [...pub.model.records]]).includes(MARK));
+  assert.equal(pub.model.entries.length, 4);
+  assert.equal(pub.model.entries.find((e) => e.update_id === 'du_a00000000002').first_published_at, new Date(T0 * 1000).toISOString());
+  seen.length = 0;
+  const full = await loadHistoryModel(spy, 'full');
+  assert.equal(seen.length, 1);
+  assert.match(full.model.entries[0].summary, new RegExp(MARK));
 });

@@ -1,6 +1,6 @@
 # Deployment case history and What changed: contract, version 1 (proposal)
 
-Status: a checkpoint for review. It describes the proposed optional master tab, the private revision record, the
+Status: accepted contract with the implementation notes of section 8. It describes the optional master tab, the private revision record, the
 shared model and the API and MCP integration. It is not an import receipt.
 
 Javier authorised the scope on 1 Dec 2026. Codex reviewed the content of the ten-case pilot: 27 milestones over 47
@@ -122,13 +122,18 @@ One module, `server/src/deployments/history.js`, is used by the Worker and by `t
 - **Subscription only:** `summary`, `limitations`, `previous_record_ids`, `event_date`, `event_date_basis`,
   `supersedes_update_id`, `correction_reason`, the case history view and the drill-down to every field of every
   record.
-- **API.** The new dataset `deployment-updates` (category Deployments, supporting) uses the existing routes:
-  - `GET /v1/datasets/deployment-updates/rows` returns every field to subscribers and the public projection to
-    others, with the existing paging and `q`;
-  - two filters are added: `deployment_id` and `basis=product|source` with `from` and `to`.
-  The existing case read in the app adds `history` (milestones in model order) for subscribers.
-- **MCP.** There is no new tool. `get_rows` with `table: "deployment-updates"` uses the same access rule, and its
-  input schema gains the optional `deployment_id`.
+- **API.** The new dataset `deployment-updates` (category Deployments, supporting) uses the two existing dataset
+  routes, with their existing authentication (amended 1 Dec 2026; there is no `/rows` route):
+  - `GET /v1/datasets/deployment-updates` returns every field to subscribers (401 without a credential, 403 without
+    an active subscription, as for every subscription dataset);
+  - `GET /v1/datasets/deployment-updates/preview` returns the public projection to anyone;
+  - both take the section-7 filters, page with `limit` (1 to 100, default 25) and `offset`, and search with `q`.
+  Naming one `deployment_id` adds `case` (coverage and the latest milestone, see section 8) on both routes, and
+  `history` (milestones in model order, with their order flags) for subscribers. The app reads the case history
+  through that subscriber call.
+- **MCP.** There is no new tool. `get_rows` with `table: "deployment-updates"` uses the same access rule and the same
+  model; its input schema gains the optional history filters (section 7). Free text keeps its existing MCP name,
+  `query` (HTTP `q`).
 - **Agent contract.** `/agents/` and `server/src/evidence/contract.json` document IDs, paging, the date bases and
   access. A general `known_at` query stays unsupported.
 
@@ -166,8 +171,8 @@ One module, `server/src/deployments/history.js`, is used by the Worker and by `t
    - `q`;
    - `limit` and `offset`.
 
-   `GET /v1/datasets/deployment-updates/rows` takes them as query parameters, and MCP `get_rows` takes the same names
-   in its input schema. Both call `filterUpdates(model, params)`. A malformed date or an unknown `basis` or
+   `GET /v1/datasets/deployment-updates` and its `/preview` take them as query parameters, and MCP `get_rows` takes
+   the same names in its input schema, except free text, which keeps its existing MCP name `query` (HTTP `q`). Both call `filterUpdates(model, params)`. A malformed date or an unknown `basis` or
    `change_type` returns `400` with `invalid_filter` (MCP: `{ error: "invalid_filter" }`). Existing `get_rows` calls
    without these parameters behave exactly as before, and the parameters only apply to `deployment-updates`. Tests
    assert identical result IDs, in the same order, for combined filters through HTTP and MCP.
@@ -186,3 +191,35 @@ One module, `server/src/deployments/history.js`, is used by the Worker and by `t
 
 A ledger stored from now on records what Why Humanoid? published and when; it does not establish general historical
 `known_at`.
+
+## 8. As implemented (1 Dec 2026, after Codex's reviews of 06d7676 and bb0848c)
+
+1. **Validation by review state.** Reviewed rows get every check of section 1. Draft and withdrawn rows reach no
+   reader, so they are checked for shape only (IDs, vocabularies, strict JSON, dates, markup, supersession), not
+   against the current Deployments records they may no longer match.
+2. **Source-date filters match each source period, never the envelope.** A milestone matches with certainty when one
+   of its source publication dates lies wholly inside the window; it is an uncertain match (`match: "uncertain"`)
+   when none does but one overlaps a boundary; otherwise it does not match. The envelope (earliest start to latest
+   end) only orders and displays. Feeds are newest first: `basis=product` by first publication, otherwise by source
+   date, undated last.
+3. **The latest milestone is never forced.** The candidates are every dated milestone whose interval ends on or after
+   the latest start among them; `established` is true only when one remains. The API and MCP return
+   `case.latest = { established, candidates }` (public fields), subscribers also `history.latest`, and the case page
+   names every candidate "in no established order" instead of one latest update.
+4. **A public model holds only public values.** For visitors the shared model keeps the projection plus derived
+   ordering aids (source periods, envelope, order flag), so no accessor can return a subscriber value. It is read in
+   one SQL statement per request (milestones and Deployments at the scope's values, receipts, withheld IDs).
+5. **Reviewed milestones are immutable and tied to the records they were reviewed against.** Two more private D1
+   tables, in migration 0007:
+   - `deployment_update_record_revisions(update_id, record_id, sha256, first_seen_at, import_run)` records, once,
+     the revision of each record a milestone was accepted against;
+   - `deployment_update_stale(update_id, record_id, detected_at, import_run)` withholds a milestone from every
+     reader when a Deployments-only import changes one of those records. The case then reads "History under review
+     after a source change".
+   An import of the Updates tab (full or scoped) fails closed when a reviewed milestone's record changed since review,
+   when a reviewed row is removed, moved back to draft or changed in place (every field except `recorded_at`, compared
+   after trimming and sorting unordered lists), and when it is withdrawn without a reviewed same-case row that
+   supersedes it with a `correction_reason`. Whitespace and row order alone change nothing.
+6. **Receipts in the import log.** The import response and the workflow log print `run_id`, `history` (counts) and
+   `publications` (`update_id`, `first_published_at`, `import_run`), from which
+   `node tools/export-deployment-updates.mjs --add-receipts <log.json>` appends `data/deployments/update-receipts.json`.
