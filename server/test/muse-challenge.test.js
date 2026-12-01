@@ -89,7 +89,8 @@ test('muse challenge: the deployed entry answers it without querying D1 or echoi
 
 test('muse challenge: the TEST entry passes exactly this path to the Worker; the dashboard entry passes everything', async () => {
   const staging = readFileSync(new URL('../scripts/staging-entry.js', import.meta.url), 'utf8');
-  assert.match(staging, /url\.pathname === MUSE_CHALLENGE_PATH\) return worker\.fetch\(request, env, ctx\);/);
+  // The API paths reach the regular Worker handler; on TEST it is given the pinned commit's public-file reader.
+  assert.match(staging, /url\.pathname === MUSE_CHALLENGE_PATH\) return handleFetch\(request, env, ctx, \{ fetchPublic: stagingFetchPublic\(env\) \}\);/);
   assert.ok(!/startsWith\('\/\.well-known/.test(staging), 'no other .well-known path is passed through');
   const { default: entry } = await import('../scripts/staging-entry.js');
   const env = { STRIPE_MODE: 'test', STAGING_SITE_COMMIT: 'not-set' };
