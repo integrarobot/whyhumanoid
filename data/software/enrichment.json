@@ -1,6 +1,6 @@
 {
  "note": "Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.",
- "snapshot": "2026-11-30T19:15:11.462Z",
+ "snapshot": "2026-12-01T09:55:45.842Z",
  "headers": [
   "ENRICHMENT_ID",
   "CATALOGUE_LIST",
@@ -2449,6 +2449,24 @@
    "[]",
    "[{\"id\":\"qualia-product\",\"url\":\"https://qualia.dev/\",\"title\":\"Qualia product page\",\"accessed\":\"2026-11-30\",\"locator\":\"How it works; Subtasks; API; Benchmarks; For enterprise\"},{\"id\":\"qualia-cli\",\"url\":\"https://docs.qualia.dev/cli/overview/\",\"title\":\"Qualia CLI overview\",\"accessed\":\"2026-11-30\",\"locator\":\"Overview; Installation; Authentication; Quick Start; Requirements\"},{\"id\":\"qualia-announcement\",\"url\":\"https://x.com/Fabian13Kerj/status/2127309938662027460\",\"title\":\"Fabian Kerj announces Qualia funding and product\",\"accessed\":\"2026-11-30\",\"locator\":\"Post dated 2026-11-30, retrieved through FxTwitter after direct X access failed\"}]",
    "2026-11-30"
+  ],
+  [
+   "swe_a294c1e0f658b735",
+   "software",
+   "Thrust Verify (Thrust Robotics)",
+   "https://www.thrustrobotics.dev/",
+   "[\"fleet-operations\",\"development\",\"evaluation-safety\"]",
+   "operations-platform",
+   "{\"kind\":\"catalogue-description\",\"excerpt\":\"Thrust Verify (Thrust Robotics): robot testing and verification software in development, with a waitlist; not generally available. The provider describes reusable physical test scenarios, robot-state and dependency tracking, selective re-verification after configuration changes, and evidence-based release gates. ROS 2 is the initial target; a local, deterministic core is planned. Capabilities are provider claims; no independent testing or humanoid-specific deployment was verified. Source: https://www.thrustrobotics.dev/ (reviewed 2026-12-01).\",\"reason\":\"The provider describes verification of physical robot configurations and test evidence before release and after changes. Product in development; workflow classification does not establish safety certification or current availability.\",\"canonical\":true,\"access_tags\":[]}",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "2026-12-01"
   ]
  ]
 }
