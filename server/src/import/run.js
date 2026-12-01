@@ -17,7 +17,7 @@ import { componentProblems } from '../components/catalogue.js';
 import { linkProblems } from '../components/links.js';
 import { ledgerFromWorkbook } from '../verification/standard.js';
 import { updateProblems } from '../deployments/updates.js';
-import { publicationStatements, revisionStatements, revisionsOf, storedPublications, storedRevisionKeys, updatesImportProblems } from '../deployments/import.js';
+import { associationStatements, driftProblems, inPlaceProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, updatesImportProblems } from '../deployments/import.js';
 
 export async function runImport(db, valuesByTab, now, { relationsConfig = null } = {}) {
   const runId = newId('imp');
@@ -86,18 +86,21 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
     {
       const deploymentRows = rowsOf('deployments') ?? [];
       const revisions = await revisionsOf(deploymentRows);
-      const stored = await storedRevisionKeys(db);
+      const { stored, held, associations, stale, published } = await loadHistoryState(db);
       let updates = null;
       if (skipped.includes('deployment-updates')) {
-        const held = ((await db.prepare("SELECT data FROM premium_rows WHERE dataset = 'deployment-updates' AND visibility = 'customer'").all()).results ?? []).map((r) => JSON.parse(r.data));
         const problems = updateProblems(held, { deployments: deploymentRows });
         if (problems.length) warnings.push(`deployment-updates (kept from the last import): ${first(problems)}`);
       } else {
         updates = normalised.find((n) => n.spec.id === 'deployment-updates').rows.map((r) => ({ sheet_row: r.sheetRow, ...r.data }));
-        const problems = updatesImportProblems(updates, { deployments: deploymentRows, currentRevisions: revisions, stored });
+        const problems = [
+          ...updatesImportProblems(updates, { deployments: deploymentRows, currentRevisions: revisions, stored }),
+          ...inPlaceProblems(updates, held),
+          ...driftProblems(updates, { currentRevisions: revisions, associations }),
+        ];
         if (problems.length) throw new ImportError(`Deployment Updates: ${first(problems)}`);
       }
-      history = { revisions, stored, updates };
+      history = { revisions, stored, updates, associations, stale, published };
     }
   } catch (error) {
     await db
@@ -180,10 +183,22 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
   const revisionWrites = revisionStatements(db, history.revisions, { stored: history.stored, now, runId });
   statements.push(...revisionWrites.statements);
   const publications = history.updates
-    ? publicationStatements(db, history.updates, { published: await storedPublications(db), now, runId })
+    ? publicationStatements(db, history.updates, { published: history.published, now, runId })
     : { statements: [], added: [], kept: 0 };
   statements.push(...publications.statements);
-  const historyReport = { revisions_added: revisionWrites.inserted, publications_added: publications.added.length, publications_kept: publications.kept };
+  // Milestones and the record revisions they were reviewed against: recorded when the tab is imported; without the tab,
+  // a milestone whose record this import changes is withheld from readers until re-reviewed.
+  let associated = { inserted: 0, cleared: 0 };
+  let staled = { marked: [] };
+  if (history.updates) {
+    associated = associationStatements(db, history.updates, { currentRevisions: history.revisions, associations: history.associations, stale: history.stale, now, runId });
+    statements.push(...associated.statements);
+  } else {
+    staled = staleStatements(db, { currentRevisions: history.revisions, associations: history.associations, stale: history.stale, now, runId });
+    statements.push(...staled.statements);
+    if (staled.marked.length) warnings.push(`deployment-updates: ${staled.marked.length} milestone(s) withheld until re-reviewed, their records changed: ${staled.marked.join(', ')}`);
+  }
+  const historyReport = { revisions_added: revisionWrites.inserted, publications_added: publications.added.length, publications_kept: publications.kept, associations_added: associated.inserted, stale_cleared: associated.cleared, stale_marked: staled.marked };
 
   statements.push(
     db

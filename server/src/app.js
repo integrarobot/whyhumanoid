@@ -35,6 +35,8 @@ import { MUSE_CHALLENGE_TOKEN, museChallenge } from './muse-challenge.js';
 import { companyNews } from './news/yahoo.js';
 import { publicVerificationStandard, verificationForEntity, verificationForRows } from './verification/snapshot.js';
 import { evidenceContract, queryEvidence } from './evidence/service.js';
+import { queryUpdates } from './deployments/service.js';
+import { paramsFromSearch } from './deployments/history.js';
 
 const MAX_API_KEYS = 5;
 
@@ -180,9 +182,17 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     [
       'GET',
       /^\/v1\/datasets\/([a-z0-9-]+)\/preview$/,
-      async (_request, now, match) => {
+      async (_request, now, match, url) => {
         const spec = DATASETS_BY_ID.get(match[1]);
         if (!spec) throw new HttpError(404, 'unknown_dataset');
+        // Deployment Updates (1 Dec 2026): the public projection through the shared history model, with its filters
+        // (deployment_id, change_type, basis with from and to, include_uncertain, company, robot, sector, country, q,
+        // limit, offset). The same model and parameters as MCP get_rows.
+        if (spec.id === 'deployment-updates') {
+          const result = await queryUpdates(db, { scope: 'public', params: paramsFromSearch(url.searchParams) });
+          if (!result.ok) return json(400, { error: result.error, detail: result.detail });
+          return json(200, { dataset: { id: spec.id, title: spec.title, description: spec.description }, preview_rows: 'all', public_fields: spec.publicFields ?? null, scope: 'public', ...result, ok: undefined, total_rows: result.total, entries: result.total }, { 'cache-control': 'public, max-age=300' });
+        }
         const preview = await queryPreview(db, spec);
         return json(
           200,
@@ -241,6 +251,13 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         // Access matrix: a free category is read by anyone with its public values; a subscription category only
         // after the entitlement check (401 without a credential, 403 without an active subscription).
         const entitled = canReadFull(spec.id, { entitled: false }) ? await isEntitled(request, now) : (await requireAccess(request, now), true);
+        // Deployment Updates (1 Dec 2026): every field for subscribers through the shared history model, with the same
+        // filters as the public route and MCP get_rows; a call naming one deployment_id adds its case history.
+        if (spec.id === 'deployment-updates') {
+          const result = await queryUpdates(db, { scope: 'full', params: paramsFromSearch(url.searchParams) });
+          if (!result.ok) return privateJson(400, { error: result.error, detail: result.detail });
+          return privateJson(200, { dataset: { id: spec.id, title: spec.title, description: spec.description }, access: spec.access, scope: 'full', ...result, ok: undefined });
+        }
         const limit = clampInt(url.searchParams.get('limit'), 1, 500, 100);
         const offset = clampInt(url.searchParams.get('offset'), 0, 1_000_000, 0);
         const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100) || null;
@@ -419,6 +436,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           warnings: result.warnings?.length ?? 0,
           relations: result.relations ? { ok: result.relations.ok, error: result.relations.error, config_version: result.relations.config_version, coverage: result.relations.coverage } : undefined,
           search: result.search,
+          // Deployment history (1 Dec 2026): the run id and the publication receipts written (update_id and time only, both
+          // public), so the release PR can append data/deployments/update-receipts.json from this log.
+          ...(result.runId ? { run_id: result.runId } : {}),
+          ...(result.history ? { history: result.history, publications: result.publications ?? [] } : {}),
           ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), ...(scoped.benchmarkIds ? { benchmark_ids: scoped.benchmarkIds } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
         });
       },

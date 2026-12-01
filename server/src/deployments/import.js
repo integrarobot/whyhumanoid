@@ -10,12 +10,12 @@
 // nothing.
 
 import { canonicalPayload, recordHash } from './records.js';
-import { priorRevisionProblems, referencedRecords, updateProblems } from './updates.js';
+import { parseUpdate, priorRevisionProblems, referencedRecords, updateProblems } from './updates.js';
 
 // D1 binds at most 100 parameters per statement: 5 columns, 20 rows per insert.
 const CHUNK = 20;
 // Rows D1 writes per new row (the table and its primary key index), for the scoped write estimate.
-export const HISTORY_WRITES = { revision: 2, publication: 2 };
+export const HISTORY_WRITES = { revision: 2, publication: 2, association: 2, stale: 2, unstale: 2 };
 
 // rows: Deployments data objects. Returns [{ record_id, sha256, payload }] (rows without a record_id are skipped).
 export async function revisionsOf(rows) {
@@ -96,4 +96,114 @@ export function liveRevisionProblems(updateRows, { exportRevisions, servedRevisi
     else if (exp.get(rid) !== live.get(rid)) problems.push(`record ${rid} differs between the workbook and the copy D1 serves; run the deployments scope (dry run first), then deployment-updates`);
   }
   return problems;
+}
+
+// ---- Review associations (Codex review, 1 Dec 2026): never attach an old interpretation to a new record payload.
+
+export async function storedAssociations(db) {
+  const res = await db.prepare('SELECT update_id, record_id, sha256 FROM deployment_update_record_revisions').all();
+  const out = new Map();
+  for (const r of res.results ?? []) {
+    if (!out.has(r.update_id)) out.set(r.update_id, new Map());
+    out.get(r.update_id).set(r.record_id, r.sha256);
+  }
+  return out;
+}
+
+const reviewedRows = (rows) => (rows ?? []).filter((r) => r?.review_state === 'reviewed');
+
+// A reviewed milestone already accepted against a record revision that has since changed (or gone) fails the import
+// of the Updates tab: it must be superseded by a re-reviewed row with its correction_reason.
+export function driftProblems(updateRows, { currentRevisions, associations }) {
+  const current = new Map(currentRevisions.map((r) => [r.record_id, r.sha256]));
+  const problems = [];
+  for (const row of reviewedRows(updateRows)) {
+    const seen = associations.get(row.update_id);
+    if (!seen) continue;
+    for (const rid of parseUpdate(row).record_ids) {
+      if (!seen.has(rid)) continue;
+      if (!current.has(rid)) problems.push(`${row.update_id}: record ${rid} was reviewed with this milestone and is no longer served; supersede the milestone with a re-reviewed row`);
+      else if (current.get(rid) !== seen.get(rid)) problems.push(`${row.update_id}: record ${rid} changed after this milestone was reviewed; supersede it with a re-reviewed row and its correction_reason`);
+    }
+  }
+  return problems;
+}
+
+// What may not change in place under a reviewed update_id: summary, limitations, change types, case and record set.
+const canonicalOf = (row) => {
+  const u = parseUpdate(row);
+  return JSON.stringify([u.deployment_id, u.summary, u.limitations, [...u.change_types].sort(), [...u.record_ids].sort()]);
+};
+// incoming: every row of the imported tab; held: the reviewed rows D1 holds. A row still reviewed under the same id
+// must keep those values (whitespace and row order aside); a change comes as a superseding correction row.
+export function inPlaceProblems(incoming, held) {
+  const before = new Map(reviewedRows(held).map((r) => [r.update_id, r]));
+  const problems = [];
+  for (const row of reviewedRows(incoming)) {
+    const prev = before.get(row.update_id);
+    if (prev && canonicalOf(prev) !== canonicalOf(row)) problems.push(`${row.update_id}: a reviewed milestone's summary, limitations, change_types, case or record set changed in place; withdraw it and add a superseding row with correction_reason`);
+  }
+  return problems;
+}
+
+// After an accepted Updates import: each reviewed milestone's record revisions (once per pair), and its stale mark
+// cleared (it was just validated against the records D1 serves).
+export function associationStatements(db, updateRows, { currentRevisions, associations, stale, now, runId }) {
+  const current = new Map(currentRevisions.map((r) => [r.record_id, r.sha256]));
+  const at = new Date(now * 1000).toISOString();
+  const fresh = [];
+  const unstale = [];
+  for (const row of reviewedRows(updateRows)) {
+    const seen = associations.get(row.update_id) ?? new Map();
+    for (const rid of parseUpdate(row).record_ids) if (!seen.has(rid) && current.has(rid)) fresh.push([row.update_id, rid, current.get(rid), at, runId]);
+    if (stale.has(row.update_id)) unstale.push(row.update_id);
+  }
+  const statements = [];
+  for (let i = 0; i < fresh.length; i += CHUNK) {
+    const chunk = fresh.slice(i, i + CHUNK);
+    statements.push(db.prepare(`INSERT OR IGNORE INTO deployment_update_record_revisions (update_id, record_id, sha256, first_seen_at, import_run) VALUES ${chunk.map(() => '(?, ?, ?, ?, ?)').join(', ')}`).bind(...chunk.flat()));
+  }
+  for (const id of unstale) statements.push(db.prepare('DELETE FROM deployment_update_stale WHERE update_id = ?').bind(id));
+  return { statements, inserted: fresh.length, cleared: unstale.length };
+}
+
+export async function storedStale(db) {
+  const res = await db.prepare('SELECT update_id FROM deployment_update_stale').all();
+  return new Set((res.results ?? []).map((r) => r.update_id));
+}
+
+// A Deployments import that does not import the Updates tab: every milestone accepted against a record revision that
+// this import changes or removes is marked stale (left out of every reader until re-reviewed).
+export function staleStatements(db, { currentRevisions, associations, stale, now, runId }) {
+  const current = new Map(currentRevisions.map((r) => [r.record_id, r.sha256]));
+  const at = new Date(now * 1000).toISOString();
+  const marked = [];
+  for (const [updateId, recs] of associations) {
+    if (stale.has(updateId)) continue;
+    const changed = [...recs].find(([rid, sha]) => current.get(rid) !== sha);
+    if (changed) marked.push([updateId, changed[0], at, runId]);
+  }
+  const statements = marked.map((m) => db.prepare('INSERT OR IGNORE INTO deployment_update_stale (update_id, record_id, detected_at, import_run) VALUES (?, ?, ?, ?)').bind(...m));
+  return { statements, marked: marked.map((m) => m[0]) };
+}
+
+// Everything the import needs from the private history tables and the held milestones, in one D1 call (an import keeps
+// a fixed number of calls whatever the number of rows): revision keys, review associations, stale marks, receipts and
+// the reviewed Deployment Updates rows D1 serves.
+export async function loadHistoryState(db) {
+  const res = await db.prepare(`
+    SELECT 'rev' AS k, record_id AS a, sha256 AS b, NULL AS c FROM deployment_record_revisions
+    UNION ALL SELECT 'assoc', update_id, record_id, sha256 FROM deployment_update_record_revisions
+    UNION ALL SELECT 'stale', update_id, NULL, NULL FROM deployment_update_stale
+    UNION ALL SELECT 'pub', update_id, first_published_at, import_run FROM deployment_update_publications
+    UNION ALL SELECT 'held', row_id, data, NULL FROM premium_rows WHERE dataset = 'deployment-updates' AND visibility = 'customer'`).all();
+  const state = { stored: new Set(), associations: new Map(), stale: new Set(), published: new Map(), held: [] };
+  for (const r of res.results ?? []) {
+    if (r.k === 'rev') state.stored.add(`${r.a}|${r.b}`);
+    else if (r.k === 'assoc') { if (!state.associations.has(r.a)) state.associations.set(r.a, new Map()); state.associations.get(r.a).set(r.b, r.c); }
+    else if (r.k === 'stale') state.stale.add(r.a);
+    else if (r.k === 'pub') state.published.set(r.a, { update_id: r.a, first_published_at: r.b, import_run: r.c });
+    else if (r.k === 'held') state.held.push(JSON.parse(r.b));
+  }
+  return state;
 }
