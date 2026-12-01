@@ -36,6 +36,8 @@ jobs:
           node-version: 22
       - name: Public data guard (preview only, no workbook links, no premium rows)
         run: node tools/check-public.mjs
+      - name: Content-Security-Policy (only approved inline scripts, handlers, script and frame hosts; policy texts match ops/security/csp-policy.json)
+        run: node tools/check-csp.mjs && node --no-warnings --test tools/test-csp.mjs
       - name: Delivery register (ops/entregas) is valid and append-only
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

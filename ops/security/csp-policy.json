@@ -1,0 +1,34 @@
+{
+  "note": "Source of the Content-Security-Policy that Cloudflare sends for whyhumanoid.com (response header rules, enforced since 1 Dec 2026). tools/check-csp.mjs renders the header text from this file, checks it against ops/security/csp.md, and fails the build when a published page has an inline script, inline event handler, script host or frame host that this policy does not approve. Update sequence: ops/security/csp.md.",
+  "version": 1,
+  "directives": [
+    ["default-src", ["'self'"]],
+    ["base-uri", ["'none'"]],
+    ["object-src", ["'none'"]],
+    ["frame-ancestors", ["'none'"]],
+    ["form-action", ["'self'"]],
+    ["script-src", ["'self'", "'wasm-unsafe-eval'", "'unsafe-hashes'", "https://static.cloudflareinsights.com", "@inline-hashes"]],
+    ["style-src", ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"]],
+    ["font-src", ["'self'", "https://fonts.gstatic.com"]],
+    ["img-src", ["'self'", "data:", "https:"]],
+    ["connect-src", ["'self'", "https://whyhumanoid-premium.javier-198.workers.dev", "https://cloudflareinsights.com", "https://*.cloudflareinsights.com", "https://codepawl-open-robots-glb-viewer.static.hf.space"]],
+    ["worker-src", ["'self'", "blob:"]],
+    ["frame-src", ["https://codepawl-open-robots-glb-viewer.static.hf.space"]],
+    ["upgrade-insecure-requests", []]
+  ],
+  "path_overrides": [
+    { "prefix": "/simulators/", "add": { "script-src": ["'unsafe-eval'"] }, "why": "Emscripten builds of the MuJoCo experiments need eval; only under /simulators/ (the native rule matches starts_with(path, \"/simulators/\") and is evaluated last)." }
+  ],
+  "inline_scripts": [
+    { "hash": "sha256-ecJK/Jy9o4fv+dgiWohGUg24WeKms2d5Pz8PqK5hRzs=", "purpose": "Home page data and interactions", "source": "index.html (kept in place by tools/build-site.mjs)" },
+    { "hash": "sha256-ZHH+G8W92hGxz4YlB5IJ1T5BsOmODAnFhrGZGVB//N8=", "purpose": "Home page database section (access matrix)", "source": "index.html" },
+    { "hash": "sha256-PoTMBUTHOFSWl/Lz6ymXC1J8SgRjuiEpClkuZ/19bIw=", "purpose": "Home page categories menu", "source": "index.html" },
+    { "hash": "sha256-27NYseilzXoTJI4D+GZtl1KP6FF5MvkvFuBYSw+OqSw=", "purpose": "404: a known robot id under an old name goes to its current page", "source": "tools/build-pages.mjs (404 page)" },
+    { "hash": "sha256-wkRjIiPkyvl4wb3V+5y7dnF0Ets4MnAkxSKFJPU1+Zg=", "purpose": "Category navigation: scroll the current category into view", "source": "tools/build-pages.mjs (page shell)" }
+  ],
+  "inline_handlers": [
+    { "hash": "sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw=", "attribute": "onsubmit", "value": "return false", "purpose": "Editorial search forms that JavaScript enhances", "source": "tools/editorial-view.mjs" }
+  ],
+  "script_hosts": ["https://static.cloudflareinsights.com"],
+  "frame_hosts": ["https://codepawl-open-robots-glb-viewer.static.hf.space"]
+}
