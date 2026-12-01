@@ -1,0 +1,53 @@
+{
+  "id": "WH-20261201-2041-navegacion-iconos",
+  "tarea": "Sustituir la navegación repetitiva de tarjetas por pictogramas e índices más claros en Why Humanoid?",
+  "origen": "Javier",
+  "fecha": "2026-12-01T20:41:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude: implementación; Codex: dirección de diseño, revisión y verificación independiente",
+  "cambios": [
+    "Tareas de Other Robots con pictogramas y etiquetas, sin cajas; familias en un directorio con filas e iconos.",
+    "Flujos de trabajo numerados y entradas de tareas/categorías de portada con iconos.",
+    "Datos, enlaces, recuentos, condiciones de acceso y lectura sin JavaScript conservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "Tareas en portada",
+      "url": "https://whyhumanoid.com/#explore-by-task"
+    },
+    {
+      "etiqueta": "Categorías de portada",
+      "url": "https://whyhumanoid.com/#categories"
+    },
+    {
+      "etiqueta": "PR de diseño",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/355"
+    },
+    {
+      "etiqueta": "CI de la cabeza aceptada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46727594629"
+    },
+    {
+      "etiqueta": "Pages publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46728606802"
+    }
+  ],
+  "despliegue": [
+    "PR #355 fusionado tras revisión de bcf5bee0696a9e98efe4553526896ab121d6c9c7 y CI 46727594629 correcto.",
+    "Merge de diseño fc48509b92ffc32d9c84716ad91efed316f390d3; Pages inicial sustituido por el despliegue posterior de main dee7c495174f3c3e566ee0633d1df78cc1570b4d, cuya ascendencia conserva el merge de diseño.",
+    "Pages 46728606802 completado correctamente; verificación independiente real en https://whyhumanoid.com con 850/850 comprobaciones."
+  ],
+  "verificaciones": [
+    "39/39 pruebas de navegación, coherencia, marco y Other Robots en la cabeza exacta aceptada.",
+    "850/850 controles independientes de navegador locales y 850/850 en producción, a 320, 390, 768 y 1440 px, con zonas táctiles de iconos, filtros, historial, teclado y lectura sin JavaScript.",
+    "Comparación con main: sin cambios en datos, servidor, interfaces de agentes, operaciones ni enlaces permanentes; las 84 páginas de detalle/directorio afectadas solo actualizan la versión de caché del CSS.",
+    "Captura real de producción inspeccionada; generadores conservan textos, cifras, fechas, permisos y destinos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantenimiento por el flujo vigente."
+}
