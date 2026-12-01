@@ -19,6 +19,7 @@ import { sha256Hex } from './crypto.js';
 import { verifyImportToken } from './import/github-oidc.js';
 import { readRelations } from './relations/store.js';
 import { search } from './search/index.js';
+import { submitContact } from './contact.js';
 import { SUPPORT_EMAIL } from './support.js';
 import { BEFORE_PAYMENT, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
 import { questionnaireFor } from './orders/questionnaire.js';
@@ -97,6 +98,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   }
 
   const routes = [
+    ['POST', /^\/v1\/contact$/, (request, now) => submitContact(request, { db, config, mailer, now })],
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
     ['GET', /^\/v1\/site-visits$/, async (request, now) => readSiteVisits
       ? readSiteVisits(request, now)
@@ -612,7 +614,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       }
       response = await route[2](request, now, url.pathname.match(route[1]), url);
     } catch (error) {
-      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.status === 429 ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
+      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.status === 429 && error.code !== 'contact_rate_limited' ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
       else {
         log.error?.('unhandled error', error);
         response = json(500, { error: 'internal_error' });

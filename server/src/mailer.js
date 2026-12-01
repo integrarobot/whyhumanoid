@@ -3,11 +3,11 @@
 export function createResendMailer({ apiKey, from, fetchImpl = fetch }) {
   return {
     configured: true,
-    async send({ to, subject, text }) {
+    async send({ to, subject, text, replyTo }) {
       const response = await fetchImpl('https://api.resend.com/emails', {
         method: 'POST',
         headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ from, to: [to], subject, text }),
+        body: JSON.stringify({ from, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
       });
       if (!response.ok) throw new Error(`email provider returned ${response.status}`);
     },

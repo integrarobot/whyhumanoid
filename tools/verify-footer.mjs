@@ -5,7 +5,7 @@
 // 390 and 1366 px: the shared footer links in order, starting with About and Contact, with their exact
 // targets, reachable by keyboard, inside the screen, and no horizontal scroll. Every internal footer target answers 200;
 // About has its title, canonical address and description, links back home and to Method, For agents and the offers,
-// and holds no counts or prices. No footer shows an email address; Contact leads to About's contact section.
+// and holds no counts or prices. No footer shows an email address; Contact leads to the dedicated form; About keeps its legacy contact section.
 import { createRequire } from 'node:module';
 import { FOOTER_LINKS } from './footer-view.mjs';
 import { SUPPORT_EMAIL } from '../server/src/support.js';
@@ -63,7 +63,7 @@ check(await page.getAttribute('link[rel="canonical"]', 'href') === 'https://whyh
 check(((await page.getAttribute('meta[name="description"]', 'content')) || '').length > 60, 'about: meta description');
 const hrefs = await page.$$eval('main a', (as) => as.map((a) => a.getAttribute('href')));
 for (const need of ['/', '/method/', '/agents/', '/subscribe/', 'https://integrarobot.com', `mailto:${SUPPORT_EMAIL}`]) check(hrefs.includes(need), `about: links to ${need}`);
-check(Boolean(await page.$('#contact')), 'about: the #contact section the footer Contact link targets');
+check(Boolean(await page.$('#contact')), 'about: the legacy #contact section remains reachable');
 const text = await page.textContent('main');
 check(!/\$|US\$|USD|€|\d{2,}/.test(text), `about: no prices or counts (${(text.match(/\$|US\$|USD|€|\d{2,}/) || [''])[0]})`);
 for (const word of ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Software', 'Datasets', 'Benchmarks', 'Investment', 'Other robots', 'Reports']) check(text.includes(word), `about: covers ${word}`);
