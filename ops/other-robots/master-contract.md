@@ -52,7 +52,7 @@ Each tab follows these rules:
 | LIMITATIONS | text | required |
 | REVIEW STATUS | text | `published`, `unverified` or `internal` |
 
-### Other Robot Cases (18 columns, `OR-C-`)
+### Other Robot Cases (19 columns, `OR-C-`)
 
 | Column | Kind | Rule |
 |---|---|---|
@@ -60,16 +60,17 @@ Each tab follows these rules:
 | TITLE, OPERATOR | text | required |
 | SITE | text | as the source names it, or empty |
 | COUNTRY | text | a reviewed country name, or empty |
-| MODEL IDS | JSON list | at least one published `OR-M-` id |
+| MODEL IDS | JSON list | published `OR-M-` ids of the exact models the source names; `[]` (or empty) when the source does not name the exact model or generation |
+| FAMILIES | JSON list | reviewed family ids that establish the scope of a case without an exact model; MODEL IDS or FAMILIES needs at least one value. A case belongs to its FAMILIES plus the families of its models, and is never evidence for a model it does not name |
 | TASK | text | one task key |
 | SECTOR | text | one sector key |
 | STATUS | text | `announced`, `pilot`, `operation`, `research` or `unconfirmed` |
 | CONTROL MODE | text | one control key, or empty (independent of status) |
 | EVIDENCE ORIGIN | text | who reports it (below) |
 | REPORTED DATE | text | YYYY, YYYY-MM or YYYY-MM-DD, or empty |
-| EXISTING DEPLOYMENT URL | text | `/deployments/<slug>/` when the case already exists in Deployments; then SITE and DESCRIPTION stay empty, because its paid detail stays there |
+| EXISTING DEPLOYMENT URL | text | `/deployments/<slug>/` when the case already exists in Deployments; then SITE and DESCRIPTION stay empty, because its paid detail stays there. Its paid metrics and site details also stay out of LIMITATIONS, source locators and model capability text (reviewed by hand: the validator cannot read meaning) |
 | DESCRIPTION | text | required unless EXISTING DEPLOYMENT URL is set |
-| HUMANOID COEXISTENCE | JSON object | `{"kind": "documented" \| "conceptual" \| "none_reported", "note", "humanoid_path"}`; `documented` needs a note and `/humanoids/<slug>/` |
+| HUMANOID COEXISTENCE | JSON object | `{"kind": "documented" \| "conceptual" \| "none_reported", "note", "humanoid_path", "reported_humanoid"}`. `documented` needs a note, and either `humanoid_path` (`/humanoids/<slug>/`, only for an exact match of the reported robot and generation) or, when no exact catalogue page exists, `humanoid_path: null` with `reported_humanoid` (maker, model and generation as the source reports them). A near generation is never linked |
 | SOURCES | JSON list | at least one source object |
 | LIMITATIONS | text | required |
 | REVIEW STATUS | text | as above |

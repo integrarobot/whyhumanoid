@@ -44,7 +44,7 @@ export const HEADERS = Object.freeze({
     'REVIEW STATUS',
   ]),
   cases: Object.freeze([
-    'CASE ID', 'TITLE', 'OPERATOR', 'SITE', 'COUNTRY', 'MODEL IDS', 'TASK', 'SECTOR', 'STATUS', 'CONTROL MODE',
+    'CASE ID', 'TITLE', 'OPERATOR', 'SITE', 'COUNTRY', 'MODEL IDS', 'FAMILIES', 'TASK', 'SECTOR', 'STATUS', 'CONTROL MODE',
     'EVIDENCE ORIGIN', 'REPORTED DATE', 'EXISTING DEPLOYMENT URL', 'DESCRIPTION', 'HUMANOID COEXISTENCE', 'SOURCES',
     'LIMITATIONS', 'REVIEW STATUS',
   ]),
@@ -265,7 +265,7 @@ export function safeUrl(value) {
 // Field kinds per tab: list (strict JSON array), json (strict JSON object or array), or plain text.
 const LISTS = {
   models: ['families', 'purposes', 'tasks', 'environments', 'capabilities', 'requirements', 'sources', 'commercial_terms'],
-  cases: ['model_ids', 'sources'],
+  cases: ['model_ids', 'families', 'sources'],
   providers: ['roles', 'families', 'platforms', 'tasks', 'service_territories', 'project_evidence', 'sources'],
   links: ['sources'],
   families: ['use_cases', 'requirements'],
@@ -454,8 +454,13 @@ export function otherRobotsProblems(tabs, { countries = null } = {}) {
     const a = at('cases', r);
     const p = (m) => out.push(m.startsWith(`${a}: `) ? m : `${a}: ${m}`);
     for (const k of ['title', 'operator', 'limitations']) if (!r[k]) p(`${k.toUpperCase()} is required`);
-    strings(r.model_ids, a, 'MODEL IDS', p, { min: 1 });
-    for (const m of r.model_ids ?? []) if (!pubIds.models.has(m)) p(`MODEL IDS: ${m} is not a published model`);
+    // Scope: exact models (MODEL IDS) and/or reviewed families (FAMILIES, 1 Dec 2026). A case whose source does not name
+    // the exact model or generation keeps MODEL IDS empty and its families; it is never evidence for a model it does not
+    // name.
+    strings(r.model_ids, a, 'MODEL IDS', p);
+    for (const m of r.model_ids ?? []) if (!pubIds.models.has(m)) p(`MODEL IDS: ${String(m)} is not a published model`);
+    vocabList(r.families, FAMILIES, a, 'FAMILIES', p);
+    if (!(r.model_ids ?? []).length && !(r.families ?? []).length) p('MODEL IDS or FAMILIES needs at least one value (an exact model, or the reviewed families of a case whose model is not documented)');
     vocabOne(r.task, TASKS, a, 'TASK', p, { required: true });
     vocabOne(r.sector, SECTORS, a, 'SECTOR', p, { required: true });
     vocabOne(r.status, CASE_STATUS, a, 'STATUS', p, { required: true });
@@ -471,9 +476,14 @@ export function otherRobotsProblems(tabs, { countries = null } = {}) {
     const hc = r.humanoid_coexistence;
     if (!hc) p('HUMANOID COEXISTENCE is required ({"kind": …}); use none_reported when sources say nothing');
     else {
-      for (const k of Object.keys(hc)) if (!['kind', 'note', 'humanoid_path'].includes(k)) p(`HUMANOID COEXISTENCE: unknown key ${k}`);
+      for (const k of Object.keys(hc)) if (!['kind', 'note', 'humanoid_path', 'reported_humanoid'].includes(k)) p(`HUMANOID COEXISTENCE: unknown key ${k}`);
       vocabOne(hc.kind ?? null, COEXISTENCE, a, 'HUMANOID COEXISTENCE kind', p, { required: true });
-      if (hc.kind === 'documented' && (!str(hc.note) || !str(hc.humanoid_path))) p('documented coexistence needs a note and the humanoid_path of the robot');
+      // humanoid_path only for an exact catalogue match of the reported robot and generation. When the source names a
+      // humanoid that has no exact catalogue page (another generation, say), the path stays null and reported_humanoid
+      // says what the source reports; the identity stays unresolved and is never linked to a near match.
+      if (hc.kind === 'documented' && !str(hc.note)) p('documented coexistence needs a note');
+      if (hc.kind === 'documented' && !str(hc.humanoid_path) && !str(hc.reported_humanoid)) p('documented coexistence needs the exact humanoid_path, or reported_humanoid (maker, model and generation as the source reports them) when no exact catalogue match exists');
+      if (hc.reported_humanoid !== undefined && hc.reported_humanoid !== null && !str(hc.reported_humanoid)) p('HUMANOID COEXISTENCE reported_humanoid is empty; use null');
       if (hc.humanoid_path !== undefined && hc.humanoid_path !== null && !/^\/humanoids\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(hc.humanoid_path)) p('HUMANOID COEXISTENCE humanoid_path must be /humanoids/<slug>/');
       if (hc.kind === 'documented' && r.status === 'unconfirmed') p('an unconfirmed case cannot document coexistence');
     }
@@ -625,4 +635,12 @@ export function snapshotProblems(snap, opts = {}) {
   const again = buildOtherRobotsSnapshot(tabs, { exportedAt: snap.exported_at });
   if (canonical(again) !== canonical(snap)) problems.push('snapshot differs from the one its own records produce (hand edits, extra fields or a stale hash)');
   return problems;
+}
+
+// The families of a case: its reviewed FAMILIES plus the families of its exact models. A family-only case appears in its
+// families, never as evidence for an individual model it does not name.
+export function caseFamilies(c, modelsById) {
+  const out = new Set(c.families ?? []);
+  for (const id of c.model_ids ?? []) for (const f of modelsById.get(id)?.families ?? []) out.add(f);
+  return Object.keys(FAMILIES).filter((f) => out.has(f));
 }

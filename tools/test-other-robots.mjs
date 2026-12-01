@@ -23,7 +23,7 @@ const has = (list, re) => assert.ok(list.some((m) => re.test(m)), `expected a pr
 test('the synthetic package is valid and exports only published rows', () => {
   assert.deepEqual(problemsOf(syntheticRows()), []);
   const snap = otherRobotsFromExport(workbookOf(syntheticRows()), { exportedAt: '2026-12-01T12:00:00.000Z', refs });
-  assert.deepEqual(snap.counts, { families: 6, models: 2, cases: 2, providers: 1, links: 1, scenarios: 1 });
+  assert.deepEqual(snap.counts, { families: 6, models: 2, cases: 3, providers: 1, links: 1, scenarios: 1 });
   assert.ok(!snap.models.some((m) => m.model_id === 'OR-M-003'), 'an unverified model is not published');
   assert.ok(!JSON.stringify(snap).includes('sheet_row') && !JSON.stringify(snap).includes('review_status'));
   assert.match(snap.content_sha256, /^[0-9a-f]{64}$/);
@@ -156,4 +156,28 @@ test('scenarios: conceptual by default, documented only with a real case', () =>
   has(edit((r) => { r.scenarios[0].STEPS = J([{ task: 't', actor: { kind: 'robot_model', label: 'X', ref: 'OR-M-003' } }]); }), /actor ref OR-M-003 is not a published model/);
   has(edit((r) => { r.scenarios[0].READINESS = J(['future_proof']); }), /unknown READINESS value "future_proof"/);
   has(edit((r) => { r.scenarios[0].EXCEPTIONS = '[]'; }), /EXCEPTIONS needs at least 1 value/);
+});
+
+test('case scope: exact models and/or reviewed families; a family-only case is never model evidence (Codex, 1 Dec 2026)', async () => {
+  const { caseFamilies } = await import('../server/src/other-robots/atlas.js');
+  // OR-C-003 names no exact model: it is valid through its family and an existing Deployments case.
+  assert.deepEqual(problemsOf(syntheticRows()), []);
+  has(edit((r) => { r.cases[2].FAMILIES = '[]'; }), /OR-C-003\): MODEL IDS or FAMILIES needs at least one value/);
+  has(edit((r) => { r.cases[2].FAMILIES = J(['warehouses']); }), /unknown FAMILIES value "warehouses"/);
+  // Families resolve from the explicit list plus the linked models.
+  const snap = otherRobotsFromExport(workbookOf(syntheticRows()), { exportedAt: '2026-12-01T12:00:00.000Z', refs });
+  const models = new Map(snap.models.map((m) => [m.model_id, m]));
+  assert.deepEqual(caseFamilies(snap.cases.find((c) => c.case_id === 'OR-C-002'), models), ['arms-workcells', 'mobile-manipulators']);
+  assert.deepEqual(caseFamilies(snap.cases.find((c) => c.case_id === 'OR-C-003'), models), ['transport-logistics']);
+  assert.deepEqual(snap.cases.find((c) => c.case_id === 'OR-C-003').model_ids, []);
+  // A model cannot claim documented coexistence through a family-only case, even one in its family.
+  has(edit((r) => { r.models[0]['HUMANOID RELATIONSHIP'] = J({ kind: 'coexistence_documented', note: 'x', case_ids: ['OR-C-003'] }); }), /case OR-C-003 does not name this model/);
+});
+
+test('documented coexistence without an exact catalogue generation keeps the path null and says what was reported', () => {
+  has(edit((r) => { r.cases[2]['HUMANOID COEXISTENCE'] = J({ kind: 'documented', note: 'x', humanoid_path: null }); }), /needs the exact humanoid_path, or reported_humanoid/);
+  has(edit((r) => { r.cases[2]['HUMANOID COEXISTENCE'] = J({ kind: 'documented', note: '', humanoid_path: null, reported_humanoid: 'Gen 4' }); }), /documented coexistence needs a note/);
+  has(edit((r) => { r.cases[2]['HUMANOID COEXISTENCE'] = J({ kind: 'documented', note: 'x', humanoid_path: null, reported_humanoid: '' }); }), /reported_humanoid is empty; use null/);
+  // An exact path must still be a current humanoid page.
+  has(edit((r) => { r.cases[2]['HUMANOID COEXISTENCE'] = J({ kind: 'documented', note: 'x', humanoid_path: '/humanoids/nearby-generation/' }); }), /is not a current humanoid page/);
 });
