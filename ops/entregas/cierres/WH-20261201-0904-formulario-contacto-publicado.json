@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261201-0904-formulario-contacto-publicado",
+  "tarea": "Publicar una página de contacto con formulario y envío al correo empresarial de Javier.",
+  "origen": "Javier; autorización expresa para que Codex implemente y publique esta reparación.",
+  "fecha": "2026-12-01T09:04:23+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Página /contact/ publicada, enlace compartido actualizado, envío mediante Resend con destinatario fijo y respuesta al remitente, validación y límites de spam."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Contacto",
+      "url": "https://whyhumanoid.com/contact/"
+    },
+    {
+      "etiqueta": "PR 298",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/298"
+    },
+    {
+      "etiqueta": "CI final",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46600580753"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46601356843"
+    }
+  ],
+  "despliegue": [
+    "PR 298 fusionado en abe835ba53213a9633d02e490a992190a9fda02b tras CI correcto. Pages correcto. Worker de producción 30fc79a2-ee78-4b83-ae12-1fc0a34e8562 y TEST 220d3d1a-6970-4dfa-aba3-6321a75ad3ca, con configuración y enlaces conservados."
+  ],
+  "verificaciones": [
+    "292 pruebas del servidor correctas; Chrome a 320, 390 y 1440 píxeles; recursos públicos y sitemap correctos. Preservados los contenidos de 2950 HTML anteriores, salvo el destino de Contact y las actualizaciones previstas de About y Privacy.",
+    "Envío real desde la página pública: HTTP 200. Panel autenticado de Resend confirma estado Delivered para CONTACT-20261201-WH298 y el destinatario solicitado. Esto acredita aceptación por el servidor de correo, no visibilidad en la bandeja principal."
+  ],
+  "pendientes": [
+    "Javier todavía no ve el mensaje y la búsqueda en el Gmail conectado sigue vacía. El correo del dominio entra por IONOS; queda comprobar allí bandeja y spam o la recogida desde Gmail. No se han cambiado filtros ni reenvíos."
+  ],
+  "siguiente_accion": "Javier comprueba su bandeja y spam de IONOS; si persiste la ausencia en Gmail, revisar la recogida de esa cuenta."
+}
