@@ -138,6 +138,8 @@
       ]
     }
   ],
+  "project_links_note": "Linked evidence (1 Dec 2026): a project of the Integrator Projects tab that is the same as a reviewed project above is linked here, reviewed id -> proj_ id, and becomes that project's dossier. It is never listed twice. Every reviewed participant must appear in its PARTICIPANTS; tools/export-integrators.mjs checks both.",
+  "project_links": {},
   "robot_links": [
     { "platform": "unitree-h1", "lab": "Unitree", "robot": "H1" },
     { "provider": "int_intec", "field": "humanoid_platforms", "excerpt": "D7 and FlashBot Arm (semi-humanoid)", "lab": "Pudu", "robot": "D7" }

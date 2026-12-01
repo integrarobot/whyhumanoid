@@ -1,0 +1,179 @@
+{
+ "synthetic": true,
+ "note": "Synthetic qualification fixture: invented providers, sources on example.com. Not a real recommendation or a real case.",
+ "case": {
+  "case_id": "synthetic-china-industrial",
+  "synthetic": true,
+  "description": "Electronics plant in China: machine tending, AgiBot platform required.",
+  "site": {
+   "territory": "china"
+  },
+  "recommendation": "proceed",
+  "source_cutoff": "2026-11-30",
+  "reviewer": "Synthetic reviewer (role only)",
+  "client_consent_to_contact_suppliers": false,
+  "task": "machine_tending",
+  "scope": "lead",
+  "needs": [
+   "integration",
+   "support"
+  ],
+  "platforms": {
+   "required": [
+    "agibot"
+   ]
+  },
+  "budget": "Unknown"
+ },
+ "providers": [
+  {
+   "provider_id": "int_synth_pi",
+   "name": "Synthetic Pi Automation",
+   "roles": "System integration",
+   "service_coverage": "China",
+   "evidenced_location": "",
+   "humanoid_platforms": "AgiBot A2",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_rho",
+   "name": "Synthetic Rho Robotics",
+   "roles": "System integration",
+   "service_coverage": "China (company statement)",
+   "evidenced_location": "",
+   "humanoid_platforms": "AgiBot",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_sigma",
+   "name": "Synthetic Sigma Tech",
+   "roles": "System integration",
+   "service_coverage": "Not established in reviewed sources",
+   "evidenced_location": "Shenzhen, China (headquarters)",
+   "humanoid_platforms": "AgiBot",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_tau",
+   "name": "Synthetic Tau Asia",
+   "roles": "System integration",
+   "service_coverage": "Asia-Pacific",
+   "evidenced_location": "",
+   "humanoid_platforms": "AgiBot",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  }
+ ],
+ "capabilities": [
+  {
+   "CAPABILITY ID": "cap_synth_pi_integration",
+   "PROVIDER ID": "int_synth_pi",
+   "SERVICE": "integration",
+   "TASK": "machine_tending",
+   "PLATFORM": "AgiBot A2",
+   "SERVICE TERRITORY": "China",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Integrated humanoid machine tending at a customer plant.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_pi_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_pi_support",
+   "PROVIDER ID": "int_synth_pi",
+   "SERVICE": "support",
+   "TASK": "machine_tending",
+   "PLATFORM": "AgiBot A2",
+   "SERVICE TERRITORY": "China",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Maintenance for the same line.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_pi_support",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_rho_integration",
+   "PROVIDER ID": "int_synth_rho",
+   "SERVICE": "integration",
+   "TASK": "machine_tending",
+   "PLATFORM": "AgiBot",
+   "SERVICE TERRITORY": "China",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Machine-tending integration on AgiBot robots.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_rho_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_sigma_integration",
+   "PROVIDER ID": "int_synth_sigma",
+   "SERVICE": "integration",
+   "TASK": "machine_tending",
+   "PLATFORM": "AgiBot",
+   "SERVICE TERRITORY": "",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Integration services.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_sigma_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_tau_integration",
+   "PROVIDER ID": "int_synth_tau",
+   "SERVICE": "integration",
+   "TASK": "machine_tending",
+   "PLATFORM": "AgiBot",
+   "SERVICE TERRITORY": "Asia-Pacific",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers integration in Asia-Pacific.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_tau_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  }
+ ],
+ "projects": [],
+ "expect": {
+  "status": "insufficient",
+  "eligible": [
+   "int_synth_pi",
+   "int_synth_rho"
+  ],
+  "to_resolve": [
+   [
+    "int_synth_sigma",
+    "territory"
+   ],
+   [
+    "int_synth_tau",
+    "territory"
+   ]
+  ]
+ }
+}

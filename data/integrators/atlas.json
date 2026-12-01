@@ -120,6 +120,99 @@
   "providers": 28,
   "humanoid": 24,
   "projects": 8,
+  "linked_projects": 0,
+  "capabilities": 0,
+  "tasks": [
+   {
+    "id": "part_handling",
+    "label": "Part and material handling",
+    "count": 0
+   },
+   {
+    "id": "machine_tending",
+    "label": "Machine tending",
+    "count": 0
+   },
+   {
+    "id": "tote_handling",
+    "label": "Tote and case handling",
+    "count": 0
+   },
+   {
+    "id": "kitting_packing",
+    "label": "Kitting and packing",
+    "count": 0
+   },
+   {
+    "id": "assembly",
+    "label": "Assembly",
+    "count": 0
+   },
+   {
+    "id": "inspection",
+    "label": "Inspection",
+    "count": 0
+   },
+   {
+    "id": "transport",
+    "label": "Internal transport",
+    "count": 0
+   },
+   {
+    "id": "guidance_reception",
+    "label": "Guidance and reception",
+    "count": 0
+   },
+   {
+    "id": "data_collection",
+    "label": "Data collection and teleoperation",
+    "count": 0
+   },
+   {
+    "id": "research_education",
+    "label": "Research and education",
+    "count": 0
+   },
+   {
+    "id": "events",
+    "label": "Events and demonstrations",
+    "count": 0
+   }
+  ],
+  "delivery": [
+   {
+    "id": "lead",
+    "label": "Lead or system integration",
+    "count": 0
+   },
+   {
+    "id": "oem",
+    "label": "OEM-led delivery",
+    "count": 0
+   },
+   {
+    "id": "specialist",
+    "label": "Specialist",
+    "count": 0
+   }
+  ],
+  "regions": [
+   {
+    "id": "r-europe",
+    "label": "Europe (a European country or Europe named)",
+    "count": 13
+   },
+   {
+    "id": "r-usa",
+    "label": "United States (named)",
+    "count": 1
+   },
+   {
+    "id": "r-china",
+    "label": "China (named)",
+    "count": 0
+   }
+  ],
   "corroborated_projects": 4,
   "roles": [
    {
@@ -262,6 +355,61 @@
     "count": 1
    },
    {
+    "id": "agibot",
+    "label": "AgiBot",
+    "count": 0
+   },
+   {
+    "id": "fourier",
+    "label": "Fourier",
+    "count": 0
+   },
+   {
+    "id": "apptronik",
+    "label": "Apptronik Apollo",
+    "count": 0
+   },
+   {
+    "id": "figure",
+    "label": "Figure",
+    "count": 0
+   },
+   {
+    "id": "1x",
+    "label": "1X",
+    "count": 0
+   },
+   {
+    "id": "galbot",
+    "label": "Galbot",
+    "count": 0
+   },
+   {
+    "id": "leju",
+    "label": "Leju Kuavo",
+    "count": 0
+   },
+   {
+    "id": "engineai",
+    "label": "EngineAI",
+    "count": 0
+   },
+   {
+    "id": "booster",
+    "label": "Booster Robotics",
+    "count": 0
+   },
+   {
+    "id": "xpeng",
+    "label": "XPeng Iron",
+    "count": 0
+   },
+   {
+    "id": "tesla",
+    "label": "Tesla Optimus (referenced)",
+    "count": 0
+   },
+   {
     "id": "none",
     "label": "No humanoid platform named",
     "count": 3
@@ -356,9 +504,89 @@
     "count": 1
    },
    {
+    "id": "italy",
+    "label": "Italy",
+    "count": 0
+   },
+   {
+    "id": "united-kingdom",
+    "label": "United Kingdom",
+    "count": 0
+   },
+   {
+    "id": "ireland",
+    "label": "Ireland",
+    "count": 0
+   },
+   {
+    "id": "netherlands",
+    "label": "Netherlands",
+    "count": 0
+   },
+   {
+    "id": "belgium",
+    "label": "Belgium",
+    "count": 0
+   },
+   {
+    "id": "switzerland",
+    "label": "Switzerland",
+    "count": 0
+   },
+   {
+    "id": "austria",
+    "label": "Austria",
+    "count": 0
+   },
+   {
+    "id": "czechia",
+    "label": "Czechia",
+    "count": 0
+   },
+   {
+    "id": "sweden",
+    "label": "Sweden",
+    "count": 0
+   },
+   {
+    "id": "denmark",
+    "label": "Denmark",
+    "count": 0
+   },
+   {
+    "id": "norway",
+    "label": "Norway",
+    "count": 0
+   },
+   {
     "id": "united-states",
     "label": "United States",
     "count": 1
+   },
+   {
+    "id": "canada",
+    "label": "Canada",
+    "count": 0
+   },
+   {
+    "id": "mexico",
+    "label": "Mexico",
+    "count": 0
+   },
+   {
+    "id": "china",
+    "label": "China",
+    "count": 0
+   },
+   {
+    "id": "south-korea",
+    "label": "South Korea",
+    "count": 0
+   },
+   {
+    "id": "singapore",
+    "label": "Singapore",
+    "count": 0
    },
    {
     "id": "north-america",
@@ -579,6 +807,61 @@
     "maker": "Boston Dynamics"
    },
    {
+    "id": "agibot",
+    "label": "AgiBot",
+    "maker": "AgiBot"
+   },
+   {
+    "id": "fourier",
+    "label": "Fourier",
+    "maker": "Fourier"
+   },
+   {
+    "id": "apptronik",
+    "label": "Apptronik Apollo",
+    "maker": "Apptronik"
+   },
+   {
+    "id": "figure",
+    "label": "Figure",
+    "maker": "Figure AI"
+   },
+   {
+    "id": "1x",
+    "label": "1X",
+    "maker": "1X"
+   },
+   {
+    "id": "galbot",
+    "label": "Galbot",
+    "maker": "Galbot"
+   },
+   {
+    "id": "leju",
+    "label": "Leju Kuavo",
+    "maker": "Leju"
+   },
+   {
+    "id": "engineai",
+    "label": "EngineAI",
+    "maker": "EngineAI"
+   },
+   {
+    "id": "booster",
+    "label": "Booster Robotics",
+    "maker": "Booster Robotics"
+   },
+   {
+    "id": "xpeng",
+    "label": "XPeng Iron",
+    "maker": "XPeng"
+   },
+   {
+    "id": "tesla",
+    "label": "Tesla Optimus (referenced)",
+    "maker": "Tesla"
+   },
+   {
     "id": "none",
     "label": "No humanoid platform named"
    }
@@ -655,8 +938,72 @@
     "label": "Europe (stated)"
    },
    {
+    "id": "italy",
+    "label": "Italy"
+   },
+   {
+    "id": "united-kingdom",
+    "label": "United Kingdom"
+   },
+   {
+    "id": "ireland",
+    "label": "Ireland"
+   },
+   {
+    "id": "netherlands",
+    "label": "Netherlands"
+   },
+   {
+    "id": "belgium",
+    "label": "Belgium"
+   },
+   {
+    "id": "switzerland",
+    "label": "Switzerland"
+   },
+   {
+    "id": "austria",
+    "label": "Austria"
+   },
+   {
+    "id": "czechia",
+    "label": "Czechia"
+   },
+   {
+    "id": "sweden",
+    "label": "Sweden"
+   },
+   {
+    "id": "denmark",
+    "label": "Denmark"
+   },
+   {
+    "id": "norway",
+    "label": "Norway"
+   },
+   {
     "id": "united-states",
     "label": "United States"
+   },
+   {
+    "id": "canada",
+    "label": "Canada"
+   },
+   {
+    "id": "mexico",
+    "label": "Mexico"
+   },
+   {
+    "id": "china",
+    "label": "China"
+   },
+   {
+    "id": "south-korea",
+    "label": "South Korea"
+   },
+   {
+    "id": "singapore",
+    "label": "Singapore"
    },
    {
     "id": "north-america",
@@ -683,6 +1030,356 @@
     "label": "Not established"
    }
   ],
+  "regions": [
+   {
+    "id": "r-europe",
+    "label": "Europe (a European country or Europe named)",
+    "territories": [
+     "spain",
+     "portugal",
+     "andorra",
+     "france",
+     "germany",
+     "finland",
+     "poland",
+     "romania",
+     "italy",
+     "united-kingdom",
+     "ireland",
+     "netherlands",
+     "belgium",
+     "switzerland",
+     "austria",
+     "czechia",
+     "sweden",
+     "denmark",
+     "norway",
+     "europe"
+    ]
+   },
+   {
+    "id": "r-usa",
+    "label": "United States (named)",
+    "territories": [
+     "united-states"
+    ]
+   },
+   {
+    "id": "r-china",
+    "label": "China (named)",
+    "territories": [
+     "china"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "id": "part_handling",
+    "label": "Part and material handling",
+    "definition": "Picking, placing, loading or transferring parts or materials between stations."
+   },
+   {
+    "id": "machine_tending",
+    "label": "Machine tending",
+    "definition": "Loading and unloading machines."
+   },
+   {
+    "id": "tote_handling",
+    "label": "Tote and case handling",
+    "definition": "Moving totes, bins or cases in warehouses and logistics."
+   },
+   {
+    "id": "kitting_packing",
+    "label": "Kitting and packing",
+    "definition": "Assembling kits, packing or sorting items."
+   },
+   {
+    "id": "assembly",
+    "label": "Assembly",
+    "definition": "Assembly or fastening operations."
+   },
+   {
+    "id": "inspection",
+    "label": "Inspection",
+    "definition": "Visual or sensor inspection, quality checks, audits and patrols."
+   },
+   {
+    "id": "transport",
+    "label": "Internal transport",
+    "definition": "Carrying items between areas of a site."
+   },
+   {
+    "id": "guidance_reception",
+    "label": "Guidance and reception",
+    "definition": "Visitor guidance, reception and customer interaction."
+   },
+   {
+    "id": "data_collection",
+    "label": "Data collection and teleoperation",
+    "definition": "Teleoperated work or demonstrations recorded for robot learning."
+   },
+   {
+    "id": "research_education",
+    "label": "Research and education",
+    "definition": "Research platforms, teaching and laboratory work."
+   },
+   {
+    "id": "events",
+    "label": "Events and demonstrations",
+    "definition": "Shows, events and public demonstrations."
+   }
+  ],
+  "delivery": [
+   {
+    "id": "lead",
+    "label": "Lead or system integration"
+   },
+   {
+    "id": "oem",
+    "label": "OEM-led delivery"
+   },
+   {
+    "id": "specialist",
+    "label": "Specialist"
+   }
+  ],
+  "evidence": {
+   "evidence_stages": [
+    {
+     "id": "offered",
+     "label": "Offered",
+     "note": "The provider offers it. Not evidence that it was delivered."
+    },
+    {
+     "id": "provider_documented",
+     "label": "Provider-documented",
+     "note": "The provider documents delivered work. Not confirmed by a partner or customer."
+    },
+    {
+     "id": "partner_documented",
+     "label": "Partner-documented",
+     "note": "A partner (for example the robot maker) documents it."
+    },
+    {
+     "id": "customer_documented",
+     "label": "Customer-documented",
+     "note": "The customer documents it, alone or jointly."
+    }
+   ],
+   "project_stages": [
+    {
+     "id": "announced",
+     "label": "Announced",
+     "note": "Announced or planned. Not evidence that work took place."
+    },
+    {
+     "id": "demonstration",
+     "label": "Demonstration",
+     "note": "A demonstration, not operational work."
+    },
+    {
+     "id": "trial",
+     "label": "Trial",
+     "note": "A short trial or proof of concept."
+    },
+    {
+     "id": "pilot",
+     "label": "Pilot",
+     "note": "A pilot at a customer site. Not production."
+    },
+    {
+     "id": "deployment",
+     "label": "Deployment",
+     "note": "Stated as deployed in operation. Scale and duration as the sources state."
+    }
+   ],
+   "services": [
+    {
+     "id": "assessment",
+     "label": "Assessment and selection"
+    },
+    {
+     "id": "design",
+     "label": "Solution and workflow design"
+    },
+    {
+     "id": "integration",
+     "label": "Integration and commissioning"
+    },
+    {
+     "id": "software",
+     "label": "Software and AI development"
+    },
+    {
+     "id": "teleoperation",
+     "label": "Teleoperation and data collection"
+    },
+    {
+     "id": "pilots",
+     "label": "Pilots and proofs of concept"
+    },
+    {
+     "id": "safety",
+     "label": "Safety integration or assessment"
+    },
+    {
+     "id": "training",
+     "label": "Training of people"
+    },
+    {
+     "id": "support",
+     "label": "Maintenance and support"
+    },
+    {
+     "id": "operations",
+     "label": "Operated service"
+    },
+    {
+     "id": "distribution",
+     "label": "Distribution and supply"
+    }
+   ],
+   "delivery_modes": [
+    {
+     "id": "lead_integration",
+     "label": "Lead or system integration",
+     "note": "The provider leads the integration at the customer site."
+    },
+    {
+     "id": "oem_led",
+     "label": "OEM-led delivery",
+     "note": "Delivered by the robot maker or under its programme."
+    },
+    {
+     "id": "specialist",
+     "label": "Specialist",
+     "note": "One part of the work (software, safety, data, training or support). Complements a lead."
+    },
+    {
+     "id": "not_established",
+     "label": "Not established",
+     "note": "The source does not say who leads."
+    }
+   ],
+   "delivery_kinds": [
+    {
+     "id": "lead",
+     "label": "Lead or system integration"
+    },
+    {
+     "id": "oem",
+     "label": "OEM-led delivery"
+    },
+    {
+     "id": "specialist",
+     "label": "Specialist"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "part_handling",
+     "label": "Part and material handling",
+     "definition": "Picking, placing, loading or transferring parts or materials between stations."
+    },
+    {
+     "id": "machine_tending",
+     "label": "Machine tending",
+     "definition": "Loading and unloading machines."
+    },
+    {
+     "id": "tote_handling",
+     "label": "Tote and case handling",
+     "definition": "Moving totes, bins or cases in warehouses and logistics."
+    },
+    {
+     "id": "kitting_packing",
+     "label": "Kitting and packing",
+     "definition": "Assembling kits, packing or sorting items."
+    },
+    {
+     "id": "assembly",
+     "label": "Assembly",
+     "definition": "Assembly or fastening operations."
+    },
+    {
+     "id": "inspection",
+     "label": "Inspection",
+     "definition": "Visual or sensor inspection, quality checks, audits and patrols."
+    },
+    {
+     "id": "transport",
+     "label": "Internal transport",
+     "definition": "Carrying items between areas of a site."
+    },
+    {
+     "id": "guidance_reception",
+     "label": "Guidance and reception",
+     "definition": "Visitor guidance, reception and customer interaction."
+    },
+    {
+     "id": "data_collection",
+     "label": "Data collection and teleoperation",
+     "definition": "Teleoperated work or demonstrations recorded for robot learning."
+    },
+    {
+     "id": "research_education",
+     "label": "Research and education",
+     "definition": "Research platforms, teaching and laboratory work."
+    },
+    {
+     "id": "events",
+     "label": "Events and demonstrations",
+     "definition": "Shows, events and public demonstrations."
+    }
+   ],
+   "participant_roles": [
+    {
+     "id": "lead_integrator",
+     "label": "Lead integrator",
+     "kind": "lead"
+    },
+    {
+     "id": "oem_delivery",
+     "label": "OEM delivery",
+     "kind": "oem"
+    },
+    {
+     "id": "specialist_software",
+     "label": "Specialist: software and AI",
+     "kind": "specialist"
+    },
+    {
+     "id": "specialist_safety",
+     "label": "Specialist: safety",
+     "kind": "specialist"
+    },
+    {
+     "id": "specialist_data",
+     "label": "Specialist: teleoperation and data",
+     "kind": "specialist"
+    },
+    {
+     "id": "specialist_training_support",
+     "label": "Specialist: training and support",
+     "kind": "specialist"
+    },
+    {
+     "id": "distribution",
+     "label": "Distribution and supply",
+     "kind": "specialist"
+    },
+    {
+     "id": "research_partner",
+     "label": "Research partner",
+     "kind": "specialist"
+    },
+    {
+     "id": "operator",
+     "label": "Operator of the robot",
+     "kind": "specialist"
+    }
+   ]
+  },
   "fields": [
    {
     "id": "name",
@@ -790,6 +1487,17 @@
    }
   ]
  },
+ "evidence": {
+  "version": 1,
+  "exported_at": "2026-12-01T00:00:00.000Z",
+  "present": {
+   "capabilities": false,
+   "projects": false
+  },
+  "capabilities": 0,
+  "projects": 0,
+  "linked_to_reviewed": []
+ },
  "providers": [
   {
    "id": "int_bumerania",
@@ -818,6 +1526,13 @@
     ],
     "territories": [
      "spain"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -862,6 +1577,7 @@
     "https://bumerania.com/"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -899,6 +1615,13 @@
     "territories": [
      "spain",
      "portugal"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -941,6 +1664,7 @@
    "projects": [
     "upv-humantech"
    ],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -986,6 +1710,13 @@
      "spain",
      "portugal",
      "andorra"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -1027,6 +1758,7 @@
     "https://intecrobots.com/robots-semi-humanoides/"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -1072,6 +1804,13 @@
     ],
     "territories": [
      "spain"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -1114,6 +1853,7 @@
     "https://amerevo.com/"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1153,6 +1893,13 @@
     "territories": [
      "spain",
      "portugal"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -1196,6 +1943,7 @@
     "https://www.rh-bots.com/en/legal.html"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1244,6 +1992,13 @@
     ],
     "territories": [
      "spain"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -1285,6 +2040,7 @@
     "https://bravorobots.com/marcas/unitree"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -1329,6 +2085,13 @@
     ],
     "territories": [
      "spain"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -1370,6 +2133,7 @@
    "projects": [
     "txistu"
    ],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1403,7 +2167,12 @@
     ],
     "territories": [
      "not-established"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "CA3",
@@ -1445,6 +2214,7 @@
     "https://ca3.si/case_home_robot.html"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1481,6 +2251,13 @@
     ],
     "territories": [
      "germany"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -1520,6 +2297,7 @@
    "projects": [
     "vodafone-duisburg"
    ],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1556,6 +2334,13 @@
     ],
     "territories": [
      "france"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -1596,6 +2381,7 @@
    "projects": [
     "orano-hoxo"
    ],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1635,7 +2421,12 @@
     ],
     "territories": [
      "not-established"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "Reply",
@@ -1675,6 +2466,7 @@
     "https://www.reply.com/en/robotics-and-autonomous-things/next-generation-of-humanoid-robots"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -1718,7 +2510,12 @@
     ],
     "territories": [
      "not-established"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "Zion Solutions Group",
@@ -1759,6 +2556,7 @@
     "https://www.agilityrobotics.com/content/agility-robotics-and-zion-solutions-group-shape-the-future-of-supply-chain-with-industry-first-partnership"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1793,7 +2591,12 @@
     ],
     "territories": [
      "not-established"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "Tompkins Solutions",
@@ -1835,6 +2638,7 @@
     "https://www.tompkinsinc.com/post/tompkins-solutions-partners-with-agility-robotics-bringing-the-future-of-warehouse-automation-to-life"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1867,7 +2671,12 @@
     ],
     "territories": [
      "north-america"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "Ricoh USA",
@@ -1906,6 +2715,7 @@
     "https://www.ricoh-usa.com/en/newsroom/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -1952,6 +2762,13 @@
     ],
     "territories": [
      "finland"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -1992,6 +2809,7 @@
     "https://probot.fi/en/humanoid-robot-unitree-g1"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -2039,6 +2857,13 @@
     ],
     "territories": [
      "france"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -2079,6 +2904,7 @@
     "https://dartsolutions.tech/en/custom-robotics-integration/"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -2121,6 +2947,13 @@
     ],
     "territories": [
      "germany"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -2161,6 +2994,7 @@
     "https://docs.quadruped.de/projects/g1/html/g1_ros2_driver.html"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -2211,6 +3045,13 @@
     ],
     "territories": [
      "united-states"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-usa"
     ]
    },
    "fields": {
@@ -2253,6 +3094,7 @@
     "https://www.robotlab.com/support/"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -2306,6 +3148,13 @@
      "romania",
      "europe",
      "worldwide"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -2347,6 +3196,7 @@
    "projects": [
     "edward-warchocki"
    ],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -2400,7 +3250,12 @@
     "territories": [
      "australia",
      "new-zealand"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "RobotHaus",
@@ -2440,6 +3295,7 @@
     "https://robothaus.com.au/solutions/byo-robot-integration/"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -2483,7 +3339,12 @@
     ],
     "territories": [
      "not-established"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "CosmicBrain",
@@ -2523,6 +3384,7 @@
     "https://www.cosmicbrain.ai/sales"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": {
@@ -2562,6 +3424,13 @@
     "territories": [
      "spain",
      "france"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -2602,6 +3471,7 @@
    "projects": [
     "novares-sesena"
    ],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -2643,6 +3513,13 @@
     ],
     "territories": [
      "spain"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -2682,6 +3559,7 @@
     "https://www.rovimatica.com/humanoides/"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -2723,6 +3601,13 @@
     "territories": [
      "spain",
      "france"
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
     ]
    },
    "fields": {
@@ -2763,6 +3648,7 @@
    "projects": [
     "novares-sesena"
    ],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -2807,7 +3693,12 @@
     ],
     "territories": [
      "japan"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "GMO AI & Robotics",
@@ -2850,6 +3741,7 @@
     "jal-ground-service",
     "gmo-techshare"
    ],
+   "capabilities": [],
    "links": {
     "robots": [],
     "software": null,
@@ -2892,7 +3784,12 @@
     ],
     "territories": [
      "japan"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "TechShare",
@@ -2933,6 +3830,7 @@
    "projects": [
     "gmo-techshare"
    ],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -2980,7 +3878,12 @@
     ],
     "territories": [
      "not-established"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "SAPHAI",
@@ -3023,6 +3926,7 @@
     "https://www.linkedin.com/posts/saphai_saphai-robotics-autonomy-activity-7346566083190874114-XO4J"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -3070,7 +3974,12 @@
     ],
     "territories": [
      "not-established"
-    ]
+    ],
+    "tasks": [],
+    "delivery": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": []
    },
    "fields": {
     "name": "Generation Robots",
@@ -3114,6 +4023,7 @@
     "https://grlab.fr/en/expertises/"
    ],
    "projects": [],
+   "capabilities": [],
    "links": {
     "robots": [
      {
@@ -3157,7 +4067,8 @@
      "text": "Bleu reports 206/207 parts packed over 65 min and 97.2% grasp-attempt success; these are distinct denominators."
     }
    ],
-   "deployment_case": null
+   "deployment_case": null,
+   "dossier": null
   },
   {
    "id": "vodafone-duisburg",
@@ -3173,7 +4084,8 @@
    ],
    "results_note": null,
    "results": [],
-   "deployment_case": "accenture-vodafone-duisburg"
+   "deployment_case": "accenture-vodafone-duisburg",
+   "dossier": null
   },
   {
    "id": "orano-hoxo",
@@ -3189,7 +4101,8 @@
    ],
    "results_note": null,
    "results": [],
-   "deployment_case": null
+   "deployment_case": null,
+   "dossier": null
   },
   {
    "id": "asahi-kasei",
@@ -3205,7 +4118,8 @@
    ],
    "results_note": null,
    "results": [],
-   "deployment_case": null
+   "deployment_case": null,
+   "dossier": null
   },
   {
    "id": "jal-ground-service",
@@ -3221,7 +4135,8 @@
    ],
    "results_note": null,
    "results": [],
-   "deployment_case": null
+   "deployment_case": null,
+   "dossier": null
   },
   {
    "id": "txistu",
@@ -3237,7 +4152,8 @@
    ],
    "results_note": null,
    "results": [],
-   "deployment_case": null
+   "deployment_case": null,
+   "dossier": null
   },
   {
    "id": "edward-warchocki",
@@ -3253,7 +4169,8 @@
    ],
    "results_note": null,
    "results": [],
-   "deployment_case": null
+   "deployment_case": null,
+   "dossier": null
   },
   {
    "id": "upv-humantech",
@@ -3269,7 +4186,8 @@
    ],
    "results_note": null,
    "results": [],
-   "deployment_case": null
+   "deployment_case": null,
+   "dossier": null
   },
   {
    "id": "gmo-techshare",
@@ -3289,7 +4207,8 @@
    ],
    "results_note": null,
    "results": [],
-   "deployment_case": null
+   "deployment_case": null,
+   "dossier": null
   }
  ]
 }

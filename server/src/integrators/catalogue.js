@@ -141,6 +141,19 @@ export const PLATFORMS = Object.freeze([
   { id: 'pudu', label: 'PUDU (bipedal and semi-humanoid)', maker: 'PUDU', test: (t) => /pudu/i.test(t) },
   { id: 'nao', label: 'NAO', maker: null, test: (t) => /\bNAO\b/.test(t) },
   { id: 'atlas', label: 'Boston Dynamics Atlas (referenced)', maker: 'Boston Dynamics', test: (t) => /\batlas\b/i.test(t) },
+  // Added 1 Dec 2026 for the linked evidence (Europe, United States, China). Matched on maker or model names only, so a
+  // common word ("figure", "apollo", "booster") alone never tags a platform.
+  { id: 'agibot', label: 'AgiBot', maker: 'AgiBot', test: (t) => /\bagi-?bot\b|\bzhiyuan\b/i.test(t) },
+  { id: 'fourier', label: 'Fourier', maker: 'Fourier', test: (t) => /\bfourier (intelligence|robotics|GR)|\bGR-[123]\b/i.test(t) },
+  { id: 'apptronik', label: 'Apptronik Apollo', maker: 'Apptronik', test: (t) => /apptronik/i.test(t) },
+  { id: 'figure', label: 'Figure', maker: 'Figure AI', test: (t) => /\bFigure (AI|0\d)\b/.test(t) },
+  { id: '1x', label: '1X', maker: '1X', test: (t) => /\b1X (Technologies|NEO|EVE)\b|\bNEO Gamma\b/i.test(t) },
+  { id: 'galbot', label: 'Galbot', maker: 'Galbot', test: (t) => /galbot/i.test(t) },
+  { id: 'leju', label: 'Leju Kuavo', maker: 'Leju', test: (t) => /\bleju\b|\bkuavo\b/i.test(t) },
+  { id: 'engineai', label: 'EngineAI', maker: 'EngineAI', test: (t) => /\bengine ?AI\b/i.test(t) },
+  { id: 'booster', label: 'Booster Robotics', maker: 'Booster Robotics', test: (t) => /booster robotics|\bbooster T1\b/i.test(t) },
+  { id: 'xpeng', label: 'XPeng Iron', maker: 'XPeng', test: (t) => /xpeng/i.test(t) },
+  { id: 'tesla', label: 'Tesla Optimus (referenced)', maker: 'Tesla', test: (t) => /\boptimus\b/i.test(t) },
 ]);
 export const NO_PLATFORM = Object.freeze({ id: 'none', label: 'No humanoid platform named' });
 
@@ -166,7 +179,23 @@ export const TERRITORIES = Object.freeze([
   { id: 'poland', label: 'Poland', re: /\bPoland\b/ },
   { id: 'romania', label: 'Romania', re: /\bRomania\b/ },
   { id: 'europe', label: 'Europe (stated)', re: /\bEurope\b/ },
-  { id: 'united-states', label: 'United States', re: /\bUnited States\b/ },
+  { id: 'italy', label: 'Italy', re: /\bItaly\b/ },
+  { id: 'united-kingdom', label: 'United Kingdom', re: /\bUnited Kingdom\b|\bUK\b|\bGreat Britain\b/ },
+  { id: 'ireland', label: 'Ireland', re: /\bIreland\b/ },
+  { id: 'netherlands', label: 'Netherlands', re: /\bNetherlands\b/ },
+  { id: 'belgium', label: 'Belgium', re: /\bBelgium\b/ },
+  { id: 'switzerland', label: 'Switzerland', re: /\bSwitzerland\b/ },
+  { id: 'austria', label: 'Austria', re: /\bAustria\b/ },
+  { id: 'czechia', label: 'Czechia', re: /\bCzechia\b|\bCzech Republic\b/ },
+  { id: 'sweden', label: 'Sweden', re: /\bSweden\b/ },
+  { id: 'denmark', label: 'Denmark', re: /\bDenmark\b/ },
+  { id: 'norway', label: 'Norway', re: /\bNorway\b/ },
+  { id: 'united-states', label: 'United States', re: /\bUnited States\b|\bUSA\b|\bU\.S\.(?=[\s,;)]|$)/ },
+  { id: 'canada', label: 'Canada', re: /\bCanada\b/ },
+  { id: 'mexico', label: 'Mexico', re: /\bMexico\b/ },
+  { id: 'china', label: 'China', re: /\bChina\b|\bPRC\b/ },
+  { id: 'south-korea', label: 'South Korea', re: /\bSouth Korea\b|\bKorea\b/ },
+  { id: 'singapore', label: 'Singapore', re: /\bSingapore\b/ },
   { id: 'north-america', label: 'North America (stated)', re: /\bNorth America\b/ },
   { id: 'japan', label: 'Japan', re: /\bJapan\b/ },
   { id: 'australia', label: 'Australia', re: /\bAustralia\b/ },
@@ -174,6 +203,28 @@ export const TERRITORIES = Object.freeze([
   { id: 'worldwide', label: 'Worldwide (stated)', re: /\bworldwide\b/i },
 ]);
 export const NO_TERRITORY = Object.freeze({ id: 'not-established', label: 'Not established' });
+
+// Regions of the integrators expansion (Javier, 1 Dec 2026): a provider is in a region only when a source names a country
+// of that region or the region itself. No inference: a headquarters, "North America" or "worldwide" never places a
+// provider in the United States, Europe or China, and a regional statement is not coverage of a given country.
+export const REGIONS = Object.freeze([
+  { id: 'r-europe', label: 'Europe (a European country or Europe named)', territories: ['spain', 'portugal', 'andorra', 'france', 'germany', 'finland', 'poland', 'romania', 'italy', 'united-kingdom', 'ireland', 'netherlands', 'belgium', 'switzerland', 'austria', 'czechia', 'sweden', 'denmark', 'norway', 'europe'] },
+  { id: 'r-usa', label: 'United States (named)', territories: ['united-states'] },
+  { id: 'r-china', label: 'China (named)', territories: ['china'] },
+]);
+// Statements that name a region or the world rather than a country: never coverage of a specific country.
+export const BROAD_TERRITORIES = Object.freeze(['europe', 'north-america', 'worldwide']);
+export const regionsOf = (territoryIds) => REGIONS.filter((r) => r.territories.some((t) => territoryIds.includes(t))).map((r) => r.id);
+
+// Territories of a capability statement, clause by clause: a clause that says coverage is not established, to confirm
+// does not count. Write an exclusion as its own clause ("China not covered") ("Spain; China not established" -> spain only).
+const TERRITORY_NEGATED = /\bnot (established|stated|confirmed|covered|served|offered)\b|\bto confirm\b|\bno (service|coverage)\b/i;
+export function territoriesOfStatement(v) {
+  if (isUnknown(v)) return [];
+  const ok = text(v).split(/\s*[;\n]\s*/).filter((c) => c && !TERRITORY_NEGATED.test(c)).join('; ');
+  return TERRITORIES.filter((t) => t.re.test(ok)).map((t) => t.id);
+}
+export const platformsOf = (v) => PLATFORMS.filter((p) => p.test(text(v))).map((p) => p.id);
 
 // Every tag of one provider, from its own cells.
 export function tagsOf(d) {

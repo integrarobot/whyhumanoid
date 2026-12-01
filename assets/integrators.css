@@ -93,3 +93,50 @@
   .ib li{grid-template-columns:minmax(0,1fr) 70px 30px}
 }
 @media (prefers-reduced-motion:no-preference){.ip{transition:border-color .15s}}
+
+/* ---- linked evidence and side-by-side comparison (1 Dec 2026). Same palette: ink, bone, amber, neon for selection. */
+.ip-g-ev{border-color:color-mix(in srgb,var(--neon) 55%,transparent);color:var(--neon)}
+.ip-cmp{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--bone-2);cursor:pointer;align-self:flex-start}
+.ip-cmp input{width:20px;height:20px;accent-color:var(--neon);margin:0}
+.ip-cmp input:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.ip:has(.ip-cmp-in:checked){border-color:var(--neon)}
+.cmp-tray{position:sticky;bottom:0;z-index:2;display:grid;gap:6px;margin:0 0 14px;padding:12px 16px;border:1px solid var(--neon);background:color-mix(in srgb,var(--ink-0) 94%,transparent);backdrop-filter:blur(6px)}
+.cmp-help,.cmp-status{margin:0;font-size:13.5px;color:var(--bone-2)}
+.cmp-status:empty{display:none}
+.cmp-chosen{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.cmp-chosen:empty{display:none}
+.cmp-chosen li{display:inline-flex;align-items:center;gap:8px;padding:2px 2px 2px 10px;border:1px solid var(--line-2);font-size:14px;color:var(--bone)}
+.cmp-rm{min-height:36px;padding:0 10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--bone-2);background:none;border:0;border-left:1px solid var(--line-2);cursor:pointer}
+.cmp-rm:hover,.cmp-rm:focus-visible{color:var(--amber-hi)}
+.cmp-rm:focus-visible,.cmp-go:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.cmp-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0}
+.cmp-go{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-0);background:var(--neon);text-decoration:none}
+.cmp-go:hover{background:var(--amber-hi)}
+.cmp-empty{font-size:14px;color:var(--bone-3);max-width:92ch}
+.cmp-out:focus{outline:none}
+.cmp-sel-wrap{overflow-x:auto;border:1px solid var(--line-2);background:var(--ink-1)}
+.cmp-sel-wrap:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.cmp-sel{border-collapse:collapse;width:100%;font-size:13.5px;table-layout:fixed}
+.cmp-sel th,.cmp-sel td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.cmp-sel thead th{font-family:var(--f-serif);font-weight:400;font-size:19px;color:var(--bone)}
+.cmp-sel thead th:first-child{width:180px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--bone-3)}
+.cmp-sel tbody th{font-weight:400}
+.cmp-cl{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--amber-hi)}
+.cmp-hint{display:block;font-size:12px;color:var(--bone-3);margin-top:2px}
+.cmp-sel td{color:var(--bone-2)}
+.cmp-sel td b{color:var(--bone);font-weight:600}
+@media (max-width:760px){
+  .cmp-sel,.cmp-sel tbody,.cmp-sel tr,.cmp-sel th,.cmp-sel td{display:block;width:auto}
+  .cmp-sel thead{display:none}
+  .cmp-sel tr{border-bottom:1px solid var(--line-2);padding:6px 0}
+  .cmp-sel tbody th{border:0;padding-bottom:2px}
+  .cmp-sel td{border:0;padding-top:4px}
+  .cmp-sel td::before{content:attr(data-p);display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--neon);margin-bottom:2px}
+}
+.caps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.cap{border:1px solid var(--line-2);background:var(--ink-1);padding:12px 14px}
+.cap-h{margin:0 0 8px;color:var(--bone);font-size:14.5px;line-height:1.5}
+.pj-d{margin-top:8px}
+.pj-d summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--amber-hi)}
+.pj-d summary:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.pj-dossier{margin-top:8px}

@@ -44,6 +44,7 @@ El sistema guarda el pedido, verifica el pago, conserva las respuestas, fija el 
    - Revisa todas las páginas del PDF antes de enviar. Comprueba legibilidad, cifras, orden, paginación y enlaces.
    - Usa la investigación de Why Humanoid? y lo que el cliente ha contado.
    - Para Robot integration diagnostic, aplica los seis resultados de [AGENTE](agente-robot-integration.md): decisión y línea de partida; mapa del proceso y contexto revisado; herramientas, conexiones y permisos; plan de pruebas y señales de revisión; responsables y traspasos; valor y siguiente decisión. Separa el mapa de conocimiento del mapa de trabajo, calcula el coste por tarea aceptada cuando los datos lo permitan y devuelve los hallazgos revisados al contexto o al objetivo. Vincula los casos pertinentes de Deployments y distingue pruebas propuestas, estimaciones y resultados observados.
+   - Para Robot integration diagnostic, la sección final presenta tres opciones de integración y una preferida, con las puertas de elegibilidad de [AGENTE](agente-robot-integration.md#integration-options-three-providers) y la [hoja de lista corta](integrator-shortlist/worksheet-template.md), que se queda en el entorno privado del pedido.
    - Sin promesas de retorno ni de contratos.
    - Sin certificación de seguridad in situ.
 3. Envía el PDF por correo, desde la dirección de soporte (javier@integrarobot.com; desde el 25/11/2026), a la dirección de la cuenta del pedido.
@@ -94,3 +95,13 @@ Only an authorised operator can review. Requests are `draft`, `submitted`, `need
 The approval email is a payment invitation, not a charge. An unsent email remains visible for retry. A provider acceptance marked `sent` does not prove that the recipient has read the email. Complete the report and delivery record using the existing steps above. Legacy pending orders can finish their existing Checkout; after expiry they must use the new intake. Legacy paid orders and investment theses keep their original questionnaire and deadline rules.
 
 API: `POST/GET /v1/reports/requests`; own `GET /<id>`, `POST /<id>/draft`, `POST /<id>/submit`; operators use `GET /v1/ops/requests/<id>` and `POST /v1/ops/requests/<id>/review` with `action`, `revision`, `sufficient`, `note`. Customer information remains private in D1 and email. Migration `0006_report_requests.sql` is additive and must be applied before activating the new Worker. Preserve all deployed bindings, secrets and retry schedules.
+
+## Integration options in the Robot integration diagnostic (effective 2026-12-01)
+
+Every new Robot integration diagnostic ends with three case-specific integration options and one preferred option, following [AGENTE, Integration options: three providers](agente-robot-integration.md#integration-options-three-providers). Use the reusable [shortlist worksheet](integrator-shortlist/worksheet-template.md) and keep the filled copy in the private order environment with its source cut-off and reviewer. It never goes to Git or the public catalogue.
+
+During the information review, check that the submission gives the site country, the candidate task, any platform constraint, the support capability and whether the client leads integration. If they are missing, request more information before approval.
+
+If fewer than three defensible options can be found, resolve it before approving payment, or agree a changed scope with the client in writing and record it. Approval, payment and the 24 hours of confirmed payment are unchanged.
+
+Supplier replies, quotes and availability are a separate phase, only with the client's consent, without disclosing the private brief. The Industrial diversification report may reuse the ecosystem evidence; the three-provider rule applies to the integration diagnostic only.

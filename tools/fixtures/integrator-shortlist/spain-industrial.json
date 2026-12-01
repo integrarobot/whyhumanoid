@@ -1,0 +1,396 @@
+{
+ "synthetic": true,
+ "note": "Synthetic qualification fixture: invented providers, sources on example.com. Not a real recommendation or a real case.",
+ "case": {
+  "case_id": "synthetic-spain-industrial",
+  "synthetic": true,
+  "description": "Automotive supplier site in Spain: part handling between two stations, Unitree G1 already chosen.",
+  "site": {
+   "territory": "spain"
+  },
+  "recommendation": "proceed",
+  "source_cutoff": "2026-11-30",
+  "reviewer": "Synthetic reviewer (role only)",
+  "client_consent_to_contact_suppliers": false,
+  "task": "part_handling",
+  "scope": "lead",
+  "needs": [
+   "integration",
+   "safety",
+   "training",
+   "support"
+  ],
+  "platforms": {
+   "required": [
+    "unitree-g1"
+   ]
+  },
+  "budget": "Range stated by the client",
+  "conflicts": [
+   {
+    "provider_id": "int_synth_beta",
+    "kind": "sponsorship",
+    "note": "Synthetic: sponsors an Integrarobot newsletter issue."
+   }
+  ]
+ },
+ "providers": [
+  {
+   "provider_id": "int_synth_alpha",
+   "name": "Synthetic Alpha Integration",
+   "roles": "System integration",
+   "service_coverage": "Spain; Portugal",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_beta",
+   "name": "Synthetic Beta Robotics",
+   "roles": "System integration",
+   "service_coverage": "Spain",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1 and H1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_gamma",
+   "name": "Synthetic Gamma Systems",
+   "roles": "System integration",
+   "service_coverage": "Europe (company statement)",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_delta",
+   "name": "Synthetic Delta Learning",
+   "roles": "Software and AI",
+   "service_coverage": "Spain",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_epsilon",
+   "name": "Synthetic Epsilon Automation",
+   "roles": "System integration",
+   "service_coverage": "Not established in reviewed sources",
+   "evidenced_location": "Madrid, Spain (headquarters)",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_zeta",
+   "name": "Synthetic Zeta Integradores",
+   "roles": "System integration",
+   "service_coverage": "Spain",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_eta",
+   "name": "Synthetic Eta Exception",
+   "roles": "System integration",
+   "service_coverage": "Spain",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Requested specialist exception; exclude from validated humanoid-provider counts",
+   "pricing": "Not published in reviewed sources"
+  }
+ ],
+ "capabilities": [
+  {
+   "CAPABILITY ID": "cap_synth_alpha_integration",
+   "PROVIDER ID": "int_synth_alpha",
+   "SERVICE": "integration",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Led on-site integration of a humanoid part-handling pilot.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_alpha_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_alpha_safety",
+   "PROVIDER ID": "int_synth_alpha",
+   "SERVICE": "safety",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Functional safety assessment for the same pilot.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_alpha_safety",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_alpha_training",
+   "PROVIDER ID": "int_synth_alpha",
+   "SERVICE": "training",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain; Portugal",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Operator training after commissioning.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_alpha_training",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_alpha_support",
+   "PROVIDER ID": "int_synth_alpha",
+   "SERVICE": "support",
+   "TASK": "not_established",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Remote and on-site maintenance offered.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_alpha_support",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_beta_integration",
+   "PROVIDER ID": "int_synth_beta",
+   "SERVICE": "integration",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers humanoid integration for handling tasks.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_beta_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_beta_support",
+   "PROVIDER ID": "int_synth_beta",
+   "SERVICE": "support",
+   "TASK": "not_established",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers maintenance contracts.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_beta_support",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_gamma_integration",
+   "PROVIDER ID": "int_synth_gamma",
+   "SERVICE": "integration",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Europe",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Integrated humanoids for handling in European plants.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_gamma_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_delta_software",
+   "PROVIDER ID": "int_synth_delta",
+   "SERVICE": "software",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "specialist",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Supplied the learning software for a part-handling pilot.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_delta_software",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_epsilon_integration",
+   "PROVIDER ID": "int_synth_epsilon",
+   "SERVICE": "integration",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Integration of humanoid handling cells.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_epsilon_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_zeta_integration",
+   "PROVIDER ID": "int_synth_zeta",
+   "SERVICE": "integration",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Integrated a humanoid demonstrator for part transfer.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_zeta_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_zeta_safety",
+   "PROVIDER ID": "int_synth_zeta",
+   "SERVICE": "safety",
+   "TASK": "not_established",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers safety assessment.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_zeta_safety",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_eta_software",
+   "PROVIDER ID": "int_synth_eta",
+   "SERVICE": "software",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Simulated tests only.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_eta_software",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  }
+ ],
+ "projects": [
+  {
+   "PROJECT ID": "proj_synth_es_pilot",
+   "NAME": "Synthetic Spanish part-handling pilot",
+   "CUSTOMER": "Synthetic Customer SA",
+   "SITE": "Synthetic plant",
+   "COUNTRY": "Spain",
+   "PLATFORMS": "Unitree G1",
+   "TASK": "part_handling",
+   "STAGE": "pilot",
+   "PARTICIPANTS": "[{\"provider_id\": \"int_synth_alpha\", \"role\": \"lead_integrator\"}, {\"provider_id\": \"int_synth_delta\", \"role\": \"specialist_software\"}]",
+   "DATES": "2026-03 trial start\n2026-05-15 pilot review",
+   "RESULTS": "Synthetic: figures as the source reports them.",
+   "CONDITIONS": "Single shift; fixed parts.",
+   "SOURCE URLS": "https://example.com/synthetic/proj_synth_es_pilot",
+   "SOURCE LOCATORS": "Synthetic case page, results table",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "PROJECT ID": "proj_synth_es_demo",
+   "NAME": "Synthetic demonstrator at an open day",
+   "CUSTOMER": "",
+   "SITE": "",
+   "COUNTRY": "Spain",
+   "PLATFORMS": "Unitree G1",
+   "TASK": "part_handling",
+   "STAGE": "demonstration",
+   "PARTICIPANTS": "[{\"provider_id\": \"int_synth_zeta\", \"role\": \"lead_integrator\"}]",
+   "DATES": "",
+   "RESULTS": "",
+   "CONDITIONS": "",
+   "SOURCE URLS": "https://example.com/synthetic/proj_synth_es_demo",
+   "SOURCE LOCATORS": "Synthetic case page, results table",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  }
+ ],
+ "expect": {
+  "status": "ready",
+  "eligible": [
+   "int_synth_alpha",
+   "int_synth_beta",
+   "int_synth_zeta"
+  ],
+  "confidence": {
+   "int_synth_alpha": "high",
+   "int_synth_beta": "low",
+   "int_synth_zeta": "medium"
+  },
+  "complements": [
+   "int_synth_delta"
+  ],
+  "to_resolve": [
+   [
+    "int_synth_gamma",
+    "territory"
+   ],
+   [
+    "int_synth_epsilon",
+    "territory"
+   ]
+  ],
+  "excluded": [
+   "int_synth_eta"
+  ],
+  "disclosed": [
+   "int_synth_beta"
+  ],
+  "documented_projects": [
+   "proj_synth_es_demo",
+   "proj_synth_es_pilot"
+  ]
+ }
+}

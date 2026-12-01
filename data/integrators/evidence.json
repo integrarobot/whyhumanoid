@@ -1,0 +1,261 @@
+{
+ "title": "Integrators linked evidence",
+ "version": 1,
+ "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
+ "exported_at": "2026-12-01T00:00:00.000Z",
+ "source": {
+  "tabs": [
+   "Integrator Capabilities",
+   "Integrator Projects"
+  ],
+  "present": {
+   "capabilities": false,
+   "projects": false
+  }
+ },
+ "counts": {
+  "capabilities": 0,
+  "projects": 0,
+  "providers_with_capabilities": 0,
+  "providers_in_projects": 0
+ },
+ "vocab": {
+  "evidence_stages": [
+   {
+    "id": "offered",
+    "label": "Offered",
+    "note": "The provider offers it. Not evidence that it was delivered."
+   },
+   {
+    "id": "provider_documented",
+    "label": "Provider-documented",
+    "note": "The provider documents delivered work. Not confirmed by a partner or customer."
+   },
+   {
+    "id": "partner_documented",
+    "label": "Partner-documented",
+    "note": "A partner (for example the robot maker) documents it."
+   },
+   {
+    "id": "customer_documented",
+    "label": "Customer-documented",
+    "note": "The customer documents it, alone or jointly."
+   }
+  ],
+  "project_stages": [
+   {
+    "id": "announced",
+    "label": "Announced",
+    "note": "Announced or planned. Not evidence that work took place."
+   },
+   {
+    "id": "demonstration",
+    "label": "Demonstration",
+    "note": "A demonstration, not operational work."
+   },
+   {
+    "id": "trial",
+    "label": "Trial",
+    "note": "A short trial or proof of concept."
+   },
+   {
+    "id": "pilot",
+    "label": "Pilot",
+    "note": "A pilot at a customer site. Not production."
+   },
+   {
+    "id": "deployment",
+    "label": "Deployment",
+    "note": "Stated as deployed in operation. Scale and duration as the sources state."
+   }
+  ],
+  "services": [
+   {
+    "id": "assessment",
+    "label": "Assessment and selection"
+   },
+   {
+    "id": "design",
+    "label": "Solution and workflow design"
+   },
+   {
+    "id": "integration",
+    "label": "Integration and commissioning"
+   },
+   {
+    "id": "software",
+    "label": "Software and AI development"
+   },
+   {
+    "id": "teleoperation",
+    "label": "Teleoperation and data collection"
+   },
+   {
+    "id": "pilots",
+    "label": "Pilots and proofs of concept"
+   },
+   {
+    "id": "safety",
+    "label": "Safety integration or assessment"
+   },
+   {
+    "id": "training",
+    "label": "Training of people"
+   },
+   {
+    "id": "support",
+    "label": "Maintenance and support"
+   },
+   {
+    "id": "operations",
+    "label": "Operated service"
+   },
+   {
+    "id": "distribution",
+    "label": "Distribution and supply"
+   }
+  ],
+  "delivery_modes": [
+   {
+    "id": "lead_integration",
+    "label": "Lead or system integration",
+    "note": "The provider leads the integration at the customer site."
+   },
+   {
+    "id": "oem_led",
+    "label": "OEM-led delivery",
+    "note": "Delivered by the robot maker or under its programme."
+   },
+   {
+    "id": "specialist",
+    "label": "Specialist",
+    "note": "One part of the work (software, safety, data, training or support). Complements a lead."
+   },
+   {
+    "id": "not_established",
+    "label": "Not established",
+    "note": "The source does not say who leads."
+   }
+  ],
+  "delivery_kinds": [
+   {
+    "id": "lead",
+    "label": "Lead or system integration"
+   },
+   {
+    "id": "oem",
+    "label": "OEM-led delivery"
+   },
+   {
+    "id": "specialist",
+    "label": "Specialist"
+   }
+  ],
+  "tasks": [
+   {
+    "id": "part_handling",
+    "label": "Part and material handling",
+    "definition": "Picking, placing, loading or transferring parts or materials between stations."
+   },
+   {
+    "id": "machine_tending",
+    "label": "Machine tending",
+    "definition": "Loading and unloading machines."
+   },
+   {
+    "id": "tote_handling",
+    "label": "Tote and case handling",
+    "definition": "Moving totes, bins or cases in warehouses and logistics."
+   },
+   {
+    "id": "kitting_packing",
+    "label": "Kitting and packing",
+    "definition": "Assembling kits, packing or sorting items."
+   },
+   {
+    "id": "assembly",
+    "label": "Assembly",
+    "definition": "Assembly or fastening operations."
+   },
+   {
+    "id": "inspection",
+    "label": "Inspection",
+    "definition": "Visual or sensor inspection, quality checks, audits and patrols."
+   },
+   {
+    "id": "transport",
+    "label": "Internal transport",
+    "definition": "Carrying items between areas of a site."
+   },
+   {
+    "id": "guidance_reception",
+    "label": "Guidance and reception",
+    "definition": "Visitor guidance, reception and customer interaction."
+   },
+   {
+    "id": "data_collection",
+    "label": "Data collection and teleoperation",
+    "definition": "Teleoperated work or demonstrations recorded for robot learning."
+   },
+   {
+    "id": "research_education",
+    "label": "Research and education",
+    "definition": "Research platforms, teaching and laboratory work."
+   },
+   {
+    "id": "events",
+    "label": "Events and demonstrations",
+    "definition": "Shows, events and public demonstrations."
+   }
+  ],
+  "participant_roles": [
+   {
+    "id": "lead_integrator",
+    "label": "Lead integrator",
+    "kind": "lead"
+   },
+   {
+    "id": "oem_delivery",
+    "label": "OEM delivery",
+    "kind": "oem"
+   },
+   {
+    "id": "specialist_software",
+    "label": "Specialist: software and AI",
+    "kind": "specialist"
+   },
+   {
+    "id": "specialist_safety",
+    "label": "Specialist: safety",
+    "kind": "specialist"
+   },
+   {
+    "id": "specialist_data",
+    "label": "Specialist: teleoperation and data",
+    "kind": "specialist"
+   },
+   {
+    "id": "specialist_training_support",
+    "label": "Specialist: training and support",
+    "kind": "specialist"
+   },
+   {
+    "id": "distribution",
+    "label": "Distribution and supply",
+    "kind": "specialist"
+   },
+   {
+    "id": "research_partner",
+    "label": "Research partner",
+    "kind": "specialist"
+   },
+   {
+    "id": "operator",
+    "label": "Operator of the robot",
+    "kind": "specialist"
+   }
+  ]
+ },
+ "capabilities": [],
+ "projects": []
+}

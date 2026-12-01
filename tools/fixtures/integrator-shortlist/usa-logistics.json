@@ -1,0 +1,334 @@
+{
+ "synthetic": true,
+ "note": "Synthetic qualification fixture: invented providers, sources on example.com. Not a real recommendation or a real case.",
+ "case": {
+  "case_id": "synthetic-usa-logistics",
+  "synthetic": true,
+  "description": "Distribution centre in the United States: tote handling between conveyors. Platform open.",
+  "site": {
+   "territory": "united-states"
+  },
+  "recommendation": "proceed",
+  "source_cutoff": "2026-11-30",
+  "reviewer": "Synthetic reviewer (role only)",
+  "client_consent_to_contact_suppliers": false,
+  "task": "tote_handling",
+  "scope": "lead",
+  "needs": [
+   "integration",
+   "support"
+  ],
+  "platforms": {
+   "required": []
+  },
+  "budget": "Range stated by the client"
+ },
+ "providers": [
+  {
+   "provider_id": "int_synth_iota",
+   "name": "Synthetic Iota Logistics Automation",
+   "roles": "System integration",
+   "service_coverage": "United States",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_kappa",
+   "name": "Synthetic Kappa Robotics",
+   "roles": "System integration",
+   "service_coverage": "United States",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_lambda",
+   "name": "Synthetic Lambda OEM Services",
+   "roles": "System integration",
+   "service_coverage": "United States",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_mu",
+   "name": "Synthetic Mu Integration",
+   "roles": "System integration",
+   "service_coverage": "North America",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_nu",
+   "name": "Synthetic Nu Events",
+   "roles": "System integration",
+   "service_coverage": "Worldwide event service",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_xi",
+   "name": "Synthetic Xi Safety",
+   "roles": "Safety engineering",
+   "service_coverage": "United States",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_omicron",
+   "name": "Synthetic Omicron Systems",
+   "roles": "System integration",
+   "service_coverage": "USA",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  }
+ ],
+ "capabilities": [
+  {
+   "CAPABILITY ID": "cap_synth_iota_integration",
+   "PROVIDER ID": "int_synth_iota",
+   "SERVICE": "integration",
+   "TASK": "tote_handling",
+   "PLATFORM": "Agility Robotics Digit",
+   "SERVICE TERRITORY": "United States",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "partner_documented",
+   "STATEMENT": "Integration partner for humanoid tote moving, per the robot maker.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_iota_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_iota_support",
+   "PROVIDER ID": "int_synth_iota",
+   "SERVICE": "support",
+   "TASK": "tote_handling",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "United States",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "partner_documented",
+   "STATEMENT": "Field service for the same programme.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_iota_support",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_kappa_integration",
+   "PROVIDER ID": "int_synth_kappa",
+   "SERVICE": "integration",
+   "TASK": "tote_handling",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "United States",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers end-to-end humanoid integration.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_kappa_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_kappa_support",
+   "PROVIDER ID": "int_synth_kappa",
+   "SERVICE": "support",
+   "TASK": "not_established",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "United States",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers support.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_kappa_support",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_lambda_integration",
+   "PROVIDER ID": "int_synth_lambda",
+   "SERVICE": "integration",
+   "TASK": "tote_handling",
+   "PLATFORM": "Agility Robotics Digit",
+   "SERVICE TERRITORY": "United States",
+   "DELIVERY": "oem_led",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Deployed humanoids for tote handling under the maker's programme.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_lambda_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_mu_integration",
+   "PROVIDER ID": "int_synth_mu",
+   "SERVICE": "integration",
+   "TASK": "tote_handling",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "North America",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Integrates humanoids in North American warehouses.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_mu_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_nu_integration",
+   "PROVIDER ID": "int_synth_nu",
+   "SERVICE": "integration",
+   "TASK": "events",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "Worldwide",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Event integration worldwide.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_nu_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_xi_safety",
+   "PROVIDER ID": "int_synth_xi",
+   "SERVICE": "safety",
+   "TASK": "tote_handling",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "United States",
+   "DELIVERY": "specialist",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Risk assessment for humanoid cells.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_xi_safety",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_omicron_integration",
+   "PROVIDER ID": "int_synth_omicron",
+   "SERVICE": "integration",
+   "TASK": "tote_handling",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "USA",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Integrated humanoid tote moving in a trial.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_omicron_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  }
+ ],
+ "projects": [
+  {
+   "PROJECT ID": "proj_synth_us_dc",
+   "NAME": "Synthetic US distribution-centre deployment",
+   "CUSTOMER": "Synthetic Logistics Inc",
+   "SITE": "",
+   "COUNTRY": "United States",
+   "PLATFORMS": "Agility Robotics Digit",
+   "TASK": "tote_handling",
+   "STAGE": "deployment",
+   "PARTICIPANTS": "[{\"provider_id\": \"int_synth_lambda\", \"role\": \"oem_delivery\"}, {\"provider_id\": \"int_synth_iota\", \"role\": \"specialist_training_support\"}]",
+   "DATES": "2025-11 deployment announced",
+   "RESULTS": "",
+   "CONDITIONS": "",
+   "SOURCE URLS": "https://example.com/synthetic/proj_synth_us_dc",
+   "SOURCE LOCATORS": "Synthetic case page, results table",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "PROJECT ID": "proj_synth_us_trial",
+   "NAME": "Synthetic US tote trial",
+   "CUSTOMER": "",
+   "SITE": "",
+   "COUNTRY": "United States",
+   "PLATFORMS": "",
+   "TASK": "tote_handling",
+   "STAGE": "trial",
+   "PARTICIPANTS": "[{\"provider_id\": \"int_synth_omicron\", \"role\": \"lead_integrator\"}, {\"provider_id\": \"int_synth_kappa\", \"role\": \"specialist_software\"}]",
+   "DATES": "",
+   "RESULTS": "",
+   "CONDITIONS": "",
+   "SOURCE URLS": "https://example.com/synthetic/proj_synth_us_trial",
+   "SOURCE LOCATORS": "Synthetic case page, results table",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  }
+ ],
+ "expect": {
+  "status": "ready",
+  "eligible": [
+   "int_synth_iota",
+   "int_synth_lambda",
+   "int_synth_omicron"
+  ],
+  "confidence": {
+   "int_synth_iota": "high",
+   "int_synth_lambda": "medium",
+   "int_synth_omicron": "medium"
+  },
+  "complements": [
+   "int_synth_xi"
+  ],
+  "to_resolve": [
+   [
+    "int_synth_kappa",
+    "role"
+   ],
+   [
+    "int_synth_mu",
+    "territory"
+   ],
+   [
+    "int_synth_nu",
+    "territory"
+   ]
+  ],
+  "role_conflict": [
+   "int_synth_kappa"
+  ],
+  "shared_projects": [
+   "proj_synth_us_dc"
+  ]
+ }
+}
