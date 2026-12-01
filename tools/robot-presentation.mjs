@@ -51,11 +51,9 @@ export function presentationProblems(file = read('tools/robot-presentation.json'
       }
       if (im.height < 500) problems.push(`${at}: image under 500 px tall`);
     }
-    if (p.order) {
-      if (!/^https:\/\//.test(p.order.url ?? '')) problems.push(`${at}: order url must be https`);
-      else if (host(p.order.url) !== host(r.Web)) problems.push(`${at}: order url host ${host(p.order.url)} is not the maker's site in the record (${host(r.Web)})`);
-      if (!p.order.label) problems.push(`${at}: order label missing`);
-    }
+    // Order, reservation and sales links are reviewed rows of the master tab Robot Commercial Links since 1 Dec 2026
+    // (tools/export-robot-links.mjs), validated for availability and scope; never a presentation value.
+    if (p.order) problems.push(`${at}: 'order' is no longer a presentation value; record the route in Robot Commercial Links`);
   }
   return problems;
 }
@@ -76,7 +74,7 @@ export function robotPresentation() {
   for (const [id, p] of Object.entries(file.robots ?? {})) {
     const r = byId.get(id);
     if (!r || r.Lab !== p.recorded?.Lab || r.Robot !== p.recorded?.Robot) continue;
-    out.set(id, { name: p.display_name ?? null, image: p.image ?? null, order: p.order ?? null });
+    out.set(id, { name: p.display_name ?? null, image: p.image ?? null });
   }
   return out;
 }
@@ -87,5 +85,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const problems = presentationProblems();
   if (problems.length) { console.error(`Robot presentation check FAILED:\n- ${problems.join('\n- ')}`); process.exit(1); }
   const n = Object.keys(read('tools/robot-presentation.json').robots ?? {}).length;
-  console.log(`Robot presentation passed: ${n} robot${n === 1 ? '' : 's'}, each matching its catalogue record, with image files, sizes, alpha and maker-site order links checked.`);
+  console.log(`Robot presentation passed: ${n} robot${n === 1 ? '' : 's'}, each matching its catalogue record, with image files, sizes and alpha checked; order links live in Robot Commercial Links.`);
 }

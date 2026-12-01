@@ -42,6 +42,8 @@ import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { CATEGORIES, CATEGORIES_BY_ID, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
 import { hostKey, urlKey } from '../server/src/import/identity.js';
 import { renderEvolutionSection } from './evolution-view.mjs';
+import { routeInputs, robotRoutes } from './robot-routes.mjs';
+import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls } from './editorial-view.mjs';
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
@@ -423,33 +425,43 @@ function robotSummary(rb) {
 
 // Heading block of a robot page. With a reviewed image (tools/robot-presentation.json) it is a two-column head: text
 // and the maker's order link on one side, the full-body cutout on the other (one column on phones).
-function robotHead(rb, m, summary) {
+// Maker and provider routes (Javier, 1 Dec 2026): tools/robot-routes.mjs over validated inputs only.
+let routeInputsCache;
+const routesOf = (rb, model) => (rb.routes ??= robotRoutes({
+  id: rb.id, displayName: robotDisplayName(rb.name), lab: rb.lab, record: rb.record,
+  maker: rb.maker ? { name: rb.maker.name, path: rb.maker.path } : null, makerCompany: rb.maker ?? null,
+  checked: rb.facet.chk.date, uncertain: !known(rb.record.Robot) || classificationOf(rb)?.kind === 'uncertain',
+}, routeInputsCache ??= routeInputs(), { providerCompany: (id) => model.providerCompany.get(id) ?? null, companyByName: model.companyByName, known }));
+export const allRobotRoutes = (model = publicModel()) => model.robots.map((rb) => routesOf(rb, model));
+const routesHead = () => `<link rel="stylesheet" href="/assets/robot-routes.css?v=${assetVersion('assets/robot-routes.css')}">\n`;
+function robotHead(rb, m, summary, routes) {
   const p = rb.present;
   const by = m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab);
   const cls = classificationOf(rb);
   const text = `<p class="kicker">${cls ? `${esc(cls.label)} · listed in the Humanoids catalogue` : 'Humanoid robot'} · catalogue record ${rb.id}</p>${cls ? `\n<p class="note"><b>${esc(cls.label)}.</b> Its own record says so: ${cls.excerpts.map((e) => `${esc(e.field)}: “${esc(e.text)}”`).join('; ')}. It stays in the catalogue and at this address while its place in the workbook is reviewed; ${cls.kind === 'software' ? 'it is not counted as a humanoid robot' : 'it is not counted as a confirmed humanoid robot model'}.</p>` : ''}
 <h1 class="robot-title">${esc(robotDisplayName(rb.name))} <em>by ${by}</em></h1>
-<p class="lede">${esc(summary)}</p>${p?.order ? orderLink(p.order, rb) : ''}`;
+<p class="lede">${esc(summary)}</p>${renderRouteHero(routes)}`;
   if (!p?.image) return text;
   const im = p.image;
   return `<div class="robot-head"><div class="robot-head-text">${text}</div>
 <figure class="robot-figure"><picture><source type="image/webp" srcset="${esc(im.src)}"><img src="${esc(im.fallback ?? im.src)}" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" decoding="async" fetchpriority="high"></picture><figcaption>${esc(im.credit)}</figcaption></figure></div>`;
 }
 // An outbound link to the maker's own order page: no purchase or payment happens on Why Humanoid?.
-const orderLink = (o, rb) => `<p class="order"><a class="order-btn" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer external">${esc(o.label)}<span class="sr"> on ${esc(rb.lab)}'s website (opens in a new tab)</span> <span aria-hidden="true">↗</span></a><span class="order-note">${esc(o.note ?? `On ${rb.lab}'s website.`)}</span></p>`;
 
 function robotPage(rb, model) {
   const r = rb.record, chk = rb.facet.chk, m = rb.maker;
   const summary = robotSummary(rb);
+  const routes = routesOf(rb, model);
   const links = LINK_FIELDS.filter(([, f]) => /^https?:\/\//.test(r[f] ?? '')).map(([l, f]) => ext(r[f], `${l} ↗`));
   const sources = chk.urls.map((u) => `<li>${ext(u, u)}</li>`).join('');
   const body = `${crumbs([['/', 'Why Humanoid?'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
-${robotHead(rb, m, summary)}
+${robotHead(rb, m, summary, routes)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
 <section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Legacy payload or carry claim (unclassified)' : f === 'Power (hours)' ? 'Legacy runtime claim (unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
 ${renderVerificationProfile(rb, verificationView(rb), VERIFICATION_ARCHIVES)}
 <section><h2>Market</h2>${kv(MARKET_FIELDS.map(([l, f]) => [l, text(r[f])]))}</section>
+${renderRobotRoutes(routes)}
 <section><h2>Company</h2>${kv([['Maker', m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab)], ...COMPANY_FIELDS.map(([l, f]) => [l, f === 'Valuation' ? fundingValue(r[f]) : text(r[f])])])}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>
 <section><h2>Deployment records</h2>${rb.summary ? summaryHtml(rb.summary, model, { head: `${rb.summary.records} deployment record${rb.summary.records === 1 ? '' : 's'} in the database ${rb.summary.records === 1 ? 'names' : 'name'} ${rb.summary.model_line_only ? 'the model line of this robot, not necessarily this version' : 'this robot or its model line'}.`, otherLabel: 'Organisation' }) + RECORDS_NOTE : '<p>No deployment record in the database names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that the robot has no deployments.</p>'}</section>
 ${evidenceHtml(rb.summary?.evidence)}
@@ -459,7 +471,7 @@ ${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;
   const markdown = robotMarkdownPath(rb);
-  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${verificationHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}`, tail: verificationTail() });
+  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${verificationHead()}${routesHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}`, tail: verificationTail() });
 }
 
 function publicRobotMarkdown(rb, model) {

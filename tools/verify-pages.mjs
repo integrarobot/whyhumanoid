@@ -16,6 +16,7 @@ import { SITE, buildPages, publishedReports, reportPath, sitemapUrls } from './b
 import { CATEGORIES, PREVIEW_ROWS } from '../server/src/access/matrix.js';
 import { projectionProblems } from './export-public.mjs';
 import { presentationProblems, robotDisplayName, robotPresentation } from './robot-presentation.mjs';
+import { makerHeroLinks } from './robot-routes.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -139,10 +140,15 @@ if (!(files.get('robots/index.html') ?? '').includes('content="0; url=/humanoids
 // on exactly the robots that have them; the image is a real file of its stated size; the link is the reviewed URL.
 for (const problem of presentationProblems()) fail(`tools/robot-presentation.json: ${problem}`);
 const presented = robotPresentation();
+const heroRows = makerHeroLinks();
 for (const rbx of model.robots) {
   const d = doc(rbx.path), pr = presented.get(String(rbx.id));
   const img = d.querySelector('.robot-figure img'), buy = d.querySelector('a.order-btn');
-  if (!pr) { if (img || buy) fail(`${rbx.path}: has an image or order link without a reviewed entry`); continue; }
+  // The order button is the reviewed maker row of Robot Commercial Links (tools/robot-routes.mjs), or nothing.
+  const hero = heroRows.get(Number(rbx.id));
+  if (!hero && buy) fail(`${rbx.path}: order button without a reviewed maker route`);
+  if (hero && (!buy || buy.getAttribute('href') !== hero.target_url || buy.getAttribute('target') !== '_blank' || !/noopener/.test(buy.getAttribute('rel') ?? ''))) fail(`${rbx.path}: order button is not the reviewed route ${hero.target_url}`);
+  if (!pr) { if (img) fail(`${rbx.path}: has an image without a reviewed entry`); continue; }
   if (pr.name && d.querySelector('h1')?.firstChild?.textContent.trim() !== pr.name) fail(`${rbx.path}: heading is not the display name ${pr.name}`);
   if (pr.name && d.querySelector('.crumbs [aria-current]')?.textContent !== pr.name) fail(`${rbx.path}: breadcrumb is not the display name`);
   if (pr.image) {
@@ -153,10 +159,6 @@ for (const rbx of model.robots) {
       if (!exists(img.getAttribute('src')) && !existsSync(new URL(img.getAttribute('src').slice(1), root))) fail(`${rbx.path}: image file missing`);
       if (d.querySelector('.robot-figure source')?.getAttribute('srcset') !== pr.image.src) fail(`${rbx.path}: WebP source missing`);
     }
-  }
-  if (pr.order) {
-    if (!buy || buy.getAttribute('href') !== pr.order.url) fail(`${rbx.path}: order link is not ${pr.order.url}`);
-    else if (buy.getAttribute('target') !== '_blank' || !/noopener/.test(buy.getAttribute('rel') ?? '') || !buy.textContent.includes(pr.order.label)) fail(`${rbx.path}: order link attributes or label`);
   }
 }
 for (const idx of ['/humanoids/', '/companies/']) {

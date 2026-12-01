@@ -1,0 +1,16 @@
+{
+ "title": "Robot Commercial Links",
+ "version": 1,
+ "note": "Reviewed routes from a humanoid robot to the maker or a provider where a reader can act on it, each with its availability, scope, source and review date. A route is not an endorsement, a ranking or a confirmation of stock, price or delivery; a reservation is not a delivery. Free.",
+ "exported_at": "2026-12-01T13:25:35.428Z",
+ "source": {
+  "tab": "Robot Commercial Links",
+  "present": false
+ },
+ "counts": {
+  "links": 0,
+  "robots": 0,
+  "providers": 0
+ },
+ "links": []
+}

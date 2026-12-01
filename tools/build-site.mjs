@@ -32,6 +32,7 @@ import { renderHomeAdoption } from './deployments-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 import { renderEvolutionCarousel } from './evolution-view.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
+import { heroOrder, makerHeroLinks } from './robot-routes.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
 // premium.whyhumanoid.com is set up as a custom domain.
@@ -465,6 +466,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   data.pages = pageLinks();
   // Reviewed display names, full-body images and maker order links, by catalogue id (tools/robot-presentation.json).
   data.present = Object.fromEntries(robotPresentation());
+  // The dossier's order button comes from a reviewed maker row of Robot Commercial Links (tools/robot-routes.mjs), the
+  // same one the robot page shows; never for a model its own record does not identify.
+  const unidentified = new Set(JSON.parse(readFileSync(new URL('tools/catalogue-classification.json', root), 'utf8')).records.filter((c) => c.kind === 'uncertain').map((c) => c.id));
+  for (const [id, l] of makerHeroLinks()) {
+    const model = data.models.find((x) => x.id === id);
+    if (!model || unidentified.has(id) || /^not disclosed$/i.test(model.robot)) continue;
+    const name = robotDisplayName(data.present[id]?.name ?? model.robot);
+    data.present[id] = { ...(data.present[id] ?? { name: null, image: null }), order: heroOrder(l, name) };
+  }
   data.shortNames = Object.fromEntries(data.models.flatMap((model) => {
     const recorded = data.present[model.id]?.name ?? model.robot;
     const short = robotDisplayName(recorded);
