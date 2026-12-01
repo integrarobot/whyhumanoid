@@ -1,0 +1,59 @@
+{
+  "id": "WH-20261201-1114-formularios-informes-revision-antes-pago",
+  "tarea": "Publicar formularios de integración y diversificación y revisar la información antes de ofrecer el pago",
+  "origen": "Javier",
+  "fecha": "2026-12-01T11:14:06+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Formularios privados con borrador y envío sin pago: 37 campos principales para integración y 36 para diversificación.",
+    "Integración basada en AGENTE y el método de documentación de procesos, evidencia autorizada, preparación del equipo y pruebas previas.",
+    "Revisión humana por versión, petición de aclaraciones, aprobación de suficiencia y correo con enlace privado de pago.",
+    "El servidor bloquea nuevos pagos sin solicitud aprobada de la misma cuenta y servicio. Las 24 horas comienzan con pago confirmado y datos revisados; pedidos anteriores y tesis conservan su contrato.",
+    "Web, privacidad, guía AGENTE y procedimiento operativo actualizados; migraciones aditivas y backend publicados conservando configuración."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Formulario de integración",
+      "url": "https://whyhumanoid.com/app/#reports?service=humanoid-adoption-assessment"
+    },
+    {
+      "etiqueta": "Formulario de diversificación",
+      "url": "https://whyhumanoid.com/app/#reports?service=component-manufacturing-study"
+    },
+    {
+      "etiqueta": "Procedimiento público",
+      "url": "https://whyhumanoid.com/subscribe/#reports"
+    },
+    {
+      "etiqueta": "Implementación PR313",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/313"
+    },
+    {
+      "etiqueta": "CI de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46622872096"
+    },
+    {
+      "etiqueta": "Pages publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46623622917"
+    }
+  ],
+  "despliegue": [
+    "PR313 fusionada en 3ae0786307b4d4315a9a0f0f1960d40467241baa con CI46622872096 correcta. Pages46623622917 correcto.",
+    "Worker de producción c1837dca-bd5e-4e79-bcab-1b5ac08483c3, despliegue da8a839c-ed83-4ac4-beb9-f1f8072fc71a; bindings, secretos, configuración y cron conservados.",
+    "Migración0006 aplicada en TEST y producción antes de la activación; tres pedidos de TEST y uno de producción conservados. Workers temporales retirados.",
+    "HTTP y Chrome públicos: ambos servicios disponibles para información previa y sin inicio directo de pago; JS idéntico a la compilación, procedimiento y privacidad vigentes."
+  ],
+  "verificaciones": [
+    "306 pruebas de servidor correctas: aislamiento, estados, versiones, revisión, bloqueo de cobro previo, correos y reintentos, concurrencia, expiración, plazos fijos, pedidos anteriores y tesis.",
+    "Chrome local:27 comprobaciones correctas, ambos servicios completos y anchos320/390/1440, con pagos simulados. Tres capturas revisadas.",
+    "Producción pública:cuatro recorridos correctos de ambos servicios a390/1440, sin desbordamientos ni errores; cero solicitudes ficticias y cero correos de formulario enviados en producción.",
+    "TEST real:dos solicitudes sintéticas persistidas, revisión previa requerida409 y cola operativa accesible. El remitente restringido impide el aviso al soporte; la aprobación queda correctamente bloqueada. Recepción y reintentos comprobados en el entorno local aislado.",
+    "Guardia pública, compilación de web y app, verificaciones de páginas y registro de entregas correctos. Sin cobros reales."
+  ],
+  "pendientes": [
+    "Comprobación adicional de correo real en producción pendiente de autorización expresa: la revisión automática rechazó crear solicitudes ficticias persistentes y enviar sus correos sin ese permiso. El flujo publicado está disponible."
+  ],
+  "siguiente_accion": "El operador revisa las solicitudes reales recibidas y solo aprueba el pago cuando la información sea suficiente. Javier puede autorizar la prueba adicional de correo en producción."
+}
