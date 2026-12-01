@@ -68,6 +68,14 @@
   // Account panel: what this visitor can do, from the server's answer only.
   function renderAccess() {
     const me = state.me;
+    const reports = ['reports', 'order'].includes(parseHash()?.view);
+    document.title = reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
+    $('acc-anon-title').textContent = reports ? 'Order a custom company report' : 'The full Why Humanoid? database';
+    $('access-data-copy').hidden = reports;
+    $('access-report-copy').hidden = !reports;
+    $('access').hidden = reports && Boolean(me);
+    $('gs-form').hidden = reports;
+    $('db-index').hidden = reports;
     $('acc-anon').hidden = Boolean(me) || Boolean(state.pendingLogin);
     $('acc-user').hidden = !me;
     $('who').hidden = !me;
@@ -726,6 +734,7 @@
     // Leaving a questionnaire never loses typing: the unsaved answers captured at the last keystroke are sent now.
     flushDraft();
     const r = parseHash() || { view: 'dataset', id: 'deployments' };
+    renderAccess();
     if (r.view === 'robot') await showRobot(r.id);
     else if (r.view === 'company') await showCompany(r.id);
     else if (r.view === 'record') await showRecord(r.dataset, r.id);
@@ -805,13 +814,14 @@
       return;
     }
     panel.innerHTML =
-      `<div class="db-panel-head"><div><h2 id="db-title">Custom reports</h2><p>Private PDF reports from Integrarobot. Each order is a one-off payment.</p>` +
+      `<div class="db-panel-head"><div><h2 id="db-title">${state.me ? 'Order a custom company report' : 'Choose your report'}</h2><p>Private PDF reports from Integrarobot. A one-off payment, with no subscription required.</p>` +
       `</div></div>` +
       `<div class="ord-grid">${services.map((s) => `<article class="panel ord-card"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p class="lbl">${esc(s.before_payment ?? svc.before_payment)}</p><p class="db-hint">${esc(s.limits ?? svc.limits)}</p>` +
         (!s.checkout_available ? '<p><b>Orders are currently closed.</b></p>'
-          : !state.session ? '<p>Sign in with your email above to order. Your order and questionnaire stay in your account.</p>'
+          : !state.session ? '<p>Sign in with your email to order. Your order and questionnaire stay in your account.</p><button class="btn ghost" type="button" data-report-signin>Sign in to order</button>'
             : `<button class="btn ord-buy" type="button" data-service="${esc(s.id)}">Pay ${esc(s.price)} and open the questionnaire</button>`) + '</article>').join('')}</div>` +
       (state.session ? `<h3>Your orders</h3>${orders.length ? `<ul class="ord-list">${orders.map((o) => `<li><a href="#reports/${esc(o.id)}">${esc(o.service_name)}</a> ${statusBadge(o.status)} <span class="lbl">ordered ${when(o.created_at)}${o.due_at ? ' · report due by ' + esc(o.due_utc) : ''}</span></li>`).join('')}</ul>` : '<p>No orders yet.</p>'}` : '');
+    panel.querySelectorAll('[data-report-signin]').forEach((b) => b.addEventListener('click', () => { scrollToReport(); $('email').focus({ preventScroll: true }); }));
     panel.querySelectorAll('.ord-buy').forEach((b) => b.addEventListener('click', async () => {
       b.disabled = true;
       const { status, data } = await api('/v1/reports/orders', { method: 'POST', body: { service: b.dataset.service } });
@@ -1033,7 +1043,6 @@
   async function refresh() {
     const before = full();
     await refreshMe();
-    renderAccess();
     if (before !== full()) { Object.keys(cache).forEach((k) => delete cache[k]); rel.mode = null; rel.g = null; }
     await render(true);
   }
@@ -1044,11 +1053,33 @@
     refresh();
   }
 
+  // Keep the report destination when the email link opens another tab in this browser.
+  // Only local report routes are accepted, and the hint expires with the sign-in link.
+  function rememberReportDestination() {
+    try {
+      if (['reports', 'order'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
+      else localStorage.removeItem('wh_report_login_return');
+    } catch { /* sign-in still works when storage is unavailable */ }
+  }
+  function takeReportDestination() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('wh_report_login_return') || 'null');
+      localStorage.removeItem('wh_report_login_return');
+      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#reports(?:\?service=investment-thesis|\/ord_[A-Za-z0-9_-]+)?$/.test(saved.hash)) return saved.hash;
+    } catch { /* ignore invalid or unavailable storage */ }
+    return '';
+  }
+  function scrollToReport() {
+    const target = state.pendingLogin ? $('confirm-login') : state.me ? $('db-panel') : $('access');
+    target.style.scrollMarginTop = `${document.querySelector('header').offsetHeight + 16}px`;
+    target.scrollIntoView({ block: 'start' });
+  }
+
   async function init() {
     // The one-time link is redeemed only on a click, so mail scanners that open links cannot use it up.
     const login = /[#&]login=([^&]+)/.exec(location.hash)?.[1];
     if (login) {
-      history.replaceState(null, '', location.pathname + location.search);
+      history.replaceState(null, '', location.pathname + location.search + takeReportDestination());
       state.pendingLogin = login;
       $('confirm-login').hidden = false;
     }
@@ -1066,6 +1097,7 @@
     if (state.plan) $('price').textContent = state.plan.plan.price;
     if (!parseHash()) history.replaceState(null, '', location.pathname + location.search + '#deployments');
     await refresh();
+    if (['reports', 'order'].includes(parseHash()?.view)) scrollToReport();
     // A robot or company link opened directly lands on its view, below the account panel.
     if (['robot', 'company'].includes(parseHash()?.view) || (parseHash()?.view === 'search' && location.hash.includes('='))) $('db-panel').scrollIntoView({ block: 'start' });
     // Entry counts in the category list, from the public previews (cached by the API for 5 minutes).
@@ -1102,6 +1134,7 @@
 
   $('signin-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    rememberReportDestination();
     const { status, data } = await api('/v1/auth/magic-link', { method: 'POST', body: { email: $('email').value, return_to: parseHash()?.service }, auth: false });
     if (status === 202) notice('Check your email for a sign-in link. It works once and expires in 15 minutes.');
     else if (data.error === 'too_many_login_requests') notice('Too many requests. Try again later.', true);
@@ -1132,11 +1165,12 @@
     if (status === 200) { state.session = data.token; store.set(data.token); notice(''); }
     else notice('This sign-in link has already been used or has expired. Request a new one above.', true);
     await refresh();
+    if (['reports', 'order'].includes(parseHash()?.view)) scrollToReport();
   });
   $('signout').addEventListener('click', () => signOut());
   $('db-index').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); setHash(a.dataset.id, true); show(a.dataset.id); });
   // Relation links are plain #links: each click is a history entry, so Back returns to the previous view.
-  const go = () => render().then(() => { if (!['dataset', 'search'].includes(parseHash()?.view)) $('db-panel').scrollIntoView({ block: 'start' }); });
+  const go = () => render().then(() => { const view = parseHash()?.view; if (['reports', 'order'].includes(view)) scrollToReport(); else if (!['dataset', 'search'].includes(view)) $('db-panel').scrollIntoView({ block: 'start' }); });
   window.addEventListener('popstate', go);
   window.addEventListener('hashchange', go);
 

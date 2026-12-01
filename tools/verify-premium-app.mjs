@@ -46,15 +46,16 @@ function relationsBody() {
 
 const softwareRows = () => Array.from({ length: 141 }, (_, i) => ({ id: `sw_${i}`, list: i < 121 ? 'software' : 'world_model', name: i === 0 || i === 121 ? 'Lightwheel' : `Fx tool ${i}`, url: `https://example.com/sw${i}`, canonical: !(i >= 121 && i < 124) }));
 
-function app({ url, active, session, oldApi = false }) {
+function app({ url, active, session, oldApi = false, loginDestination }) {
   const calls = [];
   // As built by tools/build-app.mjs: the page embeds the public field contract next to the page links.
   const page = oldApi ? html.replace('</body>', `<script type="application/json" id="wh-pages">${JSON.stringify({ companies: {}, public_fields: { deployments: PUBLIC } })}</script></body>`) : html;
   const dom = new JSDOM(page, { url, runScripts: 'outside-only' });
   const w = dom.window;
   if (session) w.localStorage.setItem('wh_session', session);
+  if (loginDestination) w.localStorage.setItem('wh_report_login_return', JSON.stringify(loginDestination));
   w.fetch = async (path, opts = {}) => {
-    calls.push({ path, method: opts.method ?? 'GET', auth: opts.headers?.authorization ?? null });
+    calls.push({ path, method: opts.method ?? 'GET', auth: opts.headers?.authorization ?? null, body: opts.body ? JSON.parse(opts.body) : null });
     const datasets = [{ id: 'deployments', title: 'Deployments', description: 'fx' }, { id: 'humanoids', title: 'Humanoid robots' }, { id: 'software', title: 'Software and world models', description: 'fx' }];
     const body = path === '/v1/datasets' ? { datasets }
       : path === '/v1/billing/plan' ? { plan: { price: 'US$100 per year' }, checkout_available: true }
@@ -65,10 +66,12 @@ function app({ url, active, session, oldApi = false }) {
       // A directory tab: 141 rows, 138 canonical entries (3 world-model rows are memberships of software entries).
       : path.startsWith('/v1/datasets/software/preview') ? { rows: softwareRows(), total_rows: 141, entries: 138, preview_rows: 'all', public_fields: null, dataset: datasets[2] }
       : path.startsWith('/v1/datasets/software?') ? { rows: softwareRows(), total: 141, entries: 138, dataset: datasets[2] }
+      : path === '/v1/reports/services' ? { services: ['robot-integration-diagnostic', 'industrial-diversification'].map((id) => ({ id, name: id, summary: 'A report for your company.', price: 'US$1,000', checkout_available: true })), before_payment: 'One-off payment. No subscription required.', limits: 'Private PDF.' }
+      : path === '/v1/reports/orders' ? { orders: [] }
       : path === '/v1/relations' ? relationsBody()
       : path.startsWith('/v1/search?') ? searchBody(new URLSearchParams(path.split('?')[1]), Boolean(opts.headers?.authorization) && active)
       : { rows: [], total_rows: 0, dataset: datasets[1] };
-    return { status: 200, json: async () => body };
+    return { status: path === '/v1/auth/magic-link' ? 202 : 200, json: async () => body };
   };
   w.HTMLDialogElement && (w.HTMLDialogElement.prototype.showModal ??= function () { this.setAttribute('open', ''); });
   w.Element.prototype.scrollIntoView ??= function () {}; // jsdom has no layout
@@ -209,9 +212,49 @@ for (const [label, opts] of [['visitor', {}], ['subscriber', { active: true, ses
   if (!count().startsWith(note)) failures.push(`${label}: count line after coming back "${count()}"`);
 }
 
+// 6. A report-order link opens the report journey, not the subscription account screen.
+for (const session of [null, 'whs_fake']) {
+  const { w, d, calls, dom } = app({ url: 'https://test.example/app/#reports', session });
+  await wait(300);
+  if (!d.getElementById('access-data-copy').hidden || !d.getElementById('gs-form').hidden || !d.getElementById('db-index').hidden) failures.push('reports: subscription introduction, search or category index remains visible');
+  if (d.querySelectorAll('.ord-card').length !== 2) failures.push('reports: report choices missing');
+  if (session) {
+    if (!d.getElementById('access').hidden || d.querySelectorAll('.ord-buy').length !== 2) failures.push('reports: signed-in visitor does not land on the report purchase choices');
+  } else {
+    if (d.getElementById('access').hidden || d.getElementById('access-report-copy').hidden || d.getElementById('acc-anon-title').textContent !== 'Order a custom company report') failures.push('reports: anonymous sign-in is not report-specific');
+    d.querySelector('[data-report-signin]').click();
+    if (d.activeElement !== d.getElementById('email')) failures.push('reports: sign-in action does not focus the email field');
+    d.getElementById('email').value = 'a@example.com';
+    d.getElementById('signin-form').dispatchEvent(new w.Event('submit', { cancelable: true }));
+    await wait(100);
+    if (JSON.parse(w.localStorage.getItem('wh_report_login_return') || 'null')?.hash !== '#reports') failures.push('reports: sign-in does not remember the destination');
+  }
+  if (calls.some((c) => c.method === 'POST' && /checkout|reports\/orders/.test(c.path))) failures.push('reports: opening or signing in starts a purchase');
+  w.location.hash = '#deployments';
+  await wait(300);
+  if (d.getElementById('access').hidden || d.getElementById('access-data-copy').hidden || d.getElementById('gs-form').hidden || d.getElementById('db-index').hidden) failures.push('reports: leaving reports does not restore the database view');
+  dom.window.close();
+}
+{
+  const { w, d, calls, dom } = app({ url: 'https://test.example/app/#login=whl_fake', loginDestination: { hash: '#reports', expires: Date.now() + 60000 } });
+  await wait(300);
+  if (w.location.hash !== '#reports' || d.getElementById('confirm-login').hidden || calls.some((c) => c.path.includes('redeem'))) failures.push('reports: email return loses the report route or redeems before the confirmation click');
+  d.getElementById('confirm-login-btn').click();
+  await wait(300);
+  if (w.location.hash !== '#reports' || !d.getElementById('access').hidden || d.querySelectorAll('.ord-buy').length !== 2) failures.push('reports: confirming sign-in does not return to ordering');
+  if (w.localStorage.getItem('wh_report_login_return')) failures.push('reports: consumed return destination remains in storage');
+  dom.window.close();
+}
+for (const saved of [{ hash: '#reports', expires: 0 }, { hash: 'https://example.com/', expires: Date.now() + 60000 }]) {
+  const { w, dom } = app({ url: 'https://test.example/app/#login=whl_fake', loginDestination: saved });
+  await wait(300);
+  if (w.location.hash !== '#deployments') failures.push('reports: expired or non-report return destination accepted');
+  dom.window.close();
+}
+
 if (failures.length) {
   console.error(`Premium app check FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log('Premium app check passed: sign-in links are redeemed only on click; previews for non-subscribers, full rows and complete cards for subscribers; search sends the session only when there is one, keeps its state in the address and restores it on Back; company pages show each robot with its recorded status.');
+console.log('Premium app check passed: sign-in links are redeemed only on click; previews for non-subscribers, full rows and complete cards for subscribers; search sends the session only when there is one, keeps its state in the address and restores it on Back; company pages show each robot with its recorded status; report links show a report-specific sign-in or ordering view and keep the report destination across email sign-in in this browser.');
 process.exit(0);
