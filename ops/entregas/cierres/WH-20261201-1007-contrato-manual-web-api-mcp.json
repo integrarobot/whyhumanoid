@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261201-1007-contrato-manual-web-api-mcp",
+  "tarea": "Integrar los controles del contrato manual en web, API y MCP y comprobar producción",
+  "origen": "Javier",
+  "fecha": "2026-12-01T10:07:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Motor único de consultas estructuradas sobre datos públicos; web /evidence/, API y herramienta MCP query_evidence.",
+    "Respuestas con fuentes, huellas reproducibles y cuatro motivos precisos de evidencia insuficiente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Web",
+      "url": "https://whyhumanoid.com/evidence/"
+    },
+    {
+      "etiqueta": "API y MCP",
+      "url": "https://whyhumanoid.com/agents/#evidence"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/309"
+    }
+  ],
+  "despliegue": [
+    "PR 309 fusionada en feba3817540ae07079140e69c575515ab8db125a; CI 46611784196 y Pages 46612557753 correctos. Worker eebcda96-fe62-4e41-86c9-dd5d8bdfff52 activo, conservando configuración."
+  ],
+  "verificaciones": [
+    "Producción: 12/12 por HTTP y MCP, ocho resultados exactos y cuatro abstenciones fundadas; 138 casos y 230 registros.",
+    "Web pública: doce preguntas en Chrome a 320, 390 y 1440 píxeles; 36 recorridos correctos. 300 pruebas de backend y esquemas publicados comprobados.",
+    "Privacidad y claves caducadas/revocadas verificadas con pruebas locales; credencial inválida rechazada en producción. Sin crear nuevas claves ni modificar datos, precios o permisos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna: controles publicados y comprobados."
+}
