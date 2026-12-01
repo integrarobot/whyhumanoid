@@ -84,7 +84,7 @@ expect(text('#h-n') === String(manifest.record_count - classified.length), `hero
     const heroLink = path;
     const hero = document.querySelector(`#eco a[href="${heroLink}"] b`)?.textContent;
     const nav = document.querySelector(`a[data-id="${id}"] .n`)?.textContent;
-    const card = new RegExp(`<li><a href="${path}">[^<]*</a><p>[^<]*</p><span class="meta"><b>(\\d+)</b>`).exec(html)?.[1];
+    const card = new RegExp(`<li><svg class="nav-ico"[^>]*>(?:(?!</svg>).)*</svg><div class="nd-b"><a href="${path}">[^<]*</a><p>[^<]*</p><span class="meta"><b>(\\d+)</b>`).exec(html)?.[1];
     expect(hero === publicCount && nav === entries && card === publicCount, `${id}: hero ${hero}, index ${nav}, card ${card}; canonical entries ${entries}`);
   }
   expect(document.querySelector('#eco a[href="/simulators/"] b')?.textContent === String(simulatorsAtlas().simulators.length), 'hero simulator count matches the published atlas');
@@ -266,7 +266,7 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
 const { CATEGORIES } = await import('../server/src/access/matrix.js');
 const navLinks = [...document.querySelectorAll('.hud-nav a')];
 expect(JSON.stringify(navLinks.map((a) => [a.textContent.trim(), a.getAttribute('href')])) === JSON.stringify(CATEGORIES.map((c) => [c.label, c.path])), `navigation is not the confirmed categories in order: ${navLinks.map((a) => a.textContent.trim()).join(', ')}`);
-expect([...document.querySelectorAll('#categories .catgrid a')].map((a) => a.getAttribute('href')).join() === CATEGORIES.map((c) => c.path).join(), 'home page categories block is not the confirmed categories in order');
+expect([...document.querySelectorAll('#categories .navdir a')].map((a) => a.getAttribute('href')).join() === CATEGORIES.map((c) => c.path).join(), 'home page categories block is not the confirmed categories in order');
 expect([...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '#database'), 'no link to the database section');
 // Opening a shared category URL restores it.
 const shared = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://whyhumanoid.com/#db-stocks', beforeParse(w) {

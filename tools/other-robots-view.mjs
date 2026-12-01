@@ -19,6 +19,7 @@ import {
   FAMILIES, HUMANOID_RELATIONSHIP, LINK_EVIDENCE, LINK_RELATIONS, PROVIDER_ROLES, PURPOSES, READINESS, SCENARIO_STATUS,
   SECTORS, TASKS, TERRITORY_BASIS, caseFamilies,
 } from '../server/src/other-robots/atlas.js';
+import { familyIcon, taskIcon } from './icons.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -147,7 +148,7 @@ function caseItem(m, c, { compact = false } = {}) {
 <h3 class="orx-case-t">${esc(c.title)}</h3>
 <dl class="orx-mini">
 <dt>Operator</dt><dd>${esc(c.operator)}${c.site ? `, ${esc(c.site)}` : ''}</dd>
-<dt>Robot</dt><dd>${models.length ? models.map((x) => `<a href="${esc(x.path)}">${esc(x.manufacturer)} ${esc(x.name)}</a>`).join(', ') : `${na('Exact model or generation not documented in the sources')} <span class="dim">(${esc(list(c.all_families.map((f) => FAMILIES[f])))})</span>`}</dd>
+<dt>Robot</dt><dd>${models.length ? models.map((x) => `<a href="${esc(x.path)}">${esc(x.manufacturer)} ${esc(x.name)}</a>`).join(', ') : `${na('Exact model or generation not linked in this atlas')} <span class="dim">(${esc(list(c.all_families.map((f) => FAMILIES[f])))})</span>`}</dd>
 <dt>Task</dt><dd>${esc(TASKS[c.task])}</dd>
 <dt>Reported by</dt><dd>${esc(EVIDENCE_ORIGIN[c.evidence_origin])}</dd>
 <dt>Control</dt><dd>${c.control_mode ? esc(CONTROL_MODES[c.control_mode]) : na()}</dd>
@@ -232,6 +233,7 @@ const techNav = `<ul class="orx-rel">
 </ul>`;
 
 // ---- Landing.
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 export function renderLanding(m, { legacyCounts, head }) {
   const taskCount = (t) => ({ models: m.models.filter((x) => x.tasks.includes(t)).length, cases: m.cases.filter((c) => c.task === t).length });
   const models = m.models.map((x) => modelCard(m, x));
@@ -241,10 +243,10 @@ export function renderLanding(m, { legacyCounts, head }) {
 <p class="orx-centre">Specialised robots can automate defined tasks today. Explore what they do, where they are used and how they could complement versatile humanoids. Deployment records link to dated sources; proposed shared workflows are marked conceptual.</p>
 <nav class="orx-jump" aria-label="On this page"><a href="#tasks">Tasks</a><a href="#families">Families</a><a href="#results">Models, cases, providers</a><a href="#workflows">Workflows</a><a href="#readiness">Readiness and economics</a><a href="#technology">Shared technology</a><a href="#archive">Archive</a></nav>
 <section id="tasks" class="orx-sec"><h2>Start with a task</h2>
-<ul class="orx-tasks">${m.tasks.map((k) => [k, TASKS[k]]).map(([k, v]) => { const n = taskCount(k); return `<li><a href="?task=${k}#results" data-orf-pick="${k}"><span class="orx-task-t">${esc(v)}</span><span class="orx-task-d">${esc(TASK_TEXT[k])}</span><span class="orx-task-n">${n.models} model${n.models === 1 ? '' : 's'} · ${n.cases} case${n.cases === 1 ? '' : 's'}</span></a></li>`; }).join('')}</ul>
+<ul class="orx-taskstrip">${m.tasks.map((k) => [k, TASKS[k]]).map(([k, v]) => { const n = taskCount(k); return `<li><a href="?task=${k}#results" data-orf-pick="${k}">${taskIcon(k, { size: 44, cls: 'orx-ti' })}<span class="orx-task-t">${esc(v)}</span><span class="orx-task-d">${esc(TASK_TEXT[k])}</span><span class="orx-task-n">${plural(n.models, 'model')} · ${plural(n.cases, 'case')}</span></a></li>`; }).join('')}</ul>
 <p class="key">Open a model to check its capabilities, operating conditions and evidence.</p></section>
 <section id="families" class="orx-sec"><h2>${familyCount(m.families.length)} families</h2><p class="key">Families are ways in and may overlap. Architecture, task, sector and maturity are recorded separately.</p>
-<ul class="orx-fams">${m.families.map((f) => { const n = m.inFamily(f.id); return `<li><a href="${f.path}"><span class="orx-card-t">${esc(f.title ?? FAMILIES[f.id])}</span><span class="orx-task-d">${esc(f.overview ?? '')}</span><span class="orx-task-n">${n.models.length} models · ${n.cases.length} cases · ${n.providers.length} providers</span></a></li>`; }).join('')}</ul></section>
+<ul class="orx-famdir">${m.families.map((f) => { const n = m.inFamily(f.id); return `<li><a href="${f.path}">${familyIcon(f.id, { size: 36, cls: 'orx-fi' })}<span class="orx-famdir-b"><span class="orx-famdir-t">${esc(f.title ?? FAMILIES[f.id])}</span><span class="orx-famdir-n">${plural(n.models.length, 'model')} · ${plural(n.cases.length, 'case')} · ${plural(n.providers.length, 'provider')}</span></span><span class="orx-famdir-go" aria-hidden="true">&#8594;</span></a></li>`; }).join('')}</ul></section>
 <section id="results" class="orx-sec" data-orf>
 <h2>Models, cases and providers</h2>
 ${filterBar('results', { families: m.families.map((f) => f.id), tasks: m.tasks })}
@@ -255,7 +257,7 @@ ${group('providers', 'Providers', providers, 'No provider matches this task and 
 </section>
 
 <section id="workflows" class="orx-sec"><h2>Workflows with humanoids</h2><p class="key">Each workflow follows a task from robot or person to handoff, exception and human oversight. A conceptual workflow is an illustration, not a documented deployment, and does not mean the platforms named work together.</p>
-<ul class="orx-fams">${m.scenarios.map((s) => `<li><a href="${s.path}"><span class="orx-card-k">${chip(SCENARIO_STATUS[s.status], `orx-sc-${s.status}`)} ${esc(SECTORS[s.sector])}</span><span class="orx-card-t">${esc(s.title)}</span><span class="orx-task-d">${esc(s.humanoid_role)}</span></a></li>`).join('')}</ul></section>
+<ol class="orx-wflist">${m.scenarios.map((s) => `<li><a href="${s.path}"><span class="orx-wf-k">${chip(SCENARIO_STATUS[s.status], `orx-sc-${s.status}`)} ${esc(SECTORS[s.sector])}</span><span class="orx-wf-t">${esc(s.title)}</span><span class="orx-wf-d">${esc(s.humanoid_role)}</span></a></li>`).join('')}</ol></section>
 <section id="readiness" class="orx-sec"><h2>Readiness and economics</h2><p class="key">Before comparing robots, prepare the process. Reusing a robot, a map or an integration later depends on actual compatibility, not on a promise that it will carry over.</p>
 <ul class="orx-ready">${Object.entries(READINESS).map(([k, v]) => `<li><b>${esc(v)}</b> ${esc(READINESS_TEXT[k])}</li>`).join('')}</ul>
 ${relatedNav}</section>

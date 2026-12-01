@@ -1,11 +1,14 @@
 // Anatomy of a humanoid (Javier, 1 Dec 2026): the interactive section of /components/ (#explore, with the 3D viewer
-// at #anatomy). It extends the five-area functional explorer with a whole-body view and an enlarged rotary joint,
-// both generic educational schematics, and connects each area or joint part to its Components families (the existing
+// at #anatomy). It extends the five-area functional explorer with a whole-body view and an enlarged rotary joint, and
+// connects each area or joint part to its Components families (the existing
 // filtered catalogue), the reviewed Wiki articles and the documented hardware of real robots.
 //
 // Truth boundaries, built into the markup:
-// - The body and the joint are original illustrations: no particular robot, no scale, no bill of materials and no
-//   evidence that a catalogue part is installed anywhere. No ratio, power, torque, precision or performance figure.
+// - Exterior reference, internal teaching (Javier, 1 Dec 2026): the body's exterior is our illustration of Wandercraft's
+//   Calvin (assets/anatomy-calvin.js, the explorer drawing also used by the Simulators lab), not Wandercraft's CAD. The
+//   modules inside it and the enlarged joint are generic teaching drawings: they do not describe Calvin's motors,
+//   transmissions, encoders, compute, battery or installed products, and nothing is evidence that a catalogue part is
+//   installed anywhere. No scale, no bill of materials, no ratio, power, torque, precision or performance figure.
 // - The explanatory sentences are quoted from the reviewed Wiki articles (knowledge/wiki/articles.json), found by their
 //   exact opening words at build time: a change in the Wiki that removes one fails the build instead of drifting.
 // - Documented examples come only from the published snapshots data/robots/hardware-facts.json and
@@ -13,6 +16,8 @@
 // - Without JavaScript or WebGL the 2D drawings, every area and part, their links and the examples stay readable.
 //   assets/anatomy.js draws the 3D scene with the locally hosted three.js (MIT) of the Simulators lab.
 
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { HARDWARE_ASPECTS } from '../server/src/robots/hardware-facts.js';
 import { articlePath, plainText } from './wiki-model.mjs';
 
@@ -21,6 +26,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export const ANATOMY_ANCHOR = 'anatomy';
 export const ANATOMY_PATH = `/components/#${ANATOMY_ANCHOR}`;
 export const THREE_MODULE = '/simulators/assets/vendor/three/three.module.min.js';
+// The Calvin exterior (pure data shared by the 3D view and the tests), versioned like the other assets.
+export const CALVIN_MODULE = '/assets/anatomy-calvin.js';
+const calvinModuleUrl = () => `${CALVIN_MODULE}?v=${createHash('sha256').update(readFileSync(new URL(`..${CALVIN_MODULE}`, import.meta.url))).digest('hex').slice(0, 10)}`;
 
 // Wiki quotes: [slug, opening words]. The full sentence (or the run of sentences given) is read from the article.
 // Body areas: keys of the existing explorer areas (EXPLORER_AREAS in tools/components-view.mjs).
@@ -48,7 +56,7 @@ export const JOINT_FRAME = ['rotary-actuator', 'The motor, reducer and joint axi
 
 // Wiki articles the anatomy explains: each links back to it (tools/wiki-view.mjs), outside the reviewed article body.
 export const ANATOMY_WIKI_SLUGS = Object.freeze([...new Set([...Object.values(BODY_WIKI).flatMap((w) => w.slugs), ...JOINT_PARTS.flatMap((p) => p.slugs)])]);
-export const anatomyBacklink = () => `<aside class="wiki-anatomy" aria-label="Anatomy"><p><b>See it in 3D:</b> <a href="${ANATOMY_PATH}">Anatomy of a humanoid</a> shows where these parts sit in a generic humanoid and how an illustrative geared joint fits together, with their families in Components.</p></aside>`;
+export const anatomyBacklink = () => `<aside class="wiki-anatomy" aria-label="Anatomy"><p><b>See it in 3D:</b> <a href="${ANATOMY_PATH}">Anatomy of a humanoid</a> shows where these parts sit in a humanoid body and how an illustrative geared joint fits together, with their families in Components.</p></aside>`;
 
 // Every sentence of an article (summary and paragraphs), as plain text.
 function sentencesOf(article, titles) {
@@ -68,6 +76,8 @@ export function wikiQuote(wiki, [slug, opening, n = 1]) {
 
 // The content model: areas and parts with their families (counts from the catalogue), Wiki links and quotes, and the
 // documented examples. counts: products per family; robotPath(id) -> current robot page or null.
+// The catalogue entry the exterior is drawn after: exact identity, by robot ID (Calvin-40 by Wandercraft).
+export const CALVIN_ROBOT_ID = '97';
 export function anatomyContent({ wiki, counts, families, areas, facts, relations, robotPath }) {
   const slugs = new Set(wiki.articles.map((a) => a.slug));
   const wikiLinks = (list) => list.map((s) => { if (!slugs.has(s)) throw new Error(`anatomy: Wiki article ${s} does not exist`); return { slug: s, path: articlePath(s), title: wiki.articles.find((a) => a.slug === s).title }; });
@@ -86,7 +96,7 @@ export function anatomyContent({ wiki, counts, families, areas, facts, relations
     return { id, name: own[0].robot_recorded, path, facts: own.map((f) => ({ id: f.fact_id, aspect: f.hardware_aspect, subsystem: f.subsystem, documented: f.fact_status === 'documented', part: f.named_part ?? null, configuration: f.configuration_kind })) };
   });
   const rels = relations.map((r) => ({ id: r.relation_id, robot: r.robot_name ?? r.robot_recorded ?? `Robot ${r.robot_model_id}`, robotPath: r.robot_path, part: r.component_name, partPath: r.component_path ?? `/components/${String(r.component_id).toLowerCase()}/`, where: r.joint_or_subsystem, configuration: r.configuration_kind }));
-  return { body, joint, frame: wikiQuote(wiki, JOINT_FRAME), robots, relations: rels };
+  return { body, joint, frame: wikiQuote(wiki, JOINT_FRAME), robots, relations: rels, calvinPath: robotPath(CALVIN_ROBOT_ID) };
 }
 
 const famList = (list) => `<ul class="hx-fams">${list.map((f) => (f.n
@@ -128,18 +138,18 @@ export function renderAnatomy(content, { bodySvg }) {
   return `<section class="hx an" id="explore" aria-labelledby="hx-h">
 <div class="sec-h"><h2 id="hx-h">Explore the anatomy of a humanoid</h2>
 <p>Choose an area of the body, or switch to the joint to see how a geared rotary actuator is put together. Each area and part opens its families in the catalogue and the Wiki articles that explain it.</p></div>
-<div class="an-wrap" id="${ANATOMY_ANCHOR}" data-three="${THREE_MODULE}">
+<div class="an-wrap" id="${ANATOMY_ANCHOR}" data-three="${THREE_MODULE}" data-calvin="${calvinModuleUrl()}">
 <div class="an-modes" role="group" aria-label="View" data-an-modes hidden><button type="button" class="an-m" data-an-mode="body" aria-pressed="true">Whole body</button><button type="button" class="an-m" data-an-mode="joint" aria-pressed="false">Joint detail</button></div>
 <div class="hx-grid an-grid">
 <div class="an-stage">
-<div class="an-view" data-an-view hidden><canvas class="an-canvas" data-an-canvas aria-label="Three-dimensional schematic: drag to rotate, tap or click an area to select it" role="img"></canvas><div class="an-label" data-an-label hidden></div></div>
+<div class="an-view" data-an-view hidden><canvas class="an-canvas" data-an-canvas aria-label="Three-dimensional illustration: the whole body, based on Wandercraft's Calvin, or an enlarged joint. Drag to rotate, tap or click an area to select it" role="img"></canvas><div class="an-label" data-an-label hidden></div></div>
 <div class="hx-art an-static" data-an-static><div class="an-s" data-an-static-mode="body">${bodySvg}</div><div class="an-s" data-an-static-mode="joint">${jointSvg()}</div></div>
 <div class="an-tools" data-an-tools hidden>
 <div class="an-tg" role="group" aria-label="Camera"><button type="button" data-an-view-preset="three" aria-pressed="true">3/4</button><button type="button" data-an-view-preset="front" aria-pressed="false">Front</button><button type="button" data-an-view-preset="side" aria-pressed="false">Side</button><button type="button" data-an-rotate="-1" aria-label="Rotate left">◀</button><button type="button" data-an-rotate="1" aria-label="Rotate right">▶</button><button type="button" data-an-zoom="1" aria-label="Zoom in">+</button><button type="button" data-an-zoom="-1" aria-label="Zoom out">−</button></div>
 <div class="an-tg" role="group" aria-label="Inside"><button type="button" data-an-casing aria-pressed="true">Casing on</button><label class="an-ex">Explode <input type="range" min="0" max="100" step="5" value="0" data-an-explode aria-valuetext="Assembled"></label><button type="button" data-an-play aria-pressed="false" hidden>Play motion</button><button type="button" data-an-reset>Reset</button></div>
 </div>
 <p class="an-status" data-an-status role="status">${'Showing the 2D drawing.'}</p>
-<p class="an-cap">Generic educational schematic: not a specific robot, a scale drawing, a bill of materials or evidence that any catalogue part is installed in a robot. The joint is one illustrative geared arrangement, not a universal architecture or a validated design.</p>
+<p class="an-cap">Exterior based on our illustration of Wandercraft's Calvin${content.calvinPath ? ` (<a href="${content.calvinPath}">Calvin-40 profile</a>)` : ''}. Internal modules and the enlarged joint are illustrative, not documented Calvin hardware. Not a scale drawing, a bill of materials or evidence that any catalogue part is installed in a robot; the joint is one illustrative geared arrangement, not a universal architecture or a validated design.</p>
 </div>
 <div class="hx-ui">
 <div class="an-parts" data-an-parts="body"><h3 class="an-gh">Body areas</h3>${buttons(content.body, 'body', 'Body areas')}<div class="hx-ps">${content.body.map((a) => panel(a, 'body')).join('\n')}</div></div>
@@ -149,8 +159,8 @@ export function renderAnatomy(content, { bodySvg }) {
 <p>Sourced internal hardware recorded for real robots, each for the version, configuration and subsystem its source covers. The drawings above are generic: none of these parts is shown fitted to them.</p>
 <ul class="an-dl">${docs}</ul>
 ${rels ? `<p class="an-gh2">Documented component relations</p><ul class="an-dl an-rel">${rels}</ul>` : ''}</section>
-<details class="an-about"><summary>About this illustration</summary><p>Original presentation geometry drawn for Why Humanoid?, adapted from the outline of the functional explorer; it depicts no particular robot and has no engineering dimensions. The joint shows one geared arrangement (motor, planetary-style reducer, output flange and a motor-side encoder) with an illustrative, unstated reduction; real joints differ. The 3D view uses three.js (MIT licence), hosted on this site under the <a href="/simulators/assets/vendor/three/LICENSE">three.js MIT licence</a>. Explanations are quoted from the reviewed <a href="/wiki/">Wiki</a> articles; examples come from the published hardware facts and component relations.</p></details>
+<details class="an-about"><summary>About this illustration</summary><p>The body's exterior is our illustration of Wandercraft's Calvin, drawn for Why Humanoid? (the same drawing as the 2D explorer and the Simulators lab). It is not Wandercraft's CAD and has no engineering dimensions. The frame and modules inside the torso, where they sit, and the enlarged joint are generic teaching drawings: they do not describe Calvin's motors, transmissions, encoders, compute, battery or installed products. The joint shows one geared arrangement (motor, planetary-style reducer, output flange and a motor-side encoder) with an illustrative, unstated reduction; real joints differ. The 3D view uses three.js (MIT licence), hosted on this site under the <a href="/simulators/assets/vendor/three/LICENSE">three.js MIT licence</a>. Explanations are quoted from the reviewed <a href="/wiki/">Wiki</a> articles; examples come from the published hardware facts and component relations.</p></details>
 </div>
-<p class="hx-note">A functional overview, not the design of any robot: where each part sits varies from one robot to another, and a product listed here is shown neither to be compatible with nor to be used in any particular robot.</p>
+<p class="hx-note">A functional overview, not the internal design of any robot: where each part sits varies from one robot to another, and a product listed here is shown neither to be compatible with nor to be used in any particular robot.</p>
 </section>`;
 }
