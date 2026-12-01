@@ -12,6 +12,7 @@ import { runImport } from './import/run.js';
 import { extraReadTabs, runScopedImport, validScopedDatasets } from './import/scoped.js';
 import { deliverOutbox } from './orders/orders.js';
 import { INVESTMENT_THESIS_ID } from './orders/services.js';
+import { cleanupPayments, x402ConfigFromEnv } from './x402/server.js';
 
 export function configFromEnv(env) {
   return {
@@ -48,6 +49,8 @@ export function configFromEnv(env) {
     operatorNotifyEmail: env.OPERATOR_NOTIFY_EMAIL || null,
     // GitHub environment whose import workflow may run imports here: 'test' or 'production'.
     importEnvironment: ['test', 'production'].includes(env.IMPORT_ENVIRONMENT) ? env.IMPORT_ENVIRONMENT : null,
+    // x402 pay-per-query (server/src/x402/server.js): closed unless X402_ENABLED and every gate passes.
+    x402: x402ConfigFromEnv(env),
     loginTtlSeconds: 900,
     loginMaxPerHour: 5,
     sessionTtlSeconds: 30 * 24 * 3600,
@@ -119,12 +122,14 @@ export async function handleFetch(request, env, ctx, { fetchPublic } = {}) {
 export default {
   fetch: (request, env, ctx) => handleFetch(request, env, ctx),
 
-  // Scheduled work. Every trigger retries due order emails from the outbox. The workbook import runs only on the cron
-  // named in IMPORT_CRON (none is configured: imports run from GitHub Actions), so adding an outbox cron never starts an
-  // import.
+  // Scheduled work. Every trigger retries due order emails from the outbox and runs the x402 clean-up (unfinished
+  // settlements to reconciliation, expired paid answers cleared; a no-op while x402 is unused, and skipped until the
+  // x402_payments table of migration 0008 exists). The workbook import runs only on the cron named in IMPORT_CRON (none
+  // is configured: imports run from GitHub Actions), so adding an outbox cron never starts an import.
   async scheduled(event, env, ctx) {
     const now = Math.floor(Date.now() / 1000);
     ctx.waitUntil(deliverOutbox({ db: env.DB, mailer: mailerFor(env), now, limit: 50 }).catch((e) => console.error('outbox retry failed', e?.message)));
+    ctx.waitUntil(cleanupPayments(env.DB, now).catch((e) => console.error('x402 clean-up failed', String(e?.message ?? e))));
     if (env.IMPORT_CRON && event?.cron === env.IMPORT_CRON) {
       ctx.waitUntil(
         importFromWorkbook(env).then((result) => {

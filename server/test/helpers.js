@@ -52,7 +52,7 @@ class Statement {
 
 export function createTestDb() {
   const sqlite = new DatabaseSync(':memory:');
-  for (const m of ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql', '0006_report_requests.sql', '0007_deployment_history.sql']) sqlite.exec(readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8'));
+  for (const m of ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql', '0006_report_requests.sql', '0007_deployment_history.sql', '0008_x402_payments.sql']) sqlite.exec(readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8'));
   return {
     prepare: (sql) => new Statement(sqlite, sql),
     async batch(statements) {
@@ -221,6 +221,8 @@ export async function setup({
   investmentThesisCheckoutEnabled = false,
   investmentThesisPrice = { ...VALID_REPORT_PRICE, unit_amount: 10000 },
   adminToken = null,
+  x402 = undefined,
+  x402Facilitator = null,
 } = {}) {
   const db = createTestDb();
   let now = T0;
@@ -275,10 +277,11 @@ export async function setup({
     operatorEmails: [OPERATOR_EMAIL],
     operatorNotifyEmail: NOTIFY_EMAIL,
     adminToken,
+    x402,
   };
   const publicFiles = new Map();
   const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200, headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));
-  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic });
+  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, x402Facilitator });
   const call = (method, path, { token, body, headers = {} } = {}) =>
     app(
       new Request(`https://api.test${path}`, {
@@ -294,6 +297,7 @@ export async function setup({
   await runImport(db, workbook ?? fixtureWorkbook(), now);
   return {
     db,
+    app,
     call,
     mailer,
     gateway,

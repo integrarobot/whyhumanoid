@@ -162,6 +162,10 @@ node server/scripts/dev.mjs                 # local app and catalogue with synth
 | GET / POST | `/v1/me`, `/v1/auth/*`, `/v1/api-keys` | sign-in flow, agent keys |
 | POST | `/v1/agent/task-plan` | active subscription: candidates, dated source-linked claims with stage and conditions, missing measurements, pilot checks, evidence gaps |
 | POST | `/v1/admin/import` | `x-admin-token` |
+| GET | `/v1/x402` | public: description of the x402 pay-per-query route (parameters, schemas, rules, state); no data |
+| GET | `/v1/x402/deployment-evidence?robot&organization&country&sector&task&status&case&limit` | x402 pay-per-query, USD 0.10 in USDC on Base to an external receiver: at most 10 cases and 50 evidence records. Off (503) until every gate passes (`ops/x402/README.md`) |
+| GET / POST | `/v1/admin/x402/payments`, `/v1/admin/x402/payments/{key}/resolve` | `x-admin-token`: reconciliation of x402 payments whose settlement outcome is unknown |
+| POST | `/v1/admin/schema/x402-payments` | import authentication: `{"operation":"schema-0008"}` creates the x402 payments table of migration 0008 |
 
 
 ### Structured Other Robots: public HTTP and MCP

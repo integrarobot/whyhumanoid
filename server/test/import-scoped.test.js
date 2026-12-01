@@ -536,7 +536,7 @@ const allTables = async (db) => {
   const names = (await table(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")).map((r) => r.name);
   const state = {};
   for (const name of names) {
-    assert.match(name, /^[a-z_]+$/);
+    assert.match(name, /^[a-z][a-z0-9_]*$/); // plain identifiers only (x402_payments has digits)
     state[name] = (await table(db, `SELECT * FROM ${name}`)).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
   }
   return state;

@@ -48,6 +48,16 @@ ALLOWED_ORIGINS = "https://whyhumanoid-premium-test.javier-198.workers.dev"
 # with the app at /app/: npx wrangler deploy --env test --assets .staging
 PREMIUM_URL = "https://whyhumanoid-premium-test.javier-198.workers.dev/app/"
 EMAIL_FROM = "Why Humanoid? test <onboarding@resend.dev>"  # Resend test sender: delivers only to the Resend account owner
+# x402 pay-per-query (server/src/x402/server.js, ops/x402/README.md): OFF. Base Sepolia only on TEST. The receiver
+# X402_PAY_TO (a public Base address controlled by Javier) and the facilitator credentials CDP_API_KEY_ID and
+# CDP_API_KEY_SECRET are set by the owner in the Cloudflare dashboard as secrets, never here or in Git. No wallet key and
+# no CDP_WALLET_SECRET ever go on the Worker (their presence keeps the route closed).
+X402_ENABLED = "false"
+X402_NETWORK = "eip155:84532"                                   # Base Sepolia (test USDC, no real funds)
+X402_ASSET = "0x036CbD53842c5426634e7929541eC2318f3dCF7e"       # Circle test USDC on Base Sepolia
+X402_PRICE_USD = "0.10"                                         # approved pilot price (Javier, 25 Nov 2026); any other value closes the route
+X402_FACILITATOR = "https://x402.org/facilitator"               # public test facilitator, Base Sepolia only ("cdp" also allowed)
+X402_STRIPE_RECORDING = "false"                                 # abandoned with PR 93; "true" closes the route
 
 [env.production]
 # Created on 13 Nov 2026 from the dashboard; these values match the dashboard settings. It runs on workers.dev
@@ -75,3 +85,12 @@ STRIPE_LEGACY_PRICE_IDS = "price_1UbOtjAcMngkWs5CR8qXNPGn"  # live: former EUR 1
 ALLOWED_ORIGINS = "https://whyhumanoid.com,https://whyhumanoid-premium.javier-198.workers.dev"
 PREMIUM_URL = "https://whyhumanoid.com/app/"
 EMAIL_FROM = "Why Humanoid? <premium@whyhumanoid.com>"
+# x402 pay-per-query (server/src/x402/server.js, ops/x402/README.md): OFF. Base mainnet, real USDC. Enabled only after
+# the TEST sequence of ops/x402/README.md, by Javier's decision. X402_PAY_TO, CDP_API_KEY_ID and CDP_API_KEY_SECRET are
+# dashboard secrets set by the owner, never here or in Git; no wallet key and no CDP_WALLET_SECRET on the Worker.
+X402_ENABLED = "false"
+X402_NETWORK = "eip155:8453"                                    # Base mainnet
+X402_ASSET = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"       # Circle USDC on Base
+X402_PRICE_USD = "0.10"                                         # approved pilot price (Javier, 25 Nov 2026); any other value closes the route
+X402_FACILITATOR = "cdp"                                        # authenticated CDP facilitator (verify and settle); required on mainnet
+X402_STRIPE_RECORDING = "false"                                 # abandoned with PR 93; "true" closes the route

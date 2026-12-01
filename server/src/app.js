@@ -39,6 +39,8 @@ import { queryUpdates } from './deployments/service.js';
 import { paramsFromSearch } from './deployments/history.js';
 import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
+import { cleanupPayments, describeX402, handleEvidence as handleX402Evidence, listPayments, resolvePayment } from './x402/server.js';
+import { runX402Schema, validX402SchemaRequest } from './x402/schema.js';
 
 const MAX_API_KEYS = 5;
 
@@ -47,7 +49,7 @@ const clampInt = (raw, min, max, fallback) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 };
 
-export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null }) {
+export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, x402Facilitator = null }) {
   // Every credential check goes through here: agent API keys are metered (fair use, server/src/usage.js).
   async function authed(request, now) {
     const account = await authenticate(request, db, now);
@@ -87,6 +89,11 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     } else if (!config.adminToken || !given || (await sha256Hex(given)) !== (await sha256Hex(config.adminToken))) {
       throw new HttpError(401, 'admin_token_required');
     }
+  }
+  // x402 payment reconciliation: the ADMIN_TOKEN secret only (no session, no operator email, no subscription).
+  async function requireAdminToken(request) {
+    const given = request.headers.get('x-admin-token') ?? '';
+    if (!config.adminToken || !given || (await sha256Hex(given)) !== (await sha256Hex(config.adminToken))) throw new HttpError(401, 'admin_token_required');
   }
   // Sends due emails now (in the background on Workers); failures stay in the outbox for the scheduled retry.
   async function flushOutbox() {
@@ -137,6 +144,25 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       return privateJson(200, await queryEvidence(db, await readJson(request)));
     }],
     ['POST', /^\/v1\/contact$/, (request, now) => submitContact(request, { db, config, mailer, now })],
+
+    // x402 pay-per-query (server/src/x402/; PR 93 ported on 1 Dec 2026): a free description, and the paid
+    // deployment-evidence query in USDC on Base to an external receiving address. Separate from the subscription and the
+    // reports; closed (503, no challenge) unless every gate of x402Readiness passes.
+    ['GET', /^\/v1\/x402$/, async (_request, _now, _match, url) => json(200, await describeX402({ url, db, x: config.x402 }), { 'cache-control': 'public, max-age=300' })],
+    ['GET', /^\/v1\/x402\/deployment-evidence$/, async (request, now, _match, url) => handleX402Evidence({ request, url, now, db, x: config.x402, facilitatorClient: x402Facilitator, log })],
+    // Operator reconciliation of x402 payments whose settlement outcome is unknown (admin token only, no buyer data).
+    ['GET', /^\/v1\/admin\/x402\/payments$/, async (request, now, _match, url) => {
+      await requireAdminToken(request);
+      await cleanupPayments(db, now);
+      const status = url.searchParams.get('status');
+      return privateJson(200, { payments: await listPayments(db, ['unknown', 'settling', 'failed', 'settled'].includes(status) ? status : 'unknown') });
+    }],
+    ['POST', /^\/v1\/admin\/x402\/payments\/([0-9a-f]{64})\/resolve$/, async (request, now, match) => {
+      await requireAdminToken(request);
+      const body = await readJson(request, 4_000);
+      const r = await resolvePayment({ db, key: match[1], outcome: body.outcome, txHash: body.tx_hash, now });
+      return privateJson(r.status, r);
+    }],
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
     ['GET', /^\/v1\/site-visits$/, async (request, now) => readSiteVisits
       ? readSiteVisits(request, now)
@@ -475,6 +501,21 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         const body = await readJson(request, 2_000);
         if (!validSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
         const receipt = await runHistorySchema(db, { dryRun: body.dry_run === true, now });
+        return privateJson(receipt.ok ? 200 : 500, receipt);
+      },
+    ],
+
+    // Schema-only operation for the x402 payments table (1 Dec 2026, server/src/x402/schema.js): the hardcoded
+    // statements of migration 0008, on the import's authentication. The body is exactly { "operation": "schema-0008" }
+    // with an optional boolean "dry_run"; anything else is refused.
+    [
+      'POST',
+      /^\/v1\/admin\/schema\/x402-payments$/,
+      async (request, now) => {
+        await requireImportAuth(request, now);
+        const body = await readJson(request, 2_000);
+        if (!validX402SchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+        const receipt = await runX402Schema(db, { dryRun: body.dry_run === true, now });
         return privateJson(receipt.ok ? 200 : 500, receipt);
       },
     ],

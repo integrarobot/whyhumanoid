@@ -16,13 +16,13 @@ on:
         default: all
         required: true
       operation:
-        description: 'import = the workbook import chosen by scope (default, unchanged); schema-0007 = only create the missing deployment history tables of migration 0007 (hardcoded statements, no workbook read; scope must stay all, no ids; dry_run reports existed or planned and writes nothing)'
+        description: 'import = the workbook import chosen by scope (default, unchanged); schema-0007 = only create the missing deployment history tables of migration 0007 (hardcoded statements, no workbook read; scope must stay all, no ids; dry_run reports existed or planned and writes nothing); schema-0008 = the same for the x402 payments table of migration 0008'
         type: choice
-        options: [import, schema-0007]
+        options: [import, schema-0007, schema-0008]
         default: import
         required: true
       dry_run:
-        description: 'Scoped import only: compare and estimate D1 rows written, write nothing. With schema-0007: report which tables exist or would be created, write nothing'
+        description: 'Scoped import only: compare and estimate D1 rows written, write nothing. With schema-0007 or schema-0008: report which tables exist or would be created, write nothing'
         type: boolean
         default: false
       component_ids:
@@ -73,12 +73,12 @@ jobs:
           # refuses any import input. Without OPERATION (or with import) the import below runs exactly as before.
           case "${OPERATION:-import}" in
             import) ;;
-            schema-0007)
+            schema-0007|schema-0008)
               if [ "$SCOPE" != all ] || [ -n "$COMPONENT_IDS" ] || [ -n "$BENCHMARK_IDS" ]; then
-                echo "schema-0007 takes only dry_run (scope all, no component_ids or benchmark_ids); nothing was run"; exit 1
+                echo "$OPERATION takes only dry_run (scope all, no component_ids or benchmark_ids); nothing was run"; exit 1
               fi
               case "$DRY_RUN" in true|false) ;; *) echo "dry_run must be true or false; nothing was run"; exit 1 ;; esac
-              jq -n -c --argjson dry "$DRY_RUN" '{operation: "schema-0007", dry_run: $dry}' > relations-body.json
+              jq -n -c --arg op "$OPERATION" --argjson dry "$DRY_RUN" '{operation: $op, dry_run: $dry}' > relations-body.json
               cat relations-body.json
               exit 0 ;;
             *) echo "unknown operation '$OPERATION'; nothing was run"; exit 1 ;;
@@ -171,8 +171,14 @@ jobs:
             production) worker=whyhumanoid-premium ;;
             *) exit 1 ;;
           esac
-          if [ "$OPERATION" = schema-0007 ]; then
-            # Schema only: the same OIDC authentication, its own route, the hardcoded statements of migration 0007.
+          case "$OPERATION" in
+            schema-0007) schema_route=deployment-history ;;
+            schema-0008) schema_route=x402-payments ;;
+            *) schema_route= ;;
+          esac
+          if [ -n "$schema_route" ]; then
+            # Schema only: the same OIDC authentication, its own route, the hardcoded statements of that migration
+            # (0007 deployment history, 0008 x402 payments).
             id_token=$(curl --fail --silent --show-error \
               --header "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
               "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=whyhumanoid-premium-import" | jq -r .value)
@@ -180,7 +186,7 @@ jobs:
             test -n "$id_token" && test "$id_token" != null || exit 1
             status=$(curl --silent --show-error --max-time 60 --output result.json --write-out '%{http_code}' \
               --header "Authorization: Bearer $id_token" --header "Content-Type: application/json" --data @relations-body.json \
-              --request POST "https://${worker}.javier-198.workers.dev/v1/admin/schema/deployment-history")
+              --request POST "https://${worker}.javier-198.workers.dev/v1/admin/schema/${schema_route}")
             echo "HTTP $status"
             jq '{ok, error, operation, dry_run, migration, objects, at}' result.json || true
             rm -f result.json
