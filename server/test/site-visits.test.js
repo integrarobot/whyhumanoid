@@ -22,6 +22,7 @@ test('publishes the last 30 complete UTC days of visits and caches the aggregate
     assert.equal(init.headers.authorization, 'Bearer test-secret');
     const { query, variables } = JSON.parse(init.body);
     assert.match(query, /sum \{ visits \}/);
+    assert.match(query, /requestHost_in: \["whyhumanoid\.com", "www\.whyhumanoid\.com"\]/);
     assert.deepEqual(variables, {
       account: 'account', site: 'site',
       start: '2026-11-01T00:00:00.000Z', end: '2026-12-01T00:00:00.000Z',

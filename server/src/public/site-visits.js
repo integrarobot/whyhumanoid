@@ -7,7 +7,12 @@ const QUERY = `query SiteVisits($account: String!, $site: String!, $start: Time!
   viewer {
     accounts(filter: { accountTag: $account }) {
       rumPageloadEventsAdaptiveGroups(
-        filter: { siteTag: $site, datetime_geq: $start, datetime_lt: $end },
+        filter: {
+          siteTag: $site,
+          requestHost_in: ["whyhumanoid.com", "www.whyhumanoid.com"],
+          datetime_geq: $start,
+          datetime_lt: $end
+        },
         limit: 1
       ) {
         sum { visits }
