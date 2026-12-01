@@ -328,7 +328,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           ? `${config.appUrl}?service=${INVESTMENT_THESIS_ID}`
           : config.premiumUrl;
         if (!mailer.configured) throw new HttpError(503, 'email_not_configured');
-        if (!(await loginRecipientBudget(db, ip, email, now, limits))) return json(202, { sent: true });
+        if (!(await loginRecipientBudget(db, ip, email, now, limits, Math.min(config.loginTtlSeconds ?? 900, 900)))) return json(202, { sent: true });
         const token = await createLoginToken(db, email, now, {
           ttlSeconds: config.loginTtlSeconds,
           maxPerHour: Infinity, // the per-address cap is the silent recipient budget above

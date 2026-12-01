@@ -1352,7 +1352,7 @@
     rememberReportDestination();
     const { status, data } = await api('/v1/auth/magic-link', { method: 'POST', body: { email: $('email').value, return_to: parseHash()?.service }, auth: false });
     if (status === 202) notice('Check your email for a sign-in link. It works once and expires in 15 minutes.');
-    else if (data.error === 'too_many_login_requests') notice('Too many requests. Try again later.', true);
+    else if (data.error === 'login_rate_limited' || data.error === 'too_many_login_requests') notice(`Too many sign-in requests from this network. If a sign-in email has already arrived, use that link (it works for 15 minutes). Otherwise try again in a few minutes, or write to ${SUPPORT}.`, true);
     else if (data.error === 'email_not_configured') notice('Sign-in is not available yet.', true);
     else notice(`The sign-in link could not be sent. Check the address, or write to ${SUPPORT}.`, true);
   });
