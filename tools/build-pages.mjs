@@ -31,7 +31,7 @@ import { renderDataAtlas } from './data-atlas-view.mjs';
 import { componentsModel, renderComponentsCategory, renderLockedPage, renderProductPage, robotComponentsList } from './components-view.mjs';
 import { renderRobotHardware } from './robot-hardware-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
-import { casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
+import { caseDescription, caseTitles, casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
 import { caseHistoryLine, publicHistory, renderWhatChanged } from './deployment-updates-view.mjs';
 import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
 import { USAGE_LIMITS } from '../server/src/usage.js';
@@ -763,6 +763,8 @@ function deploymentsCategory(model) {
 function casePages(model) {
   const out = new Map();
   const history = historySnapshot() ? publicHistory(historySnapshot(), model.depPreview) : null;
+  // One distinct title per case, from its public summary only (tools/deployments-view.mjs, caseTitles).
+  const titles = caseTitles(model.cases);
   for (const k of model.cases) {
     const name = `${k.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Deployment case'}`;
     const body = `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, name]])}
@@ -771,7 +773,7 @@ ${renderCasePage(k, model.caseLinks, { historyLine: caseHistoryLine(historySnaps
 ${offerLine()}
 <p class="meta">Public summary of ${k.records} Deployments record${k.records === 1 ? '' : 's'}, snapshot ${esc(String(model.depSnapshot).slice(0, 10))}. <a href="/deployments/">All cases</a>.</p>
 </article>`;
-    out.set(`${casePath(k).slice(1)}index.html`, page({ title: `${name}: robot deployment case · Why Humanoid?`, description: clip(`${name} and ${k.robots.map((r) => [r.manufacturer, r.model].filter(Boolean).join(' ')).join('; ') || 'a robot'}: ${k.status.detail}, ${k.sectors.join(', ').replace(/_/g, ' ')}, ${k.countries.join(', ')}. Public summary with sources.`), path: casePath(k), body, type: 'article', section: 'deployments', head: deploymentsHead() }));
+    out.set(`${casePath(k).slice(1)}index.html`, page({ title: `${titles.get(k.slug)} · Why Humanoid?`, description: clip(caseDescription(k, titles.get(k.slug))), path: casePath(k), body, type: 'article', section: 'deployments', head: deploymentsHead() }));
   }
   return out;
 }
