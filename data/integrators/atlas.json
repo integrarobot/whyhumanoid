@@ -1,7 +1,7 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-01T12:14:43.000Z",
+ "snapshot": "2026-12-01T12:26:43.000Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
@@ -242,7 +242,7 @@
    {
     "id": "r-usa",
     "label": "United States (named)",
-    "count": 10
+    "count": 9
    },
    {
     "id": "r-china",
@@ -695,8 +695,8 @@
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 51,
-   "unknown": 9
+   "established": 50,
+   "unknown": 10
   },
   {
    "field": "humanoid_platforms",
@@ -1471,7 +1471,7 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-01T12:18:51.000Z",
+  "exported_at": "2026-12-01T12:27:01.000Z",
   "present": {
    "capabilities": true,
    "projects": true
@@ -1568,7 +1568,7 @@
      "id": "cap_bumerania_services",
      "provider_id": "int_bumerania",
      "service": "Service scope",
-     "task": "Hospitality; healthcare; retail",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Not established in reviewed sources",
      "service_territory": "Spain presence; wider delivery territory not established",
@@ -1634,9 +1634,7 @@
      "portugal"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "spain",
@@ -1697,10 +1695,8 @@
      "id": "cap_syntech_services",
      "provider_id": "int_syntech",
      "service": "Service scope",
-     "task": "Research; education; HRI; demonstrations",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree R1; G1; G1 EDU",
      "service_territory": "Spain; Portugal",
      "delivery": "Robot sales and support; research collaboration",
@@ -1777,9 +1773,7 @@
      "andorra"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "spain",
@@ -1838,10 +1832,8 @@
      "id": "cap_intec_services",
      "provider_id": "int_intec",
      "service": "Service scope",
-     "task": "Hospitality; healthcare; industry; logistics; retail; education",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "PUDU D9 (bipedal); D7 and FlashBot Arm (semi-humanoid)",
      "service_territory": "Spain; Portugal; Andorra (company statement)",
      "delivery": "Robot supply with engineering and after-sales support",
@@ -1976,7 +1968,7 @@
      "id": "cap_amerevo_services",
      "provider_id": "int_amerevo",
      "service": "Service scope",
-     "task": "Hospitality; logistics; industry; retail; offices",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Not established in reviewed sources",
      "service_territory": "Spain (company statement)",
@@ -2103,7 +2095,7 @@
      "id": "cap_rh_bots_services",
      "provider_id": "int_rh_bots",
      "service": "Service scope",
-     "task": "Industry; warehouses; retail; healthcare",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Not established in reviewed sources",
      "service_territory": "Spain; Portugal (distribution claim)",
@@ -2182,10 +2174,7 @@
      "spain"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education",
-     "events"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "spain"
@@ -2247,11 +2236,8 @@
      "id": "cap_bravo_services",
      "provider_id": "int_bravo",
      "service": "Service scope",
-     "task": "Industry; research; education; logistics; retail; hospitality; events",
-     "tasks": [
-      "research_education",
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1; H1; H2; R1; UBTECH humanoid catalogue",
      "service_territory": "Spain stated in company site; project reach to confirm",
      "delivery": "Distribution; engineering; training; proof of concept; labs",
@@ -2334,10 +2320,7 @@
      "spain"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "guidance_reception",
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "spain"
@@ -2395,11 +2378,8 @@
      "id": "cap_mine_services",
      "provider_id": "int_mine",
      "service": "Service scope",
-     "task": "Visitor guidance; research; industrial AI",
-     "tasks": [
-      "guidance_reception",
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1 (TXISTU)",
      "service_territory": "Named project in Spain; wider service territory not established",
      "delivery": "Custom engineering; public-private R&D collaboration",
@@ -2462,9 +2442,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [],
     "capability_platforms": [],
@@ -2516,10 +2494,8 @@
      "id": "cap_ca3_services",
      "provider_id": "int_ca3",
      "service": "Service scope",
-     "task": "Robotics research; cross-domain model adaptation",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "No humanoid platform validated; published tests cover MolmoAct2/LIBERO (simulation) and Qwen3-1.7B/Roborock S7 (simulated learning; physical factory-model check only)",
      "service_territory": "Not established in reviewed sources",
      "delivery": "Public site offers 4-8-week model pilots; humanoid outcome unvalidated",
@@ -2580,9 +2556,7 @@
      "germany"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "part_handling"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "lead"
     ],
@@ -2637,10 +2611,8 @@
      "id": "cap_accenture_services",
      "provider_id": "int_accenture",
      "service": "Service scope",
-     "task": "Warehousing; logistics; industrial operations",
-     "tasks": [
-      "part_handling"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Humanoid manufacturer/model not disclosed in reviewed announcement",
      "service_territory": "Germany evidenced by named humanoid pilot; wider delivery scope to confirm",
      "delivery": "Enterprise integration and pilot project",
@@ -2759,7 +2731,7 @@
      "id": "cap_capgemini_services",
      "provider_id": "int_capgemini",
      "service": "Service scope",
-     "task": "Nuclear industry R&D; industrial operations",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Hoxo (project name); hardware manufacturer not established in reviewed sources",
      "service_territory": "France evidenced by named humanoid project; wider project territory to confirm",
@@ -2828,9 +2800,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "lead"
     ],
@@ -2882,10 +2852,8 @@
      "id": "cap_reply_services",
      "provider_id": "int_reply",
      "service": "Service scope",
-     "task": "Logistics; manufacturing; research; other proposed human-centred environments",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree H1 and Boston Dynamics Atlas referenced as target/example platforms; individual deployment status unconfirmed",
      "service_territory": "Not established in reviewed sources",
      "delivery": "Engineering and R&D integration",
@@ -2955,10 +2923,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "part_handling",
-     "picking"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "lead"
     ],
@@ -3013,11 +2978,8 @@
      "id": "cap_zion_services",
      "provider_id": "int_zion",
      "service": "Service scope",
-     "task": "Warehousing; fulfilment; logistics; manufacturing replenishment",
-     "tasks": [
-      "part_handling",
-      "picking"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Agility Robotics Digit",
      "service_territory": "Not established in reviewed sources",
      "delivery": "System integration; RaaS or capital-expenditure options advertised",
@@ -3078,9 +3040,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "part_handling"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "lead"
     ],
@@ -3136,10 +3096,8 @@
      "id": "cap_tompkins_services",
      "provider_id": "int_tompkins",
      "service": "Service scope",
-     "task": "Warehousing; ecommerce; retail; supply chain",
-     "tasks": [
-      "part_handling"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Agility Robotics Digit",
      "service_territory": "Not established in reviewed sources",
      "delivery": "Warehouse integration projects",
@@ -3198,9 +3156,7 @@
      "north-america"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "part_handling"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "north-america"
@@ -3253,10 +3209,8 @@
      "id": "cap_ricoh_usa_services",
      "provider_id": "int_ricoh_usa",
      "service": "Service scope",
-     "task": "Warehousing; logistics automation",
-     "tasks": [
-      "part_handling"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Agility Robotics Digit",
      "service_territory": "North America (explicit Digit partnership scope)",
      "delivery": "Lifecycle and service partnership; contractual scope to confirm",
@@ -3330,10 +3284,7 @@
      "finland"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "guidance_reception",
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "lead"
     ],
@@ -3392,11 +3343,8 @@
      "id": "cap_probot_services",
      "provider_id": "int_probot",
      "service": "Service scope",
-     "task": "Research; education; customer service; logistics; healthcare (proposed use cases)",
-     "tasks": [
-      "guidance_reception",
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1 / EDU; Arska demonstrator",
      "service_territory": "Finland (explicit Unitree representation statement)",
      "delivery": "Robot supply; staged PoC/pilot/integration; event appearances",
@@ -3479,10 +3427,7 @@
      "france"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "inspection",
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "specialist"
     ],
@@ -3543,11 +3488,8 @@
      "id": "cap_dart_services",
      "provider_id": "int_dart",
      "service": "Service scope",
-     "task": "Industrial and scientific projects; humanoid research/demonstrations/manipulation; wider inspection offering",
-     "tasks": [
-      "inspection",
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1; R1; H2",
      "service_territory": "France (explicit company scope)",
      "delivery": "Project integration; optional hardware/software/maintenance/insurance lease",
@@ -3625,9 +3567,7 @@
      "germany"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "specialist"
     ],
@@ -3689,10 +3629,8 @@
      "id": "cap_mybotshop_services",
      "provider_id": "int_mybotshop",
      "service": "Service scope",
-     "task": "Research; robotics development; education",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1; H2 teleoperation/webserver documentation; H1/R1 platform documentation",
      "service_territory": "German-based support; wider humanoid project delivery territory to confirm",
      "delivery": "Configured research platforms; software integration and technical support",
@@ -3777,9 +3715,7 @@
      "united-states"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "united-states"
@@ -3842,10 +3778,8 @@
      "id": "cap_robotlab_services",
      "provider_id": "int_robotlab",
      "service": "Service scope",
-     "task": "Education; research; service applications; business robotics",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1; H2; R1; NAO V6; UBTECH Walker research offering",
      "service_territory": "United States / nationwide service claims; other territories require confirmation",
      "delivery": "Robot purchase; financing/rental options; deployment and support",
@@ -3935,10 +3869,7 @@
      "worldwide"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "guidance_reception",
-     "events"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "specialist"
     ],
@@ -4005,11 +3936,8 @@
      "id": "cap_mera_services",
      "provider_id": "int_mera",
      "service": "Service scope",
-     "task": "Events; showrooms; retail; reception; brand interaction",
-     "tasks": [
-      "guidance_reception",
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1; R1; H1; H2 listed as pre-order",
      "service_territory": "Europe and worldwide event service advertised; MERA OS customers reported in Poland, Romania and Germany",
      "delivery": "Robot sale plus deployment; software licensing; operated event rental",
@@ -4104,9 +4032,7 @@
      "new-zealand"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "lead"
     ],
@@ -4167,10 +4093,8 @@
      "id": "cap_robothaus_services",
      "provider_id": "int_robothaus",
      "service": "Service scope",
-     "task": "Industry; logistics; infrastructure; security; research; other general robotics sectors",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1; H1; H2; R1; other humanoids referenced conditionally, not established integrations",
      "service_territory": "Australia; New Zealand (explicit site deployment offer)",
      "delivery": "Customer-owned robot integration; fixed-fee assessment and design; quoted deployment/support",
@@ -4251,10 +4175,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "part_handling",
-     "inspection"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [],
     "capability_platforms": [],
@@ -4304,11 +4225,8 @@
      "id": "cap_cosmicbrain_services",
      "provider_id": "int_cosmicbrain",
      "service": "Service scope",
-     "task": "Data centres; rack inspection; asset audit; proposed parts logistics/service preparation",
-     "tasks": [
-      "part_handling",
-      "inspection"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Model and hardware selected during site qualification; no model validated by the reviewed sales page",
      "service_territory": "Not established in reviewed sources",
      "delivery": "Site-qualified supervised pilot and acceptance process",
@@ -4434,7 +4352,7 @@
      "id": "cap_bleu_services",
      "provider_id": "int_bleu",
      "service": "Service scope",
-     "task": "Automotive suppliers; manufacturing; high-mix manual tasks",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Unitree G1-D documented in technical trial; general platform compatibility is a company claim",
      "service_territory": "France and Spain evidenced by company and named trial; broader delivery reach to confirm",
@@ -4508,9 +4426,7 @@
      "spain"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "inspection"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "lead"
     ],
@@ -4567,10 +4483,8 @@
      "id": "cap_rovimatica_services",
      "provider_id": "int_rovimatica",
      "service": "Service scope",
-     "task": "Manufacturing; intralogistics; inspection; maintenance; R&D",
-     "tasks": [
-      "inspection"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree humanoid range; specific deployed model not established in reviewed page",
      "service_territory": "Spain (explicit Unitree humanoid integration scope)",
      "delivery": "Industrial engineering and integration projects; pilot validation",
@@ -4704,7 +4618,7 @@
      "id": "cap_innov8_services",
      "provider_id": "int_innov8",
      "service": "Service scope",
-     "task": "Automotive suppliers; industrial manufacturing",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Unitree humanoids; G1-D identified by partner technical account",
      "service_territory": "France and Spain evidenced by named humanoid PoC; wider project delivery reach to confirm",
@@ -4842,7 +4756,7 @@
      "id": "cap_gmo_air_services",
      "provider_id": "int_gmo_air",
      "service": "Service scope",
-     "task": "Chemical-industry R&D; manufacturing; logistics; airport ground-handling trials",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Unitree G1 confirmed in Asahi Kasei PoC; airport model not established by reviewed JAL release",
      "service_territory": "Japan (domestic partner and named trials)",
@@ -4919,9 +4833,7 @@
      "japan"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "japan"
@@ -4978,10 +4890,8 @@
      "id": "cap_techshare_services",
      "provider_id": "int_techshare",
      "service": "Service scope",
-     "task": "R&D; education; robotics development; industrial PoCs",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1 EDU; G1/H1 variants in XR teleoperation documentation",
      "service_territory": "Japan (explicit domestic sales/support scope)",
      "delivery": "Robot supply; technical development/support; partner solution development",
@@ -5062,9 +4972,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [],
     "capability_platforms": [
@@ -5121,10 +5029,8 @@
      "id": "cap_saphai_services",
      "provider_id": "int_saphai",
      "service": "Service scope",
-     "task": "Research; industrial/autonomy development (general company scope)",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree H1 series; G1",
      "service_territory": "Not established in reviewed sources",
      "delivery": "Platform quotations; tailored PoC and consulting projects",
@@ -5202,9 +5108,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [],
     "capability_platforms": [
@@ -5261,10 +5165,8 @@
      "id": "cap_generation_robots_services",
      "provider_id": "int_generation_robots",
      "service": "Service scope",
-     "task": "Research laboratories; higher education; robotics development",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1 EDU; H1 referenced in laboratory application coverage",
      "service_territory": "Not established in reviewed sources",
      "delivery": "Robot supply plus separately scoped engineering/development",
@@ -5459,7 +5361,7 @@
      "id": "cap_pia_automation_services",
      "provider_id": "int_pia_automation",
      "service": "Service scope",
-     "task": "Electronics manufacturing; industrial automation",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "I-Bot 2.0 (hardware supplied by AGIBOT)",
      "service_territory": "Germany (documented pilot)",
@@ -5628,7 +5530,7 @@
      "id": "cap_terra_robotics_services",
      "provider_id": "int_terra_robotics",
      "service": "Service scope",
-     "task": "Logistics",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Unitree G1 EDU6; UBTECH portfolio, pilot model undecided",
      "service_territory": "Germany: documented Griesheim and Löhne tests; wider humanoid service coverage not established",
@@ -5704,9 +5606,7 @@
      "portugal"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "spain",
@@ -5762,10 +5662,8 @@
      "id": "cap_humatrix_services",
      "provider_id": "int_humatrix",
      "service": "Service scope",
-     "task": "Industry; logistics; services; education; research",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "UBTECH Walker S2; Cruzr S2 (wheeled); Walker Tienkung",
      "service_territory": "Portugal; Spain",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -5899,7 +5797,7 @@
      "id": "cap_schmidtfactories_services",
      "provider_id": "int_schmidtfactories",
      "service": "Service scope",
-     "task": "Manufacturing; intralogistics",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "AGIBOT G2 (wheeled); A2 Ultra; X2 Ultra",
      "service_territory": "Germany; Austria; Switzerland (DACH offering)",
@@ -5970,9 +5868,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [],
     "capability_platforms": [],
@@ -6023,10 +5919,8 @@
      "id": "cap_extend_robotics_services",
      "provider_id": "int_extend_robotics",
      "service": "Service scope",
-     "task": "Manufacturing; research",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree humanoids, exact model/configuration to confirm",
      "service_territory": "Not established for humanoid site delivery beyond the reviewed UK context",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -6093,10 +5987,7 @@
      "netherlands"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "guidance_reception",
-     "events"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "netherlands"
@@ -6152,11 +6043,8 @@
      "id": "cap_wiredworkers_services",
      "provider_id": "int_wiredworkers",
      "service": "Service scope",
-     "task": "Industry; handling; reception; events",
-     "tasks": [
-      "guidance_reception",
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "AGIBOT A3 Ultra; X2 Ultra; Genie G2 (wheeled)",
      "service_territory": "Netherlands; Europe, stated integration territory, countries/site support to confirm",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -6223,9 +6111,7 @@
      "united-kingdom"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "part_handling"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "united-kingdom"
@@ -6281,10 +6167,8 @@
      "id": "cap_hrs_services",
      "provider_id": "int_hrs",
      "service": "Service scope",
-     "task": "Manufacturing; warehousing; logistics",
-     "tasks": [
-      "part_handling"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "AGIBOT G2 (wheeled); X2; other platforms evaluated, not proven integrations",
      "service_territory": "United Kingdom",
      "delivery": "Trials and procurement; RaaS access offered",
@@ -6351,10 +6235,7 @@
      "switzerland"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "guidance_reception",
-     "events"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "switzerland"
@@ -6409,11 +6290,8 @@
      "id": "cap_robonex_services",
      "provider_id": "int_robonex",
      "service": "Service scope",
-     "task": "Reception; hospitality; retail; events",
-     "tasks": [
-      "guidance_reception",
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Not established in reviewed sources",
      "service_territory": "Switzerland, stated business market; on-site scope requires confirmation",
      "delivery": "Sale/configuration; rental/RaaS; pilot offering",
@@ -6485,9 +6363,7 @@
      "europe"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "events"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "europe"
@@ -6545,10 +6421,8 @@
      "id": "cap_vandri_services",
      "provider_id": "int_vandri",
      "service": "Service scope",
-     "task": "Hospitality; retail; healthcare; public spaces; events",
-     "tasks": [
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1; R1; H2; other service robots identified separately",
      "service_territory": "Europe stated; presence in Slovenia, Croatia and Bosnia and Herzegovina",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -6670,7 +6544,7 @@
      "id": "cap_schaeffler_services",
      "provider_id": "int_schaeffler",
      "service": "Service scope",
-     "task": "Manufacturing",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Multi-platform strategy; external delivery configuration to confirm",
      "service_territory": "Not established for external humanoid integration projects; worldwide own plants do not establish customer service coverage",
@@ -6740,10 +6614,7 @@
     "tasks": [
      "events"
     ],
-    "tasks_offered": [
-     "guidance_reception",
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "specialist"
     ],
@@ -6805,12 +6676,8 @@
      "id": "cap_tekio_services",
      "provider_id": "int_tekio",
      "service": "Service scope",
-     "task": "Industry; education; research; events; reception",
-     "tasks": [
-      "guidance_reception",
-      "research_education",
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "AGIBOT A-series; X1/X2; G2 (wheeled)",
      "service_territory": "Spain: integration offering; Spain, Portugal and Africa: distribution agreement only",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -6968,7 +6835,7 @@
      "id": "cap_beep_labs_services",
      "provider_id": "int_beep_labs",
      "service": "Service scope",
-     "task": "Hospitality; logistics; manufacturing; retail",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "LimX Oli; Realman Compound (wheeled), listed available; other humanoids roadmap only",
      "service_territory": "Europe stated; specific humanoid installation countries not identified",
@@ -7035,9 +6902,7 @@
      "united-states"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "united-states"
@@ -7094,10 +6959,8 @@
      "id": "cap_robo_inc_services",
      "provider_id": "int_robo_inc",
      "service": "Service scope",
-     "task": "Healthcare; education; security; hospitality",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree humanoids through RoboStore; other configurations subject to availability",
      "service_territory": "United States offering; site-specific service terms to confirm",
      "delivery": "Project and monthly/RaaS offering",
@@ -7169,9 +7032,7 @@
      "united-states"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "united-states"
@@ -7228,10 +7089,8 @@
      "id": "cap_toborlife_services",
      "provider_id": "int_toborlife",
      "service": "Service scope",
-     "task": "Research; education; demonstrations; remote operation",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1 EDU Standard/Plus/Pro/Ultimate; H2 configuration to confirm",
      "service_territory": "United States, local delivery and support offered",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -7307,11 +7166,7 @@
      "united-states"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "guidance_reception",
-     "research_education",
-     "events"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "united-states"
@@ -7370,12 +7225,8 @@
      "id": "cap_vh_robotics_services",
      "provider_id": "int_vh_robotics",
      "service": "Service scope",
-     "task": "Events; education; research; customer service",
-     "tasks": [
-      "guidance_reception",
-      "research_education",
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1; H1-2; R1",
      "service_territory": "United States offering; wider on-site territory not established",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -7456,10 +7307,7 @@
      "united-states"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education",
-     "events"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [
      "united-states"
@@ -7519,11 +7367,8 @@
      "id": "cap_ruway_services",
      "provider_id": "int_ruway",
      "service": "Service scope",
-     "task": "Events; retail; hospitality; research",
-     "tasks": [
-      "research_education",
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree R1; G1; H2; EDU for custom development",
      "service_territory": "United States; event cities include Miami, Orlando, Houston, Dallas, Los Angeles and New York",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -7594,9 +7439,7 @@
     "tasks": [
      "guidance_reception"
     ],
-    "tasks_offered": [
-     "events"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "specialist"
     ],
@@ -7692,10 +7535,8 @@
      "id": "cap_intbot_services",
      "provider_id": "int_intbot",
      "service": "Service scope",
-     "task": "Hospitality; events",
-     "tasks": [
-      "events"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Nylo/Oto; Unitree G1 package via Toborlife",
      "service_territory": "United States: selected hotel programme; individual acceptance required",
      "delivery": "Selected Founding 30 hotels: six-month programme",
@@ -7856,7 +7697,7 @@
      "id": "cap_agility_robotics_services",
      "provider_id": "int_agility_robotics",
      "service": "Service scope",
-     "task": "Logistics; warehouses",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Digit",
      "service_territory": "United States: documented Flowery Branch deployment; NC/TN expansion announced for 2027",
@@ -8013,7 +7854,7 @@
      "id": "cap_apptronik_services",
      "provider_id": "int_apptronik",
      "service": "Service scope",
-     "task": "Logistics; manufacturing",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Apollo",
      "service_territory": "United States: documented pilot; North America rollout planned for late 2027, conditional",
@@ -8173,7 +8014,7 @@
      "id": "cap_figure_ai_services",
      "provider_id": "int_figure_ai",
      "service": "Service scope",
-     "task": "Automotive; logistics",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Figure 02 (historical, retired); Figure 03 (successor)",
      "service_territory": "United States: BMW Spartanburg case; broader service coverage not established",
@@ -8248,13 +8089,9 @@
     "delivery": [
      "oem"
     ],
-    "capability_territories": [
-     "united-states"
-    ],
+    "capability_territories": [],
     "capability_platforms": [],
-    "regions": [
-     "r-usa"
-    ],
+    "regions": [],
     "price_kinds": []
    },
    "fields": {
@@ -8264,8 +8101,8 @@
     "provider_id": "int_reflex_robotics",
     "canonical_name": "Reflex Robotics",
     "roles": "OEM-led integration; remote operation; robot learning",
-    "evidenced_location": "United States; GXO pilot site undisclosed",
-    "service_coverage": "GXO pilot in US operating context; broader delivery territory not established",
+    "evidenced_location": "New York and San Francisco, United States; customer pilot site undisclosed",
+    "service_coverage": "Not established in reviewed sources; GXO pilot country/site are undisclosed",
     "humanoid_platforms": "Reflex Robot (wheeled humanoid)",
     "services": "Tote transfer; picking workflow co-development; supervised recovery",
     "sectors": "Logistics; manufacturing",
@@ -8286,6 +8123,7 @@
     "selection_basis": "Explicit humanoid scope; assess task, site coverage, delivery role and evidence before recommendation"
    },
    "unknown": [
+    "service_coverage",
     "software_stack",
     "support",
     "pricing"
@@ -8309,7 +8147,7 @@
       "transport"
      ],
      "platform": "Reflex Robot, wheeled humanoid",
-     "service_territory": "United States: documented project only; wider service territory requires confirmation",
+     "service_territory": "Not established in reviewed sources: documented project only; wider service territory requires confirmation",
      "delivery": "pilot",
      "delivery_kind": "oem",
      "interfaces": "Not established in reviewed sources",
@@ -8321,10 +8159,8 @@
       "locator": "GXO announcement, omni-channel fulfilment pilot"
      },
      "checked_at": "2026-12-01",
-     "limitations": "Historical pilot; not evidence that fully autonomous operation or broad rollout has been achieved",
-     "territories": [
-      "united-states"
-     ],
+     "limitations": "Historical pilot; country/site not disclosed. The US press-release dateline is not a deployment location; broad autonomy is unproven",
+     "territories": [],
      "platforms": [],
      "services": [
       "pilots"
@@ -8334,10 +8170,10 @@
      "id": "cap_reflex_robotics_services",
      "provider_id": "int_reflex_robotics",
      "service": "Service scope",
-     "task": "Logistics; manufacturing",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Reflex Robot (wheeled humanoid)",
-     "service_territory": "GXO pilot in US operating context; broader delivery territory not established",
+     "service_territory": "Not established in reviewed sources; GXO pilot country/site are undisclosed",
      "delivery": "RaaS pilot agreement",
      "delivery_kind": null,
      "interfaces": "Not established in reviewed sources",
@@ -8402,9 +8238,7 @@
      "not-established"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [],
     "capability_territories": [],
     "capability_platforms": [
@@ -8460,10 +8294,8 @@
      "id": "cap_1x_dynamics_services",
      "provider_id": "int_1x_dynamics",
      "service": "Service scope",
-     "task": "Research; demonstrations; business services",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Unitree G1/H2; AGIBOT and EngineAI sourcing subject to availability",
      "service_territory": "Florida operation in development; broader site coverage not established",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -8627,7 +8459,7 @@
      "id": "cap_topstar_services",
      "provider_id": "int_topstar",
      "service": "Service scope",
-     "task": "Manufacturing; intralogistics",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Topstar TWH020 Xiaotuo (wheeled); project configuration not specified by partner case",
      "service_territory": "China: domestic manufacturing solution; customer installation territory not specified",
@@ -8744,7 +8576,7 @@
      "id": "cap_ubtech_services",
      "provider_id": "int_ubtech",
      "service": "Service scope",
-     "task": "Automotive; industrial manufacturing",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Walker S; S1; S2; S Lite",
      "service_territory": "China: named industrial cases; foreign on-site integration scope not established",
@@ -9035,7 +8867,7 @@
      "id": "cap_agibot_services",
      "provider_id": "int_agibot",
      "service": "Service scope",
-     "task": "Consumer electronics; manufacturing",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "AGIBOT G2 (wheeled)",
      "service_territory": "China: documented Longcheer Nanchang case; other territories require project confirmation",
@@ -9155,7 +8987,7 @@
      "id": "cap_galbot_services",
      "provider_id": "int_galbot",
      "service": "Service scope",
-     "task": "Retail; pharmacy; logistics; manufacturing",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "Galbot G1 (wheeled); other models not assigned to a case",
      "service_territory": "China: provider describes retail operations; external installation/support terms not published",
@@ -9219,9 +9051,7 @@
      "china"
     ],
     "tasks": [],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "oem"
     ],
@@ -9308,10 +9138,8 @@
      "id": "cap_leju_services",
      "provider_id": "int_leju",
      "service": "Service scope",
-     "task": "Automotive; electronics; logistics; research",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "KUAVO 4Pro; KUAVO 5/5-W; exact factory configuration not established",
      "service_territory": "China: named FAW Hongqi factory demonstration; wider site delivery requires confirmation",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -9462,7 +9290,7 @@
      "id": "cap_robotera_services",
      "provider_id": "int_robotera",
      "service": "Service scope",
-     "task": "Postal logistics",
+     "task": "Not established in reviewed sources",
      "tasks": [],
      "platform": "ROBOTERA humanoids; exact deployed model not established in reviewed release",
      "service_territory": "China: Guangdong postal network named; East China claimed without detailed sites",
@@ -9522,9 +9350,7 @@
     "tasks": [
      "tote_handling"
     ],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "oem"
     ],
@@ -9583,10 +9409,8 @@
      "id": "cap_x_square_services",
      "provider_id": "int_x_square",
      "service": "Service scope",
-     "task": "Logistics; research; commercial services",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Quanta X1 Pro (wheeled bimanual); Quanta X2 (wheeled humanoid)",
      "service_territory": "China: provider-described logistics work; Malaysia cooperation is exploratory",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -9678,9 +9502,7 @@
      "kitting_packing",
      "transport"
     ],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "oem"
     ],
@@ -9768,10 +9590,8 @@
      "id": "cap_dobot_services",
      "provider_id": "int_dobot",
      "service": "Service scope",
-     "task": "Automotive; industrial research; services",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "ATOM Max (biped); ATOM-W (wheeled)",
      "service_territory": "International humanoid product delivery advertised; local integration/support coverage not established",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -9830,9 +9650,7 @@
     "tasks": [
      "guidance_reception"
     ],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "lead"
     ],
@@ -9920,10 +9738,8 @@
      "id": "cap_isoftstone_services",
      "provider_id": "int_isoftstone",
      "service": "Service scope",
-     "task": "Education; research; public services; eldercare research",
-     "tasks": [
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Tianhe C1; Tianqing LC series; other models require exact scope confirmation",
      "service_territory": "China: Shanghai University demonstration; service territory for live humanoid projects not established",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -9989,9 +9805,7 @@
      "transport",
      "data_collection"
     ],
-    "tasks_offered": [
-     "research_education"
-    ],
+    "tasks_offered": [],
     "delivery": [
      "specialist"
     ],
@@ -10113,11 +9927,8 @@
      "id": "cap_huawei_cloud_services",
      "provider_id": "int_huawei_cloud",
      "service": "Service scope",
-     "task": "Industrial robotics; humanoid research; training infrastructure",
-     "tasks": [
-      "data_collection",
-      "research_education"
-     ],
+     "task": "Not established in reviewed sources",
+     "tasks": [],
      "platform": "Heterogeneous humanoid platforms; exact configurations depend on partners",
      "service_territory": "China: documented Shanghai/Topstar partner solutions; physical installation territory not established",
      "delivery": "Project scope and terms require a supplier proposal",
@@ -10611,7 +10422,9 @@
     ],
     "checked_at": "2026-12-01",
     "limitations": "2027 trials and up-to-1,000 rollout are conditional intentions; site and measured results remain undisclosed",
-    "unknown": [],
+    "unknown": [
+     "site"
+    ],
     "reported": [
      {
       "provider_id": "int_apptronik",
@@ -10641,7 +10454,7 @@
     "name": "GXO Reflex omni-channel fulfilment pilot",
     "customer": "GXO; end retailer unnamed",
     "site": "Fulfilment site undisclosed",
-    "country": "United States",
+    "country": "Not established in reviewed sources",
     "platforms": "Reflex Robot, wheeled humanoid",
     "task": "Co-develop tote-transfer and picking applications",
     "tasks": [
@@ -10667,8 +10480,11 @@
      }
     ],
     "checked_at": "2026-12-01",
-    "limitations": "Historical pilot; not evidence that fully autonomous operation or broad rollout has been achieved",
-    "unknown": [],
+    "limitations": "Historical pilot; country/site not disclosed. The US press-release dateline is not a deployment location; broad autonomy is unproven",
+    "unknown": [
+     "site",
+     "country"
+    ],
     "reported": [
      {
       "provider_id": "int_reflex_robotics",
@@ -11081,6 +10897,7 @@
     "checked_at": "2026-12-01",
     "limitations": "Provider-reported pre-operational work. Country and exact factory site must be confirmed",
     "unknown": [
+     "site",
      "country"
     ],
     "reported": [

@@ -260,7 +260,7 @@ export const CAPABILITY_PUBLIC = Object.freeze(['id', 'provider_id', 'service', 
 export const PROJECT_PUBLIC = Object.freeze(['id', 'name', 'customer', 'site', 'country', 'platforms', 'task', 'tasks', 'stage', 'participants', 'dates', 'results', 'conditions', 'sources', 'checked_at', 'limitations', 'unknown']);
 // Optional fields listed as gaps when empty or stated as not established, so the dossier states what is unknown.
 export const PROJECT_OPTIONAL = Object.freeze(['customer', 'site', 'country', 'platforms', 'task', 'dates', 'results', 'conditions']);
-const unstated = (v) => !text(v) || /^not (established|stated|published|disclosed)\b/i.test(text(v));
+const unstated = (v) => !text(v) || /^not (established|stated|published|disclosed|specified)\b|\b(undisclosed|not specified)\b/i.test(text(v));
 const orNull = (v) => (text(v) ? text(v) : null);
 
 // delivery_kind: from DELIVERY, else from SERVICE (a role description); null when neither states it.
