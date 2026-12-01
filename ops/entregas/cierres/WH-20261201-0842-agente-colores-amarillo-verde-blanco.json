@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261201-0842-agente-colores-amarillo-verde-blanco",
+  "tarea": "Retirar el rosa de AGENTE y alternar amarillo, verde y blanco",
+  "origen": "Corrección directa de Javier, 2026-12-01",
+  "fecha": "2026-12-01T08:42:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Ciclo amarillo, verde y blanco repetido en las seis etapas y en la secuencia final; los tres apoyos siguen el mismo orden.",
+    "Regla rosa eliminada de assets/agente.css y página regenerada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Rama de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/tree/codex/agente-deployments-2026-12-01"
+    }
+  ],
+  "despliegue": [
+    "No aplica: corrección del diseño preparado. La publicación del encargo principal sigue pendiente del acceso ya solicitado."
+  ],
+  "verificaciones": [
+    "Build y build --check correctos.",
+    "Secuencia de clases comprobada: yellow, green, white, yellow, green, white; ningún pink en el marco.",
+    "Chrome aislado: diseño correcto sin desbordamientos a 320, 390, 768, 1024 y 1440 px; captura actualizada revisada."
+  ],
+  "pendientes": [
+    "Publicación del encargo principal y registro en main, sujetos al acceso ya solicitado; no se ha autorizado todavía la vía alternativa del navegador."
+  ],
+  "siguiente_accion": "Continuar la publicación cuando Javier autorice la vía de GitHub en Chrome ya solicitada."
+}

@@ -5,7 +5,7 @@
 .agente-head h2{border:0;padding:0;margin:0 0 14px;font:400 var(--fs-feature)/1.15 var(--f-serif);text-transform:none;letter-spacing:0;color:var(--bone)}
 .agente-head h2 span{color:var(--amber-hi);display:block;font:500 clamp(40px,6vw,64px)/1.1 var(--f-mono);letter-spacing:-.04em;margin-bottom:8px}
 .agente-head>p:last-child{font-size:16px;color:var(--bone-2);margin:0}
-.agente-yellow{--agente-colour:var(--amber-hi)}.agente-white{--agente-colour:var(--bone)}.agente-green{--agente-colour:var(--neon)}.agente-pink{--agente-colour:var(--pink)}
+.agente-yellow{--agente-colour:var(--amber-hi)}.agente-white{--agente-colour:var(--bone)}.agente-green{--agente-colour:var(--neon)}
 .agente-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
 .agente-step{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line-2);border-top:3px solid var(--agente-colour);padding:18px 14px;background:var(--ink-1)}
 .agente-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:8px}
