@@ -1,0 +1,49 @@
+{
+  "id": "WH-20261201-2035-open-robots-glb-simulators",
+  "tarea": "Integrar el explorador Open Robots GLB en Simulators y comprobar móvil y escritorio",
+  "origen": "Javier, autorización expresa en este chat el 2026-12-01",
+  "fecha": "2026-12-01T20:35:17+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5, coordinación y verificación independiente de Codex",
+  "cambios": [
+    "Bloque gratuito Robot model explorer, carga explícita y cierre con retirada del iframe.",
+    "Selector de 30 modelos con créditos y licencias por modelo, enlaces exactos desde H2 y R1.",
+    "Corregidos estado tras respuesta tardía de red, desbordamiento de créditos y acceso al selector en móvil."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Explorador",
+      "url": "https://whyhumanoid.com/simulators/#robot-explorer"
+    },
+    {
+      "etiqueta": "PR 353",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/353"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46726751504"
+    },
+    {
+      "etiqueta": "CI de main",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46726754591"
+    }
+  ],
+  "despliegue": [
+    "PR 353, cabeza aceptada 67cbaa820ab4e7dbc1dbd44f0c89cb7b980fb1af; CI 46725904614 correcta.",
+    "Fusión 7ff5d393252de150d5c26f3d8b33171f00ba96d9; Pages 46726751504 y CI de main 46726754591 correctas.",
+    "Pages efectivo 46727207532 sobre 4d8272c93 conserva las fuentes del visor idénticas; comprobación pública de los recursos y del comportamiento completada."
+  ],
+  "verificaciones": [
+    "Producción: 158/158 controles de navegador correctos a 320/390/768/1440 px con gestos táctiles emulados y ratón; sin errores JavaScript.",
+    "Verificados giro, zoom, articulaciones/reinicio, animación, carga bajo demanda, cierre/foco y reapertura, entrada general, variantes H2/R1, fichas, sin JavaScript y fallo del proveedor.",
+    "Tiempo de espera y respuesta tardía: el mensaje no revive un iframe retirado.",
+    "Capturas iniciales móvil/escritorio revisadas: modelo completo y controles utilizables, selector accesible y desplegables sin desbordamiento.",
+    "Cinco recursos/bloques públicos idénticos a los aceptados;30 modelos conciliados con metadatos de origen.",
+    "Siete pruebas específicas, generador y guardia pública correctos.",
+    "El experimento MuJoCo previo completa600 pasos y permite exportar.",
+    "Las pruebas móviles usan emulación de Chrome; no miden el rendimiento de una GPU de teléfono físico."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las evidencias de la entrega; no marcar recepción de Javier sin su confirmación."
+}
