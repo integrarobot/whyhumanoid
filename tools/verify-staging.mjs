@@ -121,6 +121,8 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   check(at.overflow <= 1, `${label} benchmarks: no horizontal page scroll (${at.overflow}px)`);
   await page.focus('#panel-paw .dot.ext');
   await page.keyboard.press('Enter');
+  // Since 1 Dec 2026 the observation detail loads the cached snapshot on demand.
+  await page.waitForFunction(() => !document.getElementById('res-detail').hidden, null, { timeout: 15000 }).catch(() => {});
   const det = await page.evaluate(() => ({ open: !document.getElementById('res-detail').hidden, text: document.getElementById('res-detail').textContent, url: location.search }));
   check(det.open && /Extrapolation/.test(det.text) && /pokeandwiggle\.com/.test(det.text) && /not a replication/.test(det.text) && /res=res-paw-agentic-d10-/.test(det.url), `${label} benchmarks: a mark opens by keyboard with conditions, source, check date and a shareable link`);
   await page.keyboard.press('Escape');
@@ -132,6 +134,7 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   const wb = await page.$$eval('#matrix tbody tr', (trs) => trs.filter((t) => !t.hidden).map((t) => t.dataset.bm).join(','));
   check(wb === 'bm-maniskill3,bm-humanoidbench', `${label} benchmarks: the whole-body filter keeps the two whole-body resources (${wb})`);
   await page.goto(`${BASE}/benchmarks/?res=res-physics-verified-1&grp=physics-original-v2v-base#results`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !!document.querySelector('#res-detail .d-t'), null, { timeout: 15000 }).catch(() => {});
   const dl = await page.evaluate(() => ({ t: document.querySelector('#res-detail .d-t')?.textContent, grp: document.getElementById('cmp-group').value, pm: document.getElementById('res-detail').textContent.includes('± 2.2 as published') }));
   check(dl.t === 'Cosmos3-Super · multiframe (v2v)' && dl.grp === 'physics-original-v2v-base' && dl.pm, `${label} benchmarks: a deep link restores the observation, its published ± text and the comparison`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${label}_benchmarks.png` });

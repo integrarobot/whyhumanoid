@@ -1,6 +1,8 @@
-// Robotics Evaluation Atlas (23 Nov 2026): the static HTML of /benchmarks/, built from data/benchmarks/atlas.json.
-// Everything is readable without JavaScript (tables, panels, every value, condition and source); assets/atlas.js adds
-// selection, filters, the comparison picker and shareable URL state on top of the same markup.
+// Robotics Evaluation Atlas (23 Nov 2026): the static HTML of /benchmarks/ and of its results pages, built from
+// data/benchmarks/atlas.json. Since 1 Dec 2026 /benchmarks/ is a summary (panels, landscape, one comparison, selected
+// observations, every resource) and does not embed the dataset: every observation is on exactly one static results page,
+// /benchmarks/results/<resource>/[<n>/] (assets/atlas-core.js decides which), readable without JavaScript. assets/atlas.js
+// adds selection, filters, the comparison picker and shareable URL state, loading data/benchmarks/atlas.json on demand.
 //
 // Rules carried into the view (see server/src/benchmarks/atlas.js):
 // - capability marks say what a resource covers, never how well a model does;
@@ -8,16 +10,20 @@
 // - values stay on the source's native scale; missing stays "not reported"; no error bars are drawn from prose;
 // - nothing is ranked across comparability groups or across benchmarks; no global score.
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
-const ext = (u, label) => `<a href="${esc(u)}" rel="noopener noreferrer">${esc(label ?? host(u))}</a>`;
+import { createRequire } from 'node:module';
+
+const core = createRequire(import.meta.url)('../assets/atlas-core.js');
+const { esc, ext, axis, axisRow, groupLabel, compareGroup: coreCompare, obsRow, OBS_HEAD, paginate, locate } = core;
+export { paginate as resultPages, locate as resultLocations };
+export const resultsPaths = (atlas) => core.resultsPaths(atlas);
+export const compareGroup = coreCompare;
 const fmtDate = (d) => {
   if (!d) return 'not recorded';
   const [y, m, day] = d.split('-').map(Number);
   return `${day} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`;
 };
-export const fmtValue = (r) => (r.value === null ? 'Not reported' : `${r.value}${r.unit === '%' ? '%' : r.unit ? ` ${r.unit}` : ''}`);
-const pct = (v) => `${Math.max(0, Math.min(100, v))}%`;
+export const fmtValue = core.fmtValue;
+const pct = core.pct;
 
 // Panel structure for the two extracted benchmarks: exact track and version values of the Benchmark Results tab.
 const PAW = { id: 'bm-paw', conditions: [['Nominal', 'nom'], ['Interpolation', 'int'], ['Extrapolation', 'ext']], overall: 'Overall' };
@@ -28,12 +34,6 @@ const settingGlyph = (atlas, key, withLabel = false) => {
   const s = atlas.vocabulary.settings.find((x) => x.key === key);
   return `<span class="set set-${esc(key)}" ${withLabel ? 'aria-hidden="true"' : `role="img" aria-label="${esc(s?.label ?? 'Setting not recorded')}" title="${esc(s?.label ?? '')}"`}></span>${withLabel ? `<span class="set-l">${esc(s?.label)}</span>` : ''}`;
 };
-
-function groupLabel(atlas, g) {
-  const r = atlas.results.find((x) => x.comparability_group === g);
-  const b = atlas.benchmarks.find((x) => x.id === r.benchmark_id);
-  return `${b.name} · ${r.benchmark_version ?? 'version not recorded'} · ${r.track ?? 'track not recorded'} · ${r.metric}`;
-}
 
 // ---------- header: title, coverage strip, counts ----------
 function head(atlas, c) {
@@ -52,15 +52,11 @@ function head(atlas, c) {
 <div class="cov" aria-labelledby="cov-h"><p class="cov-h" id="cov-h">Every resource in the catalogue. <span class="cov-key"><span class="tile-key has" aria-hidden="true"></span> numerical results extracted · <span class="tile-key" aria-hidden="true"></span> awaiting extraction</span></p>
 <ol class="tiles">${tiles}</ol></div>
 <p class="prov">Data as of ${esc(fmtDate(String(atlas.snapshot.exported_at ?? '').slice(0, 10)))}. Results are transcribed from public sources and not independently replicated. Selected results are not complete leaderboards, nor the current state of the art.</p>
-<nav class="views" aria-label="Atlas views"><a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">All observations</a><a href="#resources">All ${n.resources} resources</a></nav>
+<nav class="views" aria-label="Atlas views"><a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">Observations</a><a href="${core.RESULTS_PATH}">All ${n.observations} observations</a><a href="#resources">All ${n.resources} resources</a></nav>
 </header>`;
 }
 
 // ---------- results: PAW and Physics-IQ panels ----------
-const axis = () => `<div class="axis" aria-hidden="true">${[0, 25, 50, 75, 100].map((t) => `<span style="left:${t}%">${t}</span>`).join('')}</div>`;
-// The 0 to 100 scale, in a head row whose columns line up with the value rows below it.
-const axisRow = (cols) => `<div class="pr pr-head" aria-hidden="true"><span class="pr-name"></span>${axis()}${cols.map((c) => `<span class="v">${esc(c)}</span>`).join('')}</div>`;
-
 function pawPanel(atlas) {
   const b = atlas.benchmarks.find((x) => x.id === PAW.id);
   const rows = atlas.results.filter((r) => r.benchmark_id === PAW.id);
@@ -168,6 +164,8 @@ ${groups.map((g) => `<td class="cv">${b.capabilities.includes(g.key) ? `<span cl
 }
 
 // ---------- compare: one comparability group at a time ----------
+// The first group is drawn in the page; the others are built on demand from data/benchmarks/atlas.json by assets/atlas.js
+// with the same function (assets/atlas-core.js). Without JavaScript every group is on the results pages.
 function compareSection(atlas) {
   const groups = [...new Set(atlas.results.map((r) => r.comparability_group))];
   const def = groups[0];
@@ -175,50 +173,31 @@ function compareSection(atlas) {
   return `<section class="atlas-sec" id="compare" aria-labelledby="cmp-h">
 <div class="sec-h"><h2 id="cmp-h">Compare</h2><p>Model configurations side by side only where the benchmark, version, track and metric are the same. Comparability groups are an editorial aid, not proof of equal compute, data or statistical significance. Success percentages from different benchmarks are never compared, and there is no cross-benchmark score: the data does not overlap enough for one.</p></div>
 <label class="pick">Comparison <select id="cmp-group">${opts}</select></label>
-<div id="cmp-out">${compareGroup(atlas, def)}</div>
-${groups.map((g) => `<template id="cmp-${esc(g)}">${compareGroup(atlas, g)}</template>`).join('')}</section>`;
+<div id="cmp-out" aria-live="polite">${compareGroup(atlas, def)}</div>
+<p class="fine cmp-all">All ${groups.length} comparability groups, each with its observations, conditions and sources, are listed on the <a href="${core.RESULTS_PATH}#groups">results pages</a>.</p></section>`;
 }
 
-export function compareGroup(atlas, g) {
-  const rows = atlas.results.filter((r) => r.comparability_group === g);
-  const r0 = rows[0];
-  // Best first within this one group, by the source's direction; a missing value goes last.
-  const key = (r) => (r.value === null ? -Infinity : r0.direction === 'lower' ? -r.value : r.value);
-  const sorted = [...rows].sort((a, z) => key(z) - key(a));
-  const others = atlas.results.filter((r) => r.benchmark_id === r0.benchmark_id && r.comparability_group !== g);
-  const why = (r) => ['benchmark_version', 'track', 'metric', 'unit'].filter((f) => r[f] !== r0[f]).map((f) => ({ benchmark_version: 'version', track: 'track', metric: 'metric', unit: 'unit' })[f]);
-  const listed = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
-  const bname = atlas.benchmarks.find((b) => b.id === r0.benchmark_id)?.name ?? r0.benchmark_id;
-  const reasons = new Map();
-  for (const r of others) { const k = listed(why(r)) || 'comparability group'; reasons.set(k, (reasons.get(k) ?? 0) + 1); }
-  const elsewhere = atlas.results.filter((r) => r.benchmark_id !== r0.benchmark_id).length;
-  return `<p class="cmp-h">${esc(groupLabel(atlas, g))} · ${esc(r0.direction === 'lower' ? 'lower is better' : 'higher is better')} · ${rows.length} configuration${rows.length === 1 ? '' : 's'}</p>
-${rows.length < 2 ? '<p class="empty">Only one configuration in this group: nothing to compare.</p>' : ''}
-<div class="chart cmp">${r0.unit === '%' ? axisRow(['']) : ''}<ol class="prs">${sorted.map((r) => `<li class="pr" data-model="${esc(r.model)}"><span class="pr-name">${esc(r.model)}<small>${esc(r.model_configuration ?? '')}</small></span><div class="track">${r.value === null || r.unit !== '%' ? '' : `<button type="button" class="dot cmp" style="left:${pct(r.value)}" data-res="${esc(r.id)}" aria-label="${esc(r.model)}: ${esc(fmtValue(r))}"></button>`}</div><span class="v">${esc(fmtValue(r))}</span></li>`).join('')}</ol></div>
-<p class="excl"><b>Not in this comparison:</b> ${[...reasons].map(([k, v]) => `${v} other ${esc(bname)} observation${v === 1 ? '' : 's'} with a different ${esc(k)}`).join('; ') || 'no other observation of this benchmark'}; ${elsewhere} observation${elsewhere === 1 ? '' : 's'} of other benchmarks.</p>`;
+// ---------- selected observations; every observation is on the results pages ----------
+// The first observation of up to three comparability groups per resource, in the order of the source table: a sample of
+// what the data looks like, never the best results.
+export const SAMPLE_GROUPS = 3;
+export function sampleResults(atlas) {
+  return atlas.benchmarks.flatMap((b) => core.groupedRows(atlas, b.id).slice(0, SAMPLE_GROUPS).map((g) => g.rows[0]));
 }
-
-// ---------- accessible table of every observation ----------
 function observations(atlas) {
   const name = new Map(atlas.benchmarks.map((b) => [b.id, b.name]));
-  const rows = atlas.results.map((r) => `<tr id="${esc(r.id)}" data-res="${esc(r.id)}" data-bm="${esc(r.benchmark_id)}">
-<th scope="row">${esc(r.model)}<small>${esc(r.model_configuration ?? '')}</small></th>
-<td>${esc(name.get(r.benchmark_id))}<small>${esc(r.benchmark_version ?? 'Version not recorded')}</small></td>
-<td>${esc(r.track ?? 'Not recorded')}</td><td>${esc(r.metric)}</td>
-<td class="num">${esc(fmtValue(r))}<small>${esc(r.direction === 'lower' ? 'lower is better' : 'higher is better')}</small></td>
-<td class="num">${r.n_evals === null ? '<span class="na">Not reported</span>' : esc(r.n_evals)}</td>
-<td>${esc(r.uncertainty ?? 'Not recorded')}</td>
-<td>${esc(r.conditions ?? 'Not recorded')}</td>
-<td>${r.source_url ? ext(r.source_url) : '<span class="na">No link</span>'}<small>${esc(r.source_locator ?? '')}</small></td>
-<td>${esc(fmtDate(r.checked_at))}</td>
-<td><a class="res-link" href="?res=${esc(r.id)}#results" data-res="${esc(r.id)}">${esc(r.id)}</a></td>
-</tr>`).join('');
+  const at = locate(atlas);
+  const pages = paginate(atlas);
+  const sample = sampleResults(atlas);
+  const n = atlas.counts;
   return `<section class="atlas-sec" id="observations" aria-labelledby="obs-h">
-<div class="sec-h"><h2 id="obs-h">All observations</h2><p>Every displayed value with its protocol and source, as a table. ${atlas.counts.observations} source-reported observations from ${atlas.counts.resources_with_results} resources; related observations of one table (such as Poke and Wiggle's Overall and its conditions) are separate rows, not separate evaluations.</p></div>
-<div class="filters"><label class="pick">Benchmark <select id="obs-bm"><option value="">All</option>${[...new Set(atlas.results.map((r) => r.benchmark_id))].map((id) => `<option value="${esc(id)}">${esc(name.get(id))}</option>`).join('')}</select></label></div>
+<div class="sec-h"><h2 id="obs-h">Observations</h2><p>Every value with its protocol and source, as a table. ${n.observations} source-reported observations from ${n.resources_with_results} resources; related observations of one table (such as Poke and Wiggle's Overall and its conditions) are separate rows, not separate evaluations. Below, ${sample.length} selected observations: the first of up to ${SAMPLE_GROUPS} comparability groups of each resource, in the order of its source. They are not the best results and not a leaderboard. Choose a benchmark to see all of its observations here, or open its <a href="${core.RESULTS_PATH}">results pages</a>.</p></div>
+<nav class="res-pages" aria-label="Results pages by resource"><p class="fl">Every observation, one resource at a time</p><ul>${pages.map((r) => `<li><a href="${esc(r.path)}">${esc(r.name)}</a> <span class="cn">${r.total}</span></li>`).join('')}</ul></nav>
+<div class="filters"><label class="pick">Benchmark <select id="obs-bm"><option value="">Selected observations</option>${pages.map((r) => `<option value="${esc(r.benchmark_id)}">${esc(r.name)} (${r.total})</option>`).join('')}</select></label></div>
+<p class="fine obs-note" id="obs-note">Showing ${sample.length} selected observations of ${n.observations}.</p>
 <div class="scroll obs-wrap"><table class="obs" id="obs"><caption class="sr">Source-reported benchmark observations</caption>
-<thead><tr><th scope="col">Model and configuration</th><th scope="col">Benchmark and version</th><th scope="col">Track</th><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">n</th><th scope="col">Uncertainty as published</th><th scope="col">Conditions</th><th scope="col">Source</th><th scope="col">Checked</th><th scope="col">Result ID</th></tr></thead>
-<tbody>${rows}</tbody></table></div></section>`;
+${OBS_HEAD}
+<tbody>${sample.map((r) => obsRow(r, name.get(r.benchmark_id), `${at[r.id]}#${r.id}`)).join('')}</tbody></table></div></section>`;
 }
 
 // ---------- every resource, as a static card (anchor #bm-<id>) ----------
@@ -234,7 +213,7 @@ ${b.key_finding ? `<p class="d-f"><b>Key finding as recorded:</b> ${esc(b.key_fi
 <p class="d-caps">${groups.map((g) => `<span class="chip on">${esc(g.label)}</span>`).join('')}${b.aspects.map((a) => `<span class="chip">${esc(a)}</span>`).join('')}</p>
 <dl class="d-kv">
 ${kv('Evaluates', t(b.evaluates))}${kv('Embodiment', t(b.embodiment))}${kv('Environment', t(b.environment))}${kv('Tasks', t(b.tasks))}${kv('Metrics', t(b.metrics))}${kv('Protocol', t(b.protocol))}${kv('Limitations', t(b.limitations))}
-${kv('Results', b.observations ? `${b.observations} source-reported observations, ${b.models} models, ${b.groups} comparability groups. <a href="?bm=${esc(b.id)}#observations" data-goto-res="${esc(b.id)}">See them</a>` : 'Results not yet added.')}
+${kv('Results', b.observations ? `${b.observations} source-reported observations, ${b.models} models, ${b.groups} comparability groups. <a href="${esc(core.pagePath(core.slugOf(b.id), 1))}" data-goto-res="${esc(b.id)}">See them</a>` : 'Results not yet added.')}
 ${kv('Coverage', t(b.results_coverage))}${kv('Profile', profiles[b.id] ? `<a class="bp-link" href="${esc(profiles[b.id])}">Protocol, task by model results and failures</a>` : null)}
 ${kv('Related datasets', b.related_datasets.length ? b.related_datasets.map((d) => `<a href="/datasets/#${esc(d.id)}">${esc(d.name ?? d.id)}</a>${d.url ? ` (${ext(d.url)})` : ''}`).join(', ') : null)}
 ${kv('Links', links || null)}${kv('Source checked', `${esc(fmtDate(b.checked_at))}${b.source_locator ? ` · ${esc(b.source_locator)}` : ''}`)}${kv('Review', t(b.review_status))}
@@ -262,9 +241,9 @@ function method(atlas) {
 </div></section>`;
 }
 
+// c.dataUrl: the cached public snapshot that assets/atlas.js loads on demand (never embedded in the page).
 export function renderAtlas(atlas, c) {
-  const data = JSON.stringify(atlas).replace(/</g, '\\u003c');
-  return `<div class="atlas" id="atlas">
+  return `<div class="atlas" id="atlas" data-atlas="${esc(c.dataUrl ?? '/data/benchmarks/atlas.json')}">
 ${head(atlas, c)}
 <section class="atlas-sec" id="results" aria-labelledby="res-h">
 <div class="sec-h"><h2 id="res-h">Results</h2><p>What models achieved, on each source's own scale and protocol. Selected source-reported observations: not full leaderboards, not the current state of the art, not replicated by Why Humanoid?. Choose a mark or a model for its conditions and citation.</p></div>
@@ -276,7 +255,48 @@ ${compareSection(atlas)}
 ${observations(atlas)}
 ${resources(atlas, c.profiles ?? {})}
 ${method(atlas)}
-<p class="atlas-error" id="atlas-error" hidden>The interactive views could not start. Every value, condition and source is still in the tables on this page.</p>
-<script type="application/json" id="atlas-data">${data}</script>
+<p class="sr" id="atlas-status" role="status"></p>
+<p class="atlas-error" id="atlas-error" hidden>The interactive views could not load their data. Every value, condition and source is on the <a href="${core.RESULTS_PATH}">results pages</a>.</p>
 </div>`;
+}
+
+// ---------- results pages: every observation exactly once ----------
+const pager = (res, p) => (res.pages.length < 2 ? '' : `<nav class="pager" aria-label="${esc(res.name)} result pages">${p.n > 1 ? `<a href="${esc(res.pages[p.n - 2].path)}" rel="prev">Previous</a>` : '<span class="off">Previous</span>'}<ol>${res.pages.map((q) => `<li>${q.n === p.n ? `<a href="${esc(q.path)}" aria-current="page">${q.n}</a>` : `<a href="${esc(q.path)}">${q.n}</a>`}</li>`).join('')}</ol>${p.n < res.pages.length ? `<a href="${esc(res.pages[p.n].path)}" rel="next">Next</a>` : '<span class="off">Next</span>'}</nav>`);
+
+// The index /benchmarks/results/: every resource with its pages, and every comparability group with the page that holds it.
+export function renderResultsIndex(atlas) {
+  const pages = paginate(atlas);
+  const n = atlas.counts;
+  const groupsOf = (res) => res.pages.flatMap((p) => p.runs.filter((run) => run.from === 0).map((run) => ({ run, p })));
+  return `<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
+<h1>Benchmark results <em>every source-reported observation</em></h1>
+<p class="lede">All ${n.observations} observations of the <a href="/benchmarks/">Robotics Evaluation Atlas</a>, one resource at a time: ${n.resources_with_results} resources, ${n.comparability_groups} comparability groups and ${n.models} model names. Each value is shown on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="note">Values are transcribed from public sources and not independently replicated. Within a page, observations are grouped by comparability group in the order of the source, not ranked; values from different groups or benchmarks are never compared. A missing value reads “Not reported”, never zero.</p>
+<section class="atlas-sec" id="by-resource" aria-labelledby="rr-h"><div class="sec-h"><h2 id="rr-h">By resource</h2></div>
+<div class="scroll"><table class="rr"><caption class="sr">Results pages of each benchmark resource</caption><thead><tr><th scope="col">Resource</th><th scope="col">Observations</th><th scope="col">Comparability groups</th><th scope="col">Pages</th></tr></thead>
+<tbody>${pages.map((res) => `<tr><th scope="row"><a href="${esc(res.path)}">${esc(res.name)}</a></th><td class="num">${res.total}</td><td class="num">${groupsOf(res).length}</td><td>${res.pages.map((p) => `<a href="${esc(p.path)}" aria-label="${esc(`${res.name}, page ${p.n}`)}">${p.n}</a>`).join(' ')}</td></tr>`).join('')}</tbody></table></div></section>
+<section class="atlas-sec" id="groups" aria-labelledby="rg-h"><div class="sec-h"><h2 id="rg-h">Every comparability group</h2><p>A group holds observations with the same benchmark, version, track and metric. Groups are an editorial aid, not proof of equal compute, data or statistical significance.</p></div>
+${pages.map((res) => `<h3 id="g-${esc(res.slug)}">${esc(res.name)}</h3><ul class="rg">${groupsOf(res).map(({ run, p }) => `<li><a href="${esc(p.path)}#grp-${esc(run.group)}">${esc(groupLabel(atlas, run.group))}</a> <span class="cn">${run.size}</span></li>`).join('')}</ul>`).join('\n')}
+</section>`;
+}
+
+// One results page: a resource's observations p.first to p.last, grouped by comparability group.
+export function renderResultsPage(atlas, res, p, profiles = {}) {
+  const b = atlas.benchmarks.find((x) => x.id === res.benchmark_id);
+  const body = p.runs.map((run) => {
+    const r0 = run.rows[0];
+    const cont = run.from > 0 ? ' (continued)' : run.from + run.rows.length < run.size ? ' (continues on the next page)' : '';
+    return `<tbody id="grp-${esc(run.group)}"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">${esc(groupLabel(atlas, run.group))}</span> · ${esc(r0.direction === 'lower' ? 'lower is better' : 'higher is better')} · ${run.size} observation${run.size === 1 ? '' : 's'}${cont}<small>Comparability group ${esc(run.group)} · <a href="/benchmarks/?grp=${esc(run.group)}#compare">Compare in the Atlas</a></small></th></tr>
+${run.rows.map((r) => obsRow(r, b.name, `#${r.id}`)).join('\n')}</tbody>`;
+  }).join('\n');
+  return `<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
+<h1>${esc(b.name)} <em>source-reported results${res.pages.length > 1 ? `, page ${p.n} of ${res.pages.length}` : ''}</em></h1>
+<p class="lede">${res.total} observation${res.total === 1 ? '' : 's'} of ${esc(b.name)} as reported by their sources${res.pages.length > 1 ? `; this page lists ${p.first} to ${p.last}` : ''}. Each value stays on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="note">Grouped by comparability group in the order of the source, not ranked. Values from different groups are never compared, and none is replicated by Why Humanoid?. A missing value reads “Not reported”, never zero. About this resource: <a href="/benchmarks/#${esc(b.id)}">${esc(b.name)} in the Atlas</a>${profiles[b.id] ? ` · <a href="${esc(profiles[b.id])}">benchmark profile</a>` : ''} · <a href="${core.RESULTS_PATH}">all resources</a>.</p>
+${pager(res, p)}
+<nav class="grp-toc" aria-label="Comparability groups on this page"><p class="fl">${p.runs.length} comparability group${p.runs.length === 1 ? '' : 's'} on this page</p><ul>${p.runs.map((run) => `<li><a href="#grp-${esc(run.group)}">${esc(groupLabel(atlas, run.group).replace(`${b.name} · `, ''))}</a> <span class="cn">${run.rows.length}</span></li>`).join('')}</ul></nav>
+<div class="scroll obs-wrap"><table class="obs results" id="obs"><caption class="sr">${esc(b.name)}: source-reported observations ${p.first} to ${p.last} of ${res.total}</caption>
+${OBS_HEAD}
+${body}</table></div>
+${pager(res, p)}`;
 }

@@ -5,13 +5,16 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { JSDOM } from 'jsdom';
 import { benchmarkProfilePath, configKey, profileModel, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
 
 const root = new URL('../', import.meta.url);
 const file = (p) => readFileSync(new URL(p, root), 'utf8');
 const atlas = JSON.parse(file('data/benchmarks/atlas.json'));
+const atlasCore = createRequire(import.meta.url)('../assets/atlas-core.js');
+const located = atlasCore.locate(atlas);
 const specs = readProfileSpecs();
 const aa = specs.find((s) => s.benchmark_id === 'bm-aa-robotics-sim');
 const PATH = '/benchmarks/aa-robotics-sim/';
@@ -67,7 +70,8 @@ test('the generated page: every number is an Atlas observation of the right grou
     const r = byId.get(a.getAttribute('data-res'));
     assert.ok(r, `${a.getAttribute('data-res')} is an Atlas observation`);
     assert.equal(r.benchmark_id, 'bm-aa-robotics-sim');
-    assert.equal(a.getAttribute('href'), `/benchmarks/?res=${r.id}#results`);
+    // Every value links its observation on the static results page that holds it, readable without JavaScript.
+    assert.equal(a.getAttribute('href'), `${located[r.id]}#${r.id}`);
     const shown = Number(a.textContent.split('/')[0]);
     assert.equal(shown, r.value, `${r.id}: shown ${a.textContent} is the Atlas value`);
     if (r.unit === 'episodes') assert.ok(a.textContent.endsWith(`/${r.n_evals}`), `${r.id}: denominator`);
@@ -110,10 +114,19 @@ test('integration: the Atlas links the profile, the sitemap and the registry lis
   assert.deepEqual(links.map((a) => a.getAttribute('href')), [PATH]);
   assert.ok(links[0].closest('#bm-aa-robotics-sim'), 'from the AA-Robotics-Sim entry');
   assert.ok(file('sitemap.xml').includes(`<loc>https://whyhumanoid.com${PATH}</loc>`));
-  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks, [PATH]);
-  // The Atlas keeps its observations, filters, comparison and deep links.
-  assert.equal(atlasPage.querySelectorAll('#obs tbody tr').length, atlas.results.length);
+  // The registry holds the profile and, since 1 Dec 2026, the Atlas results pages, nothing else.
+  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks, [PATH, ...atlasCore.resultsPaths(atlas)]);
+  // The Atlas keeps its observation views, filters, comparison and deep links; every observation is on a results page.
+  assert.ok(atlasPage.querySelectorAll('#obs tbody tr').length > 0);
   for (const id of ['obs-bm', 'cmp-group', 'results', 'compare', 'observations', 'resources']) assert.ok(atlasPage.getElementById(id), id);
+  // Each value link of the profile resolves to a built results page that holds its row.
+  const targets = new Set([...page().querySelectorAll('a[data-res]')].map((a) => a.getAttribute('href')));
+  for (const href of targets) {
+    const [path, id] = href.split('#');
+    assert.ok(existsSync(new URL(`${path.slice(1)}index.html`, root)), `${path} is built`);
+    assert.ok(file(`${path.slice(1)}index.html`).includes(`<tr id="${id}"`), `${href} has its row`);
+  }
+  for (const a of page().querySelectorAll('a[href^="/benchmarks/results/"]:not([data-res])')) assert.equal(a.getAttribute('href'), '/benchmarks/results/aa-robotics-sim/');
 });
 
 // ---------- a second, synthetic benchmark through the same template ----------

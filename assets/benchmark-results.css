@@ -1,0 +1,27 @@
+/* Robotics Evaluation Atlas, results pages and the summary's observation views (1 Dec 2026). Loaded after atlas.css on
+   /benchmarks/ and /benchmarks/results/ only, so the pages that share atlas.css keep their cache key. */
+.obs small.grp{font-family:var(--f-mono);font-size:10.5px;word-break:break-all}
+.obs td.cond{min-width:200px}
+.obs tbody[aria-busy="true"]{opacity:.55}
+.obs-note{margin:0 0 10px}
+.cmp-all{margin-top:10px}
+#cmp-out[aria-busy="true"]{opacity:.55}
+/* Results pages by resource (summary) and the comparability groups on a results page: plain link lists. */
+.res-pages,.grp-toc{margin:0 0 14px}
+.res-pages ul,.grp-toc ul,.rg{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:6px 22px;margin-bottom:18px}
+.obs tr.grp-h th{background:var(--ink-1);border-top:1px solid var(--line-2);color:var(--bone);font-weight:500;position:static}
+.obs tr.grp-h .gl{color:var(--amber-hi)}
+.obs tr.grp-h small{display:block;font-family:var(--f-mono);font-size:11px}
+.results .obs tr:target,.obs.results tr:target{background:var(--amber-3)}
+.obs.results tbody:target tr.grp-h th{border-top-color:var(--amber)}
+/* Numbered pages of a resource's results. */
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0;font-family:var(--f-mono);font-size:12px}
+.pager ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.pager a,.pager .off{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 10px;border:1px solid var(--line-2);color:var(--bone-2);text-decoration:none}
+.pager a[aria-current="page"]{border-color:var(--amber);color:var(--amber-hi)}
+.pager a:hover,.pager a:focus-visible{border-color:var(--amber);color:var(--amber-hi)}
+.pager .off{opacity:.4}
+.results-page h1 em{font-style:normal;color:var(--bone-3);font-size:.6em;display:block}
+.rr td.num{font-family:var(--f-mono)}
+.rr td a{display:inline-block;min-width:28px;min-height:28px;text-align:center}

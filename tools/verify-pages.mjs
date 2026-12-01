@@ -9,6 +9,7 @@
 //   4. The sitemap lists exactly the current pages; retired addresses redirect (without JavaScript) and are not listed;
 //      404.html sends an unknown robot slug with a known id to the current page.
 import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
+import { checkBenchmarkResults } from './check-benchmark-results.mjs';
 import { JSDOM } from 'jsdom';
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -245,21 +246,16 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
     const marks = row ? [...row.querySelectorAll('td.cv .g.on')].length : -1;
     if (marks !== b.capabilities.length) fail(`${p}: ${b.id} shows ${marks} capability marks for ${b.capabilities.length} groups`);
   }
-  if (d.querySelectorAll('#obs tbody tr').length !== atlas.results.length) fail(`${p}: the table does not list every observation`);
-  for (const r of atlas.results) {
-    const tr = d.getElementById(r.id);
-    if (!tr) { fail(`${p}: no table row #${r.id}`); continue; }
-    const val = r.value === null ? 'Not reported' : `${r.value}${r.unit === '%' ? '%' : ''}`;
-    if (!tr.querySelector('td.num')?.textContent.startsWith(val)) fail(`${p}: ${r.id} does not show ${val}`);
-    if (r.source_url && !tr.querySelector(`a[href="${r.source_url}"]`)) fail(`${p}: ${r.id} has no source link`);
-    if (r.value !== null && r.unit === '%' && !d.querySelector(`.panels .dot[data-res="${r.id}"], #cmp-out .dot[data-res="${r.id}"], template`)) fail(`${p}: ${r.id} is not drawn`);
-  }
+  // Since 1 Dec 2026 every observation is on exactly one static results page (/benchmarks/results/…), field by field
+  // identical to the snapshot, and /benchmarks/ embeds neither the dataset nor the full table.
+  const { problems: resultProblems } = checkBenchmarkResults({ atlas });
+  for (const problem of resultProblems) fail(`benchmark results: ${problem}`);
   for (const r of atlas.results) if (r.benchmark_id === 'bm-paw' || r.benchmark_id === 'bm-physics-iq') if (r.value !== null && !d.querySelector(`.panels [data-res="${r.id}"]`)) fail(`${p}: ${r.id} missing from its results panel`);
   const html = read('benchmarks/index.html');
   if (/eligible_task_evidence|Task evaluations? of humanoid/i.test(html)) fail(`${p}: still shows Task Evaluation`);
   if (/docs\.google\.com|drive\.google\.com/.test(html)) fail(`${p}: links a private Google file`);
   if (/class="[^"]*\b(err|whisker)\b/.test(html)) fail(`${p}: draws error bars the data does not have`);
-  if (!d.querySelector('script[src^="/assets/atlas.js?v="]') || !d.querySelector('link[href^="/assets/atlas.css?v="]')) fail(`${p}: atlas assets missing`);
+  if (!d.querySelector('script[src^="/assets/atlas-core.js?v="]') || !d.querySelector('script[src^="/assets/atlas.js?v="]') || !d.querySelector('link[href^="/assets/atlas.css?v="]')) fail(`${p}: atlas assets missing`);
 }
 // Components (23 Nov 2026; complete public listing since 24 Nov 2026): /components/ shows every product at its public
 // fields and the coverage counts; every component id has its address with the public summary; every paid field of a

@@ -3,7 +3,8 @@
 //   node tools/verify-benchmark-profile.mjs --base https://whyhumanoid.com [--shots <dir>]
 // At 320, 390, 768 and 1366 px: no page overflow (wide tables scroll inside their own focusable region), native
 // colours and fonts. Keyboard: the view switch, the matrix value links. ?view=success. Without JavaScript: both matrix
-// views and every table readable, no dead switch. The Atlas keeps its deep link ?bm=…#observations and links back here.
+// views and every table readable, no dead switch. Value links open the observation on its static results page. The Atlas
+// keeps its deep link ?bm=…#observations (loaded on demand) and links back here.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
@@ -73,9 +74,10 @@ for (const width of [320, 390, 768, 1366]) {
   const nav = await p.$$eval('[data-bp-view=success] tbody tr', (trs) => trs.filter((tr) => tr.querySelector('th')?.textContent === 'Warehouse navigation').map((tr) => [...tr.querySelectorAll('td.num')].map((td) => td.textContent.trim())));
   check(JSON.stringify(nav[0]) === JSON.stringify(Array(10).fill('10/10')), 'navigation 10/10 for all ten configurations');
   await p.focus('[data-bp-view=success] td.num a');
-  await Promise.all([p.waitForURL(/\/benchmarks\/\?res=/), p.keyboard.press('Enter')]);
+  await Promise.all([p.waitForURL(/\/benchmarks\/results\/aa-robotics-sim\//), p.keyboard.press('Enter')]);
   await p.waitForLoadState('networkidle');
-  check(/\/benchmarks\/\?res=res-aa-robotics-sim-v01-/.test(p.url()) && await p.isVisible('#res-detail'), `value link opens its observation in the Atlas (${p.url().replace(base, '')})`);
+  const target = await p.evaluate(() => { const t = document.querySelector('tr:target'); return t ? { id: t.id, visible: !!t.offsetParent } : null; });
+  check(/\/benchmarks\/results\/aa-robotics-sim\/(\d+\/)?#res-aa-robotics-sim-v01-/.test(p.url()) && target?.visible && p.url().endsWith(`#${target.id}`), `value link opens its observation on its static results page (${p.url().replace(base, '')})`);
   await p.close();
   const q = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await q.goto(`${base}${PATH}?view=success`, { waitUntil: 'networkidle' });
@@ -100,6 +102,7 @@ for (const width of [320, 390, 768, 1366]) {
   const p = await browser.newPage({ viewport: { width: 1366, height: 900 } });
   await p.goto(`${base}/benchmarks/?bm=bm-aa-robotics-sim#observations`, { waitUntil: 'networkidle' });
   check(await p.inputValue('#obs-bm') === 'bm-aa-robotics-sim', 'Atlas deep link selects AA-Robotics-Sim in the observations');
+  await p.waitForFunction(() => document.querySelectorAll('#obs tbody tr[data-bm="bm-aa-robotics-sim"]').length >= 300, null, { timeout: 15000 }).catch(() => {});
   const shown = await p.$$eval('#obs tbody tr', (trs) => trs.filter((tr) => !tr.hidden && tr.offsetParent !== null).length);
   check(shown === 307, `Atlas deep link shows the 307 AA observations (${shown})`);
   await p.goto(`${base}/benchmarks/#bm-aa-robotics-sim`, { waitUntil: 'networkidle' });

@@ -1,25 +1,49 @@
 /* Robotics Evaluation Atlas (/benchmarks/, 23 Nov 2026). Progressive enhancement over the static page:
    selection and detail (keyboard, touch and pointer alike), filters, Physics-IQ variant and input mode, the
-   comparison picker and shareable URL state (?bm, ?res, ?model, ?grp, ?v, ?m, ?int, ?set, ?cap, ?only). */
+   comparison picker and shareable URL state (?bm, ?res, ?model, ?grp, ?v, ?m, ?int, ?set, ?cap, ?only, and the
+   former table anchors #res-…). Since 1 Dec 2026 the page embeds no dataset: views that need observations load the
+   cached public snapshot data/benchmarks/atlas.json once, on demand, and build their markup with assets/atlas-core.js,
+   the same functions as the static pages. Every observation stays readable without JavaScript on /benchmarks/results/. */
 (function () {
   'use strict';
   var root = document.getElementById('atlas');
-  if (!root) return;
-  var atlas;
-  try { atlas = JSON.parse(document.getElementById('atlas-data').textContent); } catch (e) {
-    var err = document.getElementById('atlas-error'); if (err) err.hidden = false; return;
-  }
+  var core = window.WHAtlas;
+  if (!root || !core) return;
   var $ = function (s, el) { return (el || root).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var esc = core.esc, fmtDate = core.fmtDate, fmtValue = core.fmtValue;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow = function () { return !matchMedia('(min-width:1120px)').matches; };
-  var byId = {}; atlas.results.forEach(function (r) { byId[r.id] = r; });
-  var bench = {}; atlas.benchmarks.forEach(function (b) { bench[b.id] = b; });
-  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var fmtDate = function (d) { if (!d) return 'not recorded'; var p = d.split('-').map(Number); return p[2] + ' ' + MONTHS[p[1] - 1] + ' ' + p[0]; };
-  var fmtValue = function (r) { return r.value === null ? 'Not reported' : r.value + (r.unit === '%' ? '%' : r.unit ? ' ' + r.unit : ''); };
   var link = function (u, label) { return u ? '<a href="' + esc(u) + '" rel="noopener noreferrer">' + esc(label || u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>' : '<span class="na">No link</span>'; };
+
+  // ---------- the snapshot, loaded once and only when a view needs it ----------
+  var atlas = null, loading = null, byId = {}, bench = {}, at = {};
+  var status = $('#atlas-status');
+  function say(t) { if (status) status.textContent = t; }
+  function data() {
+    if (atlas) return Promise.resolve(atlas);
+    if (!loading) {
+      say('Loading benchmark results…');
+      root.setAttribute('aria-busy', 'true');
+      loading = fetch(root.getAttribute('data-atlas') || '/data/benchmarks/atlas.json', { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (a) {
+          atlas = a;
+          a.results.forEach(function (r) { byId[r.id] = r; });
+          a.benchmarks.forEach(function (b) { bench[b.id] = b; });
+          at = core.locate(a);
+          root.removeAttribute('aria-busy'); say('');
+          return a;
+        }, function (e) {
+          loading = null; root.removeAttribute('aria-busy'); say('');
+          var err = $('#atlas-error'); if (err) err.hidden = false;
+          throw e;
+        });
+    }
+    return loading;
+  }
+  // Runs fn once the snapshot is loaded; a failed load leaves the static page as it is and shows the error note.
+  function later(fn) { return function () { var args = arguments; return data().then(function () { return fn.apply(null, args); }, function () {}); }; }
 
   // ---------- URL state ----------
   var params = new URLSearchParams(location.search);
@@ -52,7 +76,7 @@
       ['Checked', esc(fmtDate(r.checked_at)) + ' <span class="na">(transcription and source check, not a replication)</span>'],
       ['Evidence', esc(r.evidence_status || 'Not recorded')],
       ['Limitations', esc(r.limitations || 'Not recorded')],
-      ['Result ID', '<a class="perma" href="?res=' + esc(r.id) + '#results">' + esc(r.id) + '</a>'],
+      ['Result ID', '<a class="perma" href="?res=' + esc(r.id) + '#results">' + esc(r.id) + '</a>' + (at[r.id] ? ' · <a href="' + esc(at[r.id] + '#' + r.id) + '">on its results page</a>' : '')],
     ]);
   }
   function openDetail(html) {
@@ -65,10 +89,10 @@
     $$('.pr.sel, .obs tr.sel').forEach(function (x) { x.classList.remove('sel'); });
     sel.forEach(function (id) {
       $$('.dot[data-res="' + id + '"]').forEach(function (d) { d.setAttribute('aria-pressed', 'true'); var row = d.closest('.pr'); if (row) row.classList.add('sel'); });
-      var tr = document.getElementById(id); if (tr) tr.classList.add('sel');
+      var tr = document.getElementById(id); if (tr && tr.tagName === 'TR') tr.classList.add('sel');
     });
   }
-  function selectResult(id, fromUrl) {
+  var selectResult = later(function (id, fromUrl) {
     var r = byId[id]; if (!r) return;
     var b = bench[r.benchmark_id];
     var same = atlas.results.filter(function (x) { return x.model === r.model && x.benchmark_id === r.benchmark_id && x.id !== r.id; });
@@ -77,8 +101,8 @@
     mark([id]);
     params.delete('model'); setParam('res', id);
     if (!fromUrl) reveal(resDetail);
-  }
-  function selectModel(name, fromUrl) {
+  });
+  var selectModel = later(function (name, fromUrl) {
     var rows = atlas.results.filter(function (x) { return x.model === name; });
     if (!rows.length) return;
     var html = '<p class="d-k">Model · every displayed observation</p><h3 class="d-t">' + esc(name) + '</h3><p class="d-note">Each value belongs to its own benchmark, version, track and conditions. They are listed, not combined: there is no cross-benchmark score.</p><ul class="obs-list">' +
@@ -87,7 +111,7 @@
     mark(rows.map(function (r) { return r.id; }));
     params.delete('res'); setParam('model', name);
     if (!fromUrl) reveal(resDetail);
-  }
+  });
   function closeResult() {
     resDetail.hidden = true; resDetail.innerHTML = ''; mark([]);
     params.delete('res'); setParam('model', null);
@@ -121,11 +145,12 @@
     i.addEventListener('change', function () { setPiq(($('#panel-piq input[name="piq-v"]:checked') || {}).value, ($('#panel-piq input[name="piq-m"]:checked') || {}).value); });
   });
 
-  // ---------- landscape: selection and filters ----------
+  // ---------- landscape: selection and filters (static cards; no data needed) ----------
   var aside = $('#bm-detail'), hint = aside ? aside.innerHTML : '';
+  var card = function (id) { var c = id && document.getElementById(id); return c && c.classList.contains('res-card') ? c : null; };
   function selectBench(id, fromUrl) {
-    var card = document.getElementById(id); if (!card || !aside || !bench[id]) return;
-    aside.innerHTML = '<button type="button" class="d-close">Close</button>' + $('.res-body', card).innerHTML;
+    var c = card(id); if (!c || !aside) return;
+    aside.innerHTML = '<button type="button" class="d-close">Close</button>' + $('.res-body', c).innerHTML;
     $('.d-close', aside).addEventListener('click', closeBench);
     $$('#matrix tr.sel, .tile[aria-current]').forEach(function (x) { x.classList.remove('sel'); x.removeAttribute('aria-current'); });
     var row = document.getElementById('row-' + id); if (row) row.classList.add('sel');
@@ -143,7 +168,7 @@
     var a = e.target.closest('a.bm-sel, a.tile');
     if (a) { e.preventDefault(); var id = a.getAttribute('data-bm'); selectBench(id); if (a.classList.contains('tile')) reveal(document.getElementById('row-' + id)); return; }
     var g = e.target.closest('[data-goto-res]');
-    if (g) { e.preventDefault(); var id = g.getAttribute('data-goto-res'); setObs(id); setParam('bm', id); var p = $('#observations'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+    if (g) { e.preventDefault(); var bid = g.getAttribute('data-goto-res'); setParam('bm', bid); setObs(bid); var p = $('#observations'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
   });
   var filt = { set: params.get('set'), cap: params.get('cap'), only: params.get('only') === '1' };
   var onlyRes = $('#only-res'), clearF = $('.clear-f');
@@ -167,20 +192,42 @@
   if (onlyRes) onlyRes.addEventListener('change', function () { filt.only = onlyRes.checked; applyFilters(); });
   if (clearF) clearF.addEventListener('click', function () { filt = { set: null, cap: null, only: false }; applyFilters(); });
 
-  // ---------- compare: swap the pre-rendered group ----------
+  // ---------- compare: one group, built on demand with the static page's function ----------
   var cmpSel = $('#cmp-group'), cmpOut = $('#cmp-out');
+  var hasGroup = function (g) { return !!cmpSel && Array.prototype.some.call(cmpSel.options, function (o) { return o.value === g; }); };
+  var cmpWanted = null;
   function setGroup(g, user) {
-    var t = document.getElementById('cmp-' + g); if (!t || !cmpOut) return;
-    cmpOut.innerHTML = t.innerHTML; if (cmpSel) cmpSel.value = g;
-    setParam('grp', g === (cmpSel && cmpSel.options[0] && cmpSel.options[0].value) && !user ? null : g);
+    if (!hasGroup(g) || !cmpOut) return Promise.resolve();
+    cmpWanted = g; cmpSel.value = g;
+    cmpOut.setAttribute('aria-busy', 'true');
+    return data().then(function () {
+      if (cmpWanted !== g) return;
+      cmpOut.innerHTML = core.compareGroup(atlas, g);
+      cmpOut.removeAttribute('aria-busy');
+      setParam('grp', g === (cmpSel.options[0] && cmpSel.options[0].value) && !user ? null : g);
+    }, function () { cmpOut.removeAttribute('aria-busy'); });
   }
   if (cmpSel) cmpSel.addEventListener('change', function () { setGroup(cmpSel.value, true); });
 
-  // ---------- observations table: filter by benchmark ----------
-  var obsSel = $('#obs-bm');
+  // ---------- observations table: the selection, or every observation of one benchmark ----------
+  var obsSel = $('#obs-bm'), obsBody = $('#obs tbody'), obsNote = $('#obs-note');
+  var sampleHtml = obsBody ? obsBody.innerHTML : '', sampleNote = obsNote ? obsNote.innerHTML : '';
+  var obsWanted = '';
   function setObs(id) {
-    $$('#obs tbody tr').forEach(function (tr) { tr.hidden = !!id && tr.getAttribute('data-bm') !== id; });
-    if (obsSel) obsSel.value = id || '';
+    obsWanted = id || '';
+    if (obsSel) obsSel.value = obsWanted;
+    if (!obsBody) return Promise.resolve();
+    if (!obsWanted) { obsBody.innerHTML = sampleHtml; if (obsNote) obsNote.innerHTML = sampleNote; return Promise.resolve(); }
+    obsBody.setAttribute('aria-busy', 'true');
+    return data().then(function () {
+      if (obsWanted !== id || !bench[id]) return;
+      var b = bench[id];
+      var rows = atlas.results.filter(function (r) { return r.benchmark_id === id; });
+      obsBody.innerHTML = rows.map(function (r) { return core.obsRow(r, b.name, at[r.id] + '#' + r.id); }).join('');
+      obsBody.removeAttribute('aria-busy');
+      if (obsNote) obsNote.innerHTML = 'Showing all ' + rows.length + ' observations of ' + esc(b.name) + ', in the order of the source. Also on its <a href="' + esc(core.pagePath(core.slugOf(id), 1)) + '">results pages</a>.';
+      say(rows.length + ' observations of ' + b.name + ' shown.');
+    }, function () { obsBody.removeAttribute('aria-busy'); });
   }
   if (obsSel) obsSel.addEventListener('change', function () { setObs(obsSel.value); setParam('bm', obsSel.value || null); });
 
@@ -188,14 +235,18 @@
   setInt(params.get('int') === '1');
   setPiq(params.get('v'), params.get('m'));
   applyFilters();
-  if (params.get('grp') && document.getElementById('cmp-' + params.get('grp'))) setGroup(params.get('grp'), true);
-  if (params.get('bm') && bench[params.get('bm')]) selectBench(params.get('bm'), true);
-  if (params.get('bm') && bench[params.get('bm')]) setObs(params.get('bm'));
-  if (params.get('res') && byId[params.get('res')]) {
-    var r = byId[params.get('res')];
-    // Show the facet that holds the chosen Physics-IQ value.
-    if (r.benchmark_id === 'bm-physics-iq') setPiq(r.benchmark_version === 'Verified' ? 'verified' : 'original', params.get('m'));
-    selectResult(r.id, true);
+  if (params.get('grp')) setGroup(params.get('grp'), true);
+  if (card(params.get('bm'))) { selectBench(params.get('bm'), true); setObs(params.get('bm')); }
+  // The table rows of /benchmarks/ were addressable as #<result id> until 1 Dec 2026: those links open the observation.
+  var hashRes = /^#res-[a-z0-9-]+$/.test(location.hash) && !document.getElementById(location.hash.slice(1)) ? location.hash.slice(1) : null;
+  var resId = params.get('res') || hashRes;
+  if (resId) {
+    data().then(function () {
+      var r = byId[resId]; if (!r) return;
+      // Show the facet that holds the chosen Physics-IQ value.
+      if (r.benchmark_id === 'bm-physics-iq') setPiq(r.benchmark_version === 'Verified' ? 'verified' : 'original', params.get('m'));
+      return selectResult(r.id, !hashRes);
+    }, function () {});
   } else if (params.get('model')) selectModel(params.get('model'), true);
   root.classList.add('js');
 })();

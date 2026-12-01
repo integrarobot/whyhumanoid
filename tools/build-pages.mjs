@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { buildData } from './build-site.mjs';
 import { PAGE_FIELDS, catalogueIndex, previewGraph } from './relations.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
-import { renderAtlas } from './atlas-view.mjs';
+import { renderAtlas, renderResultsIndex, renderResultsPage, resultPages, resultsPaths } from './atlas-view.mjs';
 import { benchmarkProfilePath, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
 import { renderDataAtlas } from './data-atlas-view.mjs';
 import { componentsModel, renderComponentsCategory, renderLockedPage, renderProductPage, robotComponentsList } from './components-view.mjs';
@@ -978,13 +978,49 @@ function benchmarksCategory() {
   const n = atlas.counts;
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
 <article class="entity atlas-page">
-${renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles: profileLinks() })}`;
+${renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles: profileLinks(), dataUrl: `/data/benchmarks/atlas.json?v=${assetVersion('data/benchmarks/atlas.json')}` })}`;
   return catPage(c, null, body, `Robotics Evaluation Atlas: what ${n.resources} robotics benchmark resources test, ${n.observations} source-reported model results from ${n.resources_with_results} of them, and where evidence is still missing. Free.`, {
     title: 'Robotics Evaluation Atlas: what robotics benchmarks test and what models achieve · Why Humanoid?',
-    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n`,
-    tail: `\n<script src="/assets/atlas.js?v=${assetVersion('assets/atlas.js')}" defer></script>`,
+    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n`,
+    tail: `\n<script src="/assets/atlas-core.js?v=${assetVersion('assets/atlas-core.js')}" defer></script>\n<script src="/assets/atlas.js?v=${assetVersion('assets/atlas.js')}" defer></script>`,
     wide: true,
   });
+}
+
+// Benchmark results pages (1 Dec 2026): every observation of the Atlas on exactly one static page, crawlable and readable
+// without JavaScript, /benchmarks/results/ and /benchmarks/results/<resource>/[<n>/] (assets/atlas-core.js paginates), so
+// /benchmarks/ itself stays a summary and embeds no dataset.
+export const benchmarkResultsPaths = () => resultsPaths(read('data/benchmarks/atlas.json'));
+function benchmarkResultsPages() {
+  const atlas = read('data/benchmarks/atlas.json');
+  const n = atlas.counts;
+  const out = new Map();
+  const head = `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n`;
+  out.set('benchmarks/results/index.html', page({
+    title: 'Benchmark results: every source-reported observation of the Robotics Evaluation Atlas · Why Humanoid?',
+    description: clip(`All ${n.observations} source-reported robotics benchmark observations from ${n.resources_with_results} resources, with values on each source's scale, conditions, comparability groups and citations. Free.`),
+    path: '/benchmarks/results/', section: 'benchmarks', wide: true, head,
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, 'Results']])}
+<article class="entity atlas-page results-page">
+${renderResultsIndex(atlas)}
+</article>`,
+  }));
+  const profiles = profileLinks();
+  for (const res of resultPages(atlas)) {
+    for (const p of res.pages) {
+      const paged = res.pages.length > 1 ? `, page ${p.n} of ${res.pages.length}` : '';
+      out.set(`${p.path.slice(1)}index.html`, page({
+        title: `${res.name} benchmark results${paged}: source-reported observations · Why Humanoid?`,
+        description: clip(`${res.total} source-reported ${res.name} benchmark observations${res.pages.length > 1 ? ` (${p.first} to ${p.last} on this page)` : ''}, with values on the source's scale, conditions, comparability groups and citations. Free.`),
+        path: p.path, section: 'benchmarks', wide: true, head,
+        body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], ['/benchmarks/results/', 'Results'], [null, res.pages.length > 1 ? `${res.name}, page ${p.n}` : res.name]])}
+<article class="entity atlas-page results-page">
+${renderResultsPage(atlas, res, p, profiles)}
+</article>`,
+      }));
+    }
+  }
+  return out;
 }
 
 // Benchmark profiles (Javier, 30 Nov 2026): one page per reviewed benchmark at /benchmarks/<slug>/, built only from the
@@ -1394,7 +1430,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model)];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model)];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 function sitemap(model) {
@@ -1450,6 +1486,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('datasets/index.html', datasetsCategory());
   files.set('benchmarks/index.html', benchmarksCategory(model));
   for (const [f, html] of benchmarkProfilePages()) files.set(f, html);
+  for (const [f, html] of benchmarkResultsPages()) files.set(f, html);
   files.set('investment/index.html', investmentCategory(model));
   files.set('other-robots/index.html', otherRobotsCategory(model));
   for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
@@ -1489,7 +1526,8 @@ export function buildPages(registry = readRegistry()) {
   // Wiki addresses (30 Nov 2026): append-only too; a withdrawn article keeps answering with a retired page.
   next.wiki = [...new Set([...(registry.wiki ?? []), ...wikiUrls(wiki)])];
   // Benchmark profiles (30 Nov 2026): append-only; a withdrawn profile keeps answering with a retired page.
-  next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths()])];
+  // Benchmark results pages (1 Dec 2026) join the same list: a page that the pagination no longer needs points to the index.
+  next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths(), ...benchmarkResultsPaths()])];
   next.safety = [...new Set([...(registry.safety ?? []), ...safetyPaths(safetySnapshot())])];
   // Other Robots atlas (1 Dec 2026): model and workflow slugs per OR id, and every section page, append-only.
   next.other_robot_atlas = Object.fromEntries(Object.entries(registry.other_robot_atlas ?? {}).map(([id, v]) => [id, [...v]]));
@@ -1572,7 +1610,7 @@ export function buildPages(registry = readRegistry()) {
   }
   for (const path of next.software) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'software profile'));
   for (const path of next.wiki) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'wiki article'));
-  for (const path of next.benchmarks) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'benchmark profile'));
+  for (const path of next.benchmarks) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, path.startsWith('/benchmarks/results/') ? redirectPage('/benchmarks/results/', 'the benchmark results') : gonePage(path, 'benchmark profile'));
   for (const path of next.safety) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'safety page'));
   for (const path of next.other_robot_pages) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'other robot'));
   for (const key of Object.keys(moves)) if (otherByKey.has(key)) throw new Error(`other-robots move ${key}: the entry is still listed in Other Robots`);

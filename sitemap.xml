@@ -22,6 +22,52 @@
   <url><loc>https://whyhumanoid.com/software/openpi/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://whyhumanoid.com/simulators/compare/isaac-sim-vs-genesis/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://whyhumanoid.com/benchmarks/aa-robotics-sim/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/libero/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/libero/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/calvin/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/calvin/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/calvin/3/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/calvin/4/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/roboeval/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/roboarena/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/polaris/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/realm/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/physics-iq/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robodojo/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robodojo/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robodojo/3/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/paw/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robocolosseum/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robocolosseum/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/molmospaces/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/molmospaces/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/molmospaces/3/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/molmospaces/4/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/molmospaces/5/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/molmospaces/6/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/molmospaces/7/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/spatialbench/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/rlbench/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/simpler/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/simpler/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/maniskill3/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/vlabench/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robotwin2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/behavior1k/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/behavior1k/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/gensim2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/openeqa/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoidbench/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoidbench/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/arnold/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/wgo-bench/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robometerbench/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/roborewardbench/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/aa-robotics-sim/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/aa-robotics-sim/2/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/aa-robotics-sim/3/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/aa-robotics-sim/4/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://whyhumanoid.com/simulators/mujoco/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://whyhumanoid.com/simulators/newton/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://whyhumanoid.com/simulators/isaac-sim/</loc><lastmod>2026-12-01</lastmod></url>

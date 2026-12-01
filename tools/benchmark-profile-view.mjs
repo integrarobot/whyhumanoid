@@ -10,6 +10,13 @@
 // The pilot is AA-Robotics-Sim; tools/test-benchmark-profile.mjs proves a second, synthetic benchmark renders too.
 
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+// The static results page of each Atlas observation (assets/atlas-core.js): every cited value links there, readable
+// without JavaScript, instead of to a view of /benchmarks/ that loads the whole snapshot.
+const atlasCore = createRequire(import.meta.url)('../assets/atlas-core.js');
+let located = {};
+const resultsOf = (bm) => atlasCore.pagePath(atlasCore.slugOf(bm.id), 1);
 
 const root = new URL('../', import.meta.url);
 export const PROFILE_SPECS = 'tools/benchmark-profiles.json';
@@ -98,7 +105,8 @@ export function profileModel(atlas, spec) {
 // ---------- rendering ----------
 const fmtNumber = (v, decimals) => (decimals == null ? String(v) : Number(v).toFixed(decimals));
 const isCount = (r) => r.unit === 'episodes';
-const resLink = (r, inner) => `<a href="/benchmarks/?res=${esc(r.id)}#results" data-res="${esc(r.id)}" title="${esc(`${r.metric}. Source: ${r.source_locator ?? host(r.source_url)}. Result ${r.id}`)}">${inner}</a>`;
+const resHref = (r) => (located[r.id] ? `${located[r.id]}#${r.id}` : `/benchmarks/?res=${r.id}#results`);
+const resLink = (r, inner) => `<a href="${esc(resHref(r))}" data-res="${esc(r.id)}" title="${esc(`${r.metric}. Source: ${r.source_locator ?? host(r.source_url)}. Result ${r.id}`)}">${inner}</a>`;
 const notReported = '<span class="bp-na">Not reported</span>';
 const measureLabel = (r) => r ? `${r.metric} (${r.unit})` : 'Not reported';
 const scoreValue = (r, decimals) => `${resLink(r, esc(fmtNumber(r.value, decimals)))}<span class="bp-of"> ${esc(r.unit)}</span>`;
@@ -173,7 +181,7 @@ function matrixSection(m) {
   if (!m.tasks.length) return '';
   return `<section class="bp-sec" id="matrix" aria-labelledby="h-matrix">
 <h2 id="h-matrix">Task by model configuration</h2>
-<p>${m.tasks.length} tasks × ${m.columns.length} model configurations. Each cell shows a source-reported observation and its own sample size. Select a value to open it, with its conditions and citation, in the <a href="/benchmarks/?bm=${esc(m.bm.id)}#observations">Atlas</a>. Two settings of one model are separate columns. A missing observation reads “Not reported”; 0 is an observed result.</p>
+<p>${m.tasks.length} tasks × ${m.columns.length} model configurations. Each cell shows a source-reported observation and its own sample size. Select a value to open it, with its conditions and citation, on the Atlas <a href="${esc(resultsOf(m.bm))}">results pages</a>. Two settings of one model are separate columns. A missing observation reads “Not reported”; 0 is an observed result.</p>
 <div class="bp-switch" role="group" aria-label="Matrix view" hidden><button type="button" data-bp-show="score" aria-pressed="true">Mean score</button><button type="button" data-bp-show="success" aria-pressed="false">Full successes</button></div>
 ${matrixTable(m, 'score')}
 ${matrixTable(m, 'success')}
@@ -213,18 +221,19 @@ function coverageSection(m) {
   const groups = [...new Set(other.map((r) => r.track ?? r.metric))];
   return `<section class="bp-sec" id="coverage" aria-labelledby="h-coverage">
 <h2 id="h-coverage">Coverage of this profile</h2>
-<p>This page shows ${m.used.size} of the ${m.results.length} ${esc(m.bm.name)} observations in the Atlas.${other.length ? ` The other ${other.length} (${esc(groups.join(', '))}) are in the <a href="/benchmarks/?bm=${esc(m.bm.id)}#observations">Atlas observations</a>.` : ''}${m.gaps.length ? ` Selected but not in the Atlas: ${esc(m.gaps.map((g) => g.group).join(', '))}; shown as “Not reported”.` : ''} Reported values are as published by ${esc(host(m.bm.source_url ?? m.bm.url))}, not replicated by Why Humanoid?.</p>
+<p>This page shows ${m.used.size} of the ${m.results.length} ${esc(m.bm.name)} observations in the Atlas.${other.length ? ` The other ${other.length} (${esc(groups.join(', '))}) are on the Atlas <a href="${esc(resultsOf(m.bm))}">results pages</a>.` : ''}${m.gaps.length ? ` Selected but not in the Atlas: ${esc(m.gaps.map((g) => g.group).join(', '))}; shown as “Not reported”.` : ''} Reported values are as published by ${esc(host(m.bm.source_url ?? m.bm.url))}, not replicated by Why Humanoid?.</p>
 </section>`;
 }
 
 export function renderBenchmarkProfile(atlas, spec) {
   const m = profileModel(atlas, spec);
   if (m.problems.length) throw new Error(`Benchmark profile ${spec.slug}: ${m.problems.join('; ')}`);
+  located = atlasCore.locate(atlas);
   const { bm } = m;
   const html = `<p class="kicker">Benchmark profile · ${esc(spec.version ?? bm.name)}<span class="badge">Free</span></p>
 <h1>${esc(bm.name)}</h1>
 <p class="lede">${esc(spec.summary)}</p>
-<p class="note">Source: <a href="${esc(bm.source_url ?? bm.url)}" rel="noopener noreferrer">${esc(bm.name)}, ${esc(host(bm.source_url ?? bm.url))}</a>. Reported results below link to observations in the <a href="/benchmarks/?bm=${esc(bm.id)}#observations">Robotics Evaluation Atlas</a>, and derived counts are labelled. Why Humanoid? did not rerun the benchmark. Checked ${esc(longDate(bm.checked_at))}.</p>
+<p class="note">Source: <a href="${esc(bm.source_url ?? bm.url)}" rel="noopener noreferrer">${esc(bm.name)}, ${esc(host(bm.source_url ?? bm.url))}</a>. Reported results below link to their observations on the <a href="${esc(resultsOf(bm))}">results pages</a> of the Robotics Evaluation Atlas, and derived counts are labelled. Why Humanoid? did not rerun the benchmark. Checked ${esc(longDate(bm.checked_at))}.</p>
 <nav class="bp-toc" aria-label="On this page"><a href="#protocol">Protocol</a>${m.tasks.length ? '<a href="#matrix">Task by model</a>' : ''}${m.outcomes ? '<a href="#outcomes">Outcomes and failures</a>' : ''}<a href="#coverage">Coverage</a><a href="/benchmarks/#${esc(bm.id)}">In the Atlas</a></nav>
 ${protocolSection(m)}
 ${matrixSection(m)}

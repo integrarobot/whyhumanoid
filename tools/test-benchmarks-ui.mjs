@@ -1,54 +1,169 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { JSDOM } from 'jsdom';
-import { renderAtlas } from './atlas-view.mjs';
+import { renderAtlas, renderResultsPage, renderResultsIndex, resultPages, sampleResults } from './atlas-view.mjs';
+import { checkBenchmarkResults, rowProblems, SUMMARY_MAX_BYTES, SUMMARY_MAX_ROWS } from './check-benchmark-results.mjs';
 
-const atlas = JSON.parse(readFileSync(new URL('../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
-const html = renderAtlas(atlas, { index: 7, total: 10, badge: ' Free' });
-const script = readFileSync(new URL('../assets/atlas.js', import.meta.url), 'utf8');
+const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const atlasText = read('data/benchmarks/atlas.json');
+const atlas = JSON.parse(atlasText);
+const core = createRequire(import.meta.url)('../assets/atlas-core.js');
+const DATA_URL = '/data/benchmarks/atlas.json?v=test';
+const html = renderAtlas(atlas, { index: 7, total: 10, badge: ' Free', dataUrl: DATA_URL });
+const coreScript = read('assets/atlas-core.js');
+const script = read('assets/atlas.js');
 const rowsFor = (id) => atlas.results.filter((r) => r.benchmark_id === id);
-function enhanced(url = 'https://whyhumanoid.com/benchmarks/', width = 1440) {
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const settle = async () => { for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); };
+// The page with its scripts; fetch serves the public snapshot (or fails) and counts its calls.
+function enhanced(url = 'https://whyhumanoid.com/benchmarks/', width = 1440, { fail = false } = {}) {
   const dom = new JSDOM(html, { runScripts: 'outside-only', url });
   dom.window.matchMedia = (query) => ({ matches: query.includes('min-width:1120px') ? width >= 1120 : false, addListener() {}, removeListener() {} });
   dom.window.HTMLElement.prototype.scrollIntoView = function () { this.dataset.scrolled = 'true'; };
+  dom.fetches = [];
+  dom.window.fetch = (u) => { dom.fetches.push(String(u)); return fail ? Promise.resolve({ ok: false, status: 503 }) : Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(atlasText)) }); };
+  dom.window.eval(coreScript);
   dom.window.eval(script);
   return dom;
 }
 const visible = (d) => [...d.querySelectorAll('#obs tbody tr')].filter((r) => !r.hidden);
 
-test('without JavaScript every observation, condition and source remains readable, with native units and resource coverage', () => {
-  const dom = new JSDOM(html);
-  const d = dom.window.document;
-  assert.equal(d.querySelectorAll('#obs tbody tr').length, atlas.counts.observations);
-  assert.equal(d.querySelectorAll('#obs tbody tr[hidden]').length, 0);
+test('the summary embeds no dataset and no full table, and stays under its size limit', () => {
+  assert.ok(Buffer.byteLength(html) < SUMMARY_MAX_BYTES, `${Buffer.byteLength(html)} bytes`);
+  assert.doesNotMatch(html, /type="application\/json"|id="atlas-data"/, 'no inline JSON');
+  assert.doesNotMatch(html, /<template id="cmp-/, 'no pre-rendered comparisons');
+  const d = new JSDOM(html).window.document;
+  assert.equal(d.getElementById('atlas').dataset.atlas, DATA_URL, 'the cached public snapshot is named for on-demand loading');
+  const rows = d.querySelectorAll('#obs tbody tr');
+  assert.equal(rows.length, sampleResults(atlas).length);
+  assert.ok(rows.length <= SUMMARY_MAX_ROWS && rows.length < atlas.results.length / 10, `${rows.length} rows up front`);
+  // At most three comparability groups per resource, the first observation of each, in source order.
   for (const b of atlas.benchmarks) {
-    const link = d.querySelector(`#${b.id} [data-goto-res]`);
-    assert.equal(link?.getAttribute('href'), `?bm=${b.id}#observations`, `${b.name}: fallback link targets its observations`);
-    assert.match(d.querySelector(`#${b.id} .res-body`).textContent, /Coverage/);
+    const shown = [...rows].filter((r) => r.dataset.bm === b.id);
+    const groups = core.groupedRows(atlas, b.id);
+    assert.equal(shown.length, Math.min(3, groups.length), b.id);
+    shown.forEach((tr, i) => assert.equal(tr.id, groups[i].rows[0].id));
   }
+  const elements = d.querySelectorAll('body *').length;
+  assert.ok(elements < 8000, `${elements} elements in the summary`);
+});
+
+test('without JavaScript every resource, its results pages and each selected observation are reachable by links', () => {
+  const d = new JSDOM(html).window.document;
+  const at = core.locate(atlas);
+  for (const b of atlas.benchmarks) {
+    const path = `/benchmarks/results/${b.id.replace(/^bm-/, '')}/`;
+    assert.equal(d.querySelector(`#${b.id} [data-goto-res]`)?.getAttribute('href'), path, `${b.name}: See them opens its results pages`);
+    assert.match(d.querySelector(`#${b.id} .res-body`).textContent, /Coverage/);
+    assert.ok(d.querySelector(`.res-pages a[href="${path}"]`), `${b.name}: listed among the results pages`);
+  }
+  for (const tr of d.querySelectorAll('#obs tbody tr')) {
+    const r = atlas.results.find((x) => x.id === tr.id);
+    assert.equal(tr.querySelector('a.res-link').getAttribute('href'), `${at[r.id]}#${r.id}`, `${r.id}: links its static results page`);
+    assert.deepEqual(rowProblems(tr, r, atlas.benchmarks.find((b) => b.id === r.benchmark_id).name, { grouped: false }), []);
+  }
+  assert.ok(d.querySelector('.views a[href="/benchmarks/results/"]'), 'the views link every observation');
+  assert.ok(d.querySelector('.cmp-all a[href="/benchmarks/results/#groups"]'), 'every comparability group is reachable without JavaScript');
+  // The default comparison is drawn in the page; it is the same markup the browser builds on demand.
+  assert.equal(d.getElementById('cmp-out').innerHTML, core.compareGroup(atlas, atlas.results[0].comparability_group));
+});
+
+test('pagination puts every observation on exactly one page, groups whole, pages within their size', () => {
+  const pages = resultPages(atlas);
+  const ids = pages.flatMap((res) => res.pages.flatMap((p) => p.runs.flatMap((run) => run.rows.map((r) => r.id))));
+  assert.equal(ids.length, atlas.results.length);
+  assert.deepEqual([...ids].sort(), atlas.results.map((r) => r.id).sort());
+  const paths = pages.flatMap((res) => res.pages.map((p) => p.path));
+  assert.equal(new Set(paths).size, paths.length);
+  assert.deepEqual(core.resultsPaths(atlas), ['/benchmarks/results/', ...paths]);
+  for (const res of pages) {
+    assert.equal(res.total, rowsFor(res.benchmark_id).length);
+    for (const p of res.pages) {
+      assert.ok(p.count <= core.PAGE_SIZE && p.count > 0, `${p.path}: ${p.count}`);
+      for (const run of p.runs) if (run.size <= core.PAGE_SIZE) assert.equal(run.rows.length, run.size, `${p.path}: ${run.group} is not split`);
+    }
+  }
+  // Every page path is registered append-only and in the sitemap.
+  const registry = JSON.parse(read('tools/permalinks.json')).benchmarks;
+  const sitemap = read('sitemap.xml');
+  for (const path of core.resultsPaths(atlas)) {
+    assert.ok(registry.includes(path), `${path} registered`);
+    assert.ok(sitemap.includes(`<loc>https://whyhumanoid.com${path}</loc>`), `${path} in the sitemap`);
+  }
+});
+
+test('the built results pages hold all 2,657 observations once, field by field identical to the snapshot', () => {
+  const r = checkBenchmarkResults();
+  assert.deepEqual(r.problems, []);
+  assert.equal(r.rows, atlas.counts.observations);
+  assert.equal(r.unique, atlas.counts.observations);
+  // The check is not blind: a changed value or a lost row fails it.
+  const target = atlas.results.find((x) => x.benchmark_id === 'bm-libero');
+  const path = core.locate(atlas)[target.id];
+  const original = read(`${path.slice(1)}index.html`);
+  const page = (p) => { try { return read(`${p.slice(1)}index.html`); } catch { return null; } };
+  const swap = (fn) => checkBenchmarkResults({ readPage: (p) => (p === path ? fn(original) : page(p)) }).problems;
+  const shown = `<span class="ov">${core.fmtValue(target)}</span>`;
+  assert.ok(original.includes(shown));
+  assert.ok(swap((h) => h.replace(shown, `<span class="ov">${core.fmtValue({ ...target, value: target.value + 1 })}</span>`)).some((p) => p.includes(target.id)), 'a changed value is caught');
+  assert.ok(swap((h) => h.replace(new RegExp(`<tr id="${target.id}"[\\s\\S]*?</tr>`), '')).some((p) => p.includes(`${target.id}: on 0`)), 'a lost row is caught');
+});
+
+test('a results page is readable without JavaScript: LIBERO on its fractional scale with conditions and source', () => {
+  const res = resultPages(atlas).find((x) => x.benchmark_id === 'bm-libero');
   const fractional = atlas.results.find((r) => r.benchmark_id === 'bm-libero' && r.unit.startsWith('fraction'));
-  assert.ok(d.getElementById(fractional.id).textContent.includes(`${fractional.value} ${fractional.unit}`), 'LIBERO is readable on its original fractional scale');
-  assert.ok(d.getElementById(fractional.id).querySelector('a[href^="https://arxiv.org/"]'), 'its primary-source link is in the static table');
-  assert.ok(d.getElementById(fractional.id).textContent.includes(fractional.conditions));
+  const p = res.pages.find((q) => q.runs.some((run) => run.rows.includes(fractional)));
+  const d = new JSDOM(renderResultsPage(atlas, res, p, {})).window.document;
+  const row = d.getElementById(fractional.id);
+  assert.ok(row.textContent.includes(`${fractional.value} ${fractional.unit}`), 'its original fractional scale');
+  assert.ok(row.querySelector('a[href^="https://arxiv.org/"]'), 'its primary-source link');
+  assert.ok(row.textContent.includes(fractional.conditions));
+  assert.equal(row.closest('tbody').id, `grp-${fractional.comparability_group}`);
+  assert.ok(d.querySelector(`tbody#grp-${fractional.comparability_group} a[href="/benchmarks/?grp=${fractional.comparability_group}#compare"]`), 'its group opens in the Atlas comparison');
+  if (res.pages.length > 1) assert.equal(d.querySelectorAll('nav.pager').length, 2, 'numbered pages above and below');
+  const idx = new JSDOM(renderResultsIndex(atlas)).window.document;
+  assert.equal(idx.querySelectorAll('#groups .rg li').length, atlas.counts.comparability_groups, 'the index lists every comparability group');
+});
+
+test('no observation data is fetched until a view needs it, then only once', async () => {
+  const dom = enhanced();
+  const d = dom.window.document;
+  await settle();
+  assert.equal(dom.fetches.length, 0, 'no fetch on load');
+  d.querySelector('.cap-f[data-cap="whole-body"]').click();
+  d.querySelector('.tile[data-bm="bm-libero"]').click();
+  await settle();
+  assert.equal(dom.fetches.length, 0, 'filters and resource cards need no data');
+  const select = d.getElementById('cmp-group');
+  select.value = 'aa-robotics-sim-v01-index-score';
+  select.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  d.querySelector('#panel-paw .dot').click();
+  await settle();
+  assert.deepEqual(dom.fetches, [DATA_URL], 'one request for the cached public snapshot');
+  assert.equal(d.getElementById('res-detail').hidden, false, 'a mark opens its observation');
   dom.window.close();
 });
 
 for (const width of [1440, 390]) {
-  test(`LIBERO See them opens LIBERO observations rather than Physics-IQ at ${width}px, and the shared URL restores the filter`, () => {
+  test(`LIBERO See them opens LIBERO observations rather than Physics-IQ at ${width}px, and the shared URL restores the filter`, async () => {
     const dom = enhanced(undefined, width);
     const d = dom.window.document;
     d.querySelector('.tile[data-bm="bm-libero"]').click();
     const link = d.querySelector('#bm-detail [data-goto-res="bm-libero"]');
     assert.ok(link, 'selected resource offers its actual observations');
     link.click();
+    await settle();
     const displayed = visible(d);
     assert.equal(displayed.length, rowsFor('bm-libero').length);
     assert.ok(displayed.every((r) => r.dataset.bm === 'bm-libero'));
     assert.equal(d.querySelector('#obs-bm').value, 'bm-libero');
     assert.equal(new URL(dom.window.location.href).searchParams.get('bm'), 'bm-libero');
     assert.equal(d.querySelector('#observations').dataset.scrolled, 'true');
+    assert.match(d.getElementById('obs-note').textContent, new RegExp(`all ${rowsFor('bm-libero').length} observations of LIBERO`));
     const restored = enhanced(dom.window.location.href, width);
+    await settle();
     assert.equal(visible(restored.window.document).length, rowsFor('bm-libero').length);
     assert.ok(visible(restored.window.document).every((r) => r.dataset.bm === 'bm-libero'));
     assert.equal(restored.window.document.querySelector('.tile[aria-current="true"]').dataset.bm, 'bm-libero');
@@ -57,44 +172,90 @@ for (const width of [1440, 390]) {
   });
 }
 
-test('the benchmark select switches to another new resource and All restores the complete static table', () => {
+test('the benchmark select switches to another resource and the first option restores the selection', async () => {
   const dom = enhanced('https://whyhumanoid.com/benchmarks/?bm=bm-libero#observations');
   const d = dom.window.document, select = d.querySelector('#obs-bm');
+  await settle();
   select.value = 'bm-humanoidbench';
   select.dispatchEvent(new dom.window.Event('change'));
+  await settle();
   assert.equal(visible(d).length, rowsFor('bm-humanoidbench').length);
   assert.ok(visible(d).every((r) => r.dataset.bm === 'bm-humanoidbench'));
   assert.equal(new URL(dom.window.location.href).searchParams.get('bm'), 'bm-humanoidbench');
+  // Rows built in the browser are the static rows: same markup, linked to the same results page anchors.
+  const r0 = rowsFor('bm-humanoidbench')[0];
+  const expected = new JSDOM(`<table><tbody>${core.obsRow(r0, 'HumanoidBench', `${core.locate(atlas)[r0.id]}#${r0.id}`)}</tbody></table>`).window.document.getElementById(r0.id).outerHTML;
+  assert.equal(d.getElementById(r0.id).outerHTML, expected);
   select.value = '';
   select.dispatchEvent(new dom.window.Event('change'));
-  assert.equal(visible(d).length, atlas.counts.observations);
+  await settle();
+  assert.equal(visible(d).length, sampleResults(atlas).length);
   assert.equal(new URL(dom.window.location.href).searchParams.has('bm'), false);
   dom.window.close();
 });
 
-test('AA-Robotics-Sim v0.1: the two GPT-6.2 Sol configurations are told apart by their configuration field, never merged', () => {
-  const dom = new JSDOM(html);
+test('deep links: ?res with ?grp, and the former #<result id> table anchors, open the observation', async () => {
+  const dom = enhanced('https://whyhumanoid.com/benchmarks/?res=res-physics-verified-1&grp=physics-original-v2v-base#results');
   const d = dom.window.document;
+  await settle();
+  assert.equal(d.querySelector('#res-detail .d-t')?.textContent, 'Cosmos3-Super · multiframe (v2v)');
+  assert.ok(d.getElementById('res-detail').textContent.includes('± 2.2 as published'));
+  assert.equal(d.getElementById('cmp-group').value, 'physics-original-v2v-base');
+  assert.match(d.getElementById('cmp-out').textContent, /Physics-IQ/);
+  const facets = [...d.querySelectorAll('#panel-piq .facet')];
+  assert.ok(facets.filter((f) => f.dataset.variant === 'verified').some((f) => !f.hidden) && facets.filter((f) => f.dataset.variant === 'original').every((f) => f.hidden), 'the Verified facet is shown');
+  dom.window.close();
+  const sampled = new Set(sampleResults(atlas).map((x) => x.id));
+  const r = atlas.results.find((x) => x.benchmark_id === 'bm-molmospaces' && !sampled.has(x.id));
+  const old = enhanced(`https://whyhumanoid.com/benchmarks/#${r.id}`);
+  await settle();
+  const od = old.window.document;
+  assert.match(od.querySelector('#res-detail .d-t')?.textContent ?? '', new RegExp(reEsc(r.model)));
+  assert.ok(od.querySelector(`#res-detail a[href="${core.locate(atlas)[r.id]}#${r.id}"]`), 'the detail links its static results page');
+  assert.equal(new URL(old.window.location.href).searchParams.get('res'), r.id);
+  old.window.close();
+});
+
+test('if the snapshot cannot load, the static page stays and says where every value is', async () => {
+  const dom = enhanced(undefined, 1440, { fail: true });
+  const d = dom.window.document;
+  const before = d.getElementById('cmp-out').innerHTML;
+  const select = d.getElementById('cmp-group');
+  select.value = 'aa-robotics-sim-v01-index-score';
+  select.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  await settle();
+  assert.equal(d.getElementById('atlas-error').hidden, false);
+  assert.ok(d.querySelector('#atlas-error a[href="/benchmarks/results/"]'));
+  assert.equal(d.getElementById('cmp-out').innerHTML, before, 'the drawn comparison is kept');
+  assert.equal(visible(d).length, sampleResults(atlas).length, 'the selected observations are kept');
+  dom.window.close();
+});
+
+test('AA-Robotics-Sim v0.1: the two GPT-6.2 Sol configurations are told apart by their configuration field, never merged', async () => {
   const sol = atlas.results.filter((r) => r.benchmark_id === 'bm-aa-robotics-sim' && r.model === 'GPT-6.2 Sol' && r.comparability_group === 'aa-robotics-sim-v01-index-score');
   assert.deepEqual(sol.map((r) => r.model_configuration).sort(), ['max reasoning effort; OpenAI', 'xhigh reasoning effort; OpenAI']);
+  const res = resultPages(atlas).find((x) => x.benchmark_id === 'bm-aa-robotics-sim');
+  const at = core.locate(atlas);
   for (const r of sol) {
+    const p = res.pages.find((q) => q.path === at[r.id]);
+    const d = new JSDOM(renderResultsPage(atlas, res, p, {})).window.document;
     const row = d.getElementById(r.id);
-    assert.ok(row, `${r.id} is in the static table`);
+    assert.ok(row, `${r.id} is on its static results page`);
     assert.ok(row.querySelector('th').textContent.includes(r.model_configuration), `${r.id}: the configuration is shown with the model`);
     assert.ok(row.textContent.includes(`${r.value} ${r.unit}`), `${r.id}: native value and unit`);
     assert.ok(row.querySelector('a[href^="https://artificialanalysis.ai/articles/aa-robotics-sim"]'), `${r.id}: its source`);
   }
-  // In the comparison of that group (its <template>, shown by the Comparison select), each configuration is its own line.
+  // In the comparison of that group, each configuration is its own line.
   const group = 'aa-robotics-sim-v01-index-score';
   const linesOf = (root) => [...root.querySelectorAll('.pr[data-model="GPT-6.2 Sol"] .pr-name small')].map((x) => x.textContent).sort();
-  assert.deepEqual(linesOf(d.getElementById(`cmp-${group}`).content), ['max reasoning effort; OpenAI', 'xhigh reasoning effort; OpenAI'], 'both configurations in the static comparison');
-  dom.window.close();
   const live = enhanced();
   const ld = live.window.document;
   const select = ld.getElementById('cmp-group');
   assert.ok([...select.options].some((o) => o.value === group), 'the group is offered in the Comparison select');
   select.value = group;
   select.dispatchEvent(new live.window.Event('change', { bubbles: true }));
+  await settle();
   assert.deepEqual(linesOf(ld.getElementById('cmp-out')), ['max reasoning effort; OpenAI', 'xhigh reasoning effort; OpenAI'], 'both configurations once selected');
+  assert.equal(new URL(live.window.location.href).searchParams.get('grp'), group);
   live.window.close();
 });

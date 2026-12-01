@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REALM benchmark results: source-reported observations · Why Humanoid?</title>
+<meta name="description" content="57 source-reported REALM benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations. Free.">
+<link rel="canonical" href="https://whyhumanoid.com/benchmarks/results/realm/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/benchmarks/results/realm/">
+<meta property="og:title" content="REALM benchmark results: source-reported observations · Why Humanoid?">
+<meta property="og:description" content="57 source-reported REALM benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations. Free.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
+<link rel="stylesheet" href="/assets/benchmark-results.css?v=84041325c6">
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/benchmarks/">Benchmarks</a> <span aria-hidden="true">/</span> <a href="/benchmarks/results/">Results</a> <span aria-hidden="true">/</span> <span aria-current="page">REALM</span></nav>
+<article class="entity atlas-page results-page">
+<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
+<h1>REALM <em>source-reported results</em></h1>
+<p class="lede">57 observations of REALM as reported by their sources. Each value stays on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="note">Grouped by comparability group in the order of the source, not ranked. Values from different groups are never compared, and none is replicated by Why Humanoid?. A missing value reads “Not reported”, never zero. About this resource: <a href="/benchmarks/#bm-realm">REALM in the Atlas</a> · <a href="/benchmarks/results/">all resources</a>.</p>
+
+<nav class="grp-toc" aria-label="Comparability groups on this page"><p class="fl">19 comparability groups on this page</p><ul><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · Default · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · V-AUG · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · V-VIEW · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · V-SC · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · V-LIGHT · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · S-PROP · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · S-LANG · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · S-MO · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · S-AFF · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · S-INT · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · B-HOBJ · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · SB-NOUN · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · SB-VRB · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · VB-POSE · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · VB-MOBJ · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · VSB-NOBJ · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · V-Avg. · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · S-Avg. · Mean task progression</a> <span class="cn">3</span></li><li><a href="#grp-bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher">REALM v0.1.1 / published paper results · B-Avg. · Mean task progression</a> <span class="cn">3</span></li></ul></nav>
+<div class="scroll obs-wrap"><table class="obs results" id="obs"><caption class="sr">REALM: source-reported observations 1 to 57 of 57</caption>
+<thead><tr><th scope="col">Model and configuration</th><th scope="col">Benchmark and version</th><th scope="col">Track and scope</th><th scope="col">Metric and unit</th><th scope="col">Value</th><th scope="col">n</th><th scope="col">Uncertainty as published</th><th scope="col">Conditions and training data</th><th scope="col">Source and date</th><th scope="col">Checked and evidence</th><th scope="col">Result ID and comparability group</th></tr></thead>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · Default · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-9eaaa682b7b41a2f" data-res="res-realm-n30-9eaaa682b7b41a2f" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>Default<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.44 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.44; parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=Default; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-9eaaa682b7b41a2f" data-res="res-realm-n30-9eaaa682b7b41a2f">res-realm-n30-9eaaa682b7b41a2f</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-3251355505a7902d" data-res="res-realm-n30-3251355505a7902d" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>Default<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.61 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.61; parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=Default; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-3251355505a7902d" data-res="res-realm-n30-3251355505a7902d">res-realm-n30-3251355505a7902d</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-88175d65757041e4" data-res="res-realm-n30-88175d65757041e4" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>Default<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.19 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.19; parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=Default; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-88175d65757041e4" data-res="res-realm-n30-88175d65757041e4">res-realm-n30-88175d65757041e4</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-default-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · V-AUG · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-a5244e64adda9117" data-res="res-realm-n30-a5244e64adda9117" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-AUG<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.42 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.42 (-0.02 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-AUG; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-a5244e64adda9117" data-res="res-realm-n30-a5244e64adda9117">res-realm-n30-a5244e64adda9117</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-09f752bc71dd55c4" data-res="res-realm-n30-09f752bc71dd55c4" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-AUG<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.64 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.64 (+0.03 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-AUG; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-09f752bc71dd55c4" data-res="res-realm-n30-09f752bc71dd55c4">res-realm-n30-09f752bc71dd55c4</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-527025bc24c6ec44" data-res="res-realm-n30-527025bc24c6ec44" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-AUG<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.19 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.19 (-0.00 -); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-AUG; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-527025bc24c6ec44" data-res="res-realm-n30-527025bc24c6ec44">res-realm-n30-527025bc24c6ec44</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-aug-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · V-VIEW · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-30c62fd698a61564" data-res="res-realm-n30-30c62fd698a61564" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-VIEW<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.52 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.52 (+0.08 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-VIEW; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-30c62fd698a61564" data-res="res-realm-n30-30c62fd698a61564">res-realm-n30-30c62fd698a61564</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-a4c45beb1f13b074" data-res="res-realm-n30-a4c45beb1f13b074" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-VIEW<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.7 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.70 (+0.09 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-VIEW; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-a4c45beb1f13b074" data-res="res-realm-n30-a4c45beb1f13b074">res-realm-n30-a4c45beb1f13b074</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-44a40f3d982fbe03" data-res="res-realm-n30-44a40f3d982fbe03" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-VIEW<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.19 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.19 (-0.00 -); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-VIEW; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-44a40f3d982fbe03" data-res="res-realm-n30-44a40f3d982fbe03">res-realm-n30-44a40f3d982fbe03</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-view-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · V-SC · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-09fe04eebd03dc18" data-res="res-realm-n30-09fe04eebd03dc18" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-SC<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.43 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.43 (-0.01 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-SC; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-09fe04eebd03dc18" data-res="res-realm-n30-09fe04eebd03dc18">res-realm-n30-09fe04eebd03dc18</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-c1d0fd58ad845402" data-res="res-realm-n30-c1d0fd58ad845402" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-SC<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.6 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.60 (-0.02 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-SC; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-c1d0fd58ad845402" data-res="res-realm-n30-c1d0fd58ad845402">res-realm-n30-c1d0fd58ad845402</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-f4d1616897b546ae" data-res="res-realm-n30-f4d1616897b546ae" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-SC<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.21 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.21 (+0.02 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-SC; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-f4d1616897b546ae" data-res="res-realm-n30-f4d1616897b546ae">res-realm-n30-f4d1616897b546ae</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-sc-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · V-LIGHT · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-abc58083fd60d1c1" data-res="res-realm-n30-abc58083fd60d1c1" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-LIGHT<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.37 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.37 (-0.07 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-LIGHT; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-abc58083fd60d1c1" data-res="res-realm-n30-abc58083fd60d1c1">res-realm-n30-abc58083fd60d1c1</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-800f8288ac9ae380" data-res="res-realm-n30-800f8288ac9ae380" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-LIGHT<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.54 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.54 (-0.07 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-LIGHT; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-800f8288ac9ae380" data-res="res-realm-n30-800f8288ac9ae380">res-realm-n30-800f8288ac9ae380</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-5cbc3e9a4e5629a2" data-res="res-realm-n30-5cbc3e9a4e5629a2" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-LIGHT<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.16 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.16 (-0.03 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-LIGHT; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-5cbc3e9a4e5629a2" data-res="res-realm-n30-5cbc3e9a4e5629a2">res-realm-n30-5cbc3e9a4e5629a2</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-light-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · S-PROP · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-5de4cd8ae3707a3e" data-res="res-realm-n30-5de4cd8ae3707a3e" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-PROP<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.29 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.29 (-0.15 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-PROP; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-5de4cd8ae3707a3e" data-res="res-realm-n30-5de4cd8ae3707a3e">res-realm-n30-5de4cd8ae3707a3e</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-926c59d48a8675a6" data-res="res-realm-n30-926c59d48a8675a6" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-PROP<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.53 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.53 (-0.08 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-PROP; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-926c59d48a8675a6" data-res="res-realm-n30-926c59d48a8675a6">res-realm-n30-926c59d48a8675a6</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-7e81595acbee5cfa" data-res="res-realm-n30-7e81595acbee5cfa" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-PROP<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.21 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.21 (+0.02 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-PROP; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-7e81595acbee5cfa" data-res="res-realm-n30-7e81595acbee5cfa">res-realm-n30-7e81595acbee5cfa</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-prop-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · S-LANG · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-e2a3618822be657d" data-res="res-realm-n30-e2a3618822be657d" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-LANG<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.36 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.36 (-0.08 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-LANG; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-e2a3618822be657d" data-res="res-realm-n30-e2a3618822be657d">res-realm-n30-e2a3618822be657d</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-1fe2f9944a71edbe" data-res="res-realm-n30-1fe2f9944a71edbe" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-LANG<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.61 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.61 (-0.01 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-LANG; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-1fe2f9944a71edbe" data-res="res-realm-n30-1fe2f9944a71edbe">res-realm-n30-1fe2f9944a71edbe</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-1028586dd0a125b4" data-res="res-realm-n30-1028586dd0a125b4" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-LANG<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.21 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.21 (+0.02 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-LANG; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-1028586dd0a125b4" data-res="res-realm-n30-1028586dd0a125b4">res-realm-n30-1028586dd0a125b4</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-lang-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · S-MO · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-13d79d623c83ee19" data-res="res-realm-n30-13d79d623c83ee19" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-MO<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.35 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.35 (-0.09 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-MO; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-13d79d623c83ee19" data-res="res-realm-n30-13d79d623c83ee19">res-realm-n30-13d79d623c83ee19</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-d9b7d0411c0c6f9b" data-res="res-realm-n30-d9b7d0411c0c6f9b" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-MO<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.55 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.55 (-0.06 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-MO; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-d9b7d0411c0c6f9b" data-res="res-realm-n30-d9b7d0411c0c6f9b">res-realm-n30-d9b7d0411c0c6f9b</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-22376acdce2482db" data-res="res-realm-n30-22376acdce2482db" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-MO<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.2 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.20 (+0.01 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-MO; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-22376acdce2482db" data-res="res-realm-n30-22376acdce2482db">res-realm-n30-22376acdce2482db</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-mo-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · S-AFF · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-8ae9f8a284288ed9" data-res="res-realm-n30-8ae9f8a284288ed9" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-AFF<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.3 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.30 (-0.14 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-AFF; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-8ae9f8a284288ed9" data-res="res-realm-n30-8ae9f8a284288ed9">res-realm-n30-8ae9f8a284288ed9</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-e715b8eaf2617c26" data-res="res-realm-n30-e715b8eaf2617c26" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-AFF<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.55 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.55 (-0.06 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-AFF; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-e715b8eaf2617c26" data-res="res-realm-n30-e715b8eaf2617c26">res-realm-n30-e715b8eaf2617c26</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-7fd6cb9edf52dbb8" data-res="res-realm-n30-7fd6cb9edf52dbb8" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-AFF<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.21 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.21 (+0.01 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-AFF; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-7fd6cb9edf52dbb8" data-res="res-realm-n30-7fd6cb9edf52dbb8">res-realm-n30-7fd6cb9edf52dbb8</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-aff-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · S-INT · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-8035738d097bacff" data-res="res-realm-n30-8035738d097bacff" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-INT<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.29 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.29 (-0.15 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-INT; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-8035738d097bacff" data-res="res-realm-n30-8035738d097bacff">res-realm-n30-8035738d097bacff</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-169fb936877abc72" data-res="res-realm-n30-169fb936877abc72" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-INT<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.54 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.54 (-0.07 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-INT; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-169fb936877abc72" data-res="res-realm-n30-169fb936877abc72">res-realm-n30-169fb936877abc72</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-ab34d8faa36feb91" data-res="res-realm-n30-ab34d8faa36feb91" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-INT<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.2 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.20 (+0.01 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-INT; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-ab34d8faa36feb91" data-res="res-realm-n30-ab34d8faa36feb91">res-realm-n30-ab34d8faa36feb91</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-int-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · B-HOBJ · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-b47d884a4e9450be" data-res="res-realm-n30-b47d884a4e9450be" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>B-HOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.32 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.32 (-0.12 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=B-HOBJ; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-b47d884a4e9450be" data-res="res-realm-n30-b47d884a4e9450be">res-realm-n30-b47d884a4e9450be</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-304e5ddc0d5cd158" data-res="res-realm-n30-304e5ddc0d5cd158" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>B-HOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.38 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.38 (-0.23 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=B-HOBJ; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-304e5ddc0d5cd158" data-res="res-realm-n30-304e5ddc0d5cd158">res-realm-n30-304e5ddc0d5cd158</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-0fef0adfaec9e3ea" data-res="res-realm-n30-0fef0adfaec9e3ea" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>B-HOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.16 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.16 (-0.03 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=B-HOBJ; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-0fef0adfaec9e3ea" data-res="res-realm-n30-0fef0adfaec9e3ea">res-realm-n30-0fef0adfaec9e3ea</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-b-hobj-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · SB-NOUN · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-9a03a3c117276b4b" data-res="res-realm-n30-9a03a3c117276b4b" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>SB-NOUN<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.28 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.28 (-0.16 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=SB-NOUN; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-9a03a3c117276b4b" data-res="res-realm-n30-9a03a3c117276b4b">res-realm-n30-9a03a3c117276b4b</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-528658b2f5dfda3a" data-res="res-realm-n30-528658b2f5dfda3a" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>SB-NOUN<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.39 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.39 (-0.22 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=SB-NOUN; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-528658b2f5dfda3a" data-res="res-realm-n30-528658b2f5dfda3a">res-realm-n30-528658b2f5dfda3a</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-3b09015f528d0e3a" data-res="res-realm-n30-3b09015f528d0e3a" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>SB-NOUN<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.17 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.17 (-0.02 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=SB-NOUN; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-3b09015f528d0e3a" data-res="res-realm-n30-3b09015f528d0e3a">res-realm-n30-3b09015f528d0e3a</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-sb-noun-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · SB-VRB · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-c71af43394be649a" data-res="res-realm-n30-c71af43394be649a" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>SB-VRB<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.36 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.36 (-0.08 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=SB-VRB; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-c71af43394be649a" data-res="res-realm-n30-c71af43394be649a">res-realm-n30-c71af43394be649a</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-468554b463051303" data-res="res-realm-n30-468554b463051303" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>SB-VRB<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.57 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.57 (-0.04 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=SB-VRB; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-468554b463051303" data-res="res-realm-n30-468554b463051303">res-realm-n30-468554b463051303</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-8f1664b97fd4d9a9" data-res="res-realm-n30-8f1664b97fd4d9a9" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>SB-VRB<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.21 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.21 (+0.02 $\uparrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=SB-VRB; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-8f1664b97fd4d9a9" data-res="res-realm-n30-8f1664b97fd4d9a9">res-realm-n30-8f1664b97fd4d9a9</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-sb-vrb-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · VB-POSE · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-5355b16b1ad2a5d3" data-res="res-realm-n30-5355b16b1ad2a5d3" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VB-POSE<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.32 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.32 (-0.12 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VB-POSE; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-5355b16b1ad2a5d3" data-res="res-realm-n30-5355b16b1ad2a5d3">res-realm-n30-5355b16b1ad2a5d3</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-c164aa52b66553af" data-res="res-realm-n30-c164aa52b66553af" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VB-POSE<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.49 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.49 (-0.12 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VB-POSE; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-c164aa52b66553af" data-res="res-realm-n30-c164aa52b66553af">res-realm-n30-c164aa52b66553af</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-120e7b36a53ad8c6" data-res="res-realm-n30-120e7b36a53ad8c6" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VB-POSE<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.07 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.07 (-0.12 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VB-POSE; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-120e7b36a53ad8c6" data-res="res-realm-n30-120e7b36a53ad8c6">res-realm-n30-120e7b36a53ad8c6</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vb-pose-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · VB-MOBJ · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-71200b0a50de57ac" data-res="res-realm-n30-71200b0a50de57ac" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VB-MOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.38 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.38 (-0.06 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VB-MOBJ; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-71200b0a50de57ac" data-res="res-realm-n30-71200b0a50de57ac">res-realm-n30-71200b0a50de57ac</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-475675aee52ec029" data-res="res-realm-n30-475675aee52ec029" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VB-MOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.53 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.53 (-0.09 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VB-MOBJ; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-475675aee52ec029" data-res="res-realm-n30-475675aee52ec029">res-realm-n30-475675aee52ec029</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-565c2af5a5031cd0" data-res="res-realm-n30-565c2af5a5031cd0" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VB-MOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.09 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.09 (-0.10 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VB-MOBJ; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-565c2af5a5031cd0" data-res="res-realm-n30-565c2af5a5031cd0">res-realm-n30-565c2af5a5031cd0</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vb-mobj-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · VSB-NOBJ · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-2d832e1e256cfcb0" data-res="res-realm-n30-2d832e1e256cfcb0" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VSB-NOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.16 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.16 (-0.28 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VSB-NOBJ; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-2d832e1e256cfcb0" data-res="res-realm-n30-2d832e1e256cfcb0">res-realm-n30-2d832e1e256cfcb0</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-e3c372340c038e63" data-res="res-realm-n30-e3c372340c038e63" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VSB-NOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.26 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.26 (-0.35 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VSB-NOBJ; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-e3c372340c038e63" data-res="res-realm-n30-e3c372340c038e63">res-realm-n30-e3c372340c038e63</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-9c168cae19201b1b" data-res="res-realm-n30-9c168cae19201b1b" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>VSB-NOBJ<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.09 fraction</span><small>higher is better</small></td>
+<td class="num">250</td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source cell: 0.09 (-0.10 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=VSB-NOBJ; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-9c168cae19201b1b" data-res="res-realm-n30-9c168cae19201b1b">res-realm-n30-9c168cae19201b1b</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-vsb-nobj-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · V-Avg. · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-96da957d63d44ada" data-res="res-realm-n30-96da957d63d44ada" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.37 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.37 (-0.07 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-Avg.; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-96da957d63d44ada" data-res="res-realm-n30-96da957d63d44ada">res-realm-n30-96da957d63d44ada</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-521e6fba91ad0269" data-res="res-realm-n30-521e6fba91ad0269" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.54 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.54 (-0.08 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-Avg.; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-521e6fba91ad0269" data-res="res-realm-n30-521e6fba91ad0269">res-realm-n30-521e6fba91ad0269</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-c2b0ac4f37eec9ee" data-res="res-realm-n30-c2b0ac4f37eec9ee" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>V-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.14 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.14 (-0.05 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=V-Avg.; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-c2b0ac4f37eec9ee" data-res="res-realm-n30-c2b0ac4f37eec9ee">res-realm-n30-c2b0ac4f37eec9ee</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-v-avg-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · S-Avg. · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-d90a07752d2a84dc" data-res="res-realm-n30-d90a07752d2a84dc" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.3 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.30 (-0.14 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-Avg.; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-d90a07752d2a84dc" data-res="res-realm-n30-d90a07752d2a84dc">res-realm-n30-d90a07752d2a84dc</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-9c5248849dea8ced" data-res="res-realm-n30-9c5248849dea8ced" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.5 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.50 (-0.11 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-Avg.; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-9c5248849dea8ced" data-res="res-realm-n30-9c5248849dea8ced">res-realm-n30-9c5248849dea8ced</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-e5eef9685826825b" data-res="res-realm-n30-e5eef9685826825b" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>S-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.19 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.19 (-0.00 -); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=S-Avg.; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-e5eef9685826825b" data-res="res-realm-n30-e5eef9685826825b">res-realm-n30-e5eef9685826825b</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-s-avg-mean-task-progression-fraction-higher</small></td>
+</tr></tbody>
+<tbody id="grp-bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">REALM · REALM v0.1.1 / published paper results · B-Avg. · Mean task progression</span> · higher is better · 3 observations<small>Comparability group bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher · <a href="/benchmarks/?grp=bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-realm-n30-6b88152b7ca197b3" data-res="res-realm-n30-6b88152b7ca197b3" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher">
+<th scope="row">π0<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>B-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.3 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.30 (-0.13 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=B-Avg.; model=π0</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-6b88152b7ca197b3" data-res="res-realm-n30-6b88152b7ca197b3">res-realm-n30-6b88152b7ca197b3</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-57b0bb163312d795" data-res="res-realm-n30-57b0bb163312d795" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher">
+<th scope="row">π0-FAST<small>Open-source DROID-finetuned checkpoint used in paper</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>B-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.44 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.44 (-0.17 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=B-Avg.; model=π0-FAST</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-57b0bb163312d795" data-res="res-realm-n30-57b0bb163312d795">res-realm-n30-57b0bb163312d795</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher</small></td>
+</tr>
+<tr id="res-realm-n30-1faa774df365eed7" data-res="res-realm-n30-1faa774df365eed7" data-bm="bm-realm" data-grp="bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher">
+<th scope="row">GR00T N1.5<small>Custom fine-tuned checkpoint (not public base)</small></th>
+<td>REALM<small>REALM v0.1.1 / published paper results</small></td>
+<td>B-Avg.<small>Task scope: REALM-base + REALM-articulated; 10 tasks</small><small>Environment: Simulation</small><small>Embodiment: DROID-aligned Franka Panda</small></td>
+<td>Mean task progression<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.13 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Mean over 10 tasks; 25 repeats/task/perturbation; 800 timesteps/rollout. Full paper experiment 4,000 rollouts/model. Native 0-1 task-progression score (paper Fig. 8 and Section V). Source category average; aggregate denominator not separately stated. Source cell: 0.13 (-0.06 $\downarrow$); parenthesized value is change from default, not uncertainty.<small>Training data: DROID fine-tuning; GR00T custom fine-tuned by authors</small></td>
+<td class="src"><a href="https://github.com/martin-sedlacek/REALM/wiki/Reproducibility" rel="noopener noreferrer">github.com</a><small>Paper results; perturbation=B-Avg.; model=GR00T N1.5</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary source table transcribed; not independently replicated</small><small>Limitations: Historical v0.1.1 paper release; current v1.0.0 uses changed simulator/benchmark and revised leaderboard is pending. Not a binary success rate.</small></td>
+<td><a class="res-link" href="#res-realm-n30-1faa774df365eed7" data-res="res-realm-n30-1faa774df365eed7">res-realm-n30-1faa774df365eed7</a><small class="grp">bm-realm-realm-v0-1-1-published-paper-results-b-avg-mean-task-progression-fraction-higher</small></td>
+</tr></tbody></table></div>
+
+</article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
