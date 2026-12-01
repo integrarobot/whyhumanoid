@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261201-0901-agente-deployments-publicado",
+  "tarea": "Publicar AGENTE en Deployments y aplicarlo a futuros informes de integración",
+  "origen": "Javier: publicación autorizada tras la corrección a amarillo, verde y blanco",
+  "fecha": "2026-12-01T09:01:23+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Publicada la sección AGENTE antes del listado de Deployments con seis etapas, tres apoyos y secuencia final; texto seleccionable e iconos SVG.",
+    "Paleta alterna amarillo, verde neón y blanco cálido, sin rosa.",
+    "Procedimiento del operador y guía versionada para los seis resultados del diagnóstico de integración.",
+    "Actualizada la rama contra main, resuelto únicamente el HTML generado y conservados los 138 casos actuales y los cambios concurrentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "AGENTE publicado",
+      "url": "https://whyhumanoid.com/deployments/#agente"
+    },
+    {
+      "etiqueta": "PR de implementación fusionada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/300"
+    },
+    {
+      "etiqueta": "CI del head revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46602229143"
+    },
+    {
+      "etiqueta": "GitHub Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46602840529"
+    },
+    {
+      "etiqueta": "Guía para informes",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/agente-robot-integration.md"
+    }
+  ],
+  "despliegue": [
+    "PR 300 fusionada en ac16fb2b9da5fed5959f727394154d1b75388ab8 después de CI satisfactoria en b7e88a8ee0b4963353c6dd63fec17c560b6d8d5b.",
+    "Pages 46602840529 completado con success para ac16fb2b9da5fed5959f727394154d1b75388ab8.",
+    "Producción comprobada con Chrome aislado a 320, 390, 768, 1024 y 1440 px."
+  ],
+  "verificaciones": [
+    "Build, build --check, verify-site y guardia pública pasan tras actualizar contra main; sin diferencias de datos ni de backend respecto de main.",
+    "Producción: seis etapas AGENTE, tres apoyos, seis elementos de secuencia, quince iconos y cero imágenes; la sección precede al listado de 138 casos.",
+    "Los colores computados de las seis etapas son amarillo, verde, blanco, amarillo, verde, blanco.",
+    "Sin desbordamiento ni recortes, enlace #agente funcional y sin errores de scripts en los cinco tamaños. Capturas revisadas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Aplicar la guía AGENTE al preparar futuros Robot integration diagnostic bajo el procedimiento existente.",
+  "corrige": "WH-20261201-0833-agente-deployments-pendiente-publicacion"
+}
