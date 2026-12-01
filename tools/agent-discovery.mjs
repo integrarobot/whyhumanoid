@@ -119,6 +119,14 @@ ${fence}
 
 ${tagNote} Send free text as \`q\` over HTTP and \`query\` in MCP. Search returns paginated results and the available facets. ${payloadNote}
 
+## Deployment case history
+
+The table \`deployment-updates\` lists reviewed milestones of deployment cases, each with a stable \`update_id\` and the Deployments \`record_ids\` it groups. \`basis=product\` filters by first publication on Why Humanoid? (historical backfill never matches) and \`basis=source\` by source publication date, with \`from\` and \`to\` as YYYY, YYYY-MM or YYYY-MM-DD. A source date that only overlaps the edge of the range returns \`"match": "uncertain"\`; \`include_uncertain=false\` leaves it out. Other filters: \`deployment_id\`, \`change_type\` (repeatable), \`company\`, \`robot\`, \`sector\`, \`country\`, \`q\` (MCP \`query\`), \`limit\` up to 100 and \`offset\`. Without a subscription the response holds public fields only; summaries, limitations and a case's \`history\` need one. General \`known_at\` is not supported.
+
+${fence}sh
+curl -fsS '${api}/v1/datasets/deployment-updates/preview?basis=source&from=2025'
+${fence}
+
 ## Attribute verification
 
 The public \`/v1/verification\` endpoint describes Verification Standard v1.0. Add \`?entity=<canonical-humanoid-slug>\` for a robot's structured attributes and append-only history. Optional \`valid_at=YYYY-MM-DD\` and \`known_at=YYYY-MM-DD\` distinguish the specification period from the information recorded by that date. Unknown effective dates are not backdated. Each metric includes \`verification_tier\`, \`verified_at\`, \`conditions\` and \`freshness\`; the response adds \`comparison_caveats\`. The whole profile remains \`Pending_Audit\`. V1 records a manufacturer claim, V2 documents a scoped attribute, and V3/V4 require the independent evidence in [the standard](${site}/method/#verification-standard).

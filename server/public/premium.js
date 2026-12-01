@@ -113,7 +113,7 @@
   // Categories, grouped as on whyhumanoid.com.
   const GROUPS = [
     ['Robots', ['humanoids', 'other-robots']],
-    ['Deployments and evidence', ['deployments', 'evidence-links', 'task-evaluations', 'container-handling']],
+    ['Deployments and evidence', ['deployments', 'deployment-updates', 'evidence-links', 'task-evaluations', 'container-handling']],
     ['Software, hardware and data', ['software', 'hardware', 'datasets']],
     ['Companies', ['stocks', 'integrators', 'entities']],
     ['Data space', ['data-space']],
@@ -386,7 +386,7 @@
         `<dt>Robot</dt><dd>${rr.robot !== null ? `${robotLink(rr.robot)} <span class="lbl">the record ${levelNote(rr)}</span>` : `Not linked to a catalogue robot: ${esc(REASON[rr.robot_reason] || 'not resolved')}. As recorded: ${esc(recordedRobot(r) || 'nothing')}`}</dd>` +
         `<dt>Maker</dt><dd>${rr.maker ? companyLink(rr.maker, r.manufacturer) : `Not linked: ${esc(REASON[rr.maker_reason] || 'not resolved')}`}</dd>` +
         `<dt>${esc(ROLE[rr.role] || 'Organisation')}</dt><dd>${rr.operator ? companyLink(rr.operator, r.organization_name) : `${esc(r.organization_name || '')} (not linked: ${esc(REASON[rr.operator_reason] || 'not resolved')})`}</dd>` +
-        (rr.deployment_id ? `<dt>Deployment</dt><dd>${esc(rr.deployment_id)}</dd>` : '') + '</dl></section>' : '';
+        (rr.deployment_id ? `<dt>Deployment</dt><dd>${esc(rr.deployment_id)} · <a href="#case/${encodeURIComponent(rr.deployment_id)}">Case history</a></dd>` : '') + '</dl></section>' : '';
     }
     if (id === 'humanoids' && rel.g) {
       const rb = robotOfRow(r);
@@ -411,6 +411,7 @@
   async function show(id) {
     const meta = state.datasets.find((d) => d.id === id) || state.datasets[0];
     if (!meta) return;
+    if (meta.id === 'deployment-updates') return showUpdates('');
     state.current = meta.id;
     renderIndex();
     if (dlg && dlg.open) closeDlg();
@@ -715,6 +716,10 @@
     if ((m = /^requests\/(req_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'request', id: m[1] };
     if ((m = /^ops\/requests\/(req_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'requestOps', id: m[1] };
     if ((m = /^reports\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'order', id: m[1] };
+    // Deployment case history (1 Dec 2026): the What changed list with its filters, and one case's history.
+    if ((m = /^deployment-updates(?:\?(.*))?$/.exec(raw)) || (m = /^deployment-updates\/.+$/.exec(h))) return { view: 'updates', query: m[1] ?? '' };
+    // One milestone of a case: #case/<deployment_id>/<update_id> (stable, survives reload and opens in a new tab).
+    if ((m = /^case\/([A-Za-z0-9_.:-]+?)(?:\/(du_[0-9a-f]{12}))?$/.exec(h))) return { view: 'case', id: m[1], update: m[2] ?? null };
     if (h === 'keys') return { view: 'keys' };
     if (h === 'ops') return { view: 'ops' };
     if ((m = /^ops\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'ops', id: m[1] };
@@ -744,10 +749,136 @@
     else if (r.view === 'order') await showOrder(r.id);
     else if (r.view === 'request') await showRequest(r.id);
     else if (r.view === 'requestOps') await showRequestOps(r.id);
+    else if (r.view === 'updates') await showUpdates(r.query);
+    else if (r.view === 'case') await showCase(r.id, r.update);
     else if (r.view === 'keys') await showKeys();
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
     if (r.view !== 'search') $('gs-jump').hidden = true;
+  }
+
+  // ---- Deployment case history (1 Dec 2026, ops/deployments/history-contract.md) ---------------------------------------
+  // What changed: reviewed milestones from GET /v1/datasets/deployment-updates (every field, subscribers) or its /preview
+  // (public fields), with the same filters as the API and MCP, kept in the hash (#deployment-updates?basis=source...).
+  // Case history (#case/<deployment_id>): the subscriber timeline with summaries, limitations, date bases, previous
+  // records and a link to every record; visitors get the coverage and the latest update only.
+  const CHANGE = { additional_evidence: 'Additional evidence', documented_stage_change: 'Documented stage change', new_task_or_expansion: 'New task or expansion', additional_corroboration: 'Additional corroboration', reported_results: 'Reported results', catalogue_correction: 'Catalogue correction', reported_pause_or_closure: 'Reported pause or closure' };
+  const ORIGIN = { historical_backfill: 'Historical backfill', product_update: 'Product update' };
+  const BASIS = { stated_in_source: 'Event date stated in a source', not_established_for_this_group: 'Event date not established for this group' };
+  const UPD_FILTERS = ['basis', 'from', 'to', 'change_type', 'include_uncertain', 'company', 'robot', 'sector', 'country', 'q', 'deployment_id', 'offset'];
+  const UPD_PAGE = 25;
+  const dateList = (ds) => (ds || []).length ? (ds.length === 1 ? 'Source published ' + esc(ds[0]) : 'Sources published ' + ds.map(esc).join(', ')) : 'Source date not recorded';
+  const typeList = (ts) => (ts || []).map((t) => esc(CHANGE[t] || human(t))).join(' · ');
+  const recLinks = (ids) => (ids || []).map((r) => `<a href="#deployments/${encodeURIComponent(r)}">${esc(r)}</a>`).join(', ');
+  function milestoneHtml(u, { caseLink = true } = {}) {
+    const when = [dateList(u.source_publication_dates)];
+    when.push(u.first_published_at ? 'Published on Why Humanoid? ' + esc(String(u.first_published_at).slice(0, 10)) : u.origin === 'historical_backfill' ? 'Historical backfill: no product publication time' : 'Not yet published on Why Humanoid?');
+    if ('event_date_basis' in u) when.push(esc(BASIS[u.event_date_basis] || human(u.event_date_basis || 'not recorded')) + (nz(u.event_date) ? ': ' + esc(u.event_date) : ''));
+    const order = u.order === 'not_established' ? '<p class="rel-note">Its source dates overlap another milestone of this case, so their order is not established.</p>' : u.order === 'undated' ? '<p class="rel-note">No source date: listed apart, in no order.</p>' : '';
+    const perma = `#case/${encodeURIComponent(u.deployment_id)}/${encodeURIComponent(u.update_id)}`;
+    return `<li class="claim upd" data-update="${esc(u.update_id)}"${caseLink ? '' : ` id="m-${esc(u.update_id)}" tabindex="-1"`}><div class="claim-h"><span class="task">${typeList(u.change_types)}</span> <span class="lbl">${esc(ORIGIN[u.origin] || human(u.origin || ''))}${u.match === 'uncertain' ? ' · uncertain date match' : ''}</span></div>` +
+      `<p class="facts">${when.join(' · ')}</p>` + order +
+      (nz(u.summary) ? `<p class="metric"><b>Summary.</b> ${esc(u.summary)}</p>` : '') +
+      (nz(u.limitations) ? `<p class="facts"><b>Limitations.</b> ${esc(u.limitations)}</p>` : '') +
+      `<p class="facts">Records: ${recLinks(u.record_ids)}${(u.previous_record_ids || []).length ? ` · follows ${recLinks(u.previous_record_ids)}` : ''}${nz(u.supersedes_update_id) ? ` · corrects ${esc(u.supersedes_update_id)}: ${esc(u.correction_reason || '')}` : ''}</p>` +
+      (caseLink ? `<a class="db-open" href="${perma}">Case history</a>` : `<a class="upd-perma" href="${perma}">Link to this milestone</a>`) + '</li>';
+  }
+  async function showUpdates(query) {
+    mark('deployment-updates');
+    if (dlg && dlg.open) closeDlg();
+    const t = claim('Deployments: what changed');
+    const p = new URLSearchParams(query || '');
+    const send = new URLSearchParams();
+    UPD_FILTERS.forEach((k) => (k === 'change_type' ? p.getAll(k) : [p.get(k)]).forEach((v) => { if (nz(v)) send.append(k, v); }));
+    send.set('limit', String(UPD_PAGE));
+    const sub_ = full();
+    let res = await api(`/v1/datasets/deployment-updates${sub_ ? '' : '/preview'}?${send}`, { auth: sub_ });
+    if (sub_ && (res.status === 401 || res.status === 403)) { await refreshMe(); res = await api(`/v1/datasets/deployment-updates/preview?${send}`, { auth: false }); }
+    if (stale(t)) return;
+    loaded();
+    const { status, data } = res;
+    const opt = (v, l, cur) => `<option value="${esc(v)}"${cur === v ? ' selected' : ''}>${esc(l)}</option>`;
+    const val = (k) => esc(p.get(k) || '');
+    const types = p.getAll('change_type');
+    const field = (name, label, control) => `<label><span class="lbl">${label}</span>${control}</label>`;
+    const text = (name, extra = '') => `<input name="${name}" value="${val(name)}" autocomplete="off"${extra}>`;
+    const form = `<form class="upd-f" id="upd-f" aria-label="Filter what changed">` +
+      field('basis', 'Date basis', `<select name="basis">${opt('', 'Any (newest source first)', p.get('basis') || '')}${opt('product', 'Published on Why Humanoid?', p.get('basis') || '')}${opt('source', 'Source publication date', p.get('basis') || '')}</select>`) +
+      field('from', 'From', text('from', ' placeholder="YYYY, YYYY-MM or YYYY-MM-DD" inputmode="numeric"')) +
+      field('to', 'To', text('to', ' placeholder="YYYY-MM" inputmode="numeric"')) +
+      field('change_type', 'Change type', `<select name="change_type"><option value="">Any</option>${Object.entries(CHANGE).map(([k, l]) => opt(k, l, types[0] || '')).join('')}</select>`) +
+      field('company', 'Company', text('company')) + field('robot', 'Robot', text('robot')) + field('sector', 'Sector', text('sector')) + field('country', 'Country', text('country')) +
+      field('q', 'Text', `<input type="search" name="q" value="${val('q')}" autocomplete="off">`) +
+      `<label class="upd-check"><input type="checkbox" name="include_uncertain" value="false"${p.get('include_uncertain') === 'false' ? ' checked' : ''}> <span>Leave out uncertain date matches</span></label>` +
+      `<div class="upd-act"><button type="submit" class="btn">Apply filters</button><a href="#deployment-updates">Clear</a></div></form>`;
+    const intro = `<p>Reviewed milestones of deployment cases. Each groups existing records about one event. Product publication (when Why Humanoid? first published an update) and source publication are separate date bases; historical backfill never counts as a product update. ${sub_ ? 'Summaries and limitations are interpretation of the sources, not verified facts.' : '<b>Public fields only:</b> summaries, limitations and each case history come with the data subscription.'}</p>`;
+    let body;
+    if (status === 400) body = `<p class="db-empty" role="alert">These filters are not valid: ${esc(data?.detail || data?.error || 'check the dates')}. Dates are YYYY, YYYY-MM or YYYY-MM-DD and need a date basis.</p>`;
+    else if (status !== 200 || !Array.isArray(data?.rows)) body = '<p class="db-empty">The case history could not be loaded. Reload the page to try again.</p>';
+    else if (!data.rows.length) body = `<p class="db-empty">${p.get('basis') === 'product' && !data.filters?.from ? 'No product updates published yet. <a href="#deployment-updates?basis=source">See the history by source date</a>.' : 'No milestone matches these filters.'}</p>`;
+    else {
+      const off = data.offset || 0;
+      const nav = (o) => { const x = new URLSearchParams(p); if (o) x.set('offset', String(o)); else x.delete('offset'); return '#deployment-updates?' + x; };
+      body = `<p class="lbl" role="status">${off + 1} to ${off + data.rows.length} of ${data.total} milestones</p><ul class="dep upd-l">${data.rows.map((u) => milestoneHtml(u)).join('')}</ul>` +
+        `<p>${off > 0 ? `<a href="${esc(nav(Math.max(0, off - UPD_PAGE)))}">Previous page</a> ` : ''}${off + data.rows.length < data.total ? `<a href="${esc(nav(off + UPD_PAGE))}">Next page</a>` : ''}</p>`;
+    }
+    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployments: what changed</h2>${intro}</div></div>${form}${body}${sub_ ? '' : relLock()}`;
+    $('upd-f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target), x = new URLSearchParams();
+      for (const [k, v] of f) if (nz(v)) x.append(k, String(v).trim());
+      setHash('deployment-updates' + (x.toString() ? '?' + x : ''), true);
+      render(true).then(revealRoute);
+    });
+  }
+  async function showCase(depId, updateId = null) {
+    mark('deployment-updates');
+    if (dlg && dlg.open) closeDlg();
+    const t = claim('Case history');
+    const sub_ = full();
+    const q = `deployment_id=${encodeURIComponent(depId)}&limit=100`;
+    let res = await api(`/v1/datasets/deployment-updates${sub_ ? '' : '/preview'}?${q}`, { auth: sub_ });
+    if (sub_ && (res.status === 401 || res.status === 403)) { await refreshMe(); res = await api(`/v1/datasets/deployment-updates/preview?${q}`, { auth: false }); }
+    const dep = await load('deployments').catch(() => null);
+    if (stale(t)) return;
+    loaded();
+    if (res.status !== 200) { $('db-panel').innerHTML = '<h2 id="db-title">Case history</h2><p class="db-empty">This case history could not be loaded. Reload the page to try again.</p>'; return; }
+    const d = res.data, c = d.case || {};
+    const records = dep ? dep.rows.filter((r) => r.deployment_id === depId) : [];
+    const head = records[0] ? [records[0].organization_name, [records[0].manufacturer, records[0].robot_model].filter(nz).join(' ')].filter(nz).join(' · ') : depId;
+    const latest = c.latest ? (c.latest.established ? 'Latest milestone: ' + typeList(c.latest.candidates[0].change_types) + ' (' + dateList(c.latest.candidates[0].source_publication_dates) + ').' : 'Latest milestones, in no established order by their source dates: ' + c.latest.candidates.map((x) => typeList(x.change_types) + ' (' + dateList(x.source_publication_dates) + ')').join('; ') + '.') : '';
+    let body = `<p><b>${esc(c.coverage?.label || 'History not yet reviewed')}.</b> ${latest}</p>`;
+    if (d.history) {
+      const h = d.history;
+      body += h.milestones.length || h.undated.length
+        ? `<h3>Timeline by source publication</h3><ol class="dep upd-l">${h.milestones.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ol>` + (h.undated.length ? `<h3>Undated milestones</h3><ol class="dep upd-l">${h.undated.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ol>` : '') + `<p class="rel-note">${esc(h.order)}</p>`
+        : '<p class="rel-empty">No reviewed history for this case yet. Its records are listed below.</p>';
+    } else body += (d.rows || []).length ? `<ul class="dep upd-l">${d.rows.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ul>` + relLock() : relLock();
+    body += records.length ? `<h3>Every record of this case (${records.length})</h3><ul class="dep">${records.map((r) => `<li class="claim"><div class="claim-h"><span class="task">${esc(r.record_id)}</span></div><p class="facts">${esc(r.source_publisher || r.source_title || 'Source')} · ${nz(r.publication_date) ? 'published ' + esc(r.publication_date) : 'publication date not recorded'}</p><a class="db-open" href="#deployments/${encodeURIComponent(r.record_id)}">View all data</a></li>`).join('')}</ul>` : '';
+    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Case history: ${esc(head)}</h2><p class="lbl">${esc(depId)} · <a href="#deployment-updates?deployment_id=${encodeURIComponent(depId)}">This case in What changed</a> · <a href="#deployment-updates">All cases</a></p></div></div>${body}`;
+    // A milestone link: highlight it and move focus there (revealRoute scrolls to it); say so if it is not served.
+    if (updateId) {
+      const el = document.getElementById('m-' + updateId);
+      if (el) { el.classList.add('upd-hl'); el.focus({ preventScroll: true }); }
+      else notice('That milestone is not in this case\'s current history. It may have been corrected, or be under review after a source change.');
+    }
+  }
+  // Scrolling below the sticky header, whatever its height at this width: the element's top lands just under the
+  // header's bottom edge. Run after layout is final (two animation frames), once per navigation, and never followed by
+  // another scroll, so a milestone target is not overridden by the panel.
+  const nextFrame = (fn) => (window.requestAnimationFrame ? requestAnimationFrame(() => requestAnimationFrame(fn)) : setTimeout(fn, 0));
+  function revealTop(el) {
+    if (!el) return;
+    setHeadHeight();
+    const head = Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0);
+    scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - head - 12), behavior: 'auto' });
+  }
+  function revealRoute() {
+    const r = parseHash();
+    nextFrame(() => {
+      const target = r?.view === 'case' && r.update ? document.getElementById('m-' + r.update) : null;
+      revealTop(target || $('db-panel'));
+    });
   }
 
   // ---- Custom reports, agent access and the operator queue (25 Nov 2026) -------------------------------------------
@@ -1147,7 +1278,16 @@
     target.scrollIntoView({ block: 'start' });
   }
 
+  // The sticky header's height, for scroll margins (it wraps on narrow screens).
+  const setHeadHeight = () => document.documentElement.style.setProperty('--head-h', `${document.querySelector('header')?.offsetHeight ?? 56}px`);
+  addEventListener('resize', setHeadHeight);
+  // The header grows after sign-in (account details): follow its real height, not the one measured at load.
+  if (window.ResizeObserver && document.querySelector('header')) new ResizeObserver(setHeadHeight).observe(document.querySelector('header'));
   async function init() {
+    setHeadHeight();
+    // The app places each view itself (below the header, at a milestone): the browser must not restore an old position
+    // over it after a reload.
+    try { history.scrollRestoration = 'manual'; } catch { /* not supported */ }
     // The one-time link is redeemed only on a click, so mail scanners that open links cannot use it up.
     const login = /[#&]login=([^&]+)/.exec(location.hash)?.[1];
     if (login) {
@@ -1172,6 +1312,8 @@
     if (['reports', 'order', 'request'].includes(parseHash()?.view)) scrollToReport();
     // A robot or company link opened directly lands on its view, below the account panel.
     if (['robot', 'company'].includes(parseHash()?.view) || (parseHash()?.view === 'search' && location.hash.includes('='))) $('db-panel').scrollIntoView({ block: 'start' });
+    // A case or milestone link opened directly (a new tab or a reload) lands on its target, below the header.
+    if (['case', 'updates'].includes(parseHash()?.view)) revealRoute();
     // Entry counts in the category list, from the public previews (cached by the API for 5 minutes).
     state.datasets.filter((d) => d.id !== 'humanoids' && !cache[d.id]).forEach((d) => api(`/v1/datasets/${d.id}/preview`, { auth: false }).then(({ status, data }) => {
       if (status !== 200) return;
@@ -1242,7 +1384,8 @@
   $('signout').addEventListener('click', () => signOut());
   $('db-index').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); setHash(a.dataset.id, true); show(a.dataset.id); });
   // Relation links are plain #links: each click is a history entry, so Back returns to the previous view.
-  const go = () => render().then(() => { const view = parseHash()?.view; if (['reports', 'order', 'request'].includes(view)) scrollToReport(); else if (!['dataset', 'search'].includes(view)) $('db-panel').scrollIntoView({ block: 'start' }); });
+  // The case history views reveal their own target (a milestone, else the panel) below the header; nothing scrolls after.
+  const go = () => render().then(() => { const view = parseHash()?.view; if (['reports', 'order', 'request'].includes(view)) scrollToReport(); else if (['case', 'updates'].includes(view)) revealRoute(); else if (!['dataset', 'search'].includes(view)) $('db-panel').scrollIntoView({ block: 'start' }); });
   window.addEventListener('popstate', go);
   window.addEventListener('hashchange', go);
 

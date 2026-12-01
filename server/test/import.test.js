@@ -9,9 +9,9 @@ const rowsOf = async (db, dataset) =>
   (await db.prepare('SELECT row_id, sheet_row, preview_rank, data FROM premium_rows WHERE dataset = ? ORDER BY position').bind(dataset).all())
     .results.map((r) => ({ id: r.row_id, sheet_row: r.sheet_row, preview_rank: r.preview_rank, ...JSON.parse(r.data) }));
 
-test('imports all seventeen workbook datasets, Humanoids included; the two optional tabs only when the workbook has them', async () => {
-  assert.equal(DATASETS.length, 19);
-  assert.deepEqual(DATASETS.filter((d) => d.optional).map((d) => d.id), ['component-classification', 'component-robot-relations']);
+test('imports all seventeen workbook datasets, Humanoids included; the three optional tabs only when the workbook has them', async () => {
+  assert.equal(DATASETS.length, 20);
+  assert.deepEqual(DATASETS.filter((d) => d.optional).map((d) => d.id), ['component-classification', 'component-robot-relations', 'deployment-updates']);
   const result = await runImport(createTestDb(), fixtureWorkbook(), T0);
   assert.equal(result.ok, true);
   assert.equal(Object.keys(result.counts).filter((k) => !k.endsWith('_internal')).length, 17);

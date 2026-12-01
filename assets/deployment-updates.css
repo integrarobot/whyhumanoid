@@ -1,0 +1,14 @@
+/* Deployment case history (1 Dec 2026): the "What changed" block on /deployments/. Loaded only when the public history
+   snapshot exists, after deployments.css (which styles the filter form). */
+.wc-basis{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.wc-basis legend{padding:0;margin:0 0 4px}
+.wc-basis label{display:inline-flex;align-items:center;gap:6px;min-height:42px;font-family:var(--f-sans);font-size:15px;letter-spacing:0;text-transform:none;color:var(--bone)}
+.wc-basis input{width:18px;height:18px;min-height:0;accent-color:var(--amber)}
+.wc-mode h3{margin:14px 0 8px}
+.wc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wc-i{border:1px solid var(--line);background:var(--ink-1);padding:10px 14px;min-width:0}
+.wc-i p{margin:0}
+.wc-d{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--bone-2)}
+.wc-c{margin:4px 0 2px!important;font-size:16px}
+.wc-t{font-size:14px;color:var(--bone-2)}
+.wc-none a,.wc-c a{overflow-wrap:anywhere}

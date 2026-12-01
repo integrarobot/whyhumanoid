@@ -39,7 +39,7 @@ export const CATEGORIES = Object.freeze([
   },
   {
     id: 'deployments', label: 'Deployments', path: '/deployments/', access: 'subscription', datasets: ['deployments'],
-    supporting: ['evidence-links', 'entities'], service: 'humanoid-adoption-assessment',
+    supporting: ['evidence-links', 'entities', 'deployment-updates'], service: 'humanoid-adoption-assessment',
     summary: 'Where are robots moving beyond demonstrations? Explore the companies testing or using them, the jobs involved and the evidence behind each case.',
   },
   {
@@ -119,6 +119,9 @@ export const DATASET_ACCESS = Object.freeze({
   // Supporting tabs of Deployments: their rows describe deployment records and claims.
   'evidence-links': { category: 'deployments', access: 'subscription', supporting: true },
   entities: { category: 'deployments', access: 'subscription', supporting: true },
+  // Optional tab (1 Dec 2026, server/src/deployments/updates.js): reviewed milestones of the case history. Public at
+  // its allowlisted fields (fields.js); summaries, limitations and the interpreted timeline with the subscription.
+  'deployment-updates': { category: 'deployments', access: 'subscription', supporting: true },
   // Not one of the nine categories: counted, not listed publicly, pending Javier's decision.
   'container-handling': { category: null, access: 'subscription', supporting: true },
   // Out of the offer since 17 Nov 2026; no new work (Javier, 23 Nov 2026). Data kept and imported as before.
