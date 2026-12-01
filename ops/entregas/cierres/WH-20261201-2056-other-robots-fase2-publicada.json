@@ -1,0 +1,55 @@
+{
+  "id": "WH-20261201-2056-other-robots-fase2-publicada",
+  "tarea": "Ampliar modelos, casos e integradores de Other Robots y publicar los nuevos datos en web, API y MCP.",
+  "origen": "Javier, encargo del 2026-12-01; coordinación con Grok y Claude.",
+  "fecha": "2026-12-01T20:56:23+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex (curación, maestro, implementación HTTP/MCP, publicación y verificación independiente), Claude Code (integración y lector de staging), Grok Bot (selección inicial de fuentes)",
+  "cambios": [
+    "Integradas las42 altas de modelos verificadas en la revisión paralela;14 casos,10 proveedores y14 relaciones nuevos. Totales:64 modelos,23 casos,20 proveedores con siete integradores,47 relaciones, siete familias y cuatro escenarios conceptuales.",
+    "532 celdas nuevas del maestro escritas y releídas; se conservan todos los valores previos. Los casos con modelo o generación sin ficha exacta conservan alcance de familia.",
+    "Atlas público por GET /v1/atlases/other-robots, MCP get_atlas(name=other-robots) y CLI atlas other-robots; descubrimiento y documentación actualizados. Se conservan las555 entradas del archivo heredado.",
+    "Contrato portátil con Web Crypto y rechazo de redirecciones compatible con el runtime vigente. TEST lee archivos del commit público fijado sin llamarse a sí mismo; fuente de staging alineada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "API pública",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/other-robots"
+    },
+    {
+      "etiqueta": "Documentación para agentes",
+      "url": "https://whyhumanoid.com/agents/"
+    },
+    {
+      "etiqueta": "Integración",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/356"
+    },
+    {
+      "etiqueta": "Corrección del runtime",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/358"
+    },
+    {
+      "etiqueta": "Corrección de TEST",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/361"
+    }
+  ],
+  "despliegue": [
+    "Fuente y acceso integrados en PR356, merge 4d8272c; CI 46726333159 y Pages 46727207532 correctos. Corrección del runtime PR358, merge f1b210f, CI 46728559810 correcto. Staging PR361, merge 802cccd, CI 46730296523 correcto.",
+    "Producción: versión 4dd6fd19-eed4-4a6c-ba80-6f21d11aa22f activa al 100%, desde f1b210f0c9b432ad421412c4277e6a6b70b1cc93; runtime y bindings idénticos. TEST: versión da283124-5e16-40ac-98e5-fe9f86cdbb3b, código 87c66d1 y fuente pública 4d8272c; solo se actualizó previamente su pin de contenido.",
+    "Los paquetes locales y el dry run coinciden byte a byte; los recibos de Cloudflare identifican las versiones efectivas. No se afirma una descarga/hash remoto del código. Se conserva el historial de Deployments compartido."
+  ],
+  "verificaciones": [
+    "Relectura exacta de 532 celdas y las seis tablas nativas completas; valores previos, formatos, estados y tabla heredada preservados. Hash final cdd07eb68c2097c966a9b50aa9a1b8f0abe4d634caf7bcc06c7aac6362d7fd85.",
+    "359/359 pruebas del servidor, atlas y agentes reales correctas en la cabeza aceptada 87c66d1. Ambos paquetes de Worker compilados; código portable y casos de rechazo de redirección comprobados con workerd.",
+    "TEST: 18/18 y producción: 20/20 comprobaciones reales correctas. Igualdad profunda de las seis colecciones y metadatos entre fuente, web, HTTP y el SDK oficial de MCP; permisos, errores acotados, archivo heredado, facturación, Reports y desafío público correctos. Las claves de suscriptor y revocación se prueban con fixtures locales; en producción solo se usa una credencial sintética inválida.",
+    "Chrome en 320/390/768/1440 px: 1.367/1.368 comprobaciones iniciales. Único fallo:503 transitorio de /other-robots/stanhope/; repetición específica con Chrome a 200, título y diseño correctos. Registro inicial y repetición conservados; ningún fallo pendiente. Capturas revisadas.",
+    "Los 503 inmediatos durante la propagación de las versiones se conservan; el recibo final correcto es posterior. Verificación general del sitio y guardas de publicación correctas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción obligatoria pendiente para esta segunda fase. Nuevas ampliaciones requieren fuentes revisadas y el flujo de publicación vigente."
+}
