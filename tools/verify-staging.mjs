@@ -69,7 +69,7 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   check(home.status() === 200, `${label} home ${home.status()}`);
   const homeNav = await page.$$eval('.hud-nav a', (as) => as.map((a) => a.getAttribute('href')));
   check(JSON.stringify(homeNav) === JSON.stringify(CATEGORIES.map((x) => x.path)), `${label} home: navigation is the ten categories`);
-  check((await page.$$('#categories .catgrid li')).length === CATEGORIES.length, `${label} home: categories block has ${CATEGORIES.length} entries`);
+  check((await page.$$('#categories .navdir > li')).length === CATEGORIES.length, `${label} home: categories block has ${CATEGORIES.length} entries`);
   const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(homeOverflow <= 1, `${label} home: no horizontal page scroll (${homeOverflow}px)`);
   if (SHOTS) {
