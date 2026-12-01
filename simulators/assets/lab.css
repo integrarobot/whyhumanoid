@@ -531,3 +531,192 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
     border-right: 0;
   }
 }
+
+/* Robot model explorer (1 Dec 2026): first-party card; the third-party iframe is added only on request. */
+.simulators-lab .model-explorer .rme-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+}
+
+.simulators-lab .model-explorer :is(.rme-card, .rme-controls) {
+  min-width: 0;
+  padding: var(--lab-inset);
+}
+
+.simulators-lab .model-explorer .rme-controls {
+  border-left: 1px solid var(--line-2);
+}
+
+.simulators-lab .model-explorer p {
+  max-width: 72ch;
+  margin: 0 0 12px;
+  color: var(--bone-2);
+}
+
+.simulators-lab .model-explorer .rme-lede {
+  color: var(--bone);
+  font-size: var(--fs-intro);
+}
+
+.simulators-lab .model-explorer .rme-facts {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+}
+
+.simulators-lab .model-explorer .rme-facts li + li {
+  margin-top: 6px;
+}
+
+.simulators-lab .model-explorer .rme-facts b {
+  color: var(--bone);
+  font-weight: 600;
+}
+
+.simulators-lab .model-explorer .rme-pick {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.simulators-lab .model-explorer .rme-pick[hidden] {
+  display: none;
+}
+
+.simulators-lab .model-explorer .rme-pick label {
+  color: var(--bone-2);
+  font-size: var(--fs-small);
+}
+
+.simulators-lab .model-explorer .rme-pick select {
+  width: 100%;
+  min-width: 0;
+}
+
+.simulators-lab .model-explorer .rme-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.simulators-lab .model-explorer .rme-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.simulators-lab .model-explorer :is(.rme-small, .rme-hint, .rme-dim) {
+  color: var(--bone-3);
+  font-size: var(--fs-caption);
+}
+
+.simulators-lab .model-explorer .rme-hint {
+  color: var(--amber-hi);
+}
+
+.simulators-lab .model-explorer .rme-stage {
+  border-top: 1px solid var(--line-2);
+  background: var(--ink-0);
+}
+
+.simulators-lab .model-explorer .rme-stage[hidden] {
+  display: none;
+}
+
+.simulators-lab .model-explorer .rme-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px var(--lab-inset);
+  border-bottom: 1px solid var(--line-2);
+}
+
+.simulators-lab .model-explorer .rme-msg {
+  flex: 1 1 220px;
+  margin: 0;
+  font: 400 var(--fs-caption)/1.5 var(--f-mono);
+}
+
+.simulators-lab .model-explorer[data-rme-state="unavailable"] .rme-msg {
+  color: var(--amber-hi);
+}
+
+.simulators-lab .model-explorer .rme-frame {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.simulators-lab .model-explorer .rme-frame iframe {
+  display: block;
+  width: 100%;
+  height: clamp(520px, 78vh, 860px);
+  border: 0;
+  background: #000;
+}
+
+.simulators-lab .model-explorer .rme-stage > .rme-small {
+  margin: 0;
+  padding: 10px var(--lab-inset);
+}
+
+.simulators-lab .model-explorer :is(.rme-about, .rme-list) {
+  border-top: 1px solid var(--line-2);
+}
+
+.simulators-lab .model-explorer .rme-about-body {
+  padding: 0 var(--lab-inset) var(--lab-inset);
+}
+
+.simulators-lab .model-explorer :is(.rme-about, .rme-list) summary {
+  min-height: 44px;
+  padding: 12px var(--lab-inset);
+  color: var(--bone);
+  cursor: pointer;
+}
+
+.simulators-lab .model-explorer .rme-list .comparison-scroll {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.simulators-lab .model-explorer .rme-list table {
+  min-width: 760px;
+}
+
+.simulators-lab .model-explorer .rme-list :is(th, td) {
+  padding: 8px var(--lab-inset);
+  font-size: var(--fs-small);
+  text-align: left;
+  vertical-align: top;
+  background: transparent;
+}
+
+.simulators-lab .model-explorer .rme-list > .rme-small {
+  margin: 0;
+  padding: 10px var(--lab-inset) 14px;
+}
+
+.simulators-lab .model-explorer .rme-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .simulators-lab .model-explorer .rme-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simulators-lab .model-explorer .rme-controls {
+    border-left: 0;
+    border-top: 1px solid var(--line-2);
+  }
+}
