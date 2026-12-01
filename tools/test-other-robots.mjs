@@ -191,3 +191,21 @@ test('underwater ROVs (1 Dec 2026): a later family is optional until a record na
   assert.deepEqual(edit((r) => { rov(r); r.families.push({ 'FAMILY ID': 'underwater-robots', TITLE: 'Underwater Robots', OVERVIEW: 'Synthetic.', 'USE CASES': J(['Synthetic']), 'HUMANOID QUESTION': 'Synthetic.', REQUIREMENTS: '[]', LIMITATIONS: 'Synthetic.' }); }), []);
   has(edit((r) => { rov(r); r.models.at(-1).ARCHITECTURE = 'submarine'; }), /unknown ARCHITECTURE "submarine"/);
 });
+
+test('task interact (1 Dec 2026): added after the six earlier tasks, whose ids and links stay valid', async () => {
+  const { TASKS } = await import('../server/src/other-robots/atlas.js');
+  const { homeTasks } = await import('./other-robots-view.mjs');
+  assert.deepEqual(Object.keys(TASKS), ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn', 'interact']);
+  assert.equal(TASKS.interact, 'Guide and interact');
+  const snap = { models: [], cases: [] };
+  const tiles = homeTasks(snap);
+  for (const t of ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn']) assert.equal(tiles.find((x) => x.key === t).href, `/other-robots/?task=${t}#results`);
+  const interact = tiles.find((x) => x.key === 'interact');
+  assert.equal(interact.label, 'Guide and interact');
+  assert.ok(interact.text && !/undefined/.test(interact.text));
+  // A model can name it, and an unknown task still fails.
+  const ok = edit((r) => { r.models[1].TASKS = J(['interact']); });
+  assert.ok(!ok.some((x) => /TASKS/.test(x)), ok.join('\n'));
+  has(edit((r) => { r.models[1].TASKS = J(['greet']); }), /unknown TASKS value "greet"/);
+});
+

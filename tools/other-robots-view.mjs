@@ -193,6 +193,7 @@ const TASK_TEXT = {
   inspect: 'Patrol, read gauges, scan and record conditions.',
   deliver: 'Bring items to people, rooms or doors.',
   learn: 'Teach, research and prototype.',
+  interact: 'Greet, guide and answer people in shops, venues and public spaces.',
 };
 const READINESS_TEXT = {
   process_measurement: 'Measure the current task first: volumes, times, variation and errors, so a scenario has a baseline.',
