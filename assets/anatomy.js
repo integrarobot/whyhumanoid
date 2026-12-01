@@ -1,6 +1,8 @@
 // Anatomy of a humanoid (/components/#anatomy, tools/anatomy-view.mjs). A 3D whole body and an enlarged rotary joint,
-// drawn with the locally hosted three.js (MIT, /simulators/assets/vendor/three/). Original, generic presentation
-// geometry: no particular robot, no dimensions, no bill of materials, no gear ratio or other figure.
+// drawn with the locally hosted three.js (MIT, /simulators/assets/vendor/three/). The body's exterior is our illustration
+// of Wandercraft's Calvin (assets/anatomy-calvin.js: the explorer drawing, as in the Simulators lab), not Wandercraft's
+// CAD. The frame and modules inside it and the enlarged joint are generic teaching drawings, not Calvin's hardware: no
+// dimensions, no bill of materials, no gear ratio or other figure.
 //
 // The HTML already holds every area and part, their links and explanations, and two 2D drawings; this module adds
 // the 3D view and keeps the controls in sync. If WebGL is missing or lost, the 2D drawings stay, the status says the
@@ -73,12 +75,12 @@ async function start() {
   // three.js r180 needs WebGL 2.
   try { probeCtx = canvas.getContext('webgl2'); } catch { probeCtx = null; }
   if (!probeCtx) { fallback('3D view unavailable: this browser did not provide WebGL 2. Showing the 2D drawing; every area, link and explanation still works.'); return; }
-  const THREE = await import(root.dataset.three);
-  const scene3d = buildScene(THREE, canvas);
+  const [THREE, calvin] = await Promise.all([import(root.dataset.three), import(root.dataset.calvin)]);
+  const scene3d = buildScene(THREE, canvas, calvin);
   window.__whAnatomy = scene3d.api;
 }
 
-function buildScene(THREE, canvas) {
+function buildScene(THREE, canvas, calvin) {
   const view = $('[data-an-view]');
   const label = $('[data-an-label]');
   let renderer;
@@ -104,11 +106,11 @@ function buildScene(THREE, canvas) {
   const pickables = [];
   const named = new Map();
   // A mesh with an area (selectable meaning), a role (shell, structure, module) and its own material.
-  function mesh(geo, color, { area = null, role = 'structure', name = null, edges = true } = {}) {
+  function mesh(geo, color, { area = null, role = 'structure', name = null, edges = true, finish = {}, outline = edgesMat } = {}) {
     keep(geo);
-    const m = new THREE.Mesh(geo, mat(color));
+    const m = new THREE.Mesh(geo, mat(color, finish));
     m.userData = { area, role, base: new THREE.Color(color) };
-    if (edges) { const e = new THREE.LineSegments(keep(new THREE.EdgesGeometry(geo, 30)), edgesMat); m.add(e); }
+    if (edges) { const e = new THREE.LineSegments(keep(new THREE.EdgesGeometry(geo, 30)), outline); m.add(e); }
     if (name) named.set(name, m);
     return m;
   }
@@ -131,68 +133,132 @@ function buildScene(THREE, canvas) {
   }
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-  // ---------------- Whole body (about 1.7 units tall, standing on y = 0, facing +z).
-  const body = new THREE.Group(); scene.add(body);
-  const torso = part(body, V(0, 1.2, 0), V(0, 0, 0), 'torso');
-  torso.add(mesh(new THREE.BoxGeometry(0.42, 0.5, 0.2), COLORS.shell, { role: 'shell', name: 'torsoShell' }));
-  const cover = part(body, V(0, 1.2, 0.115), V(0, 0, 0.55), 'torsoCover');
-  cover.add(mesh(new THREE.BoxGeometry(0.4, 0.46, 0.025), COLORS.shell, { role: 'shell', name: 'torsoCover' }));
-  // Compute module, upper chest.
-  const compute = part(body, V(0, 1.33, 0.02), V(0, 0.15, 0.36), 'compute');
-  compute.add(mesh(new THREE.BoxGeometry(0.26, 0.12, 0.08), COLORS.board, { area: 'compute', role: 'module', name: 'computeModule' }));
-  for (let i = 0; i < 3; i += 1) { const c = mesh(new THREE.BoxGeometry(0.05, 0.05, 0.015), COLORS.metal, { area: 'compute', role: 'module', edges: false }); c.position.set(-0.08 + i * 0.08, 0, 0.045); compute.add(c); }
-  hit(new THREE.BoxGeometry(0.34, 0.18, 0.26), 'compute', compute);
-  // Battery pack, lower torso: a block of cells.
-  const battery = part(body, V(0, 1.08, 0.02), V(0, -0.12, 0.36), 'battery');
-  for (let r = 0; r < 2; r += 1) for (let c = 0; c < 5; c += 1) { const cell = mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.12, 16), COLORS.cell, { area: 'energy', role: 'module', edges: false }); cell.rotation.z = Math.PI / 2; cell.position.set(0, -0.035 + r * 0.07, 0); cell.position.x = -0.12 + c * 0.06; cell.rotation.z = 0; cell.position.y = -0.035 + r * 0.07; battery.add(cell); }
-  battery.add(mesh(new THREE.BoxGeometry(0.32, 0.16, 0.09), COLORS.module, { area: 'energy', role: 'module', name: 'batteryPack', edges: true }));
-  named.get('batteryPack').material.opacity = 0.35;
-  hit(new THREE.BoxGeometry(0.36, 0.2, 0.26), 'energy', battery);
-  // Head: shell and the perception module (camera pair) at the front.
-  const head = part(body, V(0, 1.6, 0), V(0, 0.35, 0.05), 'head');
-  head.add(mesh(new THREE.BoxGeometry(0.2, 0.18, 0.19), COLORS.shell, { role: 'shell', name: 'headShell' }));
-  const sensor = mesh(new THREE.BoxGeometry(0.16, 0.06, 0.05), COLORS.sensor, { area: 'perception', role: 'module', name: 'sensorModule' });
-  sensor.position.set(0, 0.01, 0.085); head.add(sensor);
-  for (const x of [-0.045, 0.045]) { const lens = mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 20), 0x111316, { area: 'perception', role: 'module', edges: false }); lens.rotation.x = Math.PI / 2; lens.position.set(x, 0.01, 0.115); head.add(lens); }
-  hit(new THREE.BoxGeometry(0.28, 0.26, 0.3), 'perception', head);
-  // Neck and waist joints.
-  const jointMesh = (r, len, axis = 'x') => { const j = mesh(new THREE.CylinderGeometry(r, r, len, 20), COLORS.joint, { area: 'motion', role: 'joint' }); if (axis === 'x') j.rotation.z = Math.PI / 2; return j; };
-  const neck = part(body, V(0, 1.49, 0), V(0, 0.2, 0), 'neck'); neck.add(jointMesh(0.04, 0.06, 'y')); hit(new THREE.SphereGeometry(0.08, 10, 8), 'motion', neck);
-  const pelvis = part(body, V(0, 0.9, 0), V(0, -0.1, 0), 'pelvis');
-  pelvis.add(mesh(new THREE.BoxGeometry(0.34, 0.12, 0.19), COLORS.limb));
-  const waist = jointMesh(0.05, 0.08, 'y'); waist.position.y = 0.08; pelvis.add(waist);
-  // Limbs: a joint actuator at each articulation, structure between.
-  function limb(parent, points, side) {
-    // points: list of joint centres from the root outwards (in parent space).
-    const g = part(parent, points[0], V(side * 0.35, 0, 0), null);
-    points.forEach((p, i) => {
-      const local = p.clone().sub(points[0]);
-      const j = jointMesh(i === 0 ? 0.06 : 0.048, i === 0 ? 0.11 : 0.09); j.position.copy(local); g.add(j);
-      hit(new THREE.SphereGeometry(0.085, 10, 8), 'motion', g).position.copy(local);
-      if (i < points.length - 1) {
-        const next = points[i + 1].clone().sub(points[0]);
-        const len = local.distanceTo(next);
-        const seg = mesh(new THREE.CapsuleGeometry(0.042, Math.max(0.01, len - 0.12), 4, 12), COLORS.limb);
-        seg.position.copy(local.clone().add(next).multiplyScalar(0.5));
-        seg.quaternion.setFromUnitVectors(V(0, 1, 0), next.clone().sub(local).normalize());
-        g.add(seg);
-      }
-    });
-    return g;
+  // ---------------- Whole body: the exterior is our illustration of Wandercraft's Calvin (assets/anatomy-calvin.js, the
+  // explorer drawing given depth as in the Simulators lab), about 1.7 units tall, standing on y = 0 and facing +z. The
+  // frame and the modules inside the torso are generic teaching drawings, not Calvin's hardware.
+  const { CALVIN, SCALE, ANCHORS, depth, toWorld, mirror, polygon, roundedRect } = calvin;
+  const D = CALVIN.depths;
+  const CAL = { shell: 0x343b40, module: 0x454a4d, joint: 0x2a2d30, sensor: 0xaf7136 };
+  const finish = { metalness: 0.24, roughness: 0.66 };
+  // Outlines as in the Simulators illustration; the casing's own lines fade with it when it turns see-through.
+  const outline = keep(new THREE.LineBasicMaterial({ color: 0xb4a998, transparent: true, opacity: 0.7 }));
+  const accent = keep(new THREE.LineBasicMaterial({ color: 0xb8a789, transparent: true, opacity: 0.85 }));
+  const shellOutline = keep(new THREE.LineBasicMaterial({ color: 0xb4a998, transparent: true, opacity: 0.7 }));
+  const shellAccent = keep(new THREE.LineBasicMaterial({ color: 0xb8a789, transparent: true, opacity: 0.85 }));
+  const W = (pt, z = 0) => { const [x, y] = toWorld(pt); return V(x, y, z); };
+  const rel = (pt, pivot, z = 0) => V((pt[0] - pivot[0]) * SCALE, (pivot[1] - pt[1]) * SCALE, z);
+  function shapeOf(commands, pivot) {
+    const s = new THREE.Shape();
+    for (const [c, x, y, tx, ty] of commands) {
+      const p = rel([x, y], pivot);
+      if (c === 'M') s.moveTo(p.x, p.y); else if (c === 'L') s.lineTo(p.x, p.y); else { const q = rel([tx, ty], pivot); s.quadraticCurveTo(p.x, p.y, q.x, q.y); }
+    }
+    s.closePath();
+    return s;
   }
-  const arms = [1, -1].map((s) => {
-    const g = limb(body, [V(s * 0.27, 1.39, 0), V(s * 0.29, 1.12, 0), V(s * 0.3, 0.88, 0.02)], s);
-    // Hand: palm, four fingers and a thumb, at the end of the forearm.
-    const hand = part(g, V(s * 0.03, -0.6, 0.02), V(s * 0.12, -0.18, 0.08), s > 0 ? 'handRight' : 'handLeft');
-    hand.add(mesh(new THREE.BoxGeometry(0.06, 0.09, 0.035), COLORS.module, { area: 'manipulation', role: 'module' }));
-    for (let f = 0; f < 4; f += 1) { const fi = mesh(new THREE.BoxGeometry(0.012, 0.06, 0.016), COLORS.module, { area: 'manipulation', role: 'module', edges: false }); fi.position.set(-0.022 + f * 0.015, -0.075, 0); hand.add(fi); }
-    const th = mesh(new THREE.BoxGeometry(0.014, 0.045, 0.016), COLORS.module, { area: 'manipulation', role: 'module', edges: false }); th.position.set(s * -0.04, -0.02, 0.012); th.rotation.z = s * 0.5; hand.add(th);
-    hit(new THREE.BoxGeometry(0.16, 0.22, 0.14), 'manipulation', hand);
+  // A panel of the drawing extruded from z0 to z0 + d, in a group whose origin is `pivot` (drawing units).
+  function slab(group, pivot, commands, z0, d, color, opts = {}) {
+    const geo = new THREE.ExtrudeGeometry(shapeOf(commands, pivot), { depth: d, bevelEnabled: false, curveSegments: 10 });
+    geo.translate(0, 0, z0);
+    const shell = opts.role === 'shell';
+    const m = mesh(geo, color, { finish, outline: shell ? shellOutline : outline, ...opts });
+    group.add(m);
+    return m;
+  }
+  const centred = (group, pivot, commands, d, color, opts, face = 0) => slab(group, pivot, commands, face - d / 2, d, color, opts);
+  // Engraved lines of the drawing on a panel's front face; they belong to the panel (and hide with it).
+  function lines(panel, pivot, segments, z) {
+    const geo = keep(new THREE.BufferGeometry().setFromPoints(segments.flat().map((pt) => rel(pt, pivot, z))));
+    panel.add(new THREE.LineSegments(geo, panel.userData.role === 'shell' ? shellAccent : accent));
+  }
+  // A round joint of the drawing: a disc whose axis runs front to back, so the front view shows the circle.
+  function roundJoint(group, pivot, { at, r }, d, name) {
+    const geo = new THREE.CylinderGeometry(r * SCALE, r * SCALE, d, 28); geo.rotateX(Math.PI / 2);
+    const m = mesh(geo, CAL.joint, { area: 'motion', role: 'joint', finish, outline, name });
+    m.position.copy(rel(at, pivot)); group.add(m);
+    hit(new THREE.SphereGeometry(Math.max(r * SCALE + 0.025, 0.065), 12, 10), 'motion', group).position.copy(rel(at, pivot));
+    return m;
+  }
+  const marker = (group, pivot, pt, name, z = 0) => { const o = new THREE.Object3D(); o.position.copy(rel(pt, pivot, z)); group.add(o); named.set(name, o); return o; };
+
+  const body = new THREE.Group(); scene.add(body);
+  const torsoD = depth(D.torso); const coverD = 0.022; const front = torsoD / 2;
+  const tp = CALVIN.torsoPivot;
+  // Casing: the broad rounded upper torso and the tapered lower torso (back and sides), and their front cover, which
+  // carries the two panels of the drawing and comes forward when the view explodes.
+  const torso = part(body, W(tp), V(0, 0, 0), 'torso');
+  slab(torso, tp, CALVIN.upperTorso, -front, torsoD - coverD, CAL.shell, { role: 'shell', name: 'torsoShell' });
+  slab(torso, tp, CALVIN.lowerTorso, -front + 0.002, torsoD - coverD - 0.004, CAL.shell, { role: 'shell', name: 'lowerShell' });
+  const cover = part(body, W(tp, front - coverD), V(0, 0, 0.55), 'torsoCover');
+  slab(cover, tp, CALVIN.upperTorso, 0, coverD, CAL.shell, { role: 'shell', name: 'torsoCover' });
+  slab(cover, tp, CALVIN.lowerTorso, 0, coverD - 0.002, CAL.shell, { role: 'shell', name: 'lowerCover' });
+  for (const [key, area] of [['computePanel', 'compute'], ['energyPanel', 'energy']]) {
+    const p = CALVIN[key];
+    const plate = slab(cover, tp, roundedRect(...p.rect), coverD - 0.004, depth(0.018), CAL.module, { role: 'shell', area, name: key });
+    lines(plate, tp, p.lines, coverD - 0.004 + depth(0.018) + 0.001);
+  }
+  // Inside (generic teaching drawing): a frame that carries the shoulders and the hips.
+  const frame = (w, h, at, z) => { const m = mesh(new THREE.BoxGeometry(w * SCALE, h * SCALE, 0.035), CAL.joint, { finish, outline }); m.position.copy(rel(at, tp, z)); torso.add(m); return m; };
+  frame(18, 112, [120, 130], -0.052);
+  frame(130, 12, [120, 62], -0.04);
+  // Perception: the integrated top sensor, exposed on the front of the upper torso (a window and two lenses).
+  const sensorAt = ANCHORS.perception;
+  const sensor = part(body, W(sensorAt), V(0, 0.2, 0.32), 'sensor');
+  slab(sensor, sensorAt, roundedRect(...CALVIN.sensor.rect), front - 0.05, 0.07, CAL.sensor, { area: 'perception', role: 'module', name: 'sensorModule' });
+  const [[sx0], [sx1]] = CALVIN.sensor.slit;
+  const slit = mesh(new THREE.BoxGeometry((sx1 - sx0) * SCALE, 0.014, 0.006), 0x15171a, { area: 'perception', role: 'module', edges: false });
+  slit.position.set(0, 0, front + 0.021); sensor.add(slit);
+  for (const x of [sx0 + 4, sx1 - 4]) { const lens = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.01, 20), 0x0d0f11, { area: 'perception', role: 'module', edges: false }); lens.rotation.x = Math.PI / 2; lens.position.copy(rel([x, sensorAt[1]], sensorAt, front + 0.024)); sensor.add(lens); }
+  hit(new THREE.BoxGeometry(0.3, 0.14, 0.22), 'perception', sensor).position.z = front - 0.02;
+  // Onboard compute, behind the upper panel: a board with three chips.
+  const compute = part(body, W(ANCHORS.compute), V(0, 0.08, 0.42), 'compute');
+  compute.add(mesh(new THREE.BoxGeometry(0.22, 0.13, 0.04), COLORS.board, { area: 'compute', role: 'module', name: 'computeModule' }));
+  for (let i = 0; i < 3; i += 1) { const c = mesh(new THREE.BoxGeometry(0.045, 0.045, 0.014), COLORS.metal, { area: 'compute', role: 'module', edges: false }); c.position.set(-0.07 + i * 0.07, 0, 0.026); compute.add(c); }
+  hit(new THREE.BoxGeometry(0.3, 0.18, 0.22), 'compute', compute);
+  // Energy, behind the lower panel: a pack of cells.
+  const battery = part(body, W(ANCHORS.energy), V(0, -0.06, 0.42), 'battery');
+  for (let r = 0; r < 2; r += 1) for (let c = 0; c < 5; c += 1) { const cell = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.06, 16), COLORS.cell, { area: 'energy', role: 'module', edges: false }); cell.position.set(-0.1 + c * 0.05, -0.035 + r * 0.07, 0); battery.add(cell); }
+  battery.add(mesh(new THREE.BoxGeometry(0.26, 0.15, 0.065), COLORS.module, { area: 'energy', role: 'module', name: 'batteryPack' }));
+  named.get('batteryPack').material.opacity = 0.35;
+  hit(new THREE.BoxGeometry(0.3, 0.19, 0.22), 'energy', battery);
+  // Waist and pelvis.
+  const pp = CALVIN.pelvis.pivot;
+  const pelvis = part(body, W(pp), V(0, -0.1, 0), 'pelvis');
+  centred(pelvis, pp, roundedRect(...CALVIN.waist.rect), depth(D.waist), CAL.module);
+  centred(pelvis, pp, CALVIN.pelvis.outline, depth(D.pelvis), CAL.shell);
+  // Limbs, robot's right (drawn on the viewer's left) and left: round joints, panels and complete feet.
+  const sideName = (side) => (side === 'right' ? 'Right' : 'Left');
+  const arms = ['right', 'left'].map((side) => {
+    const X = side === 'right' ? (x) => x : mirror; const s = side === 'right' ? -1 : 1;
+    const flip = (pts) => pts.map(([x, y]) => [X(x), y]);
+    const A = CALVIN.arm; const sh = [X(A.shoulder.at[0]), A.shoulder.at[1]];
+    const g = part(body, W(sh), V(s * 0.35, 0, 0), null);
+    roundJoint(g, sh, { at: sh, r: A.shoulder.r }, depth(D.shoulder), `shoulder${sideName(side)}`);
+    const upper = centred(g, sh, polygon(flip(A.upper)), depth(D.upperArm), CAL.shell);
+    lines(upper, sh, [flip(A.upperLine)], depth(D.upperArm) / 2 + 0.001);
+    roundJoint(g, sh, { at: [X(A.elbow.at[0]), A.elbow.at[1]], r: A.elbow.r }, depth(D.elbow));
+    centred(g, sh, polygon(flip(A.fore)), depth(D.forearm), CAL.shell);
+    const ha = [X(A.hand.at[0]), A.hand.at[1]];
+    const hand = part(g, rel(ha, sh), V(s * 0.12, -0.18, 0.08), null);
+    const [hx, hy, hw, hh, hr] = A.hand.rect;
+    centred(hand, ha, roundedRect(Math.min(X(hx), X(hx + hw)), hy, hw, hh, hr), depth(D.hand), CAL.joint, { area: 'manipulation', role: 'module', name: `handMesh${sideName(side)}` });
+    const centre = [X(hx + hw / 2), hy + hh / 2];
+    marker(hand, ha, centre, `hand${sideName(side)}`);
+    hit(new THREE.BoxGeometry(0.16, 0.22, 0.16), 'manipulation', hand).position.copy(rel(centre, ha));
     return g;
   });
-  const legs = [1, -1].map((s) => {
-    const g = limb(body, [V(s * 0.11, 0.84, 0), V(s * 0.12, 0.47, 0.01), V(s * 0.12, 0.1, 0)], s * 0.4);
-    const foot = mesh(new THREE.BoxGeometry(0.1, 0.05, 0.24), COLORS.limb); foot.position.set(0, -0.815, 0.04); g.add(foot);
+  const legs = ['right', 'left'].map((side) => {
+    const X = side === 'right' ? (x) => x : mirror; const s = side === 'right' ? -1 : 1;
+    const flip = (pts) => pts.map(([x, y]) => [X(x), y]);
+    const L = CALVIN.leg; const hp = [X(L.hip.at[0]), L.hip.at[1]];
+    const g = part(body, W(hp), V(s * 0.14, -0.1, 0), null);
+    roundJoint(g, hp, { at: hp, r: L.hip.r }, depth(D.hip), `hip${sideName(side)}`);
+    const thigh = centred(g, hp, polygon(flip(L.thigh)), depth(D.thigh), CAL.shell);
+    lines(thigh, hp, [flip(L.thighLine)], depth(D.thigh) / 2 + 0.001);
+    roundJoint(g, hp, { at: [X(L.knee.at[0]), L.knee.at[1]], r: L.knee.r }, depth(D.knee));
+    centred(g, hp, polygon(flip(L.shin)), depth(D.shin), CAL.shell);
+    roundJoint(g, hp, { at: [X(L.ankle.at[0]), L.ankle.at[1]], r: L.ankle.r }, depth(D.ankle));
+    centred(g, hp, polygon(flip(L.foot)), depth(D.foot), CAL.module, {}, depth(D.footForward));
     return g;
   });
   void arms; void legs;
@@ -250,7 +316,8 @@ function buildScene(THREE, canvas) {
   void housing;
 
   // ---------------- Camera, selection, explode, casing, motion.
-  const VIEWS = { body: { target: V(0, 0.9, 0), radius: 3.25, three: [0.62, 1.38], front: [0, 1.45], side: [Math.PI / 2, 1.45] }, joint: { target: V(0, 0.08, 0), radius: 1.35, three: [0.75, 1.15], front: [Math.PI / 2, 1.4], side: [0, 1.4] } };
+  // The body's Front view is level, so it reads like the 2D drawing; 3/4 and Side look down slightly.
+  const VIEWS = { body: { target: V(0, 0.9, 0), radius: 3.25, three: [0.62, 1.38], front: [0, Math.PI / 2], side: [Math.PI / 2, 1.45] }, joint: { target: V(0, 0.08, 0), radius: 1.35, three: [0.75, 1.15], front: [Math.PI / 2, 1.4], side: [0, 1.4] } };
   const cam = { theta: 0.62, phi: 1.38, radius: 3.25, target: V(0, 0.9, 0) };
   const camTo = { ...cam, target: cam.target.clone() };
   let explodeNow = 0;
@@ -334,7 +401,8 @@ function buildScene(THREE, canvas) {
     signal.computeLineDistances();
   }
   // A selected inner part is never hidden under an opaque shell: with the casing on, the shell turns see-through.
-  const xrayOn = () => state.casing && (state.mode === 'joint' || ['compute', 'energy', 'perception'].includes(state.body));
+  // The perception sensor is exposed on the outside, so selecting it leaves the casing solid; compute and energy sit inside.
+  const xrayOn = () => state.casing && (state.mode === 'joint' || ['compute', 'energy'].includes(state.body));
   function applyLook() {
     const sel = selected();
     const xray = xrayOn();
@@ -349,10 +417,11 @@ function buildScene(THREE, canvas) {
       const on = ud.area && ud.area === sel;
       if (m.emissive) { m.emissive.copy(on ? HILITE : new THREE.Color(0x000000)); m.emissiveIntensity = on ? 0.55 : 0; }
     });
+    shellOutline.opacity = xray ? 0.12 : 0.7; shellAccent.opacity = xray ? 0.12 : 0.85;
     body.visible = state.mode === 'body';
     joint.visible = state.mode === 'joint';
   }
-  const ANCHOR = { perception: 'sensorModule', manipulation: 'handRight', motion: 'neck', compute: 'computeModule', energy: 'batteryPack', motor: 'stator', reducer: 'ringGear', output: 'flangePlate', encoder: 'readHead' };
+  const ANCHOR = { perception: 'sensorModule', manipulation: 'handLeft', motion: 'shoulderLeft', compute: 'computeModule', energy: 'batteryPack', motor: 'stator', reducer: 'ringGear', output: 'flangePlate', encoder: 'readHead' };
   const LABEL = Object.fromEntries($$('.hx-b').map((b) => [b.dataset.area, b.querySelector('.hx-bl').textContent]));
   function anchorPoint(area) {
     const obj = named.get(ANCHOR[area]);
@@ -364,10 +433,13 @@ function buildScene(THREE, canvas) {
     }
     return p;
   }
+  // The label sits above its anchor; the sensor's is lifted so the label does not cover the sensor itself.
+  const LABEL_LIFT = { perception: 0.05 };
   function placeLabel() {
     const sel = selected();
     const p = anchorPoint(sel);
     if (!p) { label.hidden = true; return; }
+    if (LABEL_LIFT[sel]) p.y += LABEL_LIFT[sel];
     p.project(camera);
     const w = canvas.clientWidth; const h = canvas.clientHeight;
     const x = (p.x * 0.5 + 0.5) * w; const y = (-p.y * 0.5 + 0.5) * h;
@@ -430,7 +502,7 @@ function buildScene(THREE, canvas) {
     const group = state.mode === 'body' ? body : joint;
     group.updateMatrixWorld(true);
     const hits = ray.intersectObjects(pickables.filter((h) => { let o = h; while (o.parent && o.parent !== scene) o = o.parent; return o === group; }), false);
-    // Overlapping hit volumes (the neck joint inside the head's volume): the most specific, smallest volume near the
+    // Overlapping hit volumes (a joint next to a module): the most specific, smallest volume near the
     // first hit wins, so a visible joint is never shadowed by a larger neighbour.
     if (hits.length) {
       const close = hits.filter((h) => h.distance - hits[0].distance < (state.mode === 'body' ? 0.2 : 0.02)).sort((a, z) => a.object.userData.vol - z.object.userData.vol);
