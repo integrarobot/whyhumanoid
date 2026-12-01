@@ -114,7 +114,7 @@
   // Categories, grouped as on whyhumanoid.com.
   const GROUPS = [
     ['Robots', ['humanoids', 'other-robots']],
-    ['Deployments and evidence', ['deployments', 'evidence-links', 'task-evaluations', 'container-handling']],
+    ['Deployments and evidence', ['deployments', 'deployment-updates', 'evidence-links', 'task-evaluations', 'container-handling']],
     ['Software, hardware and data', ['software', 'hardware', 'datasets']],
     ['Companies', ['stocks', 'integrators', 'entities']],
     ['Data space', ['data-space']],
@@ -387,7 +387,7 @@
         `<dt>Robot</dt><dd>${rr.robot !== null ? `${robotLink(rr.robot)} <span class="lbl">the record ${levelNote(rr)}</span>` : `Not linked to a catalogue robot: ${esc(REASON[rr.robot_reason] || 'not resolved')}. As recorded: ${esc(recordedRobot(r) || 'nothing')}`}</dd>` +
         `<dt>Maker</dt><dd>${rr.maker ? companyLink(rr.maker, r.manufacturer) : `Not linked: ${esc(REASON[rr.maker_reason] || 'not resolved')}`}</dd>` +
         `<dt>${esc(ROLE[rr.role] || 'Organisation')}</dt><dd>${rr.operator ? companyLink(rr.operator, r.organization_name) : `${esc(r.organization_name || '')} (not linked: ${esc(REASON[rr.operator_reason] || 'not resolved')})`}</dd>` +
-        (rr.deployment_id ? `<dt>Deployment</dt><dd>${esc(rr.deployment_id)}</dd>` : '') + '</dl></section>' : '';
+        (rr.deployment_id ? `<dt>Deployment</dt><dd>${esc(rr.deployment_id)} · <a href="#case/${encodeURIComponent(rr.deployment_id)}">Case history</a></dd>` : '') + '</dl></section>' : '';
     }
     if (id === 'humanoids' && rel.g) {
       const rb = robotOfRow(r);
@@ -412,6 +412,7 @@
   async function show(id) {
     const meta = state.datasets.find((d) => d.id === id) || state.datasets[0];
     if (!meta) return;
+    if (meta.id === 'deployment-updates') return showUpdates('');
     state.current = meta.id;
     renderIndex();
     if (dlg && dlg.open) closeDlg();
@@ -716,6 +717,9 @@
     if ((m = /^requests\/(req_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'request', id: m[1] };
     if ((m = /^ops\/requests\/(req_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'requestOps', id: m[1] };
     if ((m = /^reports\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'order', id: m[1] };
+    // Deployment case history (1 Dec 2026): the What changed list with its filters, and one case's history.
+    if ((m = /^deployment-updates(?:\?(.*))?$/.exec(raw)) || (m = /^deployment-updates\/.+$/.exec(h))) return { view: 'updates', query: m[1] ?? '' };
+    if ((m = /^case\/([A-Za-z0-9_.:-]+)$/.exec(h))) return { view: 'case', id: m[1] };
     if (h === 'keys') return { view: 'keys' };
     if (h === 'ops') return { view: 'ops' };
     if ((m = /^ops\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'ops', id: m[1] };
@@ -745,10 +749,113 @@
     else if (r.view === 'order') await showOrder(r.id);
     else if (r.view === 'request') await showRequest(r.id);
     else if (r.view === 'requestOps') await showRequestOps(r.id);
+    else if (r.view === 'updates') await showUpdates(r.query);
+    else if (r.view === 'case') await showCase(r.id);
     else if (r.view === 'keys') await showKeys();
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
     if (r.view !== 'search') $('gs-jump').hidden = true;
+  }
+
+  // ---- Deployment case history (1 Dec 2026, ops/deployments/history-contract.md) ---------------------------------------
+  // What changed: reviewed milestones from GET /v1/datasets/deployment-updates (every field, subscribers) or its /preview
+  // (public fields), with the same filters as the API and MCP, kept in the hash (#deployment-updates?basis=source...).
+  // Case history (#case/<deployment_id>): the subscriber timeline with summaries, limitations, date bases, previous
+  // records and a link to every record; visitors get the coverage and the latest update only.
+  const CHANGE = { additional_evidence: 'Additional evidence', documented_stage_change: 'Documented stage change', new_task_or_expansion: 'New task or expansion', additional_corroboration: 'Additional corroboration', reported_results: 'Reported results', catalogue_correction: 'Catalogue correction', reported_pause_or_closure: 'Reported pause or closure' };
+  const ORIGIN = { historical_backfill: 'Historical backfill', product_update: 'Product update' };
+  const BASIS = { stated_in_source: 'Event date stated in a source', not_established_for_this_group: 'Event date not established for this group' };
+  const UPD_FILTERS = ['basis', 'from', 'to', 'change_type', 'include_uncertain', 'company', 'robot', 'sector', 'country', 'q', 'deployment_id', 'offset'];
+  const UPD_PAGE = 25;
+  const dateList = (ds) => (ds || []).length ? (ds.length === 1 ? 'Source published ' + esc(ds[0]) : 'Sources published ' + ds.map(esc).join(', ')) : 'Source date not recorded';
+  const typeList = (ts) => (ts || []).map((t) => esc(CHANGE[t] || human(t))).join(' · ');
+  const recLinks = (ids) => (ids || []).map((r) => `<a href="#deployments/${encodeURIComponent(r)}">${esc(r)}</a>`).join(', ');
+  function milestoneHtml(u, { caseLink = true } = {}) {
+    const when = [dateList(u.source_publication_dates)];
+    when.push(u.first_published_at ? 'Published on Why Humanoid? ' + esc(String(u.first_published_at).slice(0, 10)) : u.origin === 'historical_backfill' ? 'Historical backfill: no product publication time' : 'Not yet published on Why Humanoid?');
+    if ('event_date_basis' in u) when.push(esc(BASIS[u.event_date_basis] || human(u.event_date_basis || 'not recorded')) + (nz(u.event_date) ? ': ' + esc(u.event_date) : ''));
+    const order = u.order === 'not_established' ? '<p class="rel-note">Its source dates overlap another milestone of this case, so their order is not established.</p>' : u.order === 'undated' ? '<p class="rel-note">No source date: listed apart, in no order.</p>' : '';
+    return `<li class="claim upd"><div class="claim-h"><span class="task">${typeList(u.change_types)}</span> <span class="lbl">${esc(ORIGIN[u.origin] || human(u.origin || ''))}${u.match === 'uncertain' ? ' · uncertain date match' : ''}</span></div>` +
+      `<p class="facts">${when.join(' · ')}</p>` + order +
+      (nz(u.summary) ? `<p class="metric"><b>Summary.</b> ${esc(u.summary)}</p>` : '') +
+      (nz(u.limitations) ? `<p class="facts"><b>Limitations.</b> ${esc(u.limitations)}</p>` : '') +
+      `<p class="facts">Records: ${recLinks(u.record_ids)}${(u.previous_record_ids || []).length ? ` · follows ${recLinks(u.previous_record_ids)}` : ''}${nz(u.supersedes_update_id) ? ` · corrects ${esc(u.supersedes_update_id)}: ${esc(u.correction_reason || '')}` : ''}</p>` +
+      (caseLink ? `<a class="db-open" href="#case/${encodeURIComponent(u.deployment_id)}">Case history</a>` : '') + '</li>';
+  }
+  async function showUpdates(query) {
+    mark('deployment-updates');
+    if (dlg && dlg.open) closeDlg();
+    const t = claim('Deployments: what changed');
+    const p = new URLSearchParams(query || '');
+    const send = new URLSearchParams();
+    UPD_FILTERS.forEach((k) => (k === 'change_type' ? p.getAll(k) : [p.get(k)]).forEach((v) => { if (nz(v)) send.append(k, v); }));
+    send.set('limit', String(UPD_PAGE));
+    const sub_ = full();
+    let res = await api(`/v1/datasets/deployment-updates${sub_ ? '' : '/preview'}?${send}`, { auth: sub_ });
+    if (sub_ && (res.status === 401 || res.status === 403)) { await refreshMe(); res = await api(`/v1/datasets/deployment-updates/preview?${send}`, { auth: false }); }
+    if (stale(t)) return;
+    loaded();
+    const { status, data } = res;
+    const opt = (v, l, cur) => `<option value="${esc(v)}"${cur === v ? ' selected' : ''}>${esc(l)}</option>`;
+    const val = (k) => esc(p.get(k) || '');
+    const types = p.getAll('change_type');
+    const form = `<form class="db-filters upd-f" id="upd-f" aria-label="Filter what changed">` +
+      `<label><span class="lbl">Date basis</span><br><select name="basis">${opt('', 'Any (newest source first)', p.get('basis') || '')}${opt('product', 'Published on Why Humanoid?', p.get('basis') || '')}${opt('source', 'Source publication date', p.get('basis') || '')}</select></label> ` +
+      `<label><span class="lbl">From</span><br><input name="from" value="${val('from')}" placeholder="YYYY, YYYY-MM or YYYY-MM-DD" size="12"></label> ` +
+      `<label><span class="lbl">To</span><br><input name="to" value="${val('to')}" placeholder="YYYY-MM" size="12"></label> ` +
+      `<label><span class="lbl">Change type</span><br><select name="change_type"><option value="">Any</option>${Object.entries(CHANGE).map(([k, l]) => opt(k, l, types[0] || '')).join('')}</select></label> ` +
+      `<label><span class="lbl">Company</span><br><input name="company" value="${val('company')}" size="14"></label> ` +
+      `<label><span class="lbl">Robot</span><br><input name="robot" value="${val('robot')}" size="12"></label> ` +
+      `<label><span class="lbl">Sector</span><br><input name="sector" value="${val('sector')}" size="12"></label> ` +
+      `<label><span class="lbl">Country</span><br><input name="country" value="${val('country')}" size="12"></label> ` +
+      `<label><span class="lbl">Text</span><br><input type="search" name="q" value="${val('q')}" size="14"></label> ` +
+      `<label><input type="checkbox" name="include_uncertain" value="false"${p.get('include_uncertain') === 'false' ? ' checked' : ''}> Leave out uncertain date matches</label> ` +
+      `<button type="submit" class="btn">Apply</button> <a href="#deployment-updates">Clear</a></form>`;
+    const intro = `<p>Reviewed milestones of deployment cases. Each groups existing records about one event. Product publication (when Why Humanoid? first published an update) and source publication are separate date bases; historical backfill never counts as a product update. ${sub_ ? 'Summaries and limitations are interpretation of the sources, not verified facts.' : '<b>Public fields only:</b> summaries, limitations and each case history come with the data subscription.'}</p>`;
+    let body;
+    if (status === 400) body = `<p class="db-empty" role="alert">These filters are not valid: ${esc(data?.detail || data?.error || 'check the dates')}. Dates are YYYY, YYYY-MM or YYYY-MM-DD and need a date basis.</p>`;
+    else if (status !== 200 || !Array.isArray(data?.rows)) body = '<p class="db-empty">The case history could not be loaded. Reload the page to try again.</p>';
+    else if (!data.rows.length) body = `<p class="db-empty">${p.get('basis') === 'product' && !data.filters?.from ? 'No product updates published yet. <a href="#deployment-updates?basis=source">See the history by source date</a>.' : 'No milestone matches these filters.'}</p>`;
+    else {
+      const off = data.offset || 0;
+      const nav = (o) => { const x = new URLSearchParams(p); if (o) x.set('offset', String(o)); else x.delete('offset'); return '#deployment-updates?' + x; };
+      body = `<p class="lbl" role="status">${off + 1} to ${off + data.rows.length} of ${data.total} milestones</p><ul class="dep upd-l">${data.rows.map((u) => milestoneHtml(u)).join('')}</ul>` +
+        `<p>${off > 0 ? `<a href="${esc(nav(Math.max(0, off - UPD_PAGE)))}">Previous page</a> ` : ''}${off + data.rows.length < data.total ? `<a href="${esc(nav(off + UPD_PAGE))}">Next page</a>` : ''}</p>`;
+    }
+    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployments: what changed</h2>${intro}</div></div>${form}${body}${sub_ ? '' : relLock()}`;
+    $('upd-f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target), x = new URLSearchParams();
+      for (const [k, v] of f) if (nz(v)) x.append(k, String(v).trim());
+      setHash('deployment-updates' + (x.toString() ? '?' + x : ''), true);
+      render(true);
+    });
+  }
+  async function showCase(depId) {
+    mark('deployment-updates');
+    if (dlg && dlg.open) closeDlg();
+    const t = claim('Case history');
+    const sub_ = full();
+    const q = `deployment_id=${encodeURIComponent(depId)}&limit=100`;
+    let res = await api(`/v1/datasets/deployment-updates${sub_ ? '' : '/preview'}?${q}`, { auth: sub_ });
+    if (sub_ && (res.status === 401 || res.status === 403)) { await refreshMe(); res = await api(`/v1/datasets/deployment-updates/preview?${q}`, { auth: false }); }
+    const dep = await load('deployments').catch(() => null);
+    if (stale(t)) return;
+    loaded();
+    if (res.status !== 200) { $('db-panel').innerHTML = '<h2 id="db-title">Case history</h2><p class="db-empty">This case history could not be loaded. Reload the page to try again.</p>'; return; }
+    const d = res.data, c = d.case || {};
+    const records = dep ? dep.rows.filter((r) => r.deployment_id === depId) : [];
+    const head = records[0] ? [records[0].organization_name, [records[0].manufacturer, records[0].robot_model].filter(nz).join(' ')].filter(nz).join(' · ') : depId;
+    const latest = c.latest ? (c.latest.established ? 'Latest milestone: ' + typeList(c.latest.candidates[0].change_types) + ' (' + dateList(c.latest.candidates[0].source_publication_dates) + ').' : 'Latest milestones, in no established order by their source dates: ' + c.latest.candidates.map((x) => typeList(x.change_types) + ' (' + dateList(x.source_publication_dates) + ')').join('; ') + '.') : '';
+    let body = `<p><b>${esc(c.coverage?.label || 'History not yet reviewed')}.</b> ${latest}</p>`;
+    if (d.history) {
+      const h = d.history;
+      body += h.milestones.length || h.undated.length
+        ? `<h3>Timeline by source publication</h3><ol class="dep upd-l">${h.milestones.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ol>` + (h.undated.length ? `<h3>Undated milestones</h3><ol class="dep upd-l">${h.undated.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ol>` : '') + `<p class="rel-note">${esc(h.order)}</p>`
+        : '<p class="rel-empty">No reviewed history for this case yet. Its records are listed below.</p>';
+    } else body += (d.rows || []).length ? `<ul class="dep upd-l">${d.rows.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ul>` + relLock() : relLock();
+    body += records.length ? `<h3>Every record of this case (${records.length})</h3><ul class="dep">${records.map((r) => `<li class="claim"><div class="claim-h"><span class="task">${esc(r.record_id)}</span></div><p class="facts">${esc(r.source_publisher || r.source_title || 'Source')} · ${nz(r.publication_date) ? 'published ' + esc(r.publication_date) : 'publication date not recorded'}</p><a class="db-open" href="#deployments/${encodeURIComponent(r.record_id)}">View all data</a></li>`).join('')}</ul>` : '';
+    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Case history: ${esc(head)}</h2><p class="lbl">${esc(depId)} · <a href="#deployment-updates?deployment_id=${encodeURIComponent(depId)}">This case in What changed</a> · <a href="#deployment-updates">All cases</a></p></div></div>${body}`;
   }
 
   // ---- Custom reports, agent access and the operator queue (25 Nov 2026) -------------------------------------------

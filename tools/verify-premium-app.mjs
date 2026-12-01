@@ -44,6 +44,16 @@ function relationsBody() {
   };
 }
 
+function updatesBody(path, isFull) {
+  const p = new URLSearchParams(path.split('?')[1] || '');
+  if (p.get('basis') === 'event') return { error: 'invalid_filter', detail: 'basis must be product or source' };
+  const pub = (i, o) => ({ id: `du_f0000000000${i}`, update_id: `du_f0000000000${i}`, deployment_id: 'fx_dep_1', change_types: [i === 1 ? 'additional_evidence' : 'reported_results'], record_ids: [`fx_record_id_${i}`], source_publication_dates: [i === 1 ? '2025' : '2025-06-01'], origin: o, first_published_at: o === 'product_update' ? '2026-12-03T09:00:00.000Z' : null });
+  const rows = [pub(2, 'product_update'), pub(1, 'historical_backfill')].map((r) => (isFull ? { ...r, summary: `fx_summary_${r.update_id}`, limitations: 'fx_limitations', previous_record_ids: r.update_id.endsWith('2') ? ['fx_record_id_1'] : [], event_date: null, event_date_basis: 'not_established_for_this_group', order: 'not_established' } : r));
+  const shown = p.get('basis') === 'product' ? rows.filter((r) => r.first_published_at) : rows;
+  const latest = { established: false, candidates: [pub(1, 'historical_backfill'), pub(2, 'product_update')] };
+  return { rows: shown, total: shown.length, limit: 25, offset: 0, filters: Object.fromEntries(p), ...(p.get('deployment_id') ? { case: { deployment_id: 'fx_dep_1', coverage: { key: 'reviewed', label: 'History reviewed (2 milestones)' }, latest } } : {}), ...(isFull && p.get('deployment_id') ? { history: { milestones: [...rows].reverse(), undated: [], latest: { established: false, update_ids: ['du_f00000000001', 'du_f00000000002'] }, order: 'By source publication interval, then update_id.' } } : {}) };
+}
+
 const softwareRows = () => Array.from({ length: 141 }, (_, i) => ({ id: `sw_${i}`, list: i < 121 ? 'software' : 'world_model', name: i === 0 || i === 121 ? 'Lightwheel' : `Fx tool ${i}`, url: `https://example.com/sw${i}`, canonical: !(i >= 121 && i < 124) }));
 
 function app({ url, active, session, oldApi = false, loginDestination }) {
@@ -70,9 +80,11 @@ function app({ url, active, session, oldApi = false, loginDestination }) {
       : path === '/v1/reports/orders' ? { orders: [] }
       : path === '/v1/reports/requests' ? { requests: [] }
       : path === '/v1/relations' ? relationsBody()
+      // Deployment case history (1 Dec 2026): two synthetic milestones; subscribers get summaries and a case history.
+      : path.startsWith('/v1/datasets/deployment-updates') ? updatesBody(path, Boolean(opts.headers?.authorization) && active)
       : path.startsWith('/v1/search?') ? searchBody(new URLSearchParams(path.split('?')[1]), Boolean(opts.headers?.authorization) && active)
       : { rows: [], total_rows: 0, dataset: datasets[1] };
-    return { status: path === '/v1/auth/magic-link' ? 202 : 200, json: async () => body };
+    return { status: path === '/v1/auth/magic-link' ? 202 : body?.error === 'invalid_filter' ? 400 : 200, json: async () => body };
   };
   w.HTMLDialogElement && (w.HTMLDialogElement.prototype.showModal ??= function () { this.setAttribute('open', ''); });
   w.Element.prototype.scrollIntoView ??= function () {}; // jsdom has no layout
@@ -253,9 +265,40 @@ for (const saved of [{ hash: '#reports', expires: 0 }, { hash: 'https://example.
   dom.window.close();
 }
 
+// 6. Deployment case history (1 Dec 2026): What changed with its filters in the address, the qualified latest milestone
+// and the subscriber timeline; visitors never see a summary and are told it comes with the subscription.
+for (const active of [false, true]) {
+  const { w, d, calls, dom } = app({ url: 'https://test.example/#deployment-updates?basis=source&from=2025', session: 'whs_fake', active });
+  await wait(300);
+  const call = calls.find((c) => c.path.startsWith('/v1/datasets/deployment-updates'));
+  if (!call || !call.path.includes(active ? '/v1/datasets/deployment-updates?' : '/v1/datasets/deployment-updates/preview?') || !/basis=source/.test(call.path) || !/from=2025/.test(call.path)) failures.push(`history ${active}: filters not sent from the address (${call?.path})`);
+  if (Boolean(call?.auth) !== active) failures.push(`history ${active}: session sent ${call?.auth ? 'to a public call' : 'missing'}`);
+  const text = d.getElementById('db-panel').textContent;
+  if (d.querySelectorAll('.upd-l .upd').length !== 2) failures.push(`history ${active}: milestones not listed`);
+  if (active !== /fx_summary_/.test(text)) failures.push(`history ${active}: summaries ${active ? 'missing for a subscriber' : 'shown to a visitor'}`);
+  if (!active && !/come with the data subscription/.test(text)) failures.push('history: visitors are not told what the subscription adds');
+  if (!/Historical backfill: no product publication time/.test(text)) failures.push(`history ${active}: backfill shown with a product time`);
+  const f = d.getElementById('upd-f');
+  f.elements.basis.value = 'product';
+  f.elements.from.value = '';
+  f.dispatchEvent(new w.Event('submit', { cancelable: true }));
+  await wait(300);
+  if (!/basis=product/.test(w.location.hash) || /from=/.test(w.location.hash)) failures.push(`history ${active}: the form does not keep its filters in the address (${w.location.hash})`);
+  w.location.hash = '#deployment-updates?basis=event';
+  await wait(300);
+  if (!/These filters are not valid: basis must be product or source/.test(d.getElementById('db-panel').textContent)) failures.push(`history ${active}: an invalid filter is not explained`);
+  w.location.hash = '#case/fx_dep_1';
+  await wait(300);
+  const caseText = d.getElementById('db-panel').textContent;
+  if (!/in no established order/.test(caseText) || /Latest milestone:/.test(caseText)) failures.push(`history ${active}: overlapping latest milestones presented as one`);
+  if (active && (!/Timeline by source publication/.test(caseText) || !/order is not established/.test(caseText) || !d.querySelector('a[href="#deployments/fx_record_id_1"]'))) failures.push('history: the subscriber timeline, order flags or record drill-down are missing');
+  if (!active && /fx_summary_|fx_limitations/.test(caseText)) failures.push('history: a visitor sees the case interpretation');
+  dom.window.close();
+}
+
 if (failures.length) {
   console.error(`Premium app check FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log('Premium app check passed: sign-in links are redeemed only on click; previews for non-subscribers, full rows and complete cards for subscribers; search sends the session only when there is one, keeps its state in the address and restores it on Back; company pages show each robot with its recorded status; report links show a report-specific sign-in or ordering view and keep the report destination across email sign-in in this browser.');
+console.log('Premium app check passed: sign-in links are redeemed only on click; previews for non-subscribers, full rows and complete cards for subscribers; search sends the session only when there is one, keeps its state in the address and restores it on Back; company pages show each robot with its recorded status; report links show a report-specific sign-in or ordering view and keep the report destination across email sign-in in this browser; the case history keeps its filters in the address, never forces an unestablished latest milestone and shows interpretation to subscribers only.');
 process.exit(0);
