@@ -8,6 +8,7 @@
 // Raw HTML is refused by validation before it gets here; anything else that slips through is shown as text.
 // Images are never shown (Javier, 27 Nov 2026): no picture, alt text, caption or fallback link. The store keeps them.
 import { BARE_URL, findLinks, isLive, linkTarget, madridToday, readyEditions, readyNewsGroups, trimUrl, yearsOf } from './editorial-model.mjs';
+import { SITE_URL, jsonLdScript, organization, organizationRef, websiteRef } from './structured-data.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -145,6 +146,25 @@ const BLOG_LEDE = 'Integrarobot on humanoid robots and physical AI, in English: 
 const NEWS_LEDE = 'Integrarobot news on robotics and physical AI, in English. Each roundup keeps its original order and links to its sources.';
 const NONE = (what) => `<p class="note">No ${what} are published here yet. They appear once their English text has been reviewed.</p>`;
 
+// ---------- structured data (ops/seo/structured-data.md) ----------
+// The English page is the article; its headline is the page's H1 (the same value). Dates are only those the page
+// states: the original Spanish edition's publication date sits on the original's own node (translationOfWork or
+// isBasedOn), the English text's date ("English translation dated") is dateCreated of the English page, and a News
+// roundup published in English carries its stated date as datePublished. No date comes from import or review clocks.
+const person = (name) => ({ '@type': 'Person', name });
+const originalEdition = (e) => ({ '@type': 'BlogPosting', url: e.source_url, inLanguage: 'es', datePublished: e.published_on, author: person(e.author), publisher: organizationRef() });
+export function blogPostingLd(e, headline) {
+  return { '@context': 'https://schema.org', '@type': 'BlogPosting', headline, inLanguage: 'en', url: `${SITE_URL}${editionPath(e.id)}`, mainEntityOfPage: `${SITE_URL}${editionPath(e.id)}`, author: person(e.author), publisher: organization(), isPartOf: websiteRef(), dateCreated: e.translated_on, translationOfWork: originalEdition(e) };
+}
+export function newsArticleLd(it, e, headline) {
+  const url = `${SITE_URL}${itemPath(it)}`;
+  const base = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline, inLanguage: 'en', url, mainEntityOfPage: url, publisher: organization(), isPartOf: websiteRef() };
+  // A News roundup is published in English under the publication's name, with no personal byline.
+  if (e.publication) return { ...base, author: organizationRef(), datePublished: e.published_on };
+  // An item of a Blog article: translated from the original Spanish edition, which the page links.
+  return { ...base, author: person(e.author), dateCreated: e.translated_on, isBasedOn: originalEdition(e) };
+}
+
 // Every editorial page: path (repository-relative file) -> HTML. page, crumbs, assetVersion and redirect (the moved-page
 // template) come from tools/build-pages.mjs.
 // While the sections are not live (switch off, or before the embargo date in Europe/Madrid) every page is noindex.
@@ -180,15 +200,16 @@ ${shown.length ? `${searchForm(isNews ? 'Search the news' : 'Search the blog')}\
   for (const e of editions) {
     const year = e.published_on.slice(0, 4);
     // The Blog article is its main body only: no generated list or note about its news roundup (Javier, 27 Nov 2026).
+    const headline = e.title;
     const body = `${crumbs([['/blog/', 'Blog'], [yearPath('blog', year), year], [null, e.title]])}<article class="ed-article">
 <p class="kicker">Blog</p>
-<h1>${esc(e.title)}</h1>
+<h1>${esc(headline)}</h1>
 ${e.subtitle ? `<p class="lede">${esc(e.subtitle)}</p>\n` : ''}<p class="meta">By ${esc(e.author)} · First published in Spanish on <time datetime="${e.published_on}">${esc(longDate(e.published_on))}</time> · English translation dated <time datetime="${e.translated_on}">${esc(longDate(e.translated_on))}</time> · <a href="${esc(e.source_url)}" rel="noopener noreferrer">Original edition</a></p>
 <div class="ed-body">
 ${renderMarkdown(e.body_markdown)}
 </div>
 </article>`;
-    files.set(`blog/${e.id}/index.html`, page({ title: `${e.title} · Blog · Why Humanoid?`, description: excerpt(e.subtitle || e.body_markdown, 155) || BLOG_LEDE, path: editionPath(e.id), body, type: 'article', noindex, head: head() }));
+    files.set(`blog/${e.id}/index.html`, page({ title: `${e.title} · Blog · Why Humanoid?`, description: excerpt(e.subtitle || e.body_markdown, 155) || BLOG_LEDE, path: editionPath(e.id), body, type: 'article', noindex, head: `${head()}${jsonLdScript(blogPostingLd(e, headline))}\n` }));
   }
 
   for (const it of items) {
@@ -199,9 +220,10 @@ ${renderMarkdown(e.body_markdown)}
     const trail = [['/news/', 'News'], [yearPath('news', year), year]];
     if (!e.publication) trail.push([editionPath(e.id), e.title]);
     trail.push([null, `Item ${it.position}`]);
+    const headline = `News, ${longDate(e.published_on)}`;
     const body = `${crumbs(trail)}<article class="ed-article">
 <p class="kicker">News</p>
-<h1>News, ${esc(longDate(e.published_on))}</h1>
+<h1>${esc(headline)}</h1>
 <p class="meta">${e.publication
     ? `${esc(e.title)} · ${esc(e.publication)} · <time datetime="${e.published_on}">${esc(longDate(e.published_on))}</time>`
     : `Item ${it.position} of ${e.items.length} from the Blog article <a href="${editionPath(e.id)}">${esc(e.title)}</a> by ${esc(e.author)}, first published in Spanish on <time datetime="${e.published_on}">${esc(longDate(e.published_on))}</time> · English translation dated <time datetime="${e.translated_on}">${esc(longDate(e.translated_on))}</time> · <a href="${esc(e.source_url)}" rel="noopener noreferrer">Original edition</a>`}</p>
@@ -210,7 +232,7 @@ ${renderMarkdown(newsText(it))}
 </div>
 <nav class="ed-pager" aria-label="Items in this edition">${prev ? `<a href="${itemPath(prev)}" rel="prev">Previous item</a>` : '<span></span>'}${next ? `<a href="${itemPath(next)}" rel="next">Next item</a>` : '<span></span>'}</nav>
 </article>`;
-    files.set(`news/${it.id}/index.html`, page({ title: `${it.headline} · News · Why Humanoid?`, description: excerpt(it.body_markdown, 155) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: head() }));
+    files.set(`news/${it.id}/index.html`, page({ title: `${it.headline} · News · Why Humanoid?`, description: excerpt(it.body_markdown, 155) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: `${head()}${jsonLdScript(newsArticleLd(it, e, headline))}\n` }));
   }
   // Former /newsletter/ addresses: noindex redirects to the matching /blog/ address, never in the sitemap.
   if (redirect) {

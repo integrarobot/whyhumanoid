@@ -8,6 +8,7 @@
 
 import { ANATOMY_WIKI_SLUGS, anatomyBacklink } from './anatomy-view.mjs';
 import { WIKI_BASE, WIKI_CATEGORIES, articlePath, categoriesOf, categoryPath, plainText, safeUrl } from './wiki-model.mjs';
+import { SITE_URL, jsonLdScript, organization, websiteRef } from './structured-data.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LINK = /\[\[([^\]|]*)(?:\|([^\]]*))?\]\]/g;
@@ -76,7 +77,8 @@ export function wikiPages(model, { page, crumbs, assetVersion }) {
     const categories = `<nav class="wiki-categories" aria-label="Categories"><span>Categories</span> ${a.categories.map((c) => `<a href="${categoryPath(catByName.get(c).slug)}">${esc(c)}</a>`).join(' ')}</nav>`;
     const toc = `<div class="wiki-toc"><details open><summary>Contents</summary><nav aria-label="Contents"><ol><li><a href="#top">Beginning</a></li>${a.sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}<li><a href="#see-also">See also</a></li><li><a href="#references">References</a></li></ol></nav></details></div>`;
     const description = clip(plain(a.summary));
-    const ld = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: a.title, description, inLanguage: 'en', url: `https://whyhumanoid.com${articlePath(a.slug)}`, dateModified: a.reviewedOn, isPartOf: { '@type': 'WebSite', name: 'Why Humanoid?', url: 'https://whyhumanoid.com/' }, publisher: { '@type': 'Organization', name: 'Integrarobot', url: 'https://integrarobot.com' }, citation: order.map((id) => safeUrl(sources.get(id).url)) };
+    // TechArticle: headline is the H1; dateModified is the "Content checked" date the page states; citations are its references.
+    const ld = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: a.title, description, inLanguage: 'en', url: `${SITE_URL}${articlePath(a.slug)}`, dateModified: a.reviewedOn, isPartOf: websiteRef(), publisher: organization(), citation: order.map((id) => safeUrl(sources.get(id).url)) };
     const body = `<div class="wh-wiki wiki-article">
 ${crumbs([[WIKI_BASE, 'Wiki'], [null, a.title]])}
 <header class="wiki-head"><p class="kicker">Wiki · ${esc(a.categories[0])}</p><h1 id="top">${esc(a.title)}</h1><p class="wiki-from">From Why Humanoid?, the robotics encyclopedia</p><div class="wiki-actions"><a href="#references">References</a><button type="button" class="wiki-print" hidden>Print</button></div></header>
@@ -91,7 +93,7 @@ ${categories}
 <p class="wiki-date">Content checked ${esc(a.reviewedOn)}. General technical explanation with its own sources; catalogue records are in <a href="/components/">Components</a> and <a href="/humanoids/">Humanoids</a>.</p>
 </article>
 </div>`;
-    return page({ title: `${a.title} · Why Humanoid? Wiki`, description, path: articlePath(a.slug), body, type: 'article', head: head(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`), tail });
+    return page({ title: `${a.title} · Why Humanoid? Wiki`, description, path: articlePath(a.slug), body, type: 'article', head: head(`${jsonLdScript(ld)}\n`), tail });
   };
 
   // ---------- main page and categories ----------
