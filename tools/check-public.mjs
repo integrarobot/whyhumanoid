@@ -229,8 +229,10 @@ for (const f of ['data/preview/hardware.json', 'data/preview/component-software.
   }
   if (existsSync(new URL(UPDATES_FILE, root))) {
     const text = read(UPDATES_FILE);
-    for (const problem of updatesProblems(JSON.parse(text), { receipts: ledger, reviewLedger })) fail(UPDATES_FILE, problem);
-    if (/"(summary|limitations|previous_record_ids|event_date|event_date_basis|supersedes_update_id|correction_reason|prior_revisions|source_ids|review_state|recorded_at)"\s*:/.test(text)) fail(UPDATES_FILE, 'holds a subscriber-only field');
+    const snapshot = JSON.parse(text);
+    for (const problem of updatesProblems(snapshot, { receipts: ledger, reviewLedger })) fail(UPDATES_FILE, problem);
+    // The top-level review_state is public release metadata; review_state on a milestone row remains private.
+    if (/"(summary|limitations|previous_record_ids|event_date|event_date_basis|supersedes_update_id|correction_reason|prior_revisions|source_ids|review_state|recorded_at)"\s*:/.test(JSON.stringify(snapshot.updates))) fail(UPDATES_FILE, 'holds a subscriber-only field');
   }
 }
 
