@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARNOLD benchmark results: source-reported observations · Why Humanoid?</title>
+<meta name="description" content="60 source-reported ARNOLD benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations. Free.">
+<link rel="canonical" href="https://whyhumanoid.com/benchmarks/results/arnold/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/benchmarks/results/arnold/">
+<meta property="og:title" content="ARNOLD benchmark results: source-reported observations · Why Humanoid?">
+<meta property="og:description" content="60 source-reported ARNOLD benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations. Free.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
+<link rel="stylesheet" href="/assets/benchmark-results.css?v=84041325c6">
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/benchmarks/">Benchmarks</a> <span aria-hidden="true">/</span> <a href="/benchmarks/results/">Results</a> <span aria-hidden="true">/</span> <span aria-current="page">ARNOLD</span></nav>
+<article class="entity atlas-page results-page">
+<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
+<h1>ARNOLD <em>source-reported results</em></h1>
+<p class="lede">60 observations of ARNOLD as reported by their sources. Each value stays on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="note">Grouped by comparability group in the order of the source, not ranked. Values from different groups are never compared, and none is replicated by Why Humanoid?. A missing value reads “Not reported”, never zero. About this resource: <a href="/benchmarks/#bm-arnold">ARNOLD in the Atlas</a> · <a href="/benchmarks/results/">all resources</a>.</p>
+
+<nav class="grp-toc" aria-label="Comparability groups on this page"><p class="fl">10 comparability groups on this page</p><ul><li><a href="#grp-arnold-v2-test-0">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Test / Predicted first phase · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-test-1">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Test / First-phase ground-truth oracle · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-object-0">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Object / Predicted first phase · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-object-1">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Object / First-phase ground-truth oracle · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-scene-0">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Scene / Predicted first phase · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-scene-1">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Scene / First-phase ground-truth oracle · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-state-0">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · State / Predicted first phase · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-state-1">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · State / First-phase ground-truth oracle · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-any-state-0">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Any State / Predicted first phase · Task success rate</a> <span class="cn">6</span></li><li><a href="#grp-arnold-v2-any-state-1">ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Any State / First-phase ground-truth oracle · Task success rate</a> <span class="cn">6</span></li></ul></nav>
+<div class="scroll obs-wrap"><table class="obs results" id="obs"><caption class="sr">ARNOLD: source-reported observations 1 to 60 of 60</caption>
+<thead><tr><th scope="col">Model and configuration</th><th scope="col">Benchmark and version</th><th scope="col">Track and scope</th><th scope="col">Metric and unit</th><th scope="col">Value</th><th scope="col">n</th><th scope="col">Uncertainty as published</th><th scope="col">Conditions and training data</th><th scope="col">Source and date</th><th scope="col">Checked and evidence</th><th scope="col">Result ID and comparability group</th></tr></thead>
+<tbody id="grp-arnold-v2-test-0"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Test / Predicted first phase · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-test-0 · <a href="/benchmarks/?grp=arnold-v2-test-0#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-1-avg-0" data-res="res-arnold-1-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-test-0">
+<th scope="row">6D-CLIPort<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0.84%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; Test split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-1-avg-0" data-res="res-arnold-1-avg-0">res-arnold-1-avg-0</a><small class="grp">arnold-v2-test-0</small></td>
+</tr>
+<tr id="res-arnold-6-avg-0" data-res="res-arnold-6-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-test-0">
+<th scope="row">PerAct (w/o L)<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">17.67%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); Test split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-6-avg-0" data-res="res-arnold-6-avg-0">res-arnold-6-avg-0</a><small class="grp">arnold-v2-test-0</small></td>
+</tr>
+<tr id="res-arnold-11-avg-0" data-res="res-arnold-11-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-test-0">
+<th scope="row">PerAct<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">42.47%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; Test split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-11-avg-0" data-res="res-arnold-11-avg-0">res-arnold-11-avg-0</a><small class="grp">arnold-v2-test-0</small></td>
+</tr>
+<tr id="res-arnold-16-avg-0" data-res="res-arnold-16-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-test-0">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">43.36%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; Test split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-16-avg-0" data-res="res-arnold-16-avg-0">res-arnold-16-avg-0</a><small class="grp">arnold-v2-test-0</small></td>
+</tr>
+<tr id="res-arnold-21-avg-0" data-res="res-arnold-21-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-test-0">
+<th scope="row">PerAct (MT)<small>Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">29.14%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); Test split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-21-avg-0" data-res="res-arnold-21-avg-0">res-arnold-21-avg-0</a><small class="grp">arnold-v2-test-0</small></td>
+</tr>
+<tr id="res-arnold-26-avg-0" data-res="res-arnold-26-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-test-0">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">31%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; Test split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-26-avg-0" data-res="res-arnold-26-avg-0">res-arnold-26-avg-0</a><small class="grp">arnold-v2-test-0</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-test-1"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Test / First-phase ground-truth oracle · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-test-1 · <a href="/benchmarks/?grp=arnold-v2-test-1#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-1-avg-1" data-res="res-arnold-1-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-test-1">
+<th scope="row">6D-CLIPort<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">5.13%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; Test split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-1-avg-1" data-res="res-arnold-1-avg-1">res-arnold-1-avg-1</a><small class="grp">arnold-v2-test-1</small></td>
+</tr>
+<tr id="res-arnold-6-avg-1" data-res="res-arnold-6-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-test-1">
+<th scope="row">PerAct (w/o L)<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">25.15%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); Test split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-6-avg-1" data-res="res-arnold-6-avg-1">res-arnold-6-avg-1</a><small class="grp">arnold-v2-test-1</small></td>
+</tr>
+<tr id="res-arnold-11-avg-1" data-res="res-arnold-11-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-test-1">
+<th scope="row">PerAct<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">55.24%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; Test split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-11-avg-1" data-res="res-arnold-11-avg-1">res-arnold-11-avg-1</a><small class="grp">arnold-v2-test-1</small></td>
+</tr>
+<tr id="res-arnold-16-avg-1" data-res="res-arnold-16-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-test-1">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">60.22%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; Test split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-16-avg-1" data-res="res-arnold-16-avg-1">res-arnold-16-avg-1</a><small class="grp">arnold-v2-test-1</small></td>
+</tr>
+<tr id="res-arnold-21-avg-1" data-res="res-arnold-21-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-test-1">
+<th scope="row">PerAct (MT)<small>Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">44.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); Test split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-21-avg-1" data-res="res-arnold-21-avg-1">res-arnold-21-avg-1</a><small class="grp">arnold-v2-test-1</small></td>
+</tr>
+<tr id="res-arnold-26-avg-1" data-res="res-arnold-26-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-test-1">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Test / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">48.69%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; Test split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-26-avg-1" data-res="res-arnold-26-avg-1">res-arnold-26-avg-1</a><small class="grp">arnold-v2-test-1</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-object-0"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Object / Predicted first phase · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-object-0 · <a href="/benchmarks/?grp=arnold-v2-object-0#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-2-avg-0" data-res="res-arnold-2-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-object-0">
+<th scope="row">6D-CLIPort<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.05%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; Object split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-2-avg-0" data-res="res-arnold-2-avg-0">res-arnold-2-avg-0</a><small class="grp">arnold-v2-object-0</small></td>
+</tr>
+<tr id="res-arnold-7-avg-0" data-res="res-arnold-7-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-object-0">
+<th scope="row">PerAct (w/o L)<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">11.84%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); Object split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-7-avg-0" data-res="res-arnold-7-avg-0">res-arnold-7-avg-0</a><small class="grp">arnold-v2-object-0</small></td>
+</tr>
+<tr id="res-arnold-12-avg-0" data-res="res-arnold-12-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-object-0">
+<th scope="row">PerAct<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">22.84%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; Object split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-12-avg-0" data-res="res-arnold-12-avg-0">res-arnold-12-avg-0</a><small class="grp">arnold-v2-object-0</small></td>
+</tr>
+<tr id="res-arnold-17-avg-0" data-res="res-arnold-17-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-object-0">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">20.33%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; Object split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-17-avg-0" data-res="res-arnold-17-avg-0">res-arnold-17-avg-0</a><small class="grp">arnold-v2-object-0</small></td>
+</tr>
+<tr id="res-arnold-22-avg-0" data-res="res-arnold-22-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-object-0">
+<th scope="row">PerAct (MT)<small>Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">14.53%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); Object split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-22-avg-0" data-res="res-arnold-22-avg-0">res-arnold-22-avg-0</a><small class="grp">arnold-v2-object-0</small></td>
+</tr>
+<tr id="res-arnold-27-avg-0" data-res="res-arnold-27-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-object-0">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">15.26%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; Object split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-27-avg-0" data-res="res-arnold-27-avg-0">res-arnold-27-avg-0</a><small class="grp">arnold-v2-object-0</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-object-1"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Object / First-phase ground-truth oracle · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-object-1 · <a href="/benchmarks/?grp=arnold-v2-object-1#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-2-avg-1" data-res="res-arnold-2-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-object-1">
+<th scope="row">6D-CLIPort<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">4.47%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; Object split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-2-avg-1" data-res="res-arnold-2-avg-1">res-arnold-2-avg-1</a><small class="grp">arnold-v2-object-1</small></td>
+</tr>
+<tr id="res-arnold-7-avg-1" data-res="res-arnold-7-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-object-1">
+<th scope="row">PerAct (w/o L)<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">17.35%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); Object split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-7-avg-1" data-res="res-arnold-7-avg-1">res-arnold-7-avg-1</a><small class="grp">arnold-v2-object-1</small></td>
+</tr>
+<tr id="res-arnold-12-avg-1" data-res="res-arnold-12-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-object-1">
+<th scope="row">PerAct<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">29.86%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; Object split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-12-avg-1" data-res="res-arnold-12-avg-1">res-arnold-12-avg-1</a><small class="grp">arnold-v2-object-1</small></td>
+</tr>
+<tr id="res-arnold-17-avg-1" data-res="res-arnold-17-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-object-1">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">28.36%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; Object split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-17-avg-1" data-res="res-arnold-17-avg-1">res-arnold-17-avg-1</a><small class="grp">arnold-v2-object-1</small></td>
+</tr>
+<tr id="res-arnold-22-avg-1" data-res="res-arnold-22-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-object-1">
+<th scope="row">PerAct (MT)<small>Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">23.48%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); Object split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-22-avg-1" data-res="res-arnold-22-avg-1">res-arnold-22-avg-1</a><small class="grp">arnold-v2-object-1</small></td>
+</tr>
+<tr id="res-arnold-27-avg-1" data-res="res-arnold-27-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-object-1">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Object / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">26.51%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; Object split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-27-avg-1" data-res="res-arnold-27-avg-1">res-arnold-27-avg-1</a><small class="grp">arnold-v2-object-1</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-scene-0"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Scene / Predicted first phase · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-scene-0 · <a href="/benchmarks/?grp=arnold-v2-scene-0#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-3-avg-0" data-res="res-arnold-3-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-scene-0">
+<th scope="row">6D-CLIPort<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.46%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; Scene split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-3-avg-0" data-res="res-arnold-3-avg-0">res-arnold-3-avg-0</a><small class="grp">arnold-v2-scene-0</small></td>
+</tr>
+<tr id="res-arnold-8-avg-0" data-res="res-arnold-8-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-scene-0">
+<th scope="row">PerAct (w/o L)<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">16.49%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); Scene split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-8-avg-0" data-res="res-arnold-8-avg-0">res-arnold-8-avg-0</a><small class="grp">arnold-v2-scene-0</small></td>
+</tr>
+<tr id="res-arnold-13-avg-0" data-res="res-arnold-13-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-scene-0">
+<th scope="row">PerAct<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">29.73%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; Scene split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-13-avg-0" data-res="res-arnold-13-avg-0">res-arnold-13-avg-0</a><small class="grp">arnold-v2-scene-0</small></td>
+</tr>
+<tr id="res-arnold-18-avg-0" data-res="res-arnold-18-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-scene-0">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">28.99%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; Scene split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-18-avg-0" data-res="res-arnold-18-avg-0">res-arnold-18-avg-0</a><small class="grp">arnold-v2-scene-0</small></td>
+</tr>
+<tr id="res-arnold-23-avg-0" data-res="res-arnold-23-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-scene-0">
+<th scope="row">PerAct (MT)<small>Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">19%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); Scene split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-23-avg-0" data-res="res-arnold-23-avg-0">res-arnold-23-avg-0</a><small class="grp">arnold-v2-scene-0</small></td>
+</tr>
+<tr id="res-arnold-28-avg-0" data-res="res-arnold-28-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-scene-0">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">19.26%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; Scene split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-28-avg-0" data-res="res-arnold-28-avg-0">res-arnold-28-avg-0</a><small class="grp">arnold-v2-scene-0</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-scene-1"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Scene / First-phase ground-truth oracle · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-scene-1 · <a href="/benchmarks/?grp=arnold-v2-scene-1#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-3-avg-1" data-res="res-arnold-3-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-scene-1">
+<th scope="row">6D-CLIPort<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">4.98%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; Scene split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-3-avg-1" data-res="res-arnold-3-avg-1">res-arnold-3-avg-1</a><small class="grp">arnold-v2-scene-1</small></td>
+</tr>
+<tr id="res-arnold-8-avg-1" data-res="res-arnold-8-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-scene-1">
+<th scope="row">PerAct (w/o L)<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">21.13%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); Scene split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-8-avg-1" data-res="res-arnold-8-avg-1">res-arnold-8-avg-1</a><small class="grp">arnold-v2-scene-1</small></td>
+</tr>
+<tr id="res-arnold-13-avg-1" data-res="res-arnold-13-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-scene-1">
+<th scope="row">PerAct<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">40.46%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; Scene split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-13-avg-1" data-res="res-arnold-13-avg-1">res-arnold-13-avg-1</a><small class="grp">arnold-v2-scene-1</small></td>
+</tr>
+<tr id="res-arnold-18-avg-1" data-res="res-arnold-18-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-scene-1">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">42.53%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; Scene split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-18-avg-1" data-res="res-arnold-18-avg-1">res-arnold-18-avg-1</a><small class="grp">arnold-v2-scene-1</small></td>
+</tr>
+<tr id="res-arnold-23-avg-1" data-res="res-arnold-23-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-scene-1">
+<th scope="row">PerAct (MT)<small>Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">34.37%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); Scene split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-23-avg-1" data-res="res-arnold-23-avg-1">res-arnold-23-avg-1</a><small class="grp">arnold-v2-scene-1</small></td>
+</tr>
+<tr id="res-arnold-28-avg-1" data-res="res-arnold-28-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-scene-1">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Scene / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">35.49%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; Scene split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-28-avg-1" data-res="res-arnold-28-avg-1">res-arnold-28-avg-1</a><small class="grp">arnold-v2-scene-1</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-state-0"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · State / Predicted first phase · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-state-0 · <a href="/benchmarks/?grp=arnold-v2-state-0#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-4-avg-0" data-res="res-arnold-4-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-state-0">
+<th scope="row">6D-CLIPort<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0.09%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-4-avg-0" data-res="res-arnold-4-avg-0">res-arnold-4-avg-0</a><small class="grp">arnold-v2-state-0</small></td>
+</tr>
+<tr id="res-arnold-9-avg-0" data-res="res-arnold-9-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-state-0">
+<th scope="row">PerAct (w/o L)<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">2.34%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-9-avg-0" data-res="res-arnold-9-avg-0">res-arnold-9-avg-0</a><small class="grp">arnold-v2-state-0</small></td>
+</tr>
+<tr id="res-arnold-14-avg-0" data-res="res-arnold-14-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-state-0">
+<th scope="row">PerAct<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">4.49%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-14-avg-0" data-res="res-arnold-14-avg-0">res-arnold-14-avg-0</a><small class="grp">arnold-v2-state-0</small></td>
+</tr>
+<tr id="res-arnold-19-avg-0" data-res="res-arnold-19-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-state-0">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">4.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-19-avg-0" data-res="res-arnold-19-avg-0">res-arnold-19-avg-0</a><small class="grp">arnold-v2-state-0</small></td>
+</tr>
+<tr id="res-arnold-24-avg-0" data-res="res-arnold-24-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-state-0">
+<th scope="row">PerAct (MT)<small>Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">4.58%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-24-avg-0" data-res="res-arnold-24-avg-0">res-arnold-24-avg-0</a><small class="grp">arnold-v2-state-0</small></td>
+</tr>
+<tr id="res-arnold-29-avg-0" data-res="res-arnold-29-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-state-0">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">3.76%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-29-avg-0" data-res="res-arnold-29-avg-0">res-arnold-29-avg-0</a><small class="grp">arnold-v2-state-0</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-state-1"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · State / First-phase ground-truth oracle · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-state-1 · <a href="/benchmarks/?grp=arnold-v2-state-1#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-4-avg-1" data-res="res-arnold-4-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-state-1">
+<th scope="row">6D-CLIPort<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">2.77%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-4-avg-1" data-res="res-arnold-4-avg-1">res-arnold-4-avg-1</a><small class="grp">arnold-v2-state-1</small></td>
+</tr>
+<tr id="res-arnold-9-avg-1" data-res="res-arnold-9-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-state-1">
+<th scope="row">PerAct (w/o L)<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">3.2%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-9-avg-1" data-res="res-arnold-9-avg-1">res-arnold-9-avg-1</a><small class="grp">arnold-v2-state-1</small></td>
+</tr>
+<tr id="res-arnold-14-avg-1" data-res="res-arnold-14-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-state-1">
+<th scope="row">PerAct<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">5.25%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-14-avg-1" data-res="res-arnold-14-avg-1">res-arnold-14-avg-1</a><small class="grp">arnold-v2-state-1</small></td>
+</tr>
+<tr id="res-arnold-19-avg-1" data-res="res-arnold-19-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-state-1">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">6.51%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-19-avg-1" data-res="res-arnold-19-avg-1">res-arnold-19-avg-1</a><small class="grp">arnold-v2-state-1</small></td>
+</tr>
+<tr id="res-arnold-24-avg-1" data-res="res-arnold-24-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-state-1">
+<th scope="row">PerAct (MT)<small>Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">6.8%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-24-avg-1" data-res="res-arnold-24-avg-1">res-arnold-24-avg-1</a><small class="grp">arnold-v2-state-1</small></td>
+</tr>
+<tr id="res-arnold-29-avg-1" data-res="res-arnold-29-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-state-1">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">7.93%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-29-avg-1" data-res="res-arnold-29-avg-1">res-arnold-29-avg-1</a><small class="grp">arnold-v2-state-1</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-any-state-0"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Any State / Predicted first phase · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-any-state-0 · <a href="/benchmarks/?grp=arnold-v2-any-state-0#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-5-avg-0" data-res="res-arnold-5-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-any-state-0">
+<th scope="row">6D-CLIPort<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.66%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; Any State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-5-avg-0" data-res="res-arnold-5-avg-0">res-arnold-5-avg-0</a><small class="grp">arnold-v2-any-state-0</small></td>
+</tr>
+<tr id="res-arnold-10-avg-0" data-res="res-arnold-10-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-any-state-0">
+<th scope="row">PerAct (w/o L)<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">13.08%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); Any State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-10-avg-0" data-res="res-arnold-10-avg-0">res-arnold-10-avg-0</a><small class="grp">arnold-v2-any-state-0</small></td>
+</tr>
+<tr id="res-arnold-15-avg-0" data-res="res-arnold-15-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-any-state-0">
+<th scope="row">PerAct<small>Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">16.36%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; Any State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-15-avg-0" data-res="res-arnold-15-avg-0">res-arnold-15-avg-0</a><small class="grp">arnold-v2-any-state-0</small></td>
+</tr>
+<tr id="res-arnold-20-avg-0" data-res="res-arnold-20-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-any-state-0">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">19.97%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; Any State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-20-avg-0" data-res="res-arnold-20-avg-0">res-arnold-20-avg-0</a><small class="grp">arnold-v2-any-state-0</small></td>
+</tr>
+<tr id="res-arnold-25-avg-0" data-res="res-arnold-25-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-any-state-0">
+<th scope="row">PerAct (MT)<small>Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">11.01%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); Any State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-25-avg-0" data-res="res-arnold-25-avg-0">res-arnold-25-avg-0</a><small class="grp">arnold-v2-any-state-0</small></td>
+</tr>
+<tr id="res-arnold-30-avg-0" data-res="res-arnold-30-avg-0" data-bm="bm-arnold" data-grp="arnold-v2-any-state-0">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; Predicted first phase</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / Predicted first phase<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">14.49%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). Predicted first phase. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; Any State split; Average column; non-gray predicted number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-30-avg-0" data-res="res-arnold-30-avg-0">res-arnold-30-avg-0</a><small class="grp">arnold-v2-any-state-0</small></td>
+</tr></tbody>
+<tbody id="grp-arnold-v2-any-state-1"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">ARNOLD · ARNOLD ICCV 2023 / arXiv:2304.04321v2 · Any State / First-phase ground-truth oracle · Task success rate</span> · higher is better · 6 observations<small>Comparability group arnold-v2-any-state-1 · <a href="/benchmarks/?grp=arnold-v2-any-state-1#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-arnold-5-avg-1" data-res="res-arnold-5-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-any-state-1">
+<th scope="row">6D-CLIPort<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">6.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model 6D-CLIPort; Any State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-5-avg-1" data-res="res-arnold-5-avg-1">res-arnold-5-avg-1</a><small class="grp">arnold-v2-any-state-1</small></td>
+</tr>
+<tr id="res-arnold-10-avg-1" data-res="res-arnold-10-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-any-state-1">
+<th scope="row">PerAct (w/o L)<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">19.02%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (w/o L); Any State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-10-avg-1" data-res="res-arnold-10-avg-1">res-arnold-10-avg-1</a><small class="grp">arnold-v2-any-state-1</small></td>
+</tr>
+<tr id="res-arnold-15-avg-1" data-res="res-arnold-15-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-any-state-1">
+<th scope="row">PerAct<small>Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">25.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct; Any State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-15-avg-1" data-res="res-arnold-15-avg-1">res-arnold-15-avg-1</a><small class="grp">arnold-v2-any-state-1</small></td>
+</tr>
+<tr id="res-arnold-20-avg-1" data-res="res-arnold-20-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-any-state-1">
+<th scope="row">PerAct †<small>State-modeling variant; Single-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">26.66%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct †; Any State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-20-avg-1" data-res="res-arnold-20-avg-1">res-arnold-20-avg-1</a><small class="grp">arnold-v2-any-state-1</small></td>
+</tr>
+<tr id="res-arnold-25-avg-1" data-res="res-arnold-25-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-any-state-1">
+<th scope="row">PerAct (MT)<small>Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">17.78%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT); Any State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-25-avg-1" data-res="res-arnold-25-avg-1">res-arnold-25-avg-1</a><small class="grp">arnold-v2-any-state-1</small></td>
+</tr>
+<tr id="res-arnold-30-avg-1" data-res="res-arnold-30-avg-1" data-bm="bm-arnold" data-grp="arnold-v2-any-state-1">
+<th scope="row">PerAct (MT) †<small>State-modeling variant; Multi-task; First-phase ground-truth oracle</small></th>
+<td>ARNOLD<small>ARNOLD ICCV 2023 / arXiv:2304.04321v2</small></td>
+<td>Any State / First-phase ground-truth oracle<small>Task scope: Official unweighted mean across eight tasks</small><small>Environment: Simulation (Isaac Sim)</small><small>Embodiment: Franka Panda arm</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">19.39%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">Task-specific target tolerance and two-second persistence (Table 2). First-phase ground-truth oracle. Test/novel object/novel scene/novel state/any state are separate splits.<small>Training data: ARNOLD expert demonstrations; exact per-task training sizes in Table 3</small></td>
+<td class="src"><a href="https://arxiv.org/html/2304.04321v2#S4.T4" rel="noopener noreferrer">arxiv.org</a><small>Table 4; model PerAct (MT) †; Any State split; Average column; gray oracle number</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean of eight tasks as published, not pooled episode success. Oracle provides ground-truth first phase; never merged with full predicted policy. Task-level details preserved separately; no uncertainty published.</small></td>
+<td><a class="res-link" href="#res-arnold-30-avg-1" data-res="res-arnold-30-avg-1">res-arnold-30-avg-1</a><small class="grp">arnold-v2-any-state-1</small></td>
+</tr></tbody></table></div>
+
+</article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
