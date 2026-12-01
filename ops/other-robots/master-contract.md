@@ -12,9 +12,20 @@ Approved scope: Javier, 1 Dec 2026 (phase 1 of the task-led Other Robots section
   It is never overwritten, migrated or read by this contract.
 - Its 555 mixed entries keep their identity routes `/other-robots/<slug>/` and their list membership. Some entries are
   makers, projects or kits, so they are not called 555 robot models.
-- The Worker import, the API and the MCP do not read the six tabs below. The existing other-robots API stays as it is.
+- The Worker import does not read the six tabs below. The legacy Other Robots HTTP dataset and MCP `get_rows` stay as they are.
+- Phase 2 (Javier, 1 Dec 2026) additionally exposes the reviewed public snapshot through HTTP and MCP, using the contract below. The native master remains the source; no new D1 table or import is needed.
 - A workbook without the six tabs stays valid everywhere. Without them the exporter writes nothing, and the published
   snapshot stays as it is.
+
+## Public machine access (phase 2)
+
+- `GET /v1/atlases` discovers the structured Other Robots route and its six collections.
+- `GET /v1/atlases/other-robots` returns the complete `data/other-robots/atlas.json` snapshot, with `version`, `exported_at`, `counts`, `content_sha256` and all six collections. No pagination or search filters are implemented.
+- MCP `get_atlas` with `{"name":"other-robots"}` returns exactly that same snapshot; `list_categories` advertises it. Existing clients may need to reconnect to refresh their schema. CLI: `node whyhumanoid.mjs atlas other-robots`.
+- Public data needs no key. Supplied credentials must be valid; existing per-key metering still applies. Subscriber access does not add fields to this public atlas. Prices and entitlement rules do not change.
+- The server fetches only the fixed public site path, refuses redirects, limits the response to 2 MiB and 15 seconds, and validates the complete snapshot including its field boundaries, references, counts and content hash. It keeps no second data cache. Invalid, unavailable or oversized source data returns HTTP 503 `atlas_unavailable` or a bounded MCP tool error, never source diagnostics or an unchecked body.
+- `server/src/other-robots/contract.js` is the portable schema and snapshot core. The Worker hashes with the existing Web Crypto helper; `atlas.js` keeps the synchronous Node hashing facade for static tools. The dashboard bundle must build with the existing runtime and no new compatibility flags. Both hashing paths must reproduce the published content hash.
+- The native tables are still published by the deterministic static exporter. Publish valid Pages content before a Worker whose validator requires a newer vocabulary. Source hash parity across web, HTTP and MCP is the release check.
 
 ## Six native tabs (exact titles, exact header rows)
 

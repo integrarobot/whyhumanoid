@@ -21,7 +21,7 @@ const root = new URL('../', import.meta.url);
 const CLI = fileURLToPath(new URL('agents/whyhumanoid.mjs', root));
 
 const ctx = await setup();
-for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
+for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators', 'other-robots']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
 const server = createServer(async (req, res) => {
   const chunks = [];
   for await (const c of req) chunks.push(c);
@@ -68,6 +68,9 @@ test('CLI: a subscriber key reads every field of Deployments; without a key, the
   const atlas = await cli(['atlas', 'reports']);
   assert.equal(atlas.code, 0, atlas.err);
   assert.ok(JSON.parse(atlas.out).title, 'the Reports atlas is read from the published file');
+  const other = await cli(['atlas', 'other-robots']);
+  assert.equal(other.code, 0, other.err);
+  assert.deepEqual(JSON.parse(other.out), JSON.parse(await readFile(new URL('data/other-robots/atlas.json', root), 'utf8')));
 });
 
 // What directories read from tools/list (25 Nov 2026): the seven tools, each with its title and the read-only
