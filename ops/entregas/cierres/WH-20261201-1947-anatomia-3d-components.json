@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261201-1947-anatomia-3d-components",
+  "tarea": "Anatomía interactiva en 3D en Components, conectada a Wiki y fichas de robots",
+  "origen": "Encargo directo de Javier del 2026-12-01: brief a Claude, implementación, publicación y comprobación independiente.",
+  "fecha": "2026-12-01T19:47:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude / Opus 5.5 implementa y publica; Codex coordina, revisa y verifica de forma independiente.",
+  "cambios": [
+    "El explorador de Components incorpora un cuerpo y una articulación en 3D real en #anatomy, conservando el ancla #explore. Cinco áreas del cuerpo y cuatro partes de la articulación se seleccionan desde la geometría y los controles HTML.",
+    "Giro, zoom, vistas, retirada de carcasa, despiece, movimiento ilustrativo, pausa y reinicio; la cámara encuadra la envolvente completa del movimiento sin desplazarse durante el giro.",
+    "Explicaciones de la Wiki revisada, familias filtradas del catálogo y ejemplos documentados separados del esquema genérico. Enlaces desde 218 fichas de robots y 14 artículos de Wiki, sin cambiar su contenido técnico revisado.",
+    "Modelo didáctico original: no representa un robot concreto, una lista de materiales, compatibilidad o prestaciones físicas verificadas. Los 17 registros de hardware, tres relaciones y 68 productos previos se conservan.",
+    "Biblioteca Three.js local con licencia MIT; texto, enlaces y dibujos 2D accesibles sin JavaScript o si falta WebGL. Sin escritura de maestro, importación D1, despliegue de Worker ni cambio de API/MCP, precios o permisos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Anatomía interactiva",
+      "url": "https://whyhumanoid.com/components/#anatomy"
+    },
+    {
+      "etiqueta": "Wiki: actuador rotativo",
+      "url": "https://whyhumanoid.com/wiki/rotary-actuator/"
+    },
+    {
+      "etiqueta": "Reachy 2: hardware interno",
+      "url": "https://whyhumanoid.com/humanoids/pollen-reachy-2-67/#hardware"
+    },
+    {
+      "etiqueta": "Implementación PR345",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/345"
+    }
+  ],
+  "despliegue": [
+    "PR345: cabeza aceptada 28001a9601e2daec2b6d45afcb2b4c1558df89d1 y CI46715282750 correctas; merge cc8a079d0b968047a8a181b777cdee917640516e. CI de esa fusión 46716998848 correcta.",
+    "Pages46716996285 fue sustituida por Pages46717011159, correcta sobre main15ddb78b95e0c5698d25d2c62c7147a07bd2266b. Se comprueba que contiene la fusión de anatomía y añade únicamente dos registros no publicados de Safety; el código público coincide con la cabeza revisada.",
+    "CI46717011735 correcta sobre el main efectivamente desplegado. La publicación se comprueba directamente en whyhumanoid.com."
+  ],
+  "verificaciones": [
+    "18 pruebas locales de contrato, Wiki, hardware y relaciones correctas; generadores y guardia pública correctos. Los datos vivos no quedan fijados a hashes permanentes en las pruebas.",
+    "463 controles independientes de Chrome en local y 477 en producción, a 320/390/768/1440 px, con capturas móviles y escritorio revisadas.",
+    "Geometría real: selección por botón, clic, toque y teclado; cámara, zoom, despiece, carcasa, etiquetas, cambio de modo, pausa, reinicio y detención fuera de pantalla. Desplazamiento táctil comprobado.",
+    "Cuatro ciclos completos de salida en local y otros cuatro en producción, en Side y 3/4, ensamblada y despiezada: ninguna muestra recortada, cero píxeles de borde y desplazamiento de cámara cero.",
+    "Sin JavaScript permanecen las nueve explicaciones y los 17 enlaces a hechos. Falta, pérdida y recuperación de WebGL comprobadas; se verifica con píxeles que la geometría vuelve a dibujarse tras recuperar el contexto.",
+    "Recorridos Wiki y robot hacia anatomía, familias hacia productos y vuelta al filtro, y Reachy 2 hacia Orbita 3D y de vuelta al hecho exacto. Fuentes y anclas resuelven; ROI y Safety conservados.",
+    "Ocho recursos públicos idénticos y cinco páginas idénticas retirando exclusivamente las cuatro metaetiquetas de agentes añadidas por Cloudflare. Los 19 archivos protegidos de datos, runtime, biblioteca y acceso permanecen idénticos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente de esta entrega."
+}
