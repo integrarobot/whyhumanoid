@@ -1028,7 +1028,7 @@ function subscribePage(model) {
 <p class="kicker">Subscription and custom reports</p>
 <h1>One subscription. The full catalogue, for you and your agents.</h1>
 <p class="lede">Most of Why Humanoid? is free. The data subscription opens the detail behind every deployment case and every component, for you on the web and for your software agents. A custom report is something else: our analysis applied to one decision of your company.</p>
-${offerHtml({ heading: 'Two ways to go further', id: 'offer' })}
+${offerHtml({ heading: 'Two ways to go further', id: 'offer', showTrialNote: false })}
 <section id="data"><h2>What the subscription includes</h2>${kv([
     ['Price', `${esc(price())}, billed annually. No free trial. Taxes are not added at checkout: the charge is the price shown.`],
     ['Deployments', `All ${model.cases.length} cases in detail: where the robot works, the commercial relationship where documented, the task and workflow, integration, the timeline and every source claim, reported results with their conditions, how the evidence connects, confidence and open questions.`],
@@ -1045,12 +1045,12 @@ ${offerHtml({ heading: 'Two ways to go further', id: 'offer' })}
 <section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription renews each year at its own price until you cancel. Cancel at any time from your account, in the Stripe billing portal, and keep access until the end of the paid year. Subscriptions bought earlier keep their contract, currency and renewal price.</p>
 ${LIVE_SALES_OPEN ? '<p class="cta"><a href="/app/#subscribe">Sign in and subscribe →</a></p>' : '<p class="note"><b>New subscriptions open soon.</b> Existing subscribers keep full access and manage their subscription in the <a href="/app/">app</a>.</p>'}</section>
 <section id="reports"><h2>Custom company reports</h2><p>A report answers one question for one company, with our analysis and judgement, drawing on the research behind Why Humanoid?. It is a one-off payment, separate from the subscription: you do not need a subscription to order one, and a report does not include one.</p>
-${SERVICES.map((sv) => serviceHtml(sv.id)).join('')}
+<div class="report-options">${SERVICES.map((sv) => serviceHtml(sv.id)).join('')}</div>
 <h3>How it works</h3><ol><li>Pay US$1,000 for the report you choose (Stripe Checkout).</li><li>A private questionnaire about your company opens in your account. Your answers are saved as you go; estimates and "Unknown" are fine.</li><li>When you submit the completed questionnaire, we confirm the exact deadline: your report arrives by email, as a PDF, within 24 hours. Payment alone does not start the clock.</li></ol>
 <p>Questions before or after ordering: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>. How we handle your answers: <a href="/privacy/">privacy</a>.</p></section>
 <section><h2>Free for everyone</h2><p>${CATEGORIES.filter((c) => c.access === 'free').map((c) => `<a href="${c.path}">${esc(c.label)}</a>`).join(', ')} in full; every <a href="/deployments/">Deployments case</a> and every <a href="/components/">Components product</a> with its public summary and sources; a page for every robot, company, case and product.</p></section>
 </article>`;
-  return page({ title: 'Subscription and custom reports · Why Humanoid?', description: `One subscription, ${price()} billed annually: the full catalogue for you and your agents (web, API, MCP, command line). Custom company reports: US$1,000 each, one-off, no subscription needed.`, path: '/subscribe/', body });
+  return page({ title: 'Subscription and custom reports · Why Humanoid?', description: `One subscription, ${price()} billed annually: the full catalogue for you and your agents (web, API, MCP, command line). Custom company reports: US$1,000 each, one-off, no subscription needed.`, path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n` });
 }
 
 // ---------- agents (25 Nov 2026): the same subscription through the API, MCP and the command-line tool ----------
