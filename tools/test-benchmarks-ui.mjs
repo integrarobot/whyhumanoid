@@ -18,12 +18,18 @@ const rowsFor = (id) => atlas.results.filter((r) => r.benchmark_id === id);
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const settle = async () => { for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); };
 // The page with its scripts; fetch serves the public snapshot (or fails) and counts its calls.
-function enhanced(url = 'https://whyhumanoid.com/benchmarks/', width = 1440, { fail = false } = {}) {
+// fail: every request fails; failFirst: only the first one; gate: a promise that holds the response until it resolves.
+function enhanced(url = 'https://whyhumanoid.com/benchmarks/', width = 1440, { fail = false, failFirst = false, gate = null } = {}) {
   const dom = new JSDOM(html, { runScripts: 'outside-only', url });
   dom.window.matchMedia = (query) => ({ matches: query.includes('min-width:1120px') ? width >= 1120 : false, addListener() {}, removeListener() {} });
   dom.window.HTMLElement.prototype.scrollIntoView = function () { this.dataset.scrolled = 'true'; };
   dom.fetches = [];
-  dom.window.fetch = (u) => { dom.fetches.push(String(u)); return fail ? Promise.resolve({ ok: false, status: 503 }) : Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(atlasText)) }); };
+  dom.window.fetch = (u) => {
+    dom.fetches.push(String(u));
+    if (fail || (failFirst && dom.fetches.length === 1)) return Promise.resolve({ ok: false, status: 503 });
+    const ok = { ok: true, json: () => Promise.resolve(JSON.parse(atlasText)) };
+    return gate ? gate.then(() => ok) : Promise.resolve(ok);
+  };
   dom.window.eval(coreScript);
   dom.window.eval(script);
   return dom;
@@ -258,4 +264,46 @@ test('AA-Robotics-Sim v0.1: the two GPT-6.2 Sol configurations are told apart by
   assert.deepEqual(linesOf(ld.getElementById('cmp-out')), ['max reasoning effort; OpenAI', 'xhigh reasoning effort; OpenAI'], 'both configurations once selected');
   assert.equal(new URL(live.window.location.href).searchParams.get('grp'), group);
   live.window.close();
+});
+
+test('a failed load followed by a successful retry clears the error note and shows the data', async () => {
+  const dom = enhanced(undefined, 1440, { failFirst: true });
+  const d = dom.window.document;
+  const select = d.getElementById('cmp-group');
+  select.value = 'aa-robotics-sim-v01-index-score';
+  select.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  await settle();
+  assert.equal(d.getElementById('atlas-error').hidden, false, 'the first failure is announced');
+  const obs = d.getElementById('obs-bm');
+  obs.value = 'bm-libero';
+  obs.dispatchEvent(new dom.window.Event('change'));
+  await settle();
+  assert.equal(dom.fetches.length, 2, 'the next view retries');
+  assert.equal(d.getElementById('atlas-error').hidden, true, 'the retry clears the error note');
+  assert.equal(visible(d).length, rowsFor('bm-libero').length, 'and shows the data');
+  assert.equal(d.querySelector('#obs tbody').hasAttribute('aria-busy'), false);
+  dom.window.close();
+});
+
+test('going back to the selection while a benchmark is loading leaves the selection shown and not busy', async () => {
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  const dom = enhanced(undefined, 1440, { gate });
+  const d = dom.window.document;
+  const body = () => d.querySelector('#obs tbody');
+  const obs = d.getElementById('obs-bm');
+  obs.value = 'bm-molmospaces';
+  obs.dispatchEvent(new dom.window.Event('change'));
+  await settle();
+  assert.equal(body().getAttribute('aria-busy'), 'true', 'busy while the snapshot loads');
+  obs.value = '';
+  obs.dispatchEvent(new dom.window.Event('change'));
+  assert.equal(body().hasAttribute('aria-busy'), false, 'the reset clears the busy state at once');
+  release();
+  await settle();
+  assert.equal(visible(d).length, sampleResults(atlas).length, 'the selection stays after the late response');
+  assert.ok(visible(d).every((tr) => sampleResults(atlas).some((r) => r.id === tr.id)));
+  assert.equal(body().hasAttribute('aria-busy'), false, 'and is not announced as busy');
+  assert.equal(d.getElementById('obs-bm').value, '');
+  dom.window.close();
 });

@@ -33,6 +33,8 @@
           a.benchmarks.forEach(function (b) { bench[b.id] = b; });
           at = core.locate(a);
           root.removeAttribute('aria-busy'); say('');
+          // A failed earlier attempt left the error note: a successful retry clears it.
+          var err = $('#atlas-error'); if (err) err.hidden = true;
           return a;
         }, function (e) {
           loading = null; root.removeAttribute('aria-busy'); say('');
@@ -217,10 +219,13 @@
     obsWanted = id || '';
     if (obsSel) obsSel.value = obsWanted;
     if (!obsBody) return Promise.resolve();
-    if (!obsWanted) { obsBody.innerHTML = sampleHtml; if (obsNote) obsNote.innerHTML = sampleNote; return Promise.resolve(); }
+    // Back to the selection: shown at once, and never left marked busy by a load still in flight.
+    if (!obsWanted) { obsBody.innerHTML = sampleHtml; obsBody.removeAttribute('aria-busy'); if (obsNote) obsNote.innerHTML = sampleNote; return Promise.resolve(); }
     obsBody.setAttribute('aria-busy', 'true');
     return data().then(function () {
-      if (obsWanted !== id || !bench[id]) return;
+      // A later choice owns the table now; it clears the busy state itself.
+      if (obsWanted !== id) return;
+      if (!bench[id]) { obsBody.removeAttribute('aria-busy'); return; }
       var b = bench[id];
       var rows = atlas.results.filter(function (r) { return r.benchmark_id === id; });
       obsBody.innerHTML = rows.map(function (r) { return core.obsRow(r, b.name, at[r.id] + '#' + r.id); }).join('');
