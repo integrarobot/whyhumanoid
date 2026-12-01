@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261201-1222-plan-integradores-tres-recomendaciones",
+  "tarea": "Preparar plan para ampliar Integrators en Europa, Estados Unidos y China y seleccionar tres empresas por diagnóstico de integración",
+  "origen": "Javier",
+  "fecha": "2026-12-01T12:22:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Plan guardado en la wiki con objetivos propuestos, fases, criterios de admisión, documentación por capacidades y proyectos y mejoras de perfiles y comparación.",
+    "Definido un procedimiento propuesto para seleccionar tres opciones por caso, una preferente y sus alternativas, con revisión de viabilidad antes de aceptar el pago.",
+    "Preparados ficha de fuentes, instantánea pública archivada, brief de implementación en inglés y verificación de enlaces; índice, decisiones y log actualizados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Directorio actual",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "Caso de cliente para investigar Terra Robotics",
+      "url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf"
+    },
+    {
+      "etiqueta": "HUMATRIX",
+      "url": "https://www.humatrix.tech/en/"
+    },
+    {
+      "etiqueta": "Robo Inc.",
+      "url": "https://www.roboinc.com/"
+    },
+    {
+      "etiqueta": "Topstar y Huawei CloudRobo",
+      "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/tuosida.html"
+    }
+  ],
+  "despliegue": [
+    "No aplica: encargo de planificación e investigación; sin altas, importaciones, cambios de web o automatizaciones de Integrators. El registro del resultado se guarda por el flujo de PR del proyecto."
+  ],
+  "verificaciones": [
+    "Catálogo consultado en vivo por conector y web:28 proveedores,24 con alcance humanoide explícito y cuatro proyectos de cliente corroborados; instantánea2026-11-27 archivada con SHA256.",
+    "Identificadas lagunas de cobertura y evidencia; las metas de150candidatos y unas60fichas documentadas se marcan como propuestas de trabajo, no resultados.",
+    "Fuentes primarias de Europa, Estados Unidos y China contrastadas; ofertas, conceptos, pruebas y pilotos futuros separados de resultados operativos.",
+    "Dos notas con enlaces locales comprobados, sin ausencias; brief operativo en inglés. No se envían mensajes ni se contacta con empresas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Aplicar el plan cuando Javier encargue su ejecución: auditar las28fichas y preparar un primer lote de30candidatos nuevos, diez por región, sujeto a evidencia."
+}
