@@ -104,6 +104,43 @@ for (const width of [320, 390, 768, 1440]) {
   await ctx.close();
 }
 
+// 1b'. Joint motion stays framed over a full output turn (the output link sweeps from up to down and around), at mobile
+// width, in the Side and 3/4 presets, assembled and exploded: actual pose bounds and drawn border pixels, sampled.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 1000 }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(`${base}${PATH}#anatomy`, { waitUntil: 'load' }); await ready(p);
+  await p.locator('[data-an-mode="joint"]').click(); await p.locator('[data-an-reset]').click();
+  await p.locator('[data-an-view]').scrollIntoViewIfNeeded();
+  for (const explode of ['0', '100']) {
+    await p.locator('[data-an-explode]').fill(explode);
+    for (const preset of ['side', 'three']) {
+      await p.locator(`[data-an-view-preset="${preset}"]`).click(); await p.waitForTimeout(80);
+      const cam0 = await cam(p);
+      await p.locator('[data-an-view]').scrollIntoViewIfNeeded();
+      await p.locator('[data-an-play]').click();
+      let worst = 0; let out = 0; let moved = false; const a0 = await A(p, () => window.__whAnatomy.angle());
+      for (let i = 0; i < 12; i += 1) {
+        await p.waitForTimeout(1000);
+        const b = await A(p, () => window.__whAnatomy.bounds({ pose: true }));
+        const edge = await A(p, () => window.__whAnatomy.edgePixels());
+        worst = Math.max(worst, edge);
+        if (!(b.minX >= -1 && b.minY >= -1 && b.maxX <= b.w + 1 && b.maxY <= b.h + 1)) out += 1;
+      }
+      const a1 = await A(p, () => window.__whAnatomy.angle());
+      moved = a1 - a0 > 2 * Math.PI * 4; // the output turns a quarter of the motor: more than one full output turn
+      const cam1 = await cam(p);
+      await p.locator('[data-an-play]').click();
+      check(moved, `joint ${preset} explode ${explode}: the motion ran a full output turn (motor ${(a1 - a0).toFixed(1)} rad)`);
+      check(out === 0 && worst === 0, `joint ${preset} explode ${explode}: framed for the whole turn (${out} samples out of bounds, max ${worst} border pixels)`);
+      check(Math.abs(cam1.x - cam0.x) < 1e-6 && Math.abs(cam1.radius - cam0.radius) < 1e-6, `joint ${preset} explode ${explode}: the camera stays still while the motion plays`);
+      if (shots && explode === '0' && preset === 'side') await p.locator('[data-an-view]').screenshot({ path: join(shots, `anatomy-joint-motion-390.png`) });
+      await p.locator('[data-an-reset]').click(); await p.locator('[data-an-explode]').fill(explode);
+    }
+  }
+  await ctx.close();
+}
+
 // 1c. Every region by a real click, assembled and exploded, in both views (casing on), and the reported neck case.
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
