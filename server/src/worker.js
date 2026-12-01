@@ -88,31 +88,36 @@ const mailerFor = (env) => (env.RESEND_API_KEY
   ? createResendMailer({ apiKey: env.RESEND_API_KEY, from: env.EMAIL_FROM ?? 'Why Humanoid? <premium@whyhumanoid.com>' })
   : disabledMailer);
 
+// The request handler. `fetchPublic` (path, init) reads a published site file for the public atlases; by default it
+// fetches SITE_ORIGIN. The TEST staging entry (server/scripts/staging-entry.js) passes a reader of its pinned commit
+// instead, because there SITE_ORIGIN is the TEST Worker itself and a self-fetch would not reach the site.
+export async function handleFetch(request, env, ctx, { fetchPublic } = {}) {
+  const config = configFromEnv(env);
+  const app = createApp({
+    db: env.DB,
+    config,
+    gateway: createStripeGateway({
+      secretKey: env.STRIPE_SECRET_KEY,
+      webhookSecret: env.STRIPE_WEBHOOK_SECRET,
+    }),
+    mailer: mailerFor(env),
+    importNow: (accessToken, relationsConfig, scoped) => importFromWorkbook(env, undefined, accessToken, relationsConfig, scoped),
+    waitUntil: ctx?.waitUntil ? (p) => ctx.waitUntil(p) : null,
+    fetchPublic: fetchPublic ?? ((path, init) => fetch(new URL(path, config.siteOrigin), init)),
+    newsFetch: (url, init) => fetch(url, init),
+    newsCache: typeof caches !== 'undefined' ? caches.default : null,
+    readSiteVisits: siteVisitsHandler({
+      account: env.WEB_ANALYTICS_ACCOUNT_ID,
+      site: env.WEB_ANALYTICS_SITE_TAG,
+      token: env.WEB_ANALYTICS_READ_TOKEN,
+      cache: typeof caches !== 'undefined' ? caches.default : null,
+    }),
+  });
+  return app(request);
+}
+
 export default {
-  async fetch(request, env, ctx) {
-    const config = configFromEnv(env);
-    const app = createApp({
-      db: env.DB,
-      config,
-      gateway: createStripeGateway({
-        secretKey: env.STRIPE_SECRET_KEY,
-        webhookSecret: env.STRIPE_WEBHOOK_SECRET,
-      }),
-      mailer: mailerFor(env),
-      importNow: (accessToken, relationsConfig, scoped) => importFromWorkbook(env, undefined, accessToken, relationsConfig, scoped),
-      waitUntil: ctx?.waitUntil ? (p) => ctx.waitUntil(p) : null,
-      fetchPublic: (path, init) => fetch(new URL(path, config.siteOrigin), init),
-      newsFetch: (url, init) => fetch(url, init),
-      newsCache: typeof caches !== 'undefined' ? caches.default : null,
-      readSiteVisits: siteVisitsHandler({
-        account: env.WEB_ANALYTICS_ACCOUNT_ID,
-        site: env.WEB_ANALYTICS_SITE_TAG,
-        token: env.WEB_ANALYTICS_READ_TOKEN,
-        cache: typeof caches !== 'undefined' ? caches.default : null,
-      }),
-    });
-    return app(request);
-  },
+  fetch: (request, env, ctx) => handleFetch(request, env, ctx),
 
   // Scheduled work. Every trigger retries due order emails from the outbox. The workbook import runs only on the cron
   // named in IMPORT_CRON (none is configured: imports run from GitHub Actions), so adding an outbox cron never starts an

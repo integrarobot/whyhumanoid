@@ -33,6 +33,23 @@ const headers = (path, extra = {}) => ({
   'referrer-policy': 'strict-origin-when-cross-origin', 'cache-control': 'no-cache', ...extra,
 });
 
+// The public-file reader the TEST Worker gives its API (worker.js handleFetch): one published file of the pinned commit,
+// with the same servable rules and content type as staging, but the upstream body stays a stream and its status is kept
+// (a 404 or a redirect is never turned into a 200), so the atlas reader applies its own byte limit and status checks.
+// getFile(path, init) receives the caller's init: its AbortSignal and redirect mode reach the underlying fetch. Only
+// file paths are read; a directory or an excluded path answers 404 without any fetch.
+export const STAGING_INTERNAL_ORIGIN = 'https://staging.invalid';
+export function stagingPublicFetcher(getFile) {
+  return async (path, init = {}) => {
+    init.signal?.throwIfAborted?.();
+    const file = decodeURIComponent(new URL(path, STAGING_INTERNAL_ORIGIN).pathname).replace(/^\/+/, '');
+    const last = file.split('/').at(-1);
+    if (!file || file.split('/').includes('..') || !isServable(file) || !last.includes('.')) return new Response('not found', { status: 404 });
+    const upstream = await getFile(file, init);
+    return new Response(upstream.body, { status: upstream.status, headers: { 'content-type': contentType(file), 'cache-control': 'no-cache' } });
+  };
+}
+
 // getFile(path) -> Promise<{ ok, status, text(), arrayBuffer() }> for a repository path (no leading slash).
 export async function siteResponse(url, getFile) {
   let path = decodeURIComponent(url.pathname).replace(/^\/+/, '');
