@@ -60,11 +60,13 @@ jobs:
         run: node tools/editorial.mjs check && node --no-warnings --test tools/test-editorial.mjs
       - name: Safety & Standards snapshot (strict tabs, ids, statuses, references, https sources, provenance, linked pages)
         run: node --no-warnings tools/export-safety.mjs --check
+      - name: Robot Commercial Links snapshot (strict optional tab, robot and provider references, action and availability fit, https sources)
+        run: node --no-warnings tools/export-robot-links.mjs --check
       - name: Robot and company pages, sitemap and 404 are the build of public inputs
         run: node tools/build-pages.mjs --check && node tools/export-public.mjs --check
       - name: Headless render of the page
         working-directory: tools
-        run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs
+        run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs test-robot-routes.mjs
       - name: API tests
         working-directory: server
         run: npm ci && npm test
