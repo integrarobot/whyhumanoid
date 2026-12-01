@@ -1,0 +1,22 @@
+{
+  "note": "Reference fixture of the robot economics brief (1 Dec 2026). Fictional steady-state case, not a robot forecast: gross annual released work 3,000 h, loaded labour EUR 24/h, cash realization 0.25 / 0.50 / 0.75, initial cash EUR 100,000, incremental operation EUR 20,000 per year, five years; no ramp-up, other benefits, financing, taxes, discounting, residual value or replacements. Checked by tools/test-economics.mjs against assets/economics-core.js; any later server or agent consumer must reproduce the same values.",
+  "model_version": "0.1.0",
+  "inputs": {
+    "currency": "EUR",
+    "demand_units_per_year": 3000,
+    "baseline_hours_per_unit": 1,
+    "labour_rate": 24,
+    "scheduled_hours": 3000,
+    "observed_accepted_per_hour": 1,
+    "support_hours_per_unit": 0,
+    "initial_cash": 100000,
+    "operation_per_year": 20000,
+    "useful_life_years": 5,
+    "horizon_years": 5
+  },
+  "cases": [
+    { "realization": 0.25, "annual_net_cash": -2000, "net_cash_over_horizon": -110000, "roi": -0.55, "recovery": "not_recovered_within_horizon", "no_recovery_under_assumptions": true },
+    { "realization": 0.5, "annual_net_cash": 16000, "net_cash_over_horizon": -20000, "roi": -0.1, "recovery": "not_recovered_within_horizon", "no_recovery_under_assumptions": false, "extrapolated_months_outside_horizon": 75 },
+    { "realization": 0.75, "annual_net_cash": 34000, "net_cash_over_horizon": 70000, "roi": 0.35, "recovery": "recovered", "recovery_months": 35.294117647 }
+  ]
+}
