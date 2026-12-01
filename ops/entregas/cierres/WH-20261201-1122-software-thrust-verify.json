@@ -1,0 +1,54 @@
+{
+  "id": "WH-20261201-1122-software-thrust-verify",
+  "tarea": "Thrust Verify (Thrust Robotics) en el catálogo de Software: publicado en la web, la API y el MCP con su estado «en desarrollo, con lista de espera, no disponible de forma general».",
+  "origen": "Javier (añadir Thrust Verify a la pestaña Software del maestro y publicarlo en web, API y MCP indicando que está en desarrollo, 01/12/2026), con la escritura y la relectura del maestro hechas por Codex.",
+  "fecha": "2026-12-01T11:22:34+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Maestro (escritura de Codex, no repetida): Thrust Verify insertado en A86:C86 de la pestaña Software; la cabecera de Unitree y su lista bajan una fila. Las columnas E:F y el bloque H:W existente no cambian. Se añade la fila de clasificación H152:W152 (swe_a294c1e0f658b735), con tipo operations-platform y las tareas fleet-operations, development y evaluation-safety. No hay perfil detallado.",
+    "Lectura propia del maestro para regenerar solo Software:\n- nombre, URL y descripción coinciden literalmente con lo autorizado;\n- la tabla nativa SoftwareCatalog pasó de A1:C139 a A1:C140 al insertar la fila, y la última fila ocupada de A:C es la 125, dentro del rango;\n- 135 entradas se conservan sin ningún cambio de descripción, hay 1 nueva y 0 retiradas.",
+    "Regenerado solo Software, con la misma exportación y la misma marca de tiempo (2026-12-01T09:55:45.842Z) en export-database --only software y en export-software --from:\n- 136 pertenencias y 133 entradas, antes 135 y 132;\n- las claves, los valores y la clasificación de las entradas existentes no cambian; solo se desplaza el índice posicional de recuento (identity) en 35 de ellas;\n- los 8 perfiles no cambian;\n- páginas regeneradas: /software/, el recuento de la portada y el de Method. Ninguna dirección se añade ni se retira.",
+    "Las demás pestañas del maestro tienen cambios pendientes (Deployments, Simulators e Investment) que no se publican en esta entrega.",
+    "El bloque H:W sigue siendo una proyección de la web. D1 guarda el directorio de Software, no la clasificación."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Software",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "PR 314",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/314"
+    },
+    {
+      "etiqueta": "Pages de 6bda128",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46625248121"
+    },
+    {
+      "etiqueta": "Simulación de la importación de Software",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46622833564"
+    },
+    {
+      "etiqueta": "Importación de Software a producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46625264547"
+    }
+  ],
+  "despliegue": [
+    "PR 314: CI 46622822108 correcto en b3636a6. Main avanzó a 3ae0786 (PR 313): tras fusionarlo, build-site, build-pages y build-app siguieron al día y la CI local pasó 23 de 23. La PR se fusionó solo en la cabeza resultante, c7f89f92e156c3e82409e74c3de96296cba09683, tras CI 46624394412 correcto: merge 6bda1283ea4078fe17696364660d1b243b8a0068. Pages 46625248121 correcto.",
+    "Importación acotada a Software en producción, sin tocar otras pestañas:\n- simulación 46622833564: 1 nueva, 35 cambiadas (filas desplazadas), 0 retiradas y 100 sin cambios; identidades: 1 insertada y 135 reutilizadas; 672 filas estimadas;\n- importación real 46625264547 correcta, con el mismo resultado; instantánea de D1 2026-12-01T10:18:54Z.",
+    "Sin despliegue de Worker ni cambios comerciales o de acceso."
+  ],
+  "verificaciones": [
+    "Registro en producción: sw_iRhGKHCci5WwefbG.",
+    "API: /v1/datasets/software/preview devuelve 136 filas con 136 IDs únicos, y las 136 tuplas publicadas están presentes. /v1/search?q=Thrust Verify devuelve sw_iRhGKHCci5WwefbG con la descripción «in development, with a waitlist».",
+    "MCP: get_rows software con «Thrust» devuelve 1 fila, sw_iRhGKHCci5WwefbG, con la descripción completa y la instantánea 2026-12-01T10:18:54Z.",
+    "Conservación de identidades: frente al listado de producción del 30/11/2026 a las 18:43 UTC, las 135 entradas que siguen publicadas mantienen el mismo ID (135 iguales, 0 cambiados), y la única nueva es sw_iRhGKHCci5WwefbG.",
+    "Web, leída sin caché tras el Pages 46625248121:\n- data/software/atlas.json, data/preview/software.json y software/index.html coinciden byte a byte con main;\n- /software/ muestra la entrada con sus tres tareas y el texto «in development, with a waitlist; not generally available», y dice «133 entries in 136 list memberships»;\n- la portada muestra 133 entries."
+  ],
+  "pendientes": [
+    "Thrust Verify no tiene perfil revisado. Sus capacidades son afirmaciones del proveedor, y no se ha verificado código publicado, certificación de seguridad, integración en humanoides ni clientes."
+  ],
+  "siguiente_accion": "Codex hace su verificación independiente, registra su aviso y Javier confirma la recepción."
+}
