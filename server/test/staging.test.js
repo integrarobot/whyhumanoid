@@ -43,7 +43,15 @@ test('staging never serves code, tooling, operations or docs, and asks robots to
 test('the staging app calls the API on its own origin, never production', async () => {
   const app = await (await get('/app/')).text();
   assert.ok(!app.includes(PRODUCTION_API_ORIGIN));
-  assert.ok(app.includes(`content="${ORIGIN}"`));
+  // Since security CY-06 the app calls /v1/ on whatever origin serves it (the cookie is first-party), so staging needs no
+  // rewrite: the API base is empty and the CSP allows only 'self'.
+  assert.equal((app.match(/<meta name="wh-api" content="([^"]*)">/) ?? [])[1], '', 'the API base is the page origin');
+  const csp = app.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/)?.[1] ?? '';
+  assert.match(csp, /(?:^|; )connect-src 'self'(?:;|$)/, 'the app may connect to its own origin only');
+  assert.doesNotMatch(app, /https?:\/\/[^"'\s]*workers\.dev/, 'no absolute API host in the app');
+  // The app script calls /v1/ relative to that empty base, with the cookie on same-origin requests.
+  const js = await (await get(`/app/${app.match(/src="([^"]*premium[^"]*\.js)"/)?.[1]?.replace(/^\/?app\//, '') ?? 'premium.js'}`)).text();
+  assert.match(js, /fetch\(API \+ path, \{[^}]*credentials: auth \? 'same-origin' : 'omit'/);
   const page = await (await get('/humanoids/agibot-x1-4/')).text();
   assert.ok(!page.includes('https://whyhumanoid.com/app/'), 'links to the production app become relative');
 });

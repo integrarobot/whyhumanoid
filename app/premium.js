@@ -1257,11 +1257,26 @@
     if (before !== full()) { Object.keys(cache).forEach((k) => delete cache[k]); rel.mode = null; rel.g = null; }
     await render(true);
   }
-  function signOut(message = '') {
-    if (state.session) api('/v1/auth/logout', { method: 'POST' });
-    state.session = false; state.me = null;
-    notice(message);
-    refresh();
+  // The session lives in an HttpOnly cookie only the server can end: wait for the server to revoke it and clear the
+  // cookie before showing the visitor as signed out, and never ask /v1/me in between (it would still answer 200).
+  let signingOut = false;
+  async function signOut(message = '') {
+    if (signingOut) return;
+    signingOut = true;
+    $('signout').disabled = true;
+    try {
+      const { status } = state.session ? await api('/v1/auth/logout', { method: 'POST' }) : { status: 200 };
+      if (status !== 200 && status !== 401) {
+        notice(`Sign-out could not be completed${status ? '' : ' (no connection)'}. You are still signed in on this device. Try again, or write to ${SUPPORT}.`, true);
+        return;
+      }
+      state.session = false; state.me = null;
+      notice(message);
+      await refresh();
+    } finally {
+      signingOut = false;
+      $('signout').disabled = false;
+    }
   }
 
   // Keep the report destination when the email link opens another tab in this browser.

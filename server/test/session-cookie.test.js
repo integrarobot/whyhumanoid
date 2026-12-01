@@ -6,6 +6,17 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { OPERATOR_EMAIL, T0, fromSite, sendWebhook, setup, signIn, subscriptionEvent } from './helpers.js';
 import { SESSION_COOKIE } from '../src/auth.js';
+import { DATASETS_BY_ID } from '../src/datasets.js';
+import { fixtureWorkbook } from './helpers.js';
+
+// Deployments with a word only in a paid field (task description), as in search.test.js.
+function paidWordWorkbook() {
+  const values = fixtureWorkbook({ rowsPerTab: 12 });
+  const spec = DATASETS_BY_ID.get('deployments');
+  const row = (i) => ({ record_id: `fx_rec_${i}`, organization_name: `Acme ${i}`, organization_country: 'Germany', manufacturer: 'Example Labs 1', robot_model: 'Strider 5', country: 'Germany', sector: 'automotive_manufacturing', task_category: 'material_handling', operational_status: 'pilot', task_description: i > 3 ? 'quorvexword confidential workflow' : 'Move totes', site_name: `Plant ${i}`, evidence_level: 'E2' });
+  values[spec.tab] = [spec.headers, ...Array.from({ length: 6 }, (_, k) => spec.headers.map((h) => row(k + 1)[h] ?? `fx_${h}_${k + 1}`))];
+  return values;
+}
 
 const SELF = 'https://api.test';
 const same = { origin: SELF };
@@ -124,4 +135,53 @@ test('operators signed in with the cookie reach the queue; their changes need th
   assert.equal((await ctx.call('GET', '/v1/ops/orders', { headers: withCookie(cookie) })).status, 200);
   const buyer = await cookieSignIn(ctx, 'someone@example.com');
   assert.equal((await ctx.call('GET', '/v1/ops/orders', { headers: withCookie(buyer.cookie) })).status, 403);
+});
+
+// Codex review of 78018290 (1 Dec 2026): every optional-credential gate counts the browser cookie, not only Bearer.
+test('search scope: an active subscriber by cookie searches paid fields; cancelled, expired, invalid and absent cookies stay public', async () => {
+  const ctx = await setup({ workbook: paidWordWorkbook() });
+  ctx.config.allowedOrigins.push(SELF);
+  const { cookie, body } = await cookieSignIn(ctx, 'subscriber@example.com');
+  const accountId = (await ctx.db.prepare('SELECT id FROM accounts WHERE email = ?').bind(body.email).first()).id;
+  const search = async (headers) => { const r = await ctx.call('GET', '/v1/search?q=quorvexword', { headers }); return { r, b: await r.json() }; };
+  // Not yet subscribed: public scope even with a valid cookie.
+  assert.equal((await search(withCookie(cookie))).b.scope, 'preview');
+  await sendWebhook(ctx, subscriptionEvent({ accountId }));
+  const active = await search(withCookie(cookie));
+  assert.equal(active.b.scope, 'full', 'an active subscription by cookie searches every field');
+  assert.ok(active.b.total >= 3, `the paid-only word is found by cookie (${active.b.total})`);
+  const bearer = await ctx.call('GET', '/v1/search?q=quorvexword', { token: cookie });
+  assert.deepEqual([(await bearer.json()).total, 'full'], [active.b.total, active.b.scope], 'the same credential as Bearer: same scope and results');
+  assert.equal(active.r.headers.get('cache-control'), 'private, no-store');
+  // The same credential as Bearer gives the same scope.
+  const visitor = await search({});
+  assert.equal(visitor.b.scope, 'preview');
+  assert.equal(visitor.b.total, 0, 'visitors never find a paid-only word');
+  assert.match(visitor.r.headers.get('vary') ?? '', /Cookie/, 'a public answer varies on the cookie too');
+  assert.equal((await search(withCookie('whs_not_a_session'))).b.scope, 'preview', 'an invalid cookie is a visitor, never an error');
+  assert.equal((await search(withCookie('whs_not_a_session'))).r.status, 200);
+  // The paid period ends: public again.
+  await sendWebhook(ctx, subscriptionEvent({ accountId, id: 'evt_end', type: 'customer.subscription.deleted', created: T0 + 10, status: 'canceled', periodEnd: T0 - 1 }));
+  const ended = await search(withCookie(cookie));
+  assert.deepEqual([ended.b.scope, ended.b.total], ['preview', 0], 'cancelled and ended: public scope, paid word not found');
+  // An expired session cookie: public scope, no error.
+  const late = await site();
+  const s2 = await cookieSignIn(late, 'late@example.com');
+  late.setNow(T0 + late.config.sessionTtlSeconds + 1);
+  const exp = await late.call('GET', '/v1/search?q=quorvexword', { headers: withCookie(s2.cookie) });
+  assert.equal(exp.status, 200);
+  assert.equal((await exp.json()).scope, 'preview');
+});
+
+test('migration is atomic: concurrent requests with the same old session give exactly one new session', async () => {
+  for (let round = 0; round < 5; round++) {
+    const ctx = await site();
+    const { session } = await signIn(ctx);
+    const results = await Promise.all(Array.from({ length: 6 }, () => ctx.call('POST', '/v1/auth/session/migrate', { token: session, headers: same })));
+    const ok = results.filter((r) => r.status === 200);
+    assert.equal(ok.length, 1, `round ${round}: ${results.map((r) => r.status).join(',')}`);
+    assert.ok(results.every((r) => r.status === 200 || r.status === 401));
+    const live = await ctx.db.prepare("SELECT COUNT(*) AS n FROM credentials WHERE kind = 'session' AND revoked_at IS NULL").first();
+    assert.equal(Number(live.n), 1, 'one live session: the new one');
+  }
 });

@@ -58,7 +58,7 @@ const softwareRows = () => Array.from({ length: 141 }, (_, i) => ({ id: `sw_${i}
 
 // Sessions are an HttpOnly cookie on the site's own origin (security CY-06): the stub models the browser's cookie jar.
 // session: signed in already (cookie present); legacy: an old localStorage token from an earlier app version.
-function app({ url, active, session, legacy = null, oldApi = false, loginDestination }) {
+function app({ url, active, session, legacy = null, oldApi = false, loginDestination, logoutDelay = 0, logoutFails = false }) {
   const calls = [];
   const jar = { signedIn: Boolean(session) };
   // As built by tools/build-app.mjs: the page embeds the public field contract next to the page links.
@@ -72,7 +72,13 @@ function app({ url, active, session, legacy = null, oldApi = false, loginDestina
     calls.push({ path, method: opts.method ?? 'GET', auth, bearer: opts.headers?.authorization ?? null, credentials: opts.credentials ?? null, body: opts.body ? JSON.parse(opts.body) : null });
     if (path === '/v1/auth/session/migrate') { const ok = opts.headers?.authorization === 'Bearer whs_old'; jar.signedIn = jar.signedIn || ok; return { status: ok ? 200 : 401, json: async () => (ok ? { session: 'cookie' } : { error: 'authentication_required' }) }; }
     if (path === '/v1/auth/redeem') jar.signedIn = true;
-    if (path === '/v1/auth/logout') jar.signedIn = false;
+    if (path === '/v1/auth/logout') {
+      // The server takes a while (Codex review: a 250 ms delay exposed a refresh racing the logout); the cookie is
+      // cleared only when the answer arrives, as in a browser.
+      await new Promise((r) => setTimeout(r, logoutDelay));
+      if (logoutFails) return { status: 503, json: async () => ({ error: 'unavailable' }) };
+      jar.signedIn = false;
+    }
     if (path === '/v1/me' && !auth) return { status: 401, json: async () => ({ error: 'authentication_required' }) };
     const datasets = [{ id: 'deployments', title: 'Deployments', description: 'fx' }, { id: 'humanoids', title: 'Humanoid robots' }, { id: 'software', title: 'Software and world models', description: 'fx' }];
     const body = path === '/v1/datasets' ? { datasets }
@@ -134,6 +140,34 @@ function app({ url, active, session, legacy = null, oldApi = false, loginDestina
   await wait(300);
   if (s2.w.localStorage.getItem('wh_session') !== null || s2.jar.signedIn) failures.push('migration: stale token not cleared');
   s2.dom.window.close();
+}
+
+// 1c. Sign-out waits for the server (security CY-06): with a 250 ms logout, /v1/me is never asked before the answer,
+// the visitor ends signed out and stays so after a reload; if the server fails, the page says the session is still on.
+{
+  const { d, calls, dom, jar } = app({ url: 'https://test.example/#account', session: true, active: true, logoutDelay: 250 });
+  await wait(300);
+  const start = calls.length;
+  d.getElementById('signout').click();
+  await wait(100);
+  const during = calls.slice(start).filter((c) => c.path === '/v1/me').length;
+  await wait(400);
+  const logoutAt = calls.findIndex((c, i) => i >= start && c.path === '/v1/auth/logout');
+  const meAfter = calls.slice(logoutAt + 1).filter((c) => c.path === '/v1/me');
+  if (during) failures.push('sign-out: /v1/me asked before the logout answer');
+  if (jar.signedIn || !d.getElementById('acc-user').hidden || d.getElementById('acc-anon').hidden) failures.push(`sign-out: still shown as signed in (${JSON.stringify({ jar: jar.signedIn })})`);
+  if (meAfter.some((c) => c.auth)) failures.push('sign-out: a later /v1/me still carried the session');
+  dom.window.close();
+  const again = app({ url: 'https://test.example/#account', session: false, active: true });
+  await wait(250);
+  if (!again.d.getElementById('acc-user').hidden) failures.push('sign-out: the session came back after a reload');
+  again.dom.window.close();
+  const bad = app({ url: 'https://test.example/#account', session: true, active: true, logoutFails: true });
+  await wait(300);
+  bad.d.getElementById('signout').click();
+  await wait(300);
+  if (!bad.jar.signedIn || bad.d.getElementById('acc-user').hidden || !/still signed in/.test(bad.d.body.textContent)) failures.push('sign-out failure: must say the session is still on and keep it shown');
+  bad.dom.window.close();
 }
 
 // 2a. Signed in without a subscription: every record at its public fields, the rest named as paid, subscribe offered.

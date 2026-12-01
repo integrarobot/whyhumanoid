@@ -129,7 +129,10 @@ test('public and subscriber scopes stay apart: no paid value in a geographic res
   const ctx = await setup({ workbook: workbook() });
   const pub = await (await ctx.call('GET', '/v1/search?q=europe')).json();
   assert.equal(pub.scope, 'preview');
-  assert.doesNotMatch(JSON.stringify(pub), /Europe expansion planned|Site 1|Site 2|E2/);
+  // Paid values never appear: the task description and sites as text, the evidence level as a whole value or field
+  // (a substring test for "E2" would also match random generated identifiers).
+  assert.doesNotMatch(JSON.stringify(pub), /Europe expansion planned|Site 1|Site 2/);
+  assert.doesNotMatch(JSON.stringify(pub), /"E2"|"evidence_level"/);
   const session = await subscriber(ctx);
   const full = await (await ctx.call('GET', '/v1/search?q=europe', { token: session })).json();
   assert.equal(full.scope, 'full');
