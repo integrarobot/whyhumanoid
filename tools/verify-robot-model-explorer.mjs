@@ -272,19 +272,28 @@ if (live) {
     await p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'opened', null, { timeout: 45000 }).catch(() => {});
     check(await state(p) === 'opened', `live ${width}: opened`);
     const f = p.frameLocator(SEL.frame);
-    const title = await f.locator('#spec-title').textContent({ timeout: 45000 }).catch(() => null);
+    // The viewer fills #spec-title once its inspector opens: wait for text, not for the empty element.
+    const title = await f.locator('#spec-title').filter({ hasText: /\S/ }).textContent({ timeout: 45000 }).catch(() => null);
     check(title === 'Unitree H2', `live ${width}: deep link opens Unitree H2 (${title})`);
     await f.locator('#joints-list input[type="range"]').nth(23).waitFor({ state: 'attached', timeout: 45000 }).catch(() => {});
     check(await f.locator('#joints-list input[type="range"]').count() === 24, `live ${width}: 24 joint sliders for 31 moving joints`);
     await p.waitForTimeout(4000);
     const canvas = f.locator('#view');
+    // The viewer starts with its turntable and joint animation on (aria-pressed="true"): stop both, so every later
+    // change in the canvas comes from the input under test.
+    const pressed = async (sel) => (await f.locator(sel).getAttribute('aria-pressed')) === 'true';
+    const initially = { spin: await pressed('#btn-spin'), play: await pressed('#btn-play') };
+    notes.push(`live ${width}: turntable ${initially.spin ? 'on' : 'off'} and animation ${initially.play ? 'playing' : 'paused'} on open`);
+    for (const sel of ['#btn-spin', '#btn-play']) if (await pressed(sel)) { await f.locator(sel).scrollIntoViewIfNeeded(); await f.locator(sel).click(); }
+    check(!(await pressed('#btn-spin')) && !(await pressed('#btn-play')), `live ${width}: turntable and animation stopped for the input checks`);
+    await p.waitForTimeout(800);
     await canvas.scrollIntoViewIfNeeded().catch(() => {});
     const shot0 = await canvas.screenshot({ animations: 'disabled' });
     const stats = await pixelStats(p, shot0);
     check(stats.share > 0.02, `live ${width}: geometry renders (${(stats.share * 100).toFixed(1)}% non-background pixels)`);
     await p.waitForTimeout(700);
     const still = !changed(shot0, await canvas.screenshot({ animations: 'disabled' }));
-    notes.push(`live ${width}: canvas ${still ? 'still' : 'moving'} without input`);
+    check(still, `live ${width}: canvas still without input (so the next changes come from the input)`);
     const frameDoc = await p.frames().find((fr) => fr.url().startsWith(VIEWER))?.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth }));
     notes.push(`live ${width}: viewer document ${frameDoc?.sw}px wide in a ${frameDoc?.iw}px frame`);
     check(await overflow(p) <= 0, `live ${width}: no page horizontal overflow with the real viewer`);
@@ -324,18 +333,20 @@ if (live) {
     check(await slider.inputValue() === v0, `live ${width}: Reset Rest restores the slider (${await slider.inputValue()})`);
     const play = f.locator('#btn-play');
     await play.scrollIntoViewIfNeeded();
-    const playText = (await play.textContent()).trim();
     await play.click();
-    await p.waitForTimeout(500);
-    const playing = (await play.textContent()).trim();
+    await p.waitForTimeout(400);
+    const playing = await pressed('#btn-play');
     await canvas.scrollIntoViewIfNeeded().catch(() => {});
     const a1 = await canvas.screenshot({ animations: 'disabled' }); await p.waitForTimeout(700);
     const a2 = await canvas.screenshot({ animations: 'disabled' });
-    check(playing !== playText || changed(a1, a2), `live ${width}: play starts the animation (${playText} -> ${playing})`);
+    check(playing && changed(a1, a2), `live ${width}: Play Joints runs the supplied animation (pressed ${playing}, canvas changes ${changed(a1, a2)})`);
     await play.scrollIntoViewIfNeeded();
     await play.click();
-    await p.waitForTimeout(300);
-    check((await play.textContent()).trim() === playText, `live ${width}: pause returns the control (${(await play.textContent()).trim()})`);
+    await p.waitForTimeout(400);
+    await canvas.scrollIntoViewIfNeeded().catch(() => {});
+    const b1 = await canvas.screenshot({ animations: 'disabled' }); await p.waitForTimeout(700);
+    const b2 = await canvas.screenshot({ animations: 'disabled' });
+    check(!(await pressed('#btn-play')) && !changed(b1, b2), `live ${width}: pause stops it`);
     if (shots) {
       await canvas.scrollIntoViewIfNeeded().catch(() => {});
       await p.locator(SEL.stage).scrollIntoViewIfNeeded();
@@ -345,7 +356,7 @@ if (live) {
       for (const [id, name] of [['unitree_r1', 'Unitree R1'], ['unitree_h1_2', 'Unitree H1-2']]) {
         await p.locator(SEL.select).selectOption(id);
         await p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'opened', null, { timeout: 45000 }).catch(() => {});
-        const t = await p.frameLocator(SEL.frame).locator('#spec-title').textContent({ timeout: 45000 }).catch(() => null);
+        const t = await p.frameLocator(SEL.frame).locator('#spec-title').filter({ hasText: /\S/ }).textContent({ timeout: 45000 }).catch(() => null);
         check(t === name, `live: ${id} opens ${name} (${t})`);
       }
     }
