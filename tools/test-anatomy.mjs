@@ -97,10 +97,9 @@ test('connections: Wiki articles link back outside their reviewed body; every ro
   assert.equal(ANATOMY_PATH, '/components/#anatomy');
 });
 
-test('source of truth and vendored three.js stay byte-identical', () => {
-  assert.equal(sha('knowledge/wiki/articles.json'), 'fe9030f6440885cc06fa8f58626ba49bd9a4cdb2fcdd53fc8c9c410dab34b914');
-  assert.equal(sha('data/robots/hardware-facts.json'), '35311ce2bba67c2b247b2f8f02a4fc01d60661080bb36d6e28068237923db73e');
-  assert.equal(sha('data/components/robot-relations.json'), 'b76391adadff1a5598717dc0518e1bb46a0557a437803e0092ecc99cc708e6cc');
+// Master-owned content (Wiki, hardware facts, robot relations) stays maintainable: the tests above follow whatever is
+// published. Only the vendored library and its licence are pinned.
+test('the vendored three.js and its licence stay as hosted; no remote script', () => {
   assert.equal(sha('simulators/assets/vendor/three/three.module.min.js'), 'e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6');
   assert.equal(sha('simulators/assets/vendor/three/LICENSE'), 'bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601');
   const js = read('assets/anatomy.js');
