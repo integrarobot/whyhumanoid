@@ -307,7 +307,8 @@ The weekly feed changes data only and never this display.
   and the editions and roundups they come from), never the shared lede of the section.
 - Addresses never change: 121 Blog articles, 787 News item pages (780 from newsletter editions and 7 from standalone
   roundups on 1 Dec 2026, listed in `tools/permalinks.json` under `news`), the year archives and the `/newsletter/`
-  aliases.
+  aliases. `tools/editorial-history.json` records the 787 historical item ids with the SHA-256 of their published text;
+  the tests check that they keep their addresses and texts, while the feed adds items without any count to update.
 
 Never part of this stream:
 - workbook or Sheets schema changes;

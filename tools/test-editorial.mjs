@@ -29,6 +29,19 @@ const syntheticHeadlines = (store) => ({
 });
 const withHeadlines = (store) => (store.headlines ? store : { ...store, headlines: syntheticHeadlines(store) });
 const views = (store, today = '2026-11-26', withRedirects = false) => editorialPages(withHeadlines(store), { page, crumbs, assetVersion: () => 'test', today, ...(withRedirects ? { redirect } : {}) });
+// The historical items (tools/editorial-history.json, 787 on 1 Dec 2026) keep their addresses and texts; the feed adds
+// items, so no test freezes the current count.
+const HISTORY = JSON.parse(read('tools/editorial-history.json')).items;
+function assertHistoryKept(store) {
+  const ready = readyEditions(store);
+  const current = new Map(readyNewsGroups(store, ready, madridToday()).flatMap((g) => g.items).map((it) => [it.id, it]));
+  for (const [id, sha] of Object.entries(HISTORY)) {
+    assert.ok(current.has(id), `${id}: a historical News item is still published`);
+    assert.equal(itemTextSha(current.get(id)), sha, `${id}: its published text is unchanged`);
+  }
+  const editions = new Set(Object.keys(HISTORY).filter((id) => id.startsWith('nl-')).map((id) => id.split('/')[0]));
+  for (const id of editions) assert.ok(ready.some((e) => e.id === id), `${id}: the historical Blog article is still published`);
+}
 
 test('the committed store is valid, published from the embargo date, and claims completeness only with evidence', () => {
   const store = readStore(root);
@@ -377,8 +390,7 @@ test('real corpus: Humyn Labs is one paragraph with its source link and bold, un
   const store = readStore(root);
   const built = views(store, '2026-11-27', true);
   const ready = readyEditions(store);
-  assert.equal(ready.length, 121, '121 Blog articles');
-  assert.equal(ready.reduce((n, e) => n + e.items.length, 0), 780, '780 News items');
+  assertHistoryKept(store);
   const href = 'https://humynlabs.ai/blog/humyn-labs-raises-usd-47m-in-series-a';
   const para = '<p>💸 <a href="https://humynlabs.ai/blog/humyn-labs-raises-usd-47m-in-series-a" rel="noopener noreferrer">Humyn Labs</a> has announced a <strong>47 million dollar Series A</strong>, with 26 million in equity led by Accel and 21 million in debt led by Lighthouse Canton. The company records how people work in factories, warehouses, farms and homes, and turns those observations into labelled data for training robots.</p>';
   for (const f of ['news/index.html', 'news/2026/index.html', 'news/nl-2026-11-25-why-humanoid/01/index.html']) {
@@ -505,14 +517,12 @@ test('images: never rendered; prose, emoji, bold and source links around them st
   assert.doesNotMatch(frenzy, /eda01e4f-0702-47a5-a7eb-706add5075f2/, 'the reported image is gone');
   assert.match(frenzy, /<div class="ed-body">\n<p>This weekend I felt we are living through a frenzy for humanoid robots/, 'the article opens with its prose');
   assert.match(frenzy, /👆 <a href="https:\/\/x\.com\/aelluswamy\/status\/2116214488840183929\?s=46" rel="noopener noreferrer">Ashok Elluswamy<\/a>/, 'emoji and source links kept');
-  assert.equal(readyEditions(store).length, 121);
-  assert.equal(readyEditions(store).reduce((n, e) => n + e.items.length, 0), 780);
+  assertHistoryKept(store);
 });
 
 // Javier, 1 Dec 2026: every News item page is headed by a reviewed headline (editorial/news-headlines.json for
 // newsletter items, the roundup's own for standalone roundups), used as its only H1 and in its title; the date stays in
 // the metadata; the body appears once with its sources; addresses never change.
-const NEWS_COUNT = 787;
 const htmlEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const publishedItems = (store) => readyNewsGroups(store, readyEditions(store), madridToday()).flatMap((g) => g.items.map((it) => ({ ...it, group: g, headline_reviewed: reviewedHeadline(store, g, it) })));
 
@@ -520,7 +530,9 @@ test('reviewed headlines: exactly one per published News item, from one reviewed
   const store = readStore(root);
   assert.deepEqual(headlineProblems(store), [], 'tools/editorial.mjs check passes on the headlines');
   const items = publishedItems(store);
-  assert.equal(items.length, NEWS_COUNT, `${NEWS_COUNT} published News items`);
+  assertHistoryKept(store);
+  assert.ok(items.length >= Object.keys(HISTORY).length, 'the historical items and any newer ones');
+  assert.equal(new Set(items.map((it) => it.id)).size, items.length, 'one entry per item');
   const entries = store.headlines.headlines;
   const newsletter = items.filter((it) => !it.group.publication);
   assert.deepEqual(Object.keys(entries).sort(), newsletter.map((it) => it.id).sort(), 'one entry per newsletter item, no unknown ids');
@@ -537,11 +549,11 @@ test('reviewed headlines: exactly one per published News item, from one reviewed
   for (const [id, e] of Object.entries(entries)) for (const other of e.same_story_as ?? []) assert.ok(entries[other].same_story_as.includes(id), `${id} and ${other}: the same story is flagged on both sides`);
 });
 
-test(`committed News item pages: ${NEWS_COUNT} unchanged addresses, one H1 each with the reviewed headline, consistent titles, body once with its sources`, () => {
+test(`committed News item pages: every address registered and kept, one H1 each with the reviewed headline, consistent titles, body once with its sources`, () => {
   const store = readStore(root);
   const items = publishedItems(store);
   const registry = JSON.parse(read('tools/permalinks.json')).news;
-  assert.equal(registry.length, NEWS_COUNT, 'tools/permalinks.json lists every News item address');
+  for (const id of Object.keys(HISTORY)) assert.ok(registry.includes(`/news/${id}/`), `${id}: historical address registered`);
   assert.deepEqual(items.map((it) => `/news/${it.id}/`).sort(), [...registry].sort(), 'the addresses are the registered ones');
   const sitemap = read('sitemap.xml');
   const titles = new Map();
@@ -656,4 +668,26 @@ test('a dated, sourced correction is shown outside the unchanged item text (Skil
   h.headlines['nl-2025-03-12-synthetic-first/01'].correction = { date: '2026-13-01', text: '<b>x</b>', sources: ['http://example.com'] };
   const problems = headlineProblems({ ...synthetic, headlines: h }, { today: '2026-11-27' }).join('\n');
   for (const re of [/correction\.date/, /correction\.text/, /correction\.sources/]) assert.match(problems, re);
+});
+
+// Codex review, 1 Dec 2026: the feed grows without editing a count in the tests; a new item needs its headline.
+test('a new News item can be added without changing any count; a newsletter item without a headline is refused', () => {
+  const store = readStore(root);
+  const today = '2026-12-04';
+  const id = `roundup-${today}-humanoid-robots`;
+  const roundup = { id, title: 'Humanoid robots radar', publication: 'Integrarobot', published_on: today, language: 'en', review: { status: 'reviewed', by: 'Synthetic reviewer', evidence: 'SYNTHETIC FIXTURE' }, items: [{ position: 1, headline: 'Synthetic maker pilots a humanoid at a test plant', body_markdown: 'SYNTHETIC FIXTURE: a maker [reports](https://example.com/pilot) a pilot.' }] };
+  const grown = { ...store, roundups: new Map([...store.roundups, [id, roundup]]) };
+  assert.deepEqual(headlineProblems(grown, { today }), [], 'a roundup item brings its own reviewed headline');
+  const before = readyNewsGroups(store, readyEditions(store), today).reduce((n, g) => n + g.items.length, 0);
+  const pages = editorialPages(grown, { page, crumbs, assetVersion: () => 'test', today });
+  const itemPages = [...pages.keys()].filter((f) => /^news\/[^/]+\/\d{2}\/index\.html$/.test(f));
+  assert.equal(itemPages.length, before + 1, 'one more item page than before, whatever the count was');
+  assert.match(pages.get(`news/${id}/01/index.html`), /<h1>Synthetic maker pilots a humanoid at a test plant<\/h1>/);
+  assertHistoryKept(grown);
+  // A new newsletter edition ingested without its headlines: check and build refuse it until they are written.
+  const { problems, next } = planIngest(store, fixture());
+  assert.deepEqual(problems, []);
+  const ingestedStore = { ...next, headlines: store.headlines };
+  assert.match(headlineProblems(ingestedStore, { today: '2026-12-01' }).join('\n'), /nl-2025-03-12-synthetic-first\/01 has no reviewed headline/);
+  assert.throws(() => editorialPages(ingestedStore, { page, crumbs, assetVersion: () => 'test', today: '2026-12-01' }), /without a reviewed headline/);
 });

@@ -823,8 +823,9 @@
       "body_sha256": "8457be10a2ecc98b60a06ed41e72a67527ec34553c5c7f5c52120b454fd61078"
     },
     "nl-2025-09-24-de-donde-salen-los-datos-para-entrenar/05": {
-      "headline": "Kepler Robotics begins mass production of the K2 Bumblebee humanoid",
-      "body_sha256": "0a54152bd5a8dab220d371fa3230afa7770f4d8db4991f3d77f06cbe5d58bc39"
+      "headline": "Kepler Robotics says it has begun mass production of the K2 Bumblebee",
+      "body_sha256": "0a54152bd5a8dab220d371fa3230afa7770f4d8db4991f3d77f06cbe5d58bc39",
+      "note": "Attributed: mass production and advance orders are Kepler's own statements, not independently verified."
     },
     "nl-2025-10-01-g1-de-unitree-es-el-mayor-laboratorio/01": {
       "headline": "Google DeepMind research finds zero-shot abilities in the Veo 3 video model",
@@ -1183,8 +1184,9 @@
       "body_sha256": "d73ef8b6fc36a33c6e223c3e043138d9b64e5085ea5a4310cea5b33384fbcaa9"
     },
     "nl-2025-12-17-2026-el-ano-en-el-que-comenzara-la/06": {
-      "headline": "NVIDIA's ThinkAct framework lets robots reason before acting",
-      "body_sha256": "76eb3628b83232df7d7a6d5a233fd401d237983a90b705ffda1ca8e212abae33"
+      "headline": "NVIDIA's ThinkAct research explores reasoning before acting in robots",
+      "body_sha256": "76eb3628b83232df7d7a6d5a233fd401d237983a90b705ffda1ca8e212abae33",
+      "note": "Described as research: the item presents ThinkAct as NVIDIA research that aims to help robots reason before acting, not a demonstrated general capability."
     },
     "nl-2025-12-17-2026-el-ano-en-el-que-comenzara-la/07": {
       "headline": "Unitree presents an app store for robot developers",
