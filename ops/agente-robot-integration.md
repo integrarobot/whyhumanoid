@@ -1,28 +1,73 @@
 # AGENTE in robot integration diagnostics
 
-Updated: 2026-12-01. Owner: Integrarobot. Applies to future Robot integration diagnostic reports. Requested by Javier on 1 December 2026.
+Updated: 2026-12-01. Owner: Integrarobot. Applies to future Robot integration diagnostic reports. Revision 2, authorised by Javier on 1 December 2026 after the AI operating system review.
 
-Public explanation: [Deployments: AGENTE](https://whyhumanoid.com/deployments/#agente). Origin: [Javier Martín's AGENTE framework](https://www.integrarobot.com/p/agente-un-framework-para-usar-la), including its six-stage infographic. This is our working method for analysis and pilot planning, not evidence that a client's robot has been tested or deployed.
+Public explanation: [Deployments: AGENTE](https://whyhumanoid.com/deployments/#agente). Origin: [Javier Martín's AGENTE framework](https://www.integrarobot.com/p/agente-un-framework-para-usar-la), including its six-stage infographic. This is our working method for analysis and pilot planning. The diagnostic delivers a company-specific decision and test plan; it does not itself execute a physical pilot or establish that a robot has been deployed.
 
-Use the customer's submitted brief, the report language and the approved Why Humanoid? PDF template. Keep the existing order workflow, service scope and delivery deadline. Do not start a physical test or contact a third party merely because this method calls for a plan.
+Use the customer's submitted brief, report language and approved Why Humanoid? PDF template. Keep the existing order workflow, service scope and delivery deadline. Do not start a physical test or contact a third party merely because this method calls for a plan. The six stages order the work, while reviewed outcomes feed back into the context and, where needed, the goal.
 
 ## The six report outputs
 
 | Stage | Apply it to the client's decision | Include in the report |
 | --- | --- | --- |
-| A: Align the goal | Define the task, business outcome, agent role, scope and success criteria. Start with the process, without presupposing a humanoid is the best option. | Integration brief: baseline, target, boundaries and decision to make. |
-| G: Gather context | Read the workflow, environment, task variability, people, existing systems and constraints. Use relevant Deployments cases with their sources, dates, robot version and conditions. | Operational context and evidence: known facts, client statements, source claims, assumptions, gaps and comparable cases. Explain limits when transferring evidence from another site. |
-| E: Equip the agent | Select useful research tools, skills, simulators and permissions. Identify robot, software, facilities and integration dependencies supported by evidence. | Tool and access plan, candidate approaches and unresolved dependencies. Do not claim a tool was run if it was only proposed. |
-| N: Navigate in loops | Plan an explicit act, observe and correct cycle. Set stop conditions: success, resource limit, lack of progress or human review. | Test plan with measurable acceptance criteria, bounded iterations and decision points. Describe simulation and physical tests separately. |
-| T: Tie agents together | Assign planning, research, execution and review. Use multiple agents only where they help, with explicit handoffs and a human decision owner. | Workflow, responsibilities, approvals and information passed between roles. A report need not use multiple agents to apply this stage. |
-| E: Evaluate and evolve | Compare the candidate with the current process and relevant alternatives. Define the pilot's task success, cycle time, interventions, quality and costs where measurable. | Pilot scorecard, assumptions and conditions, go/change/stop criteria and the next recommended action. Costs or savings without evidence remain scenarios, not measured returns. |
+| A: Align the goal | Define the business decision, decision owner, baseline, target and acceptance criteria. Map the full process and relevant dependencies so a local improvement does not simply move a bottleneck. Compare meaningful alternatives without presupposing a humanoid is best. | Decision brief and success criteria: scope, current performance, expected value, alternatives and assumptions. |
+| G: Gather context | Build shared context from the workflow, environment, task variability, people, systems, rules, exceptions and past decisions. Use relevant Deployments cases with their sources, dates, robot version and conditions. Assign owners and validity to context items; show gaps. | Process map and reviewed context: known facts, client statements, source claims, assumptions, discrepancies and open questions. Explain limits when transferring evidence from another site. |
+| E: Equip the agent | Select useful tools, analytical models, skills, simulators and connections to existing systems. Keep company knowledge portable and models or suppliers replaceable where possible. Specify access, allowed actions, approval limits and the point where people receive or act on results. | Tool, connection and access plan, candidate approaches and unresolved dependencies. Do not claim a tool was run if only proposed. |
+| N: Navigate in loops | Plan an explicit act, observe and correct cycle. Define events and thresholds that trigger review. Record changes between versions and stop conditions: success, resource limit, lack of progress, insufficient evidence or human review. | Test plan with review triggers: hypothesis, baseline, permitted change, setting, acceptance criteria, reviewer and stop conditions. Separate simulation, proposed physical tests and observed results. |
+| T: Tie agents together | Coordinate people, systems and agents across the relevant functions. Specify who proposes, reviews, approves, executes, stops and answers for each decision and handoff. Use several agents only when useful. | Responsibilities and handoff map, including a named human decision owner or an explicit role still to be assigned. A report need not use multiple agents to apply this stage. |
+| E: Evaluate and evolve | Compare accepted results and total costs with the baseline under matching conditions. Decide whether to proceed, change or stop. Turn reviewed findings into proposed context, rule, test or procedure updates with an owner. | Value scorecard and next decision, including cost per accepted task where estimable and a reviewed learning record. Unmeasured costs or savings remain assumptions or scenarios. |
 
-## Reading the result
+## Shared context and two different maps
 
-Give a clear recommendation, including postponing robot integration when evidence or prerequisites are insufficient. Keep the framework's three supporting ideas explicit where relevant: bounded loops; coordinated roles; and increasing physical autonomy through information, design, simulation, bench tests, a supervised pilot and deployment.
+The knowledge map describes how the business works: processes, tasks, machines or systems, constraints, definitions, exceptions and their relationships. The work map assigns responsibilities and routes decisions or actions between people, systems and agents. Keep these maps distinct even if they refer to the same process.
 
-For every conclusion, distinguish observed results, statements by the client or vendor, our inference and a proposed test. Missing information stays visible. Repeating a model response or adding agents is not evidence of improvement. Simulated results do not establish physical performance, and a deployment elsewhere does not establish feasibility at this site.
+Start with the smallest context needed for the decision. A simple versioned process map and rule register may be enough; a full enterprise ontology or new platform is not a prerequisite. Leave source data in its existing system where practical and reference it through authorised connections.
 
-The report delivers analysis and a plan under the existing service. Its completion does not mean a pilot has been executed or a robot deployed. Review the final PDF against the six outputs before private delivery.
+For each material context item, record its definition or value, source, applicable site or task, operating conditions, date or version, review status, validity and accountable owner. Mark missing information explicitly. Keep the customer's private context within the agreed permissions; public deployment evidence and private customer information remain separate. Do not reuse private information across clients.
+
+## Events, decisions and bounded loops
+
+Distinguish the agent's analysis loop from the improvement loop for the operating process. A better text response is not evidence that a physical robot performs better. Event-driven management does not remove physical-system controls or justify delegating new authority to an agent.
+
+For each proposed test or operational change, record:
+
+- The question or hypothesis, baseline and expected result, with assumptions identified.
+- The signal or event that starts the cycle, its threshold, measurement window and evidence source.
+- The action permitted, its limits and the setting: analysis, simulation, bench test, supervised pilot or operation.
+- Who proposes, checks, authorises, executes and can stop the action; identify the human accountable for the decision.
+- The result, quality or acceptance check, interventions and incidents, with comparable conditions.
+- What changed between versions, who reviewed it and the resulting go/change/stop decision.
+
+If a responsible person or an authority boundary is unknown, record it as a prerequisite to resolve. Do not invent a named owner. Revisions triggered by exceptions complement any required checks and reviews; they do not automatically replace them.
+
+## Cost per accepted task
+
+Use a common period, task scope, currency, operating conditions and acceptance definition for the candidate and the baseline:
+
+`Cost per accepted task = attributable costs for the period / tasks meeting the acceptance criteria in that period`.
+
+Include the relevant robot rental or allocated depreciation, integration cost allocation, software and AI usage, energy, operation, maintenance, supervision and additional incident costs. State the allocation basis, asset life or utilisation assumptions and which costs are measured, quoted or estimated. Do not mix the full asset purchase price with a period's operating costs without an explicit allocation.
+
+Do not count the same person, repair, rejected task or downtime cost twice. Report lost-output opportunity cost separately from cash and allocated costs, and explain any scenario that combines them. If downtime already reduces accepted output, do not automatically add the sales value of that missing output to the numerator.
+
+If accepted output is zero or unknown, the ratio is not estimable. State the gap and the pilot measurement needed rather than dividing by zero, filling the denominator or importing another site's result. Use transparent ranges where inputs support them; do not promise returns. Compare quality and interventions alongside cost, not cost alone.
+
+## Reviewed learning and feedback
+
+Each material finding should have a source, date, operating conditions, owner and review status. Record the change it supports in a rule, data item, test, procedure or decision, and what remains uncertain. Preserve the prior version and the reason for the change. A saved conversation alone does not establish learning and does not imply model retraining.
+
+Return the finding to G, Gather context. Revisit A, Align the goal, if it changes the business question, scope or target. A failed test can be useful evidence; keep its limits and conditions. In a planning-only diagnostic, deliver a proposed learning record and explain what will be completed after a test, rather than inventing outcomes.
+
+## Final review and private delivery
+
+Give a clear recommendation, including postponing robot integration when evidence or prerequisites are insufficient. Increase physical autonomy through information, design, simulation, bench tests, a supervised pilot and deployment only as the evidence supports it.
+
+Before producing the final PDF, confirm that all six outputs are present or marked with a specific unresolved gap. Check the baseline and decision owner, context provenance and validity, access boundaries, review triggers and stop conditions, responsibilities, cost basis and the feedback path. Keep observed results, statements by the client or vendor, our inference and proposed tests distinct. Simulated results do not establish physical performance, and deployment elsewhere does not establish feasibility at this site.
+
+The report delivers analysis and a plan under the existing service and deadline. Its completion does not mean a pilot has been executed or a robot deployed. Review every PDF page and deliver through the existing private order process.
+
+## Method reference
+
+This revision draws on Asutosh Padhi, Brian Elliott, Daniel Swan, Kim Baroudy and Vik Sohoni, *The AI operating system: A new way for CEOs to run the enterprise*, QuantumBlack, AI by McKinsey, October 2026, especially pages 4-8 and 11-12. Its ideas on shared context, decision rights, reusable knowledge and full costs are adapted here to robot integration. Its anonymous cases, productivity claims and rollout timings are not evidence of AGENTE results or promises to customers. AGENTE remains Integrarobot's working method rather than a claim that an enterprise software platform has been installed.
 
 [Operator procedure](informes-a-medida.md)

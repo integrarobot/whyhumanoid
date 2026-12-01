@@ -43,7 +43,7 @@ El sistema guarda el pedido, verifica el pago, conserva las respuestas, fija el 
    - Conserva el fondo negro, el logotipo oficial, los acentos ámbar, el texto blanco cálido, Instrument Serif para títulos y JetBrains Mono para etiquetas y datos. Adapta la portada, las secciones y las visualizaciones a la pregunta del cliente.
    - Revisa todas las páginas del PDF antes de enviar. Comprueba legibilidad, cifras, orden, paginación y enlaces.
    - Usa la investigación de Why Humanoid? y lo que el cliente ha contado.
-   - Para Robot integration diagnostic, aplica las seis etapas del [marco AGENTE](agente-robot-integration.md): objetivo, contexto, herramientas y permisos, bucles de prueba, coordinación y evaluación. Incluye sus resultados en el informe y vincula los casos pertinentes de Deployments. Separa las pruebas propuestas de los resultados observados.
+   - Para Robot integration diagnostic, aplica los seis resultados de [AGENTE](agente-robot-integration.md): decisión y línea de partida; mapa del proceso y contexto revisado; herramientas, conexiones y permisos; plan de pruebas y señales de revisión; responsables y traspasos; valor y siguiente decisión. Separa el mapa de conocimiento del mapa de trabajo, calcula el coste por tarea aceptada cuando los datos lo permitan y devuelve los hallazgos revisados al contexto o al objetivo. Vincula los casos pertinentes de Deployments y distingue pruebas propuestas, estimaciones y resultados observados.
    - Sin promesas de retorno ni de contratos.
    - Sin certificación de seguridad in situ.
 3. Envía el PDF por correo, desde la dirección de soporte (javier@integrarobot.com; desde el 25/11/2026), a la dirección de la cuenta del pedido.
