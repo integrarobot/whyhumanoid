@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261201-1213-deployments-economics-roi",
+  "tarea": "Guía de economía del despliegue y calculadora de escenarios de ROI dentro de /deployments/#economics, a partir del brief revisado de Codex, con el coste por tarea aceptada como base.",
+  "origen": "Javier («adelante, pásale el brief a Claude para que implemente y publique la guía y la calculadora de ROI en whyhumanoid en deployments, y comprueba que funciona bien», 01/12/2026), con el brief de Codex y sus revisiones de la PR 318.",
+  "fecha": "2026-12-01T12:13:27+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Sección #economics en /deployments/, entre AGENTE y el listado de casos. Enlazada desde la navegación de la página («Economics and ROI calculator») y desde AGENTE («Measure value per accepted task»). No existe una página /economics/ aparte.",
+    "Guía en inglés, legible sin JavaScript, con cinco pasos: tarea aceptada, capacidad contada una vez, cada coste una vez, horas liberadas frente a ahorro de caja, y cómo leer un escenario. Lleva lecturas complementarias, y la diapositiva 45 de Agility figura como escenario ilustrativo para inversores, no como resultado medido.",
+    "Calculadora plegada en un details cerrado, con dos escenarios editables:\n- compra o robots como servicio, con capacidad observada o calculada por factores;\n- soporte humano total para la capacidad, repartido una sola vez entre personal ya pagado (coste asignado) y personal nuevo (caja);\n- la demanda no cubierta se cuesta con el proceso actual;\n- horas liberadas brutas y netas, y realización de caja ajustada por soporte;\n- flujo de caja mensual, ROI de escenario con la fórmula visible y recuperación;\n- coste asignado por tarea aceptada y sensibilidad a la realización;\n- gráfico con su tabla de datos;\n- exportación JSON con versiones y procedencia estructurada (fuente, fecha, condiciones y rango), e importación validada.",
+    "Núcleo de cálculo puro en assets/economics-core.js, compartido por el navegador y las pruebas:\n- lo desconocido es nulo y sus salidas quedan como not_estimable, con la lista de lo que falta;\n- la depreciación queda fuera del flujo de caja;\n- reposiciones con una regla mensual documentada, vida útil mínima de un mes y bucle acotado al horizonte;\n- la fianza sale y vuelve en su mes de devolución, sin entrar en coste ni ROI;\n- el valor residual solo reduce el coste asignado, sin ingreso de reventa;\n- se excluyen IVA, impuestos, financiación y descuento.",
+    "La calculadora empieza vacía; el ejemplo ficticio es un ciclo de inspección. Los resultados se presentan como «Scenario based on your inputs». Los datos no se envían ni se guardan, y no van en la URL.",
+    "Sin importación de datos, cambios en el maestro, Worker, API, MCP, pagos, acceso ni flujo de informes. AGENTE, los gráficos de adopción y las direcciones de los casos no cambian."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Guía y calculadora",
+      "url": "https://whyhumanoid.com/deployments/#economics"
+    },
+    {
+      "etiqueta": "PR 318",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/318"
+    },
+    {
+      "etiqueta": "Pages de 7971126",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46633962193"
+    }
+  ],
+  "despliegue": [
+    "Revisión de Codex:\n- cambios pedidos sobre 56ca3fa: soporte contado dos veces, reposiciones con vida fraccionaria, fianza fuera de la caja, procedencia perdida en la ida y vuelta, y el ejemplo genérico de cajas;\n- seguimiento sobre 73b8dd0: límite de la vida útil;\n- aprobación final de la cabeza b11e0d3d0bfa4941ad8237c88f81311173c5d9f5.",
+    "PR 318 fusionada solo en esa cabeza, tras CI 46633073059 correcto. Main había avanzado a d7b0efd, con un cambio de texto de la oferta en deployments/index.html; su fusión con la rama era limpia y build-pages y build-site seguían al día. Merge 7971126266b222263a412ab1be9588cbed2db872, Pages 46633962193 correcto."
+  ],
+  "verificaciones": [
+    "Antes de publicar:\n- CI local completa 23 de 23;\n- tools/test-economics.mjs 11 de 11, con el caso de referencia (−2.000 / 16.000 / 34.000 € anuales; −110.000 / −20.000 / 70.000 € a cinco años; −55 / −10 / 35 %; solo 0,75 recupera, en el mes 35,29), soporte interno, nuevo y mixto (15,7333 € por tarea en los tres), vidas de 1,1 y 1,25 años, fianza y vidas inferiores a un mes rechazadas;\n- tools/verify-economics.mjs en Chromium 71 de 71.",
+    "Producción (whyhumanoid.com, sin caché):\n- assets/economics-core.js, assets/economics.js y assets/economics.css coinciden byte a byte con la cabeza revisada;\n- deployments/index.html coincide con main, quitando las etiquetas agent:* que inyecta Cloudflare;\n- la página tiene 138 casos y la navegación #cases, #agente, #economics, #adoption y #offer;\n- el listado de casos y los gráficos de adopción son idénticos a los de antes de esta publicación.",
+    "Navegador en producción: tools/verify-economics.mjs --base https://whyhumanoid.com pasa 71 de 71, sin cuenta:\n- 320, 390, 768 y 1440 px sin desbordamiento;\n- ejemplo y caso de referencia;\n- descarga, ida y vuelta de la procedencia tras editar un número, e importaciones dañadas rechazadas;\n- teclado y validación accesible;\n- ninguna petición lleva datos;\n- versión sin JavaScript y movimiento reducido."
+  ],
+  "pendientes": [
+    "Desde la sesión de Claude no se pudieron abrir las cuatro fuentes de la guía (bloqueo de DNS); Codex sí las revisó. La guía es redacción propia, sin cifras tomadas de ellas.",
+    "No hay herramienta de API ni MCP para el cálculo: el núcleo está preparado para reutilizarse en un cambio aparte, con validación, límites y acceso documentados."
+  ],
+  "siguiente_accion": "Codex repite su verificación independiente en producción, registra su aviso y Javier confirma la recepción."
+}
