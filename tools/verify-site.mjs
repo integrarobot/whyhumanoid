@@ -81,14 +81,14 @@ expect(text('#h-n') === String(manifest.record_count - classified.length), `hero
     const t = idx.tabs.find((x) => x.id === id);
     const entries = String(t.canonical_entries ?? t.entries_total);
     const publicCount = id === 'software' ? String(remainingSoftware(readSoftwareAtlas()).counts.entries) : entries;
-    const heroLink = id === 'software' ? '/software/' : `#db-${id}`;
+    const heroLink = path;
     const hero = document.querySelector(`#eco a[href="${heroLink}"] b`)?.textContent;
     const nav = document.querySelector(`a[data-id="${id}"] .n`)?.textContent;
     const card = new RegExp(`<li><a href="${path}">[^<]*</a><p>[^<]*</p><span class="meta"><b>(\\d+)</b>`).exec(html)?.[1];
     expect(hero === publicCount && nav === entries && card === publicCount, `${id}: hero ${hero}, index ${nav}, card ${card}; canonical entries ${entries}`);
   }
   expect(document.querySelector('#eco a[href="/simulators/"] b')?.textContent === String(simulatorsAtlas().simulators.length), 'hero simulator count matches the published atlas');
-  expect(/software entries/.test(text('#eco')) && !/software and AI models/.test(text('#eco')), 'hero software label is not "software entries"');
+  expect(/software entries/i.test(text('#eco')) && !/software and AI models/.test(text('#eco')), 'hero software label is not "software entries"');
 }
 expect(/complete catalogue is free/i.test(text('#preview-note')), 'notice does not say the catalogue is free');
 const buyLink = document.querySelector('#preview-note a');
@@ -211,7 +211,7 @@ dbq.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
 expect(document.querySelectorAll('#db-rows tr.r').length === 0, 'database search for a missing entry still shows rows');
 // Hero: real counts linking to their categories, and the two calls to action.
 const eco = [...document.querySelectorAll('#eco a')];
-expect(eco.length >= 8 && eco.every((a) => /^(#(humanoids|db-[a-z-]+)|\/(datasets|software|simulators)\/)$/.test(a.getAttribute('href'))), `hero counts: ${eco.length}`);
+expect(eco.length >= 8 && eco.every((a) => /^(#humanoids|\/[a-z-]+\/)$/.test(a.getAttribute('href'))), `statistics catalogue links: ${eco.length}`);
 const ecoAtlas = eco.find((a) => a.getAttribute('href') === '/datasets/');
 expect(ecoAtlas?.querySelector('b')?.textContent === String(pageData.dataAtlas?.resources), 'hero count for Datasets is not the atlas count');
 for (const a of eco.filter((x) => x.getAttribute('href').startsWith('#db-'))) {
@@ -235,28 +235,32 @@ expect(document.querySelector('#cta-h')?.getAttribute('href') === '#humanoids' &
   expect(!/€/.test(document.body.textContent), 'a euro price is still on the page');
 }
 expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements still on the page');
-// Adoption view (23 Nov 2026): replaces the Height × mass chart; built from the public projection only.
+// The same three charts are built from the public cases on both pages.
 {
-  const proj = JSON.parse(readFileSync(new URL('data/public/projection.json', root), 'utf8'));
-  const cases = proj.cases;
-  expect(!document.getElementById('cuerpos') && !document.getElementById('bc'), 'the Height × mass chart is still in the hero');
-  // The hero's featured chart is the evolution carousel (24 Nov 2026): seven charts in the section order.
-  expect(!document.querySelector('.hero .adopt-hero'), 'the static adoption figure is still in the hero');
+  const { publicCases } = await import('../server/src/public/cases.js');
+  const publicRows = JSON.parse(readFileSync(new URL('data/preview/deployments.json', root), 'utf8')).rows;
+  const cases = publicCases(publicRows);
+  const depPage = new JSDOM(readFileSync(new URL('deployments/index.html', root), 'utf8'));
+  expect(!document.getElementById('cuerpos') && !document.getElementById('bc'), 'retired height and mass chart still in the hero');
   expect([...document.querySelectorAll('.hero #evo-car [role="tab"]')].map((t) => t.textContent).join() === 'Humanoids,Deployments,Components,Integrators,Datasets,Benchmarks,Reports', 'evolution carousel missing from the hero or out of order');
   expect(document.querySelectorAll('.hero #evo-car .evo-slide').length === 7 && document.querySelectorAll('.hero #evo-car .evo-slide.on').length === 1, 'evolution carousel slides');
-  const chips = [...document.querySelectorAll('#adoption .case')];
-  expect(chips.length === cases.length && new Set(chips.map((a) => a.dataset.case)).size === cases.length, `explorer shows ${chips.length} marks for ${cases.length} cases`);
-  // Current status (server/src/public/status.js): dated cases by their latest dated source; undated cases apart.
-  for (const stage of ['op', 'pilot', 'unc', 'ann']) expect(document.querySelectorAll(`#adoption .r-${stage} .case`).length === cases.filter((c) => c.dated !== false && c.stage === stage).length, `stage ${stage}: marks differ from the projection`);
-  expect(document.querySelectorAll('#adoption .r-nodate .case').length === cases.filter((c) => c.dated === false).length, 'undated cases are not grouped apart');
-  for (const a of chips) { const h = a.getAttribute('href'); expect(h === '/deployments/' || existsSync(new URL(`${h.slice(1)}index.html`, root)), `case links to a missing page ${h}`); }
-  const data = JSON.parse(document.getElementById('adoption-data').textContent);
-  const KEYS = new Set(['stage', 'recorded', 'status', 'records', 'org', 'orgPath', 'maker', 'makerPath', 'robot', 'robotPath', 'family', 'sector', 'fam', 'countries', 'years']);
-  expect(data.every((c) => Object.keys(c).every((k) => KEYS.has(k))), 'adoption data holds a key outside the public list');
-  expect(!/site_name|task_description|claim_text|metric_value|source_url|verification_status|evidence_level|fx_|rec_|dep_/.test(JSON.stringify(data)), 'adoption data holds a reserved field or an id');
-  expect(document.querySelectorAll('#adoption .adopt-table tbody tr').length === cases.length, 'adoption table view does not list every case');
-  const doubled = data.filter((c) => c.robot && /\b([\w-]+) \1\b/i.test(c.robot)).map((c) => c.robot);
-  expect(!doubled.length, `adoption: robot named with its maker twice: ${doubled.join(', ')}`);
+  expect(document.querySelector('#adoption .dv-grid')?.outerHTML === depPage.window.document.querySelector('#adoption .dv-grid')?.outerHTML, 'home and deployment adoption charts differ');
+  for (const stage of ['op', 'pilot', 'unc', 'ann']) {
+    const total = cases.filter((c) => c.status.dated && c.status.key === stage).length;
+    expect(text(`#adoption [data-stage="${stage}"] b`) === String(total), `stage ${stage} differs from the public case totals`);
+  }
+  expect(document.querySelectorAll('#adoption .adopt-table tbody tr').length === cases.length, 'adoption table does not list every case');
+  for (const a of document.querySelectorAll('.adopt-scroll a')) {
+    expect(existsSync(new URL(`${a.getAttribute('href').slice(1)}index.html`, root)), `missing table link: ${a.href}`);
+  }
+  expect(!document.querySelector('#adoption .ladder, #adoption #adoption-data'), 'old adoption ladder still present');
+  const metrics = [...document.querySelectorAll('#eco li')];
+  expect(metrics.slice(0, 2).map((cell) => cell.dataset.metric).join() === 'humanoids,deployments', 'home statistics start out of order');
+  expect(text('[data-metric="deployments"] b') === String(cases.length), 'deployment statistics count reports instead of cases');
+  expect(metrics.map((cell) => [...cell.querySelectorAll('b, span')].map((e) => e.textContent).join('').replace(/\s+/g, '')).join('|') === [...document.querySelectorAll('.foot-stats li')].map((cell) => cell.textContent.trim().replace(/\s+/g, '')).join('|'), 'statistics and footer differ');
+  expect(text('.hero .kicker') === 'Integrarobot database' && !document.querySelector('#quick'), 'old hero copy or quick links still present');
+  expect(document.querySelector('#count')?.hidden && !text('#count'), 'unfiltered Humanoids shows a redundant count');
+  expect([...document.querySelectorAll('.foot .site-foot a')].slice(0, 2).map((a) => a.textContent).join() === 'About,Contact', 'footer links do not start with About and Contact');
 }
 // Navigation (23 Nov 2026): the nine confirmed categories, in order, each at its own address.
 const { CATEGORIES } = await import('../server/src/access/matrix.js');

@@ -23,7 +23,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildData } from './build-site.mjs';
 import { PAGE_FIELDS, catalogueIndex, previewGraph } from './relations.mjs';
-import { robotPresentation } from './robot-presentation.mjs';
+import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { renderAtlas } from './atlas-view.mjs';
 import { renderDataAtlas } from './data-atlas-view.mjs';
 import { componentsModel, renderComponentsCategory, renderLockedPage, renderProductPage, robotComponentsSection } from './components-view.mjs';
@@ -408,7 +408,7 @@ const LINK_FIELDS = [['Website', 'Web'], ['X', 'X'], ['LinkedIn', 'Linkedin'], [
 
 function robotSummary(rb) {
   const r = rb.record;
-  const parts = [`${rb.name} is a humanoid robot by ${rb.lab}${known(r.Country) ? ` (${r.Country})` : ''}.`];
+  const parts = [`${robotDisplayName(rb.name)} is a humanoid robot by ${rb.lab}${known(r.Country) ? ` (${r.Country})` : ''}.`];
   if (known(r['Platform / mobility'])) parts.push(`Platform: ${r['Platform / mobility']}.`);
   // Only plain numbers go into the summary sentence; every value, as recorded, is in Key facts.
   const nums = [['height', 'Height (cm)', 'cm'], ['weight', 'Weight (kg)', 'kg']]
@@ -425,7 +425,7 @@ function robotHead(rb, m, summary) {
   const by = m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab);
   const cls = classificationOf(rb);
   const text = `<p class="kicker">${cls ? `${esc(cls.label)} · listed in the Humanoids catalogue` : 'Humanoid robot'} · catalogue record ${rb.id}</p>${cls ? `\n<p class="note"><b>${esc(cls.label)}.</b> Its own record says so: ${cls.excerpts.map((e) => `${esc(e.field)}: “${esc(e.text)}”`).join('; ')}. It stays in the catalogue and at this address while its place in the workbook is reviewed; ${cls.kind === 'software' ? 'it is not counted as a humanoid robot' : 'it is not counted as a confirmed humanoid robot model'}.</p>` : ''}
-<h1>${esc(rb.name)} <em>by ${by}</em></h1>
+<h1 class="robot-title">${esc(robotDisplayName(rb.name))} <em>by ${by}</em></h1>
 <p class="lede">${esc(summary)}</p>${p?.order ? orderLink(p.order, rb) : ''}`;
   if (!p?.image) return text;
   const im = p.image;
@@ -440,8 +440,8 @@ function robotPage(rb, model) {
   const summary = robotSummary(rb);
   const links = LINK_FIELDS.filter(([, f]) => /^https?:\/\//.test(r[f] ?? '')).map(([l, f]) => ext(r[f], `${l} ↗`));
   const sources = chk.urls.map((u) => `<li>${ext(u, u)}</li>`).join('');
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/humanoids/', 'Humanoids'], [null, rb.name]])}
-<article class="entity">
+  const body = `${crumbs([['/', 'Why Humanoid?'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
+<article class="entity robot-profile">
 ${robotHead(rb, m, summary)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
 <section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Legacy payload or carry claim (unclassified)' : f === 'Power (hours)' ? 'Legacy runtime claim (unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
@@ -456,7 +456,7 @@ ${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;
   const markdown = robotMarkdownPath(rb);
-  return page({ title: `${rb.name} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${verificationHead()}`, tail: verificationTail() });
+  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${verificationHead()}`, tail: verificationTail() });
 }
 
 function publicRobotMarkdown(rb, model) {
@@ -667,12 +667,12 @@ function humanoidsCategory(model) {
   const movedList = read('data/humanoids-catalogue.json').moved ?? [];
   const uncertain = sorted.filter((rb) => classificationOf(rb)?.kind === 'uncertain');
   const rows = sorted.filter((rb) => classificationOf(rb)?.kind !== 'software').map((rb) =>
-    `<tr><td><a href="${rb.path}">${esc(rb.name)}</a>${classificationOf(rb) ? ` <span class="dim">(${esc(classificationOf(rb).label.toLowerCase())})</span>` : ''}</td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${esc(rb.facet.c.join(' / ') || '')}</td><td>${esc(rb.record['Platform / mobility'] || '')}</td></tr>`).join('');
+    `<tr><td><a href="${rb.path}">${esc(robotDisplayName(rb.name))}</a>${classificationOf(rb) ? ` <span class="dim">(${esc(classificationOf(rb).label.toLowerCase())})</span>` : ''}</td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${esc(rb.facet.c.join(' / ') || '')}</td><td>${esc(rb.record['Platform / mobility'] || '')}</td></tr>`).join('');
   const body = `${categoryHead(c, model)}
 <p>All ${model.robots.length} entries of the catalogue are free, each with its own page: specifications, maker, funding, sources and a summary of its deployment records. ${model.robots.length - software.length - uncertain.length} are humanoid robot models${uncertain.length ? `; ${uncertain.length} ${uncertain.length === 1 ? 'is' : 'are'} listed with an uncertain scope (${uncertain.map((rb) => `${esc(rb.name)} by ${esc(rb.lab)}: ${esc(classificationOf(rb).label.toLowerCase())}`).join('; ')})` : ''}${software.length ? `; ${software.length} are software or AI models recorded in the Humanoids catalogue, listed apart below and not counted as robots` : ''}. ${movedList.length} former entries were reclassified into other categories and keep a page at their address (listed below). The <a href="/#humanoids">interactive catalogue</a> adds search, filters and charts.</p>
 ${renderVerificationComparison(sorted.filter((rb) => !classificationOf(rb)), new Map(sorted.map((rb) => [rb.id, verificationView(rb)])), verificationDate())}
 <div class="scroll"><table><thead><tr><th scope="col">Robot</th><th scope="col">Maker</th><th scope="col">Company country</th><th scope="col">Platform</th></tr></thead><tbody>${rows}</tbody></table></div>
-${software.length ? `<section><h2>Software and AI models in the Humanoids catalogue <span class="dim">(${software.length})</span></h2><p>Recorded in the Humanoids catalogue but, by their own records, software or AI models rather than robots. Their pages and addresses stay; they are not counted as humanoid robots.</p><div class="scroll"><table><thead><tr><th scope="col">Entry</th><th scope="col">Maker</th><th scope="col">What its record says</th></tr></thead><tbody>${software.map((rb) => `<tr><td><a href="${rb.path}">${esc(rb.name)}</a></td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${classificationOf(rb).excerpts.map((e) => `${esc(e.field)}: “${esc(e.text)}”`).join('; ')}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+${software.length ? `<section><h2>Software and AI models in the Humanoids catalogue <span class="dim">(${software.length})</span></h2><p>Recorded in the Humanoids catalogue but, by their own records, software or AI models rather than robots. Their pages and addresses stay; they are not counted as humanoid robots.</p><div class="scroll"><table><thead><tr><th scope="col">Entry</th><th scope="col">Maker</th><th scope="col">What its record says</th></tr></thead><tbody>${software.map((rb) => `<tr><td><a href="${rb.path}">${esc(robotDisplayName(rb.name))}</a></td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${classificationOf(rb).excerpts.map((e) => `${esc(e.field)}: “${esc(e.text)}”`).join('; ')}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
 <section><h2>Moved to other categories <span class="dim">(${movedList.length})</span></h2><p>Former catalogue entries now reclassified in another category. Their pages stay at the same address as historical records with their last values; they are not counted here.</p><ul>${movedList.map((m) => `<li><a href="/humanoids/${esc((read('tools/permalinks.json').robots[m.id] ?? [])[0] ?? '')}/">${esc(m.record.Robot)}</a> by ${esc(m.record.Lab)}: now in <a href="${esc(m.to.path)}">${esc(m.to.label)}</a> as “${esc(m.to.name)}”</li>`).join('')}</ul></section>
 <p class="meta">Free catalogue snapshot ${esc(model.snapshot)}.</p>`;
   return catPage(c, model, body, `All ${model.robots.length} humanoid robots in the free Why Humanoid? catalogue, each with specifications, maker, funding, sources and a deployment summary.`, { head: verificationHead(), tail: verificationTail() });
@@ -680,7 +680,8 @@ ${software.length ? `<section><h2>Software and AI models in the Humanoids catalo
 
 // Deployments (Javier, 24 Nov 2026): every case public with its summary, filters and adoption views
 // (tools/deployments-view.mjs); the detail of each case with the data subscription.
-const deploymentsHead = () => `<link rel="stylesheet" href="/assets/deployments.css?v=${assetVersion('assets/deployments.css')}">\n`;
+const deploymentsHead = () => `<link rel="stylesheet" href="/assets/adoption-summary.css?v=${assetVersion('assets/adoption-summary.css')}">
+<link rel="stylesheet" href="/assets/deployments.css?v=${assetVersion('assets/deployments.css')}">\n`;
 const deploymentsTail = () => `\n<script src="/assets/deployments.js?v=${assetVersion('assets/deployments.js')}" defer></script>`;
 function deploymentsCategory(model) {
   const c = CATEGORIES_BY_ID.get('deployments');

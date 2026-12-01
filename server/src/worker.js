@@ -3,6 +3,7 @@
 // wrangler.toml or Git. Test and production are separate environments with separate databases and keys.
 
 import { createApp } from './app.js';
+import { siteVisitsHandler } from './public/site-visits.js';
 import { createStripeGateway } from './billing.js';
 import { createResendMailer, disabledMailer } from './mailer.js';
 import { DATASETS } from './datasets.js';
@@ -101,6 +102,12 @@ export default {
       fetchPublic: (path) => fetch(new URL(path, config.siteOrigin)),
       newsFetch: (url, init) => fetch(url, init),
       newsCache: typeof caches !== 'undefined' ? caches.default : null,
+      readSiteVisits: siteVisitsHandler({
+        account: env.WEB_ANALYTICS_ACCOUNT_ID,
+        site: env.WEB_ANALYTICS_SITE_TAG,
+        token: env.WEB_ANALYTICS_READ_TOKEN,
+        cache: typeof caches !== 'undefined' ? caches.default : null,
+      }),
     });
     return app(request);
   },

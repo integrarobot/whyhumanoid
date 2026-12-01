@@ -2,7 +2,7 @@
 // The shared site footer and the About page in a real browser (Javier, 25 Nov 2026). Read-only: it only loads pages.
 //   node tools/verify-footer.mjs [--base https://whyhumanoid.com]
 // On the home page, a category, a robot page, a company page, Method, For agents, About and the subscriber app, at 320,
-// 390 and 1366 px: the five footer links in order (About, For agents, Method, Contact, Integrarobot) with their exact
+// 390 and 1366 px: the shared footer links in order, starting with About and Contact, with their exact
 // targets, reachable by keyboard, inside the screen, and no horizontal scroll. Every internal footer target answers 200;
 // About has its title, canonical address and description, links back home and to Method, For agents and the offers,
 // and holds no counts or prices. No footer shows an email address; Contact leads to About's contact section.
@@ -51,8 +51,8 @@ for (const width of WIDTHS) {
 // Footer targets answer, and About reads as specified.
 const page = await browser.newPage();
 for (const [label, href] of FOOTER_LINKS.filter(([, h]) => h.startsWith('/'))) {
-  const r = await page.goto(`${BASE}${href}`, { waitUntil: 'domcontentloaded' });
-  check(r?.status() === 200, `target ${label} ${href}: status ${r?.status()}`);
+  const r = await page.request.get(`${BASE}${href}`);
+  check(r.status() === 200, `target ${label} ${href}: status ${r.status()}`);
 }
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
 await page.click('nav.site-foot a[href="/about/"]');

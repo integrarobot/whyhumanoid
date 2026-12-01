@@ -61,6 +61,13 @@ export function presentationProblems(file = read('tools/robot-presentation.json'
 }
 
 // The entries that apply, by catalogue id (string), each with the site paths a page needs.
+// Catalogue qualifiers remain in the source name and URL. Short headings use the model name.
+export function robotDisplayName(name) {
+  let short = name;
+  while (/\([^()]*\)/u.test(short)) short = short.replace(/\s*\([^()]*\)/gu, '');
+  return short.replace(/\s{2,}/g, ' ').trim() || name;
+}
+
 export function robotPresentation() {
   const file = read('tools/robot-presentation.json');
   const catalogue = read('data/humanoids-catalogue.json');
