@@ -88,16 +88,16 @@ test('synthetic: clashes are separated by public values only', () => {
     publication_date: '2025-03-01', site_name: `${MARK}_SITE`, task_description: `${MARK}_TASK`, claim_text: `${MARK}_CLAIM`, ...o,
   });
   const cs = publicCases([
-    row('r1', 'dep_fx_alpha', {}), row('r2', 'dep_fx_beta', { country: 'France' }),
-    row('r3', 'dep_fx_gamma', { operational_status: 'planned' }), row('r4', 'dep_fx_delta', { operational_status: 'planned' }),
-    row('r5', 'dep_fx_eps', { robot_model: 'Other' }),
+    row('r1', 'fx_case_alpha', {}), row('r2', 'fx_case_beta', { country: 'France' }),
+    row('r3', 'fx_case_gamma', { operational_status: 'planned' }), row('r4', 'fx_case_delta', { operational_status: 'planned' }),
+    row('r5', 'fx_case_eps', { robot_model: 'Other' }),
   ]);
   const t = caseTitles(cs);
-  assert.equal(t.get('fx-alpha'), 'Example Robotics Strider at Example Org: pilot, Germany');
-  assert.equal(t.get('fx-beta'), 'Example Robotics Strider at Example Org: pilot, France');
-  assert.equal(t.get('fx-gamma'), 'Example Robotics Strider at Example Org: announced, case fx-gamma');
-  assert.equal(t.get('fx-delta'), 'Example Robotics Strider at Example Org: announced, case fx-delta');
-  assert.equal(t.get('fx-eps'), 'Example Robotics Other at Example Org: pilot');
+  assert.equal(t.get('fx-case-alpha'), 'Example Robotics Strider at Example Org: pilot, Germany');
+  assert.equal(t.get('fx-case-beta'), 'Example Robotics Strider at Example Org: pilot, France');
+  assert.equal(t.get('fx-case-gamma'), 'Example Robotics Strider at Example Org: announced, case fx-case-gamma');
+  assert.equal(t.get('fx-case-delta'), 'Example Robotics Strider at Example Org: announced, case fx-case-delta');
+  assert.equal(t.get('fx-case-eps'), 'Example Robotics Other at Example Org: pilot');
   assert.equal(new Set(t.values()).size, cs.length);
   assert.ok(![...t.values()].some((x) => x.includes(MARK)));
 });
