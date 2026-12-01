@@ -30,7 +30,7 @@ test('MCP: a real client lists the read-only tools and reads public values witho
   const ctx = await setup();
   const client = await connect(ctx, null);
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ['account_status', 'get_atlas', 'get_relations', 'get_rows', 'list_categories', 'search_catalogue']);
+  assert.deepEqual(tools, ['account_status', 'get_atlas', 'get_relations', 'get_rows', 'list_categories', 'query_evidence', 'search_catalogue']);
   const status = parse(await client.callTool({ name: 'account_status', arguments: {} }));
   assert.equal(status.subscription_active, false);
   assert.equal(status.limits.perMinute, 60);

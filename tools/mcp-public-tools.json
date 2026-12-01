@@ -4,9 +4,9 @@
     "title": "List categories",
     "description": "The catalogue categories and tables, what each holds, and what this connection can read from each.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
-      "properties": {}
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
     },
     "annotations": {
       "title": "List categories",
@@ -154,12 +154,42 @@
     "title": "Read the relations graph",
     "description": "Links between deployment records, catalogue robots and companies, and the documented component-robot relations (component_robot: relation id, component and robot ids, evidence status, sources and limits). Subscribers get the full deployments graph; others the graph built from public values.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
-      "properties": {}
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
     },
     "annotations": {
       "title": "Read the relations graph",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "query_evidence",
+    "title": "Query public evidence with semantic controls",
+    "description": "Deterministic public evidence operations: aggregate (distinct cases or records), latest_evidence (publication cutoff), assess_version_transfer, assess_delivery_autonomy, assess_task and known_at. Always public scope, including for subscribers. Returns canonical rows, typed evidence gaps, references and snapshot hashes. No arbitrary SQL or general natural-language input. Read /v1/evidence/contract and https://whyhumanoid.com/evidence/ for fields and examples.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "Structured operation from /v1/evidence/contract; e.g. {\"operation\":\"aggregate\",\"metrics\":[\"cases\",\"records\"]}"
+        }
+      },
+      "required": [
+        "request"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Query public evidence with semantic controls",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -174,9 +204,9 @@
     "title": "Account status",
     "description": "Whether this connection has an active data subscription, and the fair-use limits.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
-      "properties": {}
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
     },
     "annotations": {
       "title": "Account status",

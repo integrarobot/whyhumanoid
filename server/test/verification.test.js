@@ -217,7 +217,7 @@ test('verification: existing MCP tools return metadata without adding a write to
   await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), { fetch: fetchImpl }));
   try {
     const tools = (await client.listTools()).tools;
-    assert.equal(tools.length, 6);
+    assert.equal(tools.length, 7);
     assert.ok(tools.every((t) => t.annotations?.readOnlyHint));
     const result = JSON.parse((await client.callTool({ name: 'get_rows', arguments: { table: 'humanoids', limit: 1 } })).content[0].text);
     assert.equal(result.verification.standard_version, STANDARD_VERSION);
