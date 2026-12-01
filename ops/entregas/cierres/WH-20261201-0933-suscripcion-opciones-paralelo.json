@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261201-0933-suscripcion-opciones-paralelo",
+  "tarea": "Mejorar las opciones de suscripción e informes en /subscribe/",
+  "origen": "Javier",
+  "fecha": "2026-12-01T09:33:58+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Retirado el fragmento « · no free trial» de la tarjeta de suscripción.",
+    "Título mayor y dos opciones enmarcadas en paralelo; los dos informes también en paralelo.",
+    "Adaptación a una columna en móvil."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Página",
+      "url": "https://whyhumanoid.com/subscribe/#reports"
+    },
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/303"
+    }
+  ],
+  "despliegue": [
+    "PR 303 fusionada en a42230afe969812d478e8e51b21bc92b4fef4826; CI 46606898964 y Pages 46607714332 correctos. Página pública verificada con Chrome en cinco tamaños."
+  ],
+  "verificaciones": [
+    "Generación reproducible, guardia pública y CI correctos.",
+    "Chrome en cinco tamaños, sin desbordamientos ni errores; enlaces conservados."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna: entrega completada."
+}
