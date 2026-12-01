@@ -336,18 +336,19 @@ export function legacyRelatedModels(m, legacyPath) {
     .sort((a, b) => a.x.manufacturer.localeCompare(b.x.manufacturer) || a.x.name.localeCompare(b.x.name) || a.x.model_id.localeCompare(b.x.model_id));
 }
 
-function relatedSummary(m, { x, byName, link }) {
+function relatedSummary(m, { x, link }) {
   const cases = m.casesOfModel(x.model_id).length;
   const providers = m.providersOfModel(x.model_id).length;
   const where = x.kind === 'humanoid' ? ' <span class="orx-tag">Humanoids profile</span>' : '';
-  const why = [byName ? 'the model record names this entry as its earlier-list entry' : '', link ? `reviewed link, ${link.label.replace(/\.$/, '')} (${LINK_EVIDENCE[link.evidence_status].toLowerCase()})` : ''].filter(Boolean).join('; ');
+  // Plain wording for the visitor; only a relation its sources do not document says so (never implied compatibility).
+  const qualified = link && link.evidence_status !== 'documented' ? ` Its sources only report this relation as ${LINK_EVIDENCE[link.evidence_status].toLowerCase()}; it is not documented.` : '';
   const kv = [
     ['Version', x.version ? esc(x.version) : na('Not stated')],
     ['Tasks', esc(list(x.tasks.map((t) => TASKS[t])))],
     ['Architecture', x.architecture ? esc(ARCHITECTURES[x.architecture]) : na()],
     ['Control', x.control_mode ? esc(CONTROL_MODES[x.control_mode]) : na()],
     ['Availability', x.availability ? `${esc(AVAILABILITY[x.availability])} <span class="dim">(as the sources state it)</span>` : na('Not established')],
-    ['Cases and providers', `${cases ? `${cases} ${cases === 1 ? 'case' : 'cases'} with this exact model` : 'No case with this exact model yet'}; ${providers ? `${providers} ${providers === 1 ? 'provider' : 'providers'}` : 'no provider documented yet'}`],
+    ['Cases and providers in this atlas', `${cases ? `${cases} ${cases === 1 ? 'case' : 'cases'} with this exact model` : 'No case with this exact model linked yet'}; ${providers ? `${providers} ${providers === 1 ? 'provider' : 'providers'}` : 'no provider linked yet'}`],
   ];
   return `<article class="orx-legacy-model" data-or-model="${esc(x.model_id)}">
 <h3><a href="${esc(x.path)}">${esc(x.name)}</a> <em>by ${esc(x.manufacturer)}</em>${where}</h3>
@@ -355,7 +356,7 @@ function relatedSummary(m, { x, byName, link }) {
 ${x.capabilities?.length ? `<p><b>Capabilities as the sources state them:</b></p><ul>${x.capabilities.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : `<p><b>Capabilities:</b> ${na('No capability recorded')}</p>`}
 ${x.requirements?.length ? `<p><b>Requirements:</b></p><ul>${x.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
 ${limits(x.limitations)}${sourcesHtml(x.sources)}
-<p class="orx-scope">Why it is here: ${esc(why)}. <a href="${esc(x.path)}">Full ${esc(x.name)} profile</a>, with its cases, providers and related pages.</p>
+<p class="orx-scope">${esc(x.name)} relates to this entry.${esc(qualified)} <a href="${esc(x.path)}">Full ${esc(x.name)} profile</a>, with its cases, providers and related pages.</p>
 </article>`;
 }
 

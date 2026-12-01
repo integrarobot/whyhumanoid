@@ -300,9 +300,11 @@ test('legacy pages: summaries render only published fields, escaped, with source
   assert.ok(html.includes('Synthetic limit &lt;i&gt;.'));
   assert.equal((html.match(new RegExp(`href="${x.path}"`, 'g')) ?? []).length, 2, 'heading and "Full profile" link go to the canonical model page');
   for (const s of x.sources) { assert.ok(html.includes(`href="${s.url}"`), 'every source linked'); assert.ok(html.includes('checked 1 December 2026'), 'check date shown'); }
-  assert.match(html, /Why it is here: the model record names this entry as its earlier-list entry\./);
+  assert.ok(html.includes(`Mover &lt;b&gt;&quot;&amp;&#39; relates to this entry. <a href="${x.path}">Full Mover &lt;b&gt;&quot;&amp;&#39; profile</a>`));
+  assert.match(html, /<dt>Cases and providers in this atlas<\/dt>/, 'counts are scoped to this atlas: none linked is not none in the world');
   const byLink = renderLegacyRelated(m, '/other-robots/legacy-entry/');
-  assert.match(byLink, /Why it is here: reviewed link, Legacy company-level entry for the maker \(documented\)\./);
+  assert.doesNotMatch(html + byLink, /Why it is here|earlier-list entry|reviewed link|LEGACY NAME|related_page/, 'no database mechanism in visitor text');
+  assert.doesNotMatch(byLink, /only report this relation/, 'a documented relation needs no qualification');
   // Unknown stays unknown: OR-M-002 has no control mode and no capabilities in the fixture.
   assert.match(byLink, /<dt>Control<\/dt><dd><span class="na">Not stated in the sources<\/span><\/dd>/);
   assert.match(byLink, /No capability recorded/);
@@ -317,6 +319,14 @@ test('legacy pages: growth is not capped; several related models are counted and
   });
   assert.deepEqual(legacyRelatedModels(m, '/other-robots/brand/').map((r) => r.x.name), ['Alpha', 'Mid', 'Mover <b>"&\'', 'Zeta']);
   assert.match(renderLegacyRelated(m, '/other-robots/brand/'), /Four researched models relate to it\./);
+});
+
+test('legacy pages: a relation its sources only announce keeps that qualification, never implied compatibility', async () => {
+  const { renderLegacyRelated } = await import('./other-robots-view.mjs');
+  const m = await legacyFixture((rows) => { rows.links.find((l) => l['LINK ID'] === 'OR-L-002')['EVIDENCE STATUS'] = 'announced'; });
+  const html = renderLegacyRelated(m, '/other-robots/legacy-entry/');
+  assert.match(html, /Its sources only report this relation as announced; it is not documented\./);
+  assert.doesNotMatch(html, /compatib/i);
 });
 
 test('built site: every legacy page shows exactly its explicitly related models; addresses and identities are single', async () => {
