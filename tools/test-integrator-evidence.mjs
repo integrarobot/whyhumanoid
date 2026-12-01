@@ -475,6 +475,31 @@ test('another robot class: the helper routes to a separately sourced search and 
   assert.throws(() => run(fx), /robot_class must be one of/);
 });
 
+test('territory: capability coverage counts when its free-text SERVICE maps to a needed service, not otherwise', () => {
+  const fx = structuredClone(fixtures.find((f) => f.file === 'spain-industrial.json').fx);
+  const base = fx.capabilities[0];
+  const unknownCoverage = 'Not established in reviewed sources';
+  fx.providers.push(
+    { provider_id: 'int_synth_freetext', name: 'Synthetic Free Text', roles: 'Robotics engineering', service_coverage: unknownCoverage, humanoid_platforms: 'Unitree G1', catalog_status: 'Humanoid-specific provider' },
+    { provider_id: 'int_synth_unrelated', name: 'Synthetic Unrelated', roles: 'Robotics engineering', service_coverage: unknownCoverage, humanoid_platforms: 'Unitree G1', catalog_status: 'Humanoid-specific provider' },
+  );
+  fx.capabilities.push(
+    // Free-text SERVICE that reads as integration, with the site country named in the capability.
+    { ...base, 'CAPABILITY ID': 'cap_synth_freetext_project', 'PROVIDER ID': 'int_synth_freetext', SERVICE: 'Joint task programming and robot integration', DELIVERY: 'trial', STATEMENT: 'Programmed and integrated a humanoid for part transfer.', 'SERVICE TERRITORY': 'Spain', 'EVIDENCE STAGE': 'provider_documented', 'SOURCE URL': 'https://example.com/synthetic/freetext' },
+    // Coverage only from an unrelated service; the integration statement names no territory.
+    { ...base, 'CAPABILITY ID': 'cap_synth_unrelated_show', 'PROVIDER ID': 'int_synth_unrelated', SERVICE: 'Event choreography for shows', TASK: 'Prepare event choreography', DELIVERY: 'demonstration', STATEMENT: 'Prepared a show.', 'SERVICE TERRITORY': 'Spain', 'EVIDENCE STAGE': 'provider_documented', 'SOURCE URL': 'https://example.com/synthetic/unrelated-show' },
+    { ...base, 'CAPABILITY ID': 'cap_synth_unrelated_integration', 'PROVIDER ID': 'int_synth_unrelated', SERVICE: 'Robot integration', DELIVERY: 'pilot', STATEMENT: 'Integrated a humanoid cell.', 'SERVICE TERRITORY': '', 'EVIDENCE STAGE': 'provider_documented', 'SOURCE URL': 'https://example.com/synthetic/unrelated-integration' },
+  );
+  const r = run(fx);
+  const free = r.eligible.find((x) => x.provider_id === 'int_synth_freetext');
+  assert.ok(free, 'eligible through the capability coverage');
+  assert.equal(free.gates.territory.result, 'pass');
+  assert.equal(free.gates.territory.strength, 'capability');
+  assert.match(free.gates.territory.note, /cap_synth_freetext_project/);
+  assert.ok(!r.eligible.some((x) => x.provider_id === 'int_synth_unrelated'), 'an unrelated service supplies no coverage');
+  assert.ok(r.to_resolve.some((x) => x.provider_id === 'int_synth_unrelated' && x.gate === 'territory'));
+});
+
 test('cases are validated before any gate', () => {
   const fx = structuredClone(fixtures[0].fx);
   fx.case.site.territory = 'europe';

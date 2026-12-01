@@ -141,7 +141,8 @@ function roleGate(p, caps, projects, c, prereq) {
 
 function territoryGate(p, caps, c, services) {
   const site = c.site.territory;
-  const relevant = caps.filter((x) => !services.length || services.includes(x.service));
+  // SERVICE is free source text: match the service tags read from it, as the services gate does.
+  const relevant = caps.filter((x) => !services.length || capServices(x).some((s) => services.includes(s)));
   const fromCaps = relevant.map((x) => ({ id: x.id, service: serviceTerritoriesOf(x.service_territory), named: territoriesOfStatement(x.service_territory), text: x.service_territory })).filter((x) => x.text);
   const cell = p.fields.service_coverage;
   const cellService = serviceTerritoriesOf(cell);
