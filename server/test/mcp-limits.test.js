@@ -45,7 +45,7 @@ test('dependencies: Zod is a patched release everywhere in the tree; cross-spawn
   const zods = Object.entries(lock.packages).filter(([k]) => k.endsWith('node_modules/zod'));
   assert.ok(zods.length >= 1 && zods.every(([, v]) => atLeast(v.version, '4.6.6')), 'no unpatched zod anywhere in the lockfile');
   const spawns = Object.entries(lock.packages).filter(([k]) => k.endsWith('node_modules/cross-spawn'));
-  assert.ok(spawns.every(([, v]) => atLeast(v.version, '7.0.7')), 'cross-spawn updated (GHSA-ghv9-86vm-4v8m needs Windows batch spawning, which this Worker never does)');
+  assert.ok(spawns.every(([, v]) => atLeast(v.version, '7.1.0')), 'cross-spawn >= 7.1.0, the patched release (GHSA-ghv9-86vm-4v8m needs Windows batch spawning, which this Worker never does)');
 });
 
 test('the ceiling is measured: the largest valid evidence request fits, with headroom', () => {
