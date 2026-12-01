@@ -1,13 +1,14 @@
 {
   "id": "WH-20261201-0943-recepcion-ionos-reenvio-gmail",
   "tarea": "Confirmar la recepción del formulario en IONOS y reducir la demora de llegada a Gmail.",
-  "origen": "Javier: revisar IONOS, reducir la espera y autorización expresa del reenvío con copia.",
+  "origen": "Javier: revisar IONOS, reducir la espera y autorizaciones expresas del reenvío con copia y de retirar solo POP3.",
   "fecha": "2026-12-01T09:43:27+01:00",
   "zona": "Europe/Madrid",
   "estado": "completado",
   "ejecuta": "codex/gpt-6",
   "cambios": [
-    "Recepción real confirmada en IONOS y Gmail. Activado el reenvío automático desde la cuenta de Integrarobot a la cuenta principal de Liderarmente, con copia en IONOS, tras autorización expresa de Javier."
+    "Recepción real confirmada en IONOS y Gmail. Activado el reenvío automático desde la cuenta de Integrarobot a la cuenta principal de Liderarmente, con copia en IONOS, tras autorización expresa de Javier.",
+    "Retirada únicamente la consulta POP3 antigua tras autorización expresa de Javier; conservados los correos recibidos y la opción Enviar como de Integrarobot."
   ],
   "urls": [
     {
@@ -29,11 +30,10 @@
   "verificaciones": [
     "IONOS Webmail autenticado: prueba original CONTACT-20261201-WH298 en Bandeja de entrada a las 08:49, sin leer al localizarla. Abierto el mensaje y confirmados destinatario, remitente y cuerpo.",
     "Gmail recogía la cuenta mediante POP3 y llevaba 38 minutos sin consultarla. Tras forzar la comprobación, la prueba original aparece en INBOX de Gmail.",
-    "Nuevo envío FORWARD-20261201-WH298 tras activar el reenvío: aceptado a las 09:36:27 y localizado en INBOX de Gmail antes de las 09:36:45, menos de 20 segundos. También se conserva la copia en IONOS. No se forzó POP durante esta prueba."
+    "Nuevo envío FORWARD-20261201-WH298 tras activar el reenvío: aceptado a las 09:36:27 y localizado en INBOX de Gmail antes de las 09:36:45, menos de 20 segundos. También se conserva la copia en IONOS. No se forzó POP durante esta prueba.",
+    "Gmail recargado tras confirmar la retirada de POP3: ya no aparece la consulta de Integrarobot y su opción Enviar como sigue presente. Búsqueda posterior confirma ambos mensajes de prueba en INBOX; sin eliminación de correos."
   ],
-  "pendientes": [
-    "La consulta POP3 antigua sigue activa. Su retirada se ha consultado expresamente a Javier y está pendiente de respuesta. El reenvío ya está activado y probado."
-  ],
-  "siguiente_accion": "Retirar únicamente la antigua consulta POP3 si Javier lo autoriza; conservar el histórico y Enviar como.",
+  "pendientes": [],
+  "siguiente_accion": "Sin intervención adicional necesaria. Usar el formulario publicado y el reenvío automático ya probado.",
   "corrige": "WH-20261201-0904-formulario-contacto-publicado"
 }
