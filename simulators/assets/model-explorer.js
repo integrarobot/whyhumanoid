@@ -18,7 +18,7 @@ function init(section) {
   const fullLinks = [...section.querySelectorAll('[data-rme-full]')];
   const allowed = new Set([...select.options].map((o) => o.value).filter(Boolean));
   const label = (id) => [...select.options].find((o) => o.value === id)?.textContent ?? '';
-  let frame = null, timer = 0, attempt = 0;
+  let frame = null, timer = 0, attempt = 0, probe = null;
 
   const target = (id) => (allowed.has(id) ? `${VIEWER}#${id}` : VIEWER);
   const setState = (state, text) => { section.dataset.rmeState = state; msg.textContent = text; };
@@ -36,14 +36,19 @@ function init(section) {
 
   // Reachability probe: an iframe fires "load" even for a browser error page, so it cannot show that the viewer is
   // reachable. A CORS request (the host allows it) shows the HTTP status; an opaque retry covers a missing CORS header.
-  async function reachable() {
-    const opts = { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' };
+  async function reachable(signal) {
+    const opts = { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal };
     try { const res = await fetch(VIEWER, { ...opts, mode: 'cors' }); return res.ok; }
-    catch { try { await fetch(VIEWER, { ...opts, mode: 'no-cors' }); return true; } catch { return false; } }
+    catch { if (signal.aborted) return false; try { await fetch(VIEWER, { ...opts, mode: 'no-cors' }); return true; } catch { return false; } }
   }
 
+  // Every unload ends the current attempt: a late probe, load event or timer of that attempt can no longer change the
+  // state or bring a removed frame back.
   function unload() {
+    attempt++;
     clearTimeout(timer);
+    probe?.abort();
+    probe = null;
     if (frame) { frame.src = 'about:blank'; frame.remove(); frame = null; }
   }
 
@@ -56,10 +61,11 @@ function init(section) {
     unload();
     const id = allowed.has(select.value) ? select.value : '';
     const name = id ? label(id) : 'the model list';
-    const mine = ++attempt;
+    const mine = attempt;
+    const controller = probe = new AbortController();
     let loaded = false, ok = null;
     const settle = () => {
-      if (mine !== attempt) return;
+      if (mine !== attempt || !frame || controller.signal.aborted) return;
       if (ok === false) return unavailable();
       if (loaded && ok) {
         clearTimeout(timer);
@@ -76,7 +82,7 @@ function init(section) {
     frame.src = target(id);
     holder.append(frame);
     timer = setTimeout(() => { if (mine === attempt && !(loaded && ok)) unavailable(); }, TIMEOUT_MS);
-    reachable().then((r) => { ok = r; settle(); });
+    reachable(controller.signal).then((r) => { ok = r; settle(); });
   }
 
   open.addEventListener('click', () => {
@@ -87,7 +93,6 @@ function init(section) {
   });
 
   close.addEventListener('click', () => {
-    attempt++;
     unload();
     stage.hidden = true;
     delete section.dataset.rmeState;

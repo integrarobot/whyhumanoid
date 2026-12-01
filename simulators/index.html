@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=60b5770a42">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=a8ea08b20d">
 <script type="module" src="/simulators/assets/lab.js"></script>
 <script type="module" src="/simulators/assets/newton-playback.js"></script>
 <link rel="stylesheet" href="/simulators/assets/calvin.css?v=be45e547f5">
@@ -201,14 +201,6 @@
 <div class="rme-body">
 <div class="rme-card">
 <p class="rme-lede">Explore articulated robot models in 3D. Inspect geometry, move the available joints and play the supplied animation. Joint motion does not calculate balance, forces or physical contacts. Models converted by <a href="https://huggingface.co/codepawl">CodePawl</a> from the credited robot descriptions.</p>
-<p>The experiments above compute physics with an engine. Here nothing is simulated: the viewer poses each joint directly. For where actuators, reducers and sensors sit inside a humanoid, see the generic <a href="/components/#anatomy">Anatomy of a humanoid</a> in Components.</p>
-<ul class="rme-facts">
-<li><b>30 models</b>, by the supplier's categories: 9 humanoid, 5 biped, 7 quadruped, 6 arm, 1 dual arm and 2 mobile manipulator. Not all of them are humanoids.</li>
-<li><b>Licences per model:</b> 17 Apache-2.0, 10 BSD-3-Clause and 3 MIT. Each model keeps its own licence; the pack has no single licence. See <a href="https://huggingface.co/datasets/codepawl/open-robots-glb/blob/main/LICENSES.md">LICENSES.md</a>.</li>
-<li><b>Joint sliders</b> cover the first 24 moving joints of a model. A model with more moving joints shows only those 24.</li>
-<li><b>Collision overlay:</b> a wireframe display of the supplied convex shapes, not computed contact.</li>
-<li><b>Geometry</b> comes from each author's robot description (URDF), converted to glTF. It is not a validated digital twin, a maker's performance figure or the configuration of any shipped robot.</li>
-</ul>
 </div>
 <div class="rme-controls">
 <div class="rme-pick" data-rme-js hidden>
@@ -219,14 +211,26 @@
 </div>
 <noscript><p class="rme-hint">The inline 3D explorer needs JavaScript. The links below open the viewer on Hugging Face.</p></noscript>
 <p class="rme-links"><a href="https://huggingface.co/spaces/codepawl/open-robots-glb-viewer" data-rme-space target="_blank" rel="noopener noreferrer">Open on Hugging Face ↗</a><a href="https://codepawl-open-robots-glb-viewer.static.hf.space/" data-rme-full target="_blank" rel="noopener noreferrer">Open the viewer in a new tab ↗</a></p>
-<p class="rme-small">The explorer is a page by CodePawl hosted on Hugging Face. Nothing loads from it until you open it here. Why Humanoid? does not run or check the viewer.</p>
+<p class="rme-small">The explorer is hosted by CodePawl on Hugging Face and loads only when you open it here. If it does not load, open it on Hugging Face.</p>
 </div>
 </div>
 <div class="rme-stage" id="rme-stage" data-rme-stage hidden>
 <div class="rme-bar"><p class="rme-msg" data-rme-msg role="status" aria-live="polite"></p><button type="button" data-rme-close>Close 3D explorer</button></div>
 <div class="rme-frame" data-rme-frame></div>
-<p class="rme-small">Controls inside the frame belong to the third-party page. On a narrow screen, scroll inside the frame to reach its joint panel, or <a href="https://codepawl-open-robots-glb-viewer.static.hf.space/" data-rme-full target="_blank" rel="noopener noreferrer">open the viewer in a new tab ↗</a>. Browser emulation does not show how fast a given phone draws these models.</p>
+<p class="rme-small">Controls inside the frame belong to the third-party page. On a narrow screen, scroll inside the frame to reach its joint panel, or <a href="https://codepawl-open-robots-glb-viewer.static.hf.space/" data-rme-full target="_blank" rel="noopener noreferrer">open the viewer in a new tab ↗</a>.</p>
 </div>
+<details class="rme-about"><summary>About these models</summary>
+<div class="rme-about-body">
+<p>The experiments above compute physics with an engine. Here nothing is simulated: the viewer poses each joint directly. For where actuators, reducers and sensors sit inside a humanoid, see the generic <a href="/components/#anatomy">Anatomy of a humanoid</a> in Components.</p>
+<ul class="rme-facts">
+<li><b>30 models</b>, by the supplier's categories: 9 humanoid, 5 biped, 7 quadruped, 6 arm, 1 dual arm and 2 mobile manipulator. Not all of them are humanoids.</li>
+<li><b>Licences per model:</b> 17 Apache-2.0, 10 BSD-3-Clause and 3 MIT. Each model keeps its own licence; the pack has no single licence. See <a href="https://huggingface.co/datasets/codepawl/open-robots-glb/blob/main/LICENSES.md">LICENSES.md</a>.</li>
+<li><b>Joint sliders</b> cover the first 24 moving joints of a model. A model with more moving joints shows only those 24.</li>
+<li><b>Collision overlay:</b> a wireframe display of the supplied convex shapes, not computed contact.</li>
+<li><b>Geometry</b> comes from each author's robot description (URDF), converted to glTF. It is not a validated digital twin, a maker's performance figure or the configuration of any shipped robot.</li>
+</ul>
+</div>
+</details>
 <details class="rme-list"><summary>All 30 models, licences and credits</summary>
 <div class="comparison-scroll" tabindex="0" aria-label="Models in the explorer, with family, licence and credited authors">
 <table><thead><tr><th scope="col">Model</th><th scope="col">Family (supplier)</th><th scope="col">Licence</th><th scope="col">Credited authors</th><th scope="col">Why Humanoid?</th><th scope="col">Viewer</th></tr></thead>
@@ -265,7 +269,7 @@
 </div>
 <p class="rme-small">Source descriptions: <a href="https://github.com/robot-descriptions/robot_descriptions.py">robot_descriptions.py</a>. Converted and packed by CodePawl in the <a href="https://huggingface.co/datasets/codepawl/open-robots-glb">Open Robots GLB dataset</a>; families and licences as the dataset records them, reviewed 2026-12-01. A robot page is linked only when its maker and model match exactly.</p>
 </details>
-<script type="module" src="/simulators/assets/model-explorer.js?v=dcdd1da213"></script>
+<script type="module" src="/simulators/assets/model-explorer.js?v=77b0c082de"></script>
 </section>
     <section id="engines" class="library" aria-labelledby="library-title">
       <header><p class="eyebrow">Engine library</p><h2 id="library-title">Choose what to simulate</h2><p>Compare the engine, workflow and execution requirements behind each simulator.</p></header>

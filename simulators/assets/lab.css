@@ -662,15 +662,26 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
   padding: 10px var(--lab-inset);
 }
 
-.simulators-lab .model-explorer .rme-list {
+.simulators-lab .model-explorer :is(.rme-about, .rme-list) {
   border-top: 1px solid var(--line-2);
 }
 
-.simulators-lab .model-explorer .rme-list summary {
+.simulators-lab .model-explorer .rme-about-body {
+  padding: 0 var(--lab-inset) var(--lab-inset);
+}
+
+.simulators-lab .model-explorer :is(.rme-about, .rme-list) summary {
   min-height: 44px;
   padding: 12px var(--lab-inset);
   color: var(--bone);
   cursor: pointer;
+}
+
+.simulators-lab .model-explorer .rme-list .comparison-scroll {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .simulators-lab .model-explorer .rme-list table {

@@ -75,14 +75,6 @@ export function renderModelExplorer(data, { scriptSrc, robotPath = (p) => p } = 
 <div class="rme-body">
 <div class="rme-card">
 <p class="rme-lede">Explore articulated robot models in 3D. Inspect geometry, move the available joints and play the supplied animation. Joint motion does not calculate balance, forces or physical contacts. Models converted by <a href="https://huggingface.co/codepawl">CodePawl</a> from the credited robot descriptions.</p>
-<p>The experiments above compute physics with an engine. Here nothing is simulated: the viewer poses each joint directly. For where actuators, reducers and sensors sit inside a humanoid, see the generic <a href="/components/#anatomy">Anatomy of a humanoid</a> in Components.</p>
-<ul class="rme-facts">
-<li><b>${models.length} models</b>, by the supplier's categories: ${esc(familyText(fam))}. Not all of them are humanoids.</li>
-<li><b>Licences per model:</b> ${LICENCES.map((k) => `${lic[k]} ${k}`).join(', ').replace(/, ([^,]+)$/, ' and $1')}. Each model keeps its own licence; the pack has no single licence. See <a href="${esc(data.dataset.licences)}">LICENSES.md</a>.</li>
-<li><b>Joint sliders</b> cover the first ${data.viewer.joint_sliders} moving joints of a model. A model with more moving joints shows only those ${data.viewer.joint_sliders}.</li>
-<li><b>Collision overlay:</b> a wireframe display of the supplied convex shapes, not computed contact.</li>
-<li><b>Geometry</b> comes from each author's robot description (URDF), converted to glTF. It is not a validated digital twin, a maker's performance figure or the configuration of any shipped robot.</li>
-</ul>
 </div>
 <div class="rme-controls">
 <div class="rme-pick" data-rme-js hidden>
@@ -93,14 +85,26 @@ export function renderModelExplorer(data, { scriptSrc, robotPath = (p) => p } = 
 </div>
 <noscript><p class="rme-hint">The inline 3D explorer needs JavaScript. The links below open the viewer on Hugging Face.</p></noscript>
 <p class="rme-links"><a href="${esc(SPACE_URL)}" data-rme-space target="_blank" rel="noopener noreferrer">Open on Hugging Face ↗</a><a href="${esc(VIEWER_URL)}" data-rme-full target="_blank" rel="noopener noreferrer">Open the viewer in a new tab ↗</a></p>
-<p class="rme-small">The explorer is a page by CodePawl hosted on Hugging Face. Nothing loads from it until you open it here. Why Humanoid? does not run or check the viewer.</p>
+<p class="rme-small">The explorer is hosted by CodePawl on Hugging Face and loads only when you open it here. If it does not load, open it on Hugging Face.</p>
 </div>
 </div>
 <div class="rme-stage" id="rme-stage" data-rme-stage hidden>
 <div class="rme-bar"><p class="rme-msg" data-rme-msg role="status" aria-live="polite"></p><button type="button" data-rme-close>Close 3D explorer</button></div>
 <div class="rme-frame" data-rme-frame></div>
-<p class="rme-small">Controls inside the frame belong to the third-party page. On a narrow screen, scroll inside the frame to reach its joint panel, or <a href="${esc(VIEWER_URL)}" data-rme-full target="_blank" rel="noopener noreferrer">open the viewer in a new tab ↗</a>. Browser emulation does not show how fast a given phone draws these models.</p>
+<p class="rme-small">Controls inside the frame belong to the third-party page. On a narrow screen, scroll inside the frame to reach its joint panel, or <a href="${esc(VIEWER_URL)}" data-rme-full target="_blank" rel="noopener noreferrer">open the viewer in a new tab ↗</a>.</p>
 </div>
+<details class="rme-about"><summary>About these models</summary>
+<div class="rme-about-body">
+<p>The experiments above compute physics with an engine. Here nothing is simulated: the viewer poses each joint directly. For where actuators, reducers and sensors sit inside a humanoid, see the generic <a href="/components/#anatomy">Anatomy of a humanoid</a> in Components.</p>
+<ul class="rme-facts">
+<li><b>${models.length} models</b>, by the supplier's categories: ${esc(familyText(fam))}. Not all of them are humanoids.</li>
+<li><b>Licences per model:</b> ${LICENCES.map((k) => `${lic[k]} ${k}`).join(', ').replace(/, ([^,]+)$/, ' and $1')}. Each model keeps its own licence; the pack has no single licence. See <a href="${esc(data.dataset.licences)}">LICENSES.md</a>.</li>
+<li><b>Joint sliders</b> cover the first ${data.viewer.joint_sliders} moving joints of a model. A model with more moving joints shows only those ${data.viewer.joint_sliders}.</li>
+<li><b>Collision overlay:</b> a wireframe display of the supplied convex shapes, not computed contact.</li>
+<li><b>Geometry</b> comes from each author's robot description (URDF), converted to glTF. It is not a validated digital twin, a maker's performance figure or the configuration of any shipped robot.</li>
+</ul>
+</div>
+</details>
 <details class="rme-list"><summary>All ${models.length} models, licences and credits</summary>
 <div class="comparison-scroll" tabindex="0" aria-label="Models in the explorer, with family, licence and credited authors">
 <table><thead><tr><th scope="col">Model</th><th scope="col">Family (supplier)</th><th scope="col">Licence</th><th scope="col">Credited authors</th><th scope="col">Why Humanoid?</th><th scope="col">Viewer</th></tr></thead>
