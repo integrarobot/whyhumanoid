@@ -110,7 +110,7 @@ export function renderHomeAdoption(cases, companies, snapshot) {
   return renderAdoptionSummary(cases, { home: true, snapshot, table });
 }
 
-export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot }) {
+export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '' }) {
   const byStatus = statusCounts(cases);
   const sectors = sectorCounts(cases);
   const countries = countryCounts(cases);
@@ -120,11 +120,11 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
   return `${head}
 <p class="lede-2">We bring together <b>${records} public reports</b> covering <b>${cases.length} deployment cases</b> at ${organisations ?? 'many'} organisations. Several reports may follow the same case, from an announcement to a trial or operational use. Each case shows its current status: the one stated by its most recent dated report.</p>
 <p class="caveat">These cases offer a view of adoption; they do not cover the whole market. Reports are claims as their sources state them, not facts we have verified. Robot numbers are rarely disclosed, so we do not estimate a total fleet. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> to explore the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
-<nav class="views dc-jump" aria-label="On this page"><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a><a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
+<nav class="views dc-jump" aria-label="On this page"><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
 ${offer}
 ${renderAdoptionSummary(cases)}
 ${renderAgenteFramework()}
-${renderEconomics()}
+${safety ? `${safety}\n` : ''}${renderEconomics()}
 <section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
 <form class="dc-filters" id="dc-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Agility, BMW, Digit"></label>

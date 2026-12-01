@@ -80,7 +80,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -179,6 +179,10 @@ for (const problem of dataSnapshotProblems(JSON.parse(read('data/datasets/atlas.
 const { evidenceSnapshotProblems } = await import('../server/src/integrators/evidence.js');
 const integratorIds = JSON.parse(read('data/preview/integrators.json')).rows.map((r) => r.provider_id);
 for (const problem of evidenceSnapshotProblems(JSON.parse(read('data/integrators/evidence.json')), integratorIds)) fail('data/integrators/evidence.json', problem);
+// Safety & Standards (1 Dec 2026): the snapshot is exactly what its own records produce under the tab contract
+// (server/src/safety/catalogue.js), with https sources and links only to current robot and company pages.
+const { checkSafetySnapshot } = await import('./export-safety.mjs');
+for (const problem of checkSafetySnapshot(JSON.parse(read('data/safety/atlas.json')))) fail('data/safety/atlas.json', problem);
 // Rule 11 (Components, 23 Nov 2026): the coverage file holds counts and component ids only, and the public Components
 // rows (every product and the related software at their public fields) never carry the research workbook link, the
 // import history or the compilation's prompt notes.
