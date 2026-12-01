@@ -1,0 +1,95 @@
+/* Robot economics guide and calculator on /deployments/#economics (tools/economics-view.mjs). Layout only, on the shared
+   tokens of assets/pages.css; the yellow, green and white of AGENTE. No motion. The page never scrolls sideways: wide
+   tables scroll inside .econ-scroll. */
+.econ{margin:40px 0;scroll-margin-top:100px;border-block:1px solid var(--line-2);padding-block:26px;min-width:0}
+.econ-head{max-width:88ch;margin-bottom:20px}
+.econ-kicker{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--neon,var(--ok));margin:0 0 12px}
+.econ-head h2{border:0;padding:0;margin:0 0 14px;font:400 var(--fs-feature)/1.15 var(--f-serif);text-transform:none;letter-spacing:0;color:var(--bone)}
+.econ-head p{color:var(--bone-2);margin:0}
+.econ-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.econ-guide article{border:1px solid var(--line-2);border-top:3px solid var(--amber-hi);padding:16px 14px;background:var(--ink-1);min-width:0}
+.econ-guide article:nth-child(2n){border-top-color:var(--neon,var(--ok))}
+.econ-guide article:nth-child(3n){border-top-color:var(--bone)}
+.econ-guide h3{font:600 16px/1.3 var(--f-sans);margin:0 0 8px;color:var(--bone)}
+.econ-guide p{font-size:14.5px;color:var(--bone-2);margin:0 0 8px}
+.econ-formula{font:13px/1.5 var(--f-mono)!important;color:var(--bone)!important;background:var(--ink-2);padding:8px 10px;overflow-wrap:anywhere}
+.econ-calc{margin:20px 0;border:1px solid var(--line-2);background:var(--ink-1)}
+.econ-calc>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:14px 16px;min-height:48px}
+.econ-calc>summary::-webkit-details-marker{display:none}
+.econ-calc>summary span{font:500 13px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-0);background:var(--amber);padding:8px 14px}
+.econ-calc>summary small{color:var(--bone-2);font-size:13.5px}
+.econ-calc>summary:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.econ-calc[open]>summary span{background:transparent;color:var(--amber-hi);border:1px solid var(--amber)}
+.econ-nojs,.econ-note{margin:0 16px 12px;color:var(--bone-2);font-size:14px}
+.econ-form{padding:0 16px 16px}
+.econ-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.econ-actions button,.econ-file{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone);background:transparent;border:1px solid var(--line-2);padding:0 14px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.econ-actions button:hover,.econ-file:hover{border-color:var(--amber);color:var(--amber-hi)}
+.econ-actions button:focus-visible,.econ-file:focus-within{outline:2px solid var(--amber-hi);outline-offset:2px}
+.econ-file input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.econ-errors{border:1px solid var(--crit);background:color-mix(in srgb,var(--crit) 10%,transparent);padding:10px 14px;margin:0 0 14px;font-size:14px}
+.econ-errors p{margin:0 0 6px;font-weight:600}
+.econ-errors ul{margin:0;padding-left:18px}
+.econ-group{border:1px solid var(--line);padding:12px 14px 4px;margin:0 0 12px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 16px}
+.econ-group[hidden]{display:none}
+.econ-group>legend{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--amber-hi);padding:0 6px}
+.econ-intro{grid-column:1/-1;margin:0 0 6px;color:var(--bone-2);font-size:13.5px}
+.econ-field{min-width:0;margin:0 0 10px}
+.econ-field[hidden]{display:none}
+.econ-field label,.econ-prov-in label{display:block;font-size:13.5px;font-weight:600;color:var(--bone);margin:0 0 4px}
+.econ-opt{font:400 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--bone-3);margin-left:4px}
+.econ-in{display:flex;align-items:stretch;min-width:0}
+.econ-field input,.econ-field textarea,.econ-prov-in select,.econ-prov-in input{width:100%;min-width:0;font:15px var(--f-sans);color:var(--bone);background:var(--ink-0);border:1px solid var(--line-2);padding:9px 10px;min-height:44px;border-radius:0}
+.econ-field textarea{min-height:64px;resize:vertical}
+.econ-field input:focus-visible,.econ-field textarea:focus-visible,.econ-prov-in select:focus-visible,.econ-prov-in input:focus-visible{outline:2px solid var(--amber-hi);outline-offset:0}
+.econ-field input[aria-invalid=true]{border-color:var(--crit)}
+.econ-unit{flex:none;display:flex;align-items:center;padding:0 8px;border:1px solid var(--line-2);border-left:0;font:12px var(--f-mono);color:var(--bone-2);background:var(--ink-2);max-width:45%;overflow-wrap:anywhere}
+.econ-help{margin:4px 0 0;font-size:12.5px;color:var(--bone-3)}
+.econ-err{margin:4px 0 0;font-size:13px;color:var(--crit)}
+.econ-prov{margin-top:4px;font-size:12.5px}
+.econ-prov summary{cursor:pointer;color:var(--bone-2);min-height:28px;display:flex;align-items:center}
+.econ-prov-in{display:grid;gap:4px;margin-top:6px}
+.econ-radio{grid-column:1/-1;border:0;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.econ-radio legend{font-size:13.5px;font-weight:600;color:var(--bone);padding:0;margin-bottom:6px}
+.econ-radio label{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:14px;color:var(--bone-2)}
+.econ-radio input{accent-color:var(--amber);width:18px;height:18px}
+.econ-scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;align-items:start}
+.econ-scenario{border:1px solid var(--line-2);border-top:3px solid var(--amber-hi);background:var(--ink-0);min-width:0}
+.econ-scenario+.econ-scenario{border-top-color:var(--neon,var(--ok))}
+.econ-scenario>summary{cursor:pointer;padding:12px 14px;font:600 15px var(--f-sans);color:var(--bone);min-height:44px}
+.econ-scenario>summary:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.econ-scenario>.econ-field,.econ-scenario>.econ-radio,.econ-scenario>.econ-group{margin-left:12px;margin-right:12px}
+.econ-scenario .econ-group{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.econ-results{padding:0 16px 16px;min-width:0}
+.econ-results h3{font:600 18px var(--f-sans);margin:10px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.econ-badge{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-0);background:var(--neon,var(--ok));padding:4px 8px}
+.econ-excl{color:var(--bone-2);font-size:13.5px;margin:0 0 12px}
+.econ-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.econ-card{border:1px solid var(--line-2);padding:14px;background:var(--ink-0);min-width:0}
+.econ-card h4{margin:0 0 2px;font:400 22px var(--f-serif);color:var(--bone)}
+.econ-sub{margin:0 0 10px;color:var(--bone-3);font-size:13px}
+.econ-dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin:0 0 10px;font-size:14px}
+.econ-dl dt{color:var(--bone-2)}
+.econ-dl dd{margin:0;color:var(--bone);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:520px){.econ-dl{grid-template-columns:minmax(0,1fr)}.econ-dl dd{margin-bottom:6px}}
+.econ-status{color:var(--warn);font-weight:600}
+.econ-card .econ-formula{font-size:12px!important}
+.econ-fine,.econ-notes{font-size:13px;color:var(--bone-2)}
+.econ-notes{padding-left:18px;margin:6px 0}
+.econ-scroll{overflow-x:auto;max-width:100%;margin:8px 0}
+.econ-table{border-collapse:collapse;width:100%;font-size:13.5px}
+.econ-table caption{caption-side:top;text-align:left;color:var(--bone-2);padding:6px 0;font-size:13px}
+.econ-table th,.econ-table td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.econ-table thead th{font-weight:600;color:var(--bone);background:var(--ink-1)}
+.econ-chart{margin:16px 0 4px;min-width:0}
+.econ-chart svg{width:100%;height:auto;max-width:720px;display:block;background:var(--ink-0);border:1px solid var(--line)}
+.econ-chart text{fill:var(--bone-2);font:11px var(--f-mono)}
+.econ-chart figcaption{font-size:13px;color:var(--bone-2);margin-top:6px}
+.econ-zero{stroke:var(--line-2);stroke-width:1}
+.econ-line{fill:none;stroke-width:2.5}
+.econ-line-0{stroke:var(--amber-hi)}
+.econ-line-1{stroke:var(--neon,var(--ok));stroke-dasharray:6 4}
+.econ-sources{margin-top:18px;font-size:14px}
+.econ-sources h3{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-2);margin:0 0 6px}
+.econ-sources ul{margin:0 0 8px;padding-left:18px;color:var(--bone-2)}
+@media print{.econ-calc{display:none}}

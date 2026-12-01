@@ -685,6 +685,9 @@ ${software.length ? `<section><h2>Software and AI models in the Humanoids catalo
 const deploymentsHead = () => `<link rel="stylesheet" href="/assets/adoption-summary.css?v=${assetVersion('assets/adoption-summary.css')}">
 <link rel="stylesheet" href="/assets/deployments.css?v=${assetVersion('assets/deployments.css')}">\n`;
 const deploymentsTail = () => `\n<script src="/assets/deployments.js?v=${assetVersion('assets/deployments.js')}" defer></script>`;
+// Robot economics guide and calculator (1 Dec 2026), on the Deployments category page only (tools/economics-view.mjs).
+const economicsHead = () => `<link rel="stylesheet" href="/assets/economics.css?v=${assetVersion('assets/economics.css')}">\n`;
+const economicsTail = () => `\n<script src="/assets/economics-core.js?v=${assetVersion('assets/economics-core.js')}" defer></script>\n<script src="/assets/economics.js?v=${assetVersion('assets/economics.js')}" defer></script>`;
 function deploymentsCategory(model) {
   const c = CATEGORIES_BY_ID.get('deployments');
   const body = renderDeploymentsCategory({
@@ -692,7 +695,7 @@ function deploymentsCategory(model) {
     head: categoryHead(c, model), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }),
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n`, tail: deploymentsTail(),
+    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${economicsHead()}`, tail: `${deploymentsTail()}${economicsTail()}`,
   });
 }
 function casePages(model) {
