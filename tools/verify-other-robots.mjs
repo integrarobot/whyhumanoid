@@ -162,11 +162,13 @@ for (const width of [320, 390, 768, 1440]) {
   await p.goto(base + OR_PATHS.cases, { waitUntil: 'load' });
   for (const c of m.cases) {
     const text = (await p.locator(`[id="${c.case_id}"]`).textContent()).replace(/\s+/g, " ");
+    const status = (await p.locator(`[id="${c.case_id}"] .orx-card-k .orx-chip`).first().textContent()).trim();
     check(text.includes(snap.cases.find((x) => x.case_id === c.case_id).title), `${c.case_id}: listed without JavaScript`);
-    check(/announced|pilot|operation reported|research|unconfirmed/i.test(text), `${c.case_id}: status visible`);
-    check(!/in operation/i.test(text), `${c.case_id}: no present-tense status`);
+    check(/^(announced|pilot|operation reported|research|unconfirmed)$/i.test(status), `${c.case_id}: status visible`);
+    // Test the displayed status, not a substring of sourced prose such as "in operational unloading".
+    check(!/\bin operation\b/i.test(status), `${c.case_id}: no present-tense status`);
     if (c.reported_date) check(/reported /.test(text), `${c.case_id}: reported date visible`);
-    if (!(c.model_ids ?? []).length) check(/Exact model or generation not documented/.test(text), `${c.case_id}: unknown exact model stated`);
+    if (!(c.model_ids ?? []).length) check(/Exact model or generation not linked in this atlas/.test(text), `${c.case_id}: unlinked exact model stated`);
     if (c.existing_deployment_url) check(await p.locator(`[id="${c.case_id}"] a[href="${c.existing_deployment_url}"]`).count() === 1, `${c.case_id}: links its Deployments case`);
   }
   // Family names keep their ampersand (Codex, 1 Dec 2026: a double-escaped list showed '&amp;').

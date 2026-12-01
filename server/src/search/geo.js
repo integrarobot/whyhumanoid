@@ -33,6 +33,7 @@ export const GEO_SOURCES = Object.freeze({
 export const COUNTRY_GEO = Object.freeze({
   united_states: ['americas', 'north_america', 'northern_america'], canada: ['americas', 'north_america', 'northern_america'],
   brazil: ['americas', 'south_america', 'latin_america'], uruguay: ['americas', 'south_america', 'latin_america'],
+  czechia: ['europe', 'eu'],
   united_kingdom: ['europe'], switzerland: ['europe'], norway: ['europe'], russia: ['europe'],
   germany: ['europe', 'eu'], france: ['europe', 'eu'], sweden: ['europe', 'eu'], finland: ['europe', 'eu'], italy: ['europe', 'eu'],
   spain: ['europe', 'eu'], poland: ['europe', 'eu'], netherlands: ['europe', 'eu'], hungary: ['europe', 'eu'], luxembourg: ['europe', 'eu'],
