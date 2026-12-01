@@ -15,8 +15,14 @@ on:
         options: [all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates]
         default: all
         required: true
+      operation:
+        description: 'import = the workbook import chosen by scope (default, unchanged); schema-0007 = only create the missing deployment history tables of migration 0007 (hardcoded statements, no workbook read; scope must stay all, no ids; dry_run reports existed or planned and writes nothing)'
+        type: choice
+        options: [import, schema-0007]
+        default: import
+        required: true
       dry_run:
-        description: 'Scoped import only: compare and estimate D1 rows written, write nothing'
+        description: 'Scoped import only: compare and estimate D1 rows written, write nothing. With schema-0007: report which tables exist or would be created, write nothing'
         type: boolean
         default: false
       component_ids:
@@ -57,11 +63,26 @@ jobs:
       - name: Relations config from this commit
         # Inputs reach the script only as environment variables, never pasted into it.
         env:
+          OPERATION: ${{ inputs.operation || 'import' }}
           SCOPE: ${{ inputs.scope || 'all' }}
           DRY_RUN: ${{ inputs.dry_run == true }}
           COMPONENT_IDS: ${{ inputs.component_ids }}
           BENCHMARK_IDS: ${{ inputs.benchmark_ids }}
         run: |
+          # The schema operation (1 Dec 2026) is never an import: it sends only {operation, dry_run} to its own route and
+          # refuses any import input. Without OPERATION (or with import) the import below runs exactly as before.
+          case "${OPERATION:-import}" in
+            import) ;;
+            schema-0007)
+              if [ "$SCOPE" != all ] || [ -n "$COMPONENT_IDS" ] || [ -n "$BENCHMARK_IDS" ]; then
+                echo "schema-0007 takes only dry_run (scope all, no component_ids or benchmark_ids); nothing was run"; exit 1
+              fi
+              case "$DRY_RUN" in true|false) ;; *) echo "dry_run must be true or false; nothing was run"; exit 1 ;; esac
+              jq -n -c --argjson dry "$DRY_RUN" '{operation: "schema-0007", dry_run: $dry}' > relations-body.json
+              cat relations-body.json
+              exit 0 ;;
+            *) echo "unknown operation '$OPERATION'; nothing was run"; exit 1 ;;
+          esac
           # Only the scopes listed here exist; anything else stops before any request. The scoped ones name their tabs
           # (server/src/import/scoped.js): the Deployments graph tabs, the Investment tab, Investment with Humanoids, the
           # Integrators tab, Investment, Humanoids and Integrators together, the Components tab (its product table and
@@ -125,6 +146,8 @@ jobs:
           echo "$token" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null \
             | jq '{sub, repository_id, workflow_ref, job_workflow_ref, ref, event_name, environment}' || true
       - name: Obtain read-only Google access token
+        # The schema operation reads no workbook.
+        if: (inputs.operation || 'import') == 'import'
         id: auth
         uses: google-github-actions/auth@v3
         with:
@@ -140,6 +163,7 @@ jobs:
         # Only the import outcome, row counts and relation counts are printed; workbook data never reaches the log.
         env:
           TARGET: ${{ inputs.target || (github.event_name == 'push' && 'test') || 'production' }}
+          OPERATION: ${{ inputs.operation || 'import' }}
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: |
           case "$TARGET" in
@@ -147,6 +171,22 @@ jobs:
             production) worker=whyhumanoid-premium ;;
             *) exit 1 ;;
           esac
+          if [ "$OPERATION" = schema-0007 ]; then
+            # Schema only: the same OIDC authentication, its own route, the hardcoded statements of migration 0007.
+            id_token=$(curl --fail --silent --show-error \
+              --header "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=whyhumanoid-premium-import" | jq -r .value)
+            echo "::add-mask::$id_token"
+            test -n "$id_token" && test "$id_token" != null || exit 1
+            status=$(curl --silent --show-error --max-time 60 --output result.json --write-out '%{http_code}' \
+              --header "Authorization: Bearer $id_token" --header "Content-Type: application/json" --data @relations-body.json \
+              --request POST "https://${worker}.javier-198.workers.dev/v1/admin/schema/deployment-history")
+            echo "HTTP $status"
+            jq '{ok, error, operation, dry_run, migration, objects, at}' result.json || true
+            rm -f result.json
+            test "$status" = 200
+            exit 0
+          fi
           test -n "$GOOGLE_ACCESS_TOKEN" || exit 1
           id_token=$(curl --fail --silent --show-error \
             --header "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \

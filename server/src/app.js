@@ -37,6 +37,7 @@ import { publicVerificationStandard, verificationForEntity, verificationForRows 
 import { evidenceContract, queryEvidence } from './evidence/service.js';
 import { queryUpdates } from './deployments/service.js';
 import { paramsFromSearch } from './deployments/history.js';
+import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 
 const MAX_API_KEYS = 5;
 
@@ -70,6 +71,21 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     const account = await authenticate(request, db, now);
     if (account?.kind === 'session' && (config.operatorEmails ?? []).includes(account.email)) return { operator: account.email };
     throw new HttpError(account ? 403 : 401, 'operator_only');
+  }
+  // The import control path (POST /v1/admin/import and the schema operation): this workflow's GitHub OIDC token when the
+  // Worker names its import environment, else the admin token. Anything else is refused before the body is read.
+  async function requireImportAuth(request, now) {
+    const bearer = /^Bearer\s+(\S+)$/i.exec(request.headers.get('authorization') ?? '')?.[1];
+    const given = request.headers.get('x-admin-token') ?? '';
+    if (bearer && config.importEnvironment) {
+      const verdict = await importAuth(bearer, { environment: config.importEnvironment, now });
+      if (!verdict.ok) {
+        log.warn?.('import token rejected', verdict.reason);
+        throw new HttpError(401, 'import_token_rejected');
+      }
+    } else if (!config.adminToken || !given || (await sha256Hex(given)) !== (await sha256Hex(config.adminToken))) {
+      throw new HttpError(401, 'admin_token_required');
+    }
   }
   // Sends due emails now (in the background on Workers); failures stay in the outbox for the scheduled retry.
   async function flushOutbox() {
@@ -400,22 +416,14 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/admin\/import$/,
       async (request, now) => {
-        const bearer = /^Bearer\s+(\S+)$/i.exec(request.headers.get('authorization') ?? '')?.[1];
-        const given = request.headers.get('x-admin-token') ?? '';
-        if (bearer && config.importEnvironment) {
-          const verdict = await importAuth(bearer, { environment: config.importEnvironment, now });
-          if (!verdict.ok) {
-            log.warn?.('import token rejected', verdict.reason);
-            throw new HttpError(401, 'import_token_rejected');
-          }
-        } else if (!config.adminToken || !given || (await sha256Hex(given)) !== (await sha256Hex(config.adminToken))) {
-          throw new HttpError(401, 'admin_token_required');
-        }
+        await requireImportAuth(request, now);
         if (!importNow) throw new HttpError(503, 'import_not_configured');
         const accessToken = request.headers.get('x-google-access-token') || undefined;
         // Optional body: the reviewed relations config (node tools/relations.mjs --config). Counts only come back.
         // A scoped import (server/src/import/scoped.js) names its tabs in "datasets" and may be a dry run.
         const body = await readJson(request, 512_000);
+        // A schema operation is never an import (POST /v1/admin/schema/deployment-history): a mixed request is refused.
+        if ('operation' in body) throw new HttpError(400, 'schema_operation_not_an_import');
         // A scoped import names its tabs in a non-empty list of strings; a dry run exists only for a scoped import. Any
         // other shape is refused before anything runs, so a dry run can never fall back to a full import that writes.
         if ('dry_run' in body && typeof body.dry_run !== 'boolean') throw new HttpError(400, 'invalid_dry_run');
@@ -442,6 +450,22 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           ...(result.history ? { history: result.history, publications: result.publications ?? [] } : {}),
           ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), ...(scoped.benchmarkIds ? { benchmark_ids: scoped.benchmarkIds } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
         });
+      },
+    ],
+
+    // Schema-only operation for the deployment history tables (1 Dec 2026, server/src/deployments/schema.js): the
+    // hardcoded statements of migration 0007, on the import's authentication. The body is exactly
+    // { "operation": "schema-0007" } with an optional boolean "dry_run"; any other field (SQL, identifiers, import
+    // fields) is refused. A dry run only reads; the receipt names each object as existed, created or planned.
+    [
+      'POST',
+      /^\/v1\/admin\/schema\/deployment-history$/,
+      async (request, now) => {
+        await requireImportAuth(request, now);
+        const body = await readJson(request, 2_000);
+        if (!validSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+        const receipt = await runHistorySchema(db, { dryRun: body.dry_run === true, now });
+        return privateJson(receipt.ok ? 200 : 500, receipt);
       },
     ],
 

@@ -153,12 +153,50 @@ One module, `server/src/deployments/history.js`, is used by the Worker and by `t
 
 ## 6. Release order
 
+0. **Schema first** (amended 1 Dec 2026). The new Worker reads and writes the four tables of migration 0007, so they
+   must exist before it is deployed. D1 REST is not available to the release identity, so the schema is applied
+   through the existing GitHub OIDC import path: workflow `import-workbook.yml` with `operation=schema-0007`. It runs
+   only the hardcoded `CREATE TABLE IF NOT EXISTS` statements of `server/src/deployments/schema.js` (a test proves they
+   equal the migration file), sends no SQL or identifiers, reads no workbook, and prints a receipt (operation,
+   dry_run, migration, each table `existed`, `created` or `planned`, time). The route
+   (`POST /v1/admin/schema/deployment-history`) ships with this release, so the first schema call runs against the
+   new Worker. The order is therefore: (a) deploy this Worker to test; (b) schema dry run on test; (c) schema run on
+   test; (d) the same three steps on production. Until step (c) imports that write Deployments fail with "no such
+   table" (they write nothing), and the history routes answer with no receipts and no withheld milestones. Run no
+   import between the deploy and the schema run. The workflow must be dispatched on `main`:
+
+   ```sh
+   # test: read-only check, then create
+   gh api -X POST repos/integrarobot/whyhumanoid/actions/workflows/import-workbook.yml/dispatches \
+     -f ref=main -f 'inputs[target]=test' -f 'inputs[operation]=schema-0007' -f 'inputs[scope]=all' -f 'inputs[dry_run]=true'
+   gh api -X POST repos/integrarobot/whyhumanoid/actions/workflows/import-workbook.yml/dispatches \
+     -f ref=main -f 'inputs[target]=test' -f 'inputs[operation]=schema-0007' -f 'inputs[scope]=all' -f 'inputs[dry_run]=false'
+   # production: the same, with target production
+   gh api -X POST repos/integrarobot/whyhumanoid/actions/workflows/import-workbook.yml/dispatches \
+     -f ref=main -f 'inputs[target]=production' -f 'inputs[operation]=schema-0007' -f 'inputs[scope]=all' -f 'inputs[dry_run]=true'
+   gh api -X POST repos/integrarobot/whyhumanoid/actions/workflows/import-workbook.yml/dispatches \
+     -f ref=main -f 'inputs[target]=production' -f 'inputs[operation]=schema-0007' -f 'inputs[scope]=all' -f 'inputs[dry_run]=false'
+   ```
+
+   The default `operation=import` is the import exactly as before. A rerun of the schema operation reports every table
+   as `existed` and changes nothing.
 1. This compatibility release ships the reader, the validator, the model, the D1 migration, the Worker,
    the web and the app. The tab is absent, so behaviour does not change. Codex deploys the Worker and verifies.
 2. Codex writes the tab (27 reviewed rows, `origin=historical_backfill`, `review_state=reviewed`) and reads it back.
 3. A scoped dry run, then the import: scope `deployment-updates`, which reads only this tab and the Deployments record
    hashes. That import stores the baseline revisions.
-4. A static export and publication, then verification of web, API and MCP. The register follows.
+
+   ```sh
+   gh api -X POST repos/integrarobot/whyhumanoid/actions/workflows/import-workbook.yml/dispatches \
+     -f ref=main -f 'inputs[target]=production' -f 'inputs[operation]=import' -f 'inputs[scope]=deployment-updates' -f 'inputs[dry_run]=true'
+   ```
+
+   then the same with `inputs[dry_run]=false`. If the dry run reports a record that differs from the served copy, run
+   the `deployments` scope (dry run first) before it. Keep the import log: its `run_id` and `publications` feed
+   `node --no-warnings tools/export-deployment-updates.mjs --add-receipts <log.json>` (none for the backfill pilot).
+4. A static export and publication (`node --no-warnings tools/export-deployment-updates.mjs --from <export>
+   --exported-at <ISO>`, after the Deployments preview of the same export, then `node tools/build-pages.mjs`), then
+   verification of web, API and MCP. The register follows.
 
 ## 7. Clarifications after Codex's review of 5b1c532 (1 Dec 2026)
 
