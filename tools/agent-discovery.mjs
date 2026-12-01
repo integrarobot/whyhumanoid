@@ -58,6 +58,7 @@ ${publicAccess} ${evidence}
 - [MCP discovery manifest](${site}/.well-known/mcp.json): Endpoint, tool schemas and example calls.
 - [AI Catalog](${site}/.well-known/ai-catalog.json): Domain discovery entry for the MCP server.
 - [HTTP API](${api}/v1/datasets): JSON table directory. Use /v1/search for search.
+- [Evidence checks](${site}/evidence/): Source-linked case counts and typed evidence gaps. POST structured operations to ${api}/v1/evidence/query or call MCP query_evidence. Read ${api}/v1/evidence/contract for fields and scope.
 - [Download the CLI](${site}/agents/whyhumanoid.mjs): Single JavaScript file for Node.js 18 or later.
 - [Atlas robot record in Markdown](${site}/robots/atlas.md): Example of a public robot specification.
 

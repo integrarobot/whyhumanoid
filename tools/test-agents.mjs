@@ -3,6 +3,7 @@
 // runs as a separate process, exactly as a user runs agents/whyhumanoid.mjs; the MCP client is the official SDK.
 // Each integration has one real command: subscriber, no subscription, revoked key.
 import test from 'node:test';
+import './test-evidence-ui.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';
@@ -69,9 +70,9 @@ test('CLI: a subscriber key reads every field of Deployments; without a key, the
   assert.ok(JSON.parse(atlas.out).title, 'the Reports atlas is read from the published file');
 });
 
-// What directories read from tools/list (25 Nov 2026): the six tools, each with its title and the read-only
+// What directories read from tools/list (25 Nov 2026): the seven tools, each with its title and the read-only
 // annotations, the same for visitors and subscribers.
-test('MCP tools/list: six read-only tools with their titles and annotations, for visitors and subscribers', async () => {
+test('MCP tools/list: seven read-only tools with their titles and annotations, for visitors and subscribers', async () => {
   const expected = {
     list_categories: 'List categories',
     search_catalogue: 'Search the catalogue',
@@ -79,6 +80,7 @@ test('MCP tools/list: six read-only tools with their titles and annotations, for
     get_atlas: 'Read a published atlas',
     get_relations: 'Read the relations graph',
     account_status: 'Account status',
+    query_evidence: 'Query public evidence with semantic controls',
   };
   for (const credential of [null, key]) {
     const client = await mcp(credential);

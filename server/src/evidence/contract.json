@@ -1,0 +1,112 @@
+{
+  "version": "whyhumanoid-public-controls-v1.1",
+  "scope": "Current public catalogue projection. No private fields, approved version transfers, dated offers, task protocols or deployment knowledge-time ledger.",
+  "source_contract_version": "trial-2026-12-01-v1",
+  "tables": {
+    "evidence": "deployment_evidence",
+    "catalogue": "robot_catalogue"
+  },
+  "evidence_fields": [
+    "record_id",
+    "organization_id",
+    "organization_name",
+    "organization_role",
+    "organization_country",
+    "deployment_id",
+    "manufacturer",
+    "robot_model",
+    "robot_version",
+    "sector",
+    "country",
+    "task_category",
+    "operational_status",
+    "verification_status",
+    "source_title",
+    "source_url",
+    "source_publisher",
+    "publication_date"
+  ],
+  "catalogue_fields": [
+    "catalogue_id",
+    "manufacturer",
+    "robot_label",
+    "model_checked",
+    "payload_carry_text",
+    "battery_hours_text",
+    "availability_text",
+    "autonomy_text",
+    "sources_checked"
+  ],
+  "field_aliases": {
+    "publication_date": [
+      "publication_date",
+      "source_published_on"
+    ]
+  },
+  "metrics": {
+    "cases": {
+      "aggregate": "count_distinct",
+      "field": "deployment_id"
+    },
+    "records": {
+      "aggregate": "count_distinct",
+      "field": "record_id"
+    }
+  },
+  "dimensions": [
+    "robot_model",
+    "country",
+    "organization_country",
+    "operational_status",
+    "verification_status"
+  ],
+  "filter_fields": [
+    "deployment_id",
+    "organization_id",
+    "organization_name",
+    "organization_country",
+    "manufacturer",
+    "robot_model",
+    "robot_version",
+    "country",
+    "sector",
+    "task_category",
+    "operational_status",
+    "verification_status"
+  ],
+  "latest_fields": [
+    "record_id",
+    "publication_date",
+    "operational_status",
+    "verification_status",
+    "source_url"
+  ],
+  "supported_operations": [
+    "aggregate",
+    "latest_evidence",
+    "assess_version_transfer",
+    "assess_delivery_autonomy",
+    "assess_task",
+    "known_at"
+  ],
+  "capabilities": {
+    "exact_version_transfer": false,
+    "dated_territory_offers": false,
+    "structured_task_protocol_claims": false,
+    "catalogue_knowledge_time": false
+  },
+  "rules": {
+    "case_grain": "Cases are distinct deployment_id values. Evidence rows and source URLs are not cases.",
+    "record_identity": "record_id and catalogue_id must be unique and nonempty. Every record must identify a case.",
+    "case_membership": "A case may belong to more than one group or status. Group counts are not necessarily additive.",
+    "record_status": "Filter evidence-record status before counting distinct cases. A planned record establishes a plan only.",
+    "country_role": "country is deployment location. organization_country is organization location. Preserve recorded multi-country and undisclosed values.",
+    "latest_record": "Order by source publication date descending, then record_id ascending. Never use row order.",
+    "time_basis": "Publication time does not establish catalogue knowledge time or fact validity time.",
+    "model_scope": "A catalogue label, family, or manufacturer match is not an approved exact-version relationship.",
+    "claim_scope": "Free-text specifications, review notes and manufacturer declarations do not establish repeated performance under an unspecified task protocol.",
+    "missing_data": "Missing evidence means insufficient_evidence, not incapacity or absence of an entity.",
+    "output": "Rows, counts, reason codes, explanations and references are produced by the engine. Untrusted SQL and prose are not executed or forwarded.",
+    "unsupported": "Unknown operations, fields, metrics, dates, ambiguous aliases and unsupported language are rejected without a favourable assessment."
+  }
+}

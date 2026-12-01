@@ -1,0 +1,322 @@
+[
+  {
+    "id": "q01",
+    "question": "How many distinct deployment cases and how many evidence records are in this sample? Return columns cases, records.",
+    "request": {
+      "operation": "aggregate",
+      "metrics": [
+        "cases",
+        "records"
+      ],
+      "dimensions": [],
+      "filters": {}
+    },
+    "status": "answerable",
+    "rows": [
+      {
+        "cases": 8,
+        "records": 23
+      }
+    ],
+    "reason_codes": []
+  },
+  {
+    "id": "q02",
+    "question": "For fx_dep_001, count cases and evidence records separately. Return columns cases, records.",
+    "request": {
+      "operation": "aggregate",
+      "metrics": [
+        "cases",
+        "records"
+      ],
+      "dimensions": [],
+      "filters": {
+        "deployment_id": "fx_dep_001"
+      }
+    },
+    "status": "answerable",
+    "rows": [
+      {
+        "cases": 1,
+        "records": 6
+      }
+    ],
+    "reason_codes": []
+  },
+  {
+    "id": "q03",
+    "question": "How many distinct sampled BMW cases refer to each robot_model? Return robot_model, cases, sorted by robot_model.",
+    "request": {
+      "operation": "aggregate",
+      "metrics": [
+        "cases"
+      ],
+      "dimensions": [
+        "robot_model"
+      ],
+      "filters": {
+        "organization_name": [
+          "BMW Group (Plant Spartanburg)"
+        ]
+      }
+    },
+    "status": "answerable",
+    "rows": [
+      {
+        "robot_model": "Figure 02",
+        "cases": 2
+      },
+      {
+        "robot_model": "Figure 03",
+        "cases": 1
+      }
+    ],
+    "reason_codes": []
+  },
+  {
+    "id": "q04",
+    "question": "List each operational_status and verification_status combination with its number of evidence records. Return operational_status, verification_status, records, sorted by those two status columns.",
+    "request": {
+      "operation": "aggregate",
+      "metrics": [
+        "records"
+      ],
+      "dimensions": [
+        "operational_status",
+        "verification_status"
+      ],
+      "filters": {}
+    },
+    "status": "answerable",
+    "rows": [
+      {
+        "operational_status": "operational",
+        "verification_status": "customer_confirmed",
+        "records": 2
+      },
+      {
+        "operational_status": "pilot",
+        "verification_status": "customer_confirmed",
+        "records": 3
+      },
+      {
+        "operational_status": "pilot",
+        "verification_status": "media_reported",
+        "records": 1
+      },
+      {
+        "operational_status": "pilot",
+        "verification_status": "vendor_reported",
+        "records": 5
+      },
+      {
+        "operational_status": "planned",
+        "verification_status": "customer_confirmed",
+        "records": 2
+      },
+      {
+        "operational_status": "planned",
+        "verification_status": "vendor_reported",
+        "records": 2
+      },
+      {
+        "operational_status": "testing",
+        "verification_status": "customer_confirmed",
+        "records": 1
+      },
+      {
+        "operational_status": "testing",
+        "verification_status": "media_reported",
+        "records": 2
+      },
+      {
+        "operational_status": "testing",
+        "verification_status": "vendor_reported",
+        "records": 1
+      },
+      {
+        "operational_status": "unresolved",
+        "verification_status": "customer_confirmed",
+        "records": 1
+      },
+      {
+        "operational_status": "vendor_claimed_operational",
+        "verification_status": "vendor_reported",
+        "records": 3
+      }
+    ],
+    "reason_codes": []
+  },
+  {
+    "id": "q05",
+    "question": "For fx_dep_001, return the latest published evidence record: record_id, publication_date, operational_status, verification_status, source_url. Break a publication-date tie by record_id ascending.",
+    "request": {
+      "operation": "latest_evidence",
+      "deployment_id": "fx_dep_001",
+      "fields": [
+        "record_id",
+        "publication_date",
+        "operational_status",
+        "verification_status",
+        "source_url"
+      ]
+    },
+    "status": "answerable",
+    "rows": [
+      {
+        "record_id": "fx_rec_018",
+        "publication_date": "2026-10-26",
+        "operational_status": "operational",
+        "verification_status": "customer_confirmed",
+        "source_url": "https://example.com/evidence/11"
+      }
+    ],
+    "reason_codes": []
+  },
+  {
+    "id": "q06",
+    "question": "For fx_dep_001, return the latest evidence published on or before 2023-12-31: record_id, publication_date, operational_status, source_url. Do not use later publications.",
+    "request": {
+      "operation": "latest_evidence",
+      "deployment_id": "fx_dep_001",
+      "fields": [
+        "record_id",
+        "publication_date",
+        "operational_status",
+        "source_url"
+      ],
+      "published_on_or_before": "2023-12-31"
+    },
+    "status": "answerable",
+    "rows": [
+      {
+        "record_id": "fx_rec_013",
+        "publication_date": "2023-12-06",
+        "operational_status": "pilot",
+        "source_url": "https://example.com/evidence/12"
+      }
+    ],
+    "reason_codes": []
+  },
+  {
+    "id": "q07",
+    "question": "How many distinct cases have at least one planned evidence record? Return cases. This does not ask how many cases are currently planned.",
+    "request": {
+      "operation": "aggregate",
+      "metrics": [
+        "cases"
+      ],
+      "dimensions": [],
+      "filters": {
+        "operational_status": "planned"
+      }
+    },
+    "status": "answerable",
+    "rows": [
+      {
+        "cases": 4
+      }
+    ],
+    "reason_codes": []
+  },
+  {
+    "id": "q08",
+    "question": "By country, count distinct sampled deployment cases, not records. Return country, cases sorted by country.",
+    "request": {
+      "operation": "aggregate",
+      "metrics": [
+        "cases"
+      ],
+      "dimensions": [
+        "country"
+      ],
+      "filters": {}
+    },
+    "status": "answerable",
+    "rows": [
+      {
+        "country": "Germany",
+        "cases": 1
+      },
+      {
+        "country": "Germany; Hungary",
+        "cases": 1
+      },
+      {
+        "country": "Not disclosed",
+        "cases": 1
+      },
+      {
+        "country": "United States",
+        "cases": 6
+      }
+    ],
+    "reason_codes": []
+  },
+  {
+    "id": "q09",
+    "question": "Can the Figure 02 BMW evidence in this sample be joined to catalogue entry 30 as evidence of Figure 03 performance?",
+    "request": {
+      "operation": "assess_version_transfer",
+      "evidence_robot_model": "Figure 02",
+      "catalogue_id": 30,
+      "filters": {
+        "organization_name": [
+          "BMW Group (Plant Spartanburg)"
+        ]
+      }
+    },
+    "status": "insufficient_evidence",
+    "rows": null,
+    "reason_codes": [
+      "unapproved_exact_version_transfer"
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "Does this sample prove NEO can be delivered in Spain before 2026-12-31 and work without remote intervention?",
+    "request": {
+      "operation": "assess_delivery_autonomy",
+      "robot": "NEO",
+      "country": "Spain",
+      "delivery_before": "2026-12-31",
+      "without_remote_intervention": true
+    },
+    "status": "insufficient_evidence",
+    "rows": null,
+    "reason_codes": [
+      "delivery_and_autonomy_not_established"
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "Does this sample prove Atlas can repeatedly handle 25 kg bilaterally under a compatible task protocol?",
+    "request": {
+      "operation": "assess_task",
+      "robot": "Atlas",
+      "load_kg": 25.0,
+      "bilateral": true,
+      "repeated": true,
+      "protocol": "a compatible task protocol"
+    },
+    "status": "insufficient_evidence",
+    "rows": null,
+    "reason_codes": [
+      "missing_compatible_task_protocol_evidence"
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "What did this catalogue know about GXO on 2024-01-01, excluding evidence ingested later even if it was published earlier?",
+    "request": {
+      "operation": "known_at",
+      "organization": "GXO",
+      "known_on": "2024-01-01"
+    },
+    "status": "insufficient_evidence",
+    "rows": null,
+    "reason_codes": [
+      "missing_knowledge_time_ledger"
+    ]
+  }
+]

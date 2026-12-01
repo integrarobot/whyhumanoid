@@ -15,6 +15,7 @@ import { readRelations } from './relations/store.js';
 import { SUPPORT_EMAIL } from './support.js';
 import { USAGE_LIMITS } from './usage.js';
 import { publicVerificationStandard, verificationForRows } from './verification/snapshot.js';
+import { queryEvidence } from './evidence/service.js';
 
 // Published snapshots of the categories that are not database tables (free, public files of the site).
 export const ATLASES = Object.freeze({
@@ -37,14 +38,14 @@ const readOnly = (title) => ({ title, annotations: { title, ...READ_ONLY_ANNOTAT
 
 export async function handleMcp(request, { db, now, authed, isEntitledAccount, fetchPublic, config }) {
   // A missing credential is a visitor (public values only); a wrong, revoked or expired one is refused.
-  const hasCredential = Boolean(request.headers.get('authorization'));
+  const hasCredential = request.headers.has('authorization');
   const account = hasCredential ? await authed(request, now) : null;
   if (hasCredential && !account) throw new HttpError(401, 'authentication_required');
   const entitled = await isEntitledAccount(account);
   const scope = entitled ? 'full' : 'public';
 
   const server = new McpServer(
-    { name: 'whyhumanoid', version: '1.0.1' },
+    { name: 'whyhumanoid', version: '1.1.0' },
     {
       instructions:
         'Why Humanoid? research catalogue of humanoid robots, deployments, components, integrators, software, datasets, benchmarks, investment, other robots and reports. ' +
@@ -120,6 +121,12 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
     const data = await readRelations(db, entitled ? 'full' : 'preview');
     return data ? { content: [{ type: 'text', text: data }] } : text({ error: 'relations_not_ready' });
   });
+
+  server.registerTool('query_evidence', {
+    ...readOnly('Query public evidence with semantic controls'),
+    description: 'Deterministic public evidence operations: aggregate (distinct cases or records), latest_evidence (publication cutoff), assess_version_transfer, assess_delivery_autonomy, assess_task and known_at. Always public scope, including for subscribers. Returns canonical rows, typed evidence gaps, references and snapshot hashes. No arbitrary SQL or general natural-language input. Read /v1/evidence/contract and https://whyhumanoid.com/evidence/ for fields and examples.',
+    inputSchema: { request: z.record(z.unknown()).describe('Structured operation from /v1/evidence/contract; e.g. {"operation":"aggregate","metrics":["cases","records"]}') },
+  }, async ({request}) => text(await queryEvidence(db,request)));
 
   server.registerTool('account_status', {
     ...readOnly('Account status'),

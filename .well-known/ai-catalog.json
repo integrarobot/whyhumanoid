@@ -9,7 +9,7 @@
         "name": "io.github.integrarobot/whyhumanoid",
         "title": "Why Humanoid?",
         "description": "Search humanoid robots, deployments and components with sources, dates and evidence.",
-        "version": "1.0.1",
+        "version": "1.1.0",
         "websiteUrl": "https://whyhumanoid.com/agents/",
         "repository": {
           "url": "https://github.com/integrarobot/whyhumanoid",

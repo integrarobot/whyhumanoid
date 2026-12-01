@@ -33,6 +33,7 @@ import { openaiAppsChallenge } from './openai-apps-challenge.js';
 import { MUSE_CHALLENGE_TOKEN, museChallenge } from './muse-challenge.js';
 import { companyNews } from './news/yahoo.js';
 import { publicVerificationStandard, verificationForEntity, verificationForRows } from './verification/snapshot.js';
+import { evidenceContract, queryEvidence } from './evidence/service.js';
 
 const MAX_API_KEYS = 5;
 
@@ -98,6 +99,14 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   }
 
   const routes = [
+    ['GET', /^\/v1\/evidence\/contract$/, async (request, now) => {
+      if (request.headers.has('authorization') && !await authed(request,now)) throw new HttpError(401,'authentication_required');
+      return privateJson(200, await evidenceContract(db));
+    }],
+    ['POST', /^\/v1\/evidence\/query$/, async (request, now) => {
+      if (request.headers.has('authorization') && !await authed(request,now)) throw new HttpError(401,'authentication_required');
+      return privateJson(200, await queryEvidence(db, await readJson(request)));
+    }],
     ['POST', /^\/v1\/contact$/, (request, now) => submitContact(request, { db, config, mailer, now })],
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
     ['GET', /^\/v1\/site-visits$/, async (request, now) => readSiteVisits
