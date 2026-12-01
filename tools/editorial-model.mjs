@@ -423,7 +423,20 @@ export const HEADLINE_REVIEW_LENGTH = 100;
 // headline with the items it lists in same_story_as). ambiguous: the item allows more than one reading; the note
 // records the reading chosen.
 export const HEADLINE_FLAGS = ['long', 'same_story', 'ambiguous'];
-const HEADLINE_KEYS = ['headline', 'body_sha256', 'flags', 'note', 'same_story_as'];
+const HEADLINE_KEYS = ['headline', 'body_sha256', 'flags', 'note', 'same_story_as', 'correction'];
+// A dated editorial correction of a published item, shown on the site outside the item's text, which stays as published
+// (Codex review, 1 Dec 2026): { date, text, sources: [https URLs that support it] }. The body hash does not change.
+export function correctionProblems(c, where) {
+  const p = [];
+  const extra = Object.keys(c ?? {}).filter((k) => !['date', 'text', 'sources'].includes(k));
+  if (!c || typeof c !== 'object' || extra.length) return [`${where}: correction must be { date, text, sources }`];
+  if (!isDate(c.date)) p.push(`${where}: correction.date must be YYYY-MM-DD`);
+  if (!nonEmpty(c.text) || c.text !== c.text.trim() || /[<>`*[\]#]|https?:\/\//.test(c.text)) p.push(`${where}: correction.text must be plain, trimmed text`);
+  if (!Array.isArray(c.sources) || !c.sources.length || c.sources.some((u) => !webUrl(u) || !String(u).startsWith('https://') || GOOGLE_FILE.test(u))) p.push(`${where}: correction.sources must list the https sources that support it`);
+  return p;
+}
+// The reviewed correction of a published item, if any (newsletter items only).
+export const itemCorrection = (store, group, item) => (group?.publication ? null : store?.headlines?.headlines?.[item.id]?.correction ?? null);
 export const itemTextSha = (item) => sha256(String(item?.body_markdown ?? ''));
 // An item's text as plain words, without links, emphasis or emoji: what a headline must not simply copy.
 const plainWords = (markdown) => withoutLinks(String(markdown ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' '), true)
@@ -489,6 +502,7 @@ export function headlineProblems(store, { today = madridToday() } = {}) {
     if (same != null && (!Array.isArray(same) || !same.length || same.some((x) => x === id || !entries[x]))) p.push(`${w}: same_story_as must list other headlined items`);
     else if (Array.isArray(same) && same.some((x) => !(entries[x]?.same_story_as ?? []).includes(id))) p.push(`${w}: the same story is flagged on both sides (same_story_as of each item lists the other)`);
     if (Array.isArray(flags) && flags.includes('same_story') !== Array.isArray(same)) p.push(`${w}: the flag same_story and same_story_as go together`);
+    if (entry?.correction != null) p.push(...correctionProblems(entry.correction, w));
     p.push(...headlineTextProblems(entry?.headline, known.item, w, { flags: Array.isArray(flags) ? flags : [] }));
   }
   // Coverage: every item of an edition ready to publish has its entry.

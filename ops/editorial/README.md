@@ -290,6 +290,11 @@ The weekly feed changes data only and never this display.
   - A new newsletter edition needs its headlines before it is built: `node tools/editorial.mjs headlines --missing`
     prints a stub with the `body_sha256` of each item still without one; write each headline from the item's own text
     and run `node tools/editorial.mjs headlines` (lengths, flags and problems).
+  - A wrong claim in a published item is never fixed by rewriting its text in the HTML. A source-backed correction is
+    stored with the item's entry as `correction: { date, text, sources }` (https sources) and shown, dated and
+    visible, outside the body on the item page and next to the item in the News lists; that page's description is the
+    correction. The body and its `body_sha256` stay unchanged. First case: Skild AI and Zebra Technologies
+    (2026-04-22, item 1).
   - The News index and year archives do not show the headline: each item keeps its whole text once and the plain
     "Permalink", so no list repeats an item's text in other words.
 - **No images** (Javier, 27 Nov 2026), in the Blog or News: no picture, image Markdown, alt text, caption or fallback

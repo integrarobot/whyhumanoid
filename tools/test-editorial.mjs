@@ -626,3 +626,34 @@ test('headline rules refuse missing, unknown, stale, clipped, unfinished, marked
   assert.match(check((h) => { Object.assign(h[first], { flags: ['same_story'], note: 'Same story.', same_story_as: [second] }); }), /flagged on both sides/, 'a one-sided same-story flag is refused');
   assert.deepEqual(headlineTextProblems('Humyn Labs announces a $47 million Series A', { body_markdown: 'x' }, 'w'), [], '"Series A" is a name, not an unfinished phrase');
 });
+
+// Codex review, 1 Dec 2026: a wrong claim in a published item is corrected outside its text, never by rewriting it.
+test('a dated, sourced correction is shown outside the unchanged item text (Skild AI and Zebra)', () => {
+  const store = readStore(root);
+  const id = 'nl-2026-04-22-lo-que-la-nueva-mano-de-optimus-puede/01';
+  const item = store.editions.get(id.split('/')[0]).more_news.items[0];
+  assert.equal(itemTextSha(item), 'a6439c1d79026e9f32b714b575b78c1f7d962d8c4bec557fc312e0bf790d2ee2', 'the historical body is unchanged');
+  const entry = store.headlines.headlines[id];
+  assert.equal(entry.body_sha256, itemTextSha(item));
+  assert.equal(entry.headline, "Skild AI acquires Zebra's robotics automation business");
+  assert.deepEqual(entry.correction.sources, ['https://www.skild.ai/blogs/skild-zebra', 'https://www.zebra.com/us/en/about-zebra/newsroom/press-releases/2026/skild-ai-acquires-zebra-technologies--robotics-automation-busine.html']);
+  const page = read(`news/${id}/index.html`);
+  const note = "<p class=\"note ed-correction\"><strong>Correction (1 December 2026):</strong> Skild AI acquired Zebra Technologies&#39; robotics automation business (formerly Fetch Robotics), not Zebra Technologies as a whole. Sources: ";
+  assert.equal(page.split(note).length - 1, 1, 'the correction is visible once on the item page');
+  const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
+  const body = main.slice(main.indexOf('<div class="ed-body">'), main.indexOf('</div>', main.indexOf('<div class="ed-body">')));
+  assert.ok(!body.includes('ed-correction') && body.includes(renderMarkdown(item.body_markdown)), 'the correction sits outside the body, which is rendered as published');
+  for (const u of entry.correction.sources) assert.ok(main.includes(`href="${htmlEsc(u)}"`), `source ${u} linked`);
+  const head = page.slice(0, page.indexOf('</head>'));
+  assert.doesNotMatch(head.match(/<meta name="description" content="([^"]*)">/)[1], /buys Zebra Technologies/, 'the description does not repeat the whole-company claim');
+  assert.match(head, /<meta property="og:description" content="Correction \(1 December 2026\): Skild AI acquired/);
+  for (const f of ['news/index.html', 'news/2026/index.html']) assert.equal(read(f).split(note).length - 1, 1, `${f}: the correction travels with the item`);
+  const others = Object.entries(store.headlines.headlines).filter(([, e]) => e.correction).map(([k]) => k);
+  assert.deepEqual(others, [id], 'one correction in the store');
+  assert.equal(store.headlines.headlines['nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/07'].headline, 'AI² Robotics raises funding to scale its AlphaBot robot', 'no amount without a currency');
+  const synthetic = ingested();
+  const h = syntheticHeadlines(synthetic);
+  h.headlines['nl-2025-03-12-synthetic-first/01'].correction = { date: '2026-13-01', text: '<b>x</b>', sources: ['http://example.com'] };
+  const problems = headlineProblems({ ...synthetic, headlines: h }, { today: '2026-11-27' }).join('\n');
+  for (const re of [/correction\.date/, /correction\.text/, /correction\.sources/]) assert.match(problems, re);
+});

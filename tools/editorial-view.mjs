@@ -7,7 +7,7 @@
 // constructs becomes markup (paragraphs, ## and ### headings, lists, quotes, bold, italic, code, http(s) links).
 // Raw HTML is refused by validation before it gets here; anything else that slips through is shown as text.
 // Images are never shown (Javier, 27 Nov 2026): no picture, alt text, caption or fallback link. The store keeps them.
-import { BARE_URL, findLinks, isLive, linkTarget, madridToday, readyEditions, readyNewsGroups, reviewedHeadline, trimUrl, yearsOf } from './editorial-model.mjs';
+import { BARE_URL, findLinks, isLive, itemCorrection, linkTarget, madridToday, readyEditions, readyNewsGroups, reviewedHeadline, trimUrl, yearsOf } from './editorial-model.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -139,8 +139,12 @@ function newsEntry(it, e) {
   const label = `Permalink to news item ${it.position} of ${e.items.length}, ${longDate(e.published_on)}`;
   return `<article class="ed-entry" data-ed-text="${esc(fullText(newsText(it)).toLowerCase())}"><div class="ed-body">
 ${renderMarkdown(newsText(it))}
-</div><a class="ed-permalink" href="${itemPath(it)}" aria-label="${esc(label)}">Permalink</a></article>`;
+</div>${it.correction ? correctionNote(it.correction) : ''}<a class="ed-permalink" href="${itemPath(it)}" aria-label="${esc(label)}">Permalink</a></article>`;
 }
+// A dated editorial correction, outside the item's text, which stays as published (editorial/news-headlines.json).
+const correctionNote = (c) => `<p class="note ed-correction"><strong>Correction (${esc(longDate(c.date))}):</strong> ${esc(c.text)} Sources: ${c.sources.map((u, i) => anchor(u, esc(sourceLabel(u)))).join(', ')}.</p>`;
+const sourceLabel = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const correctionDescription = (c) => `Correction (${longDate(c.date)}): ${c.text}`;
 
 const BLOG_LEDE = 'Integrarobot on humanoid robots and physical AI, in English: every article of the Integrarobot newsletter from 2025 and 2026, each with the date it first appeared in Spanish and a link to the original.';
 const NEWS_LEDE = 'Integrarobot news on robotics and physical AI, in English. Each roundup keeps its original order and links to its sources.';
@@ -169,6 +173,7 @@ export function editorialPages(store, { page, crumbs, assetVersion, redirect = n
   const head = () => `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n`;
   const tail = `\n<script src="/assets/editorial.js?v=${assetVersion('assets/editorial.js')}" defer></script>`;
   // Every item page is headed by its reviewed headline (Javier, 1 Dec 2026): tools/editorial-model.mjs, reviewedHeadline.
+  for (const e of news) e.items = e.items.map((it) => ({ ...it, correction: itemCorrection(store, e, it) }));
   const items = news.flatMap((e) => e.items.map((it) => ({ ...it, edition: e, title: reviewedHeadline(store, e, it) })));
   const untitled = items.filter((it) => !it.title).map((it) => it.id);
   if (untitled.length) throw new Error(`News items without a reviewed headline (editorial/news-headlines.json): ${untitled.slice(0, 10).join(', ')}${untitled.length > 10 ? ` and ${untitled.length - 10} more` : ''}`);
@@ -226,12 +231,12 @@ ${renderMarkdown(e.body_markdown)}
 <p class="meta">${e.publication
     ? `${esc(e.title)} · ${esc(e.publication)} · <time datetime="${e.published_on}">${esc(longDate(e.published_on))}</time>`
     : `Item ${it.position} of ${e.items.length} from the Blog article <a href="${editionPath(e.id)}">${esc(e.title)}</a> by ${esc(e.author)}, first published in Spanish on <time datetime="${e.published_on}">${esc(longDate(e.published_on))}</time> · English translation dated <time datetime="${e.translated_on}">${esc(longDate(e.translated_on))}</time> · <a href="${esc(e.source_url)}" rel="noopener noreferrer">Original edition</a>`}</p>
-<div class="ed-body">
+${it.correction ? `${correctionNote(it.correction)}\n` : ''}<div class="ed-body">
 ${renderMarkdown(newsText(it))}
 </div>
 <nav class="ed-pager" aria-label="Items in this edition">${prev ? `<a href="${itemPath(prev)}" rel="prev">Previous item</a>` : '<span></span>'}${next ? `<a href="${itemPath(next)}" rel="next">Next item</a>` : '<span></span>'}</nav>
 </article>`;
-    files.set(`news/${it.id}/index.html`, page({ title: it.docTitle, description: excerpt(it.body_markdown, 155) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: head() }));
+    files.set(`news/${it.id}/index.html`, page({ title: it.docTitle, description: (it.correction ? correctionDescription(it.correction) : excerpt(it.body_markdown, 155)) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: head() }));
   }
   // Former /newsletter/ addresses: noindex redirects to the matching /blog/ address, never in the sitemap.
   if (redirect) {

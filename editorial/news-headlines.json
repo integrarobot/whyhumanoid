@@ -1885,12 +1885,20 @@
       "body_sha256": "9c6837ef60fb374682ef09c3f1697e73491bfc296025e6da0fa98b6b5190caa4"
     },
     "nl-2026-04-22-lo-que-la-nueva-mano-de-optimus-puede/01": {
-      "headline": "Skild AI buys Zebra Technologies to deploy its AI in warehouses",
+      "headline": "Skild AI acquires Zebra's robotics automation business",
       "body_sha256": "a6439c1d79026e9f32b714b575b78c1f7d962d8c4bec557fc312e0bf790d2ee2",
       "flags": [
         "ambiguous"
       ],
-      "note": "The note says Skild AI buys Zebra Technologies; the headline follows the note, though the scope of the deal is not described."
+      "note": "The item text says Skild AI buys Zebra Technologies; the primary sources (Skild AI and Zebra Technologies, 2026) say Skild acquired Zebra's robotics automation business, formerly Fetch Robotics. The headline follows the sources; the body is unchanged and a dated correction is shown outside it.",
+      "correction": {
+        "date": "2026-12-01",
+        "text": "Skild AI acquired Zebra Technologies' robotics automation business (formerly Fetch Robotics), not Zebra Technologies as a whole.",
+        "sources": [
+          "https://www.skild.ai/blogs/skild-zebra",
+          "https://www.zebra.com/us/en/about-zebra/newsroom/press-releases/2026/skild-ai-acquires-zebra-technologies--robotics-automation-busine.html"
+        ]
+      }
     },
     "nl-2026-04-22-lo-que-la-nueva-mano-de-optimus-puede/02": {
       "headline": "Antioch develops simulation tools to close the gap with reality",
@@ -2396,12 +2404,12 @@
       "body_sha256": "6e1953896e79a8a52698aa306c61bc28e9be968d0232e0d11e95ed8e8ec34c10"
     },
     "nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/07": {
-      "headline": "AI² Robotics raises 735 million to scale its AlphaBot robot",
+      "headline": "AI² Robotics raises funding to scale its AlphaBot robot",
       "body_sha256": "96ff8ddcdeb319da1c949df021b2d4cae596bddd17d4fd5620185a53b6c0a5f3",
       "flags": [
         "ambiguous"
       ],
-      "note": "The note does not name the currency of the 735 million; the headline repeats the figure without one."
+      "note": "The item gives 735 million without a currency; the headline gives no amount and no currency is guessed."
     },
     "nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/08": {
       "headline": "Xiaomi presents U0, a 38-billion-parameter model for embodied synthesis",
