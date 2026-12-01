@@ -556,6 +556,7 @@
   <url><loc>https://whyhumanoid.com/companies/kla/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/kodiak-ai/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/koh-young-technology/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/companies/kollmorgen/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/konecranes/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/krones/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/lanxin-robotics/</loc><lastmod>2026-11-27</lastmod></url>
@@ -659,6 +660,7 @@
   <url><loc>https://whyhumanoid.com/companies/open-text/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/opt-machine-vision-tech-co/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/optex-group/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/companies/orbbec/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/ouster/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/oversonic/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/pal/</loc><lastmod>2026-11-27</lastmod></url>
@@ -784,6 +786,7 @@
   <url><loc>https://whyhumanoid.com/companies/sse-steel/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/star-era/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/starbot/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/companies/stereolabs/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/stmicro/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/stratasys/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/companies/strategy-inc/</loc><lastmod>2026-11-27</lastmod></url>
@@ -1502,6 +1505,20 @@
   <url><loc>https://whyhumanoid.com/components/cmp-pwr-001/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/components/cmp-pwr-002/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/components/cmp-scr-001/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-001/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-002/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-003/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-grp-003/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-grp-004/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-grp-005/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-grp-006/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-001/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-002/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-003/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-vis-007/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-vis-008/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-vis-009/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-cmu-004/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-008/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/deployments/agility-digit-gxo-spanx/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://whyhumanoid.com/deployments/agility-digit-schaeffler-cheraw/</loc><lastmod>2026-11-27</lastmod></url>

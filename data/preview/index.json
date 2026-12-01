@@ -495,10 +495,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 52,
-   "source_rows_total": 52,
-   "preview_entries": 52,
-   "preview_source_rows": 52,
+   "entries_total": 66,
+   "source_rows_total": 66,
+   "preview_entries": 66,
+   "preview_source_rows": 66,
    "fields": [
     "name",
     "group",
@@ -576,6 +576,25 @@
       "CMP-SCR-001"
      ],
      "snapshot": "2026-11-30T11:19:41Z"
+    },
+    {
+     "ids": [
+      "CMP-DRV-001",
+      "CMP-DRV-002",
+      "CMP-DRV-003",
+      "CMP-GRP-003",
+      "CMP-GRP-004",
+      "CMP-GRP-005",
+      "CMP-GRP-006",
+      "CMP-BRG-001",
+      "CMP-BRG-002",
+      "CMP-PWR-003",
+      "CMP-VIS-007",
+      "CMP-VIS-008",
+      "CMP-VIS-009",
+      "CMP-CMU-004"
+     ],
+     "snapshot": "2026-12-01T14:01:19.000Z"
     }
    ]
   },

@@ -5686,6 +5686,27 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "cmp_kollmorgen": {
+      "slugs": [
+        "kollmorgen"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_orbbec": {
+      "slugs": [
+        "orbbec"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_stereolabs": {
+      "slugs": [
+        "stereolabs"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
