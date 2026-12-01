@@ -1030,7 +1030,7 @@ function subscribePage(model) {
 <p class="lede">Most of Why Humanoid? is free. The data subscription opens the detail behind every deployment case and every component, for you on the web and for your software agents. A custom report is something else: our analysis applied to one decision of your company.</p>
 ${offerHtml({ heading: 'Two ways to go further', id: 'offer', showTrialNote: false })}
 <section id="data"><h2>What the subscription includes</h2>${kv([
-    ['Price', `${esc(price())}, billed annually. No free trial. Taxes are not added at checkout: the charge is the price shown.`],
+    ['Price', `${esc(price())}, billed annually. Taxes are not added at checkout: the charge is the price shown.`],
     ['Deployments', `All ${model.cases.length} cases in detail: where the robot works, the commercial relationship where documented, the task and workflow, integration, the timeline and every source claim, reported results with their conditions, how the evidence connects, confidence and open questions.`],
     ['Components', `The full technical passport of all ${model.cm.total} products, with the source of every value, side-by-side comparison and technical filters.`],
     ['Everything else', 'The other categories stay free for everyone, in full.'],
