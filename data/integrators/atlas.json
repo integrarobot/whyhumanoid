@@ -1,7 +1,7 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-01T12:14:43.000Z",
+ "snapshot": "2026-12-01T12:26:43.000Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
@@ -434,8 +434,8 @@
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 51,
-   "unknown": 9
+   "established": 50,
+   "unknown": 10
   },
   {
    "field": "humanoid_platforms",
@@ -4758,8 +4758,8 @@
     "provider_id": "int_reflex_robotics",
     "canonical_name": "Reflex Robotics",
     "roles": "OEM-led integration; remote operation; robot learning",
-    "evidenced_location": "United States; GXO pilot site undisclosed",
-    "service_coverage": "GXO pilot in US operating context; broader delivery territory not established",
+    "evidenced_location": "New York and San Francisco, United States; customer pilot site undisclosed",
+    "service_coverage": "Not established in reviewed sources; GXO pilot country/site are undisclosed",
     "humanoid_platforms": "Reflex Robot (wheeled humanoid)",
     "services": "Tote transfer; picking workflow co-development; supervised recovery",
     "sectors": "Logistics; manufacturing",
@@ -4780,6 +4780,7 @@
     "selection_basis": "Explicit humanoid scope; assess task, site coverage, delivery role and evidence before recommendation"
    },
    "unknown": [
+    "service_coverage",
     "software_stack",
     "support",
     "pricing"
