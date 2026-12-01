@@ -126,7 +126,11 @@ for (const width of [320, 390, 768, 1440]) {
   // Home: Explore by task opens the filtered results.
   await p.goto(`${base}/`, { waitUntil: 'load' });
   const homeLinks = await p.locator('#explore-by-task a[href^="/other-robots/?task="]').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
-  check(homeLinks.length >= 1 && homeLinks.length <= 6, `home Explore by task has ${homeLinks.length} task links`);
+  // The home tiles are the published tasks with a model or a case (build-site), in vocabulary order; the six earlier
+  // task addresses stay as they were.
+  const homeWant = m.tasks.filter((t) => m.models.some((x) => x.tasks.includes(t)) || m.cases.some((c) => c.task === t)).map((t) => `/other-robots/?task=${t}#results`);
+  check(JSON.stringify(homeLinks) === JSON.stringify(homeWant), `home Explore by task has the ${homeWant.length} published task links (${homeLinks.length} shown)`);
+  for (const t of ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn']) if (m.models.some((x) => x.tasks.includes(t)) || m.cases.some((c) => c.task === t)) check(homeLinks.includes(`/other-robots/?task=${t}#results`), `home keeps the ${t} task address`);
   for (const h of homeLinks) {
     const t = new URL(h, base).searchParams.get('task');
     const n = m.models.filter((x) => x.tasks.includes(t)).length + m.cases.filter((c) => c.task === t).length;
