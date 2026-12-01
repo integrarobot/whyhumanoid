@@ -32,7 +32,7 @@ const expect = (f) => atlas.providers.filter((p) => (!f.counted || p.status === 
   if (k === 'territory') return [...t.territories.filter((x) => !(x === 'not-established' && (t.capability_territories ?? []).length)), ...(t.capability_territories ?? []), ...(t.regions ?? [])].includes(v);
   if (k === 'platform') return [...t.platforms, ...(t.capability_platforms ?? [])].includes(v);
   if (k === 'service') return [...t.services, ...caps.flatMap((c) => c.services ?? [])].includes(v);
-  if (k === 'task') return [...(t.tasks ?? []), ...(t.tasks_offered ?? [])].includes(v);
+  if (k === 'task') return [...(t.tasks ?? []), ...(t.tasks_planned ?? []), ...(t.tasks_offered ?? [])].includes(v);
   if (k === 'delivery') return (t.delivery ?? []).includes(v);
   return t[{ role: 'roles', sector: 'sectors' }[k]].includes(v);
 })).length;

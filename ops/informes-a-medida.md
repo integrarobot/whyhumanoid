@@ -102,6 +102,8 @@ Every new Robot integration diagnostic ends with three case-specific integration
 
 During the information review, check that the submission gives the site country, the candidate task, any platform constraint, the support capability and whether the client leads integration. If they are missing, request more information before approval.
 
+If the diagnostic recommends another robot class (a conventional robot, an AMR or a cobot), the three options must fit that technology: the humanoid directory and its helper do not cover it, so the shortlist comes from a separately sourced search before payment, with the same checks and its scope stated.
+
 If fewer than three defensible options can be found, resolve it before approving payment, or agree a changed scope with the client in writing and record it. Approval, payment and the 24 hours of confirmed payment are unchanged.
 
 Supplier replies, quotes and availability are a separate phase, only with the client's consent, without disclosing the private brief. The Industrial diversification report may reuse the ecosystem evidence; the three-provider rule applies to the integration diagnostic only.

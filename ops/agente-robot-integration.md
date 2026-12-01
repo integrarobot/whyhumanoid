@@ -64,12 +64,16 @@ Required in every Robot integration diagnostic from 1 December 2026 (authorised 
 
 Use the public [Integrators](https://whyhumanoid.com/integrators/) evidence (catalogue, capability statements, project dossiers) and the private case. Keep the shortlist in the private report and order environment with its source cut-off date and reviewer. Never publish customer data, the brief or the shortlist. Work from the reusable [shortlist worksheet](integrator-shortlist/worksheet-template.md); `node tools/integrator-shortlist.mjs --case <private case> --out <outside the repository>` drafts it with the gates applied.
 
+### Another robot class
+
+The three providers must fit the technology and task the diagnostic recommends. If AGENTE recommends another robot class (a conventional industrial robot, an AMR or a cobot) rather than a humanoid, choose three providers for that technology: never force three humanoid providers. The public Integrators directory and `tools/integrator-shortlist.mjs` cover the humanoid Integrators directory only. For another robot class, build the shortlist by a separately sourced manual or wider search before payment, explain the scope of that search in the report, and apply the same territory, role, compatibility, evidence and disclosure checks. A provider listed in the directory as "humanoid scope unconfirmed" is not ineligible for a conventional-robot project for that reason. The directory's humanoid admission rule does not change.
+
 ### Eligibility gates first
 
 Apply the gates before any comparative judgement. A provider is an option only if all pass:
 
 1. Catalogue status: a humanoid-specific provider. The requested specialist exception and providers whose humanoid scope is unconfirmed are never options.
-2. Scope and role: when the client needs a lead, lead or OEM-led delivery documented or offered by a linked source. A specialist is a complement unless the evidence shows it can lead. If the client leads integration, specialists qualify for their service. Conflicting role evidence (an offer to lead contradicted by a documented specialist role in a project for this task) is resolved first.
+2. Scope and role: when the client needs a lead, lead or OEM-led delivery documented or offered by a linked source. OEM-led delivery is named as such and never presented as an independent system integrator: integration by a provider whose reviewed Roles cell states OEM-led reads as OEM-led. A specialist is a complement unless the evidence shows it can lead. If the client leads integration, specialists qualify for their service. Conflicting role evidence (an offer to lead contradicted by a documented specialist role in a project for this task) is resolved first.
 3. Site service coverage: a source names the site's country as a service territory. A headquarters, a project location, a "documented case only" statement, a regional statement ("Europe", "North America") or "worldwide" is not coverage of this country: it is a question to resolve with a source.
 4. Platform compatibility: when the platform is constrained, a source names it without a roadmap, evaluation or reference-only qualifier.
 5. Services: the services needed are stated; a gap is recorded as a dependency or a complement.
@@ -78,7 +82,7 @@ Apply the gates before any comparative judgement. A provider is an option only i
 
 Scope, role and task; site service coverage and its source; platform compatibility; one or two relevant documented cases, or an explicit gap; support; dependencies; commercial unknowns (price kind and amount as published, availability, lead time); sources with locators and dates; and the next step.
 
-Confidence is high, medium or low, explained in words. High needs documented lead or OEM-led delivery, the site country named for the service and the task documented at pilot or deployment, or by a partner or customer. Medium covers provider-only documentation, a demonstration or trial, coverage only from the catalogue cell, or a service gap. Low covers offers without documented delivery or no documented case. No numeric scores.
+A documented case is a demonstration, trial, pilot or deployment. Announced or planned work is listed apart as planned, whoever reports it, and never counts as a delivered case. Confidence is high, medium or low, explained in words. High needs documented lead or OEM-led delivery, the site country named for the service and the task documented at pilot or deployment, or by a partner or customer. Medium covers provider-only documentation, a demonstration or trial, coverage only from the catalogue cell, or a service gap. Low covers offers without documented delivery or no documented case. No numeric scores.
 
 ### What the section never does
 

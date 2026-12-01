@@ -70,6 +70,8 @@ Why Humanoid? (whyhumanoid.com), de Integrarobot. Decide Javier; ejecuta Claude;
   - Tres integradores en cada Robot integration diagnostic (Javier, 01/12/2026). Procedimiento en `ops/agente-robot-integration.md`, sección «Integration options: three providers», y hoja privada `ops/integrator-shortlist/worksheet-template.md`.
     - Puertas de elegibilidad antes de comparar y confianza alta, media o baja explicada, sin puntuaciones.
     - Un caso documentado en un país no es cobertura de servicio, y una plataforma en hoja de ruta o evaluada no es compatibilidad.
+    - Lo anunciado o planificado no es un caso entregado. La integración de un proveedor cuya celda Roles dice OEM-led es entrega OEM, nunca un integrador independiente.
+    - Si el diagnóstico recomienda otra clase de robot (convencional, AMR, cobot), las tres opciones responden a esa tecnología. Se buscan aparte antes del pago, con los mismos controles, y se explica el alcance de la búsqueda; la herramienta solo cubre el directorio humanoide.
     - Sin cuotas por región. Con menos de tres opciones defendibles, se resuelve antes del pago o se acuerda por escrito un cambio de alcance.
     - El contacto con proveedores es una fase aparte con consentimiento del cliente.
     - Cualificación: `tools/integrator-shortlist.mjs`, con seis casos sintéticos en `tools/fixtures/integrator-shortlist/`.

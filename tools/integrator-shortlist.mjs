@@ -11,6 +11,15 @@
 //   a documented case, project or demonstration in a country ("China: documented case only") is a case, not service
 //   eligibility. A regional or worldwide statement is a question to resolve with a source.
 // - A platform mentioned with a roadmap, evaluation, reference-only or retirement qualifier is not compatibility.
+// - OEM-led delivery is an option when the case allows it, but it is never presented as an independent system
+//   integrator: integration by a provider whose Roles cell states OEM-led reads as OEM-led.
+// - Announced or planned work is not a documented case and never gives high confidence, whoever reports it.
+//
+// Scope: this helper reads the humanoid Integrators directory only. When the diagnostic recommends another robot class
+// (a conventional industrial robot, an AMR, a cobot), the three providers must fit that technology and task: build that
+// shortlist by a separately sourced manual or wider search, before payment, with the same territory, role,
+// compatibility, evidence and disclosure checks. "Humanoid scope unconfirmed" in this directory does not make a provider
+// ineligible for such a project, and the directory's humanoid admission rule does not change.
 // - A specialist complements a lead unless the evidence shows it leads. CA3 and providers with unconfirmed humanoid
 //   scope are never options.
 // - A project shared by several providers is one project: counted once, and two options that share it are not
@@ -32,7 +41,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BROAD_TERRITORIES, CATALOG_STATUS, TERRITORIES, confirmedPlatformsOf, serviceTagsOf, serviceTerritoriesOf, tagsOf, territoriesOfStatement } from '../server/src/integrators/catalogue.js';
 import {
   CAPABILITIES_TAB, CAPABILITY_HEADERS, EVIDENCE_STAGES, PROJECTS_TAB, PROJECT_HEADERS, TASKS,
-  publicCapability, publicProject, readIntegratorEvidence,
+  contextualKind, publicCapability, publicProject, readIntegratorEvidence, taskStatusOf,
 } from '../server/src/integrators/evidence.js';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -42,6 +51,8 @@ const RECOMMENDATIONS = ['proceed', 'postpone', 'stop'];
 const SCOPES = ['lead', 'specialist'];
 const CONFLICT_KINDS = ['sponsorship', 'commercial_relationship', 'referral_fee', 'other'];
 const PREREQ_NOTE = 'The recommendation is to postpone or stop: these options address prerequisites and do not trigger a robot purchase.';
+const ROBOT_CLASSES = ['humanoid', 'conventional_robot', 'amr', 'cobot', 'other'];
+export const OTHER_CLASS_NOTE = 'The diagnostic recommends a robot class other than a humanoid. This helper reads the humanoid Integrators directory only: build the three options for that technology and task by a separately sourced manual or wider search, before payment, with the same territory, role, compatibility, evidence and disclosure checks. Humanoid scope unconfirmed in this directory is not a reason to exclude a provider from that search.';
 
 // ---- inputs
 // The catalogue providers in the shape the gates need. From the public atlas, or from a synthetic fixture.
@@ -66,13 +77,16 @@ export const tabFromObjects = (headers, rows) => [headers, ...rows.map((o) => he
 export function loadFixture(fx) {
   if (fx.synthetic !== true) throw new Error('fixtures must be marked synthetic: true');
   const providers = fx.providers.map(providerFromFixture);
+  const rolesOf = new Map(providers.map((p) => [p.id, p.fields.roles]));
   const values = {
     [CAPABILITIES_TAB]: tabFromObjects(CAPABILITY_HEADERS, fx.capabilities ?? []),
     [PROJECTS_TAB]: tabFromObjects(PROJECT_HEADERS, fx.projects ?? []),
   };
   const read = readIntegratorEvidence(values, providers.map((p) => p.id));
-  const capabilities = read.capabilities.map(publicCapability).map((c) => ({ ...c, services: serviceTagsOf(c) }));
-  return { providers, capabilities, projects: read.projects.map(publicProject), problems: read.problems };
+  // The same readings as the atlas: kinds in the provider's Roles context, task status from linked announced projects.
+  const projects = read.projects.map(publicProject).map((p) => ({ ...p, participants: p.participants.map((x) => ({ ...x, kind: contextualKind(x.kind, rolesOf.get(x.provider_id), { participant: true }).kind })) }));
+  const capabilities = read.capabilities.map(publicCapability).map((c) => ({ ...c, delivery_kind: contextualKind(c.delivery_kind, rolesOf.get(c.provider_id)).kind, task_status: taskStatusOf(c, projects), services: serviceTagsOf(c) }));
+  return { providers, capabilities, projects, problems: read.problems };
 }
 
 // ---- case validation
@@ -91,6 +105,7 @@ export function caseProblems(c) {
   for (const x of c.conflicts ?? []) if (!x.provider_id || !CONFLICT_KINDS.includes(x.kind)) out.push(`conflict entries need provider_id and kind (${CONFLICT_KINDS.join(', ')})`);
   if (!c.source_cutoff || !/^\d{4}-\d{2}-\d{2}$/.test(c.source_cutoff)) out.push('source_cutoff (YYYY-MM-DD) is required');
   if (!c.reviewer) out.push('reviewer (role or name) is required');
+  if (c.robot_class !== undefined && !ROBOT_CLASSES.includes(c.robot_class)) out.push(`robot_class must be one of ${ROBOT_CLASSES.join(', ')}`);
   return out;
 }
 
@@ -109,10 +124,15 @@ function roleGate(p, caps, projects, c, prereq) {
   if (leadCaps.length && !leadProjects.length && taskProjectsAsSpecialist.length) {
     return { result: 'conflict', note: `Offers to lead (${leadCaps.map((x) => x.id).join(', ')}), but its documented project for this task shows it as a specialist under another lead (${taskProjectsAsSpecialist.map((x) => x.id).join(', ')}). Resolve with a source before treating it as an option.` };
   }
-  if (leadProjects.length) return { result: 'pass', strength: 'documented', note: `Leads or delivers as OEM in ${leadProjects.map((x) => x.id).join(', ')}.` };
-  const documented = leadCaps.filter((x) => x.evidence_stage !== 'offered');
-  if (documented.length) return { result: 'pass', strength: 'documented', note: `Lead or OEM-led delivery ${documented.map((x) => `${x.id} (${EVIDENCE_STAGES[x.evidence_stage].label})`).join(', ')}.` };
-  if (leadCaps.length) return { result: 'pass', strength: 'offered', note: `Lead delivery offered only (${leadCaps.map((x) => x.id).join(', ')}).` };
+  // OEM-led delivery is named as such, never as an independent system-integrator lead.
+  const kinds = new Set([...leadProjects.map((x) => kindIn(p.id, x)), ...leadCaps.map((x) => x.delivery_kind)]);
+  const as = kinds.has('lead') ? (kinds.has('oem') ? 'lead integration and OEM-led delivery' : 'lead integration') : 'OEM-led delivery, not an independent system integrator';
+  const delivery = kinds.has('lead') ? 'lead' : 'oem';
+  const doneProjects = leadProjects.filter((x) => x.stage !== 'announced');
+  if (doneProjects.length) return { result: 'pass', strength: 'documented', delivery, note: `Documented ${as} in ${doneProjects.map((x) => `${x.id} (${x.stage})`).join(', ')}.` };
+  const documented = leadCaps.filter((x) => (x.task_status ?? (x.evidence_stage === 'offered' ? 'offered' : 'documented')) === 'documented');
+  if (documented.length) return { result: 'pass', strength: 'documented', delivery, note: `Documented ${as}: ${documented.map((x) => `${x.id} (${EVIDENCE_STAGES[x.evidence_stage].label})`).join(', ')}.` };
+  if (leadCaps.length || leadProjects.length) return { result: 'pass', strength: 'offered', delivery, note: `${as[0].toUpperCase()}${as.slice(1)} offered or announced only (${[...leadCaps.map((x) => x.id), ...leadProjects.map((x) => x.id)].join(', ')}).` };
   const specialist = caps.some((x) => x.delivery_kind === 'specialist') || projects.some((x) => kindIn(p.id, x) === 'specialist');
   if (specialist) return { result: 'fail', complement: true, note: 'Specialist evidence only: a complement to a lead, not an option to lead.' };
   if ((p.tags?.roles ?? []).includes('integration')) return { result: 'pass', strength: 'offered', note: `The catalogue Roles cell states integration (“${p.fields.roles}”); no linked statement documents it.` };
@@ -155,7 +175,8 @@ function servicesGate(p, caps, services) {
 
 // Relevant cases: this provider's projects for the case task (or the prerequisite services' tasks), strongest first.
 function relevantCases(p, projects, c, prereq) {
-  const list = projects.filter((x) => (prereq ? true : x.tasks.includes(c.task)));
+  // Announced work is not a documented case; it is listed apart as planned.
+  const list = projects.filter((x) => x.stage !== 'announced' && (prereq ? true : x.tasks.includes(c.task)));
   return list.sort((a, b) => PROJECT_RANK[b.stage] - PROJECT_RANK[a.stage] || a.id.localeCompare(b.id)).slice(0, 2)
     .map((x) => ({ project_id: x.id, name: x.name, stage: x.stage, role: roleIn(p.id, x), shared_with: x.participants.filter((y) => y.provider_id !== p.id).map((y) => y.provider_id) }));
 }
@@ -167,13 +188,18 @@ function confidence(g, caps, cases, c, prereq, services) {
   if (g.role.strength === 'offered') lower('low', 'Lead delivery is only offered, not documented.');
   if (g.territory.strength === 'catalogue') lower('medium', 'Coverage comes from the catalogue cell, not from a source for this service.');
   if (g.services.result === 'partial') lower('medium', `Services not stated: ${g.services.missing.join(', ')}.`);
-  const taskCaps = prereq ? caps.filter((x) => capServices(x).some((s) => services.includes(s))) : caps.filter((x) => x.tasks.includes(c.task));
+  const relevantCaps = prereq ? caps.filter((x) => capServices(x).some((s) => services.includes(s))) : caps.filter((x) => x.tasks.includes(c.task));
+  // A statement tied to an announced project counts as planned, never as delivered task evidence, whatever its stage.
+  const statusOf = (x) => x.task_status ?? (x.evidence_stage === 'offered' ? 'offered' : 'documented');
+  const taskCaps = relevantCaps.filter((x) => statusOf(x) !== 'planned');
+  const planned = relevantCaps.filter((x) => statusOf(x) === 'planned');
+  if (planned.length) reasons.push(`Announced or planned only, not counted as delivered: ${planned.map((x) => `${x.id} (${EVIDENCE_STAGES[x.evidence_stage].label}, as recorded)`).join(', ')}.`);
   const bestCap = Math.max(-1, ...taskCaps.map((x) => STAGE_RANK[x.evidence_stage]));
   const bestCase = Math.max(-1, ...cases.map((x) => PROJECT_RANK[x.stage]));
   if (bestCase >= PROJECT_RANK.pilot || bestCap >= STAGE_RANK.partner_documented) reasons.push('Task documented at pilot or deployment, or by a partner or customer.');
   else if (bestCase >= PROJECT_RANK.demonstration || bestCap >= STAGE_RANK.provider_documented) lower('medium', 'Task documented by the provider or in a demonstration or trial only.');
   else if (bestCap >= STAGE_RANK.offered) lower('low', 'Task only offered; no documented case.');
-  else lower('low', 'No source documents this task for this provider: explicit gap.');
+  else lower('low', planned.length ? 'Only announced or planned work for this task: explicit gap in delivered evidence.' : 'No source documents this task for this provider: explicit gap.');
   if (cases.some((x) => x.shared_with.length)) reasons.push('Its case is shared with other providers: one project, counted once.');
   return { level, reasons };
 }
@@ -182,6 +208,9 @@ function confidence(g, caps, cases, c, prereq, services) {
 export function qualifyShortlist(c, { providers, capabilities, projects }) {
   const problems = caseProblems(c);
   if (problems.length) throw new Error(`case ${c?.case_id ?? '?'} is not valid:\n- ${problems.join('\n- ')}`);
+  if (c.robot_class && c.robot_class !== 'humanoid' && c.recommendation === 'proceed') {
+    return { case_id: c.case_id, mode: 'other_robot_class', mode_note: OTHER_CLASS_NOTE, status: 'manual_search_required', action: OTHER_CLASS_NOTE, eligible: [], complements: [], to_resolve: [], documented_projects: [], shared_projects: [], source_cutoff: c.source_cutoff, reviewer: c.reviewer, supplier_contact: c.client_consent_to_contact_suppliers === true ? 'Client consent recorded: supplier replies, quotes and availability are a separate phase.' : 'No client consent to contact suppliers: do not share the brief; replies, quotes and availability stay a separate phase.' };
+  }
   const prereq = c.recommendation !== 'proceed';
   const services = prereq ? c.prerequisites : c.needs;
   const candidates = [];

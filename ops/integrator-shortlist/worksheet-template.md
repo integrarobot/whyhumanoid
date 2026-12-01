@@ -8,7 +8,13 @@ A draft with the gates already applied can be produced from the public atlas and
 node tools/integrator-shortlist.mjs --case <private-case.json> --out <file outside the repository>
 ```
 
-The tool applies gates and explains confidence. It never scores, ranks or chooses. The reviewer chooses.
+The tool applies gates and explains confidence. It never scores, ranks or chooses. The reviewer chooses. It reads the humanoid Integrators directory only: for another robot class, set `robot_class` in the case and the tool stops with a routing note.
+
+## Robot class recommended
+
+- Robot class recommended by the diagnostic: humanoid / conventional industrial robot / AMR / cobot / other
+- If it is not a humanoid, the three options must fit that technology and task. Build them by a separately sourced manual or wider search before payment, and record its scope here (sources searched, date, criteria). Apply the same territory, role, compatibility, evidence and disclosure checks. "Humanoid scope unconfirmed" in the directory is not a reason to exclude a provider from this search.
+- Scope of the search:
 
 ## Case
 
@@ -41,11 +47,11 @@ Repeat for options 1, 2 and 3.
 
 ### Option N: provider name (provider id)
 
-- Scope and role: what this provider would do, and whether it leads, delivers under the robot maker (OEM-led) or complements a lead.
+- Scope and role: what this provider would do, and whether it leads, delivers under the robot maker (OEM-led, never presented as an independent system integrator) or complements a lead.
 - Task: how its evidence relates to this task.
 - Site service coverage and source: the statement, its source, locator and check date. If coverage is regional or unknown, it is not an option.
 - Platform compatibility: platform named, evidence stage, and any qualifier.
-- Relevant documented cases (one or two): project, stage, role, customer and site where public, results and conditions as the sources state them. A project shared with another option is one project. If none: "Explicit gap: no documented case for this task."
+- Relevant documented cases (one or two, at demonstration, trial, pilot or deployment stage; announced or planned work is listed apart and is not a case): project, stage, role, customer and site where public, results and conditions as the sources state them. A project shared with another option is one project. If none: "Explicit gap: no documented case for this task."
 - Support: what is stated about maintenance, spares, response and training.
 - Dependencies: other providers, the robot maker, the client's own team, software, safety approval.
 - Commercial unknowns: price (and its kind: assessment, event rental, package, subscription or project; amounts of different kinds are never compared), availability, lead time, contract terms.

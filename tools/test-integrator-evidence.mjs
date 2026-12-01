@@ -13,13 +13,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
   CAPABILITIES_TAB, CAPABILITY_HEADERS, PROJECTS_TAB, PROJECT_HEADERS, buildEvidenceSnapshot, evidenceSnapshotProblems,
-  deliveryKindOf, readIntegratorEvidence, tasksOf, urlProblem,
+  contextualKind, deliveryKindOf, readIntegratorEvidence, tasksOf, urlProblem,
 } from '../server/src/integrators/evidence.js';
 import { INTEGRATOR_HEADERS, regionsOf, territoriesOfStatement } from '../server/src/integrators/catalogue.js';
 import { evidenceFromExport, publishedProviderIds } from './export-integrator-evidence.mjs';
 import { buildAtlas } from './export-integrators.mjs';
 import { renderIntegratorProfile, renderIntegratorsCategory, COMPARE_CRITERIA } from './integrators-view.mjs';
-import { loadFixture, qualifyShortlist, tabFromObjects, worksheetDraft } from './integrator-shortlist.mjs';
+import { OTHER_CLASS_NOTE, loadFixture, qualifyShortlist, tabFromObjects, worksheetDraft } from './integrator-shortlist.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -128,6 +128,21 @@ test('statement, limitations and the rest of the required fields', () => {
   expectProblem(values(undefined, [proj({ LIMITATIONS: '' })]), /LIMITATIONS is empty/);
 });
 
+test('participant roles and every source locator are checked for private content, raw and in the snapshot', () => {
+  expectProblem(values(undefined, [proj({ PARTICIPANTS: JSON.stringify([{ provider_id: 'int_innov8', role: 'Lead, contact ops@example.com' }]) })]), /PARTICIPANTS role of int_innov8 contains an email address/);
+  expectProblem(values(undefined, [proj({ 'SOURCE LOCATORS': 'Page 1, call +34 600 123 456\nTable 2' })]), /phone number/);
+  expectProblem(values([cap({ 'SOURCE LOCATOR': 'Ask sales@example.com' })]), /email address/);
+  const snap = buildEvidenceSnapshot(readIntegratorEvidence(values(), ids), { exportedAt: '2026-12-01T00:00:00.000Z' });
+  const bad = structuredClone(snap);
+  bad.projects[0].participants[0].role = 'Lead (ops@example.com)';
+  bad.projects[0].sources[1].locator = 'Table 2, +34 600 123 456';
+  bad.capabilities[0].source.locator = 'Section 3, sales@example.com';
+  const p = evidenceSnapshotProblems(bad, ids);
+  assert.ok(p.some((x) => /participant role of int_innov8 contains an email address/.test(x)), p.join('\n'));
+  assert.ok(p.some((x) => /project proj_test_one: source locator contains a phone number/.test(x)), p.join('\n'));
+  assert.ok(p.some((x) => /capability cap_test_one: source locator contains an email address/.test(x)), p.join('\n'));
+});
+
 test('no personal contacts, private briefs or workbook ids in any cell', () => {
   expectProblem(values([cap({ SUPPORT: 'Write to sales@example.com' })]), /email address/);
   expectProblem(values(undefined, [proj({ CONDITIONS: 'Call +34 600 123 456' })]), /phone number/);
@@ -136,6 +151,67 @@ test('no personal contacts, private briefs or workbook ids in any cell', () => {
   expectProblem(values(undefined, [proj({ RESULTS: `See document ${fakeId}` })]), /workbook or document identifier/);
   expectProblem(values(undefined, [proj({ RESULTS: `See ${['spreadsheets', 'd'].join('/')}/x` })]), /workbook or document identifier/);
   assert.deepEqual(problemsOf(values(undefined, [proj({ RESULTS: '206/207 parts; 99.5% over 60 min; 2,000 000 cycles' })])), []);
+});
+
+test('OEM context: the reviewed Roles cell turns integration into OEM-led delivery; specialist stays; unknown stays unknown', () => {
+  const oemRoles = 'OEM-led integration and deployment; software and AI';
+  assert.deepEqual(contextualKind('lead', oemRoles).kind, 'oem');
+  assert.deepEqual(contextualKind('specialist', oemRoles).kind, 'specialist');
+  assert.deepEqual(contextualKind(null, oemRoles, { participant: true }).kind, 'oem');
+  assert.equal(contextualKind(null, oemRoles).kind, null, 'a statement with no kind stays unknown');
+  assert.equal(contextualKind('lead', 'System integrator').kind, 'lead', 'no OEM context: integration stays lead');
+  assert.equal(contextualKind(null, 'System integrator', { participant: true }).kind, null);
+  assert.match(contextualKind('lead', oemRoles).basis, /Roles cell states OEM-led/);
+  // On the published atlas (the reviewed data of 1 Dec 2026).
+  const atlas = JSON.parse(read('data/integrators/atlas.json'));
+  if (!atlas.counts.linked_projects) return;
+  const kindIn = (proj, prov) => atlas.projects.find((x) => x.id === proj)?.dossier.participants.find((x) => x.provider_id === prov)?.kind;
+  assert.equal(kindIn('proj_agibot_longcheer_nanchang', 'int_agibot'), 'oem', 'AgiBot at Longcheer: OEM-led, not an SI lead');
+  assert.equal(kindIn('proj_pia_siemens_amberg', 'int_agibot'), 'specialist', 'AgiBot supplying PIA stays specialist');
+  assert.equal(kindIn('proj_pia_siemens_amberg', 'int_pia_automation'), 'lead', 'PIA, a system integrator, stays lead');
+  assert.equal(kindIn('proj_huawei_topstar_solution', 'int_topstar'), 'oem');
+  assert.equal(kindIn('proj_robotera_china_post', 'int_robotera'), 'oem');
+  const by = new Map(atlas.providers.map((p) => [p.id, p]));
+  for (const id of ['int_agibot', 'int_topstar', 'int_robotera']) assert.ok(!by.get(id).tags.delivery.includes('lead'), `${id}: never an independent SI lead`);
+  for (const p of atlas.providers) if (/\boem[- ]led\b/i.test(p.fields.roles)) assert.ok(!p.tags.delivery.includes('lead') && p.tags.delivery.includes('oem'), `${p.id}: OEM context`);
+});
+
+test('announced work: tasks planned, not documented; raw evidence stages preserved', () => {
+  const atlas = JSON.parse(read('data/integrators/atlas.json'));
+  if (!atlas.counts.linked_projects) return;
+  const by = new Map(atlas.providers.map((p) => [p.id, p]));
+  const top = by.get('int_topstar');
+  assert.deepEqual(top.tags.tasks, [], 'Topstar has only an announced solution');
+  assert.ok(top.tags.tasks_planned.includes('tote_handling'));
+  const huawei = by.get('int_huawei_cloud');
+  assert.ok(!huawei.tags.tasks.includes('tote_handling') && huawei.tags.tasks_planned.includes('tote_handling'));
+  const capTop = top.capabilities.find((c) => c.project_id === 'proj_huawei_topstar_solution' && c.evidence_stage !== 'offered');
+  assert.equal(capTop.task_status, 'planned');
+  const raw = JSON.parse(read('data/integrators/evidence.json')).capabilities.find((c) => c.id === capTop.id);
+  assert.equal(capTop.evidence_stage, raw.evidence_stage, 'the source stage is kept as recorded');
+  const page = read('integrators/index.html');
+  assert.match(page, /Tasks announced or planned/);
+  assert.match(page, /<dt>Delivery role stated<\/dt>/);
+  assert.doesNotMatch(page, /<dt>Delivery role<\/dt>|Delivery documented/);
+});
+
+test('public counters and copy agree with the merged atlas', () => {
+  const atlas = JSON.parse(read('data/integrators/atlas.json'));
+  const page = read('integrators/index.html');
+  const n = atlas.counts;
+  assert.equal(n.named_projects, atlas.projects.length);
+  assert.equal(n.reviewed_projects + n.linked_projects, n.named_projects);
+  assert.equal(n.dossier_stages.reduce((a, x) => a + x.count, 0), n.linked_projects);
+  assert.equal(atlas.projects.filter((p) => /Novares/.test(p.name)).length, 1, 'a shared project once');
+  assert.match(page, new RegExp(`<dt>Named projects and collaborations</dt><dd>${n.named_projects}<`));
+  assert.match(page, new RegExp(`${n.named_projects} named projects and collaborations, each listed once`));
+  if (n.linked_projects) assert.match(page, new RegExp(`${n.reviewed_projects} from our reviewed reading and ${n.linked_projects} project dossiers`));
+  const g = atlas.groups.find((x) => x.id === 'corroborated_project');
+  assert.match(page, new RegExp(`In the reviewed evidence grouping of providers, ${g.count} are grouped as`));
+  assert.doesNotMatch(page, /Named customer projects|airport programme|customer projects or pilots, as the Novares/);
+  assert.equal((page.match(/<li class="pj" /g) ?? []).length, n.named_projects);
+  assert.match(page, new RegExp(`<dt>Publish a price</dt><dd>${n.priced}<`));
+  if (n.priced) assert.doesNotMatch(page, /No record publishes a humanoid project price/);
 });
 
 test('public snapshot: allowlisted fields, references to current providers, and the committed file is valid', () => {
@@ -237,7 +313,7 @@ test('pages: task and delivery filters, regions, comparison of up to three, doss
   assert.match(prof, /Page 2, section Results/);
   assert.match(prof, /checked 2026-11-30/);
   assert.match(prof, /Project dossiers/);
-  assert.match(prof, /specialist_software <span class="dim">\(Specialist\)/);
+  assert.match(prof, /specialist_software <span class="dim">\(read as Specialist\)/);
   assert.match(prof, /Reported by/);
   assert.doesNotMatch(html + prof, /--pink|docs\.google\.com/);
 });
@@ -359,6 +435,46 @@ test('disclosures and specialists: sponsorship is recorded apart; specialists co
   assert.match(pp.mode_note, /do not trigger a robot purchase/);
 });
 
+test('announced partner-documented work is never a delivered case or high confidence', () => {
+  const fx = structuredClone(fixtures.find((f) => f.file === 'usa-logistics.json').fx);
+  // A partner-documented statement whose only project is announced.
+  fx.providers.push({ provider_id: 'int_synth_plan', name: 'Synthetic Plan Systems', roles: 'System integration', service_coverage: 'United States', humanoid_platforms: '', catalog_status: 'Humanoid-specific provider' });
+  fx.capabilities.push({ ...fx.capabilities[0], 'CAPABILITY ID': 'cap_synth_plan_integration', 'PROVIDER ID': 'int_synth_plan', 'SOURCE URL': 'https://example.com/synthetic/proj_synth_plan', 'EVIDENCE STAGE': 'partner_documented', DELIVERY: 'lead_integration', 'SERVICE TERRITORY': 'United States' });
+  fx.capabilities.push({ ...fx.capabilities[1], 'CAPABILITY ID': 'cap_synth_plan_support', 'PROVIDER ID': 'int_synth_plan', 'SOURCE URL': 'https://example.com/synthetic/proj_synth_plan', 'EVIDENCE STAGE': 'partner_documented', DELIVERY: 'lead_integration', 'SERVICE TERRITORY': 'United States' });
+  fx.projects.push({ ...fx.projects[1], 'PROJECT ID': 'proj_synth_plan', NAME: 'Synthetic announced tote programme', STAGE: 'announced', 'SOURCE URLS': 'https://example.com/synthetic/proj_synth_plan', PARTICIPANTS: JSON.stringify([{ provider_id: 'int_synth_plan', role: 'lead_integrator' }]) });
+  const r = run(fx);
+  const x = r.eligible.find((y) => y.provider_id === 'int_synth_plan');
+  assert.ok(x, 'eligible on role offered or announced, territory and services');
+  assert.equal(x.gates.role.strength, 'offered');
+  assert.equal(x.cases.length, 0, 'an announced project is not a documented case');
+  assert.equal(x.confidence.level, 'low');
+  assert.match(x.confidence.reasons.join(' '), /Announced or planned only, not counted as delivered: .*Partner-documented, as recorded/);
+});
+
+test('OEM-led delivery is an option but never presented as an independent system integrator', () => {
+  const us = run(fixtures.find((f) => f.file === 'usa-logistics.json').fx);
+  const lambda = us.eligible.find((x) => x.provider_id === 'int_synth_lambda');
+  assert.equal(lambda.gates.role.delivery, 'oem');
+  assert.match(lambda.gates.role.note, /OEM-led delivery, not an independent system integrator/);
+  const fx = structuredClone(fixtures.find((f) => f.file === 'usa-logistics.json').fx);
+  fx.providers.find((p) => p.provider_id === 'int_synth_omicron').roles = 'OEM-led integration and deployment';
+  const omicron = run(fx).eligible.find((x) => x.provider_id === 'int_synth_omicron');
+  assert.equal(omicron.gates.role.delivery, 'oem', 'integration by an OEM reads as OEM-led');
+});
+
+test('another robot class: the helper routes to a separately sourced search and excludes nobody', () => {
+  const fx = structuredClone(fixtures.find((f) => f.file === 'spain-industrial.json').fx);
+  fx.case.robot_class = 'amr';
+  const r = run(fx);
+  assert.equal(r.status, 'manual_search_required');
+  assert.equal(r.eligible.length + r.complements.length + r.to_resolve.length, 0);
+  assert.equal(r.action, OTHER_CLASS_NOTE);
+  assert.match(r.action, /separately sourced manual or wider search, before payment/);
+  assert.match(r.action, /Humanoid scope unconfirmed in this directory is not a reason to exclude/);
+  fx.case.robot_class = 'spaceship';
+  assert.throws(() => run(fx), /robot_class must be one of/);
+});
+
 test('cases are validated before any gate', () => {
   const fx = structuredClone(fixtures[0].fx);
   fx.case.site.territory = 'europe';
@@ -374,7 +490,11 @@ test('report procedure: the three-integrator section, the worksheet template and
   const ops = read('ops/informes-a-medida.md');
   assert.match(ops, /Integration options in the Robot integration diagnostic/);
   assert.match(ops, /24 hours of confirmed payment|payment confirmation plus 24 hours/);
+  assert.match(agente, /another robot class/i);
+  assert.match(agente, /humanoid Integrators directory only/);
   const ws = read('ops/integrator-shortlist/worksheet-template.md');
+  assert.match(ws, /Robot class recommended/);
+  assert.match(ws, /separately sourced/);
   for (const re of [/Scope and role/, /Task/, /Site service coverage and source/, /Platform compatibility/, /Relevant documented cases/, /Support/, /Dependencies/, /Commercial unknowns/, /Sources and date/, /Next step/, /Confidence/, /Conflicts of interest and sponsorship/]) assert.match(ws, re);
   assert.doesNotMatch(ws, /@[a-z0-9-]+\.[a-z]{2,}/i, 'no contact details in the template');
 });

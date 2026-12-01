@@ -68,6 +68,30 @@ export function deliveryKindOf(v) {
   if (/integrat|lead integration/i.test(t)) return 'lead';
   return null;
 }
+// OEM context (Codex review, 1 Dec 2026). When the provider's reviewed Roles cell in Integrators states "OEM-led", a role
+// or statement that reads as integration is OEM-led delivery, not an independent system-integrator lead; a project role
+// that names no kind is the OEM's own delivery. An explicit specialist role (a robot maker supplying hardware to another
+// integrator) stays specialist. Without that context nothing changes, and an unknown kind stays unknown. The source's
+// words are never rewritten: the reading and its basis are published next to them. No company names are used.
+export const hasOemContext = (roles) => /\boem[- ]led\b/i.test(text(roles));
+export function contextualKind(base, roles, { participant = false } = {}) {
+  const oem = hasOemContext(roles);
+  if (oem && base === 'lead') return { kind: 'oem', basis: 'Reads as integration; the provider’s Roles cell states OEM-led delivery' };
+  if (oem && base === null && participant) return { kind: 'oem', basis: 'Project role names no kind; the provider’s Roles cell states OEM-led delivery' };
+  return { kind: base, basis: base ? 'Read from the source’s words' : null };
+}
+
+// The project a capability statement belongs to: same provider among the participants and a shared source address.
+export const linkedProjectOf = (c, projects) => projects.find((p) => p.participants.some((x) => x.provider_id === c.provider_id) && p.sources.some((s) => s.url === c.source.url)) ?? null;
+// Task evidence status of a statement. The EVIDENCE STAGE stays as the source states it; this only says whether its task
+// was done: "offered" (an offer), "planned" (tied to an announced project: not yet done, whoever reports it) or
+// "documented" (a statement beyond an offer, not tied to an announced project).
+export function taskStatusOf(c, projects) {
+  if (c.evidence_stage === 'offered') return 'offered';
+  return linkedProjectOf(c, projects)?.stage === 'announced' ? 'planned' : 'documented';
+}
+export const TASK_STATUSES = Object.freeze({ documented: 'Documented', planned: 'Announced or planned', offered: 'Offered' });
+
 // Tasks read from TASK: fixed patterns over the source's words.
 export const TASKS = Object.freeze({
   part_handling: { label: 'Part and material handling', definition: 'Picking up, feeding, loading or placing parts and materials at stations or fixtures.', re: /\bparts?\b|\bfeed(ing)?\b|housings?|\bload(ing)?\b|\bunload|material handling|fixtures?|\bmaterials?\b/i },
@@ -245,7 +269,11 @@ export function readIntegratorEvidence(values, providerIds) {
         }
         const parts = parseParticipants(d.participants);
         if (parts.problem) problems.push(`${where}: PARTICIPANTS ${parts.problem}`);
-        for (const p of parts.list) if (!ids.has(p.provider_id)) problems.push(`${where}: participant ${p.provider_id} is not a provider in Integrators`);
+        for (const p of parts.list) {
+          if (!ids.has(p.provider_id)) problems.push(`${where}: participant ${p.provider_id} is not a provider in Integrators`);
+          const q = privateContentProblem(p.role);
+          if (q) problems.push(`${where}: PARTICIPANTS role of ${p.provider_id} ${q}`);
+        }
         if (!d.limitations) problems.push(`${where}: LIMITATIONS is empty (write what the sources do not establish)`);
         common(where, d, PROJECT_FIELDS.filter((f) => f !== 'participants'), { urls: lines(d.source_urls), locators: lines(d.source_locators) });
         projects.push({ ...d, participants: parts.list, source_urls: lines(d.source_urls), source_locators: lines(d.source_locators), sheet_row: sheetRow });
@@ -335,6 +363,7 @@ export function evidenceSnapshotProblems(snap, providerIds) {
     if (!EVIDENCE_STAGES[c.evidence_stage]) problems.push(`${w}: unknown evidence stage ${c.evidence_stage}`);
     if (!Array.isArray(c.tasks) || c.tasks.some((t) => !TASKS[t])) problems.push(`${w}: unknown task`);
     if (privateContentProblem(c.source?.url, { url: true })) problems.push(`${w}: source ${privateContentProblem(c.source.url, { url: true })}`);
+    if (privateContentProblem(c.source?.locator)) problems.push(`${w}: source locator ${privateContentProblem(c.source.locator)}`);
     if (!text(c.statement) || !text(c.limitations) || !isIsoDate(c.checked_at)) problems.push(`${w}: statement, limitations and check date are required`);
     const up = urlProblem(c.source?.url ?? '');
     if (up || !text(c.source?.locator)) problems.push(`${w}: source ${up ?? 'has no locator'}`);
@@ -352,9 +381,16 @@ export function evidenceSnapshotProblems(snap, providerIds) {
     const parts = parseParticipants(JSON.stringify((p.participants ?? []).map(({ provider_id, role }) => ({ provider_id, role }))));
     if ((p.participants ?? []).some((x) => x.kind !== null && !DELIVERY_KINDS[x.kind])) problems.push(`${w}: unknown participant kind`);
     if (parts.problem) problems.push(`${w}: participants ${parts.problem}`);
-    for (const x of parts.list) if (!ids.has(x.provider_id)) problems.push(`${w}: participant ${x.provider_id} is not in Integrators`);
+    for (const x of parts.list) {
+      if (!ids.has(x.provider_id)) problems.push(`${w}: participant ${x.provider_id} is not in Integrators`);
+      if (privateContentProblem(x.role)) problems.push(`${w}: participant role of ${x.provider_id} ${privateContentProblem(x.role)}`);
+    }
     if (!Array.isArray(p.sources) || !p.sources.length) problems.push(`${w}: no sources`);
-    for (const s of p.sources ?? []) { const up = urlProblem(s.url ?? '') ?? privateContentProblem(s.url, { url: true }); if (up || !text(s.locator)) problems.push(`${w}: source ${up ?? 'has no locator'}`); }
+    for (const s of p.sources ?? []) {
+      const up = urlProblem(s.url ?? '') ?? privateContentProblem(s.url, { url: true });
+      if (up || !text(s.locator)) problems.push(`${w}: source ${up ?? 'has no locator'}`);
+      if (privateContentProblem(s.locator)) problems.push(`${w}: source locator ${privateContentProblem(s.locator)}`);
+    }
     if (!text(p.name) || !text(p.limitations) || !isIsoDate(p.checked_at)) problems.push(`${w}: name, limitations and check date are required`);
     for (const [k, v] of Object.entries(p)) { const q = typeof v === 'string' ? privateContentProblem(v) : null; if (q) problems.push(`${w}: ${k} ${q}`); }
   }

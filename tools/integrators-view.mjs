@@ -40,22 +40,32 @@ function sortProviders(atlas) {
 }
 
 // Tags added by the linked evidence (1 Dec 2026); absent in an atlas built before it.
-const ev = (p) => ({ tasks: p.tags.tasks ?? [], tasksOffered: p.tags.tasks_offered ?? [], priceKinds: p.tags.price_kinds ?? [], delivery: p.tags.delivery ?? [], capTerr: p.tags.capability_territories ?? [], capPlat: p.tags.capability_platforms ?? [], regions: p.tags.regions ?? [], caps: p.capabilities ?? [] });
+const ev = (p) => ({ tasks: p.tags.tasks ?? [], tasksPlanned: p.tags.tasks_planned ?? [], tasksOffered: p.tags.tasks_offered ?? [], deliveryDocumented: p.tags.delivery_documented ?? [], priceKinds: p.tags.price_kinds ?? [], delivery: p.tags.delivery ?? [], capTerr: p.tags.capability_territories ?? [], capPlat: p.tags.capability_platforms ?? [], regions: p.tags.regions ?? [], caps: p.capabilities ?? [] });
 const uniq = (...l) => [...new Set(l.flat())];
 const vocabOf = (atlas, key) => atlas.vocab[key] ?? [];
 const dataAttrs = (p, atlas) => {
   const g = atlas.groups.find((x) => x.id === p.group);
   const e = ev(p);
   const text = [p.display_name, p.name, ...Object.values(p.fields), g?.label, ...p.tags.platforms.map((t) => labelOf(atlas.vocab.platforms, t)), ...p.tags.territories.map((t) => labelOf(atlas.vocab.territories, t)),
-    ...[...e.tasks, ...e.tasksOffered].map((t) => labelOf(vocabOf(atlas, 'tasks'), t)), ...e.delivery.map((t) => labelOf(vocabOf(atlas, 'delivery'), t)), ...e.caps.flatMap((c) => [c.service, c.task, c.statement, c.platform, c.service_territory, c.interfaces])].join(' ');
+    ...[...e.tasks, ...e.tasksPlanned, ...e.tasksOffered].map((t) => labelOf(vocabOf(atlas, 'tasks'), t)), ...e.delivery.map((t) => labelOf(vocabOf(atlas, 'delivery'), t)), ...e.caps.flatMap((c) => [c.service, c.task, c.statement, c.platform, c.service_territory, c.interfaces])].join(' ');
   const territories = uniq(p.tags.territories.filter((t) => !(t === 'not-established' && e.capTerr.length)), e.capTerr, e.regions);
-  return `data-id="${esc(p.id)}" data-status="${esc(p.status)}" data-group="${esc(p.group)}" data-roles="${esc(p.tags.roles.join(' '))}" data-services="${esc(uniq(p.tags.services, e.caps.flatMap((c) => c.services ?? [])).join(' '))}" data-platforms="${esc(uniq(p.tags.platforms, e.capPlat).join(' '))}" data-sectors="${esc(p.tags.sectors.join(' '))}" data-territories="${esc(territories.join(' '))}" data-tasks="${esc(uniq(e.tasks, e.tasksOffered).join(' '))}" data-delivery="${esc(e.delivery.join(' '))}" data-q="${esc(lower(text).replace(/\s+/g, ' '))}"`;
+  return `data-id="${esc(p.id)}" data-status="${esc(p.status)}" data-group="${esc(p.group)}" data-roles="${esc(p.tags.roles.join(' '))}" data-services="${esc(uniq(p.tags.services, e.caps.flatMap((c) => c.services ?? [])).join(' '))}" data-platforms="${esc(uniq(p.tags.platforms, e.capPlat).join(' '))}" data-sectors="${esc(p.tags.sectors.join(' '))}" data-territories="${esc(territories.join(' '))}" data-tasks="${esc(uniq(e.tasks, e.tasksPlanned, e.tasksOffered).join(' '))}" data-delivery="${esc(e.delivery.join(' '))}" data-q="${esc(lower(text).replace(/\s+/g, ' '))}"`;
 };
 
 // ---- overview: compact bar lists, every number written out (the bars only repeat it)
 function bars(items, total, { cls = '', note = '' } = {}) {
   const max = Math.max(1, ...items.map((i) => i.count));
   return `<ul class="ib ${cls}">${items.map((i) => `<li${i.muted ? ' class="muted"' : ''}><span class="ib-l">${esc(i.label)}</span><span class="ib-t" aria-hidden="true"><span style="width:${((i.count / max) * 100).toFixed(1)}%"></span></span><span class="ib-n">${i.count}<span class="sr"> of ${total}</span></span></li>`).join('')}</ul>${note ? `<p class="fine-n">${note}</p>` : ''}`;
+}
+// One sentence for every place that counts projects, from the merged atlas: reviewed records plus linked dossiers, a
+// shared project once, each dossier with its stage and who reports it. No corroboration is implied by a count.
+function projectCountSentence(atlas) {
+  const n = atlas.counts;
+  const total = n.named_projects ?? atlas.projects.length;
+  const reviewed = n.reviewed_projects ?? total;
+  const linked = n.linked_projects ?? 0;
+  const stages = (n.dossier_stages ?? []).filter((x) => x.count).map((x) => `${x.count} ${lower(x.label)}${x.count === 1 ? '' : x.id === 'deployment' ? 's' : x.id === 'announced' ? '' : 's'}`);
+  return `${total} named projects and collaborations, each listed once even when providers share it: ${reviewed} from our reviewed reading${linked ? ` and ${linked} project dossier${linked === 1 ? '' : 's'} from linked sources (${stages.join(', ')}), each with its stage and who reports it` : ''}.`;
 }
 // Prices are of different kinds and are never compared.
 function pricingSentence(atlas) {
@@ -82,8 +92,8 @@ function overview(atlas) {
 <div class="panel ov"><div class="panel-h"><p class="eyebrow">${n.humanoid} humanoid-specific providers</p><h3>Roles</h3></div>${bars(sorted(n.roles), n.humanoid, { note: 'From the Roles cell. A provider can hold several roles.' })}</div>
 <div class="panel ov"><div class="panel-h"><p class="eyebrow">${n.humanoid} humanoid-specific providers</p><h3>Platforms named</h3></div>${bars(platforms, n.humanoid, { note: `${unitreeAny.count} name Unitree robots (any model); ${none.count} name no humanoid platform. Named is not integrated: the platform cell says when a model is only referenced, listed or conditional.` })}</div>
 <div class="panel ov"><div class="panel-h"><p class="eyebrow">${n.humanoid} humanoid-specific providers</p><h3>Service territory stated</h3></div>${bars(terr, n.humanoid, { note: `Places named in the Service coverage cell, never taken from a headquarters. ${terrNone.count} state no territory.` })}</div>
-${n.capabilities || n.linked_projects ? `<div class="panel ov"><div class="panel-h"><p class="eyebrow">${n.humanoid} humanoid-specific providers</p><h3>Tasks documented</h3></div>${bars(sorted(n.tasks ?? []), n.humanoid, { note: 'From linked capability statements and project dossiers. A task offered is not a task delivered: each statement gives its stage.' })}</div>
-<div class="panel ov"><div class="panel-h"><p class="eyebrow">${n.humanoid} humanoid-specific providers</p><h3>Delivery role documented</h3></div>${bars(sorted(n.delivery ?? []), n.humanoid, { note: 'Lead integration, OEM-led delivery or specialist, where a linked source documents it.' })}</div>` : ''}
+${n.capabilities || n.linked_projects ? `<div class="panel ov"><div class="panel-h"><p class="eyebrow">${n.humanoid} humanoid-specific providers</p><h3>Tasks documented</h3></div>${bars(sorted(n.tasks ?? []), n.humanoid, { note: 'Tasks in demonstrations, trials, pilots or deployments, or in statements beyond an offer. Announced or planned work and offers are not counted here; each profile lists them apart.' })}</div>
+<div class="panel ov"><div class="panel-h"><p class="eyebrow">${n.humanoid} humanoid-specific providers</p><h3>Delivery role stated</h3></div>${bars(sorted(n.delivery ?? []), n.humanoid, { note: 'Lead integration, OEM-led delivery or specialist, as linked sources and offers state it. Integration by a provider whose Roles cell states OEM-led is OEM-led delivery.' })}</div>` : ''}
 <div class="panel ov ov-wide"><div class="panel-h"><p class="eyebrow">All ${n.providers} records</p><h3>What the sources establish</h3></div><ul class="ib">${coverage}</ul><p class="fine-n">Filled bar: records whose cell states something; the rest say “not established”, “not stated” or “not published” in the reviewed sources. ${pricingSentence(atlas)}</p></div>
 </div>
 </section>`;
@@ -94,7 +104,7 @@ function filterForm(atlas) {
   const all = atlas.providers;
   const has = (p, key, id) => {
     const e = ev(p);
-    if (key === 'tasks') return e.tasks.includes(id) || e.tasksOffered.includes(id);
+    if (key === 'tasks') return e.tasks.includes(id) || e.tasksPlanned.includes(id) || e.tasksOffered.includes(id);
     if (key === 'delivery') return e.delivery.includes(id);
     if (key === 'regions') return e.regions.includes(id);
     if (key === 'territories') return (id === 'not-established' ? p.tags.territories.includes(id) && !e.capTerr.length : p.tags.territories.includes(id) || e.capTerr.includes(id));
@@ -113,7 +123,7 @@ function filterForm(atlas) {
 <label class="if-f if-q" for="if-q"><span>Search</span><input id="if-q" name="q" type="search" autocomplete="off" placeholder="Name, task, platform, service, place"></label>
 ${sel('role', 'Role', opt('roles', atlas.vocab.roles))}
 ${sel('service', 'Service', opt('services', atlas.vocab.services))}
-${taskOpts ? sel('task', 'Task (documented or offered)', taskOpts) : ''}
+${taskOpts ? sel('task', 'Task (documented, announced or offered)', taskOpts) : ''}
 ${deliveryOpts ? sel('delivery', 'Delivery role stated: lead, OEM-led or specialist', deliveryOpts) : ''}
 ${sel('platform', 'Platform or robot', opt('platforms', atlas.vocab.platforms))}
 ${sel('sector', 'Sector', opt('sectors', atlas.vocab.sectors))}
@@ -137,8 +147,9 @@ ${p.fields.canonical_name !== p.display_name ? `<p class="ip-cn">${esc(p.fields.
 <dt>Platforms</dt><dd>${cellHtml(p, 'humanoid_platforms')}</dd>
 <dt>Service coverage</dt><dd>${cellHtml(p, 'service_coverage')}</dd>
 <dt>Named project</dt><dd>${cellHtml(p, 'humanoid_project')}</dd>
-${ev(p).delivery.length ? `<dt>Delivery role</dt><dd>${esc(ev(p).delivery.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}</dd>` : ''}
+${ev(p).delivery.length ? `<dt>Delivery role stated</dt><dd>${esc(ev(p).delivery.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}</dd>` : ''}
 ${ev(p).tasks.length ? `<dt>Tasks documented</dt><dd>${esc(ev(p).tasks.map((t) => labelOf(vocabOf(atlas, 'tasks'), t)).join(', '))}</dd>` : ''}
+${ev(p).tasksPlanned.length ? `<dt>Tasks announced or planned</dt><dd>${esc(ev(p).tasksPlanned.map((t) => labelOf(vocabOf(atlas, 'tasks'), t)).join(', '))}</dd>` : ''}
 ${ev(p).tasksOffered.length ? `<dt>Tasks offered</dt><dd>${esc(ev(p).tasksOffered.map((t) => labelOf(vocabOf(atlas, 'tasks'), t)).join(', '))}</dd>` : ''}
 </dl>
 <label class="ip-cmp" hidden><input type="checkbox" class="ip-cmp-in" value="${esc(p.id)}" data-name="${esc(p.display_name)}" aria-describedby="cmp-help"> Compare<span class="sr"> ${esc(p.display_name)}</span></label>
@@ -171,6 +182,7 @@ ${filterForm(atlas)}
 // ---- linked evidence: shared pieces for the category page, the comparison and the profiles (1 Dec 2026)
 const stageLabel = (atlas, id) => labelOf(atlas.vocab.evidence?.evidence_stages ?? [], id);
 const projStageLabel = (atlas, id) => labelOf(atlas.vocab.evidence?.project_stages ?? [], id);
+const TASK_STATUS_TEXT = { documented: 'documented', planned: 'announced or planned, not yet done', offered: 'offered only' };
 const kindLabel = (atlas, k) => (k ? labelOf(vocabOf(atlas, 'delivery'), k) : null);
 const priceNote = (atlas, p) => (ev(p).priceKinds.length ? `<p class="dim">Price kind: ${esc(ev(p).priceKinds.map((k) => labelOf(vocabOf(atlas, 'price_kinds'), k)).join(', '))}. Prices of different kinds (assessment, event, kit, subscription, integration fee) are not comparable.</p>` : '');
 const taskLabels = (atlas, ids) => ids.map((t) => labelOf(vocabOf(atlas, 'tasks'), t)).join(', ');
@@ -180,8 +192,8 @@ const srcLink = (src) => `${ext(src.url, host(src.url))} <span class="dim">(${es
 // One capability statement, with its source, locator, check date and limitations next to the claim.
 function capabilityHtml(c, atlas) {
   const kv = [
-    ['Delivery', `${c.delivery ? esc(c.delivery) : NA('Not stated by this source')}${c.delivery_kind ? ` <span class="dim">(${esc(kindLabel(atlas, c.delivery_kind))})</span>` : ''}`],
-    ['Task', c.task ? `${esc(c.task)}${c.tasks.length ? ` <span class="dim">(${esc(taskLabels(atlas, c.tasks))})</span>` : ''}` : NA('Not stated by this source')],
+    ['Delivery', `${c.delivery ? esc(c.delivery) : NA('Not stated by this source')}${c.delivery_kind ? ` <span class="dim">(read as ${esc(kindLabel(atlas, c.delivery_kind))}${c.delivery_kind_basis ? `: ${esc(c.delivery_kind_basis)}` : ''})</span>` : ''}`],
+    ['Task', c.task ? `${esc(c.task)}${c.tasks.length ? ` <span class="dim">(${esc(taskLabels(atlas, c.tasks))}; ${esc(TASK_STATUS_TEXT[c.task_status] ?? '')})</span>` : ''}` : NA('Not stated by this source')],
     ['Platform', c.platform ? esc(c.platform) : NA('Not stated by this source')],
     ['Territory stated', c.service_territory ? `${esc(c.service_territory)} <span class="dim">(as this source states it; not a verified service territory)</span>` : NA('Not stated by this source')],
     ['Interfaces', c.interfaces ? esc(c.interfaces) : NA('Not stated by this source')],
@@ -200,7 +212,7 @@ function dossierHtml(d, atlas, plink) {
   return `<dl class="ip-kv pj-dossier">
 <dt>Stage</dt><dd>${esc(projStageLabel(atlas, d.stage))}</dd>
 <dt>Reported by</dt><dd>${reported.length ? reported.map((r) => `${esc(stageLabel(atlas, r.evidence_stage))} (${plink(r.provider_id)})`).join('; ') : NA('No linked statement says who reports it; read the sources')}</dd>
-<dt>Participants</dt><dd>${d.participants.map((x) => `${plink(x.provider_id)}: ${esc(x.role)}${x.kind ? ` <span class="dim">(${esc(kindLabel(atlas, x.kind))})</span>` : ''}`).join('<br>')}</dd>
+<dt>Participants</dt><dd>${d.participants.map((x) => `${plink(x.provider_id)}: ${esc(x.role)}${x.kind ? ` <span class="dim">(read as ${esc(kindLabel(atlas, x.kind))}${x.kind_basis && x.kind_basis !== 'Read from the source’s words' ? `: ${esc(x.kind_basis)}` : ''})</span>` : ''}`).join('<br>')}</dd>
 <dt>Customer</dt><dd>${nf('customer', 'Customer')}</dd>
 <dt>Site</dt><dd>${nf('site', 'Site')}</dd>
 <dt>Country</dt><dd>${nf('country', 'Country')}</dd>
@@ -252,10 +264,10 @@ function compareCells(p, atlas, companyPath) {
   const cells = {
     evidence: `<b>${esc(g?.label ?? '')}</b>${p.status !== 'humanoid' ? ` <span class="dim">(${esc(STATUS_BADGE[p.status])})</span>` : ''}<br>${esc(p.fields.evidence_stage)}`,
     delivery: e.delivery.length
-      ? `${esc(e.delivery.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}${capsBy((c) => c.delivery_kind).length ? `<br>${capsBy((c) => c.delivery_kind).map((c) => `${esc(c.service === 'Service scope' ? c.delivery : c.service)} <span class="dim">(${esc(kindLabel(atlas, c.delivery_kind))}; ${esc(stageLabel(atlas, c.evidence_stage))}; ${ext(c.source.url, host(c.source.url))})</span>`).join('<br>')}` : ''}`
+      ? `Stated: ${esc(e.delivery.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}<br>${e.deliveryDocumented.length ? `In done project work: ${esc(e.deliveryDocumented.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}` : NA('Not documented in done project work')}${/\boem[- ]led\b/i.test(p.fields.roles) ? `<br><span class="dim">Roles cell: “${esc(p.fields.roles)}”. Integration by an OEM is read as OEM-led delivery, not an independent system integrator.</span>` : ''}${capsBy((c) => c.delivery_kind).length ? `<br>${capsBy((c) => c.delivery_kind).map((c) => `${esc(c.service === 'Service scope' ? c.delivery : c.service)} <span class="dim">(${esc(kindLabel(atlas, c.delivery_kind))}; ${esc(stageLabel(atlas, c.evidence_stage))}; ${ext(c.source.url, host(c.source.url))})</span>`).join('<br>')}` : ''}`
       : `${NA()}<br><span class="dim">Roles as recorded: ${esc(p.fields.roles)}</span>`,
     services: `${p.tags.services.length ? esc(p.tags.services.map((t) => labelOf(atlas.vocab.services, t)).join(', ')) : NA('None stated')}${e.caps.length ? `<br><span class="dim">Linked statements:</span><br>${capRefs(e.caps)}` : ''}`,
-    tasks: e.tasks.length || e.tasksOffered.length ? `${e.tasks.length ? `Documented: ${esc(taskLabels(atlas, e.tasks))}` : NA('None documented')}${e.tasksOffered.length ? `<br><span class="dim">Offered only: ${esc(taskLabels(atlas, e.tasksOffered))}</span>` : ''}` : NA(),
+    tasks: e.tasks.length || e.tasksPlanned.length || e.tasksOffered.length ? `${e.tasks.length ? `Documented: ${esc(taskLabels(atlas, e.tasks))}` : NA('None documented')}${e.tasksPlanned.length ? `<br><span class="dim">Announced or planned, not yet done: ${esc(taskLabels(atlas, e.tasksPlanned))}</span>` : ''}${e.tasksOffered.length ? `<br><span class="dim">Offered only: ${esc(taskLabels(atlas, e.tasksOffered))}</span>` : ''}` : NA(),
     platforms: `${cellHtml(p, 'humanoid_platforms')}${e.capPlat.length ? `<br><span class="dim">In linked statements: ${esc(e.capPlat.map((t) => labelOf(atlas.vocab.platforms, t)).join(', '))}</span>` : ''}`,
     territory: `${cellHtml(p, 'service_coverage')}${grouped(e.caps, 'service_territory', p.fields.service_coverage)}`,
     projects: projs.length ? projs.map((pr) => `${esc(pr.name)} <span class="dim">(${esc(pr.dossier ? projStageLabel(atlas, pr.dossier.stage) : pr.type_label)}; ${esc(pr.providers.find((x) => x.id === p.id)?.role ?? '')}${pr.providers.length > 1 ? `; shared with ${pr.providers.filter((x) => x.id !== p.id).map((x) => plink(x.id)).join(', ')}, one project` : ''})</span>`).join('<br>') : NA('No named project recorded'),
@@ -309,7 +321,7 @@ ${pr.dossier ? `<details class="pj-d"><summary>Project dossier: participants, si
 </li>`).join('');
   const n = atlas.counts;
   return `<section class="atlas-sec" id="projects" aria-labelledby="projects-h">
-<div class="sec-h"><h2 id="projects-h">Named projects and collaborations</h2><p>${n.corroborated_projects} named customer projects or pilots, ${n.projects - n.corroborated_projects} other named projects, programmes, operated robots and collaborations, and one announced partnership between two listed providers.${n.linked_projects ? ` ${n.linked_projects} project dossier${n.linked_projects === 1 ? '' : 's'} from linked sources, with participants, stage, results and sources.` : ''} A project shared by two providers is listed once, with each provider’s role. Pilot and proof-of-concept results are not production results.</p></div>
+<div class="sec-h"><h2 id="projects-h">Named projects and collaborations</h2><p>${projectCountSentence(atlas)} Pilot and proof-of-concept results are not production results.</p></div>
 <ul class="pjs">${items}</ul>
 </section>`;
 }
@@ -325,7 +337,8 @@ function method(atlas) {
 <li><b>Tags.</b> Roles, services, platforms, sectors and service territory are read from the cells with fixed word lists. A term outside the lists is not tagged, and the full cell is always shown. Service territory comes only from the Service coverage cell, never from a headquarters or a project location.</li>
 <li><b>Offered is not delivered.</b> A service in the Services cell is an offer. A delivered project appears only under Named project and in the projects list, with its evidence stage.</li>
 <li><b>Linked evidence.</b> ${atlas.counts.capabilities ? `${atlas.counts.capabilities} capability statements and ${atlas.counts.linked_projects} project dossiers` : 'Capability statements and project dossiers'} come from two public tabs of our research, each with its source, the page or section it comes from and the date we checked it. A capability is what one source says: offered, documented by the provider, by a partner or by the customer. It is not verified performance and not a verified service territory.</li>
-<li><b>Lead, OEM-led or specialist.</b> Lead integration means the provider leads the work at the customer site; OEM-led delivery means the robot maker or its programme delivers; a specialist does one part (software, safety, data, training or support) and complements a lead. Shown only where a linked source documents it.</li>
+<li><b>Lead, OEM-led or specialist.</b> Lead integration means the provider leads the work at the customer site; OEM-led delivery means the robot maker or its programme delivers; a specialist does one part (software, safety, data, training or support) and complements a lead. Read from the sources’ words with a fixed vocabulary; when the provider’s Roles cell states OEM-led, integration work is read as OEM-led delivery, never as an independent system integrator. “Stated” includes offers and announced work; profiles also say what is documented in done project work.</li>
+<li><b>Tasks.</b> Documented: in a demonstration, trial, pilot or deployment, or in a statement beyond an offer. Announced or planned: tied to an announced project, whoever reports it; not yet done. Offered: named only in an offer. The source’s evidence stage is always shown as recorded.</li>
 <li><b>Regions.</b> Europe, the United States and China appear only when a source names a country of the region or the region itself. A headquarters, “North America” or “worldwide” never places a provider in one of them, and a regional statement is not coverage of a given country.</li>
 <li><b>Comparing providers.</b> The side-by-side comparison shows each criterion with its evidence and its unknowns. There is no score, no ranking and no total, and no provider is best in general.</li>
 <li><b>Contact.</b> Through each provider’s public website. Why Humanoid? publishes no personal contact details.</li>
@@ -345,10 +358,10 @@ export function renderIntegratorsCategory(atlas, { companyPath, casePath, index,
 <dl class="atlas-counts">
 <div><dt>Providers listed</dt><dd>${n.providers}</dd></div>
 <div><dt>Humanoid-specific</dt><dd>${n.humanoid}</dd></div>
-<div><dt>Named customer projects</dt><dd>${n.corroborated_projects}</dd></div>
+<div><dt>Named projects and collaborations</dt><dd>${n.named_projects ?? atlas.projects.length}</dd></div>
 <div><dt>Publish a price</dt><dd>${n.priced ?? atlas.coverage.find((c) => c.field === 'pricing').established}<small> of ${n.providers}</small></dd></div>
 </dl>
-<p class="ip-caveat"><b>${n.humanoid} providers show explicit humanoid work or a humanoid offering, not ${n.humanoid} validated production integrators.</b> ${atlas.groups.find((g) => g.id === 'corroborated_project').count} have a named project corroborated by a customer or partner (${n.corroborated_projects} customer projects or pilots, as the Novares Seseña proof of concept is shared by two of them, plus one announced airport programme); the rest rely on provider-reported projects, partnerships, technical work or offerings. CA3 (${esc(st.exception.label.toLowerCase())}) and ${st.unconfirmed.count} records with unconfirmed humanoid scope are listed and labelled, not counted.</p>
+<p class="ip-caveat"><b>${n.humanoid} providers show explicit humanoid work or a humanoid offering, not ${n.humanoid} validated production integrators.</b> In the reviewed evidence grouping of providers, ${atlas.groups.find((g) => g.id === 'corroborated_project').count} are grouped as “${esc(atlas.groups.find((g) => g.id === 'corroborated_project').label)}”; the rest rely on provider-reported projects, partnerships, technical work or offerings. ${projectCountSentence(atlas)} CA3 (${esc(st.exception.label.toLowerCase())}) and ${st.unconfirmed.count} records with unconfirmed humanoid scope are listed and labelled, not counted.</p>
 <nav class="views" aria-label="Sections"><a href="#directory">Directory</a><a href="#compare-selected">Compare up to three</a><a href="#compare">Services stated</a><a href="#projects">Named projects</a><a href="#overview">Overview</a><a href="#method">How to read this</a></nav>
 </header>
 ${directory(atlas, companyPath)}
@@ -392,7 +405,7 @@ export function renderIntegratorProfile(p, atlas, { companyPath, casePath, robot
   const plink = (id) => (companyPath(id) ? `<a href="${esc(companyPath(id))}">${esc(pname(id))}</a>` : esc(pname(id)));
   const byService = [...new Set(e.caps.map((c) => c.service))].sort((a, b) => (a === 'Service scope' ? -1 : b === 'Service scope' ? 1 : 0));
   const capHtml = e.caps.length ? `<h3 id="capabilities">Capabilities from linked sources</h3>
-<p class="dim">${e.caps.length} statement${e.caps.length === 1 ? '' : 's'}, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory.${e.delivery.length ? ` Delivery documented: ${esc(e.delivery.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}.` : ''}${e.tasks.length ? ` Tasks documented: ${esc(taskLabels(atlas, e.tasks))}.` : ''}${e.tasksOffered.length ? ` Tasks offered only: ${esc(taskLabels(atlas, e.tasksOffered))}.` : ''}</p>
+<p class="dim">${e.caps.length} statement${e.caps.length === 1 ? '' : 's'}, each from one source with its locator and check date. Offered is not delivered; a statement is not verified performance or a verified service territory.${e.delivery.length ? ` Delivery role stated: ${esc(e.delivery.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}${e.deliveryDocumented.length ? ` (in done project work: ${esc(e.deliveryDocumented.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))})` : ' (none in done project work)'}.` : ''}${e.tasks.length ? ` Tasks documented: ${esc(taskLabels(atlas, e.tasks))}.` : ''}${e.tasksPlanned.length ? ` Tasks announced or planned, not yet done: ${esc(taskLabels(atlas, e.tasksPlanned))}.` : ''}${e.tasksOffered.length ? ` Tasks offered only: ${esc(taskLabels(atlas, e.tasksOffered))}.` : ''}</p>
 ${byService.map((sv) => `<h4>${esc(sv)}</h4><ul class="caps">${e.caps.filter((c) => c.service === sv).map((c) => capabilityHtml(c, atlas)).join('')}</ul>`).join('')}` : '';
   const dossiers = projs.filter((pr) => pr.dossier);
   const dossierBlock = dossiers.length ? `<h3 id="dossiers">Project dossiers</h3>${dossiers.map((pr) => `<h4>${esc(pr.name)}</h4>${dossierHtml(pr.dossier, atlas, plink)}`).join('')}` : '';
