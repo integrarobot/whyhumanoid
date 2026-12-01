@@ -121,10 +121,10 @@ test('model over the real pages: exact providers need a confirmed platform; refe
     for (const g of ['exact', 'family', 'maker']) { const names = r.providers[g].map((p) => p.name); assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })), 'alphabetical, no ranking'); }
   }
   const c = routeCoverage(all);
-  assert.equal(c.robots, 213);
-  assert.equal(c.maker_website + c.maker_website_missing + c.maker_website_insecure, 213);
-  assert.equal(c.availability_recorded + c.availability_missing, 213);
-  assert.equal(c.providers_exact + c.providers_family + c.providers_maker_scope + c.no_provider, 213);
+  assert.equal(c.robots, catalogue.records.length);
+  assert.equal(c.maker_website + c.maker_website_missing + c.maker_website_insecure, catalogue.records.length);
+  assert.equal(c.availability_recorded + c.availability_missing, catalogue.records.length);
+  assert.equal(c.providers_exact + c.providers_family + c.providers_maker_scope + c.no_provider, catalogue.records.length);
   assert.equal(c.curated_maker_actions, 4);
 });
 

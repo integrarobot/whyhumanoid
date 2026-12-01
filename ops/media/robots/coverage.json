@@ -4493,6 +4493,28 @@
           "detail": "alpha mask; RGB exact; prepared 830 × 1777 with 20 px padding."
         }
       ]
+    },
+    "217": {
+      "recorded": {
+        "Lab": "Agibot",
+        "Robot": "A3 Ultra"
+      },
+      "status": "queued",
+      "page": "https://www.agibot.com/products/A3Ultra",
+      "notes": "Agibot A3 Ultra: new catalogue record (Humanoids row added 1 Dec 2026, distinct from earlier models of the maker).",
+      "research": [],
+      "result": "Queued 1 Dec 2026: new catalogue record, not yet in an image batch. Nothing concluded about its sources."
+    },
+    "218": {
+      "recorded": {
+        "Lab": "Fourier",
+        "Robot": "GR-2"
+      },
+      "status": "queued",
+      "page": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/",
+      "notes": "Fourier GR-2: new catalogue record (Humanoids row added 1 Dec 2026, distinct from earlier models of the maker).",
+      "research": [],
+      "result": "Queued 1 Dec 2026: new catalogue record, not yet in an image batch. Nothing concluded about its sources."
     }
   },
   "scopes": [
