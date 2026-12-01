@@ -17,3 +17,5 @@ For a script change, prefer a same-origin external module so the inline hash sta
 5. Remove obsolete hashes only after cached clients have been accounted for and the current code has been verified. Re-run checks and record the final policy/production evidence.
 
 `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, the listed Permissions-Policy, HSTS for one month and nosniff are active. HSTS includeSubDomains and preload were not enabled. The CSP keeps the existing style compatibility allowance; it does not establish that the application is free of XSS.
+
+The public `/.well-known/security.txt` points researchers to the existing HTTPS Contact form, without publishing an email address or claiming a bounty or response deadline. Its expiry is 2027-06-01T00:00:00Z; review and renew it before that date. Format: RFC9116, including Contact, Expires, Canonical and Preferred-Languages.
