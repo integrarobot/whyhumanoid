@@ -21,3 +21,4 @@
 .hw-src a{color:var(--bone)}
 .hw-components{margin-top:16px;scroll-margin-top:100px}
 .hw-components h3{font:600 15px/1.3 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--bone);margin:0 0 8px}
+.hw-anatomy{font-size:14px;color:var(--bone-2);margin:12px 0 0;max-width:88ch}

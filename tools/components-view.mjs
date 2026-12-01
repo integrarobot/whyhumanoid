@@ -10,6 +10,8 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { componentsCore } from './export-components.mjs';
+import { anatomyContent, renderAnatomy } from './anatomy-view.mjs';
+import { loadWiki } from './wiki-model.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -128,7 +130,7 @@ function head(cm, c) {
 </dl>
 <p class="cx-ev">${reviewLine(cm)} Values are shown as the sources state them.</p>
 <p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products</b> are listed with a public summary: family, maker, country, year, status, what the part does, the kind of evidence behind its record and the main source. The full technical passports (every specification with its unit, conditions, source and check date, integration requirements, limitations, prices and the source of each claim) and the side-by-side comparison of figures come with the <a href="/subscribe/">subscription</a>.</p>
-<nav class="views" aria-label="Components views"><a href="#explore">Explore</a><a href="#families">Families</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#method">Coverage and method</a></nav>
+<nav class="views" aria-label="Components views"><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#families">Families</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#method">Coverage and method</a></nav>
 </header>`;
 }
 
@@ -178,34 +180,15 @@ ${side((s) => poly([[36, 78], [62, 78], [59, 168], [39, 168]], s)
 <g class="hx-z" data-area="motion">${side((s) => `<circle cx="${mx(49, s)}" cy="62" r="20"/><circle cx="${mx(49, s)}" cy="175" r="10"/><circle cx="${mx(92, s)}" cy="212" r="17"/><circle cx="${mx(92, s)}" cy="305" r="11"/><circle cx="${mx(92, s)}" cy="392" r="6"/>`)}</g>
 </svg>`;
 
+// The explorer (27 Nov 2026) grew into the anatomy section (1 Dec 2026, tools/anatomy-view.mjs): the same five areas and
+// family links, a 3D whole body and joint (assets/anatomy.js) over the original drawing, which stays the 2D fallback.
+const robotPages = () => JSON.parse(readFileSync(new URL('data/pages.json', root), 'utf8')).robots;
+export function anatomyOf(cm) {
+  const robots = robotPages();
+  return anatomyContent({ wiki: loadWiki(), counts: famCounts(cm), families: W.FAMILIES, areas: EXPLORER_AREAS, facts: cm.hardwareFacts ?? [], relations: cm.relations ?? [], robotPath: (id) => robots[String(id)] ?? null });
+}
 function explorer(cm) {
-  const counts = famCounts(cm);
-  const panel = (a) => {
-    const fams = a.families.map((k) => {
-      const n = counts[k] ?? 0;
-      return n
-        ? `<li><a href="/components/?fam=${k}#catalogue"><b>${n}</b><span>${esc(W.FAMILIES[k][n === 1 ? 'label' : 'plural'])}</span></a></li>`
-        : `<li class="gap"><b aria-hidden="true">–</b><span>${esc(W.FAMILIES[k].plural)}</span><small>No entries yet</small></li>`;
-    }).join('');
-    const total = a.families.reduce((s, k) => s + (counts[k] ?? 0), 0);
-    return `<div class="hx-p" id="hx-p-${a.key}" data-area="${a.key}" role="region" aria-labelledby="hx-h-${a.key}">
-<h3 id="hx-h-${a.key}">${esc(a.label)} <small>${total} ${total === 1 ? 'product' : 'products'}</small></h3>
-<p>${esc(a.text)}</p>
-<ul class="hx-fams">${fams}</ul></div>`;
-  };
-  return `<section class="hx" id="explore" aria-labelledby="hx-h">
-<div class="sec-h"><h2 id="hx-h">Explore the building blocks of a humanoid</h2>
-<p>Choose an area to see its component families in the catalogue, with the number of products recorded in each. Each family opens the filtered catalogue, its passports and the comparison.</p></div>
-<div class="hx-grid">
-<div class="hx-art">${explorerSvg()}</div>
-<div class="hx-ui">
-<div class="hx-ctl" role="group" aria-label="Functional areas">
-${EXPLORER_AREAS.map((a) => `<button type="button" class="hx-b" data-area="${a.key}" aria-controls="hx-p-${a.key}" aria-pressed="false"><span class="hx-bl">${esc(a.label)}</span><span class="hx-bs">${esc(a.sub)}</span></button>`).join('\n')}
-</div>
-<div class="hx-ps">${EXPLORER_AREAS.map(panel).join('\n')}</div>
-</div></div>
-<p class="hx-note">A functional overview, not the design of any robot: where each part sits varies from one robot to another, and a product listed here is shown neither to be compatible with nor to be used in any particular robot.</p>
-</section>`;
+  return renderAnatomy(anatomyOf(cm), { bodySvg: explorerSvg() });
 }
 
 function families(cm) {

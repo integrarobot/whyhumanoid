@@ -137,14 +137,47 @@ ${snap.profiles.map((p) => profileCard(snap, p)).join('\n')}
 }
 const latestReview = (snap) => [...snap.standards.map((s) => s.reviewed_at), ...snap.evidence.map((e) => e.reviewed_at)].sort().at(-1);
 
+// Stopping case and evidence questions (Javier, 1 Dec 2026): a research case next to "Stopping and recovery" and the
+// six questions to put to a maker and integrator. Educational guide copy in original words, linked to the versioned
+// preprint; its limits stay next to every figure. Not a rating, not a certification, not engineering advice.
+export const STOPPING_SOURCE = Object.freeze({
+  url: 'https://arxiv.org/abs/2611.15928v1',
+  title: 'Runtime Safety and Emergency Stops on a Full-Size Humanoid: Deployment Lessons and a Case for Graduated Force Authority',
+  label: 'Conway et al., arXiv:2611.15928v1',
+  locator: 'sections III, IV and VI',
+  reviewed: '2026-12-01',
+});
+export const STOPPING_QUESTIONS = Object.freeze([
+  ['Operating conditions', 'What happens when a stop is requested while standing, walking, turning or manipulating, in the configuration being considered?'],
+  ['Trigger and response', 'Which function responds to the emergency button, lost communication, stale state estimates, a controller fault or an exceeded limit, and what dependencies remain?'],
+  ['Resulting state', 'What posture and supports remain, and what happens to the tool, load and anyone within the possible fall area?'],
+  ['Test evidence', 'Which tests document the response, including load, floor, speed, controller, restraint, repetitions, failures and hardware/software versions?'],
+  ['Timing and movement', 'What are the detection time, command delay and time to the final state, and the distance and movement envelope where relevant? Report human reaction time separately.'],
+  ['Recovery and changes', 'Who authorizes recovery and restart, and which changes to the task, tool, model or controller require the evidence to be reviewed?'],
+]);
+const stoppingCase = () => `<article class="safe-case" id="stopping-case" aria-labelledby="stopping-case-h">
+<p class="safe-case-label">Research case · Unitree H1-2 with GOLEM · Preprint, 11 November 2026</p>
+<h3 id="stopping-case-h">What happens after a humanoid stop?</h3>
+<p>In one H1-2 research setup, an emergency stop switched off motor torque and removed the active balance control keeping the robot upright. The robot then fell, with an overhead safety line catching it. The researchers also reported that footstrike loads during walking could exceed an elbow limit chosen for manipulation, which would request the same torque-off response across the body.</p>
+<p>In standing push trials, with 15 trials per controller, the operator activated the stop in all MJPC trials; the learned ALMI controller recovered a positive balance margin in 14 of 15 trials. These results concern balance recovery in this configuration, not industrial safety reliability or a general comparison of learned and model-based control.</p>
+<p>The practical question is what state a stop leaves behind: the body, tool, load and surrounding people all matter. The study did not measure fall damage, and its proposed stop hierarchy was not implemented. It does not validate a stopping solution or establish the safety of other robots or configurations.</p>
+<p class="safe-case-src">Source: <a href="${STOPPING_SOURCE.url}" rel="noopener">${esc(STOPPING_SOURCE.title)}</a> (${esc(STOPPING_SOURCE.label)}, ${esc(STOPPING_SOURCE.locator)}; preprint, peer review not verified), reviewed ${esc(fmtDate(STOPPING_SOURCE.reviewed))}.</p>
+</article>
+<section class="safe-qs" id="stopping-evidence" aria-labelledby="stopping-evidence-h"><h3 id="stopping-evidence-h">Evidence to request before a pilot</h3>
+<p>Ask the maker and integrator to document the trigger, the response and the resulting physical state for your task and configuration.</p>
+<ol>${STOPPING_QUESTIONS.map(([h, t]) => `<li><b>${esc(h)}.</b> ${esc(t)}</li>`).join('')}</ol>
+<p class="safe-qs-note">These are questions for documented evidence, not instructions to conduct hazardous tests. Use them alongside the site risk assessment and validation.</p>
+</section>`;
+
 // /deployments/safety/
 export function renderSafetyHub(snap) {
   const html = `<header class="safe-head safe-page-head"><p class="safe-kicker">Deployments · Safety & Standards</p><h1>Safety & Standards for robot deployments</h1>
 <p class="lede">How to frame the safety of one robot deployment, what the main standards cover and leave out, and what makers’ own sources say. Safety depends on the task, site and configuration; no standard, profile or statement on this page certifies a robot or approves an installation.</p>
-<nav class="views safe-jump" aria-label="On this page"><a href="#guide">Guide</a><a href="#standards">Standards</a><a href="#profiles">Safety profiles</a><a href="#reading">How to read this page</a></nav></header>
+<nav class="views safe-jump" aria-label="On this page"><a href="#guide">Guide</a><a href="#stopping-case">Stopping case</a><a href="#stopping-evidence">Stop evidence questions</a><a href="#standards">Standards</a><a href="#profiles">Safety profiles</a><a href="#reading">How to read this page</a></nav></header>
 <section class="safe" id="guide" aria-labelledby="guide-h"><h2 id="guide-h">Deployment safety guide</h2>
 <p class="safe-intro">For each task and site, settle these points with the maker, the integrator and the people who will work next to the robot. Write down the answer, its source and who owns it.</p>
-<ol class="safe-guide">${GUIDE.map(([id, h, t]) => `<li id="guide-${id}"><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
+<ol class="safe-guide">${GUIDE.map(([id, h, t]) => `<li id="guide-${id}"><h3>${esc(h)}</h3><p>${esc(t)}</p>${id === 'stop' ? '<p class="safe-more"><a href="#stopping-case">A research case</a> and <a href="#stopping-evidence">the evidence to request</a>.</p>' : ''}</li>`).join('')}</ol>
+${stoppingCase()}
 <div class="safe-must" role="note"><h3>The site risk assessment remains necessary</h3><p>Every installation needs its own risk assessment and validation by the people responsible for it, following a method such as the one in <a href="#std_iso_12100_2010">ISO 12100</a>. A maker’s statement, a standard reference or an assessment at another site does not replace it.</p></div>
 <div class="safe-links">
 <article><h3>In AGENTE</h3><p>Safety limits belong in the <a href="/deployments/#agente-tools">tools and permissions</a> plan and in each <a href="/deployments/#agente-tests">test plan, with its stop conditions</a>. Name who may stop the robot in the <a href="/deployments/#agente-coordination">responsibilities map</a>, and count incidents when you <a href="/deployments/#agente-outcomes">evaluate</a> results.</p></article>

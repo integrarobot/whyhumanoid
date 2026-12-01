@@ -61,6 +61,19 @@ for (const width of [320, 390, 768, 1440]) {
     if (name === 'hub') {
       check(await p.locator('h1').count() === 1, `${width} hub: one h1`);
       check(await p.locator('.safe-guide > li').count() === 13 && await p.locator('.safe-std').count() === 5, `${width} hub: 13 guide points and 5 standards`);
+      // Stopping case and questions (1 Dec 2026): readable, linked, jumps work.
+      check(await p.locator('#stopping-case').isVisible() && await p.locator('#stopping-evidence ol > li').count() === 6, `${width} hub: stopping case and six evidence questions`);
+      const cb = await p.locator('#stopping-case').boundingBox(); const qb = await p.locator('#stopping-evidence').boundingBox();
+      check(cb && qb && cb.x >= 0 && cb.x + cb.width <= width + 1 && qb.x + qb.width <= width + 1, `${width} hub: case and questions inside the page width`);
+      check(await p.locator('#stopping-case h3').count() === 1 && await p.locator('#stopping-evidence h3').count() === 1, `${width} hub: one heading each, under the guide h2`);
+      await p.locator('.safe-jump a[href="#stopping-evidence"]').click(); await p.waitForTimeout(200);
+      const top = await p.locator('#stopping-evidence').boundingBox();
+      check(top && top.y >= 0 && top.y < 300, `${width} hub: the local jump reaches the questions`);
+      check(await p.locator('#stopping-case .safe-case-src a').getAttribute('href') === 'https://arxiv.org/abs/2611.15928v1', `${width} hub: versioned source link`);
+      await p.locator('#guide-stop a[href="#stopping-case"]').focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+      const ct = await p.locator('#stopping-case').boundingBox();
+      check(ct && ct.y >= 0 && ct.y < 300, `${width} hub: keyboard Enter on the stop item link reaches the case`);
+      if (shots) await p.locator('#stopping-case').screenshot({ path: `${shots}/stopping-case-${width}.png` });
       const hrefs = await p.locator('.safe-std .safe-src a').evaluateAll((a) => a.map((x) => x.href));
       check(hrefs.length === 5 && hrefs.every((h) => h.startsWith('https://www.iso.org/standard/')), `${width} hub: each standard links to its ISO page`);
     }

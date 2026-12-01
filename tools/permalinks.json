@@ -8015,6 +8015,132 @@
     ],
     "OR-S-HOME": [
       "home"
+    ],
+    "OR-M-CHASING-M2-PRO-MAX": [
+      "chasing-m2-pro-max"
+    ],
+    "OR-M-CHASING-M2-PRO": [
+      "chasing-m2-pro"
+    ],
+    "OR-M-CHASING-M2-S": [
+      "chasing-m2-s"
+    ],
+    "OR-M-AVIDBOTS-NEO-2-MULTI-APPLICATION": [
+      "avidbots-neo-2-multi-application"
+    ],
+    "OR-M-AVIDBOTS-KAS": [
+      "avidbots-kas"
+    ],
+    "OR-M-TENNANT-T7AMR": [
+      "tennant-t7amr"
+    ],
+    "OR-M-TENNANT-T16AMR": [
+      "tennant-t16amr"
+    ],
+    "OR-M-BEAR-SERVI-MINI": [
+      "bear-servi-mini"
+    ],
+    "OR-M-BEAR-SERVI": [
+      "bear-servi"
+    ],
+    "OR-M-KARCHER-KIRA-B-200": [
+      "karcher-kira-b-200"
+    ],
+    "OR-M-KARCHER-KIRA-CV-50": [
+      "karcher-kira-cv-50"
+    ],
+    "OR-M-KARCHER-KIRA-B-50": [
+      "karcher-kira-b-50"
+    ],
+    "OR-M-KEENON-DINERBOT-T10": [
+      "keenon-dinerbot-t10"
+    ],
+    "OR-M-UNITREE-GO2": [
+      "unitree-go2"
+    ],
+    "OR-M-DEEP-ROBOTICS-LITE3": [
+      "deep-robotics-lite3"
+    ],
+    "OR-M-AGIBOT-D1-PRO": [
+      "agibot-d1-pro"
+    ],
+    "OR-M-AGIBOT-D1-EDU": [
+      "agibot-d1-edu"
+    ],
+    "OR-M-GAUSIUM-DELIVERY-X1": [
+      "gausium-delivery-x1"
+    ],
+    "OR-M-ORIONSTAR-LUCKIBOT": [
+      "orionstar-luckibot"
+    ],
+    "OR-M-ORIONSTAR-GREETINGBOT-MINI": [
+      "orionstar-greetingbot-mini"
+    ],
+    "OR-M-AGIBOT-D1-ULTRA": [
+      "agibot-d1-ultra"
+    ],
+    "OR-M-LIONSBOT-R3-VAC": [
+      "lionsbot-r3-vac"
+    ],
+    "OR-M-KEENON-DINERBOT-T9-PRO": [
+      "keenon-dinerbot-t9-pro"
+    ],
+    "OR-M-PUDU-KETTYBOT": [
+      "pudu-kettybot"
+    ],
+    "OR-M-ORIONSTAR-LUCKIBOT-PRO": [
+      "orionstar-luckibot-pro"
+    ],
+    "OR-M-PUDU-HOLABOT": [
+      "pudu-holabot"
+    ],
+    "OR-M-TENNANT-X4-ROVR": [
+      "tennant-x4-rovr"
+    ],
+    "OR-M-PUDU-FLASHBOT": [
+      "pudu-flashbot"
+    ],
+    "OR-M-GAUSIUM-PHANTAS": [
+      "gausium-phantas"
+    ],
+    "OR-M-KEENON-BUTLERBOT-W3": [
+      "keenon-butlerbot-w3"
+    ],
+    "OR-M-LIONSBOT-R3-SCRUB": [
+      "lionsbot-r3-scrub"
+    ],
+    "OR-M-AGIBOT-C5": [
+      "agibot-c5"
+    ],
+    "OR-M-GAUSIUM-BEETLE": [
+      "gausium-beetle"
+    ],
+    "OR-M-GAUSIUM-SCRUBBER-50": [
+      "gausium-scrubber-50"
+    ],
+    "OR-M-AGIBOT-D1-MAX": [
+      "agibot-d1-max"
+    ],
+    "OR-M-NILFISK-LIBERTY-SC60": [
+      "nilfisk-liberty-sc60"
+    ],
+    "OR-M-AGIBOT-D1-MAXPRO": [
+      "agibot-d1-maxpro"
+    ],
+    "OR-M-GAUSIUM-SCRUBBER-75": [
+      "gausium-scrubber-75"
+    ],
+    "OR-M-PUDU-BELLABOT-PRO": [
+      "pudu-bellabot-pro"
+    ],
+    "OR-M-PUDU-FLASHBOT-MAX": [
+      "pudu-flashbot-max"
+    ],
+    "OR-M-NILFISK-LIBERTY-SC50": [
+      "nilfisk-liberty-sc50"
+    ],
+    "OR-M-GAUSIUM-VACUUM-40": [
+      "gausium-vacuum-40"
     ]
   },
   "other_robot_pages": [
@@ -8053,6 +8179,49 @@
     "/other-robots/workflows/warehouse/",
     "/other-robots/workflows/factory/",
     "/other-robots/workflows/hospitality/",
-    "/other-robots/workflows/home/"
+    "/other-robots/workflows/home/",
+    "/other-robots/families/underwater-robots/",
+    "/other-robots/models/chasing-m2-pro-max/",
+    "/other-robots/models/chasing-m2-pro/",
+    "/other-robots/models/chasing-m2-s/",
+    "/other-robots/models/avidbots-neo-2-multi-application/",
+    "/other-robots/models/avidbots-kas/",
+    "/other-robots/models/tennant-t7amr/",
+    "/other-robots/models/tennant-t16amr/",
+    "/other-robots/models/bear-servi-mini/",
+    "/other-robots/models/bear-servi/",
+    "/other-robots/models/karcher-kira-b-200/",
+    "/other-robots/models/karcher-kira-cv-50/",
+    "/other-robots/models/karcher-kira-b-50/",
+    "/other-robots/models/keenon-dinerbot-t10/",
+    "/other-robots/models/unitree-go2/",
+    "/other-robots/models/deep-robotics-lite3/",
+    "/other-robots/models/agibot-d1-pro/",
+    "/other-robots/models/agibot-d1-edu/",
+    "/other-robots/models/gausium-delivery-x1/",
+    "/other-robots/models/orionstar-luckibot/",
+    "/other-robots/models/orionstar-greetingbot-mini/",
+    "/other-robots/models/agibot-d1-ultra/",
+    "/other-robots/models/lionsbot-r3-vac/",
+    "/other-robots/models/keenon-dinerbot-t9-pro/",
+    "/other-robots/models/pudu-kettybot/",
+    "/other-robots/models/orionstar-luckibot-pro/",
+    "/other-robots/models/pudu-holabot/",
+    "/other-robots/models/tennant-x4-rovr/",
+    "/other-robots/models/pudu-flashbot/",
+    "/other-robots/models/gausium-phantas/",
+    "/other-robots/models/keenon-butlerbot-w3/",
+    "/other-robots/models/lionsbot-r3-scrub/",
+    "/other-robots/models/agibot-c5/",
+    "/other-robots/models/gausium-beetle/",
+    "/other-robots/models/gausium-scrubber-50/",
+    "/other-robots/models/agibot-d1-max/",
+    "/other-robots/models/nilfisk-liberty-sc60/",
+    "/other-robots/models/agibot-d1-maxpro/",
+    "/other-robots/models/gausium-scrubber-75/",
+    "/other-robots/models/pudu-bellabot-pro/",
+    "/other-robots/models/pudu-flashbot-max/",
+    "/other-robots/models/nilfisk-liberty-sc50/",
+    "/other-robots/models/gausium-vacuum-40/"
   ]
 }
