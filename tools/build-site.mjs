@@ -34,6 +34,7 @@ import { renderEvolutionCarousel } from './evolution-view.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { heroOrder, makerHeroLinks } from './robot-routes.mjs';
 import { homeTasks } from './other-robots-view.mjs';
+import { categoryIcon, taskIcon } from './icons.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
 // premium.whyhumanoid.com is set up as a custom domain.
@@ -219,7 +220,7 @@ function renderExploreByTask() {
   const tasks = homeTasks(JSON.parse(readFileSync(url, 'utf8'))).filter((t) => t.models + t.cases > 0);
   return `<section class="cats-sec" id="explore-by-task" aria-labelledby="tasks-h">
       <div class="cats-head"><h2 class="h2" id="tasks-h">Explore <em>by task</em></h2><p class="lbl">Robot models, documented cases and providers for each task, with sources and limits</p></div>
-      <ul class="catgrid">${tasks.map((t) => `<li><a href="${t.href}">${escHtml(t.label)}</a><p>${escHtml(t.text)}</p><span class="meta"><b>${t.models}</b> model${t.models === 1 ? '' : 's'} · <b>${t.cases}</b> case${t.cases === 1 ? '' : 's'}</span></li>`).join('')}</ul>
+      <ul class="navstrip">${tasks.map((t) => `<li><a href="${t.href}">${taskIcon(t.key, { size: 40 })}<span class="ns-t">${escHtml(t.label)}</span><span class="ns-d">${escHtml(t.text)}</span><span class="meta"><b>${t.models}</b> model${t.models === 1 ? '' : 's'} · <b>${t.cases}</b> case${t.cases === 1 ? '' : 's'}</span></a></li>`).join('')}</ul>
       <p class="lbl"><a href="/humanoids/">Compare humanoid robots</a> · <a href="/other-robots/">all Other Robots</a></p>
     </section>`;
 }
@@ -244,6 +245,39 @@ const PATHS_CSS = `<style>
 .path .pn{margin:0;font-size:13px;color:var(--bone-3)}
 .path .pa{margin:auto 0 0;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .path .soon{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px dashed var(--line-2,rgba(234,230,221,.22));font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--bone-2)}
+</style>`;
+// Home navigation (Javier, 1 Dec 2026): "Explore by task" is an open strip of task pictograms and "Browse the catalogue"
+// an icon-led directory with hairline rows, both on the page background (tools/icons.mjs). Scoped to .navstrip and
+// .navdir so no other block of the page is restyled.
+const NAV_CSS = `<style>
+.navstrip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+@media (min-width:600px){.navstrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.navstrip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 20px}}
+.navstrip li{min-width:0}
+.navstrip a{display:flex;flex-direction:column;align-items:flex-start;gap:5px;height:100%;box-sizing:border-box;min-height:44px;padding:10px 2px 14px;color:var(--bone);text-decoration:none;overflow-wrap:break-word}
+.navstrip .nav-ico{flex:none;width:40px;height:40px;margin-bottom:4px;color:var(--bone-2);transition:color .15s}
+.navstrip .ns-t{font-weight:600;font-size:16px;line-height:1.25;text-decoration:underline 1px transparent;text-underline-offset:5px}
+.navstrip .ns-d{color:var(--bone-2);font-size:var(--fs-small);line-height:1.4;flex:1}
+.navstrip a:hover .nav-ico,.navstrip a:focus-visible .nav-ico,.navstrip a:hover .ns-t,.navstrip a:focus-visible .ns-t{color:var(--amber-hi);text-decoration-color:currentColor}
+.navstrip a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.navdir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:36px;border-top:1px solid var(--line-2)}
+@media (min-width:700px){.navdir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.navdir{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.navdir li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;padding:16px 2px;border-bottom:1px solid var(--line-2);min-width:0}
+.navdir .nav-ico{width:32px;height:32px;color:var(--bone-2);margin-top:1px;transition:color .15s}
+.navdir .nd-b{display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:break-word}
+.navdir a{color:var(--bone);text-decoration:none;font-weight:600;font-size:17px;line-height:1.25}
+.navdir a::after{content:"";position:absolute;inset:0}
+.navdir a:focus-visible{outline:none}
+.navdir a:focus-visible::after{outline:2px solid var(--amber);outline-offset:-2px}
+.navdir li:hover .nav-ico,.navdir li:focus-within .nav-ico,.navdir a:hover,.navdir a:focus-visible{color:var(--amber-hi)}
+.navdir p{margin:0;color:var(--bone-2);font-size:14px;line-height:1.45}
+.navstrip .meta,.navdir .meta{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--bone-3)}
+.navstrip .meta b,.navdir .meta b{color:var(--bone-2);font-weight:500}
+.navdir .meta .sub{color:var(--amber)}
+.navdir .meta.fresh{font-size:11.5px}
+@media (max-width:599px){.navstrip a{padding:8px 0 12px;gap:4px}.navstrip .nav-ico{width:36px;height:36px;margin-bottom:2px}.navstrip .ns-t{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.navstrip .nav-ico,.navdir .nav-ico{transition:none}}
 </style>`;
 export function renderCategories(data) {
   const tabs = new Map((data.database?.tabs ?? []).map((t) => [t.id, t]));
@@ -279,10 +313,11 @@ export function renderCategories(data) {
     'other-robots': `workbook copy of ${copyOf('other-robots')}`,
     reports: reportsAtlas.snapshot?.checked_on ? `originals checked ${dmy(reportsAtlas.snapshot.checked_on)}` : null,
   };
-  const items = CATEGORIES.map((c) => `<li><a href="${c.path}">${escHtml(c.label)}</a><p>${escHtml(c.summary)}</p><span class="meta"><b>${count(c)}</b> ${unit[c.id]} · ${c.access === 'subscription' ? 'All listed free · <span class="sub">detail with the subscription</span>' : 'Free'}</span>${fresh[c.id] ? `<span class="meta fresh">${escHtml(fresh[c.id])}</span>` : ''}</li>`).join('');
+  const items = CATEGORIES.map((c) => `<li>${categoryIcon(c.id, { size: 32 })}<div class="nd-b"><a href="${c.path}">${escHtml(c.label)}</a><p>${escHtml(c.summary)}</p><span class="meta"><b>${count(c)}</b> ${unit[c.id]} · ${c.access === 'subscription' ? 'All listed free · <span class="sub">detail with the subscription</span>' : 'Free'}</span>${fresh[c.id] ? `<span class="meta fresh">${escHtml(fresh[c.id])}</span>` : ''}</div></li>`).join('');
   const reportsList = SERVICES.map((sv) => `<li><b>${escHtml(sv.name)}</b> (${sv.category === 'deployments' ? 'Deployments' : 'Components'}): ${escHtml(sv.summary)}</li>`).join('');
   return `<!-- categories:start -->
     ${PATHS_CSS}
+    ${NAV_CSS}
     <section class="paths-sec" id="paths" aria-labelledby="paths-h">
       <div class="cats-head"><h2 class="h2" id="paths-h">Two ways to <em>go further</em></h2><p class="lbl">Every category stays free to browse</p></div>
       <div class="paths">
@@ -301,7 +336,7 @@ export function renderCategories(data) {
 ${renderExploreByTask()}
     <section class="cats-sec" id="categories" aria-labelledby="cats-h">
       <div class="cats-head"><h2 class="h2" id="cats-h">Browse <em>the catalogue</em></h2><p class="lbl">Free to browse · Deployments and Components list every entry, with their detail in the subscription</p></div>
-      <ul class="catgrid">${items}</ul>
+      <ul class="navdir">${items}</ul>
       <p class="lbl">Also: <a href="/blog/">Blog</a> · <a href="/news/">News</a> · <a href="#database">browse every category as a table</a> · <a href="/companies/">every company</a> · <a href="/reports/deployment-records/">deployment records report</a> · <a href="/method/">method</a></p>
     </section>
     <!-- categories:end -->`;

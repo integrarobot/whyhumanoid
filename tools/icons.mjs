@@ -34,7 +34,7 @@ export const TASK_ICONS = Object.freeze({
   // Open book: teach, research and prototype.
   learn: p('M24 13c-5-4-12-4-18-2v27c6-2 13-2 18 2 5-4 12-4 18-2V11c-6-2-13-2-18 2z') + p('M24 13v27') + p('M11 18h8M11 24h8M29 18h8M29 24h8'),
   // A person with two speech bubbles.
-  interact: c(14, 21, 5) + p('M4 42c0-7 4-12 10-12s10 5 10 12') + p('M26 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 4v-4h-3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z') + p('M30 11h8M30 14h5') + p('M24 24h7a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v3l-3-3h-1'),
+  interact: c(14, 21, 5) + p('M4 42c0-7 4-12 10-12s10 5 10 12') + p('M26 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 4v-4h-3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z') + p('M30 11h8M30 14h5') + p('M31 26h11a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2v4l-4-4h-5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z') + p('M34 30h5'),
 });
 
 export const FAMILY_ICONS = Object.freeze({
@@ -47,7 +47,7 @@ export const FAMILY_ICONS = Object.freeze({
   // Service robot with a head and a tray held out.
   'service-robots': p('M17 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z') + p('M21 10.5h.01M27 10.5h.01') + p('M17 19h14l3 19H14z') + p('M33 24h10M36 24v-4h4v4') + p('M10 42h28'),
   // Quadruped with a sensor head.
-  'legged-inspection': p('M13 16h20a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4v-1a4 4 0 0 1 4-4z') + p('M37 18h4a2 2 0 0 1 2 2v1h-6') + p('M13 25l-3 8 3 8M18 25l2 8-3 8M29 25l-2 8 3 8M33 25l3 8-3 8'),
+  'legged-inspection': p('M13 16h20a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4v-1a4 4 0 0 1 4-4z') + p('M37 18h4a2 2 0 0 1 2 2v1h-6') + p('M13 25l-3 8 3 8M19 25l-3 8 3 8M28 25l3 8-3 8M34 25l3 8-3 8') + p('M11 41h3M17 41h3M29 41h3M35 41h3'),
   // Drone with a parcel slung below.
   'drones-delivery': p('M6 18h36M2 13h10M36 13h10M7 13v5M41 13v5') + p('M18 18h12v6H18z') + p('M24 24v5') + p('M18 29h12v11H18z') + p('M18 33h12'),
   // ROV frame with thrusters, a camera and its tether, over water.
@@ -62,7 +62,7 @@ export const CATEGORY_ICONS = Object.freeze({
   // A gear: the parts robots are built from.
   components: gear,
   // A network of providers.
-  integrators: c(10, 12, 4) + c(38, 12, 4) + c(24, 38, 4) + c(24, 22, 3) + p('M13 14.5l8.5 5.5M35 14.5l-8.5 5.5M24 25v9M13 15l9 20M35 15l-9 20'),
+  integrators: c(10, 12, 4) + c(38, 12, 4) + c(24, 38, 4) + c(24, 22, 3) + p('M13 14.5l8.5 5.5M35 14.5l-8.5 5.5M24 25v9M14 12h20M12.5 15.5l9.5 19M35.5 15.5l-9.5 19'),
   // Code brackets.
   software: p('M16 14L6 24l10 10M32 14l10 10-10 10M27 9l-6 30'),
   // A wireframe cube: simulated physics.
