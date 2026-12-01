@@ -47,6 +47,7 @@ import { routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls } from './editorial-view.mjs';
+import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, renderCasesPage, renderFamily, renderLanding, renderModelPage, renderModelProfile, renderModelsDirectory, renderProvidersPage, renderWorkflow } from './other-robots-view.mjs';
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
 import { readStore as readEditorialStore } from './editorial-model.mjs';
@@ -282,6 +283,7 @@ export function publicModel(registry = readRegistry()) {
     seenKeys.set(key, n);
     if (n > 1) key = `${key}#${n}`;
     const slug = slugFor(key, r.name, registry.other_robots?.[key], otherTaken);
+    if (RESERVED_SLUGS.includes(slug)) throw new Error(`Other Robots entry ${key}: slug ${slug} is reserved for the section's own pages`);
     otherTaken.add(slug);
     return { key, slug, path: `/other-robots/${slug}/`, name: r.name, url: r.url, description: r.description, list: r.list, row: r._row };
   });
@@ -1007,18 +1009,86 @@ ${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get
   return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: investmentHead(), tail: investmentTail(false), wide: true });
 }
 
-function otherRobotsCategory(model) {
+// Other Robots (Javier, 1 Dec 2026, phase 1): once the reviewed atlas is published (data/other-robots/atlas.json,
+// tools/export-other-robots.mjs), /other-robots/ is the task-led landing (tools/other-robots-view.mjs) and the legacy
+// list moves to /other-robots/archive/. Until then the page keeps the legacy list. Legacy entry pages keep their
+// addresses either way.
+let orCache;
+const orSnapshot = () => (orCache ??= existsSync(new URL('data/other-robots/atlas.json', root)) ? read('data/other-robots/atlas.json') : null);
+const orHead = () => `<link rel="stylesheet" href="/assets/other-robots.css?v=${assetVersion('assets/other-robots.css')}">\n`;
+const orTail = () => `\n<script src="/assets/other-robots.js?v=${assetVersion('assets/other-robots.js')}" defer></script>`;
+let orModelCache;
+function orModel(model, registry = readRegistry()) {
+  const snap = orSnapshot();
+  if (!snap) return null;
+  return (orModelCache ??= otherRobotsModel(snap, {
+    registry: registry.other_robot_atlas ?? {},
+    legacy: model.otherRobots.map((r) => ({ path: r.path, name: r.name, list: r.list })),
+    integratorName: (path) => model.integrators.providers.find((p) => model.providerCompany.get(p.id)?.path === path)?.name ?? null,
+  }));
+}
+const legacyCounts = (model) => ({ total: model.otherRobots.length, other: model.otherRobots.filter((r) => r.list === 'other_robot').length, edu: model.otherRobots.filter((r) => r.list === 'edubot').length });
+function otherRobotsArchive(model, { asCategory }) {
   const c = CATEGORIES_BY_ID.get('other-robots');
   const { meta } = model.directory('other-robots');
   const cols = [['Name', (r) => `<a href="${r.path}">${esc(r.name)}</a>`], ['Description as recorded', descr]];
   const lists = [['other_robot', 'Other robots'], ['edubot', 'Educational robots']];
-  const body = `${categoryHead(c, model)}
+  const tables = lists.map(([l, label]) => { const sel = model.otherRobots.filter((r) => r.list === l); return `<section><h2>${label} <span class="dim">(${sel.length})</span></h2>${dirTable(sel, cols)}</section>`; }).join('');
+  if (asCategory) {
+    const body = `${categoryHead(c, model)}
 <p>All ${counted(meta)}, free, each with its own page.</p>
-${lists.map(([l, label]) => { const sel = model.otherRobots.filter((r) => r.list === l); return `<section><h2>${label} <span class="dim">(${sel.length})</span></h2>${dirTable(sel, cols)}</section>`; }).join('')}
+${tables}
 <p class="meta">Snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}.</p>`;
-  return catPage(c, model, body, `${counted(meta)} non-humanoid, service and educational robots tracked by Why Humanoid?, free, each with its own page.`);
+    return catPage(c, model, body, `${counted(meta)} non-humanoid, service and educational robots tracked by Why Humanoid?, free, each with its own page.`);
+  }
+  const body = `${crumbs([['/', 'Why Humanoid?'], [OR_PATH, 'Other Robots'], [null, 'Archive']])}
+<article class="entity">
+<p class="kicker">Other Robots · archive</p>
+<h1>The earlier Other Robots list</h1>
+<p class="lede">All ${counted(meta)} of the earlier list, free, each at its own address: ${legacyCounts(model).other} general entries and ${legacyCounts(model).edu} educational robots, with their descriptions as recorded. Some name a maker, a project or a kit rather than a robot model. The researched models, cases and providers are on <a href="${OR_PATH}">Other Robots</a>.</p>
+${tables}
+<p class="meta">Snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}.</p>
+</article>`;
+  return page({ title: 'Other Robots archive: the earlier list of other and educational robots · Why Humanoid?', description: clip(`All ${counted(meta)} of the earlier Other Robots list: other robots and educational robots, each with its own page.`), path: OR_PATHS.archive, body, section: 'other-robots' });
 }
-
+function otherRobotsCategory(model) {
+  const m = orModel(model);
+  if (!m) return otherRobotsArchive(model, { asCategory: true });
+  const c = CATEGORIES_BY_ID.get('other-robots');
+  const head = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+<article class="entity orx">
+<p class="kicker">Category ${CATEGORIES.indexOf(c) + 1} of ${CATEGORIES.length}${accessBadge(c)}</p>
+<h1>Other Robots. <em>Automate today. Build towards humanoids.</em></h1>
+<p class="lede">Explore specialised robots, mobile manipulators and the systems that could work alongside humanoids. Compare tasks, deployment evidence and integration requirements to plan your next step.</p>`;
+  const body = renderLanding(m, { legacyCounts: legacyCounts(model), head });
+  return page({ title: 'Other Robots: specialised robots and mobile manipulators by task · Why Humanoid?', description: clip(`Specialised robots, mobile manipulators and systems that work alongside humanoids, by task: ${m.models.length} models, ${m.cases.length} cases and ${m.providers.length} providers with sources. Free.`), path: c.path, body: `${body}\n</article>`, section: c.id, head: orHead(), tail: orTail(), wide: true });
+}
+// The section's own pages once the atlas is published.
+function otherRobotsAtlasPages(model) {
+  const out = new Map();
+  const m = orModel(model);
+  if (!m) return out;
+  const wrap = (path, crumbsList, title, description, body, type = 'website') => out.set(`${path.slice(1)}index.html`, page({ title: `${title} · Why Humanoid?`, description: clip(description), path, type, section: 'other-robots', head: orHead(), tail: orTail(), wide: true, body: `${crumbs([['/', 'Why Humanoid?'], [OR_PATH, 'Other Robots'], ...crumbsList])}\n<article class="entity orx">\n${body}\n</article>` }));
+  out.set(`${OR_PATHS.archive.slice(1)}index.html`, otherRobotsArchive(model, { asCategory: false }));
+  for (const f of m.families) wrap(f.path, [[null, f.title]], `${f.title}: models, cases and providers`, `${f.title}: ${f.overview}`, renderFamily(m, f));
+  wrap(OR_PATHS.models, [[null, 'Models']], 'Other Robots models: specialised robots and mobile manipulators', `${m.models.length} researched robot models beyond humanoids, by task and family, with their sources.`, renderModelsDirectory(m));
+  wrap(OR_PATHS.cases, [[null, 'Cases']], 'Other Robots cases: documented uses of specialised robots', `${m.cases.length} cases of specialised robots from public sources, with status, who reports them and their limits.`, renderCasesPage(m));
+  wrap(OR_PATHS.providers, [[null, 'Providers']], 'Other Robots providers: makers, integrators and services', `${m.providers.length} providers of specialised robots by role, platform and territory as their sources state them.`, renderProvidersPage(m));
+  for (const x of m.models.filter((y) => y.kind === 'page')) wrap(x.path, [[OR_PATHS.models, 'Models'], [null, x.name]], `${x.name} by ${x.manufacturer}: tasks, cases and sources`, `${x.name} by ${x.manufacturer}: ${x.tasks.map((t) => t).join(', ')}; architecture, control, availability, cases and providers as the sources state them.`, renderModelPage(m, x), 'article');
+  for (const sc of m.scenarios) wrap(sc.path, [[`${OR_PATH}#workflows`, 'Workflows'], [null, sc.title]], `${sc.title}: ${sc.status} workflow`, `${sc.title}: task, robot or person, handoff, exception and oversight, step by step. ${sc.status === 'conceptual' ? 'A conceptual workflow, not a documented deployment.' : 'Documented by a related case.'}`, renderWorkflow(m, sc), 'article');
+  return out;
+}
+// A legacy entry page that already IS a researched model shows its profile; one that a model only names (often its
+// maker) points to the model's own page and says what kind of entry it is.
+function orEntryHtml(r, model) {
+  const m = orModel(model);
+  if (!m) return '';
+  const same = m.models.find((x) => x.kind === 'legacy' && x.path === r.path);
+  if (same) return renderModelProfile(m, same, { asSection: true });
+  const related = m.models.filter((x) => x.legacyEntry?.path === r.path);
+  if (!related.length) return '';
+  return `<section class="orx-sec"><h2>Researched models</h2><p>This entry is kept as recorded in the earlier list; it may name a maker, a project or a family rather than one model. Researched model profiles that relate to it: ${related.map((x) => `<a href="${esc(x.path)}">${esc(x.name)}</a>`).join(', ')}.</p></section>`;
+}
 function otherRobotPage(r, model) {
   const label = r.list === 'edubot' ? 'Educational robot' : 'Other robot';
   const summary = nz(r.description) ? `${r.label}: ${r.description}` : `${r.label} is in the Other Robots category of Why Humanoid?.`;
@@ -1028,9 +1098,9 @@ function otherRobotPage(r, model) {
 <h1>${esc(r.name)}</h1>
 <p class="lede">${nz(r.description) ? text(r.description) : '<span class="na">No description recorded.</span>'}</p>
 <section><h2>Key facts</h2>${kv([['List', esc(label)], ['Website', nz(r.url) ? ext(r.url) : '<span class="na">Not recorded</span>']])}</section>
-<p class="meta">As recorded in the Other Robots list, data as of ${esc(String(model.previewSnapshot).slice(0, 10))}. Free.</p>
+${orEntryHtml(r, model)}<p class="meta">As recorded in the Other Robots list, data as of ${esc(String(model.previewSnapshot).slice(0, 10))}. Free.</p>
 </article>`;
-  return page({ title: `${r.label}: ${label.toLowerCase()} · Why Humanoid?`, description: clip(summary), path: r.path, body, type: 'article', section: 'other-robots' });
+  return page({ title: `${r.label}: ${label.toLowerCase()} · Why Humanoid?`, description: clip(summary), path: r.path, body, type: 'article', section: 'other-robots', head: orEntryHtml(r, model) ? orHead() : '' });
 }
 
 // ---------- Reports (Javier, 23 Nov 2026): Why Humanoid? analyses and a reviewed catalogue of external reports ----------
@@ -1305,8 +1375,9 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot())];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model)];
 }
+const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 function sitemap(model) {
   const lastmod = String(model.snapshot).slice(0, 10);
   const urls = sitemapUrls(model);
@@ -1362,6 +1433,7 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of benchmarkProfilePages()) files.set(f, html);
   files.set('investment/index.html', investmentCategory(model));
   files.set('other-robots/index.html', otherRobotsCategory(model));
+  for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
   files.set('reports/index.html', reportsCategory(model));
   for (const r of REPORTS) files.set(`${reportPath(r).slice(1)}index.html`, externalReportPage(r));
   files.set('subscribe/index.html', subscribePage(model));
@@ -1400,6 +1472,11 @@ export function buildPages(registry = readRegistry()) {
   // Benchmark profiles (30 Nov 2026): append-only; a withdrawn profile keeps answering with a retired page.
   next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths()])];
   next.safety = [...new Set([...(registry.safety ?? []), ...safetyPaths(safetySnapshot())])];
+  // Other Robots atlas (1 Dec 2026): model and workflow slugs per OR id, and every section page, append-only.
+  next.other_robot_atlas = Object.fromEntries(Object.entries(registry.other_robot_atlas ?? {}).map(([id, v]) => [id, [...v]]));
+  const orm = orModel(model, registry);
+  for (const x of [...(orm?.models ?? []).filter((y) => y.kind === 'page'), ...(orm?.scenarios ?? [])]) { const id = x.model_id ?? x.scenario_id; (next.other_robot_atlas[id] ??= []).includes(x.slug) || next.other_robot_atlas[id].push(x.slug); }
+  next.other_robot_pages = [...new Set([...(registry.other_robot_pages ?? []), ...orAtlasPaths(model)])];
   for (const rb of model.robots) { const s = rb.path.split('/')[2]; (next.robots[rb.id] ??= []).includes(s) || next.robots[rb.id].push(s); }
   for (const c of model.companies) {
     const e = (next.companies[c.id] ??= { slugs: [], robots: [], organization_ids: [] });
@@ -1478,6 +1555,7 @@ export function buildPages(registry = readRegistry()) {
   for (const path of next.wiki) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'wiki article'));
   for (const path of next.benchmarks) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'benchmark profile'));
   for (const path of next.safety) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'safety page'));
+  for (const path of next.other_robot_pages) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'other robot'));
   for (const key of Object.keys(moves)) if (otherByKey.has(key)) throw new Error(`other-robots move ${key}: the entry is still listed in Other Robots`);
   return { files, registry: next, model };
 }

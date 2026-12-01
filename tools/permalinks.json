@@ -7916,5 +7916,7 @@
   "safety": [
     "/deployments/safety/",
     "/deployments/safety/agility/"
-  ]
+  ],
+  "other_robot_atlas": {},
+  "other_robot_pages": []
 }
