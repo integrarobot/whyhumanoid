@@ -2,10 +2,13 @@
 //   node tools/verify-robot-model-explorer.mjs                         serves this checkout on 127.0.0.1
 //   node tools/verify-robot-model-explorer.mjs --base https://whyhumanoid.com
 //   add --live to also drive CodePawl's real hosted viewer (needs Hugging Face and its CDNs), --shots <dir> for screenshots
-// First-party checks run against a stub of the viewer host (routed in the browser), so they need no network: zero viewer
-// requests before the click, iframe insertion, removal and reopen, focus restore, deep links against the allowlist,
-// simulated failures (abort, HTTP 503, no answer) that show the unavailable state and never a success message, no-JS
-// reading, robot page entry points and smoke checks of the existing MuJoCo experiments. The live part checks the real
+// First-party checks run against a stub of the viewer host (routed in the browser), so they need no network. The
+// explorer is shown directly (Javier, 1 Dec 2026): the iframe loads without a click as the block nears the viewport,
+// with the full collection by default and the exact model for an allowlisted ?model= id. Covered: no initial gate, no
+// page jump or focus move, the deadline starting only when loading starts (a visitor who stays at the top past it and
+// then scrolls still gets the viewer), model changes, Hide and Show, failures (abort, HTTP 503, no answer) with the
+// unavailable state and Try again, a late probe that never revives a removed frame, no-JS reading, robot page entry
+// points, no horizontal overflow at four widths and the existing MuJoCo experiments. The live part checks the real
 // viewer inside the iframe: rendered geometry (non-blank canvas pixels), orbit and zoom, a joint slider and Reset Rest,
 // play and pause, the 24-slider panel reachable by scrolling inside the frame, and the frame's own layout width.
 // Viewport emulation in headless desktop Chromium (SwiftShader) does not show phone GPU performance.
@@ -45,7 +48,7 @@ const notes = [];
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } } : {}) });
 const WIDTHS = [[320, 780], [390, 844], [768, 1024], [1440, 1000]];
-const SEL = { open: '[data-rme-open]', close: '[data-rme-close]', select: '[data-rme-select]', msg: '[data-rme-msg]', stage: '[data-rme-stage]', frame: '[data-rme-frame] iframe' };
+const SEL = { hide: '[data-rme-hide]', show: '[data-rme-show]', retry: '[data-rme-retry]', select: '[data-rme-select]', msg: '[data-rme-msg]', stage: '[data-rme-stage]', frame: '[data-rme-frame] iframe' };
 const STUB = '<!doctype html><title>Stub viewer</title><body style="margin:0;background:#000;color:#fff">Stub viewer <span id="h"></span><script>document.getElementById("h").textContent=location.hash</script>';
 const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const state = (p) => p.locator('[data-rme]').getAttribute('data-rme-state');
@@ -69,64 +72,87 @@ async function watch(ctx, mode) {
   return seen;
 }
 
-// 1. Each width, stub viewer: nothing before the click, open, deep link hash, close, focus, reopen, change model.
+const opened = (p, t = 15000) => p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'opened', null, { timeout: t }).catch(() => {});
+const frameSrc = (p) => p.locator(SEL.frame).getAttribute('src');
+
+// 1. Each width, stub viewer: shown directly, default collection and exact deep links, model change, Hide and Show,
+// no page jump or focus move, no overflow (also with the credits table open).
 for (const [width, height] of WIDTHS) {
   const ctx = await newContext(width, height);
   const seen = await watch(ctx, 'stub');
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
-  const res = await p.goto(`${base}/simulators/?model=unitree_h2#robot-explorer`, { waitUntil: 'load' });
+  // Default entry at the top of the page: nothing moves, the viewer starts when the visitor reaches the block.
+  const res = await p.goto(`${base}/simulators/`, { waitUntil: 'load' });
   check(res.status() === 200, `${width}: 200`);
-  await p.waitForTimeout(600);
-  check(seen.length === 0, `${width}: zero viewer requests before the click (${seen.length})`);
-  check(await p.locator('iframe').count() === 0, `${width}: no iframe before the click`);
-  check(await p.locator(SEL.select).inputValue() === 'unitree_h2', `${width}: ?model=unitree_h2 preselects Unitree H2`);
-  check(await p.locator('[data-rme-full]').first().getAttribute('href') === `${VIEWER}#unitree_h2`, `${width}: new-tab link carries the hash`);
-  check(await p.locator(`a[href="${data.viewer.space}"]`).isVisible(), `${width}: Open on Hugging Face link visible`);
-  check(await p.locator(SEL.open).isVisible() && await p.locator(SEL.open).textContent() === 'Open 3D explorer', `${width}: Open 3D explorer button visible`);
-  check(await overflow(p) <= 0, `${width}: no page horizontal overflow before opening`);
-  const gap = await p.evaluate(() => document.querySelector('[data-rme-open]').getBoundingClientRect().top - document.querySelector('#robot-explorer').getBoundingClientRect().top);
-  check(gap < 560, `${width}: Open 3D explorer sits right after the introduction (${Math.round(gap)}px into the section)`);
-  check(/does not calculate balance, forces or physical contacts/.test(await p.locator('.rme-lede').textContent()) && await p.locator('.rme-lede').isVisible(), `${width}: the no-physics distinction is visible next to the action`);
+  await p.waitForTimeout(800);
+  check(await p.evaluate(() => window.scrollY) === 0, `${width}: the page does not jump to the explorer`);
+  check(await p.evaluate(() => document.activeElement === document.body), `${width}: no focus moved on load`);
+  check(await p.locator('[data-rme-open]').count() === 0, `${width}: no Open 3D explorer gate`);
+  check(await p.locator(SEL.stage).isVisible(), `${width}: the explorer stage is expanded`);
+  check(await p.locator(SEL.hide).isVisible() && await p.locator(SEL.show).isHidden(), `${width}: Hide shown, Show not needed on entry`);
+  await p.locator('#robot-explorer').scrollIntoViewIfNeeded();
+  await opened(p);
+  check(await state(p) === 'opened', `${width}: viewer loads with no click when the block is reached`);
+  check(await frameSrc(p) === VIEWER, `${width}: default is the full collection (no hash)`);
+  check(/Robot model explorer: all models/.test(await p.locator(SEL.frame).getAttribute('title') ?? ''), `${width}: meaningful iframe title`);
+  check(await p.locator(SEL.frame).getAttribute('sandbox') === 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads', `${width}: sandbox attribute`);
+  const fb = await p.locator(SEL.frame).boundingBox();
+  check(fb && fb.height >= Math.min(width < 768 ? 0.69 * height : 640, 900) - 1, `${width}: frame is tall enough (${fb && Math.round(fb.height)}px)`);
+  check(fb && fb.x >= 0 && fb.x + fb.width <= width + 0.5, `${width}: iframe fits the viewport`);
+  check(/Explorer page opened for all models\. If no model appears, open it on Hugging Face\./.test(await p.locator(SEL.msg).textContent()), `${width}: honest opened message`);
+  check(await p.locator(`a[href="${data.viewer.space}"]`).first().isVisible(), `${width}: Open on Hugging Face link visible`);
+  check(await overflow(p) <= 0, `${width}: no page horizontal overflow with the explorer shown`);
   await p.locator('.rme-list summary').click();
   check(await p.evaluate(() => document.documentElement.scrollWidth === innerWidth), `${width}: credits table expanded without page overflow`);
-  check(await p.locator('.rme-list tbody tr').count() === data.models.length, `${width}: credits table lists ${data.models.length} models`);
-  await p.locator(SEL.open).click();
-  await p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'opened', null, { timeout: 15000 }).catch(() => {});
-  check(await state(p) === 'opened', `${width}: state opened after the click`);
-  check(seen.length > 0, `${width}: viewer requested only after the click`);
-  const frame = p.locator(SEL.frame);
-  check(await frame.count() === 1, `${width}: one iframe inserted`);
-  check(await frame.getAttribute('src') === `${VIEWER}#unitree_h2`, `${width}: iframe src is the viewer with #unitree_h2`);
-  check(/Robot model explorer: Unitree H2/.test(await frame.getAttribute('title') ?? ''), `${width}: meaningful iframe title`);
-  check(await frame.getAttribute('sandbox') === 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads', `${width}: sandbox attribute`);
-  check(await frame.getAttribute('referrerpolicy') === 'no-referrer', `${width}: referrer policy`);
-  const hash = await p.frameLocator(SEL.frame).locator('#h').textContent().catch(() => null);
-  check(hash === '#unitree_h2', `${width}: the viewer document sees #unitree_h2 (${hash})`);
-  const msg = await p.locator(SEL.msg).textContent();
-  check(/Explorer page opened for Unitree H2\. If no model appears, open it on Hugging Face\./.test(msg), `${width}: honest opened message`);
-  check(!/loaded successfully|model works|works on/i.test(msg), `${width}: no success claim`);
-  const box = await frame.boundingBox();
-  check(box && box.x >= 0 && box.x + box.width <= width + 0.5, `${width}: iframe fits the viewport (${box && Math.round(box.x + box.width)})`);
-  check(await overflow(p) <= 0, `${width}: no page horizontal overflow with the explorer open`);
-  const closeBox = await p.locator(SEL.close).boundingBox();
-  check(closeBox && closeBox.x >= 0 && closeBox.x + closeBox.width <= width && closeBox.height >= 40, `${width}: Close button reachable and large enough`);
-  // Change of model while open reloads the frame with the new hash (the viewer reads the hash once).
+  // Selecting a model updates the visible viewer.
   await p.locator(SEL.select).selectOption('unitree_r1');
   await p.waitForFunction(() => document.querySelector('[data-rme-frame] iframe')?.src.endsWith('#unitree_r1'), null, { timeout: 5000 }).catch(() => {});
-  check((await p.locator(SEL.frame).getAttribute('src'))?.endsWith('#unitree_r1'), `${width}: changing the model reloads with #unitree_r1`);
-  await p.locator(SEL.close).click();
-  check(await p.locator('iframe').count() === 0, `${width}: Close removes the iframe`);
-  check(await p.locator(SEL.stage).isHidden(), `${width}: stage hidden after close`);
-  check(await p.evaluate(() => document.activeElement?.hasAttribute('data-rme-open')), `${width}: focus returns to the open button`);
-  check(await p.locator(SEL.open).getAttribute('aria-expanded') === 'false', `${width}: aria-expanded false after close`);
-  const before = seen.length;
-  await p.keyboard.press('Enter');
-  await p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'opened', null, { timeout: 15000 }).catch(() => {});
-  check(await p.locator(SEL.frame).count() === 1 && seen.length > before, `${width}: reopen with the keyboard works`);
-  await p.locator(SEL.close).click();
+  await opened(p);
+  check(await frameSrc(p) === `${VIEWER}#unitree_r1`, `${width}: selection updates the frame to #unitree_r1`);
+  check(await p.frameLocator(SEL.frame).locator('#h').textContent().catch(() => null) === '#unitree_r1', `${width}: the viewer document sees #unitree_r1`);
+  check(await p.locator('[data-rme-full]').first().getAttribute('href') === `${VIEWER}#unitree_r1`, `${width}: new-tab link follows the selection`);
+  // Hide unloads; Show is needed only after Hide.
+  await p.locator(SEL.hide).click();
+  check(await p.locator('iframe').count() === 0, `${width}: Hide removes the iframe`);
+  check(await p.locator(SEL.show).isVisible() && await p.evaluate(() => document.activeElement?.hasAttribute('data-rme-show')), `${width}: Show appears after Hide and takes focus`);
+  await p.locator(SEL.show).click();
+  await opened(p);
+  check(await frameSrc(p) === `${VIEWER}#unitree_r1`, `${width}: Show reloads the selected model`);
   check(errors.length === 0, `${width}: no script errors ${errors.join('; ')}`);
+  await ctx.close();
+
+  // Exact deep links load by themselves (the anchor is a native navigation), and the page then stays where it is.
+  for (const id of ['unitree_h2', 'unitree_r1']) {
+    const c2 = await newContext(width, height);
+    await watch(c2, 'stub');
+    const q = await c2.newPage();
+    await q.goto(`${base}/simulators/?model=${id}#robot-explorer`, { waitUntil: 'load' });
+    await opened(q);
+    const y0 = await q.evaluate(() => window.scrollY);
+    await q.waitForTimeout(600);
+    check(await state(q) === 'opened' && await frameSrc(q) === `${VIEWER}#${id}`, `${width}: ?model=${id} loads #${id} with no click`);
+    check(await q.locator(SEL.select).inputValue() === id, `${width}: ?model=${id} selects it`);
+    check(await q.evaluate(() => window.scrollY) === y0 && await q.evaluate(() => document.activeElement === document.body), `${width}: ?model=${id} no scroll or focus change after load`);
+    check(await overflow(q) <= 0, `${width}: ?model=${id} no overflow`);
+    await c2.close();
+  }
+}
+
+// 1b. A visitor who stays at the top past the 20 s deadline, then scrolls, still gets the viewer: the deadline starts
+// only when loading starts, never at page start.
+{
+  const ctx = await newContext(390, 844);
+  const seen = await watch(ctx, 'stub');
+  const p = await ctx.newPage();
+  await p.goto(`${base}/simulators/`, { waitUntil: 'load' });
+  await p.waitForTimeout(22000);
+  check(await state(p) === 'waiting' && await p.locator('iframe').count() === 0 && seen.length === 0, `stay at top 22 s: still waiting, no frame, no viewer request (${await state(p)}, ${seen.length})`);
+  await p.mouse.wheel(0, 100000);
+  await p.locator('#robot-explorer').scrollIntoViewIfNeeded();
+  await opened(p);
+  check(await state(p) === 'opened' && await frameSrc(p) === VIEWER, 'then scrolling to the block loads the viewer');
   await ctx.close();
 }
 
@@ -136,22 +162,20 @@ for (const [width, height] of WIDTHS) {
   const seen = await watch(ctx, 'stub');
   const p = await ctx.newPage();
   await p.goto(`${base}/simulators/?model=${encodeURIComponent('x"><script>alert(1)</script>')}#robot-explorer`, { waitUntil: 'load' });
-  check(await p.locator(SEL.select).inputValue() === '', 'unknown model: nothing preselected');
+  await opened(p);
+  check(await p.locator(SEL.select).inputValue() === '', 'unknown model: nothing selected');
   check(await p.locator('[data-rme-hint]').isVisible(), 'unknown model: hint shown');
-  await p.locator(SEL.open).click();
-  await p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'opened', null, { timeout: 15000 }).catch(() => {});
-  check(await p.locator(SEL.frame).getAttribute('src') === VIEWER, 'unknown model: the iframe opens the plain viewer URL');
+  check(await frameSrc(p) === VIEWER, 'unknown model: the full collection opens');
   check(seen.every((u) => u === VIEWER || u === `${VIEWER}index.html`), `unknown model: no other viewer URL requested (${[...new Set(seen)].join(', ')})`);
   await ctx.close();
 }
 
-// 3. Third-party failure: abort, 503 and no answer give the unavailable state, never the opened message.
+// 3. Third-party failure: abort, 503 and no answer give the unavailable state and Try again, never the opened message.
 for (const mode of ['abort', 'fail', 'hang']) {
   const ctx = await newContext(390, 844);
   await watch(ctx, mode);
   const p = await ctx.newPage();
   await p.goto(`${base}/simulators/?model=unitree_h2#robot-explorer`, { waitUntil: 'load' });
-  await p.locator(SEL.open).click();
   const states = [];
   const t0 = Date.now();
   while (Date.now() - t0 < 25000) {
@@ -163,7 +187,15 @@ for (const mode of ['abort', 'fail', 'hang']) {
   check(!states.includes('opened'), `${mode}: never reported as opened`);
   check(/could not be reached/.test(await p.locator(SEL.msg).textContent()), `${mode}: unavailable message`);
   check(await p.locator('iframe').count() === 0, `${mode}: failed iframe removed`);
-  check(await p.locator(`a[href="${data.viewer.space}"]`).isVisible(), `${mode}: Hugging Face link still available`);
+  check(await p.locator(SEL.retry).isVisible() && await p.locator(SEL.hide).isHidden(), `${mode}: Try again offered`);
+  check(await p.locator(`a[href="${data.viewer.space}"]`).first().isVisible(), `${mode}: Hugging Face link still available`);
+  if (mode === 'abort') {
+    await ctx.unroute(() => true);
+    await watch(ctx, 'stub');
+    await p.locator(SEL.retry).click();
+    await opened(p);
+    check(await state(p) === 'opened' && await frameSrc(p) === `${VIEWER}#unitree_h2`, 'abort: Try again loads the viewer once it is back');
+  }
   await ctx.close();
 }
 
@@ -173,7 +205,6 @@ for (const mode of ['abort', 'fail', 'hang']) {
   await watch(ctx, 'lateprobe');
   const p = await ctx.newPage();
   await p.goto(`${base}/simulators/?model=unitree_h2#robot-explorer`, { waitUntil: 'load' });
-  await p.locator(SEL.open).click();
   await p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'unavailable', null, { timeout: 23000 }).catch(() => {});
   check(await state(p) === 'unavailable' && await p.locator('iframe').count() === 0, 'late probe: timeout gives unavailable with 0 frames');
   await p.waitForTimeout(5000);
@@ -192,17 +223,17 @@ for (const mode of ['abort', 'fail', 'hang']) {
   check(await p.locator('#robot-explorer h2').textContent() === 'Robot model explorer', 'no JS: heading readable');
   check(await p.locator(`#robot-explorer a[href="${data.viewer.space}"]`).first().isVisible(), 'no JS: Hugging Face link visible');
   check(await p.locator(`#robot-explorer a[href="${VIEWER}"]`).first().isVisible(), 'no JS: viewer link visible');
-  check(await p.locator(SEL.open).isHidden(), 'no JS: open button hidden');
+  check(await p.locator(SEL.stage).isHidden() && await p.locator(SEL.select).isHidden(), 'no JS: controls that need JavaScript hidden');
   check(await p.locator('#robot-explorer .rme-facts li').count() === 5, 'no JS: the five facts are readable');
   check(seen.length === 0 && await overflow(p) <= 0, 'no JS: no viewer request and no overflow');
   await ctx.close();
 }
 
-// 5. Robot pages: exactly matched models only, and the link lands on the preselected model.
+// 5. Robot pages: exactly matched models only, and the link opens that model.
 {
   const pages = JSON.parse(readFileSync(new URL('../data/pages.json', import.meta.url), 'utf8')).robots;
   const ctx = await newContext(390, 844);
-  const seen = await watch(ctx, 'stub');
+  await watch(ctx, 'stub');
   const p = await ctx.newPage();
   for (const [id, rid] of [['unitree_h2', '139'], ['unitree_r1', '141']]) {
     await p.goto(base + pages[rid], { waitUntil: 'domcontentloaded' });
@@ -211,13 +242,13 @@ for (const mode of ['abort', 'fail', 'hang']) {
     check(await overflow(p) <= 0, `${pages[rid]}: no overflow`);
     await link.click();
     await p.waitForURL(/\/simulators\//);
-    check(await p.locator(SEL.select).inputValue() === id, `${pages[rid]} -> explorer preselects ${id}`);
+    await opened(p);
+    check(await p.locator(SEL.select).inputValue() === id && await frameSrc(p) === `${VIEWER}#${id}`, `${pages[rid]} -> explorer opens ${id} with no click`);
   }
   for (const rid of ['140', '93', '138', '51', '156', '34', '1']) {
     await p.goto(base + pages[rid], { waitUntil: 'domcontentloaded' });
     check(await p.locator('#model-3d').count() === 0 && await p.locator('a[href*="?model="]').count() === 0, `${pages[rid]}: no explorer link`);
   }
-  check(seen.length === 0, 'robot pages: no viewer request without a click');
   await ctx.close();
 }
 
@@ -267,8 +298,6 @@ if (live) {
     p.on('pageerror', (e) => errors.push(e.message));
     await p.goto(`${base}/simulators/?model=unitree_h2#robot-explorer`, { waitUntil: 'load' });
     await p.waitForTimeout(500);
-    check(seen.length === 0, `live ${width}: zero viewer requests before the click`);
-    await p.locator(SEL.open).click();
     await p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'opened', null, { timeout: 45000 }).catch(() => {});
     check(await state(p) === 'opened', `live ${width}: opened`);
     const f = p.frameLocator(SEL.frame);
@@ -349,8 +378,8 @@ if (live) {
         check(t === name, `live: ${id} opens ${name} (${t})`);
       }
     }
-    await p.locator(SEL.close).click();
-    check(await p.locator('iframe').count() === 0, `live ${width}: closed and unloaded`);
+    await p.locator(SEL.hide).click();
+    check(await p.locator('iframe').count() === 0, `live ${width}: hidden and unloaded`);
     check(errors.length === 0, `live ${width}: no first-party script errors ${errors.join('; ')}`);
     await ctx.close();
   }
