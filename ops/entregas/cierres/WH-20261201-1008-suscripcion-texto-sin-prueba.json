@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261201-1008-suscripcion-texto-sin-prueba",
+  "tarea": "Retirar No free trial de What the subscription includes",
+  "origen": "Javier",
+  "fecha": "2026-12-01T10:08:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Frase retirada de la fila Price y de su generador."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Página",
+      "url": "https://whyhumanoid.com/subscribe/#data"
+    },
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/307"
+    }
+  ],
+  "despliegue": [
+    "PR 307 fusionada en ad8d2901f672d5e01a424c197d127052bf52fff6; CI 46610506912 y Pages 46611342160 correctos."
+  ],
+  "verificaciones": [
+    "Generación reproducible y diff limitados a la frase.",
+    "HTTP público 200: fila Price correcta, sin la frase y con las dos cuadrículas conservadas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna: corrección publicada y verificada."
+}

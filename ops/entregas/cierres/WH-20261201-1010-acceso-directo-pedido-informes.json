@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261201-1010-acceso-directo-pedido-informes",
+  "tarea": "Abrir Order a report directamente en el encargo de informes",
+  "origen": "Javier",
+  "fecha": "2026-12-01T10:10:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Vista de informes con acceso contextual y selector directo; sin promoción de suscripción en esa ruta.",
+    "Retorno al encargo tras el enlace de acceso en otra pestaña del mismo navegador."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Encargo",
+      "url": "https://whyhumanoid.com/app/#reports"
+    },
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/310"
+    }
+  ],
+  "despliegue": [
+    "PR 310 fusionada en 83649df7fc29f71ccd46012bc16b1cf685c84069; CI 46612592649 y Pages 46613416894 correctos."
+  ],
+  "verificaciones": [
+    "Aplicación generada reproducible, guardia pública y verificador ampliado correctos.",
+    "Cinco escenarios locales de Chrome correctos: móvil, escritorio, visitante, sesión simulada y retorno por correo en otra pestaña; sin pagos ni correos reales.",
+    "Chrome público: clic real desde Deployments a 390 y 1440 píxeles, vista de informes correcta, acceso enfocable y regreso al catálogo, sin desbordamientos ni errores."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna: corrección publicada y verificada."
+}
