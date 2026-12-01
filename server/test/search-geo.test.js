@@ -8,7 +8,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { DATASETS_BY_ID } from '../src/datasets.js';
 import { upsertStripeEntitlement } from '../src/entitlements.js';
 import { parseQuery } from '../src/search/index.js';
-import { COUNTRY_GEO, GEO_ALIASES, TERRITORY_GEO, countriesIn, reportRegions } from '../src/search/geo.js';
+import { COUNTRY_GEO, GEO_ALIASES, TERRITORY_GEO, countriesIn, integratorInRegion, reportRegions } from '../src/search/geo.js';
 import { COUNTRY_KEYS, COUNTRY_SLUGS } from '../src/search/vocabulary.js';
 import { TERRITORIES, NO_TERRITORY } from '../src/integrators/catalogue.js';
 import atlas from '../../data/reports/atlas.json' with { type: 'json' };
@@ -154,5 +154,14 @@ test('Reports: a finding matches by its geography field; Global matches no regio
   assert.equal((await get('Asia')).total, expect('asia'));
   assert.ok(expect('asia') > 0 && expect('north_america') > 0);
   assert.deepEqual(reportRegions('Global', COUNTRY_KEYS), []);
-  assert.deepEqual(reportRegions('China vs United States', COUNTRY_KEYS).sort(), ['americas', 'asia', 'north_america']);
+  assert.deepEqual(reportRegions('China vs United States', COUNTRY_KEYS).sort(), ['americas', 'asia', 'north_america', 'northern_america']);
+});
+
+test('recorded Americas and EU abbreviations match; Mexico belongs to North America, not Northern America', () => {
+  for (const value of ['Americas', 'América']) assert.deepEqual(reportRegions(value, COUNTRY_KEYS), ['americas'], value);
+  for (const value of ['EU', 'UE']) assert.deepEqual(reportRegions(value, COUNTRY_KEYS), ['eu'], value);
+  assert.deepEqual(parseQuery('Northern America').map(t => t.geo), ['northern_america']);
+  assert.ok(integratorInRegion({ service_coverage: 'Mexico' }, 'north_america'));
+  assert.ok(integratorInRegion({ service_coverage: 'Mexico' }, 'latin_america'));
+  assert.ok(!integratorInRegion({ service_coverage: 'Mexico' }, 'northern_america'));
 });
