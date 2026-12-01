@@ -5,9 +5,9 @@
 // Convention (documented, not guessed):
 // - Continents and sub-regions follow the UN M49 standard (https://unstats.un.org/unsd/methodology/m49/).
 //   Transcontinental cases as M49 places them: Russia in Eastern Europe (Europe), Türkiye and Israel in Western Asia
-//   (Asia). Taiwan and Hong Kong in Eastern Asia. "North America" is M49 Northern America (United States, Canada,
-//   Bermuda, Greenland, Saint Pierre and Miquelon); Mexico is Central America, so it is in the Americas and Latin
-//   America, not North America. "South America" is the M49 sub-region; "Latin America" is M49 Latin America and the
+//   (Asia). Taiwan and Hong Kong in Eastern Asia. North America (003) includes Northern America (021), Central
+//   America (013) and the Caribbean (029), so Mexico is in North America and Latin America. Northern America is a
+//   separate, narrower grouping. "South America" is the M49 sub-region; "Latin America" is M49 Latin America and the
 //   Caribbean.
 // - The European Union is a separate grouping: the 27 member states
 //   (https://european-union.europa.eu/principles-countries-history/eu-countries_en). The United Kingdom, Norway,
@@ -31,7 +31,7 @@ export const GEO_SOURCES = Object.freeze({
 // Every country of the search vocabulary (server/src/search/vocabulary.js slugs) with its M49 region, sub-region and EU
 // membership. A test fails if a vocabulary country has no entry here.
 export const COUNTRY_GEO = Object.freeze({
-  united_states: ['americas', 'north_america'], canada: ['americas', 'north_america'],
+  united_states: ['americas', 'north_america', 'northern_america'], canada: ['americas', 'north_america', 'northern_america'],
   brazil: ['americas', 'south_america', 'latin_america'], uruguay: ['americas', 'south_america', 'latin_america'],
   united_kingdom: ['europe'], switzerland: ['europe'], norway: ['europe'], russia: ['europe'],
   germany: ['europe', 'eu'], france: ['europe', 'eu'], sweden: ['europe', 'eu'], finland: ['europe', 'eu'], italy: ['europe', 'eu'],
@@ -51,8 +51,8 @@ export const TERRITORY_GEO = Object.freeze({
   finland: ['europe', 'eu'], poland: ['europe', 'eu'], romania: ['europe', 'eu'], europe: ['europe'], italy: ['europe', 'eu'],
   'united-kingdom': ['europe'], ireland: ['europe', 'eu'], netherlands: ['europe', 'eu'], belgium: ['europe', 'eu'],
   switzerland: ['europe'], austria: ['europe', 'eu'], czechia: ['europe', 'eu'], sweden: ['europe', 'eu'], denmark: ['europe', 'eu'],
-  norway: ['europe'], 'united-states': ['americas', 'north_america'], canada: ['americas', 'north_america'],
-  mexico: ['americas', 'latin_america'], 'north-america': ['americas', 'north_america'], china: ['asia'], 'south-korea': ['asia'],
+  norway: ['europe'], 'united-states': ['americas', 'north_america', 'northern_america'], canada: ['americas', 'north_america', 'northern_america'],
+  mexico: ['americas', 'north_america', 'latin_america'], 'north-america': ['americas', 'north_america'], china: ['asia'], 'south-korea': ['asia'],
   singapore: ['asia'], japan: ['asia'], australia: ['oceania'], 'new-zealand': ['oceania'], worldwide: [], 'not-established': [],
 });
 
@@ -63,7 +63,8 @@ export const REGIONS = Object.freeze({
   africa: 'Africa',
   oceania: 'Oceania',
   americas: 'Americas',
-  north_america: 'North America (UN M49 Northern America)',
+  north_america: 'North America',
+  northern_america: 'Northern America',
   south_america: 'South America',
   latin_america: 'Latin America and the Caribbean',
 });
@@ -72,7 +73,8 @@ export const REGIONS = Object.freeze({
 // "European Union" is the EU and "América del Norte" is North America.
 const ALIAS_LIST = [
   ['eu', ['european union', 'union europea', 'eu', 'ue', 'eu27', 'eu 27', 'ue27', 'ue 27']],
-  ['north_america', ['north america', 'northern america', 'north american', 'norteamerica', 'america del norte']],
+  ['north_america', ['north america', 'north american', 'north americans', 'norteamerica', 'america del norte', 'norteamericano', 'norteamericana', 'norteamericanos', 'norteamericanas']],
+  ['northern_america', ['northern america']],
   ['south_america', ['south america', 'south american', 'sudamerica', 'suramerica', 'america del sur', 'sudamericano', 'sudamericana', 'sudamericanos', 'sudamericanas']],
   ['latin_america', ['latin america', 'latinoamerica', 'america latina', 'latam']],
   ['europe', ['europe', 'europa', 'european', 'europeo', 'europea', 'europeos', 'europeas']],
@@ -107,7 +109,8 @@ export function reportRegions(geography, countryWords) {
   const text = ` ${norm(geography)} `;
   const out = new Set();
   for (const [word, slug] of countryWords) if (text.includes(` ${word} `)) for (const r of COUNTRY_GEO[slug] ?? []) out.add(r);
-  for (const [alias, region] of GEO_ALIASES) if (alias.length > 3 && text.includes(` ${alias} `) && ['europe', 'asia', 'africa', 'oceania', 'north_america', 'south_america', 'latin_america', 'eu'].includes(region)) out.add(region);
+  for (const [alias, region] of GEO_ALIASES) if (text.includes(` ${alias} `)) out.add(region);
+  if (out.has('northern_america')) out.add('north_america');
   if (out.has('north_america') || out.has('south_america') || out.has('latin_america')) out.add('americas');
   return [...out];
 }
