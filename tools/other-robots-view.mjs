@@ -30,6 +30,8 @@ const na = (t = 'Not stated in the sources') => `<span class="na">${esc(t)}</spa
 const list = (xs, f = String) => (xs?.length ? xs.map(f).join(', ') : '');
 const slugify = (s) => String(s ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
+const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const familyCount = (n) => NUMBER_WORDS[n] ?? String(n);
 export const OR_PATH = '/other-robots/';
 export const OR_PATHS = Object.freeze({
   models: '/other-robots/models/',
@@ -67,7 +69,8 @@ export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorN
   const cases = snap.cases.map((c) => ({ ...c, all_families: caseFamilies(c, modelsById), path: `${OR_PATHS.cases}#${c.case_id}` }));
   const providers = snap.providers.map((p) => ({ ...p, path: `${OR_PATHS.providers}#${p.provider_id}`, integrator: p.existing_integrator_url ? { path: p.existing_integrator_url, name: integratorName(p.existing_integrator_url) ?? p.name } : null }));
   const scenarios = snap.scenarios.map((s) => ({ ...s, slug: slugOf(s.scenario_id, s.title), get path() { return OR_PATHS.workflow(this.slug); } }));
-  const families = Object.keys(FAMILIES).map((id) => ({ ...snap.families.find((f) => f.family_id === id), id, path: OR_PATHS.family(id) }));
+  // Published families only, in vocabulary order: a family enters the section once its reviewed row is published.
+  const families = Object.keys(FAMILIES).filter((id) => snap.families.some((f) => f.family_id === id)).map((id) => ({ ...snap.families.find((f) => f.family_id === id), id, path: OR_PATHS.family(id) }));
   const byId = new Map([...models.map((m) => [m.model_id, m]), ...cases.map((c) => [c.case_id, c]), ...providers.map((p) => [p.provider_id, p]), ...scenarios.map((s) => [s.scenario_id, s]), ...families.map((f) => [f.id, f])]);
   const m = { snap, models, modelsById, cases, providers, scenarios, families, links: snap.links, byId };
   m.casesOfModel = (id) => cases.filter((c) => (c.model_ids ?? []).includes(id));
@@ -80,6 +83,7 @@ export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorN
     scenarios: scenarios.filter((s) => (s.related_ids ?? []).includes(fid) || (s.steps ?? []).some((st) => (st.actor?.kind === 'robot_family' && st.actor.ref === fid) || (st.actor?.kind === 'robot_model' && modelsById.get(st.actor.ref)?.families.includes(fid)))),
   });
   m.tasksOfProvider = (p) => [...new Set([...(p.tasks ?? []), ...(p.platforms ?? []).flatMap((id) => modelsById.get(id)?.tasks ?? [])])];
+  m.tasks = shownTasks(snap);
   return m;
 }
 
@@ -169,10 +173,10 @@ ${compact ? `<p class="orx-more"><a href="${esc(p.path)}">Evidence, sources and 
 }
 
 // The filter bar: hidden without JavaScript (everything is then listed), revealed by assets/other-robots.js.
-function filterBar(id, { withFamily = true } = {}) {
+function filterBar(id, { withFamily = true, families = Object.keys(FAMILIES), tasks = CORE_TASKS } = {}) {
   return `<div class="orx-filter" data-orf-bar hidden>
-<label>Task <select data-orf-task aria-controls="${id}"><option value="">All tasks</option>${Object.entries(TASKS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
-${withFamily ? `<label>Family <select data-orf-family aria-controls="${id}"><option value="">All families</option>${Object.entries(FAMILIES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>` : ''}
+<label>Task <select data-orf-task aria-controls="${id}"><option value="">All tasks</option>${tasks.map((k) => `<option value="${k}">${esc(TASKS[k])}</option>`).join('')}</select></label>
+${withFamily ? `<label>Family <select data-orf-family aria-controls="${id}"><option value="">All families</option>${families.map((k) => `<option value="${k}">${esc(FAMILIES[k])}</option>`).join('')}</select></label>` : ''}
 <button type="button" data-orf-reset>Reset</button>
 <p class="orx-status" data-orf-status role="status" aria-live="polite"></p>
 </div>`;
@@ -183,6 +187,13 @@ const group = (key, title, items, empty, more = '', { disclose = false } = {}) =
   ? `<details class="orx-group orx-disclose" data-orf-group="${key}" data-orf-disclose><summary><h3>${esc(title)} <span class="dim" data-orf-count>(${items.length})</span></h3></summary>${items.length ? `<ul class="orx-${key}">${items.join('')}</ul>` : ''}<p class="orx-empty" data-orf-empty${items.length ? ' hidden' : ''}>${esc(empty)}</p></details>${more}`
   : `<section class="orx-group" data-orf-group="${key}"><h3>${esc(title)} <span class="dim" data-orf-count>(${items.length})</span></h3>${items.length ? `<ul class="orx-${key}">${items.join('')}</ul>` : ''}<p class="orx-empty" data-orf-empty${items.length ? ' hidden' : ''}>${esc(empty)}</p>${more}</section>`);
 
+// The six tasks of phase 1 are always shown; a task added later (interact, 1 Dec 2026) appears once a published model,
+// case or provider names it, so the section never offers a task with nothing behind it.
+const CORE_TASKS = ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn'];
+export function shownTasks(snap) {
+  const named = new Set([...snap.models.flatMap((x) => x.tasks ?? []), ...snap.cases.map((c) => c.task), ...snap.providers.flatMap((p) => p.tasks ?? [])]);
+  return Object.keys(TASKS).filter((k) => CORE_TASKS.includes(k) || named.has(k));
+}
 const TASK_TEXT = {
   transport: 'Move goods, carts, totes and materials between places.',
   manipulate: 'Pick, place, assemble and handle objects.',
@@ -190,6 +201,7 @@ const TASK_TEXT = {
   inspect: 'Patrol, read gauges, scan and record conditions.',
   deliver: 'Bring items to people, rooms or doors.',
   learn: 'Teach, research and prototype.',
+  interact: 'Greet, guide and answer people in shops, venues and public spaces.',
 };
 const READINESS_TEXT = {
   process_measurement: 'Measure the current task first: volumes, times, variation and errors, so a scenario has a baseline.',
@@ -229,13 +241,13 @@ export function renderLanding(m, { legacyCounts, head }) {
 <p class="orx-centre">Specialised robots can automate defined tasks today. Explore what they do, where they are used and how they could complement versatile humanoids. Deployment records link to dated sources; proposed shared workflows are marked conceptual.</p>
 <nav class="orx-jump" aria-label="On this page"><a href="#tasks">Tasks</a><a href="#families">Families</a><a href="#results">Models, cases, providers</a><a href="#workflows">Workflows</a><a href="#readiness">Readiness and economics</a><a href="#technology">Shared technology</a><a href="#archive">Archive</a></nav>
 <section id="tasks" class="orx-sec"><h2>Start with a task</h2>
-<ul class="orx-tasks">${Object.entries(TASKS).map(([k, v]) => { const n = taskCount(k); return `<li><a href="?task=${k}#results" data-orf-pick="${k}"><span class="orx-task-t">${esc(v)}</span><span class="orx-task-d">${esc(TASK_TEXT[k])}</span><span class="orx-task-n">${n.models} model${n.models === 1 ? '' : 's'} · ${n.cases} case${n.cases === 1 ? '' : 's'}</span></a></li>`; }).join('')}</ul>
+<ul class="orx-tasks">${m.tasks.map((k) => [k, TASKS[k]]).map(([k, v]) => { const n = taskCount(k); return `<li><a href="?task=${k}#results" data-orf-pick="${k}"><span class="orx-task-t">${esc(v)}</span><span class="orx-task-d">${esc(TASK_TEXT[k])}</span><span class="orx-task-n">${n.models} model${n.models === 1 ? '' : 's'} · ${n.cases} case${n.cases === 1 ? '' : 's'}</span></a></li>`; }).join('')}</ul>
 <p class="key">Open a model to check its capabilities, operating conditions and evidence.</p></section>
-<section id="families" class="orx-sec"><h2>Six families</h2><p class="key">Families are ways in and may overlap. Architecture, task, sector and maturity are recorded separately.</p>
+<section id="families" class="orx-sec"><h2>${familyCount(m.families.length)} families</h2><p class="key">Families are ways in and may overlap. Architecture, task, sector and maturity are recorded separately.</p>
 <ul class="orx-fams">${m.families.map((f) => { const n = m.inFamily(f.id); return `<li><a href="${f.path}"><span class="orx-card-t">${esc(f.title ?? FAMILIES[f.id])}</span><span class="orx-task-d">${esc(f.overview ?? '')}</span><span class="orx-task-n">${n.models.length} models · ${n.cases.length} cases · ${n.providers.length} providers</span></a></li>`; }).join('')}</ul></section>
 <section id="results" class="orx-sec" data-orf>
 <h2>Models, cases and providers</h2>
-${filterBar('results')}
+${filterBar('results', { families: m.families.map((f) => f.id), tasks: m.tasks })}
 <p class="key">Choose a task or a family to open the matching records, or open a group below.</p>
 ${group('models', 'Robot models', models, 'No model matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.models}">Model directory</a></p>`, { disclose: true })}
 ${group('cases', 'Real cases', cases, 'No documented case matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.cases}">All cases with sources</a></p>`, { disclose: true })}
@@ -261,8 +273,8 @@ export function renderFamily(m, f) {
   return `<header class="orx-head"><p class="kicker">Other Robots · family</p><h1>${esc(f.title)}</h1><p class="lede">${esc(f.overview)}</p>
 <nav class="orx-jump" aria-label="On this page"><a href="#use-cases">Use cases</a><a href="#models">Models</a><a href="#cases">Real cases</a><a href="#providers">Providers</a><a href="#humanoids">With humanoids</a><a href="#technology">Technology</a><a href="#requirements">Requirements</a><a href="#evidence">Evidence</a></nav></header>
 <section id="use-cases" class="orx-sec"><h2>Use cases</h2><ul>${f.use_cases.map((u) => `<li>${esc(u)}</li>`).join('')}</ul></section>
-<section id="models" class="orx-sec" data-orf><h2>Models</h2>${filterBar('models', { withFamily: false })}${group('models', 'Robot models in this family', n.models.map((x) => modelCard(m, x)), 'No model of this family is documented for this task yet.')}</section>
-<section id="cases" class="orx-sec" data-orf><h2>Real cases</h2>${filterBar('cases', { withFamily: false })}${group('cases', 'Cases', n.cases.map((c) => caseItem(m, c)), 'No case of this family is documented for this task yet.')}</section>
+<section id="models" class="orx-sec" data-orf><h2>Models</h2>${filterBar('models', { withFamily: false, tasks: m.tasks })}${group('models', 'Robot models in this family', n.models.map((x) => modelCard(m, x)), 'No model of this family is documented for this task yet.')}</section>
+<section id="cases" class="orx-sec" data-orf><h2>Real cases</h2>${filterBar('cases', { withFamily: false, tasks: m.tasks })}${group('cases', 'Cases', n.cases.map((c) => caseItem(m, c)), 'No case of this family is documented for this task yet.')}</section>
 <section id="providers" class="orx-sec"><h2>Providers</h2>${n.providers.length ? `<ul class="orx-providers">${n.providers.map((p) => providerItem(m, p, { compact: true })).join('')}</ul>` : '<p class="na">No provider of this family is documented yet. That is a gap in our research, not evidence that none exists.</p>'}</section>
 <section id="humanoids" class="orx-sec"><h2>Working with humanoids</h2><p>${esc(f.humanoid_question)}</p>
 ${Object.keys(HUMANOID_RELATIONSHIP).filter((k) => k !== 'none_stated' && rel(k).length).map((k) => `<p><b>${esc(HUMANOID_RELATIONSHIP[k])}:</b> ${rel(k).map((x) => `<a href="${esc(x.path)}">${esc(x.name)}</a>`).join(', ')}</p>`).join('')}
@@ -314,17 +326,17 @@ ${renderModelProfile(m, x)}
 
 export function renderModelsDirectory(m) {
   return `<header class="orx-head"><p class="kicker">Other Robots</p><h1>Robot models</h1><p class="lede">${m.models.length} researched models with their sources. Models that already have a Humanoids profile are shown there.</p></header>
-<section class="orx-sec" data-orf>${filterBar('models')}${group('models', 'Models', m.models.map((x) => modelCard(m, x)), 'No model matches this task and family yet.')}</section>
+<section class="orx-sec" data-orf>${filterBar('models', { families: m.families.map((f) => f.id), tasks: m.tasks })}${group('models', 'Models', m.models.map((x) => modelCard(m, x)), 'No model matches this task and family yet.')}</section>
 <p class="orx-back"><a href="${OR_PATH}">Other Robots</a></p>`;
 }
 export function renderCasesPage(m) {
   return `<header class="orx-head"><p class="kicker">Other Robots</p><h1>Real cases</h1><p class="lede">${m.cases.length} cases from public sources, each with its status, who reports it and its limits. A case that does not name the exact model stays with its family.</p></header>
-<section class="orx-sec" data-orf>${filterBar('cases')}${group('cases', 'Cases', m.cases.map((c) => caseItem(m, c)), 'No case matches this task and family yet.')}</section>
+<section class="orx-sec" data-orf>${filterBar('cases', { families: m.families.map((f) => f.id), tasks: m.tasks })}${group('cases', 'Cases', m.cases.map((c) => caseItem(m, c)), 'No case matches this task and family yet.')}</section>
 <p class="orx-back"><a href="${OR_PATH}">Other Robots</a></p>`;
 }
 export function renderProvidersPage(m) {
   return `<header class="orx-head"><p class="kicker">Other Robots</p><h1>Providers</h1><p class="lede">${m.providers.length} providers by role, platform and territory as their sources state them. Territory never comes from a headquarters.</p></header>
-<section class="orx-sec" data-orf>${filterBar('providers')}${group('providers', 'Providers', m.providers.map((p) => providerItem(m, p)), 'No provider matches this task and family yet.')}</section>
+<section class="orx-sec" data-orf>${filterBar('providers', { families: m.families.map((f) => f.id), tasks: m.tasks })}${group('providers', 'Providers', m.providers.map((p) => providerItem(m, p)), 'No provider matches this task and family yet.')}</section>
 <p class="orx-back"><a href="${OR_PATH}">Other Robots</a></p>`;
 }
 
@@ -346,7 +358,7 @@ ${limits(s.limitations)}${sourcesHtml(s.sources)}
 
 // ---- Home page entry (index.html, "Explore by task", tools/build-site.mjs): one link per task into the filtered results.
 export function homeTasks(snap) {
-  return Object.entries(TASKS).map(([k, v]) => ({
+  return shownTasks(snap).map((k) => [k, TASKS[k]]).map(([k, v]) => ({
     key: k, label: v, text: TASK_TEXT[k], href: `${OR_PATH}?task=${k}#results`,
     models: snap.models.filter((x) => x.tasks.includes(k)).length,
     cases: snap.cases.filter((c) => c.task === k).length,
