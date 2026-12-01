@@ -1,0 +1,7 @@
+{
+  "id": "WH-20261201-1303-roi-calculator-card",
+  "tipo": "aviso-codex",
+  "fecha": "2026-12-01T13:03:50+01:00",
+  "por": "codex",
+  "evidencia": "Chat de Codex con Javier, 2026-12-01 13:03 Europe/Madrid: tarjeta sin número e icono comprobados en producción a 320, 390, 768 y 1440 px; apertura y cierre con teclado, formulario a todo el ancho y ejemplo funcional; 138 casos conservados."
+}
