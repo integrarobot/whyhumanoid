@@ -151,8 +151,8 @@ const yearDescription = (isNews, year, list) => {
   const items = list.reduce((t, e) => t + e.items.length, 0);
   const count = (k, one, many) => `${k} ${k === 1 ? one : many}`;
   const letters = list.filter((e) => !e.publication).length;
-  const sources = [letters && count(letters, 'newsletter edition', 'newsletter editions'), n - letters && count(n - letters, 'standalone roundup', 'standalone roundups')].filter(Boolean).join(' and ');
-  return `Robotics and physical AI news from ${year} in English: ${count(items, 'item', 'items')} from ${sources} of Integrarobot, each in its original order with links to its sources.`;
+  const sources = [letters && count(letters, 'Integrarobot newsletter edition', 'Integrarobot newsletter editions'), n - letters && count(n - letters, `standalone ${letters ? '' : 'Integrarobot '}roundup`, `standalone ${letters ? '' : 'Integrarobot '}roundups`)].filter(Boolean).join(' and ');
+  return `Robotics and physical AI news from ${year} in English: ${count(items, 'item', 'items')} from ${sources}, each in its original order with links to its sources.`;
 };
 const NONE = (what) => `<p class="note">No ${what} are published here yet. They appear once their English text has been reviewed.</p>`;
 

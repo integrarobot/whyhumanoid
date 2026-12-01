@@ -1491,6 +1491,12 @@ export function buildPages(registry = readRegistry()) {
   // Benchmark profiles (30 Nov 2026): append-only; a withdrawn profile keeps answering with a retired page.
   next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths()])];
   next.safety = [...new Set([...(registry.safety ?? []), ...safetyPaths(safetySnapshot())])];
+  // News item pages (/news/<edition_id>/<NN>/, 1 Dec 2026): append-only, and every registered address must still be
+  // built, because an item URL keeps showing the same story (ops/editorial/README.md, News item identity).
+  const newsPaths = [...files.keys()].filter((f) => /^news\/[^/]+\/\d{2}\/index\.html$/.test(f)).map((f) => `/${f.slice(0, -'index.html'.length)}`).sort();
+  next.news = [...new Set([...(registry.news ?? []), ...newsPaths])];
+  const lostNews = next.news.filter((p) => !files.has(`${p.slice(1)}index.html`));
+  if (lostNews.length) throw new Error(`News item addresses no longer built (retire them in a reviewed change): ${lostNews.slice(0, 5).join(', ')}`);
   // Other Robots atlas (1 Dec 2026): model and workflow slugs per OR id, and every section page, append-only.
   next.other_robot_atlas = Object.fromEntries(Object.entries(registry.other_robot_atlas ?? {}).map(([id, v]) => [id, [...v]]));
   const orm = orModel(model, registry);

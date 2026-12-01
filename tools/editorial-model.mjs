@@ -428,7 +428,7 @@ export const itemTextSha = (item) => sha256(String(item?.body_markdown ?? ''));
 // An item's text as plain words, without links, emphasis or emoji: what a headline must not simply copy.
 const plainWords = (markdown) => withoutLinks(String(markdown ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' '), true)
   .replace(/[*_`>#]/g, '').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-const UNFINISHED = /\b(?:and|or|but|of|the|a|an|to|for|with|in|on|at|by|from|its|their|his|her|as|that|which|than|into|about|via|while|whose)$/i;
+const UNFINISHED = /\b(?:and|or|but|of|the|a|an|to|for|with|in|on|at|by|from|its|their|his|her|as|that|which|than|into|about|via|while|whose)$/; // lower case only: "Series A" is a name, not a dangling article
 
 // The problems of one headline text, against the item it heads.
 export function headlineTextProblems(text, item, where, { flags = [] } = {}) {
@@ -487,6 +487,7 @@ export function headlineProblems(store, { today = madridToday() } = {}) {
     if (entry?.body_sha256 !== itemTextSha(known.item)) p.push(`${w}: the item text changed since its headline was reviewed (body_sha256); review the headline again`);
     const same = entry?.same_story_as;
     if (same != null && (!Array.isArray(same) || !same.length || same.some((x) => x === id || !entries[x]))) p.push(`${w}: same_story_as must list other headlined items`);
+    else if (Array.isArray(same) && same.some((x) => !(entries[x]?.same_story_as ?? []).includes(id))) p.push(`${w}: the same story is flagged on both sides (same_story_as of each item lists the other)`);
     if (Array.isArray(flags) && flags.includes('same_story') !== Array.isArray(same)) p.push(`${w}: the flag same_story and same_story_as go together`);
     p.push(...headlineTextProblems(entry?.headline, known.item, w, { flags: Array.isArray(flags) ? flags : [] }));
   }

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { DEFAULT_YEARS, contentHash, coverage, editionProblems, findLinks, inventoryProblems, isLive, itemId, madridToday, markdownProblems, readStore, readyEditions, storeProblems, urlsIn, yearsOf } from './editorial-model.mjs';
+import { DEFAULT_YEARS, HEADLINE_REVIEW_LENGTH, contentHash, coverage, editionProblems, findLinks, headlineProblems, headlineTextProblems, inventoryProblems, isLive, itemId, itemTextSha, madridToday, markdownProblems, readStore, readyEditions, readyNewsGroups, reviewedHeadline, storeProblems, urlsIn, yearsOf } from './editorial-model.mjs';
 import { planIngest, planRoundup, storeFiles, stateOf } from './editorial.mjs';
 import { editorialPages, editorialUrls, excerpt, inline, renderMarkdown, withoutImages } from './editorial-view.mjs';
 
@@ -21,7 +21,14 @@ const ingested = (pkg = fixture()) => {
 const page = ({ title, path, body, noindex }) => `<title>${title}</title>${noindex ? '<meta name="robots" content="noindex">' : ''}<link rel="canonical" href="https://whyhumanoid.com${path}"><main>${body}</main>`;
 const crumbs = (items) => `<nav class="crumbs">${items.map(([h, l]) => (h ? `<a href="${h}">${l}</a>` : `<span>${l}</span>`)).join('/')}</nav>`;
 const redirect = (to, label) => `<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><a href="${to}">${label}</a>`;
-const views = (store, today = '2026-11-26', withRedirects = false) => editorialPages(store, { page, crumbs, assetVersion: () => 'test', today, ...(withRedirects ? { redirect } : {}) });
+// A synthetic store has no reviewed headlines: give each of its newsletter items one, as a reviewed file would.
+const syntheticHeadlines = (store) => ({
+  version: 1,
+  review: { written_by: 'Synthetic writer', reviewed_by: 'Synthetic reviewer', reviewed_on: '2026-11-30', method: 'SYNTHETIC FIXTURE' },
+  headlines: Object.fromEntries([...store.editions].flatMap(([id, e]) => (e.more_news?.items ?? []).map((it) => [itemId(id, it.position), { headline: `Synthetic reviewed headline for item ${it.position} of ${id}`, body_sha256: itemTextSha(it) }]))),
+});
+const withHeadlines = (store) => (store.headlines ? store : { ...store, headlines: syntheticHeadlines(store) });
+const views = (store, today = '2026-11-26', withRedirects = false) => editorialPages(withHeadlines(store), { page, crumbs, assetVersion: () => 'test', today, ...(withRedirects ? { redirect } : {}) });
 
 test('the committed store is valid, published from the embargo date, and claims completeness only with evidence', () => {
   const store = readStore(root);
@@ -190,7 +197,11 @@ test('pages: original and translation dates apart, source links, items in order 
   assert.doesNotMatch(edition, /ed-news|News in this edition|news roundup|Same headline in two editions|\/news\//, 'the Blog article carries no generated news section or list');
   assert.doesNotMatch(edition, /Edición sintética|FIXTURE SINTÉTICO/, 'the Spanish original is never rendered');
   const item = built.get('news/nl-2025-03-12-synthetic-first/02/index.html');
-  assert.match(item, /<h1>News, 12 March 2025<\/h1>/, 'a neutral News and date heading, not the item text');
+  assert.match(item, /<h1>Synthetic reviewed headline for item 2 of nl-2025-03-12-synthetic-first<\/h1>/, 'the reviewed headline heads the item page (Javier, 1 Dec 2026)');
+  assert.match(item, /<title>Synthetic reviewed headline for item 2 of nl-2025-03-12-synthetic-first · News · Why Humanoid\?<\/title>/, 'and titles it');
+  assert.match(item, /first published in Spanish on <time datetime="2025-03-12">12 March 2025<\/time>/, 'the date stays in the metadata');
+  assert.doesNotMatch(item, /<h1>News, /, 'no date-only heading');
+  assert.throws(() => editorialPages({ ...store, headlines: { ...syntheticHeadlines(store), headlines: {} } }, { page, crumbs, assetVersion: () => 'test', today: '2026-11-26' }), /without a reviewed headline/, 'the build refuses an item without a reviewed headline');
   assert.match(item, /Item 2 of 2 from the Blog article <a href="\/blog\/nl-2025-03-12-synthetic-first\/">Synthetic fixture edition one<\/a>/);
   assert.match(item, /rel="prev">Previous item<\/a><span><\/span>/);
   assert.equal(built.has('blog/nl-2026-01-20-synthetic-second/index.html'), false, 'a draft translation is not published');
@@ -381,8 +392,9 @@ test('real corpus: Humyn Labs is one paragraph with its source link and bold, un
   assert.match(entry, /<a class="ed-permalink" href="\/news\/nl-2026-11-25-why-humanoid\/01\/" aria-label="[^"]+">Permalink<\/a><\/article>$/, 'a small permalink that does not repeat the sentence');
   assert.doesNotMatch(entry, /<a href="\/news\/[^"]*">[^<]*Humyn/, 'the sentence is never wrapped in an internal link');
   const item = built.get('news/nl-2026-11-25-why-humanoid/01/index.html');
-  assert.match(item, /<h1>News, 25 November 2026<\/h1>/);
-  assert.match(item, /<title>💸 Humyn Labs has announced a 47 million dollar Series A/, 'the stored headline may still title the page');
+  assert.match(item, /<h1>Humyn Labs announces a \$47 million Series A<\/h1>/, 'the reviewed headline, not the first sentence');
+  assert.match(item, /<title>Humyn Labs announces a \$47 million Series A · News · Why Humanoid\?<\/title>/);
+  assert.match(item, /first published in Spanish on <time datetime="2026-11-25">25 November 2026<\/time>/);
   assert.match(item, /rel="next">Next item<\/a>/);
 });
 
@@ -495,4 +507,112 @@ test('images: never rendered; prose, emoji, bold and source links around them st
   assert.match(frenzy, /👆 <a href="https:\/\/x\.com\/aelluswamy\/status\/2116214488840183929\?s=46" rel="noopener noreferrer">Ashok Elluswamy<\/a>/, 'emoji and source links kept');
   assert.equal(readyEditions(store).length, 121);
   assert.equal(readyEditions(store).reduce((n, e) => n + e.items.length, 0), 780);
+});
+
+// Javier, 1 Dec 2026: every News item page is headed by a reviewed headline (editorial/news-headlines.json for
+// newsletter items, the roundup's own for standalone roundups), used as its only H1 and in its title; the date stays in
+// the metadata; the body appears once with its sources; addresses never change.
+const NEWS_COUNT = 787;
+const htmlEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const publishedItems = (store) => readyNewsGroups(store, readyEditions(store), madridToday()).flatMap((g) => g.items.map((it) => ({ ...it, group: g, headline_reviewed: reviewedHeadline(store, g, it) })));
+
+test('reviewed headlines: exactly one per published News item, from one reviewed source, within the review rules', () => {
+  const store = readStore(root);
+  assert.deepEqual(headlineProblems(store), [], 'tools/editorial.mjs check passes on the headlines');
+  const items = publishedItems(store);
+  assert.equal(items.length, NEWS_COUNT, `${NEWS_COUNT} published News items`);
+  const entries = store.headlines.headlines;
+  const newsletter = items.filter((it) => !it.group.publication);
+  assert.deepEqual(Object.keys(entries).sort(), newsletter.map((it) => it.id).sort(), 'one entry per newsletter item, no unknown ids');
+  for (const it of items.filter((x) => x.group.publication)) assert.equal(entries[it.id], undefined, `${it.id}: a roundup item keeps its roundup headline only`);
+  for (const it of items) {
+    const h = it.headline_reviewed;
+    assert.ok(h && h === h.trim(), `${it.id}: has a trimmed headline`);
+    assert.doesNotMatch(h, /(?:…|\.\.\.)$|[,;:(\-–—]$|\b(?:and|of|the|to|for|with|in|on|by|from)$/, `${it.id}: no clipped or unfinished ending`);
+    assert.doesNotMatch(h, /\p{Extended_Pictographic}|[<>*[\]`]|https?:/u, `${it.id}: plain text`);
+    if (h.length > HEADLINE_REVIEW_LENGTH) assert.ok(entries[it.id]?.flags?.includes('long'), `${it.id}: over ${HEADLINE_REVIEW_LENGTH} characters only when flagged`);
+    if (!it.group.publication) assert.notEqual(h, it.headline, `${it.id}: not the stored first sentence`);
+    if (entries[it.id]) assert.equal(entries[it.id].body_sha256, itemTextSha(it), `${it.id}: written from the current text`);
+  }
+  for (const [id, e] of Object.entries(entries)) for (const other of e.same_story_as ?? []) assert.ok(entries[other].same_story_as.includes(id), `${id} and ${other}: the same story is flagged on both sides`);
+});
+
+test(`committed News item pages: ${NEWS_COUNT} unchanged addresses, one H1 each with the reviewed headline, consistent titles, body once with its sources`, () => {
+  const store = readStore(root);
+  const items = publishedItems(store);
+  const registry = JSON.parse(read('tools/permalinks.json')).news;
+  assert.equal(registry.length, NEWS_COUNT, 'tools/permalinks.json lists every News item address');
+  assert.deepEqual(items.map((it) => `/news/${it.id}/`).sort(), [...registry].sort(), 'the addresses are the registered ones');
+  const sitemap = read('sitemap.xml');
+  for (const it of items) {
+    const path = `/news/${it.id}/`;
+    const html = read(`news/${it.id}/index.html`);
+    const h = htmlEsc(it.headline_reviewed);
+    const h1 = html.match(/<h1[\s>][\s\S]*?<\/h1>/g) ?? [];
+    assert.deepEqual(h1, [`<h1>${h}</h1>`], `${path}: exactly one H1, the reviewed headline`);
+    assert.ok(html.includes(`<title>${h} · News · Why Humanoid?</title>`), `${path}: title`);
+    assert.ok(html.includes(`<meta property="og:title" content="${h} · News · Why Humanoid?">`), `${path}: og:title matches the title`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://whyhumanoid.com${path}">`), `${path}: canonical address unchanged`);
+    assert.ok(sitemap.includes(`<loc>https://whyhumanoid.com${path}</loc>`), `${path}: in the sitemap`);
+    assert.ok(html.includes(`<time datetime="${it.group.published_on}">`), `${path}: the date in the metadata`);
+    if (!it.group.publication) assert.match(html, /English translation dated <time datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time> · <a href="[^"]+" rel="noopener noreferrer">Original edition<\/a>/, `${path}: translation provenance and original edition`);
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const body = renderMarkdown(String(it.body_markdown ?? '').trim() ? it.body_markdown : it.headline);
+    assert.equal(main.split(body).length - 1, 1, `${path}: the whole body exactly once`);
+    for (const u of urlsIn(withoutImages(it.body_markdown))) assert.ok(main.includes(`href="${htmlEsc(u)}"`), `${path}: source ${u} linked`);
+    if (it.group.items.length > 1) assert.match(main, /rel="(?:prev|next)"/, `${path}: previous or next`);
+  }
+});
+
+test('News archives keep their display (whole text once, plain Permalink, no headline added); year descriptions are their own', () => {
+  const store = readStore(root);
+  const years = yearsOf(store.config);
+  const archives = ['news/index.html', ...years.map((y) => `news/${y}/index.html`)];
+  for (const f of archives) {
+    const html = read(f);
+    const entries = html.match(/<article class="ed-entry"[\s\S]*?<\/article>/g) ?? [];
+    assert.ok(entries.length, `${f}: lists entries`);
+    for (const e of entries) {
+      assert.doesNotMatch(e, /<h[1-6][\s>]/, `${f}: no heading over an entry`);
+      assert.match(e, /<a class="ed-permalink" href="\/news\/[^"]+\/\d{2}\/" aria-label="[^"]+">Permalink<\/a><\/article>$/, `${f}: the permalink text stays "Permalink"`);
+    }
+  }
+  const all = read('news/index.html');
+  for (const [id, e] of Object.entries(store.headlines.headlines)) assert.ok(!all.includes(`>${htmlEsc(e.headline)}</a></article>`) && !all.includes(`aria-label="${htmlEsc(e.headline)}"`), `${id}: the headline is not added to the archive`);
+  const description = (f) => read(f).match(/<meta name="description" content="([^"]*)">/)[1];
+  const files = ['blog/index.html', 'news/index.html', ...years.flatMap((y) => [`blog/${y}/index.html`, `news/${y}/index.html`])];
+  const texts = files.map(description);
+  assert.equal(new Set(texts).size, texts.length, 'every Blog and News list page has its own description');
+  for (const y of years) for (const s of ['blog', 'news']) assert.match(description(`${s}/${y}/index.html`), new RegExp(`\\b${y}\\b`), `${s}/${y}: names its year`);
+});
+
+test('headline rules refuse missing, unknown, stale, clipped, unfinished, marked-up and repeated headlines', () => {
+  const store = ingested();
+  const base = syntheticHeadlines(store);
+  const first = 'nl-2025-03-12-synthetic-first/01';
+  const second = 'nl-2025-03-12-synthetic-first/02';
+  const check = (edit) => { const h = structuredClone(base); edit(h.headlines); return headlineProblems({ ...store, headlines: h }, { today: '2026-11-27' }).join('\n'); };
+  assert.equal(check(() => {}), '', 'the synthetic headlines pass');
+  assert.match(headlineProblems({ ...store, headlines: null }).join('\n'), /missing/);
+  assert.match(check((h) => { delete h[first]; }), /has no reviewed headline/);
+  assert.match(check((h) => { h['nl-2025-03-12-synthetic-first/09'] = { ...h[first] }; }), /no such News item/);
+  assert.match(check((h) => { h[first].body_sha256 = '0'.repeat(64); }), /changed since its headline was reviewed/);
+  assert.match(check((h) => { h[first].headline = 'Company presents a new robot that can…'; }), /ellipsis/);
+  assert.match(check((h) => { h[first].headline = 'Company presents a new robot for'; }), /unfinished phrase/);
+  assert.match(check((h) => { h[first].headline = 'Company presents a new robot,'; }), /unfinished phrase/);
+  assert.match(check((h) => { h[first].headline = '**Company** presents a robot'; }), /markup/);
+  assert.match(check((h) => { h[first].headline = '🤖 Company presents a robot'; }), /emoji/);
+  assert.match(check((h) => { h[first].headline = ' Company presents a robot'; }), /not trimmed/);
+  assert.match(check((h) => { h[first].headline = 'SYNTHETIC FIXTURE item with a source'; }), /opening of the item, clipped/);
+  assert.match(check((h) => { h[first].headline = 'La empresa presenta el robot para los clientes'; }), /does not read as English/);
+  assert.match(check((h) => { h[first].headline = `Company presents ${'a very long and detailed description of a robot '.repeat(3).trim()}`; }), /over the review length/);
+  assert.equal(check((h) => { h[first].headline = `Company presents ${'a very long and detailed description of a robot '.repeat(3).trim()}`; h[first].flags = ['long']; h[first].note = 'Kept for meaning.'; }), '', 'a long headline passes when flagged with a note');
+  assert.match(check((h) => { h[first].flags = ['ambiguous']; }), /needs a note/);
+  assert.match(check((h) => { h[second].headline = h[first].headline; }), /same headline as/);
+  assert.equal(check((h) => {
+    h[second].headline = h[first].headline;
+    for (const [a, b] of [[first, second], [second, first]]) Object.assign(h[a], { flags: ['same_story'], note: 'Same story.', same_story_as: [b] });
+  }), '', 'the same headline is allowed for the same story, flagged on both sides');
+  assert.match(check((h) => { Object.assign(h[first], { flags: ['same_story'], note: 'Same story.', same_story_as: [second] }); }), /flagged on both sides/, 'a one-sided same-story flag is refused');
+  assert.deepEqual(headlineTextProblems('Humyn Labs announces a $47 million Series A', { body_markdown: 'x' }, 'w'), [], '"Series A" is a name, not an unfinished phrase');
 });
