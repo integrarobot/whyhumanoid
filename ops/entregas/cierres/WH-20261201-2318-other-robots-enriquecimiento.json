@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261201-2318-other-robots-enriquecimiento",
+  "tarea": "Enriquecer fichas mínimas de Other Robots con fuentes verificadas, coordinar con Claude y comprobar publicación",
+  "origen": "Javier, encargo en el chat de Codex del 2026-12-01",
+  "fecha": "2026-12-01T23:18:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; investigación, maestro y verificación independiente por Codex",
+  "cambios": [
+    "Enriquecidas 15 fichas heredadas: Hello Robot, Robotnik, Franka, Aethon, Bear, Keybotic, Matic, Robust, Ati Motors, Piaggio Fast Forward, Serve Robotics, HIOPOS, Ultra, Roboligent y Ascento.",
+    "Añadidos 10 modelos y 10 enlaces revisados al maestro; atlas publicado con 74 modelos y 57 enlaces. Nueve nuevas páginas de modelo; Matic conserva su URL canónica existente.",
+    "Capacidades, arquitectura, control, disponibilidad, requisitos, límites y fuentes primarias visibles; vínculos por identidad exacta y relación revisada. Corregida una limitación de Franka Research 3 que no correspondía a su campo de control.",
+    "Separadas afirmaciones de fabricantes, planes históricos, pilotos y operación; preservadas incertidumbres y discrepancias."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "Matic",
+      "url": "https://whyhumanoid.com/other-robots/matic/"
+    },
+    {
+      "etiqueta": "Piaggio Fast Forward",
+      "url": "https://whyhumanoid.com/other-robots/piaggio/"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/380"
+    }
+  ],
+  "despliegue": [
+    "PR 380, head bf0bb7510b98a94a3f0e435e48b2bf050ae1e198; CI 46756161814 correcta.",
+    "Fusión 736e5a66d5bf83dc059bbe983bd808ba221604fd; Pages 46757408671 y CI de main 46757409629 completadas correctamente.",
+    "Producción verificada independientemente por Codex: 565 URLs, 25 comparaciones exactas de contenido y metadatos, 88 controles de navegador y 18 comprobaciones HTTP/MCP. No requirió despliegue del Worker."
+  ],
+  "verificaciones": [
+    "Maestro: lectura posterior exacta de las seis pestañas del atlas; tablas nativas ampliadas correctamente, 310 celdas nuevas sin fórmulas ni chips copiados y enlaces oficiales comprobados. No hubo captura autenticada del maestro; la vista anónima mostró inicio de sesión.",
+    "Fuente publicada igual al export nativo validado: content SHA256 e55eaf8795fcc33c4bc55f3d3c0c6b5f19023e0f9fa3a09106ab0421e2e077f5. Preservados registros anteriores salvo la corrección documentada de Franka.",
+    "21 pruebas de módulo y 7 de metadatos correctas; generación, exportación y comprobación de contenido público correctas; 1036 controles locales independientes correctos.",
+    "555 URLs heredadas, nueve nuevas y una de modelo existente corregida: HTTP 200, canónica propia, un H1 e indexabilidad; 25 páginas comparadas con el head aceptado.",
+    "88 controles reales de Chromium en móvil y escritorio, sin JavaScript y con fuentes desplegables; 18 controles HTTP y SDK oficial MCP con igualdad completa de snapshots web/API/MCP.",
+    "Los cuerpos principales de las otras 540 fichas heredadas permanecen idénticos en la comparación local. No se afirma que todas las fichas mínimas estén enriquecidas."
+  ],
+  "pendientes": [
+    "Quedan fichas heredadas por investigar, especialmente proyectos DIY y entradas procedentes de Robotheca. Cavalla se aplaza por falta de evidencia técnica primaria suficiente.",
+    "Las mejoras de metadescripciones repetitivas quedan fuera de esta entrega; no se ha medido un cambio de posicionamiento."
+  ],
+  "siguiente_accion": "En una siguiente tanda, Codex y Claude continuarán con fichas que dispongan de evidencia primaria suficiente, preservando identidad, versiones y límites."
+}
