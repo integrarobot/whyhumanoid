@@ -169,7 +169,8 @@ ${historyLine}</dl></section>
 // status as recorded, source publication dates and the deployment id). Pattern: "<robot> at <organisation>: <status>",
 // then, only for cases that still share that text, the first public values that tell them apart (deployment country,
 // years of the sources, task category); a group that no public value separates gets its case id (the URL slug).
-const TITLE_STATUS = { 'In operation': 'in operation', Pilot: 'pilot', 'Testing or demonstration': 'testing or demonstration', 'Announced (planned or agreed)': 'announced', 'Operation claimed by the vendor, unconfirmed': 'operation claimed by the vendor', Unresolved: 'status unresolved' };
+// The status in metadata says whose claim it is: "reported in operation", and a vendor claim stays "unconfirmed".
+const TITLE_STATUS = { 'In operation': 'reported in operation', Pilot: 'pilot', 'Testing or demonstration': 'testing or demonstration', 'Announced (planned or agreed)': 'announced', 'Operation claimed by the vendor, unconfirmed': 'operation claimed by the vendor, unconfirmed', Unresolved: 'status unresolved' };
 const listText = (xs) => (xs.length <= 2 ? xs.join(' and ') : `${xs[0]}, ${xs[1]} and ${xs.length - 2} more`);
 export const caseOrgText = (c) => listText(c.organisations.map((o) => o.name).filter(Boolean)) || 'an organisation not recorded';
 // The robot as recorded, without versions (they stay on the page): a model that repeats its maker's name is shown once.

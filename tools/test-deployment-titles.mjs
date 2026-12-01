@@ -31,8 +31,8 @@ const pages = new Map(cases.map((c) => {
 const dupes = (xs) => xs.filter((x, i) => xs.indexOf(x) !== i);
 
 test('every case keeps its permanent address and has a built page', () => {
-  assert.equal(cases.length, Object.keys(permalinks).length, 'cases and registered addresses differ in number');
-  assert.equal(cases.length, 138, 'the published snapshot holds 138 cases');
+  assert.ok(cases.length > 0, 'no public case');
+  assert.deepEqual(cases.map((c) => c.id).sort(), Object.keys(permalinks).sort(), 'public cases and registered addresses differ');
   for (const c of cases) {
     assert.deepEqual(permalinks[c.id]?.[0], c.slug, `${c.id}: address changed`);
     assert.ok(existsSync(new URL(`${casePath(c).slice(1)}index.html`, root)), `${casePath(c)}: page missing`);
@@ -58,23 +58,30 @@ test('each case page has exactly one H1', () => {
 });
 
 // The words a title may use besides the public values of its own rows: the pattern and the status labels.
-const CONNECTORS = new Set('at and more case reported to in operation pilot testing or demonstration announced claimed by the vendor status unresolved robot deployment robots several countries country not disclosed source dates recorded an organisation'.split(' '));
+const CONNECTORS = new Set('at and more case reported to in operation pilot testing or demonstration announced claimed by the vendor unconfirmed status unresolved robot deployment robots several countries country not disclosed source dates recorded an organisation'.split(' '));
 const words = (s) => String(s).toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+/gu) ?? [];
 
 test('titles use only public values of the case\'s own rows', () => {
   // _row is the export's row position, not a sheet value; it never reaches a title.
   for (const r of preview.rows) for (const k of Object.keys(r)) assert.ok(k === '_row' || DEPLOYMENTS_PUBLIC.includes(k), `preview row ${r.record_id}: ${k} is not public`);
   const titles = caseTitles(cases);
-  let fallbacks = 0;
+  const stripped = new Map(cases.map((c) => { const t = titles.get(c.slug); const tail = `, case ${c.slug}`; return [c, t.endsWith(tail) ? t.slice(0, -tail.length) : null]; }));
+  // The last resort (the case id, as in its address) only where no public value separates the cases: every case
+  // sharing the text before it uses it too, and they share country, source years and task category.
+  const separators = (c) => JSON.stringify([c.countries, c.country_multiple, [c.first_date, c.last_date].map((d) => String(d ?? '').slice(0, 4)), c.tasks]);
+  for (const [c, base] of stripped) {
+    if (base === null) continue;
+    const group = cases.filter((x) => stripped.get(x) === base);
+    assert.ok(group.length > 1, `${c.slug}: case id used without a clash`);
+    assert.equal(new Set(group.map(separators)).size, 1, `${c.slug}: case id used although a public value separates ${group.map((x) => x.slug).join(', ')}`);
+    assert.ok(!cases.some((x) => stripped.get(x) === null && titles.get(x) === base), `${c.slug}: another case already has the text before the case id`);
+  }
   for (const c of cases) {
-    let t = titles.get(c.slug);
-    // The last resort when no public value separates two cases: the case id, as in its address.
-    if (t.endsWith(`, case ${c.slug}`)) { fallbacks += 1; t = t.slice(0, -`, case ${c.slug}`.length); }
+    const t = stripped.get(c) ?? titles.get(c.slug);
     const rows = preview.rows.filter((r) => c.record_ids.includes(r.record_id));
     const own = new Set(words(rows.map((r) => DEPLOYMENTS_PUBLIC.map((f) => r[f] ?? '').join(' ')).join(' ')));
     for (const w of words(t)) assert.ok(own.has(w) || CONNECTORS.has(w) || /^\d+$/.test(w), `${c.slug}: "${w}" is not a public value of the case`);
   }
-  assert.ok(fallbacks <= 2, `${fallbacks} titles fall back to the case id`);
 });
 
 // Synthetic cases (in memory): paid values never reach a title, a clash is separated by the first differing public
@@ -91,6 +98,8 @@ test('synthetic: clashes are separated by public values only', () => {
     row('r1', 'fx_case_alpha', {}), row('r2', 'fx_case_beta', { country: 'France' }),
     row('r3', 'fx_case_gamma', { operational_status: 'planned' }), row('r4', 'fx_case_delta', { operational_status: 'planned' }),
     row('r5', 'fx_case_eps', { robot_model: 'Other' }),
+    row('r6', 'fx_case_zeta', { operational_status: 'operational' }),
+    row('r7', 'fx_case_eta', { operational_status: 'vendor_claimed_operational' }),
   ]);
   const t = caseTitles(cs);
   assert.equal(t.get('fx-case-alpha'), 'Example Robotics Strider at Example Org: pilot, Germany');
@@ -98,6 +107,24 @@ test('synthetic: clashes are separated by public values only', () => {
   assert.equal(t.get('fx-case-gamma'), 'Example Robotics Strider at Example Org: announced, case fx-case-gamma');
   assert.equal(t.get('fx-case-delta'), 'Example Robotics Strider at Example Org: announced, case fx-case-delta');
   assert.equal(t.get('fx-case-eps'), 'Example Robotics Other at Example Org: pilot');
+  assert.equal(t.get('fx-case-zeta'), 'Example Robotics Strider at Example Org: reported in operation');
+  assert.equal(t.get('fx-case-eta'), 'Example Robotics Strider at Example Org: operation claimed by the vendor, unconfirmed');
   assert.equal(new Set(t.values()).size, cs.length);
   assert.ok(![...t.values()].some((x) => x.includes(MARK)));
+
+  // A future addition that clashes again: a third case identical in every public value to an existing pair, and a
+  // fourth separated only by the years of its sources. Every title stays distinct.
+  const more = publicCases([
+    row('r1', 'fx_case_alpha', {}), row('r2', 'fx_case_beta', { country: 'France' }),
+    row('r3', 'fx_case_gamma', { operational_status: 'planned' }), row('r4', 'fx_case_delta', { operational_status: 'planned' }),
+    row('r8', 'fx_case_theta', { operational_status: 'planned' }),
+    row('r9', 'fx_case_iota', { country: 'France', publication_date: '2026-02-01' }),
+  ]);
+  const u = caseTitles(more);
+  assert.equal(new Set(u.values()).size, more.length, 'a new clash produced a duplicate title');
+  assert.equal(u.get('fx-case-theta'), 'Example Robotics Strider at Example Org: announced, case fx-case-theta');
+  assert.equal(u.get('fx-case-gamma'), 'Example Robotics Strider at Example Org: announced, case fx-case-gamma');
+  assert.equal(u.get('fx-case-beta'), 'Example Robotics Strider at Example Org: pilot, France, reported 2025');
+  assert.equal(u.get('fx-case-iota'), 'Example Robotics Strider at Example Org: pilot, France, reported 2026');
+  assert.equal(u.get('fx-case-alpha'), 'Example Robotics Strider at Example Org: pilot, Germany');
 });
