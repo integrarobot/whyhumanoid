@@ -164,6 +164,42 @@ ${historyLine}</dl></section>
 <section class="dc-paid"><h2>With the data subscription</h2><p>For this case: ${esc(PAID_CASE.join('; '))}. Missing information stays missing.</p></section>`;
 }
 
+// Document titles of the case pages (SEO, 1 Dec 2026): one distinct, readable title per case, built only from the
+// public summary the page already shows (server/src/access/fields.js: organisation, robot, country, task category,
+// status as recorded, source publication dates and the deployment id). Pattern: "<robot> at <organisation>: <status>",
+// then, only for cases that still share that text, the first public values that tell them apart (deployment country,
+// years of the sources, task category); a group that no public value separates gets its case id (the URL slug).
+// The status in metadata says whose claim it is: "reported in operation", and a vendor claim stays "unconfirmed".
+const TITLE_STATUS = { 'In operation': 'reported in operation', Pilot: 'pilot', 'Testing or demonstration': 'testing or demonstration', 'Announced (planned or agreed)': 'announced', 'Operation claimed by the vendor, unconfirmed': 'operation claimed by the vendor, unconfirmed', Unresolved: 'status unresolved' };
+const listText = (xs) => (xs.length <= 2 ? xs.join(' and ') : `${xs[0]}, ${xs[1]} and ${xs.length - 2} more`);
+export const caseOrgText = (c) => listText(c.organisations.map((o) => o.name).filter(Boolean)) || 'an organisation not recorded';
+// The robot as recorded, without versions (they stay on the page): a model that repeats its maker's name is shown once.
+export const caseRobotShort = (c) => {
+  const names = [];
+  for (const r of c.robots) {
+    const m = r.manufacturer, model = r.model;
+    const n = m && model && model.toLowerCase().startsWith(m.toLowerCase()) ? model : [m, model].filter(Boolean).join(' ');
+    if (n && !names.some((x) => x.toLowerCase() === n.toLowerCase())) names.push(n);
+  }
+  return names.length > 2 ? `${names.length} robots` : names.join(' and ');
+};
+const yearsText = (c) => { const ys = [...new Set([c.first_date, c.last_date].filter(Boolean).map((d) => String(d).slice(0, 4)))]; return ys.length ? `reported ${ys.join(' to ')}` : 'source dates not recorded'; };
+const countryTitle = (c) => (c.countries.length ? listText(c.countries) : c.country_multiple ? 'several countries' : 'country not disclosed');
+const TITLE_KEYS = [countryTitle, yearsText, (c) => c.tasks.map((t) => t.charAt(0).toLowerCase() + t.slice(1)).join(' and ')];
+export function caseTitles(cases) {
+  const base = (c) => `${caseRobotShort(c) ? `${caseRobotShort(c)} at ${caseOrgText(c)}` : `Robot deployment at ${caseOrgText(c)}`}: ${TITLE_STATUS[c.status.detail] ?? c.status.detail.toLowerCase()}`;
+  const titles = new Map(cases.map((c) => [c, base(c)]));
+  const clashes = () => { const g = new Map(); for (const [c, t] of titles) g.set(t, [...(g.get(t) ?? []), c]); return [...g.values()].filter((x) => x.length > 1); };
+  // Each step only adds a value that differs inside the clashing group, so no title carries a value that tells nothing.
+  for (const key of TITLE_KEYS) for (const group of clashes()) if (new Set(group.map(key)).size > 1) for (const c of group) titles.set(c, `${titles.get(c)}, ${key(c)}`);
+  for (const group of clashes()) for (const c of group) titles.set(c, `${titles.get(c)}, case ${c.slug}`);
+  return new Map([...titles].map(([c, t]) => [c.slug, t]));
+}
+
+// The meta description of a case page: its distinct title first, then the public summary (the status date, sector,
+// country, task category and the number of sources). Nothing the page does not already show.
+export const caseDescription = (c, title) => `${title} (${c.status.dated ? `status as of ${dayText(c.status.as_of)}` : 'source date unknown'}). ${c.sectors.map(sectorLabel).join(', ') || 'sector not recorded'}; ${countryText(c)}; task: ${c.tasks.map((t) => t.charAt(0).toLowerCase() + t.slice(1)).join('; ')}. Public summary with ${c.sources.length} source${c.sources.length === 1 ? '' : 's'}.`;
+
 // Cases that name a robot or a company, for their own pages.
 export function casesHtml(list, links, { heading = 'Deployment cases' } = {}) {
   if (!list.length) return '';
