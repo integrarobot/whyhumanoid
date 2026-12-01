@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261201-2044-calvin-anatomia-restaurado",
+  "tarea": "Recuperar la apariencia de Calvin de Wandercraft en la anatomía 3D de Components",
+  "origen": "Corrección de Javier del 2026-12-01: prefería el Calvin anterior. Codex corrige su brief, Claude implementa y publica, y Codex verifica de forma independiente.",
+  "fecha": "2026-12-01T20:44:07+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude / Opus 5.5 implementa y publica; Codex coordina, revisa y verifica.",
+  "cambios": [
+    "Se recuperan los contornos y proporciones del Calvin anterior con geometría volumétrica real: torso superior ancho y curvo, torso inferior estrechado, sensor integrado, círculos articulares y pies completos, sin cabeza ni cuello añadidos.",
+    "La vista inicial conserva la carcasa sólida. Se mantienen los cinco objetivos del cuerpo, los cuatro de la articulación, giro, zoom, vistas, despiece, retirada de carcasa y movimiento ilustrativo con cámara estable.",
+    "El texto distingue nuestra ilustración exterior de Calvin de los módulos y la articulación didácticos, que no documentan su hardware real. Se enlaza la ficha exacta Calvin-40 y se actualizan los textos de fichas, Wiki y AGENTS.md para conservar la referencia visual.",
+    "Se preservan los cambios concurrentes de GLB, navegación, historial y Other Robots. Esta corrección no cambia maestro, datos, API/MCP, Worker, permisos, precios ni el laboratorio de Simulators. Los cierres anteriores permanecen inmutables."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Calvin en la anatomía de Components",
+      "url": "https://whyhumanoid.com/components/#anatomy"
+    },
+    {
+      "etiqueta": "Perfil de Calvin-40",
+      "url": "https://whyhumanoid.com/humanoids/wandercraft-calvin-40-97/"
+    },
+    {
+      "etiqueta": "Corrección PR354",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/354"
+    }
+  ],
+  "despliegue": [
+    "PR354: cabeza final aceptada 427ce728c9900590612de28f0fd7aca79f90a3d8; CI requerido 46727500407 correcto. Merge dee7c495174f3c3e566ee0633d1df78cc1570b4d.",
+    "Pages 46728606802 correcta sobre dee7c495174f3c3e566ee0633d1df78cc1570b4d. Se relee el main y se confirma que el código y las páginas de anatomía coinciden con la revisión; se conservan los cambios concurrentes de navegación.",
+    "CI de main 46728607847 correcta sobre dee7c495174f3c3e566ee0633d1df78cc1570b4d; publicación y funcionamiento comprobados directamente en whyhumanoid.com."
+  ],
+  "verificaciones": [
+    "465 controles funcionales y 22 visuales en Chrome local, a 320/390/768/1440 px; 13 pruebas de contenido y los generadores y guardia pública correctos.",
+    "479 controles funcionales y 22 visuales correctos en producción, con capturas Front, 3/4 y Side de carcasa sólida, retirada y despiece revisadas.",
+    "Cuatro ciclos completos de salida en el checkpoint local y cuatro en producción: Side/3/4, ensamblada/despiezada, sin muestras recortadas ni píxeles de borde y desplazamiento de cámara cero.",
+    "Selección real por malla, toque y teclado; controles y etiquetas, ausencia de cabeza y cuello, carcasa sólida inicial, recuperación de WebGL con geometría dibujada, alternativa sin JavaScript y enlaces comprobados.",
+    "Recorridos de Wiki, fichas, familias, productos y regreso al filtro; las fichas H2/R1 conservan además sus variantes exactas del visor GLB. ROI y Safety siguen funcionando.",
+    "Nueve recursos y cinco páginas públicas coinciden con el build revisado; para HTML se retiran únicamente las cuatro metaetiquetas de agentes añadidas por Cloudflare. Trece archivos protegidos idénticos a la base del PR."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente de la corrección visual.",
+  "corrige": "WH-20261201-1947-anatomia-3d-components"
+}
