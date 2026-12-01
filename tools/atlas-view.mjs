@@ -222,7 +222,7 @@ function observations(atlas) {
 }
 
 // ---------- every resource, as a static card (anchor #bm-<id>) ----------
-export function resourceDetail(atlas, b) {
+export function resourceDetail(atlas, b, profiles = {}) {
   const groups = atlas.vocabulary.capability_groups.filter((g) => b.capabilities.includes(g.key));
   const kv = (k, v) => (v ? `<dt>${esc(k)}</dt><dd>${v}</dd>` : '');
   const t = (v) => (v ? esc(v) : null);
@@ -235,16 +235,16 @@ ${b.key_finding ? `<p class="d-f"><b>Key finding as recorded:</b> ${esc(b.key_fi
 <dl class="d-kv">
 ${kv('Evaluates', t(b.evaluates))}${kv('Embodiment', t(b.embodiment))}${kv('Environment', t(b.environment))}${kv('Tasks', t(b.tasks))}${kv('Metrics', t(b.metrics))}${kv('Protocol', t(b.protocol))}${kv('Limitations', t(b.limitations))}
 ${kv('Results', b.observations ? `${b.observations} source-reported observations, ${b.models} models, ${b.groups} comparability groups. <a href="?bm=${esc(b.id)}#observations" data-goto-res="${esc(b.id)}">See them</a>` : 'Results not yet added.')}
-${kv('Coverage', t(b.results_coverage))}
+${kv('Coverage', t(b.results_coverage))}${kv('Profile', profiles[b.id] ? `<a class="bp-link" href="${esc(profiles[b.id])}">Protocol, task by model results and failures</a>` : null)}
 ${kv('Related datasets', b.related_datasets.length ? b.related_datasets.map((d) => `<a href="/datasets/#${esc(d.id)}">${esc(d.name ?? d.id)}</a>${d.url ? ` (${ext(d.url)})` : ''}`).join(', ') : null)}
 ${kv('Links', links || null)}${kv('Source checked', `${esc(fmtDate(b.checked_at))}${b.source_locator ? ` · ${esc(b.source_locator)}` : ''}`)}${kv('Review', t(b.review_status))}
 </dl>`;
 }
 
-function resources(atlas) {
+function resources(atlas, profiles) {
   return `<section class="atlas-sec" id="resources" aria-labelledby="all-h">
 <div class="sec-h"><h2 id="all-h">All ${atlas.counts.resources} resources</h2><p>Each resource as recorded in the catalogue, with its links. Its address stays the same: /benchmarks/#&lt;resource id&gt;, for example /benchmarks/#bm-libero.</p></div>
-<div class="res-list">${atlas.benchmarks.map((b) => `<details class="res-card" id="${esc(b.id)}"><summary>${settingGlyph(atlas, b.setting)}<span class="rn">${esc(b.name)}</span><span class="rc">${b.observations ? `${b.observations} observations` : 'awaiting extraction'}</span></summary><div class="res-body">${resourceDetail(atlas, b)}</div></details>`).join('')}</div></section>`;
+<div class="res-list">${atlas.benchmarks.map((b) => `<details class="res-card" id="${esc(b.id)}"><summary>${settingGlyph(atlas, b.setting)}<span class="rn">${esc(b.name)}</span><span class="rc">${b.observations ? `${b.observations} observations` : 'awaiting extraction'}</span></summary><div class="res-body">${resourceDetail(atlas, b, profiles)}</div></details>`).join('')}</div></section>`;
 }
 
 function method(atlas) {
@@ -274,7 +274,7 @@ ${head(atlas, c)}
 ${landscape(atlas)}
 ${compareSection(atlas)}
 ${observations(atlas)}
-${resources(atlas)}
+${resources(atlas, c.profiles ?? {})}
 ${method(atlas)}
 <p class="atlas-error" id="atlas-error" hidden>The interactive views could not start. Every value, condition and source is still in the tables on this page.</p>
 <script type="application/json" id="atlas-data">${data}</script>
