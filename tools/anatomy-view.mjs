@@ -13,6 +13,8 @@
 // - Without JavaScript or WebGL the 2D drawings, every area and part, their links and the examples stay readable.
 //   assets/anatomy.js draws the 3D scene with the locally hosted three.js (MIT) of the Simulators lab.
 
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { HARDWARE_ASPECTS } from '../server/src/robots/hardware-facts.js';
 import { articlePath, plainText } from './wiki-model.mjs';
 
@@ -21,6 +23,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export const ANATOMY_ANCHOR = 'anatomy';
 export const ANATOMY_PATH = `/components/#${ANATOMY_ANCHOR}`;
 export const THREE_MODULE = '/simulators/assets/vendor/three/three.module.min.js';
+// The Calvin exterior (pure data shared by the 3D view and the tests), versioned like the other assets.
+export const CALVIN_MODULE = '/assets/anatomy-calvin.js';
+const calvinModuleUrl = () => `${CALVIN_MODULE}?v=${createHash('sha256').update(readFileSync(new URL(`..${CALVIN_MODULE}`, import.meta.url))).digest('hex').slice(0, 10)}`;
 
 // Wiki quotes: [slug, opening words]. The full sentence (or the run of sentences given) is read from the article.
 // Body areas: keys of the existing explorer areas (EXPLORER_AREAS in tools/components-view.mjs).
@@ -128,7 +133,7 @@ export function renderAnatomy(content, { bodySvg }) {
   return `<section class="hx an" id="explore" aria-labelledby="hx-h">
 <div class="sec-h"><h2 id="hx-h">Explore the anatomy of a humanoid</h2>
 <p>Choose an area of the body, or switch to the joint to see how a geared rotary actuator is put together. Each area and part opens its families in the catalogue and the Wiki articles that explain it.</p></div>
-<div class="an-wrap" id="${ANATOMY_ANCHOR}" data-three="${THREE_MODULE}">
+<div class="an-wrap" id="${ANATOMY_ANCHOR}" data-three="${THREE_MODULE}" data-calvin="${calvinModuleUrl()}">
 <div class="an-modes" role="group" aria-label="View" data-an-modes hidden><button type="button" class="an-m" data-an-mode="body" aria-pressed="true">Whole body</button><button type="button" class="an-m" data-an-mode="joint" aria-pressed="false">Joint detail</button></div>
 <div class="hx-grid an-grid">
 <div class="an-stage">
