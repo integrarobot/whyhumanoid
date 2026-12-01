@@ -1,0 +1,78 @@
+{
+  "id": "WH-20261201-2235-seo-titulares-benchmarks-metadatos",
+  "tarea": "Coordinar con Claude y publicar mejoras SEO de titulares de News, títulos de Deployments, rendimiento de Benchmarks, sitemap y datos estructurados; verificar producción.",
+  "origen": "Javier, coordinado por Codex",
+  "fecha": "2026-12-01T22:35:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; coordinación, revisión y verificación independiente de Codex",
+  "cambios": [
+    "787 titulares descriptivos de News con cuerpos históricos intactos, corrección editorial visible Skild/Zebra y atribuciones conservadas.",
+    "138 títulos únicos de Deployments basados solo en datos públicos y con estados declarados o no confirmados explícitos.",
+    "Benchmarks reduce el HTML inicial de 8.929.498 a 398.478 bytes (95,5 %); mantiene 2.657 observaciones rastreables en 46 páginas estáticas, incluidas 307 de AA-Robotics-Sim, con carga diferida e interacciones conservadas.",
+    "Corrección de ofuscación de notación científica por Cloudflare solo sobre contenido de Benchmarks; campos públicos exactos sin JavaScript.",
+    "El sitemap conserva 2.741 URLs y omite fechas sin respaldo; solo Terms lleva lastmod explícito. WebSite, BreadcrumbList, BlogPosting, NewsArticle y 28 TechArticle con citas y fechas originales separadas de traducciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Benchmarks",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    },
+    {
+      "etiqueta": "Resultados sin JavaScript",
+      "url": "https://whyhumanoid.com/benchmarks/results/"
+    },
+    {
+      "etiqueta": "Sitemap",
+      "url": "https://whyhumanoid.com/sitemap.xml"
+    },
+    {
+      "etiqueta": "PR370",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/370"
+    },
+    {
+      "etiqueta": "PR371",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/371"
+    },
+    {
+      "etiqueta": "PR373",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/373"
+    },
+    {
+      "etiqueta": "PR374",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/374"
+    },
+    {
+      "etiqueta": "PR375",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/375"
+    }
+  ],
+  "despliegue": [
+    "PR370: merge 76bd5094, Pages 46742570697, CI 46742573593.",
+    "PR371: merge 5af52022, Pages 46745776398, CI 46745777576.",
+    "PR373: merge 501224ed, Pages 46746539179, CI 46746542621.",
+    "PR375: merge 4f87fd1f, Pages 46749137854, CI 46749139392.",
+    "PR374: merge 6556e330, Pages 46749769946, CI 46749773078.",
+    "Todos correctos y comprobados directamente antes de registrar el cierre."
+  ],
+  "verificaciones": [
+    "138/138 URLs de Deployments y 793/793 URLs de News y archivos correctas; 787 cuerpos originales idénticos.",
+    "37/37 controles públicos de News; 27/27 de Benchmarks en móvil, escritorio y sin JavaScript.",
+    "48/48 páginas de Benchmarks correctas; JSON público idéntico a la base; 2.657 filas únicas y todos los campos del HTML público idénticos, sin ofuscación.",
+    "2.741/2.741 canónicas, títulos, descripciones, indexabilidad y JSON-LD públicos coinciden con la fusión aceptada; sitemap idéntico al esperado, un lastmod respaldado y 3.673 bloques JSON-LD en páginas indexables.",
+    "Pruebas locales correctas: 33 editoriales, 23 de Deployments, 22 de Benchmarks iniciales, 23 del arreglo de Cloudflare y 13 de metadatos y Wiki. Generación y guarda pública correctas."
+  ],
+  "pendientes": [
+    "La ampliación editorial de fichas mínimas de Other Robots queda en evaluación documentada; no se publica enriquecimiento ni se declara resuelto.",
+    "El efecto en indexación, tráfico y posiciones requiere medición posterior en Search Console. No se acredita Rich Results Test ni Core Web Vitals de usuarios."
+  ],
+  "siguiente_accion": "Codex registra su propio aviso tras comunicar la entrega; Javier conserva las decisiones editoriales pendientes. Sin recepción de Javier marcada."
+}
