@@ -49,7 +49,8 @@ export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorN
   const taken = new Set();
   const slugOf = (id, base) => {
     const prev = registry[id] ?? [];
-    let slug = prev.length ? prev[prev.length - 1] : slugify(base) || id.toLowerCase();
+    // The stable id gives the address (OR-M-HELLO-STRETCH-3 -> hello-stretch-3): names and versions may be edited.
+    let slug = prev.length ? prev[prev.length - 1] : slugify(id.replace(/^OR-[A-Z]-/, '')) || slugify(base);
     if (taken.has(slug)) slug = `${slug}-${id.toLowerCase()}`;
     taken.add(slug);
     return slug;
@@ -132,7 +133,7 @@ function caseItem(m, c, { compact = false } = {}) {
 <dt>Task</dt><dd>${esc(TASKS[c.task])}</dd>
 <dt>Reported by</dt><dd>${esc(EVIDENCE_ORIGIN[c.evidence_origin])}</dd>
 <dt>Control</dt><dd>${c.control_mode ? esc(CONTROL_MODES[c.control_mode]) : na()}</dd>
-<dt>With humanoids</dt><dd>${coexist}</dd>
+<dt>With humanoids</dt><dd>${compact ? (hc.kind === 'none_reported' || !hc.kind ? na('None reported') : esc(COEXISTENCE[hc.kind])) : coexist}</dd>
 </dl>
 ${compact ? '' : body}${compact ? `<p class="orx-more"><a href="${esc(c.path)}">Case, sources and limits</a></p>` : `${limits(c.limitations)}${sourcesHtml(c.sources)}`}
 </li>`;
@@ -208,10 +209,12 @@ export function renderLanding(m, { legacyCounts, head }) {
   const providers = m.providers.map((p) => providerItem(m, p, { compact: true }));
   return `${head}
 <p class="orx-centre">Humanoids remain the centre of Why Humanoid?. This section covers the specialised robots, mobile manipulators and other systems that can work alongside them. It separates what has been shown from what makers plan and from roles that are only conceptual. Nothing here promises near-human intelligence, universal autonomy or that work transfers from one robot to another.</p>
-<nav class="orx-jump" aria-label="On this page"><a href="#tasks">Tasks</a><a href="#results">Models, cases, providers</a><a href="#families">Families</a><a href="#workflows">Workflows</a><a href="#readiness">Readiness and economics</a><a href="#technology">Shared technology</a><a href="#archive">Archive</a></nav>
+<nav class="orx-jump" aria-label="On this page"><a href="#tasks">Tasks</a><a href="#families">Families</a><a href="#results">Models, cases, providers</a><a href="#workflows">Workflows</a><a href="#readiness">Readiness and economics</a><a href="#technology">Shared technology</a><a href="#archive">Archive</a></nav>
 <section id="tasks" class="orx-sec"><h2>Start with a task</h2>
 <ul class="orx-tasks">${Object.entries(TASKS).map(([k, v]) => { const n = taskCount(k); return `<li><a href="?task=${k}#results" data-orf-pick="${k}"><span class="orx-task-t">${esc(v)}</span><span class="orx-task-d">${esc(TASK_TEXT[k])}</span><span class="orx-task-n">${n.models} model${n.models === 1 ? '' : 's'} · ${n.cases} case${n.cases === 1 ? '' : 's'}</span></a></li>`; }).join('')}</ul>
 <p class="key">A task tag is an editorial access to the records, not proof that a robot performs the task well in your conditions.</p></section>
+<section id="families" class="orx-sec"><h2>Six families</h2><p class="key">Families are ways in and may overlap. Architecture, task, sector and maturity are recorded separately.</p>
+<ul class="orx-fams">${m.families.map((f) => { const n = m.inFamily(f.id); return `<li><a href="${f.path}"><span class="orx-card-t">${esc(f.title ?? FAMILIES[f.id])}</span><span class="orx-task-d">${esc(f.overview ?? '')}</span><span class="orx-task-n">${n.models.length} models · ${n.cases.length} cases · ${n.providers.length} providers</span></a></li>`; }).join('')}</ul></section>
 <section id="results" class="orx-sec" data-orf>
 <h2>Models, cases and providers</h2>
 ${filterBar('results')}
@@ -219,8 +222,7 @@ ${group('models', 'Robot models', models, 'No model matches this task and family
 ${group('cases', 'Real cases', cases, 'No documented case matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.cases}">All cases with sources</a></p>`)}
 ${group('providers', 'Providers', providers, 'No provider matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.providers}">All providers with sources</a></p>`)}
 </section>
-<section id="families" class="orx-sec"><h2>Six families</h2><p class="key">Families are ways in and may overlap. Architecture, task, sector and maturity are recorded separately.</p>
-<ul class="orx-fams">${m.families.map((f) => { const n = m.inFamily(f.id); return `<li><a href="${f.path}"><span class="orx-card-t">${esc(f.title ?? FAMILIES[f.id])}</span><span class="orx-task-d">${esc(f.overview ?? '')}</span><span class="orx-task-n">${n.models.length} models · ${n.cases.length} cases · ${n.providers.length} providers</span></a></li>`; }).join('')}</ul></section>
+
 <section id="workflows" class="orx-sec"><h2>Workflows with humanoids</h2><p class="key">Each workflow follows a task from robot or person to handoff, exception and human oversight. A conceptual workflow is an illustration, not a documented deployment, and does not mean the platforms named work together.</p>
 <ul class="orx-fams">${m.scenarios.map((s) => `<li><a href="${s.path}"><span class="orx-card-k">${chip(SCENARIO_STATUS[s.status], `orx-sc-${s.status}`)} ${esc(SECTORS[s.sector])}</span><span class="orx-card-t">${esc(s.title)}</span><span class="orx-task-d">${esc(s.humanoid_role)}</span></a></li>`).join('')}</ul></section>
 <section id="readiness" class="orx-sec"><h2>Readiness and economics</h2><p class="key">Before comparing robots, prepare the process. Reusing a robot, a map or an integration later depends on actual compatibility, not on a promise that it will carry over.</p>
@@ -322,7 +324,11 @@ ${limits(s.limitations)}${sourcesHtml(s.sources)}
 <p class="orx-back"><a href="${OR_PATH}#workflows">All workflows</a></p>`;
 }
 
-// ---- Home page entry (index.html, "Explore by task"): six task links into the Other Robots results.
-export function renderHomeTasks(m) {
-  return `<section class="orx-home" id="explore-by-task" aria-labelledby="explore-by-task-h"><h2 id="explore-by-task-h">Explore by task</h2><p>Start from the work: the robot models, documented cases and providers for each task, with their sources and limits.</p><ul>${Object.entries(TASKS).map(([k, v]) => { const n = m.models.filter((x) => x.tasks.includes(k)).length; return `<li><a href="${OR_PATH}?task=${k}#results"><b>${esc(v)}</b><span>${esc(TASK_TEXT[k])}</span><span class="n">${n} model${n === 1 ? '' : 's'}</span></a></li>`; }).join('')}</ul></section>`;
+// ---- Home page entry (index.html, "Explore by task", tools/build-site.mjs): one link per task into the filtered results.
+export function homeTasks(snap) {
+  return Object.entries(TASKS).map(([k, v]) => ({
+    key: k, label: v, text: TASK_TEXT[k], href: `${OR_PATH}?task=${k}#results`,
+    models: snap.models.filter((x) => x.tasks.includes(k)).length,
+    cases: snap.cases.filter((c) => c.task === k).length,
+  }));
 }

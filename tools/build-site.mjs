@@ -12,7 +12,7 @@
 //   node tools/build-site.mjs --write-overrides  record rule/legacy disagreements as overrides (review the diff)
 
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -33,6 +33,7 @@ import { publicCases } from '../server/src/public/cases.js';
 import { renderEvolutionCarousel } from './evolution-view.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { heroOrder, makerHeroLinks } from './robot-routes.mjs';
+import { homeTasks } from './other-robots-view.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
 // premium.whyhumanoid.com is set up as a custom domain.
@@ -210,6 +211,18 @@ export function parity(built, legacy, manifest, overrides = {}) {
 
 // The ten categories (nine confirmed plus Reports), in order, as static HTML on the home page (access matrix, 23 Nov 2026): each with
 // its real address, what it holds, how many entries the public data has and whether it is free or by subscription.
+// Explore by task (Javier, 1 Dec 2026): six task entries into the Other Robots results, from its public atlas
+// (data/other-robots/atlas.json) only; absent until that atlas is published.
+function renderExploreByTask() {
+  const url = new URL('data/other-robots/atlas.json', root);
+  if (!existsSync(url)) return '';
+  const tasks = homeTasks(JSON.parse(readFileSync(url, 'utf8'))).filter((t) => t.models + t.cases > 0);
+  return `<section class="cats-sec" id="explore-by-task" aria-labelledby="tasks-h">
+      <div class="cats-head"><h2 class="h2" id="tasks-h">Explore <em>by task</em></h2><p class="lbl">Robot models, documented cases and providers for each task, with sources and limits</p></div>
+      <ul class="catgrid">${tasks.map((t) => `<li><a href="${t.href}">${escHtml(t.label)}</a><p>${escHtml(t.text)}</p><span class="meta"><b>${t.models}</b> model${t.models === 1 ? '' : 's'} · <b>${t.cases}</b> case${t.cases === 1 ? '' : 's'}</span></li>`).join('')}</ul>
+      <p class="lbl">A task tag is a way in, not proof of performance. Humanoids stay the centre: <a href="/humanoids/">compare humanoid robots</a> · <a href="/other-robots/">all Other Robots</a></p>
+    </section>`;
+}
 const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // Counts of the Robot Learning Data Atlas for the home page (category card, hero and the database panel's link).
 export function dataAtlasSummary() {
@@ -285,6 +298,7 @@ export function renderCategories(data) {
           <p class="pa">${REPORTS_LIVE_OPEN ? '<a class="btn primary" href="/app/#reports">Request a report</a>' : '<span class="soon">Not available to order yet</span>'} <a href="/subscribe/#reports">How reports work</a></p></article>
       </div>
     </section>
+${renderExploreByTask()}
     <section class="cats-sec" id="categories" aria-labelledby="cats-h">
       <div class="cats-head"><h2 class="h2" id="cats-h">Browse <em>the catalogue</em></h2><p class="lbl">Free to browse · Deployments and Components list every entry, with their detail in the subscription</p></div>
       <ul class="catgrid">${items}</ul>
