@@ -1,0 +1,150 @@
+{
+ "synthetic": true,
+ "note": "Synthetic qualification fixture: invented providers, sources on example.com. Not a real recommendation or a real case.",
+ "case": {
+  "case_id": "synthetic-postpone",
+  "synthetic": true,
+  "description": "Food plant in France: the diagnostic recommends postponing until the process is stable and a risk assessment exists.",
+  "site": {
+   "territory": "france"
+  },
+  "recommendation": "postpone",
+  "source_cutoff": "2026-11-30",
+  "reviewer": "Synthetic reviewer (role only)",
+  "client_consent_to_contact_suppliers": false,
+  "prerequisites": [
+   "assessment",
+   "safety"
+  ],
+  "budget": "Unknown"
+ },
+ "providers": [
+  {
+   "provider_id": "int_synth_aa",
+   "name": "Synthetic AA Conseil",
+   "roles": "System integration",
+   "service_coverage": "France",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_bb",
+   "name": "Synthetic BB Sécurité",
+   "roles": "Safety engineering",
+   "service_coverage": "France",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_cc",
+   "name": "Synthetic CC Robotique",
+   "roles": "System integration",
+   "service_coverage": "France",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_dd",
+   "name": "Synthetic DD Integration",
+   "roles": "System integration",
+   "service_coverage": "France",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  }
+ ],
+ "capabilities": [
+  {
+   "CAPABILITY ID": "cap_synth_aa_assessment",
+   "PROVIDER ID": "int_synth_aa",
+   "SERVICE": "assessment",
+   "TASK": "not_established",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "France",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Feasibility and process assessments before automation.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_aa_assessment",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_bb_safety",
+   "PROVIDER ID": "int_synth_bb",
+   "SERVICE": "safety",
+   "TASK": "not_established",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "France",
+   "DELIVERY": "specialist",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Risk assessments for collaborative cells.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_bb_safety",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_cc_assessment",
+   "PROVIDER ID": "int_synth_cc",
+   "SERVICE": "assessment",
+   "TASK": "not_established",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "France",
+   "DELIVERY": "not_established",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers humanoid use-case workshops.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_cc_assessment",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_dd_integration",
+   "PROVIDER ID": "int_synth_dd",
+   "SERVICE": "integration",
+   "TASK": "part_handling",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "France",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Integrated humanoid handling.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_dd_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  }
+ ],
+ "projects": [],
+ "expect": {
+  "status": "ready",
+  "mode": "prerequisites",
+  "eligible": [
+   "int_synth_aa",
+   "int_synth_bb",
+   "int_synth_cc"
+  ],
+  "not_listed": [
+   "int_synth_dd"
+  ]
+ }
+}

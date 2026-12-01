@@ -1,0 +1,198 @@
+{
+ "synthetic": true,
+ "note": "Synthetic qualification fixture: invented providers, sources on example.com. Not a real recommendation or a real case.",
+ "case": {
+  "case_id": "synthetic-coverage-budget",
+  "synthetic": true,
+  "description": "Small warehouse in Portugal with a small budget: kitting, Unitree G1 required.",
+  "site": {
+   "territory": "portugal"
+  },
+  "recommendation": "proceed",
+  "source_cutoff": "2026-11-30",
+  "reviewer": "Synthetic reviewer (role only)",
+  "client_consent_to_contact_suppliers": false,
+  "task": "kitting_packing",
+  "scope": "lead",
+  "needs": [
+   "integration"
+  ],
+  "platforms": {
+   "required": [
+    "unitree-g1"
+   ]
+  },
+  "budget": "Small range stated by the client; below typical integration quotes is possible",
+  "agreed_scope_change": {
+   "agreed_in_writing": true,
+   "summary": "Synthetic: client agreed in writing to two options plus a remote-assessment alternative.",
+   "date": "2026-11-30"
+  }
+ },
+ "providers": [
+  {
+   "provider_id": "int_synth_ee",
+   "name": "Synthetic EE Ibérica",
+   "roles": "System integration",
+   "service_coverage": "Spain; Portugal",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_ff",
+   "name": "Synthetic FF Lusa",
+   "roles": "System integration",
+   "service_coverage": "Portugal",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_gg",
+   "name": "Synthetic GG Peninsular",
+   "roles": "System integration",
+   "service_coverage": "Iberian Peninsula",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_hh",
+   "name": "Synthetic HH Madrid",
+   "roles": "System integration",
+   "service_coverage": "Spain; Portugal not established",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_ii",
+   "name": "Synthetic II Porto",
+   "roles": "System integration",
+   "service_coverage": "Portugal",
+   "evidenced_location": "",
+   "humanoid_platforms": "UBTECH Walker S",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  }
+ ],
+ "capabilities": [
+  {
+   "CAPABILITY ID": "cap_synth_ee_integration",
+   "PROVIDER ID": "int_synth_ee",
+   "SERVICE": "integration",
+   "TASK": "kitting_packing",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain; Portugal",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Integrated humanoid kitting.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_ee_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_ff_integration",
+   "PROVIDER ID": "int_synth_ff",
+   "SERVICE": "integration",
+   "TASK": "kitting_packing",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Portugal",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers humanoid kitting cells.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_ff_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_gg_integration",
+   "PROVIDER ID": "int_synth_gg",
+   "SERVICE": "integration",
+   "TASK": "kitting_packing",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Iberian Peninsula",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Iberian humanoid integration.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_gg_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_hh_integration",
+   "PROVIDER ID": "int_synth_hh",
+   "SERVICE": "integration",
+   "TASK": "kitting_packing",
+   "PLATFORM": "Unitree G1",
+   "SERVICE TERRITORY": "Spain; Portugal not established",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Kitting integration in Spain.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_hh_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_ii_integration",
+   "PROVIDER ID": "int_synth_ii",
+   "SERVICE": "integration",
+   "TASK": "kitting_packing",
+   "PLATFORM": "UBTECH Walker S",
+   "SERVICE TERRITORY": "Portugal",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Kitting on UBTECH robots.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_ii_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  }
+ ],
+ "projects": [],
+ "expect": {
+  "status": "scope_change_agreed",
+  "eligible": [
+   "int_synth_ee",
+   "int_synth_ff"
+  ],
+  "to_resolve": [
+   [
+    "int_synth_gg",
+    "territory"
+   ],
+   [
+    "int_synth_hh",
+    "territory"
+   ],
+   [
+    "int_synth_ii",
+    "platform"
+   ]
+  ]
+ }
+}

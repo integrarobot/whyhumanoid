@@ -5560,6 +5560,132 @@
       "organization_ids": [
         "org_terra_robotics"
       ]
+    },
+    "int_1xdynamics.com": {
+      "slugs": [
+        "1xdynamics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_fleet.beep.org": {
+      "slugs": [
+        "beep-labs"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_extendrobotics.com": {
+      "slugs": [
+        "extend-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_topstarltd.com": {
+      "slugs": [
+        "topstar"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_huaweicloud.com": {
+      "slugs": [
+        "huawei-cloudrobo"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_hrsrobot.co.uk": {
+      "slugs": [
+        "humanoid-robot-solutions"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_humatrix.tech": {
+      "slugs": [
+        "humatrix"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_isoftstone.com": {
+      "slugs": [
+        "isoftstone-tianqing"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_piagroup.com": {
+      "slugs": [
+        "pia-automation"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_roboinc.com": {
+      "slugs": [
+        "robo-inc"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_robonex.ch": {
+      "slugs": [
+        "robonex"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_ruway.lat": {
+      "slugs": [
+        "ruway"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_schmidtfactories.de": {
+      "slugs": [
+        "schmidtfactories"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_tekiotechnology.com": {
+      "slugs": [
+        "tekio-technology"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_toborlife.ai": {
+      "slugs": [
+        "toborlife-ai"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_vandri-robotics.eu": {
+      "slugs": [
+        "vandri-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_vhroboticsusa.com": {
+      "slugs": [
+        "vh-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_humanoid-direct.com": {
+      "slugs": [
+        "wiredworkers"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

@@ -9,7 +9,9 @@
   const count = document.getElementById('if-count');
   const empty = document.getElementById('if-empty');
   const total = cards.length;
-  const KEYS = { role: 'roles', service: 'services', platform: 'platforms', sector: 'sectors', territory: 'territories', evidence: 'group' };
+  const ALL_KEYS = { role: 'roles', service: 'services', task: 'tasks', delivery: 'delivery', platform: 'platforms', sector: 'sectors', territory: 'territories', evidence: 'group' };
+  // Task and delivery filters exist only once linked evidence is published.
+  const KEYS = Object.fromEntries(Object.entries(ALL_KEYS).filter(([k]) => form.elements[k]));
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
   for (const el of cards) el.dataset.qn = norm(el.dataset.q);
 
@@ -36,6 +38,8 @@
     if (f.q) p.set('q', form.q.value.trim());
     for (const k of Object.keys(KEYS)) if (f[k]) p.set(k, f[k]);
     if (f.counted) p.set('counted', '1');
+    const cmp = new URLSearchParams(location.search).get('cmp');
+    if (cmp) p.set('cmp', cmp);
     const s = p.toString();
     return `${location.pathname}${s ? `?${s}` : ''}${location.hash}`;
   };
@@ -75,5 +79,108 @@
   form.addEventListener('change', (e) => { if (e.target !== form.q) apply(true); });
   form.addEventListener('submit', (e) => { e.preventDefault(); apply(true); });
   for (const b of document.querySelectorAll('.if-clear')) b.addEventListener('click', clear);
-  window.addEventListener('popstate', () => { fromUrl(); apply(false); });
+  let onPop = () => {};
+  window.addEventListener('popstate', () => { fromUrl(); apply(false); onPop(); });
+
+  // ---- compare up to three
+  const MAX = 3;
+  const boxes = [...document.querySelectorAll('.ip-cmp-in')];
+  const tray = document.getElementById('cmp-tray');
+  const chosenList = document.getElementById('cmp-chosen');
+  const status = document.getElementById('cmp-status');
+  const out = document.getElementById('cmp-out');
+  const emptyNote = document.getElementById('cmp-empty');
+  const crit = JSON.parse(document.getElementById('cmp-criteria')?.textContent || '[]');
+  const tpl = new Map([...document.querySelectorAll('template[data-cmp]')].map((t) => [t.dataset.cmp, t]));
+  if (!boxes.length || !tray || !out) return;
+  let chosen = [];
+  const say = (msg) => { status.textContent = ''; setTimeout(() => { status.textContent = msg; }, 30); };
+  const nameOf = (id) => tpl.get(id)?.dataset.name || id;
+  const readCmp = () => {
+    chosen = (new URLSearchParams(location.search).get('cmp') || '').split(',').filter((id) => tpl.has(id)).filter((id, i, a) => a.indexOf(id) === i).slice(0, MAX);
+  };
+  const writeCmp = () => {
+    const p = new URLSearchParams(location.search);
+    if (chosen.length) p.set('cmp', chosen.join(',')); else p.delete('cmp');
+    const s = p.toString();
+    history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+  };
+  const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text !== undefined) e.textContent = text; return e; };
+  function renderCmp() {
+    for (const b of boxes) b.checked = chosen.includes(b.value);
+    tray.hidden = false;
+    chosenList.replaceChildren(...chosen.map((id) => {
+      const li = el('li');
+      li.append(el('span', {}, nameOf(id)));
+      const rm = el('button', { type: 'button', class: 'cmp-rm', 'data-id': id, 'aria-label': `Remove ${nameOf(id)} from the comparison` }, 'Remove');
+      li.append(rm);
+      return li;
+    }));
+    document.getElementById('cmp-go').hidden = chosen.length < 2;
+    document.getElementById('cmp-clear').hidden = !chosen.length;
+    emptyNote.textContent = chosen.length ? '' : 'Tick Compare on up to three providers in the directory above to see them side by side.';
+    emptyNote.hidden = Boolean(chosen.length);
+    if (!chosen.length) { out.replaceChildren(); return; }
+    const table = el('table', { class: 'cmp-sel' });
+    const cap = el('caption', { class: 'sr' }, `Comparison of ${chosen.map(nameOf).join(', ')}: evidence and unknowns per criterion, no score`);
+    const head = el('tr');
+    head.append(el('th', { scope: 'col' }, 'Criterion'));
+    for (const id of chosen) {
+      const th = el('th', { scope: 'col' });
+      const href = tpl.get(id).dataset.href;
+      if (href) { const a = el('a', { href: `${href}#integrator` }, nameOf(id)); th.append(a); } else th.textContent = nameOf(id);
+      head.append(th);
+    }
+    const thead = el('thead'); thead.append(head);
+    const tbody = el('tbody');
+    for (const c of crit) {
+      const tr = el('tr');
+      const th = el('th', { scope: 'row' });
+      th.append(el('span', { class: 'cmp-cl' }, c.label), el('span', { class: 'cmp-hint' }, c.hint));
+      tr.append(th);
+      for (const id of chosen) {
+        const td = el('td', { 'data-p': nameOf(id) });
+        const cell = tpl.get(id).content.querySelector(`[data-c="${c.id}"]`);
+        if (cell) td.append(...[...cell.cloneNode(true).childNodes]);
+        tr.append(td);
+      }
+      tbody.append(tr);
+    }
+    table.append(cap, thead, tbody);
+    const wrap = el('div', { class: 'cmp-sel-wrap', role: 'region', 'aria-label': 'Selected providers compared', tabindex: '0' });
+    wrap.append(table);
+    const note = el('p', { class: 'fine-n' }, chosen.length === 1 ? 'Add one or two more providers to compare.' : 'No score and no ranking: read each row against your task, site and platform.');
+    out.replaceChildren(wrap, note);
+  }
+  for (const li of document.querySelectorAll('.ip-cmp')) li.hidden = false;
+  onPop = () => { readCmp(); renderCmp(); };
+  readCmp();
+  renderCmp();
+  document.addEventListener('change', (e) => {
+    const b = e.target.closest?.('.ip-cmp-in');
+    if (!b) return;
+    if (b.checked) {
+      if (chosen.length >= MAX) { b.checked = false; say(`You can compare up to ${MAX} providers. Remove one before adding ${nameOf(b.value)}.`); return; }
+      chosen.push(b.value);
+      say(`${nameOf(b.value)} added: ${chosen.length} of ${MAX} selected.`);
+    } else {
+      chosen = chosen.filter((id) => id !== b.value);
+      say(`${nameOf(b.value)} removed: ${chosen.length} of ${MAX} selected.`);
+    }
+    writeCmp(); renderCmp();
+  });
+  chosenList.addEventListener('click', (e) => {
+    const b = e.target.closest('.cmp-rm');
+    if (!b) return;
+    const id = b.dataset.id;
+    chosen = chosen.filter((x) => x !== id);
+    say(`${nameOf(id)} removed: ${chosen.length} of ${MAX} selected.`);
+    writeCmp(); renderCmp();
+    (chosenList.querySelector('.cmp-rm') || document.querySelector(`.ip-cmp-in[value="${CSS.escape(id)}"]`))?.focus();
+  });
+  document.getElementById('cmp-clear').addEventListener('click', () => {
+    chosen = []; writeCmp(); renderCmp(); say('Comparison cleared.');
+    boxes.find((b) => !b.closest('.ip').hidden)?.focus();
+  });
+  document.getElementById('cmp-go').addEventListener('click', () => { setTimeout(() => out.focus(), 0); });
 })();

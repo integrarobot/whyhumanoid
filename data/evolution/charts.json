@@ -1226,13 +1226,13 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "14 dated projects, partnerships and test results from 12 of 28 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "14 dated projects, partnerships and test results from 12 of 60 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
    "unit": "events",
    "precision": "day",
    "domain": {
     "start": "2024-01-01",
-    "end": "2026-11-27"
+    "end": "2026-12-01"
    },
    "rows": [
     {
@@ -1448,12 +1448,12 @@
    "summary": "14 dated events from 2024 to 2026-11-17: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 2 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
    "coverage": {
     "included": 12,
-    "total": 28,
+    "total": 60,
     "unit": "providers",
     "excluded": [
      {
       "reason": "Providers whose reviewed pages state no dates",
-      "count": 16
+      "count": 48
      },
      {
       "reason": "Named project without a dated source: TXISTU visitor-guidance humanoid (NASERTIC, Polo IRIS Navarra)",
@@ -1461,6 +1461,82 @@
      },
      {
       "reason": "Named project without a dated source: Edward Warchocki",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Longcheer Nanchang G2 tablet-line validation",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: BMW Spartanburg Figure 02 historical production pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: DOBOT ATOM-W parts-sorting demonstrator",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: GXO Flowery Branch Digit commercial deployment",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: GXO Apollo small-consumer-goods pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: GXO Reflex omni-channel fulfilment pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Shanghai humanoid centre virtual/real training collaboration",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Topstar and Huawei CloudRobo handling solution",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: ID Logistics and Terra sorting tests",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Oto at Otonomus Hotel",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Shanghai University LC humanoid elder-assistance demonstrator",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: FAW Hongqi KUAVO factory demonstration",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Joyson Safety I-Bot pre-operational trial",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Siemens Amberg relay-line proof of concept",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: China Post Guangdong humanoid parcel rollout",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Aragón Play gala robot performance",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Foxconn Zhengzhou Walker S2 and U1500 feeding",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: SANY Renewable Energy Walker S2 application",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: lululemon Wuhan distribution-centre parcel application",
       "count": 1
      },
      {
@@ -1479,10 +1555,10 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "12 of 28 providers have dated evidence; 16 have none on their reviewed pages.",
+   "status_note": "12 of 60 providers have dated evidence; 48 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-11-27",
+     "label": "Integrators atlas, snapshot 2026-12-01",
      "url": "/data/integrators/atlas.json"
     }
    ],

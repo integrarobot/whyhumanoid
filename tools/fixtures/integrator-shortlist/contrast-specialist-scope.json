@@ -1,0 +1,161 @@
+{
+ "synthetic": true,
+ "note": "Synthetic qualification fixture: invented providers, sources on example.com. Not a real recommendation or a real case.",
+ "case": {
+  "case_id": "synthetic-specialist-scope",
+  "synthetic": true,
+  "description": "Manufacturer in Germany with its own integration team: needs teleoperation and data collection for robot learning.",
+  "site": {
+   "territory": "germany"
+  },
+  "recommendation": "proceed",
+  "source_cutoff": "2026-11-30",
+  "reviewer": "Synthetic reviewer (role only)",
+  "client_consent_to_contact_suppliers": false,
+  "task": "data_collection",
+  "scope": "specialist",
+  "needs": [
+   "teleoperation"
+  ],
+  "platforms": {
+   "required": []
+  },
+  "budget": "Range stated by the client"
+ },
+ "providers": [
+  {
+   "provider_id": "int_synth_upsilon",
+   "name": "Synthetic Upsilon Data",
+   "roles": "Software and AI",
+   "service_coverage": "Germany",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_phi",
+   "name": "Synthetic Phi Teleop",
+   "roles": "Software and AI",
+   "service_coverage": "Germany; Austria",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_chi",
+   "name": "Synthetic Chi Integration",
+   "roles": "System integration",
+   "service_coverage": "Germany",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_psi",
+   "name": "Synthetic Psi Labs",
+   "roles": "Software and AI",
+   "service_coverage": "France",
+   "evidenced_location": "",
+   "humanoid_platforms": "",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
+  }
+ ],
+ "capabilities": [
+  {
+   "CAPABILITY ID": "cap_synth_upsilon_teleop",
+   "PROVIDER ID": "int_synth_upsilon",
+   "SERVICE": "teleoperation",
+   "TASK": "data_collection",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "Germany",
+   "DELIVERY": "specialist",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "partner_documented",
+   "STATEMENT": "Teleoperated data collection for a robot maker.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_upsilon_teleop",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_phi_teleop",
+   "PROVIDER ID": "int_synth_phi",
+   "SERVICE": "teleoperation",
+   "TASK": "data_collection",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "Germany; Austria",
+   "DELIVERY": "specialist",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Teleoperation rigs and data pipelines.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_phi_teleop",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_chi_teleop",
+   "PROVIDER ID": "int_synth_chi",
+   "SERVICE": "teleoperation",
+   "TASK": "data_collection",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "Germany",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "offered",
+   "STATEMENT": "Offers teleoperation as part of integration.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_chi_teleop",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_psi_teleop",
+   "PROVIDER ID": "int_synth_psi",
+   "SERVICE": "teleoperation",
+   "TASK": "data_collection",
+   "PLATFORM": "",
+   "SERVICE TERRITORY": "France; Germany not established",
+   "DELIVERY": "specialist",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Data collection for a French customer.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_psi_teleop",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  }
+ ],
+ "projects": [],
+ "expect": {
+  "status": "ready",
+  "eligible": [
+   "int_synth_chi",
+   "int_synth_phi",
+   "int_synth_upsilon"
+  ],
+  "to_resolve": [
+   [
+    "int_synth_psi",
+    "territory"
+   ]
+  ],
+  "confidence": {
+   "int_synth_upsilon": "high",
+   "int_synth_phi": "medium",
+   "int_synth_chi": "low"
+  }
+ }
+}

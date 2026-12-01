@@ -58,7 +58,24 @@ Why Humanoid? (whyhumanoid.com), de Integrarobot. Decide Javier; ejecuta Claude;
   - El territorio sale solo de SERVICE COVERAGE, nunca de la sede.
   - Lo no establecido se muestra como tal.
   - No se publican datos de contacto personales.
-  Cada proveedor tiene su perfil en `/companies/<slug>/`. Se conservan las direcciones anteriores (`/companies/syntech/`, `/companies/mine/`, `/companies/bravo/`…) y se muestra el nombre canónico. Antes de publicar: `node --no-warnings --test tools/test-integrators.mjs` y `node tools/verify-integrators.mjs --base <url> [--api <worker>]`.
+  - Evidencia enlazada (Javier, 01/12/2026). Dos pestañas nativas opcionales y públicas, versión 1:
+    - «Integrator Capabilities»: 15 columnas, `cap_`. Una fila por declaración de una fuente.
+    - «Integrator Projects»: 16 columnas, `proj_`. Una fila por proyecto aunque sea compartido; PARTICIPANTS es JSON `{provider_id, role}`.
+    - Lector y validador en `server/src/integrators/evidence.js`. Son cerrados EVIDENCE STAGE (`offered`, `provider_documented`, `partner_documented`, `customer_documented`) y STAGE (`announced`, `demonstration`, `trial`, `pilot`, `deployment`). SERVICE, TASK, DELIVERY, el rol y DATES son texto de la fuente; las etiquetas de tarea y de entrega (líder, OEM, especialista) se leen con vocabularios fijos.
+    - Instantánea `data/integrators/evidence.json` con `node --no-warnings tools/export-integrator-evidence.mjs --from <export> --exported-at <ISO>`, después `export-integrators.mjs`. Sin las pestañas, todo sigue válido.
+    - Los proyectos revisados conservan su ID; si la pestaña trae el mismo proyecto, se enlaza en `project_links` de `tools/integrators-review.json` y nunca se lista dos veces.
+    - Una declaración no es rendimiento verificado ni territorio de servicio verificado. Las regiones (Europa, EE. UU., China) solo salen de un país o región nombrados; nunca de la sede, «North America» ni «worldwide».
+    - Los precios de distinto tipo (evaluación, evento, kit, suscripción, cuota de integración) no se comparan.
+    - La comparación de hasta tres proveedores no lleva puntuación ni clasificación.
+  - Tres integradores en cada Robot integration diagnostic (Javier, 01/12/2026). Procedimiento en `ops/agente-robot-integration.md`, sección «Integration options: three providers», y hoja privada `ops/integrator-shortlist/worksheet-template.md`.
+    - Puertas de elegibilidad antes de comparar y confianza alta, media o baja explicada, sin puntuaciones.
+    - Un caso documentado en un país no es cobertura de servicio, y una plataforma en hoja de ruta o evaluada no es compatibilidad.
+    - Lo anunciado o planificado no es un caso entregado. La integración de un proveedor cuya celda Roles dice OEM-led es entrega OEM, nunca un integrador independiente.
+    - Si el diagnóstico recomienda otra clase de robot (convencional, AMR, cobot), las tres opciones responden a esa tecnología. Se buscan aparte antes del pago, con los mismos controles, y se explica el alcance de la búsqueda; la herramienta solo cubre el directorio humanoide.
+    - Sin cuotas por región. Con menos de tres opciones defendibles, se resuelve antes del pago o se acuerda por escrito un cambio de alcance.
+    - El contacto con proveedores es una fase aparte con consentimiento del cliente.
+    - Cualificación: `tools/integrator-shortlist.mjs`, con seis casos sintéticos en `tools/fixtures/integrator-shortlist/`.
+  Cada proveedor tiene su perfil en `/companies/<slug>/`. Se conservan las direcciones anteriores (`/companies/syntech/`, `/companies/mine/`, `/companies/bravo/`…) y se muestra el nombre canónico. Antes de publicar: `node --no-warnings --test tools/test-integrators.mjs tools/test-integrator-evidence.mjs` y `node tools/verify-integrators.mjs --base <url> [--api <worker>]`.
 - Software (Javier, 30/11/2026): `/software/` permite buscar por tarea (siete tareas definidas en `tools/software-review.json`), texto, tipo, acceso revisado en fuentes y robots documentados. Además hay perfiles gratuitos revisados en `/software/<id>/` (diez el 30/11/2026 y Qualia, el undécimo, el mismo día) y la comparación `/software/compare/isaac-sim-vs-genesis/`. Todo es gratis y se lee sin JavaScript.
   - Fuente: el bloque aditivo H:W de la pestaña Software del maestro (16 columnas). Solo se aceptan dos formas: A:F heredada o A:W, con D y G vacías. El lector y validador es `server/src/catalogue/software-enrichment.js`, que comparten la importación del Worker y las herramientas. Cada fila casa con su entrada por lista, nombre y URL exactos. El extracto de la clasificación debe seguir literal en la descripción actual; si no, la importación falla.
   - Instantánea pública: `data/software/` solo se genera con `node --no-warnings tools/export-software.mjs --from <export> --exported-at <ISO>`, después de `export-database --only software` con la misma exportación. Nunca se genera desde el fixture de pruebas.

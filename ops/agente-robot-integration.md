@@ -1,6 +1,6 @@
 # AGENTE in robot integration diagnostics
 
-Updated: 2026-12-01. Owner: Integrarobot. Applies to future Robot integration diagnostic reports. Revision 2, authorised by Javier on 1 December 2026 after the AI operating system review.
+Updated: 2026-12-01. Owner: Integrarobot. Applies to future Robot integration diagnostic reports. Revision 3, authorised by Javier on 1 December 2026: revision 2 after the AI operating system review, plus the required three-provider integration options section.
 
 Public explanation: [Deployments: AGENTE](https://whyhumanoid.com/deployments/#agente). Origin: [Javier Martín's AGENTE framework](https://www.integrarobot.com/p/agente-un-framework-para-usar-la), including its six-stage infographic. This is our working method for analysis and pilot planning. The diagnostic delivers a company-specific decision and test plan; it does not itself execute a physical pilot or establish that a robot has been deployed.
 
@@ -58,11 +58,56 @@ Each material finding should have a source, date, operating conditions, owner an
 
 Return the finding to G, Gather context. Revisit A, Align the goal, if it changes the business question, scope or target. A failed test can be useful evidence; keep its limits and conditions. In a planning-only diagnostic, deliver a proposed learning record and explain what will be completed after a test, rather than inventing outcomes.
 
+## Integration options: three providers
+
+Required in every Robot integration diagnostic from 1 December 2026 (authorised by Javier). The final section of the report presents three case-specific integration options and one preferred option. It applies to the integration diagnostic only: the Industrial diversification report may reuse the same ecosystem evidence, but this three-provider rule does not apply to it.
+
+Use the public [Integrators](https://whyhumanoid.com/integrators/) evidence (catalogue, capability statements, project dossiers) and the private case. Keep the shortlist in the private report and order environment with its source cut-off date and reviewer. Never publish customer data, the brief or the shortlist. Work from the reusable [shortlist worksheet](integrator-shortlist/worksheet-template.md); `node tools/integrator-shortlist.mjs --case <private case> --out <outside the repository>` drafts it with the gates applied.
+
+### Another robot class
+
+The three providers must fit the technology and task the diagnostic recommends. If AGENTE recommends another robot class (a conventional industrial robot, an AMR or a cobot) rather than a humanoid, choose three providers for that technology: never force three humanoid providers. The public Integrators directory and `tools/integrator-shortlist.mjs` cover the humanoid Integrators directory only. For another robot class, build the shortlist by a separately sourced manual or wider search before payment, explain the scope of that search in the report, and apply the same territory, role, compatibility, evidence and disclosure checks. A provider listed in the directory as "humanoid scope unconfirmed" is not ineligible for a conventional-robot project for that reason. The directory's humanoid admission rule does not change.
+
+### Eligibility gates first
+
+Apply the gates before any comparative judgement. A provider is an option only if all pass:
+
+1. Catalogue status: a humanoid-specific provider. The requested specialist exception and providers whose humanoid scope is unconfirmed are never options.
+2. Scope and role: when the client needs a lead, lead or OEM-led delivery documented or offered by a linked source. OEM-led delivery is named as such and never presented as an independent system integrator: integration by a provider whose reviewed Roles cell states OEM-led reads as OEM-led. A specialist is a complement unless the evidence shows it can lead. If the client leads integration, specialists qualify for their service. Conflicting role evidence (an offer to lead contradicted by a documented specialist role in a project for this task) is resolved first.
+3. Site service coverage: a source names the site's country as a service territory. A headquarters, a project location, a "documented case only" statement, a regional statement ("Europe", "North America") or "worldwide" is not coverage of this country: it is a question to resolve with a source.
+4. Platform compatibility: when the platform is constrained, a source names it without a roadmap, evaluation or reference-only qualifier.
+5. Services: the services needed are stated; a gap is recorded as a dependency or a complement.
+
+### Each option states
+
+Scope, role and task; site service coverage and its source; platform compatibility; one or two relevant documented cases, or an explicit gap; support; dependencies; commercial unknowns (price kind and amount as published, availability, lead time); sources with locators and dates; and the next step.
+
+A documented case is a demonstration, trial, pilot or deployment. Announced or planned work is listed apart as planned, whoever reports it, and never counts as a delivered case. Confidence is high, medium or low, explained in words. High needs documented lead or OEM-led delivery, the site country named for the service and the task documented at pilot or deployment, or by a partner or customer. Medium covers provider-only documentation, a demonstration or trial, coverage only from the catalogue cell, or a service gap. Low covers offers without documented delivery or no documented case. No numeric scores.
+
+### What the section never does
+
+- No regional quotas and no universal best companies: the options fit this site, task and platform.
+- A project shared by several providers is one project; two options that rely on it are not independent evidence.
+- Conflicts of interest and sponsorship are recorded separately for every provider considered and never change eligibility or order.
+- Prices of different kinds (assessment, event rental, package, subscription, project) are never compared as if they were the same thing.
+
+### Fewer than three defensible options
+
+Resolve before payment: look for sources for the open gates or widen the search. Otherwise agree a changed scope with the client in writing before payment and record it in the worksheet. Never fill the list with providers that did not pass the gates. The review, approval and payment flow and the 24-hour delivery from confirmed payment are unchanged.
+
+### Postpone or stop
+
+If the recommendation is to postpone or stop, the three options address prerequisites (process stabilisation, assessment, safety, data) rather than trigger a robot purchase.
+
+### Supplier contact
+
+Supplier replies, quotes and availability are a separate phase after the report. Contact suppliers only with the client's consent, and never disclose the private brief without it.
+
 ## Final review and private delivery
 
 Give a clear recommendation, including postponing robot integration when evidence or prerequisites are insufficient. Increase physical autonomy through information, design, simulation, bench tests, a supervised pilot and deployment only as the evidence supports it.
 
-Before producing the final PDF, confirm that all six outputs are present or marked with a specific unresolved gap. Check the baseline and decision owner, context provenance and validity, access boundaries, review triggers and stop conditions, responsibilities, cost basis and the feedback path. Keep observed results, statements by the client or vendor, our inference and proposed tests distinct. Simulated results do not establish physical performance, and deployment elsewhere does not establish feasibility at this site.
+Before producing the final PDF, confirm that all six outputs are present or marked with a specific unresolved gap, and that the integration options section has three options and one preferred (or a recorded, client-agreed scope change). Check the baseline and decision owner, context provenance and validity, access boundaries, review triggers and stop conditions, responsibilities, cost basis and the feedback path. Keep observed results, statements by the client or vendor, our inference and proposed tests distinct. Simulated results do not establish physical performance, and deployment elsewhere does not establish feasibility at this site.
 
 The report delivers analysis and a plan under the existing service and deadline. Its completion does not mean a pilot has been executed or a robot deployed. Review every PDF page and deliver through the existing private order process.
 
