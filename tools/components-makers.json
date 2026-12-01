@@ -529,6 +529,20 @@
     "role": "Manufacturer",
     "url": null
    }
+  ],
+  "CMP-ACT-004": [
+   {
+    "name": "Pollen Robotics",
+    "role": "Manufacturer",
+    "url": "https://www.pollen-robotics.com/"
+   }
+  ],
+  "CMP-ACT-005": [
+   {
+    "name": "Pollen Robotics",
+    "role": "Manufacturer",
+    "url": "https://www.pollen-robotics.com/"
+   }
   ]
  },
  "related": [

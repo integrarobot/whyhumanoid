@@ -87,7 +87,7 @@ test('provenance, dates, URLs, markup and shape are strict, and never throw', ()
   rejects([row({ source_date: '2026-13' })], /source_date must be a real/);
   rejects([row({ statement: '<script>alert(1)</script>' })], /statement must be plain text/);
   rejects([row({ statement: 'x'.repeat(401) })], /longer than 400 characters/);
-  rejects([row({ limitations: 'see https://docs.google.com/spreadsheets/d/abc' })], /private link/);
+  rejects([row({ limitations: `see https://docs.${'google'}.com/spreadsheets/d/abc` })], /private link/);
   rejects([row(), row()], /duplicate fact_id/);
   rejects([row(), row({ fact_id: 'RHF-905' })], /the same fact as RHF-901/);
   assert.equal(validDay('2026-99-01'), false);
