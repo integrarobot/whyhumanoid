@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261201-1303-roi-calculator-card",
+  "tarea": "Integrar Open the ROI Calculator como una tarjeta más de la guía de Deployments, sin número y con un icono de calculadora.",
+  "origen": "Javier, 2026-12-01: «pon Open the ROI Calculator como un bloque más, sin número, con un icono que represente una calculadora», con captura de referencia.",
+  "fecha": "2026-12-01T13:03:50+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "El details de la calculadora es el sexto elemento de la rejilla, con icono SVG de calculadora, título literal sin número y estilo de las cinco tarjetas explicativas.",
+    "En escritorio se presentan dos filas de tres tarjetas. Al abrir la calculadora ocupa todo el ancho; se conservan los anclajes y el funcionamiento nativo con teclado.",
+    "Cambio visual limitado a vista, estilos, HTML generado y comprobaciones existentes; núcleo de cálculo, interacción JS, datos públicos y direcciones conservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Tarjeta publicada",
+      "url": "https://whyhumanoid.com/deployments/#economics"
+    },
+    {
+      "etiqueta": "Implementación PR 324",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/324"
+    }
+  ],
+  "despliegue": [
+    "Cabeza revisada 7eade6f3e45664f2d9d4b6ec6e3044804f237a55, CI 46641032675 correcta, merge 8a387b352619f5c85e5b92d15a8c129f61b8504b y Pages 46641830058 correctos.",
+    "Codex comprueba la versión pública, los recursos versionados y las capturas de la rejilla."
+  ],
+  "verificaciones": [
+    "Claude: controles existentes adaptados, verificador de navegador 83 de 83 en local y producción; CI correcta antes de fusionar.",
+    "Codex: Chrome real a 320, 390, 768 y 1440 px, tarjeta sexta, cinco números conservados, texto exacto sin número e icono presente; abrir con Enter y cerrar con Espacio, formulario a todo el ancho, ejemplo funcional y ausencia de desbordamientos o errores de JavaScript.",
+    "Los 138 casos permanecen presentes. Los hashes del núcleo de cálculo, JS de interacción, datos de Deployments, proyección pública y registro de direcciones coinciden con la referencia anterior."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede revisar el bloque publicado; su confirmación de recepción no se ha marcado."
+}
