@@ -1,0 +1,83 @@
+{
+  "id": "WH-20261201-2108-evolucion-deployments",
+  "tarea": "Publicar la evolución de los casos y What changed en Deployments, aprovechando los datos existentes, con verificación de web, API y MCP.",
+  "origen": "Javier, 2026-12-01: implementación y publicación encargadas a Claude, coordinadas y verificadas por Codex.",
+  "fecha": "2026-12-01T21:08:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5 y Codex",
+  "cambios": [
+    "Pestaña opcional Deployment Updates de 17 columnas en el maestro: 27 hitos revisados de 10 casos que agrupan 47 evidencias existentes. Los 138 casos y 230 registros originales conservan sus identificadores y valores.",
+    "Modelo compartido de fechas, orden y filtros. Las fechas parciales y solapadas no establecen un último hito artificial; el histórico reconstruido no genera novedades de producto.",
+    "Revisiones y asociaciones privadas conservadas en D1; una modificación posterior de evidencia retira la interpretación hasta una revisión. El exportador público aplica ese mismo estado.",
+    "Historial por caso, enlaces a hitos, filtros móviles y What changed. Metadatos públicos y acceso de suscripción a resúmenes y limitaciones, con las reglas comerciales existentes.",
+    "Nueva tabla en HTTP y en MCP get_rows, con los mismos filtros y resultados. Sin activar una capacidad general de known_at. Sin nuevas automatizaciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Evolución pública por fuentes",
+      "url": "https://whyhumanoid.com/deployments/?wc=source"
+    },
+    {
+      "etiqueta": "Explorador de cambios",
+      "url": "https://whyhumanoid.com/app/#deployment-updates?basis=source"
+    },
+    {
+      "etiqueta": "Caso GXO y Digit",
+      "url": "https://whyhumanoid.com/app/#case/dep_agility_digit_gxo_spanx"
+    },
+    {
+      "etiqueta": "API pública de hitos",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployment-updates/preview?limit=100"
+    },
+    {
+      "etiqueta": "PR 352: implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/352"
+    },
+    {
+      "etiqueta": "PR 356: integración del servidor compartido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/356"
+    },
+    {
+      "etiqueta": "PR 362: publicación del piloto",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/362"
+    },
+    {
+      "etiqueta": "Importación acotada real",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46729407771"
+    },
+    {
+      "etiqueta": "Repetición simulada sin duplicados",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46729678187"
+    },
+    {
+      "etiqueta": "CI correcto de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46732095681"
+    },
+    {
+      "etiqueta": "Pages publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46733345324"
+    },
+    {
+      "etiqueta": "Commit de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/e696fa806afbadef01284186c8c88caaa61acf1e"
+    }
+  ],
+  "despliegue": [
+    "PR 362 fusionado como e696fa806afbadef01284186c8c88caaa61acf1e, desde la cabeza aceptada 32593586fbea01dd27d8a9d890d494f465bc47c5 y con CI 46732095681 correcto. Pages 46733345324 correcto; la web sirve los 27 hitos.",
+    "Worker de producción 4dd6fd19-eed4-4a6c-ba80-6f21d11aa22f al 100%, fuente f1b210f0c9b432ad421412c4277e6a6b70b1cc93. Conserva el historial y la corrección compartida del PR 358; Other Robots y la tabla nueva responden 200, con configuración existente preservada.",
+    "Migración 0007 simulada y aplicada mediante la operación autenticada acotada en TEST y producción. Importación real imp_3UKz7yum4FvnkNiQ: 27 altas, cero cambios y cero bajas; conserva 230 revisiones privadas y 47 asociaciones, sin publicaciones de producto."
+  ],
+  "verificaciones": [
+    "Maestro nativo releído: 27 filas y 17 columnas exactas, 476 celdas incluido encabezado. Los 230 registros originales conservan todos sus 47 valores.",
+    "Web real en Chrome a 320, 390, 768 y 1440 píxeles: 71 comprobaciones correctas, sin errores JavaScript ni desbordamiento; filtros y restauración en URL, enlaces al hito y recarga, casos y evidencias accesibles. Capturas revisadas.",
+    "API y cliente oficial MCP reales: 46 comprobaciones correctas y siete combinaciones de filtros. Claves inválidas y acceso completo sin suscripción rechazados. Se conservan 138 casos y 230 registros con idénticos 18 valores públicos por registro.",
+    "Conciliación directa de web, API y MCP: exactamente los mismos siete campos públicos de los 27 hitos, diez casos y 47 evidencias, con el mismo recibo imp_3UKz7yum4FvnkNiQ y snapshot 2026-12-01T19:43:09.000Z.",
+    "Repetición simulada 46729678187: cero altas, cambios y bajas; 27 filas intactas y ninguna revisión, asociación ni publicación nueva.",
+    "Los 27 hitos son reconstrucción histórica, con first_published_at vacío. Hangzhou mantiene dos candidatos sin orden establecido y el feed de nuevas publicaciones de producto queda vacío.",
+    "Protección pública: la instantánea válida pasa; inyectar summary o review_state en una fila la hace fallar. El estado público de revisión no habilita campos privados por hito.",
+    "Límite de verificación: las vistas y permisos de suscriptor se probaron localmente con una cuenta sintética, con 95 controles de Chrome. No se realizó una sesión de suscriptor real en producción."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente para este piloto. La ampliación de cobertura se tratará como otro encargo."
+}
