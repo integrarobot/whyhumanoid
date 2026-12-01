@@ -5542,6 +5542,24 @@
       "organization_ids": [
         "org_volvo_cars"
       ]
+    },
+    "org_id_logistics": {
+      "slugs": [
+        "id-logistics"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_id_logistics"
+      ]
+    },
+    "org_terra_robotics": {
+      "slugs": [
+        "terra-robotics"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_terra_robotics"
+      ]
     }
   },
   "other_robots": {
@@ -7676,6 +7694,21 @@
     ],
     "dep_humanoid_schaeffler_erlangen_poc_2025": [
       "humanoid-schaeffler-erlangen-poc-2025"
+    ],
+    "dep_apptronik_apollo2_mercedes_sindelfingen_2026": [
+      "apptronik-apollo2-mercedes-sindelfingen-2026"
+    ],
+    "dep_unitree_g1_idlogistics_griesheim_2026": [
+      "unitree-g1-idlogistics-griesheim-2026"
+    ],
+    "dep_unitree_g1_terra_loehne_2026": [
+      "unitree-g1-terra-loehne-2026"
+    ],
+    "dep_agibot_g2_xuhui_retail_trial_2026": [
+      "agibot-g2-xuhui-retail-trial-2026"
+    ],
+    "dep_leju_kuavo_qianhai_shenzhen_2026": [
+      "leju-kuavo-qianhai-shenzhen-2026"
     ]
   },
   "software": [
