@@ -307,3 +307,34 @@ test('going back to the selection while a benchmark is loading leaves the select
   assert.equal(d.getElementById('obs-bm').value, '');
   dom.window.close();
 });
+
+// Cloudflare e-mail address obfuscation (Codex production check, 1 Dec 2026): benchmark notation such as "F1@0.75" or a
+// locator "policy=…@4.7" was rewritten on the edge into "[email protected]" for readers without JavaScript. Every built
+// benchmark page wraps its generated content in the documented email_off markers, and every "@" of that content sits
+// inside them, unchanged.
+test('benchmark notation with "@" is excluded from edge e-mail obfuscation on every built benchmark page', async () => {
+  const { buildPages, EMAIL_OFF, EMAIL_ON } = await import('./build-pages.mjs');
+  const { files } = buildPages();
+  const pages = [...files.keys()].filter((f) => f.startsWith('benchmarks/') && f.endsWith('index.html'));
+  const content = pages.filter((f) => !files.get(f).includes('http-equiv="refresh"'));
+  assert.ok(content.length >= 48, `${content.length} benchmark content pages`);
+  let notation = 0;
+  for (const f of content) {
+    const page = files.get(f);
+    const body = page.slice(page.indexOf('<body'));
+    assert.equal(body.split(EMAIL_OFF).length - 1, 1, `${f}: one opening marker`);
+    assert.equal(body.split(EMAIL_ON).length - 1, 1, `${f}: one closing marker`);
+    const inside = body.slice(body.indexOf(EMAIL_OFF), body.indexOf(EMAIL_ON));
+    const outside = body.slice(0, body.indexOf(EMAIL_OFF)) + body.slice(body.indexOf(EMAIL_ON));
+    assert.ok(!/[A-Za-z0-9._%+-]@[A-Za-z0-9-]/.test(outside.replace(/<[^>]*>/g, ' ')), `${f}: no address-like text outside the markers`);
+    notation += (inside.match(/[A-Za-z0-9._%+-]@[A-Za-z0-9.-]/g) ?? []).length;
+    assert.ok(!/email-protection|__cf_email__|\[email&#160;protected\]|\[email protected\]/.test(page), `${f}: no obfuscation artefacts in the build`);
+  }
+  assert.ok(notation > 0, 'the notation the edge used to rewrite is present inside the markers');
+  // The exact values Codex found rewritten in production stay verbatim in the HTML.
+  const wgo = files.get('benchmarks/results/wgo-bench/index.html');
+  assert.ok(wgo.includes('F1@0.75'), 'WGO-Bench metric keeps F1@0.75');
+  const rc = files.get('benchmarks/results/robocolosseum/index.html');
+  const locators = atlas.results.filter((r) => r.benchmark_id === atlas.benchmarks.find((b) => /robocolosseum/i.test(b.name) || /robocolosseum/i.test(b.id))?.id && /@/.test(JSON.stringify(r)));
+  for (const r of locators) for (const v of Object.values(r)) if (typeof v === 'string' && v.includes('@')) assert.ok(rc.includes(v.replace(/&/g, '&amp;')) || rc.includes(v), `RoboColosseum keeps ${v}`);
+});

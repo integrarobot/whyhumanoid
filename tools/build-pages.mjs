@@ -976,6 +976,15 @@ ${renderDataAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.l
   });
 }
 
+// Benchmark notation such as "F1@0.75", "Pass@1" or "policy=…@4.7" looks like an e-mail address to Cloudflare's e-mail
+// address obfuscation, which rewrote it on the edge into "[email protected]" for readers and crawlers without
+// JavaScript (Codex production check, 1 Dec 2026). The documented markers exclude this scientific content only; the
+// site-wide setting and any real contact address elsewhere keep their protection.
+// https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/
+export const EMAIL_OFF = '<!--email_off-->';
+export const EMAIL_ON = '<!--/email_off-->';
+const emailOff = (html) => `${EMAIL_OFF}${html}${EMAIL_ON}`;
+
 // Robotics Evaluation Atlas (Javier, 23 Nov 2026): the Benchmarks catalogue and selected source-reported results, from
 // the public snapshot data/benchmarks/atlas.json (tools/export-benchmarks.mjs). Task Evaluation is no longer shown here.
 function benchmarksCategory() {
@@ -984,7 +993,7 @@ function benchmarksCategory() {
   const n = atlas.counts;
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
 <article class="entity atlas-page">
-${renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles: profileLinks(), dataUrl: `/data/benchmarks/atlas.json?v=${assetVersion('data/benchmarks/atlas.json')}` })}`;
+${emailOff(renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles: profileLinks(), dataUrl: `/data/benchmarks/atlas.json?v=${assetVersion('data/benchmarks/atlas.json')}` }))}`;
   return catPage(c, null, body, `Robotics Evaluation Atlas: what ${n.resources} robotics benchmark resources test, ${n.observations} source-reported model results from ${n.resources_with_results} of them, and where evidence is still missing. Free.`, {
     title: 'Robotics Evaluation Atlas: what robotics benchmarks test and what models achieve · Why Humanoid?',
     head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n`,
@@ -1008,7 +1017,7 @@ function benchmarkResultsPages() {
     path: '/benchmarks/results/', section: 'benchmarks', wide: true, head,
     body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, 'Results']])}
 <article class="entity atlas-page results-page">
-${renderResultsIndex(atlas)}
+${emailOff(renderResultsIndex(atlas))}
 </article>`,
   }));
   const profiles = profileLinks();
@@ -1021,7 +1030,7 @@ ${renderResultsIndex(atlas)}
         path: p.path, section: 'benchmarks', wide: true, head,
         body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], ['/benchmarks/results/', 'Results'], [null, res.pages.length > 1 ? `${res.name}, page ${p.n}` : res.name]])}
 <article class="entity atlas-page results-page">
-${renderResultsPage(atlas, res, p, profiles)}
+${emailOff(renderResultsPage(atlas, res, p, profiles))}
 </article>`,
       }));
     }
@@ -1044,7 +1053,7 @@ function benchmarkProfilePages() {
     const name = atlas.benchmarks.find((b) => b.id === spec.benchmark_id).name;
     const body = `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, name]])}
 <article class="entity bp-page">
-${html}
+${emailOff(html)}
 </article>`;
     out.set(`${path.slice(1)}index.html`, page({ title: `${name} ${spec.version ? `(${spec.version.replace(`${name} `, '')}) ` : ''}benchmark profile: protocol, results and failures · Why Humanoid?`, description, path, body, section: 'benchmarks', wide: true,
       head: `<link rel="stylesheet" href="/assets/benchmark-profile.css?v=${assetVersion('assets/benchmark-profile.css')}">\n`,
