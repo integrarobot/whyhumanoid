@@ -52,3 +52,6 @@
 .bp-src .bp-s{display:block;margin:0}
 .bp-src .bp-s small{display:block!important;margin:0}
 .bp-switch[hidden]{display:none}
+
+/* Keep every result column in the profile scrollers, including on narrow screens. */
+.bp-table th:nth-child(4),.bp-table td:nth-child(4){display:table-cell}

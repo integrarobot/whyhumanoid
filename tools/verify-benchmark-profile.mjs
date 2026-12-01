@@ -52,6 +52,7 @@ for (const width of [320, 390, 768, 1366]) {
   // Every wide table sits in a labelled, focusable scroll region; no region is wider than the page.
   const regions = await p.$$eval('.bp-wrap', (xs) => xs.map((x) => ({ label: x.getAttribute('aria-labelledby'), tab: x.tabIndex, right: x.getBoundingClientRect().right, vw: innerWidth, caption: !!x.querySelector('table > caption') })));
   check(regions.length === 4 && regions.every((x) => x.label && x.tab === 0 && x.caption && x.right <= x.vw + 0.5), `${width}px: four captioned scroll regions inside the page`);
+  check(await p.$$eval('.bp-table th:nth-child(4), .bp-table td:nth-child(4)', (xs) => xs.every((x) => getComputedStyle(x).display !== 'none')), `${width}px: fourth result column is not hidden by shared mobile styles`);
   check(await p.isVisible('.bp-switch'), `${width}px: view switch shown with JavaScript`);
   check(await p.isVisible('[data-bp-view=score]') && !(await p.isVisible('[data-bp-view=success]')), `${width}px: mean score view first`);
   if (shots) await p.screenshot({ path: `${shots}/profile-${width}.png`, fullPage: true });

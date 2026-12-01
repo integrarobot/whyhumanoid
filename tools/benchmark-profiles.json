@@ -1,5 +1,5 @@
 {
-  "note": "Reviewed benchmark profiles (Javier, 30 Nov 2026). A profile selects compatible observations of one benchmark from the public Robotics Evaluation Atlas (data/benchmarks/atlas.json) by comparability group, and says which sections to show. It holds no result values: every number on a profile page is read from the Atlas observation it cites. Explanatory protocol text is editorial and cites the source locator it follows. Rendered by tools/benchmark-profile-view.mjs; validated by tools/test-benchmark-profile.mjs.",
+  "note": "Reviewed benchmark profiles (Javier, 30 Nov 2026). A profile selects compatible observations of one benchmark from the public Robotics Evaluation Atlas (data/benchmarks/atlas.json) by comparability group, and says which sections to show. It holds no result values: reported results are read from their cited Atlas observations; derived counts are labelled. Explanatory protocol text is editorial and cites the source locator it follows. Rendered by tools/benchmark-profile-view.mjs; validated by tools/test-benchmark-profile.mjs.",
   "profiles": [
     {
       "benchmark_id": "bm-aa-robotics-sim",
@@ -37,6 +37,7 @@
         "success_group": "aa-robotics-sim-v01-load-dishwasher-fragile-full-success",
         "incident_group": "aa-robotics-sim-v01-load-dishwasher-fragile-breakage",
         "incident_label": "Dish broken",
+        "incident_relationship": "Breaking a dish scores −50 in this task, so it cannot be a full success. Dish-broken episodes are a subset of not-completed episodes; do not add these columns.",
         "explanation": "A stress test with a breakable dish, reported by Artificial Analysis as a bonus task. It is outside the main benchmark index: these episodes do not change the index or the ten-task matrix above.",
         "source_locator": "Bonus task"
       },

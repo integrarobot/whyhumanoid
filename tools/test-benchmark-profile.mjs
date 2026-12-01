@@ -90,14 +90,17 @@ test('the generated page: every number is an Atlas observation of the right grou
   assert.equal(d.querySelectorAll('[data-bp-view]:not([hidden])').length, 2);
   // Protocol: simulation label, announcement versus undisclosed run dates, the two headline measures apart.
   const text = d.getElementById('protocol').textContent;
-  assert.match(text, /Simulation\./);
+  assert.match(text, /Environment\. Simulation \(Isaac Sim\)/);
   assert.match(text, /25 November 2026 \(official announcement\)/);
   assert.match(text, /Not disclosed: none of the 307 observations carries a run date/);
-  assert.match(d.querySelector('.bp-cards').textContent, /71\.0\/100[\s\S]*61\/100/);
+  assert.match(d.querySelector('.bp-cards').textContent, /71\.0 points \(0-100\)[\s\S]*61\/100/);
   // Outcomes: completed, not completed (derived), incident, each with denominator; outside the index.
   const astra = [...d.querySelectorAll('.bp-outcomes tbody tr')].find((tr) => tr.querySelector('th').textContent.startsWith('GPT-6.2 Astra'));
   assert.deepEqual([...astra.querySelectorAll('td.num')].map((td) => td.textContent.trim()), ['2/10', '8/10', '3/10']);
   assert.match(d.getElementById('outcomes').textContent, /outside the main benchmark index/);
+  assert.match(d.getElementById('outcomes').textContent, /subset of not-completed episodes/);
+  assert.match(d.querySelector('.bp-outcomes thead').textContent, /Not completed \(derived\)/);
+  assert.doesNotMatch(d.body.textContent, /Every number below is a source-reported|It can happen in a completed/);
   assert.equal(d.querySelectorAll('.bp-outcomes tbody td.bp-src a[href^="https://artificialanalysis.ai/"]').length, 10, 'a source for each configuration');
 });
 
@@ -168,4 +171,40 @@ test('the validator refuses what a reader could not follow', () => {
   assert.match(profileModel(at, { ...synSpec, benchmark_id: 'bm-missing' }).problems.join('\n'), /not in the Atlas/);
   assert.match(profileModel(at, { ...synSpec, slug: 'Bad Slug' }).problems.join('\n'), /invalid slug/);
   assert.throws(() => renderBenchmarkProfile(dup, synSpec), /two observations/);
+});
+
+
+test('native physical environment, score scales, direction and varying sample sizes are preserved', () => {
+  const at = synthetic();
+  const bm = at.benchmarks.find((b) => b.id === 'bm-synthetic');
+  Object.assign(bm, { setting: 'real', environment: 'Real robot', embodiment: 'Physical test arm' });
+  for (const r of at.results.filter((r) => r.benchmark_id === 'bm-synthetic')) {
+    r.n_evals = r.track === 'Walk' ? 7 : r.track === 'Core' ? 8 : 4;
+    if (r.unit !== 'episodes') { r.unit = 'seconds'; r.direction = 'lower'; }
+  }
+  const d = new JSDOM(renderBenchmarkProfile(at, synSpec).html).window.document;
+  assert.match(d.querySelector('.bp-sim').textContent, /Environment\. Real robot · Physical test arm/);
+  assert.doesNotMatch(d.body.textContent, /Simulation\.|simulated stack|same 100 episodes|episodes scored 100|0 to 100|held-out evaluation episodes/);
+  assert.match(d.querySelector('.bp-cards').textContent, /25 seconds/);
+  assert.match(d.querySelector('.bp-cards-cap').textContent, /lowest Index/);
+  assert.match(d.querySelector('.bp-index thead').textContent, /Index \(seconds\)/);
+  assert.match(d.getElementById('cap-score').textContent, /seconds/);
+  assert.match(d.getElementById('matrix').textContent, /n=7/);
+  assert.match(d.getElementById('matrix').textContent, /n=4/);
+  // An unreported sample size is labelled, never turned into a fixed denominator.
+  at.results.find((r) => r.comparability_group === 'syn-index').n_evals = null;
+  assert.match(new JSDOM(renderBenchmarkProfile(at, synSpec).html).window.document.querySelector('.bp-index').textContent, /n=not reported/);
+});
+
+test('both outcome groups absent render missing evidence, including an outcome-only profile', () => {
+  const at = synthetic();
+  at.results = at.results.filter((r) => !['syn-bonus-success', 'syn-bonus-incident'].includes(r.comparability_group));
+  for (const spec of [synSpec, { ...synSpec, protocol: undefined, matrix: undefined }]) {
+    const { html, model } = renderBenchmarkProfile(at, spec);
+    const text = new JSDOM(html).window.document.getElementById('outcomes').textContent;
+    assert.match(text, /Not reported/);
+    assert.match(text, /Missing evidence is not zero/);
+    assert.ok(model.gaps.some((g) => g.group === 'syn-bonus-success'));
+    assert.ok(model.gaps.some((g) => g.group === 'syn-bonus-incident'));
+  }
 });

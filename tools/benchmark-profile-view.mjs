@@ -100,6 +100,8 @@ const fmtNumber = (v, decimals) => (decimals == null ? String(v) : Number(v).toF
 const isCount = (r) => r.unit === 'episodes';
 const resLink = (r, inner) => `<a href="/benchmarks/?res=${esc(r.id)}#results" data-res="${esc(r.id)}" title="${esc(`${r.metric}. Source: ${r.source_locator ?? host(r.source_url)}. Result ${r.id}`)}">${inner}</a>`;
 const notReported = '<span class="bp-na">Not reported</span>';
+const measureLabel = (r) => r ? `${r.metric} (${r.unit})` : 'Not reported';
+const scoreValue = (r, decimals) => `${resLink(r, esc(fmtNumber(r.value, decimals)))}<span class="bp-of"> ${esc(r.unit)}</span>`;
 
 // One cell: a score with its episode count, or a count over its denominator; absent stays "Not reported".
 function cell(r, decimals) {
@@ -125,10 +127,10 @@ function protocolSection(m) {
   const topScore = top ? headline.score.map.get(top.key) : null;
   const topSuccess = top && headline.success ? headline.success.map.get(top.key) : null;
   const decimals = spec.score_decimals ?? null;
-  const cards = topScore ? `<div class="bp-cards" role="group" aria-label="Highest index: ${esc(top.model)}, ${esc(top.setting)}">
-<div class="bp-card"><p class="bp-k">${esc(topScore.metric)}</p><p class="bp-v">${resLink(topScore, `${esc(fmtNumber(topScore.value, decimals))}<span class="bp-of">/100</span>`)}</p><p class="bp-d">Mean score with partial credit, over ${esc(topScore.n_evals)} evaluation episodes. ${esc(topScore.uncertainty ?? '')}</p></div>
-<div class="bp-card"><p class="bp-k">${esc(topSuccess?.metric ?? 'Full successes')}</p><p class="bp-v">${topSuccess ? resLink(topSuccess, `${esc(topSuccess.value)}<span class="bp-of">/${esc(topSuccess.n_evals)}</span>`) : notReported}</p><p class="bp-d">Episodes scored 100, counted separately from the mean score.</p></div>
-<p class="bp-cards-cap">${esc(top.model)} (${esc(top.setting)}), the highest index among the ${m.columns.length} configurations published. Two different measures of the same 100 episodes.</p>
+  const cards = topScore ? `<div class="bp-cards" role="group" aria-label="${topScore.direction === 'lower' ? 'Lowest' : 'Highest'} ${esc(topScore.metric)}: ${esc(top.model)}, ${esc(top.setting)}">
+<div class="bp-card"><p class="bp-k">${esc(topScore.metric)}</p><p class="bp-v">${scoreValue(topScore, decimals)}</p><p class="bp-d">${esc(topScore.metric)}, n=${esc(topScore.n_evals ?? 'not reported')}. ${esc(topScore.uncertainty ?? '')}</p></div>
+<div class="bp-card"><p class="bp-k">${esc(topSuccess?.metric ?? 'Full successes')}</p><p class="bp-v">${cell(topSuccess)}</p><p class="bp-d">Full successes under the source’s success criterion, counted separately from the score.</p></div>
+<p class="bp-cards-cap">${esc(top.model)} (${esc(top.setting)}), ${topScore.direction === 'lower' ? 'the lowest' : 'the highest'} ${esc(topScore.metric)} among the ${headline.score.rows.length} configurations with a reported score. Sample sizes are shown for each measure; see the linked conditions.</p>
 </div>` : '';
   const headRows = headline?.score ? m.columns.map((c) => {
     const s = headline.score.map.get(c.key); const f = headline.success?.map.get(c.key);
@@ -136,7 +138,7 @@ function protocolSection(m) {
   }).join('') : '';
   return `<section class="bp-sec" id="protocol" aria-labelledby="h-protocol">
 <h2 id="h-protocol">Protocol</h2>
-<p class="bp-sim"><b>Simulation.</b> ${esc(bm.environment ?? 'Environment not recorded')} · ${esc(bm.embodiment ?? 'Embodiment not recorded')}. Results describe this simulated stack; they are not measurements of a physical robot.</p>
+<p class="bp-sim"><b>Environment.</b> ${esc(bm.environment ?? 'Environment not recorded')} · ${esc(bm.embodiment ?? 'Embodiment not recorded')}.${bm.setting === 'sim' ? ' Results describe this simulated stack; they are not measurements of a physical robot.' : ''}</p>
 <dl class="bp-points">${points}</dl>
 <dl class="kv bp-dates">
 <dt>Announced</dt><dd>${bm.public_date ? `${esc(longDate(bm.public_date))} (${esc(String(bm.public_date_meaning ?? '').replace(/_/g, ' '))}), <a href="${esc(bm.public_date_source_url)}" rel="noopener noreferrer">${esc(host(bm.public_date_source_url))}</a>` : 'Not recorded'}</dd>
@@ -147,15 +149,16 @@ function protocolSection(m) {
 </dl>
 ${cards}
 ${headRows ? `<div class="scroll bp-wrap" tabindex="0" role="region" aria-labelledby="cap-index"><table class="bp-table bp-index"><caption id="cap-index">${esc(headline.score.first.metric)} and full successes, by model configuration (${esc(headline.score.first.task_scope)})</caption>
-<thead><tr><th scope="col">Model and configuration</th><th scope="col">Index, mean score (0 to 100)</th><th scope="col">Full successes</th><th scope="col">Uncertainty as published</th></tr></thead><tbody>${headRows}</tbody></table></div>
-<p class="key">Source: ${sourcesOf([headline.score.first, headline.success?.first])}. Order: higher index first, inside this one comparability group.</p>` : ''}
+<thead><tr><th scope="col">Model and configuration</th><th scope="col">${esc(measureLabel(headline.score.first))}</th><th scope="col">Full successes</th><th scope="col">Uncertainty as published</th></tr></thead><tbody>${headRows}</tbody></table></div>
+<p class="key">Source: ${sourcesOf([headline.score.first, headline.success?.first])}. Order: ${headline.score.first.direction === 'lower' ? 'lower' : 'higher'} score first, inside this one comparability group.</p>` : ''}
 </section>`;
 }
 
 function matrixTable(m, view) {
   const decimals = m.spec.score_decimals ?? null;
   const field = view === 'score' ? 'score' : 'success';
-  const caption = view === 'score' ? 'Mean task score with partial credit (0 to 100), by task and model configuration' : 'Full successes, episodes scored 100, by task and model configuration';
+  const measures = [...new Set(m.tasks.flatMap((t) => t[field] ? [measureLabel(t[field].first)] : []))];
+  const caption = `${view === 'score' ? 'Task scores' : 'Full successes'}, by task and model configuration. ${measures.length ? measures.join('; ') : 'Not reported'}.`;
   const body = m.sections.map((s, i) => `<tbody>${s.label ? `<tr class="bp-group"><th scope="rowgroup" colspan="${m.columns.length + 2}">${esc(s.label)}</th></tr>` : ''}${s.rows.map((t) => {
     const g = t[field];
     return `<tr><th scope="row">${esc(t.label)}</th>${m.columns.map((c) => `<td class="num">${cell(g?.map.get(c.key) ?? null, decimals)}</td>`).join('')}<td class="bp-src">${g ? sourcesOf([g.first]) : notReported}</td></tr>`;
@@ -168,10 +171,9 @@ function matrixTable(m, view) {
 
 function matrixSection(m) {
   if (!m.tasks.length) return '';
-  const n = m.tasks.map((t) => t.score?.first.n_evals ?? t.success?.first.n_evals).find((x) => x != null);
   return `<section class="bp-sec" id="matrix" aria-labelledby="h-matrix">
 <h2 id="h-matrix">Task by model configuration</h2>
-<p>${m.tasks.length} tasks × ${m.columns.length} model configurations. Each cell is one source-reported observation${n ? ` over ${esc(n)} held-out evaluation episodes` : ''}; select a value to open it, with its conditions and citation, in the <a href="/benchmarks/?bm=${esc(m.bm.id)}#observations">Atlas</a>. Two settings of one model are separate columns. A missing observation reads “Not reported”; 0 is an observed result.</p>
+<p>${m.tasks.length} tasks × ${m.columns.length} model configurations. Each cell shows a source-reported observation and its own sample size. Select a value to open it, with its conditions and citation, in the <a href="/benchmarks/?bm=${esc(m.bm.id)}#observations">Atlas</a>. Two settings of one model are separate columns. A missing observation reads “Not reported”; 0 is an observed result.</p>
 <div class="bp-switch" role="group" aria-label="Matrix view" hidden><button type="button" data-bp-show="score" aria-pressed="true">Mean score</button><button type="button" data-bp-show="success" aria-pressed="false">Full successes</button></div>
 ${matrixTable(m, 'score')}
 ${matrixTable(m, 'success')}
@@ -182,25 +184,27 @@ function outcomesSection(m) {
   const o = m.outcomes;
   if (!o) return '';
   const spec = m.spec.outcomes;
-  const label = (o.success ?? o.incident)?.first.track ?? 'Outcomes';
+  const first = (o.success ?? o.incident)?.first;
+  const label = first?.track ?? 'Outcomes';
+  if (!first) return `<section class="bp-sec" id="outcomes" aria-labelledby="h-outcomes"><h2 id="h-outcomes">Outcomes and failures</h2><p>${notReported}. The selected outcome groups have no observations in the Atlas. Missing evidence is not zero.</p></section>`;
   const rows = m.columns.map((c) => {
     const s = o.success?.map.get(c.key) ?? null;
     const x = o.incident?.map.get(c.key) ?? null;
-    const notDone = s && s.value !== null && s.n_evals != null ? `<span title="Derived: episodes minus full successes">${esc(s.n_evals - s.value)}<span class="bp-of">/${esc(s.n_evals)}</span></span>` : notReported;
+    const notDone = s && isCount(s) && Number.isFinite(s.value) && Number.isFinite(s.n_evals) && s.value >= 0 && s.value <= s.n_evals ? `<span title="Derived: episodes minus full successes">${esc(s.n_evals - s.value)}<span class="bp-of">/${esc(s.n_evals)}</span></span>` : notReported;
     return `<tr><th scope="row"><span class="bp-m">${esc(c.model)}</span><small>${esc(c.setting)}</small></th><td class="num">${cell(s)}</td><td class="num">${notDone}</td><td class="num">${cell(x)}</td><td class="bp-src">${[...new Map([s, x].filter(Boolean).map((r) => [r.source_url, r])).values()].map((r) => `<a href="${esc(r.source_url)}" rel="noopener noreferrer">${esc(host(r.source_url))}</a>`).join(' ') || notReported}</td></tr>`;
   }).join('');
   return `<section class="bp-sec" id="outcomes" aria-labelledby="h-outcomes">
 <h2 id="h-outcomes">Outcomes and failures: ${esc(label)}</h2>
-<p>${esc(spec.explanation)} <span class="bp-cite">Source: <a href="${esc((o.success ?? o.incident).first.source_url)}" rel="noopener noreferrer">${esc(host((o.success ?? o.incident).first.source_url))}</a>, ${esc(spec.source_locator)}</span></p>
+<p>${esc(spec.explanation)} <span class="bp-cite">Source: <a href="${esc(first.source_url)}" rel="noopener noreferrer">${esc(host(first.source_url))}</a>, ${esc(spec.source_locator)}</span></p>
 <ul class="bp-legend">
 <li><b>Completed</b>: episodes the source counts as full successes.</li>
-<li><b>Not completed</b>: the other episodes of the same denominator (derived: episodes minus full successes). An incomplete attempt, not an incident.</li>
-<li><b>${esc(spec.incident_label)}</b>: episodes with the incident the source reports. It can happen in a completed or an incomplete episode; the source does not publish which, so the columns are not added.</li>
+<li><b>Not completed</b>: the other episodes of the same denominator (derived: episodes minus full successes). This is a derived complement, not a separate incident category.</li>
+<li><b>${esc(spec.incident_label)}</b>: episodes with the incident the source reports. ${esc(spec.incident_relationship ?? 'No overlap between incidents and completions is inferred. Do not add these columns.')}</li>
 <li><b>Not reported</b>: no observation in the Atlas. Missing evidence, never zero.</li>
 </ul>
-<div class="scroll bp-wrap" tabindex="0" role="region" aria-labelledby="cap-outcomes"><table class="bp-table bp-outcomes"><caption id="cap-outcomes">${esc(label)}: completed, not completed and ${esc(spec.incident_label.toLowerCase())} episodes by model configuration (${esc((o.success ?? o.incident).first.task_scope)})</caption>
-<thead><tr><th scope="col">Model and configuration</th><th scope="col">Completed</th><th scope="col">Not completed</th><th scope="col">${esc(spec.incident_label)}</th><th scope="col">Source</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="key">Completed: ${sourcesOf([o.success?.first])}. ${esc(spec.incident_label)}: ${sourcesOf([o.incident?.first])}. Each value links to its observation in the Atlas.</p>
+<div class="scroll bp-wrap" tabindex="0" role="region" aria-labelledby="cap-outcomes"><table class="bp-table bp-outcomes"><caption id="cap-outcomes">${esc(label)}: completed, not completed and ${esc(spec.incident_label.toLowerCase())} episodes by model configuration (${esc(first.task_scope)})</caption>
+<thead><tr><th scope="col">Model and configuration</th><th scope="col">Completed</th><th scope="col">Not completed (derived)</th><th scope="col">${esc(spec.incident_label)}</th><th scope="col">Source</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="key">Completed: ${sourcesOf([o.success?.first])}. ${esc(spec.incident_label)}: ${sourcesOf([o.incident?.first])}. Reported values link to their Atlas observations. Not completed is derived from the linked full-success count and its denominator.</p>
 </section>`;
 }
 
@@ -209,7 +213,7 @@ function coverageSection(m) {
   const groups = [...new Set(other.map((r) => r.track ?? r.metric))];
   return `<section class="bp-sec" id="coverage" aria-labelledby="h-coverage">
 <h2 id="h-coverage">Coverage of this profile</h2>
-<p>This page shows ${m.used.size} of the ${m.results.length} ${esc(m.bm.name)} observations in the Atlas.${other.length ? ` The other ${other.length} (${esc(groups.join(', '))}) are in the <a href="/benchmarks/?bm=${esc(m.bm.id)}#observations">Atlas observations</a>.` : ''}${m.gaps.length ? ` Selected but not in the Atlas: ${esc(m.gaps.map((g) => g.group).join(', '))}; shown as “Not reported”.` : ''} Values are as reported by ${esc(host(m.bm.source_url ?? m.bm.url))}, not replicated by Why Humanoid?.</p>
+<p>This page shows ${m.used.size} of the ${m.results.length} ${esc(m.bm.name)} observations in the Atlas.${other.length ? ` The other ${other.length} (${esc(groups.join(', '))}) are in the <a href="/benchmarks/?bm=${esc(m.bm.id)}#observations">Atlas observations</a>.` : ''}${m.gaps.length ? ` Selected but not in the Atlas: ${esc(m.gaps.map((g) => g.group).join(', '))}; shown as “Not reported”.` : ''} Reported values are as published by ${esc(host(m.bm.source_url ?? m.bm.url))}, not replicated by Why Humanoid?.</p>
 </section>`;
 }
 
@@ -220,7 +224,7 @@ export function renderBenchmarkProfile(atlas, spec) {
   const html = `<p class="kicker">Benchmark profile · ${esc(spec.version ?? bm.name)}<span class="badge">Free</span></p>
 <h1>${esc(bm.name)}</h1>
 <p class="lede">${esc(spec.summary)}</p>
-<p class="note">Source: <a href="${esc(bm.source_url ?? bm.url)}" rel="noopener noreferrer">${esc(bm.name)}, ${esc(host(bm.source_url ?? bm.url))}</a>. Every number below is a source-reported observation from the <a href="/benchmarks/?bm=${esc(bm.id)}#observations">Robotics Evaluation Atlas</a>, with its own link; Why Humanoid? did not rerun the benchmark. Checked ${esc(longDate(bm.checked_at))}.</p>
+<p class="note">Source: <a href="${esc(bm.source_url ?? bm.url)}" rel="noopener noreferrer">${esc(bm.name)}, ${esc(host(bm.source_url ?? bm.url))}</a>. Reported results below link to observations in the <a href="/benchmarks/?bm=${esc(bm.id)}#observations">Robotics Evaluation Atlas</a>, and derived counts are labelled. Why Humanoid? did not rerun the benchmark. Checked ${esc(longDate(bm.checked_at))}.</p>
 <nav class="bp-toc" aria-label="On this page"><a href="#protocol">Protocol</a>${m.tasks.length ? '<a href="#matrix">Task by model</a>' : ''}${m.outcomes ? '<a href="#outcomes">Outcomes and failures</a>' : ''}<a href="#coverage">Coverage</a><a href="/benchmarks/#${esc(bm.id)}">In the Atlas</a></nav>
 ${protocolSection(m)}
 ${matrixSection(m)}
