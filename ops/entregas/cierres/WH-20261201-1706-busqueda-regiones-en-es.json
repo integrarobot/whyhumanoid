@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261201-1706-busqueda-regiones-en-es",
+  "tarea": "Corregir la búsqueda de regiones y países en español e inglés y comprobar producción.",
+  "origen": "Javier, autorización expresa del 2026-12-01.",
+  "fecha": "2026-12-01T17:06:02+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5 y codex",
+  "cambios": [
+    "Búsqueda geográfica por países registrados y alias en español e inglés, compartida por web, API y MCP.",
+    "Europa y UE separadas; sede, despliegue, cobertura y geografía de informe identificados. Sin reimportar datos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Europa en Humanoids",
+      "url": "https://whyhumanoid.com/app/#search?q=Europa&category=humanoids"
+    },
+    {
+      "etiqueta": "UE en Humanoids",
+      "url": "https://whyhumanoid.com/app/#search?q=UE&category=humanoids"
+    },
+    {
+      "etiqueta": "Implementación PR335",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/335"
+    },
+    {
+      "etiqueta": "CI de cabeza revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46685155011"
+    }
+  ],
+  "despliegue": [
+    "PR335: cabeza f95f3e52; CI46685155011 correcta; merge d176146e. Pages46686147318 y CI de main46686148639 correctas.",
+    "Worker TEST19f8a0bf y PROD6ef2cd24 activos al 100%; configuración, variables, secretos, D1 y runtime conservados. Comparación de bytes previa a la subida y comprobación de versiones activas."
+  ],
+  "verificaciones": [
+    "19 pruebas específicas, 18 comprobaciones del índice anterior en ambos alcances y cinco pruebas de clientes HTTP/MCP correctas.",
+    "Producción: 29 identidades de humanoides para Europe/Europa y 21 para UE; API y MCP oficial coinciden, paginación sin duplicados.",
+    "20 consultas y controles de API; web real a 390 y 1440 px, teclado, filtros y paginación correctos, sin errores ni desbordamiento. Los 213 registros públicos siguen idénticos.",
+    "TEST: 28 resultados por una etiqueta rusa ausente en su índice histórico de 2026-11-25; producción sí la tiene y devuelve los 29 esperados. Desfase registrado sin reimportación."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede recargar la búsqueda pública y utilizar los alias de regiones en español o inglés."
+}
