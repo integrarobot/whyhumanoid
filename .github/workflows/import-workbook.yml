@@ -56,7 +56,7 @@ jobs:
     steps:
       # The reviewed relations config (aliases and the public robot index) comes from this commit and travels with the
       # import, so relations are rebuilt from the same rows every time. It holds public names only.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
