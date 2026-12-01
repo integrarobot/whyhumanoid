@@ -152,9 +152,16 @@ export function createOperatorMfa({ db, config }) {
       const { generation } = await this.require(operator, now, { fresh: true });
       const challenge = await consumeChallenge(response, 'register', operator, generation, now);
       const key = await verifyRegistration(response, challenge);
-      const r = await db.prepare('INSERT OR IGNORE INTO operator_passkeys (credential_id, account_id, public_key, counter, transports, generation, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
-        .bind(key.id, operator.accountId, key.publicKey, key.counter, key.transports, generation, now).run();
-      if (!r?.meta?.changes) fail(409, 'passkey_exists');
+      // Recheck the authorizing assertion in the insert itself. Recovery or key removal may have revoked it while
+      // cryptographic verification was in flight; no late backup may survive that revocation under an old generation.
+      const r = await db.prepare(`INSERT OR IGNORE INTO operator_passkeys (credential_id, account_id, public_key, counter, transports, generation, created_at)
+          SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (
+            SELECT 1 FROM operator_assertions a JOIN operator_passkeys p ON p.credential_id = a.credential_id
+            WHERE a.session_hash = ? AND a.account_id = ? AND a.generation = ? AND a.revoked_at IS NULL
+              AND p.revoked_at IS NULL AND p.generation = ? AND a.verified_at > ?)`)
+        .bind(key.id, operator.accountId, key.publicKey, key.counter, key.transports, generation, now,
+          operator.sessionHash, operator.accountId, generation, generation, now - STEP_UP_TTL).run();
+      if (!r?.meta?.changes) fail(409, 'passkey_not_registered');
       return { enrolled: true };
     },
 

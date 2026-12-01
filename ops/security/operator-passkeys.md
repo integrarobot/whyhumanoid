@@ -54,7 +54,9 @@ protected as the account itself.
 Successful recovery permanently revokes previous-generation keys, assertions and pending challenges in the same D1
 transaction that claims the new grant and stores its key. Restoring an old secret afterwards cannot revive them.
 Before registration completes, a new configuration excludes older generations; a failed registration does not consume
-the grant or retire existing keys. The old-generation revocations are checked against rollback and in-flight assertions.
+the grant or retire existing keys. The old-generation revocations are checked against rollback, in-flight assertions
+and a backup registration paused immediately before its database insert. Registration rechecks its authorizing fresh
+assertion in the insertion itself, so a late backup cannot survive completed recovery.
 
 ## Not changed here
 

@@ -240,3 +240,36 @@ test('completed recovery retires an old assertion even when its verification is 
       WHERE a.revoked_at IS NULL AND p.revoked_at IS NOT NULL`).first()).n), 0, 'no late active assertion is stored for a retired key');
   }
 });
+
+test('completed recovery refuses a backup whose insert is paused after cryptographic verification', { timeout: 5000 }, async () => {
+  const ctx = await site(), op = await operatorSignIn(ctx);
+  const operator = { accountId: op.accountId, email: OPERATOR_EMAIL, sessionHash: await sha256Hex(op.session.cookie) };
+  let signalInsert, releaseInsert;
+  const reached = new Promise((resolve) => { signalInsert = resolve; });
+  const resume = new Promise((resolve) => { releaseInsert = resolve; });
+  const pausedDb = {
+    prepare(sql) {
+      if (!sql.includes('INSERT OR IGNORE INTO operator_passkeys')) return ctx.db.prepare(sql);
+      return { bind(...args) {
+        const bound = ctx.db.prepare(sql).bind(...args);
+        return { async run() { signalInsert(); await resume; return bound.run(); } };
+      } };
+    },
+    batch: (...args) => ctx.db.batch(...args),
+  };
+  const previous = createOperatorMfa({ db: pausedDb, config: { ...ctx.config } });
+  const backup = await createAuthenticator();
+  const response = await backup.register(await previous.registerOptions(operator, T0), RP_ORIGIN);
+  const pending = previous.registerVerify(operator, response, T0).then((value) => ({ value }), (error) => ({ error }));
+  await reached;
+  try {
+    const code = 'paused-backup-recovery-test-code-0002';
+    const recovered = createOperatorMfa({ db: ctx.db, config: { ...ctx.config, operatorEnrollCodeSha256: await sha256Hex(code) } });
+    const fresh = await createAuthenticator();
+    await recovered.bootstrapVerify(operator, await fresh.register(await recovered.bootstrapOptions(operator, code, T0), RP_ORIGIN), T0);
+  } finally { releaseInsert(); }
+  const result = await pending;
+  assert.equal(result.error?.status, 409);
+  assert.equal(Number((await ctx.db.prepare('SELECT COUNT(*) AS n FROM operator_passkeys WHERE credential_id = ?').bind(backup.id).first()).n), 0);
+  await assert.rejects(() => previous.assertOptions(operator, T0), (e) => e.status === 403);
+});
