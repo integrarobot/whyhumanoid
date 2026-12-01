@@ -1,0 +1,20 @@
+# Dependency scanning (security CY-02, 1 Dec 2026): weekly update PRs for the Worker (server/), the site tooling (tools/)
+# and the GitHub Actions used by CI. Security advisories open PRs as soon as they are published. Every PR still goes
+# through the usual review and CI; nothing merges automatically.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /server
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /tools
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

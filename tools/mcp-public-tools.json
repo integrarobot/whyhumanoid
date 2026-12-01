@@ -32,26 +32,25 @@
           "description": "Words to look for"
         },
         "category": {
+          "description": "Optional category id, e.g. deployments",
           "type": "string",
-          "maxLength": 40,
-          "description": "Optional category id, e.g. deployments"
+          "maxLength": 40
         },
         "tags": {
+          "description": "Optional comma-separated tag ids from earlier results",
           "type": "string",
-          "maxLength": 400,
-          "description": "Optional comma-separated tag ids from earlier results"
+          "maxLength": 400
         },
         "page": {
+          "description": "Optional results page, from 1 to 50; default 1",
           "type": "integer",
           "minimum": 1,
-          "maximum": 50,
-          "description": "Optional results page, from 1 to 50; default 1"
+          "maximum": 50
         }
       },
       "required": [
         "query"
       ],
-      "additionalProperties": false,
       "$schema": "http://json-schema.org/draft-07/schema#"
     },
     "annotations": {
@@ -78,88 +77,87 @@
           "description": "Table id, e.g. deployments, hardware, humanoids, software"
         },
         "query": {
+          "description": "Optional text to search within row values, up to 100 characters; ignores case for A-Z letters",
           "type": "string",
-          "maxLength": 100,
-          "description": "Optional text to search within row values, up to 100 characters; ignores case for A-Z letters"
+          "maxLength": 100
         },
         "limit": {
+          "description": "Optional number of rows to return, from 1 to 100; default 25",
           "type": "integer",
           "minimum": 1,
-          "maximum": 100,
-          "description": "Optional number of rows to return, from 1 to 100; default 25"
+          "maximum": 100
         },
         "offset": {
+          "description": "Optional number of rows to skip before returning, from 0 to 100000; default 0",
           "type": "integer",
           "minimum": 0,
-          "maximum": 100000,
-          "description": "Optional number of rows to skip before returning, from 0 to 100000; default 0"
+          "maximum": 100000
         },
         "deployment_id": {
+          "description": "deployment-updates only: the milestones of one deployment case (its deployment_id); subscribers also get its case history",
           "type": "string",
-          "maxLength": 200,
-          "description": "deployment-updates only: the milestones of one deployment case (its deployment_id); subscribers also get its case history"
+          "maxLength": 200
         },
         "change_type": {
+          "description": "deployment-updates only: one change type or a list (any of them matches): additional_evidence, documented_stage_change, new_task_or_expansion, additional_corroboration, reported_results, catalogue_correction, reported_pause_or_closure",
           "anyOf": [
             {
               "type": "string",
               "maxLength": 60
             },
             {
+              "maxItems": 7,
               "type": "array",
               "items": {
                 "type": "string",
                 "maxLength": 60
-              },
-              "maxItems": 7
+              }
             }
-          ],
-          "description": "deployment-updates only: one change type or a list (any of them matches): additional_evidence, documented_stage_change, new_task_or_expansion, additional_corroboration, reported_results, catalogue_correction, reported_pause_or_closure"
+          ]
         },
         "basis": {
+          "description": "deployment-updates only: date basis for from and to, product (first publication on Why Humanoid?; historical backfill never matches) or source (source publication date)",
           "type": "string",
-          "maxLength": 10,
-          "description": "deployment-updates only: date basis for from and to, product (first publication on Why Humanoid?; historical backfill never matches) or source (source publication date)"
+          "maxLength": 10
         },
         "from": {
+          "description": "deployment-updates only: start of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis",
           "type": "string",
-          "maxLength": 10,
-          "description": "deployment-updates only: start of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis"
+          "maxLength": 10
         },
         "to": {
+          "description": "deployment-updates only: end of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis",
           "type": "string",
-          "maxLength": 10,
-          "description": "deployment-updates only: end of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis"
+          "maxLength": 10
         },
         "include_uncertain": {
-          "type": "boolean",
-          "description": "deployment-updates only: keep source dates that only partly overlap the range, marked match uncertain; default true"
+          "description": "deployment-updates only: keep source dates that only partly overlap the range, marked match uncertain; default true",
+          "type": "boolean"
         },
         "company": {
+          "description": "deployment-updates only: organisation or maker named by the milestone records (public field values)",
           "type": "string",
-          "maxLength": 200,
-          "description": "deployment-updates only: organisation or maker named by the milestone records (public field values)"
+          "maxLength": 200
         },
         "robot": {
+          "description": "deployment-updates only: robot model named by the milestone records (public field values)",
           "type": "string",
-          "maxLength": 200,
-          "description": "deployment-updates only: robot model named by the milestone records (public field values)"
+          "maxLength": 200
         },
         "sector": {
+          "description": "deployment-updates only: sector of the milestone records, as recorded",
           "type": "string",
-          "maxLength": 200,
-          "description": "deployment-updates only: sector of the milestone records, as recorded"
+          "maxLength": 200
         },
         "country": {
+          "description": "deployment-updates only: deployment country of the milestone records, as recorded",
           "type": "string",
-          "maxLength": 200,
-          "description": "deployment-updates only: deployment country of the milestone records, as recorded"
+          "maxLength": 200
         }
       },
       "required": [
         "table"
       ],
-      "additionalProperties": false,
       "$schema": "http://json-schema.org/draft-07/schema#"
     },
     "annotations": {
@@ -197,7 +195,6 @@
       "required": [
         "name"
       ],
-      "additionalProperties": false,
       "$schema": "http://json-schema.org/draft-07/schema#"
     },
     "annotations": {
@@ -240,6 +237,9 @@
       "properties": {
         "request": {
           "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
           "additionalProperties": {},
           "description": "Structured operation from /v1/evidence/contract; e.g. {\"operation\":\"aggregate\",\"metrics\":[\"cases\",\"records\"]}"
         }
@@ -247,7 +247,6 @@
       "required": [
         "request"
       ],
-      "additionalProperties": false,
       "$schema": "http://json-schema.org/draft-07/schema#"
     },
     "annotations": {

@@ -33,6 +33,15 @@ export const ATLASES = Object.freeze({
 
 const text = (value) => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
 
+// Input bounds (security CY-02, 1 Dec 2026), applied by the official SDK before any schema validation, for every caller
+// with or without a credential. MAX_TOOL_INPUT_ELEMENTS counts every key and array item of one tool call's arguments,
+// nested records included: the largest valid call is a query_evidence request with 100 values in each of the 12 filter
+// fields (about 1,230 elements, measured in test/mcp-limits.test.js), so 1,500 keeps headroom while a crafted array or
+// record can never make validation allocate more than that many issues. MAX_REQUEST_BODY_BYTES caps the streamed
+// request body (the SDK default is 4 MiB); a declared larger Content-Length is refused before reading.
+export const MAX_TOOL_INPUT_ELEMENTS = 1500;
+export const MAX_REQUEST_BODY_BYTES = 64 * 1024;
+
 // Tool annotations (MCP spec; added 25 Nov 2026 for directory listings). Every tool only reads: it never writes, deletes or
 // charges, and the same call returns the same answer for the same data and access. The world is closed: tools read
 // this catalogue's own database and its own published atlases (fixed paths on whyhumanoid.com), never an arbitrary
@@ -56,6 +65,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
         `This connection reads ${entitled ? 'the full catalogue (active data subscription)' : 'the public catalogue: free categories in full, Deployments and Components at their public fields'}. ` +
         'Records are claims as recorded from public sources. Humanoid row responses include attribute-scoped verification metadata and comparison caveats. Pending_Audit is not verified; never infer an entire robot is verified from one attribute. ' +
         `Fair use: ${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay} a day per API key. Support: ${SUPPORT_EMAIL}.`,
+      maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,
     },
   );
 
@@ -150,7 +160,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
   server.registerTool('query_evidence', {
     ...readOnly('Query public evidence with semantic controls'),
     description: 'Deterministic public evidence operations: aggregate (distinct cases or records), latest_evidence (publication cutoff), assess_version_transfer, assess_delivery_autonomy, assess_task and known_at. Always public scope, including for subscribers. Returns canonical rows, typed evidence gaps, references and snapshot hashes. No arbitrary SQL or general natural-language input. Read /v1/evidence/contract and https://whyhumanoid.com/evidence/ for fields and examples.',
-    inputSchema: { request: z.record(z.unknown()).describe('Structured operation from /v1/evidence/contract; e.g. {"operation":"aggregate","metrics":["cases","records"]}') },
+    inputSchema: { request: z.record(z.string(), z.unknown()).describe('Structured operation from /v1/evidence/contract; e.g. {"operation":"aggregate","metrics":["cases","records"]}') },
   }, async ({request}) => text(await queryEvidence(db,request)));
 
   server.registerTool('account_status', {
@@ -159,7 +169,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
     inputSchema: {},
   }, async () => text({ authenticated: Boolean(account), credential: account?.kind ?? null, subscription_active: entitled, limits: USAGE_LIMITS, manage: `${config.appUrl}#account`, support: SUPPORT_EMAIL }));
 
-  const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+  const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MAX_REQUEST_BODY_BYTES });
   await server.connect(transport);
   const response = await transport.handleRequest(request);
   const headers = new Headers(response.headers);
