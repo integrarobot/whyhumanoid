@@ -829,9 +829,8 @@
       const f = new FormData(e.target), x = new URLSearchParams();
       for (const [k, v] of f) if (nz(v)) x.append(k, String(v).trim());
       setHash('deployment-updates' + (x.toString() ? '?' + x : ''), true);
-      render(true);
+      render(true).then(revealRoute);
     });
-    revealPanel();
   }
   async function showCase(depId, updateId = null) {
     mark('deployment-updates');
@@ -858,18 +857,29 @@
     } else body += (d.rows || []).length ? `<ul class="dep upd-l">${d.rows.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ul>` + relLock() : relLock();
     body += records.length ? `<h3>Every record of this case (${records.length})</h3><ul class="dep">${records.map((r) => `<li class="claim"><div class="claim-h"><span class="task">${esc(r.record_id)}</span></div><p class="facts">${esc(r.source_publisher || r.source_title || 'Source')} · ${nz(r.publication_date) ? 'published ' + esc(r.publication_date) : 'publication date not recorded'}</p><a class="db-open" href="#deployments/${encodeURIComponent(r.record_id)}">View all data</a></li>`).join('')}</ul>` : '';
     $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Case history: ${esc(head)}</h2><p class="lbl">${esc(depId)} · <a href="#deployment-updates?deployment_id=${encodeURIComponent(depId)}">This case in What changed</a> · <a href="#deployment-updates">All cases</a></p></div></div>${body}`;
-    // A milestone link: scroll to it below the header, highlight it and move focus there; say so if it is not served.
+    // A milestone link: highlight it and move focus there (revealRoute scrolls to it); say so if it is not served.
     if (updateId) {
       const el = document.getElementById('m-' + updateId);
-      if (el) { el.classList.add('upd-hl'); el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); }
+      if (el) { el.classList.add('upd-hl'); el.focus({ preventScroll: true }); }
       else notice('That milestone is not in this case\'s current history. It may have been corrected, or be under review after a source change.');
-    } else revealPanel();
+    }
   }
-  // After navigation the new heading must not sit under the sticky header.
-  function revealPanel() {
-    const panel = $('db-panel');
-    const top = panel.getBoundingClientRect().top;
-    if (top < (document.querySelector('header')?.offsetHeight ?? 0) || top > innerHeight) panel.scrollIntoView({ block: 'start' });
+  // Scrolling below the sticky header, whatever its height at this width: the element's top lands just under the
+  // header's bottom edge. Run after layout is final (two animation frames), once per navigation, and never followed by
+  // another scroll, so a milestone target is not overridden by the panel.
+  const nextFrame = (fn) => (window.requestAnimationFrame ? requestAnimationFrame(() => requestAnimationFrame(fn)) : setTimeout(fn, 0));
+  function revealTop(el) {
+    if (!el) return;
+    setHeadHeight();
+    const head = Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0);
+    scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - head - 12), behavior: 'auto' });
+  }
+  function revealRoute() {
+    const r = parseHash();
+    nextFrame(() => {
+      const target = r?.view === 'case' && r.update ? document.getElementById('m-' + r.update) : null;
+      revealTop(target || $('db-panel'));
+    });
   }
 
   // ---- Custom reports, agent access and the operator queue (25 Nov 2026) -------------------------------------------
@@ -1272,8 +1282,13 @@
   // The sticky header's height, for scroll margins (it wraps on narrow screens).
   const setHeadHeight = () => document.documentElement.style.setProperty('--head-h', `${document.querySelector('header')?.offsetHeight ?? 56}px`);
   addEventListener('resize', setHeadHeight);
+  // The header grows after sign-in (account details): follow its real height, not the one measured at load.
+  if (window.ResizeObserver && document.querySelector('header')) new ResizeObserver(setHeadHeight).observe(document.querySelector('header'));
   async function init() {
     setHeadHeight();
+    // The app places each view itself (below the header, at a milestone): the browser must not restore an old position
+    // over it after a reload.
+    try { history.scrollRestoration = 'manual'; } catch { /* not supported */ }
     // The one-time link is redeemed only on a click, so mail scanners that open links cannot use it up.
     const login = /[#&]login=([^&]+)/.exec(location.hash)?.[1];
     if (login) {
@@ -1298,6 +1313,8 @@
     if (['reports', 'order', 'request'].includes(parseHash()?.view)) scrollToReport();
     // A robot or company link opened directly lands on its view, below the account panel.
     if (['robot', 'company'].includes(parseHash()?.view) || (parseHash()?.view === 'search' && location.hash.includes('='))) $('db-panel').scrollIntoView({ block: 'start' });
+    // A case or milestone link opened directly (a new tab or a reload) lands on its target, below the header.
+    if (['case', 'updates'].includes(parseHash()?.view)) revealRoute();
     // Entry counts in the category list, from the public previews (cached by the API for 5 minutes).
     state.datasets.filter((d) => d.id !== 'humanoids' && !cache[d.id]).forEach((d) => api(`/v1/datasets/${d.id}/preview`, { auth: false }).then(({ status, data }) => {
       if (status !== 200) return;
@@ -1368,7 +1385,8 @@
   $('signout').addEventListener('click', () => signOut());
   $('db-index').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); setHash(a.dataset.id, true); show(a.dataset.id); });
   // Relation links are plain #links: each click is a history entry, so Back returns to the previous view.
-  const go = () => render().then(() => { const view = parseHash()?.view; if (['reports', 'order', 'request'].includes(view)) scrollToReport(); else if (!['dataset', 'search'].includes(view)) $('db-panel').scrollIntoView({ block: 'start' }); });
+  // The case history views reveal their own target (a milestone, else the panel) below the header; nothing scrolls after.
+  const go = () => render().then(() => { const view = parseHash()?.view; if (['reports', 'order', 'request'].includes(view)) scrollToReport(); else if (['case', 'updates'].includes(view)) revealRoute(); else if (!['dataset', 'search'].includes(view)) $('db-panel').scrollIntoView({ block: 'start' }); });
   window.addEventListener('popstate', go);
   window.addEventListener('hashchange', go);
 

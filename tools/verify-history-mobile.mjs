@@ -2,8 +2,9 @@
 // Deployment case history in the app, in a real browser at phone width (1 Dec 2026). Read-only and offline: it serves
 // server/public/index.html with a synthetic API (fx_ ids, example values) and drives the system Chrome through the
 // DevTools protocol, without extra packages. At 320 x 640 it checks the What changed filter form (each label above its
-// control, controls at least 44 px tall, no horizontal overflow) and that the case and milestone headings sit below the
-// sticky header after navigation. Run: node tools/verify-history-mobile.mjs   (CHROME=<path> to choose the browser)
+// control, controls at least 44 px tall, no horizontal overflow); at 320, 390, 768 and 1440 px, as a subscriber, that the
+// explorer and case headings and a late milestone sit below the sticky header after navigation, the explorer's case
+// history link, the in-case permalink and a reload. Run: node tools/verify-history-mobile.mjs   (CHROME=<path> to choose the browser)
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -15,25 +16,38 @@ if (!CHROME) { console.error('No Chrome found: set CHROME=<path>.'); process.exi
 const html = readFileSync(new URL('../server/public/index.html', import.meta.url), 'utf8');
 const js = readFileSync(new URL('../server/public/premium.js', import.meta.url), 'utf8');
 
-// Synthetic API: two milestones of one case, many records so the page is long enough to scroll.
-const pub = (i, o) => ({ id: `du_f0000000000${i}`, update_id: `du_f0000000000${i}`, deployment_id: 'fx_dep_1', change_types: [i === 1 ? 'additional_evidence' : 'reported_results'], record_ids: [`fx_record_id_${i}`], source_publication_dates: [i === 1 ? '2025' : '2025-06-01'], origin: o, first_published_at: o === 'product_update' ? '2026-12-03T09:00:00.000Z' : null });
-const rows = Array.from({ length: 30 }, (_, i) => ({ id: `fx_row_${i}`, record_id: `fx_record_id_${i}`, deployment_id: i < 2 ? 'fx_dep_1' : `fx_dep_${i}`, organization_name: `Fx Org ${i}`, manufacturer: 'FxLab', robot_model: 'FxBot', source_publisher: 'Example News', publication_date: '2025' }));
+// Synthetic API: one case with six milestones whose subscriber summaries and limitations have realistic lengths, so the
+// last milestone sits far down the page; thirty Deployments records. Signed in as a subscriber when the page stores a
+// session (wh_session), else a visitor.
+const LONG = (i) => `Synthetic summary ${i}. ` + 'The operator reported a further stage of the pilot, with the same robot model, at the same site, and the source describes the scope of the work in general terms without figures. '.repeat(5);
+const LIMIT = 'Synthetic limitations: the source is the vendor; no customer confirmation; the number of robots is not stated; planned expansion is stated as planned. '.repeat(3);
+const updates = Array.from({ length: 6 }, (_, i) => ({ id: `du_f0000000000${i + 1}`, update_id: `du_f0000000000${i + 1}`, deployment_id: 'fx_dep_1', change_types: [i % 2 ? 'reported_results' : 'additional_evidence'], record_ids: [`fx_record_id_${i}`], source_publication_dates: [`2025-0${i + 1}-15`], origin: i === 5 ? 'product_update' : 'historical_backfill', first_published_at: i === 5 ? '2026-12-03T09:00:00.000Z' : null }));
+const full = updates.map((u, i) => ({ ...u, summary: LONG(i + 1), limitations: LIMIT, previous_record_ids: i ? [`fx_record_id_${i - 1}`] : [], event_date: null, event_date_basis: 'not_established_for_this_group', order: 'clear' }));
+const rows = Array.from({ length: 30 }, (_, i) => ({ id: `fx_row_${i}`, record_id: `fx_record_id_${i}`, deployment_id: i < 6 ? 'fx_dep_1' : `fx_dep_${i}`, organization_name: `Fx Org ${i}`, manufacturer: 'FxLab', robot_model: 'FxBot', source_publisher: 'Example News', publication_date: '2025' }));
 const MOCK = `<script>
 (() => {
   const rows = ${JSON.stringify(rows)};
-  const updates = [${JSON.stringify(pub(2, 'product_update'))}, ${JSON.stringify(pub(1, 'historical_backfill'))}];
+  const pub = ${JSON.stringify(updates)};
+  const full = ${JSON.stringify(full)};
+  const sub = () => Boolean(localStorage.getItem('wh_session'));
   const reply = (body, status = 200) => Promise.resolve({ status, json: async () => body });
-  window.fetch = (url) => {
+  window.fetch = (url, opts = {}) => {
     const path = String(url).replace(/^https?:\\/\\/[^/]+/, '');
     if (path === '/v1/datasets') return reply({ datasets: [{ id: 'deployments', title: 'Deployments', description: 'fx' }, { id: 'deployment-updates', title: 'Deployments: case history updates', description: 'fx' }] });
     if (path === '/v1/billing/plan') return reply({ plan: { price: 'US$100 per year' }, checkout_available: true });
+    if (path === '/v1/me') return sub() ? reply({ email: 'a@example.com', access: { active: true, status: 'active', current_period_end: 1893456000 }, checkout_available: true, billing_portal: true }) : reply({ error: 'authentication_required' }, 401);
     if (path.startsWith('/v1/datasets/deployments/preview')) return reply({ rows, total_rows: rows.length, preview_rows: 'all', public_fields: Object.keys(rows[0]), dataset: { id: 'deployments' } });
+    if (path.startsWith('/v1/datasets/deployments?')) return reply({ rows, total: rows.length, dataset: { id: 'deployments' } });
     if (path.startsWith('/v1/datasets/deployment-updates')) {
       const p = new URLSearchParams(path.split('?')[1] || '');
-      const latest = { established: false, candidates: [updates[1], updates[0]] };
-      return reply({ rows: updates, total: 2, limit: 25, offset: 0, filters: Object.fromEntries(p), ...(p.get('deployment_id') ? { case: { deployment_id: 'fx_dep_1', coverage: { key: 'reviewed', label: 'History reviewed (2 milestones)' }, latest } } : {}) });
+      const isFull = !path.includes('/preview');
+      const list = isFull ? full : pub;
+      const one = p.get('deployment_id');
+      return reply({ rows: [...list].reverse(), total: list.length, limit: 25, offset: 0, filters: Object.fromEntries(p),
+        ...(one ? { case: { deployment_id: one, coverage: { key: 'reviewed', label: 'History reviewed (6 milestones)' }, latest: { established: true, candidates: [pub[5]] } } } : {}),
+        ...(isFull && one ? { history: { milestones: full, undated: [], latest: { established: true, update_ids: [pub[5].update_id] }, order: 'By source publication interval, then update_id.' } } : {}) });
     }
-    if (path.startsWith('/v1/relations')) return reply({ scope: 'preview', robots: [], companies: [], records: [], coverage: {} });
+    if (path.startsWith('/v1/relations')) return reply({ scope: sub() ? 'full' : 'preview', robots: [], companies: [], records: [], coverage: {} });
     return reply({ rows: [], total_rows: 0 });
   };
 })();
@@ -71,17 +85,20 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 try {
+  const visible = (sel) => evaluate(`(() => { const h = document.querySelector('header').getBoundingClientRect().bottom; const r = document.querySelector(${JSON.stringify(sel)})?.getBoundingClientRect(); return r ? { top: Math.round(r.top), header: Math.round(h), inView: r.top >= h - 1 && r.top < innerHeight - 20 } : null; })()`);
+  const settle = () => wait(900);
+  const LAST = 'du_f00000000006';
+  const go = async (url) => { await cdp('Page.navigate', { url }); await wait(1500); };
   await cdp('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 2, mobile: true });
-  await cdp('Page.navigate', { url: `${BASE}#deployment-updates` });
-  await wait(1500);
+  // Visitor: the filter form at 320 px.
+  await go(`${BASE}#deployment-updates`);
   const form = await evaluate(`(() => {
     const out = { labels: [], overflow: document.documentElement.scrollWidth - innerWidth };
     for (const l of document.querySelectorAll('#upd-f label:not(.upd-check)')) {
       const t = l.querySelector('.lbl').getBoundingClientRect(), c = l.querySelector('input, select').getBoundingClientRect();
       out.labels.push({ name: l.querySelector('input, select').name, above: t.bottom <= c.top + 1, height: Math.round(c.height), inside: c.left >= 0 && c.right <= innerWidth });
     }
-    const chk = document.querySelector('#upd-f .upd-check').getBoundingClientRect();
-    out.check = Math.round(chk.height);
+    out.check = Math.round(document.querySelector('#upd-f .upd-check').getBoundingClientRect().height);
     out.buttons = [...document.querySelectorAll('#upd-f .upd-act > *')].map((x) => Math.round(x.getBoundingClientRect().height));
     out.scheme = getComputedStyle(document.querySelector('#upd-f select')).colorScheme;
     return out;
@@ -96,25 +113,38 @@ try {
   check(form.buttons.every((h) => h >= 44), `form: an action is below 44px (${form.buttons.join(', ')})`);
   check(form.overflow <= 1, `form: horizontal overflow of ${form.overflow}px`);
   check(/dark/.test(form.scheme), `form: controls are not in the dark colour scheme (${form.scheme})`);
-  // Navigation from far down the page: the case heading and the milestone sit below the sticky header.
-  const visible = (sel) => evaluate(`(() => { const h = document.querySelector('header').getBoundingClientRect().bottom; const r = document.querySelector(${JSON.stringify(sel)})?.getBoundingClientRect(); return r ? { top: Math.round(r.top), header: Math.round(h), inView: r.top >= h - 1 && r.top < innerHeight } : null; })()`);
-  await evaluate('scrollTo(0, document.documentElement.scrollHeight)');
-  await evaluate("location.hash = '#case/fx_dep_1'");
-  await wait(1000);
-  const head = await visible('#db-title');
-  check(head?.inView, `navigation: the case heading is hidden (${JSON.stringify(head)})`);
-  await evaluate('scrollTo(0, 0)');
-  await evaluate("location.hash = '#case/fx_dep_1/du_f00000000001'");
-  await wait(1000);
-  const ms = await visible('#m-du_f00000000001');
-  check(ms?.inView, `navigation: the milestone is hidden under the header (${JSON.stringify(ms)})`);
-  check(await evaluate("document.activeElement?.id === 'm-du_f00000000001' && document.activeElement.classList.contains('upd-hl')"), 'navigation: the milestone is not highlighted and focused');
-  // A reload of a milestone link (a new tab works the same way).
-  await cdp('Page.reload', {});
-  await wait(1500);
-  const again = await visible('#m-du_f00000000001');
-  check(again?.inView && await evaluate("document.getElementById('m-du_f00000000001').classList.contains('upd-hl')"), `reload: the milestone is not shown and highlighted (${JSON.stringify(again)})`);
-  check(await evaluate('document.documentElement.scrollWidth - innerWidth') <= 1, 'case view: horizontal overflow at 320px');
+  // Subscriber, at four widths: headings and a late milestone (after five long summaries) below the sticky header.
+  await evaluate("localStorage.setItem('wh_session', 'whs_fake')");
+  for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) {
+    const at = `${w}px`;
+    await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 700 });
+    await go(`${BASE}#deployments`);
+    await evaluate('scrollTo(0, document.documentElement.scrollHeight)');
+    await evaluate("location.hash = '#deployment-updates'");
+    await settle();
+    check((await visible('#db-title'))?.inView, `${at}: the explorer heading is hidden after navigation (${JSON.stringify(await visible('#db-title'))})`);
+    // The explorer's "Case history" link of the last milestone.
+    await evaluate(`document.querySelector('a.db-open[href="#case/fx_dep_1/${LAST}"]').click()`);
+    await settle();
+    const fromExplorer = await visible(`#m-${LAST}`);
+    check(fromExplorer?.inView, `${at}: the milestone is not visible after the explorer link (${JSON.stringify(fromExplorer)})`);
+    check(await evaluate(`document.activeElement?.id === 'm-${LAST}' && document.activeElement.classList.contains('upd-hl')`), `${at}: the milestone is not highlighted and focused`);
+    // The permalink inside the case, from the top of the page.
+    await evaluate("location.hash = '#case/fx_dep_1'");
+    await settle();
+    check((await visible('#db-title'))?.inView, `${at}: the case heading is hidden after navigation (${JSON.stringify(await visible('#db-title'))})`);
+    await evaluate('scrollTo(0, 0)');
+    await evaluate(`document.querySelector('#m-${LAST} a.upd-perma').click()`);
+    await settle();
+    const fromPerma = await visible(`#m-${LAST}`);
+    check(fromPerma?.inView, `${at}: the milestone is not visible after its permalink (${JSON.stringify(fromPerma)})`);
+    // A reload of the milestone address (a new tab works the same way).
+    await cdp('Page.reload', {});
+    await wait(1800);
+    const reloaded = await visible(`#m-${LAST}`);
+    check(reloaded?.inView && await evaluate(`document.getElementById('m-${LAST}').classList.contains('upd-hl')`), `${at}: the milestone is not visible and highlighted after reload (${JSON.stringify(reloaded)})`);
+    check(await evaluate('document.documentElement.scrollWidth - innerWidth') <= 1, `${at}: horizontal overflow in the case view`);
+  }
 } finally {
   ws.close();
   chrome.kill();
@@ -123,8 +153,8 @@ try {
   rmSync(profile, { recursive: true, force: true });
 }
 if (failures.length) {
-  console.error(`History app check at 320px FAILED:\n- ${failures.join('\n- ')}`);
+  console.error(`History app check FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log('History app check at 320px passed: every filter label sits above its control, controls and actions are at least 44 px, no horizontal overflow, dark controls; case and milestone headings stay below the sticky header after navigation and on reload.');
+console.log('History app check passed: at 320 px every filter label sits above its control, controls and actions are at least 44 px, dark, no horizontal overflow; at 320, 390, 768 and 1440 px the explorer and case headings and a late milestone (after five long summaries) sit below the sticky header after navigation, the explorer link, the permalink and a reload.');
 process.exit(0);
