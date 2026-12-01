@@ -8,6 +8,7 @@
 //   editorial/originals/<edition_id>.json  optional: the Spanish original of that edition, kept as evidence; when it
 //                                          exists, the edition is tied to it by SHA-256 and checked against it
 //   editorial/state.json                   what the last ingestion left (content hashes only, no clock)
+//   editorial/news-headlines.json          the reviewed headline of every newsletter News item (Javier, 1 Dec 2026)
 // Only editions whose translation is marked reviewed, and whose original (if archived) has not changed since, are
 // rendered. Originals are never shown on the site; readers get the canonical source URL instead.
 // Contract and procedure: ops/editorial/README.md.
@@ -290,7 +291,8 @@ export function readStore(root, dir = EDITORIAL_DIR) {
   const originals = new Map(listJson(root, `${dir}/originals`).map((f) => [f.replace(/\.json$/, ''), readJson(root, `${dir}/originals/${f}`)]));
   const roundups = new Map(listJson(root, `${dir}/roundups`).map((f) => [f.replace(/\.json$/, ''), readJson(root, `${dir}/roundups/${f}`)]));
   const state = existsSync(new URL(`${dir}/state.json`, root)) ? readJson(root, `${dir}/state.json`) : null;
-  return { config, inventory, editions, originals, roundups, state };
+  const headlines = existsSync(new URL(`${dir}/${HEADLINES_FILE}`, root)) ? readJson(root, `${dir}/${HEADLINES_FILE}`) : null;
+  return { config, inventory, editions, originals, roundups, state, headlines };
 }
 
 function roundupProblems(id, roundup, years, today) {
@@ -405,4 +407,118 @@ export function coverage(store) {
     pagination: { pages_read: inv.pagination?.pages?.length ?? 0, exhausted: inv.pagination?.exhausted === true },
     years,
   };
+}
+
+// ---------- reviewed News headlines (Javier, 1 Dec 2026) ----------
+// Each News item page (/news/<edition_id>/<NN>/) is headed by a concise, factual English headline, used as its H1 and
+// its document title. A headline is reviewed editorial metadata, never a clipped sentence of the item:
+//   - a newsletter item takes it from editorial/news-headlines.json, keyed by the stable item id, with the SHA-256 of
+//     the item text it was written from (a changed text needs its headline reviewed again);
+//   - a standalone roundup item takes the headline reviewed with its roundup (editorial/roundups/), and only that one.
+// So every published item has exactly one headline, from one reviewed source. The date stays in the page metadata.
+export const HEADLINES_FILE = 'news-headlines.json';
+// A review filter, not a hard cap: a longer headline is kept only with the flag "long" and a note saying why.
+export const HEADLINE_REVIEW_LENGTH = 100;
+// long: over the review length on purpose. same_story: the same story in more than one item (it may then share its
+// headline with the items it lists in same_story_as). ambiguous: the item allows more than one reading; the note
+// records the reading chosen.
+export const HEADLINE_FLAGS = ['long', 'same_story', 'ambiguous'];
+const HEADLINE_KEYS = ['headline', 'body_sha256', 'flags', 'note', 'same_story_as', 'correction'];
+// A dated editorial correction of a published item, shown on the site outside the item's text, which stays as published
+// (Codex review, 1 Dec 2026): { date, text, sources: [https URLs that support it] }. The body hash does not change.
+export function correctionProblems(c, where) {
+  const p = [];
+  const extra = Object.keys(c ?? {}).filter((k) => !['date', 'text', 'sources'].includes(k));
+  if (!c || typeof c !== 'object' || extra.length) return [`${where}: correction must be { date, text, sources }`];
+  if (!isDate(c.date)) p.push(`${where}: correction.date must be YYYY-MM-DD`);
+  if (!nonEmpty(c.text) || c.text !== c.text.trim() || /[<>`*[\]#]|https?:\/\//.test(c.text)) p.push(`${where}: correction.text must be plain, trimmed text`);
+  if (!Array.isArray(c.sources) || !c.sources.length || c.sources.some((u) => !webUrl(u) || !String(u).startsWith('https://') || GOOGLE_FILE.test(u))) p.push(`${where}: correction.sources must list the https sources that support it`);
+  return p;
+}
+// The reviewed correction of a published item, if any (newsletter items only).
+export const itemCorrection = (store, group, item) => (group?.publication ? null : store?.headlines?.headlines?.[item.id]?.correction ?? null);
+export const itemTextSha = (item) => sha256(String(item?.body_markdown ?? ''));
+// An item's text as plain words, without links, emphasis or emoji: what a headline must not simply copy.
+const plainWords = (markdown) => withoutLinks(String(markdown ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' '), true)
+  .replace(/[*_`>#]/g, '').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+const UNFINISHED = /\b(?:and|or|but|of|the|a|an|to|for|with|in|on|at|by|from|its|their|his|her|as|that|which|than|into|about|via|while|whose)$/; // lower case only: "Series A" is a name, not a dangling article
+
+// The problems of one headline text, against the item it heads.
+export function headlineTextProblems(text, item, where, { flags = [] } = {}) {
+  if (!nonEmpty(text)) return [`${where}: the headline is empty`];
+  const p = [];
+  if (text !== text.trim() || /\s{2,}|\n/.test(text)) p.push(`${where}: the headline is not trimmed to one line`);
+  if (/[<>`*\[\]#]|__|https?:\/\/|www\./i.test(text)) p.push(`${where}: the headline carries markup or a URL; write plain text`);
+  if (/\p{Extended_Pictographic}/u.test(text)) p.push(`${where}: the headline carries an emoji`);
+  if (/(?:…|\.\.\.)\s*$/.test(text)) p.push(`${where}: the headline ends with an ellipsis`);
+  if (/[,;:(/&+\-–—.]$/.test(text) || UNFINISHED.test(text)) p.push(`${where}: the headline ends in an unfinished phrase`);
+  if (/—/.test(text)) p.push(`${where}: no em dash in a headline`);
+  if (/\bcrucial\b/i.test(text)) p.push(`${where}: the word "crucial" is not used`);
+  const words = text.match(/\p{L}+/gu) ?? [];
+  if (words.length < 3) p.push(`${where}: the headline is too short to say what happened`);
+  if (words.length && words.filter((w) => SPANISH.has(w.toLowerCase())).length / words.length > 0.15) p.push(`${where}: the headline does not read as English`);
+  if (text.length > HEADLINE_REVIEW_LENGTH && !flags.includes('long')) p.push(`${where}: ${text.length} characters, over the review length of ${HEADLINE_REVIEW_LENGTH}; shorten it or flag it "long" with a note`);
+  const body = plainWords(item?.body_markdown);
+  const head = plainWords(text);
+  if (body && head === body) p.push(`${where}: the headline repeats the whole item`);
+  else if (body && words.length >= 6 && body.startsWith(head)) p.push(`${where}: the headline is the opening of the item, clipped; write a headline`);
+  return p;
+}
+
+// The headline of a published item: the roundup's own for a standalone roundup, the reviewed entry otherwise.
+export function reviewedHeadline(store, group, item) {
+  if (group?.publication) return item.headline;
+  return store?.headlines?.headlines?.[item.id]?.headline ?? null;
+}
+
+// Every problem of the headlines: the file, coverage of the published items, unknown or stale entries, the text rules
+// and repeated headlines. Run by tools/editorial.mjs check and the tests; the build refuses an item without one.
+export function headlineProblems(store, { today = madridToday() } = {}) {
+  const p = [];
+  const file = store.headlines;
+  const at = `${HEADLINES_FILE}`;
+  if (!file || typeof file !== 'object') return [`${at}: missing; every published News item needs a reviewed headline`];
+  if (file.version !== 1) p.push(`${at}: version must be 1`);
+  const r = file.review;
+  if (!nonEmpty(r?.written_by) || !nonEmpty(r?.reviewed_by) || !isDate(r?.reviewed_on) || !nonEmpty(r?.method)) p.push(`${at}: review must name written_by, reviewed_by, reviewed_on (YYYY-MM-DD) and the method`);
+  const entries = file.headlines;
+  if (!entries || typeof entries !== 'object' || Array.isArray(entries)) return [...p, `${at}: headlines must be an object keyed by News item id`];
+  // Every item the store holds, newsletter and roundup alike.
+  const items = new Map();
+  for (const [id, e] of store.editions) for (const it of e?.more_news?.items ?? []) items.set(itemId(id, it.position), { item: it, roundup: false });
+  for (const [id, ro] of store.roundups ?? []) for (const it of ro?.items ?? []) items.set(itemId(id, it.position), { item: it, roundup: true });
+  for (const [id, entry] of Object.entries(entries)) {
+    const w = `${at} ${id}`;
+    const known = items.get(id);
+    if (!known) { p.push(`${w}: no such News item`); continue; }
+    if (known.roundup) { p.push(`${w}: a roundup item takes the headline reviewed with its roundup; remove this entry`); continue; }
+    const extra = Object.keys(entry ?? {}).filter((k) => !HEADLINE_KEYS.includes(k));
+    if (extra.length) p.push(`${w}: unknown fields ${extra.join(', ')}`);
+    const flags = entry?.flags ?? [];
+    if (!Array.isArray(flags) || flags.some((f) => !HEADLINE_FLAGS.includes(f)) || new Set(flags).size !== flags.length) p.push(`${w}: flags must be distinct values of ${HEADLINE_FLAGS.join(', ')}`);
+    if (Array.isArray(flags) && flags.length && !nonEmpty(entry?.note)) p.push(`${w}: a flagged headline needs a note`);
+    if (entry?.body_sha256 !== itemTextSha(known.item)) p.push(`${w}: the item text changed since its headline was reviewed (body_sha256); review the headline again`);
+    const same = entry?.same_story_as;
+    if (same != null && (!Array.isArray(same) || !same.length || same.some((x) => x === id || !entries[x]))) p.push(`${w}: same_story_as must list other headlined items`);
+    else if (Array.isArray(same) && same.some((x) => !(entries[x]?.same_story_as ?? []).includes(id))) p.push(`${w}: the same story is flagged on both sides (same_story_as of each item lists the other)`);
+    if (Array.isArray(flags) && flags.includes('same_story') !== Array.isArray(same)) p.push(`${w}: the flag same_story and same_story_as go together`);
+    if (entry?.correction != null) p.push(...correctionProblems(entry.correction, w));
+    p.push(...headlineTextProblems(entry?.headline, known.item, w, { flags: Array.isArray(flags) ? flags : [] }));
+  }
+  // Coverage: every item of an edition ready to publish has its entry.
+  for (const e of readyEditions(store)) for (const it of e.items) if (!entries[it.id]) p.push(`${at}: ${it.id} has no reviewed headline`);
+  // Roundup items: their own reviewed headline follows the same rules.
+  for (const g of readyNewsGroups(store, [], today)) for (const it of g.items) p.push(...headlineTextProblems(it.headline, it, `roundups/${g.id} item ${it.position}`));
+  // The same headline twice only for the same story, flagged on each side.
+  const byText = new Map();
+  for (const [id, entry] of Object.entries(entries)) if (nonEmpty(entry?.headline)) { const k = entry.headline.toLowerCase(); byText.set(k, [...(byText.get(k) ?? []), id]); }
+  for (const g of readyNewsGroups(store, [], today)) for (const it of g.items) { const k = String(it.headline).toLowerCase(); byText.set(k, [...(byText.get(k) ?? []), it.id]); }
+  for (const ids of byText.values()) {
+    if (ids.length < 2) continue;
+    for (const id of ids) {
+      const others = ids.filter((x) => x !== id);
+      if (!others.every((x) => (entries[id]?.same_story_as ?? []).includes(x))) p.push(`${at} ${id}: same headline as ${others.join(', ')}; write distinct headlines, or flag same_story if it is genuinely the same story`);
+    }
+  }
+  return p;
 }

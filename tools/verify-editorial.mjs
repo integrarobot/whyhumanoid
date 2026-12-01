@@ -6,6 +6,7 @@ import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
 import { planIngest } from './editorial.mjs';
 import { editorialPages } from './editorial-view.mjs';
+import { itemId, itemTextSha } from './editorial-model.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -19,7 +20,9 @@ const { problems, next } = planIngest(empty, pkg);
 if (problems.length) throw new Error(problems.join('\n'));
 const css = `${read('assets/pages.css')}\n${read('assets/editorial.css')}`;
 const page = ({ body }) => `<!doctype html><html><head><style>${css}</style></head><body><main>${body}</main></body></html>`;
-const pages = editorialPages(next, { page, crumbs: () => '', assetVersion: () => 'x', today: '2026-11-26' });
+// Every News item page needs a reviewed headline (editorial/news-headlines.json); the fixture gets synthetic ones.
+const headlines = { version: 1, review: { written_by: 'Synthetic', reviewed_by: 'Synthetic', reviewed_on: '2026-11-26', method: 'SYNTHETIC FIXTURE' }, headlines: Object.fromEntries([...next.editions].flatMap(([id, e]) => e.more_news.items.map((it) => [itemId(id, it.position), { headline: `Synthetic headline ${it.position}`, body_sha256: itemTextSha(it) }]))) };
+const pages = editorialPages({ ...next, headlines }, { page, crumbs: () => '', assetVersion: () => 'x', today: '2026-11-26' });
 const script = read('assets/editorial.js');
 
 for (const [file, entries] of [['blog/index.html', 2], ['news/index.html', 3]]) {
