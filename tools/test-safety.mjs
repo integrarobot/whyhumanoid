@@ -199,6 +199,36 @@ test('hub: thirteen guide points, the site risk assessment, five sourced standar
   assert.deepEqual(JSON.parse(file('tools/permalinks.json')).safety, ['/deployments/safety/', '/deployments/safety/agility/']);
 });
 
+test('stopping case: beside Stopping and recovery, six evidence questions, a versioned primary source and its limits', () => {
+  const d = doc('deployments/safety/index.html');
+  const guide = d.getElementById('guide');
+  const stop = d.getElementById('guide-stop');
+  const kase = d.getElementById('stopping-case');
+  const qs = d.getElementById('stopping-evidence');
+  assert.ok(guide.contains(kase) && guide.contains(qs), 'case and questions sit in the guide');
+  assert.ok(stop.querySelector('a[href="#stopping-case"]') && stop.querySelector('a[href="#stopping-evidence"]'), 'the stop item links both');
+  assert.ok(d.querySelector('.safe-jump a[href="#stopping-case"]') && d.querySelector('.safe-jump a[href="#stopping-evidence"]'), 'local navigation links both');
+  assert.equal(qs.querySelectorAll('ol > li').length, 6);
+  const src = kase.querySelector('.safe-case-src a');
+  assert.equal(src.href, 'https://arxiv.org/abs/2611.15928v1', 'versioned arXiv link');
+  const t = kase.textContent;
+  // Limits stay next to the figures: sample size, standing condition, restraint, configuration and what is not shown.
+  assert.match(t, /15 trials per controller/);
+  assert.match(t, /14 of 15/);
+  assert.match(t, /standing push trials/);
+  assert.match(t, /safety line/);
+  assert.match(t, /not industrial safety reliability/);
+  assert.match(t, /did not measure fall damage/);
+  assert.match(t, /stop hierarchy was not implemented/);
+  assert.doesNotMatch(t, /4\.68|600 J|certif/i, 'no human timing figure, energy figure or certification language');
+  assert.match(qs.textContent, /not instructions to conduct hazardous tests/);
+  const ids = [...d.querySelectorAll('[id]')].map((x) => x.id);
+  assert.equal(new Set(ids).size, ids.length, 'unique ids');
+  // The case is guide copy: the five standards and the Agility evidence are untouched.
+  assert.equal(d.querySelectorAll('.safe-std').length, 5);
+  assert.equal(JSON.parse(file('data/safety/atlas.json')).evidence.length, 10);
+});
+
 test('the profile renderer keeps a named model free of other scopes for any maker', () => {
   const s = safetyFromExport(GOOD(), { exportedAt: '2026-12-01T00:00:00.000Z', pages: PAGES });
   const v = renderSafetyProfile(s, s.profiles[0]);
