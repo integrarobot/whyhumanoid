@@ -12,6 +12,7 @@ import { BARE_URL, findLinks, isLive, linkTarget, madridToday, readyEditions, re
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const longDate = (d) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+const shortDate = (d) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1].slice(0, 3)} ${d.slice(0, 4)}`;
 const monthLabel = (ym) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 const webUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch { return false; } };
 
@@ -171,6 +172,11 @@ export function editorialPages(store, { page, crumbs, assetVersion, redirect = n
   const items = news.flatMap((e) => e.items.map((it) => ({ ...it, edition: e, title: reviewedHeadline(store, e, it) })));
   const untitled = items.filter((it) => !it.title).map((it) => it.id);
   if (untitled.length) throw new Error(`News items without a reviewed headline (editorial/news-headlines.json): ${untitled.slice(0, 10).join(', ')}${untitled.length > 10 ? ` and ${untitled.length - 10} more` : ''}`);
+  // The same story told in two editions keeps the same honest H1 (flagged same_story in the headlines file); only its
+  // document title carries the edition date, so every page title stays unique (Codex review, 1 Dec 2026).
+  const shared = new Map();
+  for (const it of items) shared.set(it.title, (shared.get(it.title) ?? 0) + 1);
+  for (const it of items) it.docTitle = shared.get(it.title) > 1 ? `${it.title} · News, ${shortDate(it.edition.published_on)} · Why Humanoid?` : `${it.title} · News · Why Humanoid?`;
 
   const listPage = (section, year) => {
     const isNews = section === 'news';
@@ -225,7 +231,7 @@ ${renderMarkdown(newsText(it))}
 </div>
 <nav class="ed-pager" aria-label="Items in this edition">${prev ? `<a href="${itemPath(prev)}" rel="prev">Previous item</a>` : '<span></span>'}${next ? `<a href="${itemPath(next)}" rel="next">Next item</a>` : '<span></span>'}</nav>
 </article>`;
-    files.set(`news/${it.id}/index.html`, page({ title: `${it.title} · News · Why Humanoid?`, description: excerpt(it.body_markdown, 155) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: head() }));
+    files.set(`news/${it.id}/index.html`, page({ title: it.docTitle, description: excerpt(it.body_markdown, 155) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: head() }));
   }
   // Former /newsletter/ addresses: noindex redirects to the matching /blog/ address, never in the sitemap.
   if (redirect) {

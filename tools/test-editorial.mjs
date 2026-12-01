@@ -544,14 +544,22 @@ test(`committed News item pages: ${NEWS_COUNT} unchanged addresses, one H1 each 
   assert.equal(registry.length, NEWS_COUNT, 'tools/permalinks.json lists every News item address');
   assert.deepEqual(items.map((it) => `/news/${it.id}/`).sort(), [...registry].sort(), 'the addresses are the registered ones');
   const sitemap = read('sitemap.xml');
+  const titles = new Map();
   for (const it of items) {
     const path = `/news/${it.id}/`;
     const html = read(`news/${it.id}/index.html`);
     const h = htmlEsc(it.headline_reviewed);
     const h1 = html.match(/<h1[\s>][\s\S]*?<\/h1>/g) ?? [];
     assert.deepEqual(h1, [`<h1>${h}</h1>`], `${path}: exactly one H1, the reviewed headline`);
-    assert.ok(html.includes(`<title>${h} · News · Why Humanoid?</title>`), `${path}: title`);
-    assert.ok(html.includes(`<meta property="og:title" content="${h} · News · Why Humanoid?">`), `${path}: og:title matches the title`);
+    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    const sameStory = Boolean(store.headlines.headlines[it.id]?.same_story_as);
+    const shortDate = new Date(`${it.group.published_on}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('Sept', 'Sep');
+    if (title !== `${h} · News · Why Humanoid?`) {
+      assert.ok(sameStory, `${path}: only a same-story item has a dated title`);
+      assert.equal(title, `${h} · News, ${shortDate} · Why Humanoid?`, `${path}: the dated title carries the edition date`);
+    }
+    titles.set(title, [...(titles.get(title) ?? []), path]);
+    assert.ok(html.includes(`<meta property="og:title" content="${title}">`), `${path}: og:title matches the title`);
     assert.ok(html.includes(`<link rel="canonical" href="https://whyhumanoid.com${path}">`), `${path}: canonical address unchanged`);
     assert.ok(sitemap.includes(`<loc>https://whyhumanoid.com${path}</loc>`), `${path}: in the sitemap`);
     assert.ok(html.includes(`<time datetime="${it.group.published_on}">`), `${path}: the date in the metadata`);
@@ -562,6 +570,8 @@ test(`committed News item pages: ${NEWS_COUNT} unchanged addresses, one H1 each 
     for (const u of urlsIn(withoutImages(it.body_markdown))) assert.ok(main.includes(`href="${htmlEsc(u)}"`), `${path}: source ${u} linked`);
     if (it.group.items.length > 1) assert.match(main, /rel="(?:prev|next)"/, `${path}: previous or next`);
   }
+  const repeated = [...titles].filter(([, paths]) => paths.length > 1);
+  assert.deepEqual(repeated, [], 'every News item page has a unique <title>');
 });
 
 test('News archives keep their display (whole text once, plain Permalink, no headline added); year descriptions are their own', () => {

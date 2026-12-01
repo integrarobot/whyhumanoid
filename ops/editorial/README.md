@@ -273,7 +273,9 @@ The weekly feed changes data only and never this display.
   `<title>` and `og:title` (`<headline> · News · Why Humanoid?`), then the metadata (item N of M, parent Blog article,
   original and translation dates in `<time>`, original edition; for a standalone roundup, its title, publication and
   date), the whole body once with its source links, and previous and next. The date lives in the metadata, never in
-  the H1. The description stays the opening of the body.
+  the H1. The description stays the opening of the body. Every item page has a unique `<title>`: when the same story
+  in two editions shares its headline (flagged `same_story`), both keep that H1, their history, body and own canonical
+  address, and only their document title adds the edition date (`<headline> · News, 7 Jan 2025 · Why Humanoid?`).
   - The headline is reviewed editorial metadata, never a clipped sentence of the item. A newsletter item takes it from
     `editorial/news-headlines.json`, keyed by the item id with the SHA-256 of the item text it was written from
     (`body_sha256`); a standalone roundup item takes the headline reviewed with its roundup, and nothing else. Every
