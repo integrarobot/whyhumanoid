@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenEQA benchmark results: source-reported observations · Why Humanoid?</title>
+<meta name="description" content="49 source-reported OpenEQA benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations. Free.">
+<link rel="canonical" href="https://whyhumanoid.com/benchmarks/results/openeqa/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/benchmarks/results/openeqa/">
+<meta property="og:title" content="OpenEQA benchmark results: source-reported observations · Why Humanoid?">
+<meta property="og:description" content="49 source-reported OpenEQA benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations. Free.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
+<link rel="stylesheet" href="/assets/benchmark-results.css?v=84041325c6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Benchmarks","item":"https://whyhumanoid.com/benchmarks/"},{"@type":"ListItem","position":3,"name":"Results","item":"https://whyhumanoid.com/benchmarks/results/"},{"@type":"ListItem","position":4,"name":"OpenEQA"}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/benchmarks/">Benchmarks</a> <span aria-hidden="true">/</span> <a href="/benchmarks/results/">Results</a> <span aria-hidden="true">/</span> <span aria-current="page">OpenEQA</span></nav>
+<article class="entity atlas-page results-page">
+<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
+<h1>OpenEQA <em>source-reported results</em></h1>
+<p class="lede">49 observations of OpenEQA as reported by their sources. Each value stays on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="note">Grouped by comparability group in the order of the source, not ranked. Values from different groups are never compared, and none is replicated by Why Humanoid?. A missing value reads “Not reported”, never zero. About this resource: <a href="/benchmarks/#bm-openeqa">OpenEQA in the Atlas</a> · <a href="/benchmarks/results/">all resources</a>.</p>
+
+<nav class="grp-toc" aria-label="Comparability groups on this page"><p class="fl">7 comparability groups on this page</p><ul><li><a href="#grp-openeqa-cvpr2024-1">OpenEQA CVPR 2024 paper · EM-EQA / ScanNet · LLM-Match correctness (Equation 1)</a> <span class="cn">10</span></li><li><a href="#grp-openeqa-cvpr2024-2">OpenEQA CVPR 2024 paper · EM-EQA / HM3D · LLM-Match correctness (Equation 1)</a> <span class="cn">10</span></li><li><a href="#grp-openeqa-cvpr2024-3">OpenEQA CVPR 2024 paper · EM-EQA / ALL · LLM-Match correctness (Equation 1)</a> <span class="cn">12</span></li><li><a href="#grp-openeqa-cvpr2024-4">OpenEQA CVPR 2024 paper · A-EQA / HM3D · LLM-Match correctness (Equation 1)</a> <span class="cn">9</span></li><li><a href="#grp-openeqa-cvpr2024-5">OpenEQA CVPR 2024 paper · A-EQA / HM3D efficiency · Answer efficiency (Equation 2)</a> <span class="cn">6</span></li><li><a href="#grp-openeqa-cvpr2024-4-subset184">OpenEQA CVPR 2024 paper · A-EQA / HM3D / 184-question subset · LLM-Match correctness (Equation 1)</a> <span class="cn">1</span></li><li><a href="#grp-openeqa-cvpr2024-5-subset184">OpenEQA CVPR 2024 paper · A-EQA / HM3D efficiency / 184-question subset · Answer efficiency (Equation 2)</a> <span class="cn">1</span></li></ul></nav>
+<div class="scroll obs-wrap"><table class="obs results" id="obs"><caption class="sr">OpenEQA: source-reported observations 1 to 49 of 49</caption>
+<thead><tr><th scope="col">Model and configuration</th><th scope="col">Benchmark and version</th><th scope="col">Track and scope</th><th scope="col">Metric and unit</th><th scope="col">Value</th><th scope="col">n</th><th scope="col">Uncertainty as published</th><th scope="col">Conditions and training data</th><th scope="col">Source and date</th><th scope="col">Checked and evidence</th><th scope="col">Result ID and comparability group</th></tr></thead>
+<tbody id="grp-openeqa-cvpr2024-1"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">OpenEQA · OpenEQA CVPR 2024 paper · EM-EQA / ScanNet · LLM-Match correctness (Equation 1)</span> · higher is better · 10 observations<small>Comparability group openeqa-cvpr2024-1 · <a href="/benchmarks/?grp=openeqa-cvpr2024-1#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-openeqa-table2-1-1" data-res="res-openeqa-table2-1-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">GPT-4<small>Blind LLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">32.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.2 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Blind LLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Blind LLM; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-1-1" data-res="res-openeqa-table2-1-1">res-openeqa-table2-1-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-2-1" data-res="res-openeqa-table2-2-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">LLaMA-2<small>Blind LLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">27.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.2 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Blind LLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Blind LLM; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-2-1" data-res="res-openeqa-table2-2-1">res-openeqa-table2-2-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-3-1" data-res="res-openeqa-table2-3-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">GPT-4<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">45.4%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.3 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 LLaVA-1.5 frame captions; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-3-1" data-res="res-openeqa-table2-3-1">res-openeqa-table2-3-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-4-1" data-res="res-openeqa-table2-4-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">LLaMA-2<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">39.6%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.3 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 LLaVA-1.5 frame captions; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-4-1" data-res="res-openeqa-table2-4-1">res-openeqa-table2-4-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-5-1" data-res="res-openeqa-table2-5-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">GPT-4<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">37.8%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.3 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 ConceptGraphs scene graph; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-5-1" data-res="res-openeqa-table2-5-1">res-openeqa-table2-5-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-6-1" data-res="res-openeqa-table2-6-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">LLaMA-2<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">31%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.2 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 ConceptGraphs scene graph; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-6-1" data-res="res-openeqa-table2-6-1">res-openeqa-table2-6-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-7-1" data-res="res-openeqa-table2-7-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">GPT-4<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">40.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.3 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Sparse Voxel Maps scene graph; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-7-1" data-res="res-openeqa-table2-7-1">res-openeqa-table2-7-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-8-1" data-res="res-openeqa-table2-8-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">LLaMA-2<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">36%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.3 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Sparse Voxel Maps scene graph; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-8-1" data-res="res-openeqa-table2-8-1">res-openeqa-table2-8-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-9-1" data-res="res-openeqa-table2-9-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">GPT-4V<small>Multi-frame VLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">57.4%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.3 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Multi-frame VLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4V Multi-frame VLM; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-9-1" data-res="res-openeqa-table2-9-1">res-openeqa-table2-9-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr>
+<tr id="res-openeqa-table2-10-1" data-res="res-openeqa-table2-10-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-1">
+<th scope="row">Human<small>Human answer baseline</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ScanNet<small>Task scope: EM-EQA / ScanNet</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">87.7%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 0.7 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Human answer baseline<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; Human Human answer baseline; EM-EQA / ScanNet</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-10-1" data-res="res-openeqa-table2-10-1">res-openeqa-table2-10-1</a><small class="grp">openeqa-cvpr2024-1</small></td>
+</tr></tbody>
+<tbody id="grp-openeqa-cvpr2024-2"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">OpenEQA · OpenEQA CVPR 2024 paper · EM-EQA / HM3D · LLM-Match correctness (Equation 1)</span> · higher is better · 10 observations<small>Comparability group openeqa-cvpr2024-2 · <a href="/benchmarks/?grp=openeqa-cvpr2024-2#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-openeqa-table2-1-2" data-res="res-openeqa-table2-1-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">GPT-4<small>Blind LLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">35.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.7 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Blind LLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Blind LLM; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-1-2" data-res="res-openeqa-table2-1-2">res-openeqa-table2-1-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-2-2" data-res="res-openeqa-table2-2-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">LLaMA-2<small>Blind LLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">29%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.7 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Blind LLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Blind LLM; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-2-2" data-res="res-openeqa-table2-2-2">res-openeqa-table2-2-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-3-2" data-res="res-openeqa-table2-3-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">GPT-4<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">40%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 LLaVA-1.5 frame captions; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-3-2" data-res="res-openeqa-table2-3-2">res-openeqa-table2-3-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-4-2" data-res="res-openeqa-table2-4-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">LLaMA-2<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">31.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 LLaVA-1.5 frame captions; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-4-2" data-res="res-openeqa-table2-4-2">res-openeqa-table2-4-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-5-2" data-res="res-openeqa-table2-5-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">GPT-4<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">34%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.7 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 ConceptGraphs scene graph; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-5-2" data-res="res-openeqa-table2-5-2">res-openeqa-table2-5-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-6-2" data-res="res-openeqa-table2-6-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">LLaMA-2<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">24.2%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.6 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 ConceptGraphs scene graph; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-6-2" data-res="res-openeqa-table2-6-2">res-openeqa-table2-6-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-7-2" data-res="res-openeqa-table2-7-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">GPT-4<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">35%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Sparse Voxel Maps scene graph; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-7-2" data-res="res-openeqa-table2-7-2">res-openeqa-table2-7-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-8-2" data-res="res-openeqa-table2-8-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">LLaMA-2<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">30.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Sparse Voxel Maps scene graph; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-8-2" data-res="res-openeqa-table2-8-2">res-openeqa-table2-8-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-9-2" data-res="res-openeqa-table2-9-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">GPT-4V<small>Multi-frame VLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">51.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Multi-frame VLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4V Multi-frame VLM; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-9-2" data-res="res-openeqa-table2-9-2">res-openeqa-table2-9-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr>
+<tr id="res-openeqa-table2-10-2" data-res="res-openeqa-table2-10-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-2">
+<th scope="row">Human<small>Human answer baseline</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / HM3D<small>Task scope: EM-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">85.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.1 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Human answer baseline<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; Human Human answer baseline; EM-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-10-2" data-res="res-openeqa-table2-10-2">res-openeqa-table2-10-2</a><small class="grp">openeqa-cvpr2024-2</small></td>
+</tr></tbody>
+<tbody id="grp-openeqa-cvpr2024-3"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">OpenEQA · OpenEQA CVPR 2024 paper · EM-EQA / ALL · LLM-Match correctness (Equation 1)</span> · higher is better · 12 observations<small>Comparability group openeqa-cvpr2024-3 · <a href="/benchmarks/?grp=openeqa-cvpr2024-3#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-openeqa-table2-1-3" data-res="res-openeqa-table2-1-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">GPT-4<small>Blind LLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">33.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.0 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Blind LLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Blind LLM; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-1-3" data-res="res-openeqa-table2-1-3">res-openeqa-table2-1-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-2-3" data-res="res-openeqa-table2-2-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">LLaMA-2<small>Blind LLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">28.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.0 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Blind LLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Blind LLM; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-2-3" data-res="res-openeqa-table2-2-3">res-openeqa-table2-2-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-3-3" data-res="res-openeqa-table2-3-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">GPT-4<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">43.6%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.1 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 LLaVA-1.5 frame captions; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-3-3" data-res="res-openeqa-table2-3-3">res-openeqa-table2-3-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-4-3" data-res="res-openeqa-table2-4-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">LLaMA-2<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">36.8%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.1 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 LLaVA-1.5 frame captions; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-4-3" data-res="res-openeqa-table2-4-3">res-openeqa-table2-4-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-5-3" data-res="res-openeqa-table2-5-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">GPT-4<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">36.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.0 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 ConceptGraphs scene graph; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-5-3" data-res="res-openeqa-table2-5-3">res-openeqa-table2-5-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-6-3" data-res="res-openeqa-table2-6-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">LLaMA-2<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">28.7%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.0 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 ConceptGraphs scene graph; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-6-3" data-res="res-openeqa-table2-6-3">res-openeqa-table2-6-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-7-3" data-res="res-openeqa-table2-7-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">GPT-4<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">38.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.0 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Sparse Voxel Maps scene graph; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-7-3" data-res="res-openeqa-table2-7-3">res-openeqa-table2-7-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-8-3" data-res="res-openeqa-table2-8-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">LLaMA-2<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">34.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.0 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Sparse Voxel Maps scene graph; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-8-3" data-res="res-openeqa-table2-8-3">res-openeqa-table2-8-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-9-3" data-res="res-openeqa-table2-9-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">GPT-4V<small>Multi-frame VLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">55.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.1 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Multi-frame VLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4V Multi-frame VLM; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-9-3" data-res="res-openeqa-table2-9-3">res-openeqa-table2-9-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table2-10-3" data-res="res-openeqa-table2-10-3" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">Human<small>Human answer baseline</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA / ALL</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">86.8%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 0.6 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Human answer baseline<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; Human Human answer baseline; EM-EQA / ALL</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-10-3" data-res="res-openeqa-table2-10-3">res-openeqa-table2-10-3</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table4-extra-1" data-res="res-openeqa-table4-extra-1" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">Gemini 1.0 Pro Vision<small>Multi-frame VLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA full dataset</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: Multi-frame vision-language model; no physical robot</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">44.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.1 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; force-a-guess protocol; additional multi-frame baselines in Appendix F Table4.<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 4, PDF page 20; Gemini 1.0 Pro Vision; final LLM-Match column</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Not a robot actuation result. Model API snapshot versions beyond displayed name not specified in this table.</small></td>
+<td><a class="res-link" href="#res-openeqa-table4-extra-1" data-res="res-openeqa-table4-extra-1">res-openeqa-table4-extra-1</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr>
+<tr id="res-openeqa-table4-extra-2" data-res="res-openeqa-table4-extra-2" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-3">
+<th scope="row">Claude 3<small>Multi-frame VLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>EM-EQA / ALL<small>Task scope: EM-EQA full dataset</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: Multi-frame vision-language model; no physical robot</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">36.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.1 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; force-a-guess protocol; additional multi-frame baselines in Appendix F Table4.<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 4, PDF page 20; Claude 3; final LLM-Match column</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Not a robot actuation result. Model API snapshot versions beyond displayed name not specified in this table.</small></td>
+<td><a class="res-link" href="#res-openeqa-table4-extra-2" data-res="res-openeqa-table4-extra-2">res-openeqa-table4-extra-2</a><small class="grp">openeqa-cvpr2024-3</small></td>
+</tr></tbody>
+<tbody id="grp-openeqa-cvpr2024-4"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">OpenEQA · OpenEQA CVPR 2024 paper · A-EQA / HM3D · LLM-Match correctness (Equation 1)</span> · higher is better · 9 observations<small>Comparability group openeqa-cvpr2024-4 · <a href="/benchmarks/?grp=openeqa-cvpr2024-4#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-openeqa-table2-1-4" data-res="res-openeqa-table2-1-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">GPT-4<small>Blind LLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">35.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.7 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Blind LLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Blind LLM; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-1-4" data-res="res-openeqa-table2-1-4">res-openeqa-table2-1-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr>
+<tr id="res-openeqa-table2-2-4" data-res="res-openeqa-table2-2-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">LLaMA-2<small>Blind LLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">29%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.7 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Blind LLM<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Blind LLM; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-2-4" data-res="res-openeqa-table2-2-4">res-openeqa-table2-2-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr>
+<tr id="res-openeqa-table2-3-4" data-res="res-openeqa-table2-3-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">GPT-4<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">38.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 LLaVA-1.5 frame captions; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-3-4" data-res="res-openeqa-table2-3-4">res-openeqa-table2-3-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr>
+<tr id="res-openeqa-table2-4-4" data-res="res-openeqa-table2-4-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">LLaMA-2<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">30.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 LLaVA-1.5 frame captions; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-4-4" data-res="res-openeqa-table2-4-4">res-openeqa-table2-4-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr>
+<tr id="res-openeqa-table2-5-4" data-res="res-openeqa-table2-5-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">GPT-4<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">34.4%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 ConceptGraphs scene graph; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-5-4" data-res="res-openeqa-table2-5-4">res-openeqa-table2-5-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr>
+<tr id="res-openeqa-table2-6-4" data-res="res-openeqa-table2-6-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">LLaMA-2<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">23.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.6 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 ConceptGraphs scene graph; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-6-4" data-res="res-openeqa-table2-6-4">res-openeqa-table2-6-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr>
+<tr id="res-openeqa-table2-7-4" data-res="res-openeqa-table2-7-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">GPT-4<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">34.2%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.8 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Sparse Voxel Maps scene graph; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-7-4" data-res="res-openeqa-table2-7-4">res-openeqa-table2-7-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr>
+<tr id="res-openeqa-table2-8-4" data-res="res-openeqa-table2-8-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">LLaMA-2<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">29.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.7 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Sparse Voxel Maps scene graph; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-8-4" data-res="res-openeqa-table2-8-4">res-openeqa-table2-8-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr>
+<tr id="res-openeqa-table2-10-4" data-res="res-openeqa-table2-10-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4">
+<th scope="row">Human<small>Human answer baseline</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D<small>Task scope: A-EQA / HM3D</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">85.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 1.1 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Human answer baseline<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; Human Human answer baseline; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-10-4" data-res="res-openeqa-table2-10-4">res-openeqa-table2-10-4</a><small class="grp">openeqa-cvpr2024-4</small></td>
+</tr></tbody>
+<tbody id="grp-openeqa-cvpr2024-5"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">OpenEQA · OpenEQA CVPR 2024 paper · A-EQA / HM3D efficiency · Answer efficiency (Equation 2)</span> · higher is better · 6 observations<small>Comparability group openeqa-cvpr2024-5 · <a href="/benchmarks/?grp=openeqa-cvpr2024-5#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-openeqa-table2-3-5" data-res="res-openeqa-table2-3-5" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-5">
+<th scope="row">GPT-4<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D efficiency<small>Task scope: A-EQA / HM3D efficiency</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>Answer efficiency (Equation 2)<small class="unit">%</small></td>
+<td class="num"><span class="ov">7%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 0.4 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 LLaVA-1.5 frame captions; A-EQA / HM3D efficiency</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-3-5" data-res="res-openeqa-table2-3-5">res-openeqa-table2-3-5</a><small class="grp">openeqa-cvpr2024-5</small></td>
+</tr>
+<tr id="res-openeqa-table2-4-5" data-res="res-openeqa-table2-4-5" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-5">
+<th scope="row">LLaMA-2<small>LLaVA-1.5 frame captions</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D efficiency<small>Task scope: A-EQA / HM3D efficiency</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>Answer efficiency (Equation 2)<small class="unit">%</small></td>
+<td class="num"><span class="ov">5.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 0.4 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; LLaVA-1.5 frame captions<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 LLaVA-1.5 frame captions; A-EQA / HM3D efficiency</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-4-5" data-res="res-openeqa-table2-4-5">res-openeqa-table2-4-5</a><small class="grp">openeqa-cvpr2024-5</small></td>
+</tr>
+<tr id="res-openeqa-table2-5-5" data-res="res-openeqa-table2-5-5" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-5">
+<th scope="row">GPT-4<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D efficiency<small>Task scope: A-EQA / HM3D efficiency</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>Answer efficiency (Equation 2)<small class="unit">%</small></td>
+<td class="num"><span class="ov">6.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 0.4 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 ConceptGraphs scene graph; A-EQA / HM3D efficiency</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-5-5" data-res="res-openeqa-table2-5-5">res-openeqa-table2-5-5</a><small class="grp">openeqa-cvpr2024-5</small></td>
+</tr>
+<tr id="res-openeqa-table2-6-5" data-res="res-openeqa-table2-6-5" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-5">
+<th scope="row">LLaMA-2<small>ConceptGraphs scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D efficiency<small>Task scope: A-EQA / HM3D efficiency</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>Answer efficiency (Equation 2)<small class="unit">%</small></td>
+<td class="num"><span class="ov">4.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 0.3 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; ConceptGraphs scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 ConceptGraphs scene graph; A-EQA / HM3D efficiency</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-6-5" data-res="res-openeqa-table2-6-5">res-openeqa-table2-6-5</a><small class="grp">openeqa-cvpr2024-5</small></td>
+</tr>
+<tr id="res-openeqa-table2-7-5" data-res="res-openeqa-table2-7-5" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-5">
+<th scope="row">GPT-4<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D efficiency<small>Task scope: A-EQA / HM3D efficiency</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>Answer efficiency (Equation 2)<small class="unit">%</small></td>
+<td class="num"><span class="ov">6.4%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 0.4 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4 Sparse Voxel Maps scene graph; A-EQA / HM3D efficiency</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-7-5" data-res="res-openeqa-table2-7-5">res-openeqa-table2-7-5</a><small class="grp">openeqa-cvpr2024-5</small></td>
+</tr>
+<tr id="res-openeqa-table2-8-5" data-res="res-openeqa-table2-8-5" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-5">
+<th scope="row">LLaMA-2<small>Sparse Voxel Maps scene graph</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D efficiency<small>Task scope: A-EQA / HM3D efficiency</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>Answer efficiency (Equation 2)<small class="unit">%</small></td>
+<td class="num"><span class="ov">5.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>± 0.4 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Sparse Voxel Maps scene graph<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; LLaMA-2 Sparse Voxel Maps scene graph; A-EQA / HM3D efficiency</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-8-5" data-res="res-openeqa-table2-8-5">res-openeqa-table2-8-5</a><small class="grp">openeqa-cvpr2024-5</small></td>
+</tr></tbody>
+<tbody id="grp-openeqa-cvpr2024-4-subset184"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">OpenEQA · OpenEQA CVPR 2024 paper · A-EQA / HM3D / 184-question subset · LLM-Match correctness (Equation 1)</span> · higher is better · 1 observation<small>Comparability group openeqa-cvpr2024-4-subset184 · <a href="/benchmarks/?grp=openeqa-cvpr2024-4-subset184#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-openeqa-table2-9-4" data-res="res-openeqa-table2-9-4" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-4-subset184">
+<th scope="row">GPT-4V<small>Multi-frame VLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D / 184-question subset<small>Task scope: A-EQA / HM3D; random subset of 184 questions</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>LLM-Match correctness (Equation 1)<small class="unit">%</small></td>
+<td class="num"><span class="ov">41.8%</span><small>higher is better</small></td>
+<td class="num">184</td>
+<td>± 3.2 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Multi-frame VLM; GPT-4V active scores only on random 184-question subset<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4V Multi-frame VLM; A-EQA / HM3D</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-9-4" data-res="res-openeqa-table2-9-4">res-openeqa-table2-9-4</a><small class="grp">openeqa-cvpr2024-4-subset184</small></td>
+</tr></tbody>
+<tbody id="grp-openeqa-cvpr2024-5-subset184"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">OpenEQA · OpenEQA CVPR 2024 paper · A-EQA / HM3D efficiency / 184-question subset · Answer efficiency (Equation 2)</span> · higher is better · 1 observation<small>Comparability group openeqa-cvpr2024-5-subset184 · <a href="/benchmarks/?grp=openeqa-cvpr2024-5-subset184#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-openeqa-table2-9-5" data-res="res-openeqa-table2-9-5" data-bm="bm-openeqa" data-grp="openeqa-cvpr2024-5-subset184">
+<th scope="row">GPT-4V<small>Multi-frame VLM</small></th>
+<td>OpenEQA<small>OpenEQA CVPR 2024 paper</small></td>
+<td>A-EQA / HM3D efficiency / 184-question subset<small>Task scope: A-EQA / HM3D efficiency; random subset of 184 questions</small><small>Environment: Real-world environment observations; episodic and active variants</small><small>Embodiment: VLM/LLM or human QA; simulated exploration in A-EQA</small></td>
+<td>Answer efficiency (Equation 2)<small class="unit">%</small></td>
+<td class="num"><span class="ov">7.5%</span><small>higher is better</small></td>
+<td class="num">184</td>
+<td>± 0.6 bootstrapped standard error</td>
+<td class="cond">GPT-4 LLM-Match judge; paper default force-a-guess protocol; Multi-frame VLM; GPT-4V active scores only on random 184-question subset<small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://open-eqa.github.io/assets/pdfs/paper.pdf" rel="noopener noreferrer">open-eqa.github.io</a><small>Table 2, PDF page 8; GPT-4V Multi-frame VLM; A-EQA / HM3D efficiency</small><small>Date: not recorded</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Correctness and path-efficiency are different metrics. EM-EQA and A-EQA are separate. GPT-4V active subset cannot establish full-set ranking. Human and blind baselines carry explicit configurations; no manipulation capability tested.</small></td>
+<td><a class="res-link" href="#res-openeqa-table2-9-5" data-res="res-openeqa-table2-9-5">res-openeqa-table2-9-5</a><small class="grp">openeqa-cvpr2024-5-subset184</small></td>
+</tr></tbody></table></div>
+
+</article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

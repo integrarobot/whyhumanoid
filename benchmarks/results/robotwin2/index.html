@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RoboTwin 2.0 benchmark results: source-reported observations · Why Humanoid?</title>
+<meta name="description" content="76 source-reported RoboTwin 2.0 benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations. Free.">
+<link rel="canonical" href="https://whyhumanoid.com/benchmarks/results/robotwin2/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/benchmarks/results/robotwin2/">
+<meta property="og:title" content="RoboTwin 2.0 benchmark results: source-reported observations · Why Humanoid?">
+<meta property="og:description" content="76 source-reported RoboTwin 2.0 benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations. Free.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
+<link rel="stylesheet" href="/assets/benchmark-results.css?v=84041325c6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Benchmarks","item":"https://whyhumanoid.com/benchmarks/"},{"@type":"ListItem","position":3,"name":"Results","item":"https://whyhumanoid.com/benchmarks/results/"},{"@type":"ListItem","position":4,"name":"RoboTwin 2.0"}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/benchmarks/">Benchmarks</a> <span aria-hidden="true">/</span> <a href="/benchmarks/results/">Results</a> <span aria-hidden="true">/</span> <span aria-current="page">RoboTwin 2.0</span></nav>
+<article class="entity atlas-page results-page">
+<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
+<h1>RoboTwin 2.0 <em>source-reported results</em></h1>
+<p class="lede">76 observations of RoboTwin 2.0 as reported by their sources. Each value stays on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="note">Grouped by comparability group in the order of the source, not ranked. Values from different groups are never compared, and none is replicated by Why Humanoid?. A missing value reads “Not reported”, never zero. About this resource: <a href="/benchmarks/#bm-robotwin2">RoboTwin 2.0 in the Atlas</a> · <a href="/benchmarks/results/">all resources</a>.</p>
+
+<nav class="grp-toc" aria-label="Comparability groups on this page"><p class="fl">8 comparability groups on this page</p><ul><li><a href="#grp-robotwin2-xpolicy-cotrain-easy-rgb">RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · cotrain / Clean to clean · Task success rate</a> <span class="cn">30</span></li><li><a href="#grp-robotwin2-xpolicy-cotrain-hard-rgb">RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · cotrain / Clean to randomized · Task success rate</a> <span class="cn">30</span></li><li><a href="#grp-robotwin2-xpolicy-sft-easy-rgb">RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · sft / Clean to clean · Task success rate</a> <span class="cn">4</span></li><li><a href="#grp-robotwin2-xpolicy-sft-hard-rgb">RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · sft / Clean to randomized · Task success rate</a> <span class="cn">4</span></li><li><a href="#grp-robotwin2-xpolicy-sft-easy-depth">RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · sft / Clean to clean · Task success rate</a> <span class="cn">1</span></li><li><a href="#grp-robotwin2-xpolicy-sft-hard-depth">RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · sft / Clean to randomized · Task success rate</a> <span class="cn">1</span></li><li><a href="#grp-robotwin2-xpolicy-cotrain-easy-depth">RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · cotrain / Clean to clean · Task success rate</a> <span class="cn">3</span></li><li><a href="#grp-robotwin2-xpolicy-cotrain-hard-depth">RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · cotrain / Clean to randomized · Task success rate</a> <span class="cn">3</span></li></ul></nav>
+<div class="scroll obs-wrap"><table class="obs results" id="obs"><caption class="sr">RoboTwin 2.0: source-reported observations 1 to 76 of 76</caption>
+<thead><tr><th scope="col">Model and configuration</th><th scope="col">Benchmark and version</th><th scope="col">Track and scope</th><th scope="col">Metric and unit</th><th scope="col">Value</th><th scope="col">n</th><th scope="col">Uncertainty as published</th><th scope="col">Conditions and training data</th><th scope="col">Source and date</th><th scope="col">Checked and evidence</th><th scope="col">Result ID and comparability group</th></tr></thead>
+<tbody id="grp-robotwin2-xpolicy-cotrain-easy-rgb"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">RoboTwin 2.0 · RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · cotrain / Clean to clean · Task success rate</span> · higher is better · 30 observations<small>Comparability group robotwin2-xpolicy-cotrain-easy-rgb · <a href="/benchmarks/?grp=robotwin2-xpolicy-cotrain-easy-rgb#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robotwin2-cotrain-gigabrain-0-7-easy" data-res="res-robotwin2-cotrain-gigabrain-0-7-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">GigaBrain-0.7<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor GigaAI</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">66.8%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:GigaBrain_0_7].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 15 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-gigabrain-0-7-easy" data-res="res-robotwin2-cotrain-gigabrain-0-7-easy">res-robotwin2-cotrain-gigabrain-0-7-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-pi-05-easy" data-res="res-robotwin2-cotrain-pi-05-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">π0.5<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">70.66%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Pi_05].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-pi-05-easy" data-res="res-robotwin2-cotrain-pi-05-easy">res-robotwin2-cotrain-pi-05-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-x-wam-easy" data-res="res-robotwin2-cotrain-x-wam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">X-WAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">69.98%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:X_WAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-x-wam-easy" data-res="res-robotwin2-cotrain-x-wam-easy">res-robotwin2-cotrain-x-wam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-x-vla-easy" data-res="res-robotwin2-cotrain-x-vla-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">X-VLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">67.96%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:X_VLA].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-x-vla-easy" data-res="res-robotwin2-cotrain-x-vla-easy">res-robotwin2-cotrain-x-vla-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-xiaomi-robotics-0-easy" data-res="res-robotwin2-cotrain-xiaomi-robotics-0-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">Xiaomi Robotics-0<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">62.86%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Xiaomi_Robotics_0].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-xiaomi-robotics-0-easy" data-res="res-robotwin2-cotrain-xiaomi-robotics-0-easy">res-robotwin2-cotrain-xiaomi-robotics-0-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-eventvla-easy" data-res="res-robotwin2-cotrain-eventvla-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">EventVLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">65.58%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:EventVLA].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-eventvla-easy" data-res="res-robotwin2-cotrain-eventvla-easy">res-robotwin2-cotrain-eventvla-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-aha-wam-easy" data-res="res-robotwin2-cotrain-aha-wam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">AHA-WAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">64.32%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:AHA_WAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-aha-wam-easy" data-res="res-robotwin2-cotrain-aha-wam-easy">res-robotwin2-cotrain-aha-wam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-fastwam-easy" data-res="res-robotwin2-cotrain-fastwam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">FastWAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">77.76%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:FastWAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-fastwam-easy" data-res="res-robotwin2-cotrain-fastwam-easy">res-robotwin2-cotrain-fastwam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-spatial-forcing-easy" data-res="res-robotwin2-cotrain-spatial-forcing-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">Spatial Forcing<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">77.18%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Spatial_Forcing].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 17 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-spatial-forcing-easy" data-res="res-robotwin2-cotrain-spatial-forcing-easy">res-robotwin2-cotrain-spatial-forcing-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-starvla-easy" data-res="res-robotwin2-cotrain-starvla-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">starVLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">46.52%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:starVLA].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 17 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-starvla-easy" data-res="res-robotwin2-cotrain-starvla-easy">res-robotwin2-cotrain-starvla-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-abot-m0-easy" data-res="res-robotwin2-cotrain-abot-m0-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">Abot-M0<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">57.4%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Abot_M0].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 17 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-abot-m0-easy" data-res="res-robotwin2-cotrain-abot-m0-easy">res-robotwin2-cotrain-abot-m0-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-galaxeavla-easy" data-res="res-robotwin2-cotrain-galaxeavla-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">GalaxeaVLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">62.72%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:GalaxeaVLA].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 17 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-galaxeavla-easy" data-res="res-robotwin2-cotrain-galaxeavla-easy">res-robotwin2-cotrain-galaxeavla-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-4d-wam-easy" data-res="res-robotwin2-cotrain-4d-wam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">4D-WAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor OpenHelix Robotics</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">81.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:4D_WAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 18 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-4d-wam-easy" data-res="res-robotwin2-cotrain-4d-wam-easy">res-robotwin2-cotrain-4d-wam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-ola-geo-easy" data-res="res-robotwin2-cotrain-ola-geo-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">OLA-Geo<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor OLA-HKUSTGZ</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">82.96%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:OLA_Geo].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 1 Sep 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-ola-geo-easy" data-res="res-robotwin2-cotrain-ola-geo-easy">res-robotwin2-cotrain-ola-geo-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-uniwam-easy" data-res="res-robotwin2-cotrain-uniwam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">UniWAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor OLA-HKUSTGZ</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">75.12%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:UniWAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 1 Sep 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-uniwam-easy" data-res="res-robotwin2-cotrain-uniwam-easy">res-robotwin2-cotrain-uniwam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-me-dex-1-0-easy" data-res="res-robotwin2-cotrain-me-dex-1-0-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">ME-Dex-1.0<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Li Auto Inc.</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">89.58%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:ME_Dex_1_0].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 24 Sep 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-me-dex-1-0-easy" data-res="res-robotwin2-cotrain-me-dex-1-0-easy">res-robotwin2-cotrain-me-dex-1-0-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-worldscape-policy-2-0-easy" data-res="res-robotwin2-cotrain-worldscape-policy-2-0-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">WorldScape Policy 2.0<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor ManiFold AI</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">84.92%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:WorldScape_Policy_2_0].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 24 Sep 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-worldscape-policy-2-0-easy" data-res="res-robotwin2-cotrain-worldscape-policy-2-0-easy">res-robotwin2-cotrain-worldscape-policy-2-0-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-patchwam-easy" data-res="res-robotwin2-cotrain-patchwam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">PatchWAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor PatchWAM Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">91.56%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:PatchWAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 2 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-patchwam-easy" data-res="res-robotwin2-cotrain-patchwam-easy">res-robotwin2-cotrain-patchwam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-discrete-forcing-easy" data-res="res-robotwin2-cotrain-discrete-forcing-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">Discrete Forcing<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor OpenHelix Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">59.32%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Discrete_Forcing].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-discrete-forcing-easy" data-res="res-robotwin2-cotrain-discrete-forcing-easy">res-robotwin2-cotrain-discrete-forcing-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-vigar-easy" data-res="res-robotwin2-cotrain-vigar-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">ViGAR<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor PKU DAGroup &amp; AGIBOT</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">82%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:ViGAR].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 11 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-vigar-easy" data-res="res-robotwin2-cotrain-vigar-easy">res-robotwin2-cotrain-vigar-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-cloudrobo-wm-easy" data-res="res-robotwin2-cotrain-cloudrobo-wm-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">CloudRobo-WM-Preview<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor CloudRobo Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">88.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:CloudRobo_WM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 19 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-cloudrobo-wm-easy" data-res="res-robotwin2-cotrain-cloudrobo-wm-easy">res-robotwin2-cotrain-cloudrobo-wm-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-mwa-phoenix-easy" data-res="res-robotwin2-cotrain-mwa-phoenix-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">MWA-Phoenix<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Anyverse &amp; OpenPhoenix</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">86.54%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:MWA_Phoenix].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 21 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-mwa-phoenix-easy" data-res="res-robotwin2-cotrain-mwa-phoenix-easy">res-robotwin2-cotrain-mwa-phoenix-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-worldla-easy" data-res="res-robotwin2-cotrain-worldla-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">WorldLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor ISCAS</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">82.18%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:WorldLA].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 24 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-worldla-easy" data-res="res-robotwin2-cotrain-worldla-easy">res-robotwin2-cotrain-worldla-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-go-3-nano-preview-easy" data-res="res-robotwin2-cotrain-go-3-nano-preview-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">GO-3 Nano Preview<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor AGIBOT</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">88.54%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:GO_3_Nano_preview].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 25 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-go-3-nano-preview-easy" data-res="res-robotwin2-cotrain-go-3-nano-preview-easy">res-robotwin2-cotrain-go-3-nano-preview-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-ewam-easy" data-res="res-robotwin2-cotrain-ewam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">EWAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor EWAM Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">82.16%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:EWAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 29 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-ewam-easy" data-res="res-robotwin2-cotrain-ewam-easy">res-robotwin2-cotrain-ewam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-pica-wam-easy" data-res="res-robotwin2-cotrain-pica-wam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">PICA-WAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Yude Zou</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">90.68%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:PICA_WAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 30 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-pica-wam-easy" data-res="res-robotwin2-cotrain-pica-wam-easy">res-robotwin2-cotrain-pica-wam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-sla-easy" data-res="res-robotwin2-cotrain-sla-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">SLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor HKUST(GZ) &amp; OLA</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">85.96%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:SLA].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 14 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-sla-easy" data-res="res-robotwin2-cotrain-sla-easy">res-robotwin2-cotrain-sla-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-awomo-0-6-easy" data-res="res-robotwin2-cotrain-awomo-0-6-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">Awomo-0.6<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Awomo</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">88.16%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Awomo_0_6].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 14 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-awomo-0-6-easy" data-res="res-robotwin2-cotrain-awomo-0-6-easy">res-robotwin2-cotrain-awomo-0-6-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-cloudrobo-wm-1-2-easy" data-res="res-robotwin2-cotrain-cloudrobo-wm-1-2-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">CloudRobo-WM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor CloudRobo Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">95.28%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:CloudRobo_WM_1_2].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 15 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-cloudrobo-wm-1-2-easy" data-res="res-robotwin2-cotrain-cloudrobo-wm-1-2-easy">res-robotwin2-cotrain-cloudrobo-wm-1-2-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-humanwam-goal-easy" data-res="res-robotwin2-cotrain-humanwam-goal-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-rgb">
+<th scope="row">HumanWAM-Goal<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Open-HumanWAM Team (DAGroup, PKU)</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">92.66%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized; Visual steering: uses externally generated goal images from GPT Image 2.5 at inference. The published generation procedure includes task-specific agent-generated reference annotations.<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:HumanWAM_Goal].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 20 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated. Visual steering: uses externally generated goal images from GPT Image 2.5 at inference. The published generation procedure includes task-specific agent-generated reference annotations.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-humanwam-goal-easy" data-res="res-robotwin2-cotrain-humanwam-goal-easy">res-robotwin2-cotrain-humanwam-goal-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-rgb</small></td>
+</tr></tbody>
+<tbody id="grp-robotwin2-xpolicy-cotrain-hard-rgb"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">RoboTwin 2.0 · RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · cotrain / Clean to randomized · Task success rate</span> · higher is better · 30 observations<small>Comparability group robotwin2-xpolicy-cotrain-hard-rgb · <a href="/benchmarks/?grp=robotwin2-xpolicy-cotrain-hard-rgb#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robotwin2-cotrain-gigabrain-0-7-hard" data-res="res-robotwin2-cotrain-gigabrain-0-7-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">GigaBrain-0.7<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor GigaAI</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">67.92%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:GigaBrain_0_7].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 15 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-gigabrain-0-7-hard" data-res="res-robotwin2-cotrain-gigabrain-0-7-hard">res-robotwin2-cotrain-gigabrain-0-7-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-pi-05-hard" data-res="res-robotwin2-cotrain-pi-05-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">π0.5<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">46%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Pi_05].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-pi-05-hard" data-res="res-robotwin2-cotrain-pi-05-hard">res-robotwin2-cotrain-pi-05-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-x-wam-hard" data-res="res-robotwin2-cotrain-x-wam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">X-WAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">25.84%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:X_WAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-x-wam-hard" data-res="res-robotwin2-cotrain-x-wam-hard">res-robotwin2-cotrain-x-wam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-x-vla-hard" data-res="res-robotwin2-cotrain-x-vla-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">X-VLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">20.95%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:X_VLA].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-x-vla-hard" data-res="res-robotwin2-cotrain-x-vla-hard">res-robotwin2-cotrain-x-vla-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-xiaomi-robotics-0-hard" data-res="res-robotwin2-cotrain-xiaomi-robotics-0-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">Xiaomi Robotics-0<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">18.22%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Xiaomi_Robotics_0].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-xiaomi-robotics-0-hard" data-res="res-robotwin2-cotrain-xiaomi-robotics-0-hard">res-robotwin2-cotrain-xiaomi-robotics-0-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-eventvla-hard" data-res="res-robotwin2-cotrain-eventvla-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">EventVLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">15.74%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:EventVLA].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-eventvla-hard" data-res="res-robotwin2-cotrain-eventvla-hard">res-robotwin2-cotrain-eventvla-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-aha-wam-hard" data-res="res-robotwin2-cotrain-aha-wam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">AHA-WAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">3.2%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:AHA_WAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-aha-wam-hard" data-res="res-robotwin2-cotrain-aha-wam-hard">res-robotwin2-cotrain-aha-wam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-fastwam-hard" data-res="res-robotwin2-cotrain-fastwam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">FastWAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.92%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:FastWAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-fastwam-hard" data-res="res-robotwin2-cotrain-fastwam-hard">res-robotwin2-cotrain-fastwam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-spatial-forcing-hard" data-res="res-robotwin2-cotrain-spatial-forcing-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">Spatial Forcing<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">26.74%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Spatial_Forcing].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 17 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-spatial-forcing-hard" data-res="res-robotwin2-cotrain-spatial-forcing-hard">res-robotwin2-cotrain-spatial-forcing-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-starvla-hard" data-res="res-robotwin2-cotrain-starvla-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">starVLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">3.16%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:starVLA].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 17 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-starvla-hard" data-res="res-robotwin2-cotrain-starvla-hard">res-robotwin2-cotrain-starvla-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-abot-m0-hard" data-res="res-robotwin2-cotrain-abot-m0-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">Abot-M0<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">30.36%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Abot_M0].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 17 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-abot-m0-hard" data-res="res-robotwin2-cotrain-abot-m0-hard">res-robotwin2-cotrain-abot-m0-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-galaxeavla-hard" data-res="res-robotwin2-cotrain-galaxeavla-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">GalaxeaVLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">12.72%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:GalaxeaVLA].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 17 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-galaxeavla-hard" data-res="res-robotwin2-cotrain-galaxeavla-hard">res-robotwin2-cotrain-galaxeavla-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-4d-wam-hard" data-res="res-robotwin2-cotrain-4d-wam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">4D-WAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor OpenHelix Robotics</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">41.8%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:4D_WAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 18 Aug 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-4d-wam-hard" data-res="res-robotwin2-cotrain-4d-wam-hard">res-robotwin2-cotrain-4d-wam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-ola-geo-hard" data-res="res-robotwin2-cotrain-ola-geo-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">OLA-Geo<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor OLA-HKUSTGZ</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">33.64%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:OLA_Geo].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 1 Sep 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-ola-geo-hard" data-res="res-robotwin2-cotrain-ola-geo-hard">res-robotwin2-cotrain-ola-geo-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-uniwam-hard" data-res="res-robotwin2-cotrain-uniwam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">UniWAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor OLA-HKUSTGZ</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">67.56%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:UniWAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 1 Sep 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-uniwam-hard" data-res="res-robotwin2-cotrain-uniwam-hard">res-robotwin2-cotrain-uniwam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-me-dex-1-0-hard" data-res="res-robotwin2-cotrain-me-dex-1-0-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">ME-Dex-1.0<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Li Auto Inc.</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">68.12%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:ME_Dex_1_0].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 24 Sep 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-me-dex-1-0-hard" data-res="res-robotwin2-cotrain-me-dex-1-0-hard">res-robotwin2-cotrain-me-dex-1-0-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-worldscape-policy-2-0-hard" data-res="res-robotwin2-cotrain-worldscape-policy-2-0-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">WorldScape Policy 2.0<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor ManiFold AI</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">38.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:WorldScape_Policy_2_0].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 24 Sep 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-worldscape-policy-2-0-hard" data-res="res-robotwin2-cotrain-worldscape-policy-2-0-hard">res-robotwin2-cotrain-worldscape-policy-2-0-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-patchwam-hard" data-res="res-robotwin2-cotrain-patchwam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">PatchWAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor PatchWAM Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">66.72%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:PatchWAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 2 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-patchwam-hard" data-res="res-robotwin2-cotrain-patchwam-hard">res-robotwin2-cotrain-patchwam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-discrete-forcing-hard" data-res="res-robotwin2-cotrain-discrete-forcing-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">Discrete Forcing<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor OpenHelix Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">11.2%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Discrete_Forcing].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 10 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-discrete-forcing-hard" data-res="res-robotwin2-cotrain-discrete-forcing-hard">res-robotwin2-cotrain-discrete-forcing-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-vigar-hard" data-res="res-robotwin2-cotrain-vigar-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">ViGAR<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor PKU DAGroup &amp; AGIBOT</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">67.02%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:ViGAR].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 11 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-vigar-hard" data-res="res-robotwin2-cotrain-vigar-hard">res-robotwin2-cotrain-vigar-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-cloudrobo-wm-hard" data-res="res-robotwin2-cotrain-cloudrobo-wm-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">CloudRobo-WM-Preview<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor CloudRobo Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">75%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:CloudRobo_WM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 19 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-cloudrobo-wm-hard" data-res="res-robotwin2-cotrain-cloudrobo-wm-hard">res-robotwin2-cotrain-cloudrobo-wm-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-mwa-phoenix-hard" data-res="res-robotwin2-cotrain-mwa-phoenix-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">MWA-Phoenix<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Anyverse &amp; OpenPhoenix</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">72.42%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:MWA_Phoenix].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 21 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-mwa-phoenix-hard" data-res="res-robotwin2-cotrain-mwa-phoenix-hard">res-robotwin2-cotrain-mwa-phoenix-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-worldla-hard" data-res="res-robotwin2-cotrain-worldla-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">WorldLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor ISCAS</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">46.74%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:WorldLA].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 24 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-worldla-hard" data-res="res-robotwin2-cotrain-worldla-hard">res-robotwin2-cotrain-worldla-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-go-3-nano-preview-hard" data-res="res-robotwin2-cotrain-go-3-nano-preview-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">GO-3 Nano Preview<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor AGIBOT</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">81.48%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:GO_3_Nano_preview].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 25 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-go-3-nano-preview-hard" data-res="res-robotwin2-cotrain-go-3-nano-preview-hard">res-robotwin2-cotrain-go-3-nano-preview-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-ewam-hard" data-res="res-robotwin2-cotrain-ewam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">EWAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor EWAM Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">72.08%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:EWAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 29 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-ewam-hard" data-res="res-robotwin2-cotrain-ewam-hard">res-robotwin2-cotrain-ewam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-pica-wam-hard" data-res="res-robotwin2-cotrain-pica-wam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">PICA-WAM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Yude Zou</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">74.7%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:PICA_WAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 30 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-pica-wam-hard" data-res="res-robotwin2-cotrain-pica-wam-hard">res-robotwin2-cotrain-pica-wam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-sla-hard" data-res="res-robotwin2-cotrain-sla-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">SLA<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor HKUST(GZ) &amp; OLA</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">72.34%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:SLA].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 14 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-sla-hard" data-res="res-robotwin2-cotrain-sla-hard">res-robotwin2-cotrain-sla-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-awomo-0-6-hard" data-res="res-robotwin2-cotrain-awomo-0-6-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">Awomo-0.6<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Awomo</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">84.78%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Awomo_0_6].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 14 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-awomo-0-6-hard" data-res="res-robotwin2-cotrain-awomo-0-6-hard">res-robotwin2-cotrain-awomo-0-6-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-cloudrobo-wm-1-2-hard" data-res="res-robotwin2-cotrain-cloudrobo-wm-1-2-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">CloudRobo-WM<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor CloudRobo Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">82.68%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:CloudRobo_WM_1_2].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 15 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-cloudrobo-wm-1-2-hard" data-res="res-robotwin2-cotrain-cloudrobo-wm-1-2-hard">res-robotwin2-cotrain-cloudrobo-wm-1-2-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-humanwam-goal-hard" data-res="res-robotwin2-cotrain-humanwam-goal-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-rgb">
+<th scope="row">HumanWAM-Goal<small>Co-train: one joint policy over 50 tasks; no observed depth required at inference; contributor Open-HumanWAM Team (DAGroup, PKU)</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">86.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized; Visual steering: uses externally generated goal images from GPT Image 2.5 at inference. The published generation procedure includes task-specific agent-generated reference annotations.<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:HumanWAM_Goal].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 20 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated. Visual steering: uses externally generated goal images from GPT Image 2.5 at inference. The published generation procedure includes task-specific agent-generated reference annotations.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-humanwam-goal-hard" data-res="res-robotwin2-cotrain-humanwam-goal-hard">res-robotwin2-cotrain-humanwam-goal-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-rgb</small></td>
+</tr></tbody>
+<tbody id="grp-robotwin2-xpolicy-sft-easy-rgb"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">RoboTwin 2.0 · RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · sft / Clean to clean · Task success rate</span> · higher is better · 4 observations<small>Comparability group robotwin2-xpolicy-sft-easy-rgb · <a href="/benchmarks/?grp=robotwin2-xpolicy-sft-easy-rgb#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robotwin2-sft-rdt-easy" data-res="res-robotwin2-sft-rdt-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-easy-rgb">
+<th scope="row">RDT<small>Single-task SFT: one checkpoint per task; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">34.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:RDT].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-rdt-easy" data-res="res-robotwin2-sft-rdt-easy">res-robotwin2-sft-rdt-easy</a><small class="grp">robotwin2-xpolicy-sft-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-sft-0-easy" data-res="res-robotwin2-sft-0-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-easy-rgb">
+<th scope="row">π0<small>Single-task SFT: one checkpoint per task; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">46.42%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:π0].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-0-easy" data-res="res-robotwin2-sft-0-easy">res-robotwin2-sft-0-easy</a><small class="grp">robotwin2-xpolicy-sft-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-sft-act-easy" data-res="res-robotwin2-sft-act-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-easy-rgb">
+<th scope="row">ACT<small>Single-task SFT: one checkpoint per task; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">29.74%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:ACT].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-act-easy" data-res="res-robotwin2-sft-act-easy">res-robotwin2-sft-act-easy</a><small class="grp">robotwin2-xpolicy-sft-easy-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-sft-dp-easy" data-res="res-robotwin2-sft-dp-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-easy-rgb">
+<th scope="row">DP<small>Single-task SFT: one checkpoint per task; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">28.04%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:DP].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-dp-easy" data-res="res-robotwin2-sft-dp-easy">res-robotwin2-sft-dp-easy</a><small class="grp">robotwin2-xpolicy-sft-easy-rgb</small></td>
+</tr></tbody>
+<tbody id="grp-robotwin2-xpolicy-sft-hard-rgb"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">RoboTwin 2.0 · RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · sft / Clean to randomized · Task success rate</span> · higher is better · 4 observations<small>Comparability group robotwin2-xpolicy-sft-hard-rgb · <a href="/benchmarks/?grp=robotwin2-xpolicy-sft-hard-rgb#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robotwin2-sft-rdt-hard" data-res="res-robotwin2-sft-rdt-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-hard-rgb">
+<th scope="row">RDT<small>Single-task SFT: one checkpoint per task; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">13.72%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:RDT].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-rdt-hard" data-res="res-robotwin2-sft-rdt-hard">res-robotwin2-sft-rdt-hard</a><small class="grp">robotwin2-xpolicy-sft-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-sft-0-hard" data-res="res-robotwin2-sft-0-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-hard-rgb">
+<th scope="row">π0<small>Single-task SFT: one checkpoint per task; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">16.34%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:π0].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-0-hard" data-res="res-robotwin2-sft-0-hard">res-robotwin2-sft-0-hard</a><small class="grp">robotwin2-xpolicy-sft-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-sft-act-hard" data-res="res-robotwin2-sft-act-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-hard-rgb">
+<th scope="row">ACT<small>Single-task SFT: one checkpoint per task; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.74%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:ACT].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-act-hard" data-res="res-robotwin2-sft-act-hard">res-robotwin2-sft-act-hard</a><small class="grp">robotwin2-xpolicy-sft-hard-rgb</small></td>
+</tr>
+<tr id="res-robotwin2-sft-dp-hard" data-res="res-robotwin2-sft-dp-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-hard-rgb">
+<th scope="row">DP<small>Single-task SFT: one checkpoint per task; no observed depth required at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0.64%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:DP].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-dp-hard" data-res="res-robotwin2-sft-dp-hard">res-robotwin2-sft-dp-hard</a><small class="grp">robotwin2-xpolicy-sft-hard-rgb</small></td>
+</tr></tbody>
+<tbody id="grp-robotwin2-xpolicy-sft-easy-depth"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">RoboTwin 2.0 · RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · sft / Clean to clean · Task success rate</span> · higher is better · 1 observation<small>Comparability group robotwin2-xpolicy-sft-easy-depth · <a href="/benchmarks/?grp=robotwin2-xpolicy-sft-easy-depth#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robotwin2-sft-dp3-easy" data-res="res-robotwin2-sft-dp3-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-easy-depth">
+<th scope="row">DP3<small>Single-task SFT: one checkpoint per task; observed depth/point cloud at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">55.24%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:DP3].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-dp3-easy" data-res="res-robotwin2-sft-dp3-easy">res-robotwin2-sft-dp3-easy</a><small class="grp">robotwin2-xpolicy-sft-easy-depth</small></td>
+</tr></tbody>
+<tbody id="grp-robotwin2-xpolicy-sft-hard-depth"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">RoboTwin 2.0 · RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · sft / Clean to randomized · Task success rate</span> · higher is better · 1 observation<small>Comparability group robotwin2-xpolicy-sft-hard-depth · <a href="/benchmarks/?grp=robotwin2-xpolicy-sft-hard-depth#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robotwin2-sft-dp3-hard" data-res="res-robotwin2-sft-dp3-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-sft-hard-depth">
+<th scope="row">DP3<small>Single-task SFT: one checkpoint per task; observed depth/point cloud at inference; contributor RoboTwin Team</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>sft / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">4.96%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=sft:DP3].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 4 Aug 2025 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-sft-dp3-hard" data-res="res-robotwin2-sft-dp3-hard">res-robotwin2-sft-dp3-hard</a><small class="grp">robotwin2-xpolicy-sft-hard-depth</small></td>
+</tr></tbody>
+<tbody id="grp-robotwin2-xpolicy-cotrain-easy-depth"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">RoboTwin 2.0 · RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · cotrain / Clean to clean · Task success rate</span> · higher is better · 3 observations<small>Comparability group robotwin2-xpolicy-cotrain-easy-depth · <a href="/benchmarks/?grp=robotwin2-xpolicy-cotrain-easy-depth#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robotwin2-cotrain-prismwam-easy" data-res="res-robotwin2-cotrain-prismwam-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-depth">
+<th scope="row">PrismWAM<small>Co-train: one joint policy over 50 tasks; observed depth/point cloud at inference; contributor THU &amp; NVIDIA</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">87.98%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:PrismWAM].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 23 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-prismwam-easy" data-res="res-robotwin2-cotrain-prismwam-easy">res-robotwin2-cotrain-prismwam-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-depth</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-prismwam-star-easy" data-res="res-robotwin2-cotrain-prismwam-star-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-depth">
+<th scope="row">PrismWAM*<small>Co-train: one joint policy over 50 tasks; observed depth/point cloud at inference; contributor THU &amp; NVIDIA</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">91.84%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:PrismWAM_Star].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 23 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-prismwam-star-easy" data-res="res-robotwin2-cotrain-prismwam-star-easy">res-robotwin2-cotrain-prismwam-star-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-depth</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-motubrain-2-0-easy" data-res="res-robotwin2-cotrain-motubrain-2-0-easy" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-easy-depth">
+<th scope="row">Motubrain 2.0<small>Co-train: one joint policy over 50 tasks; observed depth/point cloud at inference; contributor Motubrain</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to clean<small>Task scope: 50 tasks; official easy_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">91.42%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Motubrain_2_0].easy_mean; board.entry_fields and board.eval_protocol</small><small>Date: 26 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-motubrain-2-0-easy" data-res="res-robotwin2-cotrain-motubrain-2-0-easy">res-robotwin2-cotrain-motubrain-2-0-easy</a><small class="grp">robotwin2-xpolicy-cotrain-easy-depth</small></td>
+</tr></tbody>
+<tbody id="grp-robotwin2-xpolicy-cotrain-hard-depth"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">RoboTwin 2.0 · RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26 · cotrain / Clean to randomized · Task success rate</span> · higher is better · 3 observations<small>Comparability group robotwin2-xpolicy-cotrain-hard-depth · <a href="/benchmarks/?grp=robotwin2-xpolicy-cotrain-hard-depth#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robotwin2-cotrain-prismwam-hard" data-res="res-robotwin2-cotrain-prismwam-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-depth">
+<th scope="row">PrismWAM<small>Co-train: one joint policy over 50 tasks; observed depth/point cloud at inference; contributor THU &amp; NVIDIA</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">53.16%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:PrismWAM].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 23 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-prismwam-hard" data-res="res-robotwin2-cotrain-prismwam-hard">res-robotwin2-cotrain-prismwam-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-depth</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-prismwam-star-hard" data-res="res-robotwin2-cotrain-prismwam-star-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-depth">
+<th scope="row">PrismWAM*<small>Co-train: one joint policy over 50 tasks; observed depth/point cloud at inference; contributor THU &amp; NVIDIA</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">75.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:PrismWAM_Star].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 23 Oct 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-prismwam-star-hard" data-res="res-robotwin2-cotrain-prismwam-star-hard">res-robotwin2-cotrain-prismwam-star-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-depth</small></td>
+</tr>
+<tr id="res-robotwin2-cotrain-motubrain-2-0-hard" data-res="res-robotwin2-cotrain-motubrain-2-0-hard" data-bm="bm-robotwin2" data-grp="robotwin2-xpolicy-cotrain-hard-depth">
+<th scope="row">Motubrain 2.0<small>Co-train: one joint policy over 50 tasks; observed depth/point cloud at inference; contributor Motubrain</small></th>
+<td>RoboTwin 2.0<small>RoboTwin 2.0 / XPolicyLab leaderboard updated 2026-11-26</small></td>
+<td>cotrain / Clean to randomized<small>Task scope: 50 tasks; official hard_mean</small><small>Environment: Simulation</small><small>Embodiment: Aloha-AgileX dual-arm robot</small></td>
+<td>Task success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">83.16%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td><span class="na">Not recorded</span></td>
+<td class="cond">100 trials/task under demo_clean and demo_randomized;<small>Training data: 50 demo_clean x 50 tasks (2,500 demos)</small></td>
+<td class="src"><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" rel="noopener noreferrer">robotwin-platform.github.io</a><small>entries[id=cotrain:Motubrain_2_0].hard_mean; board.entry_fields and board.eval_protocol</small><small>Date: 26 Nov 2026 · Date added to public leaderboard; not experiment date</small></td>
+<td>30 Nov 2026<small>Primary-source result transcribed; not independently replicated</small><small>Limitations: Mean across 50 tasks; 100 trials per task. No numerical uncertainty published. Co-train/SFT and observed-depth settings separated.</small></td>
+<td><a class="res-link" href="#res-robotwin2-cotrain-motubrain-2-0-hard" data-res="res-robotwin2-cotrain-motubrain-2-0-hard">res-robotwin2-cotrain-motubrain-2-0-hard</a><small class="grp">robotwin2-xpolicy-cotrain-hard-depth</small></td>
+</tr></tbody></table></div>
+
+</article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -7,12 +7,13 @@
 // constructs becomes markup (paragraphs, ## and ### headings, lists, quotes, bold, italic, code, http(s) links).
 // Raw HTML is refused by validation before it gets here; anything else that slips through is shown as text.
 // Images are never shown (Javier, 27 Nov 2026): no picture, alt text, caption or fallback link. The store keeps them.
-import { BARE_URL, findLinks, isLive, linkTarget, madridToday, readyEditions, readyNewsGroups, trimUrl, yearsOf } from './editorial-model.mjs';
+import { BARE_URL, findLinks, isLive, itemCorrection, linkTarget, madridToday, readyEditions, readyNewsGroups, reviewedHeadline, trimUrl, yearsOf } from './editorial-model.mjs';
 import { SITE_URL, jsonLdScript, organization, organizationRef, websiteRef } from './structured-data.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const longDate = (d) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+const shortDate = (d) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1].slice(0, 3)} ${d.slice(0, 4)}`;
 const monthLabel = (ym) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 const webUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch { return false; } };
 
@@ -139,11 +140,26 @@ function newsEntry(it, e) {
   const label = `Permalink to news item ${it.position} of ${e.items.length}, ${longDate(e.published_on)}`;
   return `<article class="ed-entry" data-ed-text="${esc(fullText(newsText(it)).toLowerCase())}"><div class="ed-body">
 ${renderMarkdown(newsText(it))}
-</div><a class="ed-permalink" href="${itemPath(it)}" aria-label="${esc(label)}">Permalink</a></article>`;
+</div>${it.correction ? correctionNote(it.correction) : ''}<a class="ed-permalink" href="${itemPath(it)}" aria-label="${esc(label)}">Permalink</a></article>`;
 }
+// A dated editorial correction, outside the item's text, which stays as published (editorial/news-headlines.json).
+const correctionNote = (c) => `<p class="note ed-correction"><strong>Correction (${esc(longDate(c.date))}):</strong> ${esc(c.text)} Sources: ${c.sources.map((u, i) => anchor(u, esc(sourceLabel(u)))).join(', ')}.</p>`;
+const sourceLabel = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const correctionDescription = (c) => `Correction (${longDate(c.date)}): ${c.text}`;
 
 const BLOG_LEDE = 'Integrarobot on humanoid robots and physical AI, in English: every article of the Integrarobot newsletter from 2025 and 2026, each with the date it first appeared in Spanish and a link to the original.';
 const NEWS_LEDE = 'Integrarobot news on robotics and physical AI, in English. Each roundup keeps its original order and links to its sources.';
+// Year archives get their own description, with what that year holds (Javier, 1 Dec 2026): never one shared text.
+const yearDescription = (isNews, year, list) => {
+  const n = list.length;
+  if (!n) return isNews ? `Robotics and physical AI news from ${year} in English. No items are published for ${year} yet.` : `Integrarobot newsletter articles from ${year} in English. No articles are published for ${year} yet.`;
+  if (!isNews) return `The Integrarobot newsletter articles of ${year} in English: ${n} ${n === 1 ? 'article' : 'articles'} on humanoid robots and physical AI, each with the date it first appeared in Spanish and a link to the original.`;
+  const items = list.reduce((t, e) => t + e.items.length, 0);
+  const count = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+  const letters = list.filter((e) => !e.publication).length;
+  const sources = [letters && count(letters, 'Integrarobot newsletter edition', 'Integrarobot newsletter editions'), n - letters && count(n - letters, `standalone ${letters ? '' : 'Integrarobot '}roundup`, `standalone ${letters ? '' : 'Integrarobot '}roundups`)].filter(Boolean).join(' and ');
+  return `Robotics and physical AI news from ${year} in English: ${count(items, 'item', 'items')} from ${sources}, each in its original order with links to its sources.`;
+};
 const NONE = (what) => `<p class="note">No ${what} are published here yet. They appear once their English text has been reviewed.</p>`;
 
 // ---------- structured data (ops/seo/structured-data.md) ----------
@@ -176,7 +192,16 @@ export function editorialPages(store, { page, crumbs, assetVersion, redirect = n
   const files = new Map();
   const head = () => `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n`;
   const tail = `\n<script src="/assets/editorial.js?v=${assetVersion('assets/editorial.js')}" defer></script>`;
-  const items = news.flatMap((e) => e.items.map((it) => ({ ...it, edition: e })));
+  // Every item page is headed by its reviewed headline (Javier, 1 Dec 2026): tools/editorial-model.mjs, reviewedHeadline.
+  for (const e of news) e.items = e.items.map((it) => ({ ...it, correction: itemCorrection(store, e, it) }));
+  const items = news.flatMap((e) => e.items.map((it) => ({ ...it, edition: e, title: reviewedHeadline(store, e, it) })));
+  const untitled = items.filter((it) => !it.title).map((it) => it.id);
+  if (untitled.length) throw new Error(`News items without a reviewed headline (editorial/news-headlines.json): ${untitled.slice(0, 10).join(', ')}${untitled.length > 10 ? ` and ${untitled.length - 10} more` : ''}`);
+  // The same story told in two editions keeps the same honest H1 (flagged same_story in the headlines file); only its
+  // document title carries the edition date, so every page title stays unique (Codex review, 1 Dec 2026).
+  const shared = new Map();
+  for (const it of items) shared.set(it.title, (shared.get(it.title) ?? 0) + 1);
+  for (const it of items) it.docTitle = shared.get(it.title) > 1 ? `${it.title} · News, ${shortDate(it.edition.published_on)} · Why Humanoid?` : `${it.title} · News · Why Humanoid?`;
 
   const listPage = (section, year) => {
     const isNews = section === 'news';
@@ -190,7 +215,8 @@ export function editorialPages(store, { page, crumbs, assetVersion, redirect = n
 ${yearNav(years, section, year)}
 ${shown.length ? `${searchForm(isNews ? 'Search the news' : 'Search the blog')}\n${isNews ? itemGroups(shown) : editionCards(shown)}` : NONE(isNews ? 'news items' : 'blog articles')}`;
     const path = year ? yearPath(section, year) : `/${section}/`;
-    return page({ title: `${year ? `${title}, ${year}` : title} · Why Humanoid?`, description: isNews ? NEWS_LEDE : BLOG_LEDE, path, body, noindex, head: head(), tail });
+    const description = year ? yearDescription(isNews, year, shown) : (isNews ? NEWS_LEDE : BLOG_LEDE);
+    return page({ title: `${year ? `${title}, ${year}` : title} · Why Humanoid?`, description, path, body, noindex, head: head(), tail });
   };
   for (const section of ['blog', 'news']) {
     files.set(`${section}/index.html`, listPage(section, null));
@@ -220,19 +246,20 @@ ${renderMarkdown(e.body_markdown)}
     const trail = [['/news/', 'News'], [yearPath('news', year), year]];
     if (!e.publication) trail.push([editionPath(e.id), e.title]);
     trail.push([null, `Item ${it.position}`]);
-    const headline = `News, ${longDate(e.published_on)}`;
+    // The reviewed headline (tools/editorial-model.mjs) is the H1 and the JSON-LD headline: one value.
+    const headline = it.title;
     const body = `${crumbs(trail)}<article class="ed-article">
 <p class="kicker">News</p>
 <h1>${esc(headline)}</h1>
 <p class="meta">${e.publication
     ? `${esc(e.title)} · ${esc(e.publication)} · <time datetime="${e.published_on}">${esc(longDate(e.published_on))}</time>`
     : `Item ${it.position} of ${e.items.length} from the Blog article <a href="${editionPath(e.id)}">${esc(e.title)}</a> by ${esc(e.author)}, first published in Spanish on <time datetime="${e.published_on}">${esc(longDate(e.published_on))}</time> · English translation dated <time datetime="${e.translated_on}">${esc(longDate(e.translated_on))}</time> · <a href="${esc(e.source_url)}" rel="noopener noreferrer">Original edition</a>`}</p>
-<div class="ed-body">
+${it.correction ? `${correctionNote(it.correction)}\n` : ''}<div class="ed-body">
 ${renderMarkdown(newsText(it))}
 </div>
 <nav class="ed-pager" aria-label="Items in this edition">${prev ? `<a href="${itemPath(prev)}" rel="prev">Previous item</a>` : '<span></span>'}${next ? `<a href="${itemPath(next)}" rel="next">Next item</a>` : '<span></span>'}</nav>
 </article>`;
-    files.set(`news/${it.id}/index.html`, page({ title: `${it.headline} · News · Why Humanoid?`, description: excerpt(it.body_markdown, 155) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: `${head()}${jsonLdScript(newsArticleLd(it, e, headline))}\n` }));
+    files.set(`news/${it.id}/index.html`, page({ title: it.docTitle, description: (it.correction ? correctionDescription(it.correction) : excerpt(it.body_markdown, 155)) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: `${head()}${jsonLdScript(newsArticleLd(it, e, headline))}\n` }));
   }
   // Former /newsletter/ addresses: noindex redirects to the matching /blog/ address, never in the sitemap.
   if (redirect) {
