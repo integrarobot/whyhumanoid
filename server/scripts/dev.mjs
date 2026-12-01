@@ -58,7 +58,8 @@ createServer(async (req, res) => {
 
   if (url.pathname === '/health' || url.pathname.startsWith('/v1/')) {
     const response = await app(new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body }));
-    res.writeHead(response.status, Object.fromEntries(response.headers));
+    // Several Set-Cookie headers (the session cookie and its hint) must stay separate, as Workers sends them.
+    res.writeHead(response.status, { ...Object.fromEntries([...response.headers].filter(([k]) => k !== 'set-cookie')), ...(response.headers.getSetCookie().length ? { 'set-cookie': response.headers.getSetCookie() } : {}) });
     return res.end(Buffer.from(await response.arrayBuffer()));
   }
 

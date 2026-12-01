@@ -56,20 +56,34 @@ function updatesBody(path, isFull) {
 
 const softwareRows = () => Array.from({ length: 141 }, (_, i) => ({ id: `sw_${i}`, list: i < 121 ? 'software' : 'world_model', name: i === 0 || i === 121 ? 'Lightwheel' : `Fx tool ${i}`, url: `https://example.com/sw${i}`, canonical: !(i >= 121 && i < 124) }));
 
-function app({ url, active, session, oldApi = false, loginDestination }) {
+// Sessions are an HttpOnly cookie on the site's own origin (security CY-06): the stub models the browser's cookie jar.
+// session: signed in already (cookie present); legacy: an old localStorage token from an earlier app version.
+function app({ url, active, session, legacy = null, oldApi = false, loginDestination, logoutDelay = 0, logoutFails = false }) {
   const calls = [];
+  const jar = { signedIn: Boolean(session) };
   // As built by tools/build-app.mjs: the page embeds the public field contract next to the page links.
   const page = oldApi ? html.replace('</body>', `<script type="application/json" id="wh-pages">${JSON.stringify({ companies: {}, public_fields: { deployments: PUBLIC } })}</script></body>`) : html;
   const dom = new JSDOM(page, { url, runScripts: 'outside-only' });
   const w = dom.window;
-  if (session) w.localStorage.setItem('wh_session', session);
+  if (legacy) w.localStorage.setItem('wh_session', legacy);
   if (loginDestination) w.localStorage.setItem('wh_report_login_return', JSON.stringify(loginDestination));
   w.fetch = async (path, opts = {}) => {
-    calls.push({ path, method: opts.method ?? 'GET', auth: opts.headers?.authorization ?? null, body: opts.body ? JSON.parse(opts.body) : null });
+    const auth = opts.credentials !== 'omit' && jar.signedIn ? 'cookie' : null;
+    calls.push({ path, method: opts.method ?? 'GET', auth, bearer: opts.headers?.authorization ?? null, credentials: opts.credentials ?? null, body: opts.body ? JSON.parse(opts.body) : null });
+    if (path === '/v1/auth/session/migrate') { const ok = opts.headers?.authorization === 'Bearer whs_old'; jar.signedIn = jar.signedIn || ok; return { status: ok ? 200 : 401, json: async () => (ok ? { session: 'cookie' } : { error: 'authentication_required' }) }; }
+    if (path === '/v1/auth/redeem') jar.signedIn = true;
+    if (path === '/v1/auth/logout') {
+      // The server takes a while (Codex review: a 250 ms delay exposed a refresh racing the logout); the cookie is
+      // cleared only when the answer arrives, as in a browser.
+      await new Promise((r) => setTimeout(r, logoutDelay));
+      if (logoutFails) return { status: 503, json: async () => ({ error: 'unavailable' }) };
+      jar.signedIn = false;
+    }
+    if (path === '/v1/me' && !auth) return { status: 401, json: async () => ({ error: 'authentication_required' }) };
     const datasets = [{ id: 'deployments', title: 'Deployments', description: 'fx' }, { id: 'humanoids', title: 'Humanoid robots' }, { id: 'software', title: 'Software and world models', description: 'fx' }];
     const body = path === '/v1/datasets' ? { datasets }
       : path === '/v1/billing/plan' ? { plan: { price: 'US$100 per year' }, checkout_available: true }
-      : path === '/v1/auth/redeem' ? { token: 'whs_fake' }
+      : path === '/v1/auth/redeem' ? { session: 'cookie', email: 'a@example.com' }
       : path === '/v1/me' ? { email: 'a@example.com', access: active ? { active: true, status: 'active', current_period_end: 1893456000 } : { active: false, status: 'none' }, checkout_available: true, billing_portal: Boolean(active) }
       : path.startsWith('/v1/datasets/deployments/preview') ? (oldApi ? { rows: Array.from({ length: 10 }, (_, i) => row(i + 1)), total_rows: 119, preview_rows: 10, dataset: datasets[0] } : { rows: Array.from({ length: 119 }, (_, i) => publicRow(i + 1)), total_rows: 119, preview_rows: 'all', public_fields: PUBLIC, dataset: datasets[0] })
       : path.startsWith('/v1/datasets/deployments?') ? { rows: Array.from({ length: 119 }, (_, i) => row(i + 1)), total: 119, dataset: datasets[0] }
@@ -81,25 +95,25 @@ function app({ url, active, session, oldApi = false, loginDestination }) {
       : path === '/v1/reports/requests' ? { requests: [] }
       : path === '/v1/relations' ? relationsBody()
       // Deployment case history (1 Dec 2026): two synthetic milestones; subscribers get summaries and a case history.
-      : path.startsWith('/v1/datasets/deployment-updates') ? updatesBody(path, Boolean(opts.headers?.authorization) && active)
-      : path.startsWith('/v1/search?') ? searchBody(new URLSearchParams(path.split('?')[1]), Boolean(opts.headers?.authorization) && active)
+      : path.startsWith('/v1/datasets/deployment-updates') ? updatesBody(path, Boolean(auth) && active)
+      : path.startsWith('/v1/search?') ? searchBody(new URLSearchParams(path.split('?')[1]), Boolean(auth) && active)
       : { rows: [], total_rows: 0, dataset: datasets[1] };
     return { status: path === '/v1/auth/magic-link' ? 202 : body?.error === 'invalid_filter' ? 400 : 200, json: async () => body };
   };
   w.HTMLDialogElement && (w.HTMLDialogElement.prototype.showModal ??= function () { this.setAttribute('open', ''); });
   w.Element.prototype.scrollIntoView ??= function () {}; // jsdom has no layout
   w.eval(js);
-  return { w, d: w.document, calls, dom };
+  return { w, d: w.document, calls, dom, jar };
 }
 
 // 1. Sign-in link redeemed only on click.
 {
-  const { w, d, calls, dom } = app({ url: 'https://test.example/#login=whl_fake' });
+  const { w, d, calls, dom, jar } = app({ url: 'https://test.example/#login=whl_fake' });
   await wait(250);
   const before = { confirmVisible: !d.getElementById('confirm-login').hidden, anonHidden: d.getElementById('acc-anon').hidden, userHidden: d.getElementById('acc-user').hidden, redeemCalled: calls.some((c) => c.path.includes('redeem')), tokenGone: !w.location.hash.includes('login=') };
   d.getElementById('confirm-login-btn').click();
   await wait(250);
-  const after = { redeemCalled: calls.filter((c) => c.path.includes('redeem')).length, confirmHidden: d.getElementById('confirm-login').hidden, sessionStored: w.localStorage.getItem('wh_session') === 'whs_fake', who: d.getElementById('who').textContent };
+  const after = { redeemCalled: calls.filter((c) => c.path.includes('redeem')).length, confirmHidden: d.getElementById('confirm-login').hidden, sessionStored: jar.signedIn && w.localStorage.getItem('wh_session') === null && calls.every((c) => !c.bearer), who: d.getElementById('who').textContent };
   if (!before.confirmVisible) failures.push('confirm panel not shown');
   if (!before.anonHidden) failures.push('sign-in form shown while a link is pending');
   if (!before.userHidden) failures.push('account panel shown before sign-in');
@@ -107,6 +121,53 @@ function app({ url, active, session, oldApi = false, loginDestination }) {
   if (!before.tokenGone) failures.push('token left in the address bar');
   if (after.redeemCalled !== 1 || !after.sessionStored || !after.confirmHidden || after.who !== 'a@example.com') failures.push(`click did not sign in: ${JSON.stringify(after)}`);
   dom.window.close();
+}
+
+// 1b. Migration (security CY-06): an old localStorage session is exchanged once for the cookie and removed; no other
+// request ever carries a Bearer token, and nothing readable by scripts holds a session afterwards.
+{
+  const { w, d, calls, dom, jar } = app({ url: 'https://test.example/#deployments', legacy: 'whs_old', active: true });
+  await wait(300);
+  const mig = calls.filter((c) => c.path === '/v1/auth/session/migrate');
+  if (mig.length !== 1 || mig[0].bearer !== 'Bearer whs_old' || mig[0].method !== 'POST') failures.push(`migration: ${JSON.stringify(mig)}`);
+  if (w.localStorage.getItem('wh_session') !== null) failures.push('migration: old token left in localStorage');
+  if (calls.some((c) => c.bearer && c.path !== '/v1/auth/session/migrate')) failures.push('a request other than the migration sent a Bearer token');
+  if (!jar.signedIn || d.getElementById('who').textContent !== 'a@example.com') failures.push('migration: not signed in afterwards');
+  if (calls.indexOf(mig[0]) > calls.findIndex((c) => c.path === '/v1/me')) failures.push('migration must run before the first /v1/me');
+  dom.window.close();
+  // A stale token: removed, the visitor stays signed out.
+  const s2 = app({ url: 'https://test.example/#deployments', legacy: 'whs_revoked' });
+  await wait(300);
+  if (s2.w.localStorage.getItem('wh_session') !== null || s2.jar.signedIn) failures.push('migration: stale token not cleared');
+  s2.dom.window.close();
+}
+
+// 1c. Sign-out waits for the server (security CY-06): with a 250 ms logout, /v1/me is never asked before the answer,
+// the visitor ends signed out and stays so after a reload; if the server fails, the page says the session is still on.
+{
+  const { d, calls, dom, jar } = app({ url: 'https://test.example/#account', session: true, active: true, logoutDelay: 250 });
+  await wait(300);
+  const start = calls.length;
+  d.getElementById('signout').click();
+  await wait(100);
+  const during = calls.slice(start).filter((c) => c.path === '/v1/me').length;
+  await wait(400);
+  const logoutAt = calls.findIndex((c, i) => i >= start && c.path === '/v1/auth/logout');
+  const meAfter = calls.slice(logoutAt + 1).filter((c) => c.path === '/v1/me');
+  if (during) failures.push('sign-out: /v1/me asked before the logout answer');
+  if (jar.signedIn || !d.getElementById('acc-user').hidden || d.getElementById('acc-anon').hidden) failures.push(`sign-out: still shown as signed in (${JSON.stringify({ jar: jar.signedIn })})`);
+  if (meAfter.some((c) => c.auth)) failures.push('sign-out: a later /v1/me still carried the session');
+  dom.window.close();
+  const again = app({ url: 'https://test.example/#account', session: false, active: true });
+  await wait(250);
+  if (!again.d.getElementById('acc-user').hidden) failures.push('sign-out: the session came back after a reload');
+  again.dom.window.close();
+  const bad = app({ url: 'https://test.example/#account', session: true, active: true, logoutFails: true });
+  await wait(300);
+  bad.d.getElementById('signout').click();
+  await wait(300);
+  if (!bad.jar.signedIn || bad.d.getElementById('acc-user').hidden || !/still signed in/.test(bad.d.body.textContent)) failures.push('sign-out failure: must say the session is still on and keep it shown');
+  bad.dom.window.close();
 }
 
 // 2a. Signed in without a subscription: every record at its public fields, the rest named as paid, subscribe offered.
@@ -139,7 +200,7 @@ function app({ url, active, session, oldApi = false, loginDestination }) {
   await wait(300);
   const trs = [...d.querySelectorAll('#db-rows tr.r')];
   if (trs.length !== 119) failures.push(`subscriber: ${trs.length} rows shown, expected 119`);
-  if (!calls.some((c) => /^\/v1\/datasets\/deployments\?limit=/.test(c.path) && c.auth === 'Bearer whs_fake')) failures.push('subscriber: full rows not requested with the session');
+  if (!calls.some((c) => /^\/v1\/datasets\/deployments\?limit=/.test(c.path) && c.auth === 'cookie')) failures.push('subscriber: full rows not requested with the session');
   if (d.querySelector('#db-more:not([hidden])')) failures.push('subscriber: subscription notice shown');
   if (d.getElementById('portal').hidden) failures.push('subscriber: manage subscription not offered');
   let bad = 0;
@@ -186,7 +247,7 @@ function app({ url, active, session, oldApi = false, loginDestination }) {
   const { d, calls, dom } = app({ url: 'https://test.example/#search?q=totes&page=2', session: 'whs_fake', active: true });
   await wait(300);
   const sc = calls.filter((c) => c.path.startsWith('/v1/search?'));
-  if (!sc.length || sc.some((c) => c.auth !== 'Bearer whs_fake') || !sc.at(-1).path.includes('page=2')) failures.push('search: subscriber search not sent with the session and page');
+  if (!sc.length || sc.some((c) => c.auth !== 'cookie') || !sc.at(-1).path.includes('page=2')) failures.push('search: subscriber search not sent with the session and page');
   if (d.querySelectorAll('.gs-res li').length !== 5 || !d.querySelector('.gs-pager')) failures.push('search: subscriber page 2 not shown with its pager');
   if (/Free search covers/.test(d.getElementById('db-panel').textContent)) failures.push('search: free-data note shown to a subscriber');
   dom.window.close();

@@ -8,20 +8,17 @@ export class HttpError extends Error {
 }
 
 // Every API response is uncacheable. Premium responses add `private` and vary on Authorization.
+// extraHeaders values may be arrays (several Set-Cookie headers).
 export function json(status, body, extraHeaders = {}) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-      'x-content-type-options': 'nosniff',
-      ...extraHeaders,
-    },
-  });
+  const headers = new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+  for (const [k, v] of Object.entries(extraHeaders)) {
+    if (Array.isArray(v)) { headers.delete(k); for (const x of v) headers.append(k, x); } else headers.set(k, v);
+  }
+  return new Response(JSON.stringify(body), { status, headers });
 }
 
-export function privateJson(status, body) {
-  return json(status, body, { 'cache-control': 'private, no-store', vary: 'Authorization' });
+export function privateJson(status, body, extraHeaders = {}) {
+  return json(status, body, { 'cache-control': 'private, no-store', vary: 'Authorization, Cookie', ...extraHeaders });
 }
 
 // Reads a request body as text, up to maxBytes (security CY-08, 1 Dec 2026). A declared Content-Length over the limit is

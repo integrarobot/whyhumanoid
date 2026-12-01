@@ -1,13 +1,15 @@
 // Headless check of the Components product pages (26 Nov 2026). Run from tools/: node verify-components.mjs
-//   1. Every product and software page names the API it asks for the full passport (data-api = API_ORIGIN): without it the
+//   1. Every product and software page names the API it asks for the full passport (data-api = BROWSER_API, the site's
+//      own origin since security CY-06): without it the
 //      browser would ask this static site, which has no API, and a subscriber's passport would stay locked.
-//   2. On a product page, a subscriber's session (the app's wh_session) fetches the complete rows from that API with the
-//      session as Bearer, and the public summary is replaced by the full passport: specifications, sources, no lock.
-//   3. Without a session nothing is fetched and the public summary stays.
+//   2. On a product page, a signed-in subscriber (the HttpOnly session cookie, signalled to scripts only by the readable
+//      __Host-wh_signed_in hint with no secret) fetches the complete rows from that API with the cookie
+//      (credentials same-origin, no Bearer header), and the public summary is replaced by the full passport.
+//   3. Without the hint nothing is fetched and the public summary stays; an old localStorage token is never used.
 //   4. /components/ shows the evolution chart, then the explorer, then the offer.
 import { JSDOM } from 'jsdom';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { API_ORIGIN } from './build-app.mjs';
+import { BROWSER_API } from './build-app.mjs';
 
 const root = new URL('../', import.meta.url);
 const failures = [];
@@ -20,7 +22,7 @@ for (const u of pages) {
   const html = readFileSync(u, 'utf8');
   const m = html.match(/<div class="cx cx-prod[^"]*" id="cx"[^>]*>/);
   if (!m) { fail(`${u.pathname}: no product root`); continue; }
-  if (!m[0].includes(`data-api="${API_ORIGIN}"`)) fail(`${u.pathname}: product root does not name the API (${m[0]})`);
+  if (!m[0].includes(`data-api="${BROWSER_API}"`)) fail(`${u.pathname}: product root does not name the API (${m[0]})`);
 }
 
 // 4. The category page keeps its order (27 Nov 2026): evolution chart, then the explorer, then the offer.
@@ -41,13 +43,14 @@ async function open(id, session) {
   const w = dom.window;
   const calls = [];
   w.fetch = async (url, init = {}) => {
-    calls.push({ url: String(url), auth: init.headers?.authorization ?? null });
-    if (!String(url).startsWith(`${API_ORIGIN}/v1/datasets/`)) return { status: 404, json: async () => ({ error: 'not_found' }) };
+    calls.push({ url: String(url), auth: init.headers?.authorization ?? null, credentials: init.credentials ?? null });
+    if (!String(url).startsWith(`${BROWSER_API}/v1/datasets/`)) return { status: 404, json: async () => ({ error: 'not_found' }) };
     const ds = String(url).includes('/component-software') ? 'component-software' : 'hardware';
     const rows = ds === 'hardware' ? [{ component_id: id, name: 'Full row', group: 'Commercial', family: 'Actuator', component_class: 'actuator', function: 'Drives a joint.', technical_specifications: SPEC, sources: 'Datasheet\nhttps://maker.example.com/sheet.pdf\nAccessed: 26 Nov 2026', review_status: 'Original sources checked 2026-11-26', evidence_scope: 'manufacturer_datasheet', checked_at: '2026-11-26' }] : [];
     return { status: 200, json: async () => ({ rows }) };
   };
-  if (session) w.localStorage.setItem('wh_session', session);
+  if (session === 'cookie') w.document.cookie = '__Host-wh_signed_in=1; Path=/; Secure; SameSite=Lax';
+  if (session === 'legacy') w.localStorage.setItem('wh_session', 'whs_old');
   w.eval(core);
   w.eval(app);
   await wait(50);
@@ -56,12 +59,12 @@ async function open(id, session) {
 
 const id = 'CMP-ACT-001';
 if (existsSync(new URL(`components/${id.toLowerCase()}/index.html`, root))) {
-  const sub = await open(id, 'whs_fake');
+  const sub = await open(id, 'cookie');
   const hw = sub.calls.find((c) => c.url.includes('/v1/datasets/hardware'));
   if (!hw) fail('subscriber: the complete rows were not requested');
   else {
-    if (!hw.url.startsWith(`${API_ORIGIN}/v1/datasets/hardware`)) fail(`subscriber: rows requested from ${hw.url}, not the API`);
-    if (hw.auth !== 'Bearer whs_fake') fail('subscriber: the session was not sent as Bearer');
+    if (!hw.url.startsWith(`${BROWSER_API}/v1/datasets/hardware`)) fail(`subscriber: rows requested from ${hw.url}, not the site's API`);
+    if (hw.auth !== null || hw.credentials !== 'same-origin') fail(`subscriber: rows must use the same-origin cookie, no Bearer (${JSON.stringify(hw)})`);
   }
   const pp = sub.d.querySelector('.pp');
   if (!pp || pp.classList.contains('pp-summary')) fail('subscriber: the public summary was not replaced by the full passport');
@@ -69,6 +72,8 @@ if (existsSync(new URL(`components/${id.toLowerCase()}/index.html`, root))) {
   if (sub.d.querySelector('.pp-lockbox') && !sub.d.querySelector('.pp-lockbox').hidden) fail('subscriber: the lock box is still shown');
   const visitor = await open(id, null);
   if (visitor.calls.length) fail('visitor: something was fetched without a session');
+  const legacy = await open(id, 'legacy');
+  if (legacy.calls.length) fail('an old localStorage token is never used by the page');
   if (!visitor.d.querySelector('.pp.pp-summary')) fail('visitor: the public summary is missing');
 } else fail(`${id}: page missing`);
 

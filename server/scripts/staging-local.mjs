@@ -118,7 +118,8 @@ createServer(async (req, res) => {
   if (url.pathname === '/dev/checkout' || url.pathname === '/dev/portal') return res.writeHead(200, { 'content-type': 'text/html' }).end(`<!doctype html><p>Simulated Stripe ${url.pathname.slice(5)} (test mode, nothing charged). <a href="/app/">Back</a></p>`);
   if (url.pathname === '/health' || url.pathname === '/mcp' || url.pathname.startsWith('/v1/')) {
     const response = await app(new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body }));
-    res.writeHead(response.status, Object.fromEntries(response.headers));
+    // Several Set-Cookie headers (the session cookie and its hint) must stay separate, as Workers sends them.
+    res.writeHead(response.status, { ...Object.fromEntries([...response.headers].filter(([k]) => k !== 'set-cookie')), ...(response.headers.getSetCookie().length ? { 'set-cookie': response.headers.getSetCookie() } : {}) });
     return res.end(Buffer.from(await response.arrayBuffer()));
   }
   // Static assets as the Worker serves them: /dir/ -> dir/index.html, /dir -> 307 /dir/, else 404.html with 404.

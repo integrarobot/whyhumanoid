@@ -335,7 +335,7 @@ ${method(cm)}
 // apiOrigin: the API the page asks, with the visitor's own session, for the full passport (the server checks the
 // subscription); without it the upgrade would ask this site, which has no API.
 export function renderProductPage(cm, r, companyPath, apiOrigin) {
-  if (!apiOrigin) throw new Error('renderProductPage needs the API origin');
+  if (apiOrigin == null) throw new Error('renderProductPage needs the API origin ("" for the site itself)');
   const sw = cm.software.some((x) => x.component_id === r.component_id);
   const f = W.facetsOf(r);
   const related = cm.related.filter((x) => x.from === r.component_id || x.to === r.component_id).map((x) => {

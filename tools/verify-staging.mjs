@@ -62,7 +62,9 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   for (const p of SAMPLE) {
     const res = await page.goto(BASE + p, { waitUntil: 'domcontentloaded' });
     check(res.status() === 200, `${label} ${p}: ${res.status()}`);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    // A moved entry answers with a meta refresh (e.g. /other-robots/realtime/ -> /software/): measure the page it lands on.
+    const measure = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await measure().catch(async () => { await page.waitForLoadState('load'); return measure(); });
     check(overflow <= 1, `${label} ${p}: no horizontal page scroll (${overflow}px)`);
   }
   const home = await page.goto(`${BASE}/`, { waitUntil: 'load' });
@@ -340,8 +342,22 @@ if (LOCAL) {
   const email = `review-${RUN}@example.com`;
   await get('/v1/auth/magic-link', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ email }) });
   const token = (await (await get(`/dev/magic?email=${encodeURIComponent(email)}`)).text()).split('#login=')[1];
-  const session = (await (await get('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ token }) })).json()).token;
-  const auth = { headers: { authorization: `Bearer ${session}` } };
+  // Same-origin sign-in (security CY-06): the session arrives only as the HttpOnly cookie, never in the body.
+  const redeemed = await get('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ token }) });
+  const rbody = await redeemed.json();
+  const session = /__Host-wh_session=([^;]+)/.exec(redeemed.headers.getSetCookie().join('\n'))?.[1];
+  check(Boolean(session) && !rbody.token && rbody.session === 'cookie', 'sign-in sets the HttpOnly session cookie and returns no token');
+  const auth = { headers: { cookie: `__Host-wh_session=${session}`, origin: SITE_ORIGIN } };
+  // A browser context signs in itself (a fresh link for the same account): the cookie is set natively, HttpOnly.
+  const browserSignIn = async (context) => {
+    await get('/v1/auth/magic-link', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ email }) });
+    const t = (await (await get(`/dev/magic?email=${encodeURIComponent(email)}`)).text()).split('#login=')[1];
+    const pg = await context.newPage();
+    await pg.goto(`${BASE}/subscribe/`, { waitUntil: 'domcontentloaded' });
+    const st = await pg.evaluate(async (tok) => (await fetch('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: tok }) })).status, t);
+    check(st === 200 && (await context.cookies(BASE)).some((c) => c.name === '__Host-wh_session' && c.httpOnly), 'browser sign-in stores the HttpOnly session cookie');
+    await pg.close();
+  };
   const state = async () => [(await get('/v1/datasets/deployments', auth)).status, (await get('/v1/datasets/hardware', auth)).status];
   const event = (b) => get('/dev/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, ...b }) }).then((r) => r.json());
   check(JSON.stringify(await state()) === '[403,403]', 'signed in, not paid: Deployments and Components 403');
@@ -353,9 +369,9 @@ if (LOCAL) {
     // The subscriber's own session (as the app stores it) upgrades /components/ to every product of the API.
     const total = (await (await get('/v1/datasets/hardware?limit=500', auth)).json()).rows.length;
     const sub = await chromium.launch();
-    const sp = await (await sub.newContext()).newPage();
-    await sp.goto(`${BASE}/components/`, { waitUntil: 'domcontentloaded' });
-    await sp.evaluate((t) => localStorage.setItem('wh_session', t), session);
+    const sctx = await sub.newContext();
+    await browserSignIn(sctx);
+    const sp = await sctx.newPage();
     await sp.goto(`${BASE}/components/`, { waitUntil: 'networkidle' });
     await sp.waitForFunction(() => /Subscriber view/.test(document.getElementById('cx-access')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => null);
     const v = await sp.evaluate(() => ({ cards: document.querySelectorAll('#pcs .pc').length, access: document.getElementById('cx-access').textContent, lock: document.getElementById('pc-lock')?.hidden, opts: document.querySelectorAll('.cmp-s')[0].options.length - 1 }));
@@ -371,7 +387,7 @@ if (LOCAL) {
     }
     // Rows that are not the product contract (an API still serving the former directory) never replace the public view.
     const stale = await (await chromium.launch()).newContext();
-    await stale.addInitScript((t) => localStorage.setItem('wh_session', t), session);
+    await browserSignIn(stale);
     await stale.route((u) => u.pathname.startsWith('/v1/datasets/'), (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ rows: [{ id: 'hw_x', list: 'hardware', name: 'Former entry', url: 'https://x.example.com', description: null }] }) }));
     const stp = await stale.newPage();
     await stp.goto(`${BASE}/components/`, { waitUntil: 'networkidle' });
@@ -399,8 +415,9 @@ if (LOCAL) {
     const lemail = `legacy-${RUN}@example.com`;
     await get('/v1/auth/magic-link', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ email: lemail }) });
     const ltoken = (await (await get(`/dev/magic?email=${encodeURIComponent(lemail)}`)).text()).split('#login=')[1];
-    const lsession = (await (await get('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ token: ltoken }) })).json()).token;
-    const lauth = { headers: { authorization: `Bearer ${lsession}` } };
+    const lres = await get('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ token: ltoken }) });
+    const lsession = /__Host-wh_session=([^;]+)/.exec(lres.headers.getSetCookie().join('\n'))?.[1];
+    const lauth = { headers: { cookie: `__Host-wh_session=${lsession}`, origin: SITE_ORIGIN } };
     const ev = (b) => get('/dev/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: lemail, price: process.env.LEGACY_PRICE, ...b }) }).then((r) => r.json());
     check((await ev({ id: `evt_${RUN}_l1`, type: 'customer.subscription.created', status: 'active', period_end: now + 365 * 86400 })).outcome === 'entitlement_updated', 'legacy EUR subscription: access granted by its signed event');
     check((await get('/v1/datasets/deployments', lauth)).status === 200, 'legacy EUR subscription: Deployments 200');
