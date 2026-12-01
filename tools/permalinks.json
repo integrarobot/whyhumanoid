@@ -8976,6 +8976,33 @@
     ],
     "OR-M-GAUSIUM-VACUUM-40": [
       "gausium-vacuum-40"
+    ],
+    "OR-M-ROBUST-CARTER": [
+      "robust-carter"
+    ],
+    "OR-M-ATI-SHERPA-10K": [
+      "ati-sherpa-10k"
+    ],
+    "OR-M-PFF-GITAPLUS": [
+      "pff-gitaplus"
+    ],
+    "OR-M-PFF-GITAMINI": [
+      "pff-gitamini"
+    ],
+    "OR-M-SERVE-GEN3": [
+      "serve-gen3"
+    ],
+    "OR-M-HIOPOS-HIOBOT": [
+      "hiopos-hiobot"
+    ],
+    "OR-M-ULTRA-OP1": [
+      "ultra-op1"
+    ],
+    "OR-M-ROBOLIGENT-ROBIN": [
+      "roboligent-robin"
+    ],
+    "OR-M-ASCENTO-GUARD": [
+      "ascento-guard"
     ]
   },
   "other_robot_pages": [
@@ -9057,6 +9084,15 @@
     "/other-robots/models/pudu-bellabot-pro/",
     "/other-robots/models/pudu-flashbot-max/",
     "/other-robots/models/nilfisk-liberty-sc50/",
-    "/other-robots/models/gausium-vacuum-40/"
+    "/other-robots/models/gausium-vacuum-40/",
+    "/other-robots/models/robust-carter/",
+    "/other-robots/models/ati-sherpa-10k/",
+    "/other-robots/models/pff-gitaplus/",
+    "/other-robots/models/pff-gitamini/",
+    "/other-robots/models/serve-gen3/",
+    "/other-robots/models/hiopos-hiobot/",
+    "/other-robots/models/ultra-op1/",
+    "/other-robots/models/roboligent-robin/",
+    "/other-robots/models/ascento-guard/"
   ]
 }

@@ -49,7 +49,7 @@ import { routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
-import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, renderCasesPage, renderFamily, renderLanding, renderModelPage, renderModelProfile, renderModelsDirectory, renderProvidersPage, renderWorkflow } from './other-robots-view.mjs';
+import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, renderCasesPage, renderFamily, renderLanding, renderLegacyRelated, renderModelPage, renderModelProfile, renderModelsDirectory, renderProvidersPage, renderWorkflow } from './other-robots-view.mjs';
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
 import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
@@ -1150,11 +1150,9 @@ function otherRobotsAtlasPages(model) {
 function orEntryHtml(r, model) {
   const m = orModel(model);
   if (!m) return '';
+  // The page's own model profile (an entry that IS that model), then the models explicitly related to the entry.
   const same = m.models.find((x) => x.kind === 'legacy' && x.path === r.path);
-  if (same) return renderModelProfile(m, same, { asSection: true });
-  const related = m.models.filter((x) => x.legacyEntry?.path === r.path);
-  if (!related.length) return '';
-  return `<section class="orx-sec"><h2>Researched models</h2><p>This entry is kept as recorded in the earlier list; it may name a maker, a project or a family rather than one model. Researched model profiles that relate to it: ${related.map((x) => `<a href="${esc(x.path)}">${esc(x.name)}</a>`).join(', ')}.</p></section>`;
+  return `${same ? renderModelProfile(m, same, { asSection: true }) : ''}${renderLegacyRelated(m, r.path)}`;
 }
 function otherRobotPage(r, model) {
   const label = r.list === 'edubot' ? 'Educational robot' : 'Other robot';

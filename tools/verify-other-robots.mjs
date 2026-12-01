@@ -13,7 +13,7 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { otherRobotsModel, otherRobotsPaths, OR_PATH, OR_PATHS } from './other-robots-view.mjs';
+import { otherRobotsModel, otherRobotsPaths, OR_PATH, OR_PATHS, RESERVED_SLUGS } from './other-robots-view.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -191,6 +191,32 @@ for (const width of [320, 390, 768, 1440]) {
   await ctx.close();
 }
 function snapLegacyTotal() { return JSON.parse(readFileSync(join(root, 'data/preview/other-robots.json'), 'utf8')).rows.length; }
+
+// Enriched legacy entry pages (1 Dec 2026): read in full without JavaScript at phone width, no overflow, no raw record id.
+{
+  const { readdirSync } = await import('node:fs');
+  const enriched = readdirSync(join(root, 'other-robots')).filter((d) => !RESERVED_SLUGS.includes(d)).map((d) => `/other-robots/${d}/`)
+    .filter((path) => existsSync(join(root, path, 'index.html')) && /id="(researched-models|model-profile)"/.test(readFileSync(join(root, path, 'index.html'), 'utf8')));
+  check(enriched.length > 0, `enriched legacy pages found (${enriched.length})`);
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
+  const p = await ctx.newPage();
+  for (const path of enriched) {
+    const res = await p.goto(base + path, { waitUntil: 'load' });
+    check(res.status() === 200, `${path}: 200`);
+    const sec = p.locator('#researched-models, #model-profile').first();
+    check(await sec.isVisible(), `${path}: model content visible without JavaScript`);
+    const t = await p.locator('main').textContent();
+    check(!/\bOR-[A-Za-z]-[A-Za-z0-9]/.test(t), `${path}: no raw record identifier in the text`);
+    check(!t.includes('&amp;') && !/&[a-z]+;|&#\d+;/.test(t), `${path}: no escaped entity shown as text`);
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    check(over <= 0, `${path}: no horizontal overflow at 390 (${over}px)`);
+    for (const href of await p.locator('#researched-models h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+      const r = await p.request.get(base + href);
+      check(r.status() === 200, `${path}: model link ${href} answers`);
+    }
+  }
+  await ctx.close();
+}
 
 // Every reviewed relation renders on its origin record (Codex, 1 Dec 2026), or is that record's canonical link already.
 {

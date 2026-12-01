@@ -321,6 +321,56 @@ ${relatedHtml(m, x.model_id, { level: h })}
 ${limits(x.limitations)}${sourcesHtml(x.sources)}${asSection ? '</section>' : ''}`;
 }
 
+// ---- Researched models on a legacy entry page (Javier, 1 Dec 2026, thin legacy pages). A legacy entry often names a
+// maker or a family; the models that relate to it are only those tied to it explicitly: the model's reviewed LEGACY NAME
+// resolves exactly to this entry, or a reviewed related_page link goes from the model to this address. Never a website
+// host, a maker name or a mention in a description. A model that IS this entry (CANONICAL CATALOGUE URL) is shown as
+// the page's own profile, never again here. Each summary uses only the model's published fields and links to the
+// model's single canonical page for its cases, providers and relations.
+export function legacyRelatedModels(m, legacyPath) {
+  const linkOf = (x) => m.links.find((l) => l.relation === 'related_page' && l.from_id === x.model_id && l.to_id_or_url === legacyPath) ?? null;
+  return m.models
+    .filter((x) => x.path !== legacyPath)
+    .map((x) => ({ x, byName: x.legacyEntry?.path === legacyPath, link: linkOf(x) }))
+    .filter((r) => r.byName || r.link)
+    .sort((a, b) => a.x.manufacturer.localeCompare(b.x.manufacturer) || a.x.name.localeCompare(b.x.name) || a.x.model_id.localeCompare(b.x.model_id));
+}
+
+function relatedSummary(m, { x, link }) {
+  const cases = m.casesOfModel(x.model_id).length;
+  const providers = m.providersOfModel(x.model_id).length;
+  const where = x.kind === 'humanoid' ? ' <span class="orx-tag">Humanoids profile</span>' : '';
+  // Plain wording for the visitor; only a relation its sources do not document says so (never implied compatibility).
+  const qualified = link && link.evidence_status !== 'documented' ? ` Its sources only report this relation as ${LINK_EVIDENCE[link.evidence_status].toLowerCase()}; it is not documented.` : '';
+  const kv = [
+    ['Version', x.version ? esc(x.version) : na('Not stated')],
+    ['Tasks', esc(list(x.tasks.map((t) => TASKS[t])))],
+    ['Architecture', x.architecture ? esc(ARCHITECTURES[x.architecture]) : na()],
+    ['Control', x.control_mode ? esc(CONTROL_MODES[x.control_mode]) : na()],
+    ['Availability', x.availability ? `${esc(AVAILABILITY[x.availability])} <span class="dim">(as the sources state it)</span>` : na('Not established')],
+    ['Cases and providers in this atlas', `${cases ? `${cases} ${cases === 1 ? 'case' : 'cases'} with this exact model` : 'No case with this exact model linked yet'}; ${providers ? `${providers} ${providers === 1 ? 'provider' : 'providers'}` : 'no provider linked yet'}`],
+  ];
+  return `<article class="orx-legacy-model" data-or-model="${esc(x.model_id)}">
+<h3><a href="${esc(x.path)}">${esc(x.name)}</a> <em>by ${esc(x.manufacturer)}</em>${where}</h3>
+<dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>
+${x.capabilities?.length ? `<p><b>Capabilities as the sources state them:</b></p><ul>${x.capabilities.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : `<p><b>Capabilities:</b> ${na('No capability recorded')}</p>`}
+${x.requirements?.length ? `<p><b>Requirements:</b></p><ul>${x.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+${limits(x.limitations)}${sourcesHtml(x.sources)}
+<p class="orx-scope">${esc(x.name)} relates to this entry.${esc(qualified)} <a href="${esc(x.path)}">Full ${esc(x.name)} profile</a>, with its cases, providers and related pages.</p>
+</article>`;
+}
+
+// '' for every legacy entry without an explicit relation.
+export function renderLegacyRelated(m, legacyPath) {
+  const rows = legacyRelatedModels(m, legacyPath);
+  if (!rows.length) return '';
+  const n = rows.length;
+  return `<section class="orx-sec" id="researched-models"><h2>Researched models</h2>
+<p>This entry is kept as recorded in the earlier list; it may name a maker, a project or a family rather than one model. ${n === 1 ? 'One researched model relates' : `${familyCount(n)} researched models relate`} to it. Each summary comes from the model's own record, with its sources; capabilities are maker statements or reported results, not verified by Why Humanoid?.</p>
+${rows.map((r) => relatedSummary(m, r)).join('\n')}
+</section>`;
+}
+
 export function renderModelPage(m, x) {
   const legacy = x.legacyEntry ? `<p class="note">The earlier Other Robots list records <a href="${esc(x.legacyEntry.path)}">${esc(x.legacyEntry.name)}</a>, which may name the maker, a project or a family rather than this model.</p>` : '';
   return `<header class="orx-head"><p class="kicker">Other Robots · robot model</p><h1>${esc(x.name)} <em>by ${esc(x.manufacturer)}</em></h1>${legacy}</header>
