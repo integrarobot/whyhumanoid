@@ -1,0 +1,4 @@
+Contact: https://whyhumanoid.com/contact/
+Expires: 2027-06-01T00:00:00Z
+Canonical: https://whyhumanoid.com/.well-known/security.txt
+Preferred-Languages: en, es
