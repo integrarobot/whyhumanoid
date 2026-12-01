@@ -168,7 +168,7 @@ for (const width of [320, 390, 768, 1440]) {
     // Test the displayed status, not a substring of sourced prose such as "in operational unloading".
     check(!/\bin operation\b/i.test(status), `${c.case_id}: no present-tense status`);
     if (c.reported_date) check(/reported /.test(text), `${c.case_id}: reported date visible`);
-    if (!(c.model_ids ?? []).length) check(/Exact model or generation not documented/.test(text), `${c.case_id}: unknown exact model stated`);
+    if (!(c.model_ids ?? []).length) check(/Exact model or generation not linked in this atlas/.test(text), `${c.case_id}: unlinked exact model stated`);
     if (c.existing_deployment_url) check(await p.locator(`[id="${c.case_id}"] a[href="${c.existing_deployment_url}"]`).count() === 1, `${c.case_id}: links its Deployments case`);
   }
   // Family names keep their ampersand (Codex, 1 Dec 2026: a double-escaped list showed '&amp;').

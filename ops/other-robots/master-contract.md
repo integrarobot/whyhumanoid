@@ -71,7 +71,7 @@ Each tab follows these rules:
 | TITLE, OPERATOR | text | required |
 | SITE | text | as the source names it, or empty |
 | COUNTRY | text | a reviewed country name, or empty |
-| MODEL IDS | JSON list | published `OR-M-` ids of the exact models the source names; `[]` (or empty) when the source does not name the exact model or generation |
+| MODEL IDS | JSON list | published `OR-M-` ids of the exact models the source names; `[]` (or empty) when the exact model/generation is unnamed, ambiguous or not yet represented by a reviewed profile; keep any source-named model in DESCRIPTION and LIMITATIONS, without inventing an id |
 | FAMILIES | JSON list | reviewed family ids that establish the scope of a case without an exact model; MODEL IDS or FAMILIES needs at least one value. A case belongs to its FAMILIES plus the families of its models, and is never evidence for a model it does not name |
 | TASK | text | one task key |
 | SECTOR | text | one sector key |
