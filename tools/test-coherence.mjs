@@ -13,15 +13,23 @@ const json = (p) => JSON.parse(read(p));
 const home = read('index.html');
 const index = json('data/preview/index.json');
 const tab = (id) => index.tabs.find((t) => t.id === id);
-const card = (path) => Number(new RegExp(`<li><a href="${path}">[^<]*</a><p>[^<]*</p><span class="meta"><b>(\\d+)</b>`).exec(home)?.[1]);
+// Match the category's link and count within its list item, independently of decorative SVGs or layout wrappers.
+// Missing or duplicate entries still fail the canonical-count assertions below.
+const categories = /<section\b[^>]*\bid="categories"[^>]*>([\s\S]*?)<\/section>/.exec(home)?.[1] ?? '';
+const homeCount = (path) => {
+  const href = path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const link = new RegExp(`<a\\b[^>]*\\bhref="${href}"(?:\\s[^>]*)?>`);
+  const entries = [...categories.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].filter((m) => link.test(m[1]));
+  return entries.length === 1 ? Number(/<span\b[^>]*class="[^"]*\bmeta\b[^"]*"[^>]*>\s*<b>(\d+)<\/b>/.exec(entries[0][1])?.[1]) : NaN;
+};
 
 test('directory tabs: canonical counts match the relevant website projection', () => {
-  assert.equal(card('/simulators/'), simulatorsAtlas().simulators.length);
+  assert.equal(homeCount('/simulators/'), simulatorsAtlas().simulators.length);
   for (const [id, path] of [['software', '/software/'], ['other-robots', '/other-robots/']]) {
     const t = tab(id);
     const entries = t.canonical_entries ?? t.entries_total;
     const projectedCount = id === 'software' ? remainingSoftware(json('data/software/atlas.json')).counts.entries : entries;
-    assert.equal(card(path), projectedCount, `${id} home card`);
+    assert.equal(homeCount(path), projectedCount, `${id} home entry`);
     assert.match(read(`${path.slice(1)}index.html`), new RegExp(`All ${projectedCount} entries`), `${id} page`);
     const rows = json(`data/preview/${id}.json`).rows;
     assert.equal(rows.length, t.entries_total);
@@ -54,7 +62,7 @@ test('Humanoids: robots, uncertain scope and software counted apart; reviewed la
   }
   const sw = cls.filter((c) => c.kind === 'software').length;
   const unc = cls.filter((c) => c.kind === 'uncertain').length;
-  assert.equal(card('/humanoids/'), cat.length - sw - unc);
+  assert.equal(homeCount('/humanoids/'), cat.length - sw - unc);
   assert.match(home, new RegExp(`humanoid robot models${unc ? ` · ${unc} of uncertain scope` : ''}${sw ? ` · ${sw} software models listed apart` : ''} · Free`));
   const data = JSON.parse(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/.exec(home)[1]);
   assert.equal(data.models.find((m) => m.id === 132).mob, 'Wheeled', 'PokeBot: its record says wheeled and rejects the bipedal form');
