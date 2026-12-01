@@ -3,7 +3,7 @@
   "source": {
     "environment": "workbook export",
     "snapshot": "2026-12-01T16:44:23Z",
-    "import_run": "workbook export of 2026-12-01T16:44:23Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export). Scoped to the five reviewed Humanoids rows A220:AF224 added on 1 Dec 2026 (Agibot A3 Ultra, Fourier GR-2, Ubtech Walker X, Ubtech Cruzr 1S, Pudu FlashBot Arm; master write, five follow-up corrections and readback by Codex). The live GOOGLEFINANCE Valuation of records 72, 86 and 91 moved since the previous import and is kept at its published value (record 91 as the sheet and the API displayed it, 23,815,219,952.60; see PR 214) until the next market-value sync"
+    "import_run": "workbook export of 2026-12-01T16:44:23Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export). Five reviewed Humanoids rows A220:AF224 added on 1 Dec 2026 (Agibot A3 Ultra, Fourier GR-2, Ubtech Walker X, Ubtech Cruzr 1S, Pudu FlashBot Arm; master write, five follow-up corrections and readback by Codex). The computed GOOGLEFINANCE Valuation of records 72 (Realbotix Aria), 86 (Tesla Optimus Gen 2) and 91 (Ubtech Walker S1) is set, with Javier's approval of 1 Dec 2026, to the values the production API served after the scoped stocks-humanoids import run 46705904858 (snapshot 2026-12-01T17:40:51.000Z, verified record by record by Codex): 41,788,220.00, 1,673,439,626,880.00 and 25,721,240,083.60 (as the API displays it; see PR 214)"
   },
   "updated": [
     {
@@ -1489,7 +1489,7 @@
     {
       "id": 72,
       "field": "Valuation",
-      "value": "35,190,080.00"
+      "value": "41,788,220.00"
     },
     {
       "id": 72,
@@ -1784,7 +1784,7 @@
     {
       "id": 86,
       "field": "Valuation",
-      "value": "1,502,601,426,120.00"
+      "value": "1,673,439,626,880.00"
     },
     {
       "id": 86,
@@ -1914,7 +1914,7 @@
     {
       "id": 91,
       "field": "Valuation",
-      "value": "23,815,219,952.60"
+      "value": "25,721,240,083.60"
     },
     {
       "id": 91,
