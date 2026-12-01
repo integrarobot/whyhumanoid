@@ -80,7 +80,7 @@ ${sections.map(([heading, field]) => `<section><h2>${heading}</h2><ul>${record[f
 </article>`;
 }
 
-export function simulatorLanding(atlas) {
+export function simulatorLanding(atlas, { explorer = '' } = {}) {
   const prototype = read("tools/simulators/landing.html");
   const hero = /<main class="page">([\s\S]*?)<\/main>/.exec(prototype)?.[1];
   if (!hero) throw new Error("Simulators landing source has no main element.");
@@ -93,6 +93,7 @@ ${runtime ? `<p class="sources"><a href="${escape(runtime[0])}">${escape(runtime
   }).join("\n");
   return `<div class="page simulators-lab">${hero
     .replace('<div id="engine-grid" class="engine-grid"></div>', `<div id="engine-grid" class="engine-grid">${cards}</div>`)
+    .replace('<section id="engines"', () => `${explorer}${explorer ? '\n    ' : ''}<section id="engines"`)
     .replaceAll('./assets/', '/simulators/assets/')
     .replaceAll('./native/', '/simulators/labs/native/').trim()}
 <section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · ${(atlas.resources ?? []).map(({ url, name }) => `<a href="${escape(url)}">${escape(name)}</a>`).join(" · ")}</p></section>
