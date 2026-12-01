@@ -28,6 +28,7 @@ guard (`tools/check-public.mjs`), the export checks, CI and `tools/check-reserve
 | Safety & Standards (since 1 Dec 2026): a section at `/deployments/#safety` (between AGENTE and the economics guide), the hub `/deployments/safety/` (deployment safety guide, standards with edition, status, scope and exclusions) and one profile per maker at `/deployments/safety/<slug>/` (first: Agility), linked from the maker's company page and from a named model's robot page. From the optional master tabs Safety Standards (15 columns) and Safety Evidence (24 columns), validated by `server/src/safety/catalogue.js`: `node --no-warnings tools/export-safety.mjs --from <export> --exported-at <ISO>`, then `node tools/build-pages.mjs`; `--check [--from <export>]` in CI. Tests: `node --no-warnings --test tools/test-safety.mjs`; browser: `node tools/verify-safety.mjs [--base <url>]`. Static pages only: no API or MCP coverage | Anyone | `data/safety/atlas.json` |
 | Maker and providers on every humanoid robot page (since 1 Dec 2026), after Market: the maker's website and recorded price and availability, reviewed actions from the optional master tab Robot Commercial Links (16 columns, `server/src/robots/commercial-links.js`: `node --no-warnings tools/export-robot-links.mjs --from <export> --exported-at <ISO>`, then `node tools/build-pages.mjs` and `node tools/build-site.mjs`; `--check [--from <export>]` in CI), and the Integrators providers that name the model or its maker (`tools/robot-routes.mjs`). Tests: `node --no-warnings --test tools/test-robot-routes.mjs`; browser: `node tools/verify-robot-routes.mjs [--base <url>]`. Static pages only | Anyone | `data/robots/commercial-links.json` |
 | Internal hardware on every humanoid robot page (since 1 Dec 2026): sourced facts on actuators, motors, transmissions, encoders and bearings from the optional master tab Robot Hardware Facts (19 columns, `server/src/robots/hardware-facts.js`: `node --no-warnings tools/export-robot-hardware.mjs --from <export> --exported-at <ISO>`, then `node tools/build-pages.mjs`; `--check [--from <export>]` in CI), with the robot's documented Components relations and the reciprocal link on each linked component page. Tests: `node --no-warnings --test tools/test-robot-hardware.mjs`. Static pages only | Anyone | `data/robots/hardware-facts.json` |
+| Deployment case history (since 1 Dec 2026): "What changed" on `/deployments/` and a history line on each case page, with milestone ids, change types, record ids, source publication dates, origin and first publication time. Built from the optional tab Deployment Updates (`tools/export-deployment-updates.mjs`); absent until its first reviewed export | Anyone | `data/deployments/updates.json`, `data/deployments/update-receipts.json`, `data/deployments/update-review-state.json` |
 | Deployments and Components in full (every row and field, technical passports, comparison and filters), full search, agent API keys | Active subscribers | premium app at `https://whyhumanoid.com/app/` (static, holds no data), API on the Cloudflare Worker, data in D1 |
 | Left out everywhere | Nobody | rows the sheet marks as duplicates or not for publication; private links (workbook, Drive, mailto:, local addresses), personal contacts and internal editor notes; the backend row key, raw sheet-row pointers (`source_rows`) and importer bookkeeping; Source workbook and row numbers of Components |
 
@@ -70,6 +71,24 @@ Components is published by id.
 Both `benchmarks` and `software-benchmarks` accept an optional `benchmark_ids` input (1 to 50 distinct ids): only
 those benchmarks and their results are taken from the workbook, and every other benchmark and result stays as D1 holds
 it, so one reviewed batch can be published while another one is still being reviewed in the same tabs.
+
+Deployment case history (since 1 Dec 2026, `ops/deployments/history-contract.md`): the optional tab Deployment Updates
+(17 columns, `server/src/deployments/updates.js`) groups existing Deployments records into reviewed milestones. Nothing
+changes while the tab is absent. Release and refresh:
+1. Schema once per environment, after deploying the Worker that ships it: the import workflow with
+   `operation=schema-0007` (dry run first). It creates only the four tables of `server/migrations/0007_deployment_history.sql`
+   and reads no workbook.
+2. If Deployments records changed, the `deployments` scope (dry run first). Then the `deployment-updates` scope (dry run
+   first). It fails when a referenced record differs from the copy D1 serves, when a reviewed milestone changed in place,
+   was removed, or its records changed after review, or when a correction cites an unknown revision. Keep the import log.
+3. `node --no-warnings tools/export-deployment-updates.mjs --add-receipts <import log JSON>` after every such import:
+   it appends the log's `publications` (product updates; backfill never has any) and its review state (milestones
+   withheld because their records changed). The export refuses to run without a review state. Then
+   `node --no-warnings tools/export-deployment-updates.mjs --from <export> --exported-at <ISO>` after the Deployments
+   preview of the same export, then `tools/build-pages.mjs`. Never commit a snapshot built from fixtures.
+4. `node --no-warnings tools/export-deployment-updates.mjs --check [--from <export>]` (in CI, with
+   `tools/check-public.mjs`), `node --no-warnings --test tools/test-deployment-updates.mjs` and the server tests
+   `test/deployment-history.test.js` and `test/deployment-schema.test.js`.
 
 The full rows published between 16 Nov 2026 (open database) and the paywall stay in this repository's history and in
 copies made then; they cannot be made secret again. See DEPLOYMENT.md, "Exposure of the open-database period".

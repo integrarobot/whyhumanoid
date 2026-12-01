@@ -46,10 +46,19 @@ export const COMPONENT_FACETS = Object.freeze(CLASSIFICATION_PUBLIC.filter((f) =
 // Unverified and internal rows are never stored for any reader (server/src/components/links.js).
 export const RELATIONS_PUBLIC = Object.freeze(['relation_id', 'component_id', 'robot_model_id', 'robot_version', 'configuration_kind', 'joint_or_subsystem', 'evidence_status', 'transmission_mechanism', 'source_url', 'source_locator', 'evidence_date', 'checked_at', 'limitations']);
 
+// Deployment Updates (1 Dec 2026, ops/deployments/history-contract.md, section 4): which records a milestone groups,
+// its change types, the source publication dates, its origin and the product publication time. first_published_at is
+// not a sheet column: it is joined at read time from the import receipt (deployment_update_publications), never stored
+// in a row. Paid: summary, limitations, previous_record_ids, event_date and its basis, supersedes_update_id,
+// correction_reason, the interpreted timeline and the drill-down to every field of every record.
+export const DEPLOYMENT_UPDATES_PUBLIC = Object.freeze(['update_id', 'deployment_id', 'change_types', 'record_ids', 'source_publication_dates', 'origin', 'first_published_at']);
+export const DEPLOYMENT_UPDATES_DERIVED = Object.freeze(['first_published_at']);
+
 export const PUBLIC_FIELDS = Object.freeze({
   'component-classification': CLASSIFICATION_PUBLIC,
   'component-robot-relations': RELATIONS_PUBLIC,
   deployments: DEPLOYMENTS_PUBLIC,
+  'deployment-updates': DEPLOYMENT_UPDATES_PUBLIC,
   entities: ENTITIES_PUBLIC,
   hardware: [...COMPONENTS_PUBLIC, ...COMPONENTS_OPEN_PUBLIC, ...COMPONENT_FACETS],
   'component-software': [...COMPONENTS_PUBLIC, ...COMPONENTS_OPEN_PUBLIC],
@@ -68,6 +77,7 @@ export function publicValues(datasetId, data) {
   for (const f of fields) {
     if (COMPONENTS_OPEN_PUBLIC.includes(f) && (datasetId === 'hardware' || datasetId === 'component-software') && !isOpenComponent(data)) continue;
     if (datasetId === 'hardware' && COMPONENT_FACETS.includes(f)) continue; // derived at read time, never from the row
+    if (datasetId === 'deployment-updates' && DEPLOYMENT_UPDATES_DERIVED.includes(f)) continue; // joined from the receipt
     if (f in data) out[f] = data[f] ?? null;
   }
   return out;

@@ -42,8 +42,8 @@ test('an inserted row the sheet marks as a duplicate is withheld from the free c
 
 const PUBLIC_ALL = ['benchmarks', 'benchmark-results', 'humanoids', 'integrators', 'software', 'datasets', 'dataset-metrics', 'task-evaluations', 'other-robots', 'stocks'];
 const COUNTED_ONLY = ['evidence-links', 'container-handling', 'data-space'];
-test('all 17 datasets stay, plus two optional Components link tabs; every row public (free tabs in full, Deployments and Components at public fields); three counted only', () => {
-  assert.equal(DATASETS.length, 19);
+test('all 17 datasets stay, plus two optional Components link tabs and the optional Deployment Updates tab; every row public (free tabs in full, Deployments and Components at public fields); three counted only', () => {
+  assert.equal(DATASETS.length, 20);
   assert.equal(DATASETS.filter((d) => !d.optional).length, 17);
   for (const spec of DATASETS) assert.equal(publicRowLimit(spec), COUNTED_ONLY.includes(spec.id) ? 0 : null, spec.id);
   for (const spec of DATASETS) assert.equal(spec.access === 'free', PUBLIC_ALL.includes(spec.id), spec.id);

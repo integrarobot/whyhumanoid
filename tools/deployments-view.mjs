@@ -110,7 +110,7 @@ export function renderHomeAdoption(cases, companies, snapshot) {
   return renderAdoptionSummary(cases, { home: true, snapshot, table });
 }
 
-export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '' }) {
+export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '' }) {
   const byStatus = statusCounts(cases);
   const sectors = sectorCounts(cases);
   const countries = countryCounts(cases);
@@ -120,12 +120,12 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
   return `${head}
 <p class="lede-2">We bring together <b>${records} public reports</b> covering <b>${cases.length} deployment cases</b> at ${organisations ?? 'many'} organisations. Several reports may follow the same case, from an announcement to a trial or operational use. Each case shows its current status: the one stated by its most recent dated report.</p>
 <p class="caveat">These cases offer a view of adoption; they do not cover the whole market. Reports are claims as their sources state them, not facts we have verified. Robot numbers are rarely disclosed, so we do not estimate a total fleet. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> to explore the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
-<nav class="views dc-jump" aria-label="On this page"><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
+<nav class="views dc-jump" aria-label="On this page">${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
 ${offer}
 ${renderAdoptionSummary(cases)}
 ${renderAgenteFramework()}
 ${safety ? `${safety}\n` : ''}${renderEconomics()}
-<section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
+${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
 <form class="dc-filters" id="dc-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Agility, BMW, Digit"></label>
 <label class="dcf"><span>Status</span><select name="status"><option value="">Any status</option>${byStatus.filter(([, n]) => n).map(([k, n]) => opt(k, STATUS_LABELS[k], n)).join('')}</select></label>
@@ -142,7 +142,9 @@ ${safety ? `${safety}\n` : ''}${renderEconomics()}
 <p class="meta">Public summaries, data as of ${esc(String(snapshot).slice(0, 10))}. Cases group the research team's claim-level records by its own deployment id: several sources about one deployment are one case.</p>`;
 }
 
-export function renderCasePage(c, links) {
+// historyLine: the public latest-update line and coverage label (tools/deployment-updates-view.mjs), or '' without the
+// public history snapshot.
+export function renderCasePage(c, links, { historyLine = '' } = {}) {
   return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
 <h1>${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
 <p class="lede">${statusBadge(c)} ${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : '(source date unknown)'}. ${esc(c.review.label)}.</p>${tieNote(c) ? `<p class="caveat">${esc(tieNote(c))}</p>` : ''}
@@ -157,7 +159,7 @@ export function renderCasePage(c, links) {
 <dt>Latest status</dt><dd>${esc(c.status.detail)} (${esc(c.status.label)}), as of ${esc(dayText(c.status.as_of))}</dd>
 <dt>Reported by</dt><dd>${esc(c.review.label)}</dd>
 <dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)}</dd>
-</dl></section>
+${historyLine}</dl></section>
 <section><h2>Sources</h2>${sourcesHtml(c)}<p class="key">Each source is a public document as recorded by the research team. Its claims are summarised above as a status, not quoted.</p></section>
 <section class="dc-paid"><h2>With the data subscription</h2><p>For this case: ${esc(PAID_CASE.join('; '))}. Missing information stays missing.</p></section>`;
 }

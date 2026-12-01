@@ -32,6 +32,7 @@ import { componentsModel, renderComponentsCategory, renderLockedPage, renderProd
 import { renderRobotHardware } from './robot-hardware-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
 import { casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
+import { caseHistoryLine, publicHistory, renderWhatChanged } from './deployment-updates-view.mjs';
 import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategory, renderNamedBy } from './integrators-view.mjs';
@@ -736,6 +737,14 @@ function safetyPages(model) {
   return out;
 }
 
+// Deployment case history (1 Dec 2026): "What changed" on /deployments/ and the latest-update line of each case page,
+// only from the public snapshot data/deployments/updates.json (tools/export-deployment-updates.mjs). Without it, the
+// pages are exactly as before: no block, no line, no extra asset.
+let historyCache;
+const historySnapshot = () => (historyCache ??= existsSync(new URL('data/deployments/updates.json', root)) ? read('data/deployments/updates.json') : null);
+const historyHead = () => `<link rel="stylesheet" href="/assets/deployment-updates.css?v=${assetVersion('assets/deployment-updates.css')}">\n`;
+const historyTail = () => `\n<script src="/assets/deployment-updates.js?v=${assetVersion('assets/deployment-updates.js')}" defer></script>`;
+
 // Robot economics guide and calculator (1 Dec 2026), on the Deployments category page only (tools/economics-view.mjs).
 const economicsHead = () => `<link rel="stylesheet" href="/assets/economics.css?v=${assetVersion('assets/economics.css')}">\n`;
 const economicsTail = () => `\n<script src="/assets/economics-core.js?v=${assetVersion('assets/economics-core.js')}" defer></script>\n<script src="/assets/economics.js?v=${assetVersion('assets/economics.js')}" defer></script>`;
@@ -744,18 +753,20 @@ function deploymentsCategory(model) {
   const body = renderDeploymentsCategory({
     cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
     head: categoryHead(c, model), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
+    whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}`, tail: `${deploymentsTail()}${economicsTail()}`,
+    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
   });
 }
 function casePages(model) {
   const out = new Map();
+  const history = historySnapshot() ? publicHistory(historySnapshot(), model.depPreview) : null;
   for (const k of model.cases) {
     const name = `${k.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Deployment case'}`;
     const body = `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, name]])}
 <article class="entity">
-${renderCasePage(k, model.caseLinks)}
+${renderCasePage(k, model.caseLinks, { historyLine: caseHistoryLine(historySnapshot(), history, k.id) })}
 ${offerLine()}
 <p class="meta">Public summary of ${k.records} Deployments record${k.records === 1 ? '' : 's'}, snapshot ${esc(String(model.depSnapshot).slice(0, 10))}. <a href="/deployments/">All cases</a>.</p>
 </article>`;
@@ -1194,6 +1205,8 @@ ${code(`# Tables and what your access reads from each\ncurl ${API_ORIGIN}/v1/dat
 <section id="mcp"><h2>MCP server</h2><p>A remote MCP server (Streamable HTTP) at <code>${esc(API_ORIGIN)}/mcp</code>, with read-only tools: <code>list_categories</code>, <code>search_catalogue</code>, <code>get_rows</code>, <code>get_atlas</code>, <code>get_relations</code>, <code>query_evidence</code> and <code>account_status</code>. Add it to any client that supports remote MCP servers with a custom header, for example in a JSON configuration:</p>
 ${code(`{\n  "mcpServers": {\n    "whyhumanoid": {\n      "type": "http",\n      "url": "${API_ORIGIN}/mcp",\n      "headers": { "Authorization": "Bearer YOUR_API_KEY" }\n    }\n  }\n}`)}
 <p>Leave out the header to use the public catalogue only. The exact place for this configuration depends on your client; check its documentation for "remote MCP server" or "HTTP transport". Using the MCP connection is subject to its <a href="/terms/">terms of use</a>.</p></section>
+<section id="case-history"><h2>Deployment case history</h2><p>Reviewed milestones of deployment cases are the table <code>deployment-updates</code>. Each milestone has a stable <code>update_id</code> (<code>du_</code> and 12 hex characters) and groups existing Deployments records by their <code>record_ids</code>. Two date bases stay apart: <code>basis=product</code> is when Why Humanoid? first published a product update (historical backfill never matches), and <code>basis=source</code> is the publication date of its sources, with their own precision. A month or a year is a period, so a source that only overlaps the edge of your range comes back with <code>"match": "uncertain"</code>. Filters: <code>deployment_id</code>, <code>change_type</code> (repeatable), <code>basis</code> with <code>from</code> and <code>to</code>, <code>include_uncertain</code>, <code>company</code>, <code>robot</code>, <code>sector</code>, <code>country</code>, <code>q</code> (MCP: <code>query</code>), <code>limit</code> (up to 100) and <code>offset</code>. A bad filter returns <code>invalid_filter</code>. Everyone reads the ids, change types, record ids, source dates, origin and publication time. Summaries, limitations, event dates and the case history (<code>history</code>, when you name one <code>deployment_id</code>) come with the subscription. A general <code>known_at</code> query is not supported.</p>
+${code(`# Public fields, newest source first\ncurl "${API_ORIGIN}/v1/datasets/deployment-updates/preview?basis=source&from=2025&to=2025-06"\n\n# Every field and one case's history (subscription)\ncurl "${API_ORIGIN}/v1/datasets/deployment-updates?deployment_id=DEPLOYMENT_ID" -H "Authorization: Bearer YOUR_API_KEY"\n\n# MCP: get_rows {"table":"deployment-updates","basis":"product"}`)}</section>
 <section id="evidence"><h2>Evidence checks</h2><p><a href="/evidence/">Run a source-linked evidence check</a>. POST a structured operation to <code>/v1/evidence/query</code>, or call MCP <code>query_evidence</code> with a <code>request</code> object. Example: <code>{&quot;operation&quot;:&quot;aggregate&quot;,&quot;metrics&quot;:[&quot;cases&quot;,&quot;records&quot;]}</code>. Read <a href="${esc(API_ORIGIN)}/v1/evidence/contract">the contract and current values</a> for allowed filters, dimensions and operations.</p><p>Cases are distinct deployment IDs; records are distinct evidence IDs. Latest means source publication time, never historical catalogue knowledge. Version transfer, dated delivery and autonomy, repeated task performance, and historical deployment knowledge return typed evidence gaps when the public projection cannot establish them. These checks always use public fields, including for subscribers. Unsupported requests return <code>not_evaluated</code>; no SQL or general free-text questions are accepted.</p></section><section id="cli"><h2>Command-line tool</h2><p>One JavaScript file with no dependencies (Node.js 18 or later). Read it before you run it: <a href="/agents/whyhumanoid.mjs">whyhumanoid.mjs</a>.</p>
 ${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHUMANOID_API_KEY=YOUR_API_KEY   # optional: public data needs no key\nnode whyhumanoid.mjs categories\nnode whyhumanoid.mjs search pallet --category deployments\nnode whyhumanoid.mjs rows deployments --limit 5\nnode whyhumanoid.mjs atlas reports\nnode whyhumanoid.mjs atlas simulators\nnode whyhumanoid.mjs account`)}
 <p>Output is JSON. Run <code>node whyhumanoid.mjs --help</code> for every option.</p></section>

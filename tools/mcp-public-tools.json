@@ -68,7 +68,7 @@
   {
     "name": "get_rows",
     "title": "Read rows of a table",
-    "description": "Rows of one table (ids from list_categories), in catalogue order, optionally filtered by text. Free tables return every field; Deployments and Components return every field with an active subscription and their public fields otherwise.",
+    "description": "Rows of one table (ids from list_categories), in catalogue order, optionally filtered by text. Free tables return every field; Deployments and Components return every field with an active subscription and their public fields otherwise. The table deployment-updates (deployment case history milestones) also takes the history filters deployment_id, change_type, basis with from and to, include_uncertain, company, robot, sector and country, the same as GET /v1/datasets/deployment-updates; they are ignored for every other table.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -93,6 +93,67 @@
           "minimum": 0,
           "maximum": 100000,
           "description": "Optional number of rows to skip before returning, from 0 to 100000; default 0"
+        },
+        "deployment_id": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "deployment-updates only: the milestones of one deployment case (its deployment_id); subscribers also get its case history"
+        },
+        "change_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 60
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "maxItems": 7
+            }
+          ],
+          "description": "deployment-updates only: one change type or a list (any of them matches): additional_evidence, documented_stage_change, new_task_or_expansion, additional_corroboration, reported_results, catalogue_correction, reported_pause_or_closure"
+        },
+        "basis": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "deployment-updates only: date basis for from and to, product (first publication on Why Humanoid?; historical backfill never matches) or source (source publication date)"
+        },
+        "from": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "deployment-updates only: start of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis"
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "deployment-updates only: end of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis"
+        },
+        "include_uncertain": {
+          "type": "boolean",
+          "description": "deployment-updates only: keep source dates that only partly overlap the range, marked match uncertain; default true"
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "deployment-updates only: organisation or maker named by the milestone records (public field values)"
+        },
+        "robot": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "deployment-updates only: robot model named by the milestone records (public field values)"
+        },
+        "sector": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "deployment-updates only: sector of the milestone records, as recorded"
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "deployment-updates only: deployment country of the milestone records, as recorded"
         }
       },
       "required": [
