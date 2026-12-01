@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261201-1903-botsdex-cinco-fichas-sincronizadas",
+  "tarea": "Añadir cinco fichas prioritarias, sincronizar tres cotizaciones autorizadas y coordinar la entrada por tareas",
+  "origen": "Javier",
+  "fecha": "2026-12-01T19:03:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude (implementación y publicación); Codex (maestro, sincronización y comprobación)",
+  "cambios": [
+    "A3 Ultra, GR-2, Walker X, Cruzr 1S y FlashBot Arm añadidos y publicados; catálogo de 218 fichas.",
+    "Tres cotizaciones calculadas de Aria, Optimus Gen 2 y Walker S1 actualizadas con autorización expresa.",
+    "Entrada de portada Explore by task publicada junto con Other Robots."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Cinco fichas",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/339"
+    },
+    {
+      "etiqueta": "Sincronización API/MCP",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46705904858"
+    },
+    {
+      "etiqueta": "Tres cotizaciones en web",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/341"
+    },
+    {
+      "etiqueta": "Entrada por tareas",
+      "url": "https://whyhumanoid.com/#explore-by-task"
+    }
+  ],
+  "despliegue": [
+    "Cinco fichas publicadas mediante PR 339; importación API/MCP 46705904858 verificada.",
+    "Tres cotizaciones en web mediante PR 341, merge 50604f0, CI 46708253774 y Pages 46709620671 correctos; producción comprobada.",
+    "Entrada por tareas publicada mediante PR 340, merge 87555e0 y Pages 46706995858 correctos."
+  ],
+  "verificaciones": [
+    "160 campos nuevos coinciden con la relectura nativa del maestro.",
+    "218 registros de API y MCP coinciden; los únicos cambios previos son las tres cotizaciones autorizadas.",
+    "Cinco perfiles comprobados en cuatro tamaños; seis recorridos por tareas comprobados en móvil, escritorio y sin JavaScript.",
+    "JSON público idéntico al candidato revisado; las tres cifras coinciden en catálogo, portada y API/MCP."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las fichas mediante el flujo habitual de actualización del maestro."
+}
