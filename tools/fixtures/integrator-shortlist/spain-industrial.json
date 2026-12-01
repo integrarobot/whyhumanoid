@@ -111,6 +111,17 @@
    "services": "",
    "catalog_status": "Requested specialist exception; exclude from validated humanoid-provider counts",
    "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_theta",
+   "name": "Synthetic Theta Roadmap",
+   "roles": "System integration",
+   "service_coverage": "Spain",
+   "evidenced_location": "",
+   "humanoid_platforms": "Unitree G1 evaluated; humanoid support on the roadmap",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
   }
  ],
  "capabilities": [
@@ -317,6 +328,23 @@
    "SOURCE LOCATOR": "Synthetic page, section 1",
    "CHECKED AT": "2026-11-30",
    "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_theta_integration",
+   "PROVIDER ID": "int_synth_theta",
+   "SERVICE": "integration",
+   "TASK": "part_handling",
+   "PLATFORM": "Unitree G1 on the roadmap",
+   "SERVICE TERRITORY": "Spain",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "provider_documented",
+   "STATEMENT": "Integrates cobots; humanoids on the roadmap.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_theta_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
   }
  ],
  "projects": [
@@ -380,6 +408,10 @@
    [
     "int_synth_epsilon",
     "territory"
+   ],
+   [
+    "int_synth_theta",
+    "platform"
    ]
   ],
   "excluded": [

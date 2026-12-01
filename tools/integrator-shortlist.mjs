@@ -7,8 +7,10 @@
 // Rules this code keeps:
 // - Gates before comparison. A provider that fails or leaves a critical gate unknown is not an option until resolved.
 // - Coverage comes only from service-territory statements (a capability's SERVICE TERRITORY, or the catalogue's SERVICE
-//   COVERAGE cell) that name the site's country. A headquarters never establishes coverage. A regional or worldwide
-//   statement is not coverage of the site's country: it is a question to resolve with a source.
+//   COVERAGE cell) that name the site's country as a service territory. A headquarters never establishes coverage, and
+//   a documented case, project or demonstration in a country ("China: documented case only") is a case, not service
+//   eligibility. A regional or worldwide statement is a question to resolve with a source.
+// - A platform mentioned with a roadmap, evaluation, reference-only or retirement qualifier is not compatibility.
 // - A specialist complements a lead unless the evidence shows it leads. CA3 and providers with unconfirmed humanoid
 //   scope are never options.
 // - A project shared by several providers is one project: counted once, and two options that share it are not
@@ -27,9 +29,9 @@
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BROAD_TERRITORIES, CATALOG_STATUS, TERRITORIES, platformsOf, tagsOf, territoriesOfStatement } from '../server/src/integrators/catalogue.js';
+import { BROAD_TERRITORIES, CATALOG_STATUS, TERRITORIES, confirmedPlatformsOf, serviceTagsOf, serviceTerritoriesOf, tagsOf, territoriesOfStatement } from '../server/src/integrators/catalogue.js';
 import {
-  CAPABILITIES_TAB, CAPABILITY_HEADERS, EVIDENCE_STAGES, PARTICIPANT_ROLES, PROJECTS_TAB, PROJECT_HEADERS, PROJECT_STAGES, TASKS,
+  CAPABILITIES_TAB, CAPABILITY_HEADERS, EVIDENCE_STAGES, PROJECTS_TAB, PROJECT_HEADERS, TASKS,
   publicCapability, publicProject, readIntegratorEvidence,
 } from '../server/src/integrators/evidence.js';
 
@@ -48,6 +50,7 @@ export function providersFromAtlas(atlas) {
 }
 function providerFromFixture(r) {
   const fields = {
+    canonical_name: r.name,
     roles: r.roles ?? '', service_coverage: r.service_coverage ?? 'Not established in reviewed sources',
     evidenced_location: r.evidenced_location ?? '', humanoid_platforms: r.humanoid_platforms ?? '', services: r.services ?? '',
     support: r.support ?? '', teleoperation_and_data: '', delivery_model: '', sectors: '', pricing: r.pricing ?? 'Not published in reviewed sources',
@@ -68,7 +71,8 @@ export function loadFixture(fx) {
     [PROJECTS_TAB]: tabFromObjects(PROJECT_HEADERS, fx.projects ?? []),
   };
   const read = readIntegratorEvidence(values, providers.map((p) => p.id));
-  return { providers, capabilities: read.capabilities.map(publicCapability), projects: read.projects.map(publicProject), problems: read.problems };
+  const capabilities = read.capabilities.map(publicCapability).map((c) => ({ ...c, services: serviceTagsOf(c) }));
+  return { providers, capabilities, projects: read.projects.map(publicProject), problems: read.problems };
 }
 
 // ---- case validation
@@ -94,13 +98,14 @@ export function caseProblems(c) {
 const capsOf = (id, caps) => caps.filter((c) => c.provider_id === id);
 const projectsOf = (id, projects) => projects.filter((p) => p.participants.some((x) => x.provider_id === id));
 const roleIn = (id, p) => p.participants.find((x) => x.provider_id === id)?.role;
-const roleKind = (role) => PARTICIPANT_ROLES[role]?.kind;
+const kindIn = (id, p) => p.participants.find((x) => x.provider_id === id)?.kind ?? null;
+const capServices = (x) => x.services ?? serviceTagsOf(x);
 
 function roleGate(p, caps, projects, c, prereq) {
   if (prereq || c.scope === 'specialist') return { result: 'not_required', note: prereq ? 'Prerequisite work: any delivery role.' : 'The client leads integration; specialists qualify.' };
-  const leadCaps = caps.filter((x) => x.delivery === 'lead_integration' || x.delivery === 'oem_led');
-  const leadProjects = projects.filter((x) => ['lead', 'oem'].includes(roleKind(roleIn(p.id, x))));
-  const taskProjectsAsSpecialist = projects.filter((x) => x.tasks.includes(c.task) && roleKind(roleIn(p.id, x)) === 'specialist' && x.participants.some((y) => y.provider_id !== p.id && y.role === 'lead_integrator'));
+  const leadCaps = caps.filter((x) => x.delivery_kind === 'lead' || x.delivery_kind === 'oem');
+  const leadProjects = projects.filter((x) => ['lead', 'oem'].includes(kindIn(p.id, x)));
+  const taskProjectsAsSpecialist = projects.filter((x) => x.tasks.includes(c.task) && kindIn(p.id, x) === 'specialist' && x.participants.some((y) => y.provider_id !== p.id && y.kind === 'lead'));
   if (leadCaps.length && !leadProjects.length && taskProjectsAsSpecialist.length) {
     return { result: 'conflict', note: `Offers to lead (${leadCaps.map((x) => x.id).join(', ')}), but its documented project for this task shows it as a specialist under another lead (${taskProjectsAsSpecialist.map((x) => x.id).join(', ')}). Resolve with a source before treating it as an option.` };
   }
@@ -108,20 +113,23 @@ function roleGate(p, caps, projects, c, prereq) {
   const documented = leadCaps.filter((x) => x.evidence_stage !== 'offered');
   if (documented.length) return { result: 'pass', strength: 'documented', note: `Lead or OEM-led delivery ${documented.map((x) => `${x.id} (${EVIDENCE_STAGES[x.evidence_stage].label})`).join(', ')}.` };
   if (leadCaps.length) return { result: 'pass', strength: 'offered', note: `Lead delivery offered only (${leadCaps.map((x) => x.id).join(', ')}).` };
-  const specialist = caps.some((x) => x.delivery === 'specialist') || projects.some((x) => roleKind(roleIn(p.id, x)) === 'specialist');
+  const specialist = caps.some((x) => x.delivery_kind === 'specialist') || projects.some((x) => kindIn(p.id, x) === 'specialist');
   if (specialist) return { result: 'fail', complement: true, note: 'Specialist evidence only: a complement to a lead, not an option to lead.' };
+  if ((p.tags?.roles ?? []).includes('integration')) return { result: 'pass', strength: 'offered', note: `The catalogue Roles cell states integration (“${p.fields.roles}”); no linked statement documents it.` };
   return { result: 'unknown', note: 'No linked source establishes who leads delivery.' };
 }
 
 function territoryGate(p, caps, c, services) {
   const site = c.site.territory;
   const relevant = caps.filter((x) => !services.length || services.includes(x.service));
-  const fromCaps = relevant.map((x) => ({ id: x.id, territories: territoriesOfStatement(x.service_territory), text: x.service_territory })).filter((x) => x.text);
+  const fromCaps = relevant.map((x) => ({ id: x.id, service: serviceTerritoriesOf(x.service_territory), named: territoriesOfStatement(x.service_territory), text: x.service_territory })).filter((x) => x.text);
   const cell = p.fields.service_coverage;
-  const cellTerr = territoriesOfStatement(cell);
-  const named = [...fromCaps.filter((x) => x.territories.includes(site)).map((x) => `${x.id}: “${x.text}”`), ...(cellTerr.includes(site) ? [`catalogue coverage: “${cell}”`] : [])];
-  if (named.length) return { result: 'pass', strength: fromCaps.some((x) => x.territories.includes(site)) ? 'capability' : 'catalogue', note: `Site country named: ${named.join('; ')}.` };
-  const broad = [...fromCaps.flatMap((x) => x.territories), ...cellTerr].filter((t) => BROAD_TERRITORIES.includes(t));
+  const cellService = serviceTerritoriesOf(cell);
+  const cellNamed = territoriesOfStatement(cell);
+  const named = [...fromCaps.filter((x) => x.service.includes(site)).map((x) => `${x.id}: “${x.text}”`), ...(cellService.includes(site) ? [`catalogue coverage: “${cell}”`] : [])];
+  if (named.length) return { result: 'pass', strength: fromCaps.some((x) => x.service.includes(site)) ? 'capability' : 'catalogue', note: `Site country named as a service territory: ${named.join('; ')}.` };
+  if ([...fromCaps.flatMap((x) => x.named), ...cellNamed].includes(site)) return { result: 'unknown', note: 'The site country is named only for a documented case, project, demonstration or distribution agreement: a case, not service eligibility. Confirm service coverage with a source.' };
+  const broad = [...fromCaps.flatMap((x) => x.service), ...cellService].filter((t) => BROAD_TERRITORIES.includes(t));
   if (broad.length) return { result: 'unknown', note: `Only a regional or worldwide statement (${[...new Set(broad)].join(', ')}); confirm coverage of the site's country with a source.` };
   const hq = p.fields.evidenced_location ? ` Location recorded (${p.fields.evidenced_location}) is not coverage.` : '';
   return { result: 'unknown', note: `No source names the site's country as a service territory.${hq}` };
@@ -130,14 +138,14 @@ function territoryGate(p, caps, c, services) {
 function platformGate(p, caps, projects, c, prereq) {
   const required = c.platforms?.required ?? [];
   if (prereq || !required.length) return { result: 'not_required', note: prereq ? 'Prerequisite work: no platform commitment.' : 'Platform open.' };
-  const named = new Set([...(p.tags?.platforms ?? []), ...caps.flatMap((x) => platformsOf(x.platform)), ...projects.flatMap((x) => platformsOf(x.platforms))]);
+  const named = new Set([...confirmedPlatformsOf(p.fields.humanoid_platforms), ...caps.flatMap((x) => confirmedPlatformsOf(x.platform)), ...projects.flatMap((x) => confirmedPlatformsOf(x.platforms))]);
   const hit = required.filter((r) => named.has(r));
-  if (hit.length) return { result: 'pass', note: `Names ${hit.join(', ')} in its sources. Named is not integrated: check the stage.` };
-  return { result: 'unknown', note: `No source names ${required.join(' or ')}.` };
+  if (hit.length) return { result: 'pass', note: `Names ${hit.join(', ')} in its sources without a roadmap or evaluation qualifier. Named is not integrated: check the stage.` };
+  return { result: 'unknown', note: `No source names ${required.join(' or ')} without a roadmap, evaluation, reference-only or retirement qualifier.` };
 }
 
 function servicesGate(p, caps, services) {
-  const covered = services.filter((s) => caps.some((x) => x.service === s) || (p.tags?.services ?? []).includes(s));
+  const covered = services.filter((s) => caps.some((x) => capServices(x).includes(s)) || (p.tags?.services ?? []).includes(s));
   const missing = services.filter((s) => !covered.includes(s));
   if (!services.length) return { result: 'not_required', covered, missing };
   if (!covered.length) return { result: 'fail', covered, missing, note: `States none of ${services.join(', ')}.` };
@@ -159,7 +167,7 @@ function confidence(g, caps, cases, c, prereq, services) {
   if (g.role.strength === 'offered') lower('low', 'Lead delivery is only offered, not documented.');
   if (g.territory.strength === 'catalogue') lower('medium', 'Coverage comes from the catalogue cell, not from a source for this service.');
   if (g.services.result === 'partial') lower('medium', `Services not stated: ${g.services.missing.join(', ')}.`);
-  const taskCaps = prereq ? caps.filter((x) => services.includes(x.service)) : caps.filter((x) => x.tasks.includes(c.task));
+  const taskCaps = prereq ? caps.filter((x) => capServices(x).some((s) => services.includes(s))) : caps.filter((x) => x.tasks.includes(c.task));
   const bestCap = Math.max(-1, ...taskCaps.map((x) => STAGE_RANK[x.evidence_stage]));
   const bestCase = Math.max(-1, ...cases.map((x) => PROJECT_RANK[x.stage]));
   if (bestCase >= PROJECT_RANK.pilot || bestCap >= STAGE_RANK.partner_documented) reasons.push('Task documented at pilot or deployment, or by a partner or customer.');
@@ -270,7 +278,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
       c = fx.case;
     } else if (arg('--case')) {
       const atlas = JSON.parse(readFileSync(new URL('../data/integrators/atlas.json', import.meta.url), 'utf8'));
-      const caps = atlas.providers.flatMap((p) => (p.capabilities ?? []).map(({ territories, platforms, ...x }) => x));
+      const caps = atlas.providers.flatMap((p) => p.capabilities ?? []);
       inputs = { providers: providersFromAtlas(atlas), capabilities: caps, projects: atlas.projects.filter((p) => p.dossier).map((p) => ({ id: p.dossier.evidence_id, ...p.dossier })) };
       c = JSON.parse(readFileSync(arg('--case'), 'utf8'));
     } else {

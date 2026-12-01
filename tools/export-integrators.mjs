@@ -21,11 +21,11 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import {
-  COVERAGE_FIELDS, FIELD_LABELS, INTEGRATOR_FIELDS, NO_PLATFORM, NO_TERRITORY, PLATFORMS, REGIONS, ROLE_CLASSES, SECTORS,
-  SERVICE_CLASSES, STATUS_CLASSES, TERRITORIES, displayName, isUnknown, platformsOf, regionsOf, sourceUrls, statusClass,
-  tagsOf, territoriesOfStatement,
+  COVERAGE_FIELDS, FIELD_LABELS, INTEGRATOR_FIELDS, NO_PLATFORM, NO_TERRITORY, PLATFORMS, PRICE_KINDS, REGIONS, ROLE_CLASSES,
+  SECTORS, SERVICE_CLASSES, STATUS_CLASSES, TERRITORIES, confirmedPlatformsOf, displayName, isUnknown, priceKindsOf,
+  regionsOf, serviceTagsOf, sourceUrls, statusClass, tagsOf, territoriesOfStatement,
 } from '../server/src/integrators/catalogue.js';
-import { DELIVERY_KINDS, PARTICIPANT_ROLES, PROJECT_STAGES, TASKS, evidenceSnapshotProblems, evidenceVocab, kindOfDelivery } from '../server/src/integrators/evidence.js';
+import { DELIVERY_KINDS, PROJECT_STAGES, TASKS, evidenceSnapshotProblems, evidenceVocab } from '../server/src/integrators/evidence.js';
 import { readEvidenceSnapshot } from './export-integrator-evidence.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -113,23 +113,30 @@ export function buildAtlas({ evidence, review: reviewOverride } = {}) {
   }
   const legacyNames = new Map(projects.map((p) => [normName(p.name), p.id]));
   for (const p of evProjects) if (!linkedTo.has(p.id) && legacyNames.has(normName(p.name))) problems.push(`${p.id} has the name of reviewed project ${legacyNames.get(normName(p.name))}: link it in project_links instead of listing it twice`);
-  const roleLabel = (id) => PARTICIPANT_ROLES[id]?.label ?? id;
-  const dossier = (p) => { const { id, ...d } = p; return { evidence_id: id, ...d }; };
+  // Who reports each dossier: the evidence stage of the participants' capability statements that cite one of its sources.
+  const dossier = (p) => {
+    const { id, ...d } = p;
+    const urls = new Set(p.sources.map((x) => x.url));
+    // An offer citing the same page does not report the project.
+    const reported = caps.filter((c) => c.evidence_stage !== 'offered' && urls.has(c.source.url) && p.participants.some((x) => x.provider_id === c.provider_id))
+      .map((c) => ({ provider_id: c.provider_id, capability_id: c.id, evidence_stage: c.evidence_stage }));
+    return { evidence_id: id, ...d, reported };
+  };
   for (const pr of projects) {
     const projId = Object.entries(links).find(([legacy]) => legacy === pr.id)?.[1];
     const ep = projId ? evById.get(projId) : null;
     pr.dossier = ep ? dossier(ep) : null;
-    if (ep) for (const x of ep.participants) if (!pr.providers.some((y) => y.id === x.provider_id)) pr.providers.push({ id: x.provider_id, role: roleLabel(x.role) });
+    if (ep) for (const x of ep.participants) if (!pr.providers.some((y) => y.id === x.provider_id)) pr.providers.push({ id: x.provider_id, role: x.role });
   }
   for (const ep of evProjects) {
     if (linkedTo.has(ep.id)) continue;
     projects.push({
       id: ep.id, name: ep.name, type: 'linked', type_label: PROJECT_STAGES[ep.stage]?.label ?? ep.stage, summary: null,
-      providers: ep.participants.map((x) => ({ id: x.provider_id, role: roleLabel(x.role) })),
+      providers: ep.participants.map((x) => ({ id: x.provider_id, role: x.role })),
       results_note: null, results: [], deployment_case: null, dossier: dossier(ep),
     });
   }
-  const projectRoleKinds = (id) => projects.flatMap((pr) => (pr.dossier?.participants ?? []).filter((x) => x.provider_id === id).map((x) => PARTICIPANT_ROLES[x.role]?.kind)).filter(Boolean);
+  const projectRoleKinds = (id) => projects.flatMap((pr) => (pr.dossier?.participants ?? []).filter((x) => x.provider_id === id).map((x) => x.kind)).filter(Boolean);
   const projectTasks = (id) => projects.flatMap((pr) => (pr.dossier?.participants ?? []).some((x) => x.provider_id === id) ? pr.dossier.tasks : []);
 
   const providers = rows.map((r) => {
@@ -141,13 +148,19 @@ export function buildAtlas({ evidence, review: reviewOverride } = {}) {
     if (rv && !g) problems.push(`${id}: unknown evidence group ${rv.group}`);
     if (g && g.status !== status) problems.push(`${id}: evidence group ${g.id} is for ${g.status} records, the sheet says ${status}`);
     if (rv && !String(r.evidence_stage).includes(rv.basis)) problems.push(`${id}: basis "${rv.basis}" is not in its evidence stage`);
-    const own = caps.filter((c) => c.provider_id === id).map((c) => ({ ...c, territories: territoriesOfStatement(c.service_territory), platforms: platformsOf(c.platform) }));
+    // Per statement: territories named (descriptive), confirmed platforms (no roadmap or evaluation qualifier) and the
+    // catalogue's service tags read from its words.
+    const own = caps.filter((c) => c.provider_id === id).map((c) => ({ ...c, territories: territoriesOfStatement(c.service_territory), platforms: confirmedPlatformsOf(c.platform), services: serviceTagsOf(c) }));
     const tags = tagsOf(r);
-    tags.tasks = union(own.flatMap((c) => c.tasks), projectTasks(id)).filter((t) => TASKS[t]).sort((a, b) => Object.keys(TASKS).indexOf(a) - Object.keys(TASKS).indexOf(b));
-    tags.delivery = union(own.map((c) => kindOfDelivery(c.delivery)).filter(Boolean), projectRoleKinds(id)).sort((a, b) => Object.keys(DELIVERY_KINDS).indexOf(a) - Object.keys(DELIVERY_KINDS).indexOf(b));
+    const taskOrder = (a, b) => Object.keys(TASKS).indexOf(a) - Object.keys(TASKS).indexOf(b);
+    // Documented: in a project dossier or a statement beyond an offer. Offered: named only in an offer.
+    tags.tasks = union(own.filter((c) => c.evidence_stage !== 'offered').flatMap((c) => c.tasks), projectTasks(id)).filter((t) => TASKS[t]).sort(taskOrder);
+    tags.tasks_offered = union(own.filter((c) => c.evidence_stage === 'offered').flatMap((c) => c.tasks)).filter((t) => TASKS[t] && !tags.tasks.includes(t)).sort(taskOrder);
+    tags.delivery = union(own.map((c) => c.delivery_kind).filter(Boolean), projectRoleKinds(id)).sort((a, b) => Object.keys(DELIVERY_KINDS).indexOf(a) - Object.keys(DELIVERY_KINDS).indexOf(b));
     tags.capability_territories = union(own.flatMap((c) => c.territories));
     tags.capability_platforms = union(own.flatMap((c) => c.platforms));
     tags.regions = regionsOf(union(tags.territories, tags.capability_territories));
+    tags.price_kinds = priceKindsOf(r.pricing);
     const robots = [...(providerRobots.get(id) ?? []), ...tags.platforms.filter((t) => tagRobots.has(t)).map((t) => ({ ...tagRobots.get(t), excerpt: null }))];
     return {
       id, sheet_row: r._row, name: r.name, display_name: displayName(r), url: r.url, status, group: rv?.group ?? null,
@@ -179,6 +192,8 @@ export function buildAtlas({ evidence, review: reviewOverride } = {}) {
       tasks: count(humanoid, 'tasks', Object.entries(TASKS).map(([tid, t]) => ({ id: tid, label: t.label }))),
       delivery: count(humanoid, 'delivery', Object.entries(DELIVERY_KINDS).map(([kid, label]) => ({ id: kid, label }))),
       regions: count(humanoid, 'regions', REGIONS),
+      price_kinds: count(providers, 'price_kinds', PRICE_KINDS),
+      priced: providers.filter((p) => p.tags.price_kinds.length).length,
       corroborated_projects: projects.filter((p) => p.type === 'customer_project').length,
       roles: count(humanoid, 'roles', ROLE_CLASSES),
       services: count(humanoid, 'services', SERVICE_CLASSES),
@@ -194,6 +209,7 @@ export function buildAtlas({ evidence, review: reviewOverride } = {}) {
       sectors: SECTORS.map(({ id, label }) => ({ id, label })),
       territories: [...TERRITORIES.map(({ id, label }) => ({ id, label })), NO_TERRITORY],
       regions: REGIONS.map(({ id, label, territories }) => ({ id, label, territories })),
+      price_kinds: PRICE_KINDS.map(({ id, label }) => ({ id, label })),
       tasks: Object.entries(TASKS).map(([tid, t]) => ({ id: tid, label: t.label, definition: t.definition })),
       delivery: Object.entries(DELIVERY_KINDS).map(([kid, label]) => ({ id: kid, label })),
       evidence: evidenceVocab(),

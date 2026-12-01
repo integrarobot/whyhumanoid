@@ -2,22 +2,22 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-01T00:00:00.000Z",
+ "exported_at": "2026-12-01T12:18:51.000Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
    "Integrator Projects"
   ],
   "present": {
-   "capabilities": false,
-   "projects": false
+   "capabilities": true,
+   "projects": true
   }
  },
  "counts": {
-  "capabilities": 0,
-  "projects": 0,
-  "providers_with_capabilities": 0,
-  "providers_in_projects": 0
+  "capabilities": 82,
+  "projects": 19,
+  "providers_with_capabilities": 60,
+  "providers_in_projects": 17
  },
  "vocab": {
   "evidence_stages": [
@@ -69,74 +69,6 @@
     "note": "Stated as deployed in operation. Scale and duration as the sources state."
    }
   ],
-  "services": [
-   {
-    "id": "assessment",
-    "label": "Assessment and selection"
-   },
-   {
-    "id": "design",
-    "label": "Solution and workflow design"
-   },
-   {
-    "id": "integration",
-    "label": "Integration and commissioning"
-   },
-   {
-    "id": "software",
-    "label": "Software and AI development"
-   },
-   {
-    "id": "teleoperation",
-    "label": "Teleoperation and data collection"
-   },
-   {
-    "id": "pilots",
-    "label": "Pilots and proofs of concept"
-   },
-   {
-    "id": "safety",
-    "label": "Safety integration or assessment"
-   },
-   {
-    "id": "training",
-    "label": "Training of people"
-   },
-   {
-    "id": "support",
-    "label": "Maintenance and support"
-   },
-   {
-    "id": "operations",
-    "label": "Operated service"
-   },
-   {
-    "id": "distribution",
-    "label": "Distribution and supply"
-   }
-  ],
-  "delivery_modes": [
-   {
-    "id": "lead_integration",
-    "label": "Lead or system integration",
-    "note": "The provider leads the integration at the customer site."
-   },
-   {
-    "id": "oem_led",
-    "label": "OEM-led delivery",
-    "note": "Delivered by the robot maker or under its programme."
-   },
-   {
-    "id": "specialist",
-    "label": "Specialist",
-    "note": "One part of the work (software, safety, data, training or support). Complements a lead."
-   },
-   {
-    "id": "not_established",
-    "label": "Not established",
-    "note": "The source does not say who leads."
-   }
-  ],
   "delivery_kinds": [
    {
     "id": "lead",
@@ -155,22 +87,27 @@
    {
     "id": "part_handling",
     "label": "Part and material handling",
-    "definition": "Picking, placing, loading or transferring parts or materials between stations."
+    "definition": "Picking up, feeding, loading or placing parts and materials at stations or fixtures."
    },
    {
     "id": "machine_tending",
-    "label": "Machine tending",
-    "definition": "Loading and unloading machines."
+    "label": "Machine and station tending",
+    "definition": "Loading and unloading machines or test stations."
    },
    {
     "id": "tote_handling",
-    "label": "Tote and case handling",
-    "definition": "Moving totes, bins or cases in warehouses and logistics."
+    "label": "Tote, bin and parcel handling",
+    "definition": "Moving totes, bins, cartons or parcels in warehouses and logistics."
+   },
+   {
+    "id": "picking",
+    "label": "Picking",
+    "definition": "Picking items for orders or replenishment."
    },
    {
     "id": "kitting_packing",
-    "label": "Kitting and packing",
-    "definition": "Assembling kits, packing or sorting items."
+    "label": "Kitting, packing and sorting",
+    "definition": "Assembling kits, packing, sorting or palletising."
    },
    {
     "id": "assembly",
@@ -190,12 +127,12 @@
    {
     "id": "guidance_reception",
     "label": "Guidance and reception",
-    "definition": "Visitor guidance, reception and customer interaction."
+    "definition": "Visitor guidance, reception, guest and customer interaction."
    },
    {
     "id": "data_collection",
     "label": "Data collection and teleoperation",
-    "definition": "Teleoperated work or demonstrations recorded for robot learning."
+    "definition": "Teleoperated work or data recorded for robot learning."
    },
    {
     "id": "research_education",
@@ -204,58 +141,2555 @@
    },
    {
     "id": "events",
-    "label": "Events and demonstrations",
-    "definition": "Shows, events and public demonstrations."
-   }
-  ],
-  "participant_roles": [
-   {
-    "id": "lead_integrator",
-    "label": "Lead integrator",
-    "kind": "lead"
-   },
-   {
-    "id": "oem_delivery",
-    "label": "OEM delivery",
-    "kind": "oem"
-   },
-   {
-    "id": "specialist_software",
-    "label": "Specialist: software and AI",
-    "kind": "specialist"
-   },
-   {
-    "id": "specialist_safety",
-    "label": "Specialist: safety",
-    "kind": "specialist"
-   },
-   {
-    "id": "specialist_data",
-    "label": "Specialist: teleoperation and data",
-    "kind": "specialist"
-   },
-   {
-    "id": "specialist_training_support",
-    "label": "Specialist: training and support",
-    "kind": "specialist"
-   },
-   {
-    "id": "distribution",
-    "label": "Distribution and supply",
-    "kind": "specialist"
-   },
-   {
-    "id": "research_partner",
-    "label": "Research partner",
-    "kind": "specialist"
-   },
-   {
-    "id": "operator",
-    "label": "Operator of the robot",
-    "kind": "specialist"
+    "label": "Events and performances",
+    "definition": "Shows, events and choreography."
    }
   ]
  },
- "capabilities": [],
- "projects": []
+ "capabilities": [
+  {
+   "id": "cap_1x_dynamics_services",
+   "provider_id": "int_1x_dynamics",
+   "service": "Service scope",
+   "task": "Research; demonstrations; business services",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree G1/H2; AGIBOT and EngineAI sourcing subject to availability",
+   "service_territory": "Florida operation in development; broader site coverage not established",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Diagnostics, maintenance and repair being developed",
+   "evidence_stage": "offered",
+   "statement": "Selection; setup; software/hardware adaptation; operator training",
+   "source": {
+    "url": "https://1xdynamics.com/",
+    "locator": "Home, Florida Service Operations and capabilities in development"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "No affiliation with manufacturer 1X is established. Platform listings do not establish authorised supply, operational readiness or completed customer work."
+  },
+  {
+   "id": "cap_accenture_services",
+   "provider_id": "int_accenture",
+   "service": "Service scope",
+   "task": "Warehousing; logistics; industrial operations",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "Humanoid manufacturer/model not disclosed in reviewed announcement",
+   "service_territory": "Germany evidenced by named humanoid pilot; wider delivery scope to confirm",
+   "delivery": "Enterprise integration and pilot project",
+   "delivery_kind": "lead",
+   "interfaces": "Robot Brain; Physical AI Orchestrator; NVIDIA Omniverse/Mega/Metropolis; SAP EWM interface",
+   "support": "Project delivery described; humanoid-specific SLA not published",
+   "evidence_stage": "offered",
+   "statement": "Robot intelligence; operational framework; digital-twin training; warehouse workflow integration with SAP",
+   "source": {
+    "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Manufacturer not named. Autonomous inspections are partner-reported; no audited uptime, throughput, fleet size or recurring production status. SAP integration should not be attributed solely to Accenture."
+  },
+  {
+   "id": "cap_agibot_agibot_longcheer_nanchang",
+   "provider_id": "int_agibot",
+   "service": "Robot perception/control and joint line integration",
+   "task": "Load/unload tablet testing stations, transfer and sort units",
+   "tasks": [
+    "part_handling",
+    "machine_tending",
+    "kitting_packing",
+    "transport"
+   ],
+   "platform": "AGIBOT G2, wheeled humanoid",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "pilot",
+   "delivery_kind": "lead",
+   "interfaces": "AGIBOT perception, planning and task stack",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "customer_documented",
+   "statement": "Longcheer Nanchang G2 tablet-line validation: Load/unload tablet testing stations, transfer and sort units",
+   "source": {
+    "url": "https://www.longcheer.com/en/col76/281.html",
+    "locator": "Longcheer recap, 6 Days 64 Hours and co-development account"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "64 hours is the programme observation window, not 64 uninterrupted hours per robot. Performance remains a project-party claim"
+  },
+  {
+   "id": "cap_agibot_pia_joyson_safety",
+   "provider_id": "int_agibot",
+   "service": "Joint-platform technology partner",
+   "task": "Feed retractor housings",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "I-Bot 2.0",
+   "service_territory": "Not established in reviewed sources: documented project only; wider service territory requires confirmation",
+   "delivery": "trial",
+   "delivery_kind": "specialist",
+   "interfaces": "AGIBOT perception, planning and task stack",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Joyson Safety I-Bot pre-operational trial: Feed retractor housings",
+   "source": {
+    "url": "https://www.piagroup.com/en/automation/embodied-ai-humanoid-robotics/",
+    "locator": "Timeline, December 2025"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Provider-reported pre-operational work. Country and exact factory site must be confirmed"
+  },
+  {
+   "id": "cap_agibot_pia_siemens_amberg",
+   "provider_id": "int_agibot",
+   "service": "Hardware supplier and technology partner",
+   "task": "Move bins, feed connector contacts/plastic housings and return empty bins",
+   "tasks": [
+    "part_handling",
+    "tote_handling"
+   ],
+   "platform": "I-Bot 2.0, hardware supplied by AGIBOT",
+   "service_territory": "Germany: documented project only; wider service territory requires confirmation",
+   "delivery": "pilot",
+   "delivery_kind": "specialist",
+   "interfaces": "AGIBOT perception, planning and task stack",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Siemens Amberg relay-line proof of concept: Move bins, feed connector contacts/plastic housings and return empty bins",
+   "source": {
+    "url": "https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/",
+    "locator": "Process stability takes priority; Feedback from the plant and next steps"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "PIA-reported pilot; sustained production stability and customer acceptance data not published"
+  },
+  {
+   "id": "cap_agibot_services",
+   "provider_id": "int_agibot",
+   "service": "Service scope",
+   "task": "Consumer electronics; manufacturing",
+   "tasks": [],
+   "platform": "AGIBOT G2 (wheeled)",
+   "service_territory": "China: documented Longcheer Nanchang case; other territories require project confirmation",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "AGIBOT perception, planning and task stack",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Testing-station loading/unloading; perception; line integration",
+   "source": {
+    "url": "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60",
+    "locator": "Longcheer 2026-04-15 co-development; six-day validation recap"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Task counts, output units and robot-hours have different denominators. A live-line validation window is not proof of indefinite unattended production."
+  },
+  {
+   "id": "cap_agility_robotics_gxo_agility_flowery_branch",
+   "provider_id": "int_agility_robotics",
+   "service": "OEM-led robot, orchestration and deployment",
+   "task": "Transfer totes between existing warehouse automation",
+   "tasks": [
+    "tote_handling",
+    "transport"
+   ],
+   "platform": "Digit",
+   "service_territory": "United States: documented project only; wider service territory requires confirmation",
+   "delivery": "deployment",
+   "delivery_kind": "oem",
+   "interfaces": "Agility Arc",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "customer_documented",
+   "statement": "GXO Flowery Branch Digit commercial deployment: Transfer totes between existing warehouse automation",
+   "source": {
+    "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics/",
+    "locator": "2024 agreement, Flowery Branch; 2026 expansion announcement"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "One existing customer project; future sites/capacity do not count as deployed units"
+  },
+  {
+   "id": "cap_agility_robotics_services",
+   "provider_id": "int_agility_robotics",
+   "service": "Service scope",
+   "task": "Logistics; warehouses",
+   "tasks": [],
+   "platform": "Digit",
+   "service_territory": "United States: documented Flowery Branch deployment; NC/TN expansion announced for 2027",
+   "delivery": "Multi-year Robots-as-a-Service agreement",
+   "delivery_kind": null,
+   "interfaces": "Agility Arc",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Tote-transfer integration; fleet orchestration; commissioning; lifecycle service",
+   "source": {
+    "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics/",
+    "locator": "GXO, 2024 multi-year RaaS; 2026-10-26 expansion"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "OEM-led delivery on Digit, not platform-independent integration. 2027 expansion and capacity targets are not current deployed fleet."
+  },
+  {
+   "id": "cap_amerevo_services",
+   "provider_id": "int_amerevo",
+   "service": "Service scope",
+   "task": "Hospitality; logistics; industry; retail; offices",
+   "tasks": [],
+   "platform": "Not established in reviewed sources",
+   "service_territory": "Spain (company statement)",
+   "delivery": "Purchase; rental; custom development",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Remote and on-site support; maintenance options",
+   "evidence_stage": "offered",
+   "statement": "Adjacent service robotics: On-site demos; installation; mapping; commissioning; team training; remote/on-site support; software and elevator integration; humanoid eligibility remains unconfirmed",
+   "source": {
+    "url": "https://amerevo.com/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "No specific humanoid platform or humanoid project found. Global robot/company/country totals on the page must not be attributed to Amerevo deployments."
+  },
+  {
+   "id": "cap_apptronik_gxo_apptronik_small_goods",
+   "provider_id": "int_apptronik",
+   "service": "OEM-led robot and application engineering",
+   "task": "Autonomous picking of small consumer goods",
+   "tasks": [
+    "picking"
+   ],
+   "platform": "Apollo",
+   "service_territory": "United States: documented project only; wider service territory requires confirmation",
+   "delivery": "pilot",
+   "delivery_kind": "oem",
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "customer_documented",
+   "statement": "GXO Apollo small-consumer-goods pilot: Autonomous picking of small consumer goods",
+   "source": {
+    "url": "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment",
+    "locator": "Building on Shared Progress"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "2027 trials and up-to-1,000 rollout are conditional intentions; site and measured results remain undisclosed"
+  },
+  {
+   "id": "cap_apptronik_services",
+   "provider_id": "int_apptronik",
+   "service": "Service scope",
+   "task": "Logistics; manufacturing",
+   "tasks": [],
+   "platform": "Apollo",
+   "service_territory": "United States: documented pilot; North America rollout planned for late 2027, conditional",
+   "delivery": "RaaS framework proposed under LOI",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Autonomous picking trials; workflow evaluation; integration engineering",
+   "source": {
+    "url": "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment",
+    "locator": "Joint announcement 2026-11-12, Building on Shared Progress"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Up to 1,000 robots over four years is conditional intention, not a firm deployment count. Robot Park evaluations are not 50 customer deployments."
+  },
+  {
+   "id": "cap_beep_labs_services",
+   "provider_id": "int_beep_labs",
+   "service": "Service scope",
+   "task": "Hospitality; logistics; manufacturing; retail",
+   "tasks": [],
+   "platform": "LimX Oli; Realman Compound (wheeled), listed available; other humanoids roadmap only",
+   "service_territory": "Europe stated; specific humanoid installation countries not identified",
+   "delivery": "Subscription; usual 12-36 months, pilots from three months stated",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "SLA-backed support, parts and on-site service offered; terms require contract",
+   "evidence_stage": "offered",
+   "statement": "Site mapping; integration; staff training; maintenance",
+   "source": {
+    "url": "https://fleet.beep.org/",
+    "locator": "Fleet, Humanoid; Common questions"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Optimus, NEO, Atlas and Figure are roadmap entries. Typical industry setups and fleet counts are not named humanoid customer cases."
+  },
+  {
+   "id": "cap_bleu_services",
+   "provider_id": "int_bleu",
+   "service": "Service scope",
+   "task": "Automotive suppliers; manufacturing; high-mix manual tasks",
+   "tasks": [],
+   "platform": "Unitree G1-D documented in technical trial; general platform compatibility is a company claim",
+   "service_territory": "France and Spain evidenced by company and named trial; broader delivery reach to confirm",
+   "delivery": "Software and training-tool integration with system-integrator partner",
+   "delivery_kind": "specialist",
+   "interfaces": "Bleu learning policy; few-demonstration training; specific deployed policy version not established",
+   "support": "On-site trial development evidenced; contractual maintenance/SLA not published",
+   "evidence_stage": "offered",
+   "statement": "Learning-policy integration; workstation demonstrations; on-site training; task adaptation; trial evaluation",
+   "source": {
+    "url": "https://bleu-robotics.com/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Bleu reports 206/207 parts packed over 65 min and 97.2% grasp-attempt success; these are distinct denominators. Novares gives rounded/differently framed 60-min/200-cycle metrics. Do not merge protocols or extrapolate continuous production reliability; do not assign Innov8 system integration duties to Bleu."
+  },
+  {
+   "id": "cap_bravo_services",
+   "provider_id": "int_bravo",
+   "service": "Service scope",
+   "task": "Industry; research; education; logistics; retail; hospitality; events",
+   "tasks": [
+    "research_education",
+    "events"
+   ],
+   "platform": "Unitree G1; H1; H2; R1; UBTECH humanoid catalogue",
+   "service_territory": "Spain stated in company site; project reach to confirm",
+   "delivery": "Distribution; engineering; training; proof of concept; labs",
+   "delivery_kind": null,
+   "interfaces": "ROS 2; AI and component integration (company service claims)",
+   "support": "Maintenance; spares; continuing development",
+   "evidence_stage": "offered",
+   "statement": "Process assessment; solution design; component integration; ROS 2 programming; skill development; commissioning; handover; training; maintenance",
+   "source": {
+    "url": "https://bravorobots.com/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Manufacturer relationships are company claims; catalogue availability and configuration need confirmation. No humanoid throughput, uptime or production-scale evidence established."
+  },
+  {
+   "id": "cap_bumerania_services",
+   "provider_id": "int_bumerania",
+   "service": "Service scope",
+   "task": "Hospitality; healthcare; retail",
+   "tasks": [],
+   "platform": "Not established in reviewed sources",
+   "service_territory": "Spain presence; wider delivery territory not established",
+   "delivery": "Not established in reviewed sources",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Adjacent service robotics: Solution selection; service robotics deployment; fleet software; humanoid eligibility remains unconfirmed",
+   "source": {
+    "url": "https://bumerania.com/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "General service-robot capabilities do not establish humanoid experience. No named humanoid project located. Commercial savings claims are not validated results."
+  },
+  {
+   "id": "cap_ca3_services",
+   "provider_id": "int_ca3",
+   "service": "Service scope",
+   "task": "Robotics research; cross-domain model adaptation",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "No humanoid platform validated; published tests cover MolmoAct2/LIBERO (simulation) and Qwen3-1.7B/Roborock S7 (simulated learning; physical factory-model check only)",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Public site offers 4-8-week model pilots; humanoid outcome unvalidated",
+   "delivery_kind": null,
+   "interfaces": "MolmoAct2-LIBERO-LeRobot; LIBERO; Qwen3-1.7B; Roborock S7 command interface; factory-model check on MacBook Pro M1 Pro (16 GB); mechanism undisclosed",
+   "support": "Pilot evaluation offered; long-term robot support not established",
+   "evidence_stage": "offered",
+   "statement": "Simulation-only learning governance claims; humanoid integration remains unvalidated",
+   "source": {
+    "url": "https://ca3.si/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-26",
+   "limitations": "Single-seed tests. Arm: 90% new-task success and 100% retained-task success in this protocol; 12 blocked demonstrations differs from 10 evaluation episodes; 15% of clean demonstrations also withheld; approximately 17 GPU-hours reported. Home: invented family, 91.8% retained factory accuracy; physical check covers only the factory model and command delivery, not CA3 learning. No humanoid results, general safety guarantee or formal unlearning proof. RoboColosseum does not test CA3."
+  },
+  {
+   "id": "cap_capgemini_services",
+   "provider_id": "int_capgemini",
+   "service": "Service scope",
+   "task": "Nuclear industry R&D; industrial operations",
+   "tasks": [],
+   "platform": "Hoxo (project name); hardware manufacturer not established in reviewed sources",
+   "service_territory": "France evidenced by named humanoid project; wider project territory to confirm",
+   "delivery": "Enterprise R&D and engineering collaboration",
+   "delivery_kind": null,
+   "interfaces": "NVIDIA Isaac Sim; Isaac Lab; GR00T N under evaluation",
+   "support": "Project engineering described; maintenance SLA not published",
+   "evidence_stage": "offered",
+   "statement": "Digital twins; simulation; VLA integration; sim-to-real; teletraining; project validation",
+   "source": {
+    "url": "https://www.capgemini.com/wp-content/uploads/2025/11/11_04_Orano-Capgemini-AI-Robotics-Lab-story.pdf",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Training school / PoC must not be described as autonomous radioactive-zone production. No quantitative safety, uptime or generalisation results established; GR00T evaluation is not a completed general-purpose capability."
+  },
+  {
+   "id": "cap_cosmicbrain_services",
+   "provider_id": "int_cosmicbrain",
+   "service": "Service scope",
+   "task": "Data centres; rack inspection; asset audit; proposed parts logistics/service preparation",
+   "tasks": [
+    "part_handling",
+    "inspection"
+   ],
+   "platform": "Model and hardware selected during site qualification; no model validated by the reviewed sales page",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Site-qualified supervised pilot and acceptance process",
+   "delivery_kind": null,
+   "interfaces": "Rack/U and work-order evidence records; image/log capture; specific runtime not disclosed",
+   "support": "Site qualification and trial review; production support SLA not established",
+   "evidence_stage": "offered",
+   "statement": "Workflow scoping; hardware/route qualification; rack and asset mapping; pilot protocol; operator responsibilities; acceptance review",
+   "source": {
+    "url": "https://www.cosmicbrain.ai/sales",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "No public customer identity, fleet count, uptime outcome or autonomous production result established. Scorecard metrics are definitions, not achieved values. Existing Software record is cross-category context, not a second provider."
+  },
+  {
+   "id": "cap_dart_services",
+   "provider_id": "int_dart",
+   "service": "Service scope",
+   "task": "Industrial and scientific projects; humanoid research/demonstrations/manipulation; wider inspection offering",
+   "tasks": [
+    "inspection",
+    "research_education"
+   ],
+   "platform": "Unitree G1; R1; H2",
+   "service_territory": "France (explicit company scope)",
+   "delivery": "Project integration; optional hardware/software/maintenance/insurance lease",
+   "delivery_kind": "specialist",
+   "interfaces": "Company robot control/fleet platform; sensor access; mission planning",
+   "support": "Follow-up; software updates; maintenance; insurance package advertised",
+   "evidence_stage": "offered",
+   "statement": "Requirements qualification; platform selection; sensor fitting; application development; PoC; commissioning; team training; fleet management; maintenance",
+   "source": {
+    "url": "https://dartsolutions.tech/en/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Official integrator status is company-declared in reviewed sources. B2/A2 rescue and inspection examples are quadruped examples, not evidence of G1/H2 task deployments. Insurance and availability require contract confirmation."
+  },
+  {
+   "id": "cap_dobot_dobot_rtj",
+   "provider_id": "int_dobot",
+   "service": "OEM-led application demonstration",
+   "task": "Sequential automotive parts picking, sorting and transport demonstration",
+   "tasks": [
+    "part_handling",
+    "picking",
+    "kitting_packing",
+    "transport"
+   ],
+   "platform": "ATOM-W, wheeled humanoid",
+   "service_territory": "Japan: documented project only; wider service territory requires confirmation",
+   "delivery": "demonstration",
+   "delivery_kind": "oem",
+   "interfaces": "Neural Dexterous System; optional embodied-AI development tools",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "DOBOT ATOM-W parts-sorting demonstrator: Sequential automotive parts picking, sorting and transport demonstration",
+   "source": {
+    "url": "https://www.dobot-robots.com/insights/news/dobot-showcases-humanoid-robots-and-automation-solutions-at-rtj-2026.html",
+    "locator": "Sequential Parts Supply (SPS) Automotive Parts Sorting"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Not a delivered production-line integration; model and site acceptance require project validation"
+  },
+  {
+   "id": "cap_dobot_services",
+   "provider_id": "int_dobot",
+   "service": "Service scope",
+   "task": "Automotive; industrial research; services",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "ATOM Max (biped); ATOM-W (wheeled)",
+   "service_territory": "International humanoid product delivery advertised; local integration/support coverage not established",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Neural Dexterous System; optional embodied-AI development tools",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Humanoid application engineering; parts picking/sorting; developer support",
+   "source": {
+    "url": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+    "locator": "RTJ2026, Sequential Parts Supply; ATOM platform offering"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Cobot shipment totals, palletising packages and cobot setup times are not humanoid deployments or performance."
+  },
+  {
+   "id": "cap_extend_robotics_services",
+   "provider_id": "int_extend_robotics",
+   "service": "Service scope",
+   "task": "Manufacturing; research",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree humanoids, exact model/configuration to confirm",
+   "service_territory": "Not established for humanoid site delivery beyond the reviewed UK context",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Ongoing optimisation and support offered",
+   "evidence_stage": "offered",
+   "statement": "Solution design; custom autonomy/control; teleoperation; commissioning",
+   "source": {
+    "url": "https://www.extendrobotics.com/post/extend-robotics-named-official-integrators-for-unitree-robotics-helping-accelerate-the-deployment-o",
+    "locator": "Announcement, What this means for our customers"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Its earlier vineyard and truck projects do not establish humanoid deployment on the same sites."
+  },
+  {
+   "id": "cap_figure_ai_bmw_figure_spartanburg",
+   "provider_id": "int_figure_ai",
+   "service": "OEM-led application and robot deployment engineering",
+   "task": "Load sheet-metal parts into welding fixtures",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "Figure 02; Figure 03 is a subsequent phase",
+   "service_territory": "United States: documented project only; wider service territory requires confirmation",
+   "delivery": "pilot",
+   "delivery_kind": "oem",
+   "interfaces": "Helix, provider platform",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "customer_documented",
+   "statement": "BMW Spartanburg Figure 02 historical production pilot: Load sheet-metal parts into welding fixtures",
+   "source": {
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en",
+    "locator": "BMW 2026-06-25, experience from 2025; Figure historical recap and retirement"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Historical results, not current F.02 availability or proof of F.03 sequencing performance"
+  },
+  {
+   "id": "cap_figure_ai_services",
+   "provider_id": "int_figure_ai",
+   "service": "Service scope",
+   "task": "Automotive; logistics",
+   "tasks": [],
+   "platform": "Figure 02 (historical, retired); Figure 03 (successor)",
+   "service_territory": "United States: BMW Spartanburg case; broader service coverage not established",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Helix, provider platform",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Industrial handling integration; robot learning; customer deployment engineering",
+   "source": {
+    "url": "https://www.figure.ai/news/production-at-bmw",
+    "locator": "BMW release 2026-06-25; Figure deployment recap 2025-11-19; retirement 2026-09-30"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Figure 02 results are historical and do not establish Figure 03 performance, current fleet availability or platform-independent integration."
+  },
+  {
+   "id": "cap_galbot_services",
+   "provider_id": "int_galbot",
+   "service": "Service scope",
+   "task": "Retail; pharmacy; logistics; manufacturing",
+   "tasks": [],
+   "platform": "Galbot G1 (wheeled); other models not assigned to a case",
+   "service_territory": "China: provider describes retail operations; external installation/support terms not published",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "AstraBrain",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Retail picking; packing; replenishment; warehouse workflow solutions",
+   "source": {
+    "url": "https://www.galbot.com/",
+    "locator": "Home news 2026-09-28; G1, Scenarios"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Network site totals are provider claims, not independently checked humanoid integrations. Exact pharmacy configuration, service terms and economic results remain open."
+  },
+  {
+   "id": "cap_generation_robots_services",
+   "provider_id": "int_generation_robots",
+   "service": "Service scope",
+   "task": "Research laboratories; higher education; robotics development",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree G1 EDU; H1 referenced in laboratory application coverage",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Robot supply plus separately scoped engineering/development",
+   "delivery_kind": null,
+   "interfaces": "ROS/ROS 2 integration (GR Lab); Unitree developer ecosystem; project-specific humanoid stack to confirm",
+   "support": "Product and engineering-support routes; humanoid-specific SLA not published",
+   "evidence_stage": "offered",
+   "statement": "Research-platform selection and supply; engineering support; ROS/ROS 2 development and integration through GR Lab",
+   "source": {
+    "url": "https://www.generationrobots.com/en/404241-g1-humanoid-robot-2105.html",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "A catalogue and linked engineering department do not establish a completed G1 integration or autonomous production result. Do not infer customer deployments from laboratory articles without supply/integration attribution. GR Lab is kept under the same provider record to avoid double counting."
+  },
+  {
+   "id": "cap_gmo_air_services",
+   "provider_id": "int_gmo_air",
+   "service": "Service scope",
+   "task": "Chemical-industry R&D; manufacturing; logistics; airport ground-handling trials",
+   "tasks": [],
+   "platform": "Unitree G1 confirmed in Asahi Kasei PoC; airport model not established by reviewed JAL release",
+   "service_territory": "Japan (domestic partner and named trials)",
+   "delivery": "On-site PoC; robot dispatch / Labor as a Service; robot sales and implementation support",
+   "delivery_kind": null,
+   "interfaces": "Motion/control programming; GMO AI/cloud/security/connectivity integration (general offering)",
+   "support": "PoC and adoption support; maintenance/solution cooperation with TechShare announced",
+   "evidence_stage": "offered",
+   "statement": "Model selection; control tuning; motion programming; operations design; on-site PoC; deployment support; humanoid dispatch service",
+   "source": {
+    "url": "https://ai-robotics.gmo/en/news/article/asahi-kasei-poc/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Asahi scope is lifting/carrying an approximately 0.8-kg carrier between tables, not full hazardous-process automation. Airport release describes planned phased verification; no current production outcome inferred. TechShare remains a distinct partner, not a duplicate brand."
+  },
+  {
+   "id": "cap_hrs_services",
+   "provider_id": "int_hrs",
+   "service": "Service scope",
+   "task": "Manufacturing; warehousing; logistics",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "AGIBOT G2 (wheeled); X2; other platforms evaluated, not proven integrations",
+   "service_territory": "United Kingdom",
+   "delivery": "Trials and procurement; RaaS access offered",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Capability trials; procurement; workflow integration; data capture",
+   "source": {
+    "url": "https://hrsrobot.co.uk/",
+    "locator": "Home, End-to-End Adoption and Live Demonstrations"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Founder experience with Reeco cobots is not evidence of completed HRS humanoid factory integrations. Figure/Unitree mentions are conditional."
+  },
+  {
+   "id": "cap_huawei_cloud_huawei_shanghai_training",
+   "provider_id": "int_huawei_cloud",
+   "service": "Cloud, simulation and data infrastructure specialist",
+   "task": "Simulation-data generation, training infrastructure and evaluation",
+   "tasks": [
+    "data_collection"
+   ],
+   "platform": "Heterogeneous humanoid platforms, exact versions not stated",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "trial",
+   "delivery_kind": "specialist",
+   "interfaces": "CloudRobo; Ascend; R2C middleware in Shanghai collaboration",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "Shanghai humanoid centre virtual/real training collaboration: Simulation-data generation, training infrastructure and evaluation",
+   "source": {
+    "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/shanghairenxingjiqi.html",
+    "locator": "Solution and key value sections"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Not evidence that Huawei independently leads physical robot installation or guarantees production performance"
+  },
+  {
+   "id": "cap_huawei_cloud_huawei_topstar_solution",
+   "provider_id": "int_huawei_cloud",
+   "service": "Cloud/edge models and orchestration platform",
+   "task": "Barcode recognition, bin transfer and stacking",
+   "tasks": [
+    "tote_handling",
+    "kitting_packing",
+    "inspection",
+    "transport"
+   ],
+   "platform": "Topstar wheeled humanoid; model not named by case",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "announced",
+   "delivery_kind": "specialist",
+   "interfaces": "CloudRobo; Ascend; R2C middleware in Shanghai collaboration",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "Topstar and Huawei CloudRobo handling solution: Barcode recognition, bin transfer and stacking",
+   "source": {
+    "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/tuosida.html",
+    "locator": "Solution section"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "A partner solution is not a confirmed completed customer installation"
+  },
+  {
+   "id": "cap_huawei_cloud_services",
+   "provider_id": "int_huawei_cloud",
+   "service": "Service scope",
+   "task": "Industrial robotics; humanoid research; training infrastructure",
+   "tasks": [
+    "data_collection",
+    "research_education"
+   ],
+   "platform": "Heterogeneous humanoid platforms; exact configurations depend on partners",
+   "service_territory": "China: documented Shanghai/Topstar partner solutions; physical installation territory not established",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "CloudRobo; Ascend; R2C middleware in Shanghai collaboration",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Simulation; data management; model training; orchestration",
+   "source": {
+    "url": "https://www.huaweicloud.com/ai/cloudrobo.html",
+    "locator": "CloudRobo partner solutions; Shanghai humanoid company case"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Software/cloud specialist, not an independently evidenced turnkey physical integrator. Claimed synthetic-data gains do not establish production performance."
+  },
+  {
+   "id": "cap_humatrix_services",
+   "provider_id": "int_humatrix",
+   "service": "Service scope",
+   "task": "Industry; logistics; services; education; research",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "UBTECH Walker S2; Cruzr S2 (wheeled); Walker Tienkung",
+   "service_territory": "Portugal; Spain",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "APIs, data and application development offered",
+   "support": "Local commercial/technical and after-sales support offered",
+   "evidence_stage": "offered",
+   "statement": "Feasibility; pilots; integration; operator training",
+   "source": {
+    "url": "https://www.humatrix.tech/en/",
+    "locator": "Home, From first contact to a measurable pilot and Iberian market"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "UBTECH videos show manufacturer work, not HUMATRIX customer projects."
+  },
+  {
+   "id": "cap_innov8_services",
+   "provider_id": "int_innov8",
+   "service": "Service scope",
+   "task": "Automotive suppliers; industrial manufacturing",
+   "tasks": [],
+   "platform": "Unitree humanoids; G1-D identified by partner technical account",
+   "service_territory": "France and Spain evidenced by named humanoid PoC; wider project delivery reach to confirm",
+   "delivery": "Hardware distribution; full-system integration; pilot development",
+   "delivery_kind": "lead",
+   "interfaces": "Unitree robot system; Bleu Robotics learning software",
+   "support": "Ongoing support and operator training explicitly assigned to Innov8 by Novares",
+   "evidence_stage": "offered",
+   "statement": "Use-case assessment; robot selection; full-system integration; on-site deployment; functional safety; operator training; ongoing support",
+   "source": {
+    "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Novares reports 99.5% part handling and 60 min/200 cycles; not a long-run uptime or commercial rollout measure. Bleu technical note has different denominators/duration. Do not count the partner records as separate deployments or treat planned scaling as completed."
+  },
+  {
+   "id": "cap_intbot_intbot_otonomus",
+   "provider_id": "int_intbot",
+   "service": "Social-intelligence software and concierge deployment",
+   "task": "Multilingual hotel guest interaction and workflow handoff",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "platform": "Nylo/Oto humanoid, provider naming",
+   "service_territory": "United States: documented project only; wider service territory requires confirmation",
+   "delivery": "deployment",
+   "delivery_kind": "specialist",
+   "interfaces": "IntBot social-intelligence platform",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Oto at Otonomus Hotel: Multilingual hotel guest interaction and workflow handoff",
+   "source": {
+    "url": "https://intbot.ai/founders30",
+    "locator": "Oto example; The workflow; programme overview"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Provider-reported; programme places are not completed installations. Exact deployment dates and service acceptance not established"
+  },
+  {
+   "id": "cap_intbot_services",
+   "provider_id": "int_intbot",
+   "service": "Service scope",
+   "task": "Hospitality; events",
+   "tasks": [
+    "events"
+   ],
+   "platform": "Nylo/Oto; Unitree G1 package via Toborlife",
+   "service_territory": "United States: selected hotel programme; individual acceptance required",
+   "delivery": "Selected Founding 30 hotels: six-month programme",
+   "delivery_kind": null,
+   "interfaces": "IntBot social-intelligence platform",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Conversational integration; venue knowledge; hotel workflow connection",
+   "source": {
+    "url": "https://intbot.ai/founders30",
+    "locator": "Founding 30, US properties and live deployment section; G1 package"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Programme places are an offer, not 30 completed deployments. Conversation analytics are not physical-task reliability or site ROI."
+  },
+  {
+   "id": "cap_intec_services",
+   "provider_id": "int_intec",
+   "service": "Service scope",
+   "task": "Hospitality; healthcare; industry; logistics; retail; education",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "PUDU D9 (bipedal); D7 and FlashBot Arm (semi-humanoid)",
+   "service_territory": "Spain; Portugal; Andorra (company statement)",
+   "delivery": "Robot supply with engineering and after-sales support",
+   "delivery_kind": null,
+   "interfaces": "IntecCloud; APIs; IoT (general service stack)",
+   "support": "Remote monitoring; preventive maintenance; spares and consumables; training (company service claims)",
+   "evidence_stage": "offered",
+   "statement": "Site audit; design; mapping; configuration; API/IoT integration; commissioning; training; remote monitoring; maintenance",
+   "source": {
+    "url": "https://intecrobots.com/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "General installed-base and Intecbot clinic references are not humanoid deployment counts. Availability, autonomy, project price and humanoid-specific SLAs require confirmation."
+  },
+  {
+   "id": "cap_isoftstone_isoftstone_shanghai_uni",
+   "provider_id": "int_isoftstone",
+   "service": "Humanoid platform, application and model integration",
+   "task": "Answer elder-service process and allowance questions through an integrated model",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "platform": "Tianqing LC series",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "demonstration",
+   "delivery_kind": "lead",
+   "interfaces": "Nebula embodied computing platform; application/model integration",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Shanghai University LC humanoid elder-assistance demonstrator: Answer elder-service process and allowance questions through an integrated model",
+   "source": {
+    "url": "https://gwadmin.isoftstone.com/zh-cn/htmls/news/20250526/1926836875638992896.html",
+    "locator": "Joint AI elder-assistance result and testing-stage paragraph"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Not clinical validation, medication administration or evidence of routine care deployment"
+  },
+  {
+   "id": "cap_isoftstone_services",
+   "provider_id": "int_isoftstone",
+   "service": "Service scope",
+   "task": "Education; research; public services; eldercare research",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Tianhe C1; Tianqing LC series; other models require exact scope confirmation",
+   "service_territory": "China: Shanghai University demonstration; service territory for live humanoid projects not established",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Nebula embodied computing platform; application/model integration",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Multimodal interaction; model integration; simulation; application development",
+   "source": {
+    "url": "https://www.isoftstone.com/zh-cn/htmls/news/20250116/1879818494834708480.html",
+    "locator": "Tianhe C1 release 2025-01-16; Shanghai University demonstration 2025-05-20"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Demonstration and planned eldercare pilots do not establish clinical capability or current care deployment. Group software projects are not automatically humanoid cases."
+  },
+  {
+   "id": "cap_leju_leju_faw_hongqi",
+   "provider_id": "int_leju",
+   "service": "OEM-led humanoid demonstration",
+   "task": "Factory demonstration; task not described in retrieved text",
+   "tasks": [],
+   "platform": "KUAVO, exact model not established",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "demonstration",
+   "delivery_kind": "oem",
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "FAW Hongqi KUAVO factory demonstration: Factory demonstration; task not described in retrieved text",
+   "source": {
+    "url": "https://www.lejurobot.com/en/solutions/industrial",
+    "locator": "Cooperation Cases, FAW Hongqi factory video"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "No inference of routine production or a specific physical task from a video label alone"
+  },
+  {
+   "id": "cap_leju_services",
+   "provider_id": "int_leju",
+   "service": "Service scope",
+   "task": "Automotive; electronics; logistics; research",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "KUAVO 4Pro; KUAVO 5/5-W; exact factory configuration not established",
+   "service_territory": "China: named FAW Hongqi factory demonstration; wider site delivery requires confirmation",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Depalletising; handling; industrial scenario engineering; data collection",
+   "source": {
+    "url": "https://www.lejurobot.com/en",
+    "locator": "Industrial Solutions, Cooperation Cases; home solution categories"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Video presentation establishes a demonstration, not sustained production. Bipedal and wheeled KUAVO variants are not interchangeable."
+  },
+  {
+   "id": "cap_mera_services",
+   "provider_id": "int_mera",
+   "service": "Service scope",
+   "task": "Events; showrooms; retail; reception; brand interaction",
+   "tasks": [
+    "guidance_reception",
+    "events"
+   ],
+   "platform": "Unitree G1; R1; H1; H2 listed as pre-order",
+   "service_territory": "Europe and worldwide event service advertised; MERA OS customers reported in Poland, Romania and Germany",
+   "delivery": "Robot sale plus deployment; software licensing; operated event rental",
+   "delivery_kind": "specialist",
+   "interfaces": "MERA OS; operator phone app; speech/persona/knowledge configuration; camera-based recognition",
+   "support": "Configuration and client-team training; licence and support scope agreed per offer",
+   "evidence_stage": "offered",
+   "statement": "Robot selection; configuration; persona and knowledge setup; conversation software; client training; pilot launch; event operation",
+   "source": {
+    "url": "https://merarobotics.com/en-us/integration",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Specific-model compatibility checked individually. H2 listing is pre-order. No audited manipulation or industrial production results established; geographic reach is provider-declared, not proof of local support everywhere."
+  },
+  {
+   "id": "cap_mine_services",
+   "provider_id": "int_mine",
+   "service": "Service scope",
+   "task": "Visitor guidance; research; industrial AI",
+   "tasks": [
+    "guidance_reception",
+    "research_education"
+   ],
+   "platform": "Unitree G1 (TXISTU)",
+   "service_territory": "Named project in Spain; wider service territory not established",
+   "delivery": "Custom engineering; public-private R&D collaboration",
+   "delivery_kind": null,
+   "interfaces": "Python; ROS 2/Nav2; Unitree SDK2/DDS; Livox MID-360; RGB-D; STT/TTS; LLM; RAG; SQLite FTS5; MuJoCo; Isaac Sim",
+   "support": "Modular software and local fallback when cloud AI is unavailable (project description); contractual support not published",
+   "evidence_stage": "offered",
+   "statement": "Perception; navigation; voice conversation; RAG; model/system interfaces; simulation and physical-robot integration tests",
+   "source": {
+    "url": "https://minetechnology.io/es/casos/txistu",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Company describes autonomous navigation and conversation, but no independent validation, task-success denominator, operating hours or ongoing production status was established. Simulator support is not a guarantee of physical autonomy."
+  },
+  {
+   "id": "cap_mybotshop_services",
+   "provider_id": "int_mybotshop",
+   "service": "Service scope",
+   "task": "Research; robotics development; education",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree G1; H2 teleoperation/webserver documentation; H1/R1 platform documentation",
+   "service_territory": "German-based support; wider humanoid project delivery territory to confirm",
+   "delivery": "Configured research platforms; software integration and technical support",
+   "delivery_kind": "specialist",
+   "interfaces": "QRE G1; ROS 2; onboard webserver; URDF; RViz/MoveIt resources",
+   "support": "Forum; direct technical support; RMA; customer access to driver source under NDA",
+   "evidence_stage": "offered",
+   "statement": "ROS 2 driver integration; onboard web UI; robot configuration; URDF/model resources; teleoperation; deployment support; RMA",
+   "source": {
+    "url": "https://docs.mybotshop.de/g1.html",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Driver source access is restricted/NDA; do not describe the complete stack as openly downloadable. Technical demonstrations do not prove unsupervised industrial autonomy or safety certification. Corporate brand relationship follows own documentation."
+  },
+  {
+   "id": "cap_pia_automation_pia_joyson_safety",
+   "provider_id": "int_pia_automation",
+   "service": "Industrial integration and scenario development",
+   "task": "Feed retractor housings",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "I-Bot 2.0",
+   "service_territory": "Not established in reviewed sources: documented project only; wider service territory requires confirmation",
+   "delivery": "trial",
+   "delivery_kind": "lead",
+   "interfaces": "Robot programmed individually for the pilot; PIA-developed AI vision for object recognition; direct line-control integration planned",
+   "support": "Humanoid-specific support terms not published in the reviewed source",
+   "evidence_stage": "provider_documented",
+   "statement": "Joyson Safety I-Bot pre-operational trial: Feed retractor housings",
+   "source": {
+    "url": "https://www.piagroup.com/en/automation/embodied-ai-humanoid-robotics/",
+    "locator": "Timeline, December 2025"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Provider-reported pre-operational work. Country and exact factory site must be confirmed"
+  },
+  {
+   "id": "cap_pia_automation_pia_siemens_amberg",
+   "provider_id": "int_pia_automation",
+   "service": "System integrator",
+   "task": "Move bins, feed connector contacts/plastic housings and return empty bins",
+   "tasks": [
+    "part_handling",
+    "tote_handling"
+   ],
+   "platform": "I-Bot 2.0, hardware supplied by AGIBOT",
+   "service_territory": "Germany: documented project only; wider service territory requires confirmation",
+   "delivery": "pilot",
+   "delivery_kind": "lead",
+   "interfaces": "Robot programmed individually for the pilot; PIA-developed AI vision for object recognition; direct line-control integration planned",
+   "support": "Humanoid-specific support terms not published in the reviewed source",
+   "evidence_stage": "provider_documented",
+   "statement": "Siemens Amberg relay-line proof of concept: Move bins, feed connector contacts/plastic housings and return empty bins",
+   "source": {
+    "url": "https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/",
+    "locator": "Process stability takes priority; Feedback from the plant and next steps"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "PIA-reported pilot; sustained production stability and customer acceptance data not published"
+  },
+  {
+   "id": "cap_pia_automation_services",
+   "provider_id": "int_pia_automation",
+   "service": "Service scope",
+   "task": "Electronics manufacturing; industrial automation",
+   "tasks": [],
+   "platform": "I-Bot 2.0 (hardware supplied by AGIBOT)",
+   "service_territory": "Germany (documented pilot)",
+   "delivery": "Joint proof of concept with Siemens; PIA supplies systems integration and AGIBOT supplies hardware",
+   "delivery_kind": "lead",
+   "interfaces": "Robot programmed individually for the pilot; PIA-developed AI vision for object recognition; direct line-control integration planned",
+   "support": "Humanoid-specific support terms not published in the reviewed source",
+   "evidence_stage": "offered",
+   "statement": "Manufacturing-line integration; material feeding and handling; vision-system development",
+   "source": {
+    "url": "https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-29",
+   "limitations": "Six minutes is the allotted cycle window. PIA targets deployment readiness in H1 2027. Sustained production performance was not reported."
+  },
+  {
+   "id": "cap_probot_services",
+   "provider_id": "int_probot",
+   "service": "Service scope",
+   "task": "Research; education; customer service; logistics; healthcare (proposed use cases)",
+   "tasks": [
+    "guidance_reception",
+    "research_education"
+   ],
+   "platform": "Unitree G1 / EDU; Arska demonstrator",
+   "service_territory": "Finland (explicit Unitree representation statement)",
+   "delivery": "Robot supply; staged PoC/pilot/integration; event appearances",
+   "delivery_kind": "lead",
+   "interfaces": "Not established in reviewed sources",
+   "support": "End-to-end project and training support advertised; humanoid SLA not published",
+   "evidence_stage": "offered",
+   "statement": "Hardware selection; use-case design; programming; on-site familiarisation; PoC; integration; training; risk assessment support",
+   "source": {
+    "url": "https://probot.fi/en/humanoid-robot-unitree-g1",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Application examples and claimed reliable operation are provider statements. No named ongoing customer production installation or quantitative benchmark supplied. Safety assurances are not certifications verified here."
+  },
+  {
+   "id": "cap_reflex_robotics_gxo_reflex",
+   "provider_id": "int_reflex_robotics",
+   "service": "OEM-led robotics solution and supervised recovery",
+   "task": "Co-develop tote-transfer and picking applications",
+   "tasks": [
+    "tote_handling",
+    "picking",
+    "transport"
+   ],
+   "platform": "Reflex Robot, wheeled humanoid",
+   "service_territory": "United States: documented project only; wider service territory requires confirmation",
+   "delivery": "pilot",
+   "delivery_kind": "oem",
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "customer_documented",
+   "statement": "GXO Reflex omni-channel fulfilment pilot: Co-develop tote-transfer and picking applications",
+   "source": {
+    "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-partners-reflex-robotics-deploy-new-warehouse-automation/",
+    "locator": "GXO announcement, omni-channel fulfilment pilot"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Historical pilot; not evidence that fully autonomous operation or broad rollout has been achieved"
+  },
+  {
+   "id": "cap_reflex_robotics_services",
+   "provider_id": "int_reflex_robotics",
+   "service": "Service scope",
+   "task": "Logistics; manufacturing",
+   "tasks": [],
+   "platform": "Reflex Robot (wheeled humanoid)",
+   "service_territory": "GXO pilot in US operating context; broader delivery territory not established",
+   "delivery": "RaaS pilot agreement",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Tote transfer; picking workflow co-development; supervised recovery",
+   "source": {
+    "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-partners-reflex-robotics-deploy-new-warehouse-automation/",
+    "locator": "GXO announcement 2024-09-18; Reflex, supervision principles"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Customer and precise site remain undisclosed. Claimed setup speed and future autonomy are not independent operating measurements."
+  },
+  {
+   "id": "cap_reply_services",
+   "provider_id": "int_reply",
+   "service": "Service scope",
+   "task": "Logistics; manufacturing; research; other proposed human-centred environments",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree H1 and Boston Dynamics Atlas referenced as target/example platforms; individual deployment status unconfirmed",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Engineering and R&D integration",
+   "delivery_kind": "lead",
+   "interfaces": "ROS 2; DDS; SLAM; LiDAR/RGB-D; onboard AI; edge compute",
+   "support": "Project-specific terms not published",
+   "evidence_stage": "offered",
+   "statement": "ROS 2 middleware; sensor/actuator integration; locomotion and arm nodes; gripper control; SLAM; motion planning; teleoperation",
+   "source": {
+    "url": "https://www.reply.com/en/robotics-and-autonomous-things/next-generation-of-humanoid-robots",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Mention of Atlas is not proof of an operational Atlas installation. Source frames research and capabilities under exploration; no named production deployment, quantitative reliability or guaranteed autonomous task coverage."
+  },
+  {
+   "id": "cap_rh_bots_services",
+   "provider_id": "int_rh_bots",
+   "service": "Service scope",
+   "task": "Industry; warehouses; retail; healthcare",
+   "tasks": [],
+   "platform": "Not established in reviewed sources",
+   "service_territory": "Spain; Portugal (distribution claim)",
+   "delivery": "Purchase; rental including maintenance for advertised cleaning robots",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Periodic maintenance; spare parts; software updates",
+   "evidence_stage": "offered",
+   "statement": "Adjacent service robotics: Site study; on-site demo; mapping; route setup; installation; training; maintenance; software updates; humanoid eligibility remains unconfirmed",
+   "source": {
+    "url": "https://rh-bots.com/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "AGIBOT sells different robot types; brand distribution alone does not establish humanoid work. Current homepage focuses on C5/MT1/MT1 Max cleaning products. Their prices and performance are not humanoid project prices."
+  },
+  {
+   "id": "cap_ricoh_usa_services",
+   "provider_id": "int_ricoh_usa",
+   "service": "Service scope",
+   "task": "Warehousing; logistics automation",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "Agility Robotics Digit",
+   "service_territory": "North America (explicit Digit partnership scope)",
+   "delivery": "Lifecycle and service partnership; contractual scope to confirm",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Ricoh Service Advantage technical resources; customer support network",
+   "evidence_stage": "offered",
+   "statement": "Field-service capacity; deployment support; maintenance and customer technical support",
+   "source": {
+    "url": "https://www.ricoh-usa.com/en/newsroom/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Does not establish model training, bespoke humanoid application development or ownership of all customer deployments. No specific Digit uptime/SLA, customer fleet count or service price published."
+  },
+  {
+   "id": "cap_robo_inc_services",
+   "provider_id": "int_robo_inc",
+   "service": "Service scope",
+   "task": "Healthcare; education; security; hospitality",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree humanoids through RoboStore; other configurations subject to availability",
+   "service_territory": "United States offering; site-specific service terms to confirm",
+   "delivery": "Project and monthly/RaaS offering",
+   "delivery_kind": null,
+   "interfaces": "RoboLink being developed; not established as a mature deployed platform",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Engineering; integration; assembly/testing; training; service",
+   "source": {
+    "url": "https://www.roboinc.com/",
+    "locator": "Robo Inc., Guardian concept and RoboLink; RoboStore RoboVerse"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Group robot-delivery totals and logos do not establish humanoid integrations. Guardian remains a concept subject to testing."
+  },
+  {
+   "id": "cap_robonex_services",
+   "provider_id": "int_robonex",
+   "service": "Service scope",
+   "task": "Reception; hospitality; retail; events",
+   "tasks": [
+    "guidance_reception",
+    "events"
+   ],
+   "platform": "Not established in reviewed sources",
+   "service_territory": "Switzerland, stated business market; on-site scope requires confirmation",
+   "delivery": "Sale/configuration; rental/RaaS; pilot offering",
+   "delivery_kind": null,
+   "interfaces": "Adapters for CRM, ERP, reservations and controlled response workflows",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "AI/voice; enterprise APIs; use-case workshop; pilot planning",
+   "source": {
+    "url": "https://robonex.ch/en/",
+    "locator": "Home, ROBONEX AI Reception Desk and controlled operation in version 1"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "No autonomous walking in v1. A software demonstrator is not a physical customer deployment; hardware compatibility is not established."
+  },
+  {
+   "id": "cap_robotera_robotera_china_post",
+   "provider_id": "int_robotera",
+   "service": "Joint implementation and robot deployment",
+   "task": "Parcel handling and sorting-line adaptation",
+   "tasks": [
+    "tote_handling",
+    "kitting_packing"
+   ],
+   "platform": "ROBOTERA humanoids; exact model unspecified",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "deployment",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "China Post Guangdong humanoid parcel rollout: Parcel handling and sorting-line adaptation",
+   "source": {
+    "url": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
+    "locator": "Provider release, geographic scope and joint implementation"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Model, site acceptance, availability and intervention rates remain open"
+  },
+  {
+   "id": "cap_robotera_services",
+   "provider_id": "int_robotera",
+   "service": "Service scope",
+   "task": "Postal logistics",
+   "tasks": [],
+   "platform": "ROBOTERA humanoids; exact deployed model not established in reviewed release",
+   "service_territory": "China: Guangdong postal network named; East China claimed without detailed sites",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Parcel handling; sorting-line adaptation; deployment engineering",
+   "source": {
+    "url": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
+    "locator": "ROBOTERA-issued release 2026-11-17, joint implementation and rollout"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Release is authored by ROBOTERA, not independent press verification. Exact models, customer acceptance and intervention/uptime data remain open."
+  },
+  {
+   "id": "cap_robothaus_services",
+   "provider_id": "int_robothaus",
+   "service": "Service scope",
+   "task": "Industry; logistics; infrastructure; security; research; other general robotics sectors",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree G1; H1; H2; R1; other humanoids referenced conditionally, not established integrations",
+   "service_territory": "Australia; New Zealand (explicit site deployment offer)",
+   "delivery": "Customer-owned robot integration; fixed-fee assessment and design; quoted deployment/support",
+   "delivery_kind": "lead",
+   "interfaces": "SDK/API bridges; middleware; WMS/VMS/SCADA integration (general scope)",
+   "support": "Remote diagnostics; spares pipeline; response SLAs advertised; terms to confirm",
+   "evidence_stage": "offered",
+   "statement": "Firmware/SDK assessment; feasibility; solution design; payload fit-out; API/middleware integration; mapping; commissioning; operator training; diagnostics",
+   "source": {
+    "url": "https://robothaus.com.au/solutions/byo-robot-integration/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "No named completed humanoid customer deployment identified. Figure, Digit, Apollo, 1X, Reflex and Optimus references are future/availability-dependent. General robot examples do not establish humanoid production experience."
+  },
+  {
+   "id": "cap_robotlab_services",
+   "provider_id": "int_robotlab",
+   "service": "Service scope",
+   "task": "Education; research; service applications; business robotics",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree G1; H2; R1; NAO V6; UBTECH Walker research offering",
+   "service_territory": "United States / nationwide service claims; other territories require confirmation",
+   "delivery": "Robot purchase; financing/rental options; deployment and support",
+   "delivery_kind": null,
+   "interfaces": "Configuration-specific developer/AI options; no common validated humanoid stack established",
+   "support": "Remote support; training; repair lab; loaner units (general service offering)",
+   "evidence_stage": "offered",
+   "statement": "Platform/configuration selection; site survey; workflow mapping; installation; team training; monitoring; repair; loaner units",
+   "source": {
+    "url": "https://www.robotlab.com/configurator/humanoid/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Do not treat the educational NAO track record as proof of Unitree industrial autonomy. Comparison articles mention models not necessarily sold or integrated by RobotLAB. Robot sticker prices are not total integration-project prices."
+  },
+  {
+   "id": "cap_rovimatica_services",
+   "provider_id": "int_rovimatica",
+   "service": "Service scope",
+   "task": "Manufacturing; intralogistics; inspection; maintenance; R&D",
+   "tasks": [
+    "inspection"
+   ],
+   "platform": "Unitree humanoid range; specific deployed model not established in reviewed page",
+   "service_territory": "Spain (explicit Unitree humanoid integration scope)",
+   "delivery": "Industrial engineering and integration projects; pilot validation",
+   "delivery_kind": "lead",
+   "interfaces": "Machine vision; AI; MES/SCADA interfaces; control and mechatronics",
+   "support": "Technical advice; professional support; after-sales and robot supply advertised",
+   "evidence_stage": "offered",
+   "statement": "Application development; robot/process integration; machine vision; safety integration; MES/SCADA connectivity; technical advice; after-sales; pilots",
+   "source": {
+    "url": "https://www.rovimatica.com/humanoides/",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Official integrator and certifications are company statements, not independently audited here. General industrial experience, staff and R&D totals are not humanoid deployment counts. Proposed picking/assembly use cases are not completed cases."
+  },
+  {
+   "id": "cap_ruway_services",
+   "provider_id": "int_ruway",
+   "service": "Service scope",
+   "task": "Events; retail; hospitality; research",
+   "tasks": [
+    "research_education",
+    "events"
+   ],
+   "platform": "Unitree R1; G1; H2; EDU for custom development",
+   "service_territory": "United States; event cities include Miami, Orlando, Houston, Dallas, Los Angeles and New York",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "On-site event operator, team training and follow-up offered",
+   "evidence_stage": "offered",
+   "statement": "Programming; sensors; voice; enterprise connections; operated events",
+   "source": {
+    "url": "https://ruway.lat/us/",
+    "locator": "US home, Real integration; Operator and support; geographic FAQ"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Manufacturer footage is labelled as such. Quadruped security/remote-operation claims are not attributed to humanoids; legal claims not independently evaluated."
+  },
+  {
+   "id": "cap_saphai_services",
+   "provider_id": "int_saphai",
+   "service": "Service scope",
+   "task": "Research; industrial/autonomy development (general company scope)",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree H1 series; G1",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Platform quotations; tailored PoC and consulting projects",
+   "delivery_kind": null,
+   "interfaces": "AI/perception; neural-network and filtering integration (general offering)",
+   "support": "Consulting and PoC engineering advertised; humanoid maintenance SLA not established",
+   "evidence_stage": "offered",
+   "statement": "Tailored robotics PoC; AI/perception integration; robotics consulting; humanoid supply/quotation",
+   "source": {
+    "url": "https://www.saphai.se/unitree",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "No manufacturer-side confirmation or named completed humanoid deployment reviewed. Generic AI/perception capabilities do not prove a specific autonomous G1 task. Robot specifications and superlatives on catalogue are not integrator performance results."
+  },
+  {
+   "id": "cap_schaeffler_services",
+   "provider_id": "int_schaeffler",
+   "service": "Service scope",
+   "task": "Manufacturing",
+   "tasks": [],
+   "platform": "Multi-platform strategy; external delivery configuration to confirm",
+   "service_territory": "Not established for external humanoid integration projects; worldwide own plants do not establish customer service coverage",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Digital-twin training in NVIDIA Omniverse described",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Humanoid integration; manufacturing engineering; industrialization",
+   "source": {
+    "url": "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/",
+    "locator": "Humanoid integration (special machinery); investor presentation 2026-01-12 p. 2"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Component supply, internal humanoid use and customer integration are different roles. US component contacts do not establish US integration coverage."
+  },
+  {
+   "id": "cap_schmidtfactories_services",
+   "provider_id": "int_schmidtfactories",
+   "service": "Service scope",
+   "task": "Manufacturing; intralogistics",
+   "tasks": [],
+   "platform": "AGIBOT G2 (wheeled); A2 Ultra; X2 Ultra",
+   "service_territory": "Germany; Austria; Switzerland (DACH offering)",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Assessment; hardware-fit test; production pilot; commissioning; operator training",
+   "source": {
+    "url": "https://www.schmidtfactories.de/en/",
+    "locator": "Home, humanoid offers; Robotics Assessment, scope and price"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Assessment price is not project cost. Application illustrations are labelled AI-generated, not customer projects."
+  },
+  {
+   "id": "cap_syntech_services",
+   "provider_id": "int_syntech",
+   "service": "Service scope",
+   "task": "Research; education; HRI; demonstrations",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree R1; G1; G1 EDU",
+   "service_territory": "Spain; Portugal",
+   "delivery": "Robot sales and support; research collaboration",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Technical support and warranty advertised",
+   "evidence_stage": "offered",
+   "statement": "Platform advice; humanoid supply; technical support; warranty; university research collaboration",
+   "source": {
+    "url": "https://synergytech.es/en/humanoids",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Replaces inaccessible unitreespain.com/es with current company catalogue. Name in NAME preserved for identity continuity. University chair is not a customer deployment; Gold distributor status is not a humanoid integration performance metric."
+  },
+  {
+   "id": "cap_techshare_services",
+   "provider_id": "int_techshare",
+   "service": "Service scope",
+   "task": "R&D; education; robotics development; industrial PoCs",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree G1 EDU; G1/H1 variants in XR teleoperation documentation",
+   "service_territory": "Japan (explicit domestic sales/support scope)",
+   "delivery": "Robot supply; technical development/support; partner solution development",
+   "delivery_kind": null,
+   "interfaces": "Unitree SDK2; G1 development environment; xr_teleoperate_ts repository",
+   "support": "Technical support; repair/maintenance; contracted development and PoC support (company release)",
+   "evidence_stage": "offered",
+   "statement": "SDK setup; application-development assistance; XR teleoperation integration; PoC support; technical support; hardware maintenance/repair",
+   "source": {
+    "url": "https://techshare.co.jp/faq/unitree/unitree-g1-sdk.html",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Published integration tooling is not a measured production deployment. Do not attribute upstream Unitree code wholly to TechShare or transfer quadruped autonomy claims to humanoids. Partnership announcement is not proof that all planned work or investment completed."
+  },
+  {
+   "id": "cap_tekio_services",
+   "provider_id": "int_tekio",
+   "service": "Service scope",
+   "task": "Industry; education; research; events; reception",
+   "tasks": [
+    "guidance_reception",
+    "research_education",
+    "events"
+   ],
+   "platform": "AGIBOT A-series; X1/X2; G2 (wheeled)",
+   "service_territory": "Spain: integration offering; Spain, Portugal and Africa: distribution agreement only",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "AGIBOT-certified team training and support stated",
+   "evidence_stage": "offered",
+   "statement": "Selection; demonstration; programming; integration; operator training",
+   "source": {
+    "url": "https://tekiotechnology.com/tekio-serie-x/",
+    "locator": "Serie X, integration steps; Noticias, Aragón Play 2026-11-05; Aragón Hoy distribution scope"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Distribution territory is not evidence of installation/support in every country. Event choreography is not autonomous industrial production."
+  },
+  {
+   "id": "cap_tekio_tekio_aragon_play",
+   "provider_id": "int_tekio",
+   "service": "Programming and performance preparation",
+   "task": "Prepare event choreography",
+   "tasks": [
+    "events"
+   ],
+   "platform": "Three humanoids, exact models not identified in source",
+   "service_territory": "Spain: documented project only; wider service territory requires confirmation",
+   "delivery": "demonstration",
+   "delivery_kind": "specialist",
+   "interfaces": "Not established in reviewed sources",
+   "support": "AGIBOT-certified team training and support stated",
+   "evidence_stage": "provider_documented",
+   "statement": "Aragón Play gala robot performance: Prepare event choreography",
+   "source": {
+    "url": "https://tekiotechnology.com/tekio-noticias/",
+    "locator": "News entry dated 5 November 2026"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Event work does not establish industrial manipulation or continuous autonomous service"
+  },
+  {
+   "id": "cap_terra_robotics_id_logistics_terra",
+   "provider_id": "int_terra_robotics",
+   "service": "Joint task programming and robot integration",
+   "task": "Sort cartons and mailer bags into shipping boxes",
+   "tasks": [
+    "tote_handling",
+    "kitting_packing"
+   ],
+   "platform": "Unitree G1 EDU6",
+   "service_territory": "Germany: documented project only; wider service territory requires confirmation",
+   "delivery": "trial",
+   "delivery_kind": "lead",
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "customer_documented",
+   "statement": "ID Logistics and Terra sorting tests: Sort cartons and mailer bags into shipping boxes",
+   "source": {
+    "url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+    "locator": "pp. 1-2, sorting tests and first operational pilot"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Tests are not an operational rollout; future pilot task and model still to be selected"
+  },
+  {
+   "id": "cap_terra_robotics_services",
+   "provider_id": "int_terra_robotics",
+   "service": "Service scope",
+   "task": "Logistics",
+   "tasks": [],
+   "platform": "Unitree G1 EDU6; UBTECH portfolio, pilot model undecided",
+   "service_territory": "Germany: documented Griesheim and Löhne tests; wider humanoid service coverage not established",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Sorting-process programming; pilot qualification",
+   "source": {
+    "url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+    "locator": "ID Logistics release, pp. 1-2, Two humanoid robots tested on sorting tasks"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Initial tests are not production. ID Logistics is the operator/partner, not another integrator."
+  },
+  {
+   "id": "cap_toborlife_services",
+   "provider_id": "int_toborlife",
+   "service": "Service scope",
+   "task": "Research; education; demonstrations; remote operation",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Unitree G1 EDU Standard/Plus/Pro/Ultimate; H2 configuration to confirm",
+   "service_territory": "United States, local delivery and support offered",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Toborverse; Tobor Harness; IntBot conversational package",
+   "support": "Ongoing engineering support offered",
+   "evidence_stage": "offered",
+   "statement": "Teleoperation integration/calibration; setup; operator training; custom software",
+   "source": {
+    "url": "https://toborlife.ai/unitree-teleoperation/",
+    "locator": "Teleoperation, complete solution and FAQ; Interactive Package"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Teleoperation is human control. Conversational package and kit prices do not establish an autonomous industrial solution cost."
+  },
+  {
+   "id": "cap_tompkins_services",
+   "provider_id": "int_tompkins",
+   "service": "Service scope",
+   "task": "Warehousing; ecommerce; retail; supply chain",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "Agility Robotics Digit",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Warehouse integration projects",
+   "delivery_kind": "lead",
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Warehouse automation design; humanoid workflow integration; material handling and fulfilment integration",
+   "source": {
+    "url": "https://www.tompkinsinc.com/post/tompkins-solutions-partners-with-agility-robotics-bringing-the-future-of-warehouse-automation-to-life",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Announcement uses future integration language. No named customer, deployed fleet count, Digit-specific software stack, current SLA or measured performance established. Planned sector expansion is not a deployment."
+  },
+  {
+   "id": "cap_topstar_huawei_topstar_solution",
+   "provider_id": "int_topstar",
+   "service": "Robot hardware and industrial integration",
+   "task": "Barcode recognition, bin transfer and stacking",
+   "tasks": [
+    "tote_handling",
+    "kitting_packing",
+    "inspection",
+    "transport"
+   ],
+   "platform": "Topstar wheeled humanoid; model not named by case",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "announced",
+   "delivery_kind": "lead",
+   "interfaces": "Huawei CloudRobo; local motion and emergency-stop controller",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "Topstar and Huawei CloudRobo handling solution: Barcode recognition, bin transfer and stacking",
+   "source": {
+    "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/tuosida.html",
+    "locator": "Solution section"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "A partner solution is not a confirmed completed customer installation"
+  },
+  {
+   "id": "cap_topstar_services",
+   "provider_id": "int_topstar",
+   "service": "Service scope",
+   "task": "Manufacturing; intralogistics",
+   "tasks": [],
+   "platform": "Topstar TWH020 Xiaotuo (wheeled); project configuration not specified by partner case",
+   "service_territory": "China: domestic manufacturing solution; customer installation territory not specified",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Huawei CloudRobo; local motion and emergency-stop controller",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Barcode recognition; bin handling; transfer; palletising; orchestration",
+   "source": {
+    "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/tuosida.html",
+    "locator": "Huawei partner case, solution; Topstar TWH020 product"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "15,000 factories is an aggregate automation customer claim, not humanoid installations. Export service and named customer performance are not established."
+  },
+  {
+   "id": "cap_ubtech_services",
+   "provider_id": "int_ubtech",
+   "service": "Service scope",
+   "task": "Automotive; industrial manufacturing",
+   "tasks": [],
+   "platform": "Walker S; S1; S2; S Lite",
+   "service_territory": "China: named industrial cases; foreign on-site integration scope not established",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Factory logistics and management-system coordination described",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Line feeding; handling; inspection; factory-system integration",
+   "source": {
+    "url": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+    "locator": "Industrial solution, Cooperation cases: SANY, Foxconn, BYD"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "SANY/Foxconn deployment descriptions and BYD/NIO/Geely training stages remain separate. Manufacturer case claims are not independent audits or distributor projects."
+  },
+  {
+   "id": "cap_ubtech_ubtech_foxconn_zhengzhou",
+   "provider_id": "int_ubtech",
+   "service": "OEM-led humanoid and logistics coordination",
+   "task": "Coordinate SPS feeding for Chitu alpha vehicle production-validation process",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "Walker S2; Wali U1500 mobile robot",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "deployment",
+   "delivery_kind": "oem",
+   "interfaces": "Factory logistics and management-system coordination described",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Foxconn Zhengzhou Walker S2 and U1500 feeding: Coordinate SPS feeding for Chitu alpha vehicle production-validation process",
+   "source": {
+    "url": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+    "locator": "Cooperation cases, Foxconn"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Partner role, runtime, interventions and acceptance data remain unconfirmed outside the manufacturer account"
+  },
+  {
+   "id": "cap_ubtech_ubtech_sany",
+   "provider_id": "int_ubtech",
+   "service": "OEM-led industrial humanoid solution",
+   "task": "Industrial feeding and tray transport",
+   "tasks": [
+    "part_handling",
+    "transport"
+   ],
+   "platform": "Walker S2",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "deployment",
+   "delivery_kind": "oem",
+   "interfaces": "Factory logistics and management-system coordination described",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "SANY Renewable Energy Walker S2 application: Industrial feeding and tray transport",
+   "source": {
+    "url": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+    "locator": "Cooperation cases, SANY Renewable Energy"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Not independently corroborated; no attribution to local UBTECH resellers"
+  },
+  {
+   "id": "cap_vandri_services",
+   "provider_id": "int_vandri",
+   "service": "Service scope",
+   "task": "Hospitality; retail; healthcare; public spaces; events",
+   "tasks": [
+    "events"
+   ],
+   "platform": "Unitree G1; R1; H2; other service robots identified separately",
+   "service_territory": "Europe stated; presence in Slovenia, Croatia and Bosnia and Herzegovina",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "ARCHTYP cognitive layer and voice/perception/behaviour integration",
+   "support": "Maintenance and monitoring offered",
+   "evidence_stage": "offered",
+   "statement": "Platform selection; physical integration; pilot planning; staff training; monitoring",
+   "source": {
+    "url": "https://www.vandri-robotics.eu/",
+    "locator": "Home, What Vandri delivers; Built in Ljubljana"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Aggregate interaction/platform/country totals span multiple robot types and are not humanoid project counts."
+  },
+  {
+   "id": "cap_vh_robotics_services",
+   "provider_id": "int_vh_robotics",
+   "service": "Service scope",
+   "task": "Events; education; research; customer service",
+   "tasks": [
+    "guidance_reception",
+    "research_education",
+    "events"
+   ],
+   "platform": "Unitree G1; H1-2; R1",
+   "service_territory": "United States offering; wider on-site territory not established",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Python/ROS 2/Isaac Lab development support stated",
+   "support": "Priority support; on-site refresher training offered",
+   "evidence_stage": "offered",
+   "statement": "Custom AI identity; SDK development; rental setup; training",
+   "source": {
+    "url": "https://vhroboticsusa.com/services/",
+    "locator": "Services, Custom AI Integration and Ongoing Partnership"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "AI persona customisation is not evidence of reliable physical manipulation or an independently corroborated customer deployment."
+  },
+  {
+   "id": "cap_wiredworkers_services",
+   "provider_id": "int_wiredworkers",
+   "service": "Service scope",
+   "task": "Industry; handling; reception; events",
+   "tasks": [
+    "guidance_reception",
+    "events"
+   ],
+   "platform": "AGIBOT A3 Ultra; X2 Ultra; Genie G2 (wheeled)",
+   "service_territory": "Netherlands; Europe, stated integration territory, countries/site support to confirm",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "Not established in reviewed sources",
+   "support": "Fault diagnosis, maintenance and repair offered",
+   "evidence_stage": "offered",
+   "statement": "Advice; demos; data collection; robot training; integration; acceptance",
+   "source": {
+    "url": "https://humanoid-direct.com/en/",
+    "locator": "Home, A robot integrator behind every robot; Implement; Service"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "One provider record for the group and its Humanoid-direct channel; no named customer humanoid project established."
+  },
+  {
+   "id": "cap_x_square_services",
+   "provider_id": "int_x_square",
+   "service": "Service scope",
+   "task": "Logistics; research; commercial services",
+   "tasks": [
+    "research_education"
+   ],
+   "platform": "Quanta X1 Pro (wheeled bimanual); Quanta X2 (wheeled humanoid)",
+   "service_territory": "China: provider-described logistics work; Malaysia cooperation is exploratory",
+   "delivery": "Project scope and terms require a supplier proposal",
+   "delivery_kind": null,
+   "interfaces": "WALL-A; WALL-B; WALL-OSS",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "Parcel sorting; mobile manipulation; model and hardware integration",
+   "source": {
+    "url": "https://x2robot.com/en",
+    "locator": "Models, June 2026 parcel sorting; official company post, Wuhan distribution centre"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Customer/model linkage is provider-reported. Quanta X1 Pro and X2 are different embodiments. A cooperation MoC does not establish a deployed Malaysian project."
+  },
+  {
+   "id": "cap_x_square_x_square_wuhan",
+   "provider_id": "int_x_square",
+   "service": "OEM-led robot and embodied software application",
+   "task": "Handle and organise parcels on logistics line",
+   "tasks": [
+    "tote_handling"
+   ],
+   "platform": "Quanta X1 Pro, wheeled bimanual robot",
+   "service_territory": "China: documented project only; wider service territory requires confirmation",
+   "delivery": "deployment",
+   "delivery_kind": "oem",
+   "interfaces": "WALL-A; WALL-B; WALL-OSS",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "lululemon Wuhan distribution-centre parcel application: Handle and organise parcels on logistics line",
+   "source": {
+    "url": "https://www.linkedin.com/company/x-square-robot/",
+    "locator": "Official company post, Wuhan distribution centre; models, logistics sorting"
+   },
+   "checked_at": "2026-12-01",
+   "limitations": "Quanta X1 Pro is distinct from X2. Exact duration, task scope and third-party acceptance remain unconfirmed"
+  },
+  {
+   "id": "cap_zion_services",
+   "provider_id": "int_zion",
+   "service": "Service scope",
+   "task": "Warehousing; fulfilment; logistics; manufacturing replenishment",
+   "tasks": [
+    "part_handling",
+    "picking"
+   ],
+   "platform": "Agility Robotics Digit",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "System integration; RaaS or capital-expenditure options advertised",
+   "delivery_kind": "lead",
+   "interfaces": "Agility Arc; WMS/WES/MES integration",
+   "support": "Zion lifecycle services advertised; Digit-specific SLA to confirm",
+   "evidence_stage": "offered",
+   "statement": "Workflow design; warehouse integration; Digit/Agility Arc integration; WMS/WES/MES connectivity; deployment planning",
+   "source": {
+    "url": "https://www.thezsg.com/agility-robotics",
+    "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+   },
+   "checked_at": "2026-11-24",
+   "limitations": "Putwall, tote recycling and replenishment examples include mockups; no named customer completion or measured ROI established. Do not infer current Digit generation, unrestricted human co-working or universal task capability."
+  }
+ ],
+ "projects": [
+  {
+   "id": "proj_agibot_longcheer_nanchang",
+   "name": "Longcheer Nanchang G2 tablet-line validation",
+   "customer": "Longcheer Technology",
+   "site": "Nanchang manufacturing centre, Jiangxi",
+   "country": "China",
+   "platforms": "AGIBOT G2, wheeled humanoid",
+   "task": "Load/unload tablet testing stations, transfer and sort units",
+   "tasks": [
+    "part_handling",
+    "machine_tending",
+    "kitting_packing",
+    "transport"
+   ],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_agibot",
+     "role": "Robot perception/control and joint line integration",
+     "kind": "lead"
+    }
+   ],
+   "dates": "PoC early 2026; live validation 2026-06-23 to 2026-06-28; customer recap 2026-07-11",
+   "results": "Customer reports eight robots over six days and 64 hours of validation; operating-success claim 99.99%, denominator not fully specified",
+   "conditions": "Multi-robot quality-inspection segment under factory conditions; task counts differ from finished line output",
+   "sources": [
+    {
+     "url": "https://www.longcheer.com/en/col76/281.html",
+     "locator": "Longcheer recap, 6 Days 64 Hours and co-development account"
+    },
+    {
+     "url": "https://www.longcheer.com/en/col76/260.html",
+     "locator": "Longcheer recap, 6 Days 64 Hours and co-development account"
+    },
+    {
+     "url": "https://www.agibot.com/news/newsroom/agibot-concludes-six-day-real-factory-li-83",
+     "locator": "Longcheer recap, 6 Days 64 Hours and co-development account"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "64 hours is the programme observation window, not 64 uninterrupted hours per robot. Performance remains a project-party claim",
+   "unknown": []
+  },
+  {
+   "id": "proj_bmw_figure_spartanburg",
+   "name": "BMW Spartanburg Figure 02 historical production pilot",
+   "customer": "BMW Group",
+   "site": "Spartanburg, South Carolina",
+   "country": "United States",
+   "platforms": "Figure 02; Figure 03 is a subsequent phase",
+   "task": "Load sheet-metal parts into welding fixtures",
+   "tasks": [
+    "part_handling"
+   ],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_figure_ai",
+     "role": "OEM-led application and robot deployment engineering",
+     "kind": "oem"
+    }
+   ],
+   "dates": "2025 pilot; BMW retrospective 2026-06-25; F.02 retired during 2026",
+   "results": "BMW reports support for 30,000+ X3 vehicles; 90,000+ components and around 1,250 operating hours in its retrospective",
+   "conditions": "Historical body-shop pilot; vehicle production is not a count of complete cars assembled by robots",
+   "sources": [
+    {
+     "url": "https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en",
+     "locator": "BMW 2026-06-25, experience from 2025; Figure historical recap and retirement"
+    },
+    {
+     "url": "https://www.figure.ai/news/production-at-bmw",
+     "locator": "BMW 2026-06-25, experience from 2025; Figure historical recap and retirement"
+    },
+    {
+     "url": "https://www.figure.ai/news/f-02-decommission",
+     "locator": "BMW 2026-06-25, experience from 2025; Figure historical recap and retirement"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Historical results, not current F.02 availability or proof of F.03 sequencing performance",
+   "unknown": []
+  },
+  {
+   "id": "proj_dobot_rtj",
+   "name": "DOBOT ATOM-W parts-sorting demonstrator",
+   "customer": "Not a customer deployment",
+   "site": "Robot Technology Japan exhibition",
+   "country": "Japan",
+   "platforms": "ATOM-W, wheeled humanoid",
+   "task": "Sequential automotive parts picking, sorting and transport demonstration",
+   "tasks": [
+    "part_handling",
+    "picking",
+    "kitting_packing",
+    "transport"
+   ],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_dobot",
+     "role": "OEM-led application demonstration",
+     "kind": "oem"
+    }
+   ],
+   "dates": "Robot Technology Japan 2026",
+   "results": "Manufacturer demonstration account; advertised precision is not a measured customer result",
+   "conditions": "Trade-show setting; cobot workstation results are excluded",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/insights/news/dobot-showcases-humanoid-robots-and-automation-solutions-at-rtj-2026.html",
+     "locator": "Sequential Parts Supply (SPS) Automotive Parts Sorting"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Not a delivered production-line integration; model and site acceptance require project validation",
+   "unknown": []
+  },
+  {
+   "id": "proj_gxo_agility_flowery_branch",
+   "name": "GXO Flowery Branch Digit commercial deployment",
+   "customer": "GXO",
+   "site": "SPANX facility, Flowery Branch, Georgia",
+   "country": "United States",
+   "platforms": "Digit",
+   "task": "Transfer totes between existing warehouse automation",
+   "tasks": [
+    "tote_handling",
+    "transport"
+   ],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_agility_robotics",
+     "role": "OEM-led robot, orchestration and deployment",
+     "kind": "oem"
+    }
+   ],
+   "dates": "Commercial agreement 2024-06-27; customer update 2026-10-26",
+   "results": "Customer confirms commercial RaaS deployment; no new throughput figure introduced here",
+   "conditions": "A specific tote-transfer workflow; later NC/TN sites planned for 2027",
+   "sources": [
+    {
+     "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics/",
+     "locator": "2024 agreement, Flowery Branch; 2026 expansion announcement"
+    },
+    {
+     "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-and-agility-robotics-expand-partnership-accelerate",
+     "locator": "2024 agreement, Flowery Branch; 2026 expansion announcement"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "One existing customer project; future sites/capacity do not count as deployed units",
+   "unknown": []
+  },
+  {
+   "id": "proj_gxo_apptronik_small_goods",
+   "name": "GXO Apollo small-consumer-goods pilot",
+   "customer": "GXO",
+   "site": "US site undisclosed",
+   "country": "United States",
+   "platforms": "Apollo",
+   "task": "Autonomous picking of small consumer goods",
+   "tasks": [
+    "picking"
+   ],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_apptronik",
+     "role": "OEM-led robot and application engineering",
+     "kind": "oem"
+    }
+   ],
+   "dates": "Completed earlier in 2026; source 2026-11-12",
+   "results": "Joint release describes successful pilot; no numerical acceptance or intervention results published",
+   "conditions": "Robot Park evaluation of 50+ logistics tasks is separate from the customer pilot",
+   "sources": [
+    {
+     "url": "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment",
+     "locator": "Building on Shared Progress"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "2027 trials and up-to-1,000 rollout are conditional intentions; site and measured results remain undisclosed",
+   "unknown": []
+  },
+  {
+   "id": "proj_gxo_reflex",
+   "name": "GXO Reflex omni-channel fulfilment pilot",
+   "customer": "GXO; end retailer unnamed",
+   "site": "Fulfilment site undisclosed",
+   "country": "United States",
+   "platforms": "Reflex Robot, wheeled humanoid",
+   "task": "Co-develop tote-transfer and picking applications",
+   "tasks": [
+    "tote_handling",
+    "picking",
+    "transport"
+   ],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_reflex_robotics",
+     "role": "OEM-led robotics solution and supervised recovery",
+     "kind": "oem"
+    }
+   ],
+   "dates": "Customer release 2024-09-18",
+   "results": "Pilot agreement and process co-development confirmed; current continuation not established",
+   "conditions": "Fortune 100 retailer identity not disclosed; no independent autonomy evaluation",
+   "sources": [
+    {
+     "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-partners-reflex-robotics-deploy-new-warehouse-automation/",
+     "locator": "GXO announcement, omni-channel fulfilment pilot"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Historical pilot; not evidence that fully autonomous operation or broad rollout has been achieved",
+   "unknown": []
+  },
+  {
+   "id": "proj_huawei_shanghai_training",
+   "name": "Shanghai humanoid centre virtual/real training collaboration",
+   "customer": "Humanoid Robot (Shanghai) Co., Ltd.",
+   "site": "Shanghai innovation-centre programme",
+   "country": "China",
+   "platforms": "Heterogeneous humanoid platforms, exact versions not stated",
+   "task": "Simulation-data generation, training infrastructure and evaluation",
+   "tasks": [
+    "data_collection"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_huawei_cloud",
+     "role": "Cloud, simulation and data infrastructure specialist",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "Undated partner case",
+   "results": "Partner reports synthetic-data and sorting-test gains; no numeric gain imported without full test protocol",
+   "conditions": "Training/research infrastructure, not an end-customer production line",
+   "sources": [
+    {
+     "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/shanghairenxingjiqi.html",
+     "locator": "Solution and key value sections"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Not evidence that Huawei independently leads physical robot installation or guarantees production performance",
+   "unknown": []
+  },
+  {
+   "id": "proj_huawei_topstar_solution",
+   "name": "Topstar and Huawei CloudRobo handling solution",
+   "customer": "No named end customer",
+   "site": "Not disclosed",
+   "country": "China",
+   "platforms": "Topstar wheeled humanoid; model not named by case",
+   "task": "Barcode recognition, bin transfer and stacking",
+   "tasks": [
+    "tote_handling",
+    "kitting_packing",
+    "inspection",
+    "transport"
+   ],
+   "stage": "announced",
+   "participants": [
+    {
+     "provider_id": "int_topstar",
+     "role": "Robot hardware and industrial integration",
+     "kind": "lead"
+    },
+    {
+     "provider_id": "int_huawei_cloud",
+     "role": "Cloud/edge models and orchestration platform",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "Undated partner solution page",
+   "results": "Technical solution described by partner; no named-customer acceptance or measured performance",
+   "conditions": "Local controller handles physical execution and emergency response; cloud/edge task software described",
+   "sources": [
+    {
+     "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/tuosida.html",
+     "locator": "Solution section"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "A partner solution is not a confirmed completed customer installation",
+   "unknown": [
+    "site"
+   ]
+  },
+  {
+   "id": "proj_id_logistics_terra",
+   "name": "ID Logistics and Terra sorting tests",
+   "customer": "ID Logistics",
+   "site": "Griesheim and Löhne",
+   "country": "Germany",
+   "platforms": "Unitree G1 EDU6",
+   "task": "Sort cartons and mailer bags into shipping boxes",
+   "tasks": [
+    "tote_handling",
+    "kitting_packing"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_terra_robotics",
+     "role": "Joint task programming and robot integration",
+     "kind": "lead"
+    }
+   ],
+   "dates": "Partnership effective 2026-11-01; initial tests predate release",
+   "results": "Two identical robots used for parallel programming; no measured throughput or sustained operating duration published",
+   "conditions": "Initial development at separate company sites; first operational pilot planned within six months",
+   "sources": [
+    {
+     "url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+     "locator": "pp. 1-2, sorting tests and first operational pilot"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Tests are not an operational rollout; future pilot task and model still to be selected",
+   "unknown": []
+  },
+  {
+   "id": "proj_intbot_otonomus",
+   "name": "Oto at Otonomus Hotel",
+   "customer": "Otonomus Hotel",
+   "site": "Las Vegas",
+   "country": "United States",
+   "platforms": "Nylo/Oto humanoid, provider naming",
+   "task": "Multilingual hotel guest interaction and workflow handoff",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_intbot",
+     "role": "Social-intelligence software and concierge deployment",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "Undated operating example on current programme page",
+   "results": "Provider describes live hotel interactions; no physical-task or economic success metric adopted",
+   "conditions": "Conversational service; hotel staff complete operational handoffs",
+   "sources": [
+    {
+     "url": "https://intbot.ai/founders30",
+     "locator": "Oto example; The workflow; programme overview"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Provider-reported; programme places are not completed installations. Exact deployment dates and service acceptance not established",
+   "unknown": []
+  },
+  {
+   "id": "proj_isoftstone_shanghai_uni",
+   "name": "Shanghai University LC humanoid elder-assistance demonstrator",
+   "customer": "Shanghai University, joint development partner",
+   "site": "Shanghai education exhibition",
+   "country": "China",
+   "platforms": "Tianqing LC series",
+   "task": "Answer elder-service process and allowance questions through an integrated model",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_isoftstone",
+     "role": "Humanoid platform, application and model integration",
+     "kind": "lead"
+    }
+   ],
+   "dates": "Demonstrated 2025-05-16; release 2025-05-20",
+   "results": "Provider describes live question answering; no care-outcome measurement",
+   "conditions": "Testing stage; community-eldercare pilots remain planned in source",
+   "sources": [
+    {
+     "url": "https://gwadmin.isoftstone.com/zh-cn/htmls/news/20250526/1926836875638992896.html",
+     "locator": "Joint AI elder-assistance result and testing-stage paragraph"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Not clinical validation, medication administration or evidence of routine care deployment",
+   "unknown": []
+  },
+  {
+   "id": "proj_leju_faw_hongqi",
+   "name": "FAW Hongqi KUAVO factory demonstration",
+   "customer": "FAW Hongqi",
+   "site": "Factory location not established",
+   "country": "China",
+   "platforms": "KUAVO, exact model not established",
+   "task": "Factory demonstration; task not described in retrieved text",
+   "tasks": [],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_leju",
+     "role": "OEM-led humanoid demonstration",
+     "kind": "oem"
+    }
+   ],
+   "dates": "Undated factory video on current solution page",
+   "results": "Manufacturer identifies the factory in its video label; no measured performance published",
+   "conditions": "Case-video presentation; exact version, duration and operating supervision unknown",
+   "sources": [
+    {
+     "url": "https://www.lejurobot.com/en/solutions/industrial",
+     "locator": "Cooperation Cases, FAW Hongqi factory video"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "No inference of routine production or a specific physical task from a video label alone",
+   "unknown": []
+  },
+  {
+   "id": "proj_pia_joyson_safety",
+   "name": "Joyson Safety I-Bot pre-operational trial",
+   "customer": "Joyson Safety",
+   "site": "Factory location not specified",
+   "country": "Not established in reviewed sources",
+   "platforms": "I-Bot 2.0",
+   "task": "Feed retractor housings",
+   "tasks": [
+    "part_handling"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_pia_automation",
+     "role": "Industrial integration and scenario development",
+     "kind": "lead"
+    },
+    {
+     "provider_id": "int_agibot",
+     "role": "Joint-platform technology partner",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "Pre-operational field trials: 2025-12",
+   "results": "No acceptance denominator, hours or independently audited result published",
+   "conditions": "PIA historical project timeline; not the Siemens Amberg site",
+   "sources": [
+    {
+     "url": "https://www.piagroup.com/en/automation/embodied-ai-humanoid-robotics/",
+     "locator": "Timeline, December 2025"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Provider-reported pre-operational work. Country and exact factory site must be confirmed",
+   "unknown": [
+    "country"
+   ]
+  },
+  {
+   "id": "proj_pia_siemens_amberg",
+   "name": "Siemens Amberg relay-line proof of concept",
+   "customer": "Siemens",
+   "site": "Amberg relay manufacturing line",
+   "country": "Germany",
+   "platforms": "I-Bot 2.0, hardware supplied by AGIBOT",
+   "task": "Move bins, feed connector contacts/plastic housings and return empty bins",
+   "tasks": [
+    "part_handling",
+    "tote_handling"
+   ],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_pia_automation",
+     "role": "System integrator",
+     "kind": "lead"
+    },
+    {
+     "provider_id": "int_agibot",
+     "role": "Hardware supplier and technology partner",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "Source 2026-11-26; deployment readiness targeted H1 2027",
+   "results": "Six minutes allotted for the complete cycle, not an observed throughput metric",
+   "conditions": "Actual production conditions; robot programmed individually; direct line-control connection is a next step",
+   "sources": [
+    {
+     "url": "https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/",
+     "locator": "Process stability takes priority; Feedback from the plant and next steps"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "PIA-reported pilot; sustained production stability and customer acceptance data not published",
+   "unknown": []
+  },
+  {
+   "id": "proj_robotera_china_post",
+   "name": "China Post Guangdong humanoid parcel rollout",
+   "customer": "China Post Guangdong Branch",
+   "site": "Provider names 11 hubs in eight Guangdong cities",
+   "country": "China",
+   "platforms": "ROBOTERA humanoids; exact model unspecified",
+   "task": "Parcel handling and sorting-line adaptation",
+   "tasks": [
+    "tote_handling",
+    "kitting_packing"
+   ],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_robotera",
+     "role": "Joint implementation and robot deployment",
+     "kind": null
+    }
+   ],
+   "dates": "Provider release 2026-11-17",
+   "results": "Provider reports 11 postal hubs in eight cities; no independent audit or stable-operation denominator reviewed",
+   "conditions": "Rollout claim from a ROBOTERA-authored release, not independent wire reporting",
+   "sources": [
+    {
+     "url": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
+     "locator": "Provider release, geographic scope and joint implementation"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Model, site acceptance, availability and intervention rates remain open",
+   "unknown": []
+  },
+  {
+   "id": "proj_tekio_aragon_play",
+   "name": "Aragón Play gala robot performance",
+   "customer": "Aragón Play event",
+   "site": "Palacio de Congresos, Zaragoza",
+   "country": "Spain",
+   "platforms": "Three humanoids, exact models not identified in source",
+   "task": "Prepare event choreography",
+   "tasks": [
+    "events"
+   ],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_tekio",
+     "role": "Programming and performance preparation",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "2026-11-05",
+   "results": "Provider reports a three-robot choreographed performance; no autonomous work result claimed",
+   "conditions": "Supervised event performance; not factory production",
+   "sources": [
+    {
+     "url": "https://tekiotechnology.com/tekio-noticias/",
+     "locator": "News entry dated 5 November 2026"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Event work does not establish industrial manipulation or continuous autonomous service",
+   "unknown": []
+  },
+  {
+   "id": "proj_ubtech_foxconn_zhengzhou",
+   "name": "Foxconn Zhengzhou Walker S2 and U1500 feeding",
+   "customer": "Foxconn",
+   "site": "New-energy vehicle R&D centre, Zhengzhou",
+   "country": "China",
+   "platforms": "Walker S2; Wali U1500 mobile robot",
+   "task": "Coordinate SPS feeding for Chitu alpha vehicle production-validation process",
+   "tasks": [
+    "part_handling"
+   ],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_ubtech",
+     "role": "OEM-led humanoid and logistics coordination",
+     "kind": "oem"
+    }
+   ],
+   "dates": "Undated case on reviewed page",
+   "results": "Manufacturer reports coordinated feeding at PVT vehicle stage; no operating-rate metric adopted",
+   "conditions": "Vehicle PVT milestone is not proof of mass-production humanoid reliability",
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+     "locator": "Cooperation cases, Foxconn"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Partner role, runtime, interventions and acceptance data remain unconfirmed outside the manufacturer account",
+   "unknown": []
+  },
+  {
+   "id": "proj_ubtech_sany",
+   "name": "SANY Renewable Energy Walker S2 application",
+   "customer": "SANY Renewable Energy",
+   "site": "5G-connected wind-energy factory, exact site not identified",
+   "country": "China",
+   "platforms": "Walker S2",
+   "task": "Industrial feeding and tray transport",
+   "tasks": [
+    "part_handling",
+    "transport"
+   ],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_ubtech",
+     "role": "OEM-led industrial humanoid solution",
+     "kind": "oem"
+    }
+   ],
+   "dates": "Undated case on reviewed page",
+   "results": "Manufacturer describes feeding and tray transport; no quantitative result adopted",
+   "conditions": "Manufacturer case description, conditions and operating duration not disclosed",
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+     "locator": "Cooperation cases, SANY Renewable Energy"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Not independently corroborated; no attribution to local UBTECH resellers",
+   "unknown": []
+  },
+  {
+   "id": "proj_x_square_wuhan",
+   "name": "lululemon Wuhan distribution-centre parcel application",
+   "customer": "lululemon / SF partnership",
+   "site": "Wuhan distribution centre",
+   "country": "China",
+   "platforms": "Quanta X1 Pro, wheeled bimanual robot",
+   "task": "Handle and organise parcels on logistics line",
+   "tasks": [
+    "tote_handling"
+   ],
+   "stage": "deployment",
+   "participants": [
+    {
+     "provider_id": "int_x_square",
+     "role": "OEM-led robot and embodied software application",
+     "kind": "oem"
+    }
+   ],
+   "dates": "Distribution centre opened 2026-09-16; provider post undated in retrieved view",
+   "results": "Provider describes daily parcel-line operation; no quantitative result adopted",
+   "conditions": "Named customer claim from official company social channel; customer corroboration not reviewed",
+   "sources": [
+    {
+     "url": "https://www.linkedin.com/company/x-square-robot/",
+     "locator": "Official company post, Wuhan distribution centre; models, logistics sorting"
+    },
+    {
+     "url": "https://x2robot.com/en/models",
+     "locator": "Official company post, Wuhan distribution centre; models, logistics sorting"
+    }
+   ],
+   "checked_at": "2026-12-01",
+   "limitations": "Quanta X1 Pro is distinct from X2. Exact duration, task scope and third-party acceptance remain unconfirmed",
+   "unknown": []
+  }
+ ]
 }

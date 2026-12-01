@@ -76,7 +76,9 @@ test('each provider has one free profile page with every field, its sources and 
     assert.match(html, /<h2 id="integrator-h">Integrator profile<\/h2>/);
     assert.doesNotMatch(html, /http-equiv="refresh"/, `${p.id}: a page, not a redirect`);
     const profile = html.slice(html.indexOf('<section class="ip-profile"'), html.indexOf('</section>', html.indexOf('<section class="ip-profile"')));
-    assert.doesNotMatch(profile, /subscription|subscribe/i, `${p.id}: the profile is free, nothing locked`);
+    // Supplier subscriptions/RaaS are legitimate catalogue values (e.g. Beep Fleet).
+    // Test the site's access controls, not a word that can describe a vendor contract.
+    assert.doesNotMatch(profile, /href=["'][^"']*\/subscribe\/|class=["'][^"']*\b(?:paywall|locked|premium-gate)\b/i, `${p.id}: the profile is free, nothing locked`);
     for (const u of p.sources) assert.ok(html.includes(esc(u)), `${p.id}: source ${u}`);
     for (const f of p.unknown) assert.ok(html.includes('class="na"'), `${p.id}: ${f} shown as unknown`);
     assert.ok(html.includes(esc(p.fields.limitations).replace(/\n/g, '<br>')), `${p.id}: limitations next to the claims`);

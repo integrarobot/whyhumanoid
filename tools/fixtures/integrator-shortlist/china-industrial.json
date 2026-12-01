@@ -69,6 +69,17 @@
    "services": "",
    "catalog_status": "Humanoid-specific provider",
    "pricing": "Not published in reviewed sources"
+  },
+  {
+   "provider_id": "int_synth_omega",
+   "name": "Synthetic Omega Case",
+   "roles": "System integration",
+   "service_coverage": "China: documented project only; wider service territory requires confirmation",
+   "evidenced_location": "",
+   "humanoid_platforms": "AgiBot",
+   "services": "",
+   "catalog_status": "Humanoid-specific provider",
+   "pricing": "Not published in reviewed sources"
   }
  ],
  "capabilities": [
@@ -156,6 +167,23 @@
    "SOURCE LOCATOR": "Synthetic page, section 1",
    "CHECKED AT": "2026-11-30",
    "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
+  },
+  {
+   "CAPABILITY ID": "cap_synth_omega_integration",
+   "PROVIDER ID": "int_synth_omega",
+   "SERVICE": "integration",
+   "TASK": "machine_tending",
+   "PLATFORM": "AgiBot",
+   "SERVICE TERRITORY": "China: documented case only",
+   "DELIVERY": "lead_integration",
+   "INTERFACES": "",
+   "SUPPORT": "",
+   "EVIDENCE STAGE": "customer_documented",
+   "STATEMENT": "Integrated humanoid machine tending at one named plant.",
+   "SOURCE URL": "https://example.com/synthetic/cap_synth_omega_integration",
+   "SOURCE LOCATOR": "Synthetic page, section 1",
+   "CHECKED AT": "2026-11-30",
+   "LIMITATIONS": "Synthetic fixture for tests; not a real provider or claim."
   }
  ],
  "projects": [],
@@ -172,6 +200,10 @@
    ],
    [
     "int_synth_tau",
+    "territory"
+   ],
+   [
+    "int_synth_omega",
     "territory"
    ]
   ]

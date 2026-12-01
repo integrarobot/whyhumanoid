@@ -267,7 +267,7 @@
    "PLATFORMS": "Agility Robotics Digit",
    "TASK": "tote_handling",
    "STAGE": "deployment",
-   "PARTICIPANTS": "[{\"provider_id\": \"int_synth_lambda\", \"role\": \"oem_delivery\"}, {\"provider_id\": \"int_synth_iota\", \"role\": \"specialist_training_support\"}]",
+   "PARTICIPANTS": "[{\"provider_id\": \"int_synth_lambda\", \"role\": \"OEM-led delivery\"}, {\"provider_id\": \"int_synth_iota\", \"role\": \"specialist_training_support\"}]",
    "DATES": "2025-11 deployment announced",
    "RESULTS": "",
    "CONDITIONS": "",

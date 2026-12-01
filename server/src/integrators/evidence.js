@@ -12,10 +12,15 @@
 // Worker, so every layer reads and validates the tabs the same way. The tabs are optional: a workbook without them is
 // valid and the Integrators catalogue (26 columns, server/src/integrators/catalogue.js) is unchanged.
 //
-// Strict reading: exact headers; stable lowercase ids; every reference points to a provider in Integrators; closed
-// vocabularies; https sources without credentials; ISO dates; a statement, a source, a locator and a check date on every
-// row. Anything else fails, so nothing is published by accident. Raw workbook identifiers, private customer briefs and
-// personal contact details never belong in these tabs and are refused.
+// Strict reading of the agreed contract: exact headers; stable lowercase ids; every reference points to a provider in
+// Integrators; the two closed vocabularies (EVIDENCE STAGE, project STAGE); PARTICIPANTS as a JSON array of
+// {provider_id, role}, each provider once; https sources without credentials, keys or private hosts, with locators; ISO
+// check dates; a statement, a source and a check date on every row. Anything else fails, so nothing is published by
+// accident. Raw workbook identifiers, private customer briefs and personal contact details are refused.
+//
+// SERVICE, TASK, DELIVERY, the participant role and DATES are the sources' own words, shown in full. As with the 26
+// catalogue cells, tags (tasks, lead / OEM-led / specialist) are read from those words with fixed vocabularies below; a
+// term outside the vocabularies is not tagged, and a clause that says something is not established is not tagged.
 
 export const EVIDENCE_VERSION = 1;
 export const CAPABILITIES_TAB = 'Integrator Capabilities';
@@ -49,57 +54,41 @@ export const PROJECT_STAGES = Object.freeze({
   pilot: { label: 'Pilot', note: 'A pilot at a customer site. Not production.' },
   deployment: { label: 'Deployment', note: 'Stated as deployed in operation. Scale and duration as the sources state.' },
 });
-// SERVICE: one service per statement. The ids follow the service tags of the catalogue (catalogue.js SERVICE_CLASSES).
-export const CAPABILITY_SERVICES = Object.freeze({
-  assessment: 'Assessment and selection',
-  design: 'Solution and workflow design',
-  integration: 'Integration and commissioning',
-  software: 'Software and AI development',
-  teleoperation: 'Teleoperation and data collection',
-  pilots: 'Pilots and proofs of concept',
-  safety: 'Safety integration or assessment',
-  training: 'Training of people',
-  support: 'Maintenance and support',
-  operations: 'Operated service',
-  distribution: 'Distribution and supply',
-});
-// DELIVERY: how the provider delivers this service. A specialist complements a lead unless the evidence shows it leads.
-export const DELIVERY_MODES = Object.freeze({
-  lead_integration: { label: 'Lead or system integration', note: 'The provider leads the integration at the customer site.' },
-  oem_led: { label: 'OEM-led delivery', note: 'Delivered by the robot maker or under its programme.' },
-  specialist: { label: 'Specialist', note: 'One part of the work (software, safety, data, training or support). Complements a lead.' },
-  not_established: { label: 'Not established', note: 'The source does not say who leads.' },
-});
-// TASK: what the robot does at the site. One or more ids separated by ";" or new lines, or not_established.
-export const TASKS = Object.freeze({
-  part_handling: { label: 'Part and material handling', definition: 'Picking, placing, loading or transferring parts or materials between stations.' },
-  machine_tending: { label: 'Machine tending', definition: 'Loading and unloading machines.' },
-  tote_handling: { label: 'Tote and case handling', definition: 'Moving totes, bins or cases in warehouses and logistics.' },
-  kitting_packing: { label: 'Kitting and packing', definition: 'Assembling kits, packing or sorting items.' },
-  assembly: { label: 'Assembly', definition: 'Assembly or fastening operations.' },
-  inspection: { label: 'Inspection', definition: 'Visual or sensor inspection, quality checks, audits and patrols.' },
-  transport: { label: 'Internal transport', definition: 'Carrying items between areas of a site.' },
-  guidance_reception: { label: 'Guidance and reception', definition: 'Visitor guidance, reception and customer interaction.' },
-  data_collection: { label: 'Data collection and teleoperation', definition: 'Teleoperated work or demonstrations recorded for robot learning.' },
-  research_education: { label: 'Research and education', definition: 'Research platforms, teaching and laboratory work.' },
-  events: { label: 'Events and demonstrations', definition: 'Shows, events and public demonstrations.' },
-});
-export const TASK_UNKNOWN = 'not_established';
-// PARTICIPANTS role.
-export const PARTICIPANT_ROLES = Object.freeze({
-  lead_integrator: { label: 'Lead integrator', kind: 'lead' },
-  oem_delivery: { label: 'OEM delivery', kind: 'oem' },
-  specialist_software: { label: 'Specialist: software and AI', kind: 'specialist' },
-  specialist_safety: { label: 'Specialist: safety', kind: 'specialist' },
-  specialist_data: { label: 'Specialist: teleoperation and data', kind: 'specialist' },
-  specialist_training_support: { label: 'Specialist: training and support', kind: 'specialist' },
-  distribution: { label: 'Distribution and supply', kind: 'specialist' },
-  research_partner: { label: 'Research partner', kind: 'specialist' },
-  operator: { label: 'Operator of the robot', kind: 'specialist' },
-});
-// Delivery kind of a capability or a project role, for the lead / OEM-led / specialist distinction.
+// Delivery kinds: who leads the work. A specialist complements a lead unless the evidence shows it leads.
 export const DELIVERY_KINDS = Object.freeze({ lead: 'Lead or system integration', oem: 'OEM-led delivery', specialist: 'Specialist' });
-export const kindOfDelivery = (mode) => ({ lead_integration: 'lead', oem_led: 'oem', specialist: 'specialist' })[mode] ?? null;
+const NOT_ESTABLISHED = /\bnot (established|stated|published|disclosed)\b|^not_established$/i;
+const words = (v) => text(v).replace(/_/g, ' ');
+// The delivery kind a role or delivery text states, or null. Order matters: "OEM-led" first, then specialist wording
+// ("software ... with a system-integrator partner" is a specialist), then integration.
+export function deliveryKindOf(v) {
+  const t = words(v);
+  if (!t || NOT_ESTABLISHED.test(t)) return null;
+  if (/\boem[- ]led\b/i.test(t)) return 'oem';
+  if (/specialist|technology partner|hardware supplier|\bsoftware\b|\bcloud\b|orchestration platform|data infrastructure|programming and performance|system-integrator partner/i.test(t)) return 'specialist';
+  if (/integrat|lead integration/i.test(t)) return 'lead';
+  return null;
+}
+// Tasks read from TASK: fixed patterns over the source's words.
+export const TASKS = Object.freeze({
+  part_handling: { label: 'Part and material handling', definition: 'Picking up, feeding, loading or placing parts and materials at stations or fixtures.', re: /\bparts?\b|\bfeed(ing)?\b|housings?|\bload(ing)?\b|\bunload|material handling|fixtures?|\bmaterials?\b/i },
+  machine_tending: { label: 'Machine and station tending', definition: 'Loading and unloading machines or test stations.', re: /machine tending|testing stations?|test stations?|load\/unload/i },
+  tote_handling: { label: 'Tote, bin and parcel handling', definition: 'Moving totes, bins, cartons or parcels in warehouses and logistics.', re: /\btotes?\b|\bbins?\b|cartons?|parcels?|mailer bags?/i },
+  picking: { label: 'Picking', definition: 'Picking items for orders or replenishment.', re: /\bpick(ing)?\b|replenish/i },
+  kitting_packing: { label: 'Kitting, packing and sorting', definition: 'Assembling kits, packing, sorting or palletising.', re: /kitting|\bpack(ing)?\b|\bsort(ing)?\b|palletis|depalletis|stacking/i },
+  assembly: { label: 'Assembly', definition: 'Assembly or fastening operations.', re: /assembl|fasten/i },
+  inspection: { label: 'Inspection', definition: 'Visual or sensor inspection, quality checks, audits and patrols.', re: /inspection|quality check|\baudit|patrol|barcode recognition/i },
+  transport: { label: 'Internal transport', definition: 'Carrying items between areas of a site.', re: /transport|transfer|\bcarry|\bdelivery robots?\b/i },
+  guidance_reception: { label: 'Guidance and reception', definition: 'Visitor guidance, reception, guest and customer interaction.', re: /reception|\bguests?\b|concierge|visitor|customer service|elder-service/i },
+  data_collection: { label: 'Data collection and teleoperation', definition: 'Teleoperated work or data recorded for robot learning.', re: /data collection|teleoperat|simulation-data|training infrastructure|data capture/i },
+  research_education: { label: 'Research and education', definition: 'Research platforms, teaching and laboratory work.', re: /research|education|universit|laborator/i },
+  events: { label: 'Events and performances', definition: 'Shows, events and choreography.', re: /\bevents?\b|choreograph|performance/i },
+});
+export function tasksOf(v) {
+  const t = words(v);
+  if (!t || NOT_ESTABLISHED.test(t)) return [];
+  const ok = t.split(/\s*[;\n]\s*/).filter((c) => c && !NOT_ESTABLISHED.test(c)).join('; ');
+  return Object.entries(TASKS).filter(([, x]) => x.re.test(ok)).map(([id]) => id);
+}
 
 // ---- Value checks.
 const ID = { capability: /^cap_[a-z0-9]+(?:_[a-z0-9]+)*$/, project: /^proj_[a-z0-9]+(?:_[a-z0-9]+)*$/, provider: /^int_[a-z0-9]+(?:_[a-z0-9]+)*$/ };
@@ -140,25 +129,16 @@ export function urlProblem(u) {
 // Personal contacts and raw workbook identifiers that must never reach a public cell.
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 const PHONE = /(?<![\w+])\+\d[\d\s().-]{7,}\d/;
-const WORKBOOK_ID = /\b1[A-Za-z0-9_-]{40,}\b|spreadsheets\/d\/|sheetId|gid=\d+/;
-export function privateContentProblem(v) {
+// A Google-style document id: a 40+ character token of mixed case and digits, not a hyphenated slug.
+const LONG_TOKEN = /(?<![\w/.-])[A-Za-z0-9_-]{40,}(?![\w-])/g;
+const looksLikeDocId = (t) => /[A-Z]/.test(t) && /[a-z]/.test(t) && /\d/.test(t) && (t.match(/-/g) ?? []).length < 3;
+const WORKBOOK_REF = /spreadsheets\/d\/|\bsheetId\b|[?&#]gid=\d+/;
+export function privateContentProblem(v, { url = false } = {}) {
   const s = text(v);
-  if (EMAIL.test(s)) return 'contains an email address';
+  if (!url && EMAIL.test(s)) return 'contains an email address';
   if (PHONE.test(s)) return 'contains a phone number';
-  if (WORKBOOK_ID.test(s)) return 'contains a workbook or document identifier';
+  if (WORKBOOK_REF.test(s) || (!url && (s.match(LONG_TOKEN) ?? []).some(looksLikeDocId))) return 'contains a workbook or document identifier';
   return null;
-}
-
-// "a; b\nc" -> [a, b, c]
-const items = (v) => text(v).split(/\s*[;\n]\s*/).map((s) => s.trim()).filter(Boolean);
-export function parseTasks(v) {
-  const ids = items(v);
-  if (!ids.length) return { ids: [], problem: 'is empty (write not_established if the source does not say)' };
-  if (ids.includes(TASK_UNKNOWN)) return ids.length === 1 ? { ids: [] } : { ids: [], problem: 'mixes not_established with tasks' };
-  const unknown = ids.filter((t) => !TASKS[t]);
-  if (unknown.length) return { ids: [], problem: `has unknown task ${unknown.map((t) => `"${t}"`).join(', ')} (known: ${Object.keys(TASKS).join(', ')}, ${TASK_UNKNOWN})` };
-  if (new Set(ids).size !== ids.length) return { ids: [], problem: 'repeats a task' };
-  return { ids };
 }
 
 // PARTICIPANTS: a JSON array of {provider_id, role}, each provider once.
@@ -172,24 +152,12 @@ export function parseParticipants(v) {
     const keys = Object.keys(p).sort().join(',');
     if (keys !== 'provider_id,role') return { list: [], problem: `entry ${i + 1} must have exactly provider_id and role` };
     if (!ID.provider.test(text(p.provider_id))) return { list: [], problem: `entry ${i + 1}: provider_id "${p.provider_id}" is not of the form int_<name>` };
-    if (!PARTICIPANT_ROLES[text(p.role)]) return { list: [], problem: `entry ${i + 1}: role "${p.role}" is not one of ${Object.keys(PARTICIPANT_ROLES).join(', ')}` };
+    if (typeof p.role !== 'string' || !text(p.role)) return { list: [], problem: `entry ${i + 1}: role must be a non-empty text` };
     out.push({ provider_id: text(p.provider_id), role: text(p.role) });
   }
   const ids = out.map((p) => p.provider_id);
   const dup = ids.find((id, i) => ids.indexOf(id) !== i);
   if (dup) return { list: [], problem: `names ${dup} twice (one provider, one role per project; record a disagreement in LIMITATIONS)` };
-  if (out.filter((p) => p.role === 'lead_integrator').length > 1) return { list: [], problem: 'names more than one lead integrator (record which source says what in LIMITATIONS and keep one lead)' };
-  return { list: out };
-}
-
-// DATES: one dated line per event, "<YYYY[-MM[-DD]]> <what happened>", or empty when no date is published.
-export function parseDates(v) {
-  const out = [];
-  for (const l of lines(v)) {
-    const m = /^(\d{4}(?:-\d{2}){0,2})(?:\s*[:|-]?\s+(.+))?$/.exec(l);
-    if (!m || !isPartialIsoDate(m[1])) return { list: [], problem: `line "${l}" does not start with an ISO date (YYYY, YYYY-MM or YYYY-MM-DD)` };
-    out.push({ date: m[1], event: m[2]?.trim() || null });
-  }
   return { list: out };
 }
 
@@ -220,13 +188,13 @@ export function readIntegratorEvidence(values, providerIds) {
 
   const common = (where, d, fields, { urls, locators }) => {
     for (const f of fields) {
-      const p = privateContentProblem(d[f]);
+      const p = privateContentProblem(d[f], { url: /^source_url/.test(f) });
       if (p) problems.push(`${where}: ${f.toUpperCase().replace(/_/g, ' ')} ${p}`);
     }
     if (!urls.length) problems.push(`${where}: no source address`);
     for (const u of urls) { const p = urlProblem(u); if (p) problems.push(`${where}: source "${u}" ${p}`); }
     if (!locators.length) problems.push(`${where}: no source locator (page, section or quoted heading)`);
-    else if (locators.length !== urls.length) problems.push(`${where}: ${urls.length} source address(es) but ${locators.length} locator(s); give one locator per source, in the same order`);
+    else if (locators.length > 1 && locators.length !== urls.length) problems.push(`${where}: ${urls.length} source address(es) but ${locators.length} locators; give one locator for all, or one per source in the same order`);
     if (!isIsoDate(d.checked_at)) problems.push(`${where}: CHECKED AT "${d.checked_at}" is not an ISO date (YYYY-MM-DD)`);
   };
 
@@ -241,17 +209,14 @@ export function readIntegratorEvidence(values, providerIds) {
         if (seen.has(d.capability_id)) { problems.push(`${where}: CAPABILITY ID ${d.capability_id} repeats row ${seen.get(d.capability_id)}`); continue; }
         seen.set(d.capability_id, sheetRow);
         if (!ids.has(d.provider_id)) problems.push(`${where}: PROVIDER ID "${d.provider_id}" is not a provider in Integrators`);
-        if (!CAPABILITY_SERVICES[d.service]) problems.push(`${where}: SERVICE "${d.service}" is not one of ${Object.keys(CAPABILITY_SERVICES).join(', ')}`);
-        if (!DELIVERY_MODES[d.delivery]) problems.push(`${where}: DELIVERY "${d.delivery}" is not one of ${Object.keys(DELIVERY_MODES).join(', ')}`);
+        if (!d.service) problems.push(`${where}: SERVICE is empty`);
         if (!EVIDENCE_STAGES[d.evidence_stage]) problems.push(`${where}: EVIDENCE STAGE "${d.evidence_stage}" is not one of ${Object.keys(EVIDENCE_STAGES).join(', ')}`);
-        const t = parseTasks(d.task);
-        if (t.problem) problems.push(`${where}: TASK ${t.problem}`);
         if (!d.statement) problems.push(`${where}: STATEMENT is empty`);
         if (!d.limitations) problems.push(`${where}: LIMITATIONS is empty (write what the source does not establish)`);
         const urls = d.source_url ? [d.source_url] : [];
         if (lines(d.source_url).length > 1) problems.push(`${where}: SOURCE URL holds more than one address; one statement, one source`);
         common(where, d, CAPABILITY_FIELDS, { urls, locators: d.source_locator ? [d.source_locator] : [] });
-        capabilities.push({ ...d, tasks: t.ids, sheet_row: sheetRow });
+        capabilities.push({ ...d, sheet_row: sheetRow });
       }
     }
   }
@@ -273,21 +238,17 @@ export function readIntegratorEvidence(values, providerIds) {
         if (n && byName.has(n)) problems.push(`${where}: NAME repeats ${byName.get(n)}; a project shared by several providers is one row with several PARTICIPANTS`);
         else if (n) byName.set(n, d.project_id);
         if (!PROJECT_STAGES[d.stage]) problems.push(`${where}: STAGE "${d.stage}" is not one of ${Object.keys(PROJECT_STAGES).join(', ')}`);
-        const t = parseTasks(d.task);
-        if (t.problem) problems.push(`${where}: TASK ${t.problem}`);
-        const siteKey = [normName(d.customer), normName(d.site), t.ids.join('+')].join('|');
-        if (normName(d.customer) && normName(d.site) && t.ids.length) {
+        const siteKey = [normName(d.customer), normName(d.site), normName(d.task)].join('|');
+        if (normName(d.customer) && normName(d.site) && normName(d.task)) {
           if (bySite.has(siteKey)) problems.push(`${where}: same customer, site and task as ${bySite.get(siteKey)}; one project, one row`);
           else bySite.set(siteKey, d.project_id);
         }
         const parts = parseParticipants(d.participants);
         if (parts.problem) problems.push(`${where}: PARTICIPANTS ${parts.problem}`);
         for (const p of parts.list) if (!ids.has(p.provider_id)) problems.push(`${where}: participant ${p.provider_id} is not a provider in Integrators`);
-        const dates = parseDates(d.dates);
-        if (dates.problem) problems.push(`${where}: DATES ${dates.problem}`);
         if (!d.limitations) problems.push(`${where}: LIMITATIONS is empty (write what the sources do not establish)`);
         common(where, d, PROJECT_FIELDS.filter((f) => f !== 'participants'), { urls: lines(d.source_urls), locators: lines(d.source_locators) });
-        projects.push({ ...d, tasks: t.ids, participants: parts.list, dates: dates.list, source_urls: lines(d.source_urls), source_locators: lines(d.source_locators), sheet_row: sheetRow });
+        projects.push({ ...d, participants: parts.list, source_urls: lines(d.source_urls), source_locators: lines(d.source_locators), sheet_row: sheetRow });
       }
     }
   }
@@ -295,26 +256,32 @@ export function readIntegratorEvidence(values, providerIds) {
 }
 
 // ---- Public shape (the snapshot data/integrators/evidence.json and the atlas). Every field here is public.
-export const CAPABILITY_PUBLIC = Object.freeze(['id', 'provider_id', 'service', 'tasks', 'platform', 'service_territory', 'delivery', 'interfaces', 'support', 'evidence_stage', 'statement', 'source', 'checked_at', 'limitations']);
-export const PROJECT_PUBLIC = Object.freeze(['id', 'name', 'customer', 'site', 'country', 'platforms', 'tasks', 'stage', 'participants', 'dates', 'results', 'conditions', 'sources', 'checked_at', 'limitations', 'unknown']);
-// Optional project fields shown as "not published" when empty, so the dossier states its gaps.
-export const PROJECT_OPTIONAL = Object.freeze(['customer', 'site', 'country', 'platforms', 'dates', 'results', 'conditions']);
+export const CAPABILITY_PUBLIC = Object.freeze(['id', 'provider_id', 'service', 'task', 'tasks', 'platform', 'service_territory', 'delivery', 'delivery_kind', 'interfaces', 'support', 'evidence_stage', 'statement', 'source', 'checked_at', 'limitations']);
+export const PROJECT_PUBLIC = Object.freeze(['id', 'name', 'customer', 'site', 'country', 'platforms', 'task', 'tasks', 'stage', 'participants', 'dates', 'results', 'conditions', 'sources', 'checked_at', 'limitations', 'unknown']);
+// Optional fields listed as gaps when empty or stated as not established, so the dossier states what is unknown.
+export const PROJECT_OPTIONAL = Object.freeze(['customer', 'site', 'country', 'platforms', 'task', 'dates', 'results', 'conditions']);
+const unstated = (v) => !text(v) || /^not (established|stated|published|disclosed)\b/i.test(text(v));
 const orNull = (v) => (text(v) ? text(v) : null);
 
+// delivery_kind: from DELIVERY, else from SERVICE (a role description); null when neither states it.
 export const publicCapability = (c) => ({
-  id: c.capability_id, provider_id: c.provider_id, service: c.service, tasks: c.tasks, platform: orNull(c.platform),
-  service_territory: orNull(c.service_territory), delivery: c.delivery, interfaces: orNull(c.interfaces), support: orNull(c.support),
+  id: c.capability_id, provider_id: c.provider_id, service: c.service, task: orNull(c.task), tasks: tasksOf(c.task), platform: orNull(c.platform),
+  service_territory: orNull(c.service_territory), delivery: orNull(c.delivery), delivery_kind: deliveryKindOf(c.delivery) ?? deliveryKindOf(c.service),
+  interfaces: orNull(c.interfaces), support: orNull(c.support),
   evidence_stage: c.evidence_stage, statement: c.statement, source: { url: c.source_url, locator: c.source_locator },
   checked_at: c.checked_at, limitations: c.limitations,
 });
 export function publicProject(p) {
   const out = {
     id: p.project_id, name: p.name, customer: orNull(p.customer), site: orNull(p.site), country: orNull(p.country),
-    platforms: orNull(p.platforms), tasks: p.tasks, stage: p.stage, participants: p.participants,
-    dates: p.dates.length ? p.dates : null, results: orNull(p.results), conditions: orNull(p.conditions),
-    sources: p.source_urls.map((url, i) => ({ url, locator: p.source_locators[i] })), checked_at: p.checked_at, limitations: p.limitations,
+    platforms: orNull(p.platforms), task: orNull(p.task), tasks: tasksOf(p.task), stage: p.stage,
+    participants: p.participants.map((x) => ({ ...x, kind: deliveryKindOf(x.role) })),
+    dates: orNull(p.dates), results: orNull(p.results), conditions: orNull(p.conditions),
+    // One locator for every source, or one per source in order.
+    sources: p.source_urls.map((url, i) => ({ url, locator: p.source_locators.length === 1 ? p.source_locators[0] : p.source_locators[i] })),
+    checked_at: p.checked_at, limitations: p.limitations,
   };
-  out.unknown = PROJECT_OPTIONAL.filter((f) => out[f] === null);
+  out.unknown = PROJECT_OPTIONAL.filter((f) => unstated(out[f]));
   return out;
 }
 
@@ -322,11 +289,8 @@ export function evidenceVocab() {
   return {
     evidence_stages: Object.entries(EVIDENCE_STAGES).map(([id, v]) => ({ id, ...v })),
     project_stages: Object.entries(PROJECT_STAGES).map(([id, v]) => ({ id, ...v })),
-    services: Object.entries(CAPABILITY_SERVICES).map(([id, label]) => ({ id, label })),
-    delivery_modes: Object.entries(DELIVERY_MODES).map(([id, v]) => ({ id, ...v })),
     delivery_kinds: Object.entries(DELIVERY_KINDS).map(([id, label]) => ({ id, label })),
-    tasks: Object.entries(TASKS).map(([id, v]) => ({ id, ...v })),
-    participant_roles: Object.entries(PARTICIPANT_ROLES).map(([id, v]) => ({ id, ...v })),
+    tasks: Object.entries(TASKS).map(([id, v]) => ({ id, label: v.label, definition: v.definition })),
   };
 }
 
@@ -366,14 +330,15 @@ export function evidenceSnapshotProblems(snap, providerIds) {
     if (!ID.capability.test(c.id ?? '') || seen.has(c.id)) problems.push(`${w}: missing, malformed or repeated id`);
     seen.add(c.id);
     if (!ids.has(c.provider_id)) problems.push(`${w}: provider ${c.provider_id} is not in Integrators`);
-    if (!CAPABILITY_SERVICES[c.service]) problems.push(`${w}: unknown service ${c.service}`);
-    if (!DELIVERY_MODES[c.delivery]) problems.push(`${w}: unknown delivery ${c.delivery}`);
+    if (!text(c.service)) problems.push(`${w}: no service`);
+    if (c.delivery_kind !== null && !DELIVERY_KINDS[c.delivery_kind]) problems.push(`${w}: unknown delivery kind ${c.delivery_kind}`);
     if (!EVIDENCE_STAGES[c.evidence_stage]) problems.push(`${w}: unknown evidence stage ${c.evidence_stage}`);
     if (!Array.isArray(c.tasks) || c.tasks.some((t) => !TASKS[t])) problems.push(`${w}: unknown task`);
+    if (privateContentProblem(c.source?.url, { url: true })) problems.push(`${w}: source ${privateContentProblem(c.source.url, { url: true })}`);
     if (!text(c.statement) || !text(c.limitations) || !isIsoDate(c.checked_at)) problems.push(`${w}: statement, limitations and check date are required`);
     const up = urlProblem(c.source?.url ?? '');
     if (up || !text(c.source?.locator)) problems.push(`${w}: source ${up ?? 'has no locator'}`);
-    for (const v of Object.values(c)) { const p = typeof v === 'string' ? privateContentProblem(v) : null; if (p) problems.push(`${w}: ${p}`); }
+    for (const [k, v] of Object.entries(c)) { const p = typeof v === 'string' ? privateContentProblem(v) : null; if (p) problems.push(`${w}: ${k} ${p}`); }
   }
   const pseen = new Set();
   for (const p of snap.projects) {
@@ -384,13 +349,14 @@ export function evidenceSnapshotProblems(snap, providerIds) {
     pseen.add(p.id);
     if (!PROJECT_STAGES[p.stage]) problems.push(`${w}: unknown stage ${p.stage}`);
     if (!Array.isArray(p.tasks) || p.tasks.some((t) => !TASKS[t])) problems.push(`${w}: unknown task`);
-    const parts = parseParticipants(JSON.stringify(p.participants ?? null));
+    const parts = parseParticipants(JSON.stringify((p.participants ?? []).map(({ provider_id, role }) => ({ provider_id, role }))));
+    if ((p.participants ?? []).some((x) => x.kind !== null && !DELIVERY_KINDS[x.kind])) problems.push(`${w}: unknown participant kind`);
     if (parts.problem) problems.push(`${w}: participants ${parts.problem}`);
     for (const x of parts.list) if (!ids.has(x.provider_id)) problems.push(`${w}: participant ${x.provider_id} is not in Integrators`);
     if (!Array.isArray(p.sources) || !p.sources.length) problems.push(`${w}: no sources`);
-    for (const s of p.sources ?? []) { const up = urlProblem(s.url ?? ''); if (up || !text(s.locator)) problems.push(`${w}: source ${up ?? 'has no locator'}`); }
+    for (const s of p.sources ?? []) { const up = urlProblem(s.url ?? '') ?? privateContentProblem(s.url, { url: true }); if (up || !text(s.locator)) problems.push(`${w}: source ${up ?? 'has no locator'}`); }
     if (!text(p.name) || !text(p.limitations) || !isIsoDate(p.checked_at)) problems.push(`${w}: name, limitations and check date are required`);
-    for (const v of Object.values(p)) { const q = typeof v === 'string' ? privateContentProblem(v) : null; if (q) problems.push(`${w}: ${q}`); }
+    for (const [k, v] of Object.entries(p)) { const q = typeof v === 'string' ? privateContentProblem(v) : null; if (q) problems.push(`${w}: ${k} ${q}`); }
   }
   if (snap.counts?.capabilities !== snap.capabilities.length || snap.counts?.projects !== snap.projects.length) problems.push('counts do not match the rows');
   return problems;

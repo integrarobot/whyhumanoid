@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
   CAPABILITIES_TAB, CAPABILITY_HEADERS, PROJECTS_TAB, PROJECT_HEADERS, buildEvidenceSnapshot, evidenceSnapshotProblems,
-  readIntegratorEvidence, urlProblem,
+  deliveryKindOf, readIntegratorEvidence, tasksOf, urlProblem,
 } from '../server/src/integrators/evidence.js';
 import { INTEGRATOR_HEADERS, regionsOf, territoriesOfStatement } from '../server/src/integrators/catalogue.js';
 import { evidenceFromExport, publishedProviderIds } from './export-integrator-evidence.mjs';
@@ -78,23 +78,32 @@ test('a shared project is one row: a second row for the same project is refused'
   expectProblem(values(undefined, [proj(), proj({ 'PROJECT ID': 'proj_test_two', NAME: 'Another name' })]), /same customer, site and task/);
 });
 
-test('participants: JSON array of {provider_id, role}, each provider once, one lead', () => {
+test('participants: JSON array of {provider_id, role}, each provider once', () => {
   expectProblem(values(undefined, [proj({ PARTICIPANTS: 'int_innov8' })]), /not valid JSON/);
   expectProblem(values(undefined, [proj({ PARTICIPANTS: '[]' })]), /non-empty JSON array/);
-  expectProblem(values(undefined, [proj({ PARTICIPANTS: JSON.stringify([{ provider_id: 'int_innov8', role: 'boss' }]) })]), /role "boss"/);
+  expectProblem(values(undefined, [proj({ PARTICIPANTS: JSON.stringify([{ provider_id: 'int_innov8', role: '' }]) })]), /role must be a non-empty text/);
   expectProblem(values(undefined, [proj({ PARTICIPANTS: JSON.stringify([{ provider_id: 'int_innov8', role: 'lead_integrator', email: 'x' }]) })]), /exactly provider_id and role/);
   expectProblem(values(undefined, [proj({ PARTICIPANTS: JSON.stringify([{ provider_id: 'int_innov8', role: 'lead_integrator' }, { provider_id: 'int_innov8', role: 'specialist_safety' }]) })]), /names int_innov8 twice/);
-  expectProblem(values(undefined, [proj({ PARTICIPANTS: JSON.stringify([{ provider_id: 'int_innov8', role: 'lead_integrator' }, { provider_id: 'int_bleu', role: 'lead_integrator' }]) })]), /more than one lead integrator/);
 });
 
-test('closed vocabularies: unknown enums fail', () => {
+test('the two closed vocabularies: unknown evidence or project stages fail', () => {
   expectProblem(values([cap({ 'EVIDENCE STAGE': 'verified' })]), /EVIDENCE STAGE "verified"/);
-  expectProblem(values([cap({ SERVICE: 'everything' })]), /SERVICE "everything"/);
-  expectProblem(values([cap({ DELIVERY: 'prime' })]), /DELIVERY "prime"/);
-  expectProblem(values([cap({ TASK: 'cooking' })]), /unknown task "cooking"/);
-  expectProblem(values([cap({ TASK: '' })]), /TASK is empty/);
   expectProblem(values(undefined, [proj({ STAGE: 'production' })]), /STAGE "production"/);
-  assert.deepEqual(problemsOf(values([cap({ TASK: 'not_established' })])), []);
+  expectProblem(values([cap({ SERVICE: '' })]), /SERVICE is empty/);
+  // SERVICE, TASK, DELIVERY, roles and DATES are the sources' words, shown in full.
+  assert.deepEqual(problemsOf(values([cap({ SERVICE: 'OEM-led robot and application engineering', TASK: 'Not established in reviewed sources', DELIVERY: 'RaaS pilot agreement' })], [proj({ DATES: 'Undated case on reviewed page' })])), []);
+});
+
+test('tags read from the sources’ words with fixed vocabularies; unmatched or negated words are not tagged', () => {
+  assert.equal(deliveryKindOf('OEM-led robot, orchestration and deployment'), 'oem');
+  assert.equal(deliveryKindOf('Software and training-tool integration with system-integrator partner'), 'specialist');
+  assert.equal(deliveryKindOf('Cloud, simulation and data infrastructure specialist'), 'specialist');
+  assert.equal(deliveryKindOf('System integrator'), 'lead');
+  assert.equal(deliveryKindOf('Joint implementation and robot deployment'), null);
+  assert.equal(deliveryKindOf('Not established in reviewed sources'), null);
+  assert.deepEqual(tasksOf('Transfer totes between existing warehouse automation'), ['tote_handling', 'transport']);
+  assert.deepEqual(tasksOf('Factory demonstration; task not described in retrieved text'), []);
+  assert.deepEqual(tasksOf('Not established in reviewed sources'), []);
 });
 
 test('sources: https, no credentials, no keys, no private hosts; one locator per source; ISO check dates', () => {
@@ -104,11 +113,12 @@ test('sources: https, no credentials, no keys, no private hosts; one locator per
   assert.equal(urlProblem('https://www.example.com/page#section'), null);
   expectProblem(values([cap({ 'SOURCE URL': '' })]), /no source address/);
   expectProblem(values([cap({ 'SOURCE LOCATOR': '' })]), /no source locator/);
-  expectProblem(values(undefined, [proj({ 'SOURCE LOCATORS': 'Page 1' })]), /2 source address\(es\) but 1 locator/);
+  assert.deepEqual(problemsOf(values(undefined, [proj({ 'SOURCE LOCATORS': 'Pages 1-2 of both' })])), [], 'one locator may cover every source');
+  expectProblem(values(undefined, [proj({ 'SOURCE URLS': 'https://example.com/a\nhttps://example.com/b\nhttps://example.com/c', 'SOURCE LOCATORS': 'Page 1\nTable 2' })]), /3 source address\(es\) but 2 locators/);
   expectProblem(values([cap({ 'CHECKED AT': '30/11/2026' })]), /not an ISO date/);
   expectProblem(values([cap({ 'CHECKED AT': '2026-02-30' })]), /not an ISO date/);
-  expectProblem(values(undefined, [proj({ DATES: 'March 2026 start' })]), /does not start with an ISO date/);
-  expectProblem(values(undefined, [proj({ DATES: '2026-13 start' })]), /does not start with an ISO date/);
+  assert.equal(urlProblem('https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/'), null);
+  assert.deepEqual(problemsOf(values([cap({ 'SOURCE URL': 'https://www.capgemini.com/wp-content/uploads/2025/11/11_04_Orano-Capgemini-AI-Robotics-Lab-story.pdf' })])), [], 'a long slug is not a document id');
 });
 
 test('statement, limitations and the rest of the required fields', () => {
@@ -211,7 +221,7 @@ test('pages: task and delivery filters, regions, comparison of up to three, doss
   const html = renderIntegratorsCategory(atlas, { ...links, index: 4, total: 11, badgeHtml: '' });
   for (const f of ['q', 'role', 'service', 'task', 'delivery', 'platform', 'sector', 'territory', 'evidence', 'counted']) assert.match(html, new RegExp(`name="${f}"`), f);
   assert.match(html, /<option value="r-usa">/);
-  assert.doesNotMatch(html, /<option value="r-china">/, 'no provider names China');
+  assert.match(html, /<option value="r-china">/, 'China is named by catalogue coverage cells');
   assert.equal((html.match(/<template data-cmp="int_/g) ?? []).length, atlas.providers.length);
   assert.equal((html.match(/class="ip-cmp-in"/g) ?? []).length, atlas.providers.length);
   for (const c of COMPARE_CRITERIA) assert.equal((html.match(new RegExp(`data-c="${c.id}"`, 'g')) ?? []).length, atlas.providers.length);
@@ -224,7 +234,8 @@ test('pages: task and delivery filters, regions, comparison of up to three, doss
   assert.match(prof, /Page 2, section Results/);
   assert.match(prof, /checked 2026-11-30/);
   assert.match(prof, /Project dossiers/);
-  assert.match(prof, /Specialist: software and AI/);
+  assert.match(prof, /specialist_software <span class="dim">\(Specialist\)/);
+  assert.match(prof, /Reported by/);
   assert.doesNotMatch(html + prof, /--pink|docs\.google\.com/);
 });
 
@@ -289,7 +300,9 @@ for (const { file, fx } of fixtures) {
   });
 }
 
-test('unknown coverage: a headquarters, a region or "worldwide" never pass the territory gate', () => {
+test('unknown coverage: a headquarters, a documented case, a region or "worldwide" never pass the territory gate', () => {
+  const cn = run(fixtures.find((f) => f.file === 'china-industrial.json').fx);
+  assert.match(cn.to_resolve.find((x) => x.provider_id === 'int_synth_omega').note, /a case, not service eligibility/);
   const es = run(fixtures.find((f) => f.file === 'spain-industrial.json').fx);
   assert.match(es.to_resolve.find((x) => x.provider_id === 'int_synth_epsilon').note, /Madrid, Spain \(headquarters\)\) is not coverage/);
   assert.match(es.to_resolve.find((x) => x.provider_id === 'int_synth_gamma').note, /regional or worldwide/);
@@ -297,6 +310,13 @@ test('unknown coverage: a headquarters, a region or "worldwide" never pass the t
   assert.match(us.to_resolve.find((x) => x.provider_id === 'int_synth_mu').note, /north-america/);
   const pt = run(fixtures.find((f) => f.file === 'contrast-coverage-budget.json').fx);
   assert.ok(pt.to_resolve.some((x) => x.provider_id === 'int_synth_hh' && x.gate === 'territory'), '"Portugal not established" is not coverage');
+});
+
+test('a platform on a roadmap or only evaluated is not compatibility', () => {
+  const es = run(fixtures.find((f) => f.file === 'spain-industrial.json').fx);
+  const t = es.to_resolve.find((x) => x.provider_id === 'int_synth_theta' && x.gate === 'platform');
+  assert.ok(t, 'theta is held at the platform gate');
+  assert.match(t.note, /roadmap/);
 });
 
 test('duplicated projects: a shared project is counted once and flagged', () => {

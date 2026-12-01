@@ -1,0 +1,496 @@
+{
+  "reviewed_at": "2026-12-01",
+  "admission_rule": "Explicit humanoid work or commercial service offering. OEM-led delivery and specialists remain distinct from independent full-system integration. Presence here is not case-specific qualification.",
+  "baseline": {
+    "native_records": 29,
+    "previous_public_records": 28,
+    "preserved_provider_ids": [
+      "int_bumerania",
+      "int_syntech",
+      "int_intec",
+      "int_amerevo",
+      "int_rh_bots",
+      "int_bravo",
+      "int_mine",
+      "int_ca3",
+      "int_accenture",
+      "int_capgemini",
+      "int_reply",
+      "int_zion",
+      "int_tompkins",
+      "int_ricoh_usa",
+      "int_probot",
+      "int_dart",
+      "int_mybotshop",
+      "int_robotlab",
+      "int_mera",
+      "int_robothaus",
+      "int_cosmicbrain",
+      "int_bleu",
+      "int_rovimatica",
+      "int_innov8",
+      "int_gmo_air",
+      "int_techshare",
+      "int_saphai",
+      "int_generation_robots",
+      "int_pia_automation"
+    ],
+    "pia_note": "Existing PIA record was present in the native source but not the earlier public snapshot; preserved without altering its values."
+  },
+  "admitted": [
+    {
+      "provider_id": "int_terra_robotics",
+      "region_searched": "Europe",
+      "name": "Terra Robotics (Terra Connect GmbH)",
+      "role": "System integrator; distribution; pilot engineering",
+      "stage": "Customer-documented initial sorting tests; operating pilot planned",
+      "source_urls": [
+        "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+        "https://terra-suite.com/impressum"
+      ],
+      "locator": "ID Logistics release, pp. 1-2, Two humanoid robots tested on sorting tasks",
+      "limits": "Initial tests are not production. ID Logistics is the operator/partner, not another integrator."
+    },
+    {
+      "provider_id": "int_humatrix",
+      "region_searched": "Europe",
+      "name": "HUMATRIX",
+      "role": "System integrator; distribution; training; support",
+      "stage": "Commercial offering; named customer integration not established",
+      "source_urls": [
+        "https://www.humatrix.tech/en/"
+      ],
+      "locator": "Home, From first contact to a measurable pilot and Iberian market",
+      "limits": "UBTECH videos show manufacturer work, not HUMATRIX customer projects."
+    },
+    {
+      "provider_id": "int_schmidtfactories",
+      "region_searched": "Europe",
+      "name": "SchmidtFactories",
+      "role": "System integrator; engineering; training",
+      "stage": "Commercial offering with staged tests; no named completed humanoid project",
+      "source_urls": [
+        "https://www.schmidtfactories.de/en/",
+        "https://www.schmidtfactories.de/en/brownfield-robotics-assessment/"
+      ],
+      "locator": "Home, humanoid offers; Robotics Assessment, scope and price",
+      "limits": "Assessment price is not project cost. Application illustrations are labelled AI-generated, not customer projects."
+    },
+    {
+      "provider_id": "int_extend_robotics",
+      "region_searched": "Europe",
+      "name": "Extend Robotics",
+      "role": "System integrator; software and AI; teleoperation",
+      "stage": "Integration partnership announced by provider; no named completed humanoid customer case",
+      "source_urls": [
+        "https://www.extendrobotics.com/post/extend-robotics-named-official-integrators-for-unitree-robotics-helping-accelerate-the-deployment-o"
+      ],
+      "locator": "Announcement, What this means for our customers",
+      "limits": "Its earlier vineyard and truck projects do not establish humanoid deployment on the same sites."
+    },
+    {
+      "provider_id": "int_wiredworkers",
+      "region_searched": "Europe",
+      "name": "WiredWorkers (Humanoid-direct)",
+      "role": "System integrator; distribution; training; support",
+      "stage": "Commercial humanoid implementation and service offering",
+      "source_urls": [
+        "https://humanoid-direct.com/en/"
+      ],
+      "locator": "Home, A robot integrator behind every robot; Implement; Service",
+      "limits": "One provider record for the group and its Humanoid-direct channel; no named customer humanoid project established."
+    },
+    {
+      "provider_id": "int_hrs",
+      "region_searched": "Europe",
+      "name": "Humanoid Robot Solutions",
+      "role": "System integrator; procurement; AI training; pilots",
+      "stage": "Commercial offering and provider-described UK demonstrations",
+      "source_urls": [
+        "https://hrsrobot.co.uk/"
+      ],
+      "locator": "Home, End-to-End Adoption and Live Demonstrations",
+      "limits": "Founder experience with Reeco cobots is not evidence of completed HRS humanoid factory integrations. Figure/Unitree mentions are conditional."
+    },
+    {
+      "provider_id": "int_robonex",
+      "region_searched": "Europe",
+      "name": "ROBONEX",
+      "role": "System integration offering; software; supervised operation",
+      "stage": "Commercial offering with software demonstrator; physical pilot in preparation",
+      "source_urls": [
+        "https://robonex.ch/en/"
+      ],
+      "locator": "Home, ROBONEX AI Reception Desk and controlled operation in version 1",
+      "limits": "No autonomous walking in v1. A software demonstrator is not a physical customer deployment; hardware compatibility is not established."
+    },
+    {
+      "provider_id": "int_vandri",
+      "region_searched": "Europe",
+      "name": "Vandri Robotics",
+      "role": "System integrator; software; operator; maintenance",
+      "stage": "Provider-described commercial deployment offering; customer/model linkage incomplete",
+      "source_urls": [
+        "https://www.vandri-robotics.eu/"
+      ],
+      "locator": "Home, What Vandri delivers; Built in Ljubljana",
+      "limits": "Aggregate interaction/platform/country totals span multiple robot types and are not humanoid project counts."
+    },
+    {
+      "provider_id": "int_schaeffler",
+      "region_searched": "Europe",
+      "name": "Schaeffler Special Machinery",
+      "role": "System integration offering; engineering; industrialization",
+      "stage": "Explicit integration and industrialisation offering; external named delivery not established",
+      "source_urls": [
+        "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/",
+        "https://www.schaeffler.com/remotemedien/media/_shared_media_rwd/08_investor_relations/presentations/20260112_schaeffler_powering_humanoid_motion.pdf"
+      ],
+      "locator": "Humanoid integration (special machinery); investor presentation 2026-01-12 p. 2",
+      "limits": "Component supply, internal humanoid use and customer integration are different roles. US component contacts do not establish US integration coverage."
+    },
+    {
+      "provider_id": "int_tekio",
+      "region_searched": "Europe",
+      "name": "Tekio Technology (Tekio Robotics, Grupo UB)",
+      "role": "System integrator; distribution; software; training; support",
+      "stage": "Provider-documented humanoid demonstrations and event work; commercial integration offering",
+      "source_urls": [
+        "https://tekiotechnology.com/tekio-serie-x/",
+        "https://tekiotechnology.com/tekio-noticias/",
+        "https://www.aragonhoy.es/amp/vicepresidenta-segunda-y-de-presidencia-justicia-y-cultura/grupo-ub-pone-marcha-zaragoza-primer-centro-entrenamiento-robotica-humanoide-espana-106528"
+      ],
+      "locator": "Serie X, integration steps; Noticias, Aragón Play 2026-11-05; Aragón Hoy distribution scope",
+      "limits": "Distribution territory is not evidence of installation/support in every country. Event choreography is not autonomous industrial production."
+    },
+    {
+      "provider_id": "int_beep_labs",
+      "region_searched": "Europe",
+      "name": "Beep Labs AG (Beep Fleet)",
+      "role": "System integrator; fleet operator; support",
+      "stage": "Commercial fleet offering; humanoid inventory and operation claims by provider",
+      "source_urls": [
+        "https://fleet.beep.org/"
+      ],
+      "locator": "Fleet, Humanoid; Common questions",
+      "limits": "Optimus, NEO, Atlas and Figure are roadmap entries. Typical industry setups and fleet counts are not named humanoid customer cases."
+    },
+    {
+      "provider_id": "int_robo_inc",
+      "region_searched": "USA",
+      "name": "Robo Inc. (RoboStore ecosystem)",
+      "role": "System integration offering; distribution; training; support",
+      "stage": "Commercial offering; several configurations remain conceptual or in development",
+      "source_urls": [
+        "https://www.roboinc.com/",
+        "https://robostore.com/pages/roboverse"
+      ],
+      "locator": "Robo Inc., Guardian concept and RoboLink; RoboStore RoboVerse",
+      "limits": "Group robot-delivery totals and logos do not establish humanoid integrations. Guardian remains a concept subject to testing."
+    },
+    {
+      "provider_id": "int_toborlife",
+      "region_searched": "USA",
+      "name": "Toborlife AI",
+      "role": "System integrator; distribution; software; training; support",
+      "stage": "Commercial integrated teleoperation offering; customer production outcome not established",
+      "source_urls": [
+        "https://toborlife.ai/unitree-teleoperation/",
+        "https://toborlife.ai/g1-interactive-package/"
+      ],
+      "locator": "Teleoperation, complete solution and FAQ; Interactive Package",
+      "limits": "Teleoperation is human control. Conversational package and kit prices do not establish an autonomous industrial solution cost."
+    },
+    {
+      "provider_id": "int_vh_robotics",
+      "region_searched": "USA",
+      "name": "VH Robotics",
+      "role": "Distribution; AI integration; training; support",
+      "stage": "Commercial humanoid integration and rental offering",
+      "source_urls": [
+        "https://vhroboticsusa.com/services/",
+        "https://vhroboticsusa.com/"
+      ],
+      "locator": "Services, Custom AI Integration and Ongoing Partnership",
+      "limits": "AI persona customisation is not evidence of reliable physical manipulation or an independently corroborated customer deployment."
+    },
+    {
+      "provider_id": "int_ruway",
+      "region_searched": "USA",
+      "name": "Ruway",
+      "role": "System integrator; software; supervised operator; training",
+      "stage": "Commercial integration and operated-rental offering",
+      "source_urls": [
+        "https://ruway.lat/us/"
+      ],
+      "locator": "US home, Real integration; Operator and support; geographic FAQ",
+      "limits": "Manufacturer footage is labelled as such. Quadruped security/remote-operation claims are not attributed to humanoids; legal claims not independently evaluated."
+    },
+    {
+      "provider_id": "int_intbot",
+      "region_searched": "USA",
+      "name": "IntBot",
+      "role": "Software and AI; OEM-led solution; operated service",
+      "stage": "Provider-described live hotel work and commercial programme",
+      "source_urls": [
+        "https://intbot.ai/founders30",
+        "https://www.intbot.ai/",
+        "https://toborlife.ai/g1-interactive-package/"
+      ],
+      "locator": "Founding 30, US properties and live deployment section; G1 package",
+      "limits": "Programme places are an offer, not 30 completed deployments. Conversation analytics are not physical-task reliability or site ROI."
+    },
+    {
+      "provider_id": "int_agility_robotics",
+      "region_searched": "USA",
+      "name": "Agility Robotics",
+      "role": "OEM-led integration and deployment; fleet software; support",
+      "stage": "Customer-documented commercial deployment; future expansion separate",
+      "source_urls": [
+        "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics/",
+        "https://investors.gxo.com/news-releases/news-release-details/gxo-and-agility-robotics-expand-partnership-accelerate"
+      ],
+      "locator": "GXO, 2024 multi-year RaaS; 2026-10-26 expansion",
+      "limits": "OEM-led delivery on Digit, not platform-independent integration. 2027 expansion and capacity targets are not current deployed fleet."
+    },
+    {
+      "provider_id": "int_apptronik",
+      "region_searched": "USA",
+      "name": "Apptronik",
+      "role": "OEM-led solution engineering; pilot deployment",
+      "stage": "Jointly documented US pilot; expanded operational trials under letter of intent",
+      "source_urls": [
+        "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment",
+        "https://gxologistics.gcs-web.com/node/11346/pdf"
+      ],
+      "locator": "Joint announcement 2026-11-12, Building on Shared Progress",
+      "limits": "Up to 1,000 robots over four years is conditional intention, not a firm deployment count. Robot Park evaluations are not 50 customer deployments."
+    },
+    {
+      "provider_id": "int_figure_ai",
+      "region_searched": "USA",
+      "name": "Figure AI",
+      "role": "OEM-led integration and deployment; software and AI",
+      "stage": "Customer-documented historical production pilot; successor use separately announced",
+      "source_urls": [
+        "https://www.figure.ai/news/production-at-bmw",
+        "https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en",
+        "https://www.figure.ai/news/f-02-decommission"
+      ],
+      "locator": "BMW release 2026-06-25; Figure deployment recap 2025-11-19; retirement 2026-09-30",
+      "limits": "Figure 02 results are historical and do not establish Figure 03 performance, current fleet availability or platform-independent integration."
+    },
+    {
+      "provider_id": "int_reflex_robotics",
+      "region_searched": "USA",
+      "name": "Reflex Robotics",
+      "role": "OEM-led integration; remote operation; robot learning",
+      "stage": "Customer-documented fulfilment pilot; general autonomy not established",
+      "source_urls": [
+        "https://investors.gxo.com/news-releases/news-release-details/gxo-partners-reflex-robotics-deploy-new-warehouse-automation/",
+        "https://www.reflexrobotics.com/"
+      ],
+      "locator": "GXO announcement 2024-09-18; Reflex, supervision principles",
+      "limits": "Customer and precise site remain undisclosed. Claimed setup speed and future autonomy are not independent operating measurements."
+    },
+    {
+      "provider_id": "int_1x_dynamics",
+      "region_searched": "USA",
+      "name": "1xDynamics",
+      "role": "Distribution; integration offering; training; support in development",
+      "stage": "Commercial offering; multi-manufacturer support capabilities in development",
+      "source_urls": [
+        "https://1xdynamics.com/"
+      ],
+      "locator": "Home, Florida Service Operations and capabilities in development",
+      "limits": "No affiliation with manufacturer 1X is established. Platform listings do not establish authorised supply, operational readiness or completed customer work."
+    },
+    {
+      "provider_id": "int_topstar",
+      "region_searched": "China",
+      "name": "Guangdong Topstar Technology Co., Ltd. (拓斯达)",
+      "role": "OEM-led integration; industrial systems engineering",
+      "stage": "Partner-documented integrated solution; no named end-customer completion",
+      "source_urls": [
+        "https://www.huaweicloud.com/partners/case/jushenzhineng/tuosida.html",
+        "https://www.topstarltd.com/lang-cn/productview/2239.html"
+      ],
+      "locator": "Huawei partner case, solution; Topstar TWH020 product",
+      "limits": "15,000 factories is an aggregate automation customer claim, not humanoid installations. Export service and named customer performance are not established."
+    },
+    {
+      "provider_id": "int_ubtech",
+      "region_searched": "China",
+      "name": "UBTECH Robotics Corp. Ltd. (优必选)",
+      "role": "OEM-led integration and deployment; industrial software",
+      "stage": "Provider-documented industrial deployments and training trials; stages differ by site",
+      "source_urls": [
+        "https://www.ubtrobot.com/cn/humanoid/solutions/industry"
+      ],
+      "locator": "Industrial solution, Cooperation cases: SANY, Foxconn, BYD",
+      "limits": "SANY/Foxconn deployment descriptions and BYD/NIO/Geely training stages remain separate. Manufacturer case claims are not independent audits or distributor projects."
+    },
+    {
+      "provider_id": "int_agibot",
+      "region_searched": "China",
+      "name": "AGIBOT",
+      "role": "OEM-led integration and deployment; software and AI",
+      "stage": "Customer-documented co-development and live-line pilot",
+      "source_urls": [
+        "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60",
+        "https://www.longcheer.com/en/col76/260.html",
+        "https://www.longcheer.com/en/col76/281.html"
+      ],
+      "locator": "Longcheer 2026-04-15 co-development; six-day validation recap",
+      "limits": "Task counts, output units and robot-hours have different denominators. A live-line validation window is not proof of indefinite unattended production."
+    },
+    {
+      "provider_id": "int_galbot",
+      "region_searched": "China",
+      "name": "Galbot",
+      "role": "OEM-led solution delivery; software and AI",
+      "stage": "Provider-described commercial operations; independent corroboration incomplete",
+      "source_urls": [
+        "https://www.galbot.com/",
+        "https://www.galbot.com/g1/"
+      ],
+      "locator": "Home news 2026-09-28; G1, Scenarios",
+      "limits": "Network site totals are provider claims, not independently checked humanoid integrations. Exact pharmacy configuration, service terms and economic results remain open."
+    },
+    {
+      "provider_id": "int_leju",
+      "region_searched": "China",
+      "name": "Leju Robot (Lejoin Intelligence Shenzhen Co., Ltd.; 乐聚)",
+      "role": "OEM-led solution engineering; training infrastructure",
+      "stage": "Provider-documented factory demonstration and commercial solution offering",
+      "source_urls": [
+        "https://www.lejurobot.com/en",
+        "https://www.lejurobot.com/en/solutions/industrial"
+      ],
+      "locator": "Industrial Solutions, Cooperation Cases; home solution categories",
+      "limits": "Video presentation establishes a demonstration, not sustained production. Bipedal and wheeled KUAVO variants are not interchangeable."
+    },
+    {
+      "provider_id": "int_robotera",
+      "region_searched": "China",
+      "name": "ROBOTERA (Beijing Xingdongjiyuan Technology Co., Ltd.; 星动纪元)",
+      "role": "OEM-led integration and deployment; robot learning",
+      "stage": "Named customer deployment reported by provider; no separate customer confirmation reviewed",
+      "source_urls": [
+        "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html"
+      ],
+      "locator": "ROBOTERA-issued release 2026-11-17, joint implementation and rollout",
+      "limits": "Release is authored by ROBOTERA, not independent press verification. Exact models, customer acceptance and intervention/uptime data remain open."
+    },
+    {
+      "provider_id": "int_x_square",
+      "region_searched": "China",
+      "name": "X Square Robot",
+      "role": "OEM-led solutions; software and AI",
+      "stage": "Provider-described commercial applications and technical demonstrations",
+      "source_urls": [
+        "https://x2robot.com/en",
+        "https://x2robot.com/en/models",
+        "https://www.linkedin.com/company/x-square-robot/"
+      ],
+      "locator": "Models, June 2026 parcel sorting; official company post, Wuhan distribution centre",
+      "limits": "Customer/model linkage is provider-reported. Quanta X1 Pro and X2 are different embodiments. A cooperation MoC does not establish a deployed Malaysian project."
+    },
+    {
+      "provider_id": "int_dobot",
+      "region_searched": "China",
+      "name": "DOBOT Robotics",
+      "role": "OEM-led solution engineering; robot supply",
+      "stage": "Commercial offering and manufacturer-documented trade-show demonstration",
+      "source_urls": [
+        "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+        "https://www.dobot-robots.com/insights/news/dobot-showcases-humanoid-robots-and-automation-solutions-at-rtj-2026.html",
+        "https://www.dobot-robots.com/insights/news/dobot-debuted-global-delivery-of-humanoid-robot.html?lang=cn"
+      ],
+      "locator": "RTJ2026, Sequential Parts Supply; ATOM platform offering",
+      "limits": "Cobot shipment totals, palletising packages and cobot setup times are not humanoid deployments or performance."
+    },
+    {
+      "provider_id": "int_isoftstone",
+      "region_searched": "China",
+      "name": "iSoftStone (Tianqing robotics subsidiaries; 软通天擎)",
+      "role": "OEM-led solution engineering; software integration",
+      "stage": "Provider-documented joint demonstration; community-care pilot planned",
+      "source_urls": [
+        "https://www.isoftstone.com/zh-cn/htmls/news/20250116/1879818494834708480.html",
+        "https://gwadmin.isoftstone.com/zh-cn/htmls/news/20250526/1926836875638992896.html"
+      ],
+      "locator": "Tianhe C1 release 2025-01-16; Shanghai University demonstration 2025-05-20",
+      "limits": "Demonstration and planned eldercare pilots do not establish clinical capability or current care deployment. Group software projects are not automatically humanoid cases."
+    },
+    {
+      "provider_id": "int_huawei_cloud",
+      "region_searched": "China",
+      "name": "Huawei Cloud (CloudRobo; 华为云)",
+      "role": "Software and AI specialist; cloud engineering; partner enablement",
+      "stage": "Partner solution and training-infrastructure collaboration; specialist role",
+      "source_urls": [
+        "https://www.huaweicloud.com/ai/cloudrobo.html",
+        "https://www.huaweicloud.com/partners/case/jushenzhineng/shanghairenxingjiqi.html",
+        "https://www.huaweicloud.com/partners/case/jushenzhineng/tuosida.html"
+      ],
+      "locator": "CloudRobo partner solutions; Shanghai humanoid company case",
+      "limits": "Software/cloud specialist, not an independently evidenced turnkey physical integrator. Claimed synthetic-data gains do not establish production performance."
+    }
+  ],
+  "deferred": [
+    {
+      "name": "Humanoid Europe",
+      "url": "https://www.humanoid-europe.com/",
+      "reason": "Reviewed home page establishes technical coordination but no exact humanoid platform/service delivery evidence sufficient for this batch."
+    },
+    {
+      "name": "Aria Labs Airbot",
+      "url": "https://www.arialabsai.com/products/airbot",
+      "reason": "Explicit humanoid software offering, but no country-specific physical delivery coverage established; retain as a software lead for later qualification."
+    },
+    {
+      "name": "GoLabs",
+      "url": "https://golabs.com/collections/humanoid-robots",
+      "reason": "Humanoid sales established; reviewed listing alone does not establish integration service scope."
+    },
+    {
+      "name": "Cyberwave",
+      "url": "https://cyberwave.com/",
+      "reason": "Relevant software and research catalogue; reviewed quadruped integrations do not establish humanoid physical deployment services."
+    },
+    {
+      "name": "Fresh Consulting",
+      "reason": "Generic robotics capability is insufficient for humanoid admission in this batch."
+    },
+    {
+      "name": "Vention",
+      "reason": "Generic automation capability is insufficient for humanoid admission in this batch."
+    },
+    {
+      "name": "Applied Manufacturing Technologies",
+      "reason": "No explicit humanoid service evidence established in this review."
+    },
+    {
+      "name": "Bastian Solutions",
+      "reason": "Generic warehouse integration does not establish a humanoid-specific offering."
+    },
+    {
+      "name": "Longcheer Technology",
+      "url": "https://www.longcheer.com/en/col76/260.html",
+      "reason": "Customer and co-development role documented; not automatically a commercial integrator serving third parties."
+    },
+    {
+      "name": "ID Logistics",
+      "url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+      "reason": "Operator and co-programming partner, not automatically another commercial robot integrator."
+    }
+  ],
+  "scope_limits": [
+    "31 additions, not a census of all providers or completion of a 150-candidate market map.",
+    "Unknown service territory is not inferred from headquarters.",
+    "Source access tests establish accessibility only.",
+    "Historical capability summaries retain their earlier review dates.",
+    "No suppliers contacted and no private client data published."
+  ]
+}

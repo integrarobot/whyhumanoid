@@ -242,3 +242,44 @@ export function tagsOf(d) {
 
 // Fields whose "established or not" is worth showing across the catalogue (the coverage overview).
 export const COVERAGE_FIELDS = Object.freeze(['evidenced_location', 'service_coverage', 'humanoid_platforms', 'humanoid_project', 'software_stack', 'teleoperation_and_data', 'support', 'delivery_model', 'pricing', 'source_dates']);
+
+
+// ---- Linked evidence helpers (1 Dec 2026)
+
+// Price kinds named in PRICING. Different kinds are never compared: an assessment fee, an event session, a kit, a
+// subscription and an integration fee are not the same thing. A clause that says a price is not published, or that
+// something is not a quote, names no kind.
+export const PRICE_KINDS = Object.freeze([
+  { id: 'assessment', label: 'Assessment fee', re: /\bassessment\b/i },
+  { id: 'event', label: 'Event session or rental', re: /\bevent\b|\bsession\b|\brental\b/i },
+  { id: 'package', label: 'Kit or package', re: /\bkit\b|\bbundles?\b|\bpackage\b/i },
+  { id: 'subscription', label: 'Subscription or RaaS', re: /\/month|per month|\bmonthly\b|subscription|\bRaaS\b/i },
+  { id: 'integration_fee', label: 'Integration fee', re: /integration (rate|fee)|one-time[^;]*integration/i },
+]);
+const PRICE_NEGATED = /\bnot (published|established|disclosed|stated)\b|\bnot an? [a-z ]*quot|\bno [a-z ]*quotation\b|separately (quoted|priced)/i;
+export function priceKindsOf(v) {
+  if (isUnknown(v)) return [];
+  const amounts = text(v).split(/\s*;\s*/).filter((c) => /\d/.test(c) && !PRICE_NEGATED.test(c));
+  return PRICE_KINDS.filter((k) => amounts.some((c) => k.re.test(c))).map((k) => k.id);
+}
+
+// Service territory for eligibility (the report shortlist), stricter than the descriptive tags: a clause that only
+// documents a case, a project, a pilot, a demonstration or a distribution agreement places a case, not a service
+// territory ("China: documented case only"; "Named project in Spain").
+const CASE_ONLY = /\bdocumented (case|project|pilot|deployment|tests?)\b|\b(case|project|pilot) only\b|\bcases?\b|\bnamed (humanoid )?(project|case|pilot|poc|trials?|factory|industrial|demonstration)\b|evidenced by (a )?named|\bdemonstration\b|distribution (agreement|claim)/i;
+export function serviceTerritoriesOf(v) {
+  if (isUnknown(v)) return [];
+  const ok = text(v).split(/\s*[;\n]\s*/).filter((c) => c && !TERRITORY_NEGATED.test(c) && !CASE_ONLY.test(c)).join('; ');
+  return TERRITORIES.filter((t) => t.re.test(ok)).map((t) => t.id);
+}
+
+// Platforms named without a roadmap, evaluation, plan, reference-only or retirement qualifier. A qualified mention is
+// never a confirmed integration (Figure 02 retired; a robot "evaluated" or "on the roadmap").
+const PLATFORM_QUALIFIED = /roadmap|evaluat|\bplanned\b|\bfuture\b|referenced|considered|exploratory|to confirm|not established|retired|prospective|\bLOI\b/i;
+export function confirmedPlatformsOf(v) {
+  const ok = text(v).split(/\s*[;\n]\s*/).filter((c) => c && !PLATFORM_QUALIFIED.test(c)).join('; ');
+  return PLATFORMS.filter((p) => p.test(ok)).map((p) => p.id);
+}
+
+// Service tags of one capability statement, with the catalogue's own service vocabulary.
+export const serviceTagsOf = (c) => SERVICE_CLASSES.filter((x) => x.test({ services: [c.service, c.statement].filter(Boolean).join('; '), support: c.support ?? '', delivery_model: c.delivery ?? '', teleoperation_and_data: '' })).map((x) => x.id);
