@@ -165,10 +165,12 @@ for (const width of [320, 390, 768, 1440]) {
     if (c.existing_deployment_url) check(await p.locator(`[id="${c.case_id}"] a[href="${c.existing_deployment_url}"]`).count() === 1, `${c.case_id}: links its Deployments case`);
   }
   // Family names keep their ampersand (Codex, 1 Dec 2026: a double-escaped list showed '&amp;').
-  for (const path of [OR_PATHS.cases, OR_PATHS.providers, OR_PATHS.models, ...m.families.map((f) => f.path), ...m.models.filter((x) => x.kind === 'page').map((x) => x.path)]) {
+  // and no record identifier (OR-…, in any case) leaks into the prose (Codex, 1 Dec 2026).
+  for (const path of [OR_PATH, OR_PATHS.cases, OR_PATHS.providers, OR_PATHS.models, ...m.families.map((f) => f.path), ...m.models.filter((x) => x.kind === 'page').map((x) => x.path), ...m.scenarios.map((x) => x.path)]) {
     await p.goto(base + path, { waitUntil: 'load' });
     const t = await p.locator('main').textContent();
     check(!t.includes('&amp;') && !/&[a-z]+;|&#\d+;/.test(t), `${path}: no escaped entity shown as text`);
+    check(!/\bOR-[A-Za-z]-[A-Za-z0-9]/.test(t), `${path}: no raw record identifier in the text${(t.match(/\bOR-[A-Za-z]-[A-Za-z0-9-]+/) ?? [''])[0]}`);
   }
   await p.goto(base + OR_PATHS.cases, { waitUntil: 'load' });
   const unknownCase = m.cases.find((c) => !(c.model_ids ?? []).length && c.all_families.some((f) => /&/.test(snap.families.find((x) => x.family_id === f)?.title ?? '')));
