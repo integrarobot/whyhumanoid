@@ -17,12 +17,13 @@
   const API = (document.querySelector('meta[name="wh-api"]')?.getAttribute('content') || '').replace(/\/$/, '');
   const PAGE = 500;
   const $ = (id) => document.getElementById(id);
-  const store = {
-    get() { try { return localStorage.getItem('wh_session'); } catch { return null; } },
-    set(v) { try { localStorage.setItem('wh_session', v); } catch { /* storage unavailable */ } },
-    clear() { try { localStorage.removeItem('wh_session'); } catch { /* storage unavailable */ } },
+  // The browser session is an HttpOnly cookie on this site (security CY-06): no script, this one included, can read it.
+  // An earlier version of this app kept a session token in localStorage; it is read only once, to move that session
+  // into the cookie (the server revokes the old token), and then removed.
+  const legacySession = {
+    take() { try { const v = localStorage.getItem('wh_session'); localStorage.removeItem('wh_session'); return v; } catch { return null; } },
   };
-  const state = { session: store.get(), me: null, plan: null, datasets: [], current: null, pendingLogin: null };
+  const state = { session: false, me: null, plan: null, datasets: [], current: null, pendingLogin: null };
   const cache = {};
   const totals = {};
   const full = () => Boolean(state.me?.access?.active);
@@ -54,10 +55,10 @@
   }
   async function api(path, { method = 'GET', body, auth = true } = {}) {
     const headers = {};
-    if (auth && state.session) headers.authorization = `Bearer ${state.session}`;
     if (body) headers['content-type'] = 'application/json';
     try {
-      const res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+      // Same-origin requests carry the session cookie; public calls (auth: false) send none.
+      const res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', credentials: auth ? 'same-origin' : 'omit' });
       return { status: res.status, data: await res.json().catch(() => ({})) };
     } catch {
       return { status: 0, data: {} };
@@ -1237,11 +1238,17 @@
     panel.querySelectorAll('.ops-resend').forEach((b) => b.addEventListener('click', async () => { await api('/v1/ops/outbox/retry', { method: 'POST', body: { ids: [b.dataset.id] } }); showOps(o.id); }));
   }
 
+  // Signed in is what the server says: /v1/me answers 200 only with a valid session cookie.
   async function refreshMe() {
-    if (!state.session) { state.me = null; return; }
     const { status, data } = await api('/v1/me');
-    if (status === 200) state.me = data;
-    else if (status === 401) { state.session = null; state.me = null; store.clear(); }
+    if (status === 200) { state.me = data; state.session = true; }
+    else if (status === 401 || status === 403) { state.session = false; state.me = null; }
+  }
+  // One-time move of an old localStorage session into the cookie; the old token stops working either way.
+  async function migrateLegacySession() {
+    const old = legacySession.take();
+    if (!old) return;
+    try { await fetch(API + '/v1/auth/session/migrate', { method: 'POST', headers: { authorization: `Bearer ${old}` }, cache: 'no-store', credentials: 'same-origin' }); } catch { /* offline: sign in again */ }
   }
   async function refresh() {
     const before = full();
@@ -1251,7 +1258,7 @@
   }
   function signOut(message = '') {
     if (state.session) api('/v1/auth/logout', { method: 'POST' });
-    state.session = null; state.me = null; store.clear();
+    state.session = false; state.me = null;
     notice(message);
     refresh();
   }
@@ -1308,6 +1315,7 @@
     state.plan = plan.status === 200 ? plan.data : null;
     if (state.plan) $('price').textContent = state.plan.plan.price;
     if (!parseHash()) history.replaceState(null, '', location.pathname + location.search + '#deployments');
+    await migrateLegacySession();
     await refresh();
     if (['reports', 'order', 'request'].includes(parseHash()?.view)) scrollToReport();
     // A robot or company link opened directly lands on its view, below the account panel.
@@ -1375,8 +1383,8 @@
     const token = state.pendingLogin;
     state.pendingLogin = null;
     $('confirm-login').hidden = true;
-    const { status, data } = await api('/v1/auth/redeem', { method: 'POST', body: { token }, auth: false });
-    if (status === 200) { state.session = data.token; store.set(data.token); notice(''); }
+    const { status } = await api('/v1/auth/redeem', { method: 'POST', body: { token } });
+    if (status === 200) { state.session = true; notice(''); }
     else notice('This sign-in link has already been used or has expired. Request a new one above.', true);
     await refresh();
     if (['reports', 'order', 'request'].includes(parseHash()?.view)) scrollToReport();

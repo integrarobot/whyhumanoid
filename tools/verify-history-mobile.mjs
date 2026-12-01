@@ -18,7 +18,7 @@ const js = readFileSync(new URL('../server/public/premium.js', import.meta.url),
 
 // Synthetic API: one case with six milestones whose subscriber summaries and limitations have realistic lengths, so the
 // last milestone sits far down the page; thirty Deployments records. Signed in as a subscriber when the page stores a
-// session (wh_session), else a visitor.
+// session (the stub's cookie jar), else a visitor.
 const LONG = (i) => `Synthetic summary ${i}. ` + 'The operator reported a further stage of the pilot, with the same robot model, at the same site, and the source describes the scope of the work in general terms without figures. '.repeat(5);
 const LIMIT = 'Synthetic limitations: the source is the vendor; no customer confirmation; the number of robots is not stated; planned expansion is stated as planned. '.repeat(3);
 const updates = Array.from({ length: 6 }, (_, i) => ({ id: `du_f0000000000${i + 1}`, update_id: `du_f0000000000${i + 1}`, deployment_id: 'fx_dep_1', change_types: [i % 2 ? 'reported_results' : 'additional_evidence'], record_ids: [`fx_record_id_${i}`], source_publication_dates: [`2025-0${i + 1}-15`], origin: i === 5 ? 'product_update' : 'historical_backfill', first_published_at: i === 5 ? '2026-12-03T09:00:00.000Z' : null }));
@@ -29,7 +29,8 @@ const MOCK = `<script>
   const rows = ${JSON.stringify(rows)};
   const pub = ${JSON.stringify(updates)};
   const full = ${JSON.stringify(full)};
-  const sub = () => Boolean(localStorage.getItem('wh_session'));
+  // The session is an HttpOnly cookie the page cannot read (security CY-06); the test marks the stub's cookie jar here.
+  const sub = () => Boolean(localStorage.getItem('wh_test_cookie_jar'));
   const reply = (body, status = 200) => Promise.resolve({ status, json: async () => body });
   window.fetch = (url, opts = {}) => {
     const path = String(url).replace(/^https?:\\/\\/[^/]+/, '');
@@ -114,7 +115,7 @@ try {
   check(form.overflow <= 1, `form: horizontal overflow of ${form.overflow}px`);
   check(/dark/.test(form.scheme), `form: controls are not in the dark colour scheme (${form.scheme})`);
   // Subscriber, at four widths: headings and a late milestone (after five long summaries) below the sticky header.
-  await evaluate("localStorage.setItem('wh_session', 'whs_fake')");
+  await evaluate("localStorage.setItem('wh_test_cookie_jar', '1')");
   for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) {
     const at = `${w}px`;
     await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 700 });

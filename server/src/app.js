@@ -9,6 +9,8 @@ import {
   normaliseEmail,
   redeemLoginToken,
   revokeCredential,
+  sessionCookie,
+  clearSessionCookie,
 } from './auth.js';
 import { describeAccess, getEntitlement, hasAccess } from './entitlements.js';
 import { DATASETS, DATASETS_BY_ID, publicDatasetList, publicRowLimit, queryDatasetRows, queryPreview } from './datasets.js';
@@ -50,8 +52,22 @@ const clampInt = (raw, min, max, fallback) => {
 
 export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null }) {
   // Every credential check goes through here: agent API keys are metered (fair use, server/src/usage.js).
-  async function authed(request, now) {
-    const account = await authenticate(request, db, now);
+  // Browser sessions may arrive as the HttpOnly cookie (security CY-06); a state-changing request authenticated by the
+  // cookie must come from the site itself: the request's own origin, listed in ALLOWED_ORIGINS, and JSON when it has a
+  // body. SameSite=Lax already keeps the cookie off cross-site posts; this is the second, server-side check (CSRF).
+  const sameOrigin = (request) => {
+    const origin = request.headers.get('origin');
+    return Boolean(origin) && origin === new URL(request.url).origin && config.allowedOrigins.includes(origin);
+  };
+  async function authed(request, now, { cookie = true } = {}) {
+    const account = await authenticate(request, db, now, { cookie });
+    if (account?.via === 'cookie' && !['GET', 'HEAD', 'OPTIONS'].includes(request.method)) {
+      if (!sameOrigin(request)) throw new HttpError(403, 'origin_not_allowed');
+      // A body means JSON. An empty POST (Content-Length: 0, e.g. logout) has none, even where the runtime hands an
+      // empty stream; without a length, any stream counts as a body.
+      const length = request.headers.get('content-length');
+      if (length !== null ? Number(length) > 0 : request.body !== null) requireJson(request);
+    }
     if (account?.kind === 'api_key') await meterCredential(db, account.tokenHash, now);
     return account;
   }
@@ -70,7 +86,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   async function requireOperator(request, now) {
     const given = request.headers.get('x-admin-token') ?? '';
     if (given && config.adminToken && (await sha256Hex(given)) === (await sha256Hex(config.adminToken))) return { operator: 'admin_token' };
-    const account = await authenticate(request, db, now);
+    const account = await authed(request, now);
     if (account?.kind === 'session' && (config.operatorEmails ?? []).includes(account.email)) return { operator: account.email };
     throw new HttpError(account ? 403 : 401, 'operator_only');
   }
@@ -356,6 +372,11 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         const { account, session } = await redeemLoginToken(db, token, now, {
           sessionTtlSeconds: config.sessionTtlSeconds,
         });
+        // On the site's own origin the session is only ever an HttpOnly cookie: no token in the body for scripts to keep.
+        // A cross-origin caller (an app still calling workers.dev) keeps the earlier Bearer answer until it moves.
+        if (sameOrigin(request)) {
+          return privateJson(200, { session: 'cookie', expires_at: session.expiresAt, email: account.email }, { 'set-cookie': sessionCookie(session.token, session.expiresAt - now) });
+        }
         return privateJson(200, { token: session.token, expires_at: session.expiresAt, email: account.email });
       },
     ],
@@ -366,7 +387,25 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       async (request, now) => {
         const account = await requireAuth(request, now);
         await revokeCredential(db, account.tokenHash, now);
-        return json(200, { ok: true });
+        return json(200, { ok: true }, { 'set-cookie': clearSessionCookie() });
+      },
+    ],
+
+    // Migration of a browser session kept by an earlier app version in localStorage (security CY-06): from the site
+    // itself, the old Bearer session is exchanged once for a new session in the HttpOnly cookie, with the same expiry,
+    // and the old token is revoked, so the copy that scripts could read stops working.
+    [
+      'POST',
+      /^\/v1\/auth\/session\/migrate$/,
+      async (request, now) => {
+        if (!sameOrigin(request)) throw new HttpError(403, 'origin_not_allowed');
+        const account = await authenticate(request, db, now, { cookie: false });
+        if (!account || account.via !== 'bearer') throw new HttpError(401, 'authentication_required');
+        if (account.kind !== 'session') throw new HttpError(403, 'session_required');
+        const expiresAt = account.expiresAt ?? now + config.sessionTtlSeconds;
+        const fresh = await issueCredential(db, account.accountId, 'session', now, { expiresAt });
+        await revokeCredential(db, account.tokenHash, now);
+        return privateJson(200, { session: 'cookie', expires_at: expiresAt, email: account.email }, { 'set-cookie': sessionCookie(fresh.token, expiresAt - now) });
       },
     ],
 
@@ -682,7 +721,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     [
       'POST',
       /^\/mcp$/,
-      async (request, now) => handleMcp(request, { db, now, authed, isEntitledAccount: async (account) => Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now)), fetchPublic, config }),
+      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), isEntitledAccount: async (account) => Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now)), fetchPublic, config }),
     ],
     [
       'GET',

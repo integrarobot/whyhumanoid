@@ -16,13 +16,14 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
   var esc = W.esc;
   var API = root.getAttribute('data-api') || '';
-  var session = null;
-  try { session = localStorage.getItem('wh_session'); } catch (e) { session = null; }
+  // The session is an HttpOnly cookie on this site (security CY-06): scripts cannot read it. A separate readable cookie
+  // with no secret says someone is signed in, so visitors never trigger requests for paid rows; the server decides.
+  var session = /(?:^|;\s*)__Host-wh_signed_in=1(?:;|$)/.test(document.cookie || '');
 
   // Only rows of the product contract (each with its Component ID) are used: an API still serving the former
   // three-column directory, or anything else, leaves the public view untouched.
   function fetchRows(id) {
-    return fetch(API + '/v1/datasets/' + id + '?limit=500', { headers: { authorization: 'Bearer ' + session }, cache: 'no-store' })
+    return fetch(API + '/v1/datasets/' + id + '?limit=500', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.status === 200 ? r.json() : null; })
       .then(function (b) { return b && Array.isArray(b.rows) && b.rows.every(function (x) { return x && /^CMP-[A-Z]{3}-\d{3,}$/.test(x.component_id || '') && x.name; }) ? b.rows : null; })
       .catch(function () { return null; });
@@ -58,7 +59,7 @@
       // The ordered stages and the source of the mechanical classification, with the subscription.
       var paid = $('#cx-class-paid');
       if (paid) {
-        fetch(API + '/v1/datasets/component-classification?limit=500', { headers: { authorization: 'Bearer ' + session }, cache: 'no-store' })
+        fetch(API + '/v1/datasets/component-classification?limit=500', { credentials: 'same-origin', cache: 'no-store' })
           .then(function (x) { return x.status === 200 ? x.json() : null; })
           .then(function (b) {
             var c = b && Array.isArray(b.rows) ? b.rows.filter(function (x) { return x.component_id === pid; })[0] : null;

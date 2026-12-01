@@ -19,6 +19,10 @@ import { applyBrand } from './brand-view.mjs';
 export const APP_URL = 'https://whyhumanoid.com/app/';
 // Until whyhumanoid.com's DNS moves to Cloudflare (DEPLOYMENT.md, section 0.1), the API keeps its workers.dev address.
 export const API_ORIGIN = 'https://whyhumanoid-premium.javier-198.workers.dev';
+// Browser clients that use the signed-in session (the app and the Components pages) call the API on the site's own
+// origin: whyhumanoid.com/v1/* is routed to the same Worker, so the session can be an HttpOnly first-party cookie
+// (security CY-06, 1 Dec 2026). Agents, the CLI, MCP and the documentation keep API_ORIGIN with Bearer API keys.
+export const BROWSER_API = '';
 
 const root = new URL('../', import.meta.url);
 const src = (p) => readFileSync(new URL(`server/public/${p}`, root), 'utf8');
@@ -29,7 +33,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   'font-src https://fonts.gstatic.com',
   "img-src 'self' data:",
-  `connect-src ${API_ORIGIN}`,
+  "connect-src 'self'",
   "base-uri 'none'",
   "form-action 'self'",
 ].join('; ');
@@ -42,7 +46,7 @@ export function buildApp() {
     anchor,
     `<meta http-equiv="Content-Security-Policy" content="${CSP}">`,
     '<meta name="referrer" content="no-referrer">',
-    `<meta name="wh-api" content="${API_ORIGIN}">`,
+    `<meta name="wh-api" content="${BROWSER_API}">`,
     `<link rel="canonical" href="${APP_URL}">`,
     '<!-- Built by tools/build-app.mjs from server/public/index.html. Do not edit here. -->',
   ].join('\n');
@@ -77,7 +81,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       console.error(`app/ is out of date (${stale.map(([n]) => n).join(', ')}): run node tools/build-app.mjs`);
       process.exit(1);
     }
-    console.log(`app/ is current: ${Object.keys(files).join(', ')} for ${APP_URL}, API ${API_ORIGIN}`);
+    console.log(`app/ is current: ${Object.keys(files).join(', ')} for ${APP_URL}, API same origin (/v1/)`);
   } else {
     mkdirSync(dir, { recursive: true });
     for (const [name, body] of Object.entries(files)) writeFileSync(new URL(name, dir), body);

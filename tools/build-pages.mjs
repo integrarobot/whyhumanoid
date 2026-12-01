@@ -40,7 +40,7 @@ import { comparisonPath, profilePath, readSoftwareAtlas, renderSoftwareCategory,
 import { readExplorer, renderModelExplorer, robotModelExplorerHtml } from './robot-model-explorer-view.mjs';
 import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
-import { API_ORIGIN } from './build-app.mjs';
+import { API_ORIGIN, BROWSER_API } from './build-app.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { CATEGORIES, CATEGORIES_BY_ID, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
 import { hostKey, urlKey } from '../server/src/import/identity.js';
@@ -790,7 +790,7 @@ function componentsCategory(model) {
   const companyPath = (name) => model.makerPath.get(name)?.path ?? null;
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
 <article class="entity atlas-page">
-${renderComponentsCategory(cm, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) }, companyPath, API_ORIGIN, `${offerHtml({ heading: 'Go further with Components', id: 'offer' })}\n`)}
+${renderComponentsCategory(cm, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) }, companyPath, BROWSER_API, `${offerHtml({ heading: 'Go further with Components', id: 'offer' })}\n`)}
 <section class="atlas-sec"><h2>With the subscription</h2><p>The full technical passport of all ${cm.total} products with every field and its source, technical filters, the full side-by-side comparison, and the same view in the subscriber app.</p>${subscriptionCta('Complete Components')}</section>
 ${serviceHtml(c.service)}`;
   return catPage(c, model, body, `Components: the building blocks of embodied intelligence. All ${cm.total} tactile sensing products and related software listed free with maker, status, sensing approach, what they measure and main source; full technical passports with the data subscription.`, {
@@ -811,12 +811,12 @@ function componentPages(model) {
   const crumb = (name) => crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, name]]);
   for (const r of [...cm.products, ...cm.software]) {
     const path = `/components/${r.component_id.toLowerCase()}/`;
-    const body = `${crumb(r.name)}\n<article class="entity atlas-page">\n${renderProductPage(cm, r, companyPath, API_ORIGIN)}`;
+    const body = `${crumb(r.name)}\n<article class="entity atlas-page">\n${renderProductPage(cm, r, companyPath, BROWSER_API)}`;
     out.set(`components/${r.component_id.toLowerCase()}/index.html`, page({ title: `${r.name}: ${r.family ?? 'component'} passport · Why Humanoid?`, description: clip(`${r.name}: ${r.principle ?? ''} ${r.measured ?? ''}`), path, body: `${body}\n</article>`, section: 'components', head: componentsHead(), tail: componentsTail(), wide: true }));
   }
   for (const id of [...cm.coverage.ids.products, ...cm.coverage.ids.software].filter((x) => !pub.has(x))) {
     const path = `/components/${id.toLowerCase()}/`;
-    const body = `${crumb(id)}\n<article class="entity atlas-page">\n${renderLockedPage(id, API_ORIGIN)}`;
+    const body = `${crumb(id)}\n<article class="entity atlas-page">\n${renderLockedPage(id, BROWSER_API)}`;
     out.set(`components/${id.toLowerCase()}/index.html`, page({ title: `Component ${id} · Why Humanoid?`, description: `Component ${id}: a product passport of the complete Components category, for subscribers.`, path, body: `${body}\n</article>`, section: 'components', noindex: true, head: componentsHead(), tail: componentsTail(), wide: true }));
   }
   return out;
