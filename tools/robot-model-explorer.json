@@ -1,0 +1,352 @@
+{
+  "note": "Robot model explorer on /simulators/#robot-explorer (Javier, 1 Dec 2026). Reviewed list of the third-party models the hosted viewer shows, read from the dataset's metadata.jsonl, LICENSES.md and joints/<id>/<id>.json. Families and licences are the supplier's. catalogue_path is set only for an exact identity match (same maker and same model or generation) that was reviewed; candidate_path records an unreviewed same-name candidate and is never linked. Ids are the only values the page passes to the viewer (as the URL hash).",
+  "reviewed_at": "2026-12-01",
+  "viewer": {
+    "url": "https://codepawl-open-robots-glb-viewer.static.hf.space/",
+    "space": "https://huggingface.co/spaces/codepawl/open-robots-glb-viewer",
+    "space_revision": "7e66592ceb40dc43499dff45730049674af7e1fe",
+    "code_licence": null,
+    "joint_sliders": 24,
+    "hash": "Read once when the page loads; a hash equal to a dataset id opens that model's inspector.",
+    "collision_overlay": "Wireframe display of the supplied convex shapes, not computed contact."
+  },
+  "dataset": {
+    "url": "https://huggingface.co/datasets/codepawl/open-robots-glb",
+    "revision": "89daf169ecc8ccefdc22c2bb44b78a7e37ae9bc9",
+    "licences": "https://huggingface.co/datasets/codepawl/open-robots-glb/blob/main/LICENSES.md",
+    "source": "https://github.com/robot-descriptions/robot_descriptions.py",
+    "converter": "CodePawl"
+  },
+  "models": [
+    {
+      "id": "open_duck_mini_v2",
+      "label": "Open Duck Mini v2",
+      "family": "biped",
+      "licence": "Apache-2.0",
+      "authors": "Apirrone / Hugging Face",
+      "moving_joints": 16,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "limx_luna",
+      "label": "LimX Luna",
+      "family": "humanoid",
+      "licence": "Apache-2.0",
+      "authors": "LimX Dynamics",
+      "moving_joints": 27,
+      "catalogue_path": null,
+      "candidate_path": "/humanoids/limx-luna-156/",
+      "match": "Not linked. Same maker and model name, and the URDF HU_L04_01 has 27 moving joints against 27 DoF recorded in catalogue record 156. Candidate only: outside the reviewed list of 1 Dec 2026."
+    },
+    {
+      "id": "unitree_h1_2",
+      "label": "Unitree H1-2",
+      "family": "humanoid",
+      "licence": "BSD-3-Clause",
+      "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+      "moving_joints": 51,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "Not linked. The catalogue has Unitree H1 (record 93), whose record states that H1-2 is a different configuration; H1-2 is never equated with H1."
+    },
+    {
+      "id": "limx_pf_tron1a",
+      "label": "LimX TRON 1 (Point-Foot)",
+      "family": "biped",
+      "licence": "Apache-2.0",
+      "authors": "LimX Dynamics",
+      "moving_joints": 6,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "unitree_go2w",
+      "label": "Unitree Go2-W",
+      "family": "quadruped",
+      "licence": "BSD-3-Clause",
+      "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+      "moving_joints": 16,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "openarm_v2",
+      "label": "Enactic OpenArm v2",
+      "family": "dual arm",
+      "licence": "Apache-2.0",
+      "authors": "Enactic",
+      "moving_joints": 18,
+      "catalogue_path": null,
+      "candidate_path": "/humanoids/enactic-openarm-2-0-arms-25/",
+      "match": "Not linked. Same maker and generation name (URDF openarm_v2.0, catalogue 'OpenArm 2.0 (arms)', record 25). Candidate only: outside the reviewed list of 1 Dec 2026."
+    },
+    {
+      "id": "unitree_h2",
+      "label": "Unitree H2",
+      "family": "humanoid",
+      "licence": "BSD-3-Clause",
+      "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+      "moving_joints": 31,
+      "catalogue_path": "/humanoids/unitree-h2-139/",
+      "candidate_path": null,
+      "match": "Same maker (Unitree) and same model (H2). The dataset joints file cites unitreerobotics/unitree_ros robots/h2_description/H2.urdf with 31 moving joints; catalogue record 139 'Unitree H2' records 31 DoF (6 per leg, 7 per arm, 3 waist, 2 head). Not transferred to H2-X (record 140), a separate catalogue record. Reviewed by Codex and Claude, 1 Dec 2026."
+    },
+    {
+      "id": "limx_oli",
+      "label": "LimX Oli",
+      "family": "humanoid",
+      "licence": "Apache-2.0",
+      "authors": "LimX Dynamics",
+      "moving_joints": 53,
+      "catalogue_path": null,
+      "candidate_path": "/humanoids/limx-oli-51/",
+      "match": "Not linked. Same maker and model name, but the URDF HU_D04_01_with_hand has 53 moving joints while catalogue record 51 records 31 DoF as a headline that varies by version: the version is not established."
+    },
+    {
+      "id": "so_arm_102",
+      "label": "SO-ARM102",
+      "family": "arm",
+      "licence": "Apache-2.0",
+      "authors": "Robonine",
+      "moving_joints": 7,
+      "catalogue_path": null,
+      "candidate_path": "/other-robots/so-arm-102/",
+      "match": "Not linked. The legacy Other Robots entry 'SO-ARM 102' has the same name; that page does not name Robonine, the dataset's credited author. Candidate only."
+    },
+    {
+      "id": "unitree_b2w",
+      "label": "Unitree B2-W",
+      "family": "quadruped",
+      "licence": "BSD-3-Clause",
+      "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+      "moving_joints": 16,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "galaxea_r1_pro",
+      "label": "Galaxea R1 Pro",
+      "family": "mobile manipulator",
+      "licence": "Apache-2.0",
+      "authors": "2025 Galaxea",
+      "moving_joints": 28,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "Not linked. The catalogue has Galaxea R1 (record 34), a different variant from R1 Pro."
+    },
+    {
+      "id": "bxi_elf2",
+      "label": "BXI Elf2",
+      "family": "humanoid",
+      "licence": "Apache-2.0",
+      "authors": "BXI Robotics",
+      "moving_joints": 25,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "unitree_r1",
+      "label": "Unitree R1",
+      "family": "humanoid",
+      "licence": "BSD-3-Clause",
+      "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+      "moving_joints": 26,
+      "catalogue_path": "/humanoids/unitree-r1-141/",
+      "candidate_path": null,
+      "match": "Same maker (Unitree) and same model (R1). The dataset joints file cites unitreerobotics/unitree_ros robots/r1_description/R1.urdf with 26 moving joints; catalogue record 141 'Unitree R1' records 26 DoF for R1 (6 per leg, 5 per arm, 2 waist, 2 head). R1 AIR, R1 EDU and R1-A variants are not claimed. Reviewed by Codex and Claude, 1 Dec 2026."
+    },
+    {
+      "id": "limx_wf_tron2a",
+      "label": "LimX TRON 2 (Wheeled-Foot)",
+      "family": "biped",
+      "licence": "Apache-2.0",
+      "authors": "LimX Dynamics",
+      "moving_joints": 10,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "anymal_d",
+      "label": "ANYbotics ANYmal D",
+      "family": "quadruped",
+      "licence": "BSD-3-Clause",
+      "authors": "2023, ANYbotics AG.",
+      "moving_joints": 14,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "i2rt_yam_pro",
+      "label": "i2rt YAM Pro",
+      "family": "arm",
+      "licence": "MIT",
+      "authors": "I2RT Robotics",
+      "moving_joints": 8,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "ergocub_sn003",
+      "label": "IIT ergoCub",
+      "family": "humanoid",
+      "licence": "BSD-3-Clause",
+      "authors": "2022, iCub Tech",
+      "moving_joints": 57,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "unitree_b2",
+      "label": "Unitree B2",
+      "family": "quadruped",
+      "licence": "BSD-3-Clause",
+      "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+      "moving_joints": 12,
+      "catalogue_path": null,
+      "candidate_path": "/other-robots/models/unitree-b2/",
+      "match": "Not linked. Other Robots model OR-M-UNITREE-B2 names the same maker and model. Candidate only: outside the reviewed list of 1 Dec 2026; B2-W is a separate dataset entry."
+    },
+    {
+      "id": "limx_wf_tron1a",
+      "label": "LimX TRON 1 (Wheeled-Foot)",
+      "family": "biped",
+      "licence": "Apache-2.0",
+      "authors": "LimX Dynamics",
+      "moving_joints": 8,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "robotis_omy_f3m",
+      "label": "ROBOTIS OMY-F3M",
+      "family": "arm",
+      "licence": "Apache-2.0",
+      "authors": "ROBOTIS",
+      "moving_joints": 10,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "bambot_v0",
+      "label": "Bambot v0",
+      "family": "humanoid",
+      "licence": "Apache-2.0",
+      "authors": "Tim Qian",
+      "moving_joints": 15,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "upkie",
+      "label": "Upkie Wheeled Biped",
+      "family": "biped",
+      "licence": "Apache-2.0",
+      "authors": "Upkie",
+      "moving_joints": 6,
+      "catalogue_path": null,
+      "candidate_path": "/other-robots/upkie/",
+      "match": "Not linked. The legacy Other Robots entry 'Upkie' has the same name. Candidate only: outside the reviewed list of 1 Dec 2026."
+    },
+    {
+      "id": "limx_dach_tron2b",
+      "label": "LimX TRON 2 (Dual-Arm Humanoid)",
+      "family": "mobile manipulator",
+      "licence": "Apache-2.0",
+      "authors": "LimX Dynamics",
+      "moving_joints": 16,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "unitree_a2",
+      "label": "Unitree A2",
+      "family": "quadruped",
+      "licence": "BSD-3-Clause",
+      "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+      "moving_joints": 12,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "unitree_as2w",
+      "label": "Unitree AS2-W",
+      "family": "quadruped",
+      "licence": "BSD-3-Clause",
+      "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+      "moving_joints": 16,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "i2rt_big_yam",
+      "label": "i2rt Big YAM",
+      "family": "arm",
+      "licence": "MIT",
+      "authors": "I2RT Robotics",
+      "moving_joints": 8,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "i2rt_yam_ultra_v2",
+      "label": "i2rt YAM Ultra v2",
+      "family": "arm",
+      "licence": "MIT",
+      "authors": "I2RT Robotics",
+      "moving_joints": 8,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "eve_r3",
+      "label": "1X EVE R3",
+      "family": "humanoid",
+      "licence": "Apache-2.0",
+      "authors": "1X / Halodi",
+      "moving_joints": 23,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "Not linked. The catalogue has 1X NEO (record 1) and no EVE record; EVE R3 is never substituted with NEO."
+    },
+    {
+      "id": "limx_wl_p311e",
+      "label": "LimX WL-P311E",
+      "family": "quadruped",
+      "licence": "Apache-2.0",
+      "authors": "LimX Dynamics",
+      "moving_joints": 16,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    },
+    {
+      "id": "robotis_omy_l100",
+      "label": "ROBOTIS OMY-L100",
+      "family": "arm",
+      "licence": "Apache-2.0",
+      "authors": "ROBOTIS",
+      "moving_joints": 7,
+      "catalogue_path": null,
+      "candidate_path": null,
+      "match": "No catalogue record with the same maker and model was found in data/pages.json or the Other Robots pages on 1 Dec 2026."
+    }
+  ]
+}
