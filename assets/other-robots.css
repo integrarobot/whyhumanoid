@@ -96,6 +96,21 @@
 .orx-disclose > summary:hover,.orx-disclose > summary:focus-visible{border-color:var(--amber-hi);outline:none}
 .orx-disclose > summary:focus-visible{box-shadow:0 0 0 2px var(--amber-hi)}
 .orx-disclose[open] > summary{margin-bottom:12px}
+/* Landing results: one compact panel, with adjacent disclosures and a shared directory row. */
+.orx-results-panel{border:1px solid var(--line-2);background:var(--ink-1);min-width:0}
+.orx-results-panel > .orx-filter{border:0;margin:0;padding:12px 16px;gap:8px 12px}
+.orx-results-panel > .orx-filter label{flex:1 1 120px;max-width:240px;min-width:0}
+.orx-results-panel > .orx-filter select{width:100%;min-width:0}
+.orx-results-panel .orx-status{flex:1 1 180px;align-self:center}
+.orx-results-panel > .orx-disclose{margin:0;border-top:1px solid var(--line-2)}
+.orx-results-panel > .orx-disclose > summary{border:0;margin:0;padding:10px 16px;min-height:44px;background:transparent}
+.orx-results-panel > .orx-disclose > summary:hover{background:var(--ink-2)}
+.orx-results-panel > .orx-disclose > summary:focus-visible{outline:2px solid var(--amber-hi);outline-offset:-2px;box-shadow:none}
+.orx-results-panel > .orx-disclose > ul{padding:0 12px 12px}
+.orx-results-panel > .orx-disclose > .orx-empty{margin:0 12px 12px}
+.orx-directories{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;border-top:1px solid var(--line-2);padding:8px 16px;font-size:var(--fs-small)}
+.orx-directories > span{font:500 var(--fs-caption) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-3)}
+.orx-directories a{display:inline-flex;align-items:center;min-height:32px}
 .orx-related{margin:10px 0}
 .orx-related h3,.orx-related h4{font:500 var(--fs-section) var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--bone-2);margin:12px 0 6px}
 .orx-related ul{margin:0;padding-left:18px;font-size:var(--fs-small)}

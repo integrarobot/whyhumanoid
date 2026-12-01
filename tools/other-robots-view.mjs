@@ -249,11 +249,13 @@ export function renderLanding(m, { legacyCounts, head }) {
 <ul class="orx-famdir">${m.families.map((f) => { const n = m.inFamily(f.id); return `<li><a href="${f.path}">${familyIcon(f.id, { size: 36, cls: 'orx-fi' })}<span class="orx-famdir-b"><span class="orx-famdir-t">${esc(f.title ?? FAMILIES[f.id])}</span><span class="orx-famdir-n">${plural(n.models.length, 'model')} · ${plural(n.cases.length, 'case')} · ${plural(n.providers.length, 'provider')}</span></span><span class="orx-famdir-go" aria-hidden="true">&#8594;</span></a></li>`; }).join('')}</ul></section>
 <section id="results" class="orx-sec" data-orf>
 <h2>Models, cases and providers</h2>
+<div class="orx-results-panel">
 ${filterBar('results', { families: m.families.map((f) => f.id), tasks: m.tasks })}
-<p class="key">Choose a task or a family to open the matching records, or open a group below.</p>
-${group('models', 'Robot models', models, 'No model matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.models}">Model directory</a></p>`, { disclose: true })}
-${group('cases', 'Real cases', cases, 'No documented case matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.cases}">All cases with sources</a></p>`, { disclose: true })}
-${group('providers', 'Providers', providers, 'No provider matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.providers}">All providers with sources</a></p>`, { disclose: true })}
+${group('models', 'Robot models', models, 'No model matches this task and family yet.', '', { disclose: true })}
+${group('cases', 'Real cases', cases, 'No documented case matches this task and family yet.', '', { disclose: true })}
+${group('providers', 'Providers', providers, 'No provider matches this task and family yet.', '', { disclose: true })}
+<nav class="orx-directories" aria-label="Full directories"><span>Full directories</span><a href="${OR_PATHS.models}">Models</a><a href="${OR_PATHS.cases}">Cases</a><a href="${OR_PATHS.providers}">Providers</a></nav>
+</div>
 </section>
 
 <section id="workflows" class="orx-sec"><h2>Workflows with humanoids</h2><p class="key">Each workflow follows a task from robot or person to handoff, exception and human oversight. A conceptual workflow is an illustration, not a documented deployment, and does not mean the platforms named work together.</p>
