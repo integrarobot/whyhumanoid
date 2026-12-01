@@ -2,11 +2,31 @@
 // confirmation and operator notification through the durable outbox. All synthetic (example.com, Stripe test fixtures).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NOTIFY_EMAIL, OPERATOR_EMAIL, REPORT_PRICES, T0, sendWebhook, setup, signIn, subscriptionEvent } from './helpers.js';
+import { NOTIFY_EMAIL, OPERATOR_EMAIL, REPORT_PRICES, T0, sendWebhook, setup as setupBase, signIn, subscriptionEvent } from './helpers.js';
 import { QUESTIONNAIRES, validateAnswers } from '../src/orders/questionnaire.js';
 
 const INTEGRATION = 'humanoid-adoption-assessment';
 const DIVERSIFICATION = 'component-manufacturing-study';
+
+// These tests preserve contracts of orders created before the information-first cutover.
+// Seed an existing legacy pending order before the first checkout call; production has no such creation endpoint.
+async function setup(opts) {
+  const ctx=await setupBase(opts), original=ctx.call, seen=new Set();
+  ctx.call=async(method,path,args={})=>{
+    const service=args.body?.service;
+    if(method==='POST' && path==='/v1/reports/orders' && [INTEGRATION,DIVERSIFICATION].includes(service) && args.token) {
+      const me=await (await original('GET','/v1/me',{token:args.token})).json();
+      const account=await ctx.db.prepare('SELECT id FROM accounts WHERE email=?').bind(me.email||'').first();
+      const key=account?.id+service;
+      if(account && !seen.has(key)) {
+        seen.add(key);
+        await ctx.db.prepare("INSERT INTO report_orders(id,account_id,service,status,mode,price_id,amount,currency,created_at,updated_at) VALUES(?,?,?,'pending_payment','test',?,100000,'usd',?,?)").bind('ord_legacy_'+Math.random().toString(36).slice(2),account.id,service,REPORT_PRICES[service],T0,T0).run();
+      }
+    }
+    return original(method,path,args);
+  };
+  return ctx;
+}
 
 // A complete, valid set of answers for a service: every required field, estimates and "Unknown" where allowed.
 function completeAnswers(service) {
@@ -43,9 +63,9 @@ test('services expose separate prices, terms and availability without requiring 
     [DIVERSIFICATION, 'Industrial diversification report', 100000, 'USD', false, false],
     ['investment-thesis', 'Investment thesis on demand', 10000, 'USD', false, false],
   ]);
-  assert.match(body.before_payment, /^US\$1,000 · one-off payment · no subscription required\. After payment, complete a private questionnaire about your company\. We will email your report within 24 hours of receiving your completed questionnaire\.$/);
+  assert.match(body.before_payment, /First submit your company information for review, without payment/);
   assert.equal(body.support_email, 'javier@integrarobot.com');
-  assert.deepEqual(body.services.map((s) => s.checkout_available), [true, true, false]);
+  assert.deepEqual(body.services.map((s) => s.checkout_available), [false, false, false]);
   assert.match(body.services[2].before_payment, /US\$100 · one-off.*within 72 hours/);
 });
 
@@ -390,7 +410,7 @@ test('concurrent checkout starts: one order and one Checkout Session, even when 
   assert.throws(() => ctx.db.prepare(`INSERT INTO report_orders (id, account_id, service, status, mode, price_id, amount, currency, created_at, updated_at) VALUES ('ord_dup_fixture1', ?, ?, 'pending_payment', 'test', 'p', 100000, 'usd', 1, 1)`).bind(row.account_id, row.service).runSync(), /UNIQUE/);
 });
 
-test('an unpaid order is reused while its session can still be paid, refused near its expiry, replaced only after it', async () => {
+test('a legacy pending order is reused, refused near expiry, then requires information review after expiry', async () => {
   const ctx = await setup();
   const { session } = await signIn(ctx);
   const start = () => ctx.call('POST', '/v1/reports/orders', { token: session, body: { service: INTEGRATION } });
@@ -407,10 +427,10 @@ test('an unpaid order is reused while its session can still be paid, refused nea
   const sid = [...ctx.reportSessions.keys()][0];
   ctx.reportSessions.set(sid, { ...ctx.reportSessions.get(sid), status: 'expired' });
   const next = await (await start()).json();
-  assert.notEqual(next.order_id, first.order_id, 'a new order once the old session has expired');
+  assert.equal(next.error, 'information_review_required', 'an expired legacy checkout cannot create a fresh unreviewed order');
   const old = await ctx.db.prepare('SELECT status FROM report_orders WHERE id = ?').bind(first.order_id).first();
   assert.equal(old.status, 'cancelled');
-  assert.equal(ctx.reportSessions.size, 2);
+  assert.equal(ctx.reportSessions.size, 1);
 });
 
 test('a session paid while its webhook is delayed past the expiry is recorded on the original order, never replaced', async () => {

@@ -4,7 +4,7 @@ export const REPORT_PRICE = Object.freeze({ currency: 'usd', unitAmount: 100000,
 export const REPORT_DEADLINE_SECONDS = 24 * 3600;
 
 // Shown before payment, wherever a report can be ordered.
-export const BEFORE_PAYMENT = 'US$1,000 · one-off payment · no subscription required. After payment, complete a private questionnaire about your company. We will email your report within 24 hours of receiving your completed questionnaire.';
+export const BEFORE_PAYMENT = 'US$1,000 · one-off payment · no subscription required. First submit your company information for review, without payment. Once we confirm it is sufficient, we email a payment link. Your PDF report is due within 24 hours of confirmed payment.';
 
 export const INVESTMENT_THESIS_ID = 'investment-thesis';
 export const INVESTMENT_THESIS_PRICE = Object.freeze({ currency: 'usd', unitAmount: 10000, display: 'US$100' });

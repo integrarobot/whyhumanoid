@@ -44,6 +44,8 @@ export function publicOrder(row, { withAnswers = false } = {}) {
   const submitted = row.submitted_json ? JSON.parse(row.submitted_json) : null;
   return {
     id: row.id,
+    request_id: row.request_id ?? null,
+    deadline_trigger: row.request_id ? 'payment' : 'questionnaire',
     service: row.service,
     service_name: service?.name ?? row.service,
     status: row.status,
@@ -81,8 +83,21 @@ export async function getOrder(db, accountId, orderId) {
 
 // Creates (or reuses) the order and its Checkout Session. The amount, currency and return addresses come from the
 // server; the client sends only the service id.
-export async function startReportCheckout({ db, config, gateway, mailer, account, service, now, appUrl, notify }) {
+export async function startReportCheckout({ db, config, gateway, mailer, account, service, requestId = null, now, appUrl, notify }) {
   if (!REPORT_SERVICES_BY_ID.has(service)) throw new HttpError(400, 'unknown_service');
+  let approvedRequest = null;
+  const legacyOnly = service !== INVESTMENT_THESIS_ID && !requestId;
+  if (service !== INVESTMENT_THESIS_ID) {
+    if (requestId) {
+      approvedRequest = await db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(requestId).first();
+      if (!approvedRequest || approvedRequest.account_id !== account.accountId || approvedRequest.service !== service) throw new HttpError(404, 'request_not_found');
+      if (approvedRequest.status === 'paid' && approvedRequest.order_id) return { order_id: approvedRequest.order_id, already_paid: true, url: `${appUrl}#reports/${approvedRequest.order_id}` };
+      if (approvedRequest.status !== 'approved' || !approvedRequest.approved_at || approvedRequest.approved_revision !== approvedRequest.revision) throw new HttpError(409, 'information_review_required');
+    } else {
+      const legacy = await db.prepare("SELECT id FROM report_orders WHERE account_id = ? AND service = ? AND status = 'pending_payment' AND request_id IS NULL").bind(account.accountId, service).first();
+      if (!legacy) throw new HttpError(409, 'information_review_required');
+    }
+  }
   const state = reportCheckoutState({ config, gateway, mailer, service });
   if (state !== 'ready') throw new HttpError(503, state);
   const priceId = priceIdFor(config, service);
@@ -96,8 +111,8 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
   // idempotency key per order). Each session expires at a fixed time (CHECKOUT_TTL); an unpaid order whose session has
   // certainly expired is marked cancelled before a new one is made, so it can never be paid afterwards.
   const pending = () => db
-    .prepare("SELECT * FROM report_orders WHERE account_id = ? AND service = ? AND status = 'pending_payment' ORDER BY created_at LIMIT 1")
-    .bind(account.accountId, service)
+    .prepare(`SELECT * FROM report_orders WHERE account_id = ? AND service = ? AND status = 'pending_payment' AND ${approvedRequest ? 'request_id = ?' : 'request_id IS NULL'} ORDER BY created_at LIMIT 1`)
+    .bind(account.accountId, service, ...(approvedRequest ? [approvedRequest.id] : []))
     .first();
   let order = await pending();
   if (order?.checkout_session_id) {
@@ -126,14 +141,16 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
     order = null;
   }
   if (!order) {
+    if (legacyOnly) throw new HttpError(409, 'information_review_required');
     const terms = reportPrice(service);
     await db
-      .prepare(`INSERT OR IGNORE INTO report_orders (id, account_id, service, status, mode, price_id, amount, currency, created_at, updated_at)
-                VALUES (?, ?, ?, 'pending_payment', ?, ?, ?, ?, ?, ?)`)
-      .bind(newId('ord'), account.accountId, service, gateway.mode, priceId, terms.unitAmount, terms.currency, now, now)
+      .prepare(`INSERT OR IGNORE INTO report_orders (id, account_id, service, status, mode, price_id, amount, currency, created_at, updated_at, request_id, submitted_json, submitted_at, form_version)
+                VALUES (?, ?, ?, 'pending_payment', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(newId('ord'), account.accountId, service, gateway.mode, priceId, terms.unitAmount, terms.currency, now, now, approvedRequest?.id ?? null, approvedRequest?.submitted_json ?? null, approvedRequest?.submitted_at ?? null, approvedRequest?.form_version ?? null)
       .run();
     // Whoever inserted, every concurrent request now reads the same single unpaid order.
     order = await pending();
+    if (!order) throw new HttpError(409, 'another_report_payment_pending');
   }
   if (order.checkout_session_id && order.checkout_url) return { order_id: order.id, url: order.checkout_url };
   let session;
@@ -187,13 +204,18 @@ export async function applyReportSession({ db, config, session, now, notify, eve
   }
   // Delayed payment methods complete the session unpaid first; the order waits for async_payment_succeeded.
   if (session.payment_status !== 'paid') return 'not_paid';
+  const request = order.request_id ? await db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(order.request_id).first() : null;
+  if (order.request_id && (!request || !['approved','paid'].includes(request.status) || request.approved_revision !== request.revision || !request.approved_at)) return 'information_review_required';
+  const paidAt = order.paid_at ?? now;
+  const dueAt = request ? (order.due_at ?? paidAt + reportDeliveryHours(order.service) * 3600) : null;
   // The state change and its emails are one transaction (D1 batch): if writing an email fails, the order stays unpaid
   // here, the webhook answers 500 and Stripe redelivers. An order already paid gets any missing email repaired.
   const account = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(order.account_id).first();
   const results = await db.batch([
-    db.prepare("UPDATE report_orders SET status = 'awaiting_questionnaire', paid_at = ?, payment_intent_id = ?, updated_at = ? WHERE id = ? AND status IN ('pending_payment', 'payment_failed')")
-      .bind(now, typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id ?? null, now, order.id),
-    ...paidMessages(order, account.email, config).map((m) => outboxStatement(db, now, m, 'paid_at IS NOT NULL')),
+    db.prepare("UPDATE report_orders SET status = ?, paid_at = ?, payment_intent_id = ?, due_at = ?, updated_at = ? WHERE id = ? AND status IN ('pending_payment', 'payment_failed')")
+      .bind(request ? 'awaiting_report' : 'awaiting_questionnaire', paidAt, typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id ?? null, dueAt, now, order.id),
+    ...(request ? [db.prepare("UPDATE report_requests SET status='paid',order_id=?,updated_at=? WHERE id=? AND status='approved' AND EXISTS(SELECT 1 FROM report_orders WHERE id=? AND paid_at IS NOT NULL)").bind(order.id,now,request.id,order.id)] : []),
+    ...paidMessages({...order,paid_at:paidAt,due_at:dueAt}, account.email, config).map((m) => outboxStatement(db, now, m, 'paid_at IS NOT NULL')),
   ]);
   const repaired = results.slice(1).some((x) => x?.meta?.changes);
   if (results[0].meta.changes || repaired) notify?.();
@@ -204,6 +226,10 @@ export async function applyReportSession({ db, config, session, now, notify, eve
 function paidMessages(order, email, config) {
   const service = REPORT_SERVICES_BY_ID.get(order.service);
   const hours = reportDeliveryHours(order.service);
+  if (order.request_id) return [
+    {orderId:order.id,kind:'customer_paid',to:email,subject:`Payment received: ${service.name} is in preparation`,body:`Your company information was approved before payment. Your report will be emailed by ${fmtUtc(order.due_at)} (${fmtMadrid(order.due_at)}), within ${hours} hours of confirmed payment.\n\nReview your order: ${config.appUrl}#reports/${order.id}\nQuestions: ${SUPPORT_EMAIL}`},
+    ...(config.operatorNotifyEmail ? [{orderId:order.id,kind:'operator_paid',to:config.operatorNotifyEmail,subject:`[Why Humanoid?] Approved brief paid: ${order.id}`,body:`${service.name}: the reviewed information is paid and ready for work. Report due by ${fmtUtc(order.due_at)} (${fmtMadrid(order.due_at)}).\n\nQueue: ${config.appUrl}#ops/${order.id}`}]:[]),
+  ];
   const amount = new Intl.NumberFormat('en-GB', { style: 'currency', currency: order.currency, minimumFractionDigits: 0 }).format(order.amount / 100);
   const brief = order.service === INVESTMENT_THESIS_ID ? 'for the company you want researched' : 'about your company';
   return [
@@ -249,7 +275,7 @@ export async function repairOrderNotifications({ db, config, order, now }) {
   const account = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(order.account_id).first();
   const statements = [
     ...(order.paid_at ? paidMessages(order, account.email, config).map((m) => outboxStatement(db, now, m, 'paid_at IS NOT NULL')) : []),
-    ...(order.submitted_at ? submittedMessages(order, account.email, config).map((m) => outboxStatement(db, now, m, 'submitted_at IS NOT NULL')) : []),
+    ...(order.submitted_at && !order.request_id ? submittedMessages(order, account.email, config).map((m) => outboxStatement(db, now, m, 'submitted_at IS NOT NULL')) : []),
   ];
   if (!statements.length) return false;
   return (await db.batch(statements)).some((x) => x?.meta?.changes);
@@ -285,6 +311,7 @@ export async function saveDraft({ db, accountId, orderId, answers, now }) {
 // A repeated submit finds the order already submitted and returns it unchanged: the deadline never moves.
 export async function submitQuestionnaire({ db, config, accountId, orderId, answers, now, notify }) {
   const order = await ownOrder(db, accountId, orderId);
+  if (order.request_id) throw new HttpError(409, 'use_company_request');
   if (order.submitted_at) {
     // Already submitted: nothing changes, but a missing confirmation or operator email is written now.
     if (await repairOrderNotifications({ db, config, order, now })) notify?.();

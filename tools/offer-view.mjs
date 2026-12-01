@@ -44,7 +44,7 @@ export function offerHtml({ focus = null, heading = 'Two ways to go further', le
 <p class="op-price"><b>US$1,000</b> per report <span>one-off payment · no subscription needed</span></p>
 <ul class="op-list">${reports.map((s) => `<li><b>${esc(s.name)}</b>: ${esc(s.summary)}</li>`).join('')}</ul>
 <p class="op-note"><b>${esc(BEFORE_PAYMENT)}</b> ${esc(REPORT_LIMITS)} Not included in the subscription.</p>
-<p class="op-act">${REPORTS_LIVE_OPEN ? '<a class="op-btn" href="/app/#reports">Order a report</a>' : '<span class="op-na">Not available to order yet</span>'} <a class="op-link" href="/subscribe/#reports">How reports work</a></p>
+<p class="op-act">${REPORTS_LIVE_OPEN ? '<a class="op-btn" href="/app/#reports">Request a report</a>' : '<span class="op-na">Not available to order yet</span>'} <a class="op-link" href="/subscribe/#reports">How reports work</a></p>
 </article>
 </div>
 </section>`;

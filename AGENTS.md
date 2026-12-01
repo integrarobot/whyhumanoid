@@ -11,7 +11,7 @@ Why Humanoid? (whyhumanoid.com), de Integrarobot. Decide Javier; ejecuta Claude;
     - Es acceso a investigación y datos, no una recomendación personalizada.
   - B. Informes a medida: Robot integration diagnostic y Industrial diversification report, US$1,000 cada uno, pago único, aparte de la suscripción en los dos sentidos.
     - Antes de pagar se muestra literal `BEFORE_PAYMENT` (`server/src/orders/services.js`).
-    - Tras el pago verificado se abre un cuestionario privado. El PDF se envía por correo en 24 horas desde el envío del cuestionario completo; el pago solo no pone en marcha el reloj.
+    - Desde el 01/12/2026, primero se envía un formulario privado y sus respuestas llegan por correo a soporte. Un operador revisa su suficiencia y solo entonces aprueba el envío del enlace de pago. El PDF se envía en 24 horas desde el pago confirmado, con la información ya revisada. Los pedidos anteriores y las tesis conservan su flujo y plazos originales.
     - Pedido, cuestionario, plazo, avisos y cola de operador: `server/src/orders/`. Procedimiento: `ops/informes-a-medida.md`.
     - La venta en vivo se abre con `REPORTS_LIVE_OPEN = true` (25/11/2026), después de que el flujo completo pasara en modo test de Stripe con los dos servicios: pago, cuestionario, borrador, envío con plazo fijo de 24 horas, los ocho correos al cliente y al operador, y la cola del operador. Volver a `false` cierra la venta nueva sin tocar los pedidos pagados.
   - Las dos vías se muestran arriba en la portada y en Deployments, Components y /subscribe/, en inglés. El resto de categorías sigue gratis.
