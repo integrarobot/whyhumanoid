@@ -4,6 +4,8 @@
 // The page never copies or patches the viewer: it embeds the hosted page and passes one value, a dataset id from the
 // reviewed list tools/robot-model-explorer.json, as the URL hash the viewer reads when it loads.
 // Robot pages link to it only for a reviewed exact identity match (catalogue_path).
+// Default model (Javier, 1 Dec 2026): plain /simulators/ opens Unitree H2 itself, not the collection grid; an
+// allowlisted ?model= id overrides it, and "Browse all" in the selector still shows the whole collection.
 //   Tests: node --no-warnings --test tools/test-robot-model-explorer.mjs
 //   Browser: node tools/verify-robot-model-explorer.mjs [--base <url>] [--live] [--shots <dir>]
 import { readFileSync } from 'node:fs';
@@ -26,6 +28,8 @@ export const EXPECTED = {
 };
 // Exact identity matches reviewed on 1 Dec 2026 (Codex and Claude). Nothing else is linked from a catalogue page.
 export const REVIEWED_LINKS = { unitree_h2: '/humanoids/unitree-h2-139/', unitree_r1: '/humanoids/unitree-r1-141/' };
+// The model shown on entry: the exact H2 description (never H2-X), one of the reviewed links.
+export const DEFAULT_MODEL = 'unitree_h2';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const count = (items, key) => items.reduce((acc, m) => ({ ...acc, [m[key]]: (acc[m[key]] ?? 0) + 1 }), {});
@@ -50,6 +54,7 @@ export function validateExplorer(data, { robotPaths = null } = {}) {
     for (const p of [m.catalogue_path, m.candidate_path].filter(Boolean)) if (!/^\/[a-z0-9/-]+\/$/.test(p)) fail(`${m.id}: path ${p}`);
     if (robotPaths && m.catalogue_path && !robotPaths.has(m.catalogue_path)) fail(`${m.id}: ${m.catalogue_path} is not a current robot page`);
   }
+  if (models.find((m) => m.id === DEFAULT_MODEL)?.catalogue_path !== REVIEWED_LINKS[DEFAULT_MODEL]) fail(`default model ${DEFAULT_MODEL} must be in the list with its reviewed robot page`);
   const fam = count(models, 'family'), lic = count(models, 'licence');
   for (const [k, n] of Object.entries(EXPECTED.families)) if (fam[k] !== n) fail(`family ${k}: ${fam[k]} not ${n}`);
   for (const [k, n] of Object.entries(EXPECTED.licences)) if (lic[k] !== n) fail(`licence ${k}: ${lic[k]} not ${n}`);
@@ -66,9 +71,9 @@ export function renderModelExplorer(data, { scriptSrc, robotPath = (p) => p } = 
   const models = data.models;
   const fam = count(models, 'family'), lic = count(models, 'licence');
   const byFamily = FAMILIES.map((k) => [k, models.filter((m) => m.family === k).sort((a, b) => a.label.localeCompare(b.label))]);
-  const options = byFamily.map(([k, list]) => `<optgroup label="${esc(k[0].toUpperCase() + k.slice(1))}">${list.map((m) => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('')}</optgroup>`).join('');
+  const options = byFamily.map(([k, list]) => `<optgroup label="${esc(k[0].toUpperCase() + k.slice(1))}">${list.map((m) => `<option value="${esc(m.id)}"${m.id === DEFAULT_MODEL ? ' selected' : ''}>${esc(m.label)}</option>`).join('')}</optgroup>`).join('');
   const rows = byFamily.flatMap(([, list]) => list).map((m) => `<tr><th scope="row">${esc(m.label)}</th><td>${esc(m.family)}</td><td>${esc(m.licence)}</td><td>${esc(m.authors)}</td><td>${m.catalogue_path ? `<a href="${esc(robotPath(m.catalogue_path))}">Robot page</a>` : '<span class="rme-dim">None</span>'}</td><td><a href="${esc(VIEWER_URL)}#${esc(m.id)}" target="_blank" rel="noopener noreferrer">Open ↗<span class="rme-vh"> ${esc(m.label)} in a new tab</span></a></td></tr>`).join('\n');
-  return `<section id="${EXPLORER_ANCHOR}" class="experiment model-explorer" aria-labelledby="rme-title" data-rme data-rme-viewer="${esc(VIEWER_URL)}">
+  return `<section id="${EXPLORER_ANCHOR}" class="experiment model-explorer" aria-labelledby="rme-title" data-rme data-rme-viewer="${esc(VIEWER_URL)}" data-rme-default="${esc(DEFAULT_MODEL)}">
 <div class="experiment-header">
 <div><p class="eyebrow">Kinematic model · not a physics simulation</p><h2 id="rme-title">Robot model explorer</h2></div>
 <div class="status">Third-party viewer · hosted on Hugging Face</div>
@@ -84,14 +89,14 @@ export function renderModelExplorer(data, { scriptSrc, robotPath = (p) => p } = 
 <p class="rme-hint" data-rme-hint hidden></p>
 </div>
 <noscript><p class="rme-hint">The inline 3D explorer needs JavaScript. The links below open the viewer on Hugging Face.</p></noscript>
-<p class="rme-links"><a href="${esc(SPACE_URL)}" data-rme-space target="_blank" rel="noopener noreferrer">Open on Hugging Face ↗</a><a href="${esc(VIEWER_URL)}" data-rme-full target="_blank" rel="noopener noreferrer">Open the viewer in a new tab ↗</a></p>
+<p class="rme-links"><a href="${esc(SPACE_URL)}" data-rme-space target="_blank" rel="noopener noreferrer">Open on Hugging Face ↗</a><a href="${esc(VIEWER_URL)}#${esc(DEFAULT_MODEL)}" data-rme-full target="_blank" rel="noopener noreferrer">Open the viewer in a new tab ↗</a></p>
 <p class="rme-small">The explorer is hosted by CodePawl on Hugging Face. If it does not load, open it on Hugging Face.</p>
 </div>
 </div>
 <div class="rme-stage" id="rme-stage" data-rme-stage hidden>
 <div class="rme-bar"><p class="rme-msg" data-rme-msg role="status" aria-live="polite"></p><span class="rme-actions"><button type="button" data-rme-retry hidden>Try again</button><button type="button" data-rme-hide aria-controls="rme-frame">Hide 3D explorer</button><button type="button" data-rme-show aria-controls="rme-frame" hidden>Show 3D explorer</button></span></div>
 <div class="rme-frame" id="rme-frame" data-rme-frame></div>
-<p class="rme-small">Controls inside the frame belong to the third-party page. On a narrow screen, scroll inside the frame to reach its joint panel, or <a href="${esc(VIEWER_URL)}" data-rme-full target="_blank" rel="noopener noreferrer">open the viewer in a new tab ↗</a>.</p>
+<p class="rme-small">Controls inside the frame belong to the third-party page. On a narrow screen, scroll inside the frame to reach its joint panel, or <a href="${esc(VIEWER_URL)}#${esc(DEFAULT_MODEL)}" data-rme-full target="_blank" rel="noopener noreferrer">open the viewer in a new tab ↗</a>.</p>
 </div>
 <details class="rme-about"><summary>About these models</summary>
 <div class="rme-about-body">
