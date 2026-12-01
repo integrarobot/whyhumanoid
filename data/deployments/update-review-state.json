@@ -1,0 +1,5 @@
+{
+ "version": 1,
+ "note": "Append-only ledger of the public review state after each import that wrote Deployments or the Deployment Updates tab: which reviewed milestones the database withholds because their records changed after review, and which cases are therefore under review. Copied from the import log; ids only, never record contents or hashes. The static site applies the latest entry, so it withholds exactly what the API and MCP withhold.",
+ "states": []
+}

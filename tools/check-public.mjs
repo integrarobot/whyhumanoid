@@ -55,7 +55,9 @@ for (const file of tracked.filter(isText)) {
   if (workbookUrl.test(text)) fail(file, 'contains a Google Docs/Sheets URL');
   // Record ids appear only in the public rows (data/preview); elsewhere fixtures use the fx_ prefix. Deployment case ids
   // (dep_...) are public since 24 Nov 2026: they key the permanent case addresses (tools/permalinks.json, deployments/).
-  const ids = (text.match(new RegExp(premiumId.source, 'g')) ?? []).filter((x) => !(x.startsWith('dep_') && (file === 'tools/permalinks.json' || file.startsWith('deployments/'))));
+  // The public case history snapshot (1 Dec 2026) lists public record and case ids by design; its own check (rule 12)
+  // proves each is a published Deployments row.
+  const ids = (text.match(new RegExp(premiumId.source, 'g')) ?? []).filter((x) => !(x.startsWith('dep_') && (file === 'tools/permalinks.json' || file.startsWith('deployments/'))) && file !== 'data/deployments/updates.json');
   if (ids.length && !file.startsWith('data/preview/')) fail(file, 'contains a premium-style record id', ids[0]);
   if ((isPublished(file) || file.startsWith('server/public/')) && !file.startsWith('data/preview/')) {
     // Database values may mention column names in prose; rule 6 polices the database files themselves.
@@ -80,7 +82,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -204,6 +206,32 @@ for (const f of ['data/preview/hardware.json', 'data/preview/component-software.
   const t = read(f);
   if (/"(no|source_workbook)":/.test(t)) fail(f, 'publishes a withheld Components column');
   if (/\bGrok\b|the query asked|check periodically|manufacturer verified/i.test(t)) fail(f, 'publishes import history or a prompt note');
+}
+
+// Rule 12 (Deployment case history, 1 Dec 2026): the snapshot holds exactly the public projection of reviewed milestones
+// (DEPLOYMENT_UPDATES_PUBLIC), every record a published Deployments row of its case with its publication dates, and
+// first publication times only from the receipts ledger, which is valid and append-only. Absent until its first export.
+{
+  const { receiptsProblems, receiptsAppendOnlyProblems, reviewStateProblems, reviewStateAppendOnlyProblems, readReviewState, snapshotProblems: updatesProblems, readReceipts, RECEIPTS_FILE, REVIEW_STATE_FILE, UPDATES_FILE } = await import('./export-deployment-updates.mjs');
+  const reviewLedger = readReviewState();
+  if (!tracked.includes(REVIEW_STATE_FILE)) fail(REVIEW_STATE_FILE, 'the review state ledger must be tracked (an empty list until the first history import)');
+  for (const problem of reviewStateProblems(reviewLedger)) fail(REVIEW_STATE_FILE, problem);
+  const ledger = readReceipts();
+  if (!tracked.includes(RECEIPTS_FILE)) fail(RECEIPTS_FILE, 'the receipts ledger must be tracked (an empty list until the first product update)');
+  for (const problem of receiptsProblems(ledger)) fail(RECEIPTS_FILE, problem);
+  const event = process.env.GITHUB_EVENT_PATH ? JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')) : null;
+  const base = event?.pull_request?.base?.sha ?? event?.before;
+  if (base && /^[a-f0-9]{40}$/.test(base) && !/^0+$/.test(base) && execFileSync('git', ['ls-tree', '--name-only', base, RECEIPTS_FILE], { cwd: root }).toString().trim()) {
+    for (const problem of receiptsAppendOnlyProblems(JSON.parse(execFileSync('git', ['show', `${base}:${RECEIPTS_FILE}`], { cwd: root }).toString()), ledger)) fail(RECEIPTS_FILE, problem);
+  }
+  if (base && /^[a-f0-9]{40}$/.test(base) && !/^0+$/.test(base) && execFileSync('git', ['ls-tree', '--name-only', base, REVIEW_STATE_FILE], { cwd: root }).toString().trim()) {
+    for (const problem of reviewStateAppendOnlyProblems(JSON.parse(execFileSync('git', ['show', `${base}:${REVIEW_STATE_FILE}`], { cwd: root }).toString()), reviewLedger)) fail(REVIEW_STATE_FILE, problem);
+  }
+  if (existsSync(new URL(UPDATES_FILE, root))) {
+    const text = read(UPDATES_FILE);
+    for (const problem of updatesProblems(JSON.parse(text), { receipts: ledger, reviewLedger })) fail(UPDATES_FILE, problem);
+    if (/"(summary|limitations|previous_record_ids|event_date|event_date_basis|supersedes_update_id|correction_reason|prior_revisions|source_ids|review_state|recorded_at)"\s*:/.test(text)) fail(UPDATES_FILE, 'holds a subscriber-only field');
+  }
 }
 
 // Rule 8 (Reports, 23 Nov 2026): the catalogue lists only records verified against the public original, with no private

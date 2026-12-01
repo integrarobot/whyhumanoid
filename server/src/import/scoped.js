@@ -27,6 +27,8 @@ import { publicProjection } from '../public/projection.js';
 import { componentProblems } from '../components/catalogue.js';
 import { linkProblems } from '../components/links.js';
 import { atlasProblems } from '../benchmarks/atlas.js';
+import { updateProblems } from '../deployments/updates.js';
+import { HISTORY_WRITES, associationStatements, driftProblems, inPlaceProblems, liveRevisionProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, reviewState, updatesImportProblems } from '../deployments/import.js';
 
 // Tabs a scoped import may replace: the inputs of the Deployments relation graph and its evidence links, and (26 Nov
 // 2026) the Investment tab of listed companies and the Humanoids catalogue, free tabs no graph or projection reads.
@@ -50,7 +52,15 @@ export const LINK_DATASETS = ['component-classification', 'component-robot-relat
 // (header and section rows out, exact identities merged, reconciliation reported), identities from identity_registry
 // (prefix sw) and the enrichment block H:W, whose problems stop the import; H:W itself is never stored in D1.
 export const DIRECTORY_DATASETS = ['software'];
-export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS];
+// Since 1 Dec 2026 the optional Deployment Updates tab (ops/deployments/history-contract.md, section 7.3), always alone:
+// it replaces only its own rows. The Deployments tab of the same read is used only to hash the records the reviewed rows
+// reference, which must equal the revisions D1 serves now (run the deployments scope first otherwise); the milestones
+// are validated against the Deployments rows D1 serves. The revisions of those rows are stored (the baseline on the
+// first run) and each new reviewed product update gets its publication receipt, in the same batch.
+export const HISTORY_DATASETS = ['deployment-updates'];
+export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS, ...HISTORY_DATASETS];
+// Tabs a scoped import reads besides the tabs it replaces: the Deployments tab, for the record hashes only.
+export const extraReadTabs = (datasets) => (datasets?.includes('deployment-updates') ? ['Deployments'] : []);
 const COMPONENT_ID = /^CMP-[A-Z]{3}-\d{3,}$/;
 
 // Rows D1 writes per statement, counting the table and each index (premium_rows: primary key and two indexes;
@@ -67,6 +77,7 @@ const DOC_FIELDS = ['position', 'title', 'subtitle', 'names', 'haystack', 'tags'
 export function validScopedDatasets(datasets, componentIds = null, benchmarkIds = null) {
   return Array.isArray(datasets) && datasets.length > 0
     && datasets.every((id) => SCOPED_DATASETS.includes(id))
+    && (!datasets.some((id) => HISTORY_DATASETS.includes(id)) || (datasets.length === 1 && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined)))
     && (!datasets.some((id) => BENCHMARK_DATASETS.includes(id)) || BENCHMARK_DATASETS.every((id) => datasets.includes(id)))
     && validComponentIds(datasets, componentIds)
     && validBenchmarkIds(datasets, componentIds, benchmarkIds);
@@ -227,11 +238,73 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
     if (problems.length) return fail(`Components links: ${first(problems)}`);
   }
 
+  // 1e. Deployment history. A Deployments import stores the revision of each incoming record and checks the milestones
+  // D1 holds against the new rows (warnings only). A deployment-updates import validates the tab against the Deployments
+  // rows D1 serves, cross-checks the referenced records with the workbook's Deployments tab, and checks the corrections
+  // against the revision store.
+  const historyStatements = [];
+  const history = { revisions_added: 0, publications_added: 0, publications_kept: 0, associations_added: 0, stale_cleared: 0, stale_marked: [] };
+  let publications = [];
+  let historyWrites = 0;
+  if (ids.includes('deployments') || ids.includes('deployment-updates')) {
+    const { stored, associations, stale, published, held: heldUpdates } = await loadHistoryState(db);
+    const served = await customer('deployments');
+    const revisions = await revisionsOf(served);
+    if (ids.includes('deployments')) {
+      const problems = updateProblems(heldUpdates, { deployments: served });
+      if (problems.length) warnings.push(`deployment-updates (kept as D1 holds them): ${first(problems)}`);
+      // A milestone whose reviewed record this import changes is withheld from readers until re-reviewed.
+      const st = staleStatements(db, { currentRevisions: revisions, associations, stale, now, runId });
+      historyStatements.push(...st.statements);
+      history.stale_marked = st.marked;
+      historyWrites += st.marked.length * HISTORY_WRITES.stale;
+      if (st.marked.length) warnings.push(`deployment-updates: ${st.marked.length} milestone(s) withheld until re-reviewed, their records changed: ${st.marked.join(', ')}`);
+    }
+    if (ids.includes('deployment-updates')) {
+      const updateRows = imported.get('deployment-updates').rows.map((r) => ({ sheet_row: r.sheetRow, ...r.data }));
+      // Fail closed: an in-place change of a reviewed milestone, or a milestone whose records changed since review.
+      const problems = [
+        ...updatesImportProblems(updateRows, { deployments: served, currentRevisions: revisions, stored }),
+        ...inPlaceProblems(updateRows, heldUpdates),
+        ...driftProblems(updateRows, { currentRevisions: revisions, associations }),
+      ];
+      if (problems.length) return fail(`Deployment Updates: ${first(problems)}`);
+      const depValues = tabValues(valuesByTab, DATASETS_BY_ID.get('deployments'));
+      if (!depValues) return fail('Deployments: tab missing from the workbook read (needed to hash the records the milestones reference)');
+      let exportRows;
+      try { exportRows = normalizeTab(DATASETS_BY_ID.get('deployments'), depValues).rows.map((r) => r.data); } catch (error) {
+        if (error instanceof ImportError) return fail(error.message);
+        throw error;
+      }
+      const live = liveRevisionProblems(updateRows, { exportRevisions: await revisionsOf(exportRows), servedRevisions: revisions });
+      if (live.length) return fail(`Deployment Updates: ${first(live)}`);
+      const pub = publicationStatements(db, updateRows.filter((r) => r.review_state === 'reviewed'), { published, now, runId });
+      historyStatements.push(...pub.statements);
+      publications = pub.added;
+      history.publications_added = pub.added.length;
+      history.publications_kept = pub.kept;
+      historyWrites += pub.added.length * HISTORY_WRITES.publication;
+      const as = associationStatements(db, updateRows, { currentRevisions: revisions, associations, stale, now, runId });
+      historyStatements.push(...as.statements);
+      history.associations_added = as.inserted;
+      history.stale_cleared = as.cleared;
+      history.cleared_ids = as.clearedIds;
+      historyWrites += as.inserted * HISTORY_WRITES.association + as.cleared * HISTORY_WRITES.unstale;
+    }
+    const reviewedNow = ids.includes('deployment-updates') ? imported.get('deployment-updates').rows.map((r) => r.data) : heldUpdates;
+    history.review_state = reviewState({ reviewed: reviewedNow, staleBefore: stale, clearedIds: history.cleared_ids ?? [], marked: history.stale_marked, now });
+    delete history.cleared_ids;
+    const rev = revisionStatements(db, revisions, { stored, now, runId });
+    historyStatements.push(...rev.statements);
+    history.revisions_added = rev.inserted;
+    historyWrites += rev.inserted * HISTORY_WRITES.revision;
+  }
+
   // 2. What D1 holds now for those tabs, and the changes row by row.
   const stored = async (id) => new Map(((await db.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset = ?').bind(id).all()).results ?? []).map((r) => [r.row_id, r]));
-  const statements = [...identityStatements];
+  const statements = [...identityStatements, ...historyStatements];
   const changes = {};
-  let writes = planned.inserted * WRITES.identityInsert + planned.updated * WRITES.identityUpdate;
+  let writes = planned.inserted * WRITES.identityInsert + planned.updated * WRITES.identityUpdate + historyWrites;
   for (const [id, { rows }] of imported) {
     const before = await stored(id);
     const seen = new Set();
@@ -336,7 +409,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   }
 
   writes += WRITES.run;
-  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), ...(benchmarkIds ? { benchmark_ids: benchmarkIds } : {}), changes, identities: planned, search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
+  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), ...(benchmarkIds ? { benchmark_ids: benchmarkIds } : {}), changes, identities: planned, ...(ids.includes('deployments') || ids.includes('deployment-updates') ? { history, publications } : {}), search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
   if (dryRun) return { ok: true, dryRun: true, snapshotId, ...report, warnings, review };
 
   const counts = Object.fromEntries([...imported].map(([id, { rows }]) => [id, rows.filter((r) => r.visibility === 'customer').length]));
@@ -344,7 +417,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
     db.prepare('INSERT INTO import_runs (id, started_at, status) VALUES (?, ?, ?)').bind(runId, now, 'running'),
     ...statements,
     db.prepare('UPDATE import_runs SET finished_at = ?, status = ?, counts = ?, warnings = ? WHERE id = ?')
-      .bind(now, 'succeeded', JSON.stringify({ scoped: ids, ...counts, changes, relations: relations.report?.coverage ?? null, search }), JSON.stringify({ warnings, review }), runId),
+      .bind(now, 'succeeded', JSON.stringify({ scoped: ids, ...counts, changes, relations: relations.report?.coverage ?? null, search, ...(ids.includes('deployments') || ids.includes('deployment-updates') ? { history } : {}) }), JSON.stringify({ warnings, review }), runId),
   ]);
   return { ok: true, runId, snapshotId, counts, ...report, warnings, review, searchUnmapped: unmapped };
 }
