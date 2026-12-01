@@ -24,12 +24,46 @@ export function privateJson(status, body) {
   return json(status, body, { 'cache-control': 'private, no-store', vary: 'Authorization' });
 }
 
+// Reads a request body as text, up to maxBytes (security CY-08, 1 Dec 2026). A declared Content-Length over the limit is
+// refused without reading; otherwise the stream is read chunk by chunk and cancelled as soon as more than maxBytes have
+// arrived, so an oversized or endless body is never buffered whole. Decoding is the same UTF-8 decoding as
+// request.text() (BOM stripped, invalid bytes replaced), streamed so a character split across chunks is kept.
 export async function readText(request, maxBytes) {
-  const text = await request.text();
-  if (new TextEncoder().encode(text).length > maxBytes) {
+  const declared = request.headers.get('content-length');
+  if (declared !== null && /^\d+$/.test(declared.trim()) && Number(declared) > maxBytes) {
+    await request.body?.cancel().catch(() => {});
     throw new HttpError(413, 'payload_too_large');
   }
-  return text;
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder('utf-8');
+  let received = 0;
+  let text = '';
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      received += value.byteLength;
+      if (received > maxBytes) {
+        await reader.cancel().catch(() => {});
+        throw new HttpError(413, 'payload_too_large');
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return text + decoder.decode();
+}
+
+// Browser-only routes (sign-in): a JSON body, never a form or text/plain "simple" request, and only from the site.
+export function requireJson(request) {
+  const type = (request.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (type !== 'application/json') throw new HttpError(415, 'json_required');
+}
+export function requireSiteOrigin(request, allowedOrigins) {
+  const origin = request.headers.get('origin');
+  if (!origin || !allowedOrigins.includes(origin)) throw new HttpError(403, 'origin_not_allowed');
 }
 
 export async function readJson(request, maxBytes = 16_384) {

@@ -1,6 +1,7 @@
 // HTTP API. Web-standard Request -> Response, so it runs on Cloudflare Workers, Deno and Node.
 
-import { HttpError, corsHeaders, json, privateJson, readJson, readText, withHeaders } from './http.js';
+import { HttpError, corsHeaders, json, privateJson, readJson, readText, requireJson, requireSiteOrigin, withHeaders } from './http.js';
+import { LOGIN_LIMITS, loginNetworkBudget, loginRecipientBudget } from './abuse.js';
 import {
   authenticate,
   createLoginToken,
@@ -314,15 +315,23 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/auth\/magic-link$/,
       async (request, now) => {
-        const body = await readJson(request);
+        // Sign-in is a first-party browser flow: the site's Origin and a JSON body (no cross-site form or text/plain
+        // post), then the anti-abuse budgets, all before any token is created or email sent (security CY-03).
+        requireSiteOrigin(request, config.allowedOrigins);
+        requireJson(request);
+        const body = await readJson(request, 2_048);
+        const ip = request.headers.get('cf-connecting-ip') ?? '';
+        const limits = { ...LOGIN_LIMITS, ...(config.loginLimits ?? {}) };
+        await loginNetworkBudget(db, ip, now, limits);
         const email = normaliseEmail(body.email);
         const loginUrl = body.return_to === INVESTMENT_THESIS_ID
           ? `${config.appUrl}?service=${INVESTMENT_THESIS_ID}`
           : config.premiumUrl;
         if (!mailer.configured) throw new HttpError(503, 'email_not_configured');
+        if (!(await loginRecipientBudget(db, ip, email, now, limits))) return json(202, { sent: true });
         const token = await createLoginToken(db, email, now, {
           ttlSeconds: config.loginTtlSeconds,
-          maxPerHour: config.loginMaxPerHour ?? 5,
+          maxPerHour: Infinity, // the per-address cap is the silent recipient budget above
         });
         await mailer.send({
           to: email,
@@ -341,7 +350,9 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/auth\/redeem$/,
       async (request, now) => {
-        const { token } = await readJson(request);
+        requireSiteOrigin(request, config.allowedOrigins);
+        requireJson(request);
+        const { token } = await readJson(request, 2_048);
         const { account, session } = await redeemLoginToken(db, token, now, {
           sessionTtlSeconds: config.sessionTtlSeconds,
         });
@@ -712,7 +723,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       }
       response = await route[2](request, now, url.pathname.match(route[1]), url);
     } catch (error) {
-      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.status === 429 && error.code !== 'contact_rate_limited' ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
+      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.code === 'login_rate_limited' ? { detail: 'Too many sign-in requests from this network. Try again later.', support: SUPPORT_EMAIL } : error.status === 429 && error.code !== 'contact_rate_limited' ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
       else {
         log.error?.('unhandled error', error);
         response = json(500, { error: 'internal_error' });

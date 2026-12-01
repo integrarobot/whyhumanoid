@@ -313,6 +313,8 @@ await browser.close();
 // Exposure and sitemap over HTTP.
 // The API is on the same origin in staging; in production it is the Worker (--api https://whyhumanoid-premium.javier-198.workers.dev).
 const API = (arg('--api') ?? BASE).replace(/\/$/, '');
+// Sign-in is first-party only (security CY-03): these requests carry the site's Origin, as the browser does.
+const SITE_ORIGIN = new URL(BASE).origin;
 const get = (p, init) => fetch((p.startsWith('/v1/') || p.startsWith('/dev/') ? API : BASE) + p, init);
 const sitemap = await (await get('/sitemap.xml')).text();
 for (const c of CATEGORIES) check(sitemap.includes(`<loc>https://whyhumanoid.com${c.path}</loc>`), `sitemap lists ${c.path}`);
@@ -336,9 +338,9 @@ check((await (await get('/v1/search?q=hardware')).json()).scope === 'preview', '
 if (LOCAL) {
   const RUN = Date.now();
   const email = `review-${RUN}@example.com`;
-  await get('/v1/auth/magic-link', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+  await get('/v1/auth/magic-link', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ email }) });
   const token = (await (await get(`/dev/magic?email=${encodeURIComponent(email)}`)).text()).split('#login=')[1];
-  const session = (await (await get('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) })).json()).token;
+  const session = (await (await get('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ token }) })).json()).token;
   const auth = { headers: { authorization: `Bearer ${session}` } };
   const state = async () => [(await get('/v1/datasets/deployments', auth)).status, (await get('/v1/datasets/hardware', auth)).status];
   const event = (b) => get('/dev/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, ...b }) }).then((r) => r.json());
@@ -395,9 +397,9 @@ if (LOCAL) {
   // A legacy EUR subscription (sandbox events, nothing charged): its renewals keep the access; a second checkout is refused.
   if (process.env.LEGACY_PRICE) {
     const lemail = `legacy-${RUN}@example.com`;
-    await get('/v1/auth/magic-link', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: lemail }) });
+    await get('/v1/auth/magic-link', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ email: lemail }) });
     const ltoken = (await (await get(`/dev/magic?email=${encodeURIComponent(lemail)}`)).text()).split('#login=')[1];
-    const lsession = (await (await get('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: ltoken }) })).json()).token;
+    const lsession = (await (await get('/v1/auth/redeem', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE_ORIGIN }, body: JSON.stringify({ token: ltoken }) })).json()).token;
     const lauth = { headers: { authorization: `Bearer ${lsession}` } };
     const ev = (b) => get('/dev/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: lemail, price: process.env.LEGACY_PRICE, ...b }) }).then((r) => r.json());
     check((await ev({ id: `evt_${RUN}_l1`, type: 'customer.subscription.created', status: 'active', period_end: now + 365 * 86400 })).outcome === 'entitlement_updated', 'legacy EUR subscription: access granted by its signed event');
