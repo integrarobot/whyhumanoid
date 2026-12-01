@@ -646,15 +646,37 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
 
 .simulators-lab .model-explorer .rme-frame {
   max-width: 100%;
-  overflow: auto;
+  height: clamp(640px, 80vh, 900px);
+  overflow: hidden;
+  background: #000;
+}
+
+.simulators-lab .model-explorer .rme-frame[hidden] {
+  display: none;
 }
 
 .simulators-lab .model-explorer .rme-frame iframe {
   display: block;
   width: 100%;
-  height: clamp(520px, 78vh, 860px);
+  height: 100%;
   border: 0;
   background: #000;
+}
+
+.simulators-lab .model-explorer .rme-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.simulators-lab .model-explorer .rme-actions [hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .simulators-lab .model-explorer .rme-frame {
+    height: max(70vh, 480px);
+  }
 }
 
 .simulators-lab .model-explorer .rme-stage > .rme-small {

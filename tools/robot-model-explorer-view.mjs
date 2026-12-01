@@ -1,5 +1,6 @@
-// Robot model explorer (Javier, 1 Dec 2026): a free block on /simulators/#robot-explorer that opens CodePawl's hosted
-// Open Robots GLB viewer (a third-party Hugging Face Space) in an iframe, only after the visitor asks for it.
+// Robot model explorer (Javier, 1 Dec 2026): a free block on /simulators/#robot-explorer that shows CodePawl's hosted
+// Open Robots GLB viewer (a third-party Hugging Face Space) in an iframe, loaded without a click when the block nears
+// the viewport (Javier asked the same day to show the robots directly; the earlier Open button is gone).
 // The page never copies or patches the viewer: it embeds the hosted page and passes one value, a dataset id from the
 // reviewed list tools/robot-model-explorer.json, as the URL hash the viewer reads when it loads.
 // Robot pages link to it only for a reviewed exact identity match (catalogue_path).
@@ -70,7 +71,7 @@ export function renderModelExplorer(data, { scriptSrc, robotPath = (p) => p } = 
   return `<section id="${EXPLORER_ANCHOR}" class="experiment model-explorer" aria-labelledby="rme-title" data-rme data-rme-viewer="${esc(VIEWER_URL)}">
 <div class="experiment-header">
 <div><p class="eyebrow">Kinematic model · not a physics simulation</p><h2 id="rme-title">Robot model explorer</h2></div>
-<div class="status">Third-party viewer · opens on request</div>
+<div class="status">Third-party viewer · hosted on Hugging Face</div>
 </div>
 <div class="rme-body">
 <div class="rme-card">
@@ -78,19 +79,18 @@ export function renderModelExplorer(data, { scriptSrc, robotPath = (p) => p } = 
 </div>
 <div class="rme-controls">
 <div class="rme-pick" data-rme-js hidden>
-<label for="rme-model">Model to open</label>
+<label for="rme-model">Model shown</label>
 <select id="rme-model" data-rme-select><option value="">Browse all ${models.length} models</option>${options}</select>
 <p class="rme-hint" data-rme-hint hidden></p>
-<button type="button" class="primary" data-rme-open aria-controls="rme-stage" aria-expanded="false">Open 3D explorer</button>
 </div>
 <noscript><p class="rme-hint">The inline 3D explorer needs JavaScript. The links below open the viewer on Hugging Face.</p></noscript>
 <p class="rme-links"><a href="${esc(SPACE_URL)}" data-rme-space target="_blank" rel="noopener noreferrer">Open on Hugging Face ↗</a><a href="${esc(VIEWER_URL)}" data-rme-full target="_blank" rel="noopener noreferrer">Open the viewer in a new tab ↗</a></p>
-<p class="rme-small">The explorer is hosted by CodePawl on Hugging Face and loads only when you open it here. If it does not load, open it on Hugging Face.</p>
+<p class="rme-small">The explorer is hosted by CodePawl on Hugging Face. If it does not load, open it on Hugging Face.</p>
 </div>
 </div>
 <div class="rme-stage" id="rme-stage" data-rme-stage hidden>
-<div class="rme-bar"><p class="rme-msg" data-rme-msg role="status" aria-live="polite"></p><button type="button" data-rme-close>Close 3D explorer</button></div>
-<div class="rme-frame" data-rme-frame></div>
+<div class="rme-bar"><p class="rme-msg" data-rme-msg role="status" aria-live="polite"></p><span class="rme-actions"><button type="button" data-rme-retry hidden>Try again</button><button type="button" data-rme-hide aria-controls="rme-frame">Hide 3D explorer</button><button type="button" data-rme-show aria-controls="rme-frame" hidden>Show 3D explorer</button></span></div>
+<div class="rme-frame" id="rme-frame" data-rme-frame></div>
 <p class="rme-small">Controls inside the frame belong to the third-party page. On a narrow screen, scroll inside the frame to reach its joint panel, or <a href="${esc(VIEWER_URL)}" data-rme-full target="_blank" rel="noopener noreferrer">open the viewer in a new tab ↗</a>.</p>
 </div>
 <details class="rme-about"><summary>About these models</summary>
