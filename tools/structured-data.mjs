@@ -70,12 +70,11 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 export const isW3cDate = (d) => ISO_DATE.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 // The Terms of use state their own "Last updated" date; tools/build-pages.mjs prints this constant.
 export const TERMS_UPDATED = '2026-11-26';
-export function sitemapLastmods({ wiki, articlePath, wikiBase }) {
+// The Wiki is not dated: "Content checked" (reviewedOn) records a review, not the last substantial change, and the
+// main page can gain or reorder articles while the latest review date stays the same. It gets a date only once the
+// Wiki source records when content was modified.
+export function sitemapLastmods() {
   const out = new Map();
-  // Wiki article: "Content checked <reviewedOn>". A content change needs a new technical review (AGENTS.md, Wiki).
-  for (const a of wiki.articles) out.set(articlePath(a.slug), a.reviewedOn);
-  // Wiki main page: it states the latest content check of the articles it lists.
-  if (wiki.articles.length) out.set(wikiBase, wiki.articles.map((a) => a.reviewedOn).sort().at(-1));
   out.set('/terms/', TERMS_UPDATED);
   for (const [path, d] of out) if (!isW3cDate(d)) throw new Error(`sitemap lastmod for ${path} is not a W3C date: ${d}`);
   return out;

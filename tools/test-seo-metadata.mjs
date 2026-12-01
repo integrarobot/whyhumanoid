@@ -62,7 +62,10 @@ test('sitemap lastmod: only pages with a documented content date, each a valid W
   const wiki = readWikiModel();
   const dated = entries.filter((e) => e.lastmod);
   assert.deepEqual(new Map(dated.map((e) => [e.path, e.lastmod])), policy, 'lastmod exactly where the policy gives a date');
-  assert.deepEqual([...policy.keys()].sort(), [...wiki.articles.map((a) => articlePath(a.slug)), WIKI_BASE, '/terms/'].sort(), 'the documented page types: wiki articles, the wiki main page, the terms');
+  assert.deepEqual([...policy.keys()], ['/terms/'], 'the documented page types: the terms only');
+  // The Wiki shows a review date ("Content checked"), which is not a modification date: no lastmod on any Wiki page.
+  for (const e of entries.filter((x) => x.path.startsWith(WIKI_BASE))) assert.equal(e.lastmod, null, `${e.path}: a review date is not a lastmod`);
+  assert.ok(wiki.articles.every((a) => textOf(main(pages.get(articlePath(a.slug)))).includes(`Content checked ${a.reviewedOn}.`)), 'the review date stays visible');
   const snapshot = String(model.snapshot).slice(0, 10);
   for (const e of entries) {
     if (!e.lastmod) continue;
@@ -70,13 +73,6 @@ test('sitemap lastmod: only pages with a documented content date, each a valid W
     // A page dated on the snapshot day is allowed only through its own documented source, never from the snapshot.
     if (e.lastmod === snapshot) assert.ok(policy.has(e.path), `${e.path}: lastmod equals the catalogue snapshot date without a documented source`);
   }
-  for (const a of wiki.articles) {
-    const p = articlePath(a.slug);
-    assert.equal(policy.get(p), a.reviewedOn, `${p}: the article's reviewedOn`);
-    assert.match(textOf(main(pages.get(p))), new RegExp(`Content checked ${a.reviewedOn}\\.`), `${p}: the page states it`);
-  }
-  assert.equal(policy.get(WIKI_BASE), wiki.articles.map((a) => a.reviewedOn).sort().at(-1));
-  assert.match(textOf(main(pages.get(WIKI_BASE))), new RegExp(`Content checked ${policy.get(WIKI_BASE)}\\.`));
   assert.equal(policy.get('/terms/'), TERMS_UPDATED);
   assert.ok(textOf(main(pages.get('/terms/'))).includes(`Last updated: ${longDate(TERMS_UPDATED)}.`), 'the terms state their date');
   // The terms text this date covers. Changing the terms means a new TERMS_UPDATED (tools/structured-data.mjs) and a new
@@ -190,6 +186,7 @@ test('articles: headline is the visible H1, url the canonical, English, publishe
     assert.equal(a.publisher['@id'], ORG_ID, p.path);
     assert.equal(a.isPartOf['@id'], WEBSITE_ID, p.path);
     assertDatesShown(p.path, p.html, a);
+    assert.equal(a.dateModified, undefined, `${p.path}: no page records a content-modification date, so no dateModified`);
   }
   const text = (p) => textOf(main(p.html));
   for (const p of blogs) {
@@ -225,7 +222,10 @@ test('articles: headline is the visible H1, url the canonical, English, publishe
   for (const p of wiki) {
     const a = nodeOf(p, 'TechArticle');
     const art = wikiModel.articles.find((x) => articlePath(x.slug) === p.path);
-    assert.equal(a.dateModified, art.reviewedOn);
+    // A review date is shown, not presented as a modification: no dateModified without a modification-date source.
+    assert.equal(a.dateModified, undefined, `${p.path}: no dateModified`);
+    assert.equal(a.datePublished, undefined, p.path);
+    assert.ok(textOf(main(p.html)).includes(`Content checked ${art.reviewedOn}.`), `${p.path}: the review date stays visible`);
     assert.deepEqual(a.citation, [...fragment(main(p.html)).querySelectorAll('.wiki-references li > a')].map((x) => x.getAttribute('href')), `${p.path}: citations are the references`);
   }
 });

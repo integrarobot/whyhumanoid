@@ -162,7 +162,9 @@ test('articles: lead, infobox, contents, sections, see also, numbered references
     concept += d.querySelectorAll('.wiki-lead a[href^="/wiki/"], .wiki-section:not(.wiki-see-also):not(.wiki-references) > p a[href^="/wiki/"]').length;
     const ld = JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent);
     assert.equal(ld['@type'], 'TechArticle');
-    assert.equal(ld.dateModified, a.reviewedOn);
+    // The review date stays visible ("Content checked") but is not a modification date (ops/seo/structured-data.md).
+    assert.equal(ld.dateModified, undefined);
+    assert.ok(d.querySelector('.wiki-date').textContent.includes(`Content checked ${a.reviewedOn}.`));
   }
   assert.equal(concept, 70, 'every contextual concept link is rendered');
   // The seed source is not cited by any article; the main page shows it with its access note, verbatim.

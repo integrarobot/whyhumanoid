@@ -17,7 +17,7 @@ content of the page it is on, must not mislead, and must not mark up content hid
 | `BreadcrumbList` | 2,739, every page with a visible breadcrumb | the visible trail, in order |
 | `BlogPosting` | 121 Blog posts | the English article |
 | `NewsArticle` | 787 News item pages | the English item |
-| `TechArticle` | 28 Wiki articles | unchanged semantics, now with the shared publisher |
+| `TechArticle` | 28 Wiki articles | headline, description, citations, `inLanguage`, url and the shared publisher; no date |
 
 No other type is emitted. Never `Product`, `Offer`, ratings, reviews, availability, prices, certifications,
 paywall or subscriber fields (`isAccessibleForFree`, `hasPart`), and no search action.
@@ -56,7 +56,9 @@ breadcrumb (its text is unchanged).
     part of that edition rather than a translation of all of it.
   - News item from a roundup: the roundup is published in English and the page shows its date next to the
     publication's name, so that date is `datePublished`. No original is linked on the page, so none is marked up.
-  - Wiki article: `dateModified` is the "Content checked" date, as before.
+  - Wiki article: no date. The page shows "Content checked <date>", which records a review, not a modification, so
+    the former `dateModified` was removed; the review date stays visible to readers. No `dateModified` is emitted
+    anywhere until a page has a real content-modification record.
 - Wiki `citation` lists the article's references, in order.
 
 ## Escaping
@@ -72,7 +74,8 @@ one inert script whose JSON parses back to the same title.
 in canonical escaped form; `@context` schema.org; allowed types only and no forbidden types or fields; `WebSite`
 only on the home page; one publisher identity matching About; `BreadcrumbList` exactly where a breadcrumb is visible,
 with the same names and links (read with jsdom, independently of the generator's parser); headline equal to the H1;
-url equal to the canonical; every date present on the page; the original edition URL equal to the page's link.
+url equal to the canonical; every date present on the page; no `dateModified` on any article; the original edition
+URL equal to the page's link.
 
 These are parsing and shape checks against this policy. They are not Google's Rich Results Test or the Schema
 Markup Validator, which cannot run in this repository, and they do not guarantee any search feature.

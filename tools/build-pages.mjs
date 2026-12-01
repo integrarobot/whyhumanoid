@@ -50,7 +50,7 @@ import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
 import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, renderCasesPage, renderFamily, renderLanding, renderModelPage, renderModelProfile, renderModelsDirectory, renderProvidersPage, renderWorkflow } from './other-robots-view.mjs';
-import { WIKI_BASE, articlePath as wikiArticlePath, loadWiki, wikiUrls } from './wiki-model.mjs';
+import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
 import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
 import { readStore as readEditorialStore } from './editorial-model.mjs';
@@ -1441,7 +1441,7 @@ function sitemapCore(model) {
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
 // never the catalogue snapshot or the build date, so a new snapshot does not claim that every page changed.
-export const pageLastmods = () => sitemapLastmods({ wiki: loadWiki(), articlePath: wikiArticlePath, wikiBase: WIKI_BASE });
+export const pageLastmods = () => sitemapLastmods();
 function sitemap(model) {
   const lastmods = pageLastmods();
   const urls = sitemapUrls(model);

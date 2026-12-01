@@ -2706,35 +2706,35 @@
   <url><loc>https://whyhumanoid.com/news/nl-2025-01-07-por-que-ahora-asi-entraron-los-llm/01/</loc></url>
   <url><loc>https://whyhumanoid.com/news/nl-2025-01-07-por-que-ahora-asi-entraron-los-llm/02/</loc></url>
   <url><loc>https://whyhumanoid.com/news/nl-2025-01-07-por-que-ahora-asi-entraron-los-llm/03/</loc></url>
-  <url><loc>https://whyhumanoid.com/wiki/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/actuator/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/rotary-actuator/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/linear-actuator/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/mechanical-transmission/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/gear-ratio/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/strain-wave-gearing/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/planetary-gearbox/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/planetary-roller-screw/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/cycloidal-drive/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/backdrivability/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/humanoid-robot/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/degrees-of-freedom/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/end-effector/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/computer-vision/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/inertial-measurement-unit/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/lidar/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/slam/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/bipedal-locomotion/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/center-of-mass/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/support-polygon/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/physical-ai/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/teleoperation/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/imitation-learning/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/reinforcement-learning/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/sim-to-real-transfer/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/domain-randomization/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/vision-language-action-model/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://whyhumanoid.com/wiki/world-model/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://whyhumanoid.com/wiki/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/actuator/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/rotary-actuator/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/linear-actuator/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/mechanical-transmission/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/gear-ratio/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/strain-wave-gearing/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/planetary-gearbox/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/planetary-roller-screw/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/cycloidal-drive/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/backdrivability/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/humanoid-robot/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/degrees-of-freedom/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/end-effector/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/computer-vision/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/inertial-measurement-unit/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/lidar/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/slam/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/bipedal-locomotion/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/center-of-mass/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/support-polygon/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/physical-ai/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/teleoperation/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/imitation-learning/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/reinforcement-learning/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/sim-to-real-transfer/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/domain-randomization/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/vision-language-action-model/</loc></url>
+  <url><loc>https://whyhumanoid.com/wiki/world-model/</loc></url>
   <url><loc>https://whyhumanoid.com/wiki/category/actuation/</loc></url>
   <url><loc>https://whyhumanoid.com/wiki/category/humanoid-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/wiki/category/robot-mechanics/</loc></url>

@@ -19,24 +19,28 @@ Now a page gets `<lastmod>` only when both hold:
 Every other page has no `<lastmod>`. Omitting it is allowed and is better than a date that is not true.
 
 Dates that are **not** a page's last substantial change, and are never used: the catalogue or atlas snapshot and
-export dates, build or import times, source-check and "reviewed" dates of individual records, the original Spanish
+export dates, build or import times, source-check and "reviewed" dates of individual records, the Wiki's "Content
+checked" review dates, the original Spanish
 publication date of a newsletter edition, the English translation date and the translation review date.
 
 ## Per page type
 
 | Page type | URLs (1 Dec 2026) | `lastmod` | Source and reasoning |
 |---|---|---|---|
-| Wiki article `/wiki/<slug>/` | 28 | yes | `reviewedOn` in `knowledge/wiki/articles.json`, shown as "Content checked <date>". The article is the reviewed text: a content change needs a new technical review and a new hash in `tools/test-wiki.mjs` (AGENTS.md, Wiki), so the review date moves with the content. |
-| Wiki main page `/wiki/` | 1 | yes | The latest `reviewedOn` of the articles it lists, which the page states as "Content checked <date>". |
+| Wiki article `/wiki/<slug>/` | 28 | no | The page shows "Content checked <date>" (`reviewedOn` in `knowledge/wiki/articles.json`). That is evidence of a review, not of the last substantial change to the text, so it stays visible but is not a `lastmod`. |
+| Wiki main page `/wiki/` | 1 | no | It can gain or reorder articles while the latest review date stays the same. |
 | Terms of use `/terms/` | 1 | yes | `TERMS_UPDATED` in `tools/structured-data.mjs`, printed as "Last updated: <date>". The test pins the SHA-256 of the terms text, so changing the terms fails CI until the date and the hash are updated together. |
-| Wiki category pages | 6 | no | They state no content date; their lists can change without any member's review date changing. |
+| Wiki category pages | 6 | no | No stated content date; their lists can change without any review date changing. |
 | Home, categories, the companies index, robots, companies, cases, components, other robots, software, simulators, datasets, benchmarks and results, investment, reports, safety | 1,783 | no | Built from catalogue and atlas snapshots. A snapshot date says when data was exported, not that this page changed; per-record source-check dates describe sources, not the page. No per-page content-change date exists in the repository. |
 | Blog posts `/blog/<id>/` | 121 | no | The page shows the original Spanish publication date and the English translation date. Neither is the English page's last substantial change: translations and presentation are revised without a recorded date (the reviewed News headlines of 1 Dec 2026 changed every News page after its translation date). |
 | News items `/news/<id>/<n>/` | 787 | no | Same reason as Blog posts; roundup items show the roundup date, which is its publication date, not a modification date. |
 | Blog and News lists and year archives | 6 | no | Lists change whenever an item is added; no recorded date. |
 | Static pages (About, Contact, Subscribe, Agents, Method, Privacy, Evidence, Agents demo) | 8 | no | No stated content date. |
 
-Totals on 1 Dec 2026: 2,741 URLs, 30 with `<lastmod>` (28 wiki articles, `/wiki/`, `/terms/`) and 2,711 without.
+Totals on 1 Dec 2026: 2,741 URLs, 1 with `<lastmod>` (`/terms/`) and 2,740 without.
+
+The Wiki gets `<lastmod>` only once its source records when content was modified (a field distinct from the review
+date); until then a review date is shown to readers and never presented as a modification.
 
 ## Adding a date to another page type
 
@@ -51,5 +55,6 @@ above. Never derive it from a snapshot, a build, git history or a review of sour
 - Against the baseline `tools/fixtures/seo/sitemap-paths-2026-12-01.txt` (the 2,695 URLs published before this
   change), a URL may leave the sitemap only while its address still answers with a redirect, a retired page or a
   noindex page. New pages are allowed.
-- `<lastmod>` appears exactly on the pages of this policy, each a valid W3C date (`YYYY-MM-DD`) equal to its source
-  and to the date the page states; no other page carries the snapshot date.
+- `<lastmod>` appears exactly on the pages of this policy (today only `/terms/`), each a valid W3C date
+  (`YYYY-MM-DD`) equal to its source and to the date the page states; no Wiki page has one, while its review date
+  stays visible; no other page carries the snapshot date.
