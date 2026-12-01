@@ -15,6 +15,7 @@
 // internal, the backend's row key (id), raw sheet-row pointers (source_rows) and identity_status bookkeeping.
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { DATASETS_BY_ID, DATASETS, publicDatasetList } from '../server/src/datasets.js';
 
 const root = new URL('../', import.meta.url);
@@ -166,7 +167,7 @@ export function reapplyAccess({ index, tabs }) {
   return { index: next, tabs: out };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--reapply-access')) {
     const { index, tabs } = reapplyAccess(readDatabase());
     const problems = validateDatabase(index, tabs);
