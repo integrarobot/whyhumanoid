@@ -861,7 +861,7 @@
     const values=ORD.pending?.requestId===id ? ORD.pending.answers : q.answers || {};
     const head=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>1. Company information → 2. Our review → 3. Payment link → 4. PDF within 24 hours of confirmed payment.</p>`;
     const note=q.review_note ? `<div class="notice"><b>Our review:</b> ${esc(q.review_note)}</div>` : '';
-    const help=`<p class="lbl">Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>. Your answers can be in English or Spanish. Estimates, ranges and “Unknown” are welcome: we check whether the information is sufficient before offering payment.</p>`;
+    const help=`<p class="lbl">Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>. Estimates, ranges and “Unknown” are welcome: we check whether the information is sufficient before offering payment.</p>`;
     if(!q.editable) {
       panel.innerHTML=head+note+(q.status==='approved' ? '<div class="notice">Your information has been reviewed and approved. Pay US$1,000 once, with no subscription. The report deadline starts when payment is confirmed.</div><button class="btn" id="request-pay" type="button">Pay US$1,000 for this report</button>' : q.status==='paid' ? `<p>Payment received. <a href="#reports/${esc(q.order_id)}">Open your order and delivery deadline</a>.</p>` : q.status==='rejected' ? '<p>We cannot proceed with this report at present. Nothing has been charged.</p>' : '<div class="notice">Information submitted for our review. We will email you a payment link once the information is sufficient, or ask for what is missing. No payment or delivery deadline has started.</div>')+requestAnswers(form,values)+help;
       $('request-pay')?.addEventListener('click',async()=>{
@@ -1006,7 +1006,7 @@
       });
       return;
     }
-    panel.innerHTML = `${head}<p>Payment received. Complete this private questionnaire ${esc(brief)} Answers can be in English or Spanish. Answers are saved in your account as you type, so you can leave and come back. <b>We will email your report within ${hours} hours of receiving your completed questionnaire</b>.</p>` +
+    panel.innerHTML = `${head}<p>Payment received. Complete this private questionnaire ${esc(brief)} Answers are saved in your account as you type, so you can leave and come back. <b>We will email your report within ${hours} hours of receiving your completed questionnaire</b>.</p>` +
       `<p class="lbl">The report goes to ${esc(state.me?.email || 'your account address')}. To use another address, write to ${SUPPORT}. Do not include other people's personal contact details. We use your answers only to prepare and deliver this report. Documents can follow by email after you submit; there is no upload here.</p>` +
       `<p class="q-progress" id="q-progress" aria-live="polite">${done} of ${req.length} required answers · <span id="q-saved">${o.draft_saved_at ? 'saved ' + when(o.draft_saved_at) : 'not saved yet'}</span></p><p class="lbl"><span class="req">*</span> required</p>` +
       `<form id="q-form" novalidate>${form.fields.map((f) => fieldHtml(f, values[f.id], problems) + (f.extra ? fieldHtml(f.extra, values[f.extra.id], problems) : '')).join('')}` +
