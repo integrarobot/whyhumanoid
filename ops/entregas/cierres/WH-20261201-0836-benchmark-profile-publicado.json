@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261201-0836-benchmark-profile-publicado",
+  "tarea": "Publicar y comprobar la ficha de AA-Robotics-Sim del PR293",
+  "origen": "Javier: autorización expresa para fusionar PR293 y publicar",
+  "fecha": "2026-12-01T08:36:00+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Ficha corregida publicada: protocolo, matriz por configuración y resultados y fallos.",
+    "Corregidas escalas, muestras, evidencia ausente y columna de roturas en móvil."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha pública",
+      "url": "https://whyhumanoid.com/benchmarks/aa-robotics-sim/"
+    },
+    {
+      "etiqueta": "PR293",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/293"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46599244838"
+    }
+  ],
+  "despliegue": [
+    "PR293 fusionado en 70776e8567f2fdbb3d4a6d0f5185b22dbb2af5c5 tras CI46597348293 correcto.",
+    "Pages46599244838 correcto. Ficha pública HTTP200 y texto idéntico al candidato revisado."
+  ],
+  "verificaciones": [
+    "49 de 49 controles en producción: 320, 390, 768 y 1366 px, teclado, enlaces, sin JavaScript y todas las columnas visibles.",
+    "Atlas público idéntico byte a byte; 307 observaciones AA conservadas. CSS publicado idéntico."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna: ficha publicada y verificada.",
+  "corrige": "WH-20261201-0830-benchmark-profile-corregido"
+}
