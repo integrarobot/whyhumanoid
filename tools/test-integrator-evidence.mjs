@@ -15,7 +15,7 @@ import {
   CAPABILITIES_TAB, CAPABILITY_HEADERS, PROJECTS_TAB, PROJECT_HEADERS, buildEvidenceSnapshot, evidenceSnapshotProblems,
   contextualKind, deliveryKindOf, readIntegratorEvidence, tasksOf, urlProblem,
 } from '../server/src/integrators/evidence.js';
-import { INTEGRATOR_HEADERS, regionsOf, territoriesOfStatement } from '../server/src/integrators/catalogue.js';
+import { INTEGRATOR_HEADERS, regionsOf, serviceTagsOf, tagsOf, territoriesOfStatement } from '../server/src/integrators/catalogue.js';
 import { evidenceFromExport, publishedProviderIds } from './export-integrator-evidence.mjs';
 import { buildAtlas } from './export-integrators.mjs';
 import { renderIntegratorProfile, renderIntegratorsCategory, COMPARE_CRITERIA } from './integrators-view.mjs';
@@ -92,6 +92,18 @@ test('the two closed vocabularies: unknown evidence or project stages fail', () 
   expectProblem(values([cap({ SERVICE: '' })]), /SERVICE is empty/);
   // SERVICE, TASK, DELIVERY, roles and DATES are the sources' words, shown in full.
   assert.deepEqual(problemsOf(values([cap({ SERVICE: 'OEM-led robot and application engineering', TASK: 'Not established in reviewed sources', DELIVERY: 'RaaS pilot agreement' })], [proj({ DATES: 'Undated case on reviewed page' })])), []);
+});
+
+test('support tag: RMA only as a word, never inside "performance"', () => {
+  const performance = { service: 'Programming and performance preparation', statement: 'Prepared a show.', support: '', delivery: 'demonstration' };
+  assert.ok(!serviceTagsOf(performance).includes('support'), 'a performance role with no support statement is not support');
+  assert.ok(!tagsOf({ services: 'Programming and performance preparation', support: '', delivery_model: '', teleoperation_and_data: '', roles: '', sectors: '', humanoid_platforms: '', service_coverage: '' }).services.includes('support'));
+  assert.ok(serviceTagsOf({ service: 'RMA', statement: 'Returns handled under RMA.', support: '', delivery: '' }).includes('support'), 'standalone RMA stays support');
+  assert.ok(tagsOf({ services: '', support: 'RMA and spares', delivery_model: '', teleoperation_and_data: '', roles: '', sectors: '', humanoid_platforms: '', service_coverage: '' }).services.includes('support'));
+  const atlas = JSON.parse(read('data/integrators/atlas.json'));
+  const tekio = atlas.providers.find((p) => p.id === 'int_tekio')?.capabilities.find((c) => c.service === 'Programming and performance preparation');
+  // In the reviewed data its SUPPORT cell states support, so the tag comes from that statement, not from "performance".
+  if (tekio) assert.ok(tekio.services.includes('support') && /\bsupport\b/i.test(tekio.support) && !serviceTagsOf({ ...tekio, support: '' }).includes('support'), 'Tekio: support only from its support statement');
 });
 
 test('tags read from the sources’ words with fixed vocabularies; unmatched or negated words are not tagged', () => {

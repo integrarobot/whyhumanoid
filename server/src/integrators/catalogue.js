@@ -123,7 +123,7 @@ export const SERVICE_CLASSES = Object.freeze([
   { id: 'pilots', label: 'Pilots and proofs of concept', test: (d) => positive(d.services, /\bPoC\b|pilot|proof of concept|trial|validation|evaluation/i) || positive(d.delivery_model, /\bPoC\b|pilot|proof of concept/i) },
   { id: 'safety', label: 'Safety integration or assessment', test: (d) => positive(d.services, /safety|risk assessment/i) },
   { id: 'training', label: 'Training of people', test: (d) => positive(d.services, PEOPLE_TRAINING) || positive(d.support, PEOPLE_TRAINING) },
-  { id: 'support', label: 'Maintenance and support', test: (d) => positive(d.services, /maintenance|repair|support|RMA|warranty|monitoring|diagnostics|after-sales/i) || positive(d.support, /maintenance|repair|support|RMA|spares|warranty|monitoring|diagnostics|after-sales/i) },
+  { id: 'support', label: 'Maintenance and support', test: (d) => positive(d.services, /maintenance|repair|support|\bRMA\b|warranty|monitoring|diagnostics|after-sales/i) || positive(d.support, /maintenance|repair|support|\bRMA\b|spares|warranty|monitoring|diagnostics|after-sales/i) },
   // Robots run by the provider's own operators (events, dispatch). Robots-as-a-service leasing is not an operated service.
   { id: 'operations', label: 'Operated service', test: (d) => positive(d.services, /event operation|dispatch|operated/i) || positive(d.delivery_model, /operated|dispatch|Labor as a Service/i) },
 ]);
