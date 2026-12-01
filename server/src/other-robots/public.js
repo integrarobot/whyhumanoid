@@ -21,7 +21,9 @@ export async function readPublicOtherRobots(fetchPublic, { timeoutMs = ATLAS_TIM
     const response = await fetchPublic(OTHER_ROBOTS_PATH, {
       signal: controller.signal,
       headers: { accept: 'application/json', 'cache-control': 'no-cache' },
-      redirect: 'error',
+      // Cloudflare Workers accept only 'follow' or 'manual' here ('error' throws "Invalid redirect value"), so a redirect
+      // is not followed and its 3xx status fails the 200-only check below.
+      redirect: 'manual',
     });
     controller.signal.throwIfAborted();
     if (!response.ok || response.status !== 200 || !response.headers.get('content-type')?.toLowerCase().includes('application/json')) throw new Error('invalid upstream response');

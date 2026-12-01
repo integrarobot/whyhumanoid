@@ -22,7 +22,7 @@ test('public atlas: only the fixed public resource is fetched and its current va
  const fetcher=async(path,init)=>{calls.push({path,init});return response(atlas);};
  assert.deepEqual(await readPublicOtherRobots(fetcher),atlas);
  assert.equal(calls[0].path,OTHER_ROBOTS_PATH);
- assert.equal(calls[0].init.redirect,'error');
+ assert.equal(calls[0].init.redirect,'manual'); // the only non-following value the Workers runtime accepts
  assert.equal(calls[0].init.headers['cache-control'],'no-cache');
  assert.ok(calls[0].init.signal instanceof AbortSignal);
  const newer=current();newer.models[0].limitations+=' Newer public source review.';
@@ -90,4 +90,13 @@ test('HTTP and MCP: the atlas stays public for valid subscriber and non-subscrib
   assert.equal((await ctx.call('GET','/v1/atlases/other-robots',{token:key})).status,401);
   await assert.rejects(connect(ctx,key));
  }
+});
+
+test('public atlas: a redirect is never followed; a 3xx answer fails closed (Workers runtime has no redirect:error)', async () => {
+ const seen=[];
+ const workersFetch=async(path,init)=>{ if(!['follow','manual'].includes(init.redirect)) throw new TypeError('Invalid redirect value, must be one of "follow" or "manual"'); seen.push(init.redirect); return new Response(null,{status:301,headers:{location:'https://example.invalid/atlas.json'}}); };
+ await unavailable(()=>readPublicOtherRobots(workersFetch));
+ assert.deepEqual(seen,['manual']);
+ const atlas=current();
+ assert.deepEqual(await readPublicOtherRobots(async(path,init)=>{ if(!['follow','manual'].includes(init.redirect)) throw new TypeError('Invalid redirect value'); return response(atlas); }),atlas);
 });
