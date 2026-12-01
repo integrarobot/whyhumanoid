@@ -37,6 +37,9 @@ const SETS = ['deployments', 'hardware', 'component-software'].map((id) => ({ id
 
 const publicText = [
   'data/humanoids-catalogue.json', ...files('data/preview/'), 'data/public/projection.json', 'data/components/coverage.json',
+  // Integrators and their sourced project evidence are free in full. A task independently recorded there can also
+  // occur in a paid deployment row; its existing public company profile must not be mistaken for a new paid leak.
+  'data/integrators/atlas.json', 'data/integrators/evidence.json',
 ].map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n');
 const published = [...files('robots/'), ...files('humanoids/'), ...files('companies/'), ...files('deployments/'), ...files('components/'), ...files('subscribe/'), ...files('method/'), 'data/pages.json', 'sitemap.xml', 'index.html', 'app/index.html', '404.html']
   .map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n');

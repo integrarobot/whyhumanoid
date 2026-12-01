@@ -431,6 +431,104 @@
     "role": "Manufacturer",
     "url": "https://rollvis.com/"
    }
+  ],
+  "CMP-DRV-001": [
+   {
+    "name": "CubeMars",
+    "role": "Manufacturer",
+    "url": "https://www.cubemars.com/"
+   }
+  ],
+  "CMP-DRV-002": [
+   {
+    "name": "CubeMars",
+    "role": "Manufacturer",
+    "url": "https://www.cubemars.com/"
+   }
+  ],
+  "CMP-DRV-003": [
+   {
+    "name": "Kollmorgen",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-GRP-003": [
+   {
+    "name": "Tesollo",
+    "role": "Manufacturer",
+    "url": "https://www.tesollo.com/"
+   }
+  ],
+  "CMP-GRP-004": [
+   {
+    "name": "Tesollo",
+    "role": "Manufacturer",
+    "url": "https://www.tesollo.com/"
+   }
+  ],
+  "CMP-GRP-005": [
+   {
+    "name": "Tesollo",
+    "role": "Manufacturer",
+    "url": "https://www.tesollo.com/"
+   }
+  ],
+  "CMP-GRP-006": [
+   {
+    "name": "Tesollo",
+    "role": "Manufacturer",
+    "url": "https://www.tesollo.com/"
+   }
+  ],
+  "CMP-BRG-001": [
+   {
+    "name": "THK",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-BRG-002": [
+   {
+    "name": "THK",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-PWR-003": [
+   {
+    "name": "Molicel",
+    "role": "Manufacturer",
+    "url": "https://www.molicel.com/"
+   }
+  ],
+  "CMP-VIS-007": [
+   {
+    "name": "Orbbec",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-VIS-008": [
+   {
+    "name": "Orbbec",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-VIS-009": [
+   {
+    "name": "Stereolabs",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-CMU-004": [
+   {
+    "name": "NVIDIA",
+    "role": "Manufacturer",
+    "url": null
+   }
   ]
  },
  "related": [

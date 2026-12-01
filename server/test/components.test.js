@@ -143,21 +143,21 @@ test('ids are unique and well formed; groups come from the reviewed vocabulary; 
   assert.deepEqual(componentProblems([d()]), []);
 });
 
-test('the committed public data: 52 product ids (19 touch, 33 other families, Rollvis added by id on 30 Nov 2026) and the software id, 156 references, counts that add up', () => {
+test('the committed public data: 66 product ids (19 touch, 47 other families, fourteen sourced additions) and the software id, 175 references, counts that add up', () => {
   const c = read('data/components/coverage.json');
   const want = Array.from({ length: 20 }, (_, i) => `CMP-TAC-${String(i + 1).padStart(3, '0')}`).filter((id) => id !== 'CMP-TAC-008');
   assert.deepEqual(c.ids.products.slice(0, 19), want, 'the 19 touch products keep their ids and order');
-  assert.equal(c.ids.products.length, 52);
+  assert.equal(c.ids.products.length, 66);
   for (const id of c.ids.products.slice(19)) assert.doesNotMatch(id, /^CMP-TAC-/, `${id}: a new family keeps its own prefix`);
   assert.deepEqual(c.ids.software, ['CMP-TAC-008'], 'TACTO is software, not a product');
-  assert.equal(c.counts.products, 52);
-  assert.equal(c.counts.references, 156, 'every reference entry of the products and TACTO is accounted for');
-  assert.deepEqual(c.counts.by_component_class, { tactile_sensor: 18, tactile_hand: 1, actuator: 3, reducer: 4, motion_controller: 1, dexterous_hand: 6, gripper: 2, force_torque_sensor: 3, vision_sensor: 6, compute_module: 3, encoder: 2, power_battery: 2, screw: 1 });
-  assert.deepEqual(c.counts.by_review, { partial: 18, pending: 1, checked: 33 });
-  assert.equal(Object.values(c.counts.by_class).reduce((a, b) => a + b, 0), 52);
+  assert.equal(c.counts.products, 66);
+  assert.equal(c.counts.references, 175, 'every reference entry of the products and TACTO is accounted for');
+  assert.deepEqual(c.counts.by_component_class, { tactile_sensor: 18, tactile_hand: 1, actuator: 3, reducer: 4, motion_controller: 1, dexterous_hand: 6, gripper: 6, force_torque_sensor: 3, vision_sensor: 9, compute_module: 4, encoder: 2, power_battery: 3, screw: 1, motor_drive: 3, bearing: 2 });
+  assert.deepEqual(c.counts.by_review, { partial: 18, pending: 1, checked: 47 });
+  assert.equal(Object.values(c.counts.by_class).reduce((a, b) => a + b, 0), 66);
   assert.deepEqual(Object.keys(c).sort(), ['counts', 'ids', 'note', 'snapshot', 'title']);
   const hw = read('data/preview/hardware.json').rows;
-  assert.deepEqual(hw.map((r) => r.component_id), c.ids.products, 'every product is public at its public fields, in workbook order (24 Nov 2026)');
+  assert.deepEqual(hw.map((r) => r.component_id), c.ids.products, 'every product is public at its public fields, in preserved publication order');
   for (const r of hw) assert.ok(r.component_class && r.function, `${r.component_id}: class and function are public`);
   const sw = read('data/preview/component-software.json').rows;
   for (const r of [...hw, ...sw]) {
