@@ -7891,5 +7891,9 @@
   ],
   "benchmarks": [
     "/benchmarks/aa-robotics-sim/"
+  ],
+  "safety": [
+    "/deployments/safety/",
+    "/deployments/safety/agility/"
   ]
 }
