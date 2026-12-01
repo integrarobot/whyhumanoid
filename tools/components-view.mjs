@@ -43,7 +43,10 @@ export function componentsModel() {
   const facets = new Map((classification?.rows ?? []).map((r) => [r.component_id, r]));
   for (const id of facets.keys()) if (!products.some((p) => p.component_id === id)) throw new Error(`classification.json classifies ${id}, which is not a public product`);
   for (const r of products) if (facets.has(r.component_id)) Object.assign(r, { product_type: facets.get(r.component_id).product_type, transmission_mechanism: facets.get(r.component_id).transmission_mechanism, output_motion: facets.get(r.component_id).output_motion });
-  return { products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, productSnapshots, coverageSnapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
+  // Robot Hardware Facts (1 Dec 2026, tools/export-robot-hardware.mjs): facts that name a catalogue part point to its
+  // relation, so the component page links the same reviewed edge on the robot page.
+  const hardwareFacts = existsSync(new URL('data/robots/hardware-facts.json', root)) ? read('data/robots/hardware-facts.json').facts : [];
+  return { hardwareFacts, products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, productSnapshots, coverageSnapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
 }
 const labelOf = (cm, facet, id) => cm.linkVocab?.[facet]?.find((v) => v.id === id)?.label ?? String(id ?? '').replace(/_/g, ' ');
 // The documented relations of one product, or of one robot (catalogue id), as published.
@@ -53,7 +56,9 @@ const relationLine = (cm, r, side) => {
   const dash = '<span class="na">Not documented</span>';
   const part = r.component_id ? `<a href="${esc(r.component_path)}">${esc(r.component_name ?? r.component_id)}</a>` : `${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))} <span class="dim">(technology only, no part named)</span>`;
   const robot = r.robot_path ? `<a href="${esc(r.robot_path)}">${esc(r.robot_name ?? `Robot ${r.robot_model_id}`)}</a>` : esc(r.robot_name ?? `Robot ${r.robot_model_id}`);
-  return `<li class="crr" id="${esc(r.relation_id)}"><p class="crr-h">${side === 'component' ? robot : part} <span class="crr-st">${esc(labelOf(cm, 'evidence_status', r.evidence_status))}</span></p>
+  const facts = side === 'component' && r.robot_path ? (cm.hardwareFacts ?? []).filter((f) => f.relation_id === r.relation_id) : [];
+  const factLinks = facts.length ? `<p class="crr-more">${facts.map((f) => `<a href="${esc(r.robot_path)}#${esc(f.fact_id)}">Internal hardware on the robot page: ${esc(f.subsystem)}</a>`).join(' · ')}</p>` : '';
+  return `<li class="crr" id="${esc(r.relation_id)}"><p class="crr-h">${side === 'component' ? robot : part} <span class="crr-st">${esc(labelOf(cm, 'evidence_status', r.evidence_status))}</span></p>${factLinks}
 <dl class="crr-kv"><dt>Robot version</dt><dd>${r.robot_version ? esc(r.robot_version) : dash}</dd><dt>Subsystem or joint</dt><dd>${r.joint_or_subsystem ? esc(r.joint_or_subsystem) : dash}</dd><dt>Configuration</dt><dd>${r.configuration_kind ? esc(labelOf(cm, 'configuration_kind', r.configuration_kind)) : dash}</dd>${r.transmission_mechanism && r.component_id ? `<dt>Mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd>` : ''}<dt>Evidence date</dt><dd>${r.evidence_date ? esc(r.evidence_date) : '<span class="na">Not documented</span>'}</dd><dt>Limits</dt><dd>${r.limitations ? esc(r.limitations) : dash}</dd><dt>${r.sources.length === 1 ? 'Source' : 'Sources'}</dt><dd>${r.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>${s.locator ? ` <span class="dim">${esc(s.locator)}</span>` : ''}`).join('<br>')}<br><span class="dim">Checked ${esc(r.checked_at)} · ${esc(r.relation_id)}</span></dd></dl></li>`;
 };
 // "Robots documented to use it" on a component page; "Components documented on this robot" on a robot page.
@@ -65,7 +70,14 @@ export function componentRobotsSection(cm, id) {
 export function robotComponentsSection(cm, robotId) {
   const list = relationsOfRobot(cm, robotId);
   if (!list.length) return '';
-  return `<section id="components"><h2>Documented components</h2><ul class="crrs">${list.map((r) => relationLine(cm, r, 'robot')).join('')}</ul><p class="key">From the <a href="/components/">Components</a> category: each relation covers what its sources show, on the configuration named. A research team's modification is not the factory robot.</p></section>`;
+  return `<section id="components"><h2>Documented components</h2>${robotComponentsList(cm, robotId)}</section>`;
+}
+// The documented relations of a robot, without their section, for the Internal hardware section (1 Dec 2026), which
+// keeps the #components anchor on the block that holds them.
+export function robotComponentsList(cm, robotId) {
+  const list = relationsOfRobot(cm, robotId);
+  if (!list.length) return '';
+  return `<ul class="crrs">${list.map((r) => relationLine(cm, r, 'robot')).join('')}</ul><p class="key">From the <a href="/components/">Components</a> category: each relation covers what its sources show, on the configuration named. A research team's modification is not the factory robot.</p>`;
 }
 export function classificationHtml(cm, r) {
   if (!r.product_type) return '';

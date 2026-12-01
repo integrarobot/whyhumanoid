@@ -100,6 +100,61 @@
    "limitations": "Scope limited to the physical Unitree G1 configured by the SaPaVe authors. Factory hardware variant and applicability to other units are undocumented.",
    "robot_path": "/humanoids/unitree-g1-138/",
    "component_path": "/components/cmp-vis-001/"
+  },
+  {
+   "relation_id": "CRR-002",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-ACT-004",
+   "component_name": "Orbita 3D",
+   "robot_model_id": "67",
+   "robot_name": "Pollen Reachy 2",
+   "robot_version": "Reachy 2; hardware revision not specified",
+   "configuration_kind": "factory_default",
+   "joint_or_subsystem": "Neck and wrists",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+     "locator": "Architecture: arm and neck actuator placement"
+    }
+   ],
+   "evidence_date": null,
+   "checked_at": "2026-12-01",
+   "limitations": "Factory Reachy 2 as documented in its hardware guide; exact hardware revision is not specified. Earlier Reachy versions are not covered.",
+   "robot_path": "/humanoids/pollen-reachy-2-67/",
+   "component_path": "/components/cmp-act-004/"
+  },
+  {
+   "relation_id": "CRR-003",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-ACT-005",
+   "component_name": "Orbita 2D",
+   "robot_model_id": "67",
+   "robot_name": "Pollen Reachy 2",
+   "robot_version": "Reachy 2; hardware revision not specified",
+   "configuration_kind": "factory_default",
+   "joint_or_subsystem": "Shoulders and elbows",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+     "locator": "Architecture: arm and neck actuator placement"
+    }
+   ],
+   "evidence_date": null,
+   "checked_at": "2026-12-01",
+   "limitations": "Factory Reachy 2 as documented in its hardware guide; exact hardware revision is not specified. Earlier Reachy versions are not covered.",
+   "robot_path": "/humanoids/pollen-reachy-2-67/",
+   "component_path": "/components/cmp-act-005/"
+  }
+ ],
+ "additions": [
+  {
+   "ids": [
+    "CRR-002",
+    "CRR-003"
+   ],
+   "exported_at": "2026-12-01T16:02:24.595Z"
   }
  ]
 }

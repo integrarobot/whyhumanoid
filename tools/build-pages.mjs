@@ -28,7 +28,8 @@ import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { renderAtlas } from './atlas-view.mjs';
 import { benchmarkProfilePath, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
 import { renderDataAtlas } from './data-atlas-view.mjs';
-import { componentsModel, renderComponentsCategory, renderLockedPage, renderProductPage, robotComponentsSection } from './components-view.mjs';
+import { componentsModel, renderComponentsCategory, renderLockedPage, renderProductPage, robotComponentsList } from './components-view.mjs';
+import { renderRobotHardware } from './robot-hardware-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
 import { casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
 import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
@@ -425,6 +426,17 @@ function robotSummary(rb) {
 
 // Heading block of a robot page. With a reviewed image (tools/robot-presentation.json) it is a two-column head: text
 // and the maker's order link on one side, the full-body cutout on the other (one column on phones).
+// Internal hardware (Javier, 1 Dec 2026): published Robot Hardware Facts (data/robots/hardware-facts.json) and the robot's
+// documented Components relations, in one section on every robot page.
+let hardwareFactsCache;
+const hardwareFacts = () => (hardwareFactsCache ??= existsSync(new URL('data/robots/hardware-facts.json', root)) ? read('data/robots/hardware-facts.json').facts : []);
+export const robotFacts = (id) => hardwareFacts().filter((f) => f.robot_model_id === Number(id));
+function robotHardwareHtml(rb, model) {
+  const publicIds = new Set(model.cm.products.map((p) => p.component_id));
+  return renderRobotHardware(robotFacts(rb.id), { componentsHtml: robotComponentsList(model.cm, rb.id), componentPath: (id) => (publicIds.has(id) ? `/components/${id.toLowerCase()}/` : null) });
+}
+const hardwareHead = () => `<link rel="stylesheet" href="/assets/robot-hardware.css?v=${assetVersion('assets/robot-hardware.css')}">\n`;
+
 // Maker and provider routes (Javier, 1 Dec 2026): tools/robot-routes.mjs over validated inputs only.
 let routeInputsCache;
 const routesOf = (rb, model) => (rb.routes ??= robotRoutes({
@@ -466,12 +478,12 @@ ${renderRobotRoutes(routes)}
 <section><h2>Deployment records</h2>${rb.summary ? summaryHtml(rb.summary, model, { head: `${rb.summary.records} deployment record${rb.summary.records === 1 ? '' : 's'} in the database ${rb.summary.records === 1 ? 'names' : 'name'} ${rb.summary.model_line_only ? 'the model line of this robot, not necessarily this version' : 'this robot or its model line'}.`, otherLabel: 'Organisation' }) + RECORDS_NOTE : '<p>No deployment record in the database names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that the robot has no deployments.</p>'}</section>
 ${evidenceHtml(rb.summary?.evidence)}
 ${casesHtml(rb.cases, model.caseLinks, { heading: 'Deployment cases that name this robot' })}
-${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x) => x.id === rb.id)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name this robot', intro: `Providers in the Integrators category whose platform cell names ${rb.name}.` })}${robotComponentsSection(model.cm, rb.id)}${robotSafetyHtml(safetySnapshot(), rb.path)}${rb.cases.length ? `<p class="cta"><a href="${APP}#robot/${rb.id}">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(price())} →</a></p>` : ''}
+${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x) => x.id === rb.id)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name this robot', intro: `Providers in the Integrators category whose platform cell names ${rb.name}.` })}${robotHardwareHtml(rb, model)}${robotSafetyHtml(safetySnapshot(), rb.path)}${rb.cases.length ? `<p class="cta"><a href="${APP}#robot/${rb.id}">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(price())} →</a></p>` : ''}
 <section><h2>Sources and checks</h2>${kv([['Last checked', text(chk.date)], ['Checks recorded', chk.statements.length ? esc(chk.statements.join('; ')) : '<span class="na">Not recorded</span>'], ['Model identity', text(r['Model checked'])]])}${sources ? `<ul class="sources">${sources}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;
   const markdown = robotMarkdownPath(rb);
-  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${verificationHead()}${routesHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}`, tail: verificationTail() });
+  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${verificationHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}`, tail: verificationTail() });
 }
 
 function publicRobotMarkdown(rb, model) {

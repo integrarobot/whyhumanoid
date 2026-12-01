@@ -11,6 +11,10 @@
 //   node --no-warnings tools/export-component-links.mjs --from <export.json> --exported-at <ISO>
 //   node --no-warnings tools/export-component-links.mjs --check                 (CI: the committed files are coherent)
 //   node --no-warnings tools/export-component-links.mjs --check --from <export> (fails if the workbook differs)
+//   node --no-warnings tools/export-component-links.mjs --from <export> --add-ids CRR-002,CRR-003 --exported-at <ISO>
+//     (1 Dec 2026) adds only the named reviewed relations to the published snapshot: the classification file and every
+//     published relation stay byte for byte, the snapshot date stays, and the addition is recorded with its own export
+//     time under "additions". The whole export is still validated as the import reads it.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -106,10 +110,33 @@ if (isMain) {
     const exported = JSON.parse(readFileSync(from, 'utf8'));
     const tabs = linksFromExport(exported);
     if (!tabs.classification || !tabs.relations) throw new Error('This export lacks the Component Classification or Component Robot Relations tab.');
-    if (process.argv.includes('--check')) {
+    if (arg('--add-ids')) {
+      const exportedAt = arg('--exported-at');
+      if (!exportedAt || Number.isNaN(Date.parse(exportedAt))) throw new Error('--exported-at <ISO time of the workbook export> is required with --add-ids');
+      const ids = arg('--add-ids').split(',').map((x) => x.trim()).filter(Boolean);
+      const committed = read(RELATIONS_FILE);
+      const fresh = buildLinks({ ...tabs, snapshot: committed.snapshot });
+      const published = new Set(committed.relations.map((r) => r.relation_id));
+      const added = ids.map((id) => {
+        if (published.has(id)) throw new Error(`${id} is already published: --add-ids only adds new relations`);
+        const r = fresh.relations.relations.find((x) => x.relation_id === id);
+        if (!r) throw new Error(`${id} is not a published relation of this export (missing, unverified or internal)`);
+        return r;
+      });
+      // Every relation already published must read the same in this export: an addition never rewrites one.
+      for (const r of committed.relations) if (json(fresh.relations.relations.find((x) => x.relation_id === r.relation_id) ?? null) !== json(r)) throw new Error(`${r.relation_id} differs in this export from the published relation; --add-ids does not rewrite it`);
+      const next = { ...committed, relations: [...committed.relations, ...added], additions: [...(committed.additions ?? []), { ids, exported_at: new Date(exportedAt).toISOString() }] };
+      const problems = committedProblems(read(CLASSIFICATION_FILE), next);
+      if (problems.length) throw new Error(`Component links are invalid:\n- ${problems.join('\n- ')}`);
+      writeFileSync(new URL(RELATIONS_FILE, root), json(next));
+      console.log(`Component links: added ${ids.join(', ')}; ${next.relations.length} published relations; classification unchanged.`);
+    } else if (process.argv.includes('--check')) {
       const committed = existsSync(new URL(CLASSIFICATION_FILE, root)) ? read(CLASSIFICATION_FILE) : null;
       const out = buildLinks({ ...tabs, snapshot: committed?.snapshot ?? null });
-      const same = committed && json(out.classification) === json(committed) && json(out.relations) === json(read(RELATIONS_FILE));
+      const rel = read(RELATIONS_FILE);
+      // Relations added by id keep the original snapshot and carry their own export times.
+      if (rel.additions) out.relations.additions = rel.additions;
+      const same = committed && json(out.classification) === json(committed) && json(out.relations) === json(rel);
       if (!same) { console.error(`The workbook's component classification or relations differ from ${CLASSIFICATION_FILE} / ${RELATIONS_FILE}: run export-component-links --from with this export.`); process.exit(1); }
       console.log(`Component links are current with this export: ${out.classification.rows.length} classified products, ${out.relations.relations.length} published relations.`);
     } else {

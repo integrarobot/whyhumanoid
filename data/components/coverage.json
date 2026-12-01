@@ -28,15 +28,22 @@
      "CMP-CMU-004"
     ],
     "exported_at": "2026-12-01T14:01:19.000Z"
+   },
+   {
+    "ids": [
+     "CMP-ACT-004",
+     "CMP-ACT-005"
+    ],
+    "exported_at": "2026-12-01T16:12:45.995Z"
    }
   ]
  },
  "counts": {
-  "products": 66,
+  "products": 68,
   "software": 1,
-  "references": 175,
+  "references": 177,
   "by_class": {
-   "commercial": 53,
+   "commercial": 55,
    "early_access": 1,
    "discontinued": 1,
    "research": 11
@@ -49,7 +56,7 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 47
+   "not_applicable": 49
   },
   "by_family": {
    "Tactile sensor": 18,
@@ -83,12 +90,14 @@
    "Cylindrical rechargeable lithium-ion cell": 1,
    "Stereo RGB-D camera": 2,
    "Stereo camera with host-computed depth": 1,
-   "Embedded AI system-on-module": 1
+   "Embedded AI system-on-module": 1,
+   "Parallel actuator (3 rotational degrees of freedom)": 1,
+   "Parallel actuator (2 rotational degrees of freedom)": 1
   },
   "by_component_class": {
    "tactile_sensor": 18,
    "tactile_hand": 1,
-   "actuator": 3,
+   "actuator": 5,
    "reducer": 4,
    "motion_controller": 1,
    "dexterous_hand": 6,
@@ -105,7 +114,7 @@
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 47
+   "checked": 49
   },
   "notes_rows": 24
  },
@@ -176,7 +185,9 @@
    "CMP-VIS-007",
    "CMP-VIS-008",
    "CMP-VIS-009",
-   "CMP-CMU-004"
+   "CMP-CMU-004",
+   "CMP-ACT-004",
+   "CMP-ACT-005"
   ],
   "software": [
    "CMP-TAC-008"
