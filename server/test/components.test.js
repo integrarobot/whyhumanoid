@@ -317,6 +317,10 @@ test('public pages: a public summary at every product address, the full passport
     assert.match(html, /class="pp-lockbox"/);
   }
   const digit = readFileSync(new URL('components/cmp-tac-001/index.html', root), 'utf8');
+  assert.match(digit, /Component ID CMP-TAC-001 · snapshot 26 Nov 2026/, 'a preserved product keeps its earlier snapshot');
+  assert.match(readFileSync(new URL('components/cmp-scr-001/index.html', root), 'utf8'), /Component ID CMP-SCR-001 · snapshot 30 Nov 2026/, 'the earlier ID-scoped addition keeps its own date');
+  assert.match(readFileSync(new URL('components/cmp-drv-001/index.html', root), 'utf8'), /Component ID CMP-DRV-001 · snapshot 1 Dec 2026/, 'a newly added product must not predate its source export');
+  assert.match(readFileSync(new URL('components/index.html', root), 'utf8'), /Data as of 1 Dec 2026/, 'category coverage includes its most recent additions');
   assert.match(digit, /href="\/companies\/gelsight-inc\/"/);
   const company = readFileSync(new URL('companies/gelsight-inc/index.html', root), 'utf8');
   assert.match(company, /href="\/components\/cmp-tac-001\/"/);
