@@ -472,8 +472,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   for (const [id, l] of makerHeroLinks()) {
     const model = data.models.find((x) => x.id === id);
     if (!model || unidentified.has(id) || /^not disclosed$/i.test(model.robot)) continue;
-    const name = robotDisplayName(data.present[id]?.name ?? model.robot);
-    data.present[id] = { ...(data.present[id] ?? { name: null, image: null }), order: heroOrder(l, name) };
+    data.present[id] = { ...(data.present[id] ?? { name: null, image: null }), order: heroOrder(l, model.lab) };
   }
   data.shortNames = Object.fromEntries(data.models.flatMap((model) => {
     const recorded = data.present[model.id]?.name ?? model.robot;

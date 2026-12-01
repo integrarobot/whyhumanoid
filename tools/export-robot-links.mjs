@@ -12,6 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { HEADERS, TAB, commercialProblems, publicLinks, readCommercialLinks } from '../server/src/robots/commercial-links.js';
+import { PLATFORMS } from '../server/src/integrators/catalogue.js';
 
 const root = new URL('../', import.meta.url);
 export const LINKS_FILE = 'data/robots/commercial-links.json';
@@ -20,10 +21,22 @@ const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf
 const json = (v) => `${JSON.stringify(v, null, 1)}\n`;
 const NOTE = 'Reviewed routes from a humanoid robot to the maker or a provider where a reader can act on it, each with its availability, scope, source and review date. A route is not an endorsement, a ranking or a confirmation of stock, price or delivery; a reservation is not a delivery. Free.';
 
-export const references = () => ({
-  catalogue: new Map(read('data/humanoids-catalogue.json').records.map((r) => [String(r.id), { Robot: r.Robot, Web: r.Web }])),
-  providers: new Map(read('data/integrators/atlas.json').providers.map((p) => [p.id, { status: p.status }])),
-});
+const urlsIn = (v) => String(v ?? '').match(/https:\/\/[^\s|;,]+/g) ?? [];
+// What the validator checks rows against: the published catalogue, the Integrators atlas and its reviewed mapping.
+export function references() {
+  const catalogue = read('data/humanoids-catalogue.json').records;
+  const review = read('tools/integrators-review.json');
+  const byLabRobot = new Map(catalogue.map((r) => [`${r.Lab}|${r.Robot}`, r.id]));
+  return {
+    catalogue: new Map(catalogue.map((r) => [String(r.id), { Robot: r.Robot, Lab: r.Lab, Web: r.Web, sources: urlsIn(r['Sources / checked']) }])),
+    providers: new Map(read('data/integrators/atlas.json').providers.map((p) => [p.id, {
+      status: p.status, url: p.url, sources: p.sources ?? [], roles: p.tags.roles ?? [], confirmed: p.tags.capability_platforms ?? [],
+      citedRobots: p.links.robots.filter((x) => x.excerpt).map((x) => x.id),
+    }])),
+    platformRobot: new Map((review.robot_links ?? []).filter((l) => l.platform && byLabRobot.has(`${l.lab}|${l.robot}`)).map((l) => [l.platform, byLabRobot.get(`${l.lab}|${l.robot}`)])),
+    platforms: PLATFORMS.map((p) => ({ id: p.id, maker: p.maker })),
+  };
+}
 
 export function buildLinksSnapshot(rows, { exportedAt, present }) {
   const links = publicLinks(rows ?? []);

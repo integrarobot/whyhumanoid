@@ -12,6 +12,14 @@
 //   generation. PROVIDER ID, when given, must be a humanoid-scope provider of the Integrators atlas.
 // - The action must fit the availability (no Buy for a robot in development, a reservation is labelled a
 //   reservation) and the scope (only an exact-model row may carry a purchase or reservation action).
+// - Ownership: TARGET URL and TARGET REDIRECT belong to the owner of the route (the catalogue Web host for the maker,
+//   the provider's recorded website for a provider; the same host or one of its subdomains, www ignored), and SOURCE URL
+//   to that owner or to a source already recorded for the robot or the provider. An external checkout would need its
+//   own reviewed authorisation, which this version does not model: it fails.
+// - A provider row passes the same eligibility as the automatic routes (tools/robot-routes.mjs): a distributor or
+//   reseller has the validated distribution role, an integrator the integration role, and an exact-model or
+//   model-family row needs the model among the provider's confirmed platforms or a reviewed citation of it; a maker row
+//   needs a confirmed platform of that maker. A reference or roadmap mention never becomes a route.
 
 export const TAB = 'Robot Commercial Links';
 export const HEADERS = Object.freeze([
@@ -28,8 +36,8 @@ export const ROLE = Object.freeze({
 });
 export const SCOPE = Object.freeze({
   exact_model: 'This model',
-  model_family: 'Model family; support for this model to be confirmed',
-  maker: 'Maker’s robots; support for this model to be confirmed',
+  model_family: 'Model family; exact variant to be confirmed',
+  maker: 'Other robots of the maker; support for this model to be confirmed',
 });
 export const AVAILABILITY = Object.freeze({
   orderable: 'Offered for order',
@@ -52,13 +60,14 @@ export const ACTION = Object.freeze({
   product_information: 'Product information',
 });
 // Which actions each availability allows. Anything else fails the export.
+// A model in development may carry a documented sales enquiry (the maker's own sales route), never a purchase.
 export const ALLOWED_ACTIONS = Object.freeze({
   orderable: ['buy', 'request_quote', 'contact_sales', 'check_availability', 'product_information'],
   reservation: ['reserve', 'contact_sales', 'check_availability', 'product_information'],
   sales_enquiry: ['request_quote', 'contact_sales', 'check_availability', 'product_information'],
   research_offering: ['request_quote', 'contact_sales', 'check_availability', 'product_information'],
   pilot_programme: ['apply_pilot', 'contact_sales', 'product_information'],
-  in_development: ['product_information'],
+  in_development: ['contact_sales', 'product_information'],
   not_for_sale: ['product_information'],
   discontinued: ['product_information'],
   unknown: ['check_availability', 'product_information'],
@@ -76,6 +85,16 @@ export function safeUrl(value) {
   try { u = new URL(value); } catch { return null; }
   return u.protocol === 'https:' && !u.username && !u.password && !/\s/.test(value) && !/[<>"'`]/.test(value) ? u.href : null;
 }
+// Ownership of a URL by a site: the same host or a subdomain of it, www ignored.
+const bare = (h) => String(h).toLowerCase().replace(/^www\./, '');
+export function ownedBy(siteUrl, url) {
+  let o, h;
+  try { o = bare(new URL(siteUrl).hostname); h = bare(new URL(url).hostname); } catch { return false; }
+  return h === o || h.endsWith(`.${o}`);
+}
+const hostOf = (u) => { try { return bare(new URL(u).hostname); } catch { return null; } };
+// A maker name as a comparable key: "Agility Robotics" and "Agility", "Figure AI" and "Figure" meet.
+export const makerKey = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/(robotics|robot|technologies|technology|ai|inc)$/, '');
 // Affiliate or referral tags are never published.
 const TRACKING = /[?&](ref|referral|aff|affiliate|utm_[a-z]+|tag|partner|campaign)=/i;
 
@@ -100,8 +119,10 @@ export function readCommercialLinks(workbook) {
 }
 
 // Every reason a reader could be misled; empty when the rows can be published.
-// catalogue: Map of robot id (string) -> { Robot, Web }; providers: Map of provider id -> { status }.
-export function commercialProblems(rows, { catalogue, providers }) {
+// catalogue: Map of robot id (string) -> { Robot, Lab, Web, sources: [url] }
+// providers: Map of provider id -> { status, url, sources: [url], roles: [role id], confirmed: [platform id], citedRobots: [robot id] }
+// platformRobot: Map of platform id -> catalogue robot id (reviewed mapping); platforms: [{ id, maker }]
+export function commercialProblems(rows, { catalogue, providers, platformRobot = new Map(), platforms = [] }) {
   const problems = [];
   const p = (m) => problems.push(m);
   const ids = new Set();
@@ -129,6 +150,26 @@ export function commercialProblems(rows, { catalogue, providers }) {
       if (!PROVIDER_ID.test(r.provider_id)) p(`${at}: a ${r.role} row needs a PROVIDER ID such as int_example`);
       else if (!providers.has(r.provider_id)) p(`${at}: PROVIDER ID ${r.provider_id} is not in the Integrators atlas`);
       else if (providers.get(r.provider_id).status !== 'humanoid') p(`${at}: PROVIDER ID ${r.provider_id} is not a humanoid-scope provider (status ${providers.get(r.provider_id).status})`);
+      else if (robot) {
+        const pv = providers.get(r.provider_id);
+        const need = { distributor: 'distribution', reseller: 'distribution', integrator: 'integration' }[r.role];
+        if (need && !pv.roles.includes(need)) p(`${at}: ${r.provider_id} has no validated ${need} role in the Integrators atlas, so it cannot be a ${r.role} route`);
+        const id = Number(r.robot_id);
+        const modelEstablished = pv.citedRobots.includes(id) || [...platformRobot].some(([pl, rid]) => rid === id && pv.confirmed.includes(pl));
+        const makerEstablished = platforms.some((pl) => pl.maker && pv.confirmed.includes(pl.id) && makerKey(pl.maker) === makerKey(robot.Lab));
+        if ((r.scope === 'exact_model' || r.scope === 'model_family') && !modelEstablished) p(`${at}: ${r.provider_id} does not have ${robot.Robot} among its confirmed platforms or reviewed citations, so SCOPE ${r.scope} is not established`);
+        if (r.scope === 'maker' && !makerEstablished && !modelEstablished) p(`${at}: ${r.provider_id} has no confirmed platform of ${robot.Lab}, so SCOPE maker is not established`);
+      }
+    }
+    // Ownership of the destination and of the source.
+    const owner = r.role === 'maker' ? (robot && safeUrl(robot.Web ?? '') ? robot.Web : null) : providers.get(r.provider_id)?.url ?? null;
+    const known = r.role === 'maker' ? (robot?.sources ?? []) : (providers.get(r.provider_id)?.sources ?? []);
+    if (r.role && (r.role === 'maker' ? robot : providers.has(r.provider_id))) {
+      if (!owner) p(`${at}: the ${r.role === 'maker' ? 'catalogue Web field' : 'provider website'} is not a secure https address, so ownership of the route cannot be established`);
+      else {
+        for (const f of ['target_url', 'target_redirect']) if (r[f] && safeUrl(r[f]) && !ownedBy(owner, r[f])) p(`${at}: ${f.toUpperCase().replace(/_/g, ' ')} ${hostOf(r[f])} is not on ${r.role === 'maker' ? 'the maker’s site' : 'the provider’s site'} ${hostOf(owner)}`);
+        if (r.source_url && safeUrl(r.source_url) && !ownedBy(owner, r.source_url) && !known.some((k) => hostOf(k) && hostOf(k) === hostOf(r.source_url))) p(`${at}: SOURCE URL ${hostOf(r.source_url)} is neither ${hostOf(owner)} nor a source already recorded for this ${r.role === 'maker' ? 'robot' : 'provider'}`);
+      }
     }
     for (const f of ['target_url', 'source_url', 'target_redirect']) {
       if (!r[f]) continue;

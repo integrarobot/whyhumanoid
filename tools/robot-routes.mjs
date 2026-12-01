@@ -43,16 +43,17 @@ export function robotRoutes(robot, inputs, ctx) {
   const curated = inputs.links.links.filter((l) => l.robot_id === Number(robot.id));
   const website = safeUrl(r.Web ?? '');
   const recordedAvail = ctx.known(r['Price / availability']) ? String(r['Price / availability']).trim() : null;
-  const action = (l) => ({
-    id: l.link_id, action: l.action, label: ACTION[l.action], availability: l.availability, availabilityLabel: AVAILABILITY[l.availability],
+  const action = (l, owner) => ({
+    id: l.link_id, action: l.action, label: actionLabel(l.action, owner), availability: l.availability, availabilityLabel: AVAILABILITY[l.availability],
     scope: l.scope, scopeLabel: SCOPE[l.scope], role: l.role, roleLabel: ROLE[l.role], url: l.target_url, host: host(l.target_url),
     redirect: l.target_redirect || null, source: l.source_url, sourceHost: host(l.source_url), locator: l.source_locator,
     sourceDate: l.source_date || null, reviewed: l.reviewed_at, territory: l.territory || null, limitations: l.limitations,
     transactional: TRANSACTIONAL.includes(l.action),
   });
-  const makerActions = curated.filter((l) => l.role === 'maker').map(action);
+  const makerName = robot.maker?.name ?? robot.lab;
+  const makerActions = curated.filter((l) => l.role === 'maker').map((l) => action(l, makerName));
   const maker = {
-    name: robot.maker?.name ?? robot.lab, path: robot.maker?.path ?? null,
+    name: makerName, path: robot.maker?.path ?? null,
     website: website ? { url: website, host: host(website) } : null,
     websiteState: website ? 'recorded' : (/^http:\/\//i.test(r.Web ?? '') ? 'insecure' : 'missing'),
     uncertain: Boolean(robot.uncertain),
@@ -62,54 +63,57 @@ export function robotRoutes(robot, inputs, ctx) {
     own: [],
   };
 
-  // Providers from the atlas.
-  const exact = [];
-  const byMaker = [];
+  // Providers. One card per provider; its group is the reviewed scope of its rows for this robot when it has any
+  // (the most specific one), otherwise the scope the atlas establishes.
+  const id = Number(robot.id);
+  const card = (p, names) => ({
+    id: p.id, name: p.display_name || p.name, path: ctx.providerCompany(p.id)?.path ?? null, website: safeUrl(p.url ?? '') ? { url: p.url, host: host(p.url) } : null,
+    roles: p.tags.roles.map((x) => inputs.roleLabel.get(x)).filter(Boolean),
+    territory: p.fields.service_coverage || null, evidence: inputs.groupLabel.get(p.group) ?? null,
+    reviewed: p.fields.reviewed_at || null, limitations: p.fields.limitations || null, names,
+    actions: curated.filter((l) => l.provider_id === p.id).map((l) => action(l, p.display_name || p.name)),
+  });
+  const groups = { exact: [], family: [], maker: [] };
+  let references = 0;
   for (const p of inputs.atlas.providers) {
-    const company = ctx.providerCompany(p.id);
-    const isMaker = robot.maker && company && company === robot.makerCompany;
     if (p.status !== 'humanoid') continue;
-    const confirmed = p.tags.capability_platforms ?? [];
-    const reviewedExact = p.links.robots.some((x) => x.id === Number(robot.id) && x.excerpt);
-    const platformExact = [...inputs.platformRobot].some(([pl, id]) => id === Number(robot.id) && confirmed.includes(pl));
-    const makerPlatforms = robot.makerCompany ? PLATFORMS.filter((pl) => pl.maker && confirmed.includes(pl.id) && ctx.companyByName(pl.maker) === robot.makerCompany) : [];
-    if (!reviewedExact && !platformExact && !makerPlatforms.length) continue;
-    const item = {
-      id: p.id, name: p.display_name || p.name, path: company?.path ?? null, website: safeUrl(p.url ?? '') ? { url: p.url, host: host(p.url) } : null,
-      roles: p.tags.roles.map((x) => inputs.roleLabel.get(x)).filter(Boolean),
-      territory: p.fields.service_coverage || null, evidence: inputs.groupLabel.get(p.group) ?? null,
-      reviewed: p.fields.reviewed_at || null, limitations: p.fields.limitations || null,
-      names: reviewedExact ? [p.links.robots.find((x) => x.id === Number(robot.id)).excerpt] : platformExact ? [...inputs.platformRobot].filter(([pl, id]) => id === Number(robot.id) && confirmed.includes(pl)).map(([pl]) => PLATFORMS.find((x) => x.id === pl).label) : makerPlatforms.map((pl) => pl.label),
-      actions: curated.filter((l) => l.provider_id === p.id).map(action),
-    };
-    if (isMaker) { maker.own.push(item); continue; }
-    if (!p.tags.roles.some((x) => SUPPLY_ROLES.includes(x))) continue;
-    (reviewedExact || platformExact ? exact : byMaker).push(item);
-  }
-  // Reviewed provider rows for providers the atlas does not already place here keep their reviewed scope.
-  for (const l of curated.filter((x) => x.role !== 'maker')) {
-    if ([...exact, ...byMaker, ...maker.own].some((x) => x.id === l.provider_id)) continue;
-    const p = inputs.atlas.providers.find((x) => x.id === l.provider_id);
     const company = ctx.providerCompany(p.id);
-    const item = { id: p.id, name: p.display_name || p.name, path: company?.path ?? null, website: safeUrl(p.url ?? '') ? { url: p.url, host: host(p.url) } : null, roles: p.tags.roles.map((x) => inputs.roleLabel.get(x)).filter(Boolean), territory: p.fields.service_coverage || null, evidence: inputs.groupLabel.get(p.group) ?? null, reviewed: p.fields.reviewed_at || null, limitations: p.fields.limitations || null, names: [], actions: curated.filter((x) => x.provider_id === p.id).map(action) };
-    (l.scope === 'exact_model' ? exact : byMaker).push(item);
+    const isMaker = Boolean(robot.makerCompany && company && company === robot.makerCompany);
+    const confirmed = p.tags.capability_platforms ?? [];
+    const cited = p.links.robots.find((x) => x.id === id && x.excerpt);
+    const modelPlatforms = [...inputs.platformRobot].filter(([pl, rid]) => rid === id && confirmed.includes(pl)).map(([pl]) => pl);
+    const makerPlatforms = robot.makerCompany ? PLATFORMS.filter((pl) => pl.maker && confirmed.includes(pl.id) && ctx.companyByName(pl.maker) === robot.makerCompany) : [];
+    const rows = curated.filter((l) => l.provider_id === p.id);
+    const auto = cited || modelPlatforms.length ? 'exact' : makerPlatforms.length ? 'maker' : null;
+    if (!auto && !rows.length) { if (p.links.robots.some((x) => x.id === id)) references += 1; continue; }
+    const names = cited ? [cited.excerpt] : modelPlatforms.length ? modelPlatforms.map((pl) => PLATFORMS.find((x) => x.id === pl).label) : makerPlatforms.map((pl) => pl.label);
+    if (isMaker) { maker.own.push(card(p, names)); continue; }
+    const reviewed = rows.some((l) => l.scope === 'exact_model') ? 'exact' : rows.some((l) => l.scope === 'model_family') ? 'family' : rows.length ? 'maker' : null;
+    if (!reviewed && !p.tags.roles.some((x) => SUPPLY_ROLES.includes(x))) { if (p.links.robots.some((x) => x.id === id)) references += 1; continue; }
+    groups[reviewed ?? auto].push(card(p, names));
   }
   const alpha = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
-  exact.sort(alpha); byMaker.sort(alpha); maker.own.sort(alpha);
-  return { robotId: Number(robot.id), name: robot.displayName, maker, providers: { exact, maker: byMaker } };
+  for (const g of Object.values(groups)) g.sort(alpha);
+  maker.own.sort(alpha);
+  return { robotId: id, name: robot.displayName, maker, providers: groups, references };
 }
+
+// Action labels. A purchase or reservation names who takes it ("Reserve with 1X"), never the robot as if in stock.
+export const actionLabel = (a, owner) => (a === 'reserve' ? `Reserve with ${owner}` : a === 'buy' ? `Order from ${owner}` : ACTION[a]);
 
 // Coverage over all robot pages, for the build log, tests and the release receipt.
 export function routeCoverage(all) {
-  const c = { robots: all.length, maker_website: 0, maker_website_missing: 0, maker_website_insecure: 0, model_uncertain: 0, availability_recorded: 0, availability_missing: 0, curated_maker_actions: 0, providers_exact: 0, providers_maker_scope: 0, no_provider: 0 };
+  const c = { robots: all.length, maker_website: 0, maker_website_missing: 0, maker_website_insecure: 0, model_uncertain: 0, availability_recorded: 0, availability_missing: 0, curated_maker_actions: 0, curated_provider_actions: 0, providers_exact: 0, providers_family: 0, providers_maker_scope: 0, no_provider: 0 };
   for (const r of all) {
     if (r.maker.website) c.maker_website += 1; else if (r.maker.websiteState === 'insecure') c.maker_website_insecure += 1; else c.maker_website_missing += 1;
     if (r.maker.uncertain) c.model_uncertain += 1;
     if (r.maker.availability) c.availability_recorded += 1; else c.availability_missing += 1;
     if (r.maker.actions.length) c.curated_maker_actions += 1;
+    if ([...r.providers.exact, ...r.providers.family, ...r.providers.maker].some((p) => p.actions.length)) c.curated_provider_actions += 1;
     if (r.providers.exact.length) c.providers_exact += 1;
-    if (!r.providers.exact.length && r.providers.maker.length) c.providers_maker_scope += 1;
-    if (!r.providers.exact.length && !r.providers.maker.length) c.no_provider += 1;
+    else if (r.providers.family.length) c.providers_family += 1;
+    else if (r.providers.maker.length) c.providers_maker_scope += 1;
+    else c.no_provider += 1;
   }
   return c;
 }
@@ -121,8 +125,8 @@ export function makerHeroLinks(links = read('data/robots/commercial-links.json')
   for (const l of links.links) if (l.role === 'maker' && HERO_ACTIONS.includes(l.action) && !out.has(l.robot_id)) out.set(l.robot_id, l);
   return out;
 }
-export const heroOrder = (l, name) => ({
+export const heroOrder = (l, owner) => ({
   url: l.target_url,
-  label: `${ACTION[l.action]}${TRANSACTIONAL.includes(l.action) ? ` ${name}` : ''}`,
+  label: actionLabel(l.action, owner),
   note: `${AVAILABILITY[l.availability]}. On ${host(l.target_url)}, reviewed ${l.reviewed_at}.`,
 });

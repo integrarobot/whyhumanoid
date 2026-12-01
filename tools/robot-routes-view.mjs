@@ -13,7 +13,7 @@ function actionHtml(a, name) {
     a.territory ? `<span>Territory as stated: ${esc(a.territory)}</span>` : '',
   ].filter(Boolean).join('');
   return `<div class="rt-action">
-<p>${ext(a.url, `${esc(a.label)}${a.transactional ? ` ${esc(name)}` : ''} <span class="rt-host">on ${esc(a.host)}</span>`, `rt-btn${a.transactional ? ' rt-btn-strong' : ''}`)}</p>
+<p>${ext(a.url, `${esc(a.label)} <span class="rt-host">on ${esc(a.host)}</span>`, `rt-btn${a.transactional ? ' rt-btn-strong' : ''}`)}</p>
 <p class="rt-facts">${facts}</p>
 <p class="rt-limits">${esc(a.limitations)}</p>
 <p class="rt-src">Source: ${ext(a.source, esc(a.sourceHost))} · ${esc(a.locator)}${a.sourceDate ? ` · dated ${fmt(a.sourceDate)}` : ''} · reviewed ${fmt(a.reviewed)}${a.redirect ? ` · the link redirects to ${esc(new URL(a.redirect).hostname)}` : ''}</p>
@@ -48,12 +48,15 @@ export function renderRobotRoutes(m, { integratorsPath = '/integrators/' } = {})
     : `<p class="rt-avail"><b>Price and availability:</b> <span class="rt-dim">not recorded. Unknown until the maker states it.</span></p>`;
   const own = mk.own.length ? `<p class="rt-note">${mk.own.map((p) => (p.path ? `<a href="${esc(p.path)}">${esc(p.name)}</a>` : esc(p.name))).join(', ')} also ${mk.own.length === 1 ? 'appears' : 'appear'} in the Integrators directory as the maker’s own delivery offering.</p>` : '';
   const list = (items) => `<ul class="rt-providers">${items.map((p) => providerHtml(p, m.name)).join('')}</ul>`;
-  const { exact, maker } = m.providers;
-  const providers = exact.length || maker.length
-    ? `${exact.length ? `<h4>Providers that name ${esc(m.name)}</h4>${list(exact)}` : `<p class="rt-note">No provider in the Integrators directory names ${esc(m.name)} itself.</p>`}
-${maker.length ? `<details class="rt-group"${exact.length ? '' : ' open'}><summary><h4>Providers of other ${esc(mk.name)} robots (${maker.length}) <span class="rt-dim">support for ${esc(m.name)} to be confirmed</span></h4></summary>${list(maker)}</details>` : ''}
+  const { exact, family, maker } = m.providers;
+  const refs = m.references ? ` ${m.references === 1 ? 'One provider in the directory references it' : `${m.references} providers in the directory reference it`} without a confirmed supply or integration role.` : '';
+  const providers = exact.length || family.length || maker.length
+    ? `${exact.length ? `<h4>Providers that name ${esc(m.name)}</h4>${list(exact)}` : ''}
+${family.length ? `<h4>Providers of the ${esc(m.name)} model family <span class="rt-dim">(exact variant to be confirmed)</span></h4>${list(family)}` : ''}
+${!exact.length && !family.length ? `<p class="rt-note">No eligible commercial route to ${esc(m.name)} itself is established in the Integrators directory.${refs}</p>` : ''}
+${maker.length ? `<details class="rt-group"${exact.length || family.length ? '' : ' open'}><summary><h4>Providers of other ${esc(mk.name)} robots (${maker.length}) <span class="rt-dim">support for ${esc(m.name)} to be confirmed</span></h4></summary>${list(maker)}</details>` : ''}
 <p class="rt-note">Listed alphabetically, with no ranking or preference. A provider’s record is not a distribution agreement, current stock or service in every country; confirm the model, territory and terms with the provider. <a href="${esc(integratorsPath)}">Browse the Integrators directory</a>.</p>`
-    : `<p class="rt-note">No provider in the Integrators directory is established for ${esc(m.name)} or its maker. This does not mean none exist. <a href="${esc(integratorsPath)}">Browse the Integrators directory</a>.</p>`;
+    : `<p class="rt-note">No eligible commercial route is established for ${esc(m.name)} or its maker in the Integrators directory.${refs} This does not mean none exist. <a href="${esc(integratorsPath)}">Browse the Integrators directory</a>.</p>`;
   return `<section class="rt" id="routes" aria-labelledby="routes-h"><h2 id="routes-h">Maker and providers</h2>
 <p class="rt-intro">Routes from public sources, as reviewed. They are not an endorsement or a ranking; price, stock, delivery and support are confirmed with the maker or provider.</p>
 <div class="rt-grid">
@@ -71,5 +74,5 @@ ${providers}</div>
 export function renderRouteHero(m) {
   const a = m.maker.hero;
   if (!a) return '';
-  return `<p class="order"><a class="order-btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer external">${esc(a.label)}${a.transactional ? ` ${esc(m.name)}` : ''}<span class="sr"> on ${esc(a.host)} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a><span class="order-note">${esc(a.availabilityLabel)}. On ${esc(a.host)}, reviewed ${fmt(a.reviewed)}. <a href="#routes">Details and limits</a></span></p>`;
+  return `<p class="order"><a class="order-btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer external">${esc(a.label)}<span class="sr"> on ${esc(a.host)} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a><span class="order-note">${esc(a.availabilityLabel)}. On ${esc(a.host)}, reviewed ${fmt(a.reviewed)}. <a href="#routes">Details and limits</a></span></p>`;
 }

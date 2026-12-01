@@ -23,14 +23,14 @@ const refs = references();
 const field = (h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 const NEO = byId.get(1), H1 = byId.get(93), DIGIT5 = byId.get(6);
 
-const row = (o = {}) => ({ link_id: 'rcl_test_neo', robot_id: '1', robot: NEO.Robot, provider_id: '', role: 'maker', scope: 'exact_model', availability: 'reservation', action: 'reserve', target_url: 'https://example.com/order', target_redirect: '', source_url: 'https://example.com/neo', source_locator: 'Order section', source_date: '', reviewed_at: '2026-12-01', territory: '', limitations: 'A reservation is not a delivery date.', ...o });
+const row = (o = {}) => ({ link_id: 'rcl_test_neo', robot_id: '1', robot: NEO.Robot, provider_id: '', role: 'maker', scope: 'exact_model', availability: 'reservation', action: 'reserve', target_url: 'https://www.1x.tech/order', target_redirect: '', source_url: 'https://www.1x.tech/neo', source_locator: 'Order section', source_date: '', reviewed_at: '2026-12-01', territory: '', limitations: 'A reservation is not a delivery date.', ...o });
 const exportOf = (rows) => ({ [TAB]: [HEADERS, ...rows.map((r) => HEADERS.map((h) => r[field(h)] ?? ''))] });
 const problemsOf = (rows) => { const r = readCommercialLinks(exportOf(rows)); return [...r.problems, ...commercialProblems(r.rows, refs)]; };
 const rejects = (rows, re) => { const p = problemsOf(rows); assert.ok(p.some((m) => re.test(m)), `expected ${re} in:\n${p.join('\n')}`); };
 const snapOf = (rows) => linksFromExport(exportOf(rows), { exportedAt: '2026-12-01T00:00:00.000Z', refs });
 
 test('a valid synthetic set passes and exports reproducibly; an absent tab is valid and empty', () => {
-  const rows = [row(), row({ link_id: 'rcl_test_h1_bravo', robot_id: '93', robot: H1.Robot, provider_id: 'int_bravo', role: 'distributor', availability: 'sales_enquiry', action: 'request_quote', territory: 'Spain' })];
+  const rows = [row(), row({ link_id: 'rcl_test_h1_bravo', robot_id: '93', robot: H1.Robot, provider_id: 'int_bravo', role: 'distributor', availability: 'sales_enquiry', action: 'request_quote', territory: 'Spain', target_url: 'https://bravorobots.com/marcas/unitree', source_url: 'https://bravorobots.com/marcas/unitree' })];
   assert.deepEqual(problemsOf(rows), []);
   assert.equal(JSON.stringify(snapOf(rows)), JSON.stringify(snapOf(rows)));
   assert.deepEqual(linksSnapshotProblems(snapOf(rows), refs), []);
@@ -48,9 +48,9 @@ test('a planned or retired model never gets Buy or Reserve; a reservation is lab
   rejects([row({ availability: 'reservation', action: 'buy' })], /ACTION buy is not allowed for AVAILABILITY reservation/);
   const s = snapOf([row()]);
   const m = route(byId.get(1), s);
-  assert.equal(m.maker.hero.label, 'Reserve');
+  assert.equal(m.maker.hero.label, 'Reserve with 1X');
   const hero = renderRouteHero(m);
-  assert.match(hero, />Reserve NEO \(Home Robot\)|>Reserve /);
+  assert.match(hero, />Reserve with 1X</);
   assert.match(hero, /Reservation or pre-order \(not delivery or stock\)/);
   assert.doesNotMatch(hero, /\bBuy\b/);
 });
@@ -82,7 +82,7 @@ test('ids, vocabularies, URLs, markup and provenance are strict', () => {
   rejects([row({ target_url: 'http://example.com/order' })], /TARGET URL must be https/);
   rejects([row({ target_url: 'javascript:alert(1)' })], /TARGET URL must be https/);
   rejects([row({ target_url: 'https://user:pw@example.com/' })], /TARGET URL must be https/);
-  rejects([row({ target_url: 'https://example.com/order?ref=partner42' })], /referral or tracking/);
+  rejects([row({ target_url: 'https://www.1x.tech/order?ref=partner42' })], /referral or tracking/);
   rejects([row({ limitations: '<script>x</script>' })], /LIMITATIONS must be plain text/);
   for (const h of ['source_url', 'source_locator', 'reviewed_at', 'limitations', 'target_url']) rejects([row({ [h]: '' })], new RegExp(`${h.toUpperCase().replace(/_/g, ' ')} is required`));
   rejects([row({ reviewed_at: '2026-13-01' })], /REVIEWED AT must be YYYY-MM-DD/);
@@ -103,7 +103,13 @@ test('model over the real pages: exact providers need a confirmed platform; refe
   assert.equal(all.length, catalogue.records.length, 'every robot page has a route model');
   const h1 = all.find((r) => r.robotId === 93);
   const exact = h1.providers.exact.map((p) => p.id);
-  assert.ok(exact.includes('int_bravo') && exact.includes('int_mybotshop'));
+  assert.ok(exact.includes('int_mybotshop'));
+  // Reviewed rows decide placement: Bravo's row is maker-level, SAPHAI's names the H1 family; one card each.
+  assert.ok(h1.providers.maker.some((p) => p.id === 'int_bravo' && p.actions.length === 1) && !exact.includes('int_bravo'));
+  assert.deepEqual(h1.providers.family.map((p) => p.id), ['int_saphai']);
+  const ids = [...h1.providers.exact, ...h1.providers.family, ...h1.providers.maker].map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length, 'one card per provider');
+  assert.equal(h1.references, 1, 'Reply references H1 without a confirmed supply role');
   assert.ok(!exact.includes('int_reply') && !h1.providers.maker.some((p) => p.id === 'int_reply'), 'a provider that only references H1 is not a route');
   assert.ok(!exact.includes('int_generation_robots') && h1.providers.maker.some((p) => p.id === 'int_generation_robots'), 'an unconfirmed H1 mention stays at maker scope');
   const d5 = all.find((r) => r.robotId === 6);
@@ -112,14 +118,14 @@ test('model over the real pages: exact providers need a confirmed platform; refe
   const excluded = new Set(atlas.providers.filter((p) => p.status !== 'humanoid').map((p) => p.id));
   for (const r of all) for (const p of [...r.providers.exact, ...r.providers.maker, ...r.maker.own]) assert.ok(!excluded.has(p.id), `${p.id} on robot ${r.robotId}`);
   for (const r of all) {
-    const names = [...r.providers.exact, ...r.providers.maker].map((p) => p.name);
-    assert.deepEqual(names, [...names.slice(0, r.providers.exact.length)].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })).concat([...names.slice(r.providers.exact.length)].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))), 'alphabetical, no ranking');
+    for (const g of ['exact', 'family', 'maker']) { const names = r.providers[g].map((p) => p.name); assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })), 'alphabetical, no ranking'); }
   }
   const c = routeCoverage(all);
   assert.equal(c.robots, 213);
   assert.equal(c.maker_website + c.maker_website_missing + c.maker_website_insecure, 213);
   assert.equal(c.availability_recorded + c.availability_missing, 213);
-  assert.equal(c.providers_exact + c.providers_maker_scope + c.no_provider, 213);
+  assert.equal(c.providers_exact + c.providers_family + c.providers_maker_scope + c.no_provider, 213);
+  assert.equal(c.curated_maker_actions, 4);
 });
 
 test('every robot page: one routes section near Market, safe links, explicit empty states, no order button without a reviewed row', () => {
@@ -159,4 +165,58 @@ test('rendering escapes text and never invents an action', () => {
 
 test('the committed snapshot is valid against the current catalogue and atlas', () => {
   assert.deepEqual(linksSnapshotProblems(readLinksSnapshot(), refs), []);
+});
+
+test('review: destinations and sources belong to the maker or provider', () => {
+  rejects([row({ target_url: 'https://unrelated.example/order', source_url: 'https://unrelated.example/order' })], /TARGET URL unrelated\.example is not on the maker’s site 1x\.tech/);
+  rejects([row({ source_url: 'https://unrelated.example/news' })], /SOURCE URL unrelated\.example is neither 1x\.tech nor a source already recorded/);
+  rejects([row({ target_redirect: 'https://checkout.unrelated.example/pay' })], /TARGET REDIRECT .* is not on the maker’s site/);
+  rejects([row({ link_id: 'rcl_t', robot_id: '93', robot: H1.Robot, provider_id: 'int_bravo', role: 'distributor', scope: 'maker', availability: 'sales_enquiry', action: 'check_availability', target_url: 'https://www.unitree.com/h1/', source_url: 'https://bravorobots.com/marcas/unitree' })], /is not on the provider’s site bravorobots\.com/);
+  assert.deepEqual(problemsOf([row({ target_url: 'https://shop.1x.tech/neo' })]), [], 'a subdomain of the maker’s site is the maker’s');
+  assert.deepEqual(problemsOf([row({ target_url: 'https://1x.tech/order' })]), [], 'www is ignored');
+  const insecure = catalogue.records.find((r) => /^http:\/\//.test(r.Web));
+  rejects([row({ robot_id: String(insecure.id), robot: insecure.Robot, target_url: 'https://vanarrobots.com/', source_url: 'https://vanarrobots.com/' })], /ownership of the route cannot be established/);
+});
+
+test('review: a curated provider row passes the same eligibility as the automatic routes', () => {
+  const h1 = { robot_id: '93', robot: H1.Robot, availability: 'orderable', target_url: 'https://www.reply.com/x', source_url: 'https://www.reply.com/x' };
+  rejects([row({ ...h1, link_id: 'rcl_reply', provider_id: 'int_reply', role: 'distributor', scope: 'exact_model', action: 'buy' })], /int_reply has no validated distribution role/);
+  rejects([row({ ...h1, link_id: 'rcl_reply', provider_id: 'int_reply', role: 'integrator', scope: 'exact_model', action: 'contact_sales' })], /int_reply does not have H1 among its confirmed platforms/);
+  rejects([row({ ...h1, link_id: 'rcl_gr', provider_id: 'int_generation_robots', role: 'distributor', scope: 'exact_model', action: 'contact_sales', target_url: 'https://www.generationrobots.com/x', source_url: 'https://www.generationrobots.com/x' })], /does not have H1 among its confirmed platforms/);
+  rejects([row({ robot_id: '6', robot: DIGIT5.Robot, link_id: 'rcl_bravo_d5', provider_id: 'int_bravo', role: 'distributor', scope: 'maker', availability: 'sales_enquiry', action: 'check_availability', target_url: 'https://bravorobots.com/x', source_url: 'https://bravorobots.com/x' })], /int_bravo has no confirmed platform of Agility/);
+  assert.deepEqual(problemsOf([row({ ...h1, link_id: 'rcl_gr', provider_id: 'int_generation_robots', role: 'distributor', scope: 'maker', availability: 'sales_enquiry', action: 'check_availability', target_url: 'https://www.generationrobots.com/x', source_url: 'https://www.generationrobots.com/x' })]), [], 'a maker-level route for a provider with a confirmed platform of that maker');
+});
+
+test('review: a model in development may carry a documented sales enquiry, never a purchase or an open programme', () => {
+  const d5 = { robot_id: '6', robot: DIGIT5.Robot, availability: 'in_development', target_url: 'https://www.agilityrobotics.com/sales', source_url: 'https://www.agilityrobotics.com/solutions/digit-5' };
+  assert.deepEqual(problemsOf([row({ ...d5, action: 'contact_sales' })]), []);
+  for (const a of ['buy', 'reserve', 'apply_pilot', 'request_quote']) rejects([row({ ...d5, action: a })], new RegExp(`ACTION ${a} is not allowed for AVAILABILITY in_development`));
+});
+
+test('review: the reviewed scope decides placement, promoting or narrowing an atlas candidate, one card each', () => {
+  const synthetic = (rows) => buildLinksSnapshot(rows.map((r) => ({ ...r, sheet_row: 2 })), { exportedAt: '2026-12-01T00:00:00.000Z', present: true });
+  const base = { robot_id: '93', robot: H1.Robot, availability: 'sales_enquiry', action: 'contact_sales', target_url: 'https://x.example/', target_redirect: '', source_url: 'https://x.example/', source_locator: 'x', source_date: '', reviewed_at: '2026-12-01', territory: '', limitations: 'x' };
+  const UNITREE = { key: 'unitree' };
+  const h1ctx = (links) => robotRoutes({ id: 93, displayName: 'H1', lab: 'Unitree', record: H1, maker: { name: 'Unitree', path: null }, makerCompany: UNITREE, checked: '2026-10-29', uncertain: false }, inputsWith(links), { ...ctx, providerCompany: () => null, companyByName: (n) => (/unitree/i.test(n) ? UNITREE : null) });
+  const auto = h1ctx(synthetic([]));
+  assert.ok(auto.providers.maker.some((p) => p.id === 'int_generation_robots'), 'atlas places Generation Robots at maker scope');
+  assert.ok(auto.providers.exact.some((p) => p.id === 'int_mybotshop'), 'atlas places MYBOTSHOP as exact');
+  const m = h1ctx(synthetic([
+    { ...base, link_id: 'rcl_a', provider_id: 'int_generation_robots', role: 'distributor', scope: 'exact_model' },
+    { ...base, link_id: 'rcl_b', provider_id: 'int_mybotshop', role: 'distributor', scope: 'model_family' },
+  ]));
+  assert.ok(m.providers.exact.some((p) => p.id === 'int_generation_robots') && !m.providers.maker.some((p) => p.id === 'int_generation_robots'), 'a new exact row promotes a maker candidate');
+  assert.ok(m.providers.family.some((p) => p.id === 'int_mybotshop') && !m.providers.exact.some((p) => p.id === 'int_mybotshop'), 'a family row narrows an automatic exact candidate');
+  const html = renderRobotRoutes(m);
+  assert.match(html, /Providers of the H1 model family/);
+  assert.match(html, /Providers of other Unitree robots/);
+  const ids = [...m.providers.exact, ...m.providers.family, ...m.providers.maker].map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('review: empty states say no eligible commercial route is established, and mention non-commercial references', () => {
+  const html = file(`${pages.robots['93'].slice(1)}index.html`);
+  assert.doesNotMatch(html, /No provider in the Integrators directory names/);
+  const none = catalogue.records.find((r) => allRobotRoutes().find((x) => x.robotId === r.id && !x.providers.exact.length && !x.providers.family.length && !x.providers.maker.length));
+  assert.match(file(`${pages.robots[String(none.id)].slice(1)}index.html`), /No eligible commercial route is established for/);
 });

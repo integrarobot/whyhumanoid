@@ -58,7 +58,12 @@ for (const width of [320, 390, 768, 1440]) {
     }
     if (name === 'digit5') check(/maker’s own delivery offering/.test(await p.locator('#routes').innerText()), `${width} Digit 5: maker's own listing shown with the maker`);
     if (name === 'd7') check(await p.locator('#routes .rt-provider').count() === 1, `${width} D7: one provider names the model`);
-    if (name === 'neo') check(/This does not mean none exist/.test(await p.locator('#routes').innerText()), `${width} NEO: explicit empty provider state`);
+    if (name === 'neo') {
+      check(/This does not mean none exist/.test(await p.locator('#routes').innerText()), `${width} NEO: explicit empty provider state`);
+      check((await p.locator('a.order-btn').innerText()).startsWith('Reserve with 1X') && /not delivery or stock/.test(await p.locator('.order-note').innerText()), `${width} NEO: reservation labelled as a reservation`);
+    }
+    if (name === 'digit5') check((await p.locator('a.order-btn').innerText()).startsWith('Contact sales') && /In development/.test(await p.locator('.order-note').innerText()), `${width} Digit 5: sales enquiry, in development`);
+    if (name === 'h1') check(await p.locator('a.order-btn').count() === 0 && /Providers of the H1 model family/.test(await p.locator('#routes').innerText()), `${width} H1: no head button; reviewed family route shown`);
     if (name === 'vanar') check(/not a secure \(https\) address/.test(await p.locator('#routes').innerText()), `${width} Vanar: insecure website not linked`);
     if (name === 'mindon') check(/No website for this maker is recorded/.test(await p.locator('#routes').innerText()), `${width} MindOn: missing website stated`);
     if (shots) await p.locator('#routes').screenshot({ path: `${shots}/${name}-${width}.png` });
