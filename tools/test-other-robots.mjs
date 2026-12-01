@@ -234,6 +234,6 @@ test('rendering follows the published data: a published ROV family and an intera
   });
   assert.match(html, /<h2>Seven families<\/h2>/);
   assert.match(html, /<option value="underwater-robots">Underwater Robots<\/option>/);
-  assert.match(html, /data-orf-pick="interact"><span class="orx-task-t">Guide and interact<\/span><span class="orx-task-d">[^<]+<\/span><span class="orx-task-n">1 model · 0 cases<\/span>/);
+  assert.match(html, /data-orf-pick="interact"><svg class="nav-ico orx-ti"[^>]*aria-hidden="true" focusable="false">(?:(?!<\/svg>).)+<\/svg><span class="orx-task-t">Guide and interact<\/span><span class="orx-task-d">[^<]+<\/span><span class="orx-task-n">1 model · 0 cases<\/span>/);
   assert.match(html, /<option value="interact">Guide and interact<\/option>/);
 });
