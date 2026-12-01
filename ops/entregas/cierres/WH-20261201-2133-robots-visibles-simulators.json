@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261201-2133-robots-visibles-simulators",
+  "tarea": "Mostrar los robots directamente en Simulators, sin pulsar Open 3D explorer",
+  "origen": "Javier, petición expresa de carga automática del 2026-12-01",
+  "fecha": "2026-12-01T21:33:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; coordinación y verificación independiente de Codex",
+  "cambios": [
+    "Colección desplegada y carga automática al acercarse a la sección; eliminado el botón inicial de apertura.",
+    "Los enlaces H2/R1 cargan el modelo exacto; se conservan selector, ocultar/mostrar, reintento, créditos y alternativa externa.",
+    "El plazo de carga comienza al activarse el visor; no hay saltos automáticos de foco o desplazamiento."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Explorador",
+      "url": "https://whyhumanoid.com/simulators/#robot-explorer"
+    },
+    {
+      "etiqueta": "PR 366",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/366"
+    },
+    {
+      "etiqueta": "Pages efectivo",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46738090486"
+    },
+    {
+      "etiqueta": "CI del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46736393632"
+    },
+    {
+      "etiqueta": "CI de main",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46738015798"
+    }
+  ],
+  "despliegue": [
+    "PR 366, cabeza aceptada 800c306f22277b01c596cb1560bdaa884c0861e4 y CI 46736393632 correcta; fusión 9914450359a9f0876dbc5e55742c9fcdb53bce38.",
+    "Pages efectivo 46738090486 correcto sobre 961902e505ae201f0eda8213d629088ec374f62f, que conserva los archivos del visor idénticos.",
+    "CI de main 46738015798 correcta sobre la fusion 9914450359a9f0876dbc5e55742c9fcdb53bce38."
+  ],
+  "verificaciones": [
+    "Producción: 98/98 controles de navegador correctos a 320/390/768/1440 px, con gestos táctiles emulados y ratón; sin errores JavaScript.",
+    "Colección e imágenes visibles sin clic inicial, espera de 21 segundos antes de llegar al bloque, enlaces directos, selección, ocultar/mostrar, reintento y gestión de respuestas tardías comprobados.",
+    "Selección del H2 por toque y ratón y ejecución de MuJoCo con el visor cargado correctas; sin cambios en la física.",
+    "Capturas de móvil/escritorio revisadas y tres recursos/bloques públicos idénticos a los aceptados.",
+    "Siete pruebas específicas, generador y guardia pública correctos. Los registros anteriores se conservan.",
+    "Móvil comprobado con emulación táctil de Chrome; sin medición del rendimiento de una GPU de teléfono físico."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las evidencias del cambio; no marcar recepción de Javier sin su confirmación."
+}
