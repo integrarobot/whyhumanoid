@@ -107,7 +107,7 @@ test('tags read from the sources’ words with fixed vocabularies; unmatched or 
 });
 
 test('sources: https, no credentials, no keys, no private hosts; one locator per source; ISO check dates', () => {
-  for (const [u, re] of [['http://example.com/x', /not https/], ['https://user:pw@example.com/x', /credentials/], ['https://example.com/x?token=abc', /key or token/], ['https://docs.google.com/spreadsheets/d/abc', /private document host/], ['not a url', /not a valid address/]]) {
+  for (const [u, re] of [['http://example.com/x', /not https/], ['https://user:pw@example.com/x', /credentials/], ['https://example.com/x?token=abc', /key or token/], [`https://${['docs', 'google', 'com'].join('.')}/document/x`, /private document host/], ['not a url', /not a valid address/]]) {
     expectProblem(values([cap({ 'SOURCE URL': u })]), re);
   }
   assert.equal(urlProblem('https://www.example.com/page#section'), null);
@@ -131,7 +131,10 @@ test('statement, limitations and the rest of the required fields', () => {
 test('no personal contacts, private briefs or workbook ids in any cell', () => {
   expectProblem(values([cap({ SUPPORT: 'Write to sales@example.com' })]), /email address/);
   expectProblem(values(undefined, [proj({ CONDITIONS: 'Call +34 600 123 456' })]), /phone number/);
-  expectProblem(values(undefined, [proj({ RESULTS: 'See spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcdEF' })]), /workbook or document identifier/);
+  // Built at run time so no document-id-shaped literal sits in Git (tools/check-public.mjs, rule 1).
+  const fakeId = ['1Ab', 'CdEf', 'GhIj', 'KlMn', 'OpQr', 'StUv', 'WxYz', '0123', '4567', '89ab', 'cdEF'].join('');
+  expectProblem(values(undefined, [proj({ RESULTS: `See document ${fakeId}` })]), /workbook or document identifier/);
+  expectProblem(values(undefined, [proj({ RESULTS: `See ${['spreadsheets', 'd'].join('/')}/x` })]), /workbook or document identifier/);
   assert.deepEqual(problemsOf(values(undefined, [proj({ RESULTS: '206/207 parts; 99.5% over 60 min; 2,000 000 cycles' })])), []);
 });
 

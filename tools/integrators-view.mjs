@@ -202,7 +202,8 @@ function dossierHtml(d, atlas, plink) {
 <dt>Reported by</dt><dd>${reported.length ? reported.map((r) => `${esc(stageLabel(atlas, r.evidence_stage))} (${plink(r.provider_id)})`).join('; ') : NA('No linked statement says who reports it; read the sources')}</dd>
 <dt>Participants</dt><dd>${d.participants.map((x) => `${plink(x.provider_id)}: ${esc(x.role)}${x.kind ? ` <span class="dim">(${esc(kindLabel(atlas, x.kind))})</span>` : ''}`).join('<br>')}</dd>
 <dt>Customer</dt><dd>${nf('customer', 'Customer')}</dd>
-<dt>Site</dt><dd>${nf('site', 'Site')}${d.country ? ` · ${esc(d.country)}` : ''}</dd>
+<dt>Site</dt><dd>${nf('site', 'Site')}</dd>
+<dt>Country</dt><dd>${nf('country', 'Country')}</dd>
 <dt>Task</dt><dd>${nf('task', 'Task')}</dd>
 <dt>Platforms</dt><dd>${nf('platforms', 'Platform')}</dd>
 <dt>Dates</dt><dd>${nf('dates', 'Date')}</dd>
@@ -236,6 +237,16 @@ function compareCells(p, atlas, companyPath) {
   const name = (id) => atlas.providers.find((x) => x.id === id)?.display_name ?? id;
   const plink = (id) => (companyPath(id) ? `<a href="${esc(companyPath(id))}">${esc(name(id))}</a>` : esc(name(id)));
   const capsBy = (pred) => e.caps.filter(pred);
+  // The same words in several statements are shown once, with every source that states them.
+  const grouped = (list, field, skip = '') => {
+    const by = new Map();
+    for (const c of list) {
+      const t = String(c[field] ?? '').trim();
+      if (!t || t === String(skip).trim()) continue;
+      by.set(t, [...new Set([...(by.get(t) ?? []), c.source.url])]);
+    }
+    return [...by].map(([t, urls]) => `<br>${esc(t)} <span class="dim">(${urls.map((u) => ext(u, host(u))).join(', ')})</span>`).join('');
+  };
   const capRefs = (list) => list.map((c) => `${esc(c.service)} <span class="dim">(${esc(stageLabel(atlas, c.evidence_stage))}; ${ext(c.source.url, host(c.source.url))})</span>`).join('<br>');
   const projs = atlas.projects.filter((pr) => p.projects.includes(pr.id));
   const cells = {
@@ -246,10 +257,10 @@ function compareCells(p, atlas, companyPath) {
     services: `${p.tags.services.length ? esc(p.tags.services.map((t) => labelOf(atlas.vocab.services, t)).join(', ')) : NA('None stated')}${e.caps.length ? `<br><span class="dim">Linked statements:</span><br>${capRefs(e.caps)}` : ''}`,
     tasks: e.tasks.length || e.tasksOffered.length ? `${e.tasks.length ? `Documented: ${esc(taskLabels(atlas, e.tasks))}` : NA('None documented')}${e.tasksOffered.length ? `<br><span class="dim">Offered only: ${esc(taskLabels(atlas, e.tasksOffered))}</span>` : ''}` : NA(),
     platforms: `${cellHtml(p, 'humanoid_platforms')}${e.capPlat.length ? `<br><span class="dim">In linked statements: ${esc(e.capPlat.map((t) => labelOf(atlas.vocab.platforms, t)).join(', '))}</span>` : ''}`,
-    territory: `${cellHtml(p, 'service_coverage')}${capsBy((c) => c.service_territory).map((c) => `<br>${esc(c.service_territory)} <span class="dim">(${ext(c.source.url, host(c.source.url))})</span>`).join('')}`,
+    territory: `${cellHtml(p, 'service_coverage')}${grouped(e.caps, 'service_territory', p.fields.service_coverage)}`,
     projects: projs.length ? projs.map((pr) => `${esc(pr.name)} <span class="dim">(${esc(pr.dossier ? projStageLabel(atlas, pr.dossier.stage) : pr.type_label)}; ${esc(pr.providers.find((x) => x.id === p.id)?.role ?? '')}${pr.providers.length > 1 ? `; shared with ${pr.providers.filter((x) => x.id !== p.id).map((x) => plink(x.id)).join(', ')}, one project` : ''})</span>`).join('<br>') : NA('No named project recorded'),
-    interfaces: `${cellHtml(p, 'software_stack')}${capsBy((c) => c.interfaces).map((c) => `<br>${esc(c.interfaces)} <span class="dim">(${ext(c.source.url, host(c.source.url))})</span>`).join('')}`,
-    support: `${cellHtml(p, 'support')}${capsBy((c) => c.support).map((c) => `<br>${esc(c.support)} <span class="dim">(${ext(c.source.url, host(c.source.url))})</span>`).join('')}`,
+    interfaces: `${cellHtml(p, 'software_stack')}${grouped(e.caps, 'interfaces', p.fields.software_stack)}`,
+    support: `${cellHtml(p, 'support')}${grouped(e.caps, 'support', p.fields.support)}`,
     pricing: `${cellHtml(p, 'pricing')}${priceNote(atlas, p)}`,
     limitations: cellHtml(p, 'limitations'),
     sources: `${p.sources.length} catalogue source${p.sources.length === 1 ? '' : 's'}, reviewed ${esc(p.fields.reviewed_at)}${e.caps.length ? `; ${e.caps.length} linked statement${e.caps.length === 1 ? '' : 's'}, last checked ${esc(e.caps.map((c) => c.checked_at).sort().at(-1))}` : ''}${companyPath(p.id) ? `<br><a href="${esc(companyPath(p.id))}#integrator">Full profile</a>` : ''}`,

@@ -5,8 +5,10 @@
 //
 // Anonymous access; filters (each one, combinations, search, clear, empty state, address state, back button); the
 // comparison table following the filters; keyboard reach; no horizontal scroll at 320/375/390/430 px; every profile
-// page and every earlier address; with --api, the backend serving the same 28 providers and 26 fields (a site release
+// page and every earlier address; with --api, the backend serving the same providers and 26 fields (a site release
 // is not proof that the Worker and its data import are fresh). Prints one line per failed check.
+// Since 1 Dec 2026 also: task and delivery filters and regions from the linked evidence, the comparison of up to three
+// providers (add, fourth refused, remove, clear, address state, keyboard, mobile layout) and the page without JavaScript.
 
 import { createRequire } from 'node:module';
 
@@ -25,7 +27,14 @@ const N = atlas.providers.length;
 const expect = (f) => atlas.providers.filter((p) => (!f.counted || p.status === 'humanoid') && Object.entries(f).every(([k, v]) => {
   if (k === 'counted' || k === 'q') return true;
   if (k === 'evidence') return p.group === v;
-  return p.tags[{ role: 'roles', service: 'services', platform: 'platforms', sector: 'sectors', territory: 'territories' }[k]].includes(v);
+  const t = p.tags;
+  const caps = p.capabilities ?? [];
+  if (k === 'territory') return [...t.territories.filter((x) => !(x === 'not-established' && (t.capability_territories ?? []).length)), ...(t.capability_territories ?? []), ...(t.regions ?? [])].includes(v);
+  if (k === 'platform') return [...t.platforms, ...(t.capability_platforms ?? [])].includes(v);
+  if (k === 'service') return [...t.services, ...caps.flatMap((c) => c.services ?? [])].includes(v);
+  if (k === 'task') return [...(t.tasks ?? []), ...(t.tasks_offered ?? [])].includes(v);
+  if (k === 'delivery') return (t.delivery ?? []).includes(v);
+  return t[{ role: 'roles', sector: 'sectors' }[k]].includes(v);
 })).length;
 
 const browser = await chromium.launch();
@@ -55,6 +64,7 @@ const combos = [
   { platform: 'agility', territory: 'north-america' }, { sector: 'manufacturing', territory: 'spain' },
   { evidence: 'corroborated_project' }, { evidence: 'simulation' }, { counted: true }, { counted: true, role: 'software' },
   { service: 'safety', platform: 'unitree' },
+  ...(atlas.counts.capabilities ? [{ delivery: 'oem' }, { delivery: 'lead' }, { task: 'tote_handling' }, { territory: 'r-china' }, { territory: 'r-usa', delivery: 'oem' }, { territory: 'r-europe', counted: true }] : []),
 ];
 for (const f of combos) {
   await apply(f);
@@ -96,8 +106,45 @@ check(await page.inputValue('#if-territory') === '', 'back restores the previous
 await page.goto(`${BASE}/integrators/`, { waitUntil: 'load' });
 await page.focus('#if-q');
 const order = [];
-for (let i = 0; i < 9; i += 1) { order.push(await page.evaluate(() => document.activeElement?.id || document.activeElement?.name)); await page.keyboard.press('Tab'); }
-check(['if-q', 'if-role', 'if-service', 'if-platform', 'if-sector', 'if-territory', 'if-evidence', 'if-counted', 'if-clear'].every((id) => order.includes(id)), `keyboard reaches every control (${order.join(', ')})`);
+for (let i = 0; i < 13; i += 1) { order.push(await page.evaluate(() => document.activeElement?.id || document.activeElement?.name)); await page.keyboard.press('Tab'); }
+check(['if-q', 'if-role', 'if-service', ...(atlas.counts.capabilities ? ['if-task', 'if-delivery'] : []), 'if-platform', 'if-sector', 'if-territory', 'if-evidence', 'if-counted', 'if-clear'].every((id) => order.includes(id)), `keyboard reaches every control (${order.join(', ')})`);
+
+// Compare up to three.
+await page.goto(`${BASE}/integrators/`, { waitUntil: 'load' });
+const boxes = await page.$$('.ip-cmp-in');
+check(boxes.length === N && await boxes[0].isVisible(), 'every card has a visible Compare box once the script runs');
+const ids4 = await page.$$eval('.ip-cmp-in', (els) => els.slice(0, 4).map((e) => e.value));
+for (const id of ids4.slice(0, 3)) await page.check(`.ip-cmp-in[value="${id}"]`);
+const heads = () => page.$$eval('#cmp-out .cmp-sel thead th', (t) => t.length);
+check(await heads() === 4, 'three providers compared side by side');
+check(await page.$$eval('#cmp-out .cmp-sel tbody tr', (t) => t.length) === 12, 'twelve criteria rows');
+check(/No score and no ranking/.test(await page.textContent('#cmp-out')), 'the comparison says it has no score');
+await page.click(`.ip-cmp-in[value="${ids4[3]}"]`);
+check(!(await page.isChecked(`.ip-cmp-in[value="${ids4[3]}"]`)), 'a fourth provider is refused');
+await page.waitForTimeout(100);
+check(/up to 3/.test(await page.textContent('#cmp-status')), 'the refusal is announced');
+check(new URL(page.url()).searchParams.get('cmp') === ids4.slice(0, 3).join(','), 'the selection lives in the address');
+await page.reload({ waitUntil: 'load' });
+check(await heads() === 4, 'a reload keeps the comparison');
+await page.focus('.cmp-rm');
+await page.keyboard.press('Enter');
+check(await heads() === 3, 'Remove works from the keyboard');
+check(await page.evaluate(() => ['cmp-rm', 'ip-cmp-in'].some((c) => document.activeElement?.classList.contains(c))), 'focus stays on a comparison control after removing');
+await page.click('#cmp-clear');
+check(await page.$$eval('#cmp-out .cmp-sel', (t) => t.length) === 0 && !new URL(page.url()).searchParams.get('cmp'), 'Clear comparison empties it and the address');
+check(errors.length === 0, `no script errors with the comparison (${errors.join('; ')})`);
+// Phone: the comparison stacks by criterion, no horizontal scroll.
+const mob = await browser.newPage({ viewport: { width: 375, height: 800 } });
+await mob.goto(`${BASE}/integrators/?cmp=${ids4.slice(0, 3).join(',')}#compare-selected`, { waitUntil: 'load' });
+check(await mob.$eval('#cmp-out .cmp-sel thead', (t) => getComputedStyle(t).display === 'none'), 'on a phone the comparison stacks by criterion');
+check(await mob.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 0, 'comparison at 375px: no horizontal scroll');
+await mob.close();
+// Without JavaScript: every provider readable, the comparison note shown, no inert controls.
+const ctx = await browser.newContext({ javaScriptEnabled: false });
+const nojs = await ctx.newPage();
+await nojs.goto(`${BASE}/integrators/`, { waitUntil: 'load' });
+check(await nojs.$$eval('.ip[data-id]', (e) => e.length) === N && await nojs.isVisible('#cmp-empty') && await nojs.isHidden('#cmp-tray') && await nojs.isHidden('.ip-cmp'), 'without JavaScript: every provider, the comparison note, no inert controls');
+await ctx.close();
 check(errors.length === 0, `no script errors (${errors.join('; ')})`);
 
 // Narrow screens: no horizontal page scroll.
