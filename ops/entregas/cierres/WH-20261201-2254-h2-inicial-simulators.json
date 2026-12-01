@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261201-2254-h2-inicial-simulators",
+  "tarea": "Mostrar Unitree H2 en 3D por defecto y conservar el selector de robots",
+  "origen": "Javier, petición expresa del 2026-12-01",
+  "fecha": "2026-12-01T22:54:37+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; coordinación y verificación independiente de Codex",
+  "cambios": [
+    "El explorador de Simulators carga Unitree H2 en 3D por defecto sin pulsar Open 3D explorer.",
+    "El selector permite cambiar de robot o volver a la colección; los enlaces explícitos de otros modelos conservan su destino.",
+    "Las alternativas externas apuntan a H2; se conservan las protecciones de carga automática."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Simulators",
+      "url": "https://whyhumanoid.com/simulators/#robot-explorer"
+    },
+    {
+      "etiqueta": "PR 377",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/377"
+    },
+    {
+      "etiqueta": "CI requerida correcta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46753098262"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46753652621"
+    }
+  ],
+  "despliegue": [
+    "Cabeza aceptada 67a7886befbbe1894fc8f8b0ca6accb3108d3e2c; PR 377 fusionada como c2c90700cb379fd832c347ff0a839e625941cda1.",
+    "CI 46753098262 y Pages 46753652621 correctos.",
+    "Web pública comprobada por Codex; bloque HTML del explorador, JavaScript y CSS coinciden con la versión aceptada."
+  ],
+  "verificaciones": [
+    "42 controles públicos correctos, sin errores JavaScript, en Chrome a 320/390/768/1440 px.",
+    "H2 real en 3D al entrar sin clic inicial; selector a R1 y colección, enlace explícito R1 y alternativa sin JavaScript correctos.",
+    "Sin saltos automáticos de página ni desbordamiento horizontal; capturas de móvil y escritorio revisadas.",
+    "Siete pruebas específicas existentes, generador y guardia pública correctos.",
+    "Móvil emulado con entrada táctil; no se mide la GPU de un teléfono físico."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las evidencias del cambio; no marcar recepción de Javier sin su confirmación."
+}
