@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
 <link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
-<link rel="stylesheet" href="/assets/components.css?v=4fd1ca397a">
+<link rel="stylesheet" href="/assets/components.css?v=96961c1611">
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=870e20d774">
 <link rel="stylesheet" href="/assets/evolution.css?v=ea9315a83d">
@@ -55,7 +55,7 @@
 </dl>
 <p class="cx-ev"><span class="ev ev-partial">67 of 68 checked against primary sources</span> Of the 68 records, 49 checked against their primary sources; 18 checked for their identity and selected figures only, with the rest of their imported claims still pending; 1 still imported research awaiting review. Each passport states its own review scope and date. A figure checked against the maker's document is the maker's statement, not an independent test. Values are shown as the sources state them.</p>
 <p class="cx-access" id="cx-access" data-public="68" data-total="68"><b>All 68 products</b> are listed with a public summary: family, maker, country, year, status, what the part does, the kind of evidence behind its record and the main source. The full technical passports (every specification with its unit, conditions, source and check date, integration requirements, limitations, prices and the source of each claim) and the side-by-side comparison of figures come with the <a href="/subscribe/">subscription</a>.</p>
-<nav class="views" aria-label="Components views"><a href="#explore">Explore</a><a href="#families">Families</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#method">Coverage and method</a></nav>
+<nav class="views" aria-label="Components views"><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#families">Families</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#method">Coverage and method</a></nav>
 </header>
 <section class="evo evo-sec" id="evolution" aria-labelledby="evo-h-components">
 <div class="evo-head"><p class="lbl">Evolution · replay of dated records, not live activity</p><h2 id="evo-h-components">When each tactile sensing product first appeared</h2><p class="evo-sub">17 of 19 touch-sensing products by the date of their first paper, preprint or launch, grouped by sensing principle. The 49 products of other families are not placed.</p></div>
@@ -76,11 +76,15 @@
 <p class="meta">Sources: <a href="/data/preview/hardware.json">Components public product rows, snapshot 2026-11-26</a> · <a href="/data/evolution/charts.json">chart data</a>.</p>
 </details>
 </section>
-<section class="hx" id="explore" aria-labelledby="hx-h">
-<div class="sec-h"><h2 id="hx-h">Explore the building blocks of a humanoid</h2>
-<p>Choose an area to see its component families in the catalogue, with the number of products recorded in each. Each family opens the filtered catalogue, its passports and the comparison.</p></div>
-<div class="hx-grid">
-<div class="hx-art"><svg class="hx-fig" viewBox="0 0 240 430" role="img" aria-labelledby="hx-fig-t" focusable="false">
+<section class="hx an" id="explore" aria-labelledby="hx-h">
+<div class="sec-h"><h2 id="hx-h">Explore the anatomy of a humanoid</h2>
+<p>Choose an area of the body, or switch to the joint to see how a geared rotary actuator is put together. Each area and part opens its families in the catalogue and the Wiki articles that explain it.</p></div>
+<div class="an-wrap" id="anatomy" data-three="/simulators/assets/vendor/three/three.module.min.js">
+<div class="an-modes" role="group" aria-label="View" data-an-modes hidden><button type="button" class="an-m" data-an-mode="body" aria-pressed="true">Whole body</button><button type="button" class="an-m" data-an-mode="joint" aria-pressed="false">Joint detail</button></div>
+<div class="hx-grid an-grid">
+<div class="an-stage">
+<div class="an-view" data-an-view hidden><canvas class="an-canvas" data-an-canvas aria-label="Three-dimensional schematic: drag to rotate, tap or click an area to select it" role="img"></canvas><div class="an-label" data-an-label hidden></div></div>
+<div class="hx-art an-static" data-an-static><div class="an-s" data-an-static-mode="body"><svg class="hx-fig" viewBox="0 0 240 430" role="img" aria-labelledby="hx-fig-t" focusable="false">
 <title id="hx-fig-t">Schematic full-size humanoid marking five functional areas: perception at the top sensor, manipulation and touch at the hands, motion and feedback at the joints, onboard compute in the upper chest and energy in the lower torso</title>
 <defs><linearGradient id="hx-sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="hx-s0"/><stop offset=".55" class="hx-s1"/><stop offset="1" class="hx-s2"/></linearGradient></defs>
 <g class="hx-body" aria-hidden="true">
@@ -95,36 +99,95 @@
 <g class="hx-z" data-area="energy"><rect x="90" y="136" width="60" height="38" rx="6"/><path class="hx-d" d="M102 147 L102 163 M115 147 L115 163 M128 147 L128 163 M141 147 L141 163"/></g>
 <g class="hx-z" data-area="manipulation"><rect x="37" y="284" width="24" height="34" rx="9"/><rect x="179" y="284" width="24" height="34" rx="9"/></g>
 <g class="hx-z" data-area="motion"><circle cx="49" cy="62" r="20"/><circle cx="49" cy="175" r="10"/><circle cx="92" cy="212" r="17"/><circle cx="92" cy="305" r="11"/><circle cx="92" cy="392" r="6"/><circle cx="191" cy="62" r="20"/><circle cx="191" cy="175" r="10"/><circle cx="148" cy="212" r="17"/><circle cx="148" cy="305" r="11"/><circle cx="148" cy="392" r="6"/></g>
-</svg></div>
-<div class="hx-ui">
-<div class="hx-ctl" role="group" aria-label="Functional areas">
-<button type="button" class="hx-b" data-area="perception" aria-controls="hx-p-perception" aria-pressed="false"><span class="hx-bl">Perception</span><span class="hx-bs">Vision and depth sensors</span></button>
-<button type="button" class="hx-b" data-area="manipulation" aria-controls="hx-p-manipulation" aria-pressed="false"><span class="hx-bl">Manipulation and touch</span><span class="hx-bs">Hands, grippers and tactile sensors</span></button>
-<button type="button" class="hx-b" data-area="motion" aria-controls="hx-p-motion" aria-pressed="false"><span class="hx-bl">Motion and feedback</span><span class="hx-bs">Actuators, reducers, bearings, encoders, force-torque sensing and controllers</span></button>
-<button type="button" class="hx-b" data-area="compute" aria-controls="hx-p-compute" aria-pressed="false"><span class="hx-bl">Onboard compute</span><span class="hx-bs">Compute modules</span></button>
-<button type="button" class="hx-b" data-area="energy" aria-controls="hx-p-energy" aria-pressed="false"><span class="hx-bl">Energy</span><span class="hx-bs">Cells, battery parts and power electronics</span></button>
+</svg></div><div class="an-s" data-an-static-mode="joint"><svg class="an-jfig" viewBox="0 0 320 200" role="img" aria-labelledby="an-jfig-t" focusable="false">
+<title id="an-jfig-t">Schematic section of an illustrative geared rotary joint: encoder at the back of the motor, motor, reducer and output flange on one axis, with the encoder signal running to the drive electronics</title>
+<g class="an-jbody" aria-hidden="true"><rect x="30" y="58" width="236" height="84" rx="10"/><path class="hx-l" d="M20 100 L300 100"/></g>
+<g class="hx-z" data-area="encoder"><rect x="36" y="74" width="22" height="52" rx="4"/><path class="an-sig" d="M47 74 L47 22 L150 22"/><rect x="150" y="12" width="56" height="20" rx="3"/></g>
+<g class="hx-z" data-area="motor"><rect x="64" y="66" width="84" height="68" rx="6"/><path class="hx-d" d="M76 84 L136 84 M76 100 L136 100 M76 116 L136 116"/></g>
+<g class="hx-z" data-area="reducer"><rect x="154" y="70" width="52" height="60" rx="6"/><circle cx="180" cy="100" r="12"/></g>
+<g class="hx-z" data-area="output"><rect x="212" y="54" width="22" height="92" rx="4"/><path class="hx-d" d="M234 100 L298 100"/><rect x="262" y="88" width="40" height="24" rx="4"/></g>
+<text x="47" y="150" class="an-t">Encoder</text><text x="106" y="150" class="an-t">Motor</text><text x="180" y="150" class="an-t">Reducer</text><text x="250" y="166" class="an-t">Output</text><text x="178" y="44" class="an-t">Drive</text>
+</svg></div></div>
+<div class="an-tools" data-an-tools hidden>
+<div class="an-tg" role="group" aria-label="Camera"><button type="button" data-an-view-preset="three" aria-pressed="true">3/4</button><button type="button" data-an-view-preset="front" aria-pressed="false">Front</button><button type="button" data-an-view-preset="side" aria-pressed="false">Side</button><button type="button" data-an-rotate="-1" aria-label="Rotate left">◀</button><button type="button" data-an-rotate="1" aria-label="Rotate right">▶</button><button type="button" data-an-zoom="1" aria-label="Zoom in">+</button><button type="button" data-an-zoom="-1" aria-label="Zoom out">−</button></div>
+<div class="an-tg" role="group" aria-label="Inside"><button type="button" data-an-casing aria-pressed="true">Casing on</button><label class="an-ex">Explode <input type="range" min="0" max="100" step="5" value="0" data-an-explode aria-valuetext="Assembled"></label><button type="button" data-an-play aria-pressed="false" hidden>Play motion</button><button type="button" data-an-reset>Reset</button></div>
 </div>
-<div class="hx-ps"><div class="hx-p" id="hx-p-perception" data-area="perception" role="region" aria-labelledby="hx-h-perception">
-<h3 id="hx-h-perception">Perception <small>9 products</small></h3>
-<p>Cameras and depth sensors that let the robot see its surroundings and the objects it handles.</p>
-<ul class="hx-fams"><li><a href="/components/?fam=vision_sensor#catalogue"><b>9</b><span>Vision and depth sensors</span></a></li></ul></div>
-<div class="hx-p" id="hx-p-manipulation" data-area="manipulation" role="region" aria-labelledby="hx-h-manipulation">
-<h3 id="hx-h-manipulation">Manipulation and touch <small>31 products</small></h3>
-<p>Hands and grippers that hold and use objects, and the tactile sensors that feel contact.</p>
-<ul class="hx-fams"><li><a href="/components/?fam=dexterous_hand#catalogue"><b>6</b><span>Dexterous hands</span></a></li><li><a href="/components/?fam=gripper#catalogue"><b>6</b><span>Grippers</span></a></li><li><a href="/components/?fam=tactile_sensor#catalogue"><b>18</b><span>Tactile sensors</span></a></li><li><a href="/components/?fam=tactile_hand#catalogue"><b>1</b><span>Tactile robotic hand</span></a></li></ul></div>
-<div class="hx-p" id="hx-p-motion" data-area="motion" role="region" aria-labelledby="hx-h-motion">
-<h3 id="hx-h-motion">Motion and feedback <small>20 products</small></h3>
-<p>Actuators, motors, drives, reducers and bearings that move and carry each joint; encoders, force-torque sensors and controllers that measure the motion and close the loop.</p>
-<ul class="hx-fams"><li><a href="/components/?fam=actuator#catalogue"><b>5</b><span>Actuators</span></a></li><li><a href="/components/?fam=motor_drive#catalogue"><b>3</b><span>Motors and drives</span></a></li><li><a href="/components/?fam=reducer#catalogue"><b>4</b><span>Reducers</span></a></li><li><a href="/components/?fam=bearing#catalogue"><b>2</b><span>Bearings</span></a></li><li><a href="/components/?fam=encoder#catalogue"><b>2</b><span>Encoders</span></a></li><li><a href="/components/?fam=force_torque_sensor#catalogue"><b>3</b><span>Force-torque sensors</span></a></li><li><a href="/components/?fam=motion_controller#catalogue"><b>1</b><span>Motion controller</span></a></li></ul></div>
-<div class="hx-p" id="hx-p-compute" data-area="compute" role="region" aria-labelledby="hx-h-compute">
-<h3 id="hx-h-compute">Onboard compute <small>4 products</small></h3>
-<p>The processors that run perception, planning and control on the robot itself.</p>
-<ul class="hx-fams"><li><a href="/components/?fam=compute_module#catalogue"><b>4</b><span>Compute modules</span></a></li></ul></div>
-<div class="hx-p" id="hx-p-energy" data-area="energy" role="region" aria-labelledby="hx-h-energy">
-<h3 id="hx-h-energy">Energy <small>3 products</small></h3>
+<p class="an-status" data-an-status role="status">Showing the 2D drawing.</p>
+<p class="an-cap">Generic educational schematic: not a specific robot, a scale drawing, a bill of materials or evidence that any catalogue part is installed in a robot. The joint is one illustrative geared arrangement, not a universal architecture or a validated design.</p>
+</div>
+<div class="hx-ui">
+<div class="an-parts" data-an-parts="body"><h3 class="an-gh">Body areas</h3><div class="hx-ctl" role="group" aria-label="Body areas">
+<button type="button" class="hx-b" data-area="perception" data-mode="body" aria-controls="hx-p-perception" aria-pressed="false"><span class="hx-bl">Perception</span><span class="hx-bs">Vision and depth sensors</span></button>
+<button type="button" class="hx-b" data-area="manipulation" data-mode="body" aria-controls="hx-p-manipulation" aria-pressed="false"><span class="hx-bl">Manipulation and touch</span><span class="hx-bs">Hands, grippers and tactile sensors</span></button>
+<button type="button" class="hx-b" data-area="motion" data-mode="body" aria-controls="hx-p-motion" aria-pressed="false"><span class="hx-bl">Motion and feedback</span><span class="hx-bs">Actuators, reducers, bearings, encoders, force-torque sensing and controllers</span></button>
+<button type="button" class="hx-b" data-area="compute" data-mode="body" aria-controls="hx-p-compute" aria-pressed="false"><span class="hx-bl">Onboard compute</span><span class="hx-bs">Compute modules</span></button>
+<button type="button" class="hx-b" data-area="energy" data-mode="body" aria-controls="hx-p-energy" aria-pressed="false"><span class="hx-bl">Energy</span><span class="hx-bs">Cells, battery parts and power electronics</span></button>
+</div><div class="hx-ps"><div class="hx-p" id="hx-p-perception" data-area="perception" data-mode="body" role="region" aria-labelledby="hx-h-perception">
+<h3 id="hx-h-perception">Perception <small>9 products in Components</small></h3>
+<p>Cameras and depth sensors that let the robot see its surroundings and the objects it handles.</p><blockquote class="an-q"><p>Computer vision uses computational methods to infer information about a scene from images or image sequences.</p><footer>From the Wiki: <a href="/wiki/computer-vision/">Computer vision</a></footer></blockquote>
+
+<ul class="hx-fams"><li><a href="/components/?fam=vision_sensor#catalogue"><b>9</b><span>Vision and depth sensors</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <a href="/wiki/computer-vision/">Computer vision</a> · <a href="/wiki/lidar/">Lidar</a> · <a href="/wiki/inertial-measurement-unit/">Inertial measurement unit</a></p></div>
+<div class="hx-p" id="hx-p-manipulation" data-area="manipulation" data-mode="body" role="region" aria-labelledby="hx-h-manipulation">
+<h3 id="hx-h-manipulation">Manipulation and touch <small>31 products in Components</small></h3>
+<p>Hands and grippers that hold and use objects, and the tactile sensors that feel contact.</p><blockquote class="an-q"><p>An end effector is the working device at the end of a robot manipulator that acts on an object or its surroundings.</p><footer>From the Wiki: <a href="/wiki/end-effector/">End effector</a></footer></blockquote>
+
+<ul class="hx-fams"><li><a href="/components/?fam=dexterous_hand#catalogue"><b>6</b><span>Dexterous hands</span></a></li><li><a href="/components/?fam=gripper#catalogue"><b>6</b><span>Grippers</span></a></li><li><a href="/components/?fam=tactile_sensor#catalogue"><b>18</b><span>Tactile sensors</span></a></li><li><a href="/components/?fam=tactile_hand#catalogue"><b>1</b><span>Tactile robotic hand</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <a href="/wiki/end-effector/">End effector</a> · <a href="/wiki/degrees-of-freedom/">Degrees of freedom</a></p></div>
+<div class="hx-p" id="hx-p-motion" data-area="motion" data-mode="body" role="region" aria-labelledby="hx-h-motion">
+<h3 id="hx-h-motion">Motion and feedback <small>20 products in Components</small></h3>
+<p>Actuators, motors, drives, reducers and bearings that move and carry each joint; encoders, force-torque sensors and controllers that measure the motion and close the loop.</p><blockquote class="an-q"><p>An actuator converts supplied energy into mechanical force or motion.</p><footer>From the Wiki: <a href="/wiki/actuator/">Actuator</a></footer></blockquote>
+
+<ul class="hx-fams"><li><a href="/components/?fam=actuator#catalogue"><b>5</b><span>Actuators</span></a></li><li><a href="/components/?fam=motor_drive#catalogue"><b>3</b><span>Motors and drives</span></a></li><li><a href="/components/?fam=reducer#catalogue"><b>4</b><span>Reducers</span></a></li><li><a href="/components/?fam=bearing#catalogue"><b>2</b><span>Bearings</span></a></li><li><a href="/components/?fam=encoder#catalogue"><b>2</b><span>Encoders</span></a></li><li><a href="/components/?fam=force_torque_sensor#catalogue"><b>3</b><span>Force-torque sensors</span></a></li><li><a href="/components/?fam=motion_controller#catalogue"><b>1</b><span>Motion controller</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <a href="/wiki/actuator/">Actuator</a> · <a href="/wiki/rotary-actuator/">Rotary actuator</a> · <a href="/wiki/mechanical-transmission/">Mechanical transmission</a> · <a href="/wiki/backdrivability/">Backdrivability</a> · <a href="/wiki/degrees-of-freedom/">Degrees of freedom</a></p></div>
+<div class="hx-p" id="hx-p-compute" data-area="compute" data-mode="body" role="region" aria-labelledby="hx-h-compute">
+<h3 id="hx-h-compute">Onboard compute <small>4 products in Components</small></h3>
+<p>The processors that run perception, planning and control on the robot itself.</p><blockquote class="an-q"><p>Physical AI is an umbrella term for artificial-intelligence systems that use observations to guide action in the physical world.</p><footer>From the Wiki: <a href="/wiki/physical-ai/">Physical AI</a></footer></blockquote>
+
+<ul class="hx-fams"><li><a href="/components/?fam=compute_module#catalogue"><b>4</b><span>Compute modules</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <a href="/wiki/physical-ai/">Physical AI</a></p></div>
+<div class="hx-p" id="hx-p-energy" data-area="energy" data-mode="body" role="region" aria-labelledby="hx-h-energy">
+<h3 id="hx-h-energy">Energy <small>3 products in Components</small></h3>
 <p>Cells, battery parts and power electronics that store and supply the robot&#39;s energy.</p>
-<ul class="hx-fams"><li><a href="/components/?fam=power_battery#catalogue"><b>3</b><span>Batteries, cells and power parts</span></a></li></ul></div></div>
+
+<ul class="hx-fams"><li><a href="/components/?fam=power_battery#catalogue"><b>3</b><span>Batteries, cells and power parts</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <span class="na">No article on this area yet.</span></p></div></div></div>
+<div class="an-parts" data-an-parts="joint"><h3 class="an-gh">Joint parts</h3><blockquote class="an-q"><p>The motor, reducer and joint axis may be packaged together, but they remain distinct functional elements.</p><footer>From the Wiki: <a href="/wiki/rotary-actuator/">Rotary actuator</a></footer></blockquote><div class="hx-ctl" role="group" aria-label="Joint parts">
+<button type="button" class="hx-b" data-area="motor" data-mode="joint" aria-controls="hx-p-motor" aria-pressed="false"><span class="hx-bl">Motor</span><span class="hx-bs">Electric motor: stator and rotor</span></button>
+<button type="button" class="hx-b" data-area="reducer" data-mode="joint" aria-controls="hx-p-reducer" aria-pressed="false"><span class="hx-bl">Reducer</span><span class="hx-bs">Transmission between motor and joint</span></button>
+<button type="button" class="hx-b" data-area="output" data-mode="joint" aria-controls="hx-p-output" aria-pressed="false"><span class="hx-bl">Output and joint</span><span class="hx-bs">Output flange, bearing and the moving link</span></button>
+<button type="button" class="hx-b" data-area="encoder" data-mode="joint" aria-controls="hx-p-encoder" aria-pressed="false"><span class="hx-bl">Encoder and feedback</span><span class="hx-bs">Measurement sent to the controller</span></button>
+</div><div class="hx-ps"><div class="hx-p" id="hx-p-motor" data-area="motor" data-mode="joint" role="region" aria-labelledby="hx-h-motor">
+<h3 id="hx-h-motor">Motor <small>8 products in Components</small></h3>
+<blockquote class="an-q"><p>A rotary actuator produces torque and angular motion about an axis.</p><footer>From the Wiki: <a href="/wiki/rotary-actuator/">Rotary actuator</a></footer></blockquote>
+
+<ul class="hx-fams"><li><a href="/components/?fam=actuator#catalogue"><b>5</b><span>Actuators</span></a></li><li><a href="/components/?fam=motor_drive#catalogue"><b>3</b><span>Motors and drives</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <a href="/wiki/rotary-actuator/">Rotary actuator</a> · <a href="/wiki/actuator/">Actuator</a></p></div>
+<div class="hx-p" id="hx-p-reducer" data-area="reducer" data-mode="joint" role="region" aria-labelledby="hx-h-reducer">
+<h3 id="hx-h-reducer">Reducer <small>4 products in Components</small></h3>
+<blockquote class="an-q"><p>A mechanical transmission carries motion and forces between a drive and a load.</p><footer>From the Wiki: <a href="/wiki/mechanical-transmission/">Mechanical transmission</a></footer></blockquote>
+
+<ul class="hx-fams"><li><a href="/components/?fam=reducer#catalogue"><b>4</b><span>Reducers</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <a href="/wiki/mechanical-transmission/">Mechanical transmission</a> · <a href="/wiki/gear-ratio/">Gear ratio</a> · <a href="/wiki/planetary-gearbox/">Planetary gearbox</a> · <a href="/wiki/strain-wave-gearing/">Strain-wave gearing</a> · <a href="/wiki/cycloidal-drive/">Cycloidal drive</a></p></div>
+<div class="hx-p" id="hx-p-output" data-area="output" data-mode="joint" role="region" aria-labelledby="hx-h-output">
+<h3 id="hx-h-output">Output and joint <small>2 products in Components</small></h3>
+<blockquote class="an-q"><p>Its output is described by torque and angular speed, together with the range of motion and the loads its bearings can support.</p><footer>From the Wiki: <a href="/wiki/rotary-actuator/">Rotary actuator</a></footer></blockquote>
+
+<ul class="hx-fams"><li><a href="/components/?fam=bearing#catalogue"><b>2</b><span>Bearings</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <a href="/wiki/rotary-actuator/">Rotary actuator</a> · <a href="/wiki/backdrivability/">Backdrivability</a> · <a href="/wiki/degrees-of-freedom/">Degrees of freedom</a></p></div>
+<div class="hx-p" id="hx-p-encoder" data-area="encoder" data-mode="joint" role="region" aria-labelledby="hx-h-encoder">
+<h3 id="hx-h-encoder">Encoder and feedback <small>3 products in Components</small></h3>
+<blockquote class="an-q"><p>A motor-side encoder reports motor rotation. Interpreting it as joint rotation requires the transmission relation, and movement lost or deflected within the transmission can affect the inferred joint position.</p><footer>From the Wiki: <a href="/wiki/rotary-actuator/">Rotary actuator</a></footer></blockquote><blockquote class="an-q"><p>Encoder placement, structural compliance and control also affect the movement measured at a robot joint.</p><footer>From the Wiki: <a href="/wiki/strain-wave-gearing/">Strain-wave gearing</a></footer></blockquote>
+<p class="an-nb">In this illustration the encoder reads the motor shaft at the back of the motor and sends its measurement to the drive electronics: an information path, not a part that carries torque. Real joints may measure at the motor, at the output, at both or elsewhere, and direct-drive, tendon or linear designs need not use this arrangement at all.</p>
+<ul class="hx-fams"><li><a href="/components/?fam=encoder#catalogue"><b>2</b><span>Encoders</span></a></li><li><a href="/components/?fam=motion_controller#catalogue"><b>1</b><span>Motion controller</span></a></li></ul>
+<p class="an-wiki"><span>In the Wiki:</span> <a href="/wiki/rotary-actuator/">Rotary actuator</a> · <a href="/wiki/strain-wave-gearing/">Strain-wave gearing</a></p></div></div></div>
 </div></div>
+<section class="an-docs" id="anatomy-examples" aria-labelledby="an-docs-h"><h3 id="an-docs-h">Documented examples</h3>
+<p>Sourced internal hardware recorded for real robots, each for the version, configuration and subsystem its source covers. The drawings above are generic: none of these parts is shown fitted to them.</p>
+<ul class="an-dl"><li><a class="an-rb" href="/humanoids/unitree-g1-138/#hardware">G1</a> <span class="dim">4 sourced records</span><ul><li><a href="/humanoids/unitree-g1-138/#RHF-001">Motor, Joints</a></li><li><a href="/humanoids/unitree-g1-138/#RHF-002">Bearing, Joint output</a></li><li><a href="/humanoids/unitree-g1-138/#RHF-003">Encoder or position feedback, Joints</a></li><li><a href="/humanoids/unitree-g1-138/#RHF-004">Transmission or reducer, Joints</a> <span class="dim">(not documented in the source)</span></li></ul></li><li><a class="an-rb" href="/humanoids/pollen-reachy-2-67/#hardware">Reachy 2</a> <span class="dim">8 sourced records</span><ul><li><a href="/humanoids/pollen-reachy-2-67/#RHF-010">Actuator, Neck and wrists</a> <span class="dim">Orbita 3D</span></li><li><a href="/humanoids/pollen-reachy-2-67/#RHF-011">Motor, Orbita3D (neck and wrists)</a> <span class="dim">Maxon ECXT22L</span></li><li><a href="/humanoids/pollen-reachy-2-67/#RHF-012">Transmission or reducer, Orbita3D (neck and wrists)</a> <span class="dim">Maxon GPX22C</span></li><li><a href="/humanoids/pollen-reachy-2-67/#RHF-013">Encoder or position feedback, Orbita3D (neck and wrists)</a> <span class="dim">Maxon EASY MILE</span></li><li><a href="/humanoids/pollen-reachy-2-67/#RHF-014">Actuator, Shoulders and elbows</a> <span class="dim">Orbita 2D</span></li><li><a href="/humanoids/pollen-reachy-2-67/#RHF-015">Motor, Orbita2D (shoulders and elbows)</a> <span class="dim">Maxon EC45 Flat</span></li><li><a href="/humanoids/pollen-reachy-2-67/#RHF-016">Transmission or reducer, Orbita2D (shoulders and elbows)</a> <span class="dim">Maxon GPX32UP</span></li><li><a href="/humanoids/pollen-reachy-2-67/#RHF-017">Encoder or position feedback, Orbita2D (shoulders and elbows)</a> <span class="dim">Maxon EASY MILE</span></li></ul></li><li><a class="an-rb" href="/humanoids/1x-neo-home-robot-1/#hardware">NEO (Home Robot)</a> <span class="dim">3 sourced records</span><ul><li><a href="/humanoids/1x-neo-home-robot-1/#RHF-020">Actuator, Actuation</a></li><li><a href="/humanoids/1x-neo-home-robot-1/#RHF-021">Transmission or reducer, Actuation</a> <span class="dim">(not documented in the source)</span></li><li><a href="/humanoids/1x-neo-home-robot-1/#RHF-022">Encoder or position feedback, Actuation</a> <span class="dim">(not documented in the source)</span></li></ul></li><li><a class="an-rb" href="/humanoids/unitree-h1-93/#hardware">H1</a> <span class="dim">2 sourced records</span><ul><li><a href="/humanoids/unitree-h1-93/#RHF-040">Motor, Core joints</a></li><li><a href="/humanoids/unitree-h1-93/#RHF-041">Bearing, Joint output</a></li></ul></li></ul>
+<p class="an-gh2">Documented component relations</p><ul class="an-dl an-rel"><li><a href="/components/cmp-vis-001/">RealSense D455</a> on <a href="/humanoids/unitree-g1-138/#CRR-001">Unitree G1</a>, Custom active head / perception <span class="dim">(a research team’s modification, not the factory robot)</span></li><li><a href="/components/cmp-act-004/">Orbita 3D</a> on <a href="/humanoids/pollen-reachy-2-67/#CRR-002">Pollen Reachy 2</a>, Neck and wrists <span class="dim">(factory configuration)</span></li><li><a href="/components/cmp-act-005/">Orbita 2D</a> on <a href="/humanoids/pollen-reachy-2-67/#CRR-003">Pollen Reachy 2</a>, Shoulders and elbows <span class="dim">(factory configuration)</span></li></ul></section>
+<details class="an-about"><summary>About this illustration</summary><p>Original presentation geometry drawn for Why Humanoid?, adapted from the outline of the functional explorer; it depicts no particular robot and has no engineering dimensions. The joint shows one geared arrangement (motor, planetary-style reducer, output flange and a motor-side encoder) with an illustrative, unstated reduction; real joints differ. The 3D view uses three.js (MIT licence), hosted on this site under the <a href="/simulators/assets/vendor/three/LICENSE">three.js MIT licence</a>. Explanations are quoted from the reviewed <a href="/wiki/">Wiki</a> articles; examples come from the published hardware facts and component relations.</p></details>
+</div>
 <p class="hx-note">A functional overview, not the design of any robot: where each part sits varies from one robot to another, and a product listed here is shown neither to be compatible with nor to be used in any particular robot.</p>
 </section>
 <section class="offer" id="offer" aria-labelledby="offer-h">
@@ -237,7 +300,8 @@
 </article>
 </main>
 <script src="/assets/components-core.js?v=4bd25fda0a" defer></script>
-<script src="/assets/components.js?v=cdd69118bc" defer></script>
+<script src="/assets/components.js?v=3394ac6e6c" defer></script>
+<script type="module" src="/assets/anatomy.js?v=31648f393d"></script>
 <script src="/assets/evolution.js?v=005971685f" defer></script>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
 <script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>

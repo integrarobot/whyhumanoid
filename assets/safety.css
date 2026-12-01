@@ -66,3 +66,16 @@
 .safe-notes li{margin-bottom:6px}
 .safe-robot-list{padding-left:18px}
 .safe-robot-list li{margin-bottom:6px;overflow-wrap:anywhere}
+/* Stopping case and evidence questions (1 Dec 2026): a research case beside the guide, never a profile or a rating. */
+.safe-more{margin:8px 0 0!important;font-size:14px}
+.safe-case,.safe-qs{border:1px solid var(--line-2);background:var(--ink-1);padding:16px 18px;margin:16px 0;max-width:88ch;scroll-margin-top:100px}
+.safe-case{border-left:3px solid var(--bone)}
+.safe-case-label{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--amber-hi);margin:0 0 8px}
+.safe-case h3,.safe-qs h3{font:400 22px/1.2 var(--f-serif);margin:0 0 10px;color:var(--bone)}
+.safe-case p,.safe-qs p{color:var(--bone-2);margin:0 0 10px}
+.safe-case-src{font-size:14px;overflow-wrap:anywhere}
+.safe-qs{border-left:3px solid var(--ok)}
+.safe-qs ol{margin:0 0 10px;padding-left:22px;color:var(--bone)}
+.safe-qs li{margin:0 0 8px}
+.safe-qs li b{color:var(--ok)}
+.safe-qs-note{font-size:14px}

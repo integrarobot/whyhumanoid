@@ -113,3 +113,6 @@
   .wiki-references ol,.wiki-see-also ul{columns:1}
   .wiki-infobox,.wiki-references li{break-inside:avoid}
 }
+/* Link to the anatomy section of Components (1 Dec 2026), outside the reviewed article body. */
+.wiki-anatomy{clear:both;border:1px solid var(--line-2);border-left:3px solid var(--amber);padding:10px 14px;margin:22px 0;font-size:15px;max-width:88ch}
+.wiki-anatomy p{margin:0}

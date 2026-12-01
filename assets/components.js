@@ -206,7 +206,8 @@
 // Without this script every panel stays visible, so nothing depends on it.
 (function () {
   var root = document.getElementById('explore');
-  if (!root) return;
+  // The anatomy section (1 Dec 2026, assets/anatomy.js) drives the same buttons, panels and drawing zones.
+  if (!root || document.getElementById('anatomy')) return;
   var buttons = Array.prototype.slice.call(root.querySelectorAll('.hx-b'));
   var panels = Array.prototype.slice.call(root.querySelectorAll('.hx-p'));
   var zones = Array.prototype.slice.call(root.querySelectorAll('.hx-z'));
