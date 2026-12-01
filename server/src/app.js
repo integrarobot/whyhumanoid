@@ -40,7 +40,7 @@ const clampInt = (raw, min, max, fallback) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 };
 
-export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null }) {
+export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null }) {
   // Every credential check goes through here: agent API keys are metered (fair use, server/src/usage.js).
   async function authed(request, now) {
     const account = await authenticate(request, db, now);
@@ -98,6 +98,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
 
   const routes = [
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
+    ['GET', /^\/v1\/site-visits$/, async (request, now) => readSiteVisits
+      ? readSiteVisits(request, now)
+      : json(503, { error: 'visit_data_unavailable' })],
+
 
     // OpenAI Apps domain verification: the public challenge token as plain text (server/src/openai-apps-challenge.js).
     ['GET', /^\/\.well-known\/openai-apps-challenge$/, async (request) => openaiAppsChallenge(request)],

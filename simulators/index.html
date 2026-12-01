@@ -26,11 +26,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
-<link rel="stylesheet" href="/assets/pages.css?v=e6a5f277ac">
+<link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=daf67eba0d">
 <script type="module" src="/simulators/assets/lab.js"></script>
 <script type="module" src="/simulators/assets/newton-playback.js"></script>
-<script type="module" src="/simulators/assets/humanoid.js"></script></head>
+<link rel="stylesheet" href="/simulators/assets/calvin.css?v=be45e547f5">
+<script type="module" src="/simulators/assets/humanoid.js?v=ef87f60c25"></script></head>
 <body>
 <header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
 <main class="wide">
@@ -48,25 +49,65 @@
         <div id="humanoid-status" class="status" role="status">MuJoCo · starts on demand</div>
       </div>
       <div class="experiment-body">
-        <div class="viewer"><div id="humanoid-view" class="viewport" aria-label="Calvin-inspired illustration animated with MuJoCo dynamics"></div>
-          <div class="viewer-caption"><span id="humanoid-state">Calvin-inspired illustration</span><span>Z up</span></div>
+        <div class="viewer"><div id="humanoid-view" class="viewport" role="img" aria-label="Wandercraft Calvin illustration animated in three dimensions by MuJoCo" tabindex="-1"></div>
+          <div class="viewer-caption"><span id="humanoid-state" role="status">Initial pose</span><span id="humanoid-vector">Z up</span></div>
+          <div class="calvin-playback">
+            <label for="humanoid-replay"><span>Timeline</span><output id="humanoid-replay-time" for="humanoid-replay">0.00 s</output></label>
+            <input id="humanoid-replay" type="range" min="0" max="400" value="0" step="1" disabled>
+            <div class="transport">
+              <button id="humanoid-pause" type="button" disabled>Pause</button>
+              <button id="humanoid-play" type="button" disabled>Play trace</button>
+              <button id="humanoid-reset" type="button" disabled>Reset pose</button>
+              <button id="humanoid-export" type="button" disabled>Export JSON</button>
+            </div>
+          </div>
         </div>
         <div class="controls">
-          <p class="eyebrow">Impulse setup</p>
-          <p>Apply a short horizontal force to the torso. Compare zero motor input with a controller that holds the initial joint angles.</p>
+          <p>Push Calvin’s torso, then compare how the two motor settings respond to the same force.</p>
+          <div class="presets calvin-presets" role="group" aria-label="Push presets">
+            <button type="button" data-calvin-preset="none">No push</button>
+            <button type="button" data-calvin-preset="side" aria-pressed="true">Side push</button>
+            <button type="button" data-calvin-preset="double">Two pushes</button>
+          </div>
+          <label for="humanoid-direction">Push direction</label>
+          <select id="humanoid-direction">
+            <option value="left">Left</option><option value="right">Right</option>
+            <option value="forward">Forward</option><option value="backward">Backward</option>
+          </select>
+          <label for="humanoid-pulses">Push pattern</label>
+          <select id="humanoid-pulses"><option value="1">One push</option><option value="2">Two pushes</option></select>
           <label for="humanoid-force"><span>Torso force</span><output id="humanoid-force-value" for="humanoid-force">180 N</output></label>
           <input type="range" id="humanoid-force" min="0" max="400" step="10" value="180">
+          <label for="humanoid-duration"><span>Time per push</span><output id="humanoid-duration-value" for="humanoid-duration">80 ms</output></label>
+          <input type="range" id="humanoid-duration" min="40" max="240" step="20" value="80">
           <label for="humanoid-hold" class="check"><input type="checkbox" id="humanoid-hold" checked> Hold initial joint angles</label>
           <button id="humanoid-run" class="primary" type="button">Run experiment</button>
-          <button id="humanoid-reset" type="button" disabled>Reset pose</button>
-          <p class="threshold">The controller uses joint angles and velocities. It does not use balance or stepping control.</p>
+          <button id="humanoid-compare" type="button">Compare motor inputs</button>
+          <p class="threshold">The joint controller holds angles. Both modes can fall with zero push.</p>
         </div>
       </div>
       <div class="humanoid-metrics">
         <dl class="metric"><dt>Simulation time</dt><dd id="humanoid-time">0.00 s</dd></dl>
         <dl class="metric"><dt>Torso height</dt><dd id="humanoid-height">1.28 m</dd></dl>
         <dl class="metric"><dt>Torso tilt</dt><dd id="humanoid-tilt">0°</dd></dl>
-        <dl class="metric"><dt>Contacts</dt><dd id="humanoid-contacts">0</dd></dl>
+        <dl class="metric"><dt>Contacts</dt><dd id="humanoid-contacts">–</dd></dl>
+        <dl class="metric"><dt>Torso displacement</dt><dd id="humanoid-travel">0.00 m</dd></dl>
+        <dl class="metric"><dt>Applied impulse</dt><dd id="humanoid-impulse">0.0 N·s</dd></dl>
+      </div>
+      <div class="calvin-results">
+        <div class="calvin-outcome">
+          <h3>Compare torso motion</h3>
+          <label for="humanoid-watch">Watch <select id="humanoid-watch" disabled><option>Run an experiment</option></select></label>
+          <label for="humanoid-metric">Plot <select id="humanoid-metric"><option value="tilt">Torso tilt</option><option value="height">Torso height</option></select></label>
+        </div>
+        <ul class="calvin-legend" id="humanoid-legend" aria-label="Chart series" hidden></ul>
+        <canvas id="humanoid-chart" class="calvin-chart" role="img" aria-label="Applied force and torso motion over two seconds. Summary values are available in the results table."></canvas>
+        <div id="humanoid-summary" class="comparison-scroll" tabindex="0" aria-label="Calvin run results" hidden>
+          <table>
+            <thead><tr><th scope="col">Motor input</th><th scope="col">Peak tilt</th><th scope="col">Lowest height</th><th scope="col">Final height</th><th scope="col">Final displacement</th></tr></thead>
+            <tbody id="humanoid-results"></tbody>
+          </table>
+        </div>
       </div>
       <p class="model-source">The Calvin-40 illustration is adapted from the <a href="/components/#explore">Components explorer</a>. <a href="https://github.com/google-deepmind/mujoco/blob/4.0.1/model/humanoid/humanoid.xml">MuJoCo’s example humanoid</a> supplies joint motion and contact physics for this experiment.</p>
     </section>
@@ -215,7 +256,7 @@
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
 <script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
-<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/about/">About</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="/about/#contact">Contact</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/about/#contact">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
 <!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

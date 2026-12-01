@@ -9,6 +9,7 @@
   --line-2:color-mix(in srgb, var(--bone) 22%, transparent);
   --amber:#F0A23B; --amber-hi:#FFBA5E;
   --amber-3:color-mix(in srgb, var(--amber) 9%, transparent);
+  --neon:#B9FA69; --pink:#FF65C5;
   --ok:#8CC7A1; --warn:#D9BE5C; --crit:#DE8574;
   --f-sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-serif:"Instrument Serif", Georgia, serif;
@@ -64,7 +65,7 @@ section{margin:30px 0}
 .dep li{padding:8px 0;border-top:1px solid var(--line)}
 .facts{margin:4px 0 0;font-size:13.5px;color:var(--bone-2);overflow-wrap:anywhere}
 .st{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border:1px solid currentColor;display:inline-block;max-width:100%;white-space:normal}
-.st.op{color:var(--ok)}.st.pilot{color:var(--warn)}.st.ann{color:var(--amber-hi)}.st.unc{color:var(--crit)}
+.st.op{color:var(--ok)}.st.pilot{color:var(--warn)}.st.ann{color:var(--amber-hi)}.st.unc{color:var(--pink)}
 .key,.meta{font-size:var(--fs-meta);color:var(--bone-3)}
 /* Controls share one size; captions above them are the mono caption role. */
 button,input,select,textarea{font-family:inherit}
@@ -113,6 +114,11 @@ table.dir td:first-child{white-space:nowrap}
 /* Robot head with a reviewed full-body image and the maker's order link (tools/robot-presentation.json, 23 Nov 2026).
    The image is a real cutout with alpha: no white box, no blend modes; contain keeps its proportions. */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.robot-title{color:var(--amber-hi)}
+.robot-title em,.robot-title em a{color:#fff}
+.robot-profile .kicker,.robot-profile > section > h2{color:var(--neon)}
+.robot-profile > section > h2,.robot-profile .links a{border-color:color-mix(in srgb,var(--neon) 36%,transparent)}
+.robot-profile .links a:hover,.robot-profile .links a:focus-visible{color:var(--neon);border-color:var(--neon)}
 .robot-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,56px);align-items:center;margin:0 0 8px}
 .robot-head-text{min-width:0}
 .robot-figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px clamp(18px,3vw,32px) 12px;background:radial-gradient(closest-side,color-mix(in srgb,var(--bone) 7%,transparent),transparent);}

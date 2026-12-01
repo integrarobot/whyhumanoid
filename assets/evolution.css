@@ -1,8 +1,8 @@
 /* Evolution charts (Javier, 24 Nov 2026): the seven section charts and the home carousel (tools/evolution-view.mjs).
    Plain HTML marks: bars, points and axes keep a legible size at every width. Colours: amber accent for single
-   series; deployment stages a validated three-step amber ramp plus an outline for "announced" (not evidence of work);
+   series; deployment stages use amber, pink for unconfirmed, and an outline for announced;
    report publishers the first three categorical slots, validated all-pairs on the dark surface. */
-.evo{--ec:var(--amber,#F0A23B);--st-op:#ffcc80;--st-pilot:#cf8526;--st-unc:#7f6a55;--p1:#3987e5;--p2:#d95926;--p3:#199e70;--ph:clamp(200px,32vw,280px);--ph2:200px;--surf:var(--ink-1,#111316);color:var(--bone,#EAE6DD)}
+.evo{--ec:var(--amber,#F0A23B);--st-op:#ffcc80;--st-pilot:#cf8526;--st-unc:var(--pink,#FF65C5);--p1:#3987e5;--p2:#d95926;--p3:#199e70;--ph:clamp(200px,32vw,280px);--ph2:200px;--surf:var(--ink-1,#111316);color:var(--bone,#EAE6DD)}
 .evo .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .evo .lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-3);margin:0}
 .evo .lbl.hi{color:var(--bone)}
