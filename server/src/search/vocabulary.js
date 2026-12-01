@@ -58,6 +58,10 @@ for (const [name, ...keys] of COUNTRY_LIST) {
   for (const k of keys) COUNTRY.set(k, slug);
 }
 
+// Every recorded spelling of a country (normalised) with its vocabulary slug, for geographic search.
+export const COUNTRY_KEYS = Object.freeze([...COUNTRY]);
+export const COUNTRY_SLUGS = Object.freeze(Object.keys(COUNTRY_NAME));
+
 export function tagLabel(tag) {
   const [facet, value] = tag.split(':');
   const table = { sector: SECTORS, task: TASKS, status: STATUS, type: TYPES, platform: PLATFORMS, hq: COUNTRY_NAME, site: COUNTRY_NAME }[facet];

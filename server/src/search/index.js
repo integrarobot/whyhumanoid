@@ -5,7 +5,8 @@
 
 import { DATASETS, DATASETS_BY_ID, publicRowLimit, publicRowSql, publicValuesSql } from '../datasets.js';
 import { norm, normMap, likeEscape } from './normalize.js';
-import { FACETS, FACET_LABELS, SYNONYMS, STOPWORDS, isKnownTag, tagLabel, tagsFor } from './vocabulary.js';
+import { COUNTRY_KEYS, FACETS, FACET_LABELS, SYNONYMS, STOPWORDS, isKnownTag, tagLabel, tagsFor } from './vocabulary.js';
+import { GEO_ALIASES, REGIONS, geoReasons, integratorInRegion, regionTagSql, reportRegions } from './geo.js';
 import { STATUS_LABELS } from '../public/projection.js';
 import { REPORTS_CATEGORY, matchesTerms, reportSearchDocs } from '../reports/search.js';
 import { readerValues } from './display.js';
@@ -182,9 +183,20 @@ export function searchStatements(db, { rowsOf, config, projection = null }) {
 
 // Query words, phrases first: "estados unidos" and "material handling" stay together. Each term carries its
 // alternatives (the word itself and the vocabulary terms it means).
+// A region word or phrase (server/src/search/geo.js) becomes a geographic term: it matches recorded geography only,
+// never the text of a row, so it carries no text alternatives.
 export function parseQuery(q) {
   let text = norm(String(q ?? '').slice(0, 200));
   const terms = [];
+  const geoPhrases = [...GEO_ALIASES.keys()].sort((a, b) => b.split(' ').length - a.split(' ').length || b.length - a.length);
+  for (const alias of geoPhrases) {
+    const re = new RegExp(`(^| )${alias}( |$)`);
+    while (re.test(text)) {
+      const region = GEO_ALIASES.get(alias);
+      if (!terms.some((t) => t.geo === region)) terms.push({ word: alias, alts: [], geo: region });
+      text = text.replace(re, ' ');
+    }
+  }
   for (const phrase of [...SYNONYMS.keys()].filter((k) => k.includes(' ')).sort((a, b) => b.length - a.length)) {
     const re = new RegExp(`(^| )${phrase}( |$)`);
     if (re.test(text)) { terms.push({ word: phrase, alts: [phrase, ...SYNONYMS.get(phrase)] }); text = text.replace(re, ' '); }
@@ -267,7 +279,13 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     where.push(`(dataset NOT IN (${gated.map(() => '?').join(', ')}) OR (dataset IN (${listed.map(() => '?').join(', ')}) AND row_id IN (SELECT row_id FROM premium_rows WHERE premium_rows.dataset = search_docs.dataset AND visibility = 'customer' AND preview_data IS NOT NULL)))`);
     params.push(...gated, ...listed);
   }
-  for (const t of terms) {
+  // Geographic terms: the integrators whose stated service coverage is in the region (free, the same in both scopes).
+  const geoTerms = terms.filter((t) => t.geo);
+  const textTerms = terms.filter((t) => !t.geo);
+  let integratorRows = [];
+  if (geoTerms.length) integratorRows = ((await db.prepare("SELECT row_id, data FROM premium_rows WHERE dataset = 'integrators' AND visibility = 'customer'").all()).results ?? []).map((r) => ({ id: r.row_id, data: JSON.parse(r.data) }));
+  for (const g of geoTerms) where.push(regionTagSql(g.geo, integratorRows.filter((r) => integratorInRegion(r.data, g.geo)).map((r) => r.id)));
+  for (const t of textTerms) {
     where.push(`(${t.alts.map(() => "haystack LIKE ? ESCAPE '\\'").join(' OR ')})`);
     // Words match from their start ("tend" finds "tending", not "attending"); words of up to 3 characters match whole.
     params.push(...t.alts.map((a) => (a.length <= 3 ? `% ${likeEscape(a)} %` : `% ${likeEscape(a)}%`)));
@@ -278,7 +296,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     .all();
   // Reports documents join before any filter, count, facet, snippet or page is computed: they are free and the same
   // for both scopes, so they pass the access matrix as they are.
-  const results = [...fromDb, ...reportSearchDocs().filter((doc) => matchesTerms(doc, terms))];
+  const results = [...fromDb, ...reportSearchDocs().filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo)))];
 
   // Filters: categories and tags. Within one facet any chosen value matches; across facets all must match.
   const byFacet = new Map();
@@ -324,6 +342,10 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   for (const doc of slice) if (doc.dataset === 'reports') dataOf.set(`reports|${doc.row_id}`, doc.data);
   const out = slice.map((doc) => {
     const data = readerValues(doc.dataset, dataOf.get(`${doc.dataset}|${doc.row_id}`));
+    // Why a geographic term matched: the recorded field and value, with its region.
+    const geography = geoTerms.flatMap((g) => geoReasons(doc, g.geo, { data: dataOf.get(`${doc.dataset}|${doc.row_id}`), tagLabel }));
+    let snip = data ? snippet(doc.dataset, data, textTerms, doc.tags.split('|').filter(isKnownTag).map((t) => [FACET_LABELS[t.split(':')[0]], tagLabel(t)])) : null;
+    if (geography.length && (!snip || !snip.marks.length)) snip = { field: 'geography', label: geography[0].basis, text: geography.map((x) => `${x.value} (${x.region})`).filter((v, i, a) => a.indexOf(v) === i).join(' · '), marks: [] };
     return {
       category: doc.dataset,
       category_title: CATEGORY_BY_ID.get(doc.dataset).title,
@@ -334,7 +356,8 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
       // Only tags of the current vocabulary: an index written before a vocabulary change (the E0-E5 codes, 27 Nov 2026)
       // may still hold retired tags until the next import.
       tags: doc.tags.split('|').filter(isKnownTag).map((t) => ({ id: t, label: tagLabel(t), facet: FACET_LABELS[t.split(':')[0]] })),
-      snippet: data ? snippet(doc.dataset, data, terms, doc.tags.split('|').filter(isKnownTag).map((t) => [FACET_LABELS[t.split(':')[0]], tagLabel(t)])) : null,
+      snippet: snip,
+      ...(geography.length ? { geography } : {}),
       ...(doc.dataset === 'humanoids' ? { verification: verificationForRow(dataOf.get(`${doc.dataset}|${doc.row_id}`) ?? {}) } : {}),
     };
   });
@@ -342,6 +365,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     scope,
     query: String(q ?? ''),
     terms: terms.map((t) => t.word),
+    ...(geoTerms.length ? { regions: geoTerms.map((g) => ({ term: g.word, region: g.geo, label: REGIONS[g.geo], basis: 'Recorded company country, deployment country, provider service coverage or report geography (UN M49; European Union: 27 member states)' })) } : {}),
     total,
     page: p,
     pages,

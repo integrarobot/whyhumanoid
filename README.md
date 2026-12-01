@@ -86,7 +86,8 @@ data/                      humanoids-catalogue.json, humanoids-catalogue.csv, ma
 tools/                     export-humanoids.mjs, build-site.mjs, verify-site.mjs, check-public.mjs
 app/                       premium app served at whyhumanoid.com/app/, built from server/public by tools/build-app.mjs
 server/src/relations/      Deployments-robot-company relations, rebuilt by every import (graph.js)
-server/src/search/         global search and common tags, rebuilt by every import (index.js, vocabulary.js)
+server/src/search/         global search and common tags, rebuilt by every import (index.js, vocabulary.js); regions in
+                           English and Spanish resolved at query time over recorded geography (geo.js: UN M49, EU-27)
 data/evolution/charts.json the seven evolution charts (section pages and home carousel), from public snapshots and
                            the reviewed dates of tools/evolution-review.json (tools/export-evolution.mjs)
 tools/relations-aliases.json  reviewed aliases: public maker and robot model names only
