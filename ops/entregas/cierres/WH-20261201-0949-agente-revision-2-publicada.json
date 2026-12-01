@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261201-0949-agente-revision-2-publicada",
+  "tarea": "Incorporar y publicar las mejoras de AGENTE en la web y la guía de informes",
+  "origen": "Javier, autorización directa tras revisar el AI operating system",
+  "fecha": "2026-12-01T09:49:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Publicados el enfoque empresarial, los seis resultados por etapa y el recorrido Goal, Context, Tools, Tests, Coordination, Outcomes.",
+    "Contexto compartido, coordinación entre personas, sistemas y agentes, y retorno visible y navegable de resultados al contexto y al objetivo.",
+    "Guía de informes revisión 2: fuentes, vigencia y responsables, mapas de conocimiento y trabajo, señales, derechos de decisión, coste por tarea aceptada y aprendizaje revisado.",
+    "Conservadas las seis etapas, los colores amarillo, verde y blanco y los 138 casos actuales; plantilla local de informes actualizada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "AGENTE publicado",
+      "url": "https://whyhumanoid.com/deployments/#agente"
+    },
+    {
+      "etiqueta": "PR de implementación fusionada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/305"
+    },
+    {
+      "etiqueta": "CI correcta del head revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46608276795"
+    },
+    {
+      "etiqueta": "Despliegue Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46609880402"
+    },
+    {
+      "etiqueta": "Guía vigente en main",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/agente-robot-integration.md"
+    }
+  ],
+  "despliegue": [
+    "PR 305 fusionada en 787bda9d75579977496d55376cde211862ab0ec8 tras CI success en 69121470431aff88df06bb802bb7428cae0c3000.",
+    "Pages 46609880402 completado con success para ese merge.",
+    "Producción comprobada en Chrome aislado a 320, 390, 768, 1024 y 1440 px."
+  ],
+  "verificaciones": [
+    "Build, build --check, portada, verify-site y guardia de datos públicos correctos.",
+    "Sección completa de casos idéntica a main antes de publicar: 138 casos, SHA-256 504d569bd81edd4d6e508c052ccd6a14c5058611640a82543c9e3b38103f3824.",
+    "Producción: seis salidas, seis etiquetas del recorrido y colores computados amarillo, verde, blanco repetidos; sin desbordamientos ni errores de scripts.",
+    "Retornos al contexto y al objetivo funcionales con teclado, con los destinos visibles bajo la cabecera fija en los cinco tamaños. Capturas revisadas.",
+    "Guía revisión 2 de main idéntica al contenido revisado: SHA-256 bbcfd776a1a3c1ff9bc7dc5d60374189986d0ad308f3ffacf8ddf410b57af9a6.",
+    "Sin cambios de datos, backend, precios, plazos ni flujo de pedidos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Aplicar la revisión 2 de AGENTE a futuros Robot integration diagnostic bajo el procedimiento existente."
+}
