@@ -6,6 +6,7 @@
 // Content comes from tools/wiki-model.mjs (validated). Text is escaped; the only markup a source may carry is the
 // explicit [[slug|label]] concept link, resolved at build time.
 
+import { ANATOMY_WIKI_SLUGS, anatomyBacklink } from './anatomy-view.mjs';
 import { WIKI_BASE, WIKI_CATEGORIES, articlePath, categoriesOf, categoryPath, plainText, safeUrl } from './wiki-model.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -84,7 +85,7 @@ ${crumbs([[WIKI_BASE, 'Wiki'], [null, a.title]])}
 ${infobox}
 ${lead}
 ${sections}
-${seeAlso}
+${ANATOMY_WIKI_SLUGS.includes(a.slug) ? `${anatomyBacklink()}\n` : ''}${seeAlso}
 ${refs}
 ${categories}
 <p class="wiki-date">Content checked ${esc(a.reviewedOn)}. General technical explanation with its own sources; catalogue records are in <a href="/components/">Components</a> and <a href="/humanoids/">Humanoids</a>.</p>

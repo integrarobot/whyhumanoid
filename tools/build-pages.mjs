@@ -778,7 +778,8 @@ ${serviceHtml(c.service)}`;
   return catPage(c, model, body, `Components: the building blocks of embodied intelligence. All ${cm.total} tactile sensing products and related software listed free with maker, status, sensing approach, what they measure and main source; full technical passports with the data subscription.`, {
     title: 'Components: the building blocks of embodied intelligence · Why Humanoid?',
     head: componentsHead(),
-    tail: componentsTail(),
+    // The anatomy section (tools/anatomy-view.mjs): a module that loads three.js only on this page.
+    tail: `${componentsTail()}\n<script type="module" src="/assets/anatomy.js?v=${assetVersion('assets/anatomy.js')}"></script>`,
     wide: true,
   });
 }
