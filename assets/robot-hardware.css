@@ -1,0 +1,23 @@
+/* Internal hardware on humanoid robot pages (tools/robot-hardware-view.mjs). Layout only, on the shared tokens of
+   assets/pages.css: black surfaces, amber and bone; no seals, scores or motion. Long names and URLs wrap. */
+.hw{scroll-margin-top:100px;min-width:0}
+.hw-intro{color:var(--bone-2);max-width:88ch}
+.hw-empty{color:var(--bone-2);max-width:88ch;border-left:2px solid var(--line-2);padding-left:12px}
+.hw-group{margin:16px 0}
+.hw-group h3{font:600 15px/1.3 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--bone);margin:0 0 8px}
+.hw-facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px}
+.hw-fact{border:1px solid var(--line-2);border-top:3px solid var(--amber-hi);background:var(--ink-1);padding:14px;min-width:0;scroll-margin-top:100px}
+.hw-fact:target{outline:2px solid var(--amber-hi);outline-offset:2px}
+.hw-not_documented,.hw-not_applicable{border-top-color:var(--line-2)}
+.hw-claim{margin:0 0 10px;color:var(--bone);overflow-wrap:anywhere}
+.hw-aspect{display:inline-block;font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--amber-hi);border:1px solid var(--amber);padding:2px 6px;margin-right:6px}
+.hw-kv{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 12px;margin:0 0 8px;font-size:13.5px}
+.hw-kv dt{color:var(--bone-3)}
+.hw-kv dd{margin:0;color:var(--bone);overflow-wrap:anywhere}
+@media (max-width:520px){.hw-kv{grid-template-columns:minmax(0,1fr);gap:2px}.hw-kv dd{margin-bottom:6px}}
+.hw-na{color:var(--bone-3);font-style:italic}
+.hw-dim{color:var(--bone-3)}
+.hw-src{font-size:12.5px;color:var(--bone-3);margin:0;padding-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.hw-src a{color:var(--bone)}
+.hw-components{margin-top:16px;scroll-margin-top:100px}
+.hw-components h3{font:600 15px/1.3 var(--f-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--bone);margin:0 0 8px}

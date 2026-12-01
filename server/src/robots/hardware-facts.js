@@ -57,7 +57,17 @@ const PARTIAL_DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/;
 const PRIVATE = /docs\.google\.com|drive\.google\.com|\/spreadsheets\/d\/|mailto:|@[a-z0-9-]+\.[a-z]{2,}/i;
 const text = (v) => (v === null || v === undefined ? '' : String(v).trim());
 const own = (vocab, key) => typeof key === 'string' && Object.hasOwn(vocab, key);
-const validDay = (s) => ISO_DAY.test(s) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+// A real calendar day (never throws): 2026-99-01 and 2026-02-30 are refused, not crashed on.
+const realDay = (y, m, d) => { const t = Date.UTC(y, m - 1, d); if (!Number.isFinite(t)) return false; const x = new Date(t); return x.getUTCFullYear() === y && x.getUTCMonth() === m - 1 && x.getUTCDate() === d; };
+export const validDay = (s) => { const m = ISO_DAY.exec(String(s)) && String(s).split('-').map(Number); return Boolean(m) && realDay(m[0], m[1], m[2]); };
+// YYYY, YYYY-MM or YYYY-MM-DD, each part real.
+export const validPartialDate = (s) => {
+  if (!PARTIAL_DATE.test(String(s))) return false;
+  const [y, m, d] = String(s).split('-').map(Number);
+  if (y < 1900 || y > 2100) return false;
+  if (m !== undefined && (m < 1 || m > 12)) return false;
+  return d === undefined || realDay(y, m, d);
+};
 const sameUrl = (a, b) => String(a).replace(/[#?].*$/, '').replace(/\/$/, '').toLowerCase() === String(b).replace(/[#?].*$/, '').replace(/\/$/, '').toLowerCase();
 export function safeUrl(value) {
   let u;
@@ -98,7 +108,7 @@ export function hardwareFactProblems(rows, { robots, components, relations }) {
     ids.add(r.fact_id);
     if (!own(REVIEW_STATUSES, r.review_status)) { p(`${at}: review_status "${r.review_status}" is not in the vocabulary`); continue; }
     if (r.review_status !== 'published') continue; // kept in the workbook, never read further
-    for (const f of ['robot_model_id', 'robot_recorded', 'configuration_kind', 'subsystem', 'hardware_aspect', 'fact_status', 'statement', 'source_url', 'source_locator', 'checked_at']) if (!r[f]) p(`${at}: ${f} is required`);
+    for (const f of ['robot_model_id', 'robot_recorded', 'configuration_kind', 'subsystem', 'hardware_aspect', 'fact_status', 'statement', 'source_url', 'source_locator', 'checked_at', 'limitations']) if (!r[f]) p(`${at}: ${f} is required`);
     const robot = robots.get(r.robot_model_id);
     if (r.robot_model_id && !/^\d+$/.test(r.robot_model_id)) p(`${at}: robot_model_id must be a Humanoids catalogue id`);
     else if (r.robot_model_id && !robot) p(`${at}: no robot ${r.robot_model_id} in the Humanoids catalogue`);
@@ -122,7 +132,14 @@ export function hardwareFactProblems(rows, { robots, components, relations }) {
       if (!RELATION_ID.test(r.relation_id)) p(`${at}: a component_id needs the relation_id (CRR-000) of its published Component Robot Relation`);
       else if (!rel) p(`${at}: no published Component Robot Relation ${r.relation_id}`);
       else if (String(rel.robot_model_id) !== r.robot_model_id || rel.component_id !== r.component_id) p(`${at}: relation ${r.relation_id} is ${rel.component_id} on robot ${rel.robot_model_id}, not ${r.component_id} on robot ${r.robot_model_id}`);
-      else if (rel.configuration_kind && rel.configuration_kind !== r.configuration_kind) p(`${at}: configuration_kind ${r.configuration_kind} differs from relation ${r.relation_id} (${rel.configuration_kind})`);
+      else {
+        // The fact and its relation describe the same scope: configuration, robot version and subsystem, as written.
+        // A relation for another generation or another joint cannot stand behind this fact; unknown stays unknown.
+        const scope = (v) => text(v);
+        if (scope(rel.configuration_kind) !== r.configuration_kind) p(`${at}: configuration_kind ${r.configuration_kind} differs from relation ${r.relation_id} (${scope(rel.configuration_kind) || 'blank'})`);
+        if (scope(rel.robot_version) !== r.robot_version) p(`${at}: robot_version "${r.robot_version}" differs from relation ${r.relation_id} ("${scope(rel.robot_version)}")`);
+        if (scope(rel.joint_or_subsystem) !== r.subsystem) p(`${at}: subsystem "${r.subsystem}" differs from relation ${r.relation_id} ("${scope(rel.joint_or_subsystem)}")`);
+      }
     } else if (r.relation_id) p(`${at}: relation_id without the component_id it links`);
     if (r.source_url) {
       if (!safeUrl(r.source_url)) p(`${at}: source_url must be one https link without credentials or markup`);
@@ -131,9 +148,9 @@ export function hardwareFactProblems(rows, { robots, components, relations }) {
       if (c && [c.main_source_url, ...String(c.sources ?? '').split(/\s+/)].filter((u) => /^https?:\/\//.test(u ?? '')).some((u) => sameUrl(u, r.source_url))) p(`${at}: ${r.source_url} is the part's own product or listing page, not evidence of its use on this robot`);
     }
     if (r.checked_at && !validDay(r.checked_at)) p(`${at}: checked_at must be YYYY-MM-DD`);
-    if (r.source_date && !PARTIAL_DATE.test(r.source_date)) p(`${at}: source_date must be YYYY, YYYY-MM or YYYY-MM-DD`);
+    if (r.source_date && !validPartialDate(r.source_date)) p(`${at}: source_date must be a real YYYY, YYYY-MM or YYYY-MM-DD`);
     for (const f of ['robot_version', 'subsystem', 'statement', 'named_part', 'source_locator', 'limitations']) if (/[<>]/.test(r[f])) p(`${at}: ${f} must be plain text`);
-    if (r.statement.length > 400) p(`${at}: statement is longer than 400 characters; split it into atomic facts`);
+    if ((r.statement ?? '').length > 400) p(`${at}: statement is longer than 400 characters; split it into atomic facts`);
     if (PRIVATE.test(Object.values(r).join(' '))) p(`${at}: holds a private link or contact`);
   }
   // One fact per robot, version, configuration, subsystem, aspect and part: a repeated claim is one row with its sources.

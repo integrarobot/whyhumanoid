@@ -1,0 +1,16 @@
+{
+ "title": "Robot Hardware Facts",
+ "version": 1,
+ "note": "Sourced statements about the internal hardware of humanoid robots (actuators, motors, transmissions, encoders, bearings), each scoped to one robot, version, configuration and subsystem, with its source, locator and review date. A checked source is not an independent engineering test, and a fact about one robot or version does not apply to another. Free.",
+ "exported_at": "2026-12-01T14:59:44.142Z",
+ "source": {
+  "tab": "Robot Hardware Facts",
+  "present": false
+ },
+ "counts": {
+  "facts": 0,
+  "robots": 0,
+  "linked_components": 0
+ },
+ "facts": []
+}
