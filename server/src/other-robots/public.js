@@ -1,7 +1,8 @@
 // Structured Other Robots is the reviewed public snapshot, not another D1 table. Only this fixed site resource is
 // fetched. Validate the complete shape, source boundaries, references, counts and content hash before returning it.
 import { HttpError } from '../http.js';
-import { snapshotProblems } from './atlas.js';
+import { snapshotContent, snapshotShapeProblems } from './contract.js';
+import { sha256Hex } from '../crypto.js';
 
 export const OTHER_ROBOTS_PATH = '/data/other-robots/atlas.json';
 export const OTHER_ROBOTS_API_PATH = '/v1/atlases/other-robots';
@@ -42,7 +43,7 @@ export async function readPublicOtherRobots(fetchPublic, { timeoutMs = ATLAS_TIM
     let offset = 0;
     for (const chunk of chunks) { body.set(chunk, offset); offset += chunk.byteLength; }
     const atlas = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(body));
-    if (snapshotProblems(atlas).length) throw new Error('invalid public snapshot');
+    if (snapshotShapeProblems(atlas).length || await sha256Hex(JSON.stringify(snapshotContent(atlas))) !== atlas.content_sha256) throw new Error('invalid public snapshot');
     return atlas;
   };
   try {
