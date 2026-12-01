@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261201-1515-maestro-conciliacion-publicacion-pendien",
+  "tarea": "Conciliar el maestro completo con la web y API/MCP y publicar diferencias verificadas sin repetir cargas anteriores.",
+  "origen": "Tarea diaria de Codex, alcance corregido por Javier el 30/11/2026.",
+  "fecha": "2026-12-01T15:15:51+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Leídas 27 pestañas visibles y excluidos cuatro archivos ocultos; cabeceras nativas contrastadas y fecha de modificación estable al terminar.",
+    "Detectadas catorce altas de Components ausentes de los 52 productos publicados. Preparado candidato local de 66, con las 52 filas anteriores idénticas y PX-6AX conservado. No se convierte la ausencia del maestro en una baja.",
+    "Detectado AA-Robotics-Sim ya publicado en el Atlas, pero ausente del backend: un benchmark y 307 observaciones. Los 25 benchmarks y 2350 resultados previos coinciden campo a campo.",
+    "Candidato local con páginas, cobertura, navegación y gráfico regenerados. Corregido el falso positivo de la guardia de campos reservados: las dos instantáneas gratuitas de Integrators se reconocen como entradas públicas previas. Ninguna regla de acceso cambia."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Components publicado, sin estas catorce altas todavía",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "AA-Robotics-Sim ya publicado en web",
+      "url": "https://whyhumanoid.com/benchmarks/aa-robotics-sim/"
+    },
+    {
+      "etiqueta": "Base revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/fc8161eccdc1d99446dbb4dd0ebad062399b3339"
+    }
+  ],
+  "despliegue": [
+    "No aplica: publicación bloqueada. No hay PR, CI, merge, Pages ni importación nuevos; tampoco se escribe el maestro."
+  ],
+  "verificaciones": [
+    "89333 campos comunes de 16 tablas de API/MCP comparados, paginación agotada. Tres diferencias son resultados de GOOGLEFINANCE en Humanoids y no desencadenan importación editorial.",
+    "Atlas MCP de Datasets, Benchmarks, Reports e Integrators idénticos a main; Software H:W, Simulators, evidencia de Integrators, Safety y verificación coinciden con la exportación. Las 98 tesis coinciden.",
+    "Candidato local: 52 filas de Components conservadas exactamente, catorce añadidas y catorce fichas presentes. Páginas y sitio generados actuales, proyección pública válida y trece pruebas de relaciones/evolución correctas.",
+    "Guardia de valores reservados correcta: 2203 valores de 230 evidencias, 65 productos fuente y un software relacionado. Se conserva explicación del falso positivo previo y sus instantáneas públicas independientes.",
+    "Las consultas HTTP directas del entorno devuelven 403; no se atribuye caída a la web. El detalle de suscriptor y la cuota actual no se han podido comprobar. Ninguna importación activa o en cola en el corte."
+  ],
+  "pendientes": [
+    "La sesión existente de Claude no es accesible: el kernel de CUA falla al iniciar por la interpretación del signo de interrogación de la carpeta como patrón glob.",
+    "El conector GitHub rechaza crear la rama con 403 Resource not accessible by integration. Candidato y cierre quedan locales, pendientes de registrar por PR.",
+    "Revisar el candidato exacto con Claude; CI, merge y Pages; importaciones acotadas con cuota y cola recién comprobadas; relectura independiente de altas, búsqueda y detalle autorizado."
+  ],
+  "siguiente_accion": "Codex reintenta la coordinación autorizada cuando vuelva a estar disponible la sesión existente de Claude. Claude publica las catorce altas sin bajas y sincroniza bm-aa-robotics-sim mediante los alcances por ID vigentes; Codex verifica. No hacen falta nuevas celdas ni reescribir los datos del maestro."
+}
