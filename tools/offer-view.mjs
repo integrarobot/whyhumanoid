@@ -20,7 +20,7 @@ export const subscriptionAction = () => (LIVE_SALES_OPEN
   : '<span class="op-soon">New subscriptions open soon</span> <a class="op-link" href="/subscribe/">What the subscription includes</a>');
 
 // `focus`: 'deployments' or 'components' names the report that goes with the page; null shows both.
-export function offerHtml({ focus = null, heading = 'Two ways to go further', level = 2, id = 'offer' } = {}) {
+export function offerHtml({ focus = null, heading = 'Two ways to go further', level = 2, id = 'offer', showTrialNote = true } = {}) {
   const reports = SERVICES.filter((s) => !focus || s.category === focus);
   const h = `h${level}`;
   return `<section class="offer" id="${esc(id)}" aria-labelledby="${esc(id)}-h">
@@ -29,7 +29,7 @@ export function offerHtml({ focus = null, heading = 'Two ways to go further', le
 <article class="op op-data" aria-labelledby="${esc(id)}-a">
 <p class="op-k">Full data access</p>
 <h3 class="op-t" id="${esc(id)}-a">One subscription. The full catalogue, for you and your agents.</h3>
-<p class="op-price"><b>US$100</b> per year <span>billed annually · no free trial</span></p>
+<p class="op-price"><b>US$100</b> per year <span>billed annually${showTrialNote ? ' · no free trial' : ''}</span></p>
 <ul class="op-list">
 <li>Complete <a href="/deployments/">Deployments</a>: every case with its sites, tasks, timeline, metrics, claims and evidence.</li>
 <li>Complete <a href="/components/">Components</a>: full technical passports, side-by-side comparison and technical filters.</li>
