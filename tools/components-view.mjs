@@ -32,6 +32,10 @@ export function componentsModel() {
   for (const rel of cfg.related) if (!publicIds.has(rel.from) || !publicIds.has(rel.to)) throw new Error(`tools/components-makers.json: related ${rel.from} -> ${rel.to} is not between public rows`);
   for (const id of publicIds) if (![...coverage.ids.products, ...coverage.ids.software].includes(id)) throw new Error(`coverage.json does not list public row ${id}`);
   const meta = index.find((t) => t.id === 'hardware');
+  // An ID-scoped addition keeps the earlier rows and their snapshot. Its new products have their own dated export.
+  const productSnapshots = Object.fromEntries((meta?.additions ?? []).flatMap((a) => a.ids.map((id) => [id, a.snapshot])));
+  const coverageSnapshot = [coverage.snapshot.exported_at, ...(coverage.snapshot.additions ?? []).map((a) => a.exported_at)]
+    .filter((date) => Number.isFinite(Date.parse(date))).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
   // Mechanical classification and documented robot relations (30 Nov 2026, tools/export-component-links.mjs), once
   // published: the public facets join each classified product; a product without a row stays unclassified.
   const classification = existsSync(new URL('data/components/classification.json', root)) ? read('data/components/classification.json') : null;
@@ -39,7 +43,7 @@ export function componentsModel() {
   const facets = new Map((classification?.rows ?? []).map((r) => [r.component_id, r]));
   for (const id of facets.keys()) if (!products.some((p) => p.component_id === id)) throw new Error(`classification.json classifies ${id}, which is not a public product`);
   for (const r of products) if (facets.has(r.component_id)) Object.assign(r, { product_type: facets.get(r.component_id).product_type, transmission_mechanism: facets.get(r.component_id).transmission_mechanism, output_motion: facets.get(r.component_id).output_motion });
-  return { products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
+  return { products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, productSnapshots, coverageSnapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
 }
 const labelOf = (cm, facet, id) => cm.linkVocab?.[facet]?.find((v) => v.id === id)?.label ?? String(id ?? '').replace(/_/g, ' ');
 // The documented relations of one product, or of one robot (catalogue id), as published.
@@ -293,7 +297,7 @@ function softwareSection(cm) {
 function method(cm) {
   const n = cm.coverage.counts;
   return `<section class="atlas-sec atlas-method" id="method" aria-labelledby="m-h">
-<div class="sec-h"><h2 id="m-h">Coverage and method</h2><p>Data as of ${esc(fmtDay(cm.coverage.snapshot.exported_at))}: ${n.products} physical products and ${n.software} related software in the Components table, with ${n.references} reference entries.</p></div>
+<div class="sec-h"><h2 id="m-h">Coverage and method</h2><p>Data as of ${esc(fmtDay(cm.coverageSnapshot ?? cm.coverage.snapshot.exported_at))}: ${n.products} physical products and ${n.software} related software in the Components table, with ${n.references} reference entries.</p></div>
 <div class="cols">
 <div><h3>What the records are</h3><ul class="fine">
 <li>One product, model or version per record. A family entry that spans several models keeps each figure with the model it names, and is flagged as varying.</li>
@@ -359,7 +363,7 @@ ${sw ? '' : componentRobotsSection(cm, r.component_id)}
 <aside class="pp-lockbox" aria-label="Full passport"><p><b>Public summary.</b> The full technical passport of ${esc(r.name)} (every specification with its conditions and units, interfaces and software, prices and BOM estimates with currency and date, papers, users, advantages and drawbacks, uncertainties and the source of every field) comes with the data subscription. Subscribers see it on this page after signing in.</p><p><a class="btn" href="/subscribe/">See the subscription</a> <a href="/app/">Sign in</a></p></aside>
 ${related.length ? `<section class="pp-sec"><h2>Related</h2><ul class="rel">${related.join('')}</ul></section>` : ''}
 <p class="pp-acts">${sw ? '' : `<a href="/components/?cmp=${esc(r.component_id)}#compare">Compare with other products</a> · `}<a href="/components/">All components</a></p>
-<p class="meta">Component ID ${esc(r.component_id)} · snapshot ${esc(fmtDay(cm.snapshot))}.</p>
+<p class="meta">Component ID ${esc(r.component_id)} · snapshot ${esc(fmtDay(cm.productSnapshots?.[r.component_id] ?? cm.snapshot))}.</p>
 </div>`;
 }
 
