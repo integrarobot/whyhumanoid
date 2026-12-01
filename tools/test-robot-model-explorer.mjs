@@ -55,8 +55,11 @@ test('generated block: a first-party card, no iframe in the HTML, allowlisted op
   assert.equal((html.match(new RegExp(`id="${EXPLORER_ANCHOR}"`, 'g')) ?? []).length, 1);
   for (const [path, out] of files) if (path.endsWith('.html')) assert.ok(!/<iframe/i.test(out), `${path}: no iframe in static HTML`);
   assert.ok(!/src="https:\/\/codepawl/.test(html), 'nothing from the viewer host loads with the page');
-  assert.match(section, /<button type="button" class="primary" data-rme-open aria-controls="rme-stage" aria-expanded="false">Open 3D explorer<\/button>/);
-  assert.match(section, /data-rme-stage hidden/);
+  assert.doesNotMatch(section, /data-rme-open|Open 3D explorer|opens on request|loads only when/, 'no initial gate (Javier: show the robots directly)');
+  assert.match(section, /data-rme-stage hidden>/, 'the stage is shown by the script at once, never by a click (hidden only without JavaScript)');
+  assert.match(section, /<button type="button" data-rme-hide aria-controls="rme-frame">Hide 3D explorer<\/button><button type="button" data-rme-show aria-controls="rme-frame" hidden>Show 3D explorer<\/button>/);
+  assert.match(section, /<button type="button" data-rme-retry hidden>Try again<\/button>/);
+  assert.match(section, /<div class="rme-frame" id="rme-frame" data-rme-frame><\/div>/);
   assert.match(section, /<div class="rme-pick" data-rme-js hidden>/, 'controls that need JavaScript are hidden without it');
   assert.match(section, /<noscript>/);
   assert.ok(section.includes(`<a href="${SPACE_URL}" data-rme-space target="_blank" rel="noopener noreferrer">Open on Hugging Face ↗</a>`));
@@ -80,7 +83,8 @@ test('copy: kinematics, not physics; counts and licences per model; limits; attr
   assert.match(t, /not a validated digital twin, a maker's performance figure or the configuration of any shipped robot/);
   assert.match(t, /\/components\/#anatomy|Anatomy of a humanoid/);
   assert.ok(section.includes('href="/components/#anatomy"'));
-  assert.match(t, /hosted by CodePawl on Hugging Face/);
+  assert.ok(t.includes('The explorer is hosted by CodePawl on Hugging Face. If it does not load, open it on Hugging Face.'));
+  assert.match(t, /Third-party viewer · hosted on Hugging Face/);
   assert.ok(t.includes('2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")'), 'original author credit kept');
   assert.doesNotMatch(t, /30 humanoids|digital twin of|validated model|crucial|emulation|Why Humanoid\? does not run|Codex|Claude/i);
   assert.ok(!section.includes('—'), 'no em dash');
@@ -116,6 +120,12 @@ test('client script: allowlisted hash only, no copied viewer code, no fake contr
   assert.match(js, /setAttribute\('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads'\)/);
   assert.match(js, /Explorer page opened for \$\{name\}\. If no model appears, open it on Hugging Face\./);
   assert.match(js, /function unload\(\) \{\n {4}attempt\+\+;/, 'every unload invalidates the attempt, so a late probe cannot revive the frame');
+  // Shown directly: started by the viewport, never by a click; the deadline starts inside load(), never at page start.
+  assert.match(js, /new IntersectionObserver\(/);
+  assert.match(js, /if \(!started && !hidden\) load\(\);/);
+  assert.doesNotMatch(js, /scrollIntoView|data-rme-open/, 'no page jump and no Open gate');
+  assert.ok(js.indexOf('timer = setTimeout') > js.indexOf('function load()') && js.indexOf('timer = setTimeout') < js.indexOf("select.addEventListener('change'"), 'the deadline is set only inside load()');
+  assert.equal((js.match(/\.focus\(\)/g) ?? []).length, 3, 'focus moves only after Hide, Show or Try again');
   assert.match(js, /if \(mine !== attempt \|\| !frame \|\| controller\.signal\.aborted\) return;/);
   // The rendered block with a different list keeps the same rules (nothing hard-coded in the markup).
   const d = clone();
