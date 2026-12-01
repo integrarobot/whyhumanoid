@@ -90,7 +90,7 @@ test('the route: import authentication, exactly {operation, dry_run}; mixed, SQL
 // only {operation, dry_run} and refuses any import input.
 test('workflow: schema-0007 builds only its own body and refuses mixed inputs; the default import path is unchanged', () => {
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007\]\n {8}default: import/);
+  assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007, schema-0008\]\n {8}default: import/);
   assert.match(wf, /if: \(inputs\.operation \|\| 'import'\) == 'import'\n {8}id: auth/, 'no Google token for the schema operation');
   assert.ok(wf.indexOf('/v1/admin/schema/deployment-history') < wf.indexOf('test -n "$GOOGLE_ACCESS_TOKEN"'));
   const lines = wf.split('\n');
@@ -121,7 +121,10 @@ test('workflow: schema-0007 builds only its own body and refuses mixed inputs; t
     assert.equal(r.status, 1, JSON.stringify(env));
     assert.equal(r.body, null);
   }
-  assert.equal(run({ OPERATION: 'schema-0008', SCOPE: 'all', DRY_RUN: 'false' }).status, 1);
+  // schema-0008 (x402 payments, server/src/x402/schema.js) builds the same kind of body; an unknown operation stops.
+  assert.deepEqual(run({ OPERATION: 'schema-0008', SCOPE: 'all', DRY_RUN: 'true' }).body, { operation: 'schema-0008', dry_run: true });
+  assert.equal(run({ OPERATION: 'schema-0008', SCOPE: 'deployments', DRY_RUN: 'false' }).status, 1);
+  assert.equal(run({ OPERATION: 'schema-0009', SCOPE: 'all', DRY_RUN: 'false' }).status, 1);
   // Default: the import body exactly as before (no operation field).
   for (const env of [{}, { OPERATION: 'import' }]) {
     const full = run({ ...env, SCOPE: 'all', DRY_RUN: 'false' });

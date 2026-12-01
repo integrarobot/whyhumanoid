@@ -23,7 +23,9 @@ const esbuild = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'esbui
 const out = staging ? 'worker.staging.js' : 'worker.dashboard.js';
 execFileSync(esbuild, [
   path(staging ? 'staging-entry.js' : 'dashboard-entry.js'),
-  '--bundle', '--format=esm', '--platform=browser', '--conditions=worker,browser', '--minify',
+  // x402 (1 Dec 2026): @x402/extensions imports Node's "url" (domainToASCII only). The deployed Workers run without
+  // nodejs_compat (deploy/prebuilt.toml), so "url" is replaced at build time by src/x402/url-shim.js.
+  '--bundle', '--format=esm', '--platform=browser', '--conditions=worker,browser', '--minify', `--alias:url=${path('../src/x402/url-shim.js')}`,
   `--outfile=${path(`../dist/${out}`)}`, '--log-level=warning',
 ], { stdio: 'inherit' });
 console.log(`built dist/${out}`);
