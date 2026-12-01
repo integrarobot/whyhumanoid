@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { OPERATOR_EMAIL, T0, TEST_ENROLL_CODE, operatorSignIn, setup, signIn } from './helpers.js';
 import { createAuthenticator } from './webauthn-authenticator.js';
 import { sha256Hex } from '../src/crypto.js';
+import { createOperatorMfa } from '../src/operator-mfa.js';
 
 const SELF = 'https://api.test';
 const RP_ORIGIN = 'https://whyhumanoid.com';
@@ -187,6 +188,7 @@ test('recovery: a new enrollment secret is a new generation; old passkeys and as
   const op = await operatorSignIn(ctx);
   const h = op.session;
   assert.equal((await ctx.call('GET', '/v1/ops/orders', { token: h })).status, 200);
+  const oldPending = await (await post(ctx, '/v1/ops/mfa/assert/options', h)).json();
   const NEW_CODE = 'rotated-enroll-code-test-only-0002';
   ctx.config.operatorEnrollCodeSha256 = await sha256Hex(NEW_CODE);
   assert.deepEqual(await err(await ctx.call('GET', '/v1/ops/orders', { token: h })), [403, 'operator_mfa_required'], 'old assertion ends');
@@ -207,4 +209,34 @@ test('recovery: a new enrollment secret is a new generation; old passkeys and as
   // Switching back to the old secret does not revive the old generation's spent grant.
   ctx.config.operatorEnrollCodeSha256 = await sha256Hex(TEST_ENROLL_CODE);
   assert.deepEqual(await err(await post(ctx, '/v1/ops/mfa/bootstrap/options', h, { code: TEST_ENROLL_CODE })), [409, 'bootstrap_used']);
+  assert.deepEqual(await err(await ctx.call('GET', '/v1/ops/orders', { token: h })), [403, 'operator_mfa_required'], 'old session assertion stays revoked after rollback');
+  assert.deepEqual(await err(await post(ctx, '/v1/ops/mfa/assert/options', h)), [403, 'operator_mfa_not_enrolled'], 'old key cannot start a fresh assertion after rollback');
+  assert.deepEqual(await err(await post(ctx, '/v1/ops/mfa/assert/verify', h, await op.authenticator.assert(oldPending, RP_ORIGIN))), [403, 'challenge_invalid'], 'pending pre-recovery assertion cannot complete after rollback');
+  assert.equal(Number((await ctx.db.prepare('SELECT COUNT(*) AS n FROM operator_passkeys WHERE credential_id = ? AND revoked_at IS NOT NULL').bind(op.authenticator.id).first()).n), 1, 'old key has a persistent tombstone');
+});
+
+test('completed recovery retires an old assertion even when its verification is in flight', async () => {
+  for (let round = 0; round < 3; round++) {
+    const ctx = await site(), op = await operatorSignIn(ctx);
+    const operator = { accountId: op.accountId, email: OPERATOR_EMAIL, sessionHash: await sha256Hex(op.session.cookie) };
+    const previous = createOperatorMfa({ db: ctx.db, config: { ...ctx.config } });
+    const pending = await previous.assertOptions(operator, T0);
+    const signed = await op.authenticator.assert(pending, RP_ORIGIN);
+    const code = `concurrent-recovery-test-code-${round}-0002`;
+    const recovered = createOperatorMfa({ db: ctx.db, config: { ...ctx.config, operatorEnrollCodeSha256: await sha256Hex(code) } });
+    const fresh = await createAuthenticator();
+    const registration = await fresh.register(await recovered.bootstrapOptions(operator, code, T0), RP_ORIGIN);
+    const [oldResult, recoveryResult] = await Promise.allSettled([
+      previous.assertVerify(operator, signed, T0), recovered.bootstrapVerify(operator, registration, T0),
+    ]);
+    assert.equal(recoveryResult.status, 'fulfilled');
+    assert.equal(recoveryResult.value.enrolled, true);
+    if (oldResult.status === 'rejected') assert.equal(oldResult.reason.status, 403);
+    // Whichever operation finished first, an old key or a late assertion cannot reopen the queue, even through an
+    // instance that still holds the old configuration. Revocation is durable, not a filter on the current secret.
+    await assert.rejects(() => previous.require(operator, T0), (e) => e.status === 403);
+    await assert.rejects(() => previous.assertOptions(operator, T0), (e) => e.status === 403);
+    assert.equal(Number((await ctx.db.prepare(`SELECT COUNT(*) AS n FROM operator_assertions a JOIN operator_passkeys p ON p.credential_id = a.credential_id
+      WHERE a.revoked_at IS NULL AND p.revoked_at IS NOT NULL`).first()).n), 0, 'no late active assertion is stored for a retired key');
+  }
 });

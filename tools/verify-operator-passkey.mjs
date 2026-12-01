@@ -40,7 +40,7 @@ for (const [w, h] of [[390, 844], [1366, 900]]) {
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   await signIn(page);
-  const { cdp, authenticatorId } = await authenticator(page);
+  let { cdp, authenticatorId } = await authenticator(page);
   await page.goto(`${BASE}/app/#ops`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
   if (w === 390) {
@@ -62,7 +62,7 @@ for (const [w, h] of [[390, 844], [1366, 900]]) {
     await page.click('#pk-enroll button[type=submit]');
     await page.waitForSelector('#pk-prompt [data-pk="go"]', { timeout: 10000 }).catch(() => {});
     check((await cdp.send('WebAuthn.getCredentials', { authenticatorId })).credentials.length === 1, `${w}: the passkey is registered on the authenticator`);
-    check(await page.evaluate(() => !JSON.stringify(localStorage).includes('code') && !document.body.innerHTML.includes('local-staging')), `${w}: the code is not kept in the page or storage`);
+    check(await page.evaluate((code) => !JSON.stringify(localStorage).includes(code) && !JSON.stringify(sessionStorage).includes(code) && !document.body.innerHTML.includes(code), CODE), `${w}: the code is not kept in the page or storage`);
   } else {
     // Another browser profile of the same operator: the passkey is copied to its authenticator (as a synced passkey).
     await cdp.send('WebAuthn.addCredential', { authenticatorId, credential: globalThis.saved });
@@ -78,6 +78,26 @@ for (const [w, h] of [[390, 844], [1366, 900]]) {
   check(/Information to review before payment/.test(await opsText(page)), `${w}: after the passkey the queue opens`);
   const change = await page.evaluate(async () => { const r = await fetch('/v1/ops/outbox/retry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}', credentials: 'same-origin' }); return r.status; });
   check(change === 200, `${w}: a change within 5 minutes of the assertion passes (${change})`);
+  await page.waitForSelector('#pk-list [data-pk-remove]');
+  const firstKey = await page.locator('#pk-list [data-pk-remove]').first().getAttribute('data-pk-remove');
+  check(await page.locator('#pk-list li').count() === 1, `${w}: visible management lists the registered passkey`);
+  await page.locator('#pk-list [data-pk-remove]').first().click();
+  await page.waitForFunction(() => /Add a backup/.test(document.querySelector('#pk-manage-msg')?.textContent ?? ''));
+  check(await page.locator('#pk-list li').count() === 1, `${w}: the last passkey cannot be removed and feedback explains why`);
+  // Model a separate backup device: remove the current virtual authenticator, then attach a fresh one. Its original
+  // passkey remains registered at the server until the explicit removal below.
+  await cdp.send('WebAuthn.removeVirtualAuthenticator', { authenticatorId });
+  ({ cdp, authenticatorId } = await authenticator(page));
+  await page.click('#pk-add');
+  await page.waitForFunction(() => document.querySelectorAll('#pk-list li').length === 2, null, { timeout: 10000 });
+  check((await cdp.send('WebAuthn.getCredentials', { authenticatorId })).credentials.length === 1, `${w}: backup registered through visible controls on a separate authenticator`);
+  check(/Backup passkey registered/.test(await page.textContent('#pk-manage-msg')), `${w}: backup success is reported`);
+  await page.locator(`[data-pk-remove="${firstKey}"]`).click();
+  await page.waitForSelector('#pk-prompt [data-pk="go"]');
+  check(await page.evaluate(async () => (await fetch('/v1/ops/orders')).status) === 403, `${w}: removal ends the earlier operator assertion`);
+  await page.click('#pk-prompt [data-pk="go"]');
+  await page.waitForFunction(() => document.querySelectorAll('#pk-list li').length === 1, null, { timeout: 10000 });
+  check((await page.locator('#pk-list [data-pk-remove]').getAttribute('data-pk-remove')) !== firstKey, `${w}: remaining backup reopens the queue after original removal`);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(overflow <= 0, `${w}: no horizontal overflow (${overflow})`);
   const second = await page.evaluate(async (code) => (await (await fetch('/v1/ops/mfa/bootstrap/options', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }), credentials: 'same-origin' })).json()).error, CODE);

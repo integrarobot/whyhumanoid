@@ -1254,23 +1254,73 @@
     if (!st.available) { panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Operator passkeys are not configured on this server yet, so the queue is closed.</p>'; return; }
     if (!st.enrolled && st.bootstrap_available) {
       panel.innerHTML = '<h2 id="db-title">Register your operator passkey</h2><p>The operator queue needs a passkey on this device (for example Touch ID, Windows Hello or a security key). Enter the one-time enrollment code you hold, then follow your device\'s prompt. Register a second passkey as a backup afterwards.</p><form id="pk-enroll"><label>Enrollment code <input id="pk-code" type="password" autocomplete="off" spellcheck="false" required minlength="16" maxlength="200"></label><button class="btn" type="submit">Register passkey</button></form><p id="pk-msg" role="status"></p>';
+      let enrolling = false;
       $('pk-enroll').onsubmit = async (e) => {
         e.preventDefault();
-        const msg = $('pk-msg');
-        const o = await api('/v1/ops/mfa/bootstrap/options', { method: 'POST', body: { code: $('pk-code').value } });
-        $('pk-code').value = '';
-        if (o.status !== 200) { msg.textContent = o.data.error === 'bootstrap_used' ? 'This enrollment code has already been used.' : 'The enrollment code was not accepted.'; return; }
-        let cred;
-        try { cred = await navigator.credentials.create({ publicKey: creationOptions(o.data) }); } catch { msg.textContent = 'Passkey registration was cancelled.'; return; }
-        const v = await api('/v1/ops/mfa/bootstrap/verify', { method: 'POST', body: credentialJson(cred) });
-        msg.textContent = v.status === 200 ? 'Passkey registered. Verify with it to open the queue.' : 'The passkey could not be registered.';
-        if (v.status === 200) showOps();
+        if (enrolling) return;
+        enrolling = true;
+        const form = e.currentTarget, button = form.querySelector('button'), msg = $('pk-msg'), input = $('pk-code');
+        button.disabled = true;
+        let code = input.value; input.value = '';
+        try {
+          const o = await api('/v1/ops/mfa/bootstrap/options', { method: 'POST', body: { code } });
+          code = '';
+          if (!form.isConnected) return;
+          if (o.status !== 200) { msg.textContent = o.data.error === 'bootstrap_used' ? 'This enrollment code has already been used.' : 'The enrollment code was not accepted.'; return; }
+          let cred;
+          try { cred = await navigator.credentials.create({ publicKey: creationOptions(o.data) }); } catch { msg.textContent = 'Passkey registration was cancelled.'; return; }
+          if (!cred) { msg.textContent = 'Passkey registration was cancelled.'; return; }
+          const v = await api('/v1/ops/mfa/bootstrap/verify', { method: 'POST', body: credentialJson(cred) });
+          msg.textContent = v.status === 200 ? 'Passkey registered. Verify with it to open the queue.' : 'The passkey could not be registered.';
+          if (v.status === 200) showOps();
+        } finally { code = ''; enrolling = false; if (form.isConnected) button.disabled = false; }
       };
       return;
     }
-    if (!st.enrolled) { panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>No passkey is registered for this operator and the enrollment code has been used. Ask the owner to rotate the enrollment secret.</p>'; return; }
+    if (!st.enrolled) { panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>This operator account has no active passkey and the enrollment grant has been used. Sign in with the enrolled operator account. If its passkeys are lost, the owner must follow the recovery procedure.</p>'; return; }
     panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Verify with your passkey to open the queue on this device.</p>';
     if (await askPasskey('Verify with your passkey to open the operator queue.')) showOps();
+  }
+
+  async function showPasskeyManagement() {
+    const host = $('ops-passkeys');
+    if (!host) return;
+    const r = await api('/v1/ops/mfa/passkeys');
+    if (!host.isConnected) return;
+    if (r.status !== 200) { host.textContent = 'Passkeys could not be loaded. Reopen the operator queue to verify your session and try again.'; return; }
+    const keys = r.data.passkeys || [];
+    host.innerHTML = '<h3 id="ops-passkeys-title">Your operator passkeys</h3><p>Keep a second passkey on another device or security key as a backup. Adding or removing one requires recent passkey verification.</p>' +
+      `<ul class="ord-list" id="pk-list">${keys.map((k, i) => `<li><strong>Passkey ${i + 1}</strong> · registered ${when(k.created_at)} · last used ${k.last_used_at ? when(k.last_used_at) : 'not yet'} <button class="btn ghost" type="button" data-pk-remove="${esc(k.id)}">Remove</button></li>`).join('')}</ul>` +
+      '<button class="btn" id="pk-add" type="button">Add backup passkey</button><p id="pk-manage-msg" role="status" aria-live="polite"></p>';
+    let busy = false;
+    const run = async (action) => {
+      if (busy) return;
+      busy = true;
+      host.querySelectorAll('button').forEach((b) => b.disabled = true);
+      try { await action(); }
+      finally { busy = false; if (host.isConnected) host.querySelectorAll('button').forEach((b) => b.disabled = false); }
+    };
+    const message = (text) => { if (host.isConnected) host.querySelector('#pk-manage-msg').textContent = text; };
+    $('pk-add').onclick = () => run(async () => {
+      message('');
+      const o = await opsAction('/v1/ops/mfa/passkeys/options', { method: 'POST', body: {} });
+      if (o.status !== 200) { message('Backup registration could not start. Verify your session and try again.'); return; }
+      let cred;
+      try { cred = await navigator.credentials.create({ publicKey: creationOptions(o.data) }); }
+      catch { message('Backup registration was cancelled. Use another device or security key and try again.'); return; }
+      if (!cred) { message('Backup registration was cancelled. Try again.'); return; }
+      const v = await opsAction('/v1/ops/mfa/passkeys/verify', { method: 'POST', body: credentialJson(cred) });
+      if (v.status !== 200) { message('The backup passkey could not be registered. Try again.'); return; }
+      await showPasskeyManagement();
+      if ($('pk-manage-msg')) $('pk-manage-msg').textContent = 'Backup passkey registered. Keep it available for recovery.';
+    });
+    host.querySelectorAll('[data-pk-remove]').forEach((b) => b.onclick = () => run(async () => {
+      message('');
+      const v = await opsAction(`/v1/ops/mfa/passkeys/${encodeURIComponent(b.dataset.pkRemove)}/remove`, { method: 'POST', body: {} });
+      if (v.status !== 200) { message(v.data.error === 'passkey_not_removed' ? 'Add a backup before removing your last passkey.' : 'The passkey could not be removed. Verify your session and try again.'); return; }
+      notice('Passkey removed. Verify with a remaining passkey to reopen the queue.');
+      await showOps();
+    }));
   }
 
   // Operator queue: orders operators can see (server-side check), the submitted brief, the work state and the emails.
@@ -1287,8 +1337,9 @@
       const failed = r.data.outbox.filter((m) => m.status !== 'sent');
       panel.innerHTML = `<h2 id="db-title">Operator queue</h2><h3>Information to review before payment</h3><ul class="ord-list">${(r.data.requests || []).map(q => `<li><a href="#ops/requests/${esc(q.id)}">${esc(q.service_name)} · ${esc(q.account_email)}</a> · ${esc(human(q.status))} · revision ${q.revision}</li>`).join('') || '<li>No requests.</li>'}</ul><h3>Paid and pending orders</h3>` +
         (failed.length ? `<div class="notice error">${failed.length} email${failed.length === 1 ? '' : 's'} not sent yet. <button class="btn ghost" id="ops-retry" type="button">Retry now</button></div>` : '') +
-        `<div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Order</th><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Buyer</th><th scope="col">Due</th></tr></thead><tbody>${r.data.orders.map((o) => `<tr><td><a href="#ops/${esc(o.id)}">${esc(o.id)}</a>${o.mode === 'test' ? ' <span class="lbl">test</span>' : ''}</td><td>${esc(o.service_name)}</td><td>${statusBadge(o.status)}</td><td>${esc(o.account_email || '')}</td><td>${o.due_at ? `<span class="${o.due_at < now && !['delivered'].includes(o.status) ? 'state bad' : ''}">${esc(o.due_utc)}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="5">No orders.</td></tr>'}</tbody></table></div>`;
+        `<div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Order</th><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Buyer</th><th scope="col">Due</th></tr></thead><tbody>${r.data.orders.map((o) => `<tr><td><a href="#ops/${esc(o.id)}">${esc(o.id)}</a>${o.mode === 'test' ? ' <span class="lbl">test</span>' : ''}</td><td>${esc(o.service_name)}</td><td>${statusBadge(o.status)}</td><td>${esc(o.account_email || '')}</td><td>${o.due_at ? `<span class="${o.due_at < now && !['delivered'].includes(o.status) ? 'state bad' : ''}">${esc(o.due_utc)}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="5">No orders.</td></tr>'}</tbody></table></div><section id="ops-passkeys" aria-labelledby="ops-passkeys-title"></section>`;
       $('ops-retry')?.addEventListener('click', async () => { await opsAction('/v1/ops/outbox/retry', { method: 'POST', body: { ids: failed.map((m) => m.id) } }); showOps(); });
+      await showPasskeyManagement();
       return;
     }
     const r = await api(`/v1/ops/orders/${encodeURIComponent(orderId)}`);

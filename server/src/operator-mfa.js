@@ -128,6 +128,11 @@ export function createOperatorMfa({ db, config }) {
       try {
         await db.batch([
           db.prepare('INSERT INTO operator_bootstrap (generation, consumed_at, account_id, credential_id) VALUES (?, ?, ?, ?)').bind(generation, now, operator.accountId, key.id),
+          // A completed recovery permanently retires previous generations. Filtering by the configured generation
+          // alone would revive their keys and session assertions if the secret were ever rolled back.
+          db.prepare('UPDATE operator_passkeys SET revoked_at = ? WHERE generation <> ? AND revoked_at IS NULL').bind(now, generation),
+          db.prepare('UPDATE operator_assertions SET revoked_at = ? WHERE generation <> ? AND revoked_at IS NULL').bind(now, generation),
+          db.prepare('UPDATE webauthn_challenges SET used_at = ? WHERE generation <> ? AND used_at IS NULL').bind(now, generation),
           db.prepare('INSERT INTO operator_passkeys (credential_id, account_id, public_key, counter, transports, generation, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(key.id, operator.accountId, key.publicKey, key.counter, key.transports, generation, now),
         ]);
       } catch {
@@ -177,8 +182,12 @@ export function createOperatorMfa({ db, config }) {
       const moved = await db.prepare('UPDATE operator_passkeys SET counter = ?, last_used_at = ? WHERE credential_id = ? AND revoked_at IS NULL AND (counter = 0 AND ? = 0 OR counter < ?)')
         .bind(v.authenticationInfo.newCounter, now, key.credential_id, v.authenticationInfo.newCounter, v.authenticationInfo.newCounter).run();
       if (!moved?.meta?.changes) fail(403, 'passkey_assertion_invalid');
-      await db.prepare('INSERT INTO operator_assertions (id, session_hash, account_id, credential_id, generation, verified_at) VALUES (?, ?, ?, ?, ?, ?)')
-        .bind(newId('opa'), operator.sessionHash, operator.accountId, key.credential_id, generation, now).run();
+      // Recheck the key in the insertion itself: recovery/removal may have retired it while signature verification
+      // was in flight. A late assertion must not be stored as active after that retirement.
+      const asserted = await db.prepare(`INSERT INTO operator_assertions (id, session_hash, account_id, credential_id, generation, verified_at)
+          SELECT ?, ?, ?, ?, ?, ? FROM operator_passkeys WHERE credential_id = ? AND account_id = ? AND generation = ? AND revoked_at IS NULL`)
+        .bind(newId('opa'), operator.sessionHash, operator.accountId, key.credential_id, generation, now, key.credential_id, operator.accountId, generation).run();
+      if (!asserted?.meta?.changes) fail(403, 'passkey_assertion_invalid');
       return { verified: true, expires_at: now + ASSERTION_TTL, step_up_until: now + STEP_UP_TTL };
     },
 
