@@ -308,9 +308,10 @@ export function renderFooterHelp() {
 // These two figures are supplied by Javier. The rest are generated from the public catalogue snapshots.
 const PAID_SUBSCRIBERS = 44;
 const COMPLETED_REPORTS = 3;
-const countText = (value) => value === null ? '—' : value.toLocaleString('en-US');
+const countText = (value) => value.toLocaleString('en-US');
 
-const visitSnapshot = JSON.parse(readFileSync(new URL('data/site-visits.json', root), 'utf8'));
+// Cloudflare Web Analytics for the two public hostnames, used if the live lookup is unavailable.
+const visitSnapshot = { visits: 1660, through: '2026-11-30' };
 const throughText = (date) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });

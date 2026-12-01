@@ -5,6 +5,7 @@
 // timeline, metrics, claims, evidence relations, confidence, open questions) is never read here: it is not in the input.
 
 import { CASE_CAVEAT, ROLE_LABELS, robotText } from '../server/src/public/cases.js';
+import { CASE_RANK } from '../server/src/public/status.js';
 import { STATUS_KEYS, STATUS_LABELS } from '../server/src/public/projection.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -90,7 +91,10 @@ ${home ? `<p class="key">Snapshot ${esc(snapshot)} · <a href="/deployments/#cas
 
 export function renderHomeAdoption(cases, companies, snapshot) {
   const paths = new Map(companies.flatMap((c) => [c.id, ...(c.organization_ids ?? [])].map((id) => [id, `/companies/${c.slug}/`])));
-  const rows = cases.map((c) => {
+  const ordered = [...cases].sort((a, b) => CASE_RANK[a.status.key] - CASE_RANK[b.status.key]
+    || String(a.organisations[0]?.name ?? '').localeCompare(String(b.organisations[0]?.name ?? ''))
+    || robotText(a).localeCompare(robotText(b)));
+  const rows = ordered.map((c) => {
     const organisations = c.organisations.map((o) => {
       const path = paths.get(o.id);
       const name = esc(o.name || 'Organisation not recorded');
