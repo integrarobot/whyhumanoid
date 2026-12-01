@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261201-1621-robot-maker-provider-links",
+  "tarea": "Implementar y publicar enlaces al fabricante, integradores y distribuidores en las fichas de robots, ajustados a su disponibilidad, y comprobar su funcionamiento.",
+  "origen": "Javier, 2026-12-01: autorización expresa para entregar el brief a Claude, implementar, publicar y verificar.",
+  "fecha": "2026-12-01T16:21:30+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Sección Maker and providers en las 213 fichas de humanoides, con disponibilidad registrada y carencias explícitas; 208 webs seguras del fabricante, cuatro ausentes y una HTTP sin enlazar.",
+    "Seis rutas revisadas del maestro para cuatro robots y dos proveedores: reserva de NEO, ventas de Digit 5 en desarrollo, presupuesto de TALOS, información H1 con disponibilidad desconocida y proveedores con ámbito de familia o fabricante explícito.",
+    "Validador de dominio, rol, modelo, alcance, disponibilidad, procedencia y fechas; las cabeceras y la portada comparten las filas revisadas. La etiqueta Buy NEO se sustituye por reserva.",
+    "Conservados catálogo, IDs, Wiki, Integrators, Safety y ROI; incorporados los cambios concurrentes de Components de PR330/331. Sin cambios de API, MCP, permisos, servicios ni precios de Why Humanoid?."
+  ],
+  "urls": [
+    {
+      "etiqueta": "NEO: reserva",
+      "url": "https://whyhumanoid.com/humanoids/1x-neo-home-robot-1/#routes"
+    },
+    {
+      "etiqueta": "Digit 5: ventas con desarrollo explícito",
+      "url": "https://whyhumanoid.com/humanoids/agility-digit-5-in-development-6/#routes"
+    },
+    {
+      "etiqueta": "H1: fabricante y proveedores",
+      "url": "https://whyhumanoid.com/humanoids/unitree-h1-93/#routes"
+    },
+    {
+      "etiqueta": "Implementación PR332",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/332"
+    }
+  ],
+  "despliegue": [
+    "Cabeza aceptada 35a82c2b0163fec615a9f072d1a75e8019f33421; CI46675900440 correcta; merge f6c2647b4feac6a776a9769b90af3ad4c9a15a8b.",
+    "Pages46677003610 y CI de main46677005816 correctos; Codex verifica producción y coincidencia con la cabeza revisada."
+  ],
+  "verificaciones": [
+    "Codex: 14 pruebas específicas correctas, generados y guardia pública correctos. Las seis filas públicas coinciden exactamente con las 112 celdas escritas y releídas en la tabla nativa del maestro.",
+    "Codex: 302 comprobaciones independientes en producción a 320, 390, 768 y 1440 px, teclado y lectura sin JavaScript. Clics desde NEO, Digit 5 y TALOS a sus propietarios previstos: HTTP200, sin enviar formularios ni pedidos. ROI y Safety funcionales.",
+    "Seis recursos públicos coinciden byte a byte; siete HTML coinciden tras retirar únicamente los cuatro metadatos de búsqueda que añade Cloudflare en el borde. Once módulos y datos protegidos idénticos al inicio; dos manifiestos de rutas coinciden con main y preservan Components.",
+    "Corregidas y reproducidas las regresiones de propiedad del destino, redirección y procedencia, rol comercial inválido y alcance de proveedor. Claude informa 188 comprobaciones locales de navegador correctas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede revisar las fichas públicas. Su confirmación de recepción no se ha marcado."
+}
