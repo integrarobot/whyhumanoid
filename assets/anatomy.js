@@ -316,7 +316,8 @@ function buildScene(THREE, canvas, calvin) {
   void housing;
 
   // ---------------- Camera, selection, explode, casing, motion.
-  const VIEWS = { body: { target: V(0, 0.9, 0), radius: 3.25, three: [0.62, 1.38], front: [0, 1.45], side: [Math.PI / 2, 1.45] }, joint: { target: V(0, 0.08, 0), radius: 1.35, three: [0.75, 1.15], front: [Math.PI / 2, 1.4], side: [0, 1.4] } };
+  // The body's Front view is level, so it reads like the 2D drawing; 3/4 and Side look down slightly.
+  const VIEWS = { body: { target: V(0, 0.9, 0), radius: 3.25, three: [0.62, 1.38], front: [0, Math.PI / 2], side: [Math.PI / 2, 1.45] }, joint: { target: V(0, 0.08, 0), radius: 1.35, three: [0.75, 1.15], front: [Math.PI / 2, 1.4], side: [0, 1.4] } };
   const cam = { theta: 0.62, phi: 1.38, radius: 3.25, target: V(0, 0.9, 0) };
   const camTo = { ...cam, target: cam.target.clone() };
   let explodeNow = 0;

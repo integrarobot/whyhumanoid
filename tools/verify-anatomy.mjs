@@ -2,7 +2,8 @@
 //   node tools/verify-anatomy.mjs                          serves this checkout on 127.0.0.1
 //   node tools/verify-anatomy.mjs --base https://whyhumanoid.com [--shots <dir>]
 // Geometry, not text: every check reads the scene through window.__whAnatomy (camera position, world positions,
-// visibility, opacity, highlight, joint angle) or compares canvas pixels. Covers selection by button, click, tap and
+// visibility, opacity, highlight, joint angle) or compares canvas pixels. The body is the Calvin exterior
+// (assets/anatomy-calvin.js): motion is anchored on the left shoulder, manipulation on the left hand. Covers selection by button, click, tap and
 // keyboard, orbit, zoom, presets and reset, casing, explosion, joint mode and motion, mode switches, reduced motion,
 // no JavaScript, blocked WebGL and a lost context, four widths without overflow, direct #anatomy and #explore loads,
 // links in both directions (Components, Wiki, robot pages, the robot -> Orbita -> robot journey) and smoke checks of
@@ -141,17 +142,17 @@ for (const width of [320, 390, 768, 1440]) {
   await ctx.close();
 }
 
-// 1c. Every region by a real click, assembled and exploded, in both views (casing on), and the reported neck case.
+// 1c. Every region by a real click, assembled and exploded, in both views (casing on), and the shoulder case.
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   await p.goto(`${base}${PATH}#anatomy`, { waitUntil: 'load' }); await ready(p);
-  // Reported case: Motion button, read its anchor, select Perception, click the anchor: motion must be selected.
+  // Motion is anchored on the left shoulder joint (Calvin has no neck): read its anchor, select Perception, click it.
   await p.locator('.hx-b[data-mode="body"][data-area="motion"]').click(); await p.waitForTimeout(80);
   const m = await A(p, () => window.__whAnatomy.screen('motion'));
   await p.locator('.hx-b[data-mode="body"][data-area="perception"]').click(); await p.waitForTimeout(80);
   await p.mouse.click(m.x, m.y); await p.waitForTimeout(80);
-  check((await st(p)).body === 'motion', 'clicking the motion anchor at the neck selects motion, not perception');
+  check((await st(p)).body === 'motion', 'clicking the motion anchor at the shoulder selects motion, not perception');
   for (const mode of ['body', 'joint']) {
     await p.locator(`[data-an-mode="${mode}"]`).click(); await p.locator('[data-an-reset]').click();
     const areas = mode === 'body' ? ['perception', 'manipulation', 'motion', 'compute', 'energy'] : ['motor', 'reducer', 'output', 'encoder'];
@@ -185,6 +186,7 @@ for (const width of [320, 390, 768, 1440]) {
   await p.locator('[data-an-view-preset="front"]').click(); await settle(p);
   const cf = await cam(p);
   check(Math.abs(cf.x) < 0.05 && cf.z > 2.8, `front preset puts the camera in front (x ${cf.x.toFixed(2)}, z ${cf.z.toFixed(2)})`);
+  check(Math.abs(cf.y - 1.71 / 2) < 0.06, `the body's front preset is level, like the 2D drawing (camera height ${cf.y.toFixed(2)})`);
   await p.locator('[data-an-view-preset="side"]').click(); await settle(p);
   const cs = await cam(p);
   check(cs.x > 2.8 && Math.abs(cs.z) < 0.1, `side preset puts the camera at the side (x ${cs.x.toFixed(2)})`);
@@ -199,6 +201,9 @@ for (const width of [320, 390, 768, 1440]) {
   const after = await cam(p);
   check(Math.hypot(after.x - before.x, after.z - before.z) > 0.5, 'dragging orbits the camera');
   check((await st(p)).body === 'perception', 'a drag does not change the selection');
+  // First load: the exposed sensor is selected and the Calvin casing stays solid around it.
+  check((await probe(p, 'torsoShell')).opacity === 1 && (await probe(p, 'lowerShell')).opacity === 1 && (await probe(p, 'torsoCover')).visible && (await probe(p, 'sensorModule')).emissive > 0.3, 'perception selected: the sensor glows and the torso casing stays solid');
+  check(await probe(p, 'neck') === null && await probe(p, 'headShell') === null, 'no neck or head in the scene');
   // Reset.
   await p.locator('[data-an-reset]').click(); await settle(p);
   const cr = await cam(p);
@@ -220,12 +225,12 @@ for (const width of [320, 390, 768, 1440]) {
   await p.locator('[data-an-reset]').click(); await settle(p);
   const img0 = await canvasShot(p);
   await p.locator('[data-an-casing]').click(); await settle(p, 300);
-  check(!(await probe(p, 'torsoShell')).visible && !(await probe(p, 'headShell')).visible && (await p.locator('[data-an-casing]').getAttribute('aria-pressed')) === 'false', 'casing off hides the shells');
+  check(!(await probe(p, 'torsoShell')).visible && !(await probe(p, 'lowerShell')).visible && !(await probe(p, 'torsoCover')).visible && (await probe(p, 'sensorModule')).visible && (await probe(p, 'computeModule')).visible && (await p.locator('[data-an-casing]').getAttribute('aria-pressed')) === 'false', 'casing off hides the Calvin casing and shows the illustrative modules');
   check(differs(img0, await canvasShot(p)), 'casing off changes the picture');
   const cover0 = await probe(p, 'torsoCover'); const comp0 = await probe(p, 'computeModule');
   await p.locator('[data-an-casing]').click();
   await p.locator('[data-an-explode]').fill('100'); await settle(p);
-  const cover1 = await probe(p, 'torsoCover'); const comp1 = await probe(p, 'computeModule'); const hand1 = await probe(p, 'handRight');
+  const cover1 = await probe(p, 'torsoCover'); const comp1 = await probe(p, 'computeModule'); const hand1 = await probe(p, 'handLeft');
   check(cover1.z - cover0.z > 0.4 && comp1.z - comp0.z > 0.2, 'explode moves the cover and the modules outwards');
   check(hand1.visible && comp1.visible, 'exploded modules stay visible');
   // Joint mode.
@@ -332,7 +337,7 @@ for (const width of [320, 390, 768, 1440]) {
   check(await p.locator('[data-an-static-mode="body"] svg').isVisible() && await p.locator('[data-an-static-mode="joint"] svg').isVisible(), 'no JavaScript: both drawings show');
   check(!(await p.locator('[data-an-view]').isVisible()) && !(await p.locator('[data-an-tools]').isVisible()), 'no JavaScript: no empty canvas or dead controls');
   check(await p.locator('#anatomy-examples li a[href*="#RHF-"]').count() >= 10 && await p.locator('#anatomy-examples a[href="/components/cmp-act-004/"]').count() === 1, 'no JavaScript: documented examples link facts and parts');
-  check(/Generic educational schematic/.test(await p.locator('.an-cap').textContent()), 'no JavaScript: the schematic caption is present');
+  check(/^Exterior based on our illustration of Wandercraft's Calvin \(Calvin-40 profile\)\. Internal modules and the enlarged joint are illustrative, not documented Calvin hardware\./.test(await p.locator('.an-cap').textContent()) && await p.locator('.an-cap a[href^="/humanoids/wandercraft-calvin"]').count() === 1, 'no JavaScript: the Calvin caption and profile link are present');
   await ctx.close();
 }
 
@@ -353,7 +358,7 @@ for (const width of [320, 390, 768, 1440]) {
   const pages = JSON.parse(readFileSync(join(root, 'data/pages.json'), 'utf8')).robots;
   for (const id of ['67', '6']) {
     await p.goto(base + pages[id], { waitUntil: 'domcontentloaded' });
-    check(await p.locator('#hardware a[href="/components/#anatomy"]').count() === 1 && /does not show this robot/.test(await p.locator('#hardware').textContent()), `${pages[id]}: Internal hardware links the generic anatomy without claiming this robot's internals`);
+    check(await p.locator('#hardware a[href="/components/#anatomy"]').count() === 1 && /internal parts are generic teaching drawings and do not show this robot's internals/.test(await p.locator('#hardware').textContent()), `${pages[id]}: Internal hardware links the anatomy without claiming this robot's internals`);
     check(await p.locator('#hardware').count() === 1 && await p.locator('#components').count() <= 1, `${pages[id]}: #hardware and #components anchors kept`);
   }
   await p.goto(base + pages['67'], { waitUntil: 'domcontentloaded' });
