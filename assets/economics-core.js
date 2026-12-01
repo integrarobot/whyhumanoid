@@ -22,6 +22,9 @@
   var BASES = ['measured', 'quoted', 'vendor_claim', 'user_assumption', 'illustrative'];
   var MAX_TEXT = 2000;
   var MAX_SCENARIOS = 4;
+  // The model is monthly: a useful life shorter than one month cannot be scheduled, and the horizon is at most 50 years.
+  var MIN_LIFE_YEARS = 1 / 12;
+  var MAX_MONTHS = 600;
 
   // Every numeric input: where it lives, its unit (C = the file's currency), its constraint and whether a blank value
   // is a declared exclusion (optional) or a missing input. Labels are the public form labels.
@@ -51,7 +54,7 @@
     F('purchase.other_initial', 'C', 'nonneg', 'Training, safety work and site changes'),
     F('purchase.refundable_deposit', 'C', 'nonneg', 'Refundable deposit', true),
     F('purchase.deposit_refund_month', 'months', 'monthint', 'Month the deposit is refunded', true),
-    F('purchase.useful_life_years', 'years', 'pos', 'Useful life'),
+    F('purchase.useful_life_years', 'years', 'life', 'Useful life'),
     F('purchase.residual_value', 'C', 'nonneg', 'Residual value', true),
     F('purchase.replacement', 'C', 'nonneg', 'Replacement at end of useful life', true),
     F('raas.setup_fee', 'C', 'nonneg', 'Setup fee'),
@@ -83,9 +86,10 @@
     if (check === 'posint') return v > 0 && Math.floor(v) === v && v <= 50;
     if (check === 'nonnegint') return v >= 0 && Math.floor(v) === v && v <= 600;
     if (check === 'monthint') return v >= 1 && Math.floor(v) === v && v <= 600;
+    if (check === 'life') return v >= MIN_LIFE_YEARS && v <= 100;
     return true;
   }
-  var CHECK_TEXT = { fraction: 'between 0 and 1', nonneg: 'zero or more', pos: 'more than zero', posint: 'a whole number of years from 1 to 50', nonnegint: 'a whole number of months from 0 to 600', monthint: 'a whole month number from 1 to 600' };
+  var CHECK_TEXT = { fraction: 'between 0 and 1', nonneg: 'zero or more', pos: 'more than zero', posint: 'a whole number of years from 1 to 50', nonnegint: 'a whole number of months from 0 to 600', monthint: 'a whole month number from 1 to 600', life: 'at least one month (1/12 of a year) and at most 100 years' };
   function validText(v, max) { return v === undefined || v === null || (typeof v === 'string' && v.length <= (max || MAX_TEXT)); }
 
   function validateField(spec, field, currency, at, errors) {
@@ -333,8 +337,17 @@
   // sums that ROI uses.
   function cashFlows(o) {
     var monthly = [], dep = o.deposit || 0, cum = -o.I0 - dep, sumB = 0, sumO = 0, replacements = [];
+    // Bounded by the horizon: one pass over at most 600 months, never a loop per replacement. With a life of at least
+    // one month, at most one life ends in any month.
+    if (!(isNum(o.months) && o.months >= 0 && o.months <= MAX_MONTHS && Math.floor(o.months) === o.months)) throw new RangeError('cashFlows: months must be a whole number from 0 to ' + MAX_MONTHS);
+    var T = o.replacement && o.life ? o.life * 12 : null;
+    if (T !== null && !(isNum(T) && T >= 1 - 1e-9)) throw new RangeError('cashFlows: a useful life must be at least one month');
     var replaceAt = {};
-    if (o.replacement && o.life) for (var k = 1; k * o.life * 12 < o.months; k++) { var at = Math.floor(k * o.life * 12 + 1e-9) + 1; if (at <= o.months) { replaceAt[at] = (replaceAt[at] || 0) + 1; replacements.push(at); } }
+    if (T !== null) for (var mm = 2; mm <= o.months; mm++) {
+      // Month mm holds the replacement of the life ending in [mm - 1, mm) months, rounded as floor(k × T) + 1.
+      var k = Math.max(1, Math.ceil((mm - 1 - 1e-9) / T));
+      if (Math.floor(k * T + 1e-9) + 1 === mm && k * T < o.months) { replaceAt[mm] = 1; replacements.push(mm); }
+    }
     for (var m = 1; m <= o.months; m++) {
       var b = m <= o.ramp ? 0 : o.Bm / 12;
       var spend = o.Om / 12 + (replaceAt[m] ? replaceAt[m] * o.replacement : 0);

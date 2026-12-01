@@ -34,7 +34,7 @@ const HELP = {
   'purchase.other_initial': 'Training, safety work and site changes.',
   'purchase.refundable_deposit': 'Optional. Paid with the initial cash and returned in its refund month: it changes cash required and recovery, not cost or ROI.',
   'purchase.deposit_refund_month': 'Needed with a deposit. Month of the horizon when it is returned; a later month leaves it outstanding.',
-  'purchase.useful_life_years': 'Years over which the initial cost is allocated per task. Fractions are allowed.',
+  'purchase.useful_life_years': 'Years over which the initial cost is allocated per task. At least one month (0.0833 years); fractions are allowed.',
   'purchase.residual_value': 'Optional. Lowers the allocated cost per task only; no resale receipt is added to cash flow in this version.',
   'purchase.replacement': 'Optional. Spent in the month after each useful life ends (life × 12 months, rounded down, plus one), inside the horizon.',
   'raas.setup_fee': 'One-off setup fee not covered by the subscription.',

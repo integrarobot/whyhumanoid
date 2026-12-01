@@ -175,7 +175,7 @@ test('file format: validation, round trip with provenance and versions, malforme
   bad((g) => { g.scenarios[0].capacity.availability.value = 1.2; }, /between 0 and 1/);
   bad((g) => { g.task.demand.value = -1; }, /zero or more/);
   bad((g) => { g.task.horizon_years.value = 0; }, /whole number of years/);
-  bad((g) => { g.scenarios[0].purchase.useful_life_years.value = 0; }, /more than zero/);
+  bad((g) => { g.scenarios[0].purchase.useful_life_years.value = 0; }, /at least one month/);
   bad((g) => { g.baseline.labour_rate.unit = 'USD/h'; }, /no implicit conversion/);
   bad((g) => { g.currency = 'euro'; }, /three-letter code/);
   bad((g) => { g.scenarios[0].purchase.equipment.range = [110000, 90000]; }, /ordered/);
@@ -270,6 +270,20 @@ test('replacements with a fractional useful life follow the documented month rul
   close(b.outputs.net_cash_over_horizon.value, -20000 - 3 * 30000, 'three replacements');
   // Allocation keeps the fractional life.
   close(b.outputs.robot_cost_per_accepted_task.value, (100000 / 1.25 + 20000) / 3000, 'allocation over 1.25 years');
+  // Bounded inputs (Codex follow-up on 73b8dd0): a life under one month is refused before any loop runs, and the exported
+  // helper refuses it too, so an imported file cannot make the calculation run per replacement.
+  for (const life of [0.000000001, 1 / 13, 0.08]) {
+    const f = ref(0.5, { 'purchase.useful_life_years': life, 'purchase.replacement': 30000 });
+    const v = E.validateFile(f);
+    assert.equal(v.ok, false, `life ${life} refused`);
+    assert.match(v.errors.join(' '), /at least one month/);
+    assert.equal(E.computeAll(f).ok, false);
+  }
+  const month = run(ref(0.5, { 'purchase.useful_life_years': 1 / 12, 'purchase.replacement': 1000 }));
+  assert.equal(month.outputs.net_cash_over_horizon.replacements.length, 59, 'one-month life: a replacement in every month after the first');
+  assert.throws(() => E.cashFlows({ I0: 0, Bm: 0, Om: 0, months: 60, ramp: 0, replacement: 1, life: 1e-9 }), /at least one month/);
+  assert.throws(() => E.cashFlows({ I0: 0, Bm: 0, Om: 0, months: 1e9, ramp: 0 }), /whole number/);
+  const t0 = Date.now(); E.cashFlows({ I0: 0, Bm: 0, Om: 0, months: 600, ramp: 0, replacement: 1, life: 1 / 12 }); assert.ok(Date.now() - t0 < 200, 'bounded run time');
 });
 
 test('refundable deposit: cash out and back, never cost or ROI', () => {
