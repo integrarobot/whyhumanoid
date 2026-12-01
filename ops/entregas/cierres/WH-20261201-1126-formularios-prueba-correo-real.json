@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261201-1126-formularios-prueba-correo-real",
+  "tarea": "Comprobar el correo real de los formularios y los enlaces de pago posteriores a la revisión",
+  "origen": "Javier: autorización expresa para la prueba adicional",
+  "fecha": "2026-12-01T11:26:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Completada la prueba adicional después de la autorización expresa de Javier; resuelto el pendiente del cierre inicial sin alterar su histórico.",
+    "Creadas dos solicitudes sintéticas claramente marcadas TEST en la cuenta del propietario, enviadas y aprobadas como ensayo de los dos servicios.",
+    "Verificada la recepción real de los formularios completos, sus acuses y las invitaciones de pago posteriores a la aprobación. Las solicitudes se conservan aprobadas y sin pagar."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Formulario de integración",
+      "url": "https://whyhumanoid.com/app/#reports?service=humanoid-adoption-assessment"
+    },
+    {
+      "etiqueta": "Formulario de diversificación",
+      "url": "https://whyhumanoid.com/app/#reports?service=component-manufacturing-study"
+    },
+    {
+      "etiqueta": "Cola de revisión",
+      "url": "https://whyhumanoid.com/app/#ops"
+    },
+    {
+      "etiqueta": "Publicación de los formularios",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/313"
+    },
+    {
+      "etiqueta": "Registro inicial",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/315"
+    }
+  ],
+  "despliegue": [
+    "No aplica: comprobación sobre la publicación existente, sin cambios de código ni de configuración de producción.",
+    "Worker publicado c1837dca-bd5e-4e79-bcab-1b5ac08483c3 y web publicada por PR313; el cierre inicial se integró por PR315 en582f7ce0f138a29a6bfb38762cab6b3c7b09a833, CI46625034070 correcta."
+  ],
+  "verificaciones": [
+    "Ambas solicitudes rechazan el inicio de pago anterior a la revisión con409. Las dos respuestas se guardan y envían correctamente.",
+    "Los dos correos de revisión se reciben en el buzón empresarial y su reenvío llega a INBOX. Cuerpos contrastados:30 respuestas obligatorias de integración y26 de diversificación, referencias y enlaces privados correctos.",
+    "Recibidos dos acuses al cliente y dos invitaciones de pago posteriores a la aprobación: seis correos reales en total.",
+    "Los enlaces remiten a las solicitudes aprobadas y las invitaciones indican US$1,000 y entrega en24horas desde pago confirmado.",
+    "No se crea ninguna sesión Stripe Checkout, no se realiza ningún pago y no se inicia ningún plazo de entrega. Evidencia local production-real-email-verification.json."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El operador puede tramitar las solicitudes reales: revisar suficiencia, pedir aclaraciones o aprobar el envío del enlace de pago. Las dos solicitudes TEST no requieren informe.",
+  "corrige": "WH-20261201-1114-formularios-informes-revision-antes-pago"
+}
