@@ -20,13 +20,13 @@ async function api(page,path,method='GET',body) {
 }
 try {
  const buyer=await browser.newContext({viewport:{width:1440,height:1000}}), ops=await browser.newContext();
- const page=await signIn(buyer,'intake-browser@example.com'),operator=await signIn(ops,'operator@example.com');
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const page=await signIn(buyer,`intake-browser-${Date.now()}@example.com`),operator=await signIn(ops,'operator@example.com');
+ const errors=[],requestIds=[];page.on('pageerror',e=>errors.push(e.message));
  for(const service of ['humanoid-adoption-assessment','component-manufacturing-study']) {
   await page.goto(BASE+'/app/#reports?service='+service);await page.waitForSelector('.intake-start');
   check(!(await page.$('.ord-buy')),'no pre-review company payment button');
   await page.click('.intake-start');await page.waitForSelector('#q-form');const id=page.url().split('#requests/')[1];
-  check(Boolean(id),'private request created');
+  check(Boolean(id),'private request created'); requestIds.push(id);
   await page.fill('#q-company_name','Example Intake Manufacturing');await page.click('#request-save-now');await page.waitForFunction(()=>document.querySelector('#request-save')?.textContent==='Draft saved.');
   await page.reload();await page.waitForSelector('#q-form');check(await page.inputValue('#q-company_name')==='Example Intake Manufacturing','draft survives reload');
   await page.click('#q-form button[type=submit]');await page.waitForSelector('#request-edit');check(!(await page.$('#request-submit')),'missing answers prevent submit');
@@ -52,8 +52,8 @@ try {
   check(!(await page.$('#q-form')),'no second questionnaire after payment');
  }
  const mails=await(await fetch(BASE+'/dev/mails')).json();
- check(mails.filter(m=>m.to==='javier@integrarobot.com'&&m.subject.includes('Information to review')).length===4,'both service revisions emailed in full to support');
- check(mails.filter(m=>m.subject.startsWith('Payment link ready')).length===2,'payment invitations follow operator approval');
+ check(mails.filter(m=>m.to==='javier@integrarobot.com'&&m.subject.includes('Information to review')&&requestIds.some(id=>m.text.includes(id))).length===4,'both service revisions emailed in full to support');
+ check(mails.filter(m=>m.subject.startsWith('Payment link ready')&&requestIds.some(id=>m.text.includes(id))).length===2,'payment invitations follow operator approval');
  check(!errors.length,'no browser exceptions: '+errors.join('; '));
  console.log(JSON.stringify({ok:true,checks,flow:'information -> email -> human review -> payment -> report',live_charges:0}));
 } finally {await browser.close();}
