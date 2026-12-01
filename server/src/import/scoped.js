@@ -28,7 +28,7 @@ import { componentProblems } from '../components/catalogue.js';
 import { linkProblems } from '../components/links.js';
 import { atlasProblems } from '../benchmarks/atlas.js';
 import { updateProblems } from '../deployments/updates.js';
-import { HISTORY_WRITES, associationStatements, driftProblems, inPlaceProblems, liveRevisionProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, updatesImportProblems } from '../deployments/import.js';
+import { HISTORY_WRITES, associationStatements, driftProblems, inPlaceProblems, liveRevisionProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, reviewState, updatesImportProblems } from '../deployments/import.js';
 
 // Tabs a scoped import may replace: the inputs of the Deployments relation graph and its evidence links, and (26 Nov
 // 2026) the Investment tab of listed companies and the Humanoids catalogue, free tabs no graph or projection reads.
@@ -288,8 +288,12 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
       historyStatements.push(...as.statements);
       history.associations_added = as.inserted;
       history.stale_cleared = as.cleared;
+      history.cleared_ids = as.clearedIds;
       historyWrites += as.inserted * HISTORY_WRITES.association + as.cleared * HISTORY_WRITES.unstale;
     }
+    const reviewedNow = ids.includes('deployment-updates') ? imported.get('deployment-updates').rows.map((r) => r.data) : heldUpdates;
+    history.review_state = reviewState({ reviewed: reviewedNow, staleBefore: stale, clearedIds: history.cleared_ids ?? [], marked: history.stale_marked, now });
+    delete history.cleared_ids;
     const rev = revisionStatements(db, revisions, { stored, now, runId });
     historyStatements.push(...rev.statements);
     history.revisions_added = rev.inserted;

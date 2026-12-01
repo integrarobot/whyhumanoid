@@ -261,3 +261,13 @@ A ledger stored from now on records what Why Humanoid? published and when; it do
 6. **Receipts in the import log.** The import response and the workflow log print `run_id`, `history` (counts) and
    `publications` (`update_id`, `first_published_at`, `import_run`), from which
    `node tools/export-deployment-updates.mjs --add-receipts <log.json>` appends `data/deployments/update-receipts.json`.
+7. **The static site follows the accepted review state.** Every import that writes Deployments or the Updates tab
+   prints `history.review_state` (`at`, `withheld_update_ids`, `under_review_deployment_ids`; ids only). The release PR
+   appends it, with the receipts, to the append-only public ledger `data/deployments/update-review-state.json`
+   (`--add-receipts <log>`). The exporter refuses to run without a review state, or when its withheld milestones or
+   cases do not match the export, and the snapshot omits the withheld milestones and names their cases as under
+   review, so the web says what the API and MCP say.
+8. **Discovery.** What changed filters the whole set before showing the first six product updates, offers the rest,
+   and links to the complete explorer in the app (`/app/#deployment-updates`, public values without signing in) with
+   the current basis and change type. Each case page links to its own timeline and records in the app
+   (`/app/#case/<deployment_id>`), with words that fit its coverage; under review it names no latest update.

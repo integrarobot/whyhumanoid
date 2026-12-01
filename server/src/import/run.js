@@ -17,7 +17,7 @@ import { componentProblems } from '../components/catalogue.js';
 import { linkProblems } from '../components/links.js';
 import { ledgerFromWorkbook } from '../verification/standard.js';
 import { updateProblems } from '../deployments/updates.js';
-import { associationStatements, driftProblems, inPlaceProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, updatesImportProblems } from '../deployments/import.js';
+import { associationStatements, driftProblems, inPlaceProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, reviewState, updatesImportProblems } from '../deployments/import.js';
 
 export async function runImport(db, valuesByTab, now, { relationsConfig = null } = {}) {
   const runId = newId('imp');
@@ -100,7 +100,7 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
         ];
         if (problems.length) throw new ImportError(`Deployment Updates: ${first(problems)}`);
       }
-      history = { revisions, stored, updates, associations, stale, published };
+      history = { revisions, stored, updates, associations, stale, published, held };
     }
   } catch (error) {
     await db
@@ -198,7 +198,10 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
     statements.push(...staled.statements);
     if (staled.marked.length) warnings.push(`deployment-updates: ${staled.marked.length} milestone(s) withheld until re-reviewed, their records changed: ${staled.marked.join(', ')}`);
   }
-  const historyReport = { revisions_added: revisionWrites.inserted, publications_added: publications.added.length, publications_kept: publications.kept, associations_added: associated.inserted, stale_cleared: associated.cleared, stale_marked: staled.marked };
+  const historyReport = {
+    revisions_added: revisionWrites.inserted, publications_added: publications.added.length, publications_kept: publications.kept, associations_added: associated.inserted, stale_cleared: associated.cleared, stale_marked: staled.marked,
+    review_state: reviewState({ reviewed: history.updates ?? history.held, staleBefore: history.stale, clearedIds: associated.clearedIds ?? [], marked: staled.marked, now }),
+  };
 
   statements.push(
     db

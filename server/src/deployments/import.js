@@ -188,7 +188,7 @@ export function associationStatements(db, updateRows, { currentRevisions, associ
     statements.push(db.prepare(`INSERT OR IGNORE INTO deployment_update_record_revisions (update_id, record_id, sha256, first_seen_at, import_run) VALUES ${chunk.map(() => '(?, ?, ?, ?, ?)').join(', ')}`).bind(...chunk.flat()));
   }
   for (const id of unstale) statements.push(db.prepare('DELETE FROM deployment_update_stale WHERE update_id = ?').bind(id));
-  return { statements, inserted: fresh.length, cleared: unstale.length };
+  return { statements, inserted: fresh.length, cleared: unstale.length, clearedIds: unstale };
 }
 
 export async function storedStale(db) {
@@ -230,4 +230,19 @@ export async function loadHistoryState(db) {
     else if (r.k === 'held') state.held.push(JSON.parse(r.b));
   }
   return state;
+}
+
+// The public review state after an import (Codex review, 1 Dec 2026): which reviewed milestones are withheld and which
+// cases are under review. Ids only, never hashes or payloads. Printed in the import log and appended by the release PR
+// to data/deployments/update-review-state.json, so the static site withholds exactly what the API and MCP withhold.
+export function reviewState({ reviewed, staleBefore, clearedIds = [], marked = [], now }) {
+  const stale = new Set([...staleBefore].filter((id) => !clearedIds.includes(id)));
+  for (const id of marked) stale.add(id);
+  const rows = reviewedRows(reviewed);
+  const withheld = rows.filter((r) => stale.has(r.update_id));
+  return {
+    at: new Date(now * 1000).toISOString(),
+    withheld_update_ids: withheld.map((r) => r.update_id).sort(),
+    under_review_deployment_ids: [...new Set(withheld.map((r) => r.deployment_id))].sort(),
+  };
 }

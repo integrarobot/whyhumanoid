@@ -73,7 +73,8 @@ const project = (entry, scope) => {
 // Deployments rows the scope may read (public rows for 'public'). publications: Map or array of
 // { update_id, first_published_at }. withheld: update_ids not served as current interpretation (their records changed
 // since review, server/src/deployments/import.js); they are left out and counted per case.
-export function buildHistory({ updates = [], deployments = [], publications = [], scope = 'public', withheld = [] } = {}) {
+// underReview: deployment ids whose withheld milestones are not in the input (the public static snapshot omits them).
+export function buildHistory({ updates = [], deployments = [], publications = [], scope = 'public', withheld = [], underReview = [] } = {}) {
   if (!['public', 'full'].includes(scope)) throw new Error(`unknown scope ${scope}`);
   const pubs = publications instanceof Map ? publications : new Map((publications ?? []).map((p) => [p.update_id, p]));
   const hold = new Set(withheld ?? []);
@@ -92,6 +93,7 @@ export function buildHistory({ updates = [], deployments = [], publications = []
   const reviewed = (updates ?? []).filter((r) => r && (r.review_state === undefined || r.review_state === null || str(r.review_state) === 'reviewed'));
   const heldByCase = new Map();
   for (const r of reviewed) if (hold.has(str(r.update_id))) heldByCase.set(str(r.deployment_id), (heldByCase.get(str(r.deployment_id)) ?? 0) + 1);
+  for (const dep of underReview ?? []) heldByCase.set(str(dep), Math.max(1, heldByCase.get(str(dep)) ?? 0));
   const entries = reviewed.filter((r) => !hold.has(str(r.update_id))).map((r) => entryOf(r, pubs.get(str(r.update_id)), scope));
   // Per case: dated milestones by envelope then update_id, overlaps flagged; undated apart.
   const cases = new Map();

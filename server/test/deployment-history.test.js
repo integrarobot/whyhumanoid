@@ -415,3 +415,48 @@ test('the model loader reads milestones, Deployments, receipts and withheld ids 
   assert.equal(seen.length, 1);
   assert.match(full.model.entries[0].summary, new RegExp(MARK));
 });
+
+test('static parity: a source change withholds the milestone in D1 and in the static export; a superseding correction restores both', async () => {
+  const { updatesFromExport, emptyReceipts, emptyReviewState, addReceipts, addReviewState } = await import('../../tools/export-deployment-updates.mjs');
+  const { publicHistory, caseHistoryLine } = await import('../../tools/deployment-updates-view.mjs');
+  const { DEPLOYMENTS_PUBLIC } = await import('../src/access/fields.js');
+  const publicRows = (rows) => rows.map((r) => Object.fromEntries(DEPLOYMENTS_PUBLIC.map((f) => [f, r[DEPLOYMENT_HEADERS.indexOf(f)] || null])));
+  const logOf = (r) => ({ ok: r.ok, dry_run: false, run_id: r.runId, history: r.history, publications: r.publications ?? [] });
+  let receipts = emptyReceipts();
+  let review = emptyReviewState();
+  const append = (r) => { assert.equal(r.ok, true, r.error); receipts = addReceipts(receipts, logOf(r)); review = addReviewState(review, logOf(r)); };
+  const exportNow = (values, rows) => updatesFromExport(values, { exportedAt: '2026-12-01T12:00:00.000Z', receipts, reviewLedger: review, published: publicRows(rows) });
+  const db = createTestDb();
+  const base = Object.keys(REC).map((id) => depRow(id));
+  append(await runImport(db, workbook(), T0));
+  let snap = exportNow(workbook(), base);
+  assert.equal(caseSummary(publicHistory(snap, publicRows(base)), 'fx_dep_alpha').coverage.key, 'reviewed');
+  // Same record id, source and date; a different claim: D1 withholds du_a00000000002, and so does the static export.
+  const changed = Object.keys(REC).map((id) => depRow(id, id === 'fx_rec_a3' ? { claim_text: 'Changed synthetic claim', metric_value: '12' } : {}));
+  const dep = await runScopedImport(db, workbook({ updates: null, deployments: changed }), T0 + 60, { datasets: ['deployments', 'entities', 'evidence-links'] });
+  assert.deepEqual(dep.history.review_state.withheld_update_ids, ['du_a00000000002']);
+  assert.deepEqual(dep.history.review_state.under_review_deployment_ids, ['fx_dep_alpha']);
+  append(dep);
+  const ctxRows = await (await import('../src/deployments/service.js')).queryUpdates(db, { scope: 'public', params: { deployment_id: 'fx_dep_alpha' } });
+  assert.equal(ctxRows.case.coverage.key, 'under_review');
+  assert.ok(!ctxRows.rows.some((r) => r.update_id === 'du_a00000000002'));
+  snap = exportNow(workbook({ deployments: changed }), changed);
+  assert.ok(!snap.updates.some((u) => u.update_id === 'du_a00000000002'), 'the static export omits the withheld milestone');
+  const model = publicHistory(snap, publicRows(changed));
+  assert.equal(caseSummary(model, 'fx_dep_alpha').coverage.key, 'under_review');
+  assert.match(caseHistoryLine(snap, model, 'fx_dep_alpha'), /History under review after a source change/);
+  assert.ok(!JSON.stringify(snap).includes(MARK));
+  // The reviewed superseding correction: both the database and the static export are reviewed again.
+  const before = await recordHash(depRow('fx_rec_a3'));
+  const corrected = [
+    ...UPDATES.map((u) => (u.update_id === 'du_a00000000002' ? { ...u, review_state: 'withdrawn' } : u)),
+    upd({ update_id: 'du_a00000000003', deployment_id: 'fx_dep_alpha', change_types: J(['catalogue_correction']), record_ids: J(['fx_rec_a3']), previous_record_ids: J(['fx_rec_a1', 'fx_rec_a2']), source_ids: J(['fx_src_a3']), source_publication_dates: J(['2025-01-10']), supersedes_update_id: 'du_a00000000002', correction_reason: 'The claim was corrected.', prior_revisions: J([{ record_id: 'fx_rec_a3', sha256: before }]) }),
+  ];
+  const fix = await runScopedImport(db, workbook({ updates: corrected, deployments: changed }), T0 + 120, { datasets: ['deployment-updates'] });
+  assert.deepEqual(fix.history.review_state, { at: new Date((T0 + 120) * 1000).toISOString(), withheld_update_ids: [], under_review_deployment_ids: [] });
+  append(fix);
+  assert.equal((await (await import('../src/deployments/service.js')).queryUpdates(db, { scope: 'public', params: { deployment_id: 'fx_dep_alpha' } })).case.coverage.key, 'reviewed');
+  snap = exportNow(workbook({ updates: corrected, deployments: changed }), changed);
+  assert.equal(caseSummary(publicHistory(snap, publicRows(changed)), 'fx_dep_alpha').coverage.label, 'History reviewed (2 milestones)');
+  assert.ok(snap.updates.some((u) => u.update_id === 'du_a00000000003'));
+});

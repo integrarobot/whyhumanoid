@@ -19,8 +19,12 @@
     var q = p.toString();
     try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* sandboxed */ }
   };
+  // The product feed shows the first six matching updates (filtered over the whole set first), with a button for the rest.
+  var FEED = 6, expanded = false;
+  var more = document.getElementById('wc-more'), moreP = document.getElementById('wc-more-p');
+  var explore = document.getElementById('wc-explore');
   var apply = function () {
-    var m = mode(), t = form.elements.wct.value, shown = 0, total = 0, anyList = false;
+    var m = mode(), t = form.elements.wct.value, shown = 0, total = 0, anyList = false, hiddenMore = 0;
     modes.forEach(function (el) {
       var on = el.getAttribute('data-mode') === m;
       el.hidden = !on;
@@ -29,13 +33,19 @@
         anyList = true;
         total += 1;
         var ok = !t || li.getAttribute('data-types').split('|').indexOf(t) >= 0;
-        li.hidden = !ok;
         if (ok) shown += 1;
+        var capped = ok && m === 'product' && !expanded && shown > FEED;
+        if (capped) hiddenMore += 1;
+        li.hidden = !ok || capped;
       });
     });
     count.textContent = !anyList ? '' : t ? shown + ' of ' + total + ' updates match.' : 'All ' + total + ' updates.';
     empty.hidden = !anyList || shown > 0;
+    if (moreP) { moreP.hidden = !hiddenMore; more.textContent = 'Show all ' + shown + ' matching product updates'; }
+    // The complete explorer opens with the same basis and change type.
+    if (explore) explore.setAttribute('href', '/app/#deployment-updates?basis=' + m + (t ? '&change_type=' + encodeURIComponent(t) : ''));
   };
+  if (more) more.addEventListener('click', function () { expanded = true; apply(); });
   var p = params();
   setMode(p.get('wc') === 'source' ? 'source' : 'product');
   if (p.get('wct')) form.elements.wct.value = p.get('wct');
