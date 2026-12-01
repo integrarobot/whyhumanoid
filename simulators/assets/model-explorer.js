@@ -1,7 +1,8 @@
 // Robot model explorer (1 Dec 2026; shown directly since Javier's request of the same day). Embeds CodePawl's hosted
 // Open Robots GLB viewer in an iframe that loads by itself, without a click, as soon as the block comes near the
 // viewport (the page never scrolls or moves focus to it). The only value passed to the viewer is a dataset id from the
-// reviewed list, as the URL hash it reads once on load: none for the full collection. Generated markup:
+// reviewed list, as the URL hash it reads once on load: none for the full collection. On entry it shows the default
+// model of the markup (Unitree H2, Javier, 1 Dec 2026); an allowlisted ?model= id overrides it. Generated markup:
 // tools/robot-model-explorer-view.mjs. Browser check: tools/verify-robot-model-explorer.mjs.
 const root = document.querySelector('[data-rme]');
 if (root) init(root);
@@ -27,11 +28,14 @@ function init(section) {
   const syncLinks = () => { for (const a of fullLinks) a.href = target(select.value); };
   const buttons = (state) => { hide.hidden = state !== 'shown'; show.hidden = state !== 'hidden'; retry.hidden = state !== 'failed'; };
 
-  // Deep link: /simulators/?model=<dataset id>#robot-explorer opens that model; anything else is ignored.
+  // Deep link: /simulators/?model=<dataset id>#robot-explorer opens that model. Otherwise the default model; an unknown
+  // id is never passed on and says what is shown instead.
+  const fallback = allowed.has(section.dataset.rmeDefault) ? section.dataset.rmeDefault : '';
   const requested = new URLSearchParams(location.search).get('model');
-  if (requested !== null) {
-    if (allowed.has(requested)) select.value = requested;
-    else { hint.hidden = false; hint.textContent = 'That model is not in the explorer list. Showing all models.'; }
+  select.value = requested !== null && allowed.has(requested) ? requested : fallback;
+  if (requested !== null && !allowed.has(requested)) {
+    hint.hidden = false;
+    hint.textContent = `That model is not in the explorer list. Showing ${fallback ? label(fallback) : 'all models'}.`;
   }
   syncLinks();
   section.querySelector('[data-rme-js]').hidden = false;
