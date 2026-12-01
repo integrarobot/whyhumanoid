@@ -69,7 +69,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
 
   server.registerTool('search_catalogue', {
     ...readOnly('Search the catalogue'),
-    description: 'Full-text search across the categories, with common tags. Subscribers search every field; others search the public values.',
+    description: 'Full-text search across the categories, with common tags. Subscribers search every field; others search the public values. Region words in English or Spanish (Europe/Europa, European Union/UE, Asia, Africa/África, Oceania/Oceanía, Americas/América, North America/Norteamérica, South America/Sudamérica, Latin America) match recorded geography only: company country, deployment country, a provider\'s stated service coverage or a report finding\'s geography (UN M49 regions; the EU as its 27 member states); each result says which field and country matched.',
     inputSchema: {
       query: z.string().max(200).describe('Words to look for'),
       category: z.string().max(40).optional().describe('Optional category id, e.g. deployments'),
