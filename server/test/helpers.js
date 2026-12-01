@@ -277,7 +277,7 @@ export async function setup({
     adminToken,
   };
   const publicFiles = new Map();
-  const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200 }) : new Response('not found', { status: 404 }));
+  const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200, headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));
   const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic });
   const call = (method, path, { token, body, headers = {} } = {}) =>
     app(

@@ -18,6 +18,7 @@ import { publicVerificationStandard, verificationForRows } from './verification/
 import { queryEvidence } from './evidence/service.js';
 import { queryUpdates } from './deployments/service.js';
 import { CHANGE_TYPES } from './deployments/updates.js';
+import { OTHER_ROBOTS_PATH, readPublicOtherRobots } from './other-robots/public.js';
 
 // Published snapshots of the categories that are not database tables (free, public files of the site).
 export const ATLASES = Object.freeze({
@@ -27,6 +28,7 @@ export const ATLASES = Object.freeze({
   reports: { title: 'Research Conclusions Atlas', path: '/data/reports/atlas.json' },
   integrators: { title: 'Integrators atlas', path: '/data/integrators/atlas.json' },
   evolution: { title: 'Evolution charts (seven categories)', path: '/data/evolution/charts.json' },
+  'other-robots': { title: 'Other Robots atlas (structured models, cases and providers)', path: OTHER_ROBOTS_PATH },
 });
 
 const text = (value) => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
@@ -123,9 +125,13 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
 
   server.registerTool('get_atlas', {
     ...readOnly('Read a published atlas'),
-    description: 'A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators or evolution (the seven charts). Public for everyone.',
+    description: 'A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) or other-robots (structured models, cases, providers, links, families and workflows with sources and limitations). Public for everyone. Legacy Other Robots rows remain in get_rows.',
     inputSchema: { name: z.enum(Object.keys(ATLASES)).describe(`Atlas to read: ${Object.keys(ATLASES).join(', ')}`) },
   }, async ({ name }) => {
+    if (name === 'other-robots') {
+      try { return text(await readPublicOtherRobots(fetchPublic)); }
+      catch { return { ...text({ error: 'atlas_unavailable' }), isError: true }; }
+    }
     if (!fetchPublic) return text({ error: 'atlas_unavailable' });
     const response = await fetchPublic(ATLASES[name].path);
     if (!response.ok) return text({ error: 'atlas_unavailable', status: response.status });
