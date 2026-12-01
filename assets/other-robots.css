@@ -59,3 +59,15 @@
 .orx-steps td,.orx-steps th{vertical-align:top}
 .orx-back{margin:30px 0 0;font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
 .orx [hidden]{display:none!important}
+.orx-disclose > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid var(--line-2);background:var(--ink-1);padding:8px 12px;margin:0 0 6px}
+.orx-disclose > summary::-webkit-details-marker{display:none}
+.orx-disclose > summary::before{content:"+";font:500 18px/1 var(--f-mono);color:var(--amber-hi);width:14px}
+.orx-disclose[open] > summary::before{content:"\2212"}
+.orx-disclose > summary h3{margin:0}
+.orx-disclose > summary:hover,.orx-disclose > summary:focus-visible{border-color:var(--amber-hi);outline:none}
+.orx-disclose > summary:focus-visible{box-shadow:0 0 0 2px var(--amber-hi)}
+.orx-disclose[open] > summary{margin-bottom:12px}
+.orx-related{margin:10px 0}
+.orx-related h3,.orx-related h4{font:500 var(--fs-section) var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--bone-2);margin:12px 0 6px}
+.orx-related ul{margin:0;padding-left:18px;font-size:var(--fs-small)}
+.orx-related li{margin:0 0 4px}

@@ -220,7 +220,7 @@ function renderExploreByTask() {
   return `<section class="cats-sec" id="explore-by-task" aria-labelledby="tasks-h">
       <div class="cats-head"><h2 class="h2" id="tasks-h">Explore <em>by task</em></h2><p class="lbl">Robot models, documented cases and providers for each task, with sources and limits</p></div>
       <ul class="catgrid">${tasks.map((t) => `<li><a href="${t.href}">${escHtml(t.label)}</a><p>${escHtml(t.text)}</p><span class="meta"><b>${t.models}</b> model${t.models === 1 ? '' : 's'} · <b>${t.cases}</b> case${t.cases === 1 ? '' : 's'}</span></li>`).join('')}</ul>
-      <p class="lbl">A task tag is a way in, not proof of performance. Humanoids stay the centre: <a href="/humanoids/">compare humanoid robots</a> · <a href="/other-robots/">all Other Robots</a></p>
+      <p class="lbl"><a href="/humanoids/">Compare humanoid robots</a> · <a href="/other-robots/">all Other Robots</a></p>
     </section>`;
 }
 const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

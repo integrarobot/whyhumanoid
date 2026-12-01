@@ -78,12 +78,20 @@ for (const width of [320, 390, 768, 1440]) {
   const visible = (g) => p.locator(`#results [data-orf-group="${g}"] [data-orf-item]:not([hidden])`).count();
   check(await p.locator('#results [data-orf-bar]').isVisible(), 'filter bar shown with JavaScript');
   check(await visible('models') === m.models.length && await visible('cases') === m.cases.length && await visible('providers') === m.providers.length, 'everything listed before a task is chosen');
+  const openGroups = () => p.locator('#results details[data-orf-disclose][open]').count();
+  check(await p.locator('#results details[data-orf-disclose]').count() === 3 && await openGroups() === 0, 'landing: the three result groups start closed (compact overview)');
+  // Keyboard opens a group natively.
+  await p.locator('#results details[data-orf-group="models"] > summary').focus();
+  await p.keyboard.press('Enter');
+  check(await p.locator('#results details[data-orf-group="models"]').evaluate((d) => d.open), 'keyboard: Enter on a group summary opens it');
+  await p.keyboard.press('Enter');
   for (const t of ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn']) {
     await p.locator(`[data-orf-pick="${t}"]`).click();
     const want = { models: m.models.filter((x) => x.tasks.includes(t)).length, cases: m.cases.filter((c) => c.task === t).length, providers: m.providers.filter((x) => m.tasksOfProvider(x).includes(t)).length };
     const got = { models: await visible('models'), cases: await visible('cases'), providers: await visible('providers') };
     check(JSON.stringify(want) === JSON.stringify(got), `task ${t}: ${JSON.stringify(got)} shown, ${JSON.stringify(want)} in the snapshot`);
     check(new URL(p.url()).searchParams.get('task') === t, `task ${t}: kept in the address`);
+    check(await openGroups() === 3, `task ${t}: the three result groups open`);
     for (const g of ['models', 'cases', 'providers']) check(await p.locator(`#results [data-orf-group="${g}"] [data-orf-empty]`).isVisible() === (want[g] === 0), `task ${t} ${g}: empty state ${want[g] === 0 ? 'shown' : 'hidden'}`);
   }
   // A task + family pair with no model shows the empty state; reset restores everything.
@@ -96,15 +104,20 @@ for (const width of [320, 390, 768, 1440]) {
   }
   await p.locator('#results [data-orf-reset]').click();
   check(await visible('models') === m.models.length && !new URL(p.url()).searchParams.get('task'), 'reset restores every record and clears the address');
+  check(await openGroups() === 0, 'reset closes the groups again');
   check(await p.evaluate(() => document.activeElement?.matches('[data-orf-task]')), 'reset returns focus to the task filter');
-  // Keyboard: the task select changes with the keyboard.
+  // Keyboard on the native select, portable across headless platforms (Codex, 1 Dec 2026: on macOS headless Chrome the
+  // native popup ignores ArrowDown/Enter): focus, type the first letter, Tab to commit; assert value, address and counts.
   await p.locator('#results [data-orf-task]').focus();
-  await p.keyboard.press('ArrowDown');
+  await p.keyboard.type('t');
+  await p.keyboard.press('Tab');
   await p.waitForTimeout(100);
-  check(Boolean(new URL(p.url()).searchParams.get('task')) || (await p.locator('#results [data-orf-task]').inputValue()) !== '', 'keyboard changes the task filter');
+  check(await p.locator('#results [data-orf-task]').inputValue() === 'transport' && new URL(p.url()).searchParams.get('task') === 'transport', 'keyboard: focus, "t" and Tab select Transport and update the address');
+  check(await visible('models') === m.models.filter((x) => x.tasks.includes('transport')).length && await openGroups() === 3, 'keyboard: the selection filters and opens the results');
+  await p.locator('#results [data-orf-reset]').click();
   // Direct address and Back.
   await p.goto(`${base}${OR_PATH}?task=inspect#results`, { waitUntil: 'load' });
-  check(await visible('models') === m.models.filter((x) => x.tasks.includes('inspect')).length, 'a ?task= address opens filtered');
+  check(await visible('models') === m.models.filter((x) => x.tasks.includes('inspect')).length && await openGroups() === 3, 'a ?task= address opens filtered and expanded');
   await p.locator('[data-orf-pick="deliver"]').click();
   await p.goBack();
   await p.waitForTimeout(150);
@@ -138,12 +151,15 @@ for (const width of [320, 390, 768, 1440]) {
   const p = await ctx.newPage();
   await p.goto(`${base}${OR_PATH}?task=clean#results`, { waitUntil: 'load' });
   check(!(await p.locator('#results [data-orf-bar]').isVisible()), 'no JavaScript: filter bar hidden');
-  check(await p.locator('#results [data-orf-item]').count() === m.models.length + m.cases.length + m.providers.length, 'no JavaScript: every model, case and provider listed');
+  check(await p.locator('#results [data-orf-item]').count() === m.models.length + m.cases.length + m.providers.length, 'no JavaScript: every model, case and provider in the page');
+  await p.locator('#results details[data-orf-group="cases"] > summary').click();
+  check(await p.locator('#results details[data-orf-group="cases"] [data-orf-item]').first().isVisible(), 'no JavaScript: a result group opens natively');
   await p.goto(base + OR_PATHS.cases, { waitUntil: 'load' });
   for (const c of m.cases) {
     const text = (await p.locator(`[id="${c.case_id}"]`).textContent()).replace(/\s+/g, " ");
     check(text.includes(snap.cases.find((x) => x.case_id === c.case_id).title), `${c.case_id}: listed without JavaScript`);
-    check(/announced|pilot|in operation|research|unconfirmed/i.test(text), `${c.case_id}: status visible`);
+    check(/announced|pilot|operation reported|research|unconfirmed/i.test(text), `${c.case_id}: status visible`);
+    check(!/in operation/i.test(text), `${c.case_id}: no present-tense status`);
     if (c.reported_date) check(/reported /.test(text), `${c.case_id}: reported date visible`);
     if (!(c.model_ids ?? []).length) check(/Exact model or generation not documented/.test(text), `${c.case_id}: unknown exact model stated`);
     if (c.existing_deployment_url) check(await p.locator(`[id="${c.case_id}"] a[href="${c.existing_deployment_url}"]`).count() === 1, `${c.case_id}: links its Deployments case`);
@@ -157,6 +173,30 @@ for (const width of [320, 390, 768, 1440]) {
   await ctx.close();
 }
 function snapLegacyTotal() { return JSON.parse(readFileSync(join(root, 'data/preview/other-robots.json'), 'utf8')).rows.length; }
+
+// Every reviewed relation renders on its origin record (Codex, 1 Dec 2026), or is that record's canonical link already.
+{
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const p = await ctx.newPage();
+  const origin = (id) => {
+    if (m.modelsById.has(id)) { const x = m.modelsById.get(id); return [x.path, x.kind === 'legacy' ? '#model-profile' : 'main']; }
+    if (id.startsWith('OR-C-')) return [OR_PATHS.cases, `[id="${id}"]`];
+    if (id.startsWith('OR-P-')) return [OR_PATHS.providers, `[id="${id}"]`];
+    if (id.startsWith('OR-S-')) return [m.byId.get(id).path, 'main'];
+    return [m.byId.get(id).path, 'main'];
+  };
+  for (const l of snap.links) {
+    const [path, scope] = origin(l.from_id);
+    await p.goto(base + path, { waitUntil: 'domcontentloaded' });
+    const target = m.byId.get(l.to_id_or_url)?.path ?? l.to_id_or_url;
+    const hrefs = await p.locator(`${scope} a`).evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+    check(hrefs.includes(target), `${l.link_id}: ${l.from_id} shows ${target}`);
+  }
+  // A case's canonical Deployments link appears once.
+  await p.goto(base + OR_PATHS.cases, { waitUntil: 'domcontentloaded' });
+  for (const c of m.cases.filter((x) => x.existing_deployment_url)) check(await p.locator(`[id="${c.case_id}"] a[href="${c.existing_deployment_url}"]`).count() === 1, `${c.case_id}: one canonical Deployments link`);
+  await ctx.close();
+}
 
 // Every internal link of the section answers, and every legacy address too.
 {

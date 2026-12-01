@@ -143,7 +143,7 @@ export const HUMANOID_RELATIONSHIP = Object.freeze({
 export const CASE_STATUS = Object.freeze({
   announced: 'Announced',
   pilot: 'Pilot',
-  operation: 'In operation',
+  operation: 'Operation reported',
   research: 'Research',
   unconfirmed: 'Unconfirmed',
 });

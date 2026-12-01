@@ -8,7 +8,8 @@
   var state = { task: params.get('task') || '', family: params.get('family') || '' };
   var valid = function (sel, v) { return !sel || Array.prototype.some.call(sel.options, function (o) { return o.value === v; }); };
 
-  function apply(push) {
+  // close: on load, reset and Back, a landing group without a task or family closes again (compact overview).
+  function apply(push, close) {
     blocks.forEach(function (b) {
       var task = b.querySelector('[data-orf-task]');
       var fam = b.querySelector('[data-orf-family]');
@@ -28,6 +29,7 @@
         if (c) c.textContent = '(' + n + ')';
         var e = g.querySelector('[data-orf-empty]');
         if (e) e.hidden = n > 0;
+        if (g.hasAttribute('data-orf-disclose')) { if (t || f) g.open = true; else if (close) g.open = false; }
         var list = g.querySelector('ul');
         if (list) list.hidden = n === 0;
         shown += n;
@@ -53,7 +55,7 @@
       apply(true);
     });
     var reset = b.querySelector('[data-orf-reset]');
-    if (reset) reset.addEventListener('click', function () { state.task = ''; state.family = ''; apply(true); var s = b.querySelector('[data-orf-task]'); if (s) s.focus(); });
+    if (reset) reset.addEventListener('click', function () { state.task = ''; state.family = ''; apply(true, true); var s = b.querySelector('[data-orf-task]'); if (s) s.focus(); });
   });
   // Task cards on the landing filter in place and move focus to the results.
   document.querySelectorAll('[data-orf-pick]').forEach(function (a) {
@@ -67,6 +69,6 @@
       if (r) { r.scrollIntoView(); var s = r.querySelector('[data-orf-task]'); if (s) s.focus({ preventScroll: true }); }
     });
   });
-  window.addEventListener('popstate', function () { var p = new URLSearchParams(location.search); state.task = p.get('task') || ''; state.family = p.get('family') || ''; apply(); });
-  apply(false);
+  window.addEventListener('popstate', function () { var p = new URLSearchParams(location.search); state.task = p.get('task') || ''; state.family = p.get('family') || ''; apply(undefined, true); });
+  apply(false, true);
 })();

@@ -97,6 +97,20 @@ function refLink(m, ref) {
   if (ref.startsWith('/')) return `<a href="${esc(ref)}">${esc(ref)}</a>`;
   return ext(ref);
 }
+// Reviewed relations of one record (Other Robot Links), in both directions, with their label, relation and evidence
+// status. A context link is not documented compatibility: only a relation marked documented reports one. skip: targets
+// already shown as the record's canonical link (its Deployments case, its Integrators profile).
+export function relatedHtml(m, id, { skip = [], heading = 'Related', level = 'h3' } = {}) {
+  const items = m.links.filter((l) => (l.from_id === id || l.to_id_or_url === id) && !skip.includes(l.to_id_or_url));
+  if (!items.length) return '';
+  return `<div class="orx-related"><${level}>${esc(heading)}</${level}><ul>${items.map((l) => {
+    const other = l.from_id === id ? l.to_id_or_url : l.from_id;
+    const target = m.byId.get(other);
+    const link = target ? `<a href="${esc(target.path)}">${esc(target.name ?? target.title)}</a>` : other.startsWith('/') ? `<a href="${esc(other)}">${esc(l.label)}</a>` : ext(other, l.label);
+    const text = target ? `${esc(l.label)}: ${link}` : link;
+    return `<li data-or-link="${esc(l.link_id)}">${text} <span class="dim">(${esc(LINK_RELATIONS[l.relation].toLowerCase())}; ${esc(LINK_EVIDENCE[l.evidence_status].toLowerCase())})</span>${l.evidence_status !== 'conceptual' ? sourcesHtml(l.sources, 'Link sources') : ''}</li>`;
+  }).join('')}</ul><p class="orx-scope">Context links. A link marked conceptual or announced does not mean the systems work together.</p></div>`;
+}
 export function sourcesHtml(sources, heading = 'Sources') {
   if (!sources?.length) return '';
   return `<details class="orx-sources"><summary>${esc(heading)} (${sources.length})</summary><ol>${sources.map((s) => `<li>${ext(s.url, s.title)} <span class="dim">· ${esc(s.publisher)}${s.published_at ? `, ${esc(fmtDate(s.published_at))}` : ''} · ${esc(s.locator)} · checked ${esc(fmtDate(s.checked_at))}</span><br><span class="orx-scope">Supports: ${esc(s.claim_scope)}</span></li>`).join('')}</ol></details>`;
@@ -122,7 +136,7 @@ function caseItem(m, c, { compact = false } = {}) {
     ? `${esc(hc.note)} ${hc.humanoid_path ? `<a href="${esc(hc.humanoid_path)}">Humanoid profile</a>` : `<span class="dim">Reported humanoid: ${esc(hc.reported_humanoid)}; no exact catalogue page for that generation.</span>`}`
     : hc.kind === 'conceptual' ? `<span class="dim">Conceptual only:</span> ${esc(hc.note ?? '')}` : na('None reported');
   const body = c.existing_deployment_url
-    ? `<p>This case is in Deployments, with its public summary and sources: <a href="${esc(c.existing_deployment_url)}">open the deployment case</a>. Its detail (site, task description, metrics) stays there.</p>`
+    ? `<p><a href="${esc(c.existing_deployment_url)}">Explore the deployment case and its sources</a></p>`
     : `<p>${esc(c.description)}</p>`;
   return `<li class="orx-case" id="${esc(c.case_id)}"${dataAttrs([c.task], c.all_families)}>
 <p class="orx-card-k">${statusChip(c.status)} ${esc(SECTORS[c.sector])}${c.country ? ` · ${esc(c.country)}` : ''}${c.reported_date ? ` · reported ${esc(fmtDate(c.reported_date))}` : ''}</p>
@@ -135,7 +149,7 @@ function caseItem(m, c, { compact = false } = {}) {
 <dt>Control</dt><dd>${c.control_mode ? esc(CONTROL_MODES[c.control_mode]) : na()}</dd>
 <dt>With humanoids</dt><dd>${compact ? (hc.kind === 'none_reported' || !hc.kind ? na('None reported') : esc(COEXISTENCE[hc.kind])) : coexist}</dd>
 </dl>
-${compact ? '' : body}${compact ? `<p class="orx-more"><a href="${esc(c.path)}">Case, sources and limits</a></p>` : `${limits(c.limitations)}${sourcesHtml(c.sources)}`}
+${compact ? '' : body}${compact ? `<p class="orx-more"><a href="${esc(c.path)}">Case, sources and limits</a></p>` : `${relatedHtml(m, c.case_id, { skip: [c.existing_deployment_url].filter(Boolean), level: 'h4' })}${limits(c.limitations)}${sourcesHtml(c.sources)}`}
 </li>`;
 }
 
@@ -150,7 +164,7 @@ function providerItem(m, p, { compact = false } = {}) {
 <dt>Territory</dt><dd>${p.territory_basis === 'not_established' ? na('Not established') : `${esc(list(p.service_territories))} <span class="dim">(${esc(TERRITORY_BASIS[p.territory_basis])})</span>`}</dd>
 ${compact ? '' : `<dt>Families</dt><dd>${esc(list(p.families.map((f) => FAMILIES[f])))}</dd>`}
 </dl>
-${compact ? `<p class="orx-more"><a href="${esc(p.path)}">Evidence, sources and limits</a></p>` : `${(p.project_evidence ?? []).length ? `<ul class="orx-ev">${p.project_evidence.map((e) => `<li>${esc(e.text)} ${e.case_id && m.byId.has(e.case_id) ? `<a href="${esc(m.byId.get(e.case_id).path)}">Case</a>` : e.source_url ? ext(e.source_url, 'Source') : ''}</li>`).join('')}</ul>` : ''}${limits(p.limitations)}${sourcesHtml(p.sources)}`}
+${compact ? `<p class="orx-more"><a href="${esc(p.path)}">Evidence, sources and limits</a></p>` : `${(p.project_evidence ?? []).length ? `<ul class="orx-ev">${p.project_evidence.map((e) => `<li>${esc(e.text)} ${e.case_id && m.byId.has(e.case_id) ? `<a href="${esc(m.byId.get(e.case_id).path)}">Case</a>` : e.source_url ? ext(e.source_url, 'Source') : ''}</li>`).join('')}</ul>` : ''}${relatedHtml(m, p.provider_id, { skip: [p.existing_integrator_url].filter(Boolean), level: 'h4' })}${limits(p.limitations)}${sourcesHtml(p.sources)}`}
 </li>`;
 }
 
@@ -163,7 +177,11 @@ ${withFamily ? `<label>Family <select data-orf-family aria-controls="${id}"><opt
 <p class="orx-status" data-orf-status role="status" aria-live="polite"></p>
 </div>`;
 }
-const group = (key, title, items, empty, more = '') => `<section class="orx-group" data-orf-group="${key}"><h3>${esc(title)} <span class="dim" data-orf-count>(${items.length})</span></h3>${items.length ? `<ul class="orx-${key}">${items.join('')}</ul>` : ''}<p class="orx-empty" data-orf-empty${items.length ? ' hidden' : ''}>${esc(empty)}</p>${more}</section>`;
+const group = (key, title, items, empty, more = '', { disclose = false } = {}) => (disclose
+  // Landing only (Codex, 1 Dec 2026): a closed native disclosure per group, opened by a task or family choice; the
+  // records stay in the HTML and open without JavaScript too.
+  ? `<details class="orx-group orx-disclose" data-orf-group="${key}" data-orf-disclose><summary><h3>${esc(title)} <span class="dim" data-orf-count>(${items.length})</span></h3></summary>${items.length ? `<ul class="orx-${key}">${items.join('')}</ul>` : ''}<p class="orx-empty" data-orf-empty${items.length ? ' hidden' : ''}>${esc(empty)}</p></details>${more}`
+  : `<section class="orx-group" data-orf-group="${key}"><h3>${esc(title)} <span class="dim" data-orf-count>(${items.length})</span></h3>${items.length ? `<ul class="orx-${key}">${items.join('')}</ul>` : ''}<p class="orx-empty" data-orf-empty${items.length ? ' hidden' : ''}>${esc(empty)}</p>${more}</section>`);
 
 const TASK_TEXT = {
   transport: 'Move goods, carts, totes and materials between places.',
@@ -208,19 +226,20 @@ export function renderLanding(m, { legacyCounts, head }) {
   const cases = m.cases.map((c) => caseItem(m, c, { compact: true }));
   const providers = m.providers.map((p) => providerItem(m, p, { compact: true }));
   return `${head}
-<p class="orx-centre">Humanoids remain the centre of Why Humanoid?. This section covers the specialised robots, mobile manipulators and other systems that can work alongside them. It separates what has been shown from what makers plan and from roles that are only conceptual. Nothing here promises near-human intelligence, universal autonomy or that work transfers from one robot to another.</p>
+<p class="orx-centre">Specialised robots can automate defined tasks today. Explore what they do, where they are used and how they could complement versatile humanoids. Deployment records link to dated sources; proposed shared workflows are marked conceptual.</p>
 <nav class="orx-jump" aria-label="On this page"><a href="#tasks">Tasks</a><a href="#families">Families</a><a href="#results">Models, cases, providers</a><a href="#workflows">Workflows</a><a href="#readiness">Readiness and economics</a><a href="#technology">Shared technology</a><a href="#archive">Archive</a></nav>
 <section id="tasks" class="orx-sec"><h2>Start with a task</h2>
 <ul class="orx-tasks">${Object.entries(TASKS).map(([k, v]) => { const n = taskCount(k); return `<li><a href="?task=${k}#results" data-orf-pick="${k}"><span class="orx-task-t">${esc(v)}</span><span class="orx-task-d">${esc(TASK_TEXT[k])}</span><span class="orx-task-n">${n.models} model${n.models === 1 ? '' : 's'} · ${n.cases} case${n.cases === 1 ? '' : 's'}</span></a></li>`; }).join('')}</ul>
-<p class="key">A task tag is an editorial access to the records, not proof that a robot performs the task well in your conditions.</p></section>
+<p class="key">Open a model to check its capabilities, operating conditions and evidence.</p></section>
 <section id="families" class="orx-sec"><h2>Six families</h2><p class="key">Families are ways in and may overlap. Architecture, task, sector and maturity are recorded separately.</p>
 <ul class="orx-fams">${m.families.map((f) => { const n = m.inFamily(f.id); return `<li><a href="${f.path}"><span class="orx-card-t">${esc(f.title ?? FAMILIES[f.id])}</span><span class="orx-task-d">${esc(f.overview ?? '')}</span><span class="orx-task-n">${n.models.length} models · ${n.cases.length} cases · ${n.providers.length} providers</span></a></li>`; }).join('')}</ul></section>
 <section id="results" class="orx-sec" data-orf>
 <h2>Models, cases and providers</h2>
 ${filterBar('results')}
-${group('models', 'Robot models', models, 'No model matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.models}">Model directory</a></p>`)}
-${group('cases', 'Real cases', cases, 'No documented case matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.cases}">All cases with sources</a></p>`)}
-${group('providers', 'Providers', providers, 'No provider matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.providers}">All providers with sources</a></p>`)}
+<p class="key">Choose a task or a family to open the matching records, or open a group below.</p>
+${group('models', 'Robot models', models, 'No model matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.models}">Model directory</a></p>`, { disclose: true })}
+${group('cases', 'Real cases', cases, 'No documented case matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.cases}">All cases with sources</a></p>`, { disclose: true })}
+${group('providers', 'Providers', providers, 'No provider matches this task and family yet.', `<p class="orx-more"><a href="${OR_PATHS.providers}">All providers with sources</a></p>`, { disclose: true })}
 </section>
 
 <section id="workflows" class="orx-sec"><h2>Workflows with humanoids</h2><p class="key">Each workflow follows a task from robot or person to handoff, exception and human oversight. A conceptual workflow is an illustration, not a documented deployment, and does not mean the platforms named work together.</p>
@@ -248,6 +267,7 @@ export function renderFamily(m, f) {
 <section id="humanoids" class="orx-sec"><h2>Working with humanoids</h2><p>${esc(f.humanoid_question)}</p>
 ${Object.keys(HUMANOID_RELATIONSHIP).filter((k) => k !== 'none_stated' && rel(k).length).map((k) => `<p><b>${esc(HUMANOID_RELATIONSHIP[k])}:</b> ${rel(k).map((x) => `<a href="${esc(x.path)}">${esc(x.name)}</a>`).join(', ')}</p>`).join('')}
 ${n.scenarios.length ? `<p>Workflows: ${n.scenarios.map((s) => `<a href="${s.path}">${esc(s.title)}</a> (${esc(SCENARIO_STATUS[s.status].toLowerCase())})`).join(', ')}.</p>` : ''}</section>
+${relatedHtml(m, f.id, { heading: 'Related across Why Humanoid?', level: 'h2' }) ? `<section id="related" class="orx-sec">${relatedHtml(m, f.id, { heading: 'Related across Why Humanoid?', level: 'h2' })}</section>` : ''}
 <section id="technology" class="orx-sec"><h2>Shared technology</h2>${techLinks.length ? `<ul>${techLinks.map((l) => `<li>${esc(l.label)}: ${refLink(m, l.to_id_or_url)} <span class="dim">(${esc(LINK_EVIDENCE[l.evidence_status].toLowerCase())})</span></li>`).join('')}</ul>` : ''}${techNav}</section>
 <section id="requirements" class="orx-sec"><h2>Requirements and economics</h2>${f.requirements?.length ? `<ul>${f.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}${relatedNav}</section>
 <section id="evidence" class="orx-sec"><h2>Current evidence</h2><p>${n.models.length} models, ${n.cases.length} cases${statusCount.length ? ` (${statusCount.map(([s, k]) => `${k} ${CASE_STATUS[s].toLowerCase()}`).join(', ')})` : ''} and ${n.providers.length} providers are documented here. This is the first phase of the section, not a census of the family.</p>${limits(f.limitations)}</section>
@@ -259,7 +279,6 @@ export function renderModelProfile(m, x, { asSection = false } = {}) {
   const h = asSection ? 'h3' : 'h2';
   const cases = m.casesOfModel(x.model_id);
   const providers = m.providersOfModel(x.model_id);
-  const links = m.linksOf(x.model_id);
   const hr = x.humanoid_relationship ?? {};
   const kv = [
     ['Manufacturer', esc(x.manufacturer)],
@@ -282,7 +301,7 @@ export function renderModelProfile(m, x, { asSection = false } = {}) {
 <${h}>With humanoids</${h}><p><b>${esc(HUMANOID_RELATIONSHIP[hr.kind] ?? '')}.</b> ${esc(hr.note ?? '')}</p>
 <${h}>Cases with this exact model</${h}>${cases.length ? `<ul class="orx-cases">${cases.map((c) => caseItem(m, c, { compact: true })).join('')}</ul>` : `<p>${na('No case with this exact model is documented yet')}</p>`}
 <${h}>Providers</${h}>${providers.length ? `<ul class="orx-providers">${providers.map((p) => providerItem(m, p, { compact: true })).join('')}</ul>` : `<p>${na('No provider documented for this model yet')}</p>`}
-${links.length ? `<${h}>Related</${h}><ul>${links.map((l) => { const other = l.from_id === x.model_id ? l.to_id_or_url : l.from_id; return `<li>${esc(l.label)}: ${refLink(m, other)} <span class="dim">(${esc(LINK_RELATIONS[l.relation].toLowerCase())}, ${esc(LINK_EVIDENCE[l.evidence_status].toLowerCase())})</span></li>`; }).join('')}</ul>` : ''}
+${relatedHtml(m, x.model_id, { level: h })}
 ${limits(x.limitations)}${sourcesHtml(x.sources)}${asSection ? '</section>' : ''}`;
 }
 
@@ -319,7 +338,8 @@ ${s.status === 'conceptual' ? '<p class="note"><b>Conceptual workflow.</b> It il
 <section class="orx-sec"><h2>Role of the humanoid</h2><p>${esc(s.humanoid_role)}</p></section>
 <section class="orx-sec"><h2>Exceptions and orchestration</h2><ul>${s.exceptions.map((e) => `<li>${esc(e)}</li>`).join('')}</ul><p>${esc(s.orchestration)}</p></section>
 <section class="orx-sec"><h2>Readiness</h2><ul class="orx-ready">${s.readiness.map((k) => `<li><b>${esc(READINESS[k])}</b> ${esc(READINESS_TEXT[k])}</li>`).join('')}</ul>${relatedNav}</section>
-${(s.related_ids ?? []).length ? `<section class="orx-sec"><h2>Related</h2><ul>${s.related_ids.map((id) => `<li>${refLink(m, id)}</li>`).join('')}</ul></section>` : ''}
+${(s.related_ids ?? []).length ? `<section class="orx-sec"><h2>Related records</h2><ul>${s.related_ids.map((id) => `<li>${refLink(m, id)}</li>`).join('')}</ul></section>` : ''}
+${relatedHtml(m, s.scenario_id) ? `<section class="orx-sec" id="related">${relatedHtml(m, s.scenario_id, { heading: 'Related pages', level: 'h2' })}</section>` : ''}
 ${limits(s.limitations)}${sourcesHtml(s.sources)}
 <p class="orx-back"><a href="${OR_PATH}#workflows">All workflows</a></p>`;
 }

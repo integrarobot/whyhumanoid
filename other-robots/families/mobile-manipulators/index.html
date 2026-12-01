@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
-<link rel="stylesheet" href="/assets/other-robots.css?v=0957bd46c3">
+<link rel="stylesheet" href="/assets/other-robots.css?v=dedcb813b0">
 </head>
 <body>
 <header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/" aria-current="page">Other Robots</a><a href="/reports/">Reports</a></nav></header>
@@ -69,7 +69,7 @@
 <button type="button" data-orf-reset>Reset</button>
 <p class="orx-status" data-orf-status role="status" aria-live="polite"></p>
 </div><section class="orx-group" data-orf-group="cases"><h3>Cases <span class="dim" data-orf-count>(2)</span></h3><ul class="orx-cases"><li class="orx-case" id="OR-C-DHL-STRETCH-UNLOADING" data-orf-item data-tasks="manipulate" data-families="transport-logistics mobile-manipulators">
-<p class="orx-card-k"><span class="orx-chip orx-st-operation">In operation</span> Logistics · reported 13 May 2025</p>
+<p class="orx-card-k"><span class="orx-chip orx-st-operation">Operation reported</span> Logistics · reported 13 May 2025</p>
 <h3 class="orx-case-t">DHL Supply Chain: Stretch for container and trailer unloading</h3>
 <dl class="orx-mini">
 <dt>Operator</dt><dd>DHL Supply Chain (DHL Group)</dd>
@@ -124,6 +124,7 @@
 <section id="humanoids" class="orx-sec"><h2>Working with humanoids</h2><p>Mobile manipulators already combine travel and grasping without legs. The open question is which tasks actually need legs, height range or two human-like hands, and whether wheeled designs reach acceptable reliability first.</p>
 <p><b>Another way to do a task humanoids target:</b> <a href="/other-robots/models/bd-stretch/">Stretch</a>, <a href="/other-robots/models/hello-stretch-3/">Stretch 3</a>, <a href="/other-robots/models/hello-stretch-4/">Stretch 4</a>, <a href="/other-robots/models/robotnik-rb-kairos-plus/">RB-KAIROS+</a></p>
 <p>Workflows: <a href="/other-robots/workflows/warehouse/">E-commerce warehouse: inbound unloading, AMR picking and tote transfer</a> (conceptual workflow), <a href="/other-robots/workflows/factory/">Discrete manufacturing plant: pallet transport, palletizing and inspection rounds</a> (conceptual workflow), <a href="/other-robots/workflows/home/">Home: laundry, dishes and deliveries with wheeled mobile manipulators</a> (conceptual workflow).</p></section>
+<section id="related" class="orx-sec"><div class="orx-related"><h2>Related across Why Humanoid?</h2><ul><li data-or-link="OR-L-029"><a href="/datasets/">Explore robot learning data</a> <span class="dim">(related why humanoid? page; conceptual)</span></li><li data-or-link="OR-L-030"><a href="/benchmarks/">Compare evaluation tasks and protocols</a> <span class="dim">(related why humanoid? page; conceptual)</span></li><li data-or-link="OR-L-032"><a href="/reports/">Read humanoid market research</a> <span class="dim">(related why humanoid? page; conceptual)</span></li></ul><p class="orx-scope">Context links. A link marked conceptual or announced does not mean the systems work together.</p></div></section>
 <section id="technology" class="orx-sec"><h2>Shared technology</h2><ul class="orx-rel">
 <li><a href="/components/">Components</a><span>Actuators, reducers, sensors, hands</span></li>
 <li><a href="/software/">Software</a><span>Robot software and foundation models</span></li>
@@ -138,11 +139,11 @@
 <li><a href="/deployments/#agente">AGENTE</a><span>Robot integration diagnostic method</span></li>
 <li><a href="/integrators/">Integrators</a><span>Providers for humanoid robots</span></li>
 </ul></section>
-<section id="evidence" class="orx-sec"><h2>Current evidence</h2><p>4 models, 2 cases (1 in operation, 1 research) and 3 providers are documented here. This is the first phase of the section, not a census of the family.</p><p class="orx-limits"><b>Limits:</b> Architecture describes the physical platform. Home-robot capabilities remain source-specific and often rely on manufacturer demonstrations or assistance.</p></section>
+<section id="evidence" class="orx-sec"><h2>Current evidence</h2><p>4 models, 2 cases (1 operation reported, 1 research) and 3 providers are documented here. This is the first phase of the section, not a census of the family.</p><p class="orx-limits"><b>Limits:</b> Architecture describes the physical platform. Home-robot capabilities remain source-specific and often rely on manufacturer demonstrations or assistance.</p></section>
 <p class="orx-back"><a href="/other-robots/">All Other Robots tasks and families</a></p>
 </article>
 </main>
-<script src="/assets/other-robots.js?v=4c73631823" defer></script>
+<script src="/assets/other-robots.js?v=f8f59ee2be" defer></script>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
 <script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
 <footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
