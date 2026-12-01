@@ -237,3 +237,117 @@ test('rendering follows the published data: a published ROV family and an intera
   assert.match(html, /data-orf-pick="interact"><svg class="nav-ico orx-ti"[^>]*aria-hidden="true" focusable="false">(?:(?!<\/svg>).)+<\/svg><span class="orx-task-t">Guide and interact<\/span><span class="orx-task-d">[^<]+<\/span><span class="orx-task-n">1 model · 0 cases<\/span>/);
   assert.match(html, /<option value="interact">Guide and interact<\/option>/);
 });
+
+// ---- Legacy entry pages (Javier, 1 Dec 2026, thin legacy pages): sourced summaries of explicitly related models.
+const LEGACY_REFS = (places) => ({
+  ...syntheticRefs(places),
+  pages: new Set([...syntheticRefs(places).pages, '/other-robots/brand/', '/other-robots/same-robot/', '/other-robots/unrelated/']),
+  legacy: [...syntheticRefs(places).legacy, { name: 'Brand', list: 'other_robot' }, { name: 'Same Robot', list: 'other_robot' }, { name: 'Unrelated', list: 'edubot' }],
+});
+const LEGACY_PAGES = [
+  { path: '/other-robots/legacy-entry/', name: 'Legacy Entry', list: 'other_robot' },
+  { path: '/other-robots/brand/', name: 'Brand', list: 'other_robot' },
+  { path: '/other-robots/same-robot/', name: 'Same Robot', list: 'other_robot' },
+  { path: '/other-robots/unrelated/', name: 'Unrelated', list: 'edubot' },
+];
+async function legacyFixture(fn = () => {}) {
+  const { otherRobotsModel } = await import('./other-robots-view.mjs');
+  const rows = syntheticRows();
+  // By exact LEGACY NAME.
+  Object.assign(rows.models[0], { 'LEGACY NAME': 'Brand', NAME: 'Mover "&\'', REQUIREMENTS: J(['Marked routes & a dock']) });
+  // Same maker name as a legacy entry, but no LEGACY NAME and no reviewed link: never related (no maker/host inference).
+  Object.assign(rows.models[1], { MANUFACTURER: 'Unrelated', 'OFFICIAL URL': 'https://unrelated.example.org/' });
+  // A model that IS a legacy entry: its profile is that page, never a second identity or a related summary.
+  rows.models.push({ ...rows.models[0], 'MODEL ID': 'OR-M-004', NAME: 'Same Robot', 'LEGACY NAME': 'Same Robot', 'CANONICAL CATALOGUE URL': '/other-robots/same-robot/', 'HUMANOID RELATIONSHIP': J({ kind: 'none_stated' }) });
+  // By a reviewed related_page link only.
+  rows.links.push({ 'LINK ID': 'OR-L-002', 'FROM ID': 'OR-M-002', RELATION: 'related_page', 'TO ID OR URL': '/other-robots/legacy-entry/', LABEL: 'Legacy company-level entry for the maker', 'EVIDENCE STATUS': 'documented', SOURCES: J([SRC]), LIMITATIONS: 'Synthetic.' });
+  fn(rows);
+  const refs = LEGACY_REFS(places);
+  const snap = otherRobotsFromExport(workbookOf(rows), { exportedAt: '2026-12-01T12:00:00.000Z', refs });
+  // The validator refuses markup in cells; the renderer must still escape whatever a snapshot holds.
+  const mover = snap.models.find((x) => x.model_id === 'OR-M-001');
+  Object.assign(mover, { name: 'Mover <b>"&\'', capabilities: ['Carries <script>alert(1)</script> totes (maker statement)'], limitations: 'Synthetic limit <i>.' });
+  return otherRobotsModel(snap, { legacy: LEGACY_PAGES });
+}
+
+test('legacy pages: only an exact LEGACY NAME or a reviewed related_page link relates a model; never maker or host', async () => {
+  const { legacyRelatedModels, renderLegacyRelated } = await import('./other-robots-view.mjs');
+  const m = await legacyFixture();
+  const ids = (p) => legacyRelatedModels(m, p).map((r) => r.x.model_id);
+  assert.deepEqual(ids('/other-robots/brand/'), ['OR-M-001']);
+  assert.deepEqual(ids('/other-robots/legacy-entry/'), ['OR-M-002']);
+  assert.deepEqual(ids('/other-robots/unrelated/'), [], 'same maker name and website host do not relate a model');
+  assert.deepEqual(ids('/other-robots/same-robot/'), [], 'the model that IS the entry is not listed again as related');
+  assert.equal(renderLegacyRelated(m, '/other-robots/unrelated/'), '');
+  assert.equal(renderLegacyRelated(m, '/other-robots/nowhere/'), '');
+  const same = m.models.find((x) => x.model_id === 'OR-M-004');
+  assert.equal(same.kind, 'legacy');
+  assert.equal(same.path, '/other-robots/same-robot/', 'a model with a canonical legacy page has that single address');
+  // A LEGACY NAME that differs only in case is not an exact name: the exporter refuses it.
+  has(problemsOf((() => { const r = syntheticRows(); r.models[1]['LEGACY NAME'] = 'legacy entry'; return r; })()), /LEGACY NAME "legacy entry" is not the exact name/);
+});
+
+test('legacy pages: summaries render only published fields, escaped, with sources, and link the single model page', async () => {
+  const { renderLegacyRelated } = await import('./other-robots-view.mjs');
+  const m = await legacyFixture();
+  const html = renderLegacyRelated(m, '/other-robots/brand/');
+  const x = m.models.find((y) => y.model_id === 'OR-M-001');
+  assert.match(html, /<section class="orx-sec" id="researched-models"><h2>Researched models<\/h2>/);
+  assert.match(html, /One researched model relates to it\./);
+  assert.ok(html.includes('Mover &lt;b&gt;&quot;&amp;&#39;') && !html.includes('<b>"&'), 'name escaped');
+  assert.ok(html.includes('Carries &lt;script&gt;alert(1)&lt;/script&gt; totes (maker statement)') && !/<script/i.test(html), 'capabilities escaped');
+  assert.ok(html.includes('Marked routes &amp; a dock'));
+  assert.ok(html.includes('Synthetic limit &lt;i&gt;.'));
+  assert.equal((html.match(new RegExp(`href="${x.path}"`, 'g')) ?? []).length, 2, 'heading and "Full profile" link go to the canonical model page');
+  for (const s of x.sources) { assert.ok(html.includes(`href="${s.url}"`), 'every source linked'); assert.ok(html.includes('checked 1 December 2026'), 'check date shown'); }
+  assert.match(html, /Why it is here: the model record names this entry as its earlier-list entry\./);
+  const byLink = renderLegacyRelated(m, '/other-robots/legacy-entry/');
+  assert.match(byLink, /Why it is here: reviewed link, Legacy company-level entry for the maker \(documented\)\./);
+  // Unknown stays unknown: OR-M-002 has no control mode and no capabilities in the fixture.
+  assert.match(byLink, /<dt>Control<\/dt><dd><span class="na">Not stated in the sources<\/span><\/dd>/);
+  assert.match(byLink, /No capability recorded/);
+  // Nothing beyond the template and the record's own values: no undefined or null text.
+  assert.doesNotMatch(html + byLink, /undefined|null|NaN/);
+});
+
+test('legacy pages: growth is not capped; several related models are counted and ordered stably', async () => {
+  const { legacyRelatedModels, renderLegacyRelated } = await import('./other-robots-view.mjs');
+  const m = await legacyFixture((rows) => {
+    for (const [i, name] of ['Zeta', 'Alpha', 'Mid'].entries()) rows.models.push({ ...rows.models[0], 'MODEL ID': `OR-M-1${i}0`, NAME: name, 'LEGACY NAME': 'Brand', 'HUMANOID RELATIONSHIP': J({ kind: 'none_stated' }) });
+  });
+  assert.deepEqual(legacyRelatedModels(m, '/other-robots/brand/').map((r) => r.x.name), ['Alpha', 'Mid', 'Mover <b>"&\'', 'Zeta']);
+  assert.match(renderLegacyRelated(m, '/other-robots/brand/'), /Four researched models relate to it\./);
+});
+
+test('built site: every legacy page shows exactly its explicitly related models; addresses and identities are single', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const { otherRobotsModel, legacyRelatedModels } = await import('./other-robots-view.mjs');
+  const root = new URL('../', import.meta.url);
+  const read = (p) => readFileSync(new URL(p, root), 'utf8');
+  const snap = JSON.parse(read('data/other-robots/atlas.json'));
+  const { publicModel } = await import('./build-pages.mjs');
+  const preview = JSON.parse(read('data/preview/other-robots.json')).rows;
+  const registry = JSON.parse(read('tools/permalinks.json'));
+  const entries = publicModel().otherRobots;
+  assert.equal(entries.length, preview.length, 'every legacy entry keeps its page');
+  const legacy = entries.map((r) => r.path);
+  const m = otherRobotsModel(snap, { registry: registry.other_robot_atlas ?? {}, legacy: entries.map((r) => ({ path: r.path, name: r.name, list: r.list })) });
+  const sitemap = read('sitemap.xml');
+  let enriched = 0;
+  for (const path of legacy) {
+    const html = read(`${path.slice(1)}index.html`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://whyhumanoid.com${path}">`), `${path}: self canonical kept`);
+    const expected = legacyRelatedModels(m, path).map((r) => r.x.model_id);
+    const shown = [...html.matchAll(/data-or-model="([^"]+)"/g)].map((x) => x[1]);
+    assert.deepEqual(shown, expected, `${path}: related models`);
+    if (expected.length) { enriched++; assert.ok(html.includes('id="researched-models"')); } else assert.ok(!html.includes('id="researched-models"'), `${path}: no related section`);
+    const own = m.models.filter((x) => x.kind === 'legacy' && x.path === path);
+    assert.ok(own.length <= 1);
+    assert.equal(html.includes('id="model-profile"'), own.length === 1, `${path}: own model profile iff the entry is that model`);
+  }
+  assert.ok(enriched >= 1);
+  for (const x of m.models) {
+    if (x.kind === 'page') { assert.ok(existsSync(new URL(`${x.path.slice(1)}index.html`, root)), `${x.model_id} page`); assert.ok(sitemap.includes(`https://whyhumanoid.com${x.path}</loc>`)); }
+    if (x.kind === 'legacy') assert.ok(!existsSync(new URL(`other-robots/models/${x.model_id.replace(/^OR-M-/, '').toLowerCase()}/index.html`, root)), `${x.model_id}: no second page`);
+  }
+});
