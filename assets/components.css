@@ -245,3 +245,50 @@ table.specs small{display:block;font-size:12.5px;color:var(--bone-3)}
 @media (prefers-reduced-motion:reduce){.hx-z rect,.hx-z circle{transition:none}}
 /* Mechanical classification chip on a card (30 Nov 2026): a fact of the record, not a colour code. */
 .pc-mech{display:inline-block;padding:1px 6px;border:1px solid var(--line-2);color:var(--bone-2);font-size:10.5px;letter-spacing:.03em}
+.an [hidden]{display:none!important}
+/* Anatomy (1 Dec 2026, tools/anatomy-view.mjs and assets/anatomy.js): the explorer's areas with a 3D whole body and an
+   illustrative joint. The canvas never scrolls the page sideways; vertical swipes keep scrolling the page. */
+.an-wrap{scroll-margin-top:100px;margin-top:14px}
+.an-modes{display:inline-flex;gap:0;margin:0 0 10px;border:1px solid var(--line-2)}
+.an-m,.an-tools button{font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-2);background:var(--ink-1);border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+.an-m[aria-pressed="true"],.an-tools button[aria-pressed="true"]{color:var(--ink-0);background:var(--amber)}
+.an-m:focus-visible,.an-tools button:focus-visible,.an-ex input:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.an-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.an-stage{min-width:0}
+.an-view{position:relative;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 20%,var(--ink-2),var(--ink-0));overflow:hidden}
+.an-canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.an-canvas:active{cursor:grabbing}
+.an-label{position:absolute;left:0;top:0;pointer-events:none;font:500 var(--fs-caption) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-0);background:var(--amber-hi);padding:3px 7px;white-space:nowrap;transform:translate(-50%,-150%)}
+.an-static{min-height:200px}
+.an-s{width:100%;display:flex;justify-content:center}
+.an-jfig{width:100%;max-width:420px;height:auto;display:block}
+.an-jbody rect{fill:var(--ink-2);stroke:var(--bone-3);stroke-width:1.5}
+.an-sig{fill:none;stroke:var(--amber-hi);stroke-width:2;stroke-dasharray:5 4}
+.an-t{fill:var(--bone-2);font:10px var(--f-mono);text-anchor:middle}
+.an-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.an-tg{display:flex;flex-wrap:wrap;gap:1px;border:1px solid var(--line-2);background:var(--line-2)}
+.an-tools button{padding:8px 11px;min-width:44px}
+.an-ex{display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--ink-1);font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-2);min-height:44px}
+.an-ex input{width:110px;accent-color:var(--amber)}
+.an-status{font-size:var(--fs-small);color:var(--bone-2);margin:8px 0 0;min-height:1.5em}
+.an-cap{font-size:var(--fs-small);color:var(--bone-3);margin:6px 0 0;max-width:80ch}
+.an-gh{font:500 var(--fs-section) var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--bone-2);margin:0 0 8px}
+.an-parts{display:grid;gap:12px;min-width:0}
+.an-q{margin:8px 0;border-left:3px solid var(--amber);padding:2px 0 2px 12px;color:var(--bone)}
+.an-q p{margin:0!important;color:var(--bone)!important}
+.an-q footer{font-size:var(--fs-small);color:var(--bone-3);margin-top:4px}
+.an-nb{font-size:var(--fs-small);color:var(--bone-2);border:1px dashed var(--line-2);padding:8px 10px}
+.an-wiki{font-size:var(--fs-small);margin:10px 0 0!important}
+.an-wiki > span:first-child{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-3);margin-right:4px}
+.an-docs{margin:22px 0 0;border-top:1px solid var(--line-2);padding-top:14px;scroll-margin-top:100px}
+.an-docs h3{font-family:var(--f-serif);font-weight:400;font-size:24px;margin:0 0 6px}
+.an-docs > p{color:var(--bone-2);max-width:80ch;margin:0 0 10px}
+.an-dl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.an-dl > li{border:1px solid var(--line);padding:10px 12px;font-size:var(--fs-small);min-width:0;overflow-wrap:anywhere}
+.an-dl ul{margin:6px 0 0;padding-left:16px}
+.an-rb{font-weight:600}
+.an-gh2{font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-3);margin:14px 0 6px}
+.an-rel{grid-template-columns:minmax(0,1fr)}
+.an-about{margin:14px 0 0;font-size:var(--fs-small);color:var(--bone-2);max-width:88ch}
+.an-about summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+@media (max-width:760px){.an-grid{grid-template-columns:minmax(0,1fr)}.an-ex input{width:90px}}
