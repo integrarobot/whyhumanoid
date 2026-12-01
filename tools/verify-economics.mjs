@@ -59,9 +59,16 @@ for (const width of [320, 390, 768, 1440]) {
   const gap = await p.evaluate(() => document.getElementById('cases').getBoundingClientRect().top - document.getElementById('economics').getBoundingClientRect().top);
   check(gap < (width < 500 ? 4200 : 2200), `${width}px: case listing ${Math.round(gap)} px below the section start, calculator closed`);
   p.on('request', (q) => { if (q.method() !== 'GET' || /[?&](demand|cost|value)=/i.test(q.url())) outbound.push(q.url()); });
+  // The opener is the sixth card of the guide grid: the size of a guide card while closed, the full grid when open.
+  const geo = () => p.evaluate(() => { const r = (x) => x.getBoundingClientRect(); const grid = document.querySelector('.econ-guide'); return { grid: r(grid).width, card: r(document.getElementById('economics-calculator')).width, step: r(grid.querySelector('article')).width, inGrid: document.getElementById('economics-calculator').parentElement === grid }; });
+  const closed = await geo();
+  check(closed.inGrid && Math.abs(closed.card - closed.step) < 1.5, `${width}px: closed calculator card as wide as a guide card (${Math.round(closed.card)} vs ${Math.round(closed.step)})`);
+  check(await p.isVisible('#economics-calculator .econ-calc-icon svg') && (await p.textContent('#economics-calculator .econ-calc-title')) === 'Open the ROI Calculator', `${width}px: card title and calculator icon`);
   await open(p);
   await example(p);
   check(await overflow(p) <= 0, `${width}px: no overflow with the example results`);
+  const opened = await geo();
+  check(Math.abs(opened.card - opened.grid) < 1.5, `${width}px: open calculator spans the grid (${Math.round(opened.card)} of ${Math.round(opened.grid)})`);
   check(await p.locator('.econ-card').count() === 2, `${width}px: two scenario results`);
   check(await p.isVisible('.econ-chart svg') && await p.locator('.econ-chart + .econ-scroll table').count() === 1, `${width}px: chart with its data table`);
   if (shots) await p.screenshot({ path: `${shots}/economics-${width}.png`, fullPage: false });

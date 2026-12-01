@@ -202,6 +202,17 @@ test('the section on /deployments/: guide without JavaScript, calculator behind 
   assert.match(sec.textContent, /Cost per accepted task = attributable costs for the period \/ accepted tasks in the period/);
   assert.match(sec.textContent, /Released hours are not savings/);
   const calc = d.getElementById('economics-calculator');
+  // The calculator is the sixth card of the guide grid: no number, a decorative calculator icon, one opener only.
+  const grid = sec.querySelector('.econ-guide');
+  assert.deepEqual([...grid.children].map((x) => x.tagName), ['ARTICLE', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'DETAILS']);
+  assert.deepEqual([...grid.querySelectorAll('article > h3')].map((h) => h.textContent.match(/^(\d)\./)?.[1]), ['1', '2', '3', '4', '5']);
+  assert.equal(grid.lastElementChild.id, 'economics-calculator');
+  const card = d.querySelector('#economics-calculator > summary');
+  assert.equal(card.querySelector('.econ-calc-title').textContent, 'Open the ROI Calculator');
+  assert.doesNotMatch(card.textContent, /^\s*\d/, 'no step number');
+  assert.ok(card.querySelector('.econ-calc-icon[aria-hidden="true"] svg'), 'calculator icon, decorative');
+  assert.match(card.querySelector('small').textContent, /Two editable scenarios/);
+  assert.equal([...sec.querySelectorAll('summary')].filter((x) => /Open the ROI Calculator/i.test(x.textContent)).length, 1, 'one opener only');
   assert.equal(calc.tagName, 'DETAILS'); assert.equal(calc.hasAttribute('open'), false, 'closed by default so the listing stays close on mobile');
   assert.equal(d.getElementById('econ-form').hidden, true, 'no dead form without JavaScript');
   assert.ok(sec.querySelector('[data-econ-nojs]'));

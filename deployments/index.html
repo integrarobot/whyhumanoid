@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=870e20d774">
 <link rel="stylesheet" href="/assets/agente.css?v=13474aecf2">
-<link rel="stylesheet" href="/assets/economics.css?v=1a1192d6a4">
+<link rel="stylesheet" href="/assets/economics.css?v=535e164047">
 <link rel="stylesheet" href="/assets/evolution.css?v=ea9315a83d">
 </head>
 <body>
@@ -123,9 +123,8 @@
 <article><h3>3. Count every cost, once</h3><p>Purchase: equipment, integration, setup, training, safety work and site changes, allocated over a useful life. Robots as a service: setup and recurring fees, plus only the costs they do not include. Both: software and AI, maintenance, energy, insurance and new staff.</p><p>Support time counts once: time from people already paid is an allocated cost, and new staff are a cash cost. Cash flow counts initial cash when it is spent; cost per task allocates it. A refundable deposit is cash tied up until it is returned, not a cost.</p></article>
 <article><h3>4. Released hours are not savings</h3><p>Hours the robot takes over are capacity: <b>net released hours</b> subtract the support and rework existing staff still do, and can be negative. They become cash only when spending actually falls: fewer hires, less overtime or agency work. The calculator asks for that cash realization explicitly, already adjusted for support time, and keeps other benefits separate.</p></article>
 <article><h3>5. Read results as scenarios</h3><p>Results depend entirely on your inputs. Scenario ROI is net benefit divided by total incremental cash cost over the horizon; recovery is the month cumulative cash turns positive. VAT, taxes, financing and discounting are excluded. Replacements count only if you enter them; residual value lowers the allocated cost per task but adds no resale cash.</p><p>A positive result does not establish technical or safety feasibility. Test it in stages, as in <a href="#agente-outcomes">AGENTE: Evaluate and evolve</a>.</p></article>
-</div>
 <details class="econ-calc" id="economics-calculator">
-<summary><span>Open the ROI calculator</span><small>Two editable scenarios, purchase or robots as a service, with JSON export</small></summary>
+<summary><span class="econ-calc-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" focusable="false"><rect x="9" y="4" width="30" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="14" y="9" width="20" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="22" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="21.5" y="22" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="29" y="22" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="14" y="27.5" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="21.5" y="27.5" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="29" y="27.5" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="14" y="33" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="21.5" y="33" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="29" y="33" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="14" y="38.5" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="21.5" y="38.5" width="5" height="3.5" rx="1" fill="currentColor"/><rect x="29" y="38.5" width="5" height="3.5" rx="1" fill="currentColor"/></svg></span><span class="econ-calc-title">Open the ROI Calculator</span><small>Two editable scenarios, purchase or robots as a service, with JSON export</small></summary>
 <p class="econ-nojs" data-econ-nojs>The calculator needs JavaScript. The guide and formulas above work without it.</p>
 <form class="econ-form" id="econ-form" hidden novalidate aria-describedby="econ-form-note">
 <p class="econ-note" id="econ-form-note">Start empty, or load a fictional example. Unknown values stay blank: outputs that need them say what is missing. Each value can carry its basis (measured, quoted, vendor claim, your assumption or illustrative), a source, a date, conditions and a range.</p>
@@ -999,6 +998,7 @@
 <div id="econ-out"></div>
 </section>
 </details>
+</div>
 <div class="econ-sources"><h3>Further reading</h3><ul>
 <li><a href="https://corematter.com/topics/robot-deployment-reality" rel="noopener noreferrer">CoreMatter: robot deployment reality</a></li>
 <li><a href="https://read.corematter.com/p/home-robot-economics-101-what-1x" rel="noopener noreferrer">CoreMatter: home robot economics 101</a></li>

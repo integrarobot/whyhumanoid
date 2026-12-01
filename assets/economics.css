@@ -13,13 +13,23 @@
 .econ-guide h3{font:600 16px/1.3 var(--f-sans);margin:0 0 8px;color:var(--bone)}
 .econ-guide p{font-size:14.5px;color:var(--bone-2);margin:0 0 8px}
 .econ-formula{font:13px/1.5 var(--f-mono)!important;color:var(--bone)!important;background:var(--ink-2);padding:8px 10px;overflow-wrap:anywhere}
-.econ-calc{margin:20px 0;border:1px solid var(--line-2);background:var(--ink-1)}
-.econ-calc>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:14px 16px;min-height:48px}
+/* The calculator is the sixth card of the guide grid (Javier, 1 Dec 2026): the same surface, border and type as the five
+   steps, without a number, with a calculator icon. Open, it spans the whole grid so the form and results keep their width. */
+@media (min-width:1000px){.econ-guide{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.econ-calc{border:1px solid var(--line-2);border-top:3px solid var(--amber-hi);background:var(--ink-1);min-width:0}
+.econ-calc[open]{grid-column:1/-1}
+.econ-calc>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 14px;height:100%;min-height:48px;color:var(--bone)}
 .econ-calc>summary::-webkit-details-marker{display:none}
-.econ-calc>summary span{font:500 13px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-0);background:var(--amber);padding:8px 14px}
-.econ-calc>summary small{color:var(--bone-2);font-size:13.5px}
+.econ-calc>summary:hover .econ-calc-title{color:var(--amber-hi)}
 .econ-calc>summary:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
-.econ-calc[open]>summary span{background:transparent;color:var(--amber-hi);border:1px solid var(--amber)}
+.econ-calc-icon{display:block;color:var(--amber-hi);line-height:0}
+.econ-calc-icon svg{width:44px;height:44px}
+.econ-calc-title{font:600 16px/1.3 var(--f-sans);color:var(--bone);text-transform:uppercase;letter-spacing:.06em}
+.econ-calc-title::after{content:" \2192";color:var(--amber-hi)}
+.econ-calc[open] .econ-calc-title::after{content:" \2193"}
+.econ-calc>summary small{color:var(--bone-2);font-size:14.5px}
+.econ-calc[open]>summary{flex-direction:row;flex-wrap:wrap;align-items:center;height:auto;border-bottom:1px solid var(--line)}
+.econ-calc[open] .econ-calc-icon svg{width:32px;height:32px}
 .econ-nojs,.econ-note{margin:0 16px 12px;color:var(--bone-2);font-size:14px}
 .econ-form{padding:0 16px 16px}
 .econ-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
