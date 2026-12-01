@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261201-2130-other-robots-resultados-compactos",
+  "tarea": "Agrupar los filtros, modelos, casos y proveedores de Other Robots para reducir la extensión vertical.",
+  "origen": "Javier, revisión visual del 2026-12-01 mediante captura de la sección.",
+  "fecha": "2026-12-01T21:30:42+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Un panel único con filtros, tres filas desplegables contiguas y una fila común de enlaces a los directorios.",
+    "Eliminado el texto de ayuda duplicado y ajustada la distribución de filtros para móvil.",
+    "Fuente, JavaScript, API/MCP y Worker conservados; las páginas secundarias solo actualizan la clave de caché de la hoja de estilo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/#results"
+    },
+    {
+      "etiqueta": "PR del ajuste",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/367"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46736805287"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46738090486"
+    }
+  ],
+  "despliegue": [
+    "PR 367 fusionada en 961902e505ae201f0eda8213d629088ec374f62f; CI 46736805287 y Pages 46738090486 correctos. El merge conserva la actualización concurrente de Simulators y el ajuste revisado permanece idéntico.",
+    "Comprobación real posterior en la dirección canónica con Chrome: panel compacto, controles y enlaces correctos. Sin despliegue de Worker ni cambio del maestro."
+  ],
+  "verificaciones": [
+    "Chrome a 320/390/768/1440 px en local y producción: sin desbordamiento ni errores de script; teclado, filtros, Reset y tres directorios correctos. Sin JavaScript se conservan los 107 registros y los desplegables nativos funcionan.",
+    "Con las mismas fuentes y contenido: a 1440 px, altura de 499 a 321 px (36% menos); a 390 px, de 615 a 373 px (39% menos). Medidas finales de producción coinciden con la revisión local. Capturas inspeccionadas.",
+    "Dieciséis pruebas existentes del atlas, build-pages --check, check-public y diff --check correctos. Revisión de alcance: otras 84 páginas solo cambian la clave de caché CSS. Datos, JavaScript, servidor y API/MCP sin cambios."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción obligatoria pendiente para este ajuste visual."
+}
