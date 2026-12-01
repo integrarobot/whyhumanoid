@@ -15,6 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { SITE, buildPages, publishedReports, reportPath, sitemapUrls } from './build-pages.mjs';
 import { CATEGORIES, PREVIEW_ROWS } from '../server/src/access/matrix.js';
 import { projectionProblems } from './export-public.mjs';
+import { presentationProblems, robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -47,14 +48,15 @@ for (const [kind, x] of pages) {
   if (descs.has(desc)) fail(`${x.path}: description also used by ${descs.get(desc)}`); else descs.set(desc, x.path);
   const h1 = d.querySelector('h1')?.textContent ?? '';
   const main = d.querySelector('main')?.textContent ?? '';
-  if (!h1.includes(x.name)) fail(`${x.path}: h1 lacks the name`);
+  if (kind === 'robot') {
+    if (h1 !== `${robotDisplayName(x.name)} by ${x.lab}`) fail(`${x.path}: h1 does not display the short model name and maker`);
+  } else if (!h1.includes(x.name)) fail(`${x.path}: h1 lacks the name`);
   if (!/\S/.test(d.querySelector('.lede')?.textContent ?? '')) fail(`${x.path}: no summary`);
   if (kind !== 'other' && !/Sources/.test(main)) fail(`${x.path}: no sources section`);
   if (kind === 'other' && x.url && !d.querySelector(`main a[href="${x.url.replace(/"/g, '&quot;')}"]`)) fail(`${x.path}: no link to the entry's website`);
   for (const a of d.querySelectorAll('a[href^="/"]')) if (!exists(a.getAttribute('href'))) fail(`${x.path}: broken link ${a.getAttribute('href')}`);
   if (/\b(?:rec|clm|dep|lnk|src|mdl|res)_[a-z0-9]+_[a-z0-9_]+\b/.test(d.documentElement.outerHTML)) fail(`${x.path}: contains a record identifier`);
   if (kind === 'robot') {
-    if (!h1.includes(x.lab)) fail(`${x.path}: h1 lacks the maker`);
     if (x.maker && !d.querySelector(`a[href="${x.maker.path}"]`)) fail(`${x.path}: no link to its maker's page`);
     for (const dt of d.querySelectorAll('section dl.kv dt')) {
       const field = { 'Height (cm)': 'Height (cm)', 'Weight (kg)': 'Weight (kg)', Listing: 'Stock', Valuation: 'Valuation', 'B2B clients': 'B2B Client' }[dt.textContent];
@@ -135,7 +137,6 @@ for (const rbx of model.robots) {
 if (!(files.get('robots/index.html') ?? '').includes('content="0; url=/humanoids/"')) fail('/robots/ does not redirect to /humanoids/');
 // Reviewed presentation (tools/robot-presentation.json): display name, full-body cutout and the maker's order link appear
 // on exactly the robots that have them; the image is a real file of its stated size; the link is the reviewed URL.
-const { robotPresentation, presentationProblems } = await import('./robot-presentation.mjs');
 for (const problem of presentationProblems()) fail(`tools/robot-presentation.json: ${problem}`);
 const presented = robotPresentation();
 for (const rbx of model.robots) {
