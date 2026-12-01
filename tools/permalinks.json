@@ -7936,5 +7936,123 @@
   "safety": [
     "/deployments/safety/",
     "/deployments/safety/agility/"
+  ],
+  "other_robot_atlas": {
+    "OR-M-LOCUS-ORIGIN": [
+      "locus-origin"
+    ],
+    "OR-M-OTTO-1500": [
+      "otto-1500"
+    ],
+    "OR-M-MIR1200-PALLET-JACK": [
+      "mir1200-pallet-jack"
+    ],
+    "OR-M-BD-STRETCH": [
+      "bd-stretch"
+    ],
+    "OR-M-UR20": [
+      "ur20"
+    ],
+    "OR-M-FANUC-CRX-10IA": [
+      "fanuc-crx-10ia"
+    ],
+    "OR-M-ABB-GOFA-CRB15000": [
+      "abb-gofa-crb15000"
+    ],
+    "OR-M-FRANKA-RESEARCH-3": [
+      "franka-research-3"
+    ],
+    "OR-M-HELLO-STRETCH-3": [
+      "hello-stretch-3"
+    ],
+    "OR-M-HELLO-STRETCH-4": [
+      "hello-stretch-4"
+    ],
+    "OR-M-ROBOTNIK-RB-KAIROS-PLUS": [
+      "robotnik-rb-kairos-plus"
+    ],
+    "OR-M-AETHON-T3": [
+      "aethon-t3"
+    ],
+    "OR-M-BEAR-SERVI-PLUS": [
+      "bear-servi-plus"
+    ],
+    "OR-M-PUDU-BELLABOT": [
+      "pudu-bellabot"
+    ],
+    "OR-M-AVIDBOTS-NEO-2W": [
+      "avidbots-neo-2w"
+    ],
+    "OR-M-BD-SPOT": [
+      "bd-spot"
+    ],
+    "OR-M-ANYBOTICS-ANYMAL-X": [
+      "anybotics-anymal-x"
+    ],
+    "OR-M-KEYBOTIC-KEYPER": [
+      "keybotic-keyper"
+    ],
+    "OR-M-UNITREE-B2": [
+      "unitree-b2"
+    ],
+    "OR-M-ZIPLINE-PLATFORM-2": [
+      "zipline-platform-2"
+    ],
+    "OR-M-ZIPLINE-PLATFORM-1": [
+      "zipline-platform-1"
+    ],
+    "OR-M-SKYDIO-X10": [
+      "skydio-x10"
+    ],
+    "OR-S-WAREHOUSE": [
+      "warehouse"
+    ],
+    "OR-S-FACTORY": [
+      "factory"
+    ],
+    "OR-S-HOSPITALITY": [
+      "hospitality"
+    ],
+    "OR-S-HOME": [
+      "home"
+    ]
+  },
+  "other_robot_pages": [
+    "/other-robots/models/",
+    "/other-robots/cases/",
+    "/other-robots/providers/",
+    "/other-robots/archive/",
+    "/other-robots/families/transport-logistics/",
+    "/other-robots/families/arms-workcells/",
+    "/other-robots/families/mobile-manipulators/",
+    "/other-robots/families/service-robots/",
+    "/other-robots/families/legged-inspection/",
+    "/other-robots/families/drones-delivery/",
+    "/other-robots/models/locus-origin/",
+    "/other-robots/models/otto-1500/",
+    "/other-robots/models/mir1200-pallet-jack/",
+    "/other-robots/models/bd-stretch/",
+    "/other-robots/models/ur20/",
+    "/other-robots/models/fanuc-crx-10ia/",
+    "/other-robots/models/abb-gofa-crb15000/",
+    "/other-robots/models/franka-research-3/",
+    "/other-robots/models/hello-stretch-3/",
+    "/other-robots/models/hello-stretch-4/",
+    "/other-robots/models/robotnik-rb-kairos-plus/",
+    "/other-robots/models/aethon-t3/",
+    "/other-robots/models/bear-servi-plus/",
+    "/other-robots/models/pudu-bellabot/",
+    "/other-robots/models/avidbots-neo-2w/",
+    "/other-robots/models/bd-spot/",
+    "/other-robots/models/anybotics-anymal-x/",
+    "/other-robots/models/keybotic-keyper/",
+    "/other-robots/models/unitree-b2/",
+    "/other-robots/models/zipline-platform-2/",
+    "/other-robots/models/zipline-platform-1/",
+    "/other-robots/models/skydio-x10/",
+    "/other-robots/workflows/warehouse/",
+    "/other-robots/workflows/factory/",
+    "/other-robots/workflows/hospitality/",
+    "/other-robots/workflows/home/"
   ]
 }

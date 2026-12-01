@@ -84,7 +84,8 @@ for (const c of CATEGORIES) {
   if (d.querySelector('link[rel=canonical]')?.href !== SITE + c.path) fail(`${c.path}: canonical`);
   if (d.querySelector('meta[name=robots]')) fail(`${c.path}: category page marked noindex`);
   // Benchmarks is the Robotics Evaluation Atlas (23 Nov 2026): its h1 is the atlas title and its kicker names the category.
-  const h1 = { benchmarks: 'Robotics Evaluation Atlas', datasets: 'Robot Learning Data Atlas', reports: 'Research Conclusions Atlas', simulators: 'Robotics simulation lab' }[c.id] ?? c.label;
+  // Other Robots (1 Dec 2026): once its reviewed atlas is published, the task-led landing carries the section's line.
+  const h1 = { benchmarks: 'Robotics Evaluation Atlas', datasets: 'Robot Learning Data Atlas', reports: 'Research Conclusions Atlas', simulators: 'Robotics simulation lab', 'other-robots': existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? 'Other Robots. Automate today. Build towards humanoids.' : 'Other Robots' }[c.id] ?? c.label;
   if (d.querySelector('h1')?.textContent !== h1) fail(`${c.path}: h1 is not "${h1}"`);
   if (['benchmarks', 'reports', 'simulators'].includes(c.id) && !new RegExp(c.label).test(d.querySelector('.kicker')?.textContent ?? '')) fail(`${c.path}: kicker does not name the category`);
   const navLabels = [...d.querySelectorAll('nav.cats a')].map((a) => a.textContent.trim());
@@ -130,7 +131,11 @@ if (!reportsDoc.querySelector('#theme-market') || reportsDoc.querySelectorAll('.
 if (!doc('/reports/anthropic-what-work-can-robots-do-2026/').querySelector('h1')) fail('/reports/anthropic-what-work-can-robots-do-2026/: the existing address no longer has its page');
 if (doc('/reports/deployment-records/').querySelector('nav.cats a[aria-current="page"]')?.getAttribute('href') !== '/reports/') fail('/reports/deployment-records/: not shown under Reports');
 for (const [f, html] of files) if (/docs\.google\.com|drive\.google\.com|\/spreadsheets\/d\//.test(html)) fail(`${f}: links a private Google file`);
-if (doc('/other-robots/').querySelectorAll('tbody tr').length !== model.otherRobots.length) fail('/other-robots/: does not list every entry');
+// Every legacy Other Robots entry stays listed: on the category page until the atlas is published, then in its archive.
+{
+  const listing = existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? '/other-robots/archive/' : '/other-robots/';
+  if (doc(listing).querySelectorAll('tbody tr').length !== model.otherRobots.length) fail(`${listing}: does not list every entry`);
+}
 for (const rbx of model.robots) {
   const legacy = files.get(`robots/${rbx.path.split('/')[2]}/index.html`) ?? '';
   if (!legacy.includes(`content="0; url=${rbx.path}"`)) fail(`/robots/${rbx.path.split('/')[2]}/ does not redirect to ${rbx.path}`);

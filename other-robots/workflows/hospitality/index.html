@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Restaurant and venue: food running, bussing and floor cleaning: conceptual workflow · Why Humanoid?</title>
+<meta name="description" content="Restaurant and venue: food running, bussing and floor cleaning: task, robot or person, handoff, exception and oversight, step by step. A conceptual…">
+<link rel="canonical" href="https://whyhumanoid.com/other-robots/workflows/hospitality/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/other-robots/workflows/hospitality/">
+<meta property="og:title" content="Restaurant and venue: food running, bussing and floor cleaning: conceptual workflow · Why Humanoid?">
+<meta property="og:description" content="Restaurant and venue: food running, bussing and floor cleaning: task, robot or person, handoff, exception and oversight, step by step. A conceptual…">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/assets/other-robots.css?v=dedcb813b0">
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/" aria-current="page">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/other-robots/">Other Robots</a> <span aria-hidden="true">/</span> <a href="/other-robots/#workflows">Workflows</a> <span aria-hidden="true">/</span> <span aria-current="page">Restaurant and venue: food running, bussing and floor cleaning</span></nav>
+<article class="entity orx">
+<header class="orx-head"><p class="kicker">Other Robots · workflow · Hospitality</p><h1>Restaurant and venue: food running, bussing and floor cleaning</h1>
+<p class="orx-chips"><span class="orx-chip orx-sc-conceptual">Conceptual workflow</span></p>
+<p class="note"><b>Conceptual workflow.</b> It illustrates how work could be divided. It is not a documented deployment and does not mean that the platforms named work together.</p></header>
+<section class="orx-sec"><h2>Steps</h2><div class="scroll"><table class="orx-steps"><thead><tr><th scope="col">#</th><th scope="col">Task</th><th scope="col">Who</th><th scope="col">Handoff</th><th scope="col">Exception</th><th scope="col">Oversight</th></tr></thead><tbody><tr><td>1</td><td>Run plated dishes from kitchen pass to tables</td><td><a href="/other-robots/models/bear-servi-plus/">Bear Servi Plus</a> <span class="dim">(robot model)</span></td><td>Server or guest takes plates from trays</td><td>Spill, blocked aisle, wrong table</td><td>Servers assign tables; robot runs</td></tr><tr><td>2</td><td>Clear tables onto the robot&#39;s trays or bus tubs</td><td>Server (conceptually a humanoid) <span class="dim">(person)</span></td><td>Robot returns bus tubs to dishwashing</td><td>Fragile glassware, leftover food</td><td>Floor manager</td></tr><tr><td>3</td><td>Return dirty dishes to the dish station</td><td><a href="/other-robots/models/bear-servi-plus/">Bear Servi Plus</a> <span class="dim">(robot model)</span></td><td>Staff unload bus tubs</td><td>Overload</td><td>Kitchen staff</td></tr><tr><td>4</td><td>Scrub hard floors after hours</td><td><a href="/other-robots/models/avidbots-neo-2w/">Avidbots Neo 2W</a> <span class="dim">(robot model)</span></td><td>Staff empty/refill tanks next shift</td><td>Obstacles left on floor, low battery</td><td>Remote dashboard reports reviewed by facilities</td></tr></tbody></table></div></section>
+<section class="orx-sec"><h2>Role of the humanoid</h2><p>Conceptual: clearing tables and loading trays or dishwashers, which current tray robots leave to staff. Wheeled dual-arm home robots (e.g. Sunday Memo&#39;s claimed table-clearing skill) suggest the task is being attempted, but no hospitality deployment is documented here.</p></section>
+<section class="orx-sec"><h2>Exceptions and orchestration</h2><ul><li>Crowded floor during peak</li><li>Fragile or irregular items</li><li>Guest interaction and safety</li></ul><p>POS/table system and staff dispatch robots; multi-robot coordination per vendor; cleaning scheduled via vendor dashboard.</p></section>
+<section class="orx-sec"><h2>Readiness</h2><ul class="orx-ready"><li><b>Handoffs</b> Define each handoff between robots, people and systems: where, when and who confirms it.</li><li><b>Task exceptions</b> List what goes wrong today and who resolves it; exceptions decide how much people stay involved.</li><li><b>Training of people</b> Train the people who work with, supervise and recover the robot.</li><li><b>Charging</b> Plan charging points, times and what covers the task while a robot charges.</li><li><b>Connectivity</b> Check network coverage where the robot works and what it does if the connection drops.</li><li><b>Risk assessment</b> Assess the risks of the task at the site; a robot’s documentation does not replace it.</li></ul><ul class="orx-rel">
+<li><a href="/deployments/#economics">Economics and ROI scenarios</a><span>Cost per accepted task, in your own numbers</span></li>
+<li><a href="/deployments/safety/">Safety &amp; Standards</a><span>Standards, evidence and the site risk assessment</span></li>
+<li><a href="/deployments/#agente">AGENTE</a><span>Robot integration diagnostic method</span></li>
+<li><a href="/integrators/">Integrators</a><span>Providers for humanoid robots</span></li>
+</ul></section>
+<section class="orx-sec"><h2>Related records</h2><ul><li><a href="/other-robots/models/bear-servi-plus/">Servi Plus</a></li><li><a href="/other-robots/models/pudu-bellabot/">BellaBot</a></li><li><a href="/other-robots/models/avidbots-neo-2w/">Neo 2W</a></li><li><a href="/other-robots/cases/#OR-C-CVG-AVIDBOTS-NEO">CVG Airport: Avidbots Neo autonomous floor scrubbing</a></li></ul></section>
+
+<p class="orx-limits"><b>Limits:</b> Conceptual. No named restaurant case was verified in this research; the cleaning evidence (CVG) is an airport, not a restaurant, and historical.</p><details class="orx-sources"><summary>Sources (4)</summary><ol><li><a href="https://www.bearrobotics.ai/servi-plus" rel="noopener noreferrer">Servi Plus</a> <span class="dim">· Bear Robotics · Payload lines: 22 lb (10 kg) per tray, total 88 lb (40 kg); active suspension · checked 1 December 2026</span><br><span class="orx-scope">Supports: manufacturer claim</span></li><li><a href="https://www.pudurobotics.com/en/products/bellabot" rel="noopener noreferrer">BellaBot</a> <span class="dim">· Pudu Robotics · Spec lines: max 40 kg, 10 kg/tray; 0.5-1.2 m/s; LiDAR and visual SLAM; battery swap · checked 1 December 2026</span><br><span class="orx-scope">Supports: manufacturer claim</span></li><li><a href="https://avidbots.com/resources/customer-stories/cvg-airport-embraces-smart-robotic-floor-scrubbers-to-manage-growth/" rel="noopener noreferrer">CVG Airport embraces smart robotic floor scrubbers to manage growth</a> <span class="dim">· Avidbots, 26 April 2022 · Full story incl. Brian Cobb (CVG Chief Innovation Officer) quotes · checked 1 December 2026</span><br><span class="orx-scope">Supports: vendor-published customer story with customer quotes</span></li><li><a href="https://www.sunday.ai/" rel="noopener noreferrer">Sunday Robotics - Say hello to Memo</a> <span class="dim">· Sunday Robotics · Hero &#39;Beta launching late 2026&#39;; FAQ &#39;Is Memo available for purchase?&#39; and USD 20,000 build-cost note · checked 1 December 2026</span><br><span class="orx-scope">Supports: manufacturer statement</span></li></ol></details>
+<p class="orx-back"><a href="/other-robots/#workflows">All workflows</a></p>
+</article>
+</main>
+<script src="/assets/other-robots.js?v=f8f59ee2be" defer></script>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -3,7 +3,7 @@
 // leak through Git, the published site or the free export. Run in CI on every pull request.
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { isInternalField, readDatabase, validateDatabase } from './export-database.mjs';
 import { DATASETS, DATASETS_BY_ID } from '../server/src/datasets.js';
 import { buildPages } from './build-pages.mjs';
@@ -80,7 +80,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -189,6 +189,12 @@ for (const problem of linksSnapshotProblems(JSON.parse(read('data/robots/commerc
 // Robot Hardware Facts (1 Dec 2026): published facts only, valid against the catalogue, Components and its relations.
 const { factsSnapshotProblems } = await import('./export-robot-hardware.mjs');
 for (const problem of factsSnapshotProblems(JSON.parse(read('data/robots/hardware-facts.json')))) fail('data/robots/hardware-facts.json', problem);
+// Other Robots atlas (1 Dec 2026): published rows only, exactly what its records produce under the six-tab contract
+// (server/src/other-robots/atlas.js), with every site reference resolved. Absent until its first reviewed export.
+if (existsSync(new URL('data/other-robots/atlas.json', root))) {
+  const { checkOtherRobotsSnapshot } = await import('./export-other-robots.mjs');
+  for (const problem of checkOtherRobotsSnapshot(JSON.parse(read('data/other-robots/atlas.json')))) fail('data/other-robots/atlas.json', problem);
+}
 // Rule 11 (Components, 23 Nov 2026): the coverage file holds counts and component ids only, and the public Components
 // rows (every product and the related software at their public fields) never carry the research workbook link, the
 // import history or the compilation's prompt notes.
