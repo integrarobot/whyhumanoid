@@ -22,7 +22,7 @@ test('public atlas: only the fixed public resource is fetched and its current va
  const fetcher=async(path,init)=>{calls.push({path,init});return response(atlas);};
  assert.deepEqual(await readPublicOtherRobots(fetcher),atlas);
  assert.equal(calls[0].path,OTHER_ROBOTS_PATH);
- assert.equal(calls[0].init.redirect,'error');
+ assert.equal(calls[0].init.redirect,'manual');
  assert.equal(calls[0].init.headers['cache-control'],'no-cache');
  assert.ok(calls[0].init.signal instanceof AbortSignal);
  const newer=current();newer.models[0].limitations+=' Newer public source review.';
@@ -33,6 +33,17 @@ test('public atlas: only the fixed public resource is fetched and its current va
 
 test('public atlas: no upstream, errors, bad status, HTML and invalid JSON fail closed', async () => {
  for(const f of [null,async()=>{throw new Error('private upstream diagnostics');},async()=>response(current(),{status:404}),async()=>new Response('<html>secret</html>'),async()=>response('{')]) await unavailable(()=>readPublicOtherRobots(f));
+});
+
+test('public atlas: every redirect fails closed without following its destination, with or without Location', async () => {
+ for(const status of [301,302,303,307,308]) for(const location of [null,'https://example.com/untrusted']) {
+  let calls=0;
+  await unavailable(()=>readPublicOtherRobots(async(path,init)=>{
+   calls++;assert.equal(path,OTHER_ROBOTS_PATH);assert.equal(init.redirect,'manual');
+   return new Response(null,{status,headers:location?{location}:{}});
+  }));
+  assert.equal(calls,1);
+ }
 });
 
 test('public atlas: stale hash, private fields, unpublished flags and malformed nested data are never returned', async () => {
