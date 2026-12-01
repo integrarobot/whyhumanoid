@@ -1,0 +1,71 @@
+{
+  "id": "WH-20261201-1857-other-robots-fase1-publicada",
+  "tarea": "Ampliar, publicar y verificar Other Robots como complemento de los humanoides.",
+  "origen": "Javier, encargo del 2026-12-01; coordinación de Codex con Grok y Claude.",
+  "fecha": "2026-12-01T18:57:32+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Opus 5.5 (implementación y publicación), Codex (fuentes, maestro, transporte y verificación independiente), Grok Bot (investigación inicial)",
+  "cambios": [
+    "Seis familias, 22 perfiles de modelos, nueve casos con su estado y fuentes, diez proveedores (dos con función de integrador), 33 relaciones y cuatro escenarios conceptuales.",
+    "Portada por tareas, filtros y desplegables accesibles, páginas por familia/modelo/casos/proveedores/escenario y entrada Explore by task en la portada principal.",
+    "Seis tablas nativas aditivas del maestro, 1.277 celdas escritas y releídas; ocho celdas revisadas de nuevo antes de publicar, sin diferencias en la relectura final.",
+    "Conservados los 555 registros heredados y sus direcciones; archivo accesible. Relaciones con humanoides y ecosistema existentes, sin copiar detalle de pago de Deployments.",
+    "Exportación determinista de la relectura nativa, hash de contenido 74be4842c21ac0fd3b0c0522dd8ed0f7cc630f8f9b1cdb999f37187ccee85fe3. API/MCP, Worker, precios y acceso conservan su contrato."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "Modelos",
+      "url": "https://whyhumanoid.com/other-robots/models/"
+    },
+    {
+      "etiqueta": "Casos",
+      "url": "https://whyhumanoid.com/other-robots/cases/"
+    },
+    {
+      "etiqueta": "Proveedores",
+      "url": "https://whyhumanoid.com/other-robots/providers/"
+    },
+    {
+      "etiqueta": "Archivo",
+      "url": "https://whyhumanoid.com/other-robots/archive/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/340"
+    },
+    {
+      "etiqueta": "Commit publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/87555e00d89d8ef8a46b8e2c8fde255c139bf03f"
+    },
+    {
+      "etiqueta": "CI del PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46706059487"
+    },
+    {
+      "etiqueta": "GitHub Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46706995858"
+    },
+    {
+      "etiqueta": "CI de main",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46706998367"
+    }
+  ],
+  "despliegue": [
+    "PR340 fusionado con cabeza aceptada a7ddb58113501bcdab69a063379c45feb364327e; commit de main 87555e00d89d8ef8a46b8e2c8fde255c139bf03f. CI del PR 46706059487, Pages 46706995858 y CI de main 46706998367 correctos. Codex verifica en producción la exportación final, los recursos públicos y la navegación."
+  ],
+  "verificaciones": [
+    "683/683 comprobaciones locales de navegador en la cabeza aceptada, a 320/390/768/1440 px; trece pruebas del contrato, guardia de datos públicos y generación de páginas correctas.",
+    "Relectura nativa completa sin diferencias; datos heredados A:G sin cambios. En producción, el atlas y otros trece recursos públicos coinciden con el árbol publicado; hash final verificado.",
+    "33/33 relaciones comprobadas en su origen y 16/16 comprobaciones independientes de contenido, filtros, teclado, desplegables y lectura sin JavaScript correctas también en producción. Capturas revisadas.",
+    "Recorrido público inicial: 682/683 comprobaciones, con un 503 puntual en /other-robots/mcdgf-self-balancing-car/. Recomprobación específica correcta: peticiones canónica y con parámetro temporal a 200, contenido principal idéntico, navegador a 390/1440 px a 200 con h1 y canónica correctos y sin desbordamiento. Sin fallos pendientes.",
+    "Los cuatro escenarios están identificados como conceptuales; los casos sin versión exacta no se atribuyen a modelos concretos. Los estados de operación son reportados, no verificación independiente actual.",
+    "El verificador Playwright se ejecuta manualmente; CI conserva pruebas de contrato, generación, límites públicos y comprobaciones generales. No se amplía la exposición estructurada de Other Robots en API/MCP en esta fase."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción obligatoria pendiente para esta primera fase. La ampliación de cobertura y de integradores, y una futura exposición estructurada por API/MCP, quedan para una fase que Javier priorice."
+}
