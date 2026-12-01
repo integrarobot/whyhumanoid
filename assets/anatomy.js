@@ -116,7 +116,9 @@ function buildScene(THREE, canvas) {
   function hit(geo, area, parent) {
     keep(geo);
     const h = new THREE.Mesh(geo, keep(new THREE.MeshBasicMaterial({ visible: false })));
-    h.userData = { area, hit: true };
+    geo.computeBoundingBox();
+    const size = geo.boundingBox.getSize(new THREE.Vector3());
+    h.userData = { area, hit: true, vol: size.x * size.y * size.z };
     parent.add(h); pickables.push(h);
     return h;
   }
@@ -210,7 +212,9 @@ function buildScene(THREE, canvas) {
   const signalGeo = keep(new THREE.BufferGeometry());
   const signal = new THREE.Line(signalGeo, keep(new THREE.LineDashedMaterial({ color: COLORS.signal, dashSize: 0.025, gapSize: 0.018 })));
   signal.userData = { area: 'encoder' }; joint.add(signal); named.set('signal', signal);
-  hit(new THREE.BoxGeometry(0.12, 0.3, 0.26), 'encoder', encoder);
+  const axisHit = (r, len, area, parent, x = 0) => { const h = hit(new THREE.CylinderGeometry(r, r, len, 24), area, parent); h.rotation.z = Math.PI / 2; h.position.x = x; return h; };
+  axisHit(0.1, 0.06, 'encoder', encoder);
+  hit(new THREE.BoxGeometry(0.06, 0.06, 0.06), 'encoder', encoder).position.set(0.025, 0.1, 0);
   hit(new THREE.BoxGeometry(0.26, 0.1, 0.16), 'encoder', drive);
   const motor = part(joint, along(-0.11), along(-0.12), 'motor');
   const stator = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.16, 36, 1, true), COLORS.module, { area: 'motor', role: 'module', name: 'stator' }); stator.rotation.z = Math.PI / 2; stator.material.side = THREE.DoubleSide; motor.add(stator);
@@ -218,7 +222,7 @@ function buildScene(THREE, canvas) {
   const rotorCore = mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.15, 32), COLORS.metal, { area: 'motor', role: 'module', name: 'rotorCore' }); rotorCore.rotation.z = Math.PI / 2; rotor.add(rotorCore);
   for (let i = 0; i < 8; i += 1) { const mg = mesh(new THREE.BoxGeometry(0.14, 0.03, 0.012), i % 2 ? 0x8a3b2f : 0x2f4f8a, { area: 'motor', role: 'module', edges: false }); const a = (i / 8) * Math.PI * 2; mg.position.set(0, Math.cos(a) * 0.08, Math.sin(a) * 0.08); mg.rotation.x = a; rotor.add(mg); }
   for (let i = 0; i < 12; i += 1) { const coil = mesh(new THREE.BoxGeometry(0.15, 0.022, 0.03), 0xb87333, { area: 'motor', role: 'module', edges: false }); const a = (i / 12) * Math.PI * 2; coil.position.set(0, Math.cos(a) * 0.105, Math.sin(a) * 0.105); coil.rotation.x = a; motor.add(coil); }
-  hit(new THREE.BoxGeometry(0.18, 0.28, 0.28), 'motor', motor);
+  axisHit(0.13, 0.16, 'motor', motor);
   // The motor shaft carries the encoder disc at the back and the sun gear at the front.
   const shaft = mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.34, 16), COLORS.metal, { area: 'motor', role: 'module', name: 'shaft', edges: false }); shaft.rotation.z = Math.PI / 2; shaft.position.x = -0.04; rotor.add(shaft);
   const reducer = part(joint, along(0.06), along(0.1), 'reducer');
@@ -227,14 +231,15 @@ function buildScene(THREE, canvas) {
   const carrier = new THREE.Group(); reducer.add(carrier); named.set('carrier', carrier);
   const planets = [0, 1, 2].map((i) => { const p = gear(0.033, 11, 0.05, COLORS.gear); const a = (i / 3) * Math.PI * 2; p.position.set(0, Math.cos(a) * 0.066, Math.sin(a) * 0.066); carrier.add(p); return p; });
   const ring = mesh(new THREE.TorusGeometry(0.115, 0.012, 10, 48), COLORS.metal, { area: 'reducer', role: 'module', name: 'ringGear' }); ring.rotation.y = Math.PI / 2; reducer.add(ring);
-  hit(new THREE.BoxGeometry(0.1, 0.28, 0.28), 'reducer', reducer);
+  axisHit(0.13, 0.07, 'reducer', reducer);
   const output = part(joint, along(0.16), along(0.26), 'output');
   const flange = new THREE.Group(); output.add(flange); named.set('flange', flange);
   const plate = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.03, 40), COLORS.metal, { area: 'output', role: 'module', name: 'flangePlate' }); plate.rotation.z = Math.PI / 2; flange.add(plate);
   for (let i = 0; i < 6; i += 1) { const b = mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.034, 10), 0x1a1d20, { area: 'output', role: 'module', edges: false }); const a = (i / 6) * Math.PI * 2; b.rotation.z = Math.PI / 2; b.position.set(0, Math.cos(a) * 0.085, Math.sin(a) * 0.085); flange.add(b); }
   const link = mesh(new THREE.BoxGeometry(0.05, 0.36, 0.07), COLORS.limb, { area: 'output', role: 'module', name: 'link' }); link.position.set(0.05, 0.16, 0); flange.add(link);
   const bearing = mesh(new THREE.TorusGeometry(0.125, 0.01, 8, 40), COLORS.gear, { area: 'output', role: 'module', name: 'bearing' }); bearing.rotation.y = Math.PI / 2; bearing.position.x = -0.02; output.add(bearing);
-  hit(new THREE.BoxGeometry(0.12, 0.6, 0.3), 'output', output);
+  axisHit(0.13, 0.05, 'output', output, -0.005);
+  hit(new THREE.BoxGeometry(0.07, 0.38, 0.09), 'output', output).position.set(0.05, 0.16, 0);
   // Housing: two halves that open along z when the view explodes; hidden with the casing off.
   const housing = [1, -1].map((s) => {
     const h = part(joint, V(-0.04, 0, 0), V(0, 0, s * 0.3), s > 0 ? 'housingFront' : 'housingBack');
@@ -260,11 +265,52 @@ function buildScene(THREE, canvas) {
     camera.position.set(cam.target.x + cam.radius * sp * Math.sin(cam.theta), cam.target.y + cam.radius * Math.cos(cam.phi), cam.target.z + cam.radius * sp * Math.cos(cam.theta));
     camera.lookAt(cam.target);
   }
+  // Framing: the camera looks at the centre of everything the current view draws (both casing states, at the target
+  // explosion) from the distance that fits all of it in the canvas, for this direction and aspect ratio. Manual zoom
+  // scales that distance; presets, reset, explosion, mode and resize refit it.
+  let zoomFactor = 1;
+  function drawnBox(explodeAt) {
+    const keepE = explodeNow; explodeNow = explodeAt; applyExplode();
+    const group = state.mode === 'body' ? body : joint;
+    const wasVisible = group.visible; group.visible = true; group.updateMatrixWorld(true);
+    const box = new THREE.Box3(); const b = new THREE.Box3();
+    group.traverse((o) => {
+      if (o.userData.hit || o.isLineSegments || !(o.isMesh || o.isLine)) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); box.union(b);
+    });
+    group.visible = wasVisible; explodeNow = keepE; applyExplode();
+    return box;
+  }
+  function fit(theta, phi) {
+    const box = drawnBox(state.explode);
+    const c = box.getCenter(new THREE.Vector3());
+    const D = V(Math.sin(phi) * Math.sin(theta), Math.cos(phi), Math.sin(phi) * Math.cos(theta));
+    const f = D.clone().negate();
+    const r = new THREE.Vector3().crossVectors(f, V(0, 1, 0)).normalize();
+    const u = new THREE.Vector3().crossVectors(r, f).normalize();
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * 0.9;
+    const tanH = tanV * camera.aspect;
+    let d = 0;
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      const p = V(x, y, z).sub(c);
+      const toward = p.dot(D);
+      d = Math.max(d, toward + Math.abs(p.dot(r)) / tanH, toward + Math.abs(p.dot(u)) / tanV);
+    }
+    return { target: c, radius: d };
+  }
+  function refit(instant) {
+    const { target, radius } = fit(camTo.theta, camTo.phi);
+    camTo.target.copy(target); camTo.radius = radius * zoomFactor;
+    if (instant || reduced()) { cam.target.copy(target); cam.radius = camTo.radius; }
+  }
   function setView(name, instant) {
     const v = VIEWS[state.mode];
     const [theta, phi] = v[name] ?? v.three;
-    Object.assign(camTo, { theta, phi, radius: v.radius, target: v.target.clone() });
-    if (instant || reduced()) { Object.assign(cam, { theta, phi, radius: v.radius, target: v.target.clone() }); }
+    zoomFactor = 1;
+    Object.assign(camTo, { theta, phi });
+    if (instant || reduced()) Object.assign(cam, { theta, phi });
+    refit(instant);
     kick();
   }
   function applyExplode() {
@@ -299,11 +345,21 @@ function buildScene(THREE, canvas) {
   }
   const ANCHOR = { perception: 'sensorModule', manipulation: 'handRight', motion: 'neck', compute: 'computeModule', energy: 'batteryPack', motor: 'stator', reducer: 'ringGear', output: 'flangePlate', encoder: 'readHead' };
   const LABEL = Object.fromEntries($$('.hx-b').map((b) => [b.dataset.area, b.querySelector('.hx-bl').textContent]));
+  function anchorPoint(area) {
+    const obj = named.get(ANCHOR[area]);
+    if (!obj) return null;
+    const p = new THREE.Vector3(); obj.getWorldPosition(p);
+    if (['motor', 'reducer', 'output'].includes(area)) {
+      const toCam = camera.position.clone().sub(p); toCam.x = 0;
+      if (toCam.lengthSq() > 1e-6) p.add(toCam.normalize().multiplyScalar(area === 'reducer' ? 0.1 : 0.115));
+    }
+    return p;
+  }
   function placeLabel() {
     const sel = selected();
-    const obj = named.get(ANCHOR[sel]);
-    if (!obj) { label.hidden = true; return; }
-    const p = new THREE.Vector3(); obj.getWorldPosition(p); p.project(camera);
+    const p = anchorPoint(sel);
+    if (!p) { label.hidden = true; return; }
+    p.project(camera);
     const w = canvas.clientWidth; const h = canvas.clientHeight;
     const x = (p.x * 0.5 + 0.5) * w; const y = (-p.y * 0.5 + 0.5) * h;
     const inside = p.z < 1 && x > 8 && x < w - 8 && y > 8 && y < h - 8;
@@ -365,21 +421,29 @@ function buildScene(THREE, canvas) {
     const group = state.mode === 'body' ? body : joint;
     group.updateMatrixWorld(true);
     const hits = ray.intersectObjects(pickables.filter((h) => { let o = h; while (o.parent && o.parent !== scene) o = o.parent; return o === group; }), false);
-    if (hits.length) { const area = hits[0].object.userData.area; set(state.mode === 'body' ? { body: area } : { joint: area }); }
+    // Overlapping hit volumes (the neck joint inside the head's volume): the most specific, smallest volume near the
+    // first hit wins, so a visible joint is never shadowed by a larger neighbour.
+    if (hits.length) {
+      const close = hits.filter((h) => h.distance - hits[0].distance < (state.mode === 'body' ? 0.2 : 0.02)).sort((a, z) => a.object.userData.vol - z.object.userData.vol);
+      const area = close[0].object.userData.area;
+      set(state.mode === 'body' ? { body: area } : { joint: area });
+    }
   });
   canvas.addEventListener('pointercancel', () => { down = null; });
   canvas.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(e.deltaY < 0 ? 1 : -1); }, { passive: false });
-  function zoom(dir) { const v = VIEWS[state.mode]; camTo.radius = Math.min(v.radius * 1.6, Math.max(v.radius * 0.45, camTo.radius * (dir > 0 ? 0.82 : 1.22))); if (reduced()) cam.radius = camTo.radius; kick(); }
+  function zoom(dir) { zoomFactor = Math.min(1.6, Math.max(0.45, zoomFactor * (dir > 0 ? 0.82 : 1.22))); refit(); kick(); }
 
   // Controls.
   $$('[data-an-view-preset]').forEach((b) => b.addEventListener('click', () => { set({ view: b.dataset.anViewPreset }); setView(b.dataset.anViewPreset); }));
-  $$('[data-an-rotate]').forEach((b) => b.addEventListener('click', () => { camTo.theta += Number(b.dataset.anRotate) * 0.5; if (reduced()) cam.theta = camTo.theta; set({ view: 'custom' }); kick(); }));
+  $$('[data-an-rotate]').forEach((b) => b.addEventListener('click', () => { camTo.theta += Number(b.dataset.anRotate) * 0.5; if (reduced()) cam.theta = camTo.theta; refit(); set({ view: 'custom' }); kick(); }));
   $$('[data-an-zoom]').forEach((b) => b.addEventListener('click', () => zoom(Number(b.dataset.anZoom))));
   $('[data-an-casing]').addEventListener('click', () => set({ casing: !state.casing }));
-  $('[data-an-explode]').addEventListener('input', (e) => set({ explode: Number(e.target.value) / 100 }));
+  $('[data-an-explode]').addEventListener('input', (e) => { set({ explode: Number(e.target.value) / 100 }); refit(); kick(); });
   $('[data-an-play]').addEventListener('click', () => set({ playing: !state.playing }));
   // Reset: view, casing, explosion, motion and the current view's selection; the other view keeps its own selection.
   $('[data-an-reset]').addEventListener('click', () => { angle = 0; set({ casing: DEFAULTS.casing, explode: DEFAULTS.explode, playing: false, view: 'three', [state.mode]: DEFAULTS[state.mode] }); setView('three'); });
+  // Pointer release after a drag: refit the distance for the new direction, keeping the manual zoom.
+  canvas.addEventListener('pointerup', () => { if (state.view === 'custom') { refit(); kick(); } });
   let lastMode = state.mode;
   onChange((s) => {
     if (s.mode !== lastMode) { lastMode = s.mode; setView(s.view === 'custom' ? 'three' : s.view, true); if (s.view === 'custom') set({ view: 'three' }); }
@@ -392,8 +456,8 @@ function buildScene(THREE, canvas) {
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { onScreen = es.some((x) => x.isIntersecting); if (onScreen) kick(); }) : null;
   if (io) io.observe(view);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
-  const ro = 'ResizeObserver' in window ? new ResizeObserver(() => { resize(); draw(); }) : null;
-  if (ro) ro.observe(view); else window.addEventListener('resize', () => { resize(); draw(); });
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(() => { resize(); refit(true); draw(); }) : null;
+  if (ro) ro.observe(view); else window.addEventListener('resize', () => { resize(); refit(true); draw(); });
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); running = false; fallback('3D view lost its graphics context. Showing the 2D drawing; every area, link and explanation still works.'); });
   canvas.addEventListener('webglcontextrestored', () => { view.hidden = false; $('[data-an-static]').hidden = true; $('[data-an-tools]').hidden = false; window.__whAnatomy = api; resize(); draw(); status('3D view restored.'); });
   function dispose() { io && io.disconnect(); ro && ro.disconnect(); disposables.forEach((d) => d.dispose && d.dispose()); renderer.dispose(); }
@@ -409,8 +473,12 @@ function buildScene(THREE, canvas) {
     camera: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z, radius: cam.radius }),
     probe: (name) => { const o = named.get(name); if (!o) return null; const p = new THREE.Vector3(); o.getWorldPosition(p); let vis = o.visible; let a = o.parent; while (a) { vis = vis && a.visible; a = a.parent; } return { x: p.x, y: p.y, z: p.z, visible: vis, opacity: o.material ? o.material.opacity : null, emissive: o.material && o.material.emissive ? o.material.emissiveIntensity : null, rotation: o.rotation.x }; },
     // Screen position of an area's anchor, for a real click or tap in the verifier.
-    screen: (area) => { const o = named.get(ANCHOR[area]); if (!o) return null; const p = new THREE.Vector3(); o.getWorldPosition(p); p.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (p.x * 0.5 + 0.5) * r.width, y: r.top + (-p.y * 0.5 + 0.5) * r.height }; },
+    screen: (area) => { const p = anchorPoint(area); if (!p) return null; p.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (p.x * 0.5 + 0.5) * r.width, y: r.top + (-p.y * 0.5 + 0.5) * r.height }; },
     angle: () => angle,
+    // Drawn pixels on the canvas border (alpha of the four edge lines, read right after a render): 0 means nothing cut.
+    edgePixels: () => { draw(); const gl = renderer.getContext(); const w = gl.drawingBufferWidth; const h = gl.drawingBufferHeight; let n = 0; const row = new Uint8Array(w * 4); const col = new Uint8Array(h * 4); for (const y of [0, h - 1]) { gl.readPixels(0, y, w, 1, gl.RGBA, gl.UNSIGNED_BYTE, row); for (let i = 3; i < row.length; i += 4) if (row[i] > 8) n += 1; } for (const x of [0, w - 1]) { gl.readPixels(x, 0, 1, h, gl.RGBA, gl.UNSIGNED_BYTE, col); for (let i = 3; i < col.length; i += 4) if (col[i] > 8) n += 1; } return n; },
+    // Screen bounds (canvas pixels) of everything the current view draws, at the current state: for framing checks.
+    bounds: () => { const box = drawnBox(explodeNow); const w = canvas.clientWidth; const h = canvas.clientHeight; let minX = Infinity; let minY = Infinity; let maxX = -Infinity; let maxY = -Infinity; for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) { const q = V(x, y, z).project(camera); const sx = (q.x * 0.5 + 0.5) * w; const sy = (-q.y * 0.5 + 0.5) * h; minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy); } return { minX, maxX, minY, maxY, w, h }; },
     loop: () => ({ running, onScreen, hidden: document.hidden }),
     dispose,
   };

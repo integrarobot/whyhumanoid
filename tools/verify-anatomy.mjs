@@ -70,6 +70,70 @@ for (const width of [320, 390, 768, 1440]) {
   await ctx.close();
 }
 
+// 1b. Framing: in both views, casing on and off, assembled and fully exploded, the three presets and reset, everything
+// drawn fits in the canvas (projected bounds of the geometry and no drawn pixel on the canvas border) and fills it usefully.
+for (const width of [320, 390, 768, 1440]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(`${base}${PATH}#anatomy`, { waitUntil: 'load' }); await ready(p);
+  for (const mode of ['body', 'joint']) {
+    await p.locator(`[data-an-mode="${mode}"]`).click(); await p.locator('[data-an-reset]').click();
+    for (const casing of [true, false]) {
+      if ((await st(p)).casing !== casing) await p.locator('[data-an-casing]').click();
+      for (const explode of ['0', '100']) {
+        await p.locator('[data-an-explode]').fill(explode);
+        for (const preset of ['three', 'front', 'side']) {
+          await p.locator(`[data-an-view-preset="${preset}"]`).click(); await p.waitForTimeout(80);
+          const b = await A(p, () => window.__whAnatomy.bounds());
+          const edge = await A(p, () => window.__whAnatomy.edgePixels());
+          const inside = b.minX >= -1 && b.minY >= -1 && b.maxX <= b.w + 1 && b.maxY <= b.h + 1;
+          const useful = (b.maxX - b.minX) / b.w > 0.45 || (b.maxY - b.minY) / b.h > 0.6;
+          check(inside && edge === 0 && useful, `${width} ${mode} casing ${casing ? 'on' : 'off'} explode ${explode} ${preset}: fits (x ${b.minX.toFixed(0)}-${b.maxX.toFixed(0)} of ${b.w}, y ${b.minY.toFixed(0)}-${b.maxY.toFixed(0)} of ${b.h}, edge pixels ${edge})`);
+        }
+      }
+    }
+    await p.locator('[data-an-reset]').click(); await p.waitForTimeout(80);
+    const b = await A(p, () => window.__whAnatomy.bounds());
+    check(b.minX >= -1 && b.maxX <= b.w + 1 && b.minY >= -1 && b.maxY <= b.h + 1 && (await A(p, () => window.__whAnatomy.edgePixels())) === 0, `${width} ${mode}: reset fits`);
+    if (shots && [390, 1440].includes(width)) {
+      await p.locator('[data-an-explode]').fill('100'); await p.locator('[data-an-casing]').click(); await p.waitForTimeout(80);
+      await p.locator('[data-an-view]').screenshot({ path: join(shots, `anatomy-${mode}-exploded-${width}.png`) });
+      await p.locator('[data-an-reset]').click();
+    }
+  }
+  await ctx.close();
+}
+
+// 1c. Every region by a real click, assembled and exploded, in both views (casing on), and the reported neck case.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const p = await ctx.newPage();
+  await p.goto(`${base}${PATH}#anatomy`, { waitUntil: 'load' }); await ready(p);
+  // Reported case: Motion button, read its anchor, select Perception, click the anchor: motion must be selected.
+  await p.locator('.hx-b[data-mode="body"][data-area="motion"]').click(); await p.waitForTimeout(80);
+  const m = await A(p, () => window.__whAnatomy.screen('motion'));
+  await p.locator('.hx-b[data-mode="body"][data-area="perception"]').click(); await p.waitForTimeout(80);
+  await p.mouse.click(m.x, m.y); await p.waitForTimeout(80);
+  check((await st(p)).body === 'motion', 'clicking the motion anchor at the neck selects motion, not perception');
+  for (const mode of ['body', 'joint']) {
+    await p.locator(`[data-an-mode="${mode}"]`).click(); await p.locator('[data-an-reset]').click();
+    const areas = mode === 'body' ? ['perception', 'manipulation', 'motion', 'compute', 'energy'] : ['motor', 'reducer', 'output', 'encoder'];
+    for (const explode of ['0', '100']) {
+      await p.locator('[data-an-explode]').fill(explode); await p.waitForTimeout(80);
+      for (const area of areas) {
+        // Start from another selection so the click has to change it.
+        const other = areas.find((x) => x !== area);
+        await p.locator(`.hx-b[data-mode="${mode}"][data-area="${other}"]`).click(); await p.waitForTimeout(60);
+        const pt = await A(p, `window.__whAnatomy.screen(${JSON.stringify(area)})`);
+        await p.mouse.click(pt.x, pt.y); await p.waitForTimeout(80);
+        const s1 = await st(p);
+        check(s1[mode] === area && (await p.locator('[data-an-label]').textContent()) === (await p.locator(`.hx-b[data-mode="${mode}"][data-area="${area}"] .hx-bl`).textContent()), `${mode} explode ${explode}: clicking the ${area} region selects it and labels it`);
+      }
+    }
+  }
+  await ctx.close();
+}
+
 // 2. Interactions with geometry checks (desktop).
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
