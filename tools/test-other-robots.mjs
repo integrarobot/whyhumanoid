@@ -181,3 +181,13 @@ test('documented coexistence without an exact catalogue generation keeps the pat
   // An exact path must still be a current humanoid page.
   has(edit((r) => { r.cases[2]['HUMANOID COEXISTENCE'] = J({ kind: 'documented', note: 'x', humanoid_path: '/humanoids/nearby-generation/' }); }), /is not a current humanoid page/);
 });
+
+test('underwater ROVs (1 Dec 2026): a later family is optional until a record names it; its vocabulary is reviewed', () => {
+  // The current package has no underwater family row and stays valid.
+  assert.deepEqual(problemsOf(syntheticRows()), []);
+  // A model in the underwater family needs that family's reviewed row.
+  const rov = (r) => r.models.push({ 'MODEL ID': 'OR-M-ROV', NAME: 'Synthetic ROV', MANUFACTURER: 'Example Subsea', FAMILIES: J(['underwater-robots']), ARCHITECTURE: 'underwater_rov', ENVIRONMENTS: J(['underwater']), 'CONTROL MODE': 'teleoperated', TASKS: J(['inspect']), 'HUMANOID RELATIONSHIP': J({ kind: 'none_stated' }), SOURCES: J([SRC]), LIMITATIONS: 'Synthetic.' });
+  has(edit(rov), /family underwater-robots is named by a published record but is missing or not published/);
+  assert.deepEqual(edit((r) => { rov(r); r.families.push({ 'FAMILY ID': 'underwater-robots', TITLE: 'Underwater Robots', OVERVIEW: 'Synthetic.', 'USE CASES': J(['Synthetic']), 'HUMANOID QUESTION': 'Synthetic.', REQUIREMENTS: '[]', LIMITATIONS: 'Synthetic.' }); }), []);
+  has(edit((r) => { rov(r); r.models.at(-1).ARCHITECTURE = 'submarine'; }), /unknown ARCHITECTURE "submarine"/);
+});

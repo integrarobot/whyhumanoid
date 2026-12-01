@@ -9,7 +9,7 @@
 //   Other Robot Cases      OR-C-  one documented use of a model at an operator
 //   Other Robot Providers  OR-P-  one provider (maker, integrator, distributor, RaaS, service)
 //   Other Robot Links      OR-L-  one typed relation between two records, or to a site page or external page
-//   Other Robot Families   the six fixed family ids
+//   Other Robot Families   one row per reviewed family id (vocabulary below)
 //   Other Robot Scenarios  OR-S-  one workflow: task -> robot or person -> handoff -> exception and oversight
 //
 // Rules:
@@ -75,7 +75,11 @@ export const FAMILIES = Object.freeze({
   'service-robots': 'Service Robots',
   'legged-inspection': 'Legged & Inspection Robots',
   'drones-delivery': 'Drones & Delivery Robots',
+  // Added 1 Dec 2026 for teleoperated underwater vehicles (ROVs); published once its family row is reviewed.
+  'underwater-robots': 'Underwater Robots',
 });
+// The six families of phase 1 (1 Dec 2026): always published.
+export const CORE_FAMILIES = Object.freeze(['transport-logistics', 'arms-workcells', 'mobile-manipulators', 'service-robots', 'legged-inspection', 'drones-delivery']);
 export const TASKS = Object.freeze({
   transport: 'Transport',
   manipulate: 'Manipulate',
@@ -93,6 +97,7 @@ export const ARCHITECTURES = Object.freeze({
   legged: 'Legged',
   legged_with_arm: 'Legged with arm',
   aerial: 'Aerial (drone)',
+  underwater_rov: 'Underwater remotely operated vehicle (ROV)',
   fixed_installation: 'Fixed installation (cell or station)',
   modular_kit: 'Modular kit',
 });
@@ -118,6 +123,7 @@ export const ENVIRONMENTS = Object.freeze({
   construction: 'Construction',
   laboratory: 'Laboratory',
   classroom: 'Classroom',
+  underwater: 'Underwater',
 });
 export const CONTROL_MODES = Object.freeze({
   autonomous: 'Autonomous within a defined area and task',
@@ -392,8 +398,15 @@ export function otherRobotsProblems(tabs, { countries = null } = {}) {
   const anyId = (id) => Object.values(pubIds).some((s) => s.has(id));
   const at = (tab, r) => `${TABS[tab]} row ${r.sheet_row} (${r[ID_FIELD[tab]]})`;
 
-  // Families: all six, published, with their texts.
-  for (const f of Object.keys(FAMILIES)) if (!pubIds.families.has(f)) out.push(`${TABS.families}: family ${f} is missing or not published`);
+  // Families: the six phase-1 families are always published; a family added later is published once its row is
+  // reviewed, and every family a record names must be published.
+  for (const f of CORE_FAMILIES) if (!pubIds.families.has(f)) out.push(`${TABS.families}: family ${f} is missing or not published`);
+  const named = new Set([
+    ...pub('models').flatMap((r) => (Array.isArray(r.families) ? r.families : [])),
+    ...pub('cases').flatMap((r) => (Array.isArray(r.families) ? r.families : [])),
+    ...pub('providers').flatMap((r) => (Array.isArray(r.families) ? r.families : [])),
+  ]);
+  for (const f of named) if (f in FAMILIES && !pubIds.families.has(f)) out.push(`${TABS.families}: family ${f} is named by a published record but is missing or not published`);
   for (const r of pub('families')) {
     const a = at('families', r);
     const p = (m) => out.push(m.startsWith(`${a}: `) ? m : `${a}: ${m}`);
