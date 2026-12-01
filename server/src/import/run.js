@@ -16,6 +16,8 @@ import { atlasProblems as dataAtlasProblems } from '../data-atlas/atlas.js';
 import { componentProblems } from '../components/catalogue.js';
 import { linkProblems } from '../components/links.js';
 import { ledgerFromWorkbook } from '../verification/standard.js';
+import { updateProblems } from '../deployments/updates.js';
+import { publicationStatements, revisionStatements, revisionsOf, storedPublications, storedRevisionKeys, updatesImportProblems } from '../deployments/import.js';
 
 export async function runImport(db, valuesByTab, now, { relationsConfig = null } = {}) {
   const runId = newId('imp');
@@ -27,6 +29,7 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
   const warnings = [];
   const review = [];
   const reconciliation = {};
+  let history = null;
   try {
     // Optional additive verification tabs are a separate append-only ledger. Validate them if present, without
     // converting them into replace-on-import premium rows or changing the existing catalogue access matrix.
@@ -76,6 +79,25 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
     if (datasets) {
       const problems = dataAtlasProblems(datasets, rowsOf('dataset-metrics') ?? [], { benchmarkIds: catalogue?.map((b) => b.benchmark_id) ?? null });
       if (problems.length) throw new ImportError(`Datasets: ${first(problems)}`);
+    }
+    // Deployment history (1 Dec 2026, server/src/deployments/): the revision of every Deployments record, and the
+    // optional Deployment Updates tab validated against the Deployments rows of this same import and the revision store.
+    // Without the tab, the milestones D1 already holds are checked against the new rows as warnings only.
+    {
+      const deploymentRows = rowsOf('deployments') ?? [];
+      const revisions = await revisionsOf(deploymentRows);
+      const stored = await storedRevisionKeys(db);
+      let updates = null;
+      if (skipped.includes('deployment-updates')) {
+        const held = ((await db.prepare("SELECT data FROM premium_rows WHERE dataset = 'deployment-updates' AND visibility = 'customer'").all()).results ?? []).map((r) => JSON.parse(r.data));
+        const problems = updateProblems(held, { deployments: deploymentRows });
+        if (problems.length) warnings.push(`deployment-updates (kept from the last import): ${first(problems)}`);
+      } else {
+        updates = normalised.find((n) => n.spec.id === 'deployment-updates').rows.map((r) => ({ sheet_row: r.sheetRow, ...r.data }));
+        const problems = updatesImportProblems(updates, { deployments: deploymentRows, currentRevisions: revisions, stored });
+        if (problems.length) throw new ImportError(`Deployment Updates: ${first(problems)}`);
+      }
+      history = { revisions, stored, updates };
     }
   } catch (error) {
     await db
@@ -154,11 +176,20 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
   const search = searchStatements(db, { rowsOf: searchRowsOf, config: relations.config ?? null, projection });
   statements.push(...search.statements);
 
+  // Deployment history: new record revisions, and the first publication receipt of each reviewed product update.
+  const revisionWrites = revisionStatements(db, history.revisions, { stored: history.stored, now, runId });
+  statements.push(...revisionWrites.statements);
+  const publications = history.updates
+    ? publicationStatements(db, history.updates, { published: await storedPublications(db), now, runId })
+    : { statements: [], added: [], kept: 0 };
+  statements.push(...publications.statements);
+  const historyReport = { revisions_added: revisionWrites.inserted, publications_added: publications.added.length, publications_kept: publications.kept };
+
   statements.push(
     db
       .prepare('UPDATE import_runs SET finished_at = ?, status = ?, counts = ?, warnings = ? WHERE id = ?')
-      .bind(now, 'succeeded', JSON.stringify({ ...counts, relations: relations.report.coverage ?? null, search: search.report }), JSON.stringify({ warnings, review }), runId),
+      .bind(now, 'succeeded', JSON.stringify({ ...counts, relations: relations.report.coverage ?? null, search: search.report, history: historyReport }), JSON.stringify({ warnings, review }), runId),
   );
   await db.batch(statements);
-  return { ok: true, runId, snapshotId, counts, warnings, review, reconciliation, relations: relations.report, search: search.report, searchUnmapped: search.unmapped };
+  return { ok: true, runId, snapshotId, counts, warnings, review, reconciliation, relations: relations.report, search: search.report, searchUnmapped: search.unmapped, history: historyReport, publications: publications.added };
 }
