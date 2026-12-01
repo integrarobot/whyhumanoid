@@ -1,0 +1,57 @@
+{
+  "id": "WH-20261201-1609-maestro-components-aa-publicados",
+  "tarea": "Publicar las catorce altas pendientes de Components y sincronizar AA-Robotics-Sim en API/MCP tras conciliar el maestro.",
+  "origen": "Javier: adelante actualiza, después del aviso del control diario de 01/12/2026.",
+  "fecha": "2026-12-01T16:09:54+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Catorce productos de ocho fabricantes publicados en Components, con sus fuentes, fichas, páginas de fabricantes, cobertura, navegación y gráfico. Hay 66 productos; los 52 anteriores, incluido PX-6AX, se conservan exactamente.",
+    "AA-Robotics-Sim sincronizado en las filas API/MCP: un benchmark y 307 observaciones añadidos. Totales de 26 benchmarks y 2657 resultados, con los 25 y 2350 anteriores sin cambios. Su Atlas y ficha pública ya existentes se conservan.",
+    "Corregida la fecha heredada del pie: cada alta conserva su propio snapshot, las catorce nuevas muestran 1 de diciembre y Rollvis 30 de noviembre. Los productos anteriores y las fechas de revisión de fuentes no cambian.",
+    "Reanudación mediante la conexión Git local existente, sin ampliar permisos ni guardar credenciales. Cero escrituras nuevas de Sheets, dos importaciones reales acotadas y cero bajas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "Ejemplo de ficha añadida",
+      "url": "https://whyhumanoid.com/components/cmp-drv-003/"
+    },
+    {
+      "etiqueta": "AA-Robotics-Sim",
+      "url": "https://whyhumanoid.com/benchmarks/aa-robotics-sim/"
+    },
+    {
+      "etiqueta": "Publicación de componentes PR330",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/330"
+    },
+    {
+      "etiqueta": "Fechas de snapshot PR331",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/331"
+    }
+  ],
+  "despliegue": [
+    "PR330: cabeza 85298e955fd233a0a4d37de572011b48f1d9813e, CI46671207767 correcto, merge0bac31288d16fe92578f840aad48532a6078c64b, Pages46672023997 y CI de main46672026307 correctos.",
+    "Producción desde ese main: Components46672441643, scope component-links-products con los catorce IDs, 14 altas y 52 intactas; AA46672930418, scope benchmarks y benchmark_ids=bm-aa-robotics-sim, 1 y307altas, ninguna modificación o baja anterior. Cero avisos; búsqueda regenerada.",
+    "PR331: cabeza64968b415c9bf0346e89b440e38033fcba6a51e1, CI46673559639 correcto, merge6a3b0df72f4a88a4afe1e3a93e143b6c4f464d79, Pages46674578852 y CI de main46674581352 correctos. No requiere otra importación D1."
+  ],
+  "verificaciones": [
+    "Revisión exacta de ambas cabezas; generadores, aplicación de suscriptores, guardia pública y control de 2203 valores reservados correctos. Diecinueve pruebas de Components y trece de relaciones/evolución, más CI completo correcto.",
+    "Cuota real observada mediante Analytics D1 agregado del día UTC y colas recién consultadas antes de actuar. Margen para 6300 filas estimadas entre ambos imports; no se confunde estimación con consumo facturado. Sin plan, precio, acceso o configuración nuevos.",
+    "Comparación MCP independiente: 872 campos de los 52 productos anteriores,224 de las14altas y8013 del benchmark y sus307observaciones:9109campos, cero diferencias. Quince búsquedas por ID correctas; AA devuelve sus308entradas.",
+    "Chrome aislado en producción: catorce HTTP200, nombres, enlaces a fuentes, resumen público, fechas correctas y JSON de catálogo idéntico por SHA256;390px sin desbordamiento y captura inspeccionada. No se usa una sesión personal.",
+    "Comparaciones posteriores sin escritura: Components46673558415 confirma66registros sin cambios, incluidos los602valores normalizados y115líneas de especificaciones de las altas; AA46674232246, segundo intento, confirma26benchmarks y2657observaciones sin cambios. Primer intento de esa lectura recibióHTTP503; se reintenta solo ese job, nunca el import real.",
+    "El detalle con una sesión real de suscriptor no se abre; su almacenamiento JSON completo se compara sin escritura y el renderizado se comprueba por las pruebas existentes. No se presenta como ensayo independiente de los componentes.",
+    "Control de fuente posterior: cambios volátiles de mercado y una nueva tabla Robot Commercial Links, de seis filas, bajo el trabajo separado de PR332. Ningún otro cambio editorial en las tablas anteriores; no se compite con ese encargo."
+  ],
+  "pendientes": [
+    "La intención de la ausencia de PX-6AX del maestro sigue sin aclararse. Conservado en producción, sin bloquear estas altas ni escribirlo en la fuente.",
+    "Robot Commercial Links se implementa en PR332 con su propio seguimiento; no forma parte de este lote."
+  ],
+  "siguiente_accion": "Codex mantiene la revisión diaria del maestro sin repetir estas altas o importaciones. El nuevo trabajo comercial conserva su responsable. La recepción de Javier no se marca por inferencia.",
+  "corrige": "WH-20261201-1515-maestro-conciliacion-publicacion-pendien"
+}
