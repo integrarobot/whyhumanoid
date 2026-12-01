@@ -16,6 +16,8 @@ import { SUPPORT_EMAIL } from './support.js';
 import { USAGE_LIMITS } from './usage.js';
 import { publicVerificationStandard, verificationForRows } from './verification/snapshot.js';
 import { queryEvidence } from './evidence/service.js';
+import { queryUpdates } from './deployments/service.js';
+import { CHANGE_TYPES } from './deployments/updates.js';
 
 // Published snapshots of the categories that are not database tables (free, public files of the site).
 export const ATLASES = Object.freeze({
@@ -80,16 +82,33 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
 
   server.registerTool('get_rows', {
     ...readOnly('Read rows of a table'),
-    description: 'Rows of one table (ids from list_categories), in catalogue order, optionally filtered by text. Free tables return every field; Deployments and Components return every field with an active subscription and their public fields otherwise.',
+    description: 'Rows of one table (ids from list_categories), in catalogue order, optionally filtered by text. Free tables return every field; Deployments and Components return every field with an active subscription and their public fields otherwise. The table deployment-updates (deployment case history milestones) also takes the history filters deployment_id, change_type, basis with from and to, include_uncertain, company, robot, sector and country, the same as GET /v1/datasets/deployment-updates; they are ignored for every other table.',
     inputSchema: {
       table: z.string().max(40).describe('Table id, e.g. deployments, hardware, humanoids, software'),
       query: z.string().max(100).optional().describe('Optional text to search within row values, up to 100 characters; ignores case for A-Z letters'),
       limit: z.number().int().min(1).max(100).optional().describe('Optional number of rows to return, from 1 to 100; default 25'),
       offset: z.number().int().min(0).max(100000).optional().describe('Optional number of rows to skip before returning, from 0 to 100000; default 0'),
+      deployment_id: z.string().max(200).optional().describe('deployment-updates only: the milestones of one deployment case (its deployment_id); subscribers also get its case history'),
+      change_type: z.union([z.string().max(60), z.array(z.string().max(60)).max(7)]).optional().describe(`deployment-updates only: one change type or a list (any of them matches): ${CHANGE_TYPES.join(', ')}`),
+      basis: z.string().max(10).optional().describe('deployment-updates only: date basis for from and to, product (first publication on Why Humanoid?; historical backfill never matches) or source (source publication date)'),
+      from: z.string().max(10).optional().describe('deployment-updates only: start of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis'),
+      to: z.string().max(10).optional().describe('deployment-updates only: end of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis'),
+      include_uncertain: z.boolean().optional().describe('deployment-updates only: keep source dates that only partly overlap the range, marked match uncertain; default true'),
+      company: z.string().max(200).optional().describe('deployment-updates only: organisation or maker named by the milestone records (public field values)'),
+      robot: z.string().max(200).optional().describe('deployment-updates only: robot model named by the milestone records (public field values)'),
+      sector: z.string().max(200).optional().describe('deployment-updates only: sector of the milestone records, as recorded'),
+      country: z.string().max(200).optional().describe('deployment-updates only: deployment country of the milestone records, as recorded'),
     },
-  }, async ({ table, query, limit = 25, offset = 0 }) => {
+  }, async ({ table, query, limit = 25, offset = 0, ...history }) => {
     const spec = DATASETS_BY_ID.get(table);
     if (!spec || spec.offer === false) return text({ error: 'unknown_table' });
+    // Deployment Updates (1 Dec 2026): the shared history model with the same access rule and filters as HTTP.
+    if (spec.id === 'deployment-updates') {
+      const result = await queryUpdates(db, { scope: entitled ? 'full' : 'public', params: { ...history, q: query, limit, offset } });
+      if (!result.ok) return text({ error: result.error, detail: result.detail });
+      const { ok, ...page } = result;
+      return text({ table: spec.id, fields: entitled ? 'all' : 'public', ...(entitled ? {} : { public_fields: spec.publicFields ?? null, note: 'Public fields only. Summaries, limitations and the case history come with the data subscription (US$100 per year).' }), ...page });
+    }
     const q = (query ?? '').trim() || null;
     if (entitled || canReadFull(spec.id, { entitled: false })) {
       const page = await queryDatasetRows(db, spec.id, { limit, offset, q, publicValues: !entitled });

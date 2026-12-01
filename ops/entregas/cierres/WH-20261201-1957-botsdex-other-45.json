@@ -1,0 +1,58 @@
+{
+  "id": "WH-20261201-1957-botsdex-other-45",
+  "tarea": "Revisar los 45 candidatos de BotsDex para Other Robots y añadir los modelos ausentes, sin duplicados y con fuentes contrastadas",
+  "origen": "Javier",
+  "fecha": "2026-12-01T19:57:28+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude: integración web; Codex: revisión, escritura nativa y verificación; Grok: investigación de contenido",
+  "cambios": [
+    "45 candidatos resueltos: 42 altas y tres coincidencias existentes (Servi Plus, B2 y BellaBot), sin duplicar.",
+    "64 modelos estructurados y siete familias; nueva familia submarina para tres CHASING ROV y tarea Guide and interact.",
+    "Prestaciones y accesorios delimitados por versión y fuente OEM; 12 disponibilidades y cuatro modos de control permanecen desconocidos.",
+    "Todos los valores anteriores y las 555 entradas heredadas se conservan; ámbito web estático."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "Modelos",
+      "url": "https://whyhumanoid.com/other-robots/models/"
+    },
+    {
+      "etiqueta": "Familia submarina",
+      "url": "https://whyhumanoid.com/other-robots/families/underwater-robots/"
+    },
+    {
+      "etiqueta": "PR de integración",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/348"
+    },
+    {
+      "etiqueta": "Commit publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/13727266dbb870bc249d376b92bc0cda36e30124"
+    },
+    {
+      "etiqueta": "CI aceptado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46719136585"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46720094626"
+    }
+  ],
+  "despliegue": [
+    "PR 348: cabeza aceptada f68317c77e084fdb2058e8432b22f5d547a22b3d y CI 46719136585 correcto.",
+    "Fusión 13727266dbb870bc249d376b92bc0cda36e30124; GitHub Pages 46720094626 correcto.",
+    "Verificación independiente en producción: 282/282 comprobaciones, 2026-12-01T18:56:14.150Z."
+  ],
+  "verificaciones": [
+    "Maestro nativo: 42 altas y una familia exactas; todo valor anterior conservado. Tablas y estados de revisión comprobados en Google Sheets.",
+    "Paridad nativa y pública: SHA-256 e08cefa62aef18527c08263a4dd12ee346fd622c6a3be972ae5ee4ab59c4c3ed.",
+    "16/16 pruebas de contrato y renderizado; 282/282 comprobaciones independientes en local y 282/282 en producción, incluidos campos y fuentes de las 42 fichas, siete tareas, filtros, móvil, escritorio, teclado y lectura sin JavaScript.",
+    "Registros públicos previos y direcciones permanentes conservados; 564 archivos de direcciones heredadas idénticos, para las 555 entradas y sus alias."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantenimiento por el flujo vigente. La ampliación API/MCP pertenece a otra entrega."
+}

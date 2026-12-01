@@ -108,5 +108,59 @@
     "missing_data": "Missing evidence means insufficient_evidence, not incapacity or absence of an entity.",
     "output": "Rows, counts, reason codes, explanations and references are produced by the engine. Untrusted SQL and prose are not executed or forwarded.",
     "unsupported": "Unknown operations, fields, metrics, dates, ambiguous aliases and unsupported language are rejected without a favourable assessment."
+  },
+  "deployment_history": {
+    "dataset": "deployment-updates",
+    "routes": {
+      "subscribers": "GET /v1/datasets/deployment-updates (every field; 401 without a credential, 403 without an active subscription)",
+      "public": "GET /v1/datasets/deployment-updates/preview (public fields only)",
+      "mcp": "get_rows with table deployment-updates (same model and access; free text is query)"
+    },
+    "ids": "update_id is du_ followed by 12 lowercase hex characters, stable for ever; deployment_id and record_ids are the Deployments ids; a correction is a new update_id that supersedes the withdrawn one",
+    "public_fields": [
+      "update_id",
+      "deployment_id",
+      "change_types",
+      "record_ids",
+      "source_publication_dates",
+      "origin",
+      "first_published_at"
+    ],
+    "subscriber_fields": [
+      "summary",
+      "limitations",
+      "previous_record_ids",
+      "event_date",
+      "event_date_basis",
+      "supersedes_update_id",
+      "correction_reason",
+      "source_ids",
+      "recorded_at",
+      "prior_revisions",
+      "order",
+      "history"
+    ],
+    "filters": [
+      "deployment_id",
+      "change_type (repeatable)",
+      "basis=product|source with from and to (YYYY, YYYY-MM or YYYY-MM-DD)",
+      "include_uncertain (default true)",
+      "company",
+      "robot",
+      "sector",
+      "country",
+      "q (MCP: query)",
+      "limit 1-100 (default 25)",
+      "offset"
+    ],
+    "errors": "400 invalid_filter (MCP: {error: invalid_filter}) for a malformed date, an unknown basis or change_type, from/to without basis, or limit/offset out of range",
+    "date_bases": {
+      "product": "first_published_at: the completion time of the first successful import that contained a reviewed product_update row; historical_backfill never has one and never matches basis=product",
+      "source": "source_publication_dates with their own precision; a month or year is an interval; a milestone matches with certainty when one source date lies wholly inside the window, as match uncertain when one only overlaps a boundary",
+      "event": "event_date only when a source states it (event_date_basis stated_in_source); subscribers only"
+    },
+    "order": "Feeds are newest first (product: first_published_at; otherwise source date, undated last). A case history orders by source publication interval then update_id; overlapping intervals are order not_established, never sequenced; the latest milestone is {established, candidates}.",
+    "case": "Naming one deployment_id adds case (coverage and latest) for everyone and history for subscribers.",
+    "known_at": "Unsupported. first_published_at records what Why Humanoid? published and when from that date on; it does not establish general historical knowledge time."
   }
 }

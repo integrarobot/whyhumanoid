@@ -16,6 +16,8 @@ import { INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators } from './inte
 import { COMPONENT_BASE_HEADERS, COMPONENT_FIELDS, COMPONENT_HEADERS, COMPONENT_WITHHELD, scrubComponentText, selectProducts, selectSoftware } from './components/catalogue.js';
 import { DATASET_ACCESS, PREVIEW_ROWS, categoryOfDataset, isFreeDataset, publicFieldsFor } from './access/matrix.js';
 import { COMPONENT_FACETS } from './access/fields.js';
+import { DEPLOYMENT_HEADERS } from './deployments/records.js';
+import { UPDATES_TAB, UPDATE_HEADERS } from './deployments/updates.js';
 
 // Access comes from the central access matrix (server/src/access/matrix.js, 23 Nov 2026), never from this file.
 export { PREVIEW_ROWS };
@@ -38,16 +40,8 @@ const directoryKey = (d) => (d.url ? `${d.list}|${urlKey(d.url)}` : null);
 const DIRECTORY = ['NAME', 'URL', 'DESCRIPTION'];
 const lower = (headers) => headers.map((h) => h.toLowerCase());
 
-const DEPLOYMENTS = [
-  'record_id', 'organization_id', 'organization_name', 'organization_role', 'organization_country',
-  'deployment_id', 'manufacturer', 'robot_model', 'robot_version', 'site_name', 'city', 'region', 'country',
-  'sector', 'environment', 'relationship_type', 'commercial_status', 'operational_status', 'observed_start',
-  'observed_end', 'task_id', 'task_category', 'task_description', 'workflow_from', 'workflow_to',
-  'integration_dependencies', 'metric_name', 'metric_operator', 'metric_value', 'metric_unit', 'metric_period',
-  'claim_id', 'claim_text', 'claim_type', 'evidence_level', 'confidence', 'verification_status', 'source_id',
-  'source_title', 'source_url', 'source_publisher', 'source_role', 'source_type', 'publication_date',
-  'accessed_at', 'language', 'open_questions_notes',
-];
+// The 47 Deployments headers live with the record revision hash (server/src/deployments/records.js).
+const DEPLOYMENTS = DEPLOYMENT_HEADERS;
 
 const EVIDENCE_LINKS = [
   'link_id', 'model_id', 'task_id', 'source_task_id', 'deployment_id', 'claim_id', 'statement',
@@ -371,6 +365,24 @@ export const DATASETS = [
     internalRow: (d) => !publishedRelation(d),
     search: false,
     publicSnapshot: 'data/components/robot-relations.json',
+  },
+  {
+    // Optional tab (1 Dec 2026, ops/deployments/history-contract.md): reviewed milestones of a deployment case, each
+    // grouping existing Deployments records. Validated with the Deployments records (server/src/deployments/updates.js);
+    // only reviewed rows are customer rows, drafts and withdrawn rows stay internal provenance. Read through the shared
+    // model (server/src/deployments/history.js), never searched; its public form is data/deployments/updates.json.
+    id: 'deployment-updates',
+    tab: UPDATES_TAB,
+    optional: true,
+    title: 'Deployments: case history updates',
+    description: 'Reviewed milestones of deployment cases: which records each groups, change types, source publication dates and, for subscribers, summaries and limitations.',
+    kind: 'table',
+    headers: UPDATE_HEADERS,
+    fields: UPDATE_HEADERS,
+    idFields: ['update_id'],
+    internalRow: (d) => d.review_state !== 'reviewed',
+    search: false,
+    publicSnapshot: 'data/deployments/updates.json',
   },
   {
     id: 'other-robots',
