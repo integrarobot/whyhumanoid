@@ -23,6 +23,7 @@ test('web: twelve question forms call the shared engine; results and references 
   assert.equal(out.dataset.status,c.status,c.id);assert.equal(w.document.querySelector('#evidence-form button').disabled,false);
   assert.deepEqual(engine.execute(calls[i]).rows,c.rows,c.id);assert.deepEqual(engine.execute(calls[i]).reason_codes,c.reason_codes,c.id);
   assert.ok(out.textContent.includes(engine.execute(calls[i]).explanation));
+  if([9,10].includes(i)){assert.ok(out.textContent.includes('Recorded catalogue notes'));assert.ok(out.querySelector('dl'));}
  }
  assert.equal(calls.length,12);assert.equal(calls[6].filters.operational_status,'planned');assert.deepEqual(calls[7].dimensions,['country']);assert.equal(calls[5].published_on_or_before,'2023-12-31');
  dom.window.close();

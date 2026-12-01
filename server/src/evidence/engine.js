@@ -80,7 +80,7 @@ export async function makeEngine(snapshot) {
       for (const row of rows) { const key = JSON.stringify(dims.map((d) => row[d])); if (!groups.has(key)) groups.set(key,[]); groups.get(key).push(row); }
       result.rows = [...groups].map(([key,records]) => ({...Object.fromEntries(dims.map((d,i) => [d,JSON.parse(key)[i]])),...Object.fromEntries(metrics.map((m) => [m,new Set(records.map((r) => r[contract.metrics[m].field])).size]))})).sort((a,b) => { for (const d of dims) { const c = compare(a[d],b[d]); if (c) return c; } return 0; });
       result.trace.groups_are_not_additive = Boolean(dims.length);
-      result.explanation = 'Cases count distinct deployment_id; records count distinct record_id after filtering evidence records. A case may belong to multiple groups or statuses; group totals are not necessarily additive. Recorded status is a source claim, not a current-state assessment.';
+      result.explanation = 'Each deployment case is counted once after filtering its evidence. Source records are counted separately. A case may appear in multiple groups or statuses, so group totals are not necessarily additive. Recorded status is a source claim, not a current-state assessment.';
       attach(rows); return result;
     }
     if (op === 'latest_evidence') {
@@ -94,7 +94,7 @@ export async function makeEngine(snapshot) {
       attach(rows); result.trace.time_basis = 'source_publication';
       if (!rows.length) return gap('no_matching_evidence','No source matches this case and publication cutoff in this snapshot. This does not establish incapacity.');
       result.rows = rows.map((r) => Object.fromEntries(fields.map((f) => [f,r[f]])));
-      result.explanation = 'Latest source publication, then record_id ascending for ties. Publication time is not catalogue knowledge time.'; return result;
+      result.explanation = 'Latest source publication, with the source-record identifier ascending for ties. Publication time is not catalogue knowledge time.'; return result;
     }
     if (op === 'known_at') {
       const date = isoDate(request.known_on), [field,values] = resolveEntity(request.organization,'organization_name');
