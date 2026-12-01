@@ -1,0 +1,60 @@
+{
+  "id": "WH-20261202-0041-ciberseguridad-correcciones",
+  "tarea": "Corregir los hallazgos de ciberseguridad por prioridad y verificar web, API y MCP",
+  "origen": "Javier, encargo del 2026-12-01 en Codex",
+  "fecha": "2026-12-02T00:41:03+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude (implementación); Codex (auditoría, correcciones de revisión, borde y verificación)",
+  "cambios": [
+    "Prioridades altas resueltas: maestro privado con importador verificado y validación MCP/dependencias corregidas.",
+    "TLS moderno, cabeceras y CSP obligatoria; guardia CSP en CI y contacto security.txt publicados.",
+    "Límites de correo y cuerpos incrementales; sesión HttpOnly, migración atómica y salida verificadas.",
+    "Segundo factor corregido en borrador: recuperación persistente y gestión visible de llaves de respaldo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Web",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "MCP y dependencias",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/379"
+    },
+    {
+      "etiqueta": "Correo y cuerpos",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/384"
+    },
+    {
+      "etiqueta": "Cookies",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/386"
+    },
+    {
+      "etiqueta": "Guardia CSP",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/389"
+    },
+    {
+      "etiqueta": "Segundo factor preparado, sin activar",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/391"
+    },
+    {
+      "etiqueta": "Contacto de seguridad",
+      "url": "https://whyhumanoid.com/.well-known/security.txt"
+    }
+  ],
+  "despliegue": [
+    "PR379, PR384 y PR386 fusionados y comprobados. Backend final TEST f9e1e989 y producción 2b530f42; configuración, secretos, cron y runtime preservados.",
+    "Pages de sesiones 46765458257 correcta; guardia CSP PR389 y contacto PR390 publicados con CI y Pages correctas. Sin migración ni importación real."
+  ],
+  "verificaciones": [
+    "Maestro anónimo 401 e importador dry-run correcto, sin escritura. TLS 1.0/1.1 rechazados y 1.2/1.3 aceptados.",
+    "Producción: 104/104 navegador, 29/29 cabeceras/archivos, 13/13 MCP y 20/20 rechazos de autenticación; simuladores y visor 3D funcionan.",
+    "Cookies: 367/367 servidor, 36/36 navegador y 5/5 CLI/MCP. Sin correo ni compra real. TTL de 30 días y compatibilidad antigua conservados explícitamente.",
+    "Segundo factor final b8a5f42f: 378/378 servidor, 33/33 navegador virtual, 10/10 workerd y 5/5 CLI/MCP. No equivale a inscripción real ni a despliegue."
+  ],
+  "pendientes": [
+    "CY07: migración 0008 y prueba en TEST real, después inscripción de tu passkey y respaldo para activar producción. La credencial actual deniega D1; se requiere acceso autenticado del propietario y su presencia para la inscripción.",
+    "DNSSEC/CAA y DMARC/SPF requieren inventario de certificados y emisores; fijar Actions por SHA requiere acceso de escritura a workflows. Siguen pendientes."
+  ],
+  "siguiente_accion": "Javier deja disponible su sesión autenticada; Codex y Claude completan TEST y coordinan contigo la inscripción real antes de activar MFA. No hace falta aprobar de nuevo las correcciones."
+}
