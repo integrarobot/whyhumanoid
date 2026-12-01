@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-11-27T14:35:03.875Z",
-    "import_run": "workbook export of 2026-11-27T14:35:03.875Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export). Valuation of record 91 (Ubtech Walker S1) kept as the sheet and the API display it (23,815,219,952.60): the xlsx export rounds that GOOGLEFINANCE output to .00 (see PR 214). Record 216 (Simplexity Robotics iX) from plans WP-20261125-integrarobot-simplexity (written 2026-11-27T14:20:18Z) and WP-20261125-integrarobot-simplexity-funding (written 2026-11-27T14:35:03Z), both read back independently."
+    "snapshot": "2026-12-01T16:44:23Z",
+    "import_run": "workbook export of 2026-12-01T16:44:23Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export). Scoped to the five reviewed Humanoids rows A220:AF224 added on 1 Dec 2026 (Agibot A3 Ultra, Fourier GR-2, Ubtech Walker X, Ubtech Cruzr 1S, Pudu FlashBot Arm; master write, five follow-up corrections and readback by Codex). The live GOOGLEFINANCE Valuation of records 72, 86 and 91 moved since the previous import and is kept at its published value (record 91 as the sheet and the API displayed it, 23,815,219,952.60; see PR 214) until the next market-value sync"
   },
   "updated": [
     {
@@ -64,7 +64,7 @@
     {
       "id": 3,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://aeolusbot.com/\n2026-11-19 | Added: Platform / mobility, Price / availability, Autonomy / supervision | https://aeolusbot.com/\n2026-11-19 | Corrected: Release Not disclosed → 2023-01 (aeo dual-arm humanoid debut at CES 2023, per Robotics 24/7 linked on co | https://aeolusbot.com/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://aeolusbot.com/\n2026-11-19 | Added: Platform / mobility, Price / availability, Autonomy / supervision | https://aeolusbot.com/\n2026-11-19 | Corrected: Release Not disclosed \u2192 2023-01 (aeo dual-arm humanoid debut at CES 2023, per Robotics 24/7 linked on co | https://aeolusbot.com/"
     },
     {
       "id": 4,
@@ -89,7 +89,7 @@
     {
       "id": 4,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://technode.com/2026/10/14/robot-maker-agibot-nears-new-funding-round-at-rmb-50-billion-valuation/\nhttps://agibot.com/products/X1\nhttps://www.agibot.com/\n2026-11-19 | Added: Sensors / compute | https://github.com/AGIBOTTech/AGIBOT_x1_hardware\n2026-11-19 | Corrected: Release Not disclosed → 2024-08-18 (Lingxi X1 launch, AgiBot launch event) | https://www.agibot.com.cn/news/company/post-27"
+      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://technode.com/2026/10/14/robot-maker-agibot-nears-new-funding-round-at-rmb-50-billion-valuation/\nhttps://agibot.com/products/X1\nhttps://www.agibot.com/\n2026-11-19 | Added: Sensors / compute | https://github.com/AGIBOTTech/AGIBOT_x1_hardware\n2026-11-19 | Corrected: Release Not disclosed \u2192 2024-08-18 (Lingxi X1 launch, AgiBot launch event) | https://www.agibot.com.cn/news/company/post-27"
     },
     {
       "id": 5,
@@ -184,7 +184,7 @@
     {
       "id": 9,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://arx-x.com/\n2026-11-19 | Corrected: X https://x.com/ARX_Zhang → https://x.com/ARXrobotics | https://arx-x.com/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://arx-x.com/\n2026-11-19 | Corrected: X https://x.com/ARX_Zhang \u2192 https://x.com/ARXrobotics | https://arx-x.com/"
     },
     {
       "id": 10,
@@ -254,7 +254,7 @@
     {
       "id": 12,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.beomni.ai/\n2026-11-19 | Added: Linkedin, Software, Autonomy / supervision | https://www.beyondimagination.com/ ; https://www.linkedin.com/company/beyond-imagination-inc (company page, homepage beomni.ai) ; https://www.beyondimagination.com/ai/\n2026-11-19 | Corrected: Web https://www.beomni.ai/ → https://www.beyondimagination.com/ | https://www.beyondimagination.com/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.beomni.ai/\n2026-11-19 | Added: Linkedin, Software, Autonomy / supervision | https://www.beyondimagination.com/ ; https://www.linkedin.com/company/beyond-imagination-inc (company page, homepage beomni.ai) ; https://www.beyondimagination.com/ai/\n2026-11-19 | Corrected: Web https://www.beomni.ai/ \u2192 https://www.beyondimagination.com/ | https://www.beyondimagination.com/"
     },
     {
       "id": 14,
@@ -349,7 +349,7 @@
     {
       "id": 18,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.clonerobotics.com/\n2026-11-19 | Added: Software, Platform / mobility, Sensors / compute, Price / availability, Buyer checks | https://www.clonerobotics.com/android\n2026-11-19 | Corrected: Voice Not disclosed → Natural-language conversation (company) | https://www.clonerobotics.com/android"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.clonerobotics.com/\n2026-11-19 | Added: Software, Platform / mobility, Sensors / compute, Price / availability, Buyer checks | https://www.clonerobotics.com/android\n2026-11-19 | Corrected: Voice Not disclosed \u2192 Natural-language conversation (company) | https://www.clonerobotics.com/android"
     },
     {
       "id": 19,
@@ -419,7 +419,7 @@
     {
       "id": 21,
       "field": "Sources / checked",
-      "value": "2026-11-27 | Funding verification pending; Inherited specifications not revalidated; Identity and former names checked against the manufacturer's announcement | Website captured\nhttps://www.plim.com/news\nhttps://www.plim.com/meet-plim\n2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.devanthro.com/\n2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/robodies/ → https://www.linkedin.com/company/devanthro/ | https://devanthro.com/"
+      "value": "2026-11-27 | Funding verification pending; Inherited specifications not revalidated; Identity and former names checked against the manufacturer's announcement | Website captured\nhttps://www.plim.com/news\nhttps://www.plim.com/meet-plim\n2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.devanthro.com/\n2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/robodies/ \u2192 https://www.linkedin.com/company/devanthro/ | https://devanthro.com/"
     },
     {
       "id": 22,
@@ -514,7 +514,7 @@
     {
       "id": 26,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://enchanted.tools/\n2026-11-19 | Added: Careers | https://enchanted.tools/\n2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/enchantedtools/ → https://www.linkedin.com/company/enchantedtools/ | formatting only (trailing space removed)"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://enchanted.tools/\n2026-11-19 | Added: Careers | https://enchanted.tools/\n2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/enchantedtools/ \u2192 https://www.linkedin.com/company/enchantedtools/ | formatting only (trailing space removed)"
     },
     {
       "id": 27,
@@ -584,12 +584,12 @@
     {
       "id": 30,
       "field": "Voice",
-      "value": "Real-time speech-to-speech; upgraded audio system (speaker 2× size, ~4× power)"
+      "value": "Real-time speech-to-speech; upgraded audio system (speaker 2\u00d7 size, ~4\u00d7 power)"
     },
     {
       "id": 30,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.figure.ai/news/series-c\nhttps://www.figure.ai/figure\nhttps://www.figure.ai/\nhttps://www.figure.ai/news/introducing-figure-03\nhttps://www.figure.ai/news/f-03-at-bmw\n2026-11-19 | Corrected: Voice Not disclosed → Real-time speech-to-speech; upgraded audio system (speaker 2× size, ~4× power) | https://www.figure.ai/news/introducing-figure-03"
+      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.figure.ai/news/series-c\nhttps://www.figure.ai/figure\nhttps://www.figure.ai/\nhttps://www.figure.ai/news/introducing-figure-03\nhttps://www.figure.ai/news/f-03-at-bmw\n2026-11-19 | Corrected: Voice Not disclosed \u2192 Real-time speech-to-speech; upgraded audio system (speaker 2\u00d7 size, ~4\u00d7 power) | https://www.figure.ai/news/introducing-figure-03"
     },
     {
       "id": 31,
@@ -719,7 +719,7 @@
     {
       "id": 33,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.gacgroup.com/en-eu\n2026-11-19 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: N Not disclosed → 2024-12-26 (unveiled, China Robotics Network annual conference) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: O Not disclosed → 140 (four-wheel mode) / 175 (two-wheel stance) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: Q Not disclosed → 15 (max, wheeled) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: S Not disclosed → 1.5 per dexterous hand | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: T Not disclosed → 6 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: V Not disclosed → Yes; responds to complex voice commands (cloud multimodal model) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: X GoMate | technical specifications pending; partial website/funding review → GoMate (GAC 3rd-gen embodied humanoid), GAC news 2024-12-27 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.gacgroup.com/en-eu\n2026-11-19 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: N Not disclosed \u2192 2024-12-26 (unveiled, China Robotics Network annual conference) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: O Not disclosed \u2192 140 (four-wheel mode) / 175 (two-wheel stance) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: Q Not disclosed \u2192 15 (max, wheeled) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: S Not disclosed \u2192 1.5 per dexterous hand | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: T Not disclosed \u2192 6 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: V Not disclosed \u2192 Yes; responds to complex voice commands (cloud multimodal model) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/\n2026-11-19 | Corrected: X GoMate | technical specifications pending; partial website/funding review \u2192 GoMate (GAC 3rd-gen embodied humanoid), GAC news 2024-12-27 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/"
     },
     {
       "id": 34,
@@ -759,17 +759,17 @@
     {
       "id": 35,
       "field": "Platform / mobility",
-      "value": "Wheeled humanoid on 4-wheel omnidirectional chassis (600×600 mm); 650 mm leg-lift travel; max 1.5 m/s; IP54"
+      "value": "Wheeled humanoid on 4-wheel omnidirectional chassis (600\u00d7600 mm); 650 mm leg-lift travel; max 1.5 m/s; IP54"
     },
     {
       "id": 35,
       "field": "DoF / grippers",
-      "value": "21 excl. chassis and end effectors: neck 2, arms 7×2, waist 3, legs 2; swappable dexterous hand / suction cup / gripper"
+      "value": "21 excl. chassis and end effectors: neck 2, arms 7\u00d72, waist 3, legs 2; swappable dexterous hand / suction cup / gripper"
     },
     {
       "id": 35,
       "field": "Sensors / compute",
-      "value": "Head binocular camera; 4 torso RGB cameras + IMU; 2 wrist depth cameras + 2 wrist 6-axis F/T sensors; chassis 3D LiDAR, 8 ultrasonic sensors, IMU; NVIDIA AGX Orin 64 GB (275 TOPS); 2× 4-mic arrays; 5.5\" touchscreen"
+      "value": "Head binocular camera; 4 torso RGB cameras + IMU; 2 wrist depth cameras + 2 wrist 6-axis F/T sensors; chassis 3D LiDAR, 8 ultrasonic sensors, IMU; NVIDIA AGX Orin 64 GB (275 TOPS); 2\u00d7 4-mic arrays; 5.5\" touchscreen"
     },
     {
       "id": 35,
@@ -779,7 +779,7 @@
     {
       "id": 35,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding checked (scope in notes); Inherited specifications not revalidated | Website captured\nhttps://www.linkedin.com/posts/galbot-robotics_galbot-humanoidrobotics-embodiedai-activity-7409150979117617154-dGxi\nhttps://www.galbot.com/\n2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)\n2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://www.galbot.com/g1\n2026-11-19 | Corrected: Weight (kg) 85 → 92.5 | https://www.galbot.com/g1\n2026-11-19 | Corrected: Power (hours) 10 → 8 | https://www.galbot.com/g1"
+      "value": "2026-10-29 | Funding checked (scope in notes); Inherited specifications not revalidated | Website captured\nhttps://www.linkedin.com/posts/galbot-robotics_galbot-humanoidrobotics-embodiedai-activity-7409150979117617154-dGxi\nhttps://www.galbot.com/\n2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)\n2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://www.galbot.com/g1\n2026-11-19 | Corrected: Weight (kg) 85 \u2192 92.5 | https://www.galbot.com/g1\n2026-11-19 | Corrected: Power (hours) 10 \u2192 8 | https://www.galbot.com/g1"
     },
     {
       "id": 36,
@@ -824,7 +824,7 @@
     {
       "id": 39,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.heimarobotics.com/\n2026-11-19 | Corrected: Release Not disclosed → Q1 2026 (official platform launch date claimed by company; deliveries unverified | https://www.heimarobotics.com/"
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.heimarobotics.com/\n2026-11-19 | Corrected: Release Not disclosed \u2192 Q1 2026 (official platform launch date claimed by company; deliveries unverified | https://www.heimarobotics.com/"
     },
     {
       "id": 40,
@@ -909,7 +909,7 @@
     {
       "id": 44,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://inmoov.fr/\n2026-11-19 | Corrected: N Not disclosed → 2012-01 (project initiated as open-source 3D-printed prosthetic hand; inmoov.fr) | https://inmoov.fr/"
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://inmoov.fr/\n2026-11-19 | Corrected: N Not disclosed \u2192 2012-01 (project initiated as open-source 3D-printed prosthetic hand; inmoov.fr) | https://inmoov.fr/"
     },
     {
       "id": 45,
@@ -964,7 +964,7 @@
     {
       "id": 45,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://intbot.ai\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Price / availability, Autonomy / supervision, Buyer checks | https://intbot.ai/\n2026-11-19 | Corrected: Height (cm) Not disclosed → 169 | https://intbot.ai/\n2026-11-19 | Corrected: Voice Not disclosed → Hears and speaks 50+ languages on device; choice of voices | https://intbot.ai/\n2026-11-19 | Corrected: Clothed? Not disclosed → Yes (custom wardrobe offered) | https://intbot.ai/\n2026-11-19 | Corrected: Model checked Nylo | technical specifications pending; partial website/funding review → IntBot Nylo (Nylo / Kai / Nemi family), intbot.ai accessed 2026-11-19 | https://intbot.ai/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://intbot.ai\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Price / availability, Autonomy / supervision, Buyer checks | https://intbot.ai/\n2026-11-19 | Corrected: Height (cm) Not disclosed \u2192 169 | https://intbot.ai/\n2026-11-19 | Corrected: Voice Not disclosed \u2192 Hears and speaks 50+ languages on device; choice of voices | https://intbot.ai/\n2026-11-19 | Corrected: Clothed? Not disclosed \u2192 Yes (custom wardrobe offered) | https://intbot.ai/\n2026-11-19 | Corrected: Model checked Nylo | technical specifications pending; partial website/funding review \u2192 IntBot Nylo (Nylo / Kai / Nemi family), intbot.ai accessed 2026-11-19 | https://intbot.ai/"
     },
     {
       "id": 46,
@@ -1009,7 +1009,7 @@
     {
       "id": 47,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.gotokepler.com/home\n2026-11-19 | Added: Investors, Rounds | https://autonews.gasgoo.com/articles/news/seeds-kepler-secures-100-million-yuan-funding-round-and-announces-major-strategic-upgrade-2042245003034669056 ; https://www.prnasia.com/story/490894-1.shtml\n2026-11-19 | Corrected: Robot Forerunner → Forerunner K1 | https://www.gotokepler.com/productDetail (Forerunner 178 cm / 85 kg = K1 series spec)\n2026-11-23 | Platform / mobility only reviewed: Official K1 product description and complex-terrain walking illustration; not K2. | https://gotokepler.com/productDetailK1"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.gotokepler.com/home\n2026-11-19 | Added: Investors, Rounds | https://autonews.gasgoo.com/articles/news/seeds-kepler-secures-100-million-yuan-funding-round-and-announces-major-strategic-upgrade-2042245003034669056 ; https://www.prnasia.com/story/490894-1.shtml\n2026-11-19 | Corrected: Robot Forerunner \u2192 Forerunner K1 | https://www.gotokepler.com/productDetail (Forerunner 178 cm / 85 kg = K1 series spec)\n2026-11-23 | Platform / mobility only reviewed: Official K1 product description and complex-terrain walking illustration; not K2. | https://gotokepler.com/productDetailK1"
     },
     {
       "id": 48,
@@ -1064,22 +1064,22 @@
     {
       "id": 49,
       "field": "DoF / grippers",
-      "value": "KUAVO 4 Pro: 28 body DoF excl. end effectors (head 2, arms 7×2, legs 6×2); optional 6-DoF dexterous hands or 1-DoF gripper"
+      "value": "KUAVO 4 Pro: 28 body DoF excl. end effectors (head 2, arms 7\u00d72, legs 6\u00d72); optional 6-DoF dexterous hands or 1-DoF gripper"
     },
     {
       "id": 49,
       "field": "Sensors / compute",
-      "value": "KUAVO 4 Pro MaxA: Orbbec Gemini-335L head camera; 2× RealSense D405 wrist cameras; 6-mic array; Livox Mid-360 LiDAR; IMU; joint temperature sensors; Intel i9-13900 + NVIDIA AGX Orin"
+      "value": "KUAVO 4 Pro MaxA: Orbbec Gemini-335L head camera; 2\u00d7 RealSense D405 wrist cameras; 6-mic array; Livox Mid-360 LiDAR; IMU; joint temperature sensors; Intel i9-13900 + NVIDIA AGX Orin"
     },
     {
       "id": 49,
       "field": "Battery / charging",
-      "value": "KUAVO 4 Pro: 60 V / 6 Ah swappable batteries; ~1 h walking endurance; ≤1.5 h charge; ≥500 cycles"
+      "value": "KUAVO 4 Pro: 60 V / 6 Ah swappable batteries; ~1 h walking endurance; \u22641.5 h charge; \u2265500 cycles"
     },
     {
       "id": 49,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.lejurobot.com/en\n2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.yicai.com/news/102873861.html ; https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html\n2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Height (cm) 168 → 166 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Run (km/h) 7 → 5 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.lejurobot.com/en\n2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.yicai.com/news/102873861.html ; https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html\n2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Height (cm) 168 \u2192 166 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Run (km/h) 7 \u2192 5 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/"
     },
     {
       "id": 50,
@@ -1119,7 +1119,7 @@
     {
       "id": 51,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding checked (scope in notes); Inherited specifications not revalidated | Website captured\nhttps://www.limxdynamics.com/en/news/BK000064\nhttps://www.limxdynamics.com/en\n2026-11-19 | Added: Careers | https://www.limxdynamics.com/\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute | https://www.limxdynamics.com/en/products/oli\n2026-11-19 | Corrected: Voice Not disclosed → Bilingual (Chinese/English) voice conversation and voice control; custom knowledge bases | https://www.limxdynamics.com/en/products/oli"
+      "value": "2026-10-29 | Funding checked (scope in notes); Inherited specifications not revalidated | Website captured\nhttps://www.limxdynamics.com/en/news/BK000064\nhttps://www.limxdynamics.com/en\n2026-11-19 | Added: Careers | https://www.limxdynamics.com/\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute | https://www.limxdynamics.com/en/products/oli\n2026-11-19 | Corrected: Voice Not disclosed \u2192 Bilingual (Chinese/English) voice conversation and voice control; custom knowledge bases | https://www.limxdynamics.com/en/products/oli"
     },
     {
       "id": 52,
@@ -1209,7 +1209,7 @@
     {
       "id": 57,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://model.inc/\n2026-11-19 | Corrected: C https://model.inc/ → Not found | https://model.inc/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://model.inc/\n2026-11-19 | Corrected: C https://model.inc/ \u2192 Not found | https://model.inc/"
     },
     {
       "id": 58,
@@ -1239,7 +1239,7 @@
     {
       "id": 58,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://neura-robotics.com/record-series-c/\nhttps://neura-robotics.com/products/4ne1/\nhttps://neura-robotics.com/\n2026-11-19 | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/\n2026-11-19 | Corrected: N Not disclosed → 2026-10-22 (4NE1 Gen 4 launch, TUM RoboGym Munich) | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/\n2026-11-19 | Corrected: W No → Yes (black textile outer skin, Gen 4) | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/"
+      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://neura-robotics.com/record-series-c/\nhttps://neura-robotics.com/products/4ne1/\nhttps://neura-robotics.com/\n2026-11-19 | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/\n2026-11-19 | Corrected: N Not disclosed \u2192 2026-10-22 (4NE1 Gen 4 launch, TUM RoboGym Munich) | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/\n2026-11-19 | Corrected: W No \u2192 Yes (black textile outer skin, Gen 4) | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/"
     },
     {
       "id": 59,
@@ -1294,7 +1294,7 @@
     {
       "id": 61,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website not retrieved\nhttps://pal-robotics.com/robot/talos/\nhttps://pal-robotics.com/robots/\n2026-11-19 | Added: Careers | https://pal-robotics.com/\n2026-11-19 | Corrected: X https://x.com/PALRobotics? → https://x.com/PALRobotics | formatting only (trailing \"?\" removed)"
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website not retrieved\nhttps://pal-robotics.com/robot/talos/\nhttps://pal-robotics.com/robots/\n2026-11-19 | Added: Careers | https://pal-robotics.com/\n2026-11-19 | Corrected: X https://x.com/PALRobotics? \u2192 https://x.com/PALRobotics | formatting only (trailing \"?\" removed)"
     },
     {
       "id": 62,
@@ -1419,17 +1419,17 @@
     {
       "id": 68,
       "field": "Power (hours)",
-      "value": "≥4"
+      "value": "\u22654"
     },
     {
       "id": 68,
       "field": "Software",
-      "value": "PuduFM embodied foundation model; SDKs and APIs; end-to-end data→model→robot toolchain"
+      "value": "PuduFM embodied foundation model; SDKs and APIs; end-to-end data\u2192model\u2192robot toolchain"
     },
     {
       "id": 68,
       "field": "Platform / mobility",
-      "value": "Wheeled dual-arm humanoid on 360° omnidirectional chassis; 180° rotating waist; max 2 m/s; 8° slopes at full load"
+      "value": "Wheeled dual-arm humanoid on 360\u00b0 omnidirectional chassis; 180\u00b0 rotating waist; max 2 m/s; 8\u00b0 slopes at full load"
     },
     {
       "id": 68,
@@ -1444,12 +1444,12 @@
     {
       "id": 68,
       "field": "Battery / charging",
-      "value": "Dual hot-swappable batteries; ≥4 h runtime; charging during operation; autonomous battery swapping"
+      "value": "Dual hot-swappable batteries; \u22654 h runtime; charging during operation; autonomous battery swapping"
     },
     {
       "id": 68,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.pudurobotics.com/it/news/917\n2026-11-19 | Added: Valuation, Investors, Rounds | https://www.pudurobotics.com/en/news/pudu-robotics-raises-150-million-exceeds-1-5-billion-valuation ; https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0932783.shtml\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://www.pudurobotics.com/en/products/d7\n2026-11-19 | Corrected: Power (hours) 8 → ≥4 | https://www.pudurobotics.com/en/products/d7\n2026-11-19 | Corrected: Height (cm) 165 → 175 | https://www.pudurobotics.com/en/products/d7\n2026-11-19 | Corrected: Weight (kg) 45 → 140 | https://www.pudurobotics.com/en/products/d7"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.pudurobotics.com/it/news/917\n2026-11-19 | Added: Valuation, Investors, Rounds | https://www.pudurobotics.com/en/news/pudu-robotics-raises-150-million-exceeds-1-5-billion-valuation ; https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0932783.shtml\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://www.pudurobotics.com/en/products/d7\n2026-11-19 | Corrected: Power (hours) 8 \u2192 \u22654 | https://www.pudurobotics.com/en/products/d7\n2026-11-19 | Corrected: Height (cm) 165 \u2192 175 | https://www.pudurobotics.com/en/products/d7\n2026-11-19 | Corrected: Weight (kg) 45 \u2192 140 | https://www.pudurobotics.com/en/products/d7"
     },
     {
       "id": 69,
@@ -1534,7 +1534,7 @@
     {
       "id": 74,
       "field": "Sensors / compute",
-      "value": "360° orbital vision"
+      "value": "360\u00b0 orbital vision"
     },
     {
       "id": 74,
@@ -1549,7 +1549,7 @@
     {
       "id": 74,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://revobots.ai/\n2026-11-19 | https://revobots.ai/\n2026-11-19 | Corrected: S Not disclosed → 70+ (150 lb+, company claim) | https://revobots.ai/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://revobots.ai/\n2026-11-19 | https://revobots.ai/\n2026-11-19 | Corrected: S Not disclosed \u2192 70+ (150 lb+, company claim) | https://revobots.ai/"
     },
     {
       "id": 75,
@@ -1599,7 +1599,7 @@
     {
       "id": 76,
       "field": "DoF / grippers",
-      "value": "55 total: legs 6×2, waist 3, neck 2, arms 7×2, XHAND1 hands 12×2 (official brochure)"
+      "value": "55 total: legs 6\u00d72, waist 3, neck 2, arms 7\u00d72, XHAND1 hands 12\u00d72 (official brochure)"
     },
     {
       "id": 76,
@@ -1609,7 +1609,7 @@
     {
       "id": 76,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.robotera.com/\n2026-11-19 | Added: Valuation, Investors, Rounds | https://www.prnewswire.com/news-releases/robotera-raises-rmb-1-billion-in-strategic-round-valuation-exceeds-rmb-10-billion-with-broad-industry-support-302722023.html ; https://www.prnewswire.com/news-releases/robotera-raises-over-usd-200-million-in-new-round-led-by-sf-group-hsg-and-idg-capital-302766752.html ; https://finance.sina.com.cn/wm/2026-07-06/doc-inifwwmp8562140.shtml\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf\n2026-11-19 | Corrected: Weight (kg) 65 → 63 | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf\n2026-11-19 | Corrected: Run (km/h) Not disclosed → 12.96 | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf (3.6 m/s)"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.robotera.com/\n2026-11-19 | Added: Valuation, Investors, Rounds | https://www.prnewswire.com/news-releases/robotera-raises-rmb-1-billion-in-strategic-round-valuation-exceeds-rmb-10-billion-with-broad-industry-support-302722023.html ; https://www.prnewswire.com/news-releases/robotera-raises-over-usd-200-million-in-new-round-led-by-sf-group-hsg-and-idg-capital-302766752.html ; https://finance.sina.com.cn/wm/2026-07-06/doc-inifwwmp8562140.shtml\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf\n2026-11-19 | Corrected: Weight (kg) 65 \u2192 63 | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf\n2026-11-19 | Corrected: Run (km/h) Not disclosed \u2192 12.96 | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf (3.6 m/s)"
     },
     {
       "id": 77,
@@ -1834,7 +1834,7 @@
     {
       "id": 86,
       "field": "Price / availability",
-      "value": "No list price. Tesla/Musk targets: production cost <$20,000 at >1 million units/year (Jan 2025); long-term cost $20,000–$30,000 (Oct 2024). Selling price to be set by demand. Pilot line running at Fremont (Nov 2025). Internal Tesla use first; start of deliveries to outside companies estimated 2H 2026 (Jan 2025, rough). Gen 3 production line described as larger and due in 2026."
+      "value": "No list price. Tesla/Musk targets: production cost <$20,000 at >1 million units/year (Jan 2025); long-term cost $20,000\u2013$30,000 (Oct 2024). Selling price to be set by demand. Pilot line running at Fremont (Nov 2025). Internal Tesla use first; start of deliveries to outside companies estimated 2H 2026 (Jan 2025, rough). Gen 3 production line described as larger and due in 2026."
     },
     {
       "id": 86,
@@ -1844,7 +1844,7 @@
     {
       "id": 86,
       "field": "Buyer checks",
-      "value": "No official public datasheet; figures come from Tesla events and Musk remarks compiled in the Integrarobot dossier, and they change by generation. Cost and volume numbers are targets, not guaranteed. External shipments were only a rough 2H 2026 estimate (Jan 2025). Inherited weight 57 kg is the 2021 design target and is not restated as a current measured mass on the dossier; Dec 2023 notes a 10 kg reduction with no new absolute figure. Payload 20.4 kg (45 lb concept) is not restated there; 11 kg was demonstrated (Oct 2024), not a rated payload. 8 km/h is the 2021 maximum-speed target, not a separate run speed. The 22 DoF hand (2025–2026) may not be the Dec 2023 Gen 2 11 DoF hand. Official tesla.com/AI, as indexed, describes the mission but lists no height/weight/payload/speed figures (direct fetch 403 on 2026-11-19)."
+      "value": "No official public datasheet; figures come from Tesla events and Musk remarks compiled in the Integrarobot dossier, and they change by generation. Cost and volume numbers are targets, not guaranteed. External shipments were only a rough 2H 2026 estimate (Jan 2025). Inherited weight 57 kg is the 2021 design target and is not restated as a current measured mass on the dossier; Dec 2023 notes a 10 kg reduction with no new absolute figure. Payload 20.4 kg (45 lb concept) is not restated there; 11 kg was demonstrated (Oct 2024), not a rated payload. 8 km/h is the 2021 maximum-speed target, not a separate run speed. The 22 DoF hand (2025\u20132026) may not be the Dec 2023 Gen 2 11 DoF hand. Official tesla.com/AI, as indexed, describes the mission but lists no height/weight/payload/speed figures (direct fetch 403 on 2026-11-19)."
     },
     {
       "id": 86,
@@ -1889,7 +1889,7 @@
     {
       "id": 88,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://thehumanoid.ai/humanoid-raises-152-million-at-1-35-billion-post-money-valuation-becoming-europes-first-pure-play-humanoid-robotics-unicorn/\nhttps://www.thehumanoid.ai/\nhttps://thehumanoid.ai/\n2026-11-19 | https://thehumanoid.ai/\n2026-11-19 | Corrected: Z Not verified per configuration → 29 excl. end effectors (HMND 01 Alpha) | https://thehumanoid.ai/"
+      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://thehumanoid.ai/humanoid-raises-152-million-at-1-35-billion-post-money-valuation-becoming-europes-first-pure-play-humanoid-robotics-unicorn/\nhttps://www.thehumanoid.ai/\nhttps://thehumanoid.ai/\n2026-11-19 | https://thehumanoid.ai/\n2026-11-19 | Corrected: Z Not verified per configuration \u2192 29 excl. end effectors (HMND 01 Alpha) | https://thehumanoid.ai/"
     },
     {
       "id": 89,
@@ -1934,12 +1934,12 @@
     {
       "id": 91,
       "field": "Sensors / compute",
-      "value": "Spec diagram: RGBD camera ×2 (head, torso); stereo RGB camera ×2; IMU; six-axis force sensors ×4 (wrists and ankles); speakers ×2"
+      "value": "Spec diagram: RGBD camera \u00d72 (head, torso); stereo RGB camera \u00d72; IMU; six-axis force sensors \u00d74 (wrists and ankles); speakers \u00d72"
     },
     {
       "id": 91,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.ubtrobot.com/en/\n2026-11-19 | Added: Software, Sensors / compute | https://www.ubtrobot.com/en/humanoid/products/walker-s1\n2026-11-19 | Corrected: Release Not disclosed → 2024-10-14 (Walker S1 introduction, UBTECH on X) | https://x.com/UBTECHRobotics (post 2024-10-14, cited in https://www.roboticgizmos.com/ubtech-walker-s1/)\n2026-11-23 | Platform / mobility only reviewed: Official product describes stable walking; official treadmill demonstration https://www.youtube.com/watch?v=UHe1zSQwep0 | https://www.ubtrobot.com/en/humanoid/products/walker-s1"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.ubtrobot.com/en/\n2026-11-19 | Added: Software, Sensors / compute | https://www.ubtrobot.com/en/humanoid/products/walker-s1\n2026-11-19 | Corrected: Release Not disclosed \u2192 2024-10-14 (Walker S1 introduction, UBTECH on X) | https://x.com/UBTECHRobotics (post 2024-10-14, cited in https://www.roboticgizmos.com/ubtech-walker-s1/)\n2026-11-23 | Platform / mobility only reviewed: Official product describes stable walking; official treadmill demonstration https://www.youtube.com/watch?v=UHe1zSQwep0 | https://www.ubtrobot.com/en/humanoid/products/walker-s1"
     },
     {
       "id": 92,
@@ -2079,7 +2079,7 @@
     {
       "id": 97,
       "field": "Sources / checked",
-      "value": "2026-11-27 | Funding checked on 2026-10-29; Inherited specifications not revalidated; Model identity and former catalogue name checked | Website captured\nhttps://en.wandercraft.eu/calvin\nhttps://www.wandercraft.eu/fr/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft\n2026-10-29 | Funding checked (scope in notes); Inherited specifications not revalidated | Website captured\nhttps://rss.globenewswire.com/news-release/2025/06/11/3097632/0/en/Wandercraft-announces-Series-D-Round-bringing-75M-in-total-funding-secured-for-global-acceleration-of-AI-powered-robotics.html\nhttps://en.wandercraft.eu/\n2026-11-19 | Added: YouTube | https://en.wandercraft.eu/\n2026-11-19 | Corrected: X https://x.com/exowandercraft → https://x.com/WandercraftHQ | https://www.wandercraft.eu/"
+      "value": "2026-11-27 | Funding checked on 2026-10-29; Inherited specifications not revalidated; Model identity and former catalogue name checked | Website captured\nhttps://en.wandercraft.eu/calvin\nhttps://www.wandercraft.eu/fr/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft\n2026-10-29 | Funding checked (scope in notes); Inherited specifications not revalidated | Website captured\nhttps://rss.globenewswire.com/news-release/2025/06/11/3097632/0/en/Wandercraft-announces-Series-D-Round-bringing-75M-in-total-funding-secured-for-global-acceleration-of-AI-powered-robotics.html\nhttps://en.wandercraft.eu/\n2026-11-19 | Added: YouTube | https://en.wandercraft.eu/\n2026-11-19 | Corrected: X https://x.com/exowandercraft \u2192 https://x.com/WandercraftHQ | https://www.wandercraft.eu/"
     },
     {
       "id": 98,
@@ -2144,7 +2144,7 @@
     {
       "id": 99,
       "field": "DoF / grippers",
-      "value": "42 total: legs 6×2, arms 7×2, three-finger adaptive hands 7×2, head 2"
+      "value": "42 total: legs 6\u00d72, arms 7\u00d72, three-finger adaptive hands 7\u00d72, head 2"
     },
     {
       "id": 99,
@@ -2154,7 +2154,7 @@
     {
       "id": 99,
       "field": "Battery / charging",
-      "value": "2 × 259.2 Wh Li-ion, hot-swappable; up to 120 min (180 min with 302 Wh extended battery)"
+      "value": "2 \u00d7 259.2 Wh Li-ion, hot-swappable; up to 120 min (180 min with 302 Wh extended battery)"
     },
     {
       "id": 99,
@@ -2174,7 +2174,7 @@
     {
       "id": 99,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.westwoodrobotics.io/\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability, Autonomy / supervision, Buyer checks | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Weight (kg) 36 → 36.5 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Walk (km/h) Not disclosed → 5 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Payload/carry (kg) Not disclosed → 15 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Power (hours) Not disclosed → 2 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Voice Not disclosed → Speaker + microphone | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Model checked Themis | technical specifications pending; partial website/funding review → THEMIS TH02 Gen2.5, official brochure (2026-05) accessed 2026-11-19 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.westwoodrobotics.io/\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability, Autonomy / supervision, Buyer checks | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Weight (kg) 36 \u2192 36.5 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Walk (km/h) Not disclosed \u2192 5 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Payload/carry (kg) Not disclosed \u2192 15 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Power (hours) Not disclosed \u2192 2 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Voice Not disclosed \u2192 Speaker + microphone | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf\n2026-11-19 | Corrected: Model checked Themis | technical specifications pending; partial website/funding review \u2192 THEMIS TH02 Gen2.5, official brochure (2026-05) accessed 2026-11-19 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf"
     },
     {
       "id": 100,
@@ -2279,7 +2279,7 @@
     {
       "id": 102,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.mi.com/global/discover/article?id=2754\n2026-11-19 | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/\n2026-11-19 | Corrected: N 2022 → 2022-08-11 (unveiled at Xiaomi launch event) | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/\n2026-11-19 | Corrected: V Not disclosed → Dual-microphone voice recognition; MiAI vocal emotion engine (45 emotion classes, 85 environmental sounds) | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/\n2026-11-19 | Corrected: X Cyber One | technical specifications pending; partial website/funding review → CyberOne (Xiaomi Robotics Lab), mi.com product page | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.mi.com/global/discover/article?id=2754\n2026-11-19 | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/\n2026-11-19 | Corrected: N 2022 \u2192 2022-08-11 (unveiled at Xiaomi launch event) | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/\n2026-11-19 | Corrected: V Not disclosed \u2192 Dual-microphone voice recognition; MiAI vocal emotion engine (45 emotion classes, 85 environmental sounds) | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/\n2026-11-19 | Corrected: X Cyber One | technical specifications pending; partial website/funding review \u2192 CyberOne (Xiaomi Robotics Lab), mi.com product page | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/"
     },
     {
       "id": 103,
@@ -2294,7 +2294,7 @@
     {
       "id": 103,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://faunarobotics.com/product\nhttps://faunarobotics.com/\n2026-11-19 | https://faunarobotics.com/\n2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/"
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://faunarobotics.com/product\nhttps://faunarobotics.com/\n2026-11-19 | https://faunarobotics.com/\n2026-11-19 | Corrected: V Not disclosed \u2192 Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/"
     },
     {
       "id": 104,
@@ -2369,7 +2369,7 @@
     {
       "id": 104,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://www.pxing.com/en/index\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability | https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7 ; https://www.xpeng.com/technology/ai_robot_iron\n2026-11-19 | Corrected: row converted to Next-Gen IRON (2025): Robot Iron → Next-Gen IRON; Release 2024 → 2025-11-05; Height 178 → Not published; Weight 70 → Not published; Voice Not disclosed → official description; \"Next-Gen IRON (2025):\" prefixes removed; gen-1 data moved to Buyer checks | https://www.xpeng.com/technology/ai_robot_iron ; https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://www.pxing.com/en/index\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability | https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7 ; https://www.xpeng.com/technology/ai_robot_iron\n2026-11-19 | Corrected: row converted to Next-Gen IRON (2025): Robot Iron \u2192 Next-Gen IRON; Release 2024 \u2192 2025-11-05; Height 178 \u2192 Not published; Weight 70 \u2192 Not published; Voice Not disclosed \u2192 official description; \"Next-Gen IRON (2025):\" prefixes removed; gen-1 data moved to Buyer checks | https://www.xpeng.com/technology/ai_robot_iron ; https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7"
     },
     {
       "id": 105,
@@ -2664,7 +2664,7 @@
     {
       "id": 122,
       "field": "Sensors / compute",
-      "value": "High-res dual camera + 220° ultra-wide lens (MIPI CSI-2); Meta Quest dual-hand teleoperation tracking"
+      "value": "High-res dual camera + 220\u00b0 ultra-wide lens (MIPI CSI-2); Meta Quest dual-hand teleoperation tracking"
     },
     {
       "id": 122,
@@ -2759,7 +2759,7 @@
     {
       "id": 133,
       "field": "DoF / grippers",
-      "value": "56 functional DOF (59 motors): 2×17-DOF ORCA hands, 2×7-DOF arms, 3-DOF head, 1-DOF torso pitch, lift"
+      "value": "56 functional DOF (59 motors): 2\u00d717-DOF ORCA hands, 2\u00d77-DOF arms, 3-DOF head, 1-DOF torso pitch, lift"
     },
     {
       "id": 133,
@@ -2968,7 +2968,7 @@
         "Voice": "4-mic array + 5 W speaker",
         "Clothed?": "No",
         "Model checked": "Unitree G1 (base) and G1 EDU, unitree.com/g1 accessed 2026-11-19; G1-A / G1-D / G1+ / G1-Comp / G1-Boxing are separate application variants not covered here",
-        "Platform / mobility": "Bipedal humanoid; foldable (690×450×300 mm folded)",
+        "Platform / mobility": "Bipedal humanoid; foldable (690\u00d7450\u00d7300 mm folded)",
         "DoF / grippers": "23 total (6 per leg, 1 waist, 5 per arm); EDU 23-43 with optional Dex3-1 three-finger hand (7 DoF) and extra waist/wrist DoF",
         "Sensors / compute": "Depth camera + 3D LiDAR; 8-core CPU; EDU optional high-compute module (e.g. Orin)",
         "Battery / charging": "9,000 mAh quick-release smart battery (13S); charger 54 V 5 A; ~2 h",
@@ -2999,7 +2999,7 @@
         "Height (cm)": "182 (spec table; marketing copy says 180)",
         "Weight (kg)": "~70",
         "Walk (km/h)": "Not separately identified as walking",
-        "Run (km/h)": "≥7.2 max speed (≥2 m/s, manufacturer)",
+        "Run (km/h)": "\u22657.2 max speed (\u22652 m/s, manufacturer)",
         "Payload/carry (kg)": "Arm: ~7 rated / ~15 peak",
         "Power (hours)": "~3",
         "Software": "Unitree SDK (EDU only); OTA; PC1 Intel Core i5 (platform), PC2 Intel Core i7 (custom development, EDU)",
@@ -3012,7 +3012,7 @@
         "Battery / charging": "15 Ah (0.972 kWh), quick-release; ~3 h",
         "Price / availability": "USD 29,900 for H2 (tax and shipping excluded, manufacturer page accessed 2026-11-19); H2 EDU: contact sales. Warranty 8 months (H2) / 12 months (EDU)",
         "Autonomy / supervision": "Motion control and OTA-updated algorithms; autonomy level not quantified",
-        "Buyer checks": "Rated 7 kg vs peak 15 kg arm payload: use rated value for tasks. Base H2 does not support secondary development. Leg joint 360 N·m is peak torque",
+        "Buyer checks": "Rated 7 kg vs peak 15 kg arm payload: use rated value for tasks. Base H2 does not support secondary development. Leg joint 360 N\u00b7m is peak torque",
         "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.unitree.com/H2/\n2026-11-19 | Added: YouTube | https://www.unitree.com/\n2026-11-19 | Added: Careers | https://www.unitree.com/position/\n2026-11-19 | Added: Release | https://www.bilibili.com/video/BV1mYs3zdEkQ/"
       }
     },
@@ -3120,7 +3120,7 @@
         "Voice": "Not disclosed",
         "Clothed?": "No",
         "Model checked": "UBTECH Walker S2 industrial humanoid, product page accessed 2026-11-19",
-        "Platform / mobility": "Industrial bipedal humanoid; waist rotation ±162°, 125° pitch for stoop lifting",
+        "Platform / mobility": "Industrial bipedal humanoid; waist rotation \u00b1162\u00b0, 125\u00b0 pitch for stoop lifting",
         "DoF / grippers": "Not verified (specification table not in page text)",
         "Sensors / compute": "Pure-RGB binocular stereo vision in the head (in-house deep-learning depth estimation)",
         "Battery / charging": "Dual battery; autonomous hot-swap battery replacement within 3 minutes; 24/7 operation claimed",
@@ -3149,10 +3149,10 @@
         "Rounds": null,
         "Release": "2024-08-18 (A2 launch, AgiBot launch event)",
         "Height (cm)": "169",
-        "Weight (kg)": "≈69 (Ultra); ≈64 (Lite)",
+        "Weight (kg)": "\u224869 (Ultra); \u224864 (Lite)",
         "Walk (km/h)": "Up to 4.3 (1.2 m/s, Ultra); 2.9 (0.8 m/s, Lite)",
         "Run (km/h)": "Not disclosed",
-        "Payload/carry (kg)": "≈2 max per arm",
+        "Payload/carry (kg)": "\u22482 max per arm",
         "Power (hours)": "Standing 3 (Ultra) / 4.5 (Lite); walking 1.5+",
         "Software": "AimMaster client; LinkSoul (persona, knowledge base); swarm control; OTA every 2-3 months",
         "Voice": "Array microphone + speaker; facial expression screen (Ultra)",
@@ -3193,12 +3193,12 @@
         "Payload/carry (kg)": "Not disclosed",
         "Power (hours)": "Up to 10 (maximum endurance, manufacturer)",
         "Software": "LinkCraft (motion creation), LinkSoul (character); open interfaces for secondary development",
-        "Voice": "Multi-array microphones (360° pickup); shoulder touch sensing",
+        "Voice": "Multi-array microphones (360\u00b0 pickup); shoulder touch sensing",
         "Clothed?": "Customizable film/housing",
         "Model checked": "AGIBOT A3, agibot.com/products/A3 accessed 2026-11-19",
         "Platform / mobility": "Full-size bipedal humanoid for stage performance, entertainment, research and education",
         "DoF / grippers": "Not disclosed",
-        "Sensors / compute": "UWB positioning (<±10 cm); dual 5G modules; other sensors not specified",
+        "Sensors / compute": "UWB positioning (<\u00b110 cm); dual 5G modules; other sensors not specified",
         "Battery / charging": "Dual battery packs, 1,152 Wh; 10-second hot swap",
         "Price / availability": "Price not disclosed (contact sales)",
         "Autonomy / supervision": "Swarm coordination of 100+ units via UWB (company)",
@@ -3226,9 +3226,9 @@
         "Release": "2025-05-22 (X2 launch / on sale, Yicai)",
         "Height (cm)": "131",
         "Weight (kg)": "~35 (Neo); ~39 (Ultra)",
-        "Walk (km/h)": "Typically ≤2.9 (≤0.8 m/s); up to 7.2 (2 m/s) in lab",
+        "Walk (km/h)": "Typically \u22642.9 (\u22640.8 m/s); up to 7.2 (2 m/s) in lab",
         "Run (km/h)": "Not disclosed",
-        "Payload/carry (kg)": "Up to 3 in specific poses; ≤1 over full range of motion (per arm)",
+        "Payload/carry (kg)": "Up to 3 in specific poses; \u22641 over full range of motion (per arm)",
         "Power (hours)": "~2 (walking at 0.5 m/s)",
         "Software": "WITA-Omni (interaction) and AGILE (perception-control) models; LinkSoul, LinkCraft, SkillForge; SDK; OTA",
         "Voice": "Yes; microphone array, wireless mic, speaker; head display with 30+ expressions",
@@ -3236,11 +3236,11 @@
         "Model checked": "AGIBOT X2 Neo and X2 Ultra (new version), agibot.com/products/X2 accessed 2026-11-19",
         "Platform / mobility": "Compact bipedal humanoid for tours, reception and events",
         "DoF / grippers": "30 (Neo) / 31 (Ultra) body: head 1-2, arms 7 each, waist 3, legs 6 each; optional hands +10 active +6 passive = 47",
-        "Sensors / compute": "Ultra: RGB, stereo RGB, RGB-D, rear-view cameras, LiDAR; 2× RK3588; optional Jetson Orin NX 16 GB (157 TOPS)",
-        "Battery / charging": "~500 Wh; replaceable; ≤1.5 h charge (10-100%); autonomous low-battery return (Ultra)",
+        "Sensors / compute": "Ultra: RGB, stereo RGB, RGB-D, rear-view cameras, LiDAR; 2\u00d7 RK3588; optional Jetson Orin NX 16 GB (157 TOPS)",
+        "Battery / charging": "~500 Wh; replaceable; \u22641.5 h charge (10-100%); autonomous low-battery return (Ultra)",
         "Price / availability": "Price not disclosed (contact sales). Warranty 8 months (Neo) / 18 months (Ultra)",
         "Autonomy / supervision": "Autonomous navigation, obstacle recovery, low-battery return; demos labelled illustrative (company)",
-        "Buyer checks": "2 m/s is lab; typical ≤0.8 m/s. Arm payload ≤1 kg over full range. Company says use-case images do not confirm customer deployments",
+        "Buyer checks": "2 m/s is lab; typical \u22640.8 m/s. Arm payload \u22641 kg over full range. Company says use-case images do not confirm customer deployments",
         "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.agibot.com/products/X2\n2026-11-19 | Added: YouTube | https://www.agibot.com/\n2026-11-19 | Added: Release | https://www.yicaiglobal.com/news/chinas-agibot-launches-new-humanoid-robot-starts-recruiting-commercial-allies"
       }
     },
@@ -3424,13 +3424,13 @@
         "Voice": "Yes",
         "Clothed?": "No",
         "Model checked": "EngineAI PM01, 2026 Education and Navigation editions, en.engineai.com.cn/product-pm01 accessed 2026-11-19",
-        "Platform / mobility": "Bipedal humanoid; waist rotation >300°",
+        "Platform / mobility": "Bipedal humanoid; waist rotation >300\u00b0",
         "DoF / grippers": "24: 1 neck, 6 per leg, 1 waist, 5 per arm",
         "Sensors / compute": "Two ultra-wide binocular cameras (head and waist); 3D LiDAR on Navigation edition; 8-core CPU + Orin NX",
         "Battery / charging": "Quick-release smart battery; 2 h full charge (54.6 V / 4.5 A)",
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Learned locomotion (sim-trained, motion capture + adversarial learning); autonomy level not quantified",
-        "Buyer checks": "Max torque 164 N·m is peak. Speed is \"hardware supported\"",
+        "Buyer checks": "Max torque 164 N\u00b7m is peak. Speed is \"hardware supported\"",
         "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://en.engineai.com.cn/product-pm01\n2026-11-19 | Added: Careers, LinkedIn | https://en.engineai.com.cn/; LinkedIn company page found via web search (slug and company description match official site)\n2026-11-19 | Added: Release | https://en.engineai.com.cn/about-process.html"
       }
     },
@@ -3455,7 +3455,7 @@
         "Height (cm)": "173",
         "Weight (kg)": "75-85 (varies by configuration)",
         "Walk (km/h)": "Not disclosed",
-        "Run (km/h)": "≥7.2 (≥2 m/s, hardware supported)",
+        "Run (km/h)": "\u22657.2 (\u22652 m/s, hardware supported)",
         "Payload/carry (kg)": "5 per dexterous hand (Pro/Max)",
         "Power (hours)": "3-5",
         "Software": "Orin NX 16G (Basic) / AGX Orin 64G, upgradable to Thor (Open Source, Pro, Max); secondary development except Basic",
@@ -3468,7 +3468,7 @@
         "Battery / charging": "Modular solid-state lithium battery, quick-release; up to 4 h claimed in marketing, 3-5 h in spec table",
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Martial-arts demos; autonomy level not quantified",
-        "Buyer checks": "450 N·m is peak joint torque. Specify edition: Basic has no LiDAR, hands or secondary development",
+        "Buyer checks": "450 N\u00b7m is peak joint torque. Specify edition: Basic has no LiDAR, hands or secondary development",
         "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://en.engineai.com.cn/product-t800\n2026-11-19 | Added: Careers, LinkedIn | https://en.engineai.com.cn/; LinkedIn company page found via web search (slug and company description match official site)\n2026-11-19 | Added: Release | https://en.engineai.com.cn/about-news-media/37.html"
       }
     },
@@ -3500,7 +3500,7 @@
         "Voice": "Yes; social interaction",
         "Clothed?": "No",
         "Model checked": "PAL ARI social and collaborative robot, pal-robotics.com/robot/ari accessed 2026-11-19",
-        "Platform / mobility": "Wheeled social humanoid (165 × 53 × 73 cm); no legs",
+        "Platform / mobility": "Wheeled social humanoid (165 \u00d7 53 \u00d7 73 cm); no legs",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Perception and expressiveness for HRI; details on spec tab not transcribed",
         "Battery / charging": "Not disclosed; autonomy 8-12 h",
@@ -3539,7 +3539,7 @@
         "Clothed?": "No",
         "Model checked": "PAL TIAGo Pro, pal-robotics.com/robot/tiago-pro accessed 2026-11-19",
         "Platform / mobility": "Omnidirectional mobile manipulator: 4 mecanum wheels, lifting torso (35 cm range), pan-tilt head; PAL calls it a mobile manipulator, not a humanoid",
-        "DoF / grippers": "Arms 2×7; head 2 (pan/tilt); torso 1; optional Allegro Hand 16 DoF with Xela tactile fingertips",
+        "DoF / grippers": "Arms 2\u00d77; head 2 (pan/tilt); torso 1; optional Allegro Hand 16 DoF with Xela tactile fingertips",
         "Sensors / compute": "Integrated perception stack (not itemised here)",
         "Battery / charging": "Not disclosed",
         "Price / availability": "Price not disclosed",
@@ -3687,13 +3687,13 @@
         "Payload/carry (kg)": "50 dual-arm max",
         "Power (hours)": "8",
         "Software": "AstraBrain (Galbot embodied model)",
-        "Voice": "2× 5 W speakers; 7-inch touchscreen",
+        "Voice": "2\u00d7 5 W speakers; 7-inch touchscreen",
         "Clothed?": "No",
         "Model checked": "Galbot S1 industrial heavy-load embodied robot, galbot.com/s1 (Chinese) accessed 2026-11-19",
-        "Platform / mobility": "Wheeled dual-arm robot on 4-wheel-steer omnidirectional chassis (730×730 mm); 750 mm lift; no legs",
-        "DoF / grippers": "17: neck 2, arms 7×2, lift 1",
+        "Platform / mobility": "Wheeled dual-arm robot on 4-wheel-steer omnidirectional chassis (730\u00d7730 mm); 750 mm lift; no legs",
+        "DoF / grippers": "17: neck 2, arms 7\u00d72, lift 1",
         "Sensors / compute": "Head stereo camera + 3D LiDAR; chest 2 depth cameras + 2 six-axis F/T sensors; chassis 2 3D LiDAR; NVIDIA AGX Orin 64 GB",
-        "Battery / charging": "48 V 30 Ah × 2, hot-swappable; 2 h charge",
+        "Battery / charging": "48 V 30 Ah \u00d7 2, hot-swappable; 2 h charge",
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Driven by AstraBrain model; replans under disturbance (company)",
         "Buyer checks": "24/7 relies on battery hot-swap. Reach 0-2.3 m",
@@ -3766,7 +3766,7 @@
         "Voice": "Speaker + microphone array",
         "Clothed?": "No",
         "Model checked": "DEEP Robotics DR02 and DR02 Pro, deeprobotics.cn product page accessed 2026-11-19",
-        "Platform / mobility": "Industrial all-weather bipedal humanoid; IP66; -20 to 55 °C; stairs 25 cm, slopes 20°",
+        "Platform / mobility": "Industrial all-weather bipedal humanoid; IP66; -20 to 55 \u00b0C; stairs 25 cm, slopes 20\u00b0",
         "DoF / grippers": "21 (DR02: 4 per arm, 6 per leg, 1 waist); 31 (Pro: 7 per arm, 3 waist, 2 head)",
         "Sensors / compute": "Wide-angle camera; Pro adds LiDAR, 3 depth cameras and AI processor (NVIDIA AGX Orin 275 TOPS standard, AGX Thor optional)",
         "Battery / charging": "~2.5 h charge; 72 V external power interface",
@@ -3880,8 +3880,8 @@
         "Voice": "Not disclosed",
         "Clothed?": "No",
         "Model checked": "Rainbow Robotics RB-Y1 (A and M versions), rainbow-robotics.com (Korean) accessed 2026-11-19",
-        "Platform / mobility": "Wheeled mobile dual-arm humanoid with 6-DoF leg/torso; 600×690×1,400 mm",
-        "DoF / grippers": "20 (A) / 26 (M): arms 7×2, leg 6, head 2, wheels 1×2 or 1×4; page text elsewhere says 24",
+        "Platform / mobility": "Wheeled mobile dual-arm humanoid with 6-DoF leg/torso; 600\u00d7690\u00d71,400 mm",
+        "DoF / grippers": "20 (A) / 26 (M): arms 7\u00d72, leg 6, head 2, wheels 1\u00d72 or 1\u00d74; page text elsewhere says 24",
         "Sensors / compute": "Not disclosed",
         "Battery / charging": "50 V 25 Ah (1,250 Wh, A); 50 V 50 Ah (2,500 Wh, M)",
         "Price / availability": "Price not disclosed",
@@ -3895,7 +3895,7 @@
       "sheet_row": 166,
       "values": {
         "Lab": "AheadForm",
-        "Robot": "Elf·Xuan 2.0",
+        "Robot": "Elf\u00b7Xuan 2.0",
         "Web": "https://www.aheadform.com/",
         "X": "Not found",
         "Linkedin": "https://www.linkedin.com/company/105562189/",
@@ -3917,7 +3917,7 @@
         "Software": "Not verified",
         "Voice": "Natural conversation and emotion understanding (company)",
         "Clothed?": "Not verified",
-        "Model checked": "Elf·Xuan 2.0, EIF series upper-body bionic robot, aheadform.com accessed 2026-11-19; Origin F1 / M1 desktop bionic heads not included",
+        "Model checked": "Elf\u00b7Xuan 2.0, EIF series upper-body bionic robot, aheadform.com accessed 2026-11-19; Origin F1 / M1 desktop bionic heads not included",
         "Platform / mobility": "Upper-body bionic humanoid (head and torso); no legs or mobile base stated",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -4071,7 +4071,7 @@
         "Clothed?": "Not verified",
         "Model checked": "CASBOT 02 full-size bipedal humanoid, casbot.tech/product/02 accessed 2026-11-19 (Beijing Zhongke Huiling Robotics)",
         "Platform / mobility": "Full-size bipedal humanoid; straight-knee walking",
-        "DoF / grippers": "25 without hands (head 2, arm 5×2, waist 1, leg 6×2); headline ≥37 with hands; dexterous hand 11 DoF (6 active)",
+        "DoF / grippers": "25 without hands (head 2, arm 5\u00d72, waist 1, leg 6\u00d72); headline \u226537 with hands; dexterous hand 11 DoF (6 active)",
         "Sensors / compute": "275 TOPS compute",
         "Battery / charging": "Not disclosed",
         "Price / availability": "Price not disclosed on product page (JD.com purchase link)",
@@ -4102,19 +4102,19 @@
         "Weight (kg)": "~260",
         "Walk (km/h)": "4.3 (1.2 m/s, wheeled)",
         "Run (km/h)": "Not applicable (wheeled)",
-        "Payload/carry (kg)": "10 total; ≥5 per arm",
+        "Payload/carry (kg)": "10 total; \u22655 per arm",
         "Power (hours)": "5",
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
         "Model checked": "CASBOT W1 wheeled embodied robot, casbot.tech/product/w1 accessed 2026-11-19",
         "Platform / mobility": "Wheeled dual-arm humanoid: differential base with LiDAR navigation, lifting column, waist pitch, 2-DoF head; working height 0-2.1 m",
-        "DoF / grippers": "20: arms 7×2, head 2, waist 1, lift 1, chassis 2; 2-DoF grippers",
-        "Sensors / compute": "LiDAR navigation (±10 mm)",
+        "DoF / grippers": "20: arms 7\u00d72, head 2, waist 1, lift 1, chassis 2; 2-DoF grippers",
+        "Sensors / compute": "LiDAR navigation (\u00b110 mm)",
         "Battery / charging": "Not disclosed; 5 h; autonomous recharging",
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Autonomous operation and auto-recharge (company)",
-        "Buyer checks": "Not bipedal. Arm repeatability ±0.05 mm",
+        "Buyer checks": "Not bipedal. Arm repeatability \u00b10.05 mm",
         "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://casbot.tech/product/w1\n2026-11-19 | Added: LinkedIn, Stock, Investors, Rounds | LinkedIn company page found via web search (homepage field matches official site) ; https://www.cs.com.cn/ssgs/01/2026/10/26/detail_2026102610047252.html"
       }
     },
@@ -4221,7 +4221,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "夏澜 R03 bionic humanoid (数字华夏 / Digit Robotics), digit.com.cn product menu accessed 2026-11-19",
+        "Model checked": "\u590f\u6f9c R03 bionic humanoid (\u6570\u5b57\u534e\u590f / Digit Robotics), digit.com.cn product menu accessed 2026-11-19",
         "Platform / mobility": "Bionic humanoid for exhibition, reception, elderly care and education",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -4259,7 +4259,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "夏起 X02 general-purpose humanoid, digit.com.cn product menu accessed 2026-11-19",
+        "Model checked": "\u590f\u8d77 X02 general-purpose humanoid, digit.com.cn product menu accessed 2026-11-19",
         "Platform / mobility": "General-purpose humanoid",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -4334,7 +4334,7 @@
         "Power (hours)": "8-10",
         "Software": "DroidSoul whole-body interaction agent",
         "Voice": "Yes; emotion perception, 60+ facial expressions (40 facial muscle units)",
-        "Clothed?": "Silicone skin (32-36 °C)",
+        "Clothed?": "Silicone skin (32-36 \u00b0C)",
         "Model checked": "Moya fully bionic robot, droidup.com/product/7 accessed 2026-11-19",
         "Platform / mobility": "Full-body tendon-driven bionic humanoid",
         "DoF / grippers": "100+",
@@ -4411,7 +4411,7 @@
         "Software": "Primo industrial embodied-AI model platform (multimodal perception, world model, RL)",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "Centaur-G1 wheeled humanoid flagship (艾利特 Elite Robots), elibot.com/product/wheeled accessed 2026-11-19",
+        "Model checked": "Centaur-G1 wheeled humanoid flagship (\u827e\u5229\u7279 Elite Robots), elibot.com/product/wheeled accessed 2026-11-19",
         "Platform / mobility": "Wheeled dual-arm humanoid",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -4449,7 +4449,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "银毅 NE01 humanoid listed under 人形机器人 in genisomai.com product menu, accessed 2026-11-19 (智身科技 GENISOM AI)",
+        "Model checked": "\u94f6\u6bc5 NE01 humanoid listed under \u4eba\u5f62\u673a\u5668\u4eba in genisomai.com product menu, accessed 2026-11-19 (\u667a\u8eab\u79d1\u6280 GENISOM AI)",
         "Platform / mobility": "Humanoid (form details not captured)",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -4525,7 +4525,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "Laborer (劳动者) family C1 multimodal interactive guide humanoid, glroad.com accessed 2026-11-19 (Wuhan Glroad)",
+        "Model checked": "Laborer (\u52b3\u52a8\u8005) family C1 multimodal interactive guide humanoid, glroad.com accessed 2026-11-19 (Wuhan Glroad)",
         "Platform / mobility": "Humanoid for guided tours / reception",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -4563,14 +4563,14 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "Laborer (劳动者) family M1, \"first 50 kg-class heavy-load humanoid\" (company), glroad.com accessed 2026-11-19",
+        "Model checked": "Laborer (\u52b3\u52a8\u8005) family M1, \"first 50 kg-class heavy-load humanoid\" (company), glroad.com accessed 2026-11-19",
         "Platform / mobility": "Heavy-load labour humanoid",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
         "Battery / charging": "Not verified",
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
-        "Buyer checks": "Homepage also lists an unnamed labour humanoid at 180 cm, 100 kg, 31+2 DoF, >5 km/h, >40 kg payload, 380 N·m max joint torque; not confirmed as M1, so not entered in spec columns",
+        "Buyer checks": "Homepage also lists an unnamed labour humanoid at 180 cm, 100 kg, 31+2 DoF, >5 km/h, >40 kg payload, 380 N\u00b7m max joint torque; not confirmed as M1, so not entered in spec columns",
         "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.glroad.com/\nhttps://www.glroad.com/HumanoidRobots/index.aspx\n2026-11-19 | Added: Careers | https://www.glroad.com/"
       }
     },
@@ -4601,9 +4601,9 @@
         "Software": "Not verified",
         "Voice": "Multimodal interaction (company)",
         "Clothed?": "Not verified",
-        "Model checked": "Lumen H1 (光子家族) general-purpose service humanoid, hecbot.cn product page accessed 2026-11-19 (光谷东智)",
-        "Platform / mobility": "Bipedal; Humanoid with legs (6 DoF per leg) for reception, guidance, retail; max slope 5°, 20 mm obstacles",
-        "DoF / grippers": "40 active: arms 7×2, legs 6×2, head 2, dexterous hands 6×2",
+        "Model checked": "Lumen H1 (\u5149\u5b50\u5bb6\u65cf) general-purpose service humanoid, hecbot.cn product page accessed 2026-11-19 (\u5149\u8c37\u4e1c\u667a)",
+        "Platform / mobility": "Bipedal; Humanoid with legs (6 DoF per leg) for reception, guidance, retail; max slope 5\u00b0, 20 mm obstacles",
+        "DoF / grippers": "40 active: arms 7\u00d72, legs 6\u00d72, head 2, dexterous hands 6\u00d72",
         "Sensors / compute": "Not verified",
         "Battery / charging": "Swappable battery; capacity/runtime values not cleanly captured",
         "Price / availability": "Price not disclosed",
@@ -4639,7 +4639,7 @@
         "Software": "Not verified",
         "Voice": "Voice interaction, LLM access (company)",
         "Clothed?": "Not verified",
-        "Model checked": "荆楚一号 JingChu 1, jingchurobot.cn product page accessed 2026-11-19 (Hubei Jingchu Humanoid Robot)",
+        "Model checked": "\u8346\u695a\u4e00\u53f7 JingChu 1, jingchurobot.cn product page accessed 2026-11-19 (Hubei Jingchu Humanoid Robot)",
         "Platform / mobility": "Bipedal humanoid; planetary roller-screw linear actuators at knees; education and service",
         "DoF / grippers": "26 without hands",
         "Sensors / compute": "6-core CPU, 32-core GPU, 67 TOPS",
@@ -4677,7 +4677,7 @@
         "Software": "Not verified",
         "Voice": "AI dialogue, face recognition (company)",
         "Clothed?": "Not verified",
-        "Model checked": "荆楚精灵 Jingchu Elf wheeled humanoid, jingchurobot.cn product page accessed 2026-11-19",
+        "Model checked": "\u8346\u695a\u7cbe\u7075 Jingchu Elf wheeled humanoid, jingchurobot.cn product page accessed 2026-11-19",
         "Platform / mobility": "Wheeled humanoid, 2-wheel drive, SLAM navigation",
         "DoF / grippers": "16 without hands",
         "Sensors / compute": "LiDAR, depth cameras; NVIDIA Ampere GPU ~117 TOPS",
@@ -4693,7 +4693,7 @@
       "sheet_row": 187,
       "values": {
         "Lab": "JAKA Robotics",
-        "Robot": "JAKA π",
+        "Robot": "JAKA \u03c0",
         "Web": "https://www.jaka.com/",
         "X": "https://x.com/jakarobotics",
         "Linkedin": "https://www.linkedin.com/company/jakarobotics/",
@@ -4715,7 +4715,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "JAKA π child-sized lightweight humanoid, jaka.com news items accessed 2026-11-19 (competed at 2026 World Humanoid Robot Games)",
+        "Model checked": "JAKA \u03c0 child-sized lightweight humanoid, jaka.com news items accessed 2026-11-19 (competed at 2026 World Humanoid Robot Games)",
         "Platform / mobility": "Child-sized humanoid",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -4768,7 +4768,7 @@
       "id": 186,
       "sheet_row": 189,
       "values": {
-        "Lab": "KIT H²T",
+        "Lab": "KIT H\u00b2T",
         "Robot": "ARMAR-7",
         "Web": "https://h2t.iar.kit.edu/",
         "X": "Not found",
@@ -4791,7 +4791,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "ARMAR-7 humanoid assistive robot, KIT High Performance Humanoid Technologies (H²T) site accessed 2026-11-19",
+        "Model checked": "ARMAR-7 humanoid assistive robot, KIT High Performance Humanoid Technologies (H\u00b2T) site accessed 2026-11-19",
         "Platform / mobility": "Humanoid assistive robot (ARMAR family since 1998)",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -4858,7 +4858,7 @@
         "Investors": "Not verified",
         "Rounds": "Not verified",
         "Release": "Not verified",
-        "Height (cm)": "165 (700×610×1650 mm)",
+        "Height (cm)": "165 (700\u00d7610\u00d71650 mm)",
         "Weight (kg)": "Not verified",
         "Walk (km/h)": "0-4.3 (0-1.2 m/s, wheeled)",
         "Run (km/h)": "Not applicable (wheeled)",
@@ -4907,7 +4907,7 @@
         "Clothed?": "Not verified",
         "Model checked": "Linker Humanoid general-purpose humanoid, linkerbot.cn accessed 2026-11-19",
         "Platform / mobility": "Wheeled humanoid: differential two-wheel base with lifting column",
-        "DoF / grippers": "Arms 2×7",
+        "DoF / grippers": "Arms 2\u00d77",
         "Sensors / compute": "Not verified",
         "Battery / charging": "Not verified",
         "Price / availability": "Price not disclosed",
@@ -5057,7 +5057,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "Bolt full-size high-performance humanoid, mirrormetech.com product page accessed 2026-11-19 (MirrorMe / 镜识科技)",
+        "Model checked": "Bolt full-size high-performance humanoid, mirrormetech.com product page accessed 2026-11-19 (MirrorMe / \u955c\u8bc6\u79d1\u6280)",
         "Platform / mobility": "Full-size bipedal humanoid",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -5097,9 +5097,9 @@
         "Clothed?": "Not verified",
         "Model checked": "PR-OMNI semi-humanoid, perceptyne.com/product/omni accessed 2026-11-19",
         "Platform / mobility": "Semi-humanoid upper body on holonomic wheeled base; 800 mm arms",
-        "DoF / grippers": "Arms 7×2, head 2",
+        "DoF / grippers": "Arms 7\u00d72, head 2",
         "Sensors / compute": "Not verified",
-        "Battery / charging": "3 kWh (2×1.5 kWh swappable)",
+        "Battery / charging": "3 kWh (2\u00d71.5 kWh swappable)",
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Atlas name PR-34D not on site; company also lists PR-Duo",
@@ -5124,12 +5124,12 @@
         "Investors": "Not verified",
         "Rounds": "Not verified",
         "Release": "Not verified",
-        "Height (cm)": "203.5 (1051×800×2035 mm)",
+        "Height (cm)": "203.5 (1051\u00d7800\u00d72035 mm)",
         "Weight (kg)": "400",
         "Walk (km/h)": "9+ (>2.5 m/s, four-wheel omnidirectional)",
         "Run (km/h)": "Not applicable (wheeled)",
-        "Payload/carry (kg)": "≈7 per arm",
-        "Power (hours)": "≥8",
+        "Payload/carry (kg)": "\u22487 per arm",
+        "Power (hours)": "\u22658",
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
@@ -5141,7 +5141,7 @@
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Walking speed listed as \">2.5\" without clear unit; Zeus 1 not verified",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://en.pl-universe.com/Products/ProWhiteRobot\n2026-11-19 | https://en.pl-universe.com/Products/ProWhiteRobot\n2026-11-19 | Corrected: AB Plug-in / battery swap (capacity value not cleanly captured) → 40 V 100 Ah; charge 2 h; AC/DC plug-in or battery swap | https://en.pl-universe.com/Products/ProWhiteRobot"
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://en.pl-universe.com/Products/ProWhiteRobot\n2026-11-19 | https://en.pl-universe.com/Products/ProWhiteRobot\n2026-11-19 | Corrected: AB Plug-in / battery swap (capacity value not cleanly captured) \u2192 40 V 100 Ah; charge 2 h; AC/DC plug-in or battery swap | https://en.pl-universe.com/Products/ProWhiteRobot"
       }
     },
     {
@@ -5171,14 +5171,14 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "PsiBot V1 (灵初智能), psibot.ai product page accessed 2026-11-19",
+        "Model checked": "PsiBot V1 (\u7075\u521d\u667a\u80fd), psibot.ai product page accessed 2026-11-19",
         "Platform / mobility": "Dual-arm humanoid upper body (waist + neck) on mobile base",
         "DoF / grippers": "Waist 2, neck 2; arm reach 683 mm",
-        "Sensors / compute": "RGBD ×4, fisheye camera ×3",
+        "Sensors / compute": "RGBD \u00d74, fisheye camera \u00d73",
         "Battery / charging": "Not verified",
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
-        "Buyer checks": "ψ-SynRobot not verified",
+        "Buyer checks": "\u03c8-SynRobot not verified",
         "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.psibot.ai/en/products/product_psibot-v1/\n2026-11-19 | Added: Careers | https://www.psibot.ai/\n2026-11-19 | Added: Stock, Investors, Rounds | https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E5%B7%B2%E5%AE%8C%E6%88%9020%E4%BA%BF%E8%9E%8D%E8%B5%84%EF%BC%8C%E8%8E%B7%E5%9B%BD%E5%AE%B6%E9%98%9F%E8%B5%84%E6%9C%AC%E9%87%8D%E7%A3%85%E6%8A%95/ ; https://cn.technode.com/post/2026-08-28/psibot-lingchu-intelligence-funding/ ; http://stock.10jqka.com.cn/20261112/c681764726.shtml"
       }
     },
@@ -5217,7 +5217,7 @@
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Travel speed shown as \"1.2\" (DEX-M) without clear unit",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://richtechrobotics.com/solutions/dex\n2026-11-19 | Corrected: Stock Nasdaq: RR → NASDAQ:RR | sheet convention EXCHANGE:TICKER (formatting only)"
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://richtechrobotics.com/solutions/dex\n2026-11-19 | Corrected: Stock Nasdaq: RR \u2192 NASDAQ:RR | sheet convention EXCHANGE:TICKER (formatting only)"
       }
     },
     {
@@ -5249,7 +5249,7 @@
         "Clothed?": "Not verified",
         "Model checked": "REX G1 wheeled humanoid general manipulation robot, robosci.com/rex-g1 accessed 2026-11-19",
         "Platform / mobility": "Wheeled humanoid: omnidirectional chassis, lifting torso; width 540 mm; working height 0.1-2.0 m",
-        "DoF / grippers": "22: head/neck 2, arms 7×2, waist 2, lift 1, chassis 3",
+        "DoF / grippers": "22: head/neck 2, arms 7\u00d72, waist 2, lift 1, chassis 3",
         "Sensors / compute": "Not verified",
         "Battery / charging": "Not verified",
         "Price / availability": "Price not disclosed",
@@ -5289,11 +5289,11 @@
         "Platform / mobility": "Humanoid research platform",
         "DoF / grippers": "23",
         "Sensors / compute": "Not verified",
-        "Battery / charging": "48 V; runtime 2–5 h; charge ~1 h",
+        "Battery / charging": "48 V; runtime 2\u20135 h; charge ~1 h",
         "Price / availability": "From USD 9,999 (standard price); USD 200 deposit to reserve",
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Page also lists StarBot Spark (compact, ~3 ft, 22 DoF, from $7,999); height values on page ambiguous",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.starbotusa.com/\n2026-11-19 | https://www.starbotusa.com/\n2026-11-19 | Corrected: AC $200 deposit to reserve; full price not verified → From USD 9,999 (standard price); USD 200 deposit to reserve | https://www.starbotusa.com/"
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.starbotusa.com/\n2026-11-19 | https://www.starbotusa.com/\n2026-11-19 | Corrected: AC $200 deposit to reserve; full price not verified \u2192 From USD 9,999 (standard price); USD 200 deposit to reserve | https://www.starbotusa.com/"
       }
     },
     {
@@ -5439,13 +5439,13 @@
         "Clothed?": "Not verified",
         "Model checked": "ugo Nova, ugo.plus/ai/ugo-nova accessed 2026-11-19 (ugo Inc.)",
         "Platform / mobility": "Wheeled humanoid upper body on 4 mecanum wheels",
-        "DoF / grippers": "Head 2 + arms 7×2 + 1-axis 2-finger hand ×2 + waist 4 + mecanum base 4; lifter",
+        "DoF / grippers": "Head 2 + arms 7\u00d72 + 1-axis 2-finger hand \u00d72 + waist 4 + mecanum base 4; lifter",
         "Sensors / compute": "Stereo head camera; RGB camera in each hand; NVIDIA Jetson Thor main PC",
         "Battery / charging": "LiFePO4 50.6 V 22 Ah; ~6 h runtime; charge ~2.5 h",
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Specifications from official product page; not independently tested",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://ugo.plus/ai/ugo-nova/\n2026-11-19 | https://ugo.plus/ai/ugo-nova/\n2026-11-19 | Corrected: Z Dual 7-DoF arms, head 2, waist joint; tactile hands → Head 2 + arms 7×2 + 1-axis 2-finger hand ×2 + waist 4 + mecanum base 4; lifter | https://ugo.plus/ai/ugo-nova/"
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://ugo.plus/ai/ugo-nova/\n2026-11-19 | https://ugo.plus/ai/ugo-nova/\n2026-11-19 | Corrected: Z Dual 7-DoF arms, head 2, waist joint; tactile hands \u2192 Head 2 + arms 7\u00d72 + 1-axis 2-finger hand \u00d72 + waist 4 + mecanum base 4; lifter | https://ugo.plus/ai/ugo-nova/"
       }
     },
     {
@@ -5475,7 +5475,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "具身天工 3.0 Tien Kung 3.0, x-humanoid.com accessed 2026-11-19 (Beijing Humanoid Robot Innovation Center)",
+        "Model checked": "\u5177\u8eab\u5929\u5de5 3.0 Tien Kung 3.0, x-humanoid.com accessed 2026-11-19 (Beijing Humanoid Robot Innovation Center)",
         "Platform / mobility": "General-purpose humanoid platform (guiding, security inspection, industrial logistics)",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -5513,7 +5513,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "具身天轶 2.0 Tian Yi 2.0, x-humanoid.com accessed 2026-11-19",
+        "Model checked": "\u5177\u8eab\u5929\u8f76 2.0 Tian Yi 2.0, x-humanoid.com accessed 2026-11-19",
         "Platform / mobility": "Humanoid form, remote operation supported",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -5551,9 +5551,9 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "天工 Omni open small humanoid platform, x-humanoid.com accessed 2026-11-19",
+        "Model checked": "\u5929\u5de5 Omni open small humanoid platform, x-humanoid.com accessed 2026-11-19",
         "Platform / mobility": "Small bipedal humanoid research platform",
-        "DoF / grippers": "31: legs 6×2, arms 7×2, waist 3, neck 2",
+        "DoF / grippers": "31: legs 6\u00d72, arms 7\u00d72, waist 3, neck 2",
         "Sensors / compute": "2070 TFLOPS domain controller (flagship version)",
         "Battery / charging": "Not verified",
         "Price / availability": "Price not disclosed",
@@ -5589,7 +5589,7 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "ZERITH H1 series wheeled-arm humanoid (零次方), zerith.com accessed 2026-11-19",
+        "Model checked": "ZERITH H1 series wheeled-arm humanoid (\u96f6\u6b21\u65b9), zerith.com accessed 2026-11-19",
         "Platform / mobility": "Wheeled humanoid",
         "DoF / grippers": "23 total",
         "Sensors / compute": "Not verified",
@@ -5665,8 +5665,8 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "NAVIAI i3 (智御卫士) all-terrain bipedal robot, zj-humanoid.com accessed 2026-11-19 (Zhejiang Humanoid Robot Innovation Center)",
-        "Platform / mobility": "Full-size bipedal humanoid; 360 N·m max joint torque",
+        "Model checked": "NAVIAI i3 (\u667a\u5fa1\u536b\u58eb) all-terrain bipedal robot, zj-humanoid.com accessed 2026-11-19 (Zhejiang Humanoid Robot Innovation Center)",
+        "Platform / mobility": "Full-size bipedal humanoid; 360 N\u00b7m max joint torque",
         "DoF / grippers": "37 whole body",
         "Sensors / compute": "Not verified",
         "Battery / charging": "Not verified",
@@ -5703,8 +5703,8 @@
         "Software": "Not verified",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "NAVIAI WA2 (全能搭档), zj-humanoid.com accessed 2026-11-19",
-        "Platform / mobility": "Humanoid with 8-DoF humanlike arms; 20° slope",
+        "Model checked": "NAVIAI WA2 (\u5168\u80fd\u642d\u6863), zj-humanoid.com accessed 2026-11-19",
+        "Platform / mobility": "Humanoid with 8-DoF humanlike arms; 20\u00b0 slope",
         "DoF / grippers": "8 per arm",
         "Sensors / compute": "Not verified",
         "Battery / charging": "Not verified",
@@ -5741,7 +5741,7 @@
         "Software": "GAE general behaviour expert model",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
-        "Model checked": "西湖o1 humanoid with GAE system, wlrobo.com accessed 2026-11-19 (Westlake Robotics / WL Robotics, Westlake University spin-off)",
+        "Model checked": "\u897f\u6e56o1 humanoid with GAE system, wlrobo.com accessed 2026-11-19 (Westlake Robotics / WL Robotics, Westlake University spin-off)",
         "Platform / mobility": "Humanoid",
         "DoF / grippers": "Not verified",
         "Sensors / compute": "Not verified",
@@ -5922,12 +5922,12 @@
         "Investors": "Ant Group (lead of the November 2026 pre-Series A); existing investors Tencent, HSG and Lanchi Ventures, as reported by Bloomberg (2026-11-23) citing chairman and co-founder Wang Kai; not independently verified",
         "Rounds": "USD 100M pre-Series A led by Ant Group, reported by Bloomberg (2026-11-23), with the valuation and investors attributed to chairman and co-founder Wang Kai; no official announcement or filing reviewed; not independently verified",
         "Release": "Not verified",
-        "Height (cm)": "106–170 (adjustable; company)",
+        "Height (cm)": "106\u2013170 (adjustable; company)",
         "Weight (kg)": "160",
         "Walk (km/h)": "Not applicable (wheeled)",
         "Run (km/h)": "Not applicable (wheeled)",
         "Payload/carry (kg)": "3 (straight-arm rated load; company)",
-        "Power (hours)": "Approx. 4–5 (company)",
+        "Power (hours)": "Approx. 4\u20135 (company)",
         "Software": "SimpleAgent: configurable public-space reception, guidance, multilingual interpreting and service-manipulation skills (company claims)",
         "Voice": "Not verified",
         "Clothed?": "Not verified",
@@ -5940,6 +5940,196 @@
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Manufacturer claims throughout: confirm the exact configuration, duty cycle, payload workspace, runtime and autonomy with the vendor; no independent test or iX deployment verified in the reviewed sources; funding from original Bloomberg reporting citing the chairman, not independently verified",
         "Sources / checked": "2026-11-27 | New row: iX identity, specifications and official links from the official product and About pages (rendered)\nhttps://www.simplexityrobotics.com/products/ix\nhttps://www.simplexityrobotics.com/about\nhttps://www.simplexityrobotics.com/news\n2026-11-27 | Funding (Valuation, Investors, Rounds): original Bloomberg report of 2026-11-23 attributing the round terms to chairman and co-founder Wang Kai (public excerpt read); not independently verified\nhttps://news.bloomberglaw.com/capital-markets/ant-group-bets-on-simplexity-to-thrive-in-chinas-humanoid-race\nhttps://www.japantimes.co.jp/business/2026/11/23/tech/ant-group-simplexity-china-humanoid/"
+      }
+    },
+    {
+      "id": 217,
+      "sheet_row": 220,
+      "values": {
+        "Lab": "Agibot",
+        "Robot": "A3 Ultra",
+        "Web": "https://www.agibot.com/products/A3Ultra",
+        "X": "https://x.com/AgiBot_zhiyuan",
+        "Linkedin": "https://www.linkedin.com/company/agibot/",
+        "Youtube": "No model-specific official video reviewed",
+        "Country": "China",
+        "Careers": "Not found",
+        "B2B Client": "No model-specific customer deployment verified",
+        "Stock": "Private",
+        "Valuation": "company finance not re-audited on 2026-12-01",
+        "Investors": "company finance not re-audited on 2026-12-01",
+        "Rounds": "company finance not re-audited on 2026-12-01",
+        "Release": "Not verified for A3 Ultra",
+        "Height (cm)": "Not verified in reviewed OEM material",
+        "Weight (kg)": "Not verified in reviewed OEM material",
+        "Walk (km/h)": "Not verified",
+        "Run (km/h)": "Not verified",
+        "Payload/carry (kg)": "Not verified for A3 Ultra",
+        "Power (hours)": "Battery runtime not established; 24/7 is a manufacturer system-operation claim",
+        "Software": "AimMaster app for setup, posture and operation; secondary development advertised; task policies not independently evaluated",
+        "Voice": "Microphones, speakers and character interaction shown in OEM material",
+        "Clothed?": "Not established for this configuration",
+        "Model checked": "AGIBOT A3 Ultra, checked 2026-12-01; distinct from A3; total DoF and dimensional/runtime claims from marketplaces not adopted",
+        "Platform / mobility": "Full-size bipedal humanoid for reception, guided tours, shopping assistance, inspection and research (OEM application claims)",
+        "DoF / grippers": "OEM diagram: 7 DoF per arm, 6 per leg, 3 waist; OmniHand up to 21 DoF; total and hand configuration not independently reconciled",
+        "Sensors / compute": "OEM: 700 TOPS embedded compute; LiDAR, fisheye cameras, binocular interaction camera, chest/hip RGB-D and shoulder touch sensors; exact compute module not established",
+        "Battery / charging": "Two battery compartments and autonomous charging shown; capacity and loaded runtime not established from reviewed originals",
+        "Price / availability": "OEM sales enquiry; no official price, stock or delivery commitment verified. BotsDex prices are not adopted as OEM terms",
+        "Autonomy / supervision": "OEM advertises autonomous charging and reception workflows. Manual requires trained operators, safe separation and monitoring for remote operation; no quantified independent task trial reviewed",
+        "Buyer checks": "Use flat, dry, stable surfaces and trained operators. Manual warns an emergency stop can remove joint support and collapse the robot. Do not equate 24/7 wording with battery endurance or unattended public operation",
+        "Sources / checked": "2026-12-01 | OEM identity, diagram and operating manual reviewed; manufacturer claims, not whole-robot verification. Product: application sections and Product Specifications diagram. Manual: sections 1.1, 1.2 and 2.1. Shared corporate links/classification inherited from the existing Agibot record, not re-audited.\nhttps://www.agibot.com/products/A3Ultra\nhttps://www.agibot.com/DOCS/OS/a3/ultra-user-manual\nhttps://cms-tos.agibot.com/editorial/en/todo-20261119/db9978bf80ea0b43-a3-spec-fixed.png"
+      }
+    },
+    {
+      "id": 218,
+      "sheet_row": 221,
+      "values": {
+        "Lab": "Fourier",
+        "Robot": "GR-2",
+        "Web": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/",
+        "X": "https://x.com/FourierRobots",
+        "Linkedin": "https://www.linkedin.com/showcase/fourier-rehab/",
+        "Youtube": "No model-specific official video reviewed",
+        "Country": "China",
+        "Careers": "Not found",
+        "B2B Client": "No model-specific customer deployment verified",
+        "Stock": "Private",
+        "Valuation": "company finance not re-audited on 2026-12-01",
+        "Investors": "company finance not re-audited on 2026-12-01",
+        "Rounds": "company finance not re-audited on 2026-12-01",
+        "Release": "2024-09-30 (Fourier-issued launch release)",
+        "Height (cm)": "175",
+        "Weight (kg)": "Approx. 63 (OEM net weight)",
+        "Walk (km/h)": "5 (OEM)",
+        "Run (km/h)": "Not disclosed",
+        "Payload/carry (kg)": "Approx. 3 kg per hand (OEM); sustained bilateral payload not established",
+        "Power (hours)": "Approx. 2 (OEM; workload not specified)",
+        "Software": "Fourier GRX SDK and OEM documentation; interfaces and configuration must be confirmed for GR-2",
+        "Voice": "OEM describes voice-interaction module and speakers",
+        "Clothed?": "Not established for this configuration",
+        "Model checked": "Fourier GR-2, OEM documentation checked 2026-12-01; standard 6-DoF hands versus optional 12-DoF hands; not GR-1",
+        "Platform / mobility": "Full-size research bipedal humanoid; OEM reports experimental applications, not independently verified commercial operation",
+        "DoF / grippers": "Up to 53 actuators with optional 12-DoF hands; 6 per leg, 7 per arm, 1 waist, 2 head; standard hands 6 DoF each",
+        "Sensors / compute": "Stereo camera, 6-axis IMU; Intel Core i7 14-core motion-control computer; OEM lists separate ARM perception module with 6 TOPS; verify supplied configuration",
+        "Battery / charging": "Approx. 950 Wh lithium-ion; approx. 2 h runtime and 2 h charge; 39.6 V nominal; conditions not specified",
+        "Price / availability": "No current official public price, territory stock or delivery date established; confirm GR-2 configuration and support with manufacturer",
+        "Autonomy / supervision": "Research/development platform; OEM experimental-use claims have no reviewed independent success rate, intervention rate or commercial-fleet evidence",
+        "Buyer checks": "Confirm hand variant, hardware/software revision and supplied compute. Approx. 3 kg is a single-hand claim, not verified sustained two-arm load. Documentation is on the OEM legacy support domain; confirm present support and availability",
+        "Sources / checked": "2026-12-01 | OEM GR-2 introduction: product composition, computer performance and core parameter table. Older brochure URL now returns HTML and is not used as a live PDF specification. Launch release issued by Fourier; not independent validation. Shared corporate links/classification inherited, not re-audited.\nhttps://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/\nhttps://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262432.html"
+      }
+    },
+    {
+      "id": 219,
+      "sheet_row": 222,
+      "values": {
+        "Lab": "Ubtech",
+        "Robot": "Walker X",
+        "Web": "https://www.ubtrobot.com/en/humanoid/products/walker-x",
+        "X": "https://x.com/UBTECHRobotics",
+        "Linkedin": "https://www.linkedin.com/company/ubtech-robotics/",
+        "Youtube": "No model-specific official video reviewed",
+        "Country": "China",
+        "Careers": "Not found",
+        "B2B Client": "No model-specific customer deployment verified",
+        "Stock": "HKG:9880",
+        "Valuation": "company finance not re-audited on 2026-12-01",
+        "Investors": "company finance not re-audited on 2026-12-01",
+        "Rounds": "company finance not re-audited on 2026-12-01",
+        "Release": "Not verified in reviewed OEM product page",
+        "Height (cm)": "130",
+        "Weight (kg)": "63",
+        "Walk (km/h)": "3 maximum (OEM)",
+        "Run (km/h)": "Not disclosed",
+        "Payload/carry (kg)": "1.5 kg per arm in extended state (OEM specification table); other carrying claims have different conditions",
+        "Power (hours)": "2 under combined working conditions (OEM)",
+        "Software": "ROSA framework; Ubuntu, Linux RT Preempt and Android; Webots listed as simulation platform (OEM)",
+        "Voice": "OEM describes voice interaction and multimodal communication",
+        "Clothed?": "Not established for this configuration",
+        "Model checked": "UBTECH Walker X, OEM specifications checked 2026-12-01; distinct from Walker S, S1 and S2",
+        "Platform / mobility": "Bipedal service humanoid; OEM household-appliance manipulation, navigation and interaction demonstrations",
+        "DoF / grippers": "41 DoF: legs 6x2; arms 7x2; hands 6x2; neck 3 (OEM)",
+        "Sensors / compute": "Four-eye vision and dual RGB-D sensors; Intel i7-8665U x2; NVIDIA GT1030, 384 cores (OEM)",
+        "Battery / charging": "Removable lithium battery 54.6 V, 10 Ah, 3.6 kg; charging 2 h; usage 2 h combined conditions (OEM)",
+        "Price / availability": "Manufacturer contact route exists; current official price, stock and lead time not verified; BotsDex listing is not proof of OEM stock",
+        "Autonomy / supervision": "OEM U-SLAM, autonomous path planning and manipulation claims; no independent repeat-task or intervention measurements reviewed",
+        "Buyer checks": "Compare the 1.5 kg extended-arm specification only with matching conditions. Product prose separately mentions 10 kg carrying and walking with 3 kg in both hands; these are not one interchangeable payload metric. Confirm model-specific support and availability",
+        "Sources / checked": "2026-12-01 | OEM product page, Core Functions and Parameters and Specifications. Capacities and runtime retain stated conditions; no deployment or certification inferred. Shared corporate links/stock classification inherited, not re-audited.\nhttps://www.ubtrobot.com/en/humanoid/products/walker-x"
+      }
+    },
+    {
+      "id": 220,
+      "sheet_row": 223,
+      "values": {
+        "Lab": "Ubtech",
+        "Robot": "Cruzr 1S",
+        "Web": "https://www.ubtrobot.com/en/commercial/products/cruzr-1s",
+        "X": "https://x.com/UBTECHRobotics",
+        "Linkedin": "https://www.linkedin.com/company/ubtech-robotics/",
+        "Youtube": "No model-specific official video reviewed",
+        "Country": "China",
+        "Careers": "Not found",
+        "B2B Client": "No model-specific customer deployment verified",
+        "Stock": "HKG:9880",
+        "Valuation": "company finance not re-audited on 2026-12-01",
+        "Investors": "company finance not re-audited on 2026-12-01",
+        "Rounds": "company finance not re-audited on 2026-12-01",
+        "Release": "Not verified for the 1S version",
+        "Height (cm)": "Not established from reviewed OEM page",
+        "Weight (kg)": "Not established from reviewed OEM page",
+        "Walk (km/h)": "Not applicable: wheeled platform; translational speed not verified",
+        "Run (km/h)": "Not applicable: wheeled platform",
+        "Payload/carry (kg)": "Not established for the 1S version",
+        "Power (hours)": "Up to 8 operation; 24 standby (OEM; workload not specified)",
+        "Software": "UBTECH U-SLAM navigation; multilingual large-model Q&A and IoT device-control integration (OEM)",
+        "Voice": "Multilingual greeting, Q&A and voice broadcasting (OEM)",
+        "Clothed?": "Not established for this configuration",
+        "Model checked": "UBTECH Cruzr 1S, checked 2026-12-01; Cruzr family label is not a substitute for version; not Cruzr S2 or Y1",
+        "Platform / mobility": "Wheeled service humanoid with two articulated arms; greeting, guided tours, information and promotion (OEM)",
+        "DoF / grippers": "OEM diagram identifies 15 high-performance servo motors",
+        "Sensors / compute": "OEM diagram: 13 MP camera, microphone array, ToF cliff sensing, obstacle sensors, soft skin on arms and infrared recharge sensor; compute not specified",
+        "Battery / charging": "Commanded, scheduled and automatic charging; OEM up to 8 h operation, 24 h standby; capacity and charge time not established",
+        "Price / availability": "Official contact route; no official price, stock or delivery commitment verified for 1S",
+        "Autonomy / supervision": "OEM proactive greeting, guided navigation and automatic charging claims; no reviewed quantified unattended-service trial",
+        "Buyer checks": "Confirm 1S hardware, regional support and site navigation. Keep operating and standby runtime separate; no transfer of specifications from older Cruzr or newer Cruzr S2/Y1",
+        "Sources / checked": "2026-12-01 | OEM Cruzr 1S page: greeting, guided tours, IoT, automatic recharging and Product Specifications diagram, visually read. Version-specific dimensions/weight not available in reviewed material. Shared corporate links/stock classification inherited, not re-audited.\nhttps://www.ubtrobot.com/en/commercial/products/cruzr-1s\nhttps://owebsite-cdn.ubtrobot.com/resources/image/2025/09/25/723611625238597.png"
+      }
+    },
+    {
+      "id": 221,
+      "sheet_row": 224,
+      "values": {
+        "Lab": "Pudu",
+        "Robot": "FlashBot Arm",
+        "Web": "https://www.pudurobotics.com/en/products/flashbot-arm",
+        "X": "https://x.com/PuduRobotics",
+        "Linkedin": "https://www.linkedin.com/company/pudurobotics/",
+        "Youtube": "https://www.youtube.com/watch?v=WvhUxlcuZAI",
+        "Country": "China",
+        "Careers": "Not found",
+        "B2B Client": "No model-specific customer deployment verified",
+        "Stock": "Private",
+        "Valuation": "company finance not re-audited on 2026-12-01",
+        "Investors": "company finance not re-audited on 2026-12-01",
+        "Rounds": "company finance not re-audited on 2026-12-01",
+        "Release": "2025-03-30 (Pudu official introduction video; not proof of delivery)",
+        "Height (cm)": "144",
+        "Weight (kg)": "Not published in reviewed OEM product overview",
+        "Walk (km/h)": "Not applicable: wheeled platform; translational speed not established",
+        "Run (km/h)": "Not applicable: wheeled platform",
+        "Payload/carry (kg)": "15 kg capacity (OEM product overview); not specified as per-arm or sustained bilateral manipulation payload",
+        "Power (hours)": "8 with no load (OEM)",
+        "Software": "VSLAM + LiDAR SLAM; manufacturer describes embodied task execution and multi-robot coordination; no model-specific SDK entitlement verified",
+        "Voice": "AI voice, gestures and expressions (OEM)",
+        "Clothed?": "Not established for this configuration",
+        "Model checked": "PUDU FlashBot Arm, checked 2026-12-01; semi-humanoid wheeled dual-arm delivery/manipulation robot; distinct from FlashBot, FlashBot Max, D7 and D9",
+        "Platform / mobility": "Wheeled semi-humanoid mobile manipulator with enclosed delivery compartment and two arms; humanoid classification follows architecture, not leg presence",
+        "DoF / grippers": "Per arm: 7 DoF; each DH11 hand: 6 active + 5 passive DoF (OEM)",
+        "Sensors / compute": "RGB-D cameras, LiDAR, panoramic cameras and pressure-sensitive skin (OEM); compute module not stated",
+        "Battery / charging": "Automatic recharging; 4 h charging and 8 h working duration with no load (OEM)",
+        "Price / availability": "Manufacturer contact route; no official price, country availability, stock or lead time verified",
+        "Autonomy / supervision": "OEM shows pressing lift buttons, swiping cards and opening doors; demonstrations/marketing claims, not verified universal building compatibility or repeated-task reliability",
+        "Buyer checks": "Minimum path 65 cm (OEM); dimensions 539x515x1440 mm. Validate doors, access systems and human handoffs on site. Eight hours is unloaded; 15 kg capacity is not established as a manipulation load; no safety certification inferred",
+        "Sources / checked": "2026-12-01 | OEM product page, application sections and Product Overview. Model/version and conditions reviewed; no independent deployment or safety certification established. Official video provides introduction date only. Shared corporate links/classification inherited, not re-audited.\nhttps://www.pudurobotics.com/en/products/flashbot-arm\nhttps://www.youtube.com/watch?v=WvhUxlcuZAI"
       }
     }
   ],

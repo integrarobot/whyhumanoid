@@ -653,6 +653,21 @@
     ],
     "216": [
       "simplexity-robotics-ix-216"
+    ],
+    "217": [
+      "agibot-a3-ultra-217"
+    ],
+    "218": [
+      "fourier-gr-2-218"
+    ],
+    "219": [
+      "ubtech-walker-x-219"
+    ],
+    "220": [
+      "ubtech-cruzr-1s-220"
+    ],
+    "221": [
+      "pudu-flashbot-arm-221"
     ]
   },
   "companies": {
@@ -693,7 +708,8 @@
         144,
         145,
         146,
-        147
+        147,
+        217
       ],
       "organization_ids": []
     },
@@ -950,7 +966,8 @@
         "fourier"
       ],
       "robots": [
-        32
+        32,
+        218
       ],
       "organization_ids": []
     },
@@ -1285,7 +1302,8 @@
       ],
       "robots": [
         68,
-        155
+        155,
+        221
       ],
       "organization_ids": []
     },
@@ -1496,7 +1514,9 @@
       ],
       "robots": [
         91,
-        142
+        142,
+        219,
+        220
       ],
       "organization_ids": []
     },
