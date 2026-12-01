@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261201-1930-safety-h1-2-stopping-case",
+  "tarea": "Incorporar el caso H1-2 y seis preguntas de evidencia en Safety & Standards, publicar y comprobar el funcionamiento.",
+  "origen": "Javier, 2026-12-01: autorización expresa para preparar el brief para Claude, incorporar el caso y las preguntas, publicar y verificar.",
+  "fecha": "2026-12-01T19:30:39+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Caso de investigación H1-2/GOLEM y seis preguntas incorporados en la guía existente de Safety & Standards, con fuente arXiv versionada y límites del ensayo junto a los resultados.",
+    "Navegación local y enlaces desde Stopping and recovery; lectura móvil, teclado y contenido estático sin JavaScript.",
+    "Conservados maestro, cinco normas, diez evidencias de Agility, alcances, ROI, permisos, API y MCP. Las páginas relacionadas solo cambian la versión del recurso CSS."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Caso de parada",
+      "url": "https://whyhumanoid.com/deployments/safety/#stopping-case"
+    },
+    {
+      "etiqueta": "Seis preguntas de evidencia",
+      "url": "https://whyhumanoid.com/deployments/safety/#stopping-evidence"
+    },
+    {
+      "etiqueta": "Implementación PR346",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/346"
+    },
+    {
+      "etiqueta": "Pages efectivo",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46715152333"
+    }
+  ],
+  "despliegue": [
+    "Cabeza revisada 85642db5c1b2590cfb0070f202094cd0fed7914c; CI 46713813422 correcta. Merge 84a68c270ddbb224643fd67c37184b1d98d7f9d1.",
+    "Pages 46715152333 correcto en el merge; publicación comprobada independientemente en la web pública."
+  ],
+  "verificaciones": [
+    "Codex: revisión de fuente y generados, pruebas específicas de seguridad 16/16, comprobación de páginas y sitio generado, snapshot y guardia pública correctos.",
+    "Codex: 97/97 comprobaciones de navegador local y 100/100 en producción a 320, 390, 768 y 1440 px; navegación real desde Deployments y por teclado, lectura sin JavaScript, fuente primaria, seis preguntas, Agility y ejemplo ROI.",
+    "Codex: recursos publicados de CSS, snapshot de seguridad y núcleo ROI idénticos a los revisados; nueve comparaciones protegidas sin diferencias sustantivas. Capturas móvil y escritorio inspeccionadas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede consultar el caso y las preguntas en la página pública; su confirmación de recepción no se ha marcado."
+}
