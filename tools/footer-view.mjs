@@ -5,13 +5,13 @@
 // page's contact section) and Integrarobot.
 
 export const FOOTER_LINKS = Object.freeze([
+  ['About', '/about/'],
+  ['Contact', '/about/#contact'],
   ['Blog', '/blog/'],
   ['News', '/news/'],
   ['Wiki', '/wiki/'],
-  ['About', '/about/'],
   ['For agents', '/agents/'],
   ['Method', '/method/'],
-  ['Contact', '/about/#contact'],
   ['Integrarobot', 'https://integrarobot.com'],
 ]);
 

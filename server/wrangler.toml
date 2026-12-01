@@ -9,6 +9,9 @@
 #   RESEND_API_KEY         email provider for sign-in links
 #   WORKBOOK_ID            id of the private master workbook
 #   ADMIN_TOKEN            optional, manual import only
+# Public visit totals, optional. Set WEB_ANALYTICS_ACCOUNT_ID and WEB_ANALYTICS_SITE_TAG on the Worker for its
+# existing Cloudflare Web Analytics site. Set WEB_ANALYTICS_READ_TOKEN as a secret with Account Analytics Read.
+# GET /v1/site-visits returns only the previous 30 complete UTC days' aggregate, cached for one hour per location.
 # Imports are keyless: .github/workflows/import-workbook.yml sends a short-lived read-only Google token and its
 # GitHub OIDC token, checked against IMPORT_ENVIRONMENT. Google organisation policy blocks service-account keys,
 # so GOOGLE_SA_EMAIL / GOOGLE_SA_PRIVATE_KEY stay unset and the Worker has no import cron.

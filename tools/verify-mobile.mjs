@@ -2,11 +2,11 @@
 // Mobile and responsive check in a real browser (Playwright), read-only: it only loads public pages.
 //   node tools/verify-mobile.mjs [--base https://whyhumanoid.com] [--shots <dir>]
 // Find first (Javier, 23 and 25 Nov 2026):
-//   - home: title, intro, search, the primary browse action, search-all and quick picks come before the two paths and
+//   - home: title, intro, search, the primary browse action, and search-all come before the two paths and
 //     the statistics; on phones the search field and the primary action sit in the first viewport (320 x 640: the
 //     search field at least);
 //   - every page header (home and generated pages): all categories in order, inline when they fit, otherwise behind
-//     an explicit Categories button (aria-expanded, aria-controls) that opens all ten with 44 px targets; keyboard
+//     an explicit Categories button (aria-expanded, aria-controls) that opens all categories with 44 px targets; keyboard
 //     (Enter, Tab, Escape returns focus), click outside, focus leaving and choosing a link close it;
 //   - no horizontal page overflow at any size, with the menu open or closed;
 //   - journeys: menu -> Deployments -> Back; local search "Atlas"; NEO dossier -> permanent page -> Back; the evolution
@@ -43,7 +43,7 @@ async function header(p, tag, { home }) {
     return { links, inline, button: b && !b.hidden, aria: b && b.getAttribute('aria-controls') === n.id && b.hasAttribute('aria-expanded') };
   }, sel);
   check(JSON.stringify(st.links) === JSON.stringify(CATS), `${tag}: the categories in order`);
-  check(st.inline || st.button, `${tag}: all ten inline, or behind the Categories button`);
+  check(st.inline || st.button, `${tag}: all categories inline, or behind the Categories button`);
   check(st.aria, `${tag}: the button has aria-expanded and aria-controls`);
   if (!st.button) return st;
   await p.focus(sel.btn);
@@ -53,7 +53,7 @@ async function header(p, tag, { home }) {
     links: [...document.querySelectorAll(`${nav} a`)].filter((a) => { const r = a.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; }).length,
     overflow: document.documentElement.scrollWidth - innerWidth,
   }), sel);
-  check(open.expanded === 'true' && open.links === 10, `${tag}: the menu opens by keyboard with all ten links, 44 px or taller, on screen (${open.links})`);
+  check(open.expanded === 'true' && open.links === CATS.length, `${tag}: the menu opens by keyboard with all category links, 44 px or taller, on screen (${open.links})`);
   check(open.overflow <= 1, `${tag}: no horizontal overflow with the menu open (${open.overflow}px)`);
   if (SHOTS && /home|deployments/.test(tag)) await p.screenshot({ path: `${SHOTS}/${tag.replace(/[^\w]+/g, '_')}_menu.png` });
   await p.keyboard.press('Tab');
@@ -80,11 +80,11 @@ for (const [w, h] of VIEWPORTS) {
   await p.waitForTimeout(300);
   const hero = await p.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
-    const order = ['.search .field', '#cta-h', '#quick', '.hero-paths', '#eco'].map((s) => r(s).top);
+    const order = ['.search .field', '#cta-h', '.hero-paths', '#eco'].map((s) => r(s).top);
     return { field: r('.search .field'), primary: r('#cta-h'), order, vh: innerHeight, header: r('.hud').bottom };
   });
   const tag = `${w}x${h} home`;
-  check(hero.order.every((y, i) => i === 0 || y > hero.order[i - 1]), `${tag}: search, primary action, quick picks, then the two paths and the statistics`);
+  check(hero.order.every((y, i) => i === 0 || y > hero.order[i - 1]), `${tag}: search, primary action, then the two paths and the statistics`);
   if (phone) {
     check(hero.field.bottom <= hero.vh, `${tag}: the search field is in the first viewport (${Math.round(hero.field.bottom)} of ${hero.vh})`);
     if (w > 320) check(hero.primary.bottom <= hero.vh, `${tag}: the primary browse action is in the first viewport (${Math.round(hero.primary.bottom)} of ${hero.vh})`);
@@ -169,12 +169,12 @@ for (const [w, h] of [[390, 844], [1366, 900]]) {
   await p.waitForTimeout(400);
   const rows = await p.evaluate(() => [...document.querySelectorAll('#humanoids .row, .rows .row')].filter((r) => r.offsetParent !== null).length);
   check(rows >= 1 && rows < 50, `${w}: search "Atlas" filters the catalogue (${rows} rows)`);
-  await p.fill('#q', '');
   // NEO dossier -> permanent page -> Back.
-  await p.click('.chip[data-pick="NEO"]');
+  await p.fill('#q', 'NEO');
+  await p.locator('#rows .row').filter({ has: p.getByText('NEO', { exact: true }) }).first().click();
   await p.waitForTimeout(500);
   const dossierOpen = await p.evaluate(() => /NEO/.test(document.querySelector('.dossier')?.textContent || ''));
-  check(dossierOpen, `${w}: the NEO quick pick opens its dossier`);
+  check(dossierOpen, `${w}: the NEO result opens its dossier`);
   const perma = await p.$('.dossier a[href^="/robots/"], .dossier a[href^="/humanoids/"]');
   if (perma) {
     await perma.click();

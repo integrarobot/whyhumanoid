@@ -59,19 +59,55 @@ function tally(cases, key) {
   for (const c of cases) for (const v of [].concat(key(c))) m.set(v, (m.get(v) ?? 0) + 1);
   return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
 }
-const bars = (rows, label, fmt = (x) => x, n) => {
+const bars = (rows, label, fmt, n, showsStatus = false) => {
   const max = Math.max(1, ...rows.map((r) => r[1]));
-  return `<div class="dv"><h3>${esc(label)}</h3><ol class="dv-l">${rows.slice(0, n ?? rows.length).map(([k, v]) => `<li><span class="dv-k">${esc(fmt(k))}</span><span class="dv-b" aria-hidden="true"><i style="width:${Math.round((v / max) * 100)}%"></i></span><b>${v}</b></li>`).join('')}</ol>${n && rows.length > n ? `<p class="dim">${rows.length - n} more in the filters below.</p>` : ''}</div>`;
+  return `<div class="dv"><h3>${esc(label)}</h3><ol class="dv-l">${rows.slice(0, n ?? rows.length).map(([k, v]) => `<li${showsStatus ? ` data-stage="${esc(k)}"` : ''}><span class="dv-k">${esc(fmt(k))}</span><span class="dv-b" aria-hidden="true"><i style="width:${Math.round((v / max) * 100)}%"></i></span><b>${v}</b></li>`).join('')}</ol>${n && rows.length > n ? `<p class="dim">${rows.length - n} more in the full listing.</p>` : ''}</div>`;
 };
 
+const sectorCounts = (cases) => tally(cases, (c) => c.sectors);
+const countryCounts = (cases) => tally(cases, (c) => [...c.countries, ...(c.country_multiple ? ['Multiple countries (not named)'] : []), ...(c.country_unknown && !c.country_multiple ? ['Not disclosed or not confirmed'] : [])]);
+const statusCounts = (cases) => STATUS_KEYS.map((key) => [key, cases.filter((c) => c.status.key === key).length]);
+
+export function renderAdoptionSummary(cases, { home = false, snapshot, table = '' } = {}) {
+  const dated = cases.filter((c) => c.status.dated);
+  const undated = cases.filter((c) => !c.status.dated);
+  const recorded = statusCounts(undated).filter(([, count]) => count)
+    .map(([key, count]) => `${count} ${STATUS_LABELS[key].toLowerCase()}`).join(', ');
+  return `<section class="dv-sec" id="adoption" aria-labelledby="adoption-h">
+<h2 id="adoption-h"${home ? ' class="h2"' : ''}>Adoption <em>at a glance</em></h2>
+<p class="dim">Latest reported status for ${dated.length} dated cases. Sector and country include all ${cases.length} cases. A case can span more than one sector or country.</p>
+<div class="dv-grid">
+${bars(statusCounts(dated), `Current status (${dated.length} dated cases)`, (key) => STATUS_LABELS[key], undefined, true)}
+${bars(sectorCounts(cases), 'Sector', sectorLabel, 10)}
+${bars(countryCounts(cases), 'Deployment country', (value) => value, 10)}
+</div>
+${undated.length ? `<p class="key">Source date unknown for ${undated.length} ${undated.length === 1 ? 'case' : 'cases'} (${esc(recorded)} as recorded). These cases sit outside the current-status chart.</p>` : ''}
+<p class="key">Status follows the latest dated source for each case. The <a href="${home ? '/deployments/' : ''}#evolution">historical chart</a> counts the most advanced status reported by each date. Cases reflect the available public evidence. See the <a href="/method/#deployments">status definitions</a>.</p>
+${table}
+${home ? `<p class="key">Snapshot ${esc(snapshot)} · <a href="/deployments/#cases">Explore the cases and sources</a></p>` : ''}
+</section>`;
+}
+
+export function renderHomeAdoption(cases, companies, snapshot) {
+  const paths = new Map(companies.flatMap((c) => [c.id, ...(c.organization_ids ?? [])].map((id) => [id, `/companies/${c.slug}/`])));
+  const rows = cases.map((c) => {
+    const organisations = c.organisations.map((o) => {
+      const path = paths.get(o.id);
+      const name = esc(o.name || 'Organisation not recorded');
+      return path ? `<a href="${esc(path)}">${name}</a>` : name;
+    }).join('<br>');
+    const status = `${STATUS_LABELS[c.status.key]}${c.status.dated ? '' : ' (sources undated)'}`;
+    const years = [...new Set([c.first_date, c.last_date].filter(Boolean).map((date) => date.slice(0, 4)))].join(' to ');
+    return `<tr><td class="adopt-status ${esc(c.status.key)}">${esc(status)}</td><td class="adopt-org">${organisations}</td><td><a href="${casePath(c)}">${esc(robotText(c))}</a></td><td>${esc(c.sectors.map(sectorLabel).join(', ') || 'Not recorded')}</td><td>${esc(countryText(c))}</td><td>${esc(years || 'Not recorded')}</td><td>${c.records}</td></tr>`;
+  }).join('');
+  const table = `<details class="adopt-table"><summary>All ${cases.length} cases as a table</summary><div class="adopt-scroll"><table><thead><tr><th scope="col">Status as recorded</th><th scope="col">Organisation</th><th scope="col">Robot as recorded</th><th scope="col">Sector</th><th scope="col">Country</th><th scope="col">Years</th><th scope="col">Records</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+  return renderAdoptionSummary(cases, { home: true, snapshot, table });
+}
+
 export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot }) {
-  // Current status (server/src/public/status.js): the latest dated source; cases with only undated sources apart.
-  const datedCases = cases.filter((c) => c.status.dated);
-  const undatedCases = cases.filter((c) => !c.status.dated);
-  const byStatus = STATUS_KEYS.map((k) => [k, cases.filter((c) => c.status.key === k).length]);
-  const byCurrent = STATUS_KEYS.map((k) => [k, datedCases.filter((c) => c.status.key === k).length]);
-  const sectors = tally(cases, (c) => c.sectors);
-  const countries = tally(cases, (c) => [...c.countries, ...(c.country_multiple ? ['Multiple countries (not named)'] : []), ...(c.country_unknown && !c.country_multiple ? ['Not disclosed or not confirmed'] : [])]);
+  const byStatus = statusCounts(cases);
+  const sectors = sectorCounts(cases);
+  const countries = countryCounts(cases);
   const reviews = tally(cases, (c) => c.review.key ?? 'none');
   const opt = (v, l, n) => `<option value="${esc(v)}">${esc(l)} (${n})</option>`;
   const REVIEW = Object.fromEntries(cases.map((c) => [c.review.key ?? 'none', c.review.label]));
@@ -80,14 +116,7 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
 <p class="caveat">These cases offer a view of adoption; they do not cover the whole market. Reports are claims as their sources state them, not facts we have verified. Robot numbers are rarely disclosed, so we do not estimate a total fleet. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> to explore the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
 <nav class="views dc-jump" aria-label="On this page"><a href="#cases">Browse all ${cases.length} cases</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
 ${offer}
-<section class="dv-sec" id="adoption" aria-labelledby="adoption-h"><h2 id="adoption-h">Adoption at a glance</h2><p class="dim">Today's status of the ${datedCases.length} cases with a dated report, by their most recent one. ${undatedCases.length} more ${undatedCases.length === 1 ? 'case has' : 'cases have'} only undated reports and ${undatedCases.length === 1 ? 'is' : 'are'} counted apart. Sector and country count all ${cases.length} cases; a case can name several.</p>
-<div class="dv-grid">
-${bars(byCurrent, `Current status (${datedCases.length} dated cases)`, (k) => STATUS_LABELS[k])}
-${bars(sectors, 'Sector', sectorLabel, 10)}
-${bars(countries, 'Deployment country', (x) => x, 10)}
-</div>
-<p class="key">Source date unknown: ${undatedCases.length} ${undatedCases.length === 1 ? 'case' : 'cases'}${undatedCases.length ? ` (${STATUS_KEYS.map((k) => [k, undatedCases.filter((c) => c.status.key === k).length]).filter(([, v]) => v).map(([k, v]) => `${v} ${STATUS_LABELS[k].toLowerCase()} as recorded`).join(', ')})` : ''}, shown in the list with their recorded status. The evolution chart above counts something else: the most advanced status documented by each date, so its totals differ.</p>
-<p class="key">Status as recorded: In operation · Pilot or trial (pilots, tests and demonstrations) · Announced (planned or agreed, not evidence of work) · Unconfirmed (operation claimed by a vendor, or unresolved). Counting cases is not independent verification, and a status is not a measure of results.</p></section>
+${renderAdoptionSummary(cases)}
 <section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
 <form class="dc-filters" id="dc-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Agility, BMW, Digit"></label>

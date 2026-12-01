@@ -28,9 +28,10 @@ import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { applyBrand } from './brand-view.mjs';
 import { applySocialImage } from './social-view.mjs';
 import { countryNames } from '../server/src/search/vocabulary.js';
-import { renderAdoption } from './adoption-view.mjs';
+import { renderHomeAdoption } from './deployments-view.mjs';
+import { publicCases } from '../server/src/public/cases.js';
 import { renderEvolutionCarousel } from './evolution-view.mjs';
-import { robotPresentation } from './robot-presentation.mjs';
+import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
 // premium.whyhumanoid.com is set up as a custom domain.
@@ -220,9 +221,8 @@ const PATHS_CSS = `<style>
 .paths-sec{padding:26px 0 22px;border-top:1px solid var(--line)}
 .paths-sec .cats-head{margin-bottom:14px}
 .paths{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.path{border:1px solid var(--line);background:var(--ink-1,#111316);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.path.p-data{border-color:color-mix(in srgb,var(--amber) 55%,transparent);box-shadow:inset 0 3px 0 var(--amber)}
-.path.p-rep{box-shadow:inset 0 3px 0 var(--bone-3)}
+.path{border:1px solid var(--amber);background:var(--ink-1) var(--panel-pattern);box-shadow:inset 0 3px 0 var(--amber);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.path:hover,.path:focus-within{border-color:var(--amber-hi);background-color:var(--ink-2)}
 .path h3{font-family:var(--f-serif);font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0;color:var(--bone)}
 .path .pp{margin:0;font-size:15px;color:var(--bone-2)}
 .path .pp b{font-family:var(--f-serif);font-weight:400;font-size:30px;color:var(--bone);margin-right:4px}
@@ -277,7 +277,7 @@ export function renderCategories(data) {
           <ul><li>Complete Deployments: every case with its sites, tasks, timeline, metrics, claims and evidence.</li><li>Complete Components: full technical passports, side-by-side comparison and technical filters.</li><li>Detailed search across both, and the existing API keys for agents.</li></ul>
           <p class="pn">Access to research and data. It does not include a personalised recommendation.</p>
           <p class="pa">${CHECKOUT_OPEN ? '<a class="btn primary" href="/app/#subscribe">Subscribe for US$100 a year</a>' : '<span class="soon">New subscriptions open soon</span>'} <a href="/subscribe/">What the subscription includes</a></p></article>
-        <article class="path p-rep"><p class="lbl">Custom company reports</p><h3>Our expertise, applied to your company’s decisions.</h3>
+        <article class="path p-rep"><p class="lbl hi">Custom company reports</p><h3>Our expertise, applied to your company’s decisions.</h3>
           <p class="pp"><b>US$1,000</b> per report · one-off payment · no subscription needed</p>
           <ul>${reportsList}</ul>
           <p class="pn">${escHtml(BEFORE_PAYMENT)} Not included in the subscription.</p>
@@ -296,8 +296,8 @@ export function renderCategories(data) {
 export function renderPathsMini() {
   return `<!-- paths-mini:start --><div class="hero-paths" aria-label="Two ways to go further">
           <a class="hp hp-data" href="#paths"><span class="lbl hi">Full data access</span><b>Use the evidence to make your own decisions.</b><span>US$100 per year, billed annually${CHECKOUT_OPEN ? '' : ' · opening soon'}</span></a>
-          <a class="hp hp-rep" href="#paths"><span class="lbl">Custom company reports</span><b>Our expertise, applied to your company’s decisions.</b><span>US$1,000 per report · one-off${REPORTS_LIVE_OPEN ? ', ready to order' : ' · not available to order yet'}</span></a>
-        </div><style>.hero-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:14px 0 18px}.hp{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line);text-decoration:none;color:var(--bone-2);font-size:13px;line-height:1.35}.hp b{color:var(--bone);font-weight:600;font-size:14px}.hp-data{border-color:color-mix(in srgb,var(--amber) 55%,transparent);box-shadow:inset 3px 0 0 var(--amber)}.hp:hover,.hp:focus-visible{border-color:var(--amber)}</style><!-- paths-mini:end -->`;
+          <a class="hp hp-rep" href="#paths"><span class="lbl hi">Custom company reports</span><b>Our expertise, applied to your company’s decisions.</b><span>US$1,000 per report · one-off${REPORTS_LIVE_OPEN ? ', ready to order' : ' · not available to order yet'}</span></a>
+        </div><style>.hero-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:14px 0 18px}.hp{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--amber);box-shadow:inset 3px 0 0 var(--amber);background:var(--ink-1) var(--panel-pattern);text-decoration:none;color:var(--bone-2);font-size:13px;line-height:1.35}.hp b{color:var(--bone);font-weight:600;font-size:14px}.hp:hover,.hp:focus-visible{border-color:var(--amber-hi);background-color:var(--ink-2);box-shadow:inset 3px 0 0 var(--amber-hi)}</style><!-- paths-mini:end -->`;
 }
 // The home footer's help line (Codex, 25 Nov 2026): the one public support address, as on every other page.
 // The shared site footer links (tools/footer-view.mjs, 25 Nov 2026): the same links as every other page, and no email
@@ -305,6 +305,59 @@ export function renderPathsMini() {
 export function renderFooterHelp() {
   return `<!-- footer-help:start --><style>${FOOTER_CSS}.foot .site-foot{margin:0;flex-basis:100%}</style>${renderSiteFooterNav()}<!-- footer-help:end -->`;
 }
+// These two figures are supplied by Javier. The rest are generated from the public catalogue snapshots.
+const PAID_SUBSCRIBERS = 44;
+const COMPLETED_REPORTS = 3;
+const countText = (value) => value === null ? '—' : value.toLocaleString('en-US');
+
+const visitSnapshot = JSON.parse(readFileSync(new URL('data/site-visits.json', root), 'utf8'));
+const throughText = (date) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+const visitTitle = `Cloudflare Web Analytics · 30 days through ${throughText(visitSnapshot.through)} (UTC)`;
+
+function homeMetrics(data, deployments) {
+  const tabs = new Map((data.database?.tabs ?? []).map((tab) => [tab.id, tab]));
+  const tabCount = (id) => tabs.get(id)?.canonical_entries ?? tabs.get(id)?.entries_total;
+  const benchmarks = JSON.parse(readFileSync(new URL('data/benchmarks/atlas.json', root), 'utf8')).counts.resources;
+  const externalReports = JSON.parse(readFileSync(new URL('data/reports/atlas.json', root), 'utf8')).reports.length;
+  return [
+    ['humanoids', 'Humanoid robot models', data.models.length - (data.not_robots?.length ?? 0) - (data.uncertain?.length ?? 0), '#humanoids'],
+    ['deployments', 'Deployment cases', deployments, '/deployments/'],
+    ['other-robots', 'Other robots', tabCount('other-robots'), '/other-robots/'],
+    ['software', 'Software entries', data.softwareDirectory?.entries, '/software/'],
+    ['simulators', 'Simulator profiles', data.simulatorDirectory?.entries, '/simulators/'],
+    ['components', 'Components', tabCount('hardware'), '/components/'],
+    ['datasets', 'Data resources', dataAtlasSummary().resources, '/datasets/'],
+    ['investment', 'Listed companies', tabCount('stocks'), '/investment/'],
+    ['integrators', 'Integrators', tabCount('integrators'), '/integrators/'],
+    ['benchmarks', 'Benchmarks', benchmarks, '/benchmarks/'],
+    ['reports', 'Research reports', externalReports + 1, '/reports/'],
+    ['visits', 'Website visits (30 days)', visitSnapshot.visits],
+    ['subscribers', 'Paid subscribers', PAID_SUBSCRIBERS],
+    ['completed-reports', 'Client reports completed', COMPLETED_REPORTS],
+  ].filter(([, , value]) => value !== undefined);
+}
+
+function renderStatistics(metrics, visitsScript) {
+  const cells = metrics.map(([key, label, value, href]) => {
+    const number = `<b${key === 'humanoids' ? ' id="h-n"' : ''}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b>`;
+    const asOf = key === 'visits'
+      ? `<small>Through <time data-visit-through datetime="${visitSnapshot.through}">${throughText(visitSnapshot.through)}</time></small>`
+      : '';
+    const content = `${number}<span>${label}</span>${asOf}`;
+    return `<li data-metric="${key}"${href ? '' : ' class="metric-white"'}>${href ? `<a href="${href}">${content}</a>` : `<div>${content}</div>`}</li>`;
+  }).join('');
+  return `<!-- statistics:start -->
+    <ul class="eco" id="eco" aria-label="Why Humanoid? statistics">${cells}</ul>
+    ${visitsScript}
+    <!-- statistics:end -->`;
+}
+
+function renderFooterStatistics(metrics) {
+  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="Why Humanoid? statistics">${metrics.map(([key, label, value, href]) => `<li><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
+}
+
 export function renderIndex(html, data) {
   html = applySocialImage(applyBrand(html));
   const links = CATEGORIES.map((category) => `<a href="${category.path}">${escHtml(category.label)}${category.access === 'subscription'
@@ -313,12 +366,6 @@ export function renderIndex(html, data) {
     (_, open, close) => `${open}\n      ${links}\n    ${close}`);
   html = html.replace(/(>Categories<span class="n">)\d+(<\/span>)/,
     (_, open, close) => `${open}${CATEGORIES.length}${close}`);
-  html = html.replace(/Integrarobot database · (?:ten|\d+) categories/g, `Integrarobot database · ${CATEGORIES.length} categories`);
-  html = html.replace(`var item = function (id, n, what, note) { return '<li><a href="' + href(id)`,
-    `var item = function (id, n, what, note, link) { return '<li><a href="' + (link || href(id))`);
-  html = html.replace(/    if \(byId\.software\) items\.push\(item\('software'[^\n]*\n/,
-    "    if (DATA.softwareDirectory) items.push(item('software', DATA.softwareDirectory.entries, 'software entries', null, '/software/'));\n" +
-    "    if (DATA.simulatorDirectory) items.push(item('simulators', DATA.simulatorDirectory.entries, 'simulator profiles', 'experiments and capabilities', '/simulators/'));\n");
   // Preserve the legacy values, but do not present ambiguous load/endurance as normalised metrics.
   html = html.replace("readout('Payload', F(m, 'Payload/carry (kg)'), 'kg')", "readout('Payload claim', F(m, 'Payload/carry (kg)'), 'kg')")
     .replace("readout('Runtime', F(m, 'Power (hours)'), 'h')", "readout('Runtime claim', F(m, 'Power (hours)'), 'h')");
@@ -346,8 +393,19 @@ export function renderIndex(html, data) {
   const projection = JSON.parse(readFileSync(new URL('data/public/projection.json', root), 'utf8'));
   const explorer = /<!-- adoption-explorer:start -->[\s\S]*?<!-- adoption-explorer:end -->/;
   if (!explorer.test(html)) throw new Error('index.html has no adoption explorer block');
-  const view = renderAdoption(projection, data.pages ?? {});
-  return html.replace(cats, () => renderCategories(data)).replace(adoption, () => carousel).replace(explorer, () => view.section).replace(block, (_, open, close) => `${open}${json}${close}`);
+  const deploymentData = JSON.parse(readFileSync(new URL('data/preview/deployments.json', root), 'utf8'));
+  const cases = publicCases(deploymentData.rows);
+  const metrics = homeMetrics(data, cases.length);
+  const counts = /<!-- statistics:start -->[\s\S]*?<!-- statistics:end -->/;
+  const footer = /<!-- footer-statistics:start -->[\s\S]*?<!-- footer-statistics:end -->/;
+  const adoptionStyles = `<link rel="stylesheet" href="/assets/adoption-summary.css?v=${ver('assets/adoption-summary.css')}">`;
+  const visitsScript = `<script src="/assets/site-visits.js?v=${ver('assets/site-visits.js')}" defer></script>`;
+  return html.replace(cats, () => renderCategories(data))
+    .replace(adoption, () => carousel)
+    .replace(explorer, () => `<!-- adoption-explorer:start -->\n${adoptionStyles}\n${renderHomeAdoption(cases, projection.companies, String(deploymentData.snapshot).slice(0, 10))}\n<!-- adoption-explorer:end -->`)
+    .replace(counts, () => renderStatistics(metrics, visitsScript))
+    .replace(footer, () => renderFooterStatistics(metrics))
+    .replace(block, (_, open, close) => `${open}${json}${close}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -406,6 +464,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   data.pages = pageLinks();
   // Reviewed display names, full-body images and maker order links, by catalogue id (tools/robot-presentation.json).
   data.present = Object.fromEntries(robotPresentation());
+  data.shortNames = Object.fromEntries(data.models.flatMap((model) => {
+    const recorded = data.present[model.id]?.name ?? model.robot;
+    const short = robotDisplayName(recorded);
+    return short === recorded ? [] : [[model.id, short]];
+  }));
   data.access.open = OPEN_DATABASE;
   // Catalogue records that are software, not robots, by their own record (tools/catalogue-classification.json).
   const classification = JSON.parse(readFileSync(new URL('tools/catalogue-classification.json', root), 'utf8')).records;
