@@ -9,6 +9,22 @@ permissions:
   contents: read
 
 jobs:
+  # Known advisories in the installed dependency trees (security CY-02, 1 Dec 2026). A separate job, so a newly published
+  # advisory is visible on every PR and on main without hiding the test results; fixes go through a normal PR, never
+  # `npm audit fix --force`.
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Worker dependencies (production tree) have no high or critical advisory
+        working-directory: server
+        run: npm audit --omit=dev --audit-level=high
+      - name: Site tooling has no high or critical advisory
+        working-directory: tools
+        run: npm audit --audit-level=high
   test:
     runs-on: ubuntu-latest
     steps:

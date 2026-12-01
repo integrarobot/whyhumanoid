@@ -294,6 +294,7 @@ export async function setup({
   await runImport(db, workbook ?? fixtureWorkbook(), now);
   return {
     db,
+    app,
     call,
     mailer,
     gateway,
