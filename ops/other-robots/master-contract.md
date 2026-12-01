@@ -1,0 +1,196 @@
+# Other Robots atlas: master contract, version 1
+
+Approved scope: Javier, 1 Dec 2026 (phase 1 of the task-led Other Robots section). The validator is
+`server/src/other-robots/atlas.js`. The exporter is `tools/export-other-robots.mjs` and writes the public snapshot
+`data/other-robots/atlas.json`.
+
+## What does not change
+
+- The legacy native tab **Other Robots** keeps its layout:
+  - A:C hold NAME, URL and DESCRIPTION of other robots;
+  - E:G hold EDUBOTS, URL and DESCRIPTION.
+  It is never overwritten, migrated or read by this contract.
+- Its 555 mixed entries keep their identity routes `/other-robots/<slug>/` and their list membership. Some entries are
+  makers, projects or kits, so they are not called 555 robot models.
+- The Worker import, the API and the MCP do not read the six tabs below. The existing other-robots API stays as it is.
+- A workbook without the six tabs stays valid everywhere. Without them the exporter writes nothing, and the published
+  snapshot stays as it is.
+
+## Six native tabs (exact titles, exact header rows)
+
+Each tab follows these rules:
+
+- one record per row;
+- an empty cell means unknown (null), never zero or a default;
+- the cells marked **JSON** hold strict JSON (double quotes, no trailing commas);
+- `REVIEW STATUS` is `published`, `unverified` or `internal`, and only `published` rows reach any reader.
+
+### Other Robot Models (22 columns, `OR-M-`)
+
+| Column | Kind | Rule |
+|---|---|---|
+| MODEL ID | text | `OR-M-` + upper-case letters, digits and hyphens; unique |
+| NAME | text | required |
+| VERSION | text | optional; the version or generation the sources cover |
+| MANUFACTURER | text | required |
+| FAMILIES | JSON list | at least one family id (below); families may overlap |
+| ARCHITECTURE | text | one architecture key, or empty |
+| PURPOSES | JSON list | purpose keys; education is a purpose, not a morphology |
+| TASKS | JSON list | at least one task key |
+| ENVIRONMENTS | JSON list | environment keys |
+| CONTROL MODE | text | one control key, or empty |
+| HUMAN ASSISTANCE | text | as the source states it, or empty |
+| CAPABILITIES | JSON list | short demonstrated capabilities, as sources state them |
+| AVAILABILITY | text | one availability key, or empty |
+| COMMERCIAL TERMS | JSON list | `{"terms", "as_of", "source_url"}`; every term is dated |
+| REQUIREMENTS | JSON list | integration and site requirements stated by sources |
+| HUMANOID RELATIONSHIP | JSON object | `{"kind", "note", "case_ids"}`; kind from the list below; `coexistence_documented` needs `case_ids` |
+| CANONICAL CATALOGUE URL | text | an existing page that already is this model: `/humanoids/<slug>/`, `/other-robots/<slug>/` or `/companies/<slug>/` |
+| LEGACY NAME | text | exact NAME of a legacy Other Robots entry related to this model (often its maker) |
+| OFFICIAL URL | text | https maker page, or empty |
+| SOURCES | JSON list | at least one source object |
+| LIMITATIONS | text | required |
+| REVIEW STATUS | text | `published`, `unverified` or `internal` |
+
+### Other Robot Cases (18 columns, `OR-C-`)
+
+| Column | Kind | Rule |
+|---|---|---|
+| CASE ID | text | `OR-C-…`; unique |
+| TITLE, OPERATOR | text | required |
+| SITE | text | as the source names it, or empty |
+| COUNTRY | text | a reviewed country name, or empty |
+| MODEL IDS | JSON list | at least one published `OR-M-` id |
+| TASK | text | one task key |
+| SECTOR | text | one sector key |
+| STATUS | text | `announced`, `pilot`, `operation`, `research` or `unconfirmed` |
+| CONTROL MODE | text | one control key, or empty (independent of status) |
+| EVIDENCE ORIGIN | text | who reports it (below) |
+| REPORTED DATE | text | YYYY, YYYY-MM or YYYY-MM-DD, or empty |
+| EXISTING DEPLOYMENT URL | text | `/deployments/<slug>/` when the case already exists in Deployments; then SITE and DESCRIPTION stay empty, because its paid detail stays there |
+| DESCRIPTION | text | required unless EXISTING DEPLOYMENT URL is set |
+| HUMANOID COEXISTENCE | JSON object | `{"kind": "documented" \| "conceptual" \| "none_reported", "note", "humanoid_path"}`; `documented` needs a note and `/humanoids/<slug>/` |
+| SOURCES | JSON list | at least one source object |
+| LIMITATIONS | text | required |
+| REVIEW STATUS | text | as above |
+
+### Other Robot Providers (14 columns, `OR-P-`)
+
+| Column | Kind | Rule |
+|---|---|---|
+| PROVIDER ID | text | `OR-P-…`; unique |
+| NAME | text | required |
+| ROLES | JSON list | role keys |
+| FAMILIES | JSON list | at least one family id |
+| PLATFORMS | JSON list | published `OR-M-` ids that sources show this provider supplies or supports; never inferred |
+| TASKS | JSON list | task keys |
+| SERVICE TERRITORIES | JSON list | reviewed country or region names |
+| TERRITORY BASIS | text | `provider_stated`, `documented_projects` or `not_established` (then territories are empty); never the headquarters |
+| EXISTING INTEGRATOR URL | text | `/companies/<slug>/` of the existing Integrators profile, which keeps its own humanoid eligibility untouched |
+| OFFICIAL URL | text | https, or empty |
+| PROJECT EVIDENCE | JSON list | `{"text", "case_id", "source_url"}`; a case id or an https source |
+| SOURCES | JSON list | at least one source object |
+| LIMITATIONS | text | required |
+| REVIEW STATUS | text | as above |
+
+### Other Robot Links (9 columns, `OR-L-`)
+
+| Column | Kind | Rule |
+|---|---|---|
+| LINK ID | text | `OR-L-…`; unique |
+| FROM ID | text | a published `OR-` id |
+| RELATION | text | relation key |
+| TO ID OR URL | text | a published `OR-` id, a current site path, or an https page |
+| LABEL | text | reader-facing text |
+| EVIDENCE STATUS | text | `documented`, `announced` or `conceptual` |
+| SOURCES | JSON list | required unless the link is conceptual |
+| LIMITATIONS | text | required |
+| REVIEW STATUS | text | as above |
+
+### Other Robot Families (8 columns, the six family ids)
+
+The columns are FAMILY ID, TITLE, OVERVIEW, USE CASES (JSON list), HUMANOID QUESTION, REQUIREMENTS (JSON list),
+LIMITATIONS and REVIEW STATUS. All six families must be published.
+
+### Other Robot Scenarios (13 columns, `OR-S-`)
+
+| Column | Kind | Rule |
+|---|---|---|
+| SCENARIO ID | text | `OR-S-…`; unique |
+| TITLE | text | required |
+| SECTOR | text | sector key |
+| STATUS | text | `conceptual` (default) or `documented`; documented needs a related case in pilot or operation |
+| STEPS | JSON list | `{"task", "actor": {"kind", "label", "ref"}, "handoff", "exception", "oversight"}`; actor kind is `robot_model` (ref `OR-M-`), `robot_family` (ref family id), `humanoid` (ref `/humanoids/<slug>/` or empty), `person` or `system` |
+| HUMANOID ROLE | text | required |
+| EXCEPTIONS | JSON list | at least one |
+| ORCHESTRATION | text | required |
+| READINESS | JSON list | readiness keys |
+| RELATED IDS | JSON list | published `OR-` ids or family ids |
+| SOURCES | JSON list | required when documented |
+| LIMITATIONS | text | required |
+| REVIEW STATUS | text | as above |
+
+## Source object
+
+```json
+{"url": "https://…", "title": "…", "publisher": "…", "published_at": "2025-06" , "locator": "section or page", "checked_at": "2026-12-01", "claim_scope": "what this source supports"}
+```
+
+- `url` is https, with no credentials and no referral or tracking parameters.
+- `published_at` is a real partial date, or null.
+- `checked_at` is a real day.
+- The other fields are required.
+
+## Vocabularies (keys)
+
+- **Families:** `transport-logistics`, `arms-workcells`, `mobile-manipulators`, `service-robots`,
+  `legged-inspection`, `drones-delivery`.
+- **Tasks:** `transport`, `manipulate`, `clean`, `inspect`, `deliver`, `learn`.
+- **Architecture:** `fixed_arm`, `cartesian_gantry`, `wheeled_base`, `tracked_base`, `wheeled_base_with_arm`,
+  `legged`, `legged_with_arm`, `aerial`, `fixed_installation`, `modular_kit`.
+- **Purposes:** `commercial`, `industrial`, `research`, `education`, `consumer`.
+- **Environments:** `warehouse`, `factory`, `hospital`, `hospitality`, `retail`, `office`, `home`,
+  `outdoor_urban`, `outdoor_industrial`, `energy_utilities`, `agriculture`, `construction`, `laboratory`,
+  `classroom`.
+- **Control:** `autonomous`, `supervised_autonomy`, `shared_control`, `teleoperated`, `preprogrammed`.
+- **Availability:** `commercially_available`, `limited_or_pilot`, `in_development`, `research_platform`,
+  `discontinued`.
+- **Humanoid relationship:** `coexistence_documented`, `complement_conceptual`, `alternative_for_task`,
+  `shared_technology`, `none_stated`.
+- **Sectors:** `logistics`, `manufacturing`, `healthcare`, `hospitality`, `retail`, `home`, `agriculture`,
+  `energy_utilities`, `construction`, `public_services`, `education_research`.
+- **Evidence origin:** `operator`, `maker`, `provider`, `independent_media`, `academic`, `public_authority`.
+- **Provider roles:** `manufacturer`, `integrator`, `distributor`, `rental_raas`, `service_maintenance`,
+  `software_platform`.
+- **Link relations:** `works_with`, `supplied_by`, `uses_component`, `runs_software`, `successor_of`,
+  `related_deployment`, `related_page`, `related_source`.
+- **Readiness:** `process_measurement`, `task_exceptions`, `handoffs`, `access_doors_elevators`, `charging`,
+  `connectivity`, `wms_mes_erp`, `risk_assessment`, `training`, `maintenance`.
+
+A new value fails the export until it is reviewed in the validator.
+
+Countries and territories use the reviewed geography of the regional search (`server/src/search/geo.js`): a country
+name or alias, or a region label such as Europe or European Union. A country that is missing there is added with its
+explicit region before the export.
+
+## Mapping from the research package
+
+The arrays and fields of the package map one to one onto the tabs and columns above: models, cases, providers, links,
+families and scenarios. A `sources` array becomes the SOURCES cell of each row. There is no separate Sources tab, so
+provenance stays with the claim it supports.
+
+## Export
+
+```
+node --no-warnings tools/export-other-robots.mjs --from <export.json> --exported-at <ISO>
+node --no-warnings tools/export-other-robots.mjs --check [--from <export.json>]
+```
+
+The export does the following:
+
+- validates every row;
+- resolves every site path against the current pages (`sitemap.xml`);
+- writes the published rows only, with a SHA-256 of their canonical JSON;
+- records the six tab titles.
+
+It never writes fixtures. Test rows live in memory in `tools/test-other-robots.mjs`.
