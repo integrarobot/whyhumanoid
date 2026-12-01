@@ -162,40 +162,40 @@ const P = (id, label, section, hint, required = true) => ({ id, label, section, 
 const sharedSections = new Set(SHARED_FIELDS.map(f => f.id));
 const INTAKE_EXTRA = {
   'humanoid-adoption-assessment': [
-    P('rules_and_exceptions', 'Operating rules, quality acceptance and exceptions', 'G · Context and evidence', 'How do you decide a task is done correctly? What rules and unusual cases must be respected?'),
-    P('context_sources', 'Where the process knowledge comes from, who maintains it and when it was checked', 'G · Context and evidence', 'Describe documents, measurements or experience; role only for the owner. Estimates and gaps are useful.'),
-    P('process_evidence', 'Videos, photos, layout or process documents available', 'G · Context and evidence', 'Describe what exists, what needs permission and what is missing. A recording should show real work and relevant exceptions. You can state that no recording is available.'),
-    P('evidence_links', 'Links to authorised supporting material', 'G · Context and evidence', 'Optional links, one per line. Share only material you are authorised to share; avoid faces, personal data and customer secrets. We do not fetch or publish these automatically.', false),
-    P('permissions', 'Access and action limits for tools, software and AI agents', 'E · Tools and permissions', 'Which systems may be read or changed, and which actions require approval? Unknown is fine.'),
-    P('team_readiness', 'Team concerns, training needs and willingness to change the process', 'T · People and responsibilities', 'Describe adoption, operation, supervision and maintenance readiness; roles only.'),
-    P('decision_rights', 'Who proposes, approves, executes and can stop a pilot', 'T · People and responsibilities', 'Use roles rather than names. Identify responsibilities that still need to be assigned.'),
-    P('simulation_and_tests', 'What should be modelled or tested before selecting a robot', 'N · Tests and review', 'Process changes, layout, capacity, exceptions or physical behaviour to investigate. A process illustration is different from validated robot physics.'),
-    P('review_triggers', 'Signals that should trigger review or a stop', 'N · Tests and review', 'What changes in quality, interventions, incidents or performance would require a decision?'),
-    P('cost_basis', 'Cost period, currency and accepted output for comparison', 'E · Value and learning', 'Give a common period for output and costs, quality acceptance, supervision, maintenance and incidents. Ranges or Unknown are valid; no financial statements are required.'),
-    P('learning_and_gaps', 'What should be kept from a pilot, and what information is still missing', 'E · Value and learning', 'Rules, evidence or procedures to update, who would review them, and assumptions that need a test.'),
+    P('rules_and_exceptions', 'Operating rules, quality acceptance and exceptions', 'Context and evidence', 'How do you decide a task is done correctly? What rules and unusual cases must be respected?'),
+    P('context_sources', 'Where the process knowledge comes from, who maintains it and when it was checked', 'Context and evidence', 'Describe documents, measurements or experience; role only for the owner. Estimates and gaps are useful.'),
+    P('process_evidence', 'Videos, photos, layout or process documents available', 'Context and evidence', 'Describe what exists, what needs permission and what is missing. A recording should show real work and relevant exceptions. You can state that no recording is available.'),
+    P('evidence_links', 'Links to authorised supporting material', 'Context and evidence', 'Optional links, one per line. Share only material you are authorised to share; avoid faces, personal data and customer secrets. We do not fetch or publish these automatically.', false),
+    P('permissions', 'Access and action limits for tools, software and AI agents', 'Tools and permissions', 'Which systems may be read or changed, and which actions require approval? Unknown is fine.'),
+    P('team_readiness', 'Team concerns, training needs and willingness to change the process', 'People and responsibilities', 'Describe adoption, operation, supervision and maintenance readiness; roles only.'),
+    P('decision_rights', 'Who proposes, approves, executes and can stop a pilot', 'People and responsibilities', 'Use roles rather than names. Identify responsibilities that still need to be assigned.'),
+    P('simulation_and_tests', 'What should be modelled or tested before selecting a robot', 'Tests and review', 'Process changes, layout, capacity, exceptions or physical behaviour to investigate. A process illustration is different from validated robot physics.'),
+    P('review_triggers', 'Signals that should trigger review or a stop', 'Tests and review', 'What changes in quality, interventions, incidents or performance would require a decision?'),
+    P('cost_basis', 'Cost period, currency and accepted output for comparison', 'Value and learning', 'Give a common period for output and costs, quality acceptance, supervision, maintenance and incidents. Ranges or Unknown are valid; no financial statements are required.'),
+    P('learning_and_gaps', 'What should be kept from a pilot, and what information is still missing', 'Value and learning', 'Rules, evidence or procedures to update, who would review them, and assumptions that need a test.'),
   ],
   'component-manufacturing-study': [
-    P('capability_evidence', 'Evidence of current capabilities and its owner', 'G · Capabilities and evidence', 'What specifications, samples, test results or previous projects support the capabilities? State dates and conditions where known; use roles for owners.'),
-    P('process_evidence', 'Process videos, photos, equipment lists or product documents available', 'G · Capabilities and evidence', 'Describe what can be shared with permission and what is unavailable. Videos are optional; do not include personal or customer-confidential data.'),
-    P('evidence_links', 'Links to authorised supporting material', 'G · Capabilities and evidence', 'Optional links to material you are authorised to share. We do not publish or fetch them automatically.', false),
-    P('commercial_position', 'Customer types, sales channels and evidence of interest in robotics', 'A · Business decision', 'Describe existing capabilities and any actual enquiries, requests for quotation or contracts separately from hypotheses. Names and confidential contracts are not required.'),
-    P('base_business', 'What the existing business must protect', 'A · Business decision', 'Current commitments, capacity, investment limits and constraints on changing direction.'),
-    P('qualification_gaps', 'Known qualification gaps and what you could prototype or test', 'N · Validation plan', 'Precision, repeatability, reliability, testing, software or industrialisation gaps; Unknown is valid.'),
-    P('team_and_decisions', 'Who owns the decision, technical validation and commercial follow-up', 'T · People and responsibilities', 'Roles, available team, training needs and decisions that require approval.'),
-    P('economics_basis', 'Economic assumptions and period for a first opportunity', 'E · Value and next steps', 'Available cost or price ranges, capacity, minimum viable volumes and currency. Separate facts, estimates and unknowns; no accounts or financial statements are required.'),
-    P('validation_criteria', 'What would justify continuing, changing or stopping the opportunity', 'N · Validation plan', 'Evidence from buyers, prototypes, qualification tests and investment limits that would support the next decision.'),
-    P('learning_and_gaps', 'Knowledge to preserve and information still missing', 'E · Value and next steps', 'Definitions, tested capabilities, lessons and assumptions to validate, with the role responsible for reviewing them.'),
+    P('capability_evidence', 'Evidence of current capabilities and its owner', 'Capabilities and evidence', 'What specifications, samples, test results or previous projects support the capabilities? State dates and conditions where known; use roles for owners.'),
+    P('process_evidence', 'Process videos, photos, equipment lists or product documents available', 'Capabilities and evidence', 'Describe what can be shared with permission and what is unavailable. Videos are optional; do not include personal or customer-confidential data.'),
+    P('evidence_links', 'Links to authorised supporting material', 'Capabilities and evidence', 'Optional links to material you are authorised to share. We do not publish or fetch them automatically.', false),
+    P('commercial_position', 'Customer types, sales channels and evidence of interest in robotics', 'Business decision', 'Describe existing capabilities and any actual enquiries, requests for quotation or contracts separately from hypotheses. Names and confidential contracts are not required.'),
+    P('base_business', 'What the existing business must protect', 'Business decision', 'Current commitments, capacity, investment limits and constraints on changing direction.'),
+    P('qualification_gaps', 'Known qualification gaps and what you could prototype or test', 'Validation plan', 'Precision, repeatability, reliability, testing, software or industrialisation gaps; Unknown is valid.'),
+    P('team_and_decisions', 'Who owns the decision, technical validation and commercial follow-up', 'People and responsibilities', 'Roles, available team, training needs and decisions that require approval.'),
+    P('economics_basis', 'Economic assumptions and period for a first opportunity', 'Value and next steps', 'Available cost or price ranges, capacity, minimum viable volumes and currency. Separate facts, estimates and unknowns; no accounts or financial statements are required.'),
+    P('validation_criteria', 'What would justify continuing, changing or stopping the opportunity', 'Validation plan', 'Evidence from buyers, prototypes, qualification tests and investment limits that would support the next decision.'),
+    P('learning_and_gaps', 'Knowledge to preserve and information still missing', 'Value and next steps', 'Definitions, tested capabilities, lessons and assumptions to validate, with the role responsible for reviewing them.'),
   ],
 };
 const sectionFor = (id, service) => {
-  if (sharedSections.has(id)) return 'A · Company and decision';
+  if (sharedSections.has(id)) return 'Company and decision';
   if (id === 'acknowledgement') return 'Review and authorisation';
-  if (service === 'component-manufacturing-study') return ['investment','business_context','constraints','planned_investments'].includes(id) ? 'E · Value and next steps' : 'G · Capabilities and evidence';
-  if (['owner','people'].includes(id)) return 'T · People and responsibilities';
-  if (['existing_systems','flexibility'].includes(id)) return 'E · Tools and permissions';
-  if (['pilot_criteria','past_attempts'].includes(id)) return 'N · Tests and review';
-  if (['budget','costs','additional'].includes(id)) return 'E · Value and learning';
-  return 'G · Context and evidence';
+  if (service === 'component-manufacturing-study') return ['investment','business_context','constraints','planned_investments'].includes(id) ? 'Value and next steps' : 'Capabilities and evidence';
+  if (['owner','people'].includes(id)) return 'People and responsibilities';
+  if (['existing_systems','flexibility'].includes(id)) return 'Tools and permissions';
+  if (['pilot_criteria','past_attempts'].includes(id)) return 'Tests and review';
+  if (['budget','costs','additional'].includes(id)) return 'Value and learning';
+  return 'Context and evidence';
 };
 export function intakeQuestionnaireFor(service) {
   if (!INTAKE_EXTRA[service]) return null;

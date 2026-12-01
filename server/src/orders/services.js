@@ -39,8 +39,8 @@ export const REPORT_SERVICES_BY_ID = new Map(ORDER_SERVICES.map((s) => [s.id, s]
 export const reportPrice = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_PRICE : REPORT_PRICE;
 export const reportDeliveryHours = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_DELIVERY_HOURS : REPORT_DEADLINE_SECONDS / 3600;
 
-// What the report is not (shown with the offer).
-export const REPORT_LIMITS = 'A private PDF report. It does not guarantee a return on investment or contracts, and it is not an on-site safety assessment or certification.';
+// Report format shown with the offer.
+export const REPORT_LIMITS = 'A private PDF report.';
 
 // Returns an empty list only when the Stripe price matches the configured service.
 export function checkReportPrice(price, { mode, service }) {
