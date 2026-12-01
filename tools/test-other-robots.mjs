@@ -1,0 +1,159 @@
+// Other Robots atlas (Javier, 1 Dec 2026): contract, validator and exporter tests on synthetic rows held in memory
+// (tools/fixtures/other-robots/synthetic.mjs). Nothing here is written to data/ or published.
+//   node --no-warnings --test tools/test-other-robots.mjs
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { HEADERS, TABS, buildOtherRobotsSnapshot, otherRobotsProblems, placeNames, readOtherRobots, snapshotProblems } from '../server/src/other-robots/atlas.js';
+import * as geo from '../server/src/search/geo.js';
+import * as vocabulary from '../server/src/search/vocabulary.js';
+import { otherRobotsFromExport, referenceProblems } from './export-other-robots.mjs';
+import { SRC, syntheticRefs, syntheticRows, workbookOf } from './fixtures/other-robots/synthetic.mjs';
+
+const places = placeNames(geo, vocabulary);
+const refs = syntheticRefs(places);
+const J = (v) => JSON.stringify(v);
+const problemsOf = (rows) => {
+  const tabs = readOtherRobots(workbookOf(rows));
+  return [...tabs.problems, ...otherRobotsProblems(tabs, { countries: places }), ...referenceProblems(tabs, refs)];
+};
+const edit = (fn) => { const rows = syntheticRows(); fn(rows); return problemsOf(rows); };
+const has = (list, re) => assert.ok(list.some((m) => re.test(m)), `expected a problem matching ${re}, got:\n${list.join('\n')}`);
+
+test('the synthetic package is valid and exports only published rows', () => {
+  assert.deepEqual(problemsOf(syntheticRows()), []);
+  const snap = otherRobotsFromExport(workbookOf(syntheticRows()), { exportedAt: '2026-12-01T12:00:00.000Z', refs });
+  assert.deepEqual(snap.counts, { families: 6, models: 2, cases: 2, providers: 1, links: 1, scenarios: 1 });
+  assert.ok(!snap.models.some((m) => m.model_id === 'OR-M-003'), 'an unverified model is not published');
+  assert.ok(!JSON.stringify(snap).includes('sheet_row') && !JSON.stringify(snap).includes('review_status'));
+  assert.match(snap.content_sha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(snapshotProblems(snap, { countries: places }), []);
+});
+
+test('a hand-edited snapshot fails its own check', () => {
+  const snap = otherRobotsFromExport(workbookOf(syntheticRows()), { exportedAt: '2026-12-01T12:00:00.000Z', refs });
+  const bad = structuredClone(snap);
+  bad.models[0].name = 'Edited by hand';
+  has(snapshotProblems(bad, { countries: places }), /differs from the one its own records produce/);
+  const extra = structuredClone(snap);
+  extra.models[0].price = 1;
+  has(snapshotProblems(extra, { countries: places }), /fields differ from the contract/);
+});
+
+test('headers, tab titles and the six tabs are exact', () => {
+  const wb = workbookOf(syntheticRows());
+  wb[TABS.models][0] = [...HEADERS.models.slice(0, -1), 'STATUS'];
+  has(readOtherRobots(wb).problems, /Other Robot Models: header must be exactly/);
+  const missing = workbookOf(syntheticRows());
+  delete missing[TABS.scenarios];
+  has(readOtherRobots(missing).problems, /Other Robot Scenarios tab is absent/);
+  const extra = workbookOf(syntheticRows());
+  extra[TABS.links][1].push('stray');
+  has(readOtherRobots(extra).problems, /values beyond the 9 contract columns/);
+});
+
+test('duplicate ids, malformed ids and unknown vocabulary fail', () => {
+  has(edit((r) => r.models.push({ ...r.models[1] })), /duplicate id OR-M-002/);
+  has(edit((r) => { r.models[1]['MODEL ID'] = 'OR-M-x'; }), /malformed id "OR-M-x"/);
+  has(edit((r) => { r.models[1].TASKS = J(['guide']); }), /unknown TASKS value "guide"/);
+  has(edit((r) => { r.models[1].FAMILIES = J(['humanoids']); }), /unknown FAMILIES value "humanoids"/);
+  has(edit((r) => { r.cases[1].STATUS = 'deployed'; }), /unknown STATUS "deployed"/);
+  has(edit((r) => { r.providers[0].ROLES = J(['reseller']); }), /unknown ROLES value "reseller"/);
+  has(edit((r) => r.families.pop()), /family drones-delivery is missing or not published/);
+});
+
+test('lists are strict JSON; unknown is empty, never a default', () => {
+  has(edit((r) => { r.models[1].TASKS = 'manipulate'; }), /TASKS is not strict JSON/);
+  has(edit((r) => { r.models[1].TASKS = J({ a: 1 }); }), /TASKS must be a JSON array/);
+  has(edit((r) => { r.models[1].TASKS = '[]'; }), /TASKS needs at least 1 value/);
+  // An empty cell is null, and the snapshot keeps it null (no zero, no default).
+  const snap = otherRobotsFromExport(workbookOf(syntheticRows()), { exportedAt: '2026-12-01T12:00:00.000Z', refs });
+  const arm = snap.models.find((m) => m.model_id === 'OR-M-002');
+  assert.equal(arm.availability, null);
+  assert.equal(arm.control_mode, null);
+  assert.equal(arm.capabilities, null);
+});
+
+test('malformed nested shapes give located problems, never a crash (Codex regression, 1 Dec 2026)', () => {
+  const nested = [
+    (r) => { r.models[0]['HUMANOID RELATIONSHIP'] = J({ kind: 'coexistence_documented', note: 'x', case_ids: { bad: true } }); },
+    (r) => { r.models[0]['HUMANOID RELATIONSHIP'] = J({ kind: 'alternative_for_task', note: 'x', case_ids: 'OR-C-001' }); },
+    (r) => { r.models[0]['COMMERCIAL TERMS'] = J([null, 7, { terms: { a: 1 }, as_of: 2026, source_url: 5 }]); },
+    (r) => { r.models[0].SOURCES = J([{ ...SRC, title: { a: 1 }, published_at: 2025, checked_at: 20261201 }]); },
+    (r) => { r.cases[0]['HUMANOID COEXISTENCE'] = J({ kind: 'documented', note: ['x'], humanoid_path: { a: 1 } }); },
+    (r) => { r.providers[0]['PROJECT EVIDENCE'] = J([[], { text: 1 }]); },
+    (r) => { r.scenarios[0].STEPS = J([null, [], { task: 1, actor: [] }, { task: 't', actor: { kind: 'person', label: { a: 1 }, extra: 1 }, handoff: {} }]); },
+    (r) => { r.scenarios[0]['RELATED IDS'] = J([{ a: 1 }, 3]); },
+  ];
+  for (const [i, fn] of nested.entries()) {
+    let out;
+    assert.doesNotThrow(() => { out = edit(fn); }, `case ${i + 1} crashed`);
+    assert.ok(out.length > 0, `case ${i + 1} reported nothing`);
+    assert.ok(out.every((m) => /^Other Robot \w+ row \d+/.test(m) || /^Other Robot \w+ OR-/.test(m)), `case ${i + 1} has a problem without a locator:\n${out.join('\n')}`);
+  }
+  has(edit(nested[0]), /OR-M-001\): HUMANOID RELATIONSHIP case_ids must be a JSON list/);
+  has(edit(nested[3]), /source 1: title is required/);
+  has(edit(nested[3]), /source 1: published_at must be a real/);
+  has(edit(nested[6]), /STEP 4: actor label is required/);
+  has(edit(nested[6]), /STEP 4: handoff is empty; use null/);
+});
+
+test('documented coexistence needs a case that documents it for this model (Codex regression, 1 Dec 2026)', () => {
+  // The case exists and is in operation, but reports no humanoid.
+  has(edit((r) => { r.cases[0]['HUMANOID COEXISTENCE'] = J({ kind: 'none_reported', note: null, humanoid_path: null }); }), /case OR-C-001 does not document coexistence with a humanoid \(its kind is none_reported\)/);
+  // The case documents a humanoid, but for another model.
+  has(edit((r) => { r.models[1]['HUMANOID RELATIONSHIP'] = J({ kind: 'coexistence_documented', note: 'x', case_ids: ['OR-C-001'] }); }), /OR-M-002\): HUMANOID RELATIONSHIP case OR-C-001 does not name this model/);
+  // Announced or research arrangements do not upgrade a relationship.
+  for (const status of ['announced', 'research']) has(edit((r) => { r.cases[0].STATUS = status; }), new RegExp(`case OR-C-001 is ${status}; documented coexistence needs a pilot or an operation`));
+  // A conceptual case never documents coexistence either.
+  has(edit((r) => { r.cases[0]['HUMANOID COEXISTENCE'] = J({ kind: 'conceptual', note: 'Could work together.' }); }), /does not document coexistence/);
+  // An unpublished case does not count.
+  has(edit((r) => { r.cases[0]['REVIEW STATUS'] = 'unverified'; }), /case OR-C-001 is not a published case/);
+  // Without case ids the label is refused.
+  has(edit((r) => { r.models[0]['HUMANOID RELATIONSHIP'] = J({ kind: 'coexistence_documented', note: 'x' }); }), /coexistence_documented needs case_ids/);
+});
+
+test('references resolve: models, cases, pages, integrators, legacy names', () => {
+  has(edit((r) => { r.cases[1]['MODEL IDS'] = J(['OR-M-003']); }), /MODEL IDS: OR-M-003 is not a published model/);
+  has(edit((r) => { r.providers[0].PLATFORMS = J(['OR-M-404']); }), /PLATFORMS: OR-M-404 is not a published model/);
+  has(edit((r) => { r.links[0]['TO ID OR URL'] = 'OR-P-404'; }), /TO ID OR-P-404 is not a published record/);
+  has(edit((r) => { r.links[0]['TO ID OR URL'] = '/humanoids/missing/'; r.links[0].RELATION = 'related_page'; }), /\/humanoids\/missing\/ is not a current page/);
+  has(edit((r) => { r.cases[0]['HUMANOID COEXISTENCE'] = J({ kind: 'documented', note: 'x', humanoid_path: '/humanoids/gone/' }); }), /humanoid_path \/humanoids\/gone\/ is not a current humanoid page/);
+  has(edit((r) => { r.providers[0]['EXISTING INTEGRATOR URL'] = '/companies/not-an-integrator/'; }), /is not a provider profile of the Integrators atlas/);
+  has(edit((r) => { r.models[1]['LEGACY NAME'] = 'Nobody'; }), /LEGACY NAME "Nobody" is not the exact name/);
+  has(edit((r) => { r.models[1]['LEGACY NAME'] = 'Twice'; }), /names 2 legacy entries/);
+  has(edit((r) => { r.models[1]['CANONICAL CATALOGUE URL'] = '/companies/example-integrator/'; }), /must be a site path \/humanoids\/<slug>\/ or \/other-robots\/<slug>\//);
+  has(edit((r) => { r.models[1]['CANONICAL CATALOGUE URL'] = '/humanoids/example/'; r.models[0]['CANONICAL CATALOGUE URL'] = '/humanoids/example/'; }), /is already the page of OR-M-001/);
+  assert.deepEqual(edit((r) => { r.models[1]['CANONICAL CATALOGUE URL'] = '/other-robots/legacy-entry/'; r.models[1]['LEGACY NAME'] = 'Legacy Entry'; }), []);
+});
+
+test('a Deployments case is linked, never copied; territory never comes from headquarters', () => {
+  has(edit((r) => { r.cases[1]['EXISTING DEPLOYMENT URL'] = '/deployments/example-case/'; }), /leaves SITE and DESCRIPTION empty/);
+  assert.deepEqual(edit((r) => { Object.assign(r.cases[1], { 'EXISTING DEPLOYMENT URL': '/deployments/example-case/', DESCRIPTION: '' }); }), []);
+  has(edit((r) => { r.cases[1].DESCRIPTION = ''; }), /DESCRIPTION is required/);
+  has(edit((r) => { r.providers[0]['TERRITORY BASIS'] = 'not_established'; }), /SERVICE TERRITORIES must be empty/);
+  has(edit((r) => { r.providers[0]['SERVICE TERRITORIES'] = '[]'; }), /SERVICE TERRITORIES is required unless/);
+  has(edit((r) => { r.providers[0]['TERRITORY BASIS'] = 'headquarters'; }), /unknown TERRITORY BASIS "headquarters"/);
+  has(edit((r) => { r.providers[0]['SERVICE TERRITORIES'] = J(['Atlantis']); }), /"Atlantis" is not a reviewed country or region name/);
+  assert.deepEqual(edit((r) => { r.providers[0]['SERVICE TERRITORIES'] = J(['Europe', 'United States']); }), []);
+});
+
+test('sources, URLs, dates and markup', () => {
+  has(edit((r) => { r.models[1].SOURCES = '[]'; }), /SOURCES needs at least one source/);
+  has(edit((r) => { r.models[1].SOURCES = J([{ ...SRC, url: 'http://example.org/' }]); }), /url must be https/);
+  has(edit((r) => { r.models[1].SOURCES = J([{ ...SRC, url: 'https://example.org/?utm_source=x' }]); }), /url must be https without credentials or referral/);
+  has(edit((r) => { r.models[1].SOURCES = J([{ ...SRC, checked_at: '2026-02-30' }]); }), /checked_at must be a real YYYY-MM-DD/);
+  has(edit((r) => { r.models[1].SOURCES = J([{ ...SRC, extra: 1 }]); }), /unknown key extra/);
+  has(edit((r) => { r.cases[1]['REPORTED DATE'] = '2025-13'; }), /REPORTED DATE must be a real/);
+  has(edit((r) => { r.models[1].NAME = 'Arm <script>x</script>'; }), /NAME contains markup/);
+  has(edit((r) => { r.models[1].LIMITATIONS = 'See [here](https://x.y)'; }), /LIMITATIONS contains markup/);
+  has(edit((r) => { r.models[0]['COMMERCIAL TERMS'] = J([{ terms: 'Lease', source_url: 'https://example.org/t' }]); }), /as_of must be a real date \(terms are dated\)/);
+});
+
+test('scenarios: conceptual by default, documented only with a real case', () => {
+  has(edit((r) => { r.scenarios[0].STATUS = 'documented'; r.scenarios[0]['RELATED IDS'] = J(['OR-M-001']); }), /a documented scenario needs a related case in pilot or operation/);
+  assert.deepEqual(edit((r) => { r.scenarios[0].STATUS = 'documented'; r.scenarios[0]['RELATED IDS'] = J(['OR-C-001']); r.scenarios[0].SOURCES = J([SRC]); }), []);
+  has(edit((r) => { r.scenarios[0].STEPS = J([{ task: 't', actor: { kind: 'robot_model', label: 'X', ref: 'OR-M-003' } }]); }), /actor ref OR-M-003 is not a published model/);
+  has(edit((r) => { r.scenarios[0].READINESS = J(['future_proof']); }), /unknown READINESS value "future_proof"/);
+  has(edit((r) => { r.scenarios[0].EXCEPTIONS = '[]'; }), /EXCEPTIONS needs at least 1 value/);
+});

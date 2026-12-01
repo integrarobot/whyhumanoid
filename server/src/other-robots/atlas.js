@@ -23,6 +23,8 @@
 // - A scenario is conceptual unless a documented case of this atlas stands behind it.
 // - Only rows marked REVIEW STATUS = published reach any reader.
 
+import { createHash } from 'node:crypto';
+
 export const VERSION = 1;
 
 export const TABS = Object.freeze({
@@ -240,6 +242,8 @@ export const SITE_PATH = /^\/(?:humanoids|companies|deployments|other-robots|com
 const MARKUP = /<[a-z!/?][^>]*>|\]\(|javascript:|data:text/i;
 
 const text = (v) => (v === null || v === undefined ? '' : String(v).trim());
+// A nested JSON value that must be a string: anything else reads as empty, so an object never passes as text.
+const str = (v) => (typeof v === 'string' ? v.trim() : '');
 const realDay = (y, m, d) => { const t = Date.UTC(y, m - 1, d); if (!Number.isFinite(t)) return false; const x = new Date(t); return x.getUTCFullYear() === y && x.getUTCMonth() === m - 1 && x.getUTCDate() === d; };
 export const validDay = (s) => DAY.test(String(s)) && realDay(...String(s).split('-').map(Number));
 export const validPartialDate = (s) => {
@@ -325,15 +329,22 @@ function sourceProblems(list, at, p, { required = true } = {}) {
   if (!list || !list.length) { if (required) p(`${at}: SOURCES needs at least one source`); return; }
   list.forEach((s, i) => {
     const sa = `${at} source ${i + 1}`;
-    if (!s || typeof s !== 'object' || Array.isArray(s)) { p(`${sa}: must be an object`); return; }
+    if (!isObject(s)) { p(`${sa}: must be an object`); return; }
     const keys = ['url', 'title', 'publisher', 'published_at', 'locator', 'checked_at', 'claim_scope'];
     for (const k of Object.keys(s)) if (!keys.includes(k)) p(`${sa}: unknown key ${k}`);
     if (!safeUrl(s.url)) p(`${sa}: url must be https without credentials or referral parameters`);
-    for (const k of ['title', 'publisher', 'locator', 'claim_scope']) if (!text(s[k])) p(`${sa}: ${k} is required`);
-    if (s.published_at !== null && s.published_at !== undefined && !validPartialDate(s.published_at)) p(`${sa}: published_at must be a real YYYY, YYYY-MM or YYYY-MM-DD, or null`);
-    if (!validDay(s.checked_at)) p(`${sa}: checked_at must be a real YYYY-MM-DD`);
+    for (const k of ['title', 'publisher', 'locator', 'claim_scope']) if (!str(s[k])) p(`${sa}: ${k} is required`);
+    if (s.published_at !== null && s.published_at !== undefined && (typeof s.published_at !== 'string' || !validPartialDate(s.published_at))) p(`${sa}: published_at must be a real YYYY, YYYY-MM or YYYY-MM-DD, or null`);
+    if (typeof s.checked_at !== 'string' || !validDay(s.checked_at)) p(`${sa}: checked_at must be a real YYYY-MM-DD`);
   });
 }
+// A nested list that may be missing; anything else than an array is a reported problem, read as empty (never iterated).
+const listOf = (v, name, p) => {
+  if (v === undefined || v === null) return [];
+  if (!Array.isArray(v)) { p(`${name} must be a JSON list`); return []; }
+  return v;
+};
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const strings = (list, at, name, p, { min = 0 } = {}) => {
   if (list === null) { if (min) p(`${at}: ${name} is required`); return; }
   if (list.length < min) p(`${at}: ${name} needs at least ${min} value${min === 1 ? '' : 's'}`);
@@ -405,10 +416,10 @@ export function otherRobotsProblems(tabs, { countries = null } = {}) {
     strings(r.capabilities, a, 'CAPABILITIES', p);
     strings(r.requirements, a, 'REQUIREMENTS', p);
     for (const [i, t] of (r.commercial_terms ?? []).entries()) {
-      if (!t || typeof t !== 'object' || Array.isArray(t)) { p(`COMMERCIAL TERMS ${i + 1} must be an object {terms, as_of, source_url}`); continue; }
+      if (!isObject(t)) { p(`COMMERCIAL TERMS ${i + 1} must be an object {terms, as_of, source_url}`); continue; }
       for (const k of Object.keys(t)) if (!['terms', 'as_of', 'source_url'].includes(k)) p(`COMMERCIAL TERMS ${i + 1}: unknown key ${k}`);
-      if (!text(t.terms)) p(`COMMERCIAL TERMS ${i + 1}: terms is required`);
-      if (!validPartialDate(t.as_of)) p(`COMMERCIAL TERMS ${i + 1}: as_of must be a real date (terms are dated)`);
+      if (!str(t.terms)) p(`COMMERCIAL TERMS ${i + 1}: terms is required`);
+      if (typeof t.as_of !== 'string' || !validPartialDate(t.as_of)) p(`COMMERCIAL TERMS ${i + 1}: as_of must be a real date (terms are dated)`);
       if (!safeUrl(t.source_url)) p(`COMMERCIAL TERMS ${i + 1}: source_url must be https`);
     }
     const hr = r.humanoid_relationship;
@@ -416,12 +427,25 @@ export function otherRobotsProblems(tabs, { countries = null } = {}) {
     else {
       for (const k of Object.keys(hr)) if (!['kind', 'note', 'case_ids'].includes(k)) p(`HUMANOID RELATIONSHIP: unknown key ${k}`);
       vocabOne(hr.kind ?? null, HUMANOID_RELATIONSHIP, a, 'HUMANOID RELATIONSHIP kind', p, { required: true });
-      if (hr.kind !== 'none_stated' && !text(hr.note)) p('HUMANOID RELATIONSHIP note is required');
-      if (hr.case_ids !== undefined && !Array.isArray(hr.case_ids)) p('HUMANOID RELATIONSHIP case_ids must be a list');
-      for (const c of hr.case_ids ?? []) if (!pubIds.cases.has(c)) p(`HUMANOID RELATIONSHIP case ${c} is not a published case`);
-      if (hr.kind === 'coexistence_documented' && !(hr.case_ids ?? []).length) p('coexistence_documented needs case_ids of a documented case');
+      if (hr.kind !== 'none_stated' && !str(hr.note)) p('HUMANOID RELATIONSHIP note is required');
+      const caseIds = listOf(hr.case_ids, 'HUMANOID RELATIONSHIP case_ids', p);
+      for (const c of caseIds) if (!pubIds.cases.has(c)) p(`HUMANOID RELATIONSHIP case ${String(c)} is not a published case`);
+      if (hr.kind === 'coexistence_documented') {
+        // Documented coexistence stands only on a published case, in pilot or operation, that documents a humanoid and
+        // names this model. An announcement, a research arrangement or a case of another model never upgrades it.
+        if (!caseIds.length) p('coexistence_documented needs case_ids of a case that documents coexistence with this model');
+        for (const c of caseIds) {
+          const k = ids.cases.get(c);
+          if (!k || k.review_status !== 'published') continue;
+          if (!(Array.isArray(k.model_ids) && k.model_ids.includes(r.model_id))) p(`HUMANOID RELATIONSHIP case ${c} does not name this model in MODEL IDS`);
+          if (k.humanoid_coexistence?.kind !== 'documented') p(`HUMANOID RELATIONSHIP case ${c} does not document coexistence with a humanoid (its kind is ${k.humanoid_coexistence?.kind ?? 'missing'})`);
+          if (!['pilot', 'operation'].includes(k.status)) p(`HUMANOID RELATIONSHIP case ${c} is ${k.status ?? 'without status'}; documented coexistence needs a pilot or an operation`);
+        }
+      }
     }
-    if (r.canonical_catalogue_url && !/^\/(?:humanoids|other-robots|companies)\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.canonical_catalogue_url)) p('CANONICAL CATALOGUE URL must be a site path /humanoids/<slug>/, /other-robots/<slug>/ or /companies/<slug>/');
+    // A page that already IS this model: a humanoid catalogue entry or a legacy Other Robots entry. A maker's or company
+    // page is never a model page (LEGACY NAME relates a model to such an entry without relabelling it).
+    if (r.canonical_catalogue_url && !/^\/(?:humanoids|other-robots)\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.canonical_catalogue_url)) p('CANONICAL CATALOGUE URL must be a site path /humanoids/<slug>/ or /other-robots/<slug>/ that already is this model');
     if (r.official_url && !safeUrl(r.official_url)) p('OFFICIAL URL must be https without credentials or referral parameters');
     sourceProblems(r.sources, a, p);
   }
@@ -449,8 +473,8 @@ export function otherRobotsProblems(tabs, { countries = null } = {}) {
     else {
       for (const k of Object.keys(hc)) if (!['kind', 'note', 'humanoid_path'].includes(k)) p(`HUMANOID COEXISTENCE: unknown key ${k}`);
       vocabOne(hc.kind ?? null, COEXISTENCE, a, 'HUMANOID COEXISTENCE kind', p, { required: true });
-      if (hc.kind === 'documented' && (!text(hc.note) || !hc.humanoid_path)) p('documented coexistence needs a note and the humanoid_path of the robot');
-      if (hc.humanoid_path && !/^\/humanoids\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(hc.humanoid_path)) p('HUMANOID COEXISTENCE humanoid_path must be /humanoids/<slug>/');
+      if (hc.kind === 'documented' && (!str(hc.note) || !str(hc.humanoid_path))) p('documented coexistence needs a note and the humanoid_path of the robot');
+      if (hc.humanoid_path !== undefined && hc.humanoid_path !== null && !/^\/humanoids\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(hc.humanoid_path)) p('HUMANOID COEXISTENCE humanoid_path must be /humanoids/<slug>/');
       if (hc.kind === 'documented' && r.status === 'unconfirmed') p('an unconfirmed case cannot document coexistence');
     }
     sourceProblems(r.sources, a, p);
@@ -473,9 +497,9 @@ export function otherRobotsProblems(tabs, { countries = null } = {}) {
     if (r.existing_integrator_url && !/^\/companies\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(r.existing_integrator_url)) p('EXISTING INTEGRATOR URL must be a site path /companies/<slug>/');
     if (r.official_url && !safeUrl(r.official_url)) p('OFFICIAL URL must be https without credentials or referral parameters');
     for (const [i, e] of (r.project_evidence ?? []).entries()) {
-      if (!e || typeof e !== 'object' || Array.isArray(e)) { p(`PROJECT EVIDENCE ${i + 1} must be an object {text, case_id, source_url}`); continue; }
+      if (!isObject(e)) { p(`PROJECT EVIDENCE ${i + 1} must be an object {text, case_id, source_url}`); continue; }
       for (const k of Object.keys(e)) if (!['text', 'case_id', 'source_url'].includes(k)) p(`PROJECT EVIDENCE ${i + 1}: unknown key ${k}`);
-      if (!text(e.text)) p(`PROJECT EVIDENCE ${i + 1}: text is required`);
+      if (!str(e.text)) p(`PROJECT EVIDENCE ${i + 1}: text is required`);
       if (e.case_id && !pubIds.cases.has(e.case_id)) p(`PROJECT EVIDENCE ${i + 1}: ${e.case_id} is not a published case`);
       if (!e.case_id && !safeUrl(e.source_url)) p(`PROJECT EVIDENCE ${i + 1}: a case_id or an https source_url is required`);
     }
@@ -510,17 +534,18 @@ export function otherRobotsProblems(tabs, { countries = null } = {}) {
     if (!(r.steps ?? []).length) p('STEPS needs at least one step');
     for (const [i, s] of (r.steps ?? []).entries()) {
       const sa = `STEP ${i + 1}`;
-      if (!s || typeof s !== 'object' || Array.isArray(s)) { p(`${sa} must be an object`); continue; }
+      if (!isObject(s)) { p(`${sa} must be an object`); continue; }
       for (const k of Object.keys(s)) if (!['task', 'actor', 'handoff', 'exception', 'oversight'].includes(k)) p(`${sa}: unknown key ${k}`);
-      if (!text(s.task)) p(`${sa}: task is required`);
+      if (!str(s.task)) p(`${sa}: task is required`);
       const ac = s.actor;
-      if (!ac || typeof ac !== 'object') { p(`${sa}: actor {kind, label, ref} is required`); continue; }
+      if (!isObject(ac)) { p(`${sa}: actor {kind, label, ref} is required`); continue; }
+      for (const k of Object.keys(ac)) if (!['kind', 'label', 'ref'].includes(k)) p(`${sa}: unknown actor key ${k}`);
       vocabOne(ac.kind ?? null, ACTOR_KINDS, a, `${sa} actor kind`, p, { required: true });
-      if (!text(ac.label)) p(`${sa}: actor label is required`);
+      if (!str(ac.label)) p(`${sa}: actor label is required`);
       if (ac.kind === 'robot_model' && !pubIds.models.has(ac.ref)) p(`${sa}: actor ref ${ac.ref} is not a published model`);
       if (ac.kind === 'robot_family' && !(ac.ref in FAMILIES)) p(`${sa}: actor ref ${ac.ref} is not a family`);
-      if (ac.kind === 'humanoid' && ac.ref && !/^\/humanoids\/[a-z0-9-]+\/$/.test(ac.ref)) p(`${sa}: a humanoid actor ref is /humanoids/<slug>/ or empty`);
-      for (const k of ['handoff', 'exception', 'oversight']) if (s[k] !== undefined && s[k] !== null && !text(s[k])) p(`${sa}: ${k} is empty; use null`);
+      if (ac.kind === 'humanoid' && ac.ref !== undefined && ac.ref !== null && ac.ref !== '' && !/^\/humanoids\/[a-z0-9-]+\/$/.test(ac.ref)) p(`${sa}: a humanoid actor ref is /humanoids/<slug>/ or empty`);
+      for (const k of ['handoff', 'exception', 'oversight']) if (s[k] !== undefined && s[k] !== null && !str(s[k])) p(`${sa}: ${k} is empty; use null`);
     }
     strings(r.exceptions, a, 'EXCEPTIONS', p, { min: 1 });
     vocabList(r.readiness, READINESS, a, 'READINESS', p, { min: 1 });
@@ -559,4 +584,45 @@ export function placeNames({ COUNTRY_GEO, REGIONS }, { COUNTRY_KEYS }) {
   for (const label of Object.values(REGIONS)) out.add(label.toLowerCase());
   out.add('turkey');
   return out;
+}
+
+// ---- Public snapshot (data/other-robots/atlas.json).
+export const SNAPSHOT_KEYS = Object.freeze(['families', 'models', 'cases', 'providers', 'links', 'scenarios']);
+const canonical = (v) => JSON.stringify(v);
+export const contentHash = (content) => createHash('sha256').update(canonical(content)).digest('hex');
+
+// The published records in workbook order, with the content hash and counts. exportedAt is the workbook export time.
+export function buildOtherRobotsSnapshot(tabs, { exportedAt }) {
+  const pub = publicOtherRobots(tabs);
+  const content = Object.fromEntries(SNAPSHOT_KEYS.map((k) => [k, pub[k]]));
+  return {
+    title: 'Other Robots atlas',
+    note: 'Reviewed research of the six optional master tabs (contract version 1, server/src/other-robots/atlas.js), published rows only. Records are claims as their sources state them, not verified facts; unknown values are null. Generated by tools/export-other-robots.mjs; never edited by hand.',
+    version: VERSION,
+    exported_at: exportedAt,
+    tabs: Object.values(TABS),
+    content_sha256: contentHash(content),
+    counts: Object.fromEntries(SNAPSHOT_KEYS.map((k) => [k, content[k].length])),
+    ...content,
+  };
+}
+
+// Rebuild sheet-like rows from snapshot records, so the snapshot is validated by the same rules as the workbook.
+export function tabsFromSnapshot(snap) {
+  return Object.fromEntries(SNAPSHOT_KEYS.map((k) => [k, (snap[k] ?? []).map((r, i) => ({ sheet_row: i + 2, ...r, review_status: 'published' }))]));
+}
+
+export function snapshotProblems(snap, opts = {}) {
+  if (!snap || snap.version !== VERSION || SNAPSHOT_KEYS.some((k) => !Array.isArray(snap[k]))) return [`snapshot shape is not version ${VERSION}`];
+  if (Number.isNaN(Date.parse(snap.exported_at))) return ['exported_at is not a date'];
+  const problems = [];
+  for (const k of SNAPSHOT_KEYS) {
+    const want = HEADERS[k].filter((h) => h !== 'REVIEW STATUS').map(field);
+    for (const r of snap[k]) if (Object.keys(r).join('|') !== want.join('|')) { problems.push(`${k} ${r[ID_FIELD[k]] ?? '?'}: fields differ from the contract`); break; }
+  }
+  const tabs = tabsFromSnapshot(snap);
+  problems.push(...otherRobotsProblems(tabs, opts));
+  const again = buildOtherRobotsSnapshot(tabs, { exportedAt: snap.exported_at });
+  if (canonical(again) !== canonical(snap)) problems.push('snapshot differs from the one its own records produce (hand edits, extra fields or a stale hash)');
+  return problems;
 }

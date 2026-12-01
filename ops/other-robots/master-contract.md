@@ -40,12 +40,12 @@ Each tab follows these rules:
 | ENVIRONMENTS | JSON list | environment keys |
 | CONTROL MODE | text | one control key, or empty |
 | HUMAN ASSISTANCE | text | as the source states it, or empty |
-| CAPABILITIES | JSON list | short demonstrated capabilities, as sources state them |
-| AVAILABILITY | text | one availability key, or empty |
+| CAPABILITIES | JSON list | short capability statements attributed to their source: a maker statement or a demonstrated result as the source reports it; never a blanket verified demonstration |
+| AVAILABILITY | text | one availability key as of the source date, or empty; never inferred |
 | COMMERCIAL TERMS | JSON list | `{"terms", "as_of", "source_url"}`; every term is dated |
 | REQUIREMENTS | JSON list | integration and site requirements stated by sources |
-| HUMANOID RELATIONSHIP | JSON object | `{"kind", "note", "case_ids"}`; kind from the list below; `coexistence_documented` needs `case_ids` |
-| CANONICAL CATALOGUE URL | text | an existing page that already is this model: `/humanoids/<slug>/`, `/other-robots/<slug>/` or `/companies/<slug>/` |
+| HUMANOID RELATIONSHIP | JSON object | `{"kind", "note", "case_ids"}`; kind from the list below. `coexistence_documented` needs `case_ids` of published cases in pilot or operation that name this model and whose HUMANOID COEXISTENCE kind is `documented`; an announcement, a research arrangement or a case of another model never upgrades it |
+| CANONICAL CATALOGUE URL | text | an existing page that already is this model: `/humanoids/<slug>/` or `/other-robots/<slug>/` (a maker or company page is never a model page) |
 | LEGACY NAME | text | exact NAME of a legacy Other Robots entry related to this model (often its maker) |
 | OFFICIAL URL | text | https maker page, or empty |
 | SOURCES | JSON list | at least one source object |
@@ -80,7 +80,7 @@ Each tab follows these rules:
 |---|---|---|
 | PROVIDER ID | text | `OR-P-…`; unique |
 | NAME | text | required |
-| ROLES | JSON list | role keys |
+| ROLES | JSON list | role keys, as the provider's sources state them |
 | FAMILIES | JSON list | at least one family id |
 | PLATFORMS | JSON list | published `OR-M-` ids that sources show this provider supplies or supports; never inferred |
 | TASKS | JSON list | task keys |
