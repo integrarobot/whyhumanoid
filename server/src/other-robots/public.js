@@ -21,7 +21,9 @@ export async function readPublicOtherRobots(fetchPublic, { timeoutMs = ATLAS_TIM
     const response = await fetchPublic(OTHER_ROBOTS_PATH, {
       signal: controller.signal,
       headers: { accept: 'application/json', 'cache-control': 'no-cache' },
-      redirect: 'error',
+      // The deployed 2026-11-13 runtime does not support redirect:'error'. Manual never follows a redirect;
+      // the strict 200 check below rejects every redirect response before reading its body.
+      redirect: 'manual',
     });
     controller.signal.throwIfAborted();
     if (!response.ok || response.status !== 200 || !response.headers.get('content-type')?.toLowerCase().includes('application/json')) throw new Error('invalid upstream response');
