@@ -85,7 +85,8 @@ for (const width of [320, 390, 768, 1440]) {
   await p.keyboard.press('Enter');
   check(await p.locator('#results details[data-orf-group="models"]').evaluate((d) => d.open), 'keyboard: Enter on a group summary opens it');
   await p.keyboard.press('Enter');
-  for (const t of ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn']) {
+  check(JSON.stringify(await p.locator('[data-orf-pick]').evaluateAll((a) => a.map((x) => x.getAttribute('data-orf-pick')))) === JSON.stringify(m.tasks), `landing: the task tiles are the published tasks (${m.tasks.join(', ')})`);
+  for (const t of m.tasks) {
     await p.locator(`[data-orf-pick="${t}"]`).click();
     const want = { models: m.models.filter((x) => x.tasks.includes(t)).length, cases: m.cases.filter((c) => c.task === t).length, providers: m.providers.filter((x) => m.tasksOfProvider(x).includes(t)).length };
     const got = { models: await visible('models'), cases: await visible('cases'), providers: await visible('providers') };
@@ -95,7 +96,7 @@ for (const width of [320, 390, 768, 1440]) {
     for (const g of ['models', 'cases', 'providers']) check(await p.locator(`#results [data-orf-group="${g}"] [data-orf-empty]`).isVisible() === (want[g] === 0), `task ${t} ${g}: empty state ${want[g] === 0 ? 'shown' : 'hidden'}`);
   }
   // A task + family pair with no model shows the empty state; reset restores everything.
-  const pair = (() => { for (const t of Object.keys({ transport: 1, manipulate: 1, clean: 1, inspect: 1, deliver: 1, learn: 1 })) for (const f of m.families) if (!m.models.some((x) => x.tasks.includes(t) && x.families.includes(f.id))) return [t, f.id]; return null; })();
+  const pair = (() => { for (const t of m.tasks) for (const f of m.families) if (!m.models.some((x) => x.tasks.includes(t) && x.families.includes(f.id))) return [t, f.id]; return null; })();
   if (pair) {
     await p.selectOption('#results [data-orf-task]', pair[0]);
     await p.selectOption('#results [data-orf-family]', pair[1]);
@@ -125,7 +126,11 @@ for (const width of [320, 390, 768, 1440]) {
   // Home: Explore by task opens the filtered results.
   await p.goto(`${base}/`, { waitUntil: 'load' });
   const homeLinks = await p.locator('#explore-by-task a[href^="/other-robots/?task="]').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
-  check(homeLinks.length >= 1 && homeLinks.length <= 6, `home Explore by task has ${homeLinks.length} task links`);
+  // The home tiles are the published tasks with a model or a case (build-site), in vocabulary order; the six earlier
+  // task addresses stay as they were.
+  const homeWant = m.tasks.filter((t) => m.models.some((x) => x.tasks.includes(t)) || m.cases.some((c) => c.task === t)).map((t) => `/other-robots/?task=${t}#results`);
+  check(JSON.stringify(homeLinks) === JSON.stringify(homeWant), `home Explore by task has the ${homeWant.length} published task links (${homeLinks.length} shown)`);
+  for (const t of ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn']) if (m.models.some((x) => x.tasks.includes(t)) || m.cases.some((c) => c.task === t)) check(homeLinks.includes(`/other-robots/?task=${t}#results`), `home keeps the ${t} task address`);
   for (const h of homeLinks) {
     const t = new URL(h, base).searchParams.get('task');
     const n = m.models.filter((x) => x.tasks.includes(t)).length + m.cases.filter((c) => c.task === t).length;

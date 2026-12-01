@@ -108,10 +108,10 @@ Each tab follows these rules:
 | LIMITATIONS | text | required |
 | REVIEW STATUS | text | as above |
 
-### Other Robot Families (8 columns, the six family ids)
+### Other Robot Families (8 columns, one row per family id)
 
 The columns are FAMILY ID, TITLE, OVERVIEW, USE CASES (JSON list), HUMANOID QUESTION, REQUIREMENTS (JSON list),
-LIMITATIONS and REVIEW STATUS. All six families must be published.
+LIMITATIONS and REVIEW STATUS. The six phase-1 families must always be published. A family added to the vocabulary later (`underwater-robots`, 1 Dec 2026) is published once its reviewed row exists, and it must exist as soon as any published record names it.
 
 ### Other Robot Scenarios (13 columns, `OR-S-`)
 
@@ -145,14 +145,16 @@ LIMITATIONS and REVIEW STATUS. All six families must be published.
 ## Vocabularies (keys)
 
 - **Families:** `transport-logistics`, `arms-workcells`, `mobile-manipulators`, `service-robots`,
-  `legged-inspection`, `drones-delivery`.
-- **Tasks:** `transport`, `manipulate`, `clean`, `inspect`, `deliver`, `learn`.
+  `legged-inspection`, `drones-delivery`; and, since 1 Dec 2026, `underwater-robots` for teleoperated underwater vehicles.
+- **Tasks:** `transport`, `manipulate`, `clean`, `inspect`, `deliver`, `learn`, `interact` (added 1 Dec 2026,
+  reader label "Guide and interact": greeting, guiding and answering people). The six earlier IDs and their links do
+  not change.
 - **Architecture:** `fixed_arm`, `cartesian_gantry`, `wheeled_base`, `tracked_base`, `wheeled_base_with_arm`,
-  `legged`, `legged_with_arm`, `aerial`, `fixed_installation`, `modular_kit`.
+  `legged`, `legged_with_arm`, `aerial`, `underwater_rov`, `fixed_installation`, `modular_kit`.
 - **Purposes:** `commercial`, `industrial`, `research`, `education`, `consumer`.
 - **Environments:** `warehouse`, `factory`, `hospital`, `hospitality`, `retail`, `office`, `home`,
   `outdoor_urban`, `outdoor_industrial`, `energy_utilities`, `agriculture`, `construction`, `laboratory`,
-  `classroom`.
+  `classroom`, `underwater`.
 - **Control:** `autonomous`, `supervised_autonomy`, `shared_control`, `teleoperated`, `preprogrammed`.
 - **Availability:** `commercially_available`, `limited_or_pilot`, `in_development`, `research_platform`,
   `discontinued`.

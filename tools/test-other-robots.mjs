@@ -181,3 +181,59 @@ test('documented coexistence without an exact catalogue generation keeps the pat
   // An exact path must still be a current humanoid page.
   has(edit((r) => { r.cases[2]['HUMANOID COEXISTENCE'] = J({ kind: 'documented', note: 'x', humanoid_path: '/humanoids/nearby-generation/' }); }), /is not a current humanoid page/);
 });
+
+test('underwater ROVs (1 Dec 2026): a later family is optional until a record names it; its vocabulary is reviewed', () => {
+  // The current package has no underwater family row and stays valid.
+  assert.deepEqual(problemsOf(syntheticRows()), []);
+  // A model in the underwater family needs that family's reviewed row.
+  const rov = (r) => r.models.push({ 'MODEL ID': 'OR-M-ROV', NAME: 'Synthetic ROV', MANUFACTURER: 'Example Subsea', FAMILIES: J(['underwater-robots']), ARCHITECTURE: 'underwater_rov', ENVIRONMENTS: J(['underwater']), 'CONTROL MODE': 'teleoperated', TASKS: J(['inspect']), 'HUMANOID RELATIONSHIP': J({ kind: 'none_stated' }), SOURCES: J([SRC]), LIMITATIONS: 'Synthetic.' });
+  has(edit(rov), /family underwater-robots is named by a published record but is missing or not published/);
+  assert.deepEqual(edit((r) => { rov(r); r.families.push({ 'FAMILY ID': 'underwater-robots', TITLE: 'Underwater Robots', OVERVIEW: 'Synthetic.', 'USE CASES': J(['Synthetic']), 'HUMANOID QUESTION': 'Synthetic.', REQUIREMENTS: '[]', LIMITATIONS: 'Synthetic.' }); }), []);
+  has(edit((r) => { rov(r); r.models.at(-1).ARCHITECTURE = 'submarine'; }), /unknown ARCHITECTURE "submarine"/);
+});
+
+test('task interact (1 Dec 2026): added after the six earlier tasks, whose ids and links stay valid', async () => {
+  const { TASKS } = await import('../server/src/other-robots/atlas.js');
+  const { homeTasks } = await import('./other-robots-view.mjs');
+  assert.deepEqual(Object.keys(TASKS), ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn', 'interact']);
+  assert.equal(TASKS.interact, 'Guide and interact');
+  const six = ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn'];
+  // Without a published record naming it, the new task is not offered; the six earlier tasks always are.
+  const before = homeTasks({ models: [], cases: [], providers: [] });
+  assert.deepEqual(before.map((x) => x.key), six);
+  for (const t of six) assert.equal(before.find((x) => x.key === t).href, `/other-robots/?task=${t}#results`);
+  const tiles = homeTasks({ models: [{ tasks: ['interact'] }], cases: [], providers: [] });
+  assert.deepEqual(tiles.map((x) => x.key), [...six, 'interact']);
+  const interact = tiles.find((x) => x.key === 'interact');
+  assert.equal(interact.href, '/other-robots/?task=interact#results');
+  assert.equal(interact.models, 1);
+  assert.equal(interact.label, 'Guide and interact');
+  assert.ok(interact.text && !/undefined/.test(interact.text));
+  // A model can name it, and an unknown task still fails.
+  const ok = edit((r) => { r.models[1].TASKS = J(['interact']); });
+  assert.ok(!ok.some((x) => /TASKS/.test(x)), ok.join('\n'));
+  has(edit((r) => { r.models[1].TASKS = J(['greet']); }), /unknown TASKS value "greet"/);
+});
+
+
+test('rendering follows the published data: a published ROV family and an interact model appear with their counts', async () => {
+  const { otherRobotsModel, renderLanding } = await import('./other-robots-view.mjs');
+  const fam = { 'FAMILY ID': 'underwater-robots', TITLE: 'Underwater Robots', OVERVIEW: 'Synthetic.', 'USE CASES': J(['Synthetic']), 'HUMANOID QUESTION': 'Synthetic.', REQUIREMENTS: '[]', LIMITATIONS: 'Synthetic.' };
+  const render = (fn) => {
+    const rows = syntheticRows(); fn(rows);
+    const snap = otherRobotsFromExport(workbookOf(rows), { exportedAt: '2026-12-01T12:00:00.000Z', refs });
+    return renderLanding(otherRobotsModel(snap), { legacyCounts: {}, head: '' });
+  };
+  const base = render(() => {});
+  assert.match(base, /<h2>Six families<\/h2>/);
+  assert.ok(!base.includes('underwater-robots') && !base.includes('data-orf-pick="interact"') && !base.includes('value="interact"'));
+  const html = render((r) => {
+    r.families.push(fam);
+    r.models.push({ ...r.models[1], 'MODEL ID': 'OR-M-ROV', NAME: 'Synthetic ROV', FAMILIES: J(['underwater-robots']), ARCHITECTURE: 'underwater_rov', ENVIRONMENTS: J(['underwater']), TASKS: J(['inspect']) });
+    r.models.push({ ...r.models[1], 'MODEL ID': 'OR-M-GUIDE', NAME: 'Synthetic guide', TASKS: J(['interact']) });
+  });
+  assert.match(html, /<h2>Seven families<\/h2>/);
+  assert.match(html, /<option value="underwater-robots">Underwater Robots<\/option>/);
+  assert.match(html, /data-orf-pick="interact"><span class="orx-task-t">Guide and interact<\/span><span class="orx-task-d">[^<]+<\/span><span class="orx-task-n">1 model · 0 cases<\/span>/);
+  assert.match(html, /<option value="interact">Guide and interact<\/option>/);
+});

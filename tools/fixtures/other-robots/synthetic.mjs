@@ -2,7 +2,7 @@
 // points to example.org: these rows are never exported, written to data/ or published. The real content comes only
 // from the master tabs through tools/export-other-robots.mjs.
 
-import { FAMILIES, HEADERS, TABS } from '../../../server/src/other-robots/atlas.js';
+import { CORE_FAMILIES, FAMILIES, HEADERS, TABS } from '../../../server/src/other-robots/atlas.js';
 
 export const SRC = Object.freeze({ url: 'https://example.org/source', title: 'Synthetic source', publisher: 'Example', published_at: '2025-06', locator: 'Section 1', checked_at: '2026-12-01', claim_scope: 'Synthetic test claim' });
 const J = (v) => JSON.stringify(v);
@@ -10,7 +10,7 @@ const J = (v) => JSON.stringify(v);
 // Rows keyed by column, per tab; review status published unless given.
 export function syntheticRows() {
   return {
-    families: Object.keys(FAMILIES).map((id) => ({ 'FAMILY ID': id, TITLE: FAMILIES[id], OVERVIEW: `Synthetic overview of ${id}.`, 'USE CASES': J(['Synthetic use case']), 'HUMANOID QUESTION': 'Synthetic question.', REQUIREMENTS: J(['Synthetic requirement']), LIMITATIONS: 'Synthetic limitation.' })),
+    families: CORE_FAMILIES.map((id) => ({ 'FAMILY ID': id, TITLE: FAMILIES[id], OVERVIEW: `Synthetic overview of ${id}.`, 'USE CASES': J(['Synthetic use case']), 'HUMANOID QUESTION': 'Synthetic question.', REQUIREMENTS: J(['Synthetic requirement']), LIMITATIONS: 'Synthetic limitation.' })),
     models: [
       { 'MODEL ID': 'OR-M-001', NAME: 'Synthetic Mover', VERSION: 'A', MANUFACTURER: 'Example Robotics', FAMILIES: J(['transport-logistics']), ARCHITECTURE: 'wheeled_base', PURPOSES: J(['commercial']), TASKS: J(['transport']), ENVIRONMENTS: J(['warehouse']), 'CONTROL MODE': 'supervised_autonomy', CAPABILITIES: J(['Moves totes between stations (maker statement)']), AVAILABILITY: 'commercially_available', 'COMMERCIAL TERMS': J([{ terms: 'Lease on request', as_of: '2026-11', source_url: 'https://example.org/terms' }]), REQUIREMENTS: J(['Marked routes']), 'HUMANOID RELATIONSHIP': J({ kind: 'coexistence_documented', note: 'Worked next to a humanoid in OR-C-001.', case_ids: ['OR-C-001'] }), 'OFFICIAL URL': 'https://example.org/mover', SOURCES: J([SRC]), LIMITATIONS: 'Synthetic.' },
       { 'MODEL ID': 'OR-M-002', NAME: 'Synthetic Arm', MANUFACTURER: 'Example Arms', FAMILIES: J(['arms-workcells', 'mobile-manipulators']), ARCHITECTURE: 'fixed_arm', TASKS: J(['manipulate']), 'HUMANOID RELATIONSHIP': J({ kind: 'alternative_for_task', note: 'Picks parts a humanoid could also pick.' }), SOURCES: J([SRC]), LIMITATIONS: 'Synthetic.' },
