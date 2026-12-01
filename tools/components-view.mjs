@@ -151,15 +151,16 @@ export const EXPLORER_AREAS = Object.freeze([
 
 // An original, schematic humanoid: one shape group per area. Pointer and touch select an area; the labelled HTML
 // buttons beside it are the keyboard and screen-reader controls, so the drawing itself takes no focus.
-// A full-size biped in the proportions of an industrial humanoid (27 Nov 2026, Javier's reference): a broad torso with
-// an integrated top sensor instead of a head, round shoulder and hip joints, articulated limbs and complete feet. Original
-// drawing; it depicts no particular robot and no bill of materials. Zones (.hx-z) are the clickable functional areas.
+// Our illustration of Wandercraft's Calvin (27 Nov 2026, Javier's reference; named so on 1 Dec 2026): a broad torso with
+// an integrated top sensor instead of a head, round shoulder and hip joints, articulated limbs and complete feet. Not
+// Wandercraft's CAD and no bill of materials; the 3D anatomy (assets/anatomy-calvin.js) and the Simulators lab use the
+// same contours. Zones (.hx-z) are the clickable functional areas.
 const side = (f) => f(1) + f(-1);
 const mx = (x, s) => (s === 1 ? x : 240 - x);
 // A polygon given by its left-side points, mirrored for the right side when s = -1.
 const poly = (pts, s, cls = '') => `<polygon${cls ? ` class="${cls}"` : ''} points="${pts.map(([x, y]) => `${mx(x, s)},${y}`).join(' ')}"/>`;
 const explorerSvg = () => `<svg class="hx-fig" viewBox="0 0 240 430" role="img" aria-labelledby="hx-fig-t" focusable="false">
-<title id="hx-fig-t">Schematic full-size humanoid marking five functional areas: perception at the top sensor, manipulation and touch at the hands, motion and feedback at the joints, onboard compute in the upper chest and energy in the lower torso</title>
+<title id="hx-fig-t">Illustration based on Wandercraft's Calvin marking five functional areas: perception at the top sensor, manipulation and touch at the hands, motion and feedback at the joints, onboard compute in the upper chest and energy in the lower torso</title>
 <defs><linearGradient id="hx-sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="hx-s0"/><stop offset=".55" class="hx-s1"/><stop offset="1" class="hx-s2"/></linearGradient></defs>
 <g class="hx-body" aria-hidden="true">
 <path d="M48 50 Q50 32 72 30 L168 30 Q190 32 192 50 L190 70 Q176 80 160 80 L80 80 Q64 80 50 70 Z"/>

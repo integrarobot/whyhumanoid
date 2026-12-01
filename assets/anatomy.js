@@ -1,6 +1,8 @@
 // Anatomy of a humanoid (/components/#anatomy, tools/anatomy-view.mjs). A 3D whole body and an enlarged rotary joint,
-// drawn with the locally hosted three.js (MIT, /simulators/assets/vendor/three/). Original, generic presentation
-// geometry: no particular robot, no dimensions, no bill of materials, no gear ratio or other figure.
+// drawn with the locally hosted three.js (MIT, /simulators/assets/vendor/three/). The body's exterior is our illustration
+// of Wandercraft's Calvin (assets/anatomy-calvin.js: the explorer drawing, as in the Simulators lab), not Wandercraft's
+// CAD. The frame and modules inside it and the enlarged joint are generic teaching drawings, not Calvin's hardware: no
+// dimensions, no bill of materials, no gear ratio or other figure.
 //
 // The HTML already holds every area and part, their links and explanations, and two 2D drawings; this module adds
 // the 3D view and keeps the controls in sync. If WebGL is missing or lost, the 2D drawings stay, the status says the
@@ -430,10 +432,13 @@ function buildScene(THREE, canvas, calvin) {
     }
     return p;
   }
+  // The label sits above its anchor; the sensor's is lifted so the label does not cover the sensor itself.
+  const LABEL_LIFT = { perception: 0.05 };
   function placeLabel() {
     const sel = selected();
     const p = anchorPoint(sel);
     if (!p) { label.hidden = true; return; }
+    if (LABEL_LIFT[sel]) p.y += LABEL_LIFT[sel];
     p.project(camera);
     const w = canvas.clientWidth; const h = canvas.clientHeight;
     const x = (p.x * 0.5 + 0.5) * w; const y = (-p.y * 0.5 + 0.5) * h;

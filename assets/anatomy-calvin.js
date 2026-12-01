@@ -57,8 +57,10 @@ export const CALVIN = Object.freeze({
     ankle: { at: [92, 392], r: 6 },
     foot: [[70, 398], [112, 398], [116, 410], [68, 410]],
   },
-  // Front-to-back extrusions of the Simulators illustration (its units); feet reach forward.
-  depths: { torso: 0.15, waist: 0.12, pelvis: 0.19, shoulder: 0.16, upperArm: 0.11, elbow: 0.113, forearm: 0.095, hand: 0.1, hip: 0.17, thigh: 0.135, knee: 0.126, shin: 0.1, ankle: 0.105, foot: 0.2, footForward: 0.043 },
+  // Front-to-back extrusions, in the Simulators illustration's units, with two changes for this view: the hip discs are
+  // deeper than the pelvis band, so they sit in front of it as the drawing puts the hip circles on top of the band; and
+  // the feet keep the drawing's low profile (its 12-unit height) with a shallower block that still reaches forward.
+  depths: { torso: 0.15, waist: 0.12, pelvis: 0.19, shoulder: 0.16, upperArm: 0.11, elbow: 0.113, forearm: 0.095, hand: 0.1, hip: 0.215, thigh: 0.135, knee: 0.126, shin: 0.1, ankle: 0.105, foot: 0.1, footForward: 0.025 },
 });
 
 // Where each functional area is anchored and picked on the exterior (drawing units), on the robot's left side for the
