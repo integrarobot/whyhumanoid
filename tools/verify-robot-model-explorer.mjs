@@ -4,7 +4,7 @@
 //   add --live to also drive CodePawl's real hosted viewer (needs Hugging Face and its CDNs), --shots <dir> for screenshots
 // First-party checks run against a stub of the viewer host (routed in the browser), so they need no network. The
 // explorer is shown directly (Javier, 1 Dec 2026): the iframe loads without a click as the block nears the viewport,
-// with the full collection by default and the exact model for an allowlisted ?model= id. Covered: no initial gate, no
+// with Unitree H2 by default (Javier, 1 Dec 2026) and the exact model for an allowlisted ?model= id. Covered: no initial gate, no
 // page jump or focus move, the deadline starting only when loading starts (a visitor who stays at the top past it and
 // then scrolls still gets the viewer), model changes, Hide and Show, failures (abort, HTTP 503, no answer) with the
 // unavailable state and Try again, a late probe that never revives a removed frame, no-JS reading, robot page entry
@@ -75,7 +75,7 @@ async function watch(ctx, mode) {
 const opened = (p, t = 15000) => p.waitForFunction(() => document.querySelector('[data-rme]').dataset.rmeState === 'opened', null, { timeout: t }).catch(() => {});
 const frameSrc = (p) => p.locator(SEL.frame).getAttribute('src');
 
-// 1. Each width, stub viewer: shown directly, default collection and exact deep links, model change, Hide and Show,
+// 1. Each width, stub viewer: shown directly, default H2 and exact deep links, model change, Browse all, Hide and Show,
 // no page jump or focus move, no overflow (also with the credits table open).
 for (const [width, height] of WIDTHS) {
   const ctx = await newContext(width, height);
@@ -95,13 +95,17 @@ for (const [width, height] of WIDTHS) {
   await p.locator('#robot-explorer').scrollIntoViewIfNeeded();
   await opened(p);
   check(await state(p) === 'opened', `${width}: viewer loads with no click when the block is reached`);
-  check(await frameSrc(p) === VIEWER, `${width}: default is the full collection (no hash)`);
-  check(/Robot model explorer: all models/.test(await p.locator(SEL.frame).getAttribute('title') ?? ''), `${width}: meaningful iframe title`);
+  check(await frameSrc(p) === `${VIEWER}#unitree_h2`, `${width}: default is Unitree H2 (#unitree_h2)`);
+  check(await p.locator(SEL.select).inputValue() === 'unitree_h2', `${width}: selector shows Unitree H2 on entry`);
+  check(await p.frameLocator(SEL.frame).locator('#h').textContent().catch(() => null) === '#unitree_h2', `${width}: the viewer document sees #unitree_h2`);
+  check(await p.locator('[data-rme-full]').first().getAttribute('href') === `${VIEWER}#unitree_h2`, `${width}: new-tab link opens H2 on entry`);
+  check(await p.locator('[data-rme-hint]').isHidden(), `${width}: no hint on plain entry`);
+  check(/Robot model explorer: Unitree H2/.test(await p.locator(SEL.frame).getAttribute('title') ?? ''), `${width}: meaningful iframe title`);
   check(await p.locator(SEL.frame).getAttribute('sandbox') === 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads', `${width}: sandbox attribute`);
   const fb = await p.locator(SEL.frame).boundingBox();
   check(fb && fb.height >= Math.min(width < 768 ? 0.69 * height : 640, 900) - 1, `${width}: frame is tall enough (${fb && Math.round(fb.height)}px)`);
   check(fb && fb.x >= 0 && fb.x + fb.width <= width + 0.5, `${width}: iframe fits the viewport`);
-  check(/Explorer page opened for all models\. If no model appears, open it on Hugging Face\./.test(await p.locator(SEL.msg).textContent()), `${width}: honest opened message`);
+  check(/Explorer page opened for Unitree H2\. If no model appears, open it on Hugging Face\./.test(await p.locator(SEL.msg).textContent()), `${width}: honest opened message`);
   check(await p.locator(`a[href="${data.viewer.space}"]`).first().isVisible(), `${width}: Open on Hugging Face link visible`);
   check(await overflow(p) <= 0, `${width}: no page horizontal overflow with the explorer shown`);
   await p.locator('.rme-list summary').click();
@@ -113,6 +117,14 @@ for (const [width, height] of WIDTHS) {
   check(await frameSrc(p) === `${VIEWER}#unitree_r1`, `${width}: selection updates the frame to #unitree_r1`);
   check(await p.frameLocator(SEL.frame).locator('#h').textContent().catch(() => null) === '#unitree_r1', `${width}: the viewer document sees #unitree_r1`);
   check(await p.locator('[data-rme-full]').first().getAttribute('href') === `${VIEWER}#unitree_r1`, `${width}: new-tab link follows the selection`);
+  // Browse all still opens the collection, then back to R1.
+  await p.locator(SEL.select).selectOption('');
+  await p.waitForFunction((v) => document.querySelector('[data-rme-frame] iframe')?.src === v, VIEWER, { timeout: 5000 }).catch(() => {});
+  await opened(p);
+  check(await frameSrc(p) === VIEWER && /all models/.test(await p.locator(SEL.msg).textContent()), `${width}: Browse all shows the full collection`);
+  await p.locator(SEL.select).selectOption('unitree_r1');
+  await p.waitForFunction(() => document.querySelector('[data-rme-frame] iframe')?.src.endsWith('#unitree_r1'), null, { timeout: 5000 }).catch(() => {});
+  await opened(p);
   // Hide unloads; Show is needed only after Hide.
   await p.locator(SEL.hide).click();
   check(await p.locator('iframe').count() === 0, `${width}: Hide removes the iframe`);
@@ -140,6 +152,21 @@ for (const [width, height] of WIDTHS) {
   }
 }
 
+// 1a. /simulators/#robot-explorer (no query) is the same default entry: H2, no click, no hint.
+for (const [width, height] of [[390, 844], [1440, 1000]]) {
+  const ctx = await newContext(width, height);
+  await watch(ctx, 'stub');
+  const p = await ctx.newPage();
+  await p.goto(`${base}/simulators/#robot-explorer`, { waitUntil: 'load' });
+  await opened(p);
+  const y0 = await p.evaluate(() => window.scrollY);
+  await p.waitForTimeout(600);
+  check(await state(p) === 'opened' && await frameSrc(p) === `${VIEWER}#unitree_h2` && await p.locator(SEL.select).inputValue() === 'unitree_h2', `${width}: #robot-explorer opens H2 with no click`);
+  check(await p.locator('[data-rme-hint]').isHidden(), `${width}: #robot-explorer no hint`);
+  check(await p.evaluate(() => window.scrollY) === y0 && await p.evaluate(() => document.activeElement === document.body), `${width}: #robot-explorer no scroll or focus change after load`);
+  await ctx.close();
+}
+
 // 1b. A visitor who stays at the top past the 20 s deadline, then scrolls, still gets the viewer: the deadline starts
 // only when loading starts, never at page start.
 {
@@ -152,7 +179,7 @@ for (const [width, height] of WIDTHS) {
   await p.mouse.wheel(0, 100000);
   await p.locator('#robot-explorer').scrollIntoViewIfNeeded();
   await opened(p);
-  check(await state(p) === 'opened' && await frameSrc(p) === VIEWER, 'then scrolling to the block loads the viewer');
+  check(await state(p) === 'opened' && await frameSrc(p) === `${VIEWER}#unitree_h2`, 'then scrolling to the block loads the viewer on H2');
   await ctx.close();
 }
 
@@ -163,9 +190,9 @@ for (const [width, height] of WIDTHS) {
   const p = await ctx.newPage();
   await p.goto(`${base}/simulators/?model=${encodeURIComponent('x"><script>alert(1)</script>')}#robot-explorer`, { waitUntil: 'load' });
   await opened(p);
-  check(await p.locator(SEL.select).inputValue() === '', 'unknown model: nothing selected');
-  check(await p.locator('[data-rme-hint]').isVisible(), 'unknown model: hint shown');
-  check(await frameSrc(p) === VIEWER, 'unknown model: the full collection opens');
+  check(await p.locator(SEL.select).inputValue() === 'unitree_h2', 'unknown model: the default H2 is selected');
+  check(await p.locator('[data-rme-hint]').isVisible() && await p.locator('[data-rme-hint]').textContent() === 'That model is not in the explorer list. Showing Unitree H2.', 'unknown model: hint names what is shown');
+  check(await frameSrc(p) === `${VIEWER}#unitree_h2`, 'unknown model: H2 opens, the id never reaches the viewer');
   check(seen.every((u) => u === VIEWER || u === `${VIEWER}index.html`), `unknown model: no other viewer URL requested (${[...new Set(seen)].join(', ')})`);
   await ctx.close();
 }
@@ -222,7 +249,7 @@ for (const mode of ['abort', 'fail', 'hang']) {
   await p.goto(`${base}/simulators/#robot-explorer`, { waitUntil: 'load' });
   check(await p.locator('#robot-explorer h2').textContent() === 'Robot model explorer', 'no JS: heading readable');
   check(await p.locator(`#robot-explorer a[href="${data.viewer.space}"]`).first().isVisible(), 'no JS: Hugging Face link visible');
-  check(await p.locator(`#robot-explorer a[href="${VIEWER}"]`).first().isVisible(), 'no JS: viewer link visible');
+  check(await p.locator(`#robot-explorer a[href="${VIEWER}#unitree_h2"]`).first().isVisible(), 'no JS: viewer link visible and opens H2');
   check(await p.locator(SEL.stage).isHidden() && await p.locator(SEL.select).isHidden(), 'no JS: controls that need JavaScript hidden');
   check(await p.locator('#robot-explorer .rme-facts li').count() === 5, 'no JS: the five facts are readable');
   check(seen.length === 0 && await overflow(p) <= 0, 'no JS: no viewer request and no overflow');

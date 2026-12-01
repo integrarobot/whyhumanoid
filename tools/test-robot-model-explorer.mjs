@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { EXPECTED, EXPLORER_ANCHOR, REVIEWED_LINKS, SPACE_URL, VIEWER_URL, explorerHref, readExplorer, renderModelExplorer, robotModelExplorerHtml, validateExplorer } from './robot-model-explorer-view.mjs';
+import { DEFAULT_MODEL, EXPECTED, EXPLORER_ANCHOR, REVIEWED_LINKS, SPACE_URL, VIEWER_URL, explorerHref, readExplorer, renderModelExplorer, robotModelExplorerHtml, validateExplorer } from './robot-model-explorer-view.mjs';
 import { buildPages } from './build-pages.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -63,8 +63,15 @@ test('generated block: a first-party card, no iframe in the HTML, allowlisted op
   assert.match(section, /<div class="rme-pick" data-rme-js hidden>/, 'controls that need JavaScript are hidden without it');
   assert.match(section, /<noscript>/);
   assert.ok(section.includes(`<a href="${SPACE_URL}" data-rme-space target="_blank" rel="noopener noreferrer">Open on Hugging Face ↗</a>`));
-  assert.ok(section.includes(`<a href="${VIEWER_URL}" data-rme-full`));
-  const options = [...section.matchAll(/<option value="([^"]*)">/g)].map((m) => m[1]).filter(Boolean);
+  // Default model (Javier, 1 Dec 2026): Unitree H2 itself on entry, never H2-X; the direct viewer links match it.
+  assert.equal(DEFAULT_MODEL, 'unitree_h2');
+  assert.match(section, /data-rme data-rme-viewer="[^"]+" data-rme-default="unitree_h2">/);
+  assert.equal((section.match(new RegExp(`<a href="${VIEWER_URL}#unitree_h2" data-rme-full`, 'g')) ?? []).length, 2, 'both new-tab viewer links open H2');
+  assert.ok(!section.includes(`<a href="${VIEWER_URL}" data-rme-full`), 'no collection-grid fallback link');
+  assert.deepEqual([...section.matchAll(/<option value="([^"]*)" selected>/g)].map((m) => m[1]), ['unitree_h2'], 'H2 is the one preselected option');
+  assert.match(section, /<option value="">Browse all 30 models<\/option>/, 'Browse all is kept');
+  assert.doesNotMatch(section, /unitree_h2_x|h2-x-140/);
+  const options = [...section.matchAll(/<option value="([^"]*)"(?: selected)?>/g)].map((m) => m[1]).filter(Boolean);
   assert.deepEqual(options.sort(), data.models.map((m) => m.id).sort(), 'the select is the allowlist');
   assert.equal((section.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) ?? []).length, 30);
   assert.match(section, /<script type="module" src="\/simulators\/assets\/model-explorer\.js\?v=[0-9a-f]{10}"><\/script>/);
@@ -115,6 +122,9 @@ test('client script: allowlisted hash only, no copied viewer code, no fake contr
   const js = read('simulators/assets/model-explorer.js');
   assert.match(js, /allowed\.has\(id\) \? `\$\{VIEWER\}#\$\{id\}` : VIEWER/, 'only an allowlisted id becomes the hash');
   assert.match(js, /new URLSearchParams\(location\.search\)\.get\('model'\)/);
+  assert.match(js, /const fallback = allowed\.has\(section\.dataset\.rmeDefault\) \? section\.dataset\.rmeDefault : '';/, 'the default comes from the markup and must be allowlisted');
+  assert.match(js, /select\.value = requested !== null && allowed\.has\(requested\) \? requested : fallback;/, 'a valid ?model= overrides the default');
+  assert.match(js, /That model is not in the explorer list\. Showing \$\{fallback \? label\(fallback\) : 'all models'\}\./, 'the unknown-id hint names what is shown');
   assert.doesNotMatch(js, /innerHTML|postMessage|contentWindow|eval\(/);
   assert.doesNotMatch(js, /three|GLTFLoader|joints-list|btn-reset/i, 'the viewer is embedded, never reimplemented');
   assert.match(js, /setAttribute\('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads'\)/);
