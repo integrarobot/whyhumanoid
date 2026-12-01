@@ -27,7 +27,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 export const fmtDate = (s) => { const [y, m, d] = String(s ?? '').split('-').map(Number); return d ? `${d} ${MONTHS[m - 1]} ${y}` : m ? `${MONTHS[m - 1]} ${y}` : y ? String(y) : ''; };
 const label = (vocab, k) => (k ? vocab[k] ?? k : '');
 const na = (t = 'Not stated in the sources') => `<span class="na">${esc(t)}</span>`;
-const list = (xs, f = esc) => (xs?.length ? xs.map(f).join(', ') : '');
+const list = (xs, f = String) => (xs?.length ? xs.map(f).join(', ') : '');
 const slugify = (s) => String(s ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 export const OR_PATH = '/other-robots/';
