@@ -154,3 +154,35 @@ One module, `server/src/deployments/history.js`, is used by the Worker and by `t
 3. A scoped dry run, then the import: scope `deployment-updates`, which reads only this tab and the Deployments record
    hashes. That import stores the baseline revisions.
 4. A static export and publication, then verification of web, API and MCP. The register follows.
+
+## 7. Clarifications after Codex's review of 5b1c532 (1 Dec 2026)
+
+1. **Filter parity.** Every history filter is a parameter of the same model in both transports:
+   - `deployment_id`;
+   - `change_type` (repeatable);
+   - `basis` = `product` | `source`, with `from` and `to` (YYYY, YYYY-MM or YYYY-MM-DD);
+   - `include_uncertain` = `true` | `false` (default `true`; uncertain matches carry `match: "uncertain"`);
+   - `company`, `robot`, `sector` and `country` (the existing public Deployments values);
+   - `q`;
+   - `limit` and `offset`.
+
+   `GET /v1/datasets/deployment-updates/rows` takes them as query parameters, and MCP `get_rows` takes the same names
+   in its input schema. Both call `filterUpdates(model, params)`. A malformed date or an unknown `basis` or
+   `change_type` returns `400` with `invalid_filter` (MCP: `{ error: "invalid_filter" }`). Existing `get_rows` calls
+   without these parameters behave exactly as before, and the parameters only apply to `deployment-updates`. Tests
+   assert identical result IDs, in the same order, for combined filters through HTTP and MCP.
+2. **Correction of the same record.** A correction that overwrites the same `record_id` is expressed by
+   `prior_revisions: [{"record_id": "rec_x", "sha256": "<before>"}]` together with that record in `record_ids`, and
+   never by listing the record in its own `previous_record_ids`: the validator rejects a self-reference there. The
+   pair (`record_id`, before hash) must exist in `deployment_record_revisions`, and the record's current hash must
+   differ from it. The before payload is never deleted, even when the source row changes again or the group is
+   superseded. A synthetic regression covers this case.
+3. **Scoped import against the live revision.** The `deployment-updates` scope reads the Deployments tab only to hash
+   the referenced records. It aborts unless each referenced record's hash in the export equals the hash of the record
+   currently served from D1. In that case the coordinated release first runs the existing `deployments` scope with
+   its dry run, and only then `deployment-updates`. Publication rows (`first_published_at`) are written in the same
+   D1 batch as the updates, only after every validation, so a failed import writes nothing. A retry keeps the original
+   value (`INSERT OR IGNORE`). The public receipts ledger is appended only from a successful import log.
+
+A ledger stored from now on records what Why Humanoid? published and when; it does not establish general historical
+`known_at`.
