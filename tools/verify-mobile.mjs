@@ -25,7 +25,7 @@ const PAGES = [
   ['/software/', /^Software$/], ['/simulators/', /^Robotics simulation lab$/], ['/datasets/', /^Robot Learning Data Atlas$/], ['/benchmarks/', /^Robotics Evaluation Atlas$/], ['/investment/', /^Investment$/],
   ['/other-robots/', /^Other Robots$/], ['/reports/', /^Research Conclusions Atlas$/],
   ['/humanoids/1x-neo-home-robot-1/', /NEO/], ['/companies/agility-robotics/', /^Agility Robotics$/], ['/deployments/agility-digit-gxo-spanx/', /GXO Logistics/],
-  ['/components/cmp-tac-001/', /^DIGIT/], ['/method/', /^How Why Humanoid\? records/], ['/subscribe/', /subscription/i],
+  ['/components/cmp-tac-001/', /^DIGIT/], ['/method/', /^Why Humanoid\? Verification Standard v1\.0$/], ['/subscribe/', /subscription/i],
 ];
 const failures = [];
 let passed = 0;
@@ -62,7 +62,7 @@ async function header(p, tag, { home }) {
   check(await p.evaluate(({ btn }) => document.querySelector(btn).getAttribute('aria-expanded') === 'false' && document.activeElement === document.querySelector(btn), sel), `${tag}: Escape closes and returns focus to the button`);
   // Focus leaving the header closes it (keyboard users tabbing on into the page).
   await p.click(sel.btn);
-  await p.evaluate(() => { const t = document.querySelector('main a[href], main button, main input'); t.focus(); });
+  await p.locator('main :is(a[href], button:not([disabled]), input:not([disabled])):visible').first().focus();
   check(await p.evaluate(({ btn }) => document.querySelector(btn).getAttribute('aria-expanded') === 'false', sel), `${tag}: focus leaving the header closes the menu`);
   // A click outside closes it.
   await p.click(sel.btn);
@@ -127,7 +127,7 @@ for (const [w, h] of VIEWPORTS) {
   await ctx.close();
 }
 
-// Without JavaScript: no menu button, the ten links stay in the scrolling bar, and nothing widens the page.
+// Without JavaScript: no menu button, all category links stay in the scrolling bar, and nothing widens the page.
 for (const [w, h] of [[320, 640], [390, 844]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, javaScriptEnabled: false });
   const p = await ctx.newPage();
@@ -135,7 +135,7 @@ for (const [w, h] of [[320, 640], [390, 844]]) {
     await p.goto(`${BASE}${path}`, { waitUntil: 'load' });
     const st = await p.evaluate(({ nav, btn }) => { const n = document.querySelector(nav), b = document.querySelector(btn);
       return { links: n.querySelectorAll('a').length, shown: getComputedStyle(n).display !== 'none', scroll: ['auto', 'scroll'].includes(getComputedStyle(n).overflowX), button: b ? getComputedStyle(b).display : 'none', overflow: document.documentElement.scrollWidth - innerWidth }; }, { nav, btn });
-    check(st.links === 10 && st.shown && st.scroll && st.button === 'none' && st.overflow <= 1, `${w}x${h} ${path} without JavaScript: the bar shows the ten links and scrolls; no button; no overflow (${JSON.stringify(st)})`);
+    check(st.links === CATS.length && st.shown && st.scroll && st.button === 'none' && st.overflow <= 1, `${w}x${h} ${path} without JavaScript: the bar shows all category links and scrolls; no button; no overflow (${JSON.stringify(st)})`);
     const reach = await p.evaluate(({ nav }) => { const n = document.querySelector(nav); n.scrollLeft = n.scrollWidth; const a = [...n.querySelectorAll('a')].at(-1).getBoundingClientRect(); return a.right <= innerWidth + 1 && a.left >= 0; }, { nav });
     check(reach, `${w}x${h} ${path} without JavaScript: the last category is reachable by scrolling the bar`);
   }
