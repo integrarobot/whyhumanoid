@@ -1,0 +1,122 @@
+// Company information is private, versioned and reviewed before any new payment is offered.
+import { HttpError } from '../http.js';
+import { newId } from '../crypto.js';
+import { SUPPORT_EMAIL } from '../support.js';
+import { REPORT_SERVICES, REPORT_SERVICES_BY_ID } from './services.js';
+import { INTAKE_VERSION, intakeQuestionnaireFor, validateIntakeAnswers } from './questionnaire.js';
+import { reportCheckoutState } from './orders.js';
+
+export const companyReport = service => REPORT_SERVICES.some(s => s.id === service);
+export const intakeReady = ({config, mailer}) => Boolean(mailer?.configured && (config.operatorEmails?.length || config.adminToken));
+const MAX_BYTES = 160000;
+const editable = row => ['draft','needs_information'].includes(row.status);
+const parse = x => x ? JSON.parse(x) : {};
+const requestUrl = (config,id) => `${config.appUrl}#requests/${id}`;
+
+async function find(db,id,accountId=null) {
+  const row=await db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(id).first();
+  if(!row || accountId && row.account_id!==accountId) throw new HttpError(404,'request_not_found');
+  return row;
+}
+export function requestView(row,{answers=false}={}) {
+  return {id:row.id,service:row.service,service_name:REPORT_SERVICES_BY_ID.get(row.service)?.name,status:row.status,
+    revision:row.revision,form_version:row.form_version,submitted_at:row.submitted_at,approved_at:row.approved_at,
+    review_note:row.review_note,order_id:row.order_id,created_at:row.created_at,updated_at:row.updated_at,
+    ...(answers?{answers:parse(editable(row)?row.draft_json:row.submitted_json),editable:editable(row)}:{})};
+}
+export async function listRequests(db,accountId=null) {
+  const {results}=accountId
+    ? await db.prepare('SELECT * FROM report_requests WHERE account_id = ? ORDER BY created_at DESC LIMIT 50').bind(accountId).all()
+    : await db.prepare("SELECT r.*, a.email AS account_email FROM report_requests r JOIN accounts a ON a.id=r.account_id WHERE r.status != 'draft' ORDER BY CASE r.status WHEN 'submitted' THEN 0 WHEN 'needs_information' THEN 1 ELSE 2 END,r.updated_at DESC LIMIT 200").all();
+  return results.map(r=>({...requestView(r),...(!accountId?{account_email:r.account_email}:{} )}));
+}
+export async function getRequest(db,id,accountId=null) {
+  const row=await find(db,id,accountId);
+  const {results:history}=await db.prepare('SELECT revision,form_version,submitted_at FROM report_request_revisions WHERE request_id = ? ORDER BY revision').bind(id).all();
+  const result={...requestView(row,{answers:true}),history};
+  if(!accountId) {
+    result.account_email=(await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(row.account_id).first())?.email;
+    result.outbox=(await db.prepare('SELECT id,kind,to_email,status,attempts,last_error,sent_at FROM notification_outbox WHERE order_id = ? ORDER BY created_at').bind(id).all()).results;
+  }
+  return result;
+}
+export async function startRequest({db,config,mailer,account,service,now}) {
+  if(!companyReport(service)) throw new HttpError(400,'unknown_service');
+  if(!intakeReady({config,mailer})) throw new HttpError(503,'requests_unavailable');
+  await db.prepare(`INSERT OR IGNORE INTO report_requests(id,account_id,service,status,form_version,created_at,updated_at) VALUES(?,?,?,'draft',?,?,?)`)
+    .bind(newId('req'),account.accountId,service,INTAKE_VERSION,now,now).run();
+  const row=await db.prepare("SELECT * FROM report_requests WHERE account_id = ? AND service = ? AND status IN ('draft','submitted','needs_information','approved')").bind(account.accountId,service).first();
+  return requestView(row,{answers:true});
+}
+export async function saveRequest({db,accountId,id,answers,now}) {
+  const row=await find(db,id,accountId);
+  if(!editable(row)) throw new HttpError(409,'request_locked');
+  const result=validateIntakeAnswers(row.service,answers);
+  if(result.error) return {saved:false,problems:result.problems||[{field:'form',problem:result.error}]};
+  const text=JSON.stringify(result.answers);
+  if(text.length>MAX_BYTES) throw new HttpError(413,'answers_too_large');
+  const changed=await db.prepare("UPDATE report_requests SET draft_json = ?,updated_at = ? WHERE id = ? AND status IN ('draft','needs_information')").bind(text,now,id).run();
+  if(!changed.meta.changes) throw new HttpError(409,'request_locked');
+  return {saved:true,draft_saved_at:now};
+}
+function mailStatement(db,now,{id,kind,to,subject,body},condition,params=[]) {
+  return db.prepare(`INSERT OR IGNORE INTO notification_outbox(id,order_id,kind,to_email,subject,body,status,attempts,next_attempt_at,created_at)
+    SELECT ?,?,?,?,?,?,'pending',0,?,? WHERE EXISTS(SELECT 1 FROM report_requests WHERE id = ? AND ${condition})`)
+    .bind(newId('ntf'),id,kind,to,subject,body,now,now,id,...params);
+}
+export async function submitRequest({db,config,account,id,answers,now,notify}) {
+  const row=await find(db,id,account.accountId);
+  if(!editable(row)) {
+    if(row.status==='rejected') throw new HttpError(409,'request_locked');
+    return {submitted:true,already:true,request:requestView(row,{answers:true})};
+  }
+  const checked=validateIntakeAnswers(row.service,answers,{final:true});
+  if(checked.error) return {submitted:false,problems:checked.problems||[{field:'form',problem:checked.error}]};
+  const text=JSON.stringify(checked.answers);
+  if(text.length>MAX_BYTES) throw new HttpError(413,'answers_too_large');
+  const rev=row.revision+1,service=REPORT_SERVICES_BY_ID.get(row.service),form=intakeQuestionnaireFor(row.service);
+  const full=form.fields.flatMap(f=>f.extra?[f,f.extra]:[f]).filter(f=>checked.answers[f.id]!==undefined)
+    .map(f=>`${f.label}:\n${Array.isArray(checked.answers[f.id])?checked.answers[f.id].join('\n\n'):checked.answers[f.id]===true?'Yes':checked.answers[f.id]}`).join('\n\n');
+  const messages=[
+    {id,kind:`request_operator_v${rev}`,to:SUPPORT_EMAIL,subject:`[Why Humanoid?] Information to review: ${service.name} (${id}, v${rev})`,body:`New company information for review BEFORE payment.\n\nCustomer email: ${account.email}\nRequest: ${id}\nRevision: ${rev}\nService: ${service.name}\n\n${full}\n\nReview the request, ask for missing information, or approve it to send the payment link.\nPrivate operator queue: ${config.appUrl}#ops/requests/${id}\nNo payment or delivery deadline has started.`},
+    {id,kind:`request_customer_v${rev}`,to:account.email,subject:`Information received for review: ${service.name}`,body:`Your company information has been stored for our review. We will check that it is sufficient and ask for anything missing before sending a payment link. Submitting information does not charge you or start the report deadline.\n\nReview your information: ${requestUrl(config,id)}\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`},
+  ];
+  const result=await db.batch([
+    db.prepare("UPDATE report_requests SET status='submitted',draft_json=?,submitted_json=?,form_version=?,revision=?,submitted_at=?,review_note=NULL,approved_at=NULL,approved_revision=NULL,updated_at=? WHERE id=? AND status IN ('draft','needs_information') AND revision=?")
+      .bind(text,text,INTAKE_VERSION,rev,now,now,id,row.revision),
+    db.prepare('INSERT OR IGNORE INTO report_request_revisions(request_id,revision,answers_json,form_version,submitted_at) SELECT id,revision,submitted_json,form_version,submitted_at FROM report_requests WHERE id=? AND revision=?').bind(id,rev),
+    ...messages.map(m=>mailStatement(db,now,m,"status='submitted' AND revision=?",[rev])),
+  ]);
+  await notify?.();
+  return {submitted:true,already:!result[0].meta.changes,request:await getRequest(db,id,account.accountId)};
+}
+export async function reviewRequest({db,config,gateway,mailer,id,action,note,revision,sufficient,actor,now,notify}) {
+  const row=await find(db,id);
+  if(row.revision!==revision) throw new HttpError(409,'request_revision_changed');
+  if(row.status==='approved' && action==='approve') return getRequest(db,id);
+  if(row.status!=='submitted') throw new HttpError(409,'request_not_awaiting_review');
+  if(!['approve','needs_information','reject'].includes(action)) throw new HttpError(400,'invalid_review_action');
+  const reason=typeof note==='string'?note.trim():'';
+  if(reason.length>2000) throw new HttpError(400,'review_note_too_long');
+  if(action!=='approve' && !reason) throw new HttpError(400,'review_note_required');
+  if(action==='approve') {
+    if(sufficient!==true) throw new HttpError(400,'information_sufficiency_required');
+    const sent=await db.prepare("SELECT status FROM notification_outbox WHERE order_id=? AND kind=?").bind(id,`request_operator_v${row.revision}`).first();
+    if(sent?.status!=='sent') throw new HttpError(409,'request_email_not_sent');
+    if(reportCheckoutState({config,gateway,mailer,service:row.service})!=='ready' || !config.reportPriceIds?.[row.service]) throw new HttpError(503,'report_payment_unavailable');
+  }
+  const customer=(await db.prepare('SELECT email FROM accounts WHERE id=?').bind(row.account_id).first()).email;
+  const next=action==='approve'?'approved':action==='reject'?'rejected':'needs_information';
+  const service=REPORT_SERVICES_BY_ID.get(row.service).name;
+  const body=action==='approve'
+    ? `We have reviewed your information for the ${service} and confirmed that it is sufficient.\n\nYour payment link: ${requestUrl(config,id)}\nSign in with this email address to open the approved request and pay US$1,000. No subscription is required. The report will be emailed within 24 hours of confirmed payment.\n\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`
+    : `${action==='reject'?'We cannot proceed with this report at present.':'We need more information before we can offer payment.'}\n\n${reason}\n\n${action==='reject'?'Review your request':'Update and resubmit your information'}: ${requestUrl(config,id)}\nNothing has been charged. No report deadline has started.\nQuestions: ${SUPPORT_EMAIL}`;
+  const changes=await db.batch([
+    db.prepare("UPDATE report_requests SET status=?,draft_json=submitted_json,reviewed_at=?,reviewed_by=?,review_note=?,approved_at=?,approved_revision=?,updated_at=? WHERE id=? AND status='submitted' AND revision=?")
+      .bind(next,now,actor,reason||null,action==='approve'?now:null,action==='approve'?row.revision:null,now,id,row.revision),
+    mailStatement(db,now,{id,kind:`request_${action}_v${row.revision}`,to:customer,subject:`${action==='approve'?'Payment link ready':action==='reject'?'Request review':'More information needed'}: ${service}`,body},'status=? AND revision=?',[next,row.revision]),
+  ]);
+  if(!changes[0].meta.changes) throw new HttpError(409,'request_review_changed');
+  await notify?.();
+  return getRequest(db,id);
+}

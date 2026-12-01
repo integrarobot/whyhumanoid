@@ -13,7 +13,7 @@ decided only by `server/src/access/matrix.js`, with the public field allowlist o
   Subscriptions bought at the former EUR 100 per year price keep their contract, currency and renewal
   (`STRIPE_LEGACY_PRICE_IDS`). Checkout computes and collects no tax; any tax change is Javier's decision.
 - B. Custom company reports (Robot integration diagnostic, Industrial diversification report), US$1,000 each, separate
-  from the subscription: not available to order yet (no form, checkout or delivery promise).
+  from the subscription. Companies submit private information first; an operator reviews sufficiency and emails a payment link. The PDF is due within 24 hours of confirmed payment. See `ops/informes-a-medida.md`; legacy orders and investment theses keep their original terms.
 - Every other category is free.
 
 Full rows of the subscription tabs exist only in the backend database (Cloudflare D1) and are served after a
