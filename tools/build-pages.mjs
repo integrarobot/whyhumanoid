@@ -692,7 +692,7 @@ function deploymentsCategory(model) {
     head: categoryHead(c, model), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }),
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: deploymentsHead(), tail: deploymentsTail(),
+    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n`, tail: deploymentsTail(),
   });
 }
 function casePages(model) {

@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261201-0833-agente-deployments-pendiente-publicacion",
+  "tarea": "Incorporar AGENTE a Deployments y aplicarlo a informes de integración",
+  "origen": "Javier, encargo directo del 2026-12-01",
+  "fecha": "2026-12-01T08:33:55+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Sección AGENTE nativa antes del listado, con seis etapas, tres apoyos y secuencia final; colores existentes y diseño adaptable.",
+    "Procedimiento y guía para aplicar el marco a futuros Robot integration diagnostic.",
+    "Rama subida: codex/agente-deployments-2026-12-01, commit 15f63a508."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Rama preparada",
+      "url": "https://github.com/integrarobot/whyhumanoid/tree/codex/agente-deployments-2026-12-01"
+    },
+    {
+      "etiqueta": "Destino pendiente de publicación",
+      "url": "https://whyhumanoid.com/deployments/#agente"
+    }
+  ],
+  "despliegue": [
+    "No aplica: publicación pendiente. El conector deniega crear PR por falta de colaboración; revisión automática rechaza abrir GitHub en Chrome sin autorización explícita."
+  ],
+  "verificaciones": [
+    "Build y comprobación de páginas y portada correctos; guardia de datos públicos correcta.",
+    "verify-site: 213 filas de catálogo y 1299 tarjetas públicas verificadas, búsquedas y filtros funcionales, sin errores de scripts.",
+    "Chrome aislado a 320, 390, 768, 1024 y 1440 px: seis etapas, tres apoyos, secuencia de seis elementos, quince iconos, cero imágenes y cero desbordamientos; 133 casos conservados. Capturas móvil y escritorio inspeccionadas."
+  ],
+  "pendientes": [
+    "Autorización explícita de Javier para usar la sesión existente de GitHub en Chrome tras el rechazo de revisión automática.",
+    "Crear PR, comprobar CI, fusionar y verificar producción.",
+    "Guardar este registro en main mediante PR."
+  ],
+  "siguiente_accion": "Codex continuará por la sesión existente de GitHub en Chrome si Javier la autoriza; no se amplían permisos del conector."
+}
