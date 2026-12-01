@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261201-2155-x402-receptor-externo-base",
+  "tarea": "Reconciliar el piloto x402 del PR 93 con main y adaptarlo al cobro en una dirección externa de Base controlada por Javier, sin Stripe, con USD 0,10 por consulta de evidencias de Deployments.",
+  "origen": "Javier, 01/12/2026, coordinado por Codex: trabajo de ingeniería autorizado, sin carteras, claves, pagos reales, despliegue ni activación de mainnet.",
+  "fecha": "2026-12-01T21:55:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "PR 372 en borrador (rama claude/stoic-maxwell-432hsy-x402-base): código revisado del PR 93 portado a main sin fusión ciega (servicio, rutas, pruebas y comprobación en workerd). El PR 93 queda como borrador histórico, sin tocar.",
+    "Migración 0008_x402_payments (después de la 0007), aplicable con la operación schema-0008 del flujo de importación, con prueba de que coincide con el fichero.",
+    "Cobro en X402_PAY_TO, dirección pública externa. Se quitan el registro en Stripe y la puerta de aprobación de Stripe; X402_STRIPE_RECORDING debe seguir en false.",
+    "Puertas que responden 503 antes de cualquier 402: precio exacto 0.10; red y USDC de esa red explícitos (Base con 0x8335…2913, Base Sepolia con 0x036C…CF7e); receptor válido con suma EIP-55, nunca cero, marcadores, contratos de USDC, claves de prueba publicadas ni la dirección retirada del sandbox de Stripe; facilitador CDP con sus dos secretos (en mainnet, el único permitido); sin secretos de cartera; tabla y datos presentes.",
+    "Filtros status y task con códigos exactos; la sonda de descubrimiento robot=Digit&status=operational coincide con dos casos reales y llega al 402.",
+    "El paquete del Worker funciona sin nodejs_compat, como están desplegados: sustituto de url en la compilación y firma del facilitador CDP sin Buffer, comparada campo a campo con la oficial.",
+    "Procedimiento en ops/x402/README.md, regla en AGENTS.md y rutas en README."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR 372 (borrador, sin fusionar)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/372"
+    },
+    {
+      "etiqueta": "PR 93 (borrador histórico, vía Stripe abandonada)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/93"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin despliegue, sin migración en D1 y con X402_ENABLED en false en los dos entornos. Las dos rutas siguen respondiendo 404 en producción hasta un despliegue revisado."
+  ],
+  "verificaciones": [
+    "Servidor: 360 de 360 pruebas, con 20 de x402 y 2 de la firma CDP.",
+    "tools/check-public.mjs y tools/build-pages.mjs --check en verde; tools/test-agents.mjs 5 de 5.",
+    "workerd (Miniflare 4.20260730.0, fecha de compatibilidad 2026-08-06, sin flags) con el paquete compilado: 25 de 25. Cierre ante falta de configuración, receptores FIXTURE, dirección retirada y secreto de cartera; 402 oficial con Bazaar válido; pago con el cliente oficial y cadena simulada, una sola liquidación y repetición sin segundo cobro; el mismo flujo con el facilitador CDP firmado.",
+    "No se pudieron leer docs.cdp.coinbase.com ni developers.circle.com (bloqueados por la red de la sesión); las direcciones de USDC coinciden con el PR 93 y con la tabla oficial del SDK."
+  ],
+  "pendientes": [
+    "Javier: la dirección pública de cobro X402_PAY_TO para TEST y PROD, como secreto en Cloudflare.",
+    "Javier o Codex, en la cuenta CDP de Javier: la clave API de CDP (CDP_API_KEY_ID y CDP_API_KEY_SECRET), obligatoria en PROD.",
+    "Codex: revisión del PR 372, despliegue de TEST y PROD, schema-0008 en cada entorno, variables del panel y los PR que activan X402_ENABLED.",
+    "Javier: pago de prueba firmado por él en Base Sepolia; después, la decisión de activar PROD y el primer pago real; por último, observar por separado la liquidación, la indexación en Bazaar y la visibilidad en Agentic Market."
+  ],
+  "siguiente_accion": "Codex revisa el PR 372; Javier facilita la dirección pública de cobro y la clave API de CDP por el panel de Cloudflare, nunca en Git ni en el chat."
+}
