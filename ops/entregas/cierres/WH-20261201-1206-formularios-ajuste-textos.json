@@ -1,0 +1,49 @@
+{
+  "id": "WH-20261201-1206-formularios-ajuste-textos",
+  "tarea": "Retirar dos textos y las letras iniciales de AGENTE de los apartados de los formularios",
+  "origen": "Javier",
+  "fecha": "2026-12-01T12:06:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Retirada de la oferta visible la frase sobre rentabilidad, contratos y evaluación o certificación de seguridad in situ.",
+    "Títulos descriptivos de los apartados sin las letras iniciales de AGENTE en integración y diversificación.",
+    "Retirada la frase sobre respuestas en inglés o español de la ayuda de los formularios."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Formulario de integración",
+      "url": "https://whyhumanoid.com/app/#reports?service=humanoid-adoption-assessment"
+    },
+    {
+      "etiqueta": "Formulario de diversificación",
+      "url": "https://whyhumanoid.com/app/#reports?service=component-manufacturing-study"
+    },
+    {
+      "etiqueta": "Implementación PR319",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/319"
+    },
+    {
+      "etiqueta": "CI correcta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46632103445"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46632790766"
+    }
+  ],
+  "despliegue": [
+    "PR319 fusionada en d7b0efd680d29160fb43112326d3d1df04e83c54 con CI46632103445 correcta y Pages46632790766 correcto.",
+    "Worker de producción 94ceb44c-f0c2-43dc-b005-80a881033286, despliegue3ef3d244-1eaf-4949-9242-41a8398c457f; configuración, bindings, secretos y cron conservados."
+  ],
+  "verificaciones": [
+    "27 pruebas existentes de informes correctas; comprobación de la app y guardia pública correctas.",
+    "Tres capturas locales revisadas, incluidos móvil y escritorio; títulos sin las letras del marco.",
+    "TEST y producción: esquemas de ambos formularios sin prefijos y oferta sin la frase retirada.",
+    "Cuatro comprobaciones públicas de Chrome a390/1440 correctas, JS idéntico a la compilación, ambas frases ausentes, sin errores ni desbordamientos.",
+    "Comprobación de solo lectura en producción: sin nuevas solicitudes, correos ni cobros."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede revisar los formularios publicados."
+}
