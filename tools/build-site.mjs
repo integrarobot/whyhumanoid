@@ -26,6 +26,7 @@ import { CATEGORIES, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.
 import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { applyBrand } from './brand-view.mjs';
+import { jsonLdScript, websiteNode } from './structured-data.mjs';
 import { applySocialImage } from './social-view.mjs';
 import { countryNames } from '../server/src/search/vocabulary.js';
 import { renderHomeAdoption } from './deployments-view.mjs';
@@ -409,8 +410,15 @@ function renderFooterStatistics(metrics) {
   return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="Why Humanoid? statistics">${metrics.map(([key, label, value, href]) => `<li><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
 }
 
+// The site's WebSite node with its publisher (tools/structured-data.mjs): on the home page only, replaced on every build.
+const LD_BLOCK = /<script type="application\/ld\+json">[\s\S]*?<\/script>\n/g;
+export function applyWebsiteLd(html) {
+  if (!html.includes('</head>')) throw new Error('index.html has no head closing tag');
+  return html.replace(LD_BLOCK, '').replace('</head>', `${jsonLdScript(websiteNode())}\n</head>`);
+}
+
 export function renderIndex(html, data) {
-  html = applySocialImage(applyBrand(html));
+  html = applyWebsiteLd(applySocialImage(applyBrand(html)));
   const links = CATEGORIES.map((category) => `<a href="${category.path}">${escHtml(category.label)}${category.access === 'subscription'
     ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
   html = html.replace(/(<nav class="hud-nav cats" id="cat-menu" aria-label="Categories">)[\s\S]*?(<\/nav>)/,

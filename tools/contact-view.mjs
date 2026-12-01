@@ -1,8 +1,8 @@
 import { SUPPORT_EMAIL } from '../server/src/support.js';
 
+// The breadcrumb is the shared one of tools/build-pages.mjs, written before this body.
 export function contactBody(apiOrigin) {
-  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> / Contact</nav>
-<article class="entity contact-page">
+  return `<article class="entity contact-page">
 <p class="kicker">Contact</p>
 <h1>Talk to Javier</h1>
 <p class="lede">Questions about the catalogue, a correction or a project in mind? Send a message to Javier Martín at Integrarobot.</p>

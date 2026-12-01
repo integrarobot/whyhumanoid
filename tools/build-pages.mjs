@@ -48,10 +48,11 @@ import { renderEvolutionSection } from './evolution-view.mjs';
 import { routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
-import { editorialPages, editorialUrls } from './editorial-view.mjs';
+import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
 import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, renderCasesPage, renderFamily, renderLanding, renderModelPage, renderModelProfile, renderModelsDirectory, renderProvidersPage, renderWorkflow } from './other-robots-view.mjs';
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
+import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
 import { readStore as readEditorialStore } from './editorial-model.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
@@ -327,6 +328,9 @@ const nav = (section) => CATEGORIES.map((c) => `<a href="${c.path}"${c.id === se
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap';
 function page({ title, description, path, body, type = 'website', noindex = false, refresh = null, section = null, head = '', wide = false, tail = '' }) {
   const url = SITE + path;
+  // BreadcrumbList only where the page shows a breadcrumb, read back from that breadcrumb (tools/structured-data.mjs).
+  const trail = visibleCrumbs(body);
+  if (trail) head += `${jsonLdScript(breadcrumbList(trail))}\n`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -373,7 +377,7 @@ const integratorLinks = (model) => {
     makerPath: (name) => model.companyByName(name)?.path ?? null,
   };
 };
-const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([href, label]) => (href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`)).join(' <span aria-hidden="true">/</span> ')}</nav>`;
+export const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([href, label]) => (href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`)).join(' <span aria-hidden="true">/</span> ')}</nav>`;
 
 const price = () => PLAN.display;
 // Records are claims from named sources with a status as recorded; the page says so wherever it counts them.
@@ -1274,7 +1278,7 @@ function evidencePage() {
 }
 
 function contactPage() {
-  return page({ title: 'Contact Javier · Why Humanoid?', description: 'Send Javier Martín at Integrarobot a question, correction or project enquiry.', path: '/contact/', body: contactBody(API_ORIGIN),
+  return page({ title: 'Contact Javier · Why Humanoid?', description: 'Send Javier Martín at Integrarobot a question, correction or project enquiry.', path: '/contact/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Contact']])}\n${contactBody(API_ORIGIN)}`,
     head: `<link rel="stylesheet" href="/assets/contact.css?v=${assetVersion('assets/contact.css')}">\n`,
     tail: `<script src="/assets/contact.js?v=${assetVersion('assets/contact.js')}" defer></script>` });
 }
@@ -1335,7 +1339,7 @@ function termsPage() {
 <article class="entity">
 <p class="kicker">Terms of use</p>
 <h1>Terms of use for the Why Humanoid? MCP connection</h1>
-<p class="lede">These terms cover the public, read-only connection to Why Humanoid? through the Model Context Protocol (MCP). By connecting a client or an agent to it, you accept them. Last updated: 26 November 2026.</p>
+<p class="lede">These terms cover the public, read-only connection to Why Humanoid? through the Model Context Protocol (MCP). By connecting a client or an agent to it, you accept them. Last updated: ${longDate(TERMS_UPDATED)}.</p>
 <section id="provider"><h2>Who provides it</h2><p>Why Humanoid? and this connection are provided by <a href="https://integrarobot.com">Integrarobot</a>, founded by Javier Martín (see <a href="/about/">About</a>). Questions about these terms: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p></section>
 <section id="what"><h2>What the connection does</h2><p>A remote MCP server at <code>${esc(API_ORIGIN)}/mcp</code> with ${MCP_TOOLS.length} read-only tools: ${MCP_TOOLS.map((t) => `<code>${t}</code>`).join(', ')}. They read the Why Humanoid? research catalogue of humanoid robots and their ecosystem, and its published atlases.</p><p>The tools only read. They do not control or send commands to any robot, do not create, change or delete records, do not place orders or make payments, and do not manage accounts, access custom report questionnaires or expose internal operational tables.</p></section>
 <section id="access"><h2>Public access and the separate subscription</h2><p>No account or key is needed. Without a key, the connection reads the public catalogue: the free categories in full, and Deployments and Components at their public fields.</p><p>The complete Deployments and Components are a separate paid subscription, described on <a href="/subscribe/">Subscription and reports</a>. Connecting without a key does not unlock them; they are read only with an API key of an active subscription, as explained on <a href="/agents/">For agents</a>.</p></section>
@@ -1444,10 +1448,14 @@ function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model)];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
+// <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
+// never the catalogue snapshot or the build date, so a new snapshot does not claim that every page changed.
+export const pageLastmods = () => sitemapLastmods();
 function sitemap(model) {
-  const lastmod = String(model.snapshot).slice(0, 10);
+  const lastmods = pageLastmods();
   const urls = sitemapUrls(model);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+  for (const path of lastmods.keys()) if (!urls.includes(path)) throw new Error(`sitemap lastmod for ${path}, which is not in the sitemap`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc>${lastmods.has(u) ? `<lastmod>${lastmods.get(u)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
 // ---------- build ----------
