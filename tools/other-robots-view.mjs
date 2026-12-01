@@ -148,7 +148,7 @@ function caseItem(m, c, { compact = false } = {}) {
 <h3 class="orx-case-t">${esc(c.title)}</h3>
 <dl class="orx-mini">
 <dt>Operator</dt><dd>${esc(c.operator)}${c.site ? `, ${esc(c.site)}` : ''}</dd>
-<dt>Robot</dt><dd>${models.length ? models.map((x) => `<a href="${esc(x.path)}">${esc(x.manufacturer)} ${esc(x.name)}</a>`).join(', ') : `${na('Exact model or generation not documented in the sources')} <span class="dim">(${esc(list(c.all_families.map((f) => FAMILIES[f])))})</span>`}</dd>
+<dt>Robot</dt><dd>${models.length ? models.map((x) => `<a href="${esc(x.path)}">${esc(x.manufacturer)} ${esc(x.name)}</a>`).join(', ') : `${na('Exact model or generation not linked in this atlas')} <span class="dim">(${esc(list(c.all_families.map((f) => FAMILIES[f])))})</span>`}</dd>
 <dt>Task</dt><dd>${esc(TASKS[c.task])}</dd>
 <dt>Reported by</dt><dd>${esc(EVIDENCE_ORIGIN[c.evidence_origin])}</dd>
 <dt>Control</dt><dd>${c.control_mode ? esc(CONTROL_MODES[c.control_mode]) : na()}</dd>

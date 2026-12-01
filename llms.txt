@@ -31,6 +31,7 @@ Public access needs no account or key. The free catalogue is available in full. 
 
 ## Additional public collections
 
+- [Structured Other Robots atlas](https://whyhumanoid.com/data/other-robots/atlas.json): Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.
 - [Companies](https://whyhumanoid.com/companies/): Public company profiles with links to robots and deployment evidence.
 - [Blog](https://whyhumanoid.com/blog/): Integrarobot articles about humanoids and physical AI.
 - [News](https://whyhumanoid.com/news/): Dated news briefs with links to the original reporting.
