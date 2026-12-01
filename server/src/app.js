@@ -22,7 +22,8 @@ import { search } from './search/index.js';
 import { submitContact } from './contact.js';
 import { SUPPORT_EMAIL } from './support.js';
 import { BEFORE_PAYMENT, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
-import { questionnaireFor } from './orders/questionnaire.js';
+import { questionnaireFor, intakeQuestionnaireFor } from './orders/questionnaire.js';
+import { companyReport, intakeReady, startRequest, listRequests, getRequest, saveRequest, submitRequest, reviewRequest } from './orders/requests.js';
 import {
   deliverOutbox, getOrder, listOrders, operatorOrder, operatorQueue, operatorUpdate, reconcileOrder, reportCheckoutState,
   saveDraft, startReportCheckout, submitQuestionnaire,
@@ -467,7 +468,9 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
               included_in_subscription: false, subscription_required: false,
               before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : BEFORE_PAYMENT,
               limits: thesis ? INVESTMENT_THESIS_LIMITS : REPORT_LIMITS,
-              checkout_available: reportCheckoutState({ config, gateway, mailer, service: s.id }) === 'ready' && Boolean(config.reportPriceIds?.[s.id]),
+              intake_first: !thesis,
+              intake_available: !thesis && intakeReady({config, mailer}),
+              checkout_available: thesis && reportCheckoutState({ config, gateway, mailer, service: s.id }) === 'ready' && Boolean(config.reportPriceIds?.[s.id]),
             };
           }),
           before_payment: BEFORE_PAYMENT,
@@ -480,8 +483,8 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     [
       'GET',
       /^\/v1\/reports\/questionnaire\/([a-z0-9-]+)$/,
-      async (_request, _now, match) => {
-        const q = questionnaireFor(match[1]);
+      async (request, _now, match) => {
+        const q = new URL(request.url).searchParams.get('intake') === '1' ? intakeQuestionnaireFor(match[1]) : questionnaireFor(match[1]);
         if (!q) throw new HttpError(404, 'unknown_service');
         return json(200, q, { 'cache-control': 'public, max-age=300' });
       },
@@ -492,7 +495,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       async (request, now) => {
         const account = await requireSession(request, now);
         const body = await readJson(request);
-        return privateJson(200, await startReportCheckout({ db, config, gateway, mailer, notify: flushOutbox, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, service: String(body.service ?? ''), now, appUrl: config.appUrl }));
+        return privateJson(200, await startReportCheckout({ db, config, gateway, mailer, notify: flushOutbox, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, service: String(body.service ?? ''), requestId: typeof body.request_id === 'string' ? body.request_id : null, now, appUrl: config.appUrl }));
       },
     ],
     [
@@ -540,13 +543,44 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
+    // Information-first requests: company forms are private but need no payment or subscription.
+    ['POST', /^\/v1\/reports\/requests$/, async (request,now) => {
+      const account=await requireSession(request,now),body=await readJson(request);
+      return privateJson(200,{request:await startRequest({db,config,mailer,account,service:String(body.service??''),now})});
+    }],
+    ['GET', /^\/v1\/reports\/requests$/, async (request,now) => {
+      const account=await requireSession(request,now);
+      return privateJson(200,{requests:await listRequests(db,account.accountId)});
+    }],
+    ['GET', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})$/, async (request,now,match) => {
+      const account=await requireSession(request,now);
+      return privateJson(200,{request:await getRequest(db,match[1],account.accountId)});
+    }],
+    ['POST', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})\/draft$/, async (request,now,match) => {
+      const account=await requireSession(request,now),body=await readJson(request,200000);
+      return privateJson(200,await saveRequest({db,accountId:account.accountId,id:match[1],answers:body.answers,now}));
+    }],
+    ['POST', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})\/submit$/, async (request,now,match) => {
+      const account=await requireSession(request,now),body=await readJson(request,200000);
+      const result=await submitRequest({db,config,account,id:match[1],answers:body.answers,now,notify:flushOutbox});
+      return privateJson(result.submitted?200:422,result);
+    }],
+    ['GET', /^\/v1\/ops\/requests\/(req_[A-Za-z0-9_-]{6,64})$/, async (request,now,match) => {
+      await requireOperator(request,now);
+      return privateJson(200,{request:await getRequest(db,match[1])});
+    }],
+    ['POST', /^\/v1\/ops\/requests\/(req_[A-Za-z0-9_-]{6,64})\/review$/, async (request,now,match) => {
+      const operator=await requireOperator(request,now),body=await readJson(request);
+      return privateJson(200,{request:await reviewRequest({db,config,gateway,mailer,id:match[1],action:body.action,note:body.note,revision:body.revision,sufficient:body.sufficient,actor:operator.operator,now,notify:flushOutbox})});
+    }],
+
     // ---- Operator queue: orders, the submitted briefs, work state, delivery records and the email outbox.
     [
       'GET',
       /^\/v1\/ops\/orders$/,
       async (request, now) => {
         await requireOperator(request, now);
-        return privateJson(200, await operatorQueue(db, now));
+        return privateJson(200, {...await operatorQueue(db, now), requests: await listRequests(db)});
       },
     ],
     [

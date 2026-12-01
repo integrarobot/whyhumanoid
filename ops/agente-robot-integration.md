@@ -4,7 +4,7 @@ Updated: 2026-12-01. Owner: Integrarobot. Applies to future Robot integration di
 
 Public explanation: [Deployments: AGENTE](https://whyhumanoid.com/deployments/#agente). Origin: [Javier Martín's AGENTE framework](https://www.integrarobot.com/p/agente-un-framework-para-usar-la), including its six-stage infographic. This is our working method for analysis and pilot planning. The diagnostic delivers a company-specific decision and test plan; it does not itself execute a physical pilot or establish that a robot has been deployed.
 
-Use the customer's submitted brief, report language and approved Why Humanoid? PDF template. Keep the existing order workflow, service scope and delivery deadline. Do not start a physical test or contact a third party merely because this method calls for a plan. The six stages order the work, while reviewed outcomes feed back into the context and, where needed, the goal.
+Use the customer's submitted brief, report language and approved Why Humanoid? PDF template. For new company requests, collect and review the private intake before offering payment. Once approved, email the private payment link; confirmed payment starts the 24-hour PDF delivery period. Preserve original terms for legacy orders. Do not start a physical test or contact a third party merely because this method calls for a plan. The six stages order the work, while reviewed outcomes feed back into the context and, where needed, the goal.
 
 ## The six report outputs
 
@@ -71,3 +71,11 @@ The report delivers analysis and a plan under the existing service and deadline.
 This revision draws on Asutosh Padhi, Brian Elliott, Daniel Swan, Kim Baroudy and Vik Sohoni, *The AI operating system: A new way for CEOs to run the enterprise*, QuantumBlack, AI by McKinsey, October 2026, especially pages 4-8 and 11-12. Its ideas on shared context, decision rights, reusable knowledge and full costs are adapted here to robot integration. Its anonymous cases, productivity claims and rollout timings are not evidence of AGENTE results or promises to customers. AGENTE remains Integrarobot's working method rather than a claim that an enterprise software platform has been installed.
 
 [Operator procedure](informes-a-medida.md)
+
+## Information collection and sufficiency review
+
+Use the versioned integration intake (`GET /v1/reports/questionnaire/humanoid-adoption-assessment?intake=1`). It covers all six outputs above, plus rules and exceptions, source owners and dates, authorised process evidence, tool permissions, team readiness, decision rights, simulation hypotheses, review triggers, economic assumptions and learning gaps. The original process-first article is [A method for integrating robots](https://www.integrarobot.com/p/un-metodo-para-integrar-robots).
+
+Read the full submission emailed to support and its private operator record. Check that the actual end-to-end process, candidate tasks, baseline, operating constraints, desired decision and responsible team are understandable. Unknowns can support a bounded recommendation or a measurement plan; they cannot support an invented ROI or validated robot performance. Ask for clarification if they prevent a useful report. Photos and videos are optional, subject to permission; never require a physical pilot before preparing the diagnostic.
+
+Approve only the reviewed revision. Approval emails the payment link. Asking for more information reopens the draft; resubmission creates a new immutable revision requiring another review. Distinguish a process model from a robot simulation with validated physical inputs. Document the expected test before proposing a simulator or robot purchase. The report plans work; it does not certify or execute a deployment.

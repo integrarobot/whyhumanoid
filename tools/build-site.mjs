@@ -281,7 +281,7 @@ export function renderCategories(data) {
           <p class="pp"><b>US$1,000</b> per report · one-off payment · no subscription needed</p>
           <ul>${reportsList}</ul>
           <p class="pn">${escHtml(BEFORE_PAYMENT)} Not included in the subscription.</p>
-          <p class="pa">${REPORTS_LIVE_OPEN ? '<a class="btn primary" href="/app/#reports">Order a report</a>' : '<span class="soon">Not available to order yet</span>'} <a href="/subscribe/#reports">How reports work</a></p></article>
+          <p class="pa">${REPORTS_LIVE_OPEN ? '<a class="btn primary" href="/app/#reports">Request a report</a>' : '<span class="soon">Not available to order yet</span>'} <a href="/subscribe/#reports">How reports work</a></p></article>
       </div>
     </section>
     <section class="cats-sec" id="categories" aria-labelledby="cats-h">

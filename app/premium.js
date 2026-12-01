@@ -68,9 +68,9 @@
   // Account panel: what this visitor can do, from the server's answer only.
   function renderAccess() {
     const me = state.me;
-    const reports = ['reports', 'order'].includes(parseHash()?.view);
+    const reports = ['reports', 'order', 'request'].includes(parseHash()?.view);
     document.title = reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
-    $('acc-anon-title').textContent = reports ? 'Order a custom company report' : 'The full Why Humanoid? database';
+    $('acc-anon-title').textContent = reports ? 'Request a company report' : 'The full Why Humanoid? database';
     $('access-data-copy').hidden = reports;
     $('access-report-copy').hidden = !reports;
     $('access').hidden = reports && Boolean(me);
@@ -712,7 +712,9 @@
     if ((m = /^robot\/(\d+)$/.exec(h))) return { view: 'robot', id: Number(m[1]) };
     if ((m = /^company\/([A-Za-z0-9_.-]+)$/.exec(h))) return { view: 'company', id: m[1] };
     if (h === 'reports') return { view: 'reports' };
-    if (h === 'reports?service=investment-thesis') return { view: 'reports', service: 'investment-thesis' };
+    if ((m = /^reports\?service=(investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)$/.exec(h))) return { view: 'reports', service: m[1] };
+    if ((m = /^requests\/(req_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'request', id: m[1] };
+    if ((m = /^ops\/requests\/(req_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'requestOps', id: m[1] };
     if ((m = /^reports\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'order', id: m[1] };
     if (h === 'keys') return { view: 'keys' };
     if (h === 'ops') return { view: 'ops' };
@@ -741,6 +743,8 @@
     else if (r.view === 'search') await renderSearch(r);
     else if (r.view === 'reports') await showReports(r.service);
     else if (r.view === 'order') await showOrder(r.id);
+    else if (r.view === 'request') await showRequest(r.id);
+    else if (r.view === 'requestOps') await showRequestOps(r.id);
     else if (r.view === 'keys') await showKeys();
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
@@ -760,7 +764,7 @@
     if (!p) return ORD.flushing;
     // A draft that could not reach the server (connection, server error) is kept for the next try, unless newer typing
     // has replaced it; reopening the order shows it.
-    const job = api(`/v1/reports/orders/${p.orderId}/draft`, { method: 'POST', body: { answers: p.answers } })
+    const job = api(`/v1/reports/${p.requestId ? "requests/" + p.requestId : "orders/" + p.orderId}/draft`, { method: 'POST', body: { answers: p.answers } })
       .then((r) => { if ((r.status === 0 || r.status >= 500) && !ORD.pending) ORD.pending = p; return r; });
     ORD.flushing = job.finally(() => { if (ORD.flushing === job) ORD.flushing = null; });
     return job;
@@ -792,9 +796,10 @@
     if (!ORD.services) { const { status, data } = await api('/v1/reports/services', { auth: false }); ORD.services = status === 200 ? data : null; }
     return ORD.services;
   }
-  async function formFor(service) {
-    if (!ORD.forms[service]) { const { status, data } = await api(`/v1/reports/questionnaire/${service}`, { auth: false }); if (status === 200) ORD.forms[service] = data; }
-    return ORD.forms[service];
+  async function formFor(service, intake = false) {
+    const key = service + (intake ? ':intake' : '');
+    if (!ORD.forms[key]) { const { status, data } = await api(`/v1/reports/questionnaire/${service}${intake ? '?intake=1' : ''}`, { auth: false }); if (status === 200) ORD.forms[key] = data; }
+    return ORD.forms[key];
   }
 
   async function showReports(service) {
@@ -804,8 +809,8 @@
     const svc = await reportServices();
     if (stale(t)) return;
     if (!svc) { panel.innerHTML = `<p>Custom reports are not available right now. Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>`; return; }
-    let orders = [];
-    if (state.session) { const r = await api('/v1/reports/orders'); if (r.status === 200) orders = r.data.orders; }
+    let orders = [], requests = [];
+    if (state.session) { const r = await api('/v1/reports/orders'); if (r.status === 200) orders = r.data.orders || []; const q = await api('/v1/reports/requests'); if (q.status === 200) requests = q.data.requests || []; }
     if (stale(t)) return;
     loaded();
     const services = service ? svc.services.filter((s) => s.id === service) : svc.services;
@@ -814,14 +819,20 @@
       return;
     }
     panel.innerHTML =
-      `<div class="db-panel-head"><div><h2 id="db-title">${state.me ? 'Order a custom company report' : 'Choose your report'}</h2><p>Private PDF reports from Integrarobot. A one-off payment, with no subscription required.</p>` +
+      `<div class="db-panel-head"><div><h2 id="db-title">${state.me ? 'Request a company report' : 'Choose your report'}</h2><p>Private PDF reports from Integrarobot. A one-off payment, with no subscription required.</p>` +
       `</div></div>` +
       `<div class="ord-grid">${services.map((s) => `<article class="panel ord-card"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p class="lbl">${esc(s.before_payment ?? svc.before_payment)}</p><p class="db-hint">${esc(s.limits ?? svc.limits)}</p>` +
-        (!s.checkout_available ? '<p><b>Orders are currently closed.</b></p>'
-          : !state.session ? '<p>Sign in with your email to order. Your order and questionnaire stay in your account.</p><button class="btn ghost" type="button" data-report-signin>Sign in to order</button>'
-            : `<button class="btn ord-buy" type="button" data-service="${esc(s.id)}">Pay ${esc(s.price)} and open the questionnaire</button>`) + '</article>').join('')}</div>` +
-      (state.session ? `<h3>Your orders</h3>${orders.length ? `<ul class="ord-list">${orders.map((o) => `<li><a href="#reports/${esc(o.id)}">${esc(o.service_name)}</a> ${statusBadge(o.status)} <span class="lbl">ordered ${when(o.created_at)}${o.due_at ? ' · report due by ' + esc(o.due_utc) : ''}</span></li>`).join('')}</ul>` : '<p>No orders yet.</p>'}` : '');
+        (!(s.intake_first ? s.intake_available : s.checkout_available) ? '<p><b>Requests are currently closed.</b></p>'
+          : !state.session ? '<p>Sign in with your email to save your private information. No subscription required.</p><button class="btn ghost" type="button" data-report-signin>Sign in to start</button>'
+            : s.intake_first ? `<button class="btn intake-start" type="button" data-service="${esc(s.id)}">Start company questionnaire · no payment</button>` : `<button class="btn ord-buy" type="button" data-service="${esc(s.id)}">Pay ${esc(s.price)} and open the questionnaire</button>`) + '</article>').join('')}</div>` +
+      (state.session ? `<h3>Your information requests</h3>${requests.length ? `<ul class="ord-list">${requests.map((q) => `<li><a href="#requests/${esc(q.id)}">${esc(q.service_name)}</a> · ${esc(human(q.status))}</li>`).join('')}</ul>` : '<p>No information requests yet.</p>'}<h3>Your orders</h3>${orders.length ? `<ul class="ord-list">${orders.map((o) => `<li><a href="#reports/${esc(o.id)}">${esc(o.service_name)}</a> ${statusBadge(o.status)} <span class="lbl">ordered ${when(o.created_at)}${o.due_at ? ' · report due by ' + esc(o.due_utc) : ''}</span></li>`).join('')}</ul>` : '<p>No orders yet.</p>'}` : '');
     panel.querySelectorAll('[data-report-signin]').forEach((b) => b.addEventListener('click', () => { scrollToReport(); $('email').focus({ preventScroll: true }); }));
+    panel.querySelectorAll('.intake-start').forEach(b => b.addEventListener('click', async () => {
+      b.disabled = true;
+      const r = await api('/v1/reports/requests', {method:'POST',body:{service:b.dataset.service}});
+      if (r.status === 201 || r.status === 200) { location.hash = '#requests/' + r.data.request.id; return; }
+      b.disabled = false; notice('The request could not be opened. Please try again or contact ' + SUPPORT, true);
+    }));
     panel.querySelectorAll('.ord-buy').forEach((b) => b.addEventListener('click', async () => {
       b.disabled = true;
       const { status, data } = await api('/v1/reports/orders', { method: 'POST', body: { service: b.dataset.service } });
@@ -837,6 +848,68 @@
           : data.error === 'checkout_in_progress_retry' ? 'Your checkout is being prepared. Try again in a moment. No new payment was started.'
             : `Checkout is not available right now (${data.error || 'error'}). Nothing was charged. Write to ${SUPPORT} if this continues.`, true);
     }));
+  }
+
+  const requestAnswers = (form, values) => `<dl class="db-kv">${allFields(form).filter(f => answered(f,values[f.id])).map(f => `<dt>${esc(f.label)}</dt><dd>${esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : values[f.id])}</dd>`).join('')}</dl>`;
+  async function showRequest(id, {problems = {}, review = false} = {}) {
+    mark('reports'); const t=claim('Company information before payment'), panel=$('db-panel');
+    if(!state.session) { loaded(); panel.innerHTML='<h2 id="db-title">Your company information</h2><p>Sign in with the email address used for this request. No payment or subscription is needed to submit information.</p>'; return; }
+    if(ORD.flushing) await ORD.flushing.catch(()=>{});
+    const r=await api('/v1/reports/requests/'+encodeURIComponent(id)); if(stale(t)) return;
+    if(r.status!==200) {loaded(); panel.innerHTML='<h2 id="db-title">Request not found</h2><p>Sign in with the email address used for this request.</p>'; return;}
+    const q=r.data.request, form=await formFor(q.service,true); if(stale(t)) return; loaded();
+    if(!form) {panel.innerHTML='<p>The form could not be loaded. Please try again.</p>'; return;}
+    const values=ORD.pending?.requestId===id ? ORD.pending.answers : q.answers || {};
+    const head=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>1. Company information → 2. Our review → 3. Payment link → 4. PDF within 24 hours of confirmed payment.</p>`;
+    const note=q.review_note ? `<div class="notice"><b>Our review:</b> ${esc(q.review_note)}</div>` : '';
+    const help=`<p class="lbl">Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>. Your answers can be in English or Spanish. Estimates, ranges and “Unknown” are welcome: we check whether the information is sufficient before offering payment.</p>`;
+    if(!q.editable) {
+      panel.innerHTML=head+note+(q.status==='approved' ? '<div class="notice">Your information has been reviewed and approved. Pay US$1,000 once, with no subscription. The report deadline starts when payment is confirmed.</div><button class="btn" id="request-pay" type="button">Pay US$1,000 for this report</button>' : q.status==='paid' ? `<p>Payment received. <a href="#reports/${esc(q.order_id)}">Open your order and delivery deadline</a>.</p>` : q.status==='rejected' ? '<p>We cannot proceed with this report at present. Nothing has been charged.</p>' : '<div class="notice">Information submitted for our review. We will email you a payment link once the information is sufficient, or ask for what is missing. No payment or delivery deadline has started.</div>')+requestAnswers(form,values)+help;
+      $('request-pay')?.addEventListener('click',async()=>{
+        $('request-pay').disabled=true;
+        const pay=await api('/v1/reports/orders',{method:'POST',body:{service:q.service,request_id:id}});
+        if(pay.status===200 && pay.data.already_paid) {location.hash='#reports/'+pay.data.order_id;return;}
+        if(pay.status===200 && pay.data.url) {location.assign(pay.data.url);return;}
+        $('request-pay').disabled=false; notice(`Payment could not be opened (${pay.data.error || 'connection'}). No new payment was started. Contact ${SUPPORT} if this continues.`,true);
+      }); return;
+    }
+    const missing=allFields(form).filter(f=>f.required && !answered(f,values[f.id]));
+    if(review) {
+      panel.innerHTML=head+note+`<h3>Review before submitting</h3>${missing.length ? `<p class="notice error">Missing required answers: ${missing.map(f=>esc(f.label)).join('; ')}.</p>` : '<p>We will receive your answers by email and review whether we can prepare a useful report. Submitting is free and does not start the delivery period.</p>'}`+requestAnswers(form,values)+'<button class="btn ghost" id="request-edit" type="button">Back to editing</button> '+(!missing.length?'<button class="btn" id="request-submit" type="button">Submit information for review · no payment</button>':'')+help;
+      $('request-edit').onclick=()=>showRequest(id);
+      $('request-submit')?.addEventListener('click',async()=>{
+        $('request-submit').disabled=true;
+        const sent=await api('/v1/reports/requests/'+id+'/submit',{method:'POST',body:{answers:values}});
+        if(sent.status===200) {notice('Information received for review. Check your email for confirmation.'); return showRequest(id);}
+        if(sent.status===422) return showRequest(id,{problems:Object.fromEntries((sent.data.problems||[]).map(p=>[p.field,p.problem]))});
+        $('request-submit').disabled=false; notice('Information could not be submitted. Your saved draft is available. Please retry.',true);
+      }); return;
+    }
+    const groups=new Map(); for(const f of form.fields) {const key=f.section||'Company information'; if(!groups.has(key))groups.set(key,[]); groups.get(key).push(f);}
+    panel.innerHTML=head+note+'<p>Describe the actual work and your intended business result. Save and return at any time. Include evidence links only when you are allowed to share them; do not include personal data or confidential third-party information. No file upload is required.</p><p id="request-save" aria-live="polite">Draft saved in your account as you type. Fields marked * are required.</p><form id="q-form" novalidate>'+[...groups].map(([name,fields])=>`<section class="panel"><h3>${esc(name)}</h3>${fields.map(f=>fieldHtml(f,values[f.id],problems)+(f.extra?fieldHtml(f.extra,values[f.extra.id],problems):'')).join('')}</section>`).join('')+'<div class="row"><button class="btn ghost" id="request-save-now" type="button">Save now</button><button class="btn" type="submit">Review and submit</button></div></form>'+help;
+    const capture=()=>{if(!stale(t)&&$('q-form')) ORD.pending={requestId:id,answers:collect(form)};};
+    const save=async()=>{capture(); const saved=await flushDraft(); if(stale(t))return false; const ok=saved?.status===200 && saved.data.saved; $('request-save').textContent=ok?'Draft saved.':'Draft could not be saved. Check the answers or your connection and retry.'; return ok;};
+    const queue=()=>{capture();clearTimeout(ORD.timer);$('request-save').textContent='Saving…';ORD.timer=setTimeout(save,1000);};
+    $('q-form').oninput=queue; $('q-form').onchange=queue;
+    $('q-form').onclick=e=>{const b=e.target.closest('.q-unknown');if(b){const el=$(b.dataset.for);if(el&&!el.value.trim()){el.value='Unknown';queue();}}};
+    $('request-save-now').onclick=save;
+    $('q-form').onsubmit=async e=>{e.preventDefault();if(await save())showRequest(id,{review:true});};
+  }
+  async function showRequestOps(id) {
+    mark('ops'); const t=claim('Review company information'),panel=$('db-panel');
+    const r=await api('/v1/ops/requests/'+encodeURIComponent(id)); if(stale(t))return; loaded();
+    if(r.status!==200){panel.innerHTML='<h2 id="db-title">Operators only</h2><p>Sign in with an operator address.</p>';return;}
+    const q=r.data.request,form=await formFor(q.service,true);if(stale(t))return;
+    panel.innerHTML=`<p><a href="#ops">Operator queue</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p>${esc(q.account_email)} · ${esc(id)} · ${esc(human(q.status))} · revision ${q.revision}</p>`+requestAnswers(form,q.answers||{})+
+      (q.status==='submitted'?'<h3>Information sufficiency review</h3><p>Confirm the business question, actual process or transferable capability, baseline and economics, constraints, evidence and uncertainties, responsible team and test criteria. Ask for missing information before accepting payment.</p><label><input id="review-sufficient" type="checkbox"> I have reviewed this revision and the information is sufficient to produce the report.</label><p><label>Review note / missing information <textarea id="review-note" rows="4" maxlength="2000"></textarea></label></p><div class="row"><button class="btn" data-review="approve" type="button">Approve and email payment link</button><button class="btn ghost" data-review="needs_information" type="button">Request more information</button><button class="btn ghost" data-review="reject" type="button">Decline request</button></div>':`<p>${esc(q.review_note||'')} ${q.order_id?`<a href="#ops/${esc(q.order_id)}">Open paid order</a>`:''}</p>`)+
+      `<h3>Email delivery</h3><ul class="ord-list">${(q.outbox||[]).map(m=>`<li>${esc(m.kind)} → ${esc(m.to_email)} · ${esc(m.status)}${m.status!=='sent'?` <button class="btn ghost" data-request-retry="${esc(m.id)}" type="button">Retry</button>`:''}</li>`).join('')}</ul>`;
+    panel.querySelectorAll('[data-review]').forEach(b=>b.onclick=async()=>{
+      panel.querySelectorAll('[data-review]').forEach(x=>x.disabled=true);
+      const out=await api('/v1/ops/requests/'+id+'/review',{method:'POST',body:{action:b.dataset.review,revision:q.revision,sufficient:$('review-sufficient').checked,note:$('review-note').value}});
+      if(out.status!==200){panel.querySelectorAll('[data-review]').forEach(x=>x.disabled=false);notice('Review not saved: '+(out.data.error||'connection'),true);return;}
+      notice('Review saved. Customer notification queued.');showRequestOps(id);
+    });
+    panel.querySelectorAll('[data-request-retry]').forEach(b=>b.onclick=async()=>{await api('/v1/ops/outbox/retry',{method:'POST',body:{ids:[b.dataset.requestRetry]}});showRequestOps(id);});
   }
 
   // One field of the questionnaire, with its current value.
@@ -888,7 +961,7 @@
     // Answers typed here that have not reached the server yet win over the copy the server returned.
     if (o.status === 'awaiting_questionnaire' && ORD.pending?.orderId === o.id) o.answers = ORD.pending.answers;
     ORD.current = o;
-    const form = await formFor(o.service);
+    const form = await formFor(o.service, Boolean(o.request_id));
     if (stale(t)) return;
     loaded();
     const hours = o.delivery_hours ?? 24;
@@ -909,7 +982,7 @@
     }
     if (o.submitted) {
       const values = o.answers || {};
-      panel.innerHTML = `${head}<div class="notice">We received your completed questionnaire on <b>${when(o.submitted_at)}</b>. We will email your report (PDF) to <b>${esc(state.me?.email || 'your account address')}</b> by <b>${esc(o.due_utc)}</b> (${esc(o.due_madrid)}).${o.status === 'delivered' ? ` Our records show the report was emailed on ${when(o.delivered_at)}.` : ''}</div>` +
+      panel.innerHTML = `${head}<div class="notice">${o.request_id ? `Your approved company information is attached to this order. The 24-hour delivery period started with confirmed payment on <b>${when(o.paid_at)}</b>.` : `We received your completed questionnaire on <b>${when(o.submitted_at)}</b>.`} We will email your report (PDF) to <b>${esc(state.me?.email || 'your account address')}</b> by <b>${esc(o.due_utc)}</b> (${esc(o.due_madrid)}).${o.status === 'delivered' ? ` Our records show the report was emailed on ${when(o.delivered_at)}.` : ''}</div>` +
         `<p>To correct something you sent, write to <a href="mailto:${SUPPORT}">${SUPPORT}</a> with your order reference. The deadline above stays the same.</p>` +
         `<h3>What you sent</h3><dl class="db-kv">${allFields(form).filter((f) => answered(f, values[f.id])).map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : values[f.id])}</dd>`).join('')}</dl>${help}`;
       return;
@@ -1004,7 +1077,7 @@
       if (r.status !== 200) { panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Operators only. Sign in with an operator address.</p>'; return; }
       const now = Date.now() / 1000;
       const failed = r.data.outbox.filter((m) => m.status !== 'sent');
-      panel.innerHTML = `<h2 id="db-title">Operator queue</h2>` +
+      panel.innerHTML = `<h2 id="db-title">Operator queue</h2><h3>Information to review before payment</h3><ul class="ord-list">${(r.data.requests || []).map(q => `<li><a href="#ops/requests/${esc(q.id)}">${esc(q.service_name)} · ${esc(q.account_email)}</a> · ${esc(human(q.status))} · revision ${q.revision}</li>`).join('') || '<li>No requests.</li>'}</ul><h3>Paid and pending orders</h3>` +
         (failed.length ? `<div class="notice error">${failed.length} email${failed.length === 1 ? '' : 's'} not sent yet. <button class="btn ghost" id="ops-retry" type="button">Retry now</button></div>` : '') +
         `<div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Order</th><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Buyer</th><th scope="col">Due</th></tr></thead><tbody>${r.data.orders.map((o) => `<tr><td><a href="#ops/${esc(o.id)}">${esc(o.id)}</a>${o.mode === 'test' ? ' <span class="lbl">test</span>' : ''}</td><td>${esc(o.service_name)}</td><td>${statusBadge(o.status)}</td><td>${esc(o.account_email || '')}</td><td>${o.due_at ? `<span class="${o.due_at < now && !['delivered'].includes(o.status) ? 'state bad' : ''}">${esc(o.due_utc)}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="5">No orders.</td></tr>'}</tbody></table></div>`;
       $('ops-retry')?.addEventListener('click', async () => { await api('/v1/ops/outbox/retry', { method: 'POST', body: { ids: failed.map((m) => m.id) } }); showOps(); });
@@ -1014,7 +1087,7 @@
     if (stale(t)) return;
     if (r.status !== 200) { loaded(); panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Not found or not allowed.</p>'; return; }
     const o = r.data.order;
-    const form = await formFor(o.service);
+    const form = await formFor(o.service, Boolean(o.request_id));
     if (stale(t)) return;
     loaded();
     const values = o.answers || {};
@@ -1057,7 +1130,7 @@
   // Only local report routes are accepted, and the hint expires with the sign-in link.
   function rememberReportDestination() {
     try {
-      if (['reports', 'order'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
+      if (['reports', 'order', 'request'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
       else localStorage.removeItem('wh_report_login_return');
     } catch { /* sign-in still works when storage is unavailable */ }
   }
@@ -1065,7 +1138,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem('wh_report_login_return') || 'null');
       localStorage.removeItem('wh_report_login_return');
-      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#reports(?:\?service=investment-thesis|\/ord_[A-Za-z0-9_-]+)?$/.test(saved.hash)) return saved.hash;
+      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+)$/.test(saved.hash)) return saved.hash;
     } catch { /* ignore invalid or unavailable storage */ }
     return '';
   }
@@ -1097,7 +1170,7 @@
     if (state.plan) $('price').textContent = state.plan.plan.price;
     if (!parseHash()) history.replaceState(null, '', location.pathname + location.search + '#deployments');
     await refresh();
-    if (['reports', 'order'].includes(parseHash()?.view)) scrollToReport();
+    if (['reports', 'order', 'request'].includes(parseHash()?.view)) scrollToReport();
     // A robot or company link opened directly lands on its view, below the account panel.
     if (['robot', 'company'].includes(parseHash()?.view) || (parseHash()?.view === 'search' && location.hash.includes('='))) $('db-panel').scrollIntoView({ block: 'start' });
     // Entry counts in the category list, from the public previews (cached by the API for 5 minutes).
@@ -1125,7 +1198,7 @@
         st = r.data.order?.status || st;
         if (st === 'pending_payment') await new Promise((res) => setTimeout(res, 3000));
       }
-      notice(st === 'awaiting_questionnaire' ? 'Payment confirmed. Your private questionnaire is open below.' : st === 'pending_payment' ? `Stripe has not confirmed the payment yet. Your order is saved: reload this page in a minute, or write to ${SUPPORT}.` : '');
+      notice(st === 'awaiting_questionnaire' ? 'Payment confirmed. Your private questionnaire is open below.' : st === 'awaiting_report' ? 'Payment confirmed. Your report is in preparation; the delivery deadline is shown below.' : st === 'pending_payment' ? `Stripe has not confirmed the payment yet. Your order is saved: reload this page in a minute, or write to ${SUPPORT}.` : '');
       history.replaceState(null, '', location.pathname + '#reports/' + retOrder);
       await render(true);
     }
@@ -1165,12 +1238,12 @@
     if (status === 200) { state.session = data.token; store.set(data.token); notice(''); }
     else notice('This sign-in link has already been used or has expired. Request a new one above.', true);
     await refresh();
-    if (['reports', 'order'].includes(parseHash()?.view)) scrollToReport();
+    if (['reports', 'order', 'request'].includes(parseHash()?.view)) scrollToReport();
   });
   $('signout').addEventListener('click', () => signOut());
   $('db-index').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); setHash(a.dataset.id, true); show(a.dataset.id); });
   // Relation links are plain #links: each click is a history entry, so Back returns to the previous view.
-  const go = () => render().then(() => { const view = parseHash()?.view; if (['reports', 'order'].includes(view)) scrollToReport(); else if (!['dataset', 'search'].includes(view)) $('db-panel').scrollIntoView({ block: 'start' }); });
+  const go = () => render().then(() => { const view = parseHash()?.view; if (['reports', 'order', 'request'].includes(view)) scrollToReport(); else if (!['dataset', 'search'].includes(view)) $('db-panel').scrollIntoView({ block: 'start' }); });
   window.addEventListener('popstate', go);
   window.addEventListener('hashchange', go);
 

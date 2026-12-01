@@ -1,6 +1,6 @@
 # Informes a medida: procedimiento del operador
 
-Los dos servicios operativos son de pago único de US$1,000: Robot integration diagnostic y Industrial diversification report. Ninguno exige suscripción ni la da. El cliente paga y se le abre un cuestionario privado. Cuando lo envía completo, recibe por correo un informe en PDF en un plazo de 24 horas desde el envío para esos dos servicios. El pago solo no pone en marcha el reloj.
+Los dos servicios operativos son de pago único de US$1,000: Robot integration diagnostic y Industrial diversification report. Ninguno exige suscripción ni la da. Desde el 01/12/2026, el cliente primero envía su información, la recibimos por correo y comprobamos que sea suficiente. Tras aprobar esa versión, se le envía el enlace de pago. El PDF se entrega en 24 horas desde el pago confirmado. Los pedidos anteriores y la tesis de inversión mantienen sus condiciones originales.
 
 ## Tesis de inversión bajo demanda
 
@@ -22,7 +22,7 @@ El sistema guarda el pedido, verifica el pago, conserva las respuestas, fija el 
   - `GET /v1/ops/orders/<id>`;
   - `POST /v1/ops/orders/<id>`;
   - `POST /v1/ops/outbox/retry`.
-- **Avisos:** llegan a `OPERATOR_NOTIFY_EMAIL` cuando se paga un pedido y cuando se envía un cuestionario. No llevan las respuestas: la fuente es la cola.
+- **Avisos:** llegan a `OPERATOR_NOTIFY_EMAIL` cuando se paga un pedido y cuando se envía un cuestionario. Los formularios nuevos completos llegan a javier@integrarobot.com antes del pago, además de conservarse en la cola privada. Los avisos de pedidos anteriores siguen remitiendo a la cola.
 
 ## Estados de un pedido
 
@@ -30,7 +30,7 @@ El sistema guarda el pedido, verifica el pago, conserva las respuestas, fija el 
 |---|---|---|
 | `pending_payment` | Pedido creado; Stripe no ha confirmado el pago | Nada. Si el cliente dice que ha pagado, pídele que vuelva a la app: la app reconcilia con Stripe |
 | `awaiting_questionnaire` | Pagado; cuestionario abierto, sin plazo todavía | Nada hasta el envío. Puedes ver el borrador |
-| `awaiting_report` | Cuestionario enviado; `due_at` = envío + el plazo del servicio | Prepara el informe. Pulsa «Start work» |
+| `awaiting_report` | Información aprobada y pago confirmado en pedidos nuevos; `due_at` = pago + 24 horas. En pedidos anteriores y tesis: envío + plazo original | Prepara el informe. Pulsa «Start work» |
 | `in_progress` | Informe en preparación | Termina y envía el PDF |
 | `delivered` | Registro de que el PDF se envió | Nada |
 | `cancelled` / `payment_failed` | No se cobró nada | Nada |
@@ -74,3 +74,23 @@ Cada correo pasa por la bandeja duradera (`notification_outbox`).
 
   Ese cambio va por PR, con CI y revisión de Codex. Para cerrar la venta, se vuelve a `false`; los pedidos existentes no se tocan.
 - No se reembolsa, cancela ni cobra nada desde este sistema: cualquier reembolso lo decide Javier y se hace en Stripe.
+
+## Information-first intake and approval (effective 2026-12-01)
+
+Applies to new Robot integration diagnostic and Industrial diversification report requests. No subscription is required. The company signs in with a verified email, fills in the private form, saves drafts and submits for review without payment. The full labelled submission is emailed to javier@integrarobot.com through the durable outbox. The customer receives an acknowledgement. Neither submission nor review starts a delivery deadline.
+
+Open `https://whyhumanoid.com/app/#ops`, then the information request. Review the submitted revision, not an earlier email or a draft. The integration intake follows [AGENTE](agente-robot-integration.md). For diversification, review actual products, processes, equipment, capacity, tolerances, quality, certifications, engineering, evidence, buyer position, transferable capabilities, qualification gaps, investment limits, team and proposed validation. Separate existing contracts and capabilities from enquiries, estimates and hypotheses. Protect the current business; an attractive robotics market does not establish technical or commercial fit.
+
+Check that there is enough context to answer a defined company decision within the report scope. Identify unsupported assumptions and whether a useful recommendation can still be made. Unknowns are allowed; critical missing information must be requested before payment. Video and document links are optional and authorised; the system neither uploads nor automatically fetches them. Do not copy private company information into the public catalogue.
+
+Actions in the private request view:
+
+- **Request more information:** write the precise missing points. The company receives an email, can edit its draft and resubmit. The new revision requires a new review; earlier snapshots remain unchanged.
+- **Approve and email payment link:** explicitly confirm information sufficiency. Approval requires the current revision and a successfully sent operator submission email. It sends a stable private account link. Stripe Checkout is created only when the company opens the approved request and chooses to pay, so an unused email link is not tied to a two-hour Checkout expiry.
+- **Decline request:** explain why the report cannot proceed. No payment is offered.
+
+Only an authorised operator can review. Requests are `draft`, `submitted`, `needs_information`, `approved`, `paid` or `rejected`. Payment requires the approved revision belonging to that account and service; browser flags cannot bypass this check. On server-verified payment, the approved answers are attached to the order, it moves directly to `awaiting_report`, and the fixed deadline is payment confirmation plus 24 hours. There is no second questionnaire. Repeated notifications do not reset the clock.
+
+The approval email is a payment invitation, not a charge. An unsent email remains visible for retry. A provider acceptance marked `sent` does not prove that the recipient has read the email. Complete the report and delivery record using the existing steps above. Legacy pending orders can finish their existing Checkout; after expiry they must use the new intake. Legacy paid orders and investment theses keep their original questionnaire and deadline rules.
+
+API: `POST/GET /v1/reports/requests`; own `GET /<id>`, `POST /<id>/draft`, `POST /<id>/submit`; operators use `GET /v1/ops/requests/<id>` and `POST /v1/ops/requests/<id>/review` with `action`, `revision`, `sufficient`, `note`. Customer information remains private in D1 and email. Migration `0006_report_requests.sql` is additive and must be applied before activating the new Worker. Preserve all deployed bindings, secrets and retry schedules.
