@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { contactBody } from './contact-view.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
 //
@@ -1053,6 +1054,12 @@ ${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHU
   return page({ title: 'Agents: API, MCP and command line · Why Humanoid?', description: `Use the Why Humanoid? catalogue from your agents: HTTP API, an MCP server and a command-line tool, with the same subscription (${price()}) and no extra charge. Fair use: ${USAGE_LIMITS.perMinute} requests a minute per key.`, path: '/agents/', body, head: '<link rel="alternate" type="text/markdown" href="/agents.md">\n' });
 }
 
+function contactPage() {
+  return page({ title: 'Contact Javier · Why Humanoid?', description: 'Send Javier Martín at Integrarobot a question, correction or project enquiry.', path: '/contact/', body: contactBody(API_ORIGIN),
+    head: `<link rel="stylesheet" href="/assets/contact.css?v=${assetVersion('assets/contact.css')}">\n`,
+    tail: `<script src="/assets/contact.js?v=${assetVersion('assets/contact.js')}" defer></script>` });
+}
+
 // ---------- about (Javier, 25 Nov 2026): who makes the catalogue and what a record is; no counts or prices ----------
 function aboutPage() {
   const cats = CATEGORIES.map((c) => `<a href="${c.path}">${esc(c.label.charAt(0) + c.label.slice(1).toLowerCase())}</a>`);
@@ -1065,7 +1072,7 @@ function aboutPage() {
 <section id="records"><h2>What a record is</h2><p>Each record compiles claims made in public sources, with a link to the source. Where the evidence allows, records tell demonstrations, trials and pilots, announcements and operations apart.</p><p>A record states what its source says. It is not an independent verification: manufacturer claims are shown as claims, not as verified capabilities, and a missing value stays missing. The <a href="/method/">Method</a> explains the definitions and how records are kept.</p></section>
 <section id="who"><h2>Who makes it</h2><p>Why Humanoid? is made by <a href="https://integrarobot.com">Integrarobot</a>, founded by Javier Martín, an entrepreneur and AI educator in Spain. Integrarobot helps companies understand the value of integrating AI-driven robotics.</p></section>
 <section id="use"><h2>Using it</h2><p>The public catalogue is free to browse. Complete Deployments and Components, and custom company reports, are described on <a href="/subscribe/">Subscription and reports</a>. Software agents can use the same catalogue through the API, the MCP server and the command-line tool: see <a href="/agents/">For agents</a> and the MCP connection's <a href="/terms/">terms of use</a>.</p></section>
-<section id="contact"><h2>Contact</h2><p>Questions and corrections: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p></section>
+<section id="contact"><h2>Contact</h2><p>Questions and corrections: <a href="/contact/">send us a message</a>. You can also email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p></section>
 </article>`;
   return page({ title: 'About Why Humanoid?', description: "Why Humanoid? is Integrarobot's research catalogue of humanoid robots and their ecosystem: source-linked records for people and software agents, with what each record does and does not establish.", path: '/about/', body });
 }
@@ -1138,6 +1145,7 @@ ${kv([
     ['The MCP connection', 'Your client sends the name of the tool it calls and the arguments that tool needs, such as search words or a table name. The server does not need the conversation around the request. The public connection needs no account. The application does not maintain a conversation or catalogue-query history in its database; with an API key, it counts requests per key and records when the key was last used, as described above. Requests are processed on Cloudflare. If a request fails with an unexpected error, the error is written to the service log, and error logs may contain request-related information. Send only the search words you need, and do not put credentials or personal data in tool arguments.'],
     ['Market data and headlines on company pages', 'On the page of a listed company, quotes, charts, financials, profiles and optional stories are TradingView widgets: when you scroll to them, your browser loads them from TradingView, which receives that request (such as your IP address and browser) under its own privacy policy. Recent headlines: your browser asks our API for the headlines of that company only; our server reads them from Yahoo Finance and keeps a shared copy for 30 minutes, and does not store who asked. The links to Google Finance, Yahoo Finance and Google News open those sites.'],
     ['Custom report questionnaires', 'Your answers are stored in your account, visible only to you and to the people preparing your report. We use them only to prepare and deliver your report and to answer you about it. They are not published, not used for the public catalogue and not used for marketing.'],
+    ['Contact form', 'We use your name, email, subject and message to answer your enquiry. The form sends them through Resend to Javier Martín at Integrarobot. Messages are kept in the recipient mailbox, not in the catalogue database, and are not used for marketing. To limit spam, Cloudflare processes your IP address and our database temporarily keeps an hour-specific fingerprint and request counts.'],
     ['Emails', 'Emails about your account and orders are sent through Resend. We do not send marketing emails from this service.'],
     ['Where data is kept', 'The app and its database run on Cloudflare. Payment data stays with Stripe.'],
     ['Your choices', `Ask us at ${SUPPORT_EMAIL} for a copy of your information or to delete it. Deleting an account does not delete payment records that Stripe or we must keep.`],
@@ -1214,7 +1222,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/agents/demo/', '/about/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath)];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath)];
 }
 function sitemap(model) {
   const lastmod = String(model.snapshot).slice(0, 10);
@@ -1276,6 +1284,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('agents/demo/index.html', demoPage());
   files.set('privacy/index.html', privacyPage());
   files.set('about/index.html', aboutPage());
+  files.set('contact/index.html', contactPage());
   files.set('terms/index.html', termsPage());
   // /robots/ was the index of robot pages until 23 Nov 2026: it now points to the Humanoids category.
   files.set('robots/index.html', redirectPage('/humanoids/', 'the humanoid robots'));
