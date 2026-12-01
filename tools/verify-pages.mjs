@@ -10,6 +10,7 @@
 //      404.html sends an unknown robot slug with a known id to the current page.
 import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { checkBenchmarkResults } from './check-benchmark-results.mjs';
+import { checkRepository as checkCsp } from './check-csp.mjs';
 import { JSDOM } from 'jsdom';
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -352,6 +353,11 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
   if (/\battachment\b|matrix row|classification_note|attachment_ref/i.test(html)) fail(`${p}: shows an internal editorial note`);
   if (!d.querySelector('script[src^="/assets/datasets.js?v="]') || !d.querySelector('link[href^="/assets/datasets.css?v="]') || !d.querySelector('link[href^="/assets/atlas.css?v="]')) fail(`${p}: atlas assets missing`);
 }
+// The existing CI page verifier also checks the enforced browser policy, including negative guard tests.
+execFileSync(process.execPath, ['--test', 'tools/test-csp.mjs'], { cwd: root, stdio: 'inherit' });
+const csp = checkCsp();
+for (const problem of csp.problems) fail(`CSP: ${problem}`);
+console.log(`CSP check: ${csp.files} published HTML files, ${csp.executableInline} executable inline scripts, ${csp.handlers} inline handlers; ${csp.problems.length} problems`);
 if (failures.length) {
   console.error(`Public pages check FAILED (${failures.length}):\n- ${failures.slice(0, 40).join('\n- ')}`);
   process.exit(1);

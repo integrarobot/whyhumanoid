@@ -166,6 +166,10 @@ Why Humanoid? (whyhumanoid.com), de Integrarobot. Decide Javier; ejecuta Claude;
   - Una edición se marca como procesada solo tras verificar web y backend, y sus casos sin resolver siguen en `known_pending`.
   - La auditoría global de los viernes del libro y la web se mantiene.
 
+## Política CSP del navegador
+
+La CSP obligatoria de Cloudflare está registrada en `ops/security/csp-policy.json`. Antes de publicar HTML, `node --test tools/test-csp.mjs` y `node tools/check-csp.mjs` deben pasar. La guardia admite cambios de datos JSON sin congelar recuentos del maestro, pero rechaza código inline nuevo sin hash revisado. No añadas hashes automáticamente para pasar CI. Para modificar un script inline, actualiza primero la regla con el hash nuevo y el anterior, verifica la compatibilidad, publica y comprueba producción; el contrato en Git no despliega Cloudflare. `unsafe-eval` se limita a `/simulators/` para Emscripten. Procedimiento en `ops/security/README.md`.
+
 ## Cierre obligatorio de cada entrega
 
 Aplica a TODO trabajo de Why Humanoid?, no solo a la actualización semanal: encargos de Javier o de Codex, correcciones de la web, cambios de datos o de código y tareas programadas (d-0006, 16/11/2026).
