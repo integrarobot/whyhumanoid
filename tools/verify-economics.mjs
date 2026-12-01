@@ -132,6 +132,7 @@ for (const width of [320, 390, 768, 1440]) {
   await p.fill('#econ-A-purchase-equipment-hi', '110000');
   writeFileSync(tmp, '{"schema_version":"whyhumanoid.economics-scenario/0.1","currency":"EUR","task":{"demand":{"value":-5}},"scenarios":[{"id":"A","kind":"purchase","capacity_mode":"observed"}]}');
   await p.setInputFiles('[data-econ-action=import]', tmp);
+  await p.waitForFunction(() => { const e = document.getElementById('econ-errors'); return e && !e.hidden && /zero or more/.test(e.textContent); }, null, { timeout: 5000 }).catch(() => {});
   check(await p.isVisible('#econ-errors') && /zero or more/.test(await p.textContent('#econ-errors')), 'malformed import refused with the reason');
   writeFileSync(tmp, 'not json');
   await p.setInputFiles('[data-econ-action=import]', tmp);

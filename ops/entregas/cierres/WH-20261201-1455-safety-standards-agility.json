@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261201-1455-safety-standards-agility",
+  "tarea": "Implementar y publicar Safety & Standards en Deployments con el primer perfil de Agility y comprobar su funcionamiento.",
+  "origen": "Javier, 2026-12-01: autorización expresa para entregar el brief a Claude, implementar, publicar y verificar.",
+  "fecha": "2026-12-01T14:55:59+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Guía pública de seguridad, cinco fichas de normas y perfil de Agility con diez evidencias, generados desde dos pestañas nativas nuevas del maestro y comprobados mediante relectura íntegra.",
+    "Sección entre AGENTE y economía/ROI, con hub y perfil propios; enlaces desde Agility y Digit 5. Evaluación de emplazamiento, funciones de generación no identificada y objetivos de Digit 5 se mantienen separados.",
+    "Contrato estricto con procedencia, estados normativos, alcance y coherencia de certificados; correcciones de revisión incorporadas. Sin puntuación global ni certificaciones inferidas.",
+    "Conservados los 138 casos, cálculo e interacción de ROI, proyección pública, evidencias de integradores, Wiki y permisos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Sección en Deployments",
+      "url": "https://whyhumanoid.com/deployments/#safety"
+    },
+    {
+      "etiqueta": "Guía y normas",
+      "url": "https://whyhumanoid.com/deployments/safety/"
+    },
+    {
+      "etiqueta": "Perfil de Agility",
+      "url": "https://whyhumanoid.com/deployments/safety/agility/"
+    },
+    {
+      "etiqueta": "Implementación PR 328",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/328"
+    }
+  ],
+  "despliegue": [
+    "Cabeza revisada 0abe35f4adb3ca822650dc5f282f983c4a252abf; CI 46659832436 correcta; merge 7788f1e40a8adb24e74146d4a027269a23a6770c.",
+    "Pages 46660745685 y CI de main 46660749145 correctos; Codex comprueba páginas públicas y recursos coincidentes con la cabeza revisada."
+  ],
+  "verificaciones": [
+    "Codex: 15 pruebas específicas, generados y guardia pública correctos. Instantánea idéntica a las 354 celdas escritas y releídas; vocabularios nativos alineados al código.",
+    "Codex: 178 comprobaciones independientes en producción a 320, 390, 768 y 1440 px, capturas revisadas, navegación real con teclado y ratón, enlaces, lectura sin JavaScript y ejemplo ROI funcional.",
+    "Claude: verificador Safety 115 de 115 en producción. Su verificador completo de ROI presenta una carrera intermitente al leer el error de una importación inválida sin esperar a FileReader; Codex verifica diez rechazos correctos esperando el resultado. No se observa fallo funcional en esa importación."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede revisar las páginas públicas. Su confirmación de recepción no se ha marcado."
+}
