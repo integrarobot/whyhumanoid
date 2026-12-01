@@ -56,6 +56,7 @@ Request Apollo 2 specifications and configuration
 - [GXO Logistics](https://whyhumanoid.com/deployments/apptronik-gxo-us-pilot-2026/)
 - [GXO Logistics](https://whyhumanoid.com/deployments/apptronik-gxo-loi-rollout-2027/)
 - [GXO Logistics](https://whyhumanoid.com/deployments/apptronik-gxo-robot-park/)
+- [Mercedes-Benz](https://whyhumanoid.com/deployments/apptronik-apollo2-mercedes-sindelfingen-2026/)
 
 ## Sources and checks
 

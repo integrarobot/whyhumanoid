@@ -47,6 +47,7 @@ Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF 
 ## Public deployment cases
 
 - [Longcheer Technology](https://whyhumanoid.com/deployments/agibot-longcheer-nanchang-2026/)
+- [Not disclosed (Xuhui convenience store operator)](https://whyhumanoid.com/deployments/agibot-g2-xuhui-retail-trial-2026/)
 
 ## Sources and checks
 
