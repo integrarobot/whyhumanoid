@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261201-1358-integradores-internacionales-agente",
+  "tarea": "Ampliar y documentar integradores de Europa, Estados Unidos y China y añadir tres recomendaciones por diagnóstico de integración.",
+  "origen": "Javier",
+  "fecha": "2026-12-01T13:58:47+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5 y codex",
+  "cambios": [
+    "Base con 60 proveedores: 31 altas investigadas, 11 de Europa, 10 de Estados Unidos y 10 de China; sincronizada también PIA, ya existente en el maestro.",
+    "82 registros de capacidades y 19 expedientes nuevos, con fuentes, roles, etapas y límites; web gratuita con 28 proyectos y colaboraciones en total y comparación de hasta tres proveedores.",
+    "Guía AGENTE y procedimiento de informes: tres opciones adecuadas al caso y una preferida, con verificación de elegibilidad antes del pago y búsqueda específica si conviene otra clase de robot."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "Guía AGENTE",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/agente-robot-integration.md#integration-options-three-providers"
+    },
+    {
+      "etiqueta": "Implementación PR326",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/326"
+    }
+  ],
+  "despliegue": [
+    "PR326 fusionada en 1ca76722c105ea41bdd58748c48e269381d29475 tras CI46650135840 correcta; Pages46650951232 correcto y producción verificada."
+  ],
+  "verificaciones": [
+    "46 pruebas específicas y 225 comprobaciones públicas de navegador y API correctas, con revisión visual en escritorio y móvil.",
+    "Los 1.560 campos de proveedores coinciden entre maestro, web y API; el conector sirve el atlas actualizado. Las 82 capacidades y 19 expedientes coinciden con las tablas nativas.",
+    "Ofertas, anuncios, pruebas, pilotos y despliegues diferenciados; fabricantes, integradores y especialistas separados. Ningún contacto con proveedores ni cambio de pagos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Aplicar la selección de tres empresas y una preferida en el próximo diagnóstico de integración, con fuentes y encaje revisados para ese cliente."
+}
