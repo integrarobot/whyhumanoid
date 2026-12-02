@@ -1,16 +1,16 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-01T09:55:45.842Z",
- "directory_snapshot": "2026-12-01T09:55:45.842Z",
+ "snapshot": "2026-12-02T14:42:29.665Z",
+ "directory_snapshot": "2026-12-02T14:42:29.665Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 136,
-  "entries": 133,
+  "memberships": 139,
+  "entries": 136,
   "classified": 136,
-  "not_classified": 0,
+  "not_classified": 3,
   "with_task": 102,
-  "without_task": 31,
-  "type_unknown": 50,
+  "without_task": 34,
+  "type_unknown": 53,
   "profiles": 8
  },
  "tasks": [
@@ -526,6 +526,31 @@
    "no_task": true
   },
   {
+   "key": null,
+   "list": "software",
+   "name": "Pro-0 (Proception)",
+   "url": "https://www.proception.ai/research/pro-0",
+   "description": "Pro-0 (Proception): dexterous manipulation policy (diffusion transformer on frozen DINOv2 features, wrist-camera RGB input only) trained on 750 human demonstrations collected with a tactile glove and wrist camera, with no robot demonstrations. On a 7-DoF arm with Proception's 22-DoF tendon-driven ProHand it reports 81.7% full success over three tasks (20 trials each, objects placed over a 40 x 40 cm area). Results reported by Proception (CoRL 2026; page dated 2026-11-10); code and weights not stated.",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e6",
+   "no_task": true
+  },
+  {
    "key": "swe_ae06eca8b2c73fad",
    "list": "world_model",
    "name": "NVIDIA DreamDojo",
@@ -551,7 +576,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e6",
+   "identity": "e7",
    "no_task": true
   },
   {
@@ -592,7 +617,7 @@
     "cli"
    ],
    "robots": [],
-   "identity": "e7",
+   "identity": "e8",
    "no_task": false
   },
   {
@@ -621,7 +646,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e8",
+   "identity": "e9",
    "no_task": true
   },
   {
@@ -653,7 +678,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e9",
+   "identity": "e10",
    "no_task": false
   },
   {
@@ -682,7 +707,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e10",
+   "identity": "e11",
    "no_task": true
   },
   {
@@ -715,7 +740,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e11",
+   "identity": "e12",
    "no_task": false
   },
   {
@@ -778,7 +803,7 @@
      ]
     }
    ],
-   "identity": "e12",
+   "identity": "e13",
    "no_task": false
   },
   {
@@ -807,7 +832,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e13",
+   "identity": "e14",
    "no_task": true
   },
   {
@@ -843,7 +868,7 @@
     "package"
    ],
    "robots": [],
-   "identity": "e14",
+   "identity": "e15",
    "no_task": false
   },
   {
@@ -872,7 +897,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e15",
+   "identity": "e16",
    "no_task": true
   },
   {
@@ -901,7 +926,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e16",
+   "identity": "e17",
    "no_task": true
   },
   {
@@ -930,7 +955,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e17",
+   "identity": "e18",
    "no_task": true
   },
   {
@@ -959,7 +984,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e18",
+   "identity": "e19",
    "no_task": true
   },
   {
@@ -988,7 +1013,32 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e19",
+   "identity": "e20",
+   "no_task": true
+  },
+  {
+   "key": null,
+   "list": "software",
+   "name": "Abstract",
+   "url": "https://abstract.inc/",
+   "description": "Abstract: inference platform with one API key for robot action models and open LLMs, run on its own GPU clusters. It lists eight robot action models, including pi0.5, MolmoAct2, Isaac 0.5 and Verne V0.5, and rents H100 to GB300 GPUs from USD 2.49 an hour (website reviewed 2026-12-02). The site gives no latency figure; the 30 ms round trip in the founder's announcement is a provider claim.",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e21",
    "no_task": true
   },
   {
@@ -1019,7 +1069,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e50",
+   "identity": "e53",
    "no_task": false
   },
   {
@@ -1048,7 +1098,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e21",
+   "identity": "e23",
    "no_task": true
   },
   {
@@ -1077,7 +1127,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e22",
+   "identity": "e24",
    "no_task": true
   },
   {
@@ -1109,7 +1159,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e23",
+   "identity": "e25",
    "no_task": false
   },
   {
@@ -1138,7 +1188,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e24",
+   "identity": "e26",
    "no_task": true
   },
   {
@@ -1167,7 +1217,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e25",
+   "identity": "e27",
    "no_task": true
   },
   {
@@ -1198,7 +1248,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e75",
+   "identity": "e78",
    "no_task": false
   },
   {
@@ -1230,7 +1280,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e27",
+   "identity": "e29",
    "no_task": false
   },
   {
@@ -1259,7 +1309,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e28",
+   "identity": "e30",
    "no_task": true
   },
   {
@@ -1288,7 +1338,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e29",
+   "identity": "e31",
    "no_task": true
   },
   {
@@ -1317,7 +1367,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e30",
+   "identity": "e32",
    "no_task": true
   },
   {
@@ -1348,7 +1398,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e31",
+   "identity": "e33",
    "no_task": false
   },
   {
@@ -1379,7 +1429,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e69",
+   "identity": "e72",
    "no_task": false
   },
   {
@@ -1411,7 +1461,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e33",
+   "identity": "e35",
    "no_task": false
   },
   {
@@ -1440,7 +1490,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e34",
+   "identity": "e36",
    "no_task": true
   },
   {
@@ -1469,7 +1519,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e35",
+   "identity": "e37",
    "no_task": true
   },
   {
@@ -1498,7 +1548,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e36",
+   "identity": "e38",
    "no_task": true
   },
   {
@@ -1529,7 +1579,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e37",
+   "identity": "e39",
    "no_task": false
   },
   {
@@ -1558,7 +1608,32 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e38",
+   "identity": "e40",
+   "no_task": true
+  },
+  {
+   "key": null,
+   "list": "software",
+   "name": "Lute-0 (Lute)",
+   "url": "https://www.lute.one/",
+   "description": "Lute-0 (Lute): tactile video-action model that takes wrist-camera views, an instruction and touch from Lute's elastomer-based sensors and predicts eight future frames and the next 32 steps of robot motion. Lute reports results on par with or better than pi0.5 on retail tasks in an internal evaluation (trial counts not given); availability of the model not stated. Lute (San Mateo and Warsaw) announced USD 20M across pre-seed and seed on 2026-11-25 (seed co-led by OTB Ventures and FORWARD.one).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e41",
    "no_task": true
   },
   {
@@ -1590,7 +1665,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e39",
+   "identity": "e42",
    "no_task": false
   },
   {
@@ -1619,7 +1694,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e40",
+   "identity": "e43",
    "no_task": true
   },
   {
@@ -1655,7 +1730,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e41",
+   "identity": "e44",
    "no_task": false
   },
   {
@@ -1686,7 +1761,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e42",
+   "identity": "e45",
    "no_task": false
   },
   {
@@ -1717,7 +1792,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e43",
+   "identity": "e46",
    "no_task": false
   },
   {
@@ -1746,7 +1821,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e44",
+   "identity": "e47",
    "no_task": true
   },
   {
@@ -1777,7 +1852,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e45",
+   "identity": "e48",
    "no_task": false
   },
   {
@@ -1808,7 +1883,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e46",
+   "identity": "e49",
    "no_task": false
   },
   {
@@ -1839,7 +1914,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e47",
+   "identity": "e50",
    "no_task": false
   },
   {
@@ -1870,7 +1945,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e48",
+   "identity": "e51",
    "no_task": false
   },
   {
@@ -1902,7 +1977,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e49",
+   "identity": "e52",
    "no_task": false
   },
   {
@@ -1937,7 +2012,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e50",
+   "identity": "e53",
    "no_task": false
   },
   {
@@ -1968,7 +2043,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e51",
+   "identity": "e54",
    "no_task": false
   },
   {
@@ -1997,7 +2072,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e52",
+   "identity": "e55",
    "no_task": true
   },
   {
@@ -2029,7 +2104,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e53",
+   "identity": "e56",
    "no_task": false
   },
   {
@@ -2071,7 +2146,7 @@
     "sdk-source-code"
    ],
    "robots": [],
-   "identity": "e54",
+   "identity": "e57",
    "no_task": false
   },
   {
@@ -2103,7 +2178,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e55",
+   "identity": "e58",
    "no_task": false
   },
   {
@@ -2136,7 +2211,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e56",
+   "identity": "e59",
    "no_task": false
   },
   {
@@ -2168,7 +2243,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e57",
+   "identity": "e60",
    "no_task": false
   },
   {
@@ -2200,7 +2275,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e58",
+   "identity": "e61",
    "no_task": false
   },
   {
@@ -2233,7 +2308,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e59",
+   "identity": "e62",
    "no_task": false
   },
   {
@@ -2265,7 +2340,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e60",
+   "identity": "e63",
    "no_task": false
   },
   {
@@ -2299,7 +2374,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e61",
+   "identity": "e64",
    "no_task": false
   },
   {
@@ -2328,7 +2403,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e62",
+   "identity": "e65",
    "no_task": true
   },
   {
@@ -2360,7 +2435,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e63",
+   "identity": "e66",
    "no_task": false
   },
   {
@@ -2391,7 +2466,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e64",
+   "identity": "e67",
    "no_task": false
   },
   {
@@ -2427,7 +2502,7 @@
     "model-weights"
    ],
    "robots": [],
-   "identity": "e65",
+   "identity": "e68",
    "no_task": false
   },
   {
@@ -2458,7 +2533,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e66",
+   "identity": "e69",
    "no_task": false
   },
   {
@@ -2489,7 +2564,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e67",
+   "identity": "e70",
    "no_task": false
   },
   {
@@ -2518,7 +2593,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e68",
+   "identity": "e71",
    "no_task": true
   },
   {
@@ -2552,7 +2627,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e69",
+   "identity": "e72",
    "no_task": false
   },
   {
@@ -2584,7 +2659,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e70",
+   "identity": "e73",
    "no_task": false
   },
   {
@@ -2613,7 +2688,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e71",
+   "identity": "e74",
    "no_task": true
   },
   {
@@ -2669,7 +2744,7 @@
      ]
     }
    ],
-   "identity": "e72",
+   "identity": "e75",
    "no_task": false
   },
   {
@@ -2700,7 +2775,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e73",
+   "identity": "e76",
    "no_task": false
   },
   {
@@ -2731,7 +2806,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e74",
+   "identity": "e77",
    "no_task": false
   },
   {
@@ -2764,7 +2839,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e75",
+   "identity": "e78",
    "no_task": false
   },
   {
@@ -2796,7 +2871,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e76",
+   "identity": "e79",
    "no_task": false
   },
   {
@@ -2828,7 +2903,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e77",
+   "identity": "e80",
    "no_task": false
   },
   {
@@ -2860,7 +2935,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e78",
+   "identity": "e81",
    "no_task": false
   },
   {
@@ -2892,7 +2967,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e79",
+   "identity": "e82",
    "no_task": false
   },
   {
@@ -2923,7 +2998,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e80",
+   "identity": "e83",
    "no_task": false
   },
   {
@@ -2954,7 +3029,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e81",
+   "identity": "e84",
    "no_task": false
   },
   {
@@ -2986,7 +3061,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e82",
+   "identity": "e85",
    "no_task": false
   },
   {
@@ -3019,7 +3094,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e83",
+   "identity": "e86",
    "no_task": false
   },
   {
@@ -3051,7 +3126,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e84",
+   "identity": "e87",
    "no_task": false
   },
   {
@@ -3082,7 +3157,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e85",
+   "identity": "e88",
    "no_task": false
   },
   {
@@ -3118,7 +3193,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e86",
+   "identity": "e89",
    "no_task": false
   },
   {
@@ -3151,7 +3226,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e87",
+   "identity": "e90",
    "no_task": false
   },
   {
@@ -3183,7 +3258,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e88",
+   "identity": "e91",
    "no_task": false
   },
   {
@@ -3215,7 +3290,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e89",
+   "identity": "e92",
    "no_task": false
   },
   {
@@ -3246,7 +3321,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e90",
+   "identity": "e93",
    "no_task": false
   },
   {
@@ -3278,7 +3353,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e91",
+   "identity": "e94",
    "no_task": false
   },
   {
@@ -3309,7 +3384,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e92",
+   "identity": "e95",
    "no_task": false
   },
   {
@@ -3341,7 +3416,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e93",
+   "identity": "e96",
    "no_task": false
   },
   {
@@ -3373,7 +3448,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e94",
+   "identity": "e97",
    "no_task": false
   },
   {
@@ -3404,7 +3479,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e95",
+   "identity": "e98",
    "no_task": false
   },
   {
@@ -3435,7 +3510,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e96",
+   "identity": "e99",
    "no_task": false
   },
   {
@@ -3467,7 +3542,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e97",
+   "identity": "e100",
    "no_task": false
   },
   {
@@ -3499,7 +3574,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e98",
+   "identity": "e101",
    "no_task": false
   },
   {
@@ -3540,7 +3615,7 @@
     "cli"
    ],
    "robots": [],
-   "identity": "e99",
+   "identity": "e102",
    "no_task": false
   },
   {
@@ -3573,7 +3648,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e100",
+   "identity": "e103",
    "no_task": false
   },
   {
@@ -3604,7 +3679,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e101",
+   "identity": "e104",
    "no_task": false
   },
   {
@@ -3635,7 +3710,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e102",
+   "identity": "e105",
    "no_task": false
   },
   {
@@ -3666,7 +3741,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e103",
+   "identity": "e106",
    "no_task": false
   },
   {
@@ -3697,7 +3772,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e104",
+   "identity": "e107",
    "no_task": false
   },
   {
@@ -3750,7 +3825,7 @@
      ]
     }
    ],
-   "identity": "e105",
+   "identity": "e108",
    "no_task": false
   },
   {
@@ -3782,7 +3857,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e106",
+   "identity": "e109",
    "no_task": false
   },
   {
@@ -3813,7 +3888,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e107",
+   "identity": "e110",
    "no_task": false
   },
   {
@@ -3845,7 +3920,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e108",
+   "identity": "e111",
    "no_task": false
   },
   {
@@ -3876,7 +3951,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e109",
+   "identity": "e112",
    "no_task": false
   },
   {
@@ -3908,7 +3983,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e110",
+   "identity": "e113",
    "no_task": false
   },
   {
@@ -3939,7 +4014,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e111",
+   "identity": "e114",
    "no_task": false
   },
   {
@@ -3971,7 +4046,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e112",
+   "identity": "e115",
    "no_task": false
   },
   {
@@ -4003,7 +4078,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e113",
+   "identity": "e116",
    "no_task": false
   },
   {
@@ -4034,7 +4109,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e114",
+   "identity": "e117",
    "no_task": false
   },
   {
@@ -4065,7 +4140,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e115",
+   "identity": "e118",
    "no_task": false
   },
   {
@@ -4094,7 +4169,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e116",
+   "identity": "e119",
    "no_task": true
   },
   {
@@ -4126,7 +4201,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e117",
+   "identity": "e120",
    "no_task": false
   },
   {
@@ -4158,7 +4233,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e118",
+   "identity": "e121",
    "no_task": false
   },
   {
@@ -4190,7 +4265,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e119",
+   "identity": "e122",
    "no_task": false
   },
   {
@@ -4222,7 +4297,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e120",
+   "identity": "e123",
    "no_task": false
   },
   {
@@ -4253,7 +4328,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e121",
+   "identity": "e124",
    "no_task": false
   },
   {
@@ -4284,7 +4359,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e122",
+   "identity": "e125",
    "no_task": false
   },
   {
@@ -4315,7 +4390,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e123",
+   "identity": "e126",
    "no_task": false
   },
   {
@@ -4346,7 +4421,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e124",
+   "identity": "e127",
    "no_task": false
   },
   {
@@ -4377,7 +4452,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e125",
+   "identity": "e128",
    "no_task": false
   },
   {
@@ -4409,7 +4484,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e126",
+   "identity": "e129",
    "no_task": false
   },
   {
@@ -4441,7 +4516,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e127",
+   "identity": "e130",
    "no_task": false
   },
   {
@@ -4473,7 +4548,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e128",
+   "identity": "e131",
    "no_task": false
   },
   {
@@ -4504,7 +4579,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e129",
+   "identity": "e132",
    "no_task": false
   },
   {
@@ -4536,7 +4611,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e130",
+   "identity": "e133",
    "no_task": false
   },
   {
@@ -4568,7 +4643,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e131",
+   "identity": "e134",
    "no_task": false
   },
   {
@@ -4600,7 +4675,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e132",
+   "identity": "e135",
    "no_task": false
   },
   {
@@ -4632,7 +4707,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e133",
+   "identity": "e136",
    "no_task": false
   },
   {
@@ -4663,7 +4738,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e134",
+   "identity": "e137",
    "no_task": false
   },
   {
@@ -4694,7 +4769,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e135",
+   "identity": "e138",
    "no_task": false
   }
  ],

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-02",
+  "kind": "manual publication requested by Javier",
+  "edition": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+  "plan_id": "WP-20261202-integrarobot-los-cimientos",
+  "candidate_pr": 451,
+  "status": "candidate_pending_ci",
+  "source_readback": {
+    "planned_cells": 21,
+    "differences": 0,
+    "unrelated_changes": "Concurrent commercial-offer tables and live valuation; their snapshots are not refreshed by this batch."
+  },
+  "catalogue": {
+    "software": [
+      "Pro-0 (Proception)",
+      "Abstract",
+      "Lute-0 (Lute)"
+    ],
+    "other_robots_legacy": [
+      "Ardan (Verne Robotics)",
+      "Sunrise Robotics",
+      "TerraFirma"
+    ],
+    "humanoids": "IRON availability and generation caveats",
+    "deployments": "Two source-backed cases: PIA/Siemens and Neuromeka live-animal trial"
+  },
+  "editorial": {
+    "articles_added": 1,
+    "news_added": 18,
+    "company_assessments_added": 18,
+    "total_articles": 122,
+    "total_news": 805
+  },
+  "validation": {
+    "content_tests": 82,
+    "public_guard": "pass",
+    "reserved_values_checked": 2312,
+    "deployment_rows": 232,
+    "deployment_columns": 47,
+    "deployment_nonempty_values": 9364,
+    "deployment_differences": 0,
+    "rendered_values_checked": 14832,
+    "rendered_links_checked": 2436,
+    "sitemap_urls": 2904
+  },
+  "limits": [
+    "No new master writes.",
+    "Components snapshots retained including the product absent from the source.",
+    "Existing workflow supports the Software, Humanoids and Deployments backend imports; three legacy Other Robots additions need separate import support.",
+    "No processed or production-verified claim until actual publication checks."
+  ]
+}

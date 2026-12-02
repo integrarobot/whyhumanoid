@@ -1,0 +1,117 @@
+{
+  "edition_id": "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta",
+  "source_url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+  "published_on": "2026-12-02",
+  "retrieved_on": "2026-12-02",
+  "source_language": "es",
+  "language": "en",
+  "author": "Javier Martín",
+  "title": "The foundations on which humanoid robotics is being built",
+  "subtitle": null,
+  "body_markdown": "Everything happening with AI is going to happen with robotics. The path is laid out. Progress along it is slower because the physical world is harder than the digital one, but there is no doubt about what will happen or how it will happen.\n\nWhy am I so sure?\n\nI followed AI very closely. Although I never devoted myself to it full time, I was studying it when Google was talking about the **semantic web** in the 2000s, then IBM about **cognitive systems** with Watson in the 2010s, and through everything that followed with neural networks. You may remember that, without **spam filters**, you would not be receiving this newsletter by email now: this form of communication would have died. Those were also the years when **recommendation systems** spread through ecommerce. I experienced that closely as a minority partner in a startup called Brainsins, which did exactly that. Later, companies such as Netflix and Spotify owed part of their success to algorithms that predicted which content you might like best to keep you hooked.\n\nWhat followed with **transformers** is a more recent story, and the one that best helps us understand why developments in Generative AI are a useful predictor of what will happen with Physical AI.\n\nTo illustrate this, I will focus on two milestones. Both happened in September, two years apart, and both involved the same company: **OpenAI**.\n\nI mean the launch of the reasoning model **OpenAI o1** in September 2024 and the launch of **GPT-6 Astra**, with robot-control capabilities, in September 2026.\n\nReasoning models showed us that Generative AI's main problem, **hallucinations**, could have a solution. It was a matter of waiting long enough for the LLM to reason through its answer instead of rushing out the first thing it thought of. The level of **effort** therefore determined the quality of the result. Now, as new frontier models such as GPT-6 Astra and Claude Opus 5.5 arrive with greater reasoning ability, capabilities previously confined to the digital world can move into the physical one: controlling robots.\n\n**2024**: AI cannot count the r's in “strawberry”\n\n**2026**: AI proves the Riemann hypothesis\n\n**2030**: AI controls a robot that cleans your home\n\nI will not get into everything happening with AI Agents this year; for that you can follow [my other newsletter about AI](https://www.liderarmente.com/). But I wanted to say that everything happening with **Physical AI** looks very much like what happened with **Generative AI**, with the same companies making it happen. **NVIDIA** and **Google**, for example, clearly see robotics as a business where they have much to contribute, and one that matters greatly to sustaining their current growth.\n\nNow for the important part, so we do not stop at history or theory, interesting as those may be: they do not pay the bills. What should we do about it? Essentially, the same thing as those who saw the AI wave coming, prepared through **Big Data**, and are now reaping the rewards.\n\nThose who devoted resources to big data at the end of the last decade and the beginning of this one were building the foundations for feeding AI with business-specific knowledge. That knowledge is important context for more precise, higher-quality results. AI knows a great deal about everything, but little about your own business, and that can make the difference.\n\nSo **what is big data applied to robotics?** In my view, it is the same idea with different techniques. The challenge with big data was to identify valid data and make it accessible to AI models. With robotics, what we specifically need are videos of operations and explanations of business processes.\n\nWhat does that have to do with the foundations of robotics? It is simple. By creating such varied humanoid robot designs, including robots that move on a mobile base instead of legs, companies are focusing on what matters: capturing training data.\n\nWe could discuss **safety**, the advantages of greater stability and preventing damage in a fall, or why startups need to get to market quickly to establish an early position. A good example is the British startup **Humanoid**. Its robot stands out visually because it has no legs, but the company has also achieved some of the largest numbers of industrial [deployments](https://whyhumanoid.com/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/), with companies including Siemens, Ford, Martur, Bosch, SAP and Schaeffler.\n\nSpeaking of **deployments**, they are the focus of my work on **Why Humanoid?** and, in my view, the biggest difference we will see between Physical AI and Generative AI. ChatGPT's launch, now four years ago, reached a mass audience, and billions of people have benefited from it. Robots will enter the market much more gradually, just as AI before ChatGPT was available only to the few companies that could afford engineers with the necessary expertise.\n\nRobot adoption will also be a question of budget. However hard companies such as **Unitree** work to bring robots to market for a few thousand euros, prices will rise sharply when those machines need an inference chip to run their AI, such as an NVIDIA GPU.\n\nThe good thing is that I do not think this will be a major obstacle to adoption: people want robots and companies need robots. It is as clear as day ;)\n\nI am continuing to improve **Why Humanoid?** and have decided to launch a **daily newsletter** covering everything happening in robotics and Physical AI. Will you join?\n\nYes, sign me up for [Why Humanoid?'s daily newsletter](https://whyhumanoid.com/news/)",
+  "more_news": {
+    "status": "present",
+    "note": null,
+    "items": [
+      {
+        "position": 1,
+        "headline": "Language models can guide a simulated humanoid. Getting the laundry into the washing machine is another matter.",
+        "body_markdown": "Language models can guide a simulated humanoid. Getting the laundry into the washing machine is another matter.\n\n🧪[ Artificial Analysis](https://artificialanalysis.ai/articles/aa-robotics-sim) presents AA-Robotics-Sim, a test in which different language models control a **simulated Unitree G1** across ten tasks. In each task they get five practice attempts to explore the environment and take notes. They are then evaluated in ten new scenes, with changes to lighting, layouts and objects.\n\nGPT-6.2 Astra led the comparison with **71.0 points** and completed **61 of 100 attempts**. Every model passed the navigation tests. In the washing-machine task, none finished with a single item of clothing inside the drum. The test took place entirely in NVIDIA Isaac Sim."
+      },
+      {
+        "position": 2,
+        "headline": "🦾 Proception published its Pro-0 results on 10 November. The system learned from 750 human demonstrations captured with a tactile glove and a wrist camera. According to the team, it completed 81.7% of attempts across three manipulation tasks. Touch helped prepare the training data. When executing the tasks, the robot used images only.",
+        "body_markdown": "🦾[ Proception](https://www.proception.ai/research/pro-0) published its Pro-0 results on 10 November. The system learned from **750 human demonstrations** captured with a tactile glove and a wrist camera. According to the team, it completed **81.7%** of attempts across three manipulation tasks. Touch helped prepare the training data. When executing the tasks, the robot used images only."
+      },
+      {
+        "position": 3,
+        "headline": "🤖 XPENG presented the humanoid IRON and Turing, the Physical AI architecture it shares with its vehicles. The company plans to begin training the robot as a store assistant in the first quarter of 2027 and targets its public launch for the second quarter.",
+        "body_markdown": "🤖[ XPENG](https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174) presented the humanoid **IRON** and Turing, the Physical AI architecture it shares with its vehicles. The company plans to begin training the robot as a store assistant in the first quarter of 2027 and targets its public launch for the second quarter."
+      },
+      {
+        "position": 4,
+        "headline": "📱 Samsung is preparing to unveil its first internally developed humanoid at CES 2027, according to ChosunBiz. The report describes hands with 20 motors each, designed for precision tasks. Phone assembly is among the applications the company is targeting.",
+        "body_markdown": "📱[ Samsung](https://biz.chosun.com/en/en-it/2026/11/24/K5Y3J6CFYFBGHC4X6L4VJ7BNK4) is preparing to unveil its first internally developed humanoid at **CES 2027**, according to *ChosunBiz*. The report describes hands with 20 motors each, designed for precision tasks. Phone assembly is among the applications the company is targeting."
+      },
+      {
+        "position": 5,
+        "headline": "🤖 UBTECH showed the new generation of its industrial humanoid Walker S3. In the preview it published on X, the company describes it as lighter, faster and more powerful than its predecessor.",
+        "body_markdown": "🤖[ UBTECH](https://x.com/UBTECHRobotics/status/2127055351891759342) showed the new generation of its industrial humanoid **Walker S3**. In the preview it published on X, the company describes it as lighter, faster and more powerful than its predecessor."
+      },
+      {
+        "position": 6,
+        "headline": "🦾 Verne Robotics introduced Ardan, a mobile dual-arm robot for workplaces. The company shows examples of electrical-panel assembly, package handling and preparing laboratory trays. Its approach is to record human demonstrations using wearable sensors and then check whether the robot meets each customer's requirements.",
+        "body_markdown": "🦾[ Verne Robotics](https://vernerobotics.com/ardan) introduced **Ardan**, a mobile dual-arm robot for workplaces. The company shows examples of electrical-panel assembly, package handling and preparing laboratory trays. Its approach is to record human demonstrations using wearable sensors and then check whether the robot meets each customer's requirements."
+      },
+      {
+        "position": 7,
+        "headline": "🤝 SoftBank completed its purchase of the Robotics and AI Institute from Hyundai Motor Group, according to The Robot Report. The institute, founded by Marc Raibert, researches locomotion, manipulation and robotic perception. The financial terms remain undisclosed.",
+        "body_markdown": "🤝[ SoftBank](https://www.therobotreport.com/softbank-acquires-marc-raiberts-robotics-and-ai-institute/) completed its purchase of the **Robotics and AI Institute** from Hyundai Motor Group, according to *The Robot Report*. The institute, founded by Marc Raibert, researches locomotion, manipulation and robotic perception. The financial terms remain undisclosed."
+      },
+      {
+        "position": 8,
+        "headline": "🩺 IntelliProve raised €2.7 million in a seed round led by Miles Ahead, reported in mid-November. Its software estimates vital signs such as pulse and breathing rate from facial video. The startup wants to integrate it into humanoid robots and advance its certification.",
+        "body_markdown": "🩺[ IntelliProve](https://thenextweb.com/news/intelliprove-2-7m-seed-face-scan-humanoid-robots) raised **€2.7 million** in a seed round led by Miles Ahead, reported in mid-November. Its software estimates vital signs such as pulse and breathing rate from facial video. The startup wants to integrate it into humanoid robots and advance its certification."
+      },
+      {
+        "position": 9,
+        "headline": "📊 Qualia announced $9 million to develop its robot-recording analysis platform. The software helps teams review what happened in each run and select examples for training. The company says it leads five tasks across three public robotic-video evaluations.",
+        "body_markdown": "📊[ Qualia](https://x.com/Fabian13Kerj/status/2127309938662027460) announced **$9 million** to develop its robot-recording analysis platform. The software helps teams review what happened in each run and select examples for training. The company says it leads five tasks across three public robotic-video evaluations."
+      },
+      {
+        "position": 10,
+        "headline": "⚙️ Tesla notified Germany's competition authority of a proposal to acquire assets from EMAG, a precision machine-tool manufacturer. The scope of the transaction remains publicly unspecified. Regulator's notice.",
+        "body_markdown": "⚙️[ Tesla](https://teslahubs.com/es/blogs/tips/tesla-seeks-approval-to-acquire-german-machine-tool-maker-emag) notified Germany's competition authority of a proposal to **acquire assets from EMAG**, a precision machine-tool manufacturer. The scope of the transaction remains publicly unspecified.[ Regulator's notice](https://www.finanznachrichten.de/nachrichten-2026-11/70243411-laufende-fusionskontrollverfahren-tesla-emag-gruppe-vermoegenserwerb-019.htm)."
+      },
+      {
+        "position": 11,
+        "headline": "☁️ Abstract announced $2.5 million from HF0 to run AI models for robots in the cloud. The service offers eight models through one API, including π0.5 and MolmoAct2. Its founder puts the service's round-trip latency at 30 milliseconds.",
+        "body_markdown": "☁️[ Abstract](https://x.com/quantbagel/status/2125650766438523377) announced **$2.5 million** from HF0 to run AI models for robots in the cloud. The service offers eight models through one API, including π0.5 and MolmoAct2. Its founder puts the service's round-trip latency at 30 milliseconds."
+      },
+      {
+        "position": 12,
+        "headline": "✋ Lute announced $20 million across its pre-seed and seed rounds. Its Lute-0 model combines vision and touch to manipulate objects. The company says it matched or outperformed π0.5 in its own evaluation of retail tasks.",
+        "body_markdown": "✋[ Lute](https://www.lute.one/news/seed) announced **$20 million** across its pre-seed and seed rounds. Its Lute-0 model combines vision and touch to manipulate objects. The company says it matched or outperformed π0.5 in its own evaluation of retail tasks."
+      },
+      {
+        "position": 13,
+        "headline": "💰 Sunrise Robotics announced a $40 million Series A led by Atomico, combining equity and debt. The company develops dual-arm industrial cells and trains them in simulations of its customers' workstations.",
+        "body_markdown": "💰[ Sunrise Robotics](https://atomico.com/insights/our-investment-in-sunrise-robotics-building-intelligent-robots-for-the-factory-floor) announced a **$40 million Series A** led by Atomico, combining equity and debt. The company develops dual-arm industrial cells and trains them in simulations of its customers' workstations."
+      },
+      {
+        "position": 14,
+        "headline": "🚜 TerraFirma raised $290 million in a Series B led by Felicis, at a $2.9 billion valuation. It carries out earthmoving work with robotic machinery supervised from Texas. According to its investor, its fleet has reached 80 machines and the company has worked on at least 18 projects across three continents.",
+        "body_markdown": "🚜[ TerraFirma](https://x.com/TerraFirma_Inc/status/2127804347408933288) raised **$290 million** in a Series B led by Felicis, at a **$2.9 billion** valuation. It carries out earthmoving work with robotic machinery supervised from Texas. According to its investor, its fleet has reached 80 machines and the company has worked on at least 18 projects across three continents."
+      },
+      {
+        "position": 15,
+        "headline": "🚗 Volvo Cars and Hexagon are training and validating the humanoid AEON at Volvo's plant in Ghent, Belgium. They plan to bring more units into a pilot during the first half of 2027 and aim to introduce them into production from the middle of that year.",
+        "body_markdown": "🚗[ Volvo Cars and Hexagon](https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/) are training and validating the humanoid **AEON** at Volvo's plant in Ghent, Belgium. They plan to bring more units into a pilot during the first half of 2027 and aim to introduce them into production from the middle of that year."
+      },
+      {
+        "position": 16,
+        "headline": "🏥 Neuromeka tested its humanoid platform Aire as a surgical assistant during an experimental thyroidectomy on a live animal. In the trial, led by Pusan National University Yangsan Hospital, the robot responded to the surgeon's voice commands and prepared the instruments.",
+        "body_markdown": "🏥[ Neuromeka](https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live) tested its humanoid platform **Aire** as a surgical assistant during an experimental thyroidectomy on a live animal. In the trial, led by Pusan National University Yangsan Hospital, the robot responded to the surgeon's voice commands and prepared the instruments."
+      },
+      {
+        "position": 17,
+        "headline": "🏭 PIA Automation and Siemens are testing AGIBOT's I-Bot 2.0 to feed a relay-manufacturing line in Amberg, Germany. At this stage they allow six minutes to complete each cycle and prioritise stability. A direct connection to the line's control system remains pending.",
+        "body_markdown": "🏭[ PIA Automation and Siemens](https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/) are testing AGIBOT's **I-Bot 2.0** to feed a relay-manufacturing line in Amberg, Germany. At this stage they allow six minutes to complete each cycle and prioritise stability. A direct connection to the line's control system remains pending."
+      },
+      {
+        "position": 18,
+        "headline": "📍 NEURA Robotics signed a memorandum with the Government of Aragón and Grupo Costa to create NEURA Gym Aragón, a robot-training centre, and an area for testing robots in real-world conditions. The plan envisages investment of tens of millions of euros and targets a mid-2027 opening.",
+        "body_markdown": "📍[ NEURA Robotics](https://neura-robotics.com/neura-robotics-aragon-government-costa-group-physical-ai/) signed a memorandum with the Government of Aragón and Grupo Costa to create **NEURA Gym Aragón**, a robot-training centre, and an area for testing robots in real-world conditions. The plan envisages investment of tens of millions of euros and targets a mid-2027 opening."
+      }
+    ]
+  },
+  "translation": {
+    "translated_on": "2026-12-02",
+    "translated_by": "Codex",
+    "status": "reviewed",
+    "reviewed_by": "Codex",
+    "reviewed_on": "2026-12-02",
+    "review_evidence": "Compared every paragraph of the full main article and all 18 news items against the public Spanish source. Preserved all prose links, emphasis, source order, the featured story lead and second paragraph, amounts, dates and attribution. Retained opinion as opinion, simulation, future targets, secondary reporting and the live-animal experimental limit. The At a glance bullets and thematic headings organise the roundup and are not extra news items. Text-only publication follows the existing rendering contract."
+  },
+  "original_sha256": "db6ffe8f31eccd5ff59bb8ac3f14bf443dd791203f3d4e2a461ff31b478dcee5"
+}

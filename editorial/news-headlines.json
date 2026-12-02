@@ -3297,6 +3297,114 @@
     "nl-2026-11-25-why-humanoid/16": {
       "headline": "CA3 tests continual learning from several users in simulation",
       "body_sha256": "cde1d8440e5b96a032029177696ef17167d520e1e82c04577a967cf48746a951"
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/01": {
+      "headline": "Language models guide a simulated G1, but none completes the laundry task",
+      "body_sha256": "c9e89c74e99688c32318204d1d91d00a0b236370740730192964df0640e08bc4",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/02": {
+      "headline": "Proception reports Pro-0 results from 750 human demonstrations",
+      "body_sha256": "bdd1adee534d75df34e57f5a9e10f37ed5512cd64d1a6fd78e2bf6a368e85d1b",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/03": {
+      "headline": "XPENG targets a public IRON launch in the second quarter of 2027",
+      "body_sha256": "3fd2ba043ca63a9d6a499fc922bfad085035f2f610fe8f05cd3ceba20649720c",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/04": {
+      "headline": "Samsung reportedly plans to unveil its own humanoid at CES 2027",
+      "body_sha256": "1ddeefd8f9a2720f1943863937bf8ac91f4f960cbc4c6ea4258e60da1176e30e",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/05": {
+      "headline": "UBTECH previews a new generation of its Walker S3 industrial humanoid",
+      "body_sha256": "e4d8ffa6c5eb9c21db2867cd8ba6d23b5125ce3a85288e27a79d3a3d1ba092d7",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/06": {
+      "headline": "Verne Robotics introduces Ardan for workplace tasks",
+      "body_sha256": "25b55eccefeae012a69031c795f6c534ddd7639128cc76bae8484d9f7c28c3f6",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/07": {
+      "headline": "SoftBank reportedly completes its acquisition of the Robotics and AI Institute",
+      "body_sha256": "d3e33125bc3bc1f68c25ea2c54aa144370021599e19ec34e743fbafdb2c03290",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/08": {
+      "headline": "IntelliProve raises €2.7 million for video-based vital-sign software",
+      "body_sha256": "be327c1708a4f6e771bef3a4b6fce20820d37374a9938dd61f30b94ea8d407a1",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/09": {
+      "headline": "Qualia announces $9 million for robot-video analysis",
+      "body_sha256": "6b5b057a054229c2046186b18f4acc551d1d607d5937014c7756316889ebc283",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/10": {
+      "headline": "Tesla notifies German regulator of a proposed EMAG asset acquisition",
+      "body_sha256": "7304e17323ff0828bcba1ab8fd39421eed3c93bd3ff3a1e8dcf911a8235571a6",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/11": {
+      "headline": "Abstract announces $2.5 million for cloud inference for robot models",
+      "body_sha256": "9232b732058302b4acbff402ee6fdaa85acd61bedd6d4fc8dded60a65636d4c4",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/12": {
+      "headline": "Lute announces $20 million and its tactile Lute-0 model",
+      "body_sha256": "9957df668b0627d0832c64b47ac2063765176f8189485c0e5284c7e6a4d866e4",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/13": {
+      "headline": "Sunrise Robotics announces a $40 million Series A combining equity and debt",
+      "body_sha256": "ae45e6ca90bec41320a89dc674aad5bde95dff8ac0d52b4cc6c4758fb7d5147d",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/14": {
+      "headline": "TerraFirma raises $290 million for robotic earthmoving operations",
+      "body_sha256": "402a23519310841744a89a5b29a94e944873de0e9aaf8264105f5508a890b0f4",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/15": {
+      "headline": "Volvo Cars and Hexagon train and validate AEON at the Ghent plant",
+      "body_sha256": "47c0f0804b63960e9f95d8bb35669b4d93a514a1aa3c8f7bcae892e732018a3f",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/16": {
+      "headline": "Neuromeka tests a humanoid surgical assistant in a live-animal experiment",
+      "body_sha256": "b18a091c019c54c6e696a7433aabded6901082b58834e26a19bcf71f5f3bf747",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/17": {
+      "headline": "PIA and Siemens test AGIBOT I-Bot 2.0 on a relay-production line",
+      "body_sha256": "3f3610073631e63b95b7fabfbacbcff8aec6f3d82f3b60b3e4a0f8930342d618",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/18": {
+      "headline": "NEURA signs a memorandum for a robot-training centre in Aragón",
+      "body_sha256": "dd60cfad325c4817a7c354c33be15c3df2b2234f21c92a48ab7443021a98ed22",
+      "flags": [],
+      "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
     }
   }
 }

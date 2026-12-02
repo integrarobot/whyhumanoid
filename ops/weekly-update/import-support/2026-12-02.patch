@@ -1,0 +1,116 @@
+diff --git a/.github/workflows/import-workbook.yml b/.github/workflows/import-workbook.yml
+index 21fcb4072..8bb06f245 100644
+--- a/.github/workflows/import-workbook.yml
++++ b/.github/workflows/import-workbook.yml
+@@ -10,9 +10,9 @@ on:
+         default: test
+         required: true
+       scope:
+-        description: 'all = full import of every tab; deployments = only the Deployments graph tabs (Deployments, Clean Entities, Evidence Relations); stocks = only the Investment tab of listed companies; stocks-humanoids = the Investment and Humanoids tabs; integrators = only the Integrators tab; stocks-humanoids-integrators = Investment, Humanoids and Integrators in one import; components = only the Components tab (product table and related software); benchmarks = Benchmarks and Benchmark Results together; component-links = only the Component Classification and Component Robot Relations tabs; component-links-products = those two tabs plus the Components products named in component_ids (added or replaced, nothing else of the product table read, nothing removed); software = only the Software directory (its enrichment block validated, not stored); software-benchmarks = Software, Benchmarks and Benchmark Results in one import; deployment-updates = only the optional Deployment Updates tab (the Deployments tab is read only to check that the records it references match what D1 serves; run deployments first if they differ; needs migration 0007 and the Worker that reads it); the scoped ones write only what changed'
++        description: 'all = full import of every tab; deployments = only the Deployments graph tabs (Deployments, Clean Entities, Evidence Relations); stocks = only the Investment tab of listed companies; stocks-humanoids = the Investment and Humanoids tabs; integrators = only the Integrators tab; stocks-humanoids-integrators = Investment, Humanoids and Integrators in one import; components = only the Components tab (product table and related software); benchmarks = Benchmarks and Benchmark Results together; component-links = only the Component Classification and Component Robot Relations tabs; component-links-products = those two tabs plus the Components products named in component_ids (added or replaced, nothing else of the product table read, nothing removed); software = only the Software directory (its enrichment block validated, not stored); software-benchmarks = Software, Benchmarks and Benchmark Results in one import; newsletter-catalogue = Humanoids, Software, the legacy Other Robots directory and the Deployments graph tabs together, leaving Components and all other categories untouched; deployment-updates = only the optional Deployment Updates tab (the Deployments tab is read only to check that the records it references match what D1 serves; run deployments first if they differ; needs migration 0007 and the Worker that reads it); the scoped ones write only what changed'
+         type: choice
+-        options: [all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates]
++        options: [all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates, newsletter-catalogue]
+         default: all
+         required: true
+       operation:
+@@ -99,6 +99,7 @@ jobs:
+             benchmarks) datasets='["benchmarks", "benchmark-results"]' ;;
+             component-links) datasets='["component-classification", "component-robot-relations"]' ;;
+             component-links-products) datasets='["hardware", "component-classification", "component-robot-relations"]' ;;
++            newsletter-catalogue) datasets='["humanoids", "software", "other-robots", "deployments", "entities", "evidence-links"]' ;;
+             software) datasets='["software"]' ;;
+             software-benchmarks) datasets='["software", "benchmarks", "benchmark-results"]' ;;
+             deployment-updates) datasets='["deployment-updates"]' ;;
+diff --git a/ops/weekly-update/plan-contract.md b/ops/weekly-update/plan-contract.md
+index 79c24ecb0..8eece5712 100644
+--- a/ops/weekly-update/plan-contract.md
++++ b/ops/weekly-update/plan-contract.md
+@@ -175,3 +175,13 @@ One entry per plan:
+ - `independent_readback`;
+ - `publication`: PR, commit, Pages run, import run and production snapshot;
+ - open defects and their fixes.
++
++
++## Publication support, 2 December 2026
++
++The separate import-support change adds the `newsletter-catalogue` workflow scope: Humanoids, Software,
++the legacy Other Robots directory and the three Deployments graph tables, in one transaction.
++It uses the existing normalisation, identity reconciliation, graph and search rebuilding rules, dry-run and quota
++checks. It neither reads nor replaces Components, so a product missing from the workbook is not deleted by a
++newsletter release. The structured Other Robots atlas keeps its separate existing publication path.
++Content phases continue to use the established workflow without modifying it.
+diff --git a/server/src/import/scoped.js b/server/src/import/scoped.js
+index 8a01eecad..cee21fb12 100644
+--- a/server/src/import/scoped.js
++++ b/server/src/import/scoped.js
+@@ -51,7 +51,8 @@ export const LINK_DATASETS = ['component-classification', 'component-robot-relat
+ // dossier or other tab's validation reads. normalizeTab applies the full import's rules: the canonical directory
+ // (header and section rows out, exact identities merged, reconciliation reported), identities from identity_registry
+ // (prefix sw) and the enrichment block H:W, whose problems stop the import; H:W itself is never stored in D1.
+-export const DIRECTORY_DATASETS = ['software'];
++// The legacy Other Robots directory is also independent of the graph and Components.
++export const DIRECTORY_DATASETS = ['software', 'other-robots'];
+ // Since 1 Dec 2026 the optional Deployment Updates tab (ops/deployments/history-contract.md, section 7.3), always alone:
+ // it replaces only its own rows. The Deployments tab of the same read is used only to hash the records the reviewed rows
+ // reference, which must equal the revisions D1 serves now (run the deployments scope first otherwise); the milestones
+diff --git a/server/test/import-scoped.test.js b/server/test/import-scoped.test.js
+index 2ad911bc2..6c5c0a146 100644
+--- a/server/test/import-scoped.test.js
++++ b/server/test/import-scoped.test.js
+@@ -96,7 +96,7 @@ test('an unchanged tab rewrites no row and no search document', async () => {
+ });
+ 
+ test('only reviewed dataset scopes can be imported; a bad tab or bad config changes nothing', async () => {
+-  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations', 'software', 'deployment-updates']);
++  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations', 'software', 'other-robots', 'deployment-updates']);
+   assert.deepEqual(GRAPH_DATASETS, ['deployments', 'entities', 'evidence-links']);
+   const db = createTestDb();
+   await runImport(db, base(), T0, { relationsConfig: config });
+@@ -170,7 +170,7 @@ test('a dry run can never become a full import: every other shape is refused bef
+ test('the workflow stops a dry run outside the scoped import; the snapshot column is in no index', async () => {
+   const { readFileSync } = await import('node:fs');
+   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
+-  assert.match(wf, /options: \[all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates\]/);
++  assert.match(wf, /options: \[all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates, newsletter-catalogue\]/);
+   assert.ok(wf.indexOf('unknown scope') < wf.indexOf('/v1/admin/import'), 'the guards run before the import request');
+   const sql = ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql']
+     .map((m) => readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8')).join('\n');
+@@ -1064,3 +1064,37 @@ test('benchmark_ids: results follow their benchmark_id, never an id prefix; link
+   const { import_runs: _b, ...restBefore } = before;
+   assert.deepEqual(rest, restBefore, 'checked against the Datasets D1 serves; nothing written');
+ });
++
++
++test('Other Robots scoped import preserves Components absent from the source and matches full directory normalisation', async () => {
++  const db = createTestDb();
++  const original = base();
++  assert.equal((await runImport(db, original, T0, { relationsConfig: config })).ok, true);
++  const before = await table(db, "SELECT * FROM premium_rows WHERE dataset <> 'other-robots' ORDER BY dataset, row_id");
++  const beforeDocs = await table(db, "SELECT * FROM search_docs WHERE dataset <> 'other-robots' ORDER BY scope, dataset, row_id");
++  const source = structuredClone(original);
++  source['Other Robots'].push(['New work robot', 'https://work-robot.example.com/', 'New robot reported by its maker']);
++  delete source.Components;
++  const beforeAll = await table(db, 'SELECT * FROM premium_rows ORDER BY dataset, row_id');
++  const dry = await runScopedImport(db, source, T0 + 60, { datasets: ['other-robots'], dryRun: true });
++  assert.equal(dry.ok, true, dry.error);
++  assert.equal(dry.changes['other-robots'].added, 1);
++  assert.equal(dry.changes['other-robots'].removed, 0);
++  assert.deepEqual(await table(db, 'SELECT * FROM premium_rows ORDER BY dataset, row_id'), beforeAll);
++  const result = await runScopedImport(db, source, T0 + 60, { datasets: ['other-robots'] });
++  assert.equal(result.ok, true, result.error);
++  assert.equal(result.changes['other-robots'].added, 1);
++  assert.deepEqual(await table(db, "SELECT * FROM premium_rows WHERE dataset <> 'other-robots' ORDER BY dataset, row_id"), before);
++  assert.deepEqual(await table(db, "SELECT * FROM search_docs WHERE dataset <> 'other-robots' ORDER BY scope, dataset, row_id"), beforeDocs);
++  const full = createTestDb();
++  assert.equal((await runImport(full, original, T0, { relationsConfig: config })).ok, true);
++  source.Components = original.Components;
++  assert.equal((await runImport(full, source, T0 + 60, { relationsConfig: config })).ok, true);
++  const directory = async (x) => (await rowsState(x, 'other-robots')).map(({row_id, ...row}) => row).sort((a,b) => a.position - b.position);
++  assert.deepEqual(await directory(db), await directory(full), 'independent identity registries yield the same directory values and order');
++  const searchable = async (x) => (await docsState(x, 'other-robots')).map(({row_id, link, ...doc}) => doc).sort((a,b) => a.scope.localeCompare(b.scope) || a.position - b.position);
++  assert.deepEqual(await searchable(db), await searchable(full));
++  const retry = await runScopedImport(db, source, T0 + 120, { datasets: ['other-robots'] });
++  assert.equal(retry.ok, true, retry.error);
++  assert.deepEqual(retry.changes['other-robots'], { added: 0, changed: 0, removed: 0, unchanged: dry.changes['other-robots'].unchanged + 1 });
++});

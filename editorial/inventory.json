@@ -2,37 +2,29 @@
   "source": {
     "publication": "Integrarobot",
     "listing_url": "https://www.integrarobot.com/archive",
-    "retrieved_on": "2026-11-27",
+    "retrieved_on": "2026-12-02",
     "files": [
       {
-        "name": "articulos-integrarobot-desde-2025.md",
-        "sha256": "bcfb85f46b5c072b3bc88f3cb405587792a75c583b448dd86d411967cadb403a"
-      },
-      {
-        "name": "mas-noticias-integrarobot-desde-2025.md",
-        "sha256": "0e5f489d025a79fd4423b0bb540c4e0d0e4dc31cfbad2f0870f6223989dca75a"
+        "name": "original.md",
+        "sha256": "71a9cbd0c2e3bee607ae5a1628a3e518417a029042591b2773d7e2d5b53ceb83"
       }
     ]
   },
   "pagination": {
     "pages": [
       "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA3LTAzVDEzOjM1OjU5LjAyOTY0N1oifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA0LTA4VDEwOjA0OjExLjgwMTAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTAxLTMwVDE2OjEwOjIxLjkxMzAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTExLTA2VDEwOjIxOjIzLjE1MjAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTA1LTI4VDEwOjMzOjU0LjM0OTAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAxLTEwVDEwOjU4OjA3LjAzMzU0MFoifQ%3D%3D"
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA3LTA4VDEwOjAxOjE4LjIzMjM1MVoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA0LTEwVDEyOjAyOjMxLjQwMTAwMFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTAyLTA0VDEwOjM4OjAxLjQ0Njc4MFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTExLTExVDA5OjUyOjQ3Ljk4OTM5OVoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTA2LTA0VDEwOjUyOjMxLjg5NTI1OVoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAxLTE1VDExOjAyOjI5Ljg4NjUzMFoifQ%3D%3D"
     ],
     "exhausted": true,
-    "note": "Seven archive pages reconciled against 121 canonical edition URLs on 2026-11-27. The extraction also checked sitemap-only static pages."
+    "note": "Public archive paginated to exhaustion: 122 editions, one new. The 71 historical version rechecks that received HTTP429 remain pending; this package changes only the new edition."
   },
-  "complete": true,
-  "completeness": {
-    "declared_by": "Codex",
-    "declared_on": "2026-11-27",
-    "evidence": "Public archive independently read to exhaustion: 7 pages, 121 unique posts. Canonical URL sets match the extraction manifest exactly; every post is mapped to an English edition. Static non-post pages excluded; videos are not transcribed."
-  },
+  "complete": false,
+  "completeness": null,
   "editions": [
     {
       "edition_id": "nl-2025-01-07-por-que-ahora-asi-entraron-los-llm",
@@ -878,6 +870,13 @@
       "edition_id": "nl-2026-11-25-why-humanoid",
       "source_url": "https://www.integrarobot.com/p/why-humanoid",
       "published_on": "2026-11-25",
+      "status": "ingested",
+      "note": null
+    },
+    {
+      "edition_id": "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta",
+      "source_url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+      "published_on": "2026-12-02",
       "status": "ingested",
       "note": null
     }

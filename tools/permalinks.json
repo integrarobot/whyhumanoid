@@ -5783,6 +5783,22 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "mfr_neuromeka": {
+      "slugs": [
+        "neuromeka"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_pusan_national_university_yangsan_hospital": {
+      "slugs": [
+        "pusan-national-university-yangsan-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_pusan_national_university_yangsan_hospital"
+      ]
     }
   },
   "other_robots": {
@@ -7475,6 +7491,15 @@
     ],
     "other_robot|coprod.co/blog/pre-seed-round": [
       "coprod"
+    ],
+    "other_robot|vernerobotics.com/ardan": [
+      "ardan-verne-robotics"
+    ],
+    "other_robot|sunriserobotics.co": [
+      "sunrise-robotics"
+    ],
+    "other_robot|terrafirma.inc": [
+      "terrafirma"
     ]
   },
   "reports": {
@@ -7932,6 +7957,12 @@
     ],
     "dep_leju_kuavo_qianhai_shenzhen_2026": [
       "leju-kuavo-qianhai-shenzhen-2026"
+    ],
+    "dep_agibot_pia_ibot_siemens_amberg_2026": [
+      "agibot-pia-ibot-siemens-amberg-2026"
+    ],
+    "dep_neuromeka_saramh_pnuyh_live_animal_2026": [
+      "neuromeka-saramh-pnuyh-live-animal-2026"
     ]
   },
   "software": [
@@ -8866,7 +8897,25 @@
     "/news/roundup-2026-11-27-humanoid-robots/04/",
     "/news/roundup-2026-11-27-humanoid-robots/05/",
     "/news/roundup-2026-11-27-humanoid-robots/06/",
-    "/news/roundup-2026-11-30-qualia-robot-data/01/"
+    "/news/roundup-2026-11-30-qualia-robot-data/01/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/01/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/02/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/03/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/04/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/05/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/06/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/07/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/08/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/09/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/10/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/11/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/12/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/13/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/14/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/15/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/16/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/17/",
+    "/news/nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/18/"
   ],
   "other_robot_atlas": {
     "OR-M-LOCUS-ORIGIN": [
