@@ -8071,7 +8071,13 @@
     "/offers/rugged-layout-service/",
     "/offers/saildrone-mapping-service/",
     "/offers/serve-sidewalk-delivery/",
-    "/offers/starship-grocery-delivery/"
+    "/offers/starship-grocery-delivery/",
+    "/offers/bedrock-auv-survey-service/",
+    "/offers/diligent-moxi-hospital-raas/",
+    "/offers/machina-robotic-metal-forming-service/",
+    "/offers/nimble-robotic-fulfillment-service/",
+    "/offers/ocean-aero-environmental-mission-service/",
+    "/offers/square-robot-inservice-tank-inspection/"
   ],
   "news": [
     "/news/nl-2025-01-07-por-que-ahora-asi-entraron-los-llm/01/",
