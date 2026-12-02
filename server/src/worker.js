@@ -6,6 +6,8 @@ import { createApp } from './app.js';
 import { siteVisitsHandler } from './public/site-visits.js';
 import { createStripeGateway } from './billing.js';
 import { createResendMailer, disabledMailer } from './mailer.js';
+import { createResendContactsProvider } from './newsletter/provider.js';
+import { retryNewsletterSync } from './newsletter/service.js';
 import { DATASETS } from './datasets.js';
 import { fetchWorkbookValues } from './import/google-sheets.js';
 import { runImport } from './import/run.js';
@@ -89,6 +91,14 @@ const mailerFor = (env) => (env.RESEND_API_KEY
   ? createResendMailer({ apiKey: env.RESEND_API_KEY, from: env.EMAIL_FROM ?? 'Why Humanoid? <premium@whyhumanoid.com>' })
   : disabledMailer);
 
+// Confirmed Why Humanoid? Daily subscribers go to the provider's list with their own key; without the key, the segment
+// or the topic, nothing is called and confirmations are recorded as not_configured. Values only from the environment.
+const newsletterProviderFor = (env) => createResendContactsProvider({
+  apiKey: env.NEWSLETTER_RESEND_API_KEY,
+  segmentId: env.NEWSLETTER_SEGMENT_ID,
+  topicId: env.NEWSLETTER_TOPIC_ID,
+});
+
 // The request handler. `fetchPublic` (path, init) reads a published site file for the public atlases; by default it
 // fetches SITE_ORIGIN. The TEST staging entry (server/scripts/staging-entry.js) passes a reader of its pinned commit
 // instead, because there SITE_ORIGIN is the TEST Worker itself and a self-fetch would not reach the site.
@@ -102,6 +112,7 @@ export async function handleFetch(request, env, ctx, { fetchPublic } = {}) {
       webhookSecret: env.STRIPE_WEBHOOK_SECRET,
     }),
     mailer: mailerFor(env),
+    newsletterProvider: newsletterProviderFor(env),
     importNow: (accessToken, relationsConfig, scoped) => importFromWorkbook(env, undefined, accessToken, relationsConfig, scoped),
     waitUntil: ctx?.waitUntil ? (p) => ctx.waitUntil(p) : null,
     fetchPublic: fetchPublic ?? ((path, init) => fetch(new URL(path, config.siteOrigin), init)),
@@ -126,6 +137,8 @@ export default {
   async scheduled(event, env, ctx) {
     const now = Math.floor(Date.now() / 1000);
     ctx.waitUntil(deliverOutbox({ db: env.DB, mailer: mailerFor(env), now, limit: 50 }).catch((e) => console.error('outbox retry failed', e?.message)));
+    // Why Humanoid? Daily: retries adding confirmed subscribers to the provider's list (bounded, never sends email).
+    ctx.waitUntil(retryNewsletterSync({ db: env.DB, provider: newsletterProviderFor(env), now }).catch((e) => console.error('newsletter sync retry failed', e?.name)));
     if (env.IMPORT_CRON && event?.cron === env.IMPORT_CRON) {
       ctx.waitUntil(
         importFromWorkbook(env).then((result) => {

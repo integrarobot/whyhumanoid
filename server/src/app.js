@@ -25,6 +25,8 @@ import { verifyImportToken } from './import/github-oidc.js';
 import { readRelations } from './relations/store.js';
 import { search } from './search/index.js';
 import { submitContact } from './contact.js';
+import { confirmNewsletter, subscribeNewsletter } from './newsletter/service.js';
+import { disabledNewsletterProvider } from './newsletter/provider.js';
 import { SUPPORT_EMAIL } from './support.js';
 import { BEFORE_PAYMENT, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
 import { questionnaireFor, intakeQuestionnaireFor } from './orders/questionnaire.js';
@@ -52,7 +54,7 @@ const clampInt = (raw, min, max, fallback) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 };
 
-export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null }) {
+export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider }) {
   // Every credential check goes through here: agent API keys are metered (fair use, server/src/usage.js).
   // Browser sessions may arrive as the HttpOnly cookie (security CY-06); a state-changing request authenticated by the
   // cookie must come from the site itself: the request's own origin, listed in ALLOWED_ORIGINS, and JSON when it has a
@@ -163,6 +165,9 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       return privateJson(200, await queryEvidence(db, await readJson(request)));
     }],
     ['POST', /^\/v1\/contact$/, (request, now) => submitContact(request, { db, config, mailer, now })],
+    // Why Humanoid? Daily (2 Dec 2026): double opt-in signup and its confirmation (server/src/newsletter/).
+    ['POST', /^\/v1\/newsletter\/subscribe$/, (request, now) => subscribeNewsletter(request, { db, config, mailer, now })],
+    ['POST', /^\/v1\/newsletter\/confirm$/, (request, now) => confirmNewsletter(request, { db, config, provider: newsletterProvider, now })],
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
     ['GET', /^\/v1\/site-visits$/, async (request, now) => readSiteVisits
       ? readSiteVisits(request, now)
@@ -796,7 +801,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       }
       response = await route[2](request, now, url.pathname.match(route[1]), url);
     } catch (error) {
-      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.code === 'login_rate_limited' ? { detail: 'Too many sign-in requests from this network. Try again later.', support: SUPPORT_EMAIL } : error.status === 429 && error.code !== 'contact_rate_limited' ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
+      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.code === 'login_rate_limited' ? { detail: 'Too many sign-in requests from this network. Try again later.', support: SUPPORT_EMAIL } : error.status === 429 && !['contact_rate_limited', 'newsletter_rate_limited'].includes(error.code) ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
       else {
         log.error?.('unhandled error', error);
         response = json(500, { error: 'internal_error' });

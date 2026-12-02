@@ -6,7 +6,10 @@
 # Secrets per environment (wrangler secret put NAME --env test|production), never in this file or in Git:
 #   STRIPE_SECRET_KEY      test env: sk_test_... or rk_test_...   production env: sk_live_... or rk_live_...
 #   STRIPE_WEBHOOK_SECRET  whsec_... of that environment's webhook endpoint
-#   RESEND_API_KEY         email provider for sign-in links
+#   RESEND_API_KEY         email provider for sign-in links (also the Why Humanoid? Daily confirmation emails)
+#   NEWSLETTER_RESEND_API_KEY  optional, Why Humanoid? Daily: adds confirmed subscribers to the Resend list. With
+#                          NEWSLETTER_SEGMENT_ID and NEWSLETTER_TOPIC_ID, set on the Worker (never in this file). Any
+#                          of the three absent: confirmations are recorded as not_configured (ops/daily-newsletter/README.md).
 #   WORKBOOK_ID            id of the private master workbook
 #   ADMIN_TOKEN            optional, manual import only
 # Public visit totals, optional. Set WEB_ANALYTICS_ACCOUNT_ID and WEB_ANALYTICS_SITE_TAG on the Worker for its

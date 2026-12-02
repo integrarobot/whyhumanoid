@@ -396,8 +396,10 @@ grouped into one illustrative day, labelled visibly `Pilot edition · Stories gr
   `_config.yml`). Renderer: `tools/daily-preview-view.mjs`, with its validator (`dailyPreviewProblems`); stylesheet:
   `assets/daily-preview.css`, scoped to `.dp`, loaded on `/news/` only. `tools/build-pages.mjs` passes it to
   `editorialPages` as `newsTop`; without it the pages are exactly as before.
-- It carries no date, sends nothing, has no subscription, sign-up, button, recipient or address, and its stories are
-  not archive entries: no item page, no sitemap address, no search entry, no company relation, no export, API or MCP.
+- It carries no date and has no form, button, recipient or address of its own, and its stories are not archive
+  entries: no item page, no sitemap address, no search entry, no company relation, no export, API or MCP. Its copy
+  calls it an illustrative sample, not a current issue. The real signup, **Get Why Humanoid? Daily**, sits above it
+  (2 Dec 2026, `tools/daily-signup-view.mjs`; procedure in `ops/daily-newsletter/README.md`).
 - Layout: a "Jump to news archive" link, the envelope (Subject, Preview), the email (masthead, Robotics & Physical AI
   Daily, subject, 18 developments · About 6 minutes, greeting, Today at a glance, lead story, five numbered sections:
   Research & Models, Industry & Products, Funding & Deals, Deployments & Operations, Hardware & Infrastructure, and

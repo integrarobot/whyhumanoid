@@ -1,5 +1,6 @@
 /* The daily briefing preview at the top of /news/ (tools/daily-preview-view.mjs). Everything is scoped to .dp and
-   the archive heading .dp-archive; tokens, fonts and colours come from pages.css. */
+   the archive heading .dp-archive; tokens, fonts and colours come from pages.css. The signup above it and the two
+   pages of its flow (tools/daily-signup-view.mjs) are scoped to .ds and .ds-page, at the end of this file. */
 .dp{margin:30px 0 0}
 .dp-intro,.dp-frame{max-width:680px;margin-left:auto;margin-right:auto}
 .dp-intro{margin-bottom:18px}
@@ -65,3 +66,29 @@
   .dp-lead{padding-left:14px}
 }
 @media (forced-colors:active){.dp-sec::before,.dp-glance li::before{background:CanvasText}}
+
+/* Why Humanoid? Daily signup (.ds) and its check-your-inbox and confirmation pages (.ds-page). */
+.ds{max-width:680px;margin:30px auto 0;padding:22px clamp(16px,4vw,28px) 20px;border:1px solid var(--line-2);border-top:2px solid var(--amber);background:var(--ink-2)}
+.ds-eyebrow{margin:0 0 6px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.ds h2{font-family:var(--f-serif);font-weight:400;font-size:var(--fs-feature);line-height:1.1;letter-spacing:0;text-transform:none;color:var(--bone);border:0;padding:0;margin:0 0 12px}
+.ds-about{margin:0 0 16px;color:var(--bone-2);font-size:var(--fs-small);line-height:1.6;max-width:62ch}
+.ds-form{margin:0}
+.ds-label{display:block;font-weight:600;margin:0 0 .45rem}
+.ds-form input[type=email]{box-sizing:border-box;width:100%;min-width:0;min-height:48px;background:var(--ink-0);border:1px solid var(--line-2);border-radius:4px;padding:.75rem 1rem;color:var(--bone);font:inherit;font-size:1rem}
+.ds-consent{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;margin:14px 0 16px}
+.ds-consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--amber)}
+.ds-consent label{font-size:var(--fs-small);line-height:1.55;color:var(--bone)}
+.ds-submit{border:0;border-radius:4px;background:var(--amber);color:var(--ink-0);padding:.8rem 1.4rem;min-height:48px;font:inherit;font-weight:600;cursor:pointer}
+.ds-submit:disabled{opacity:.6;cursor:wait}
+.ds-form input:focus-visible,.ds-submit:focus-visible,.ds a:focus-visible,.ds-page a:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+.ds-note{margin:12px 0 0;font-size:var(--fs-small);line-height:1.6;color:var(--bone-2)}
+.ds a,.ds-page a{color:var(--amber-hi)}
+.ds-status{margin:12px 0 0;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.ds-status:empty{display:none}
+.ds-status[data-state=error]{color:#ffb4a9}
+.ds-status[data-state=success]{color:#b6d6ba}
+.ds-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ds-page{max-width:680px}
+.ds-page .ds-submit{margin:4px 0 0}
+@media (max-width:420px){.ds-submit{width:100%}}
+@media (forced-colors:active){.ds{border-top-color:CanvasText}}

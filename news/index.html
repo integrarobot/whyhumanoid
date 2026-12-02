@@ -28,7 +28,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
 <link rel="stylesheet" href="/assets/editorial.css?v=e0a82c896a">
-<link rel="stylesheet" href="/assets/daily-preview.css?v=f7ab53bfde">
+<link rel="stylesheet" href="/assets/daily-preview.css?v=0a37ff634b">
+<script src="/assets/daily-signup.js?v=94708e2a17" defer></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
@@ -36,12 +37,27 @@
 <p class="kicker">News</p>
 <h1>Robotics and physical AI news</h1>
 <p class="lede">Integrarobot news on robotics and physical AI, in English. Each roundup keeps its original order and links to its sources.</p>
+<section class="ds" id="daily-signup" aria-labelledby="ds-h">
+<p class="ds-eyebrow">Email briefing</p>
+<h2 id="ds-h">Get Why Humanoid? Daily</h2>
+<p class="ds-about">A short email on humanoid robots and physical AI, with the source of every story. Planned for Monday to Friday at 14:00, Madrid time. It has not started yet: confirmed subscribers will receive it from the first issue.</p>
+<form class="ds-form" id="ds-form" method="post" action="/v1/newsletter/subscribe">
+<label class="ds-label" for="ds-email">Email</label>
+<input id="ds-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<div class="ds-consent"><input id="ds-consent" name="consent" type="checkbox" value="yes" required><label for="ds-consent">Yes, email me Why Humanoid? Daily, the weekday briefing on humanoid robots and physical AI. I can unsubscribe at any time with the link in every email.</label></div>
+<input type="hidden" name="consent_version" value="2026-12-02.1">
+<div class="ds-trap" aria-hidden="true"><label for="ds-website">Leave this field empty</label><input id="ds-website" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="ds-submit" id="ds-submit" type="submit">Subscribe</button>
+<p class="ds-note">We will email you a link to confirm. You are only added to the list once you click it. Read our <a href="/privacy/">privacy information</a>.</p>
+<p class="ds-status" id="ds-status" role="status" aria-live="polite" tabindex="-1"></p>
+</form>
+</section>
 <section class="dp" id="daily-briefing" aria-labelledby="dp-h">
 <div class="dp-intro">
 <p class="dp-eyebrow">The daily briefing</p>
 <h2 id="dp-h">An email preview</h2>
 <p class="dp-label">Pilot edition · Stories grouped into one illustrative day</p>
-<p class="dp-about">How a daily Why Humanoid? email could look, with 18 real developments and their sources. It is a design preview: nothing is sent, there is no subscription, and these stories are not part of the dated archive below.</p>
+<p class="dp-about">How a daily Why Humanoid? email could look, with 18 real developments and their sources. It is an illustrative sample, not a current issue: the daily briefing will be sent to confirmed subscribers once it starts, and these stories are not part of the dated archive below.</p>
 <p class="dp-skip"><a href="#news-archive">Jump to news archive</a></p>
 </div>
 <div class="dp-frame">

@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import { madridToday, readStore } from './editorial-model.mjs';
 import { editorialPages, editorialUrls } from './editorial-view.mjs';
 import { ARCHIVE_ID, DAILY_LABEL, DAILY_SECTIONS, dailyPreviewProblems, dailyStories, dailyUrls, readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
+import { checkInboxBody, confirmBody, renderDailySignup } from './daily-signup-view.mjs';
+import { CONSENT_TEXT, CONSENT_VERSION } from '../server/src/newsletter/consent.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -108,4 +110,55 @@ test('the built /news/ page carries the preview once with its stylesheet; nothin
   }
   assert.doesNotMatch(read('sitemap.xml'), /daily-briefing|daily-preview/);
   assert.match(read('_config.yml'), /^\s*-\s*editorial\s*$/m, 'the fixture is not published');
+});
+
+// Why Humanoid? Daily signup (2 Dec 2026, tools/daily-signup-view.mjs): the form above the sample, the consent text the
+// Worker records, the truthful sample wording and the two noindex pages of the flow. The script behaviour is checked
+// in JSDOM by tools/verify-editorial.mjs.
+test('the signup form: same-origin post, unchecked required consent with the recorded text and version, honeypot, one button', () => {
+  const html = renderDailySignup();
+  assert.match(html, /<form class="ds-form" id="ds-form" method="post" action="\/v1\/newsletter\/subscribe">/);
+  assert.match(html, /<input id="ds-email" name="email" type="email" autocomplete="email" maxlength="254" required>/);
+  assert.match(html, /<input id="ds-consent" name="consent" type="checkbox" value="yes" required>/);
+  assert.doesNotMatch(html, /\bchecked\b/, 'never pre-ticked');
+  const label = /<label for="ds-consent">([^<]+)<\/label>/.exec(html)[1];
+  assert.equal(label.replace(/&amp;/g, '&'), CONSENT_TEXT, 'the label is the consent text the Worker records');
+  assert.ok(html.includes(`<input type="hidden" name="consent_version" value="${CONSENT_VERSION}">`));
+  assert.match(html, /<div class="ds-trap" aria-hidden="true">[\s\S]*name="website" tabindex="-1"/);
+  assert.equal(html.split('<button').length - 1, 1, 'one call to action');
+  assert.match(html, /<a href="\/privacy\/">privacy information<\/a>/);
+  assert.match(html, /Planned for Monday to Friday at 14:00, Madrid time\. It has not started yet/);
+  assert.doesNotMatch(html, /\u2014|crucial|@[a-z0-9-]+\.[a-z]/i, 'no long dash, no address');
+});
+
+test('the built /news/ page: the signup once, above the sample, with its script; the sample wording is truthful', () => {
+  const news = read('news/index.html');
+  assert.equal(news.split('<section class="ds" id="daily-signup"').length - 1, 1);
+  assert.ok(news.indexOf('id="daily-signup"') < news.indexOf('id="daily-briefing"'), 'signup above the sample');
+  assert.ok(news.indexOf('<h1>') < news.indexOf('id="daily-signup"'), 'after the page heading');
+  assert.match(news, /<script src="\/assets\/daily-signup\.js\?v=[0-9a-f]+" defer><\/script>/);
+  assert.match(news, /It is an illustrative sample, not a current issue: the daily briefing will be sent to confirmed subscribers once it starts/);
+  assert.doesNotMatch(news, /nothing is sent|there is no subscription/i);
+  for (const f of ['news/2026/index.html', 'blog/index.html', 'news/nl-2026-11-25-why-humanoid/01/index.html']) assert.doesNotMatch(read(f), /daily-signup/, `${f}: no signup`);
+});
+
+test('the check-your-inbox and confirmation pages: noindex, outside the sitemap and the permalink registry; the token page sends no referrer', () => {
+  const inbox = read('news/check-your-inbox/index.html');
+  const confirm = read('news/confirm/index.html');
+  for (const html of [inbox, confirm]) assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(confirm, /<meta name="referrer" content="no-referrer">/);
+  assert.match(confirm, /<div class="ds-confirm" id="dc" data-endpoint="\/v1\/newsletter\/confirm">/);
+  assert.match(confirm, /<script src="\/assets\/daily-confirm\.js\?v=[0-9a-f]+" defer><\/script>/);
+  assert.match(inbox, /Open the link in it within 48 hours/);
+  assert.equal(confirmBody(), confirmBody());
+  assert.equal(checkInboxBody(), checkInboxBody());
+  for (const f of ['sitemap.xml', 'tools/permalinks.json']) assert.doesNotMatch(read(f), /check-your-inbox|news\/confirm/, f);
+});
+
+test('the privacy page describes the daily email and no longer says no newsletter is sent', () => {
+  const privacy = read('privacy/index.html');
+  assert.match(privacy, /<dt>Why Humanoid\? Daily<\/dt><dd>If you sign up for the daily email briefing, our database keeps your email address, the version of the consent you gave/);
+  assert.match(privacy, /Every briefing has an unsubscribe link\./);
+  assert.match(privacy, /To delete your signup record, write to javier@integrarobot\.com\./);
+  assert.doesNotMatch(privacy, /We do not send marketing emails from this service/);
 });

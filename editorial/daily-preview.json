@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Visual mockup of a possible daily email, shown at the top of /news/ only (Javier, 2 Dec 2026). A pilot edition: its stories are grouped into one illustrative day, so it carries no date. It is not part of the dated News archive, is not exported, sends nothing and has no subscription. Rendered by tools/daily-preview-view.mjs; contract in ops/editorial/README.md, \"Daily briefing preview\".",
+  "note": "Visual mockup of a possible daily email, shown at the top of /news/ only (Javier, 2 Dec 2026). A pilot edition: its stories are grouped into one illustrative day, so it carries no date. It is not part of the dated News archive and is not exported; it is an illustrative sample, not a current issue, and the signup above it is separate (tools/daily-signup-view.mjs). Rendered by tools/daily-preview-view.mjs; contract in ops/editorial/README.md, \"Daily briefing preview\".",
   "label": "Pilot edition · Stories grouped into one illustrative day",
   "kicker": "Robotics & Physical AI Daily",
   "edition": "Pilot edition",
