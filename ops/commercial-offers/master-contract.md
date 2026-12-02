@@ -18,7 +18,7 @@ entitlement change. Not a brokerage: no checkout, contact submission, quotation 
 | API | `GET /v1/offers`, `/v1/offers/<id>`, `/v1/offers/compare`, `/v1/offers/changes`, `/v1/atlases/commercial-offers` |
 | MCP | `find_offers`, `get_offer`, `compare_offers`, `offer_changes`; `get_atlas` with `commercial-offers` |
 | CLI | `node agents/whyhumanoid.mjs offers | offer | compare-offers | offer-changes` |
-| First batch readback | `ops/commercial-offers/initial-master-batch.json`, `schema.json`, `README.md` (release input, not a second master) |
+| Readbacks (release input, not a second master) | Current: `ops/commercial-offers/publication-master-batch.json`, named by `first-publication-receipt.json` (verified first release, 2 Dec 2026). Historical: `initial-master-batch.json` (the first release, kept unchanged). `schema.json`, `README.md` |
 | Tests | `tools/test-offers.mjs` (synthetic fixtures in `tools/fixtures/commercial-offers/`, never published), `server/test/offers.test.js` |
 
 The API and MCP read the published snapshot through `fetchPublic` and validate its shape, records and hash before any
@@ -81,7 +81,9 @@ All four tabs or none: a workbook without them stays valid everywhere else and n
    `last_checked_at`, `review_due_at`, reviewed -> published, and added evidence) or disappear.
 3. `node tools/build-pages.mjs`, `node tools/build-site.mjs`, the tests, a PR, Codex review of the exact head, CI,
    merge, Pages. No Worker deployment is needed for a new batch: the Worker reads the published file.
-4. After Codex verifies the release live, it may stamp `first_published_at` in the master and export again.
+4. After Codex verifies the release live, it may stamp `first_published_at` in the master and export again. The first
+   release was stamped on 2 Dec 2026 (`2026-12-02T07:44:58Z`, all 13 versions, reviewed -> published); the receipt
+   records its basis, and `tools/test-offers.mjs` checks that only those two fields changed.
 
 The daily full-master reconciliation includes these tabs: `export-offers.mjs --check --from <export>` fails when the
 workbook and the snapshot differ. Prices are never extracted automatically or guessed: a source without a public price
@@ -96,7 +98,9 @@ date: `current`, `expired`, `not_yet_valid` or `no_validity_stated`, which prove
   basis, typed missing reasons (quote required, starting price only, tiered price, missing request input, unit or
   period not established, minimum term longer than the period...), optional support and refundable deposits apart,
   and a `subtotal`.
-- `customer_retained_costs`: activities the customer (or a third party) keeps, as `customer_retained_cost_not_modelled`;
+- `customer_retained_costs`: activities the customer (or a shared or third party) keeps, as `customer_retained_cost_not_modelled`,
+  whether the offer marks them included, optional or excluded (excluded means outside the supplier's package, not free);
+  only `not_applicable` leaves an activity out;
   `responsibilities_not_established` for material activities nobody has established. A known customer responsibility is
   never a zero cost.
 - `total_customer_cost`: always `null` in version 1; no total-cost engine.
