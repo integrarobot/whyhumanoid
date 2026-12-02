@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261202-1557-ofertas-fabricantes-operadores-cuarto-lo",
+  "tarea": "Ampliar las ofertas contrastadas de fabricantes que operan sus robots y venden el servicio",
+  "origen": "Javier, continuación solicitada en el chat",
+  "fecha": "2026-12-02T15:57:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5 y codex/gpt-6",
+  "cambios": [
+    "Seis programas añadidos: Square Robot, Nimble, Machina Labs, Diligent Moxi, Bedrock y Ocean Aero.",
+    "37 ofertas vigentes de 28 proveedores para 24 tareas; 39 versiones, 54 cargos, 343 responsabilidades y 470 evidencias.",
+    "Operación del fabricante y de socios, trabajo del cliente y condiciones desconocidas separados; las 33 versiones anteriores se conservan.",
+    "Corregido el desbordamiento de tres fichas en móvil; inspección industrial mantiene la primera posición con ocho ofertas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ofertas comerciales",
+      "url": "https://whyhumanoid.com/offers/"
+    },
+    {
+      "etiqueta": "Seis programas contrastados, PR445",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/445"
+    },
+    {
+      "etiqueta": "Corrección móvil, PR447",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/447"
+    },
+    {
+      "etiqueta": "Sello de publicación, PR448",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/448"
+    }
+  ],
+  "despliegue": [
+    "PR445: merge 43ebe890f5cbb3a634d7be49cc42f35f52912619, CI 46899550802 y Pages 46901224809 correctas. PR447: merge 9a954a199a4e4e29949d66ba3e5ad96073a623bc, CI 46903155226 y Pages 46904847408 correctas. PR448: head e1abcbebba6871e2c1161280db85db6192fa0004, merge 8105400017490cbce17b03da8f81a507b8518750, CI 46906321332 y Pages 46908312390 correctas. Instantánea final cba04e436aafecc8c2df087a9e3def3dc7d34d5af41517bf8fe6234cb49f1457, comprobada a 2026-12-02T14:57:33.053Z. Ampliación estática, sin despliegue Worker ni importación D1."
+  ],
+  "verificaciones": [
+    "Cuatro tablas nativas releídas exactamente; formatos, tipos, validaciones y versiones conservados. Solo doce celdas del sello cambiadas tras la prueba pública.",
+    "2586/2586 controles públicos de contenido y funcionamiento: las 39 versiones con sus hijos, cinco herramientas MCP, API y 37 fichas a 360/1440 px con/sin JavaScript.",
+    "67/67 controles finales: atlas y MCP exactos, 39 eventos de publicación sin fecha desconocida, seis fichas fechadas, comparación y salvedad operativa de Bedrock visibles.",
+    "17/17 pruebas independientes de ofertas/CSP y exportaciones exactas en revisión; CI requerida correcta para cada head aceptado. La prueba inicial detectó seis fallos de desbordamiento y se conservó; tras la corrección pasa completa."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Usar el catálogo desde web, API o MCP; confirmar con el proveedor precios, elegibilidad y condiciones que siguen desconocidos antes de decidir."
+}
