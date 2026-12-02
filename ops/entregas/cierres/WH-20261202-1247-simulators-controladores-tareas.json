@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261202-1247-simulators-controladores-tareas",
+  "tarea": "Completar H2, H1-2, R1, Luna y Elf2 en MuJoCo y corregir G1 en Bullet",
+  "origen": "Javier, petición expresa en este chat",
+  "fecha": "2026-12-02T12:47:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex, con implementación y revisión independiente de subagentes",
+  "cambios": [
+    "Los cinco modelos completan transporte y recogida con sus descripciones físicas y pares motores propios. R1 recoge 0,2 kg; los otros cuatro, 0,6 kg.",
+    "G1 completa ambas pruebas en Bullet con dinámica articulada, inercias de rotor de la fuente y equilibrio realimentado. Se conserva la ejecución MuJoCo.",
+    "Presets, exportación, reinicio tras editar parámetros y detección de caídas corregidos. Los agarres ideales y el alcance experimental están documentados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Simulators",
+      "url": "https://whyhumanoid.com/simulators/#task-lab"
+    },
+    {
+      "etiqueta": "PR433",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/433"
+    },
+    {
+      "etiqueta": "CI correcta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46871539632"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46872856692"
+    }
+  ],
+  "despliegue": [
+    "PR433 fusionado en 39d5c9cc89d17a7596f3677a44fc5d54bb72476c. CI y Pages correctos; versión pública cotejada y ejecutada."
+  ],
+  "verificaciones": [
+    "Producción: 110/110 controles de navegador, cero errores; las 14 combinaciones de modelo, motor y tarea pasan. La sobrecarga de R1 falla como corresponde.",
+    "48 archivos públicos cotejados con main; el HTML solo añade cuatro etiquetas del alojamiento. Pruebas numéricas, integridad de modelos, CSP y guardia de datos correctas."
+  ],
+  "pendientes": [
+    "Calvin sigue deshabilitado: no disponemos de su modelo dinámico reutilizable; la ilustración anterior no contiene esa física.",
+    "Los demás motores conservan su estado de integración indicado. Esta entrega no completa todas las combinaciones del directorio."
+  ],
+  "siguiente_accion": "Puedes ejecutar las pruebas publicadas y cambiar sus condiciones; cada ejecución calcula su propio resultado."
+}
