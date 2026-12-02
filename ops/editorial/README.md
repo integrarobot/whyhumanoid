@@ -355,23 +355,31 @@ The relations live in `editorial/news-companies.json`, keyed by the stable item 
   the item names.
 - Names, reviewed aliases and web domains only **propose** candidates (`candidates`). GitHub, X, YouTube, arXiv, Hugging
   Face and other platforms never identify a company. Generic names (Figure, Foundation, Apple, Sunday and others listed
-  in `GENERIC_NAMES`) need context. A parent is not its subsidiary. Catalogue duplicates are reported and never
+  in `GENERIC_NAMES`) need context. A parent is not its subsidiary. The company does not have to be named literally: a
+  named product or brand identifies its maker when a reviewed source establishes the ownership unambiguously (OpenArm
+  → Enactic, Asimov → Menlo, Optimus → Tesla), recorded in the relation's note. That never assigns a robot model or
+  generation the item does not name, and it confirms identity only, not the item's claim. Catalogue duplicates are reported and never
   merged; until they are resolved the reviewed choice is fixed: X Square Robot → `mfr_x_square`, Rainbow Robotics →
   `mfr_rainbow`.
 
 Release guard (`node tools/news-companies.mjs check`, and the build itself): an assessment that is missing, stale (text
 or correction changed), for an unknown item, with an unknown, duplicate or ambiguous company id, a robot of another
-company, an invalid or future date or an unknown field fails. `needs_review` and changed canonical mappings are
-reported, not failed. While the News section is not live (switch or embargo), no relation is shown. Everything is built
+company, an invalid or future date or an unknown field fails, and so does a changed canonical mapping (a company id
+that now reaches another page than the `company_path` reviewed): that relation is not shown until a new review records
+the new page. `needs_review` is allowed and reported. While the News section is not live (switch or embargo), no relation is shown. Everything is built
 in one release by `tools/build-pages.mjs`; a rerun with the same inputs writes the same files.
 
 Commands:
 - `node tools/news-companies.mjs incremental`: what needs a review now: new or changed items, items whose
   `unmatched_names` now resolve to a catalogue company, and changed canonical mappings;
-- `node tools/news-companies.mjs candidates [--all] --out <file>`: the candidate report of the items to review;
+- `node tools/news-companies.mjs candidates [--all] --out <file>`: the candidate report (text, correction, candidates)
+  of every item `incremental` lists, `needs_review` and changed mappings included;
 - `node tools/news-companies.mjs apply --from <decisions.json> --reviewer <name> [--date YYYY-MM-DD]`: records reviewed
-  decisions `[{ id, disposition, relations: [{ company, relation, robot? }], unmatched_names?, note? }]`, adding the
-  hash, the resolved page and the review fields; applying the same decisions twice gives the same file;
+  decisions `[{ id, disposition, relations: [{ company, relation, robot?, note? }], unmatched_names?, note? }]`, adding
+  the hash, the resolved page and the review fields. It checks the decisions first (shape, ids, duplicates, reviewer,
+  date, and every guard problem of the items they touch) and on any problem records nothing and exits non-zero; the
+  file is replaced atomically, other items keep their state (a partial review can be staged), and an exact retry
+  writes nothing;
 - `node tools/news-companies.mjs coverage --out <file>`: the coverage report.
 
 Every new newsletter edition and every Friday roundup needs its assessments before it is built: run `incremental`,

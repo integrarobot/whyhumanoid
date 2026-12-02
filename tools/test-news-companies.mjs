@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { newsContentSha, readStore, itemId, itemTextSha, madridToday, readyEditions, readyNewsGroups } from './editorial-model.mjs';
 import { planIngest } from './editorial.mjs';
 import { editorialPages, renderMarkdown } from './editorial-view.mjs';
-import { applyDecisions, candidateIndex, companyNews, companyResolver, incremental, itemCandidates, newsCompanyProblems, newsInventory, readNewsCompanies } from './news-companies-model.mjs';
+import { applyDecisions, planApply, candidateIndex, companyNews, companyResolver, incremental, itemCandidates, newsCompanyProblems, newsInventory, readNewsCompanies } from './news-companies-model.mjs';
 import { EMPTY_NEWS, RECENT_NEWS, directoryNewsCells, relatedCompaniesHtml, renderCompanyNews } from './news-companies-view.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -127,11 +127,56 @@ test('a changed text or a new correction makes the assessment stale; a changed m
   const inv = newsInventory(store, TODAY);
   const corrected = inv.map((x) => (x.id === 'roundup-2026-11-25-gamma/02' ? { ...x, content_sha256: newsContentSha(x.item, { date: '2026-12-01', text: 'Fixed.', sources: ['https://a.example.com'] }) } : x));
   assert.match(newsCompanyProblems(sidecar, corrected, model, { today: TODAY }).errors.join('\n'), /gamma\/02: stale assessment/);
+  // A company id that now reaches another page than the one reviewed fails the release and is not shown there.
   const moved = structuredClone(sidecar);
   moved.items['roundup-2026-11-25-gamma/01'].relations[0].company_path = '/companies/acme-old/';
   const p = newsCompanyProblems(moved, inv, model, { today: TODAY });
-  assert.deepEqual(p.errors, []);
+  assert.match(p.errors.join('\n'), /gamma\/01 relation 1: mfr_acme was reviewed for \/companies\/acme-old\/ but now reaches \/companies\/acme\/; review it again/);
   assert.deepEqual(p.mappingChanges, [{ id: 'roundup-2026-11-25-gamma/01', company: 'mfr_acme', reviewed: '/companies/acme-old/', now: '/companies/acme/' }]);
+  const shown = companyNews(moved, inv, model);
+  assert.equal(shown.byItem.has('roundup-2026-11-25-gamma/01'), false, 'the moved relation is not rendered');
+  assert.equal(shown.byCompany.get('/companies/acme/').some((l) => l.news.id === 'roundup-2026-11-25-gamma/01'), false);
+  assert.deepEqual(incremental(moved, inv, model, p).mapping_changed, p.mappingChanges, 'and it is listed for review');
+  // A new explicit review refreshes it.
+  const again = applyDecisions(moved, [{ id: 'roundup-2026-11-25-gamma/01', disposition: 'matched', relations: [{ company: 'mfr_acme', relation: 'subject' }] }], inv, model, { reviewer: 'Synthetic reviewer', date: TODAY });
+  assert.deepEqual(newsCompanyProblems(again, inv, model, { today: TODAY }).errors, []);
+});
+
+test('apply checks decisions before writing: invalid input records nothing, an exact retry changes nothing', () => {
+  const store = storeOf(ROUNDUPS);
+  const model = syntheticModel();
+  const inv = newsInventory(store, TODAY);
+  const sidecar = decide(store, model, baseDecisions());
+  const before = JSON.stringify(sidecar);
+  const plan = (decisions, opts = {}) => planApply(sidecar, decisions, inv, model, { reviewer: 'Synthetic reviewer', date: TODAY, today: TODAY, ...opts });
+  const ok = { id: 'roundup-2026-11-25-gamma/02', disposition: 'not_company_specific' };
+  const cases = [
+    [[{ ...ok, disposition: 'matched', relations: [{ company: 'mfr_acme', relation: 'mentioned' }] }], /relation must be one of/],
+    [[ok], /named reviewer/, { reviewer: ' ' }],
+    [[ok], /review date 2026-02-30/, { date: '2026-02-30' }],
+    [[ok], /review date 2026-12-31/, { date: '2026-12-31' }],
+    [[{ ...ok, extra: 1 }], /unknown fields extra/],
+    [[{ ...ok, disposition: 'matched', relations: [{ company: 'mfr_acme', relation: 'subject', path: '/x/' }] }], /unknown relation fields path/],
+    [[{ ...ok, id: 'roundup-2099-01-01-nope/01' }], /not a ready News item/],
+    [[ok, ok], /decided twice/],
+    [[{ ...ok, disposition: 'matched', relations: [{ company: 'mfr_nobody', relation: 'subject' }] }], /company mfr_nobody is unknown/],
+    [[{ ...ok, disposition: 'matched', relations: [{ company: 'org_beta_capital', relation: 'subject', robot: 7 }] }], /not a robot of Beta Capital/],
+    [[{ ...ok, disposition: 'no_catalogue_match' }], /lists the companies it names/],
+    [[], /non-empty list/],
+  ];
+  for (const [decisions, re, opts] of cases) {
+    const r = plan(decisions, opts);
+    assert.match(r.problems.join('\n'), re);
+    assert.equal(r.next, null, `${re}: nothing to write`);
+  }
+  assert.equal(JSON.stringify(sidecar), before, 'the current sidecar is untouched');
+  const retry = plan(baseDecisions());
+  assert.deepEqual(retry.problems, []);
+  assert.equal(retry.unchanged, true, 'an exact retry is a no-op');
+  // A partial review can still be staged: other items keep their state.
+  const partial = planApply(null, [ok], inv, model, { reviewer: 'Synthetic reviewer', date: TODAY, today: TODAY });
+  assert.deepEqual(partial.problems, []);
+  assert.deepEqual(Object.keys(partial.next.items), ['roundup-2026-11-25-gamma/02']);
 });
 
 test('incremental: new and changed items, and unmatched names that now resolve', () => {

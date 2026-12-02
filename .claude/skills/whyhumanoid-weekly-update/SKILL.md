@@ -118,7 +118,7 @@ Las noticias de News se enlazan a las páginas de empresa con `editorial/news-co
 
 - **Edición nueva de la newsletter** (feed editorial de Codex) y **resumen de los viernes** (ruta de preparación `node tools/editorial.mjs stage-roundup --file <roundup.json>`): después de preparar la edición o el resumen y sus titulares, y antes de `build-pages`, ejecuta `node tools/news-companies.mjs incremental`, revisa cada noticia listada contra su texto y su corrección (`candidates --out <fichero>` solo propone), registra con `node tools/news-companies.mjs apply --from <decisiones.json> --reviewer <nombre>` y pasa `node tools/news-companies.mjs check`.
 - Una corrección nueva o un texto cambiado deja la evaluación obsoleta: se revisa de nuevo. `incremental` también avisa cuando un nombre sin empresa en el catálogo ya tiene página, o cuando cambia la página canónica de una empresa.
-- Nunca se enlaza por un dominio o una plataforma, por un nombre genérico sin contexto ni de matriz a filial. Lo dudoso queda en `needs_review` con su nota, que se informa en el cierre.
+- Nunca se enlaza por un dominio o una plataforma, por un nombre genérico sin contexto ni de matriz a filial. Un producto o una marca identifican a su fabricante si una fuente revisada lo establece sin ambigüedad (con la fuente en la nota), sin asignar un modelo o una generación que la noticia no nombra. Un cambio de página canónica hace fallar la construcción hasta revisarlo de nuevo con `apply`. Lo dudoso queda en `needs_review` con su nota, que se informa en el cierre.
 - No es una pestaña del libro ni una importación: sin D1, sin Worker y sin cambios en la API o el MCP.
 
 ## Verification Standard: mandatory attribute-update workflow

@@ -135,7 +135,12 @@ export function newsCompanyProblems(sidecar, inventory, model, { today = madridT
       if (seenPaths.has(c.path)) errors.push(`${w}: ${r.company} reaches ${c.path}, already related to this item`);
       seenPaths.add(c.path);
       if (!nonEmpty(r.company_path)) errors.push(`${w}: company_path (the page it resolved to when reviewed) is required`);
-      else if (r.company_path !== c.path) mappingChanges.push({ id: x.id, company: r.company, reviewed: r.company_path, now: c.path });
+      else if (r.company_path !== c.path) {
+        // The company id now reaches another page than the one reviewed: the relation is not moved silently. It fails
+        // the release and is not shown until a new review records the new page (apply).
+        mappingChanges.push({ id: x.id, company: r.company, reviewed: r.company_path, now: c.path });
+        errors.push(`${w}: ${r.company} was reviewed for ${r.company_path} but now reaches ${c.path}; review it again (node tools/news-companies.mjs incremental)`);
+      }
       if (r.robot !== undefined) {
         const rb = robots.get(r.robot);
         if (!Number.isInteger(r.robot) || !rb) errors.push(`${w}: robot ${r.robot} is not a catalogue robot`);
@@ -168,7 +173,7 @@ export function companyNews(sidecar, inventory, model, { live = true } = {}) {
     const seen = new Set();
     for (const r of a.relations ?? []) {
       const { company } = resolve(r.company);
-      if (!company || seen.has(company.path)) continue;
+      if (!company || company.path !== r.company_path || seen.has(company.path)) continue;
       seen.add(company.path);
       const rb = r.robot !== undefined ? robots.get(r.robot) ?? null : null;
       const link = { news: x, company, relation: r.relation, robot: rb, label: RELATION_LABEL[r.relation](company, rb) };
@@ -303,6 +308,44 @@ export function coverageReport(sidecar, inventory, model, problems, news) {
 
 // Applies reviewed decisions: [{ id, disposition, relations: [{ company, relation, robot? }], unmatched_names?, note? }].
 // The hash, the resolved page and the review fields are added here, from the current inventory and model.
+// Checks proposed decisions before anything is written: their shape, ids, reviewer and date, and every problem the
+// guard finds in the items they touch. Items not in the decisions keep their current state, so a partial review can
+// be staged; a malformed decision is never recorded. unchanged: the result is byte for byte the current sidecar.
+const DECISION_KEYS = ['id', 'disposition', 'relations', 'unmatched_names', 'note'];
+const DECISION_RELATION_KEYS = ['company', 'relation', 'robot', 'note'];
+export function planApply(sidecar, decisions, inventory, model, { reviewer, date, today = madridToday() }) {
+  const problems = [];
+  if (!nonEmpty(reviewer)) problems.push('a named reviewer is required (--reviewer)');
+  if (!isDate(date) || date > today) problems.push(`review date ${date} must be a real date, not in the future`);
+  if (!Array.isArray(decisions) || !decisions.length) problems.push('decisions must be a non-empty list');
+  const ready = new Set(inventory.map((x) => x.id));
+  const seen = new Set();
+  for (const [i, d] of (Array.isArray(decisions) ? decisions : []).entries()) {
+    const at = `decision ${i + 1}${d?.id ? ` (${d.id})` : ''}`;
+    if (!d || typeof d !== 'object' || Array.isArray(d)) { problems.push(`${at}: must be an object`); continue; }
+    const extra = Object.keys(d).filter((k) => !DECISION_KEYS.includes(k));
+    if (extra.length) problems.push(`${at}: unknown fields ${extra.join(', ')}`);
+    if (!ready.has(d.id)) problems.push(`${at}: not a ready News item`);
+    if (seen.has(d.id)) problems.push(`${at}: decided twice`);
+    seen.add(d.id);
+    if (!DISPOSITIONS.includes(d.disposition)) problems.push(`${at}: disposition must be one of ${DISPOSITIONS.join(', ')}`);
+    if (d.relations !== undefined && !Array.isArray(d.relations)) problems.push(`${at}: relations must be a list`);
+    for (const r of Array.isArray(d.relations) ? d.relations : []) {
+      const bad = Object.keys(r ?? {}).filter((k) => !DECISION_RELATION_KEYS.includes(k));
+      if (bad.length) problems.push(`${at}: unknown relation fields ${bad.join(', ')}`);
+      if (!RELATIONS.includes(r?.relation)) problems.push(`${at}: relation must be one of ${RELATIONS.join(', ')}`);
+      const res = companyResolver(model)(r?.company);
+      if (!res.company) problems.push(`${at}: company ${r?.company} is ${res.error}`);
+    }
+  }
+  if (problems.length) return { problems, next: null, unchanged: false };
+  const next = applyDecisions(sidecar, decisions, inventory, model, { reviewer, date });
+  const touched = new Set(decisions.map((d) => d.id));
+  problems.push(...newsCompanyProblems(next, inventory, model, { today }).errors.filter((e) => touched.has(e.split(/[: ]/)[0])));
+  const unchanged = JSON.stringify(next) === JSON.stringify(sidecar);
+  return { problems, next: problems.length ? null : next, unchanged };
+}
+
 export function applyDecisions(sidecar, decisions, inventory, model, { reviewer, date }) {
   const resolve = companyResolver(model);
   const byId = new Map(inventory.map((x) => [x.id, x]));

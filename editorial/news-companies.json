@@ -5092,13 +5092,17 @@
     },
     "nl-2026-03-11-los-robots-nos-llevaran-a-las-estrellas/07": {
       "content_sha256": "35b4c274da445fa7219b639f936b85c71d6fb00b70cbfd292746a17341b48f81",
-      "reviewer": "Claude",
+      "reviewer": "Claude; identities reviewed by Codex",
       "reviewed_on": "2026-12-02",
-      "disposition": "needs_review",
-      "unmatched_names": [
-        "Asimov"
-      ],
-      "note": "\"Asimov\" (asimov.inc) appears to be the humanoid brand of Menlo (mfr_menlo, robot 192 = Asimov 1), but the item never names Menlo and does not state which generation the DIY kit is; confirm identity before linking."
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_menlo",
+          "company_path": "/companies/menlo/",
+          "relation": "subject",
+          "note": "Asimov is Menlo Research's humanoid brand: menlo.ai introduces Menlo Research as the team behind Asimov, a build-yourself humanoid (Codex identity review, 2 Dec 2026). The kit version in the item is not identified, so no robot is linked."
+        }
+      ]
     },
     "nl-2026-03-11-los-robots-nos-llevaran-a-las-estrellas/08": {
       "content_sha256": "24c3a6bb9b1a0af245b5be394ec9fe1dd93dfd3bc729108497417294974bc770",
@@ -6213,10 +6217,17 @@
     },
     "nl-2026-01-07-el-ces-de-la-robotica/04": {
       "content_sha256": "a96fbabaa9ac0db6c6b1d8f1bd82a8a22031988bcfa89a2aad8c275325d86ddc",
-      "reviewer": "Claude",
+      "reviewer": "Claude; identities reviewed by Codex",
       "reviewed_on": "2026-12-02",
-      "disposition": "needs_review",
-      "note": "\"Hyundai\" is ambiguous: the source is Hyundai Motor Group (org_hyundai_motor_group) on hyundai.com (lst_hyundai-motor); the text does not say which."
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_hyundai_motor_group",
+          "company_path": "/companies/hyundai-motor-group/",
+          "relation": "subject",
+          "note": "The cited Hyundai newsroom release (3 Dec 2025) names Hyundai Motor Group and its Robotics LAB as the maker of MobED; the hyundai.com host alone does not identify the company (Codex identity review, 2 Dec 2026)."
+        }
+      ]
     },
     "nl-2026-01-07-el-ces-de-la-robotica/05": {
       "content_sha256": "a19a03d51849109494175d76653473f3b823991193dc5995d0ab5faa61414504",
@@ -7177,10 +7188,17 @@
     },
     "nl-2025-10-22-me-lanzo-con-la-comunidad-pioneros/01": {
       "content_sha256": "de24f02941cc170694c4d0b35fdb45f40100e6233b820f48cccf8f78768d7381",
-      "reviewer": "Claude",
+      "reviewer": "Claude; identities reviewed by Codex",
       "reviewed_on": "2026-12-02",
-      "disposition": "needs_review",
-      "note": "Item names only the product OpenArm, not Enactic; OpenArm is Enactic's product (catalogue robot 25 = OpenArm 2.0, version not stated). Link Enactic as subject only if a product name is accepted as identifying the maker."
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_enactic",
+          "company_path": "/companies/enactic/",
+          "relation": "subject",
+          "note": "openarm.dev, the linked source, says OpenArm is a project by Enactic, Inc. (Codex identity review, 2 Dec 2026). The current site describes OpenArm 2.0, which cannot date the 2025 story, so no robot generation is linked."
+        }
+      ]
     },
     "nl-2025-10-22-me-lanzo-con-la-comunidad-pioneros/02": {
       "content_sha256": "95fd32b382f9c91b4547d4cf1593d6ba45c9169d2b76e1d112501b2166c093d3",
@@ -7959,14 +7977,21 @@
       "note": "Unitree robot ringing the bell is a passing anecdote"
     },
     "nl-2025-07-02-why-humaniod/04": {
-      "content_sha256": "e09e13a8d914410abc4bcf614b1daa829fdcb241473682fed6635283782df078",
-      "reviewer": "Claude",
+      "content_sha256": "66bca0d05fd61c987c4716ca1651ddd8d67d636bdd1a3f37c7600a55df66ea58",
+      "reviewer": "Claude; identities reviewed by Codex",
       "reviewed_on": "2026-12-02",
-      "disposition": "needs_review",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_tesla",
+          "company_path": "/companies/tesla/",
+          "relation": "subject",
+          "note": "The original report (OfficeChai, 30 June 2025) calls it Tesla's Optimus, and tesla.com/es_es/AI names Tesla Optimus (Codex identity review, 2 Dec 2026). No Optimus generation is identified, so no robot is linked."
+        }
+      ],
       "unmatched_names": [
         "Neuralink"
-      ],
-      "note": "Neuralink and Optimus collaboration; Tesla is not named (only Optimus and Elon Musk). Link Tesla only if the product name Optimus is accepted as identifying Tesla."
+      ]
     },
     "nl-2025-07-02-why-humaniod/05": {
       "content_sha256": "094d036ba01e15d554706a655fc714b14b883ebdd99362208caa0eb574a56ef5",
