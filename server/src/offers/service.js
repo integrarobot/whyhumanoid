@@ -238,12 +238,12 @@ function economics(ix, v, req) {
   for (const c of cs) {
     if (c.charge_kind === 'optional_support') { optional.push({ charge_id: c.charge_id, description: c.description, price_status: c.price_status, amount: c.amount, currency: c.currency }); continue; }
     if (c.charge_kind === 'refundable_deposit') { deposits.push({ charge_id: c.charge_id, amount: c.amount, currency: c.currency, refund_conditions: c.refund_conditions }); continue; }
-    if (c.price_status !== 'fixed') { missing.push({ subject: c.charge_id, reason: { from: 'starting_price_only', range: 'price_range_only' }[c.price_status] ?? `price_${c.price_status}` }); continue; }
-    if (c.tier_conditions) { missing.push({ subject: c.charge_id, reason: 'tiered_or_conditional_price' }); continue; }
+    if (c.price_status !== 'fixed') { missing.push({ subject: c.charge_id, description: c.description, reason: { from: 'starting_price_only', range: 'price_range_only' }[c.price_status] ?? `price_${c.price_status}` }); continue; }
+    if (c.tier_conditions) { missing.push({ subject: c.charge_id, description: c.description, reason: 'tiered_or_conditional_price' }); continue; }
     currencies.add(c.currency);
     taxes.add(c.tax_basis);
     const r = chargeTotal(c, req);
-    if (r.missing) missing.push({ subject: c.charge_id, reason: r.missing });
+    if (r.missing) missing.push({ subject: c.charge_id, description: c.description, reason: r.missing });
     else known.push({ charge_id: c.charge_id, charge_kind: c.charge_kind, description: c.description, amount: c.amount, currency: c.currency, billing_unit: c.billing_unit, billing_period: c.billing_period, tax_basis: c.tax_basis, computed: r.total, basis: r.basis });
   }
   if (currencies.size > 1) missing.push({ subject: 'charges', reason: 'mixed_currencies' });
@@ -255,7 +255,10 @@ function economics(ix, v, req) {
   for (const a of Object.keys(ACTIVITIES)) {
     const rows = rs.filter((r) => r.activity === a);
     if (!rows.length || rows.some((r) => r.inclusion_status === 'unknown' || r.party_role === 'unknown')) { if (MATERIAL_ACTIVITIES.includes(a)) unestablished.push({ activity: a, reason: 'responsibility_not_established' }); continue; }
-    if (rows.some((r) => CUSTOMER_SIDE.includes(r.party_role) && ['included', 'optional'].includes(r.inclusion_status))) retained.push({ activity: a, party_role: rows.map((r) => r.party_role).join('+'), reason: 'customer_retained_cost_not_modelled' });
+    // 'excluded' means outside the supplier's package, not free for the customer: a customer-side activity that is
+    // included, optional or excluded stays a retained cost. Only not_applicable (the activity does not arise) is left out.
+    const kept = rows.filter((r) => CUSTOMER_SIDE.includes(r.party_role) && ['included', 'optional', 'excluded'].includes(r.inclusion_status));
+    if (kept.length) retained.push({ activity: a, party_role: rows.map((r) => r.party_role).join('+'), inclusion_status: kept.map((r) => r.inclusion_status).join('+'), reason: 'customer_retained_cost_not_modelled' });
   }
   return {
     supplier_charges: {

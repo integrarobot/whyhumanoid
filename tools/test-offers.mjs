@@ -126,6 +126,18 @@ test('comparisons: supplier charge subtotals are not customer costs; decision co
   assert.ok(!svc.offers[1].economics.customer_retained_costs.some((r) => r.activity === 'day_to_day_operation'), 'the provider operates the managed service');
   assert.ok(svc.decision_comparability.reasons.includes('scope_differs:day_to_day_operation'));
   assert.equal(svc.decision_comparability.comparable, false);
+  // 'excluded' is outside the supplier's package, not free for the customer: still a retained cost, never zero.
+  // Only not_applicable (the activity does not arise) leaves it out.
+  const ex = syntheticRecords();
+  ex.responsibilities.find((r) => r.responsibility_id === 'orp_pur_op').inclusion_status = 'excluded';
+  const exCmp = compareOffers(ix(ex), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  const exOp = exCmp.offers[0].economics.customer_retained_costs.find((r) => r.activity === 'day_to_day_operation');
+  assert.deepEqual(exOp, { activity: 'day_to_day_operation', party_role: 'customer', inclusion_status: 'excluded', reason: 'customer_retained_cost_not_modelled' });
+  assert.ok(exCmp.decision_comparability.reasons.includes('customer_retained_costs_not_modelled'));
+  assert.equal(exCmp.offers[0].economics.total_customer_cost, null);
+  ex.responsibilities.find((r) => r.responsibility_id === 'orp_pur_op').inclusion_status = 'not_applicable';
+  const naCmp = compareOffers(ix(ex), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  assert.ok(!naCmp.offers[0].economics.customer_retained_costs.some((r) => r.activity === 'day_to_day_operation'), 'not_applicable is not a retained cost');
   const insp = compareOffers(x, { offers: ['off_synth_managed', 'off_synth_patrol'], task: TASK, period_months: 12, output_quantity: 1200, output_unit: 'accepted_inspection' });
   assert.ok(insp.charge_comparability.reasons.includes('acceptance_definitions_differ'), 'an accepted round is not an accepted patrol');
   assert.ok(insp.offers.every((o) => o.economics.supplier_charges.subtotal === null));
@@ -210,16 +222,38 @@ test('unsupported inputs are errors, never silently ignored', () => {
 });
 
 // ---------- the committed snapshot (the real master batch) ----------
-test('the committed snapshot is the validated master batch: counts, references, no draft, no fixture', () => {
+test('the committed snapshot is the current native readback: counts, references, no draft, no fixture', () => {
   const s = readOffersSnapshot();
   assert.ok(s, 'data/commercial-offers/atlas.json is published');
   assert.deepEqual(checkOffersSnapshot(s), []);
-  const batch = JSON.parse(read('ops/commercial-offers/initial-master-batch.json'));
+  // The current readback is the one the publication receipt names; the initial batch stays as historical input.
+  const receipt = JSON.parse(read('ops/commercial-offers/first-publication-receipt.json'));
+  assert.equal(receipt.historical_initial_readback, 'initial-master-batch.json');
+  const batch = JSON.parse(read(`ops/commercial-offers/${receipt.current_native_readback}`));
   const fresh = offersFromExport(batch, { exportedAt: s.exported_at, previous: s });
-  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the readback, byte for byte');
+  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
   assert.deepEqual(s.counts, { offers: 13, charges: 26, responsibilities: 81, evidence: 195 });
   assert.doesNotMatch(JSON.stringify(s), /SYNTHETIC|\.example\//);
-  assert.ok(s.offers.every((o) => o.first_published_at === null), 'no product time before a verified release');
+  // The initial release, rebuilt from the historical readback, moves to the current one without any immutability
+  // violation: only first_published_at (stamped once, from the verified release) and reviewed -> published.
+  const initial = offersFromExport(JSON.parse(read('ops/commercial-offers/initial-master-batch.json')), { exportedAt: '2026-12-02T07:17:55.000Z', previous: null });
+  assert.equal(initial.content_sha256, receipt.initial_content_sha256, 'the historical readback still yields the initial release');
+  assert.ok(initial.offers.every((o) => o.first_published_at === null && o.review_state === 'reviewed'));
+  assert.deepEqual(immutabilityProblems(initial, s), []);
+  for (const k of ['charges', 'responsibilities', 'evidence']) assert.deepEqual(s[k], initial[k], `${k} unchanged`);
+  const before = new Map(initial.offers.map((o) => [o.offer_version_id, o]));
+  for (const o of s.offers) {
+    const changed = Object.keys(o).filter((f) => JSON.stringify(o[f]) !== JSON.stringify(before.get(o.offer_version_id)[f]));
+    assert.deepEqual(changed, ['first_published_at', 'review_state'], `${o.offer_version_id}: only the publication stamp`);
+    assert.equal(o.first_published_at, receipt.first_published_at);
+    assert.equal(o.review_state, 'published');
+  }
+  // Publication events: one per version, dated by the verified release, never by a source or build date.
+  const pub = offerChanges(offerIndex(s), { basis: 'published', limit: 100 });
+  assert.equal(pub.total, 13);
+  assert.equal(pub.versions_without_publication_time, 0);
+  assert.equal(pub.changes.length, 13);
+  assert.ok(pub.changes.every((e) => e.first_published_at === receipt.first_published_at && e.publication_time_known));
   const x = offerIndex(s);
   // No complete public tariff: every comparison stays partial and totals never appear.
   const ids = [...x.offers.keys()];

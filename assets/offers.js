@@ -43,11 +43,22 @@
       if (!res.ok) { msg.textContent = 'Not compared: ' + nice(res.b.error || 'error') + (res.b.detail ? ' (' + res.b.detail + ')' : ''); return; }
       msg.textContent = '';
       var c = res.b;
+      // Readers see offer titles and charge descriptions, never internal off_/ofv_/och_ ids; the API reasons stay as they are.
+      var titles = {};
+      c.offers.forEach(function (o) { titles[o.offer_id] = o.title; titles[o.offer_version_id] = o.title; });
+      var reason = function (r) {
+        var i = String(r).indexOf(':');
+        if (i === -1) return nice(r);
+        var key = r.slice(0, i), rest = r.slice(i + 1);
+        if (titles[rest]) return nice(key) + ' (' + titles[rest] + ')';
+        return nice(key) + (/^\s/.test(rest) ? ':' + rest : ': ' + nice(rest));
+      };
+      var subject = function (m) { return m.description || (/^(och|orp|oev|off|ofv)_/.test(m.subject) ? 'a charge' : nice(m.subject)); };
       var v = el('div'); v.className = 'ofr-verdict';
       v.appendChild(el('strong', c.charge_comparability.comparable ? 'Supplier charges comparable for this request.' : 'Supplier charges not comparable for this request.'));
-      if (c.charge_comparability.reasons.length) v.appendChild(el('p', 'Why: ' + c.charge_comparability.reasons.map(nice).join('; ') + '.'));
-      v.appendChild(el('p', 'Total cost to you: not established. ' + c.decision_comparability.reasons.map(nice).join('; ') + '.'));
-      if (c.decision_comparability.notes.length) v.appendChild(el('p', c.decision_comparability.notes.map(nice).join('; ')));
+      if (c.charge_comparability.reasons.length) v.appendChild(el('p', 'Why: ' + c.charge_comparability.reasons.map(reason).join('; ') + '.'));
+      v.appendChild(el('p', 'Total cost to you: not established. ' + c.decision_comparability.reasons.map(reason).join('; ') + '.'));
+      if (c.decision_comparability.notes.length) v.appendChild(el('p', c.decision_comparability.notes.map(reason).join('; ')));
       v.appendChild(el('p', 'Supplier charges are what the provider bills, not your total cost: what you keep doing is listed, never counted as zero. No ranking and no winner.'));
       out.appendChild(v);
       var wrap = el('div'); wrap.className = 'scroll';
@@ -57,16 +68,16 @@
       var tb = el('tbody');
       var row = function (label, fn) { var tr = el('tr'); var th = el('th', label); th.scope = 'row'; tr.appendChild(th); c.offers.forEach(function (o) { tr.appendChild(el('td', fn(o))); }); tb.appendChild(tr); };
       row('How you get it', function (o) { return o.modality_text; });
-      row('Technical fit', function (o) { return nice(o.technical_fit.status) + (o.technical_fit.notes.length ? '; ' + o.technical_fit.notes.map(nice).join(', ') : ''); });
-      row('Eligibility', function (o) { return o.commercial_eligibility.notes.map(nice).join('; ') || 'No condition recorded'; });
+      row('Technical fit', function (o) { return nice(o.technical_fit.status) + (o.technical_fit.notes.length ? '; ' + o.technical_fit.notes.map(reason).join(', ') : ''); });
+      row('Eligibility', function (o) { return o.commercial_eligibility.notes.map(reason).join('; ') || 'No condition recorded'; });
       row('Operates it', function (o) { return o.responsibilities.day_to_day_operation.party_role ? nice(o.responsibilities.day_to_day_operation.party_role) : 'not recorded'; });
       row('Owns the robots', function (o) { return o.responsibilities.asset_ownership.party_role ? nice(o.responsibilities.asset_ownership.party_role) : 'not recorded'; });
       row('Validity on ' + c.request.as_of, function (o) { return nice(o.validity); });
       row('Known supplier charges', function (o) { var s = o.economics.supplier_charges; return s.known_components.map(function (k) { return k.description + ': ' + k.currency + ' ' + k.computed.toLocaleString('en-US') + ' (' + k.basis + ')'; }).join('; ') || 'None'; });
-      row('Missing', function (o) { return o.economics.supplier_charges.missing.map(function (m) { return nice(m.subject) + ': ' + nice(m.reason); }).join('; ') || 'Nothing for this request'; });
+      row('Missing', function (o) { return o.economics.supplier_charges.missing.map(function (m) { return subject(m) + ': ' + nice(m.reason); }).join('; ') || 'Nothing for this request'; });
       row('Not counted', function (o) { var s = o.economics.supplier_charges; return s.optional_not_counted.concat(s.refundable_deposits_not_counted).map(function (x) { return x.description || 'refundable deposit'; }).join('; ') || 'None'; });
       row('Supplier charges subtotal', function (o) { var s = o.economics.supplier_charges; return s.subtotal === null ? 'Not shown' : s.currency + ' ' + s.subtotal.toLocaleString('en-US') + ' (' + nice(s.tax_basis) + '; not your total cost)'; });
-      row('Costs you keep (not modelled)', function (o) { return o.economics.customer_retained_costs.map(function (r) { return nice(r.activity); }).join(', ') || 'None recorded'; });
+      row('Costs you keep (not modelled)', function (o) { return o.economics.customer_retained_costs.map(function (r) { return nice(r.activity) + (/excluded/.test(r.inclusion_status || '') ? ' (outside the supplier package)' : ''); }).join(', ') || 'None recorded'; });
       row('Not established', function (o) { return o.economics.responsibilities_not_established.map(function (r) { return nice(r.activity); }).join(', ') || 'None'; });
       t.appendChild(tb); wrap.appendChild(t); out.appendChild(wrap);
     }).catch(function () { msg.textContent = 'The comparison is unavailable right now; the offer pages and the API remain.'; });
