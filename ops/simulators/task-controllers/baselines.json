@@ -1,0 +1,1309 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-02T11:05:28.947Z",
+  "kind": "fresh-wasm-node-computation",
+  "scope": "Free articulated source robots and free objects, source motor effort caps, no root motion prescription or external body support. Contact-activated ideal grips do not simulate finger closure. These specific task fixtures do not validate hardware or general controller robustness.",
+  "files": [
+    {
+      "path": "tools/simulators/check-source-task.mjs",
+      "sha256": "ccbd23a4f57bf66587d80caaa950031c705c782745b0019f3c80bf2beca6dcd8"
+    },
+    {
+      "path": "simulators/assets/physical-source-task-world.js",
+      "sha256": "226d93ae42bcd2e7b7c72233e8436ba0fcf8abc88d7543e87e8876c5780e05aa"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control-world.js",
+      "sha256": "61bbba22175c755547db7371fa1a37f2fe3529b5e47549c5fec9b048dce84aab"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control-policy.js",
+      "sha256": "fa4ff24fc7b6ed4444797cafd0f54222cbd81858e8e16f0b9b01d2042262519d"
+    },
+    {
+      "path": "simulators/assets/physical-h2-policy.js",
+      "sha256": "ac32338c6527d1a384b6a4be0e616c84b6f09c003811ff02f9c05378fba786cf"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control.js",
+      "sha256": "db0c40d68e06780609237907d92e48a90a3e3986b42c78854bc65dd7fac9de4f"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control-walk.js",
+      "sha256": "9bd530f053ee4ad5e919450d36acc5791570a9d15b7c615fa9a27e6bc0a1f109"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control-hybrid.js",
+      "sha256": "1d9463c6b87827d20c7134aa75a1513021f67487105f2b9529cc0ce834415307"
+    },
+    {
+      "path": "simulators/assets/physical-task-tools.js",
+      "sha256": "5f0c35c858544949618d201ea32855a2dcd6e599e9e24355b5d2656df1948907"
+    },
+    {
+      "path": "simulators/assets/physical-stable-pd.js",
+      "sha256": "5e89d3fb1c0965b4692f9bc6e8360fb0bc2e9e4fea851caa76dd8e175dd754a7"
+    },
+    {
+      "path": "simulators/assets/physical-engines/mujoco.js",
+      "sha256": "207d68c679060cae37e9ac77e72e3bcec7e3e2278cfe98a5b023fb2cf02f6865"
+    },
+    {
+      "path": "simulators/assets/physical-model-mjcf.js",
+      "sha256": "85816a4edc12d88682a2548c9f3b1f3c68dd24a5f9c98351ceed61754c8cf5ca"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h1_2-approach-pickup-reference.json",
+      "sha256": "eaa8be7a556c62783a80d11d4e5a24a482ff672fba9bb6d1c8037920a7ab1cbb"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h1_2-pickup-reference.json",
+      "sha256": "609fc202de94d7ea5feb9b357f4256ac0be87901ead5702e4777ce4fcbeceb6e"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h1_2-walk.f32",
+      "sha256": "3ae6ffca85be7f64f696aa593268b67d0a8c79b21b006f09b85b00039866e33c"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h1_2-walk.json",
+      "sha256": "0ab7c74ce00b6b13dee0e7ea2d323baa4afd8c6bbdb191a3565cc526f874bd16"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h2-agile.f32",
+      "sha256": "f84488ae83638353efdd455752862eb05dc35a907586183bd0067130fcac53c8"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h2-agile.json",
+      "sha256": "d580be66f1ad3b1102614f6c8504accec92ab4c189ace5180025f230bd1f0d44"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h2-approach-pickup-reference.json",
+      "sha256": "c3d3b4ac469b67bb1b76671f83617a5e754a08748b6c0b6c1d679bcda528b39e"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h2-pickup-reference.json",
+      "sha256": "bfe6bb47d89201efe79f37f9709eafb38ee0a1234337548681e7aaa13f91c5ff"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/r1-approach-pickup-reference.json",
+      "sha256": "fb17dc062770136b4d24ea119c4472a75dbc4acb5a6d05bfd056dcfb5f303976"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/r1-pickup-reference.json",
+      "sha256": "5e21bf7922377fdd0ce13c7797d4190a62616f0f2096aadfc7bab2844db33280"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/r1-walk.f32",
+      "sha256": "86fa69d54a7a095a001b891ce09f030b51dd857c88d43480bce7f9835fa403ee"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/r1-walk.json",
+      "sha256": "2b00debc8fb3bb9e8aa32e008f7a7010f783ce74f43cbbe8e18969b70cf9a1a9"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control/elf2-approach-pickup.json",
+      "sha256": "fdf3dbe7bd69255c620e97ee726b6e0a634985c3024308f2f30c2a3b09d9f48c"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control/elf2-pickup.json",
+      "sha256": "4ebb6105d0676c9c72232d51552db3ad6111cfbb9fef5e58fed576edf0f3ac06"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control/elf2-transport.json",
+      "sha256": "e596cbbd50213a1b6229520db89244748e9fb2aff08eb097cbd3ae5f5ea37da7"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control/luna-approach-pickup.json",
+      "sha256": "b1cd50cb7822f23a4c3ea2b25651e4e63e7377d950155e756f96fe2bbbbc2091"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control/luna-pickup.json",
+      "sha256": "7ea82e20af473c00e68485c252124df0846c9cb561ff3b04e5d760629521d3b2"
+    },
+    {
+      "path": "simulators/assets/physical-luna-elf-control/luna-transport.json",
+      "sha256": "40bb9cdbfc8331c0e72737bcc7bfe5cf9748b4faddd0b174b6d09b51397bf286"
+    }
+  ],
+  "results": [
+    {
+      "modelId": "unitree_h2",
+      "mode": "transport",
+      "passed": true,
+      "elapsedS": 8.000000000001005,
+      "bodyTravelM": 2.2571279113432174,
+      "maximumRobotTravelM": 2.2571279113432174,
+      "approachTravelM": 0,
+      "heldOver30cmS": 0,
+      "objectTiltDeg": 18.72151491357332,
+      "maximumTorqueNm": 172.8203248360849,
+      "object": {
+        "position": [
+          2.102565048159925,
+          -0.2837977246790961,
+          0.3995034592625546
+        ],
+        "quaternionXyzw": [
+          -0.15958064833812663,
+          0.03145007560442905,
+          -0.08151519628641801,
+          0.9833108268471605
+        ],
+        "speed": 0.17715376234452895,
+        "massKg": 2,
+        "travelM": 2.503378111661504,
+        "liftM": 0.03950345926255461
+      },
+      "summary": {
+        "maximumLiftM": 0.18200827689876553,
+        "maximumObjectTravelM": 2.5036119635210836,
+        "maximumGripForceN": 23.060506909055228,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "right_knee_link",
+          "right_ankle_pitch_link",
+          "pelvis",
+          "right_hip_roll_link",
+          "left_hip_roll_link",
+          "right_hip_yaw_link"
+        ],
+        "floorContactBodies": [
+          "task_wheel_b0",
+          "task_wheel_b1",
+          "task_wheel_f0",
+          "task_wheel_f1",
+          "left_ankle_pitch_link",
+          "right_ankle_pitch_link"
+        ],
+        "initialObjectPosition": [
+          -0.4,
+          -0.22,
+          0.36
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          1.034581651716341
+        ],
+        "contactGraspAtS": null
+      },
+      "metadata": {
+        "id": "unitree_h2",
+        "task": "transport",
+        "source": {
+          "repo": "unitreerobotics/unitree_ros",
+          "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+          "path": "robots/h2_description/H2.urdf"
+        },
+        "controllerSource": "NVIDIA Agile velocity transfer plus authored source-model whole-body control",
+        "physics": "The complete source articulated robot, free base and free object are integrated. Only bounded joint motor torques drive the robot.",
+        "grasp": "A compliant internal 80 N/m, 6 Ns/m handle connector (rest length 0.5 m) reacts on both robot and four-wheel suitcase; finger closure is not modelled.",
+        "scope": "An experimental source-model controller, not calibrated hardware performance.",
+        "durationSeconds": 8,
+        "requiresApproach": false,
+        "approachDurationSeconds": 0,
+        "requiresHold": false,
+        "policy": {
+          "source": "https://huggingface.co/nvidia/agile_wbc_unitree_h2"
+        },
+        "collisionProfile": null
+      }
+    },
+    {
+      "modelId": "unitree_h2",
+      "mode": "pickup",
+      "passed": true,
+      "elapsedS": 20.00000000000146,
+      "bodyTravelM": 0.6077611048664318,
+      "maximumRobotTravelM": 0.607930005001257,
+      "approachTravelM": 0.5736028171928658,
+      "heldOver30cmS": 8.285000000000847,
+      "objectTiltDeg": 87.42781167770843,
+      "maximumTorqueNm": 153.67252049393193,
+      "object": {
+        "position": [
+          1.0616911533489144,
+          -0.3403485765338415,
+          0.9027617735381385
+        ],
+        "quaternionXyzw": [
+          -0.542554245452066,
+          0.4280138457663182,
+          0.6599159074377026,
+          -0.2948729110734643
+        ],
+        "speed": 0.000017884992909960367,
+        "massKg": 0.6,
+        "travelM": 0.13657262324030506,
+        "liftM": 0.8077617735381385
+      },
+      "summary": {
+        "maximumLiftM": 0.8097956537376011,
+        "maximumObjectTravelM": 0.24968904559833954,
+        "maximumGripForceN": 77.24491471820302,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world",
+          "right_hand_link"
+        ],
+        "floorContactBodies": [
+          "left_ankle_pitch_link",
+          "right_ankle_pitch_link",
+          "task_object"
+        ],
+        "initialObjectPosition": [
+          0.9661012297924212,
+          -0.43789163335082926,
+          0.095
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          1.034581651716341
+        ],
+        "contactGraspAtS": 8.150000000000922
+      },
+      "metadata": {
+        "id": "unitree_h2",
+        "task": "pickup",
+        "source": {
+          "repo": "unitreerobotics/unitree_ros",
+          "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+          "path": "robots/h2_description/H2.urdf"
+        },
+        "controllerSource": "NVIDIA Agile velocity transfer plus authored source-model whole-body control",
+        "physics": "The complete source articulated robot, free base and free object are integrated. Only bounded joint motor torques drive the robot.",
+        "grasp": "An explicitly ideal rigid gripper activates only after measured collision with the source hand or forearm end. The native internal constraint reacts on both bodies and releases above the force limit. This does not model finger closure.",
+        "scope": "An experimental source-model controller, not calibrated hardware performance.",
+        "durationSeconds": 20,
+        "requiresApproach": true,
+        "approachDurationSeconds": 3,
+        "requiresHold": true,
+        "policy": {
+          "source": "https://huggingface.co/nvidia/agile_wbc_unitree_h2"
+        },
+        "collisionProfile": null
+      }
+    },
+    {
+      "modelId": "unitree_h1_2",
+      "mode": "transport",
+      "passed": true,
+      "elapsedS": 8.000000000001005,
+      "bodyTravelM": 2.3125167366436203,
+      "maximumRobotTravelM": 2.3125167366436203,
+      "approachTravelM": 0,
+      "heldOver30cmS": 0,
+      "objectTiltDeg": 0.36175392199995404,
+      "maximumTorqueNm": 128.58526979452455,
+      "object": {
+        "position": [
+          2.3088056472084526,
+          -0.38478936773184674,
+          0.36021336792396164
+        ],
+        "quaternionXyzw": [
+          -0.0031465138048198437,
+          0.00025578501581737596,
+          -0.0701021489897143,
+          0.997534822816691
+        ],
+        "speed": 0.393308314914757,
+        "massKg": 2,
+        "travelM": 2.7138134737055646,
+        "liftM": 0.00021336792396164928
+      },
+      "summary": {
+        "maximumLiftM": 0.01706981061933549,
+        "maximumObjectTravelM": 2.7138134737055646,
+        "maximumGripForceN": 6.55222016088822,
+        "maximumGripTorqueNm": null,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world"
+        ],
+        "floorContactBodies": [
+          "task_wheel_b0",
+          "task_wheel_b1",
+          "task_wheel_f0",
+          "task_wheel_f1",
+          "left_ankle_roll_link",
+          "right_ankle_roll_link"
+        ],
+        "initialObjectPosition": [
+          -0.4,
+          -0.22,
+          0.36
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          1.018117544307392
+        ],
+        "grasp": null,
+        "velocityRatingExceeded": [
+          {
+            "name": "left_ankle_pitch_joint",
+            "maximumRadS": 16.24307732065216,
+            "sourceRatingRadS": 9
+          },
+          {
+            "name": "left_ankle_roll_joint",
+            "maximumRadS": 34.894239266400255,
+            "sourceRatingRadS": 9
+          },
+          {
+            "name": "right_ankle_pitch_joint",
+            "maximumRadS": 17.217939895315503,
+            "sourceRatingRadS": 9
+          },
+          {
+            "name": "right_ankle_roll_joint",
+            "maximumRadS": 34.95346711255358,
+            "sourceRatingRadS": 9
+          },
+          {
+            "name": "L_thumb_proximal_yaw_joint",
+            "maximumRadS": 58.676226373990346,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_thumb_proximal_pitch_joint",
+            "maximumRadS": 3.273623413393654,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_index_proximal_joint",
+            "maximumRadS": 17.251146337369697,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_middle_proximal_joint",
+            "maximumRadS": 8.070120005273342,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_ring_proximal_joint",
+            "maximumRadS": 6.850716680892996,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_pinky_proximal_joint",
+            "maximumRadS": 13.57276801195638,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_thumb_proximal_yaw_joint",
+            "maximumRadS": 53.04652937870411,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_thumb_proximal_pitch_joint",
+            "maximumRadS": 4.04191877157926,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_index_proximal_joint",
+            "maximumRadS": 13.441335602961654,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_middle_proximal_joint",
+            "maximumRadS": 7.26170192791932,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_ring_proximal_joint",
+            "maximumRadS": 6.166589870614605,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_pinky_proximal_joint",
+            "maximumRadS": 13.783580691657834,
+            "sourceRatingRadS": 0.5
+          }
+        ]
+      },
+      "metadata": {
+        "id": "unitree_h1_2",
+        "name": "Unitree H1-2",
+        "task": "transport",
+        "source": {
+          "repo": "unitreerobotics/unitree_ros",
+          "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+          "path": "robots/h1_2_description/h1_2.urdf"
+        },
+        "controllerSource": {
+          "url": "https://github.com/unitreerobotics/unitree_rl_gym",
+          "commit": "276801e46c5d433564f24658bac64f254b7d2d4b",
+          "path": "deploy/pre_train/h1_2/motion.pt",
+          "license": "BSD-3-Clause"
+        },
+        "configuration": "Full dexterous-hand model with 51 moving joints and 39 motors. A walking policy for 12 leg joints runs on the complete physical model.",
+        "physics": "Free robot and object; actual actuator torques and native contacts. No prescribed root trajectory or external body support.",
+        "grasp": "A declared compliant connector joins the source hand to the case handle; native bilateral spring and damping react on both bodies. Finger closure is not modelled.",
+        "scope": "Source robot description and transferred research controller, not calibrated hardware performance. Finger contact impulses may exceed source motor velocity ratings; no qvel clamp is applied.",
+        "dynamicsProfile": {
+          "armature": 0,
+          "source": "URDF source unchanged",
+          "scope": "Source URDF inertia and effort limits."
+        },
+        "objectMassKg": 2,
+        "friction": 0.8,
+        "durationSeconds": 8,
+        "requiresApproach": false,
+        "approachDurationSeconds": 0,
+        "requiresHold": false,
+        "initializationOnly": {
+          "rootPose": [
+            0,
+            0,
+            1.018117544307392
+          ],
+          "objectPosition": [
+            -0.4,
+            -0.22,
+            0.36
+          ],
+          "objectMassKg": 2
+        },
+        "controller": "Neural walking; source-model whole-body IK motor references, COM feedback, inverse-static support compensation and implicit PD.",
+        "reference": "h1_2-approach-floor-pickup-ik"
+      }
+    },
+    {
+      "modelId": "unitree_h1_2",
+      "mode": "pickup",
+      "passed": true,
+      "elapsedS": 20.00000000000146,
+      "bodyTravelM": 0.7103928894732462,
+      "maximumRobotTravelM": 0.7484454427197597,
+      "approachTravelM": 0.7484454427197597,
+      "heldOver30cmS": 7.969000000000996,
+      "objectTiltDeg": 87.46825539955152,
+      "maximumTorqueNm": 119.34875212357079,
+      "object": {
+        "position": [
+          0.9661686131043893,
+          -0.2195547676659509,
+          1.1253836198175888
+        ],
+        "quaternionXyzw": [
+          0.06783600208442497,
+          -0.6879766175290647,
+          -0.3779250412386423,
+          0.615840169004296
+        ],
+        "speed": 0.00018590239564098088,
+        "massKg": 0.6,
+        "travelM": 0.11915373231535299,
+        "liftM": 1.0303836198175889
+      },
+      "summary": {
+        "maximumLiftM": 1.030603467085875,
+        "maximumObjectTravelM": 0.12432216335095828,
+        "maximumGripForceN": 6.2901979736158475,
+        "maximumGripTorqueNm": 0.1447154762768314,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world",
+          "R_index_intermediate",
+          "R_index_proximal",
+          "R_hand_base_link"
+        ],
+        "floorContactBodies": [
+          "left_ankle_roll_link",
+          "right_ankle_roll_link",
+          "task_object"
+        ],
+        "initialObjectPosition": [
+          0.9516446054749663,
+          -0.1012895355516086,
+          0.095
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          1.018117544307392
+        ],
+        "grasp": {
+          "engaged": true,
+          "contactAtS": 9.300000000000285,
+          "contactPoint": [
+            0.8636100035674865,
+            -0.10821475515813248,
+            0.1799759080568954
+          ],
+          "forceN": 5.096946112376598,
+          "torqueNm": 0.07065685263219725,
+          "maximumForceN": 6.2901979736158475,
+          "maximumTorqueNm": 0.1447154762768314
+        },
+        "velocityRatingExceeded": [
+          {
+            "name": "left_ankle_pitch_joint",
+            "maximumRadS": 14.360660947291372,
+            "sourceRatingRadS": 9
+          },
+          {
+            "name": "left_ankle_roll_joint",
+            "maximumRadS": 35.269291020117905,
+            "sourceRatingRadS": 9
+          },
+          {
+            "name": "right_ankle_pitch_joint",
+            "maximumRadS": 14.025077960602824,
+            "sourceRatingRadS": 9
+          },
+          {
+            "name": "right_ankle_roll_joint",
+            "maximumRadS": 32.515768886120505,
+            "sourceRatingRadS": 9
+          },
+          {
+            "name": "L_thumb_proximal_yaw_joint",
+            "maximumRadS": 58.68541823631412,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_thumb_proximal_pitch_joint",
+            "maximumRadS": 2.763450932059143,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_index_proximal_joint",
+            "maximumRadS": 16.871759879731233,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_middle_proximal_joint",
+            "maximumRadS": 8.083450537315265,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_ring_proximal_joint",
+            "maximumRadS": 6.851775511648993,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "L_pinky_proximal_joint",
+            "maximumRadS": 13.577575316534361,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_thumb_proximal_yaw_joint",
+            "maximumRadS": 49.01049497467454,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_thumb_proximal_pitch_joint",
+            "maximumRadS": 3.481301110562971,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_index_proximal_joint",
+            "maximumRadS": 12.995946364472191,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_middle_proximal_joint",
+            "maximumRadS": 7.788548081544776,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_ring_proximal_joint",
+            "maximumRadS": 5.473715979144775,
+            "sourceRatingRadS": 0.5
+          },
+          {
+            "name": "R_pinky_proximal_joint",
+            "maximumRadS": 11.44107924252912,
+            "sourceRatingRadS": 0.5
+          }
+        ]
+      },
+      "metadata": {
+        "id": "unitree_h1_2",
+        "name": "Unitree H1-2",
+        "task": "pickup",
+        "source": {
+          "repo": "unitreerobotics/unitree_ros",
+          "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+          "path": "robots/h1_2_description/h1_2.urdf"
+        },
+        "controllerSource": {
+          "url": "https://github.com/unitreerobotics/unitree_rl_gym",
+          "commit": "276801e46c5d433564f24658bac64f254b7d2d4b",
+          "path": "deploy/pre_train/h1_2/motion.pt",
+          "license": "BSD-3-Clause"
+        },
+        "configuration": "Full dexterous-hand model with 51 moving joints and 39 motors. A walking policy for 12 leg joints runs on the complete physical model.",
+        "physics": "Free robot and object; actual actuator torques and native contacts. No prescribed root trajectory or external body support.",
+        "grasp": "An explicitly ideal rigid gripper closes only after an actual source hand/wrist or finger collision with the free floor object. A native weld preserves the measured relative transform and reacts on both bodies; it releases above the configured grip force. This is not a validated finger controller.",
+        "scope": "Source robot description and transferred research controller, not calibrated hardware performance. Finger contact impulses may exceed source motor velocity ratings; no qvel clamp is applied.",
+        "dynamicsProfile": {
+          "armature": 0,
+          "source": "URDF source unchanged",
+          "scope": "Source URDF inertia and effort limits."
+        },
+        "objectMassKg": 0.6,
+        "friction": 0.8,
+        "durationSeconds": 20,
+        "requiresApproach": true,
+        "approachDurationSeconds": 3,
+        "requiresHold": true,
+        "initializationOnly": {
+          "rootPose": [
+            0,
+            0,
+            1.018117544307392
+          ],
+          "objectPosition": [
+            0.9516446054749663,
+            -0.1012895355516086,
+            0.095
+          ],
+          "objectMassKg": 0.6
+        },
+        "controller": "Neural walking; source-model whole-body IK motor references, COM feedback, inverse-static support compensation and implicit PD.",
+        "reference": "h1_2-approach-floor-pickup-ik"
+      }
+    },
+    {
+      "modelId": "unitree_r1",
+      "mode": "transport",
+      "passed": true,
+      "elapsedS": 8.000000000001005,
+      "bodyTravelM": 3.380298337799189,
+      "maximumRobotTravelM": 3.380298337799189,
+      "approachTravelM": 0,
+      "heldOver30cmS": 0,
+      "objectTiltDeg": 0.006948679873023317,
+      "maximumTorqueNm": 23.731000085693985,
+      "object": {
+        "position": [
+          3.0612570137332185,
+          -0.21838456646466542,
+          0.3599086273939903
+        ],
+        "quaternionXyzw": [
+          -0.000058328213115983446,
+          -0.00001657914360268045,
+          0.0010815937666192607,
+          0.9999994132387658
+        ],
+        "speed": 0.4716575853354319,
+        "massKg": 2,
+        "travelM": 3.461257390709755,
+        "liftM": -0.00009137260600966535
+      },
+      "summary": {
+        "maximumLiftM": 0,
+        "maximumObjectTravelM": 3.461257390709755,
+        "maximumGripForceN": 4.702365266000182,
+        "maximumGripTorqueNm": null,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world"
+        ],
+        "floorContactBodies": [
+          "task_wheel_b0",
+          "task_wheel_b1",
+          "task_wheel_f0",
+          "task_wheel_f1",
+          "left_ankle_roll_link",
+          "right_ankle_roll_link"
+        ],
+        "initialObjectPosition": [
+          -0.4,
+          -0.22,
+          0.36
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          0.7351855479955944
+        ],
+        "grasp": null,
+        "velocityRatingExceeded": []
+      },
+      "metadata": {
+        "id": "unitree_r1",
+        "name": "Unitree R1",
+        "task": "transport",
+        "source": {
+          "repo": "unitreerobotics/unitree_ros",
+          "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+          "path": "robots/r1_description/R1.urdf"
+        },
+        "controllerSource": {
+          "url": "https://github.com/spacemit-robotics/humanoid_unitree_r1",
+          "policyUrl": "https://archive.spacemit.com/spacemit-ai/model_zoo/rl/humanoid_unitree_r1/motion/policy.onnx",
+          "license": "Apache-2.0",
+          "licenseScope": "Repository LICENSE/NOTICE; repository declares bundled policy resources and download script. External policy archive has no separate per-file licence.",
+          "source": "unitree_rl_mjlab exported 2026-03-20_14-29-13",
+          "repositoryCommit": "4c03fd3f8588699ca065aa0ae9f640667b190ec4",
+          "licenceBasis": "Apache-2.0 component describes bundled policy resources and publishes this exact archive URL; NOTICE credits unitree_rl_mjlab. No separate per-policy licence or restriction was found."
+        },
+        "configuration": "Full source model with 26 motors, including its head. A walking policy for 24 joints runs on the complete 26-motor model, with separate control of the head.",
+        "physics": "Free robot and object; actual actuator torques and native contacts. No prescribed root trajectory or external body support.",
+        "grasp": "A declared compliant connector joins the source hand to the case handle; native bilateral spring and damping react on both bodies. Finger closure is not modelled.",
+        "scope": "Source robot description and transferred research controller, not calibrated hardware performance. The checked pickup preset uses a 0.2 kg object. The checked 0.6 kg attempt exceeds the ideal grip release threshold before lifting.",
+        "dynamicsProfile": {
+          "armature": 0.01,
+          "source": "https://github.com/unitreerobotics/unitree_rl_mjlab/blob/f954f6e28d214153a340e43e475853cbcc16df88/src/assets/robots/unitree_r1/r1_constants.py",
+          "scope": "R1 source URDF plus manufacturer RL simulation rotor inertia; not hardware calibrated."
+        },
+        "objectMassKg": 2,
+        "friction": 0.8,
+        "durationSeconds": 8,
+        "requiresApproach": false,
+        "approachDurationSeconds": 0,
+        "requiresHold": false,
+        "initializationOnly": {
+          "rootPose": [
+            0,
+            0,
+            0.7351855479955944
+          ],
+          "objectPosition": [
+            -0.4,
+            -0.22,
+            0.36
+          ],
+          "objectMassKg": 2
+        },
+        "controller": "Neural walking; source-model whole-body IK motor references, COM feedback, inverse-static support compensation and implicit PD.",
+        "reference": "r1-approach-floor-pickup-ik"
+      }
+    },
+    {
+      "modelId": "unitree_r1",
+      "mode": "pickup",
+      "passed": true,
+      "elapsedS": 20.00000000000146,
+      "bodyTravelM": 0.8338683900832492,
+      "maximumRobotTravelM": 0.8791641357956175,
+      "approachTravelM": 0.8791641357956175,
+      "heldOver30cmS": 6.4850000000005,
+      "objectTiltDeg": 30.25322585984134,
+      "maximumTorqueNm": 60,
+      "object": {
+        "position": [
+          0.7226340891819696,
+          -0.29962707331608057,
+          0.5217001587018403
+        ],
+        "quaternionXyzw": [
+          0.25918719437296317,
+          0.03030557812164856,
+          -0.42857346655050693,
+          0.8650019387126627
+        ],
+        "speed": 0.00007596007502577239,
+        "massKg": 0.2,
+        "travelM": 0.4017884420895113,
+        "liftM": 0.4267001587018403
+      },
+      "summary": {
+        "maximumLiftM": 0.42679726261993156,
+        "maximumObjectTravelM": 0.4018562104851537,
+        "maximumGripForceN": 43.859491116628696,
+        "maximumGripTorqueNm": 3.8072182100654546,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world",
+          "right_wrist_roll_link",
+          "right_knee_link"
+        ],
+        "floorContactBodies": [
+          "left_ankle_roll_link",
+          "right_ankle_roll_link",
+          "task_object"
+        ],
+        "initialObjectPosition": [
+          1.1120990378352595,
+          -0.39837425538831406,
+          0.095
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          0.7351855479955944
+        ],
+        "grasp": {
+          "engaged": true,
+          "contactAtS": 8.792000000000566,
+          "contactPoint": [
+            1.2070865982914982,
+            -0.335077066605839,
+            0.10820157004412084
+          ],
+          "forceN": 1.9673253106390007,
+          "torqueNm": 0.00002514680353680577,
+          "maximumForceN": 43.859491116628696,
+          "maximumTorqueNm": 3.8072182100654546
+        },
+        "velocityRatingExceeded": []
+      },
+      "metadata": {
+        "id": "unitree_r1",
+        "name": "Unitree R1",
+        "task": "pickup",
+        "source": {
+          "repo": "unitreerobotics/unitree_ros",
+          "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+          "path": "robots/r1_description/R1.urdf"
+        },
+        "controllerSource": {
+          "url": "https://github.com/spacemit-robotics/humanoid_unitree_r1",
+          "policyUrl": "https://archive.spacemit.com/spacemit-ai/model_zoo/rl/humanoid_unitree_r1/motion/policy.onnx",
+          "license": "Apache-2.0",
+          "licenseScope": "Repository LICENSE/NOTICE; repository declares bundled policy resources and download script. External policy archive has no separate per-file licence.",
+          "source": "unitree_rl_mjlab exported 2026-03-20_14-29-13",
+          "repositoryCommit": "4c03fd3f8588699ca065aa0ae9f640667b190ec4",
+          "licenceBasis": "Apache-2.0 component describes bundled policy resources and publishes this exact archive URL; NOTICE credits unitree_rl_mjlab. No separate per-policy licence or restriction was found."
+        },
+        "configuration": "Full source model with 26 motors, including its head. A walking policy for 24 joints runs on the complete 26-motor model, with separate control of the head.",
+        "physics": "Free robot and object; actual actuator torques and native contacts. No prescribed root trajectory or external body support.",
+        "grasp": "An explicitly ideal rigid gripper closes only after an actual source hand/wrist or finger collision with the free floor object. A native weld preserves the measured relative transform and reacts on both bodies; it releases above the configured grip force. This is not a validated finger controller.",
+        "scope": "Source robot description and transferred research controller, not calibrated hardware performance. The checked pickup preset uses a 0.2 kg object. The checked 0.6 kg attempt exceeds the ideal grip release threshold before lifting.",
+        "dynamicsProfile": {
+          "armature": 0.01,
+          "source": "https://github.com/unitreerobotics/unitree_rl_mjlab/blob/f954f6e28d214153a340e43e475853cbcc16df88/src/assets/robots/unitree_r1/r1_constants.py",
+          "scope": "R1 source URDF plus manufacturer RL simulation rotor inertia; not hardware calibrated."
+        },
+        "objectMassKg": 0.2,
+        "friction": 0.8,
+        "durationSeconds": 20,
+        "requiresApproach": true,
+        "approachDurationSeconds": 3,
+        "requiresHold": true,
+        "initializationOnly": {
+          "rootPose": [
+            0,
+            0,
+            0.7351855479955944
+          ],
+          "objectPosition": [
+            1.1120990378352595,
+            -0.39837425538831406,
+            0.095
+          ],
+          "objectMassKg": 0.2
+        },
+        "controller": "Neural walking; source-model whole-body IK motor references, COM feedback, inverse-static support compensation and implicit PD.",
+        "reference": "r1-approach-floor-pickup-ik"
+      }
+    },
+    {
+      "modelId": "limx_luna",
+      "mode": "transport",
+      "passed": true,
+      "elapsedS": 15.999999999996572,
+      "bodyTravelM": 1.5807271631765296,
+      "maximumRobotTravelM": 1.6007934503315373,
+      "approachTravelM": 0,
+      "heldOver30cmS": 0,
+      "objectTiltDeg": 0.001140907725576129,
+      "maximumTorqueNm": 187.59776403593602,
+      "object": {
+        "position": [
+          1.1636726475261334,
+          0.14360985727168946,
+          0.3599070361047683
+        ],
+        "quaternionXyzw": [
+          -0.0000051344392457752845,
+          -0.000008530263908694744,
+          0.3380112955420455,
+          0.9411420530328347
+        ],
+        "speed": 0.01102375048184187,
+        "massKg": 2,
+        "travelM": 1.7701592155362285,
+        "liftM": -0.00009296389523166804
+      },
+      "summary": {
+        "maximumLiftM": 0.14962825603918972,
+        "maximumObjectTravelM": 1.810200146043929,
+        "maximumGripForceN": 7.140690400534284,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "right_ankle_roll_link"
+        ],
+        "floorContactBodies": [
+          "task_wheel_b0",
+          "task_wheel_b1",
+          "task_wheel_f0",
+          "task_wheel_f1",
+          "left_ankle_roll_link",
+          "right_ankle_roll_link"
+        ],
+        "initialObjectPosition": [
+          -0.55,
+          -0.3,
+          0.36
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          0.8182316311989685
+        ],
+        "contactGraspAtS": null
+      },
+      "metadata": {
+        "id": "limx_luna",
+        "task": "transport",
+        "source": {
+          "repo": "limxdynamics/luna-description",
+          "commit": "e49a9a800409411a956cee4afbed82346061e7cf",
+          "path": "HU_L04_description/urdf/HU_L04_01.urdf"
+        },
+        "controllerSource": "Experimental NVIDIA Agile H2 velocity policy transferred to the27-source-joint Luna model. Only motor torques are applied; the source free base and suitcase remain integrated.",
+        "physics": "The complete source articulated robot, free base and free object are integrated. Only bounded joint motor torques drive the robot.",
+        "grasp": "A compliant internal 20 N/m, 2 Ns/m handle connector (rest length 0.5 m) reacts on both robot and four-wheel suitcase; finger closure is not modelled.",
+        "scope": "An experimental source-model controller, not calibrated hardware performance.",
+        "durationSeconds": 16,
+        "requiresApproach": false,
+        "approachDurationSeconds": 0,
+        "requiresHold": false,
+        "policy": {
+          "descriptor": "../physical-unitree-control/h2-agile.json",
+          "source": "https://huggingface.co/nvidia/agile_wbc_unitree_h2",
+          "sourceRevision": "222da1dfecdb708fb77a64096451ce162feec2da",
+          "gainScale": 1.1,
+          "actionScale": 1,
+          "commandVelocity": 0.6,
+          "periodSeconds": 0.02,
+          "hipAxisMapping": {
+            "pitchProjection": 0.86602655,
+            "leftPitchYawComponent": -0.5,
+            "rightPitchYawComponent": 0.5
+          },
+          "absentPolicyInputs": "Wrist roll and pitch inputs are zero; these do not create physical joints or bodies.",
+          "hipMappingKind": "empirical-pitch-yaw-mixture",
+          "coordinateProfile": "Checked experimental observation/target mixture. The pitch/yaw coefficients are transfer parameters, not an exact source-coordinate conversion. Both robots have oblique 30-degree hip-pitch axes in their world joint frames."
+        },
+        "collisionProfile": null
+      }
+    },
+    {
+      "modelId": "limx_luna",
+      "mode": "pickup",
+      "passed": true,
+      "elapsedS": 23.000000000005127,
+      "bodyTravelM": 1.1219147434619685,
+      "maximumRobotTravelM": 1.1956262733947904,
+      "approachTravelM": 1.0387194111749751,
+      "heldOver30cmS": 5.67500000000023,
+      "objectTiltDeg": 39.239558318959375,
+      "maximumTorqueNm": 122.13700974587607,
+      "object": {
+        "position": [
+          0.910582548550184,
+          -0.16147776356977664,
+          0.5717354402356972
+        ],
+        "quaternionXyzw": [
+          0.16256697741234358,
+          0.2937992675150672,
+          0.2347325212235584,
+          0.9122250883102567
+        ],
+        "speed": 0.00011569824466791158,
+        "massKg": 0.6,
+        "travelM": 0.4369321828758047,
+        "liftM": 0.47673544023569725
+      },
+      "summary": {
+        "maximumLiftM": 0.47777703434143926,
+        "maximumObjectTravelM": 0.4369321828758047,
+        "maximumGripForceN": 51.710601676511764,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world",
+          "right_wrist_yaw_link",
+          "right_hip_yaw_link"
+        ],
+        "floorContactBodies": [
+          "left_ankle_roll_link",
+          "right_ankle_roll_link",
+          "task_object"
+        ],
+        "initialObjectPosition": [
+          1.2192899277334772,
+          -0.4706856005830031,
+          0.095
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          0.8183460601876383
+        ],
+        "contactGraspAtS": 13.236999999998103
+      },
+      "metadata": {
+        "id": "limx_luna",
+        "task": "pickup",
+        "source": {
+          "repo": "limxdynamics/luna-description",
+          "commit": "e49a9a800409411a956cee4afbed82346061e7cf",
+          "path": "HU_L04_description/urdf/HU_L04_01.urdf"
+        },
+        "controllerSource": "Actual neural-policy walking approach, motor-controlled balance recovery, then whole-body IK from the measured settled WASM state. No root/object pose or velocity reset at either handoff.",
+        "physics": "The complete source articulated robot, free base and free object are integrated. Only bounded joint motor torques drive the robot.",
+        "grasp": "An explicitly ideal rigid gripper activates only after measured collision with the source hand or forearm end. The native internal constraint reacts on both bodies and releases above the force limit. This does not model finger closure.",
+        "scope": "An experimental source-model controller, not calibrated hardware performance.",
+        "durationSeconds": 23,
+        "requiresApproach": true,
+        "approachDurationSeconds": 2.45,
+        "requiresHold": true,
+        "policy": {
+          "descriptor": "../physical-unitree-control/h2-agile.json",
+          "source": "https://huggingface.co/nvidia/agile_wbc_unitree_h2",
+          "sourceRevision": "222da1dfecdb708fb77a64096451ce162feec2da",
+          "gainScale": 1,
+          "actionScale": 1,
+          "commandVelocity": 0.6,
+          "periodSeconds": 0.02,
+          "hipAxisMapping": null,
+          "absentPolicyInputs": "Wrist roll and pitch inputs are zero; these do not create physical joints or bodies.",
+          "hipMappingKind": "matched-source-30deg",
+          "coordinateProfile": "Direct named joint coordinates: both source H2 and Luna hip-pitch axes are oblique by 30 degrees after their source joint-origin transforms. Missing H2 wrist inputs remain zero."
+        },
+        "collisionProfile": null
+      }
+    },
+    {
+      "modelId": "bxi_elf2",
+      "mode": "transport",
+      "passed": true,
+      "elapsedS": 11.999999999998789,
+      "bodyTravelM": 2.5283763441544536,
+      "maximumRobotTravelM": 2.5283763441544536,
+      "approachTravelM": 0,
+      "heldOver30cmS": 0,
+      "objectTiltDeg": 0.02680026788094257,
+      "maximumTorqueNm": 30.381912151482542,
+      "object": {
+        "position": [
+          2.1888360557254347,
+          -0.33246331034154747,
+          0.3599058417507242
+        ],
+        "quaternionXyzw": [
+          0.00021253727615657534,
+          0.00009760175518520863,
+          -0.04570941446984817,
+          0.9989547510926748
+        ],
+        "speed": 0.3654839783680054,
+        "massKg": 2,
+        "travelM": 2.7390284421049715,
+        "liftM": -0.00009415824927577754
+      },
+      "summary": {
+        "maximumLiftM": 0.0011823839853774554,
+        "maximumObjectTravelM": 2.7390284421049715,
+        "maximumGripForceN": 2.854390641474483,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "l_hip_z_link"
+        ],
+        "floorContactBodies": [
+          "task_wheel_b0",
+          "task_wheel_b1",
+          "task_wheel_f0",
+          "task_wheel_f1",
+          "l_ankle_x_link",
+          "r_ankle_x_link"
+        ],
+        "initialObjectPosition": [
+          -0.55,
+          -0.3,
+          0.36
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          0.7369890399486385
+        ],
+        "contactGraspAtS": null
+      },
+      "metadata": {
+        "id": "bxi_elf2",
+        "task": "transport",
+        "source": {
+          "repo": "bxirobotics/robot_models",
+          "commit": "a190d0f428b30ab92fa578f60085003691e3053d",
+          "path": "elf2_dof25/urdf/elf2_dof25.urdf"
+        },
+        "controllerSource": "Experimental R1 walking policy with exact SO(3) hip-coordinate retargeting and a source-geometry elbow zero offset. Bounded mass-matrix stable PD applies only actual Elf2 motor torques; no source inertial parameter is changed.",
+        "physics": "The complete source articulated robot, free base and free object are integrated. Only bounded joint motor torques drive the robot.",
+        "grasp": "A compliant internal 20 N/m, 2 Ns/m handle connector (rest length 0.5 m) reacts on both robot and four-wheel suitcase; finger closure is not modelled.",
+        "scope": "An experimental source-model controller, not calibrated hardware performance.",
+        "durationSeconds": 12,
+        "requiresApproach": false,
+        "approachDurationSeconds": 0,
+        "requiresHold": false,
+        "policy": {
+          "kind": "r1-retarget",
+          "source": {
+            "url": "https://github.com/spacemit-robotics/humanoid_unitree_r1",
+            "policyUrl": "https://archive.spacemit.com/spacemit-ai/model_zoo/rl/humanoid_unitree_r1/motion/policy.onnx",
+            "license": "Apache-2.0",
+            "licenseScope": "Repository LICENSE/NOTICE; repository declares bundled policy resources and download script. External policy archive has no separate per-file licence.",
+            "source": "unitree_rl_mjlab exported 2026-03-20_14-29-13",
+            "repositoryCommit": "4c03fd3f8588699ca065aa0ae9f640667b190ec4",
+            "licenceBasis": "Apache-2.0 component describes bundled policy resources and publishes this exact archive URL; NOTICE credits unitree_rl_mjlab. No separate per-policy licence or restriction was found."
+          },
+          "descriptor": "../physical-unitree-control/r1-walk.json",
+          "gainScale": 1.5,
+          "commandVelocity": 0.4,
+          "periodSeconds": 0.02,
+          "hipPitchAxisDegrees": {
+            "left": -25,
+            "right": 25
+          },
+          "elbowOffsetRad": -1.4668577474882307,
+          "absentPolicyInputs": "Orthogonal source wrist-roll observations remain at their0reference; Elf2 forearm-yaw motors and the extra waist-pitch motor are independently held at0, with source caps."
+        },
+        "collisionProfile": {
+          "exclude": [
+            [
+              "l_hip_z_link",
+              "l_hip_y_link"
+            ],
+            [
+              "r_hip_z_link",
+              "r_hip_y_link"
+            ],
+            [
+              "waist_z_link",
+              "waist_y_link"
+            ]
+          ],
+          "reason": "These convex assembly hulls penetrate by24–30mm in nominal source URDF configuration. The matching manufacturer MJCF disables contact on the hip and waist gimbal shells. This explicit conversion profile excludes only these three internal pairs and retains every source shape for external contact.",
+          "sourceUrl": "https://github.com/bxirobotics/robot_descriptions/blob/a190d0f428b30ab92fa578f60085003691e3053d/elf2_dof25/xml/elf2_dof25.xml",
+          "sourceSha256": "dfcf6d56905b5ab3342f170ba573ceae7faf7972ac1dc1de0b21e49e2ad36dd0",
+          "scope": "A documented simulation contact-filter conversion, not measured hardware collision calibration."
+        }
+      }
+    },
+    {
+      "modelId": "bxi_elf2",
+      "mode": "pickup",
+      "passed": true,
+      "elapsedS": 17.999999999999016,
+      "bodyTravelM": 0.363582055374486,
+      "maximumRobotTravelM": 0.3663804979861914,
+      "approachTravelM": 0.36544683618454354,
+      "heldOver30cmS": 4.854999999999956,
+      "objectTiltDeg": 11.63535347660242,
+      "maximumTorqueNm": 38.89974205407911,
+      "object": {
+        "position": [
+          0.3291539852605882,
+          -0.5305675159628075,
+          0.5602508832777712
+        ],
+        "quaternionXyzw": [
+          -0.02084495781388671,
+          0.09919673474027202,
+          0.05771110434003355,
+          0.9931741659882517
+        ],
+        "speed": 0.0000013548164730213447,
+        "massKg": 0.6,
+        "travelM": 0.3390490557283709,
+        "liftM": 0.4652508832777712
+      },
+      "summary": {
+        "maximumLiftM": 0.4660343537543812,
+        "maximumObjectTravelM": 0.3451891021328966,
+        "maximumGripForceN": 24.899065558848203,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world",
+          "r_elb_z_link"
+        ],
+        "floorContactBodies": [
+          "l_ankle_x_link",
+          "r_ankle_x_link",
+          "task_object"
+        ],
+        "initialObjectPosition": [
+          0.6662286266607057,
+          -0.5671044604886182,
+          0.095
+        ],
+        "initialRobotPosition": [
+          0,
+          0,
+          0.7369890399486385
+        ],
+        "contactGraspAtS": 9.230000000000324
+      },
+      "metadata": {
+        "id": "bxi_elf2",
+        "task": "pickup",
+        "source": {
+          "repo": "bxirobotics/robot_models",
+          "commit": "a190d0f428b30ab92fa578f60085003691e3053d",
+          "path": "elf2_dof25/urdf/elf2_dof25.urdf"
+        },
+        "controllerSource": "Actual neural-policy approach, motor-torque blend to balance, then source IK replanned from the actual WASM state; no integration state reset.",
+        "physics": "The complete source articulated robot, free base and free object are integrated. Only bounded joint motor torques drive the robot.",
+        "grasp": "An explicitly ideal rigid gripper activates only after measured collision with the source hand or forearm end. The native internal constraint reacts on both bodies and releases above the force limit. This does not model finger closure.",
+        "scope": "An experimental source-model controller, not calibrated hardware performance.",
+        "durationSeconds": 18,
+        "requiresApproach": true,
+        "approachDurationSeconds": 2.45,
+        "requiresHold": true,
+        "policy": {
+          "kind": "r1-retarget",
+          "source": {
+            "url": "https://github.com/spacemit-robotics/humanoid_unitree_r1",
+            "policyUrl": "https://archive.spacemit.com/spacemit-ai/model_zoo/rl/humanoid_unitree_r1/motion/policy.onnx",
+            "license": "Apache-2.0",
+            "licenseScope": "Repository LICENSE/NOTICE; repository declares bundled policy resources and download script. External policy archive has no separate per-file licence.",
+            "source": "unitree_rl_mjlab exported 2026-03-20_14-29-13",
+            "repositoryCommit": "4c03fd3f8588699ca065aa0ae9f640667b190ec4",
+            "licenceBasis": "Apache-2.0 component describes bundled policy resources and publishes this exact archive URL; NOTICE credits unitree_rl_mjlab. No separate per-policy licence or restriction was found."
+          },
+          "descriptor": "../physical-unitree-control/r1-walk.json",
+          "gainScale": 1.5,
+          "commandVelocity": 0.4,
+          "periodSeconds": 0.02,
+          "hipPitchAxisDegrees": {
+            "left": -25,
+            "right": 25
+          },
+          "elbowOffsetRad": -1.4668577474882307,
+          "absentPolicyInputs": "Orthogonal source wrist-roll observations remain at their0reference; Elf2 forearm-yaw motors and the extra waist-pitch motor are independently held at0, with source caps."
+        },
+        "collisionProfile": {
+          "exclude": [
+            [
+              "l_hip_z_link",
+              "l_hip_y_link"
+            ],
+            [
+              "r_hip_z_link",
+              "r_hip_y_link"
+            ],
+            [
+              "waist_z_link",
+              "waist_y_link"
+            ]
+          ],
+          "reason": "These convex assembly hulls penetrate by24–30mm in nominal source URDF configuration. The matching manufacturer MJCF disables contact on the hip and waist gimbal shells. This explicit conversion profile excludes only these three internal pairs and retains every source shape for external contact.",
+          "sourceUrl": "https://github.com/bxirobotics/robot_descriptions/blob/a190d0f428b30ab92fa578f60085003691e3053d/elf2_dof25/xml/elf2_dof25.xml",
+          "sourceSha256": "dfcf6d56905b5ab3342f170ba573ceae7faf7972ac1dc1de0b21e49e2ad36dd0",
+          "scope": "A documented simulation contact-filter conversion, not measured hardware collision calibration."
+        }
+      }
+    }
+  ]
+}

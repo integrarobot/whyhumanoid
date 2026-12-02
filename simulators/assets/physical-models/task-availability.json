@@ -17,7 +17,7 @@
         "gripForce": 80,
         "duration": 6
       },
-      "scope": "The source motor policy passes the measured task criteria under these conditions. This does not certify hardware performance.",
+      "scope": "The experimental controller passes the measured finite-duration task under these preset conditions. Source effort caps are enforced; this does not certify hardware performance or indefinite balance.",
       "sourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
       "evidence": [
         {
@@ -40,7 +40,7 @@
         "gripForce": 80,
         "duration": 9.9
       },
-      "scope": "The source motor policy passes the measured task criteria under these conditions. This does not certify hardware performance.",
+      "scope": "The experimental controller passes the measured finite-duration task under these preset conditions. Source effort caps are enforced; this does not certify hardware performance or indefinite balance.",
       "sourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
       "evidence": [
         {
@@ -54,8 +54,8 @@
       "modelId": "g1_box",
       "task": "transport",
       "verified": true,
-      "successConfirmed": false,
-      "expectedOutcome": "failed",
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
       "settings": {
         "mass": 2,
         "friction": 0.6,
@@ -63,7 +63,7 @@
         "gripForce": 80,
         "duration": 6
       },
-      "scope": "The transferred source policy falls in Bullet. The physical attempt is available for inspection; task success has not been achieved.",
+      "scope": "The experimental controller passes the measured finite-duration task under these preset conditions. Source effort caps are enforced; this does not certify hardware performance or indefinite balance.",
       "sourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
       "evidence": [
         {
@@ -77,8 +77,8 @@
       "modelId": "g1_box",
       "task": "pickup",
       "verified": true,
-      "successConfirmed": false,
-      "expectedOutcome": "failed",
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
       "settings": {
         "mass": 0.6,
         "friction": 0.6,
@@ -86,12 +86,242 @@
         "gripForce": 80,
         "duration": 9.9
       },
-      "scope": "The transferred source policy falls in Bullet. The physical attempt is available for inspection; task success has not been achieved.",
+      "scope": "The experimental controller passes the measured finite-duration task under these preset conditions. Source effort caps are enforced; this does not certify hardware performance or indefinite balance.",
       "sourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
       "evidence": [
         {
           "kind": "wasm-node",
           "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/physical-control/g1-baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "unitree_h2",
+      "task": "transport",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 2,
+        "friction": 0.8,
+        "speed": 0.5,
+        "gripForce": 80,
+        "duration": 8
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal compliant handle connector. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "unitree_h2",
+      "task": "pickup",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 0.6,
+        "friction": 0.8,
+        "speed": 0.5,
+        "gripForce": 80,
+        "duration": 20
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal contact-activated rigid grip. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "unitree_h1_2",
+      "task": "transport",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 2,
+        "friction": 0.8,
+        "speed": 0.5,
+        "gripForce": 80,
+        "duration": 8
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal compliant handle connector. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "unitree_h1_2",
+      "task": "pickup",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 0.6,
+        "friction": 0.8,
+        "speed": 0.5,
+        "gripForce": 80,
+        "duration": 20
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal contact-activated rigid grip. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "unitree_r1",
+      "task": "transport",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 2,
+        "friction": 0.8,
+        "speed": 0.5,
+        "gripForce": 80,
+        "duration": 8
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal compliant handle connector. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "unitree_r1",
+      "task": "pickup",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 0.2,
+        "friction": 0.8,
+        "speed": 0.5,
+        "gripForce": 80,
+        "duration": 20
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal contact-activated rigid grip. Each run recomputes physics and evaluates its own outcome. The checked preset uses 0.2 kg; the 0.6 kg approach transfer fails.",
+      "sourceRevision": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "limx_luna",
+      "task": "transport",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 2,
+        "friction": 0.8,
+        "speed": 0.6,
+        "gripForce": 80,
+        "duration": 16
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal compliant handle connector. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "e49a9a800409411a956cee4afbed82346061e7cf",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "limx_luna",
+      "task": "pickup",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 0.6,
+        "friction": 0.8,
+        "speed": 0.6,
+        "gripForce": 80,
+        "duration": 23
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal contact-activated rigid grip. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "e49a9a800409411a956cee4afbed82346061e7cf",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "bxi_elf2",
+      "task": "transport",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 2,
+        "friction": 0.8,
+        "speed": 0.4,
+        "gripForce": 80,
+        "duration": 12
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal compliant handle connector. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "a190d0f428b30ab92fa578f60085003691e3053d",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "bxi_elf2",
+      "task": "pickup",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 0.6,
+        "friction": 0.8,
+        "speed": 0.4,
+        "gripForce": 80,
+        "duration": 18
+      },
+      "scope": "Experimental source-model task controller with an explicitly ideal contact-activated rigid grip. Each run recomputes physics and evaluates its own outcome.",
+      "sourceRevision": "a190d0f428b30ab92fa578f60085003691e3053d",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/task-controllers/baselines.json"
         }
       ]
     }

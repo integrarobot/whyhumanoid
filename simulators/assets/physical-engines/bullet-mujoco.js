@@ -1,4 +1,4 @@
-import {origin,compose,inverse,qinv,qmul,qrotate,sub} from './bullet-math.js';
+import {origin,compose,inverse,qinv,qmul,qrotate,sub} from './bullet-math.js?v=task-controllers-20261202';
 
 const slice=(a,i,n)=>Array.from(a?.slice(i,i+n)??[]);
 const xyzw=(a)=>[a[1],a[2],a[3],a[0]];

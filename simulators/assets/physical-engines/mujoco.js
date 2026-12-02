@@ -2,8 +2,9 @@ import {loadEngine} from '../engine-loader.js';
 import {physicalMJCF} from '../physical-model-mjcf.js';
 function quaternion(m){const trace=m[0]+m[4]+m[8];let x,y,z,w;if(trace>0){const s=Math.sqrt(trace+1)*2;w=s/4;x=(m[7]-m[5])/s;y=(m[2]-m[6])/s;z=(m[3]-m[1])/s;}else if(m[0]>m[4]&&m[0]>m[8]){const s=Math.sqrt(1+m[0]-m[4]-m[8])*2;w=(m[7]-m[5])/s;x=s/4;y=(m[1]+m[3])/s;z=(m[2]+m[6])/s;}else if(m[4]>m[8]){const s=Math.sqrt(1+m[4]-m[0]-m[8])*2;w=(m[2]-m[6])/s;x=(m[1]+m[3])/s;y=s/4;z=(m[5]+m[7])/s;}else{const s=Math.sqrt(1+m[8]-m[0]-m[4])*2;w=(m[3]-m[1])/s;x=(m[2]+m[6])/s;y=(m[5]+m[7])/s;z=s/4;}return[x,y,z,w];}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export async function createMujocoPhysicalWorld({manifest,settings={},fetchAsset=fetch,progress=()=>{}}){
+export async function createMujocoPhysicalWorld({manifest,settings={},fetchAsset=fetch,progress=()=>{},prepareXML=null}){
   const engine=await loadEngine(),base=`/physical/${manifest.id}`,compiled=physicalMJCF(manifest,settings);
+  if(prepareXML){compiled.xml=prepareXML(compiled.xml);if(typeof compiled.xml!=='string')throw Error('The task world compiler did not return XML.');}
   engine.FS.mkdirTree(base);
   const assets=manifest.assets.filter(a=>/\.(?:stl|obj|png|jpg|jpeg|msh)$/i.test(a.path));let cursor=0;
   await Promise.all(Array.from({length:4},async()=>{while(cursor<assets.length){const a=assets[cursor++];progress(`Loading source geometry ${cursor}/${assets.length}`);const response=await fetchAsset(a.url);if(!response.ok)throw Error(`Source asset unavailable: ${a.path}`);const path=`${base}/${a.path}`;engine.FS.mkdirTree(path.slice(0,path.lastIndexOf('/')));engine.FS.writeFile(path,new Uint8Array(await response.arrayBuffer()));}}));
@@ -14,6 +15,7 @@ export async function createMujocoPhysicalWorld({manifest,settings={},fetchAsset
   const root=bodyId(manifest.rootLink),object=bodyId('task_object');
   const robotNames=new Set(manifest.links.map(l=>l.name));
   const joints=Array.from({length:model.nu},(_,a)=>{const j=model.actuator_trnid[2*a],n=name('mjOBJ_JOINT',j),source=manifest.joints.find(s=>s.name===n);return{actuator:a,id:j,name:n,position:model.jnt_qposadr[j],velocity:model.jnt_dofadr[j],source,initial:0};});
+  for(const j of joints){const requested=settings.initialJointPositions?.[j.name]??0;data.qpos[j.position]=j.source.type==='continuous'?requested:clamp(requested,j.source.limit.lower,j.source.limit.upper);j.initial=data.qpos[j.position];}
   engine.mj_forward(model,data);
   // Place the physical robot on its source collision geometry once, before integration.
   const geometry=[];const visualBodies=new Set(Array.from({length:model.ngeom},(_,g)=>g).filter(g=>model.geom_group[g]===0&&model.geom_contype[g]===0).map(g=>model.geom_bodyid[g]));
@@ -27,7 +29,6 @@ export async function createMujocoPhysicalWorld({manifest,settings={},fetchAsset
   }
   if(!Number.isFinite(minimum)){data.delete();model.delete();throw Error('The model has no physical floor-contact geometry.');}
   data.qpos[2]+=-minimum+.003;
-  for(const j of joints){const requested=settings.initialJointPositions?.[j.name]??0;data.qpos[j.position]=j.source.type==='continuous'?requested:clamp(requested,j.source.limit.lower,j.source.limit.upper);j.initial=data.qpos[j.position];}
   engine.mj_forward(model,data);
   let disposed=false,engaged=false,forceN=0,previousHand=null,previousObject=null;
   const handLink=manifest.links.find(l=>/right_wrist_yaw_link|right_hand|R_hand|r_hand/.test(l.name))?.name;

@@ -76,7 +76,16 @@ export async function createG1World({mode='pickup',settings={},progress=()=>{},f
   const objectJoint=id('mjOBJ_JOINT','object_freejoint'),objectVelocity=model.jnt_dofadr[objectJoint];
   const palmSite=mode==='transport'?id('mjOBJ_SITE','palm_tow'):-1,handleSite=mode==='transport'?id('mjOBJ_SITE','case_handle'):-1;
   let disposed=false,released=false,maximumLift=0,maximumGripForce=0,maximumTravel=0,fallAt=null,contactBodies=new Set(),lastControl=null;
-  function objectContacts(){let contacts=0,handContacts=0,normalForce=0,bodyOnFloor=false;for(let i=0;i<data.ncon;i++){const c=data.contact.get(i),a=model.geom_bodyid[c.geom1],b=model.geom_bodyid[c.geom2];if((a===0&&[root,torso,head].includes(b))||(b===0&&[root,torso,head].includes(a)))bodyOnFloor=true;if(!objectBodies.has(a)&&!objectBodies.has(b))continue;contacts++;const other=objectBodies.has(a)?b:a;if(objectBodies.has(other))continue;contactBodies.add(name('mjOBJ_BODY',other));if(other===leftHand||other===rightHand){handContacts++;if(c.efc_address>=0)normalForce+=Math.max(0,data.efc_force[c.efc_address]);}}return{contacts,handContacts,normalForce,bodyOnFloor};}
+  function objectContacts(){
+    let contacts=0,handContacts=0,normalForce=0,bodyOnFloor=false;const vector=data.contact;
+    try{for(let i=0;i<data.ncon;i++){const c=vector.get(i);try{
+      const a=model.geom_bodyid[c.geom1],b=model.geom_bodyid[c.geom2];
+      if((a===0&&[root,torso,head].includes(b))||(b===0&&[root,torso,head].includes(a)))bodyOnFloor=true;
+      if(!objectBodies.has(a)&&!objectBodies.has(b))continue;contacts++;const other=objectBodies.has(a)?b:a;if(objectBodies.has(other))continue;
+      contactBodies.add(name('mjOBJ_BODY',other));if(other===leftHand||other===rightHand){handContacts++;if(c.efc_address>=0)normalForce+=Math.max(0,data.efc_force[c.efc_address]);}
+    }finally{c.delete();}}}finally{vector.delete();}
+    return{contacts,handContacts,normalForce,bodyOnFloor};
+  }
   function snapshot(){
     const op=Array.from(data.xpos.subarray(object*3,object*3+3)),rp=Array.from(data.xpos.subarray(root*3,root*3+3)),oq=Array.from(data.xquat.subarray(object*4,object*4+4)),rq=Array.from(data.xquat.subarray(root*4,root*4+4));
     const contacts=objectContacts(),grip=mode==='transport'&&!released?Math.abs(80*(data.ten_length[0]-.5)+6*data.ten_velocity[0]):contacts.normalForce;

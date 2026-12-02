@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "artifacts": [
+    {
+      "path": "simulators/assets/physical-unitree-control/h2-agile.json",
+      "bytes": 45712,
+      "sha256": "d580be66f1ad3b1102614f6c8504accec92ab4c189ace5180025f230bd1f0d44"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h2-agile.f32",
+      "bytes": 664484,
+      "sha256": "f84488ae83638353efdd455752862eb05dc35a907586183bd0067130fcac53c8"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h1_2-walk.json",
+      "bytes": 2996,
+      "sha256": "0ab7c74ce00b6b13dee0e7ea2d323baa4afd8c6bbdb191a3565cc526f874bd16"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h1_2-walk.f32",
+      "bytes": 126128,
+      "sha256": "3ae6ffca85be7f64f696aa593268b67d0a8c79b21b006f09b85b00039866e33c"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/r1-walk.json",
+      "bytes": 5209,
+      "sha256": "2b00debc8fb3bb9e8aa32e008f7a7010f783ce74f43cbbe8e18969b70cf9a1a9"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/r1-walk.f32",
+      "bytes": 841976,
+      "sha256": "86fa69d54a7a095a001b891ce09f030b51dd857c88d43480bce7f9835fa403ee"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h2-approach-pickup-reference.json",
+      "bytes": 63983,
+      "sha256": "c3d3b4ac469b67bb1b76671f83617a5e754a08748b6c0b6c1d679bcda528b39e"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/h1_2-approach-pickup-reference.json",
+      "bytes": 81433,
+      "sha256": "eaa8be7a556c62783a80d11d4e5a24a482ff672fba9bb6d1c8037920a7ab1cbb"
+    },
+    {
+      "path": "simulators/assets/physical-unitree-control/r1-approach-pickup-reference.json",
+      "bytes": 55707,
+      "sha256": "fb17dc062770136b4d24ea119c4472a75dbc4acb5a6d05bfd056dcfb5f303976"
+    }
+  ]
+}

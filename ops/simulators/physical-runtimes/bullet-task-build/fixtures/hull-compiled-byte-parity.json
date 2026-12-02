@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "pickup",
+    "meshes": 46,
+    "allRawFloat32HashesMatch": true
+  },
+  {
+    "mode": "transport",
+    "meshes": 46,
+    "allRawFloat32HashesMatch": true
+  }
+]

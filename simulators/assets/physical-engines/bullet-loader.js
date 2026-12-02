@@ -15,6 +15,36 @@ export function loadBullet() {
   })().catch((error)=>{pending=null;throw error;});
 }
 
+export const TASK_BULLET_FILES=Object.freeze(Object.fromEntries(['ammo.wasm.js','ammo.wasm.wasm','provenance.json'].map(name=>[name,new URL(`../vendor/ammo/task/${name}`,import.meta.url).href])));
+let taskPending,taskFactory;
+/** The task build preserves source rotor armature in native articulated dynamics.
+ * Node and the browser instantiate the same reviewed binary and provenance. */
+export function loadTaskBullet(){
+  return taskPending??=(async()=>{
+    const node=typeof process!=='undefined'&&Boolean(process.versions?.node),digest=async bytes=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    let provenance,wasm;
+    if(node){
+      const [{readFile},{createRequire},{fileURLToPath}]=await Promise.all([import('node:fs/promises'),import('node:module'),import('node:url')]);
+      provenance=JSON.parse(await readFile(new URL(TASK_BULLET_FILES['provenance.json']),'utf8'));wasm=new Uint8Array(await readFile(new URL(TASK_BULLET_FILES['ammo.wasm.wasm'])));
+      for(const name of ['ammo.wasm.js','ammo.wasm.wasm']){const bytes=name.endsWith('.wasm')?wasm:new Uint8Array(await readFile(new URL(TASK_BULLET_FILES[name]))),expected=provenance.files.find(f=>f.path===name);if(!expected||bytes.byteLength!==expected.bytes||await digest(bytes)!==expected.sha256)throw new Error(`Bullet task build checksum mismatch: ${name}`);}
+      taskFactory=createRequire(import.meta.url)(fileURLToPath(TASK_BULLET_FILES['ammo.wasm.js']));
+    }else{
+      const read=async name=>{const response=await fetch(TASK_BULLET_FILES[name]);if(!response.ok)throw new Error(`Could not load the reviewed Bullet task build: ${name}`);return response;};
+      const [json,binary]=await Promise.all([read('provenance.json'),read('ammo.wasm.wasm')]);provenance=await json.json();wasm=new Uint8Array(await binary.arrayBuffer());
+      const expected=provenance.files.find(f=>f.path==='ammo.wasm.wasm');if(!expected||wasm.byteLength!==expected.bytes||await digest(wasm)!==expected.sha256)throw new Error('Bullet task WebAssembly checksum mismatch.');
+      if(!taskFactory){
+        if(typeof globalThis.importScripts==='function')globalThis.importScripts(TASK_BULLET_FILES['ammo.wasm.js']);
+        else if(typeof document!=='undefined')await new Promise((resolve,reject)=>{const script=document.createElement('script'),hash=provenance.files.find(f=>f.path==='ammo.wasm.js')?.sha256;if(!hash)return reject(new Error('Missing Bullet script provenance'));script.src=TASK_BULLET_FILES['ammo.wasm.js'];script.integrity=`sha256-${btoa(String.fromCharCode(...hash.match(/../g).map(h=>parseInt(h,16))))}`;script.onload=resolve;script.onerror=()=>reject(new Error('Could not load the reviewed Bullet task script'));document.head.append(script);});
+        else throw new Error('The task build requires a classic worker, browser document or Node.');
+        taskFactory=globalThis.WhTaskBullet;
+      }
+    }
+    if(typeof taskFactory!=='function')throw new Error('Bullet task factory was not initialized.');
+    const module=await taskFactory({wasmBinary:wasm,locateFile:name=>new URL(`../vendor/ammo/task/${name}`,import.meta.url).href});if(!module.btMultiBody?.prototype?.finalizeMultiDof||!module.btMultiBody?.prototype?.setJointArmature||!module.btTaskRaycaster||!module.btTaskGraphHull)throw new Error('Bullet task build lacks the reviewed articulated-body and armature bindings.');
+    module.WH_BUILD=Object.freeze(provenance);return module;
+  })().catch(error=>{taskPending=null;throw error;});
+}
+
 export async function loadCollisionVertices(model,{fetchFile=fetch}={}) {
   const vertices=new Map();
   const geoms=model.links.flatMap((l)=>(l.collisions??[]).map((c)=>c.geometry)).filter((g)=>g.type==='mesh'&&!g.vertices);

@@ -1,0 +1,152 @@
+{
+  "robot": "h1_2",
+  "task": "pickup",
+  "timestep": 0.001,
+  "steps": 20000,
+  "time": 20.00000000000146,
+  "bodyTravel": 0.7103928894732462,
+  "objectFinal": {
+    "position": [
+      0.9661686131043893,
+      -0.2195547676659509,
+      1.1253836198175888
+    ],
+    "quaternionXyzw": [
+      0.06783600208442497,
+      -0.6879766175290647,
+      -0.3779250412386423,
+      0.615840169004296
+    ],
+    "speed": 0.00018590239564098088,
+    "massKg": 0.6,
+    "travelM": 0.11915373231535299,
+    "liftM": 1.0303836198175889
+  },
+  "objectTiltDeg": 87.46825539955152,
+  "handContactObserved": true,
+  "maxMotorEffortRatio": 1,
+  "summary": {
+    "maximumLiftM": 1.030603467085875,
+    "maximumObjectTravelM": 0.12432216335095828,
+    "maximumGripForceN": 6.2901979736158475,
+    "maximumGripTorqueNm": 0.1447154762768314,
+    "fallAtS": null,
+    "objectContactBodies": [
+      "world",
+      "R_index_intermediate",
+      "R_index_proximal",
+      "R_hand_base_link"
+    ],
+    "floorContactBodies": [
+      "left_ankle_roll_link",
+      "right_ankle_roll_link",
+      "task_object"
+    ],
+    "initialObjectPosition": [
+      0.9516446054749663,
+      -0.1012895355516086,
+      0.095
+    ],
+    "initialRobotPosition": [
+      0,
+      0,
+      1.018117544307392
+    ],
+    "grasp": {
+      "engaged": true,
+      "contactAtS": 9.300000000000285,
+      "contactPoint": [
+        0.8636100035674865,
+        -0.10821475515813248,
+        0.1799759080568954
+      ],
+      "forceN": 5.096946112376598,
+      "torqueNm": 0.07065685263219725,
+      "maximumForceN": 6.2901979736158475,
+      "maximumTorqueNm": 0.1447154762768314
+    },
+    "velocityRatingExceeded": [
+      {
+        "name": "left_ankle_pitch_joint",
+        "maximumRadS": 14.360660947291372,
+        "sourceRatingRadS": 9
+      },
+      {
+        "name": "left_ankle_roll_joint",
+        "maximumRadS": 35.269291020117905,
+        "sourceRatingRadS": 9
+      },
+      {
+        "name": "right_ankle_pitch_joint",
+        "maximumRadS": 14.025077960602824,
+        "sourceRatingRadS": 9
+      },
+      {
+        "name": "right_ankle_roll_joint",
+        "maximumRadS": 32.515768886120505,
+        "sourceRatingRadS": 9
+      },
+      {
+        "name": "L_thumb_proximal_yaw_joint",
+        "maximumRadS": 58.68541823631412,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_thumb_proximal_pitch_joint",
+        "maximumRadS": 2.763450932059143,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_index_proximal_joint",
+        "maximumRadS": 16.871759879731233,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_middle_proximal_joint",
+        "maximumRadS": 8.083450537315265,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_ring_proximal_joint",
+        "maximumRadS": 6.851775511648993,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_pinky_proximal_joint",
+        "maximumRadS": 13.577575316534361,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_thumb_proximal_yaw_joint",
+        "maximumRadS": 49.01049497467454,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_thumb_proximal_pitch_joint",
+        "maximumRadS": 3.481301110562971,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_index_proximal_joint",
+        "maximumRadS": 12.995946364472191,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_middle_proximal_joint",
+        "maximumRadS": 7.788548081544776,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_ring_proximal_joint",
+        "maximumRadS": 5.473715979144775,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_pinky_proximal_joint",
+        "maximumRadS": 11.44107924252912,
+        "sourceRatingRadS": 0.5
+      }
+    ]
+  },
+  "wallS": 17.757480958
+}
