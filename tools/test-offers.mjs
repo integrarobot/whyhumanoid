@@ -1,0 +1,285 @@
+// Commercial offers (contract 1.0.0): validator, snapshot, service and pages. Semantic fixtures are SYNTHETIC
+// (tools/fixtures/commercial-offers/synthetic.mjs, never published); the committed snapshot is checked as it is.
+//   node --no-warnings --test tools/test-offers.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { buildOffersSnapshot, immutabilityProblems, offersProblems, readOffers, snapshotProblems } from '../server/src/offers/atlas.js';
+import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from '../server/src/offers/service.js';
+import { syntheticRecords, syntheticWorkbook } from './fixtures/commercial-offers/synthetic.mjs';
+import { checkOffersSnapshot, offerReferences, offersFromExport, readOffersSnapshot } from './export-offers.mjs';
+import { offersModel, renderOfferPage, renderOffersIndex } from './offers-view.mjs';
+
+const root = new URL('../', import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), 'utf8');
+const AT = '2026-12-02T10:00:00.000Z';
+const TASK = 'task_plant_inspection_rounds_v1';
+const tabs = (rec = syntheticRecords()) => readOffers(syntheticWorkbook(rec));
+const snap = (rec) => buildOffersSnapshot(tabs(rec), { exportedAt: AT });
+const ix = (rec) => offerIndex(snap(rec));
+const problems = (mutate, opts = {}) => { const rec = syntheticRecords(); mutate(rec); return offersProblems(tabs(rec), { exportedAt: AT, ...opts }).join('\n'); };
+const find = (rec, k, id) => rec[k].find((r) => Object.values(r)[0] === id || r.offer_version_id === id && k === 'offers');
+
+test('the synthetic workbook is valid and drafts never reach the snapshot', () => {
+  assert.deepEqual(offersProblems(tabs(), { exportedAt: AT }), []);
+  const s = snap();
+  assert.deepEqual(snapshotProblems(s), []);
+  assert.ok(!s.offers.some((o) => o.review_state === 'draft'));
+  assert.ok(!s.evidence.some((e) => e.offer_version_id === 'ofv_synth_draft_v1'), 'children of a draft stay out too');
+});
+
+test('strict ids, headers and references', () => {
+  assert.match(problems((r) => { r.offers[0].offer_id = 'offer-1'; }), /offer_id must be off_<slug>/);
+  assert.match(problems((r) => { r.offers[0].offer_version_id = 'ofv_other_v1'; }), /does not belong to off_synth_purchase/);
+  assert.match(problems((r) => { r.charges[0].offer_version_id = 'ofv_missing_v1'; }), /is not an offer version/);
+  assert.match(problems((r) => { r.charges.push({ ...r.charges[0] }); }), /duplicate charge_id/);
+  assert.match(problems((r) => { r.offers.find((o) => o.offer_version_id === 'ofv_synth_legacy_v2').offer_version_id = 'ofv_synth_legacy_v3'; }), /versions must run v1, v2/);
+  const wb = syntheticWorkbook();
+  wb['Offer Charges'][0] = [...wb['Offer Charges'][0].slice(0, -1), 'notes'];
+  assert.match(readOffers(wb).problems.join('\n'), /header row must be exactly 21 columns/);
+  delete wb['Offer Evidence'];
+  assert.match(readOffers(wb).problems.join('\n'), /Offer Evidence tab is absent/);
+  assert.equal(readOffers({}).absent, true, 'a workbook without the tabs is not an error elsewhere');
+  // References resolve against the site's public data.
+  const refs = { otherProviders: new Map([['OR-P-ACME', { name: 'Acme', url: 'https://acme.example/' }]]), integrators: new Map(), otherModels: new Set(), humanoids: new Set([1]), commercialLinks: new Set(), otherCases: new Set(), deploymentCases: new Set() };
+  const withRefs = (m) => problems(m, { refs });
+  assert.match(withRefs((r) => { r.offers[0].provider_ref = 'other_provider:OR-P-NOPE'; }), /not a published Other Robots provider/);
+  assert.match(withRefs((r) => { r.offers[0].provider_ref = 'other_provider:OR-P-ACME'; }), /disagree with other_provider:OR-P-ACME/);
+  assert.match(withRefs(() => {}), /OR-M-SYNTH-INSPECTOR is not a published Other Robots model/);
+  assert.match(problems((r) => { r.offers[0].provider_ref = 'organisation_url:https://acme-robots.example/about'; }), /canonical https homepage/);
+  assert.match(problems((r) => { r.offers[1].provider_name = 'Acme Robots Ltd'; }), /has another provider_name or provider_url/);
+  assert.match(problems((r) => { r.evidence[0].related_record_refs = ['made_up:1']; }), /related ref/);
+});
+
+test('unknown amounts are never zero; ranges, from-prices, currency and units are checked', () => {
+  assert.match(problems((r) => { r.charges.find((c) => c.price_status === 'not_disclosed').amount = 0; }), /has no amount \(an unknown price is never a number\)/);
+  assert.match(problems((r) => { r.charges[0].currency = null; }), /needs its ISO 4217 currency/);
+  assert.match(problems((r) => { r.charges[0].currency = 'euro'; }), /ISO 4217 code/);
+  assert.match(problems((r) => { const c = r.charges[0]; c.price_status = 'range'; c.amount_max = 10; }), /range needs amount_max above amount/);
+  assert.match(problems((r) => { r.charges[0].amount_max = 50000; }), /amount_max belongs to a range/);
+  assert.match(problems((r) => { const c = r.charges.find((x) => x.charge_id === 'och_man_round'); c.unit_definition = null; }), /needs unit_definition/);
+  assert.equal(problems((r) => { const c = r.charges.find((x) => x.price_status === 'not_disclosed'); c.currency = 'USD'; }), '', 'a currency the source states may stand without an amount');
+  assert.match(problems((r) => { r.evidence = r.evidence.filter((e) => e.evidence_id !== 'oev_quo_obs'); }), /not_disclosed needs a research_observation/);
+});
+
+test('minimums, deposits and included work: a floor is not a fee, a deposit is not a cost, nothing is counted twice', () => {
+  assert.match(problems((r) => { r.charges.find((c) => c.charge_id === 'och_raas_deposit').refundable = null; }), /refundable_deposit has refundable true/);
+  assert.match(problems((r) => { r.charges.find((c) => c.charge_id === 'och_raas_setup').covers_responsibility_ids = ['orp_raas_mnt']; }), /already paid by och_raas_month; an included activity is not counted twice/);
+  assert.match(problems((r) => { r.charges.find((c) => c.charge_id === 'och_raas_setup').covers_responsibility_ids = ['orp_pur_mnt']; }), /covers orp_pur_mnt of another version/);
+  const c = compareOffers(ix(), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, territory: 'DE', period_months: 36, robots: 2 });
+  const raas = c.offers[1].economics.supplier_charges;
+  assert.equal(raas.refundable_deposits_not_counted.length, 1);
+  assert.equal(c.offers[0].economics.supplier_charges.optional_not_counted.length, 1);
+  assert.equal(raas.subtotal, 110000, 'supplier charges: 1,500 × 2 robots × 36 months + 2,000 setup; the deposit is listed, not added');
+  const m = compareOffers(ix(), { offers: ['off_synth_managed', 'off_synth_patrol'], period_months: 12, output_quantity: 600, output_unit: 'accepted_inspection' });
+  const comp = m.offers[0].economics.supplier_charges.known_components[0];
+  assert.equal(comp.computed, 12000, '50 rounds a month × 12 = 600 per month, below the 1,000 minimum, so the floor applies');
+});
+
+test('exact model vs family, undisclosed hardware, supplier roles and coverage are not inferred', () => {
+  assert.match(problems((r) => { r.offers[0].model_scope = 'exact_model'; r.offers[0].model_refs = [{ kind: 'other_robot_model', id: 'OR-M-X', scope: 'model_family' }]; }), /exact_model needs exact_model refs only/);
+  assert.match(problems((r) => { r.offers.find((o) => o.offer_id === 'off_synth_managed').model_refs = [{ kind: 'other_robot_model', id: 'OR-M-X', scope: 'exact_model' }]; }), /cannot list model refs/);
+  assert.match(problems((r) => { r.offers.find((o) => o.offer_id === 'off_synth_rental').configuration_notes = null; }), /configuration_notes must state/);
+  assert.match(problems((r) => { r.offers[0].territory_basis = 'not_established'; }), /cannot list territories/);
+  const x = ix();
+  const f = findOffers(x, { territory: 'US' });
+  assert.equal(f.offers.find((o) => o.offer_id === 'off_synth_rental')?.territory_match, 'project_country_only', 'a documented project is not coverage');
+  assert.equal(findOffers(x, { territory: 'FR' }).offers.find((o) => o.offer_id === 'off_synth_patrol').territory_match, 'not_established', 'unknown is kept, not excluded');
+  assert.equal(findOffers(x, { territory: 'ES' }).excluded.outside_stated_territory > 0, true);
+  const model = findOffers(x, { model: 'other_robot_model:OR-M-SYNTH-INSPECTOR' });
+  assert.deepEqual(model.offers.map((o) => [o.offer_id, o.model_match]), [['off_synth_purchase', 'exact_model'], ['off_synth_raas', 'exact_model'], ['off_synth_rental', 'model_family']]);
+  assert.ok(model.excluded.model_not_listed > 0, 'undisclosed hardware is counted, never matched to a model');
+  // One OEM, two distinct offers; RaaS does not imply provider operation.
+  assert.deepEqual(findOffers(x, { provider: 'organisation_url:https://acme-robots.example/' }).offers.map((o) => o.modality), ['equipment_purchase', 'mixed', 'raas']);
+  assert.equal(getOffer(x, 'off_synth_raas').summary.day_to_day_operation.party_role, 'customer');
+  assert.equal(findOffers(x, { operation: 'provider' }).offers.every((o) => o.modality === 'robotized_service'), true);
+});
+
+test('comparisons: supplier charge subtotals are not customer costs; decision comparability is never claimed', () => {
+  const x = ix();
+  // Purchase and RaaS of the same robot, same task: supplier subtotals compare, the customer cost does not.
+  const ok = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, territory: 'DE', period_months: 36, robots: 2 });
+  assert.equal(ok.charge_comparability.comparable, true);
+  assert.deepEqual(ok.offers.map((o) => o.economics.supplier_charges.subtotal), [104000, 110000]);
+  assert.ok(ok.offers.every((o) => o.economics.total_customer_cost === null), 'the customer cost is never computed');
+  assert.equal(ok.decision_comparability.comparable, false);
+  for (const r of ['total_customer_cost_not_modelled', 'customer_retained_costs_not_modelled', 'acceptance_or_workload_equivalence_not_established']) assert.ok(ok.decision_comparability.reasons.includes(r), r);
+  assert.deepEqual(ok.offers[0].economics.customer_retained_costs.map((r) => r.activity), ['asset_ownership', 'day_to_day_operation', 'supervision', 'exception_handling', 'charging'], 'the customer operates, supervises, handles exceptions and charges: costs not modelled, never zero');
+  assert.ok(ok.offers[0].economics.customer_retained_costs.every((r) => r.reason === 'customer_retained_cost_not_modelled'));
+  assert.match(ok.decision_comparability.notes[0], /asset_ownership_differs/);
+  assert.ok(!('winner' in ok) && !ok.offers.some((o) => 'rank' in o));
+  // Without the caller's task nothing is comparable.
+  const noTask = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], period_months: 36, robots: 2 });
+  assert.equal(noTask.charge_comparability.comparable, false);
+  assert.ok(noTask.charge_comparability.reasons.includes('task_not_supplied'));
+  assert.ok(noTask.offers.every((o) => o.economics.supplier_charges.subtotal === null));
+  assert.equal(noTask.offers[0].economics.supplier_charges.status, 'complete', 'components stay useful');
+  // An unknown minimum commitment on a rental or RaaS blocks both comparabilities.
+  const rec = syntheticRecords();
+  rec.offers.find((o) => o.offer_id === 'off_synth_raas').minimum_term_months = null;
+  const noTerm = compareOffers(ix(rec), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  assert.ok(noTerm.charge_comparability.reasons.includes('minimum_commitment_unknown:off_synth_raas'));
+  assert.ok(noTerm.decision_comparability.reasons.includes('minimum_commitment_unknown:off_synth_raas'));
+  // A managed service: the provider operates and accepts; still no customer total.
+  const svc = compareOffers(x, { offers: ['off_synth_raas', 'off_synth_managed'], task: TASK, period_months: 12, robots: 2, output_quantity: 1200, output_unit: 'accepted_inspection' });
+  assert.equal(svc.offers[1].economics.supplier_charges.status, 'complete');
+  assert.ok(!svc.offers[1].economics.customer_retained_costs.some((r) => r.activity === 'day_to_day_operation'), 'the provider operates the managed service');
+  assert.ok(svc.decision_comparability.reasons.includes('scope_differs:day_to_day_operation'));
+  assert.equal(svc.decision_comparability.comparable, false);
+  // 'excluded' is outside the supplier's package, not free for the customer: still a retained cost, never zero.
+  // Only not_applicable (the activity does not arise) leaves it out.
+  const ex = syntheticRecords();
+  ex.responsibilities.find((r) => r.responsibility_id === 'orp_pur_op').inclusion_status = 'excluded';
+  const exCmp = compareOffers(ix(ex), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  const exOp = exCmp.offers[0].economics.customer_retained_costs.find((r) => r.activity === 'day_to_day_operation');
+  assert.deepEqual(exOp, { activity: 'day_to_day_operation', party_role: 'customer', inclusion_status: 'excluded', reason: 'customer_retained_cost_not_modelled' });
+  assert.ok(exCmp.decision_comparability.reasons.includes('customer_retained_costs_not_modelled'));
+  assert.equal(exCmp.offers[0].economics.total_customer_cost, null);
+  ex.responsibilities.find((r) => r.responsibility_id === 'orp_pur_op').inclusion_status = 'not_applicable';
+  const naCmp = compareOffers(ix(ex), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  assert.ok(!naCmp.offers[0].economics.customer_retained_costs.some((r) => r.activity === 'day_to_day_operation'), 'not_applicable is not a retained cost');
+  const insp = compareOffers(x, { offers: ['off_synth_managed', 'off_synth_patrol'], task: TASK, period_months: 12, output_quantity: 1200, output_unit: 'accepted_inspection' });
+  assert.ok(insp.charge_comparability.reasons.includes('acceptance_definitions_differ'), 'an accepted round is not an accepted patrol');
+  assert.ok(insp.offers.every((o) => o.economics.supplier_charges.subtotal === null));
+  const currencies = compareOffers(x, { offers: ['off_synth_raas', 'off_synth_rental'], task: TASK, period_months: 12, robots: 1 });
+  assert.equal(currencies.offers[1].economics.supplier_charges.status, 'not_estimable', 'a starting price alone gives no charge');
+  assert.deepEqual(currencies.offers[1].economics.supplier_charges.missing.map((m) => m.reason).slice(0, 1), ['starting_price_only']);
+  const missingInput = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK });
+  assert.ok(missingInput.offers[0].economics.supplier_charges.missing.some((m) => m.reason === 'robots_required'), 'missing request inputs are named');
+  const term = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 6, robots: 1 });
+  assert.ok(term.offers[1].economics.supplier_charges.missing.some((m) => m.reason === 'minimum_term_longer_than_period'));
+  const quote = compareOffers(x, { offers: ['off_synth_quote', 'off_synth_raas'], task: TASK, period_months: 12, robots: 1 });
+  assert.equal(quote.offers[0].economics.supplier_charges.status, 'not_estimable');
+});
+
+test('validity windows are disclosed against an as-of date; no window is not proof of anything', () => {
+  const rec = syntheticRecords();
+  rec.offers.find((o) => o.offer_id === 'off_synth_raas').valid_to = '2026-06-30';
+  rec.offers.find((o) => o.offer_id === 'off_synth_purchase').valid_from = '2026-12-31';
+  const x = ix(rec);
+  const f = findOffers(x, {});
+  assert.equal(f.as_of, '2026-12-02', 'default: the snapshot date');
+  const by = Object.fromEntries(f.offers.map((o) => [o.offer_id, o.validity]));
+  assert.equal(by.off_synth_raas, 'expired');
+  assert.equal(by.off_synth_purchase, 'not_yet_valid');
+  assert.equal(by.off_synth_managed, 'no_validity_stated');
+  assert.equal(f.validity_counts.expired, 1);
+  assert.equal(findOffers(x, { as_of: '2026-05-01' }).offers.find((o) => o.offer_id === 'off_synth_raas').validity, 'current');
+  const c = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  assert.ok(c.charge_comparability.reasons.includes('validity_expired:off_synth_raas'));
+  assert.ok(c.charge_comparability.reasons.includes('validity_not_yet_valid:off_synth_purchase'));
+});
+
+test('commitments are promises, not measurements; sources and limits travel with every record', () => {
+  assert.match(problems((r) => { r.evidence.find((e) => e.evidence_id === 'oev_man_sla').evidence_kind = 'measured_result'; }), /not by a measured result/);
+  assert.match(problems((r) => { r.evidence = r.evidence.filter((e) => e.subject_id !== 'orp_man_support'); }), /its commitment has no evidence/);
+  assert.match(problems((r) => { r.evidence = r.evidence.filter((e) => e.subject_id !== 'och_pur_unit'); }), /no evidence row supports this charge/);
+  assert.match(problems((r) => { r.evidence[0].field_name = 'colour'; }), /is not a field of a offer/);
+  assert.match(problems((r) => { r.evidence[0].source_url = 'http://insecure.example/x'; }), /public https URL/);
+  assert.match(problems((r) => { r.evidence[0].supersedes_evidence_id = r.evidence[0].evidence_id; }), /supersedes itself/);
+  assert.match(problems((r) => { r.evidence[0].supersedes_evidence_id = r.evidence[1].evidence_id; r.evidence[1].supersedes_evidence_id = r.evidence[0].evidence_id; }), /supersession cycle/);
+  const o = getOffer(ix(), 'off_synth_managed');
+  assert.ok(o.evidence.every((e) => e.source_url && e.checked_at && e.claim_scope));
+  assert.match(o.note, /promises of the provider, not measured performance/);
+});
+
+test('history: product time is never invented, versions are immutable and superseded versions stay', () => {
+  const x = ix();
+  const ch = offerChanges(x, { basis: 'published' });
+  assert.equal(ch.total, 0, 'no version is dated by publication before a verified release');
+  assert.equal(offerChanges(x, {}).changes.find((c) => c.offer_version_id === 'ofv_synth_legacy_v2').change, 'withdrawn');
+  assert.equal(getOffer(x, 'off_synth_legacy').history.length, 2);
+  assert.equal(findOffers(x, {}).excluded.withdrawn, 1, 'withdrawn offers are excluded by default and counted');
+  assert.ok(findOffers(x, { include_withdrawn: true }).offers.some((o) => o.offer_id === 'off_synth_legacy'));
+  const before = snap();
+  const stamped = syntheticRecords();
+  stamped.offers.forEach((o) => { if (o.review_state !== 'draft') { o.first_published_at = '2026-12-02T14:00:00Z'; o.review_state = 'published'; } });
+  assert.deepEqual(immutabilityProblems(before, snap(stamped)), [], 'stamping a verified release is allowed');
+  const edited = syntheticRecords();
+  edited.offers[0].title = 'Changed title';
+  assert.match(immutabilityProblems(before, snap(edited)).join('\n'), /title changed; record a new version/);
+  const removed = syntheticRecords();
+  removed.offers = removed.offers.filter((o) => o.offer_version_id !== 'ofv_synth_legacy_v1');
+  assert.match(immutabilityProblems(before, buildOffersSnapshot({ ...tabs(removed), offers: tabs(removed).offers }, { exportedAt: AT })).join('\n'), /removed/);
+  assert.match(problems((r) => { r.offers[0].first_published_at = '2026-12-03'; }), /after the export date/);
+  assert.match(problems((r) => { r.offers.find((o) => o.review_state === 'draft').first_published_at = '2026-12-01'; }), /a draft is never published/);
+});
+
+test('unsupported inputs are errors, never silently ignored', () => {
+  const x = ix();
+  const err = (fn) => { try { fn(); } catch (e) { return e instanceof OfferInputError ? e.code : 'other'; } return null; };
+  assert.equal(err(() => findOffers(x, { colour: 'red' })), 'unsupported_parameter');
+  assert.equal(err(() => findOffers(x, { task: 'inspect' })), 'invalid_parameter');
+  assert.equal(err(() => findOffers(x, { territory: 'Germany' })), 'invalid_parameter');
+  assert.equal(err(() => findOffers(x, { limit: 51 })), 'invalid_parameter');
+  assert.equal(err(() => compareOffers(x, { offers: ['off_synth_raas'] })), 'invalid_parameter');
+  assert.equal(err(() => compareOffers(x, { offers: ['off_synth_raas', 'off_synth_raas'] })), 'invalid_parameter');
+  assert.equal(err(() => compareOffers(x, { offers: ['off_synth_raas', 'off_synth_purchase'], output_quantity: 5 })), 'invalid_parameter');
+  assert.equal(err(() => getOffer(x, 'off_nope')), 'not_found');
+  assert.equal(err(() => offerChanges(x, { since: 'yesterday' })), 'invalid_parameter');
+  assert.equal(err(() => offerChanges(x, { since: '2026-02-31' })), 'invalid_parameter', 'a calendar date that does not exist');
+  assert.equal(err(() => findOffers(x, { as_of: '2026-13-01' })), 'invalid_parameter');
+});
+
+// ---------- the committed snapshot (the real master batch) ----------
+test('the committed snapshot is the current native readback: counts, references, no draft, no fixture', () => {
+  const s = readOffersSnapshot();
+  assert.ok(s, 'data/commercial-offers/atlas.json is published');
+  assert.deepEqual(checkOffersSnapshot(s), []);
+  // The current readback is the one the publication receipt names; the initial batch stays as historical input.
+  const receipt = JSON.parse(read('ops/commercial-offers/first-publication-receipt.json'));
+  assert.equal(receipt.historical_initial_readback, 'initial-master-batch.json');
+  const batch = JSON.parse(read(`ops/commercial-offers/${receipt.current_native_readback}`));
+  const fresh = offersFromExport(batch, { exportedAt: s.exported_at, previous: s });
+  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
+  assert.deepEqual(s.counts, { offers: 13, charges: 26, responsibilities: 81, evidence: 195 });
+  assert.doesNotMatch(JSON.stringify(s), /SYNTHETIC|\.example\//);
+  // The initial release, rebuilt from the historical readback, moves to the current one without any immutability
+  // violation: only first_published_at (stamped once, from the verified release) and reviewed -> published.
+  const initial = offersFromExport(JSON.parse(read('ops/commercial-offers/initial-master-batch.json')), { exportedAt: '2026-12-02T07:17:55.000Z', previous: null });
+  assert.equal(initial.content_sha256, receipt.initial_content_sha256, 'the historical readback still yields the initial release');
+  assert.ok(initial.offers.every((o) => o.first_published_at === null && o.review_state === 'reviewed'));
+  assert.deepEqual(immutabilityProblems(initial, s), []);
+  for (const k of ['charges', 'responsibilities', 'evidence']) assert.deepEqual(s[k], initial[k], `${k} unchanged`);
+  const before = new Map(initial.offers.map((o) => [o.offer_version_id, o]));
+  for (const o of s.offers) {
+    const changed = Object.keys(o).filter((f) => JSON.stringify(o[f]) !== JSON.stringify(before.get(o.offer_version_id)[f]));
+    assert.deepEqual(changed, ['first_published_at', 'review_state'], `${o.offer_version_id}: only the publication stamp`);
+    assert.equal(o.first_published_at, receipt.first_published_at);
+    assert.equal(o.review_state, 'published');
+  }
+  // Publication events: one per version, dated by the verified release, never by a source or build date.
+  const pub = offerChanges(offerIndex(s), { basis: 'published', limit: 100 });
+  assert.equal(pub.total, 13);
+  assert.equal(pub.versions_without_publication_time, 0);
+  assert.equal(pub.changes.length, 13);
+  assert.ok(pub.changes.every((e) => e.first_published_at === receipt.first_published_at && e.publication_time_known));
+  const x = offerIndex(s);
+  // No complete public tariff: every comparison stays partial and totals never appear.
+  const ids = [...x.offers.keys()];
+  for (let i = 0; i + 1 < ids.length; i += 2) {
+    const c = compareOffers(x, { offers: [ids[i], ids[i + 1]], task: s.offers.find((o) => o.offer_id === ids[i]).task_ref, period_months: 12, robots: 1 });
+    assert.equal(c.charge_comparability.comparable, false);
+    assert.equal(c.decision_comparability.comparable, false);
+    assert.ok(c.offers.every((o) => o.economics.supplier_charges.subtotal === null && o.economics.total_customer_cost === null));
+  }
+  // Distinct task ids stay distinct.
+  assert.ok(new Set(s.offers.map((o) => o.task_ref)).size >= 5);
+});
+
+test('pages: static content without JavaScript, every source linked, no synthetic text in the build', () => {
+  const s = readOffersSnapshot();
+  const m = offersModel(s);
+  const index = renderOffersIndex(m);
+  for (const o of m.offers) assert.ok(index.includes(`href="${o.path}"`), o.id);
+  assert.match(index, /<form class="ofr-filters" hidden/);
+  for (const o of m.offers) {
+    const html = renderOfferPage(m, o);
+    for (const e of offerIndex(s).evidence.get(o.v.offer_version_id) ?? []) assert.ok(html.includes(`id="${e.evidence_id}"`), `${o.id}: ${e.evidence_id}`);
+    assert.doesNotMatch(html, /<script/);
+  }
+  const built = readdirSync(new URL('offers/', root)).filter((f) => !f.includes('.'));
+  assert.equal(built.length, m.offers.length);
+  for (const d of built) assert.doesNotMatch(read(`offers/${d}/index.html`), /SYNTHETIC|synthetic|\.example\//);
+  assert.match(read('deployments/index.html'), /href="\/offers\/">commercial offers<\/a>/);
+});

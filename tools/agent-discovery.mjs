@@ -40,6 +40,7 @@ function llms(site, api, mcp) {
   };
   const additional = [
     { label: 'Structured Other Robots atlas', path: '/data/other-robots/atlas.json', summary: 'Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.' },
+    { label: 'Commercial offers', path: '/offers/', summary: 'Purchase, rental, RaaS and robot-delivered service offers as their sources state them: charges, who owns, operates and maintains, territory basis, sources and gaps. Free; not quotations or recommendations. HTTP /v1/offers and MCP find_offers, get_offer, compare_offers, offer_changes.' },
     { label: 'Companies', path: '/companies/', summary: 'Public company profiles with links to robots and deployment evidence.' },
     { label: 'Blog', path: '/blog/', summary: 'Integrarobot articles about humanoids and physical AI.' },
     { label: 'News', path: '/news/', summary: 'Dated news briefs with links to the original reporting.' },
@@ -117,6 +118,7 @@ curl -fsS '${api}/v1/datasets/humanoids?q=Atlas&limit=10'
 curl -fsS '${api}/v1/datasets/deployments/preview'
 curl -fsS '${api}/v1/verification'
 curl -fsS '${api}/v1/atlases/other-robots'
+curl -fsS '${api}/v1/offers?modality=raas'
 ${fence}
 
 ${tagNote} Send free text as \`q\` over HTTP and \`query\` in MCP. Search returns paginated results and the available facets. ${payloadNote}
@@ -134,6 +136,19 @@ ${fence}
 Read the complete public snapshot at \`${api}/v1/atlases/other-robots\`, or call MCP \`get_atlas\` with \`{"name":"other-robots"}\`. It contains models, cases, providers, links, families and scenarios, plus \`version\`, \`exported_at\`, \`counts\` and \`content_sha256\`. Web, API and MCP read the same reviewed public snapshot. The legacy \`get_rows\` table and \`/v1/datasets/other-robots\` remain the mixed archive; they are not a list of the structured models.
 
 The full atlas is returned without pagination or search filters. Check model versions, dated case status, control modes, sources and limitations. A case without a linked reviewed model stays family-only; its description can still name an unprofiled model. conceptual workflows are not deployments. Invalid or unavailable source content returns \`atlas_unavailable\` (HTTP 503 or MCP tool error). These data need no key; an invalid, expired or revoked credential is refused. Reconnect MCP clients to refresh the tool schema when adding this atlas.
+
+## Commercial offers
+
+How a customer can get robot work done, offer by offer: \`equipment_purchase\`, \`equipment_rental\`, \`raas\` or \`robotized_service\`. Ownership, operation and billing are separate fields: RaaS never implies that the provider operates, and an hourly price never implies a rental. Each offer has charges (an unknown price is \`null\`, never zero), a responsibility matrix (who owns, operates, maintains...), a territory basis (a documented project country is not coverage), sources with checked dates, typed gaps and a version history.
+
+${fence}sh
+curl -fsS '${api}/v1/offers?task=task_industrial_inspection_rounds_v1&territory=US'
+curl -fsS '${api}/v1/offers/off_anybotics_anymal_x_raas'
+curl -fsS '${api}/v1/offers/compare?offers=off_anybotics_anymal_x_purchase,off_anybotics_anymal_x_raas&period_months=36&robots=2'
+curl -fsS '${api}/v1/offers/changes?basis=recorded'
+${fence}
+
+MCP: \`find_offers\`, \`get_offer\`, \`compare_offers\` and \`offer_changes\`, the same deterministic service; \`get_atlas\` with \`{"name":"commercial-offers"}\` returns the whole snapshot with its \`content_sha256\`. Parameters are strict: an unknown one is an error. \`compare_offers\` returns technical fit, commercial eligibility, validity at \`as_of\` and economics separately. \`supplier_charges.subtotal\` is what the provider bills, shown only when \`charge_comparability\` holds (task supplied and matching, complete charges, one currency and tax basis, known minimum commitments, same acceptance units, valid offers). What the customer keeps doing is listed in \`customer_retained_costs\` as not modelled, never zero; \`total_customer_cost\` is always \`null\` and \`decision_comparability\` always false in this version. There is no ranking and no winner. Tasks are reviewed task ids (\`task_<slug>_v<n>\`); different ids are different tasks. A connected client that cached its tool list before these tools existed must refresh it (reconnect or call tools/list); the server lists them for everyone.
 
 ## Attribute verification
 

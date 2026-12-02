@@ -1,0 +1,65 @@
+{
+  "id": "WH-20261202-0842-simulators-fisica-real-parcial",
+  "tarea": "Ejecutar realmente las pruebas de transporte y recogida con motores distintos y el modelo físico de cada robot",
+  "origen": "Javier, ampliación expresa del laboratorio de Simulators y confirmación de que no dispone de modelos ni entornos propietarios",
+  "fecha": "2026-12-02T08:42:45+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex, implementación y verificación con agentes colaboradores",
+  "cambios": [
+    "Publicado laboratorio físico principal con MuJoCo y Bullet/Ammo en Workers aislados, robot articulado y base libre, masas/inercias originales, pares limitados, contactos y estados calculados nuevamente.",
+    "G1 29DoF con manos rígidas: las dos tareas completan sus criterios en MuJoCo; ambas se ejecutan físicamente en Bullet y fallan durante la transferencia de la política, con fallo visible y parada tras caída.",
+    "H2, H1-2, R1, Luna y Elf2 tienen descripción física y prueba dinámica PD en los motores compatibles. Calvin y fuentes incompletas quedan bloqueados; H1-2 Bullet bloqueado por mimic.",
+    "Controles de objeto/superficie/posición, marcha/conector, cámaras, pausa/paso, repetición medida, línea temporal, medidas y exportación con procedencia. Perfiles debajo y explorador al final; demo guiada anterior plegada.",
+    "Dieciocho entradas con disponibilidad real por combinación; las otras plataformas no ejecutan MuJoCo con otro nombre. Procedencia, licencias, revisiones, hashes y limitaciones conservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Laboratorio físico publicado",
+      "url": "https://whyhumanoid.com/simulators/#task-lab"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/406"
+    },
+    {
+      "etiqueta": "CI del candidato",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46832682391"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46833801078"
+    },
+    {
+      "etiqueta": "CI de main",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46833801964"
+    },
+    {
+      "etiqueta": "Contrato y matriz de cobertura",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/physical-lab.md"
+    }
+  ],
+  "despliegue": [
+    "PR406 fusionado en 24b73281811bbc16b430c86f2a5f41bdb344d519 el 2026-12-02T07:34:41Z; candidato definitivo 04583df75c4d155b181667b947c875103e160679, CI requerida correcta.",
+    "Pages46833801078 y CI de main46833801964 completados correctamente.",
+    "Producción verificada: 43 comprobaciones funcionales, 582 archivos correctos y tres cargas adicionales de modelos físicos con render y paso real."
+  ],
+  "verificaciones": [
+    "58 pruebas focalizadas pasan: datos físicos, tensor completo, fuentes, integradores WASM reales, motor, contactos, fuerza/torque recíprocos, pares, restricciones mimic, redes y paridad temporal entre adaptadores.",
+    "Producción G1 MuJoCo: transporte 1.733880 m en 6 s, asa conectada al final y sin caída; recogida con elevación máxima 0.567462 m y contactos de manos, sin caída. Sin exceder límites de par.",
+    "Producción G1 Bullet: transporte cae a 0.471 s y recogida a 0.346 s; paradas a 0.621/0.496 s y resultados fallidos explícitos. Las mediciones proceden de Bullet, sin pasos físicos de MuJoCo.",
+    "43 controles de Chromium pasan con CSP real: tareas/motores, pausa/paso, exportación, reproducción, bloqueos y enlaces directos, cuatro anchuras, falta de WebGL y laboratorio histórico. Sin errores JavaScript.",
+    "582 archivos publicados correctos: igualdad SHA-256 de recursos no HTML; título, canónica y contenido completo de main coincidentes en las dos páginas HTML.",
+    "Nueve combinaciones de robot/motor verificadas localmente en browser: masas originales, geometría visible, 50 ms de integración finita y nueve Workers creados/terminados.",
+    "Producción adicional: H1-2 MuJoCo 67.3675873 kg, Luna MuJoCo 55.64202796 kg y Elf2 Bullet 31.37391636 kg, render real y paso50ms finito. Sin errores CSP, consola o memoria.",
+    "Recibos locales: outputs/simulators-real-physics-2026-12-02/production-browser.json, production-assets.json, production-source-browser.json y local-source-browser.json. Escritorio y móvil emulado, sin teléfono físico ni validación de hardware."
+  ],
+  "pendientes": [
+    "La petición completa de todas las combinaciones sigue sin resolverse. H2, H1-2, R1, Luna y Elf2 necesitan controladores de locomoción y manipulación específicos; una prueba dinámica PD no ejecuta las tareas.",
+    "La transferencia G1 a Bullet requiere adaptación y validación para lograr éxito. Contactos, formulación y armature difieren; no se atribuye el fallo a una causa única no demostrada.",
+    "Calvin no tiene un modelo dinámico disponible en el alcance revisado; Javier confirma que no dispone de él. Oli, BamBot, EVE R3 y ergoCub presentan lagunas físicas concretas y permanecen bloqueados.",
+    "Los entornos nativos/propietarios requieren infraestructura y derechos adecuados que no están disponibles. No se contrata alojamiento de pago ni se expone el ordenador personal.",
+    "Las descripciones fuente no son gemelos calibrados ni pruebas de rendimiento físico de los robots comerciales."
+  ],
+  "siguiente_accion": "Siguiente hito técnico: desarrollar y verificar un controlador de locomoción y manipulación compatible con H2 en MuJoCo antes de transferirlo a Bullet. No habilitar Calvin ni entornos no conectados sin su modelo físico, infraestructura y derechos."
+}

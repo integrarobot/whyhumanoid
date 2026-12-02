@@ -46,6 +46,8 @@ import { queryUpdates } from './deployments/service.js';
 import { paramsFromSearch } from './deployments/history.js';
 import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
+import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
+import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
 
 const MAX_API_KEYS = 5;
 
@@ -146,16 +148,53 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     return Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now));
   }
 
+  // Query parameters for the offer routes: each at most once.
+  const singleParams = (url) => {
+    const out = {};
+    for (const [k, v] of url.searchParams) {
+      if (Object.hasOwn(out, k)) throw new OfferInputError('repeated_parameter', k);
+      out[k] = v;
+    }
+    return out;
+  };
+  async function offerRoute(request, now, run) {
+    if (request.headers.has('authorization')) await requireAuth(request, now);
+    const ix = offerIndex(await readPublicOffers(fetchPublic));
+    try {
+      return json(200, run(ix), { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
+    } catch (e) {
+      if (e instanceof OfferInputError) return json(e.code === 'not_found' ? 404 : 400, { error: e.code, detail: e.detail ?? null });
+      throw e;
+    }
+  }
+
   const routes = [
     ['GET', /^\/v1\/atlases$/, async (request, now) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
-      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
+      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
     }],
     ['GET', /^\/v1\/atlases\/other-robots$/, async (request, now, _match, url) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
       if ([...url.searchParams].length) throw new HttpError(400, 'unsupported_atlas_parameters');
       return json(200, await readPublicOtherRobots(fetchPublic), { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
     }],
+    // Commercial offers (2 Dec 2026): the validated public snapshot through one deterministic service, the same for
+    // HTTP, MCP and the CLI (server/src/offers/). Public for everyone; strict parameters; no ranking.
+    ['GET', /^\/v1\/atlases\/commercial-offers$/, async (request, now, _match, url) => {
+      if (request.headers.has('authorization')) await requireAuth(request, now);
+      if ([...url.searchParams].length) throw new HttpError(400, 'unsupported_atlas_parameters');
+      return json(200, await readPublicOffers(fetchPublic), { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
+    }],
+    ['GET', /^\/v1\/offers$/, async (request, now, _match, url) => offerRoute(request, now, (ix) => findOffers(ix, singleParams(url)))],
+    ['GET', /^\/v1\/offers\/compare$/, async (request, now, _match, url) => offerRoute(request, now, (ix) => {
+      const p = singleParams(url);
+      return compareOffers(ix, { ...p, offers: p.offers === undefined ? undefined : String(p.offers).split(',').filter(Boolean) });
+    })],
+    ['GET', /^\/v1\/offers\/changes$/, async (request, now, _match, url) => offerRoute(request, now, (ix) => offerChanges(ix, singleParams(url)))],
+    ['GET', /^\/v1\/offers\/((?:off|ofv)_[a-z0-9_-]{1,160})$/, async (request, now, match, url) => offerRoute(request, now, (ix) => {
+      if ([...url.searchParams].length) throw new OfferInputError('unsupported_parameter', 'this route takes no parameters');
+      return getOffer(ix, match[1]);
+    })],
     ['GET', /^\/v1\/evidence\/contract$/, async (request, now) => {
       if (request.headers.has('authorization') && !await authed(request,now)) throw new HttpError(401,'authentication_required');
       return privateJson(200, await evidenceContract(db));
