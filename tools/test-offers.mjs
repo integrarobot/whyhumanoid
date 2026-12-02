@@ -126,6 +126,18 @@ test('comparisons: supplier charge subtotals are not customer costs; decision co
   assert.ok(!svc.offers[1].economics.customer_retained_costs.some((r) => r.activity === 'day_to_day_operation'), 'the provider operates the managed service');
   assert.ok(svc.decision_comparability.reasons.includes('scope_differs:day_to_day_operation'));
   assert.equal(svc.decision_comparability.comparable, false);
+  // 'excluded' is outside the supplier's package, not free for the customer: still a retained cost, never zero.
+  // Only not_applicable (the activity does not arise) leaves it out.
+  const ex = syntheticRecords();
+  ex.responsibilities.find((r) => r.responsibility_id === 'orp_pur_op').inclusion_status = 'excluded';
+  const exCmp = compareOffers(ix(ex), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  const exOp = exCmp.offers[0].economics.customer_retained_costs.find((r) => r.activity === 'day_to_day_operation');
+  assert.deepEqual(exOp, { activity: 'day_to_day_operation', party_role: 'customer', inclusion_status: 'excluded', reason: 'customer_retained_cost_not_modelled' });
+  assert.ok(exCmp.decision_comparability.reasons.includes('customer_retained_costs_not_modelled'));
+  assert.equal(exCmp.offers[0].economics.total_customer_cost, null);
+  ex.responsibilities.find((r) => r.responsibility_id === 'orp_pur_op').inclusion_status = 'not_applicable';
+  const naCmp = compareOffers(ix(ex), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  assert.ok(!naCmp.offers[0].economics.customer_retained_costs.some((r) => r.activity === 'day_to_day_operation'), 'not_applicable is not a retained cost');
   const insp = compareOffers(x, { offers: ['off_synth_managed', 'off_synth_patrol'], task: TASK, period_months: 12, output_quantity: 1200, output_unit: 'accepted_inspection' });
   assert.ok(insp.charge_comparability.reasons.includes('acceptance_definitions_differ'), 'an accepted round is not an accepted patrol');
   assert.ok(insp.offers.every((o) => o.economics.supplier_charges.subtotal === null));
