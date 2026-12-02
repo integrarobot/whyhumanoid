@@ -100,7 +100,7 @@ test('home: Browse the catalogue is an icon-led directory keeping label, summary
   const sec = section(home, 'categories');
   assert.match(sec, /<ul class="navdir">/);
   assert.ok(!sec.includes('catgrid'));
-  const items = sec.split('<li>').slice(1);
+  const items = sec.split(/<li\b[^>]*>/).slice(1);
   assert.equal(items.length, CATEGORIES.length);
   const tabs = new Map(json('data/preview/index.json').tabs.map((t) => [t.id, t]));
   const known = {
@@ -117,7 +117,7 @@ test('home: Browse the catalogue is an icon-led directory keeping label, summary
     if (want !== null) assert.equal(count, want, `${c.id}: live count`);
     else assert.ok(count > 0, `${c.id}: a count`);
     assert.ok(c.access === 'subscription' ? li.includes('All listed free · <span class="sub">detail with the subscription</span>') : / · Free<\/span>/.test(li), `${c.id}: access wording`);
-    if (c.id !== 'simulators') assert.match(li, /<span class="meta fresh">(records checked up to|workbook copy of|originals checked) [^<]+<\/span>/, `${c.id}: freshness`);
+    if (c.id !== 'simulators') assert.match(li, /<span class="meta fresh">(records checked up to|data snapshot of|originals checked) [^<]+<\/span>/, `${c.id}: freshness`);
   });
   // The two offers stay above, untouched in kind.
   assert.ok(home.indexOf('id="paths"') < home.indexOf('id="explore-by-task"') && home.indexOf('id="explore-by-task"') < home.indexOf('id="categories"'));

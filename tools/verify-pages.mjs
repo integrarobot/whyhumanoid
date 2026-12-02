@@ -41,41 +41,46 @@ const cardOrgs = new Set([...previewOrgs, ...proj.companies.map((c) => c.evidenc
 const pages = [...model.robots.map((r) => ['robot', r]), ...model.companies.map((c) => ['company', c]), ...model.otherRobots.map((r) => ['other', r]), ...publishedReports().map((r) => ['report', { ...r, name: r.title, path: reportPath(r) }])];
 for (const [kind, x] of pages) {
   const d = doc(x.path);
-  const title = d.title, desc = d.querySelector('meta[name=description]')?.content ?? '';
-  const canonical = d.querySelector('link[rel=canonical]')?.href;
-  if (canonical !== SITE + x.path) fail(`${x.path}: canonical ${canonical}`);
-  if (d.querySelector('meta[property="og:url"]')?.content !== SITE + x.path) fail(`${x.path}: og:url differs from canonical`);
-  if (d.querySelector('meta[name=robots]')) fail(`${x.path}: current page marked noindex`);
-  if (!desc || desc.length > 160) fail(`${x.path}: description missing or longer than 160 characters`);
-  if (titles.has(title)) fail(`${x.path}: title also used by ${titles.get(title)}`); else titles.set(title, x.path);
-  if (descs.has(desc)) fail(`${x.path}: description also used by ${descs.get(desc)}`); else descs.set(desc, x.path);
-  const h1 = d.querySelector('h1')?.textContent ?? '';
-  const main = d.querySelector('main')?.textContent ?? '';
-  if (kind === 'robot') {
-    if (h1 !== `${robotDisplayName(x.name)} by ${x.lab}`) fail(`${x.path}: h1 does not display the short model name and maker`);
-  } else if (!h1.includes(x.name)) fail(`${x.path}: h1 lacks the name`);
-  if (!/\S/.test(d.querySelector('.lede')?.textContent ?? '')) fail(`${x.path}: no summary`);
-  if (kind !== 'other' && !/Sources/.test(main)) fail(`${x.path}: no sources section`);
-  if (kind === 'other' && x.url && !d.querySelector(`main a[href="${x.url.replace(/"/g, '&quot;')}"]`)) fail(`${x.path}: no link to the entry's website`);
-  for (const a of d.querySelectorAll('a[href^="/"]')) if (!exists(a.getAttribute('href'))) fail(`${x.path}: broken link ${a.getAttribute('href')}`);
-  if (/\b(?:rec|clm|dep|lnk|src|mdl|res)_[a-z0-9]+_[a-z0-9_]+\b/.test(d.documentElement.outerHTML)) fail(`${x.path}: contains a record identifier`);
-  if (kind === 'robot') {
-    if (x.maker && !d.querySelector(`a[href="${x.maker.path}"]`)) fail(`${x.path}: no link to its maker's page`);
-    for (const dt of d.querySelectorAll('section dl.kv dt')) {
-      const field = { 'Height (cm)': 'Height (cm)', 'Weight (kg)': 'Weight (kg)', Listing: 'Stock', Valuation: 'Valuation', 'B2B clients': 'B2B Client' }[dt.textContent];
-      const v = x.record[field];
-      const expected = field === 'Valuation' && /^[\s\d.,~+-]+$/.test(String(v ?? '')) && /\d/.test(String(v)) ? 'Amount recorded without currency or date: not shown' : String(v ?? '').replace(/\s+/g, ' ').trim();
-      if (field && (v ?? '').trim() && dt.nextElementSibling.textContent.replace(/\s+/g, ' ').trim() !== expected) fail(`${x.path}: ${dt.textContent} differs from the catalogue`);
+  try {
+    const title = d.title, desc = d.querySelector('meta[name=description]')?.content ?? '';
+    const canonical = d.querySelector('link[rel=canonical]')?.href;
+    if (canonical !== SITE + x.path) fail(`${x.path}: canonical ${canonical}`);
+    if (d.querySelector('meta[property="og:url"]')?.content !== SITE + x.path) fail(`${x.path}: og:url differs from canonical`);
+    if (d.querySelector('meta[name=robots]')) fail(`${x.path}: current page marked noindex`);
+    if (!desc || desc.length > 160) fail(`${x.path}: description missing or longer than 160 characters`);
+    if (titles.has(title)) fail(`${x.path}: title also used by ${titles.get(title)}`); else titles.set(title, x.path);
+    if (descs.has(desc)) fail(`${x.path}: description also used by ${descs.get(desc)}`); else descs.set(desc, x.path);
+    const h1 = d.querySelector('h1')?.textContent ?? '';
+    const main = d.querySelector('main')?.textContent ?? '';
+    if (kind === 'robot') {
+      if (h1 !== `${robotDisplayName(x.name)} by ${x.lab}`) fail(`${x.path}: h1 does not display the short model name and maker`);
+    } else if (!h1.includes(x.name)) fail(`${x.path}: h1 lacks the name`);
+    if (!/\S/.test(d.querySelector('.lede')?.textContent ?? '')) fail(`${x.path}: no summary`);
+    if (kind !== 'other' && !/Sources/.test(main)) fail(`${x.path}: no sources section`);
+    if (kind === 'other' && x.url && !d.querySelector(`main a[href="${x.url.replace(/"/g, '&quot;')}"]`)) fail(`${x.path}: no link to the entry's website`);
+    for (const a of d.querySelectorAll('a[href^="/"]')) if (!exists(a.getAttribute('href'))) fail(`${x.path}: broken link ${a.getAttribute('href')}`);
+    if (/\b(?:rec|clm|dep|lnk|src|mdl|res)_[a-z0-9]+_[a-z0-9_]+\b/.test(d.documentElement.outerHTML)) fail(`${x.path}: contains a record identifier`);
+    if (kind === 'robot') {
+      if (x.maker && !d.querySelector(`a[href="${x.maker.path}"]`)) fail(`${x.path}: no link to its maker's page`);
+      for (const dt of d.querySelectorAll('section dl.kv dt')) {
+        const field = { 'Height (cm)': 'Height (cm)', 'Weight (kg)': 'Weight (kg)', Listing: 'Stock', Valuation: 'Valuation', 'B2B clients': 'B2B Client' }[dt.textContent];
+        const v = x.record[field];
+        const expected = field === 'Valuation' && /^[\s\d.,~+-]+$/.test(String(v ?? '')) && /\d/.test(String(v)) ? 'Amount recorded without currency or date: not shown' : String(v ?? '').replace(/\s+/g, ' ').trim();
+        if (field && (v ?? '').trim() && dt.nextElementSibling.textContent.replace(/\s+/g, ' ').trim() !== expected) fail(`${x.path}: ${dt.textContent} differs from the catalogue`);
+      }
+      for (const b of d.querySelectorAll('.dep header b')) if (b.textContent !== 'Organisation not recorded' && !cardOrgs.has(b.textContent)) fail(`${x.path}: organisation "${b.textContent}" is neither in the free preview nor a selected evidence`);
+    } else if (kind === 'company') {
+      for (const rb of x.robotList) {
+        if (!d.querySelector(`a[href="${rb.path}"]`)) fail(`${x.path}: no link to its robot ${rb.path}`);
+        const reciprocal = doc(rb.path);
+        try { if (!reciprocal.querySelector(`a[href="${x.path}"]`)) fail(`${rb.path}: no link back to ${x.path}`); } finally { reciprocal.defaultView.close(); }
+      }
+      if ((x.as_organisation || x.as_maker) && !/Counting records is not independent verification/.test(main)) fail(`${x.path}: records counted without saying they are claims as recorded`);
+      for (const reserved of ['site_name', 'task_description', 'claim_text', 'source_url', 'open_questions_notes']) if (d.querySelector('main').outerHTML.includes(reserved)) fail(`${x.path}: names the reserved field ${reserved}`);
     }
-    for (const b of d.querySelectorAll('.dep header b')) if (b.textContent !== 'Organisation not recorded' && !cardOrgs.has(b.textContent)) fail(`${x.path}: organisation "${b.textContent}" is neither in the free preview nor a selected evidence`);
-  } else if (kind === 'company') {
-    for (const rb of x.robotList) {
-      if (!d.querySelector(`a[href="${rb.path}"]`)) fail(`${x.path}: no link to its robot ${rb.path}`);
-      if (!doc(rb.path).querySelector(`a[href="${x.path}"]`)) fail(`${rb.path}: no link back to ${x.path}`);
-    }
-    if ((x.as_organisation || x.as_maker) && !/Counting records is not independent verification/.test(main)) fail(`${x.path}: records counted without saying they are claims as recorded`);
-    for (const reserved of ['site_name', 'task_description', 'claim_text', 'source_url', 'open_questions_notes']) if (d.querySelector('main').outerHTML.includes(reserved)) fail(`${x.path}: names the reserved field ${reserved}`);
-  }
+  } finally { d.defaultView.close(); }
+  // jsdom queues document lifecycle work; let it settle before allocating the next document.
+  await new Promise((resolve) => setImmediate(resolve));
 }
 // The ten categories (access matrix, 23 Nov 2026): directly loadable, in the confirmed order in every page's
 // navigation, labelled free or subscription as the matrix says; subscription categories never show more than the
@@ -83,20 +88,24 @@ for (const [kind, x] of pages) {
 const LABELS = CATEGORIES.map((c) => c.label);
 for (const c of CATEGORIES) {
   const d = doc(c.path);
-  if (d.querySelector('link[rel=canonical]')?.href !== SITE + c.path) fail(`${c.path}: canonical`);
-  if (d.querySelector('meta[name=robots]')) fail(`${c.path}: category page marked noindex`);
-  // Benchmarks is the Robotics Evaluation Atlas (23 Nov 2026): its h1 is the atlas title and its kicker names the category.
-  // Other Robots (1 Dec 2026): once its reviewed atlas is published, the task-led landing carries the section's line.
-  const h1 = { benchmarks: 'Robotics Evaluation Atlas', datasets: 'Robot Learning Data Atlas', reports: 'Research Conclusions Atlas', simulators: 'Robotics simulation lab', 'other-robots': existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? 'Other Robots. Automate today. Build towards humanoids.' : 'Other Robots' }[c.id] ?? c.label;
-  if (d.querySelector('h1')?.textContent !== h1) fail(`${c.path}: h1 is not "${h1}"`);
-  if (['benchmarks', 'reports', 'simulators'].includes(c.id) && !new RegExp(c.label).test(d.querySelector('.kicker')?.textContent ?? '')) fail(`${c.path}: kicker does not name the category`);
-  const navLabels = [...d.querySelectorAll('nav.cats a')].map((a) => a.textContent.trim());
-  if (JSON.stringify(navLabels) !== JSON.stringify(LABELS)) fail(`${c.path}: navigation is not the category list in order (${navLabels.join(', ')})`);
-  if (d.querySelector('nav.cats a[aria-current="page"]')?.getAttribute('href') !== c.path) fail(`${c.path}: navigation does not mark the current category`);
-  const badge = d.querySelector('.kicker .badge')?.textContent;
-  if (badge !== (c.access === 'subscription' ? 'Subscription' : 'Free')) fail(`${c.path}: access badge ${badge}`);
-  if (titles.has(d.title)) fail(`${c.path}: title also used by ${titles.get(d.title)}`); else titles.set(d.title, c.path);
-  for (const a of d.querySelectorAll('a[href^="/"]')) if (!exists(a.getAttribute('href'))) fail(`${c.path}: broken link ${a.getAttribute('href')}`);
+  try {
+    if (d.querySelector('link[rel=canonical]')?.href !== SITE + c.path) fail(`${c.path}: canonical`);
+    if (d.querySelector('meta[name=robots]')) fail(`${c.path}: category page marked noindex`);
+    // Benchmarks is the Robotics Evaluation Atlas (23 Nov 2026): its h1 is the atlas title and its kicker names the category.
+    // Other Robots (1 Dec 2026): once its reviewed atlas is published, the task-led landing carries the section's line.
+    const h1 = { benchmarks: 'Robotics Evaluation Atlas', datasets: 'Robot Learning Data Atlas', reports: 'Research Conclusions Atlas', simulators: 'Robotics simulation lab', 'other-robots': existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? 'Other Robots. Automate today. Build towards humanoids.' : 'Other Robots' }[c.id] ?? c.label;
+    if (d.querySelector('h1')?.textContent !== h1) fail(`${c.path}: h1 is not "${h1}"`);
+    if (['benchmarks', 'reports', 'simulators'].includes(c.id) && !new RegExp(c.label).test(d.querySelector('.kicker')?.textContent ?? '')) fail(`${c.path}: kicker does not name the category`);
+    const navLabels = [...d.querySelectorAll('nav.cats a')].map((a) => a.textContent.trim());
+    if (JSON.stringify(navLabels) !== JSON.stringify(LABELS)) fail(`${c.path}: navigation is not the category list in order (${navLabels.join(', ')})`);
+    if (d.querySelector('nav.cats a[aria-current="page"]')?.getAttribute('href') !== c.path) fail(`${c.path}: navigation does not mark the current category`);
+    const badge = d.querySelector('.kicker .badge')?.textContent;
+    if (badge !== (c.access === 'subscription' ? 'Subscription' : 'Free')) fail(`${c.path}: access badge ${badge}`);
+    if (titles.has(d.title)) fail(`${c.path}: title also used by ${titles.get(d.title)}`); else titles.set(d.title, c.path);
+    for (const a of d.querySelectorAll('a[href^="/"]')) if (!exists(a.getAttribute('href'))) fail(`${c.path}: broken link ${a.getAttribute('href')}`);
+  } finally { d.defaultView.close(); }
+  // jsdom queues document lifecycle work; let it settle before allocating the next document.
+  await new Promise((resolve) => setImmediate(resolve));
 }
 // Since 24 Nov 2026 every case and product is listed: no public page carries a paid Deployments field label.
 if (doc('/deployments/').querySelectorAll('article.dep').length) fail('/deployments/: still renders full records');
@@ -150,23 +159,27 @@ const presented = robotPresentation();
 const heroRows = makerHeroLinks();
 for (const rbx of model.robots) {
   const d = doc(rbx.path), pr = presented.get(String(rbx.id));
-  const img = d.querySelector('.robot-figure img'), buy = d.querySelector('a.order-btn');
-  // The order button is the reviewed maker row of Robot Commercial Links (tools/robot-routes.mjs), or nothing.
-  const hero = heroRows.get(Number(rbx.id));
-  if (!hero && buy) fail(`${rbx.path}: order button without a reviewed maker route`);
-  if (hero && (!buy || buy.getAttribute('href') !== hero.target_url || buy.getAttribute('target') !== '_blank' || !/noopener/.test(buy.getAttribute('rel') ?? ''))) fail(`${rbx.path}: order button is not the reviewed route ${hero.target_url}`);
-  if (!pr) { if (img) fail(`${rbx.path}: has an image without a reviewed entry`); continue; }
-  if (pr.name && d.querySelector('h1')?.firstChild?.textContent.trim() !== pr.name) fail(`${rbx.path}: heading is not the display name ${pr.name}`);
-  if (pr.name && d.querySelector('.crumbs [aria-current]')?.textContent !== pr.name) fail(`${rbx.path}: breadcrumb is not the display name`);
-  if (pr.image) {
-    if (!img) fail(`${rbx.path}: reviewed image missing`);
-    else {
-      if (img.getAttribute('alt') !== pr.image.alt) fail(`${rbx.path}: image alt differs`);
-      if (+img.getAttribute('width') !== pr.image.width || +img.getAttribute('height') !== pr.image.height) fail(`${rbx.path}: image width/height attributes differ`);
-      if (!exists(img.getAttribute('src')) && !existsSync(new URL(img.getAttribute('src').slice(1), root))) fail(`${rbx.path}: image file missing`);
-      if (d.querySelector('.robot-figure source')?.getAttribute('srcset') !== pr.image.src) fail(`${rbx.path}: WebP source missing`);
+  try {
+    const img = d.querySelector('.robot-figure img'), buy = d.querySelector('a.order-btn');
+    // The order button is the reviewed maker row of Robot Commercial Links (tools/robot-routes.mjs), or nothing.
+    const hero = heroRows.get(Number(rbx.id));
+    if (!hero && buy) fail(`${rbx.path}: order button without a reviewed maker route`);
+    if (hero && (!buy || buy.getAttribute('href') !== hero.target_url || buy.getAttribute('target') !== '_blank' || !/noopener/.test(buy.getAttribute('rel') ?? ''))) fail(`${rbx.path}: order button is not the reviewed route ${hero.target_url}`);
+    if (!pr) { if (img) fail(`${rbx.path}: has an image without a reviewed entry`); continue; }
+    if (pr.name && d.querySelector('h1')?.firstChild?.textContent.trim() !== pr.name) fail(`${rbx.path}: heading is not the display name ${pr.name}`);
+    if (pr.name && d.querySelector('.crumbs [aria-current]')?.textContent !== pr.name) fail(`${rbx.path}: breadcrumb is not the display name`);
+    if (pr.image) {
+      if (!img) fail(`${rbx.path}: reviewed image missing`);
+      else {
+        if (img.getAttribute('alt') !== pr.image.alt) fail(`${rbx.path}: image alt differs`);
+        if (+img.getAttribute('width') !== pr.image.width || +img.getAttribute('height') !== pr.image.height) fail(`${rbx.path}: image width/height attributes differ`);
+        if (!exists(img.getAttribute('src')) && !existsSync(new URL(img.getAttribute('src').slice(1), root))) fail(`${rbx.path}: image file missing`);
+        if (d.querySelector('.robot-figure source')?.getAttribute('srcset') !== pr.image.src) fail(`${rbx.path}: WebP source missing`);
+      }
     }
-  }
+  } finally { d.defaultView.close(); }
+  // jsdom queues document lifecycle work; let it settle before allocating the next document.
+  await new Promise((resolve) => setImmediate(resolve));
 }
 for (const idx of ['/humanoids/', '/companies/']) {
   const d = doc(idx);

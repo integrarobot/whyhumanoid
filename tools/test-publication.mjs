@@ -41,6 +41,8 @@ test('historical chart ends at the identical latest-source status; no dated case
   const final = release.evolution.charts.find((c) => c.id === 'deployments').columns.at(-1);
   assert.deepEqual(final.segments, release.manifest.deployments.status);
   assert.equal(final.value, release.manifest.deployments.dated_cases);
+  assert.match(read('method/index.html'), /uses the same latest-dated-source rule/);
+  assert.doesNotMatch(read('method/index.html'), /follows a different rule on purpose/);
   assert.equal(final.value + release.manifest.deployments.undated_cases, release.counts.deployments);
 });
 test('all evidence records remain under their case, with public fields only and distinct source wording', () => {
