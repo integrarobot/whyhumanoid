@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-02T11:54:31.591Z",
+  "values_sha256": "cc18710b520c0f871ab2e20c988838ddb7ba2384a130dd0c2f0856c7e277e11f",
+  "counts": {
+    "Offer Evidence": 398,
+    "Offer Responsibilities": 234,
+    "Offer Charges": 46,
+    "Commercial Offers": 31
+  },
+  "prior_rows_unchanged": true,
+  "native_table_ranges_verified": true,
+  "new_versions_first_published_at": null
+}
