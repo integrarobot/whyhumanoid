@@ -36,7 +36,7 @@
   "pendientes": [
     "Claude Code no accesible por fallo de inicio del kernel CUA, que interpreta la carpeta como patrón glob. Recibo preparado en Git; no se ha enviado por la UI de Claude. Un reintento de lectura de la documentación interna de CUA fue rechazado por la revisión automática por alcance no verificable; no se ejecutó ninguna acción en Claude. Autorización del reintento solicitada a Javier, sin asumir respuesta.",
     "La publicación del lote necesita relectura independiente y una ruta de importación que preserve CMP-TAC-005: Other Robots no tiene alcance acotado vigente; la importación completa lo eliminaría. El contrato semanal impide cambiar el workflow dentro de una fase editorial.",
-    "Dos Deployments ya escritos por otra tarea siguen sin publicar: rec_agibot_pia_siemens_amberg_001 y rec_neuromeka_pnuyh_saramh_001. Las seis ofertas comerciales concurrentes las publica su tarea propietaria."
+    "Dos Deployments ya escritos por otra tarea siguen sin publicar: filas 232 y 233 del maestro (AgiBot–PIA–Siemens Amberg y Neuromeka–PNUYH). Las seis ofertas comerciales concurrentes las publica su tarea propietaria."
   ],
   "siguiente_accion": "Claude recoge el recibo de main, reconcilia el lote concurrente y resuelve por separado la ruta de importación; después PR revisado, CI, Pages e importación con cuota y cola recién comprobadas. Codex verifica cada registro en producción."
 }
