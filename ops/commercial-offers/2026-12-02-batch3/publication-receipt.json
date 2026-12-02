@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-02T12:33:58.771Z",
+  "first_published_at": "2026-12-02T12:33:50Z",
+  "version_ids_published": [
+    "ofv_serve_sidewalk_delivery_v2",
+    "ofv_starship_grocery_delivery_v2"
+  ],
+  "current_offers": 31,
+  "versions": 33,
+  "changed_cells": 4,
+  "previous_31_publication_times_unchanged": true,
+  "substantive_changes": 0,
+  "counts": {
+    "Commercial Offers": 33,
+    "Offer Responsibilities": 252,
+    "Offer Evidence": 418,
+    "Offer Charges": 48
+  },
+  "current_native_readback": "publication-master-batch.json",
+  "historical_reviewed_readback": "handoff-master-batch.json",
+  "public_verification": {
+    "checked_at": "2026-12-02T12:33:44.673Z",
+    "passed": 2258,
+    "total": 2258,
+    "merge": "310eecd0b124bd3bfdb0b6bb6ce613138e25646f",
+    "required_ci": 46880296975,
+    "pages": 46881987224,
+    "content_sha256": "c7b733c1088a7c41d0c81e3444bf86c70fec3513d89b122153d799040e09f4e9"
+  },
+  "values_sha256": "ae40383b20165252bc8b932eaf8cb2579536773a6d72a990361a6659ce8bc1a8"
+}
