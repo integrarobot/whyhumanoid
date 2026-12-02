@@ -1370,12 +1370,13 @@
       `<h3>Brief${o.submitted ? ' (submitted, form ' + esc(o.form_version || '') + ')' : ' (draft, not submitted)'}</h3><dl class="db-kv">${allFields(form).filter((f) => answered(f, values[f.id])).map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : values[f.id])}</dd>`).join('') || '<dd>No answers yet.</dd>'}</dl>` +
       `<h3>Work</h3><label>Note <textarea id="ops-note" rows="3" maxlength="2000">${esc(o.operator_note || '')}</textarea></label><div class="row">` +
       (o.status === 'awaiting_report' ? '<button class="btn ghost" data-st="in_progress" type="button">Start work</button> ' : '') +
-      (['awaiting_report', 'in_progress'].includes(o.status) ? '<button class="btn" data-st="delivered" type="button">Record delivery (PDF emailed)</button> ' : '') +
-      '<button class="btn ghost" data-st="note" type="button">Save note</button></div><p class="lbl">Recording delivery needs a note (when and to which address the PDF was emailed). It does not send anything.</p>' +
+      (['awaiting_report', 'in_progress'].includes(o.status) && o.service !== 'humanoid-adoption-assessment' ? '<button class="btn" data-st="delivered" type="button">Record delivery (PDF emailed)</button> ' : '') +
+      '<button class="btn ghost" data-st="note" type="button">Save note</button></div>' +
+      (o.service === 'humanoid-adoption-assessment' ? `<p class="lbl">This diagnostic is delivered as the PDF together with the buyer's Deployment Planner, in one step: <a href="#ops/planner/${esc(o.id)}">Planner and professional release</a>.</p>` : '<p class="lbl">Recording delivery needs a note (when and to which address the PDF was emailed). It does not send anything.</p>') +
       `<h3>Emails</h3><ul class="ord-list">${o.outbox.map((m) => `<li>${esc(m.kind)} → ${esc(m.to_email)} <span class="state ${m.status === 'sent' ? 'ok' : 'bad'}">${esc(m.status)}</span> <span class="lbl">${m.attempts} attempt${m.attempts === 1 ? '' : 's'}${m.last_error ? ' · ' + esc(m.last_error) : ''}</span>${m.status === 'sent' ? '' : ` <button class="btn ghost ops-resend" type="button" data-id="${esc(m.id)}">Retry</button>`}</li>`).join('')}</ul>`;
     panel.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', async () => {
       const u = await opsAction(`/v1/ops/orders/${o.id}`, { method: 'POST', body: { status: b.dataset.st, note: $('ops-note').value } });
-      if (u.status !== 200) notice(u.data.error === 'delivery_note_required' ? 'Write the delivery note first (when and where the PDF was emailed).' : `Not saved (${u.data.error || 'error'}).`, true);
+      if (u.status !== 200) notice(u.data.error === 'delivery_note_required' ? 'Write the delivery note first (when and where the PDF was emailed).' : u.data.error === 'use_planner_release' ? 'Deliver this diagnostic from its Planner and professional release.' : `Not saved (${u.data.error || 'error'}).`, true);
       showOps(o.id);
     }));
     panel.querySelectorAll('.ops-resend').forEach((b) => b.addEventListener('click', async () => { await opsAction('/v1/ops/outbox/retry', { method: 'POST', body: { ids: [b.dataset.id] } }); showOps(o.id); }));
@@ -1415,9 +1416,16 @@
   const plGuard = (caseId) => { const tok = viewToken; return () => viewToken === tok && parseHash()?.view === 'planner' && parseHash()?.id === caseId; };
   async function plLoad(id, guard) {
     const cs = plCase(id);
-    await cs.queue; // this case's own writes land before it is read back
-    const r = await api(`/v1/planner/cases/${encodeURIComponent(id)}`);
-    r.applied = r.status === 200 && (!guard || guard());
+    let r;
+    // A read that started before one of this client's writes and returned after it (older than the revision this
+    // client already holds) is never applied: the case is read again, so the newer records and revision survive.
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      await cs.queue; // this case's own writes land before it is read back
+      r = await api(`/v1/planner/cases/${encodeURIComponent(id)}`);
+      if (r.status !== 200 || cs.revision == null || r.data.case.revision >= cs.revision) break;
+      r.stale = true;
+    }
+    r.applied = r.status === 200 && !(cs.revision != null && r.data.case.revision < cs.revision) && (!guard || guard());
     if (r.applied) {
       // A stale "unsaved" or "saving" note never outlives the writes it was about.
       if (PL.id !== id || (!cs.failed.size && ![...PL.timers.keys()].some((k) => k.startsWith(id + ':')))) PL.saveText = cs.failed.size ? PL.saveText : null;

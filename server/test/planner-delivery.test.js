@@ -315,3 +315,58 @@ test('two operators creating the case of the same order at once: one case, one r
     if (path === 'request') assert.equal((await ctx.db.prepare('SELECT case_id FROM report_requests').first()).case_id, winner);
   }
 });
+
+test('the PDF-only delivery record cannot deliver an integration diagnostic; diversification and thesis records still work', async () => {
+  // A diagnostic bought from a Planner case.
+  const { ctx, o, op, orderId } = await purchased('bypass@example.com');
+  const old = (body) => ops(ctx, op, 'POST', `/v1/ops/orders/${orderId}`, body);
+  let r = await old({ status: 'delivered', note: 'Synthetic PDF email record' });
+  assert.equal(r.status, 409);
+  assert.deepEqual(await r.json(), { error: 'use_planner_release', path: `#ops/planner/${orderId}` });
+  assert.equal((await old({ status: 'in_progress', note: 'Started' })).status, 200, 'work states and notes still work');
+  assert.equal((await old({ status: 'note', note: 'Analyst note' })).status, 200);
+  assert.equal((await orderRow(ctx, orderId)).status, 'in_progress');
+  assert.equal(Number((await ctx.db.prepare('SELECT COUNT(*) AS n FROM planner_releases').first()).n), 0);
+  assert.equal((await ctx.db.prepare('SELECT status FROM planner_entitlements WHERE order_id = ?').bind(orderId).first()).status, 'pending');
+  // The bundle delivery remains the way to deliver it.
+  const rel = await attachPdf(ctx, op, await draftRelease(ctx, op, orderId));
+  assert.equal((await deliver(ctx, op, rel)).status, 200);
+  assert.equal((await getCase(ctx, o)).body.planner.status, 'active');
+
+  // A paid request that did not start in the Planner: refused the same way.
+  const buyer = await signIn(ctx, 'not-from-planner@example.com');
+  const { intakeQuestionnaireFor } = await import('../src/orders/questionnaire.js');
+  const answers = Object.fromEntries(intakeQuestionnaireFor('humanoid-adoption-assessment').fields.filter((f) => f.required).map((f) => [f.id, f.kind === 'ack' ? true : f.kind === 'select' ? f.options[0][0] : f.kind === 'tasks' ? ['A synthetic task'] : 'Unknown']));
+  const req = (await (await ctx.call('POST', '/v1/reports/requests', { token: buyer.session, body: { service: 'humanoid-adoption-assessment' } })).json()).request;
+  await ctx.call('POST', `/v1/reports/requests/${req.id}/submit`, { token: buyer.session, body: { answers } });
+  await ops(ctx, op, 'POST', `/v1/ops/requests/${req.id}/review`, { action: 'approve', sufficient: true, revision: 1 });
+  const pay = await (await ctx.call('POST', '/v1/reports/orders', { token: buyer.session, body: { service: 'humanoid-adoption-assessment', request_id: req.id } })).json();
+  const s = [...ctx.reportSessions.values()].find((x) => x.metadata.wh_order_id === pay.order_id);
+  await sendWebhook(ctx, { id: 'evt_bypass_outside', object: 'event', type: 'checkout.session.completed', created: T0, livemode: false, data: { object: { ...s, status: 'complete', payment_status: 'paid', payment_intent: 'pi_b' } } });
+  r = await ops(ctx, op, 'POST', `/v1/ops/orders/${pay.order_id}`, { status: 'delivered', note: 'Synthetic PDF email record' });
+  assert.equal(r.status, 409);
+  assert.equal((await r.json()).error, 'use_planner_release');
+  assert.equal((await orderRow(ctx, pay.order_id)).status, 'awaiting_report');
+
+  // An already delivered historical diagnostic order stays exactly as it is.
+  await ctx.db.prepare(`INSERT INTO report_orders (id, account_id, service, status, mode, price_id, amount, currency, created_at, paid_at, submitted_json, submitted_at, due_at, delivered_at, delivery_note, updated_at)
+      VALUES ('ord_history_fixture', ?, 'humanoid-adoption-assessment', 'delivered', 'test', 'price_report_integration_fixture', 100000, 'usd', ?, ?, '{}', ?, ?, ?, 'PDF emailed (historical record)', ?)`)
+    .bind(buyer.accountId, T0 - 9e5, T0 - 9e5, T0 - 8e5, T0 - 7e5, T0 - 7e5, T0 - 7e5).run();
+  const before = { ...(await ctx.db.prepare("SELECT * FROM report_orders WHERE id = 'ord_history_fixture'").first()) };
+  assert.equal((await ops(ctx, op, 'POST', '/v1/ops/orders/ord_history_fixture', { status: 'delivered', note: 'Again' })).status, 409);
+  assert.deepEqual({ ...(await ctx.db.prepare("SELECT * FROM report_orders WHERE id = 'ord_history_fixture'").first()) }, before);
+});
+
+test('the investment thesis keeps its PDF-only delivery record', async () => {
+  const service = 'investment-thesis';
+  const ctx = await setup({ investmentThesisCheckoutEnabled: true, reportPriceIds: { 'humanoid-adoption-assessment': 'price_report_integration_fixture', 'component-manufacturing-study': 'price_report_diversification_fixture', [service]: 'price_thesis_fixture' } });
+  const buyer = await signIn(ctx, 'thesis@example.com');
+  const created = await (await ctx.call('POST', '/v1/reports/orders', { token: buyer.session, body: { service } })).json();
+  const s = [...ctx.reportSessions.values()].find((x) => x.metadata.wh_order_id === created.order_id);
+  await sendWebhook(ctx, { id: 'evt_thesis_paid', object: 'event', type: 'checkout.session.completed', created: T0, livemode: false, data: { object: { ...s, status: 'complete', payment_status: 'paid', payment_intent: 'pi_t' } } });
+  await ctx.call('POST', `/v1/reports/orders/${created.order_id}/submit`, { token: buyer.session, body: { answers: { company_name: 'Example Listed Co (fictional)', security: 'NASDAQ:EXMP', report_language: 'en', acknowledgement: true } } });
+  const op = (await operatorSignIn(ctx)).session;
+  const r = await ops(ctx, op, 'POST', `/v1/ops/orders/${created.order_id}`, { status: 'delivered', note: 'PDF emailed (synthetic)' });
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).order.status, 'delivered');
+});

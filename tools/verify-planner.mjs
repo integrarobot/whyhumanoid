@@ -6,7 +6,7 @@
 // persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
 // conflict between two windows is shown and nothing is overwritten; a late refresh keeps what is being typed; a failed
 // save keeps a working Retry; a delayed save of one case never lands in another
-// case after navigating; a late read of one case never becomes the active case (tab entry and editor refresh); locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
+// case after navigating; a late same-case read never rolls the case back; a late read of one case never becomes the active case (tab entry and editor refresh); locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
 // and delivers both outputs; no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -139,6 +139,40 @@ try {
   await page.keyboard.type(' and after');
   check((await page.inputValue('form[data-add="action"] input[name="title"]')) === 'Typed during the refresh and after', 'typing continues after the refresh');
   await page.fill('form[data-add="action"] input[name="title"]', '');
+
+  // A same-case read that started before a write of this window and returns after it never rolls the case back: the
+  // newer record stays on screen and the next save is accepted (no false conflict).
+  {
+    let releaseRead;
+    const heldRead = new Promise((r) => { releaseRead = r; });
+    let armedRead = false;
+    const pattern = `**/v1/planner/cases/${A.caseId}`;
+    // The server answers at once (the state before the write); the answer reaches the page only later.
+    await page.route(pattern, async (route) => {
+      if (route.request().method() === 'GET' && armedRead) { armedRead = false; const response = await route.fetch(); await heldRead; await route.fulfill({ response }); return; }
+      await route.continue();
+    });
+    await page.click('.pl-table .pl-title >> nth=0');
+    await page.waitForSelector('dialog.pl-dlg[open]');
+    armedRead = true;
+    await page.click('dialog.pl-dlg .db-dlg-foot [data-close]');
+    await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await page.fill('form[data-add="action"] input[name="title"]', 'Added while a read was pending');
+    await page.press('form[data-add="action"] input[name="title"]', 'Enter');
+    await page.waitForSelector('dialog.pl-dlg[open]');
+    // The older answer arrives while the new action's editor is open; then the user keeps editing.
+    releaseRead();
+    await page.waitForTimeout(900);
+    await page.unroute(pattern);
+    check((await page.locator('.pl-table .pl-title', { hasText: 'Added while a read was pending' }).count()) === 1, 'a late same-case read keeps the newer record on screen');
+    await page.fill('dialog.pl-dlg [name="details"]', 'Edited after the late read');
+    await page.waitForFunction(() => /saved|Not saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
+    check((await page.locator('#pl-conflict').count()) === 0, 'the next save after a late read is not a false conflict');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await page.waitForTimeout(400);
+    check((await apiCase(A.caseId)).items.find((i) => i.data.title === 'Added while a read was pending')?.data.details === 'Edited after the late read', 'the next save after a late read is stored');
+  }
 
   // A persistent server error: the change stays visible with Retry after the editor closes, and is stored on Retry.
   const target = (await apiCase(A.caseId)).items.find((i) => i.kind === 'action' && i.data.title === 'Agree the pilot measures');

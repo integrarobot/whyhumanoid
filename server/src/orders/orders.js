@@ -399,6 +399,9 @@ export async function operatorUpdate(db, orderId, { status, note }, now) {
     if (row.status !== 'awaiting_report') throw new HttpError(409, 'not_awaiting_report');
     await db.prepare("UPDATE report_orders SET status = 'in_progress', started_at = ?, operator_note = COALESCE(?, operator_note), updated_at = ? WHERE id = ?").bind(now, text, now, orderId).run();
   } else if (status === 'delivered') {
+    // The Robot integration diagnostic is delivered only as the PDF together with the populated Deployment Planner, in
+    // one step of the release flow (server/src/planner/release.js); never by this PDF-only record.
+    if (row.service === 'humanoid-adoption-assessment') throw Object.assign(new HttpError(409, 'use_planner_release'), { body: { path: `#ops/planner/${orderId}` } });
     if (!['awaiting_report', 'in_progress'].includes(row.status)) throw new HttpError(409, 'not_submitted');
     if (!text) throw new HttpError(400, 'delivery_note_required');
     await db.prepare("UPDATE report_orders SET status = 'delivered', delivered_at = ?, delivery_note = ?, updated_at = ? WHERE id = ?").bind(now, text, now, orderId).run();
