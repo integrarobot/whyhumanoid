@@ -1396,6 +1396,32 @@
   const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed.size > 0);
   const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
   const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export']);
+  // Section icons (outline, decorative: the text label always shows) and the one-line purpose of each section.
+  const plIco = (d) => `<svg class="pl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+  const PL_ICONS = {
+    overview: plIco('<path d="M3 14a9 9 0 0 1 18 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.5"/><path d="M5 19h14"/>'),
+    context: plIco('<path d="M4 21V7l6-3v17"/><path d="M10 9h10v12"/><path d="M3 21h18"/><path d="M7 10v.01M7 14v.01M14 13h2M14 17h2"/>'),
+    tasks: plIco('<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/>'),
+    requirements: plIco('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    diagnostic: plIco('<path d="M13 3H6v18h6"/><path d="M13 3l5 5v3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M18.7 18.7L21 21"/>'),
+    plan: plIco('<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16"/><path d="M5.5 8h1.5M11 8h2M17 8h1.5M11 12h2"/>'),
+    options: plIco('<path d="M12 4v16M8 20h8"/><path d="M5 8h14"/><path d="M5 8l-3 6h6zM19 8l-3 6h6z"/>'),
+    pilot: plIco('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'),
+    history: plIco('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/>'),
+    export: plIco('<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>'),
+  };
+  const PL_INTRO = {
+    overview: 'Where the project stands: its objective and phase, progress on the actions, what is overdue or blocked, and the latest changes.',
+    context: 'Your operating environment: how and where the work happens and the systems and automation already in use, including none. The diagnostic starts from this information.',
+    tasks: 'The work you are considering for robots: what is done today and what counts as an accepted result.',
+    requirements: 'The conditions any solution must meet, mandatory or preferred, with their source, the evidence and what is still unknown.',
+    diagnostic: 'The Robot integration diagnostic: we first review whether your information is sufficient, then deliver a professional PDF together with this plan, populated from the same release.',
+    plan: 'The actions and milestones that move the project forward, each with an owner, a due date and a status, in list, board or timeline view.',
+    options: 'The alternatives and providers under consideration, their quotes and the assumptions behind your cost scenarios. Nothing is ranked or scored.',
+    pilot: 'The first pilot: its scope, measures and acceptance criteria, the results your team declares, and the decisions taken.',
+    history: 'The professional diagnosis exactly as it was issued, kept apart from the working changes your team has made since.',
+    export: 'Downloads of this case, and read-only access for your agents that you grant explicitly and can revoke at any time.',
+  };
   const PL_PHASE = { exploring: 'Exploring', diagnostic_requested: 'Diagnostic requested', diagnostic_in_progress: 'Diagnostic in preparation', planning: 'Planning', pilot: 'Pilot', scaling: 'Scaling', paused: 'Paused' };
   const PL_COLUMNS = [['todo', 'To do'], ['in_progress', 'In progress'], ['blocked', 'Blocked'], ['done', 'Done']];
   const PL_ORIGIN = { professional: 'From the diagnosis', operator: 'From our analyst', owner: 'Added by your team' };
@@ -1795,14 +1821,14 @@
   async function plRenderTab() {
     const v = PL.view, c = v.case, tab = PL.tab, id = PL.id, tok = viewToken;
     const open = v.planner.active;
-    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('')}</nav>`;
-    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
+    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
+    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(PL_INTRO[tab] || PL_INTRO.overview)}</p></div></div><p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
     if (PL_ENTITLED.has(tab) && !open) body = plLocked(tab);
     else if (tab === 'context') body = plContextHtml();
-    else if (tab === 'tasks') body = `<h3>Tasks</h3><p>Any work you are considering, whatever the sector: describe what is done today, what counts as accepted, how often and how much it varies. Unknown values are fine. Mark up to three as in scope for the diagnostic.</p>${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
-    else if (tab === 'requirements') body = `<h3>Requirements</h3><p>Mandatory or preferred conditions, where they come from, the evidence and what is still unknown. An unknown limits a conclusion; it never stops you planning.</p>${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
+    else if (tab === 'tasks') body = `<p>Any work you are considering, whatever the sector: describe what is done today, what counts as accepted, how often and how much it varies. Unknown values are fine. Mark up to three as in scope for the diagnostic.</p>${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
+    else if (tab === 'requirements') body = `<p>Mandatory or preferred conditions, where they come from, the evidence and what is still unknown. An unknown limits a conclusion; it never stops you planning.</p>${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
     else if (tab === 'diagnostic') body = await plDiagnosticHtml();
     else if (tab === 'plan') body = plPlanHtml();
     else if (tab === 'options') body = `<h3>Options</h3><p>Approaches and providers from the diagnosis and any you add. They are not ranked and carry no fit score; a cost value is shown with what it covers, its basis and date.</p>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Scenarios based on your inputs with the shared economics calculator. Not measured ROI. A supplier charge is not the whole cost to your company, and released hours are not cash savings by themselves.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
@@ -1865,7 +1891,7 @@
     const ctx = PL.view.case.context || {};
     const groups = new Map();
     for (const f of PL.model.context_fields) { const k = f.section || 'Company'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
-    return `<h3>Company and operating context</h3><p>The same information the Robot integration diagnostic starts from: one place, no second form. Any sector, size or level of automation, including none. Estimates, ranges and “Unknown” are valid answers; write in English or Spanish. Use roles, not names, and leave out personal data and third parties' confidential information.</p><form id="q-form" class="pl-ctx" novalidate>${[...groups].map(([name, fields]) => `<section class="panel"><h4>${esc(name)}</h4>${fields.map((f) => fieldHtml(f, ctx[f.id], {}) + (f.extra ? fieldHtml(f.extra, ctx[f.extra.id], {}) : '')).join('')}</section>`).join('')}</form>`;
+    return `<p>The same information the Robot integration diagnostic starts from: one place, no second form. Any sector, size or level of automation, including none. Estimates, ranges and “Unknown” are valid answers; write in English or Spanish. Use roles, not names, and leave out personal data and third parties' confidential information.</p><form id="q-form" class="pl-ctx" novalidate>${[...groups].map(([name, fields]) => `<section class="panel"><h4>${esc(name)}</h4>${fields.map((f) => fieldHtml(f, ctx[f.id], {}) + (f.extra ? fieldHtml(f.extra, ctx[f.extra.id], {}) : '')).join('')}</section>`).join('')}</form>`;
   }
   async function plDiagnosticHtml() {
     const r = await api(`/v1/planner/cases/${PL.id}/diagnostic`);
@@ -1883,7 +1909,7 @@
     else if (q.status === 'approved') state_ = `<div class="notice">Your information was reviewed and approved. Pay US$1,000 once, with no subscription; the report deadline starts at confirmed payment. The approved scope is fixed: later edits here do not change it.</div><button class="btn" type="button" id="pl-diag-pay" data-request="${esc(q.id)}">Pay US$1,000 for this diagnostic</button>`;
     else state_ = `<p>${esc(human(q.status))}</p>`;
     const preview = q && ['draft', 'needs_information'].includes(q.status) ? `<details class="pl-preview"><summary>What will be sent (from this case)</summary>${form ? requestAnswers(form, d.derived) : ''}</details>` : q?.answers ? `<details class="pl-preview"><summary>What was submitted (revision ${q.revision})</summary>${form ? requestAnswers(form, q.answers) : ''}</details>` : '';
-    return `<h3>Robot integration diagnostic</h3>${steps}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
+    return `${steps}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
   }
   function plFilterItems(items) {
     const f = PL.filters, q = f.q.trim().toLowerCase();
