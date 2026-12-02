@@ -1,0 +1,77 @@
+{
+  "id": "WH-20261202-1847-edicion-02-12-publicada",
+  "tarea": "Fase 3 de la edición del 02/12/2026: resolver los bloqueos y publicar todo, con la sincronización de API y MCP",
+  "origen": "Encargo explícito de Javier, coordinado por Codex",
+  "fecha": "2026-12-02T18:47:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; Worker, cuota D1 y verificación independiente por Codex",
+  "cambios": [
+    "Nueve registros publicados en web, API y MCP: Software Pro-0 (Proception), Abstract y Lute-0 (Lute); Other Robots Ardan (Verne Robotics), Sunrise Robotics y TerraFirma; Humanoids XPENG Next-Gen IRON (disponibilidad y aviso de generación); Deployments, los casos de Neuromeka y de PIA Automation con Siemens, solo con sus campos públicos fuera de la suscripción. También las 18 noticias y el artículo del Blog.",
+    "Bloqueo de CI de PR451: los eventos pull_request dejaron de lanzar CI. Se añadió workflow_dispatch a ci.yml en PR452, sin quitar ningún job ni comprobación y sin ampliar permisos; la comprobación append-only usa origin/main como base. El primer CI que sí corrió falló por dos derivados desfasados (atlas de Integrators, con Cosmicbrain de la posición 35 a la 36, y COVERAGE.md), regenerados en f0929207.",
+    "Bloqueo de importación: PR452 añade el ámbito newsletter-catalogue (Humanoids, Software, Other Robots heredado y el grafo de Deployments, sin Components), así que no hizo falta una importación completa, que habría borrado CMP-TAC-005.",
+    "Una sola importación real acotada en producción (run 46934164942, imp_goFvNRZXDfoqI1Pf, instantánea 2026-12-02T17:40:37.000Z): 6 altas de directorio, 2 de Deployments, 4 cambios en Humanoids (IRON y valoraciones vivas) y 0 bajas.",
+    "state.json: edición del 02/12 procesada y handoff publicado. Samsung y Walker S3 siguen en known_pending. Los cierres bloqueados WH-20261202-1516-maestro-newsletter-escrito-publicacion-p y WH-20261202-1738-newsletter-lista-actions-pendiente se conservan como histórico."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR452 (soporte de importación y CI manual)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/452"
+    },
+    {
+      "etiqueta": "PR451 (contenido)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/451"
+    },
+    {
+      "etiqueta": "CI de PR451, cabeza 5782e876b",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46933307943"
+    },
+    {
+      "etiqueta": "CI de PR452, cabeza f5e0838e1",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46932681105"
+    },
+    {
+      "etiqueta": "Pages de main b7afd1e42",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46933988643"
+    },
+    {
+      "etiqueta": "Simulación newsletter-catalogue en producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46934079483"
+    },
+    {
+      "etiqueta": "Importación real en producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46934164942"
+    },
+    {
+      "etiqueta": "Edición del 02/12/2026",
+      "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta"
+    },
+    {
+      "etiqueta": "Software",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    }
+  ],
+  "despliegue": [
+    "PR452: cabeza revisada f5e0838e1, CI 46932681105 en verde, fusión 176c2a76e; CI de main 46933281731 y Pages 46933252359 en verde.",
+    "PR451: cabeza revisada 5782e876b, CI 46933307943 en verde, fusión b7afd1e42; CI de main 46933991560 y Pages 46933988643 en verde.",
+    "Worker desplegado por Codex desde 176c2a76e, con bundles PROD da38912c… y TEST ddc0226c…, que reprodujimos los dos. TEST: versión 570eb6b9, despliegue fa0d3135. PROD: versión e89fd99b, despliegue 6b414581. Se conservan bindings, secretos heredados, runtime, ajustes y cron.",
+    "D1: 577 de 100.000 filas escritas en la cuenta a las 17:37:06 UTC, con la cola vacía. Simulación 46934079483: HTTP 200 y 8.986 filas estimadas. Importación real 46934164942: HTTP 200, relaciones ok, búsqueda con 1.298 documentos actualizados y 0 borrados. Después, 6.414 filas a las 17:42:49 UTC (lectura de Codex)."
+  ],
+  "verificaciones": [
+    "Relectura del maestro (14:42:29 UTC): 21 celdas del plan sin diferencias y 81 vecinas intactas. Fuera del plan solo cambian Components, las ofertas e Investment (valores vivos), todo fuera del alcance de la importación.",
+    "Normalización local de las dos exportaciones: los 130 cambios de Software y los 413 de Other Robots son solo de orden; los datos nuevos son las 6 altas, IRON y la valoración de Tesla. Coincide con la simulación.",
+    "Pruebas locales: los 28 pasos rápidos de CI, 426 pruebas del backend y los pasos de navegador de CI.",
+    "MCP de producción (Claude): los 9 registros con los valores del plan; totales de Software 139, Other Robots 558, Deployments 232 y Components 77, con CMP-TAC-005; la búsqueda encuentra Lute-0 y TerraFirma.",
+    "Verificación independiente de Codex: en web, API y MCP, 99 campos de las novedades sin diferencias; los 77 Components (2.524 valores en web y API, 1.262 campos en MCP); las 18 noticias y el Blog con HTTP 200, cuerpos y enlaces íntegros; Chrome a 1366 y 390 px, con Lute-0 en /app/#search y sin desbordamiento."
+  ],
+  "pendientes": [
+    "No se ha comprobado con una sesión real de suscriptor.",
+    "Samsung (CES 2027) y UBTECH Walker S3 siguen en known_pending, a la espera de una fuente oficial; ya figuran como noticias.",
+    "La simulación en TEST de Codex (46933384775) falló antes de llegar al Worker por la condición de identidad de Google para el entorno de prueba. No hubo escrituras; no bloquea la publicación."
+  ],
+  "siguiente_accion": "Javier confirma la recepción. La próxima edición la procesa la tarea programada del miércoles; Codex revisa a diario Samsung y Walker S3."
+}

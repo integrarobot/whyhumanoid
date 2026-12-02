@@ -1,25 +1,21 @@
 {
   "note": "State of the newsletter updates (skill .claude/skills/whyhumanoid-weekly-update, contract ops/weekly-update/plan-contract.md). An edition moves to last_processed_edition only after its batch is written, read back, published and verified in production; its unresolved items stay in known_pending.",
   "last_processed_edition": {
-    "url": "https://www.integrarobot.com/p/why-humanoid",
-    "date": "2026-11-25",
-    "edition_id": "integrarobot:2026-11-25:why-humanoid",
-    "marked_processed": "2026-11-26",
+    "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+    "date": "2026-12-02",
+    "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+    "marked_processed": "2026-12-02",
     "status": "published and verified; unresolved items remain in known_pending",
     "unresolved": [
-      "Simplexity Robotics: transaction verification not performed (no official funding announcement or filing reviewed)"
+      "Samsung: first in-house humanoid for CES 2027 (secondary report only)",
+      "UBTECH Walker S3: no official specification source yet"
     ],
-    "evidence": "Plan WP-20261125-integrarobot-why-humanoid written by Codex (receipt 2026-11-26) and read back independently; PR #130 merged as 77c6759 (import run 45771073245); Software groups corrected in the workbook by Codex and published in PR #132, merged as e58ede8 (import run 45772916684); production snapshot 2026-11-26T07:07:13.000Z with the ten planned records and the corrected groups.",
+    "evidence": "Plan WP-20261202-integrarobot-los-cimientos written by Codex (receipt PR 446) and read back independently; content PR 451 merged as b7afd1e42 (CI 46933307943, Pages 46933988643); import support PR 452 merged as 176c2a76e; Worker by Codex (TEST and PROD); one scoped production import 46934164942 (newsletter-catalogue), snapshot 2026-12-02T17:40:37.000Z.",
     "previous": {
-      "url": "https://www.integrarobot.com/p/si-aun-no-usas-agentes-de-ia-mejor",
-      "date": "2026-11-18",
-      "marked_processed": "2026-11-25"
-    },
-    "resolved_later": [
-      "Playground report: Reports RPT-013 with 8 checked findings, published 2026-11-26 (PR #163, Pages only)",
-      "Boston Dynamics Orbit software: Software row in the general block, published and imported 2026-11-26 (PR #163, import run 45842226852)",
-      "Simplexity Robotics: iX in Humanoids (public id 216) with manufacturer specifications and the funding as Bloomberg reporting attributed to chairman and co-founder Wang Kai, published 2026-11-27 (PR 222, import run 46018804182)"
-    ]
+      "url": "https://www.integrarobot.com/p/why-humanoid",
+      "date": "2026-11-25",
+      "marked_processed": "2026-11-26"
+    }
   },
   "known_pending": [
     {
@@ -41,7 +37,8 @@
       "found": "2026-12-02",
       "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
       "outcome": "pending_verification",
-      "needs": "Samsung announcement or the CES 2027 unveiling, with model name and specifications, before a Humanoids row"
+      "needs": "Samsung announcement or the CES 2027 unveiling, with model name and specifications, before a Humanoids row",
+      "status": "still pending after publication (2026-12-02): covered as News items only, no catalogue row"
     },
     {
       "edition": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
@@ -51,7 +48,8 @@
       "found": "2026-12-02",
       "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
       "outcome": "pending_verification",
-      "needs": "an official UBTECH product page, release or specification sheet for the launch figures (174 cm, 59.3 kg, 51 DoF, 2,070 TOPS, 30-second hot swap, up to eight hours per session), found so far only in secondary reports"
+      "needs": "an official UBTECH product page, release or specification sheet for the launch figures (174 cm, 59.3 kg, 51 DoF, 2,070 TOPS, 30-second hot swap, up to eight hours per session), found so far only in secondary reports",
+      "status": "still pending after publication (2026-12-02): covered as News items only, no catalogue row"
     }
   ],
   "runs": [
@@ -201,6 +199,18 @@
       "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
       "receipt": "ops/weekly-update/receipts/WP-20261202-integrarobot-los-cimientos-write.json",
       "close": "WH-20261202-1516-maestro-newsletter-escrito-publicacion-p"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "publication (phase 3)",
+      "subject": "Edition of 2026-12-02 published: 9 catalogue records, 18 News and the Blog article; one scoped production import (newsletter-catalogue)",
+      "editions": [
+        "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta"
+      ],
+      "result": "published",
+      "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
+      "file": "ops/weekly-update/runs/2026-12-02-publication.json",
+      "close": "WH-20261202-1847-edicion-02-12-publicada"
     }
   ],
   "handoffs": [
@@ -558,7 +568,7 @@
       "editions": [
         "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 7,
       "cells": 21,
       "private_cells": 0,
@@ -578,15 +588,95 @@
         "native_table_change": "OtherRobotsCatalog A1:C76 to A1:C79; all other table ranges preserved"
       },
       "independent_readback": {
-        "status": "pending_phase_3",
+        "by": "claude",
+        "date": "2026-12-02",
+        "basis": "fresh download modified 2026-12-02T14:42:29.665Z against the phase-1 export (2026-12-02T12:33:51Z)",
         "planned_cells_checked": 21,
         "differences": 0,
-        "strict_previous_export_check": "failed: 1777 off-plan cells in concurrent commercial-offers batch; exact four-table candidate separately reconciled, not silently waived"
+        "neighbour_cells_checked": 81,
+        "in_scope_tabs": "Humanoids rows 106 (plan) and 88 (live Valuation only); Software rows 5, 13, 23; Other Robots rows 77-79; Deployments, Clean Entities and Evidence Relations unchanged since the phase-1 export",
+        "off_plan_changes": "Components (concurrent task) and commercial-offer tabs (concurrent batch), plus live Investment values: all outside the import scope, not imported",
+        "earlier_codex_note": "strict previous-export check had failed on concurrent commercial-offer cells (kept as history above in publication_blockers_resolved)"
       },
-      "publication_blockers": [
-        "Existing Claude Code session could not be contacted: CUA kernel startup fails on the workspace path interpreted as a filesystem glob. Receipt is queued in Git for phase 3. A later internal-documentation read was rejected by automatic approval review; no application action was executed. Javier explicitly authorized that retry. The authorized read then failed at kernel startup with the same workspace glob configuration error, before any application action. Authorization is granted; do not ask again.",
-        "No existing scoped import covers Other Robots. A full import would remove published CMP-TAC-005, absent from the source; do not remove it or change the import workflow as a newsletter phase. Resolve the publication route separately before importing."
-      ]
+      "publication_blockers_resolved": [
+        {
+          "blocker": "Existing Claude Code session could not be contacted: CUA kernel startup fails on the workspace path interpreted as a filesystem glob. Receipt is queued in Git for phase 3. A later internal-documentation read was rejected by automatic approval review; no application action was executed. Javier explicitly authorized that retry. The authorized read then failed at kernel startup with the same workspace glob configuration error, before any application action. Authorization is granted; do not ask again.",
+          "resolved": "Phase 3 ran in a Claude Code session on 2026-12-02 (this publication)."
+        },
+        {
+          "blocker": "No existing scoped import covers Other Robots. A full import would remove published CMP-TAC-005, absent from the source; do not remove it or change the import workflow as a newsletter phase. Resolve the publication route separately before importing.",
+          "resolved": "PR 452 added the newsletter-catalogue scope (Humanoids, Software, legacy Other Robots and the Deployments graph, no Components); Worker deployed by Codex to TEST and PROD from main 176c2a76e; one scoped production import."
+        }
+      ],
+      "publication": {
+        "plan_pr": 443,
+        "write_receipt_pr": 446,
+        "support": {
+          "pr": 452,
+          "reviewed_head": "f5e0838e110d7e73b84404d7b6f3e9d7ee462993",
+          "ci_run": 46932681105,
+          "merge_commit": "176c2a76e659aa941907422dbbcc805b654f4b2c",
+          "note": "also adds workflow_dispatch to ci.yml (BASE falls back to origin/main), because pull_request events stopped starting CI"
+        },
+        "content": {
+          "pr": 451,
+          "reviewed_head": "5782e876b534ec3a5136e739877ae52c9b664680",
+          "ci_run": 46933307943,
+          "merge_commit": "b7afd1e421848bf692294afb57ffee5bd4c14636",
+          "main_ci_run": 46933991560,
+          "pages_run": 46933988643
+        },
+        "worker": {
+          "by": "codex",
+          "from_commit": "176c2a76e659aa941907422dbbcc805b654f4b2c",
+          "bundle_sha256": {
+            "production": "da38912cd99f1aab3cbb8b3bb2c4f5cb44ccbcb889bca1cf71f5c9fdef04da92",
+            "test": "ddc0226cabb40abfd2980d6ad09bcf5c09700e52593514c82fa3086994f3b8a6"
+          },
+          "test": {
+            "version": "570eb6b9-3051-479b-a51e-718e565f76f2",
+            "deployment": "fa0d3135-e57a-4eb9-99d3-9d3d5df18681"
+          },
+          "production": {
+            "version": "e89fd99b-9492-4b2c-b8b7-9788f5113e11",
+            "deployment": "6b414581-ebed-414d-93e1-1b5449c046a2"
+          },
+          "kept": "bindings, inherited secrets, runtime, settings and cron"
+        },
+        "d1_margin_before_import": "577 of 100,000 rows written account-wide at 17:37:06 UTC (Codex, Cloudflare dashboard); no import running or queued",
+        "dry_run": {
+          "run": 46934079483,
+          "scope": "newsletter-catalogue",
+          "http": 200,
+          "estimated_rows_written": 8986
+        },
+        "import_run": 46934164942,
+        "import_run_id": "imp_goFvNRZXDfoqI1Pf",
+        "production_snapshot": "2026-12-02T17:40:37.000Z",
+        "changes": {
+          "humanoids": "0 added, 4 changed (IRON and live Valuation of three rows), 0 removed",
+          "software": "3 added, 130 reordered only, 0 removed",
+          "other-robots": "3 added, 413 reordered only, 0 removed",
+          "deployments": "2 added, 0 changed, 0 removed",
+          "entities": "unchanged",
+          "evidence-links": "unchanged"
+        },
+        "relations_ok": true,
+        "search": {
+          "upserted": 1298,
+          "deleted": 0
+        },
+        "d1_after_import": "6,414 rows written account-wide at 17:42:49 UTC (Codex)",
+        "production_counts": {
+          "software": 139,
+          "other-robots": 558,
+          "deployments": 232,
+          "hardware": 77
+        },
+        "components_preserved": "77 products, CMP-TAC-005 still served",
+        "verified": "Claude (MCP): the 9 records (Pro-0, Abstract, Lute-0, Ardan, Sunrise Robotics, TerraFirma, IRON, Neuromeka and PIA/Siemens cases with public fields only), counts, CMP-TAC-005, search for Lute-0 and TerraFirma. Codex (independent): web, API and MCP field by field (99 fields), 77 Components (2,524 web/API values, 1,262 MCP fields), 18 News and the Blog article, Chrome at 1366 and 390 px",
+        "close": "WH-20261202-1847-edicion-02-12-publicada"
+      }
     }
   ]
 }

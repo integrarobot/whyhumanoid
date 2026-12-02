@@ -4,7 +4,7 @@
   "edition": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
   "plan_id": "WP-20261202-integrarobot-los-cimientos",
   "candidate_pr": 451,
-  "status": "candidate_pending_ci",
+  "status": "published",
   "source_readback": {
     "planned_cells": 21,
     "differences": 0,
@@ -48,5 +48,22 @@
     "Components snapshots retained including the product absent from the source.",
     "Existing workflow supports the Software, Humanoids and Deployments backend imports; three legacy Other Robots additions need separate import support.",
     "No processed or production-verified claim until actual publication checks."
-  ]
+  ],
+  "publication": {
+    "support_pr": 452,
+    "content_pr": 451,
+    "content_reviewed_head": "5782e876b534ec3a5136e739877ae52c9b664680",
+    "ci_run": 46933307943,
+    "merge_commit": "b7afd1e421848bf692294afb57ffee5bd4c14636",
+    "pages_run": 46933988643,
+    "worker": "TEST 570eb6b9, PROD e89fd99b (Codex, from 176c2a76e)",
+    "dry_run": 46934079483,
+    "import_run": 46934164942,
+    "import_run_id": "imp_goFvNRZXDfoqI1Pf",
+    "production_snapshot": "2026-12-02T17:40:37.000Z",
+    "d1": "577 before, 6,414 after (account-wide, Codex)",
+    "verified": "web, API, MCP and browser; see state.json handoff"
+  },
+  "ci_fix": "CI first ran on 2f23ee64c and failed: data/integrators/atlas.json (Cosmicbrain Software position 35 to 36) and ops/media/robots/COVERAGE.md were stale; regenerated in f0929207",
+  "close": "WH-20261202-1847-edicion-02-12-publicada"
 }
