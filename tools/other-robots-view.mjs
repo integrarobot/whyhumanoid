@@ -48,7 +48,8 @@ export const RESERVED_SLUGS = Object.freeze(['models', 'cases', 'providers', 'ar
 
 // The page model. registry: append-only slugs per OR id (tools/permalinks.json other_robot_atlas); legacy: legacy entry
 // pages ({path, name}); companyOfIntegrator: path -> name of the Integrators profile.
-export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorName = () => null } = {}) {
+// companyPaths: the company pages that exist (/companies/<slug>/); a maker association needs one of them.
+export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorName = () => null, companyPaths = new Set() } = {}) {
   const taken = new Set();
   const slugOf = (id, base) => {
     const prev = registry[id] ?? [];
@@ -83,6 +84,21 @@ export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorN
     providers: providers.filter((p) => p.families.includes(fid)),
     scenarios: scenarios.filter((s) => (s.related_ids ?? []).includes(fid) || (s.steps ?? []).some((st) => (st.actor?.kind === 'robot_family' && st.actor.ref === fid) || (st.actor?.kind === 'robot_model' && modelsById.get(st.actor.ref)?.families.includes(fid)))),
   });
+  // Maker associations (Javier, 2 Dec 2026): a company page lists the Other Robots models of a provider only when that
+  // provider's roles include manufacturer, it has exactly one reviewed related_page link to an existing company page,
+  // and its platforms name the models by id. Never from a maker name, an integrator's platform list or a website. A
+  // model claimed for two different companies is attributed to neither. Humanoid models stay with the Humanoids list.
+  const makerLinks = (pid) => [...new Set(snap.links.filter((l) => l.relation === 'related_page' && l.from_id === pid && /^\/companies\/[a-z0-9-]+\/$/.test(l.to_id_or_url ?? '')).map((l) => l.to_id_or_url))];
+  const claims = new Map();
+  for (const p of providers) {
+    if (!(p.roles ?? []).includes('manufacturer')) continue;
+    const to = makerLinks(p.provider_id);
+    if (to.length !== 1 || !companyPaths.has(to[0])) continue;
+    for (const id of p.platforms ?? []) { const x = modelsById.get(id); if (x && x.kind !== 'humanoid') (claims.get(id) ?? claims.set(id, new Set()).get(id)).add(to[0]); }
+  }
+  const makerOfModel = new Map([...claims].filter(([, set]) => set.size === 1).map(([id, set]) => [id, [...set][0]]));
+  m.makerCompanyOf = (id) => makerOfModel.get(id) ?? null;
+  m.makerModelsOf = (companyPath) => models.filter((x) => makerOfModel.get(x.model_id) === companyPath).sort((a, b) => a.name.localeCompare(b.name) || String(a.version ?? '').localeCompare(String(b.version ?? '')) || a.model_id.localeCompare(b.model_id));
   m.tasksOfProvider = (p) => [...new Set([...(p.tasks ?? []), ...(p.platforms ?? []).flatMap((id) => modelsById.get(id)?.tasks ?? [])])];
   m.tasks = shownTasks(snap);
   return m;
@@ -297,7 +313,7 @@ export function renderModelProfile(m, x, { asSection = false } = {}) {
   const providers = m.providersOfModel(x.model_id);
   const hr = x.humanoid_relationship ?? {};
   const kv = [
-    ['Manufacturer', esc(x.manufacturer)],
+    ['Manufacturer', m.makerCompanyOf?.(x.model_id) ? `<a href="${esc(m.makerCompanyOf(x.model_id))}">${esc(x.manufacturer)}</a> <span class="dim">(company page)</span>` : esc(x.manufacturer)],
     ['Version', x.version ? esc(x.version) : na('Not stated')],
     ['Families', list(x.families, (f) => `<a href="${OR_PATHS.family(f)}">${esc(FAMILIES[f])}</a>`)],
     ['Architecture', x.architecture ? esc(ARCHITECTURES[x.architecture]) : na()],
@@ -417,4 +433,13 @@ export function homeTasks(snap) {
     models: snap.models.filter((x) => x.tasks.includes(k)).length,
     cases: snap.cases.filter((c) => c.task === k).length,
   }));
+}
+
+// ---- Company page section (tools/build-pages.mjs companyPage): the Other Robots models of this maker, from the
+// reviewed association above, apart from its humanoids. Each card is the shared atlas record at its canonical address.
+export function renderMakerModels(m, companyPath, { humanoids = false } = {}) {
+  const xs = m?.makerModelsOf(companyPath) ?? [];
+  if (!xs.length) return '';
+  const card = (x) => `<li><a href="${esc(x.path)}"><b>${esc(x.name)}</b></a><span>${esc([x.version, x.architecture ? ARCHITECTURES[x.architecture] : null, list(x.families.map((f) => FAMILIES[f])), x.availability ? `${AVAILABILITY[x.availability]} (as the sources state it)` : 'Availability not established'].filter(Boolean).join(' · '))}</span></li>`;
+  return `<section id="other-robots-from-this-maker"><h2>Other robots from this maker</h2><p class="key">Models of the maker's reviewed provider record in <a href="${OR_PATH}">Other Robots</a>${humanoids ? ', separate from its humanoid robots. Listing them here does not mean they work with its humanoids' : ''}. Availability is as the sources state it, not stock or delivery.</p><ul class="cards">${xs.map(card).join('')}</ul></section>`;
 }

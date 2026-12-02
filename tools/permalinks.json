@@ -9052,6 +9052,39 @@
     ],
     "OR-M-MEARM-V3": [
       "mearm-v3"
+    ],
+    "OR-M-UNITREE-A1": [
+      "unitree-a1"
+    ],
+    "OR-M-UNITREE-ALIENGO": [
+      "unitree-aliengo"
+    ],
+    "OR-M-UNITREE-GO1": [
+      "unitree-go1"
+    ],
+    "OR-M-UNITREE-B1": [
+      "unitree-b1"
+    ],
+    "OR-M-UNITREE-A2": [
+      "unitree-a2"
+    ],
+    "OR-M-UNITREE-A2-W": [
+      "unitree-a2-w"
+    ],
+    "OR-M-UNITREE-AS2": [
+      "unitree-as2"
+    ],
+    "OR-M-UNITREE-AS2-W": [
+      "unitree-as2-w"
+    ],
+    "OR-M-UNITREE-B2-W": [
+      "unitree-b2-w"
+    ],
+    "OR-M-UNITREE-GO2-W": [
+      "unitree-go2-w"
+    ],
+    "OR-M-UNITREE-B2-EX": [
+      "unitree-b2-ex"
     ]
   },
   "other_robot_pages": [
@@ -9153,6 +9186,17 @@
     "/other-robots/models/keyi-loona-petbot/",
     "/other-robots/models/jetbot-nano-reference/",
     "/other-robots/models/mini-pupper-2/",
-    "/other-robots/models/mearm-v3/"
+    "/other-robots/models/mearm-v3/",
+    "/other-robots/models/unitree-a1/",
+    "/other-robots/models/unitree-aliengo/",
+    "/other-robots/models/unitree-go1/",
+    "/other-robots/models/unitree-b1/",
+    "/other-robots/models/unitree-a2/",
+    "/other-robots/models/unitree-a2-w/",
+    "/other-robots/models/unitree-as2/",
+    "/other-robots/models/unitree-as2-w/",
+    "/other-robots/models/unitree-b2-w/",
+    "/other-robots/models/unitree-go2-w/",
+    "/other-robots/models/unitree-b2-ex/"
   ]
 }

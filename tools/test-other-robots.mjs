@@ -361,3 +361,101 @@ test('built site: every legacy page shows exactly its explicitly related models;
     if (x.kind === 'legacy') assert.ok(!existsSync(new URL(`other-robots/models/${x.model_id.replace(/^OR-M-/, '').toLowerCase()}/index.html`, root)), `${x.model_id}: no second page`);
   }
 });
+
+// ---- Maker associations on company pages (Javier, 2 Dec 2026): manufacturer role + one reviewed related_page to an
+// existing company page + exact platform ids. Never a maker name, an integrator's platform list or an ambiguous link.
+test('maker association: only a manufacturer provider with one reviewed company link attributes its exact platforms', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { otherRobotsModel, renderMakerModels } = await import('./other-robots-view.mjs');
+  const real = JSON.parse(readFileSync(new URL('../data/other-robots/atlas.json', import.meta.url), 'utf8'));
+  const clone = () => JSON.parse(JSON.stringify(real));
+  const companies = new Set(['/companies/boston-dynamics/', '/companies/unitree/', '/companies/anybotics/', '/companies/acme/', '/companies/other/']);
+  const of = (snap, paths = companies) => otherRobotsModel(snap, { companyPaths: paths });
+  const ids = (m, c) => m.makerModelsOf(c).map((x) => x.model_id).sort();
+
+  // Real data: Boston Dynamics gets Spot and Stretch; Unitree exactly its provider's platforms, never Qmini.
+  const m = of(clone());
+  assert.deepEqual(ids(m, '/companies/boston-dynamics/'), ['OR-M-BD-SPOT', 'OR-M-BD-STRETCH']);
+  const unitree = real.providers.find((p) => p.provider_id === 'OR-P-UNITREE');
+  assert.deepEqual(ids(m, '/companies/unitree/'), [...unitree.platforms].sort());
+  assert.ok(!ids(m, '/companies/unitree/').includes('OR-M-UNITREE-QMINI'), 'Qmini is not in the maker selection');
+  assert.equal(m.makerCompanyOf('OR-M-UNITREE-QMINI'), null, 'Qmini: no maker link from its manufacturer name alone');
+  assert.equal(m.makerCompanyOf('OR-M-BD-SPOT'), '/companies/boston-dynamics/');
+  assert.equal(m.makerCompanyOf('OR-M-UNITREE-GO2-W'), '/companies/unitree/');
+  // Without the set of existing company pages nothing is attributed (unresolved company).
+  assert.deepEqual(ids(of(clone(), new Set()), '/companies/unitree/'), []);
+
+  // A provider that is not a manufacturer, with a reviewed company link, never attributes its platform list.
+  const integ = clone();
+  integ.providers.push({ ...unitree, provider_id: 'OR-P-SYNTH-INTEGRATOR', name: 'Synthetic integrator', roles: ['integrator', 'distributor'], platforms: ['OR-M-BD-SPOT', 'OR-M-UNITREE-QMINI'] });
+  integ.links.push({ ...real.links.find((l) => l.link_id === 'OR-L-UNITREE-MANUFACTURER-PAGE'), link_id: 'OR-L-SYNTH-1', from_id: 'OR-P-SYNTH-INTEGRATOR', to_id_or_url: '/companies/acme/' });
+  const mi = of(integ);
+  assert.deepEqual(ids(mi, '/companies/acme/'), [], 'integrator platforms are not attributed to its company');
+  assert.equal(mi.makerCompanyOf('OR-M-UNITREE-QMINI'), null);
+
+  // A manufacturer whose company link does not resolve to an existing page attributes nothing.
+  const missing = clone();
+  missing.links.find((l) => l.link_id === 'OR-L-UNITREE-MANUFACTURER-PAGE').to_id_or_url = '/companies/no-such-company/';
+  const mm = of(missing);
+  assert.deepEqual(ids(mm, '/companies/unitree/'), []);
+  assert.equal(mm.makerCompanyOf('OR-M-UNITREE-GO2'), null);
+
+  // Ambiguous: a manufacturer linked to two companies attributes nothing to either.
+  const two = clone();
+  two.links.push({ ...real.links.find((l) => l.link_id === 'OR-L-UNITREE-MANUFACTURER-PAGE'), link_id: 'OR-L-SYNTH-2', to_id_or_url: '/companies/other/' });
+  const mt = of(two);
+  assert.deepEqual([ids(mt, '/companies/unitree/'), ids(mt, '/companies/other/')], [[], []]);
+
+  // A model claimed by two different makers belongs to neither; the other models stay.
+  const clash = clone();
+  clash.providers.find((p) => p.provider_id === 'OR-P-BOSTON-DYNAMICS').platforms.push('OR-M-UNITREE-B2');
+  const mc = of(clash);
+  assert.equal(mc.makerCompanyOf('OR-M-UNITREE-B2'), null);
+  assert.ok(!ids(mc, '/companies/boston-dynamics/').includes('OR-M-UNITREE-B2') && !ids(mc, '/companies/unitree/').includes('OR-M-UNITREE-B2'));
+  assert.ok(ids(mc, '/companies/unitree/').includes('OR-M-UNITREE-GO2'));
+
+  // A maker name alone (a model whose manufacturer text matches but is not in platforms) is never attributed.
+  const named = clone();
+  named.models.push({ ...real.models.find((x) => x.model_id === 'OR-M-BD-SPOT'), model_id: 'OR-M-SYNTH-NAMEONLY', name: 'Name only' });
+  assert.ok(!ids(of(named), '/companies/boston-dynamics/').includes('OR-M-SYNTH-NAMEONLY'));
+
+  // Rendering: canonical model addresses, the maker's own wording, no section without models, no quadruped label.
+  const html = renderMakerModels(m, '/companies/unitree/', { humanoids: true });
+  for (const x of m.makerModelsOf('/companies/unitree/')) assert.ok(html.includes(`href="${x.path}"`), x.model_id);
+  assert.match(html, /does not mean they work with its humanoids/);
+  assert.match(html, /not stock or delivery/);
+  // The section adds no morphology label of its own: any such word comes only from a model's recorded version text.
+  const own = m.makerModelsOf('/companies/unitree/').reduce((h, x) => h.split(x.version ?? '\u0000').join(''), html);
+  assert.doesNotMatch(own, /quadruped|biped/i, 'no morphology label beyond the recorded architecture');
+  assert.equal(renderMakerModels(m, '/companies/acme/'), '');
+});
+
+test('built site: maker sections and reciprocal manufacturer links match the reviewed association', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { otherRobotsModel } = await import('./other-robots-view.mjs');
+  const { publicModel } = await import('./build-pages.mjs');
+  const root = new URL('../', import.meta.url);
+  const read = (p) => readFileSync(new URL(p, root), 'utf8');
+  const pm = publicModel();
+  const registry = JSON.parse(read('tools/permalinks.json'));
+  const m = otherRobotsModel(JSON.parse(read('data/other-robots/atlas.json')), { registry: registry.other_robot_atlas ?? {}, companyPaths: new Set(pm.companies.map((c) => c.path)) });
+  let sections = 0;
+  for (const c of pm.companies) {
+    const html = read(`${c.path.slice(1)}index.html`);
+    const want = m.makerModelsOf(c.path);
+    const sec = html.match(/<section id="other-robots-from-this-maker">[\s\S]*?<\/section>/)?.[0] ?? null;
+    assert.equal(Boolean(sec), want.length > 0, `${c.path}: maker section iff reviewed models`);
+    if (!sec) continue;
+    sections++;
+    assert.deepEqual([...sec.matchAll(/<a href="(\/other-robots\/[^"]+)"><b>/g)].map((x) => x[1]), want.map((x) => x.path), `${c.path}: exact models in order`);
+  }
+  assert.ok(sections >= 2);
+  for (const x of m.models) {
+    const to = m.makerCompanyOf(x.model_id);
+    if (x.kind === 'humanoid') continue;
+    const html = read(`${x.path.slice(1)}index.html`);
+    const dd = html.match(/<dt>Manufacturer<\/dt><dd>([\s\S]*?)<\/dd>/)?.[1] ?? '';
+    if (to) assert.ok(dd.startsWith(`<a href="${to}">`), `${x.model_id}: links its maker's company page`);
+    else assert.ok(!dd.includes('/companies/'), `${x.model_id}: no company link without the reviewed association`);
+  }
+});
