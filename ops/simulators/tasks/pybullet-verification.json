@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-12-02T05:50:35.544Z",
+  "engineVersion": "3.2.7",
+  "platform": "Darwin arm64",
+  "pythonVersion": "3.12.16",
+  "independentNativeProcesses": 2,
+  "recipeSha256": "d051addd95d5f01385d4c9a0afd9a6e6110b007c545845bca1fadd36a4cca632",
+  "referenceSha256": "c711d0008dd88b15a5a64347d0b038cb22e6eb7ded081034a48691d2543a0009",
+  "runs": [
+    {
+      "id": "transport-default",
+      "samples": 3176,
+      "identicalSamples": true,
+      "framesSha256": "91ca2be9c5425992297ed3355a0a31a332957bd27295a9a2b769d3c08baec789",
+      "summary": {
+        "samples": 3176,
+        "durationS": 6.35,
+        "finalPositionM": [
+          0.9197712048798575,
+          -0.34614944378255813,
+          0.35998869761087066
+        ],
+        "peakForceN": 1.4211543670057685,
+        "everCoupled": true,
+        "peakContactPoints": 4
+      }
+    },
+    {
+      "id": "transport-heavy-weak",
+      "samples": 3176,
+      "identicalSamples": true,
+      "framesSha256": "1d2e9d8ab872c86dad8a79cd88362d8d788a001c6ed6a489fc1704031cf8aaa8",
+      "summary": {
+        "samples": 3176,
+        "durationS": 6.35,
+        "finalPositionM": [
+          0.9120431737854183,
+          -0.34638940971483956,
+          0.3599893247659535
+        ],
+        "peakForceN": 8.52121900161885,
+        "everCoupled": true,
+        "peakContactPoints": 4
+      }
+    },
+    {
+      "id": "pickup-default",
+      "samples": 3589,
+      "identicalSamples": true,
+      "framesSha256": "d56ee055212417eaaa845a411dc10d26e7d27c3312e176d3de48d50787a10860",
+      "summary": {
+        "samples": 3589,
+        "durationS": 7.176,
+        "finalPositionM": [
+          1.5000000000060263,
+          -0.349999999991091,
+          0.9600317548054726
+        ],
+        "peakForceN": 24.022525867221233,
+        "everCoupled": true,
+        "peakContactPoints": 4
+      }
+    },
+    {
+      "id": "pickup-heavy-weak",
+      "samples": 3589,
+      "identicalSamples": true,
+      "framesSha256": "59da173efd583a6514af5e03b26283fcf0ea198079c45b92eca7da531374cf8d",
+      "summary": {
+        "samples": 3589,
+        "durationS": 7.176,
+        "finalPositionM": [
+          1.500106225955638,
+          -0.34990473227962987,
+          0.08998977391026525
+        ],
+        "peakForceN": 30.000000000000007,
+        "everCoupled": true,
+        "peakContactPoints": 4
+      }
+    }
+  ]
+}

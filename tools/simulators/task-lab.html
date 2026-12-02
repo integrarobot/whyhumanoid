@@ -1,0 +1,51 @@
+<section id="task-lab" class="experiment task-lab" data-task-lab aria-labelledby="task-lab-title">
+  <div class="experiment-header">
+    <div><p class="eyebrow">Explore a task, one condition at a time</p><h2 id="task-lab-title">Humanoid task laboratory</h2></div>
+    <span class="status" data-task-status role="status">MuJoCo · ready to load</span>
+  </div>
+  <div class="task-engine-picker"><p class="task-label">Simulator</p><div data-task-engine-buttons class="task-engine-buttons" role="group" aria-label="Choose a simulator"></div></div>
+  <div class="task-choices">
+    <div class="task-task-picker"><p class="task-label">Test</p><div class="task-tests" role="group" aria-label="Choose a robot task"><button type="button" data-task-test="transport" aria-pressed="true"><span>01</span> Pull a wheeled suitcase</button><button type="button" data-task-test="pickup" aria-pressed="false"><span>02</span> Pick up from the floor</button></div></div>
+    <div class="task-model-picker"><label for="task-model" class="task-label">Robot appearance</label><select id="task-model" data-task-model><option value="calvin">Wandercraft Calvin · illustration</option></select><p data-task-model-state role="status">Calvin illustration · guided motion</p><p data-task-visual-reach class="task-geometry-note" hidden></p></div>
+  </div>
+  <div class="task-workspace">
+    <div class="task-scene">
+      <div class="task-scene-bar"><span data-task-scene-title>Wheeled transport</span><div role="group" aria-label="Camera view"><button type="button" data-task-camera="perspective" aria-pressed="true">3D</button><button type="button" data-task-camera="side" aria-pressed="false">Side</button><button type="button" data-task-camera="top" aria-pressed="false">Top</button><button type="button" data-task-zoom="in" aria-label="Zoom in">+</button><button type="button" data-task-zoom="out" aria-label="Zoom out">−</button></div></div>
+      <div data-task-view class="task-viewport" tabindex="0" role="img" aria-label="Interactive task scene: guided humanoid and a dynamic object"><p class="task-view-message">Preparing the 3D task scene…</p></div>
+      <div class="viewer-caption"><span data-task-current-phase>Initial conditions</span><span>Metres · Z up · guided robot</span></div>
+      <div class="task-overlay-choices" role="group" aria-label="Scene overlays"><label><input type="checkbox" data-task-overlay="route" checked> Route</label><label><input type="checkbox" data-task-overlay="force" checked> Tow / grip force</label><label><input type="checkbox" data-task-overlay="support" checked> Support guide</label><label><input type="checkbox" data-task-overlay="collision"> Object collision shape</label></div>
+    </div>
+    <div class="task-settings">
+      <details open><summary>Scene and object</summary><div class="task-setting-body">
+        <p data-task-object-note>A four-wheel suitcase is pulled by a compliant tow. Wheels and floor contact are computed by MuJoCo.</p>
+        <label for="task-mass">Object mass <output for="task-mass" data-task-value="mass">2.0 kg</output></label><input id="task-mass" data-task-input="mass" type="range" min=".5" max="12" step=".5" value="2">
+        <label for="task-friction">Floor friction <output for="task-friction" data-task-value="friction">0.60</output></label><input id="task-friction" data-task-input="friction" type="range" min=".05" max="1.5" step=".05" value=".6">
+        <label for="task-distance"><span data-task-distance-label>Destination distance</span> <output for="task-distance" data-task-value="distance">1.50 m</output></label><input id="task-distance" data-task-input="distance" type="range" min=".6" max="3" step=".1" value="1.5">
+        <label for="task-offset">Object side position <output for="task-offset" data-task-value="offset">−0.35 m</output></label><input id="task-offset" data-task-input="offset" type="range" min="-.6" max=".6" step=".05" value="-.35">
+        <div class="task-mini-actions"><button type="button" data-task-position="left">Move left</button><button type="button" data-task-position="centre">Centre</button><button type="button" data-task-position="right">Move right</button></div>
+      </div></details>
+      <details open><summary>Motion and coupling</summary><div class="task-setting-body">
+        <label for="task-speed">Route speed setting <output for="task-speed" data-task-value="speed">0.40 m/s</output></label><input id="task-speed" data-task-input="speed" type="range" min=".15" max=".8" step=".05" value=".4">
+        <label for="task-grip">Tow / grip force limit <output for="task-grip" data-task-value="grip">90 N</output></label><input id="task-grip" data-task-input="grip" type="range" min="30" max="180" step="10" value="90">
+        <p>The route and reach are prescribed. The object can lag, fall or fail to lift when the bounded coupling cannot carry the load.</p>
+      </div></details>
+      <button type="button" data-task-run class="primary">Run task in MuJoCo</button>
+      <p data-task-execution-note>Object dynamics run locally in your browser. The robot follows a guided trajectory.</p>
+      <button type="button" data-task-use-mujoco hidden>Switch to MuJoCo to run this task</button>
+      <p data-task-error role="alert" hidden></p>
+    </div>
+  </div>
+  <div class="task-transport">
+    <div class="task-playback-buttons"><button type="button" data-task-pause disabled>Pause</button><button type="button" data-task-step>Step</button><button type="button" data-task-reset>Reset</button><button type="button" data-task-replay disabled>Replay</button><button type="button" data-task-export>Export experiment</button></div>
+    <label for="task-timeline">Timeline <output for="task-timeline" data-task-timeline-value>0.00 s</output></label><input id="task-timeline" data-task-timeline type="range" min="0" max="1" value="0" step="1" disabled>
+  </div>
+  <div class="task-phases" role="list" aria-label="Task sequence"><div data-task-phase="0" role="listitem"><span>01</span><b>Plan route</b></div><div data-task-phase="1" role="listitem"><span>02</span><b>Prepare tow</b></div><div data-task-phase="2" role="listitem"><span>03</span><b>Take up load</b></div><div data-task-phase="3" role="listitem"><span>04</span><b>Walk and pull</b></div><div data-task-phase="4" role="listitem"><span>05</span><b>Settle and check</b></div></div>
+  <div class="task-internals">
+    <div><p class="eyebrow">What the controller is doing</p><h3 data-task-internal-title>Plan route</h3><p data-task-internal-explanation>Set the destination, object mass and surface. The route is a prescribed smooth path; no learned navigation policy runs in this demonstration.</p></div>
+    <dl><div><dt>Robot motion</dt><dd data-task-robot-control>Guided path + illustrative joints</dd></div><div><dt>Hand coupling</dt><dd data-task-coupling>Not engaged</dd></div><div><dt>Balance</dt><dd>Support guide only; balance is not solved</dd></div><div><dt>Object physics</dt><dd data-task-physics>MuJoCo · not started</dd></div></dl>
+  </div>
+  <div class="task-metrics"><dl><dt>Engine time</dt><dd data-task-metric="time">0.00 s</dd></dl><dl><dt>Object height</dt><dd data-task-metric="height">0.36 m</dd></dl><dl><dt>Object speed</dt><dd data-task-metric="speed">0.00 m/s</dd></dl><dl><dt>Coupling force</dt><dd data-task-metric="force">0.0 N</dd></dl><dl><dt>Object contacts</dt><dd data-task-metric="contacts">—</dd></dl><dl><dt>Target error</dt><dd data-task-metric="error">—</dd></dl></div>
+  <div class="task-results"><div class="task-result-bar"><p data-task-result role="status">Run the task to measure its outcome.</p><label for="task-chart-metric">Plot <select id="task-chart-metric" data-task-chart-metric><option value="height">Object height</option><option value="force">Coupling force</option><option value="speed">Object speed</option></select></label></div><canvas data-task-chart class="task-chart" role="img" aria-label="Object measurements over engine time; numeric values are shown above and available in the export"></canvas><p class="task-small" data-task-trace-summary>No measured trace yet. The preview shows the prescribed starting scene.</p></div>
+  <details class="task-method"><summary>What this experiment calculates</summary><div><p>MuJoCo calculates gravity, object inertia, floor contact, wheel joints and the force applied to the object. Transport uses a bounded horizontal tow at the suitcase’s centre of mass, so handle torque is omitted. Pickup uses a bounded three-axis coupling after the guided hand reaches the object; finger contact is not modelled.</p><p>The humanoid’s path, crouch and joint poses are guided illustrations. Changing the appearance does not load that robot’s dynamics, actuators, sensors or trained policy. The support area illustrates a control concept; it does not demonstrate dynamic stability. These tests are not evidence of any real robot’s performance.</p><p>The experiment export includes the exact scene, settings, engine version, raw object measurements and limitations. Other simulator buttons show an adapted configuration workflow and documented access; their native engines do not run inside this task scene.</p></div></details>
+  <noscript><p class="task-noscript">Enable JavaScript and WebGL to run the task. The engine profiles below explain the simulation methods and access requirements.</p></noscript>
+</section>

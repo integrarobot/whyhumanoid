@@ -1,0 +1,1079 @@
+{
+ "id": "ergocub_sn003",
+ "title": "IIT ergoCub",
+ "kind": "humanoid",
+ "units": {
+  "length": "metre",
+  "angle": "radian",
+  "up_axis_in_glb": "Y"
+ },
+ "grounded_y": 0.0,
+ "joints": [
+  {
+   "name": "l_hip_pitch",
+   "node": "l_hip_pitch",
+   "type": "revolute",
+   "axis": [
+    -5.772831379991284e-17,
+    -1.0,
+    -1.3843833381666392e-17
+   ],
+   "lower": -0.767944870877505,
+   "upper": 1.9198621771937625,
+   "unit": "radian",
+   "parent": "root_link",
+   "child": "l_hip_1"
+  },
+  {
+   "name": "l_hip_roll",
+   "node": "l_hip_roll",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    -6.123233995736708e-17,
+    6.3201403498236e-16
+   ],
+   "lower": -0.3490658503988659,
+   "upper": 1.9373154697137058,
+   "unit": "radian",
+   "parent": "l_hip_1",
+   "child": "l_hip_2"
+  },
+  {
+   "name": "l_hip_yaw",
+   "node": "l_hip_yaw",
+   "type": "revolute",
+   "axis": [
+    -8.622588011769357e-16,
+    1.5936665473077025e-16,
+    1.0
+   ],
+   "lower": -1.413716694115407,
+   "upper": 1.413716694115407,
+   "unit": "radian",
+   "parent": "l_hip_3",
+   "child": "l_upper_leg"
+  },
+  {
+   "name": "l_knee",
+   "node": "l_knee",
+   "type": "revolute",
+   "axis": [
+    -2.608937546411318e-16,
+    -1.0,
+    5.166588955193111e-17
+   ],
+   "lower": -1.8325957145940461,
+   "upper": 0.12217304763960307,
+   "unit": "radian",
+   "parent": "l_upper_leg",
+   "child": "l_lower_leg"
+  },
+  {
+   "name": "l_ankle_pitch",
+   "node": "l_ankle_pitch",
+   "type": "revolute",
+   "axis": [
+    -2.389602037081462e-16,
+    1.0,
+    1.4538275231733847e-16
+   ],
+   "lower": -0.7853981633974483,
+   "upper": 0.7853981633974483,
+   "unit": "radian",
+   "parent": "l_lower_leg",
+   "child": "l_ankle_1"
+  },
+  {
+   "name": "l_ankle_roll",
+   "node": "l_ankle_roll",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    -4.05028482201375e-16,
+    -1.2496691978128869e-15
+   ],
+   "lower": -0.4363323129985824,
+   "upper": 0.4363323129985824,
+   "unit": "radian",
+   "parent": "l_ankle_1",
+   "child": "l_ankle_2"
+  },
+  {
+   "name": "r_hip_pitch",
+   "node": "r_hip_pitch",
+   "type": "revolute",
+   "axis": [
+    -1.0880513989386065e-16,
+    -1.0,
+    1.384383338166008e-17
+   ],
+   "lower": -0.767944870877505,
+   "upper": 1.9198621771937625,
+   "unit": "radian",
+   "parent": "root_link",
+   "child": "r_hip_1"
+  },
+  {
+   "name": "r_hip_roll",
+   "node": "r_hip_roll",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -3.3813287685016297e-16,
+    -7.120227705451219e-17
+   ],
+   "lower": -0.3490658503988659,
+   "upper": 1.9373154697137058,
+   "unit": "radian",
+   "parent": "r_hip_1",
+   "child": "r_hip_2"
+  },
+  {
+   "name": "r_hip_yaw",
+   "node": "r_hip_yaw",
+   "type": "revolute",
+   "axis": [
+    -2.3953050245594653e-20,
+    1.4749328491810898e-15,
+    -1.0
+   ],
+   "lower": -1.413716694115407,
+   "upper": 1.413716694115407,
+   "unit": "radian",
+   "parent": "r_hip_3",
+   "child": "r_upper_leg"
+  },
+  {
+   "name": "r_knee",
+   "node": "r_knee",
+   "type": "revolute",
+   "axis": [
+    1.2193157766326317e-06,
+    -0.9999999999992567,
+    4.719551160658935e-15
+   ],
+   "lower": -1.8325957145940461,
+   "upper": 0.12217304763960307,
+   "unit": "radian",
+   "parent": "r_upper_leg",
+   "child": "r_lower_leg"
+  },
+  {
+   "name": "r_ankle_pitch",
+   "node": "r_ankle_pitch",
+   "type": "revolute",
+   "axis": [
+    -3.505264366441263e-17,
+    1.0,
+    -1.331317022347139e-16
+   ],
+   "lower": -0.7853981633974483,
+   "upper": 0.7853981633974483,
+   "unit": "radian",
+   "parent": "r_lower_leg",
+   "child": "r_ankle_1"
+  },
+  {
+   "name": "r_ankle_roll",
+   "node": "r_ankle_roll",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -1.628246671334752e-16,
+    2.560295622560413e-15
+   ],
+   "lower": -0.4363323129985824,
+   "upper": 0.4363323129985824,
+   "unit": "radian",
+   "parent": "r_ankle_1",
+   "child": "r_ankle_2"
+  },
+  {
+   "name": "torso_roll",
+   "node": "torso_roll",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    0.0,
+    1.4239886692466155e-15
+   ],
+   "lower": -0.4363323129985824,
+   "upper": 0.4363323129985824,
+   "unit": "radian",
+   "parent": "root_link",
+   "child": "torso_1"
+  },
+  {
+   "name": "torso_pitch",
+   "node": "torso_pitch",
+   "type": "revolute",
+   "axis": [
+    -6.055761952500853e-16,
+    1.0,
+    3.970745251080037e-17
+   ],
+   "lower": -0.3490658503988659,
+   "upper": 1.1344640137963142,
+   "unit": "radian",
+   "parent": "torso_1",
+   "child": "torso_2"
+  },
+  {
+   "name": "torso_yaw",
+   "node": "torso_yaw",
+   "type": "revolute",
+   "axis": [
+    5.752916687998266e-17,
+    -1.447419303903344e-22,
+    -1.0
+   ],
+   "lower": -0.7853981633974483,
+   "upper": 0.7853981633974483,
+   "unit": "radian",
+   "parent": "torso_2",
+   "child": "chest"
+  },
+  {
+   "name": "l_shoulder_pitch",
+   "node": "l_shoulder_pitch",
+   "type": "revolute",
+   "axis": [
+    -1.0373646386341304e-15,
+    1.0,
+    3.05311331771918e-16
+   ],
+   "lower": -2.9670597283903604,
+   "upper": 0.6108652381980153,
+   "unit": "radian",
+   "parent": "chest",
+   "child": "l_shoulder_1"
+  },
+  {
+   "name": "l_shoulder_roll",
+   "node": "l_shoulder_roll",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    3.781697177629856e-16,
+    2.7200464103316824e-15
+   ],
+   "lower": -0.2617993877991494,
+   "upper": 2.6179938779914944,
+   "unit": "radian",
+   "parent": "l_shoulder_1",
+   "child": "l_shoulder_2"
+  },
+  {
+   "name": "l_shoulder_yaw",
+   "node": "l_shoulder_yaw",
+   "type": "revolute",
+   "axis": [
+    -3.0156432906380884e-14,
+    3.1086244689504462e-15,
+    -1.0
+   ],
+   "lower": -0.9075712110370514,
+   "upper": 1.4311699866353502,
+   "unit": "radian",
+   "parent": "l_shoulder_3",
+   "child": "l_upper_arm"
+  },
+  {
+   "name": "l_elbow",
+   "node": "l_elbow",
+   "type": "revolute",
+   "axis": [
+    -3.29597460434408e-17,
+    -1.0,
+    6.4392935428256855e-15
+   ],
+   "lower": -0.08726646259971647,
+   "upper": 2.0943951023931953,
+   "unit": "radian",
+   "parent": "l_upper_arm",
+   "child": "l_forearm"
+  },
+  {
+   "name": "l_wrist_yaw",
+   "node": "l_wrist_yaw",
+   "type": "revolute",
+   "axis": [
+    -3.017724958809259e-14,
+    2.858824288409791e-15,
+    -1.0
+   ],
+   "lower": -1.6057029118347832,
+   "upper": 1.6057029118347832,
+   "unit": "radian",
+   "parent": "l_forearm",
+   "child": "l_wrist_1"
+  },
+  {
+   "name": "l_wrist_roll",
+   "node": "l_wrist_roll",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    4.909267437014363e-16,
+    -2.1510571102112388e-16
+   ],
+   "lower": -0.3490658503988659,
+   "upper": 0.5235987755982988,
+   "unit": "radian",
+   "parent": "l_wrist_1",
+   "child": "l_wrist_2"
+  },
+  {
+   "name": "l_wrist_pitch",
+   "node": "l_wrist_pitch",
+   "type": "revolute",
+   "axis": [
+    3.1051550219984837e-16,
+    -1.0,
+    -1.1379786002407849e-15
+   ],
+   "lower": -0.3490658503988659,
+   "upper": 0.3490658503988659,
+   "unit": "radian",
+   "parent": "l_wrist_2",
+   "child": "l_hand_palm"
+  },
+  {
+   "name": "l_index_add",
+   "node": "l_index_add",
+   "type": "revolute",
+   "axis": [
+    1.023000229600463e-15,
+    1.0,
+    -1.2595591059890244e-15
+   ],
+   "lower": 0.0,
+   "upper": 0.2617993877991494,
+   "unit": "radian",
+   "parent": "l_hand_palm",
+   "child": "l_hand_index_1"
+  },
+  {
+   "name": "l_index_prox",
+   "node": "l_index_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    8.049116928532401e-16,
+    4.2743586448068535e-15
+   ],
+   "lower": 0.10035643198967395,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "l_hand_index_1",
+   "child": "l_hand_index_2"
+  },
+  {
+   "name": "l_index_dist",
+   "node": "l_index_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    2.081667921960643e-16,
+    1.7347235486634922e-16
+   ],
+   "lower": 0.0,
+   "upper": 1.5502014416213634,
+   "unit": "radian",
+   "parent": "l_hand_index_2",
+   "child": "l_hand_index_3"
+  },
+  {
+   "name": "l_middle_prox",
+   "node": "l_middle_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    1.6098145522958356e-16,
+    3.6634052742140115e-15
+   ],
+   "lower": 0.10035643198967395,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "l_hand_palm",
+   "child": "l_hand_middle_1"
+  },
+  {
+   "name": "l_middle_dist",
+   "node": "l_middle_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -2.6981348892220745e-16,
+    -3.1133679763001863e-15
+   ],
+   "lower": 0.0,
+   "upper": 1.5502014416213634,
+   "unit": "radian",
+   "parent": "l_hand_middle_1",
+   "child": "l_hand_middle_2"
+  },
+  {
+   "name": "l_pinkie_prox",
+   "node": "l_pinkie_prox",
+   "type": "revolute",
+   "axis": [
+    -0.9999999998538293,
+    7.644772463857499e-06,
+    -1.5293757710616026e-05
+   ],
+   "lower": 0.09965830028887622,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "l_hand_palm",
+   "child": "l_hand_pinkie_1"
+  },
+  {
+   "name": "l_pinkie_dist",
+   "node": "l_pinkie_dist",
+   "type": "revolute",
+   "axis": [
+    -0.9999999998538293,
+    7.645451295684915e-06,
+    -1.5293418371054452e-05
+   ],
+   "lower": 0.04852015320544236,
+   "upper": 1.6074482410867774,
+   "unit": "radian",
+   "parent": "l_hand_pinkie_1",
+   "child": "l_hand_pinkie_2"
+  },
+  {
+   "name": "l_ring_prox",
+   "node": "l_ring_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    3.000825973885172e-17,
+    3.3861802251067267e-15
+   ],
+   "lower": 0.10035643198967395,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "l_hand_palm",
+   "child": "l_hand_ring_1"
+  },
+  {
+   "name": "l_ring_dist",
+   "node": "l_ring_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    2.128533271077363e-15,
+    -1.9406609352452043e-16
+   ],
+   "lower": 0.0,
+   "upper": 1.5502014416213634,
+   "unit": "radian",
+   "parent": "l_hand_ring_1",
+   "child": "l_hand_ring_2"
+  },
+  {
+   "name": "l_thumb_add",
+   "node": "l_thumb_add",
+   "type": "revolute",
+   "axis": [
+    -2.7755575615628914e-17,
+    9.298117831235686e-16,
+    -1.0
+   ],
+   "lower": 0.0,
+   "upper": 1.7453292519943295,
+   "unit": "radian",
+   "parent": "l_hand_palm",
+   "child": "l_hand_thumb_1"
+  },
+  {
+   "name": "l_thumb_prox",
+   "node": "l_thumb_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    1.5642404038729303e-11,
+    1.793747407552449e-10
+   ],
+   "lower": 0.06335545184739416,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "l_hand_thumb_1",
+   "child": "l_hand_thumb_2"
+  },
+  {
+   "name": "l_thumb_dist",
+   "node": "l_thumb_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    4.2645820970895016e-12,
+    1.800055427914975e-10
+   ],
+   "lower": 0.0,
+   "upper": 1.6074482410867774,
+   "unit": "radian",
+   "parent": "l_hand_thumb_2",
+   "child": "l_hand_thumb_3"
+  },
+  {
+   "name": "r_shoulder_pitch",
+   "node": "r_shoulder_pitch",
+   "type": "revolute",
+   "axis": [
+    -4.2500725161431764e-16,
+    1.0,
+    3.580469254416129e-15
+   ],
+   "lower": -2.9670597283903604,
+   "upper": 0.6108652381980153,
+   "unit": "radian",
+   "parent": "chest",
+   "child": "r_shoulder_1"
+  },
+  {
+   "name": "r_shoulder_roll",
+   "node": "r_shoulder_roll",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -1.2316536679444533e-16,
+    -6.800116025828541e-16
+   ],
+   "lower": -0.2617993877991494,
+   "upper": 2.6179938779914944,
+   "unit": "radian",
+   "parent": "r_shoulder_1",
+   "child": "r_shoulder_2"
+  },
+  {
+   "name": "r_shoulder_yaw",
+   "node": "r_shoulder_yaw",
+   "type": "revolute",
+   "axis": [
+    1.5959455978986687e-16,
+    1.11022302462516e-16,
+    1.0
+   ],
+   "lower": -0.9075712110370514,
+   "upper": 1.4311699866353502,
+   "unit": "radian",
+   "parent": "r_shoulder_3",
+   "child": "r_upper_arm"
+  },
+  {
+   "name": "r_elbow",
+   "node": "r_elbow",
+   "type": "revolute",
+   "axis": [
+    -1.4398204850609693e-16,
+    -1.0,
+    1.3072876114961182e-14
+   ],
+   "lower": -0.08726646259971647,
+   "upper": 2.0943951023931953,
+   "unit": "radian",
+   "parent": "r_upper_arm",
+   "child": "r_forearm"
+  },
+  {
+   "name": "r_wrist_yaw",
+   "node": "r_wrist_yaw",
+   "type": "revolute",
+   "axis": [
+    5.613565168260964e-15,
+    -1.2656542480726781e-14,
+    1.0
+   ],
+   "lower": -1.6057029118347832,
+   "upper": 1.6057029118347832,
+   "unit": "radian",
+   "parent": "r_forearm",
+   "child": "r_wrist_1"
+  },
+  {
+   "name": "r_wrist_roll",
+   "node": "r_wrist_roll",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    1.4051260155412133e-16,
+    -3.6082248300317617e-16
+   ],
+   "lower": -0.3490658503988659,
+   "upper": 0.5235987755982988,
+   "unit": "radian",
+   "parent": "r_wrist_1",
+   "child": "r_wrist_2"
+  },
+  {
+   "name": "r_wrist_pitch",
+   "node": "r_wrist_pitch",
+   "type": "revolute",
+   "axis": [
+    -3.1225022567582546e-17,
+    -1.0,
+    -6.38378239159465e-16
+   ],
+   "lower": -0.3490658503988659,
+   "upper": 0.3490658503988659,
+   "unit": "radian",
+   "parent": "r_wrist_2",
+   "child": "r_hand_palm"
+  },
+  {
+   "name": "r_index_add",
+   "node": "r_index_add",
+   "type": "revolute",
+   "axis": [
+    -4.834212114732265e-16,
+    -1.0,
+    1.9377580949414414e-15
+   ],
+   "lower": 0.0,
+   "upper": 0.2617993877991494,
+   "unit": "radian",
+   "parent": "r_hand_palm",
+   "child": "r_hand_index_1"
+  },
+  {
+   "name": "r_index_prox",
+   "node": "r_index_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    3.3790279562200136e-15,
+    -2.0612341227429232e-15
+   ],
+   "lower": 0.10035643198967395,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "r_hand_index_1",
+   "child": "r_hand_index_2"
+  },
+  {
+   "name": "r_index_dist",
+   "node": "r_index_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -3.677613769070831e-16,
+    -7.077671781985373e-16
+   ],
+   "lower": 0.0,
+   "upper": 1.5502014416213634,
+   "unit": "radian",
+   "parent": "r_hand_index_2",
+   "child": "r_hand_index_3"
+  },
+  {
+   "name": "r_middle_prox",
+   "node": "r_middle_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -4.395789288125235e-15,
+    6.383782391594618e-16
+   ],
+   "lower": 0.10035643198967395,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "r_hand_palm",
+   "child": "r_hand_middle_1"
+  },
+  {
+   "name": "r_middle_dist",
+   "node": "r_middle_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -2.3470811014316663e-15,
+    3.2335243865383598e-15
+   ],
+   "lower": 0.0,
+   "upper": 1.5502014416213634,
+   "unit": "radian",
+   "parent": "r_hand_middle_1",
+   "child": "r_hand_middle_2"
+  },
+  {
+   "name": "r_pinkie_prox",
+   "node": "r_pinkie_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    4.162814570048829e-15,
+    -1.5265566588595905e-16
+   ],
+   "lower": 0.09965830028887622,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "r_hand_palm",
+   "child": "r_hand_pinkie_1"
+  },
+  {
+   "name": "r_pinkie_dist",
+   "node": "r_pinkie_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    1.0701582508147453e-15,
+    -2.6529582391316633e-15
+   ],
+   "lower": 0.04852015320544236,
+   "upper": 1.6074482410867774,
+   "unit": "radian",
+   "parent": "r_hand_pinkie_1",
+   "child": "r_hand_pinkie_2"
+  },
+  {
+   "name": "r_ring_prox",
+   "node": "r_ring_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -3.6549513330428295e-15,
+    -4.815592369311618e-15
+   ],
+   "lower": 0.10035643198967395,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "r_hand_palm",
+   "child": "r_hand_ring_1"
+  },
+  {
+   "name": "r_ring_dist",
+   "node": "r_ring_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    2.602085213965212e-16,
+    -3.469446951953783e-18
+   ],
+   "lower": 0.0,
+   "upper": 1.5502014416213634,
+   "unit": "radian",
+   "parent": "r_hand_ring_1",
+   "child": "r_hand_ring_2"
+  },
+  {
+   "name": "r_thumb_add",
+   "node": "r_thumb_add",
+   "type": "revolute",
+   "axis": [
+    1.1657341758564144e-15,
+    2.392230977218984e-15,
+    1.0
+   ],
+   "lower": 0.0,
+   "upper": 1.7453292519943295,
+   "unit": "radian",
+   "parent": "r_hand_palm",
+   "child": "r_hand_thumb_1"
+  },
+  {
+   "name": "r_thumb_prox",
+   "node": "r_thumb_prox",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -1.4127587988355108e-14,
+    2.099015405931935e-15
+   ],
+   "lower": 0.06335545184739416,
+   "upper": 1.5707963267948966,
+   "unit": "radian",
+   "parent": "r_hand_thumb_1",
+   "child": "r_hand_thumb_2"
+  },
+  {
+   "name": "r_thumb_dist",
+   "node": "r_thumb_dist",
+   "type": "revolute",
+   "axis": [
+    -1.0,
+    -2.9493912983462287e-14,
+    1.4388438388751057e-15
+   ],
+   "lower": 0.0,
+   "upper": 1.6074482410867774,
+   "unit": "radian",
+   "parent": "r_hand_thumb_2",
+   "child": "r_hand_thumb_3"
+  },
+  {
+   "name": "neck_pitch",
+   "node": "neck_pitch",
+   "type": "revolute",
+   "axis": [
+    1.095302133069358e-15,
+    -1.0,
+    -3.5421458065567787e-16
+   ],
+   "lower": -0.7853981633974483,
+   "upper": 0.3839724354387525,
+   "unit": "radian",
+   "parent": "neck_1",
+   "child": "neck_2"
+  },
+  {
+   "name": "neck_roll",
+   "node": "neck_roll",
+   "type": "revolute",
+   "axis": [
+    0.9999999999987667,
+    5.181477640600676e-15,
+    1.5706357525073104e-06
+   ],
+   "lower": -0.5235987755982988,
+   "upper": 0.5235987755982988,
+   "unit": "radian",
+   "parent": "neck_2",
+   "child": "neck_3"
+  },
+  {
+   "name": "neck_yaw",
+   "node": "neck_yaw",
+   "type": "revolute",
+   "axis": [
+    1.5706357538550548e-06,
+    1.6029881711029374e-16,
+    0.9999999999987665
+   ],
+   "lower": -0.7853981633974483,
+   "upper": 0.7853981633974483,
+   "unit": "radian",
+   "parent": "neck_3",
+   "child": "head"
+  },
+  {
+   "name": "camera_tilt",
+   "node": "camera_tilt",
+   "type": "revolute",
+   "axis": [
+    -7.529259780358055e-16,
+    -1.0,
+    -5.660091301660095e-16
+   ],
+   "lower": -0.5235987755982988,
+   "upper": 0.5235987755982988,
+   "unit": "radian",
+   "parent": "head",
+   "child": "realsense"
+  }
+ ],
+ "parts": [
+  "root_link",
+  "l_hip_1",
+  "r_hip_1",
+  "torso_1",
+  "torso_2",
+  "chest",
+  "l_shoulder_1",
+  "r_shoulder_1",
+  "neck_1",
+  "neck_2",
+  "neck_3",
+  "head",
+  "realsense",
+  "r_shoulder_2",
+  "r_shoulder_3",
+  "r_upper_arm",
+  "r_forearm",
+  "r_wrist_1",
+  "r_wrist_2",
+  "r_hand_palm",
+  "r_hand_index_1",
+  "r_hand_middle_1",
+  "r_hand_pinkie_1",
+  "r_hand_ring_1",
+  "r_hand_thumb_1",
+  "r_hand_thumb_2",
+  "r_hand_thumb_3",
+  "r_hand_ring_2",
+  "r_hand_pinkie_2",
+  "r_hand_middle_2",
+  "r_hand_index_2",
+  "r_hand_index_3",
+  "l_shoulder_2",
+  "l_shoulder_3",
+  "l_upper_arm",
+  "l_forearm",
+  "l_wrist_1",
+  "l_wrist_2",
+  "l_hand_palm",
+  "l_hand_index_1",
+  "l_hand_middle_1",
+  "l_hand_pinkie_1",
+  "l_hand_ring_1",
+  "l_hand_thumb_1",
+  "l_hand_thumb_2",
+  "l_hand_thumb_3",
+  "l_hand_ring_2",
+  "l_hand_pinkie_2",
+  "l_hand_middle_2",
+  "l_hand_index_2",
+  "l_hand_index_3",
+  "r_hip_2",
+  "r_hip_3",
+  "r_upper_leg",
+  "r_lower_leg",
+  "r_ankle_1",
+  "r_ankle_2",
+  "r_foot_front",
+  "r_foot_rear",
+  "l_hip_2",
+  "l_hip_3",
+  "l_upper_leg",
+  "l_lower_leg",
+  "l_ankle_1",
+  "l_ankle_2",
+  "l_foot_front",
+  "l_foot_rear",
+  "head_imu_0",
+  "realsense_imu_0",
+  "l_arm_ft",
+  "l_foot_front_ft",
+  "l_foot_rear_ft",
+  "l_leg_ft",
+  "r_arm_ft",
+  "r_foot_front_ft",
+  "r_foot_rear_ft",
+  "r_leg_ft",
+  "realsense_depth_frame",
+  "imu_frame",
+  "realsense_rgb_frame",
+  "head_laser_frame",
+  "l_hand_index_skin_0",
+  "l_hand_index_skin_1",
+  "l_hand_index_skin_10",
+  "l_hand_index_skin_11",
+  "l_hand_index_skin_2",
+  "l_hand_index_skin_3",
+  "l_hand_index_skin_4",
+  "l_hand_index_skin_5",
+  "l_hand_index_skin_6",
+  "l_hand_index_skin_7",
+  "l_hand_index_skin_8",
+  "l_hand_index_skin_9",
+  "l_hand_middle_skin_0",
+  "l_hand_middle_skin_1",
+  "l_hand_middle_skin_10",
+  "l_hand_middle_skin_11",
+  "l_hand_middle_skin_2",
+  "l_hand_middle_skin_3",
+  "l_hand_middle_skin_4",
+  "l_hand_middle_skin_5",
+  "l_hand_middle_skin_6",
+  "l_hand_middle_skin_7",
+  "l_hand_middle_skin_8",
+  "l_hand_middle_skin_9",
+  "l_hand_pinkie_skin_0",
+  "l_hand_pinkie_skin_1",
+  "l_hand_pinkie_skin_10",
+  "l_hand_pinkie_skin_11",
+  "l_hand_pinkie_skin_2",
+  "l_hand_pinkie_skin_3",
+  "l_hand_pinkie_skin_4",
+  "l_hand_pinkie_skin_5",
+  "l_hand_pinkie_skin_6",
+  "l_hand_pinkie_skin_7",
+  "l_hand_pinkie_skin_8",
+  "l_hand_pinkie_skin_9",
+  "l_hand_ring_skin_0",
+  "l_hand_ring_skin_1",
+  "l_hand_ring_skin_10",
+  "l_hand_ring_skin_11",
+  "l_hand_ring_skin_2",
+  "l_hand_ring_skin_3",
+  "l_hand_ring_skin_4",
+  "l_hand_ring_skin_5",
+  "l_hand_ring_skin_6",
+  "l_hand_ring_skin_7",
+  "l_hand_ring_skin_8",
+  "l_hand_ring_skin_9",
+  "l_sole",
+  "l_hand_thumb_skin_0",
+  "l_hand_thumb_skin_1",
+  "l_hand_thumb_skin_10",
+  "l_hand_thumb_skin_11",
+  "l_hand_thumb_skin_2",
+  "l_hand_thumb_skin_3",
+  "l_hand_thumb_skin_4",
+  "l_hand_thumb_skin_5",
+  "l_hand_thumb_skin_6",
+  "l_hand_thumb_skin_7",
+  "l_hand_thumb_skin_8",
+  "l_hand_thumb_skin_9",
+  "r_hand_index_skin_0",
+  "r_hand_index_skin_1",
+  "r_hand_index_skin_10",
+  "r_hand_index_skin_11",
+  "r_hand_index_skin_2",
+  "r_hand_index_skin_3",
+  "r_hand_index_skin_4",
+  "r_hand_index_skin_5",
+  "r_hand_index_skin_6",
+  "r_hand_index_skin_7",
+  "r_hand_index_skin_8",
+  "r_hand_index_skin_9",
+  "r_hand_middle_skin_0",
+  "r_hand_middle_skin_1",
+  "r_hand_middle_skin_10",
+  "r_hand_middle_skin_11",
+  "r_hand_middle_skin_2",
+  "r_hand_middle_skin_3",
+  "r_hand_middle_skin_4",
+  "r_hand_middle_skin_5",
+  "r_hand_middle_skin_6",
+  "r_hand_middle_skin_7",
+  "r_hand_middle_skin_8",
+  "r_hand_middle_skin_9",
+  "r_hand_pinkie_skin_0",
+  "r_hand_pinkie_skin_1",
+  "r_hand_pinkie_skin_10",
+  "r_hand_pinkie_skin_11",
+  "r_hand_pinkie_skin_2",
+  "r_hand_pinkie_skin_3",
+  "r_hand_pinkie_skin_4",
+  "r_hand_pinkie_skin_5",
+  "r_hand_pinkie_skin_6",
+  "r_hand_pinkie_skin_7",
+  "r_hand_pinkie_skin_8",
+  "r_hand_pinkie_skin_9",
+  "r_hand_ring_skin_0",
+  "r_hand_ring_skin_1",
+  "r_hand_ring_skin_10",
+  "r_hand_ring_skin_11",
+  "r_hand_ring_skin_2",
+  "r_hand_ring_skin_3",
+  "r_hand_ring_skin_4",
+  "r_hand_ring_skin_5",
+  "r_hand_ring_skin_6",
+  "r_hand_ring_skin_7",
+  "r_hand_ring_skin_8",
+  "r_hand_ring_skin_9",
+  "r_sole",
+  "r_hand_thumb_skin_0",
+  "r_hand_thumb_skin_1",
+  "r_hand_thumb_skin_10",
+  "r_hand_thumb_skin_11",
+  "r_hand_thumb_skin_2",
+  "r_hand_thumb_skin_3",
+  "r_hand_thumb_skin_4",
+  "r_hand_thumb_skin_5",
+  "r_hand_thumb_skin_6",
+  "r_hand_thumb_skin_7",
+  "r_hand_thumb_skin_8",
+  "r_hand_thumb_skin_9",
+  "waist_imu_0",
+  "base_link"
+ ],
+ "source": "https://github.com/icub-tech-iit/ergocub-software",
+ "commit": "6c255e258cd184e91765b607222b6b6877bf7459",
+ "licence": "BSD-3-Clause",
+ "authors": "2022, iCub Tech"
+}

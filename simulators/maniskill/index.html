@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ManiSkill: capabilities, requirements and licence · Why Humanoid?</title>
+<meta name="description" content="ManiSkill defines robot-learning tasks, observations, actions and episode outcomes on top of SAPIEN. A chosen controller translates policy actions into…">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/maniskill/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/maniskill/">
+<meta property="og:title" content="ManiSkill: capabilities, requirements and licence · Why Humanoid?">
+<meta property="og:description" content="ManiSkill defines robot-learning tasks, observations, actions and episode outcomes on top of SAPIEN. A chosen controller translates policy actions into…">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=2e8510b41e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"ManiSkill"}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">ManiSkill</span></nav>
+<article class="entity simulator-profile">
+<p class="kicker">Robot learning and simulation framework</p><h1>ManiSkill</h1>
+<p class="meta">ManiSkill Team · Sources reviewed 2026-12-02</p>
+<p class="lede">ManiSkill defines robot-learning tasks, observations, actions and episode outcomes on top of SAPIEN. A chosen controller translates policy actions into joint control signals while the underlying simulator advances the scene. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
+
+
+<section><h2>Capabilities</h2><ul><li>The framework includes tasks for humanoids, mobile manipulators and single-arm robots, with GPU-parallel simulation and visual data collection. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>Controllers include joint-position PD and end-effector pose control. An end-effector delta pose can be converted by inverse kinematics into joint targets, then driven by PD control. <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Robot joint groups can use separate controllers and a robot can expose several controller configurations. This makes action-space and controller choices explicit in a manipulation experiment. <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
+<section><h2>Runtime requirements</h2><ul><li>The project best supports Linux. Its current matrix distinguishes CPU simulation, GPU simulation and rendering across Linux, Windows, WSL and macOS; GPU simulation is documented for Linux with NVIDIA hardware. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>The Python package and Vulkan rendering setup are documented. Public fresh execution requires a tested native session or runner; the linked Colab workflow uses remote compute. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section><h2>Limits</h2><ul><li>ManiSkill is not an independent physics engine: a result must identify SAPIEN, its backend, the robot, task, action space and controller. Training throughput is not a browser frame rate. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Its README separates permissively licensed rigid-body environments from assets declared CC BY-NC 4.0. Use original primitives or independently cleared assets for a commercial public laboratory. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>A suitcase task inherits SAPIEN&#39;s documented rolling-resistance limitation. Floor pickup still needs a defined grasp and success test; a pretrained policy or a humanoid scene does not validate every robot model. <a href="#source-3" aria-label="Source 3">[3]</a> <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
+<section><h2>Licence and access</h2><ul><li>The repository is Apache-2.0, while its README declares assets under CC BY-NC 4.0 and notes third-party components. Review code and asset permissions separately. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-4" aria-label="Source 4">[4]</a></li></ul></section>
+<section><h2>Official sources</h2><ol><li id="source-1"><a href="https://github.com/mani-skill/ManiSkill">ManiSkill 3 official project</a> · README: features, installation, system support and licence/asset notice</li><li id="source-2"><a href="https://maniskill.readthedocs.io/en/latest/user_guide/concepts/controllers.html">ManiSkill controllers and action spaces</a> · Controller interpretation, grouped joints, PD joint position and end-effector pose</li><li id="source-3"><a href="https://sapien-sim.github.io/docs/user_guide/getting_started/physics.html">Underlying SAPIEN physics</a> · Rolling-resistance limitation and physical materials</li><li id="source-4"><a href="https://github.com/mani-skill/ManiSkill/blob/main/LICENSE">ManiSkill repository licence</a> · Apache-2.0 repository licence</li></ol></section>
+<p><a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+</article>
+
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

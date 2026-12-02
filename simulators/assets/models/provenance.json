@@ -1,0 +1,69 @@
+{
+  "datasetRevision": "89daf169ecc8ccefdc22c2bb44b78a7e37ae9bc9",
+  "threeRevision": "r180",
+  "models": [
+    {
+      "id": "limx_luna",
+      "sourceSha256": "52645e61c0d9931359ba1a18496aefae95ac93885d13816585bbbd88f49702b6",
+      "localSha256": "287af7772e859345b6f960f1014722ebc7377f12319a8c14f43b8b292daa7977",
+      "bytes": 3201224,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    },
+    {
+      "id": "bambot_v0",
+      "sourceSha256": "9e1b8b46913f79949de8d98baf143600fa18909fed79af21b309a2eb63f7e011",
+      "localSha256": "bc0ac3d9fa0714adc33a8650f28f3da2b7bfd2ab56c945d6b84d26def908a87c",
+      "bytes": 3391072,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    },
+    {
+      "id": "unitree_h1_2",
+      "sourceSha256": "6a0f96d58f1617fb9346aa6e5c85f82aaedd16b7f9f6811d9d33bffdbfa4eca7",
+      "localSha256": "974b6e1ced58790101814f7ff07a50f42b9aee1eb548de2771c1f3c218895af6",
+      "bytes": 2161864,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    },
+    {
+      "id": "unitree_r1",
+      "sourceSha256": "7fb0aa304da5d77954189a33d3ee3b8cd128aaafdb8a56bb3cda100b7b593449",
+      "localSha256": "354c4a8ad33af7943b868705d06b1b77e7546ebb39b0308d60ab2f132775cab6",
+      "bytes": 1410856,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    },
+    {
+      "id": "limx_oli",
+      "sourceSha256": "d940c9483b8d2c158d21f9453674feb5d8a505f1343c0ea86d99295fdb344221",
+      "localSha256": "37278df77af0296a140aeeae82c2d340c16b31b871e755c5b4bb482136be60a7",
+      "bytes": 3319324,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    },
+    {
+      "id": "bxi_elf2",
+      "sourceSha256": "bb0ade276c6c3cde7409c7c551e747ad48cb8f0aecacfe72c3765e3559d214d7",
+      "localSha256": "b4dc22cf6c9233524b2b0580cec2a1575f819b693ec4ac7efb95a5bbe768f9bd",
+      "bytes": 3640784,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    },
+    {
+      "id": "unitree_h2",
+      "sourceSha256": "23ec760b05dec5a2db79d09b33b33d499fd0e0f2450952965c1420e51edba178",
+      "localSha256": "d5bd69b960e36c5886b4cf1b41df027b2689e9398f21781e3a5e19dd4fc6f5e3",
+      "bytes": 1297444,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    },
+    {
+      "id": "ergocub_sn003",
+      "sourceSha256": "1008a76302e7e8bd7bbd827961f9aef25e7947d2d6bb4e2ef3aea46071270887",
+      "localSha256": "1bccb240b09e197688349e7396fb87b0e1206a0ce2c841d93a463f4fe199a018",
+      "bytes": 1080656,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    },
+    {
+      "id": "eve_r3",
+      "sourceSha256": "9b797c4581d396dc6342b8f0ed2355501ab9c0de83a35b51531182b73d793574",
+      "localSha256": "3fb0a0e7341014784998e3475806fd2aa7082a3b442a6acefbd2a753a543e224",
+      "bytes": 672704,
+      "modified": "Images extracted to same-origin JPEG files; geometry, hierarchy, materials and binary buffer unchanged."
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # Simulators implementation handoff
 
+## Humanoid task laboratory, 2 December 2026
+
+The main lab is generated from `tools/simulators/task-lab.html`. Its controller and measured object dynamics are in `simulators/assets/task-lab-core.js`; the Three.js UI is in `task-lab.js`. MuJoCo computes the suitcase's four wheel hinges and floor contact, or the pickup object's free body under a bounded hand coupling. Robot translation and joint motion are prescribed teaching motions: no dynamic humanoid plant, autonomous balance, finger contact or calibrated product model. The tow acts at the suitcase centre of mass, so handle torque is excluded. Success checks measured object position and, for transport, orientation.
+
+The atlas generates a button per simulator. `task-engine-config.js` and `tools/task-engine-view.mjs` describe each workflow with explicit runtime limits; `task-engine-picker.js` switches panels and exports configuration plans. A plan is not a native input file, a solver result or a robot model. Robot visuals load lazily from the local CodePawl assets, retaining per-model attribution and licences. Their geometry and illustrative joints never change the dynamics. The independent model explorer is last on the page. Previous perturbation/contact/replay labs and their anchors remain under expandable additional experiments.
+
+Run `node --test tools/test-task-lab.mjs tools/test-task-engines.mjs tools/test-robot-model-explorer.mjs` and the CSP checks before release. Browser evidence must additionally cover real engine execution, trace playback/export, failure cases, robot selection, keyboard, mobile and unavailable WebGL. Rebuild with `node tools/build-pages.mjs` and `node tools/build-site.mjs`.
+
 User decision, 2026-11-30, Europe/Madrid. Give simulators a first-class free category on whyhumanoid.com, migrate them out of Software, research each selected system and offer authentic in-domain experiences wherever executable and licensed. Preserve the verified sources and old entry points. Product is in English.
 
 ## Experience

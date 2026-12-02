@@ -1,0 +1,521 @@
+{
+ "id": "unitree_h2",
+ "title": "Unitree H2",
+ "kind": "humanoid",
+ "units": {
+  "length": "metre",
+  "angle": "radian",
+  "up_axis_in_glb": "Y"
+ },
+ "grounded_y": 0.0,
+ "joints": [
+  {
+   "name": "left_hip_pitch_joint",
+   "node": "left_hip_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.4525975,
+   "upper": 2.7754225,
+   "unit": "radian",
+   "parent": "pelvis",
+   "child": "left_hip_pitch_link"
+  },
+  {
+   "name": "left_hip_roll_joint",
+   "node": "left_hip_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.467441,
+   "upper": 2.1688605,
+   "unit": "radian",
+   "parent": "left_hip_pitch_link",
+   "child": "left_hip_roll_link"
+  },
+  {
+   "name": "left_hip_yaw_joint",
+   "node": "left_hip_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -2.827,
+   "upper": 2.827,
+   "unit": "radian",
+   "parent": "left_hip_roll_link",
+   "child": "left_hip_yaw_link"
+  },
+  {
+   "name": "left_knee_joint",
+   "node": "left_knee_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.08725,
+   "upper": 2.53025,
+   "unit": "radian",
+   "parent": "left_hip_yaw_link",
+   "child": "left_knee_link"
+  },
+  {
+   "name": "left_ankle_roll_joint",
+   "node": "left_ankle_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.3490658503,
+   "upper": 0.296705972783,
+   "unit": "radian",
+   "parent": "left_knee_link",
+   "child": "left_ankle_roll_link"
+  },
+  {
+   "name": "left_ankle_pitch_joint",
+   "node": "left_ankle_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1.13446401358,
+   "upper": 0.61086523808,
+   "unit": "radian",
+   "parent": "left_ankle_roll_link",
+   "child": "left_ankle_pitch_link"
+  },
+  {
+   "name": "right_hip_pitch_joint",
+   "node": "right_hip_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.4525975,
+   "upper": 2.7754225,
+   "unit": "radian",
+   "parent": "pelvis",
+   "child": "right_hip_pitch_link"
+  },
+  {
+   "name": "right_hip_roll_joint",
+   "node": "right_hip_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -2.1688605,
+   "upper": 0.467441,
+   "unit": "radian",
+   "parent": "right_hip_pitch_link",
+   "child": "right_hip_roll_link"
+  },
+  {
+   "name": "right_hip_yaw_joint",
+   "node": "right_hip_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -2.827,
+   "upper": 2.827,
+   "unit": "radian",
+   "parent": "right_hip_roll_link",
+   "child": "right_hip_yaw_link"
+  },
+  {
+   "name": "right_knee_joint",
+   "node": "right_knee_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.08725,
+   "upper": 2.53025,
+   "unit": "radian",
+   "parent": "right_hip_yaw_link",
+   "child": "right_knee_link"
+  },
+  {
+   "name": "right_ankle_roll_joint",
+   "node": "right_ankle_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.296705972783,
+   "upper": 0.3490658503,
+   "unit": "radian",
+   "parent": "right_knee_link",
+   "child": "right_ankle_roll_link"
+  },
+  {
+   "name": "right_ankle_pitch_joint",
+   "node": "right_ankle_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1.13446401358,
+   "upper": 0.61086523808,
+   "unit": "radian",
+   "parent": "right_ankle_roll_link",
+   "child": "right_ankle_pitch_link"
+  },
+  {
+   "name": "waist_yaw_joint",
+   "node": "waist_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.7453,
+   "upper": 1.7453,
+   "unit": "radian",
+   "parent": "pelvis",
+   "child": "waist_yaw_link"
+  },
+  {
+   "name": "waist_roll_joint",
+   "node": "waist_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.5236,
+   "upper": 0.5236,
+   "unit": "radian",
+   "parent": "waist_yaw_link",
+   "child": "waist_roll_link"
+  },
+  {
+   "name": "waist_pitch_joint",
+   "node": "waist_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.43633,
+   "upper": 0.5236,
+   "unit": "radian",
+   "parent": "waist_roll_link",
+   "child": "torso_link"
+  },
+  {
+   "name": "head_pitch_joint",
+   "node": "head_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.5236,
+   "upper": 0.83775,
+   "unit": "radian",
+   "parent": "torso_link",
+   "child": "head_pitch_link"
+  },
+  {
+   "name": "head_yaw_joint",
+   "node": "head_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.7453,
+   "upper": 1.7453,
+   "unit": "radian",
+   "parent": "head_pitch_link",
+   "child": "head_yaw_link"
+  },
+  {
+   "name": "left_shoulder_pitch_joint",
+   "node": "left_shoulder_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.618,
+   "upper": 1.833,
+   "unit": "radian",
+   "parent": "torso_link",
+   "child": "left_shoulder_pitch_link"
+  },
+  {
+   "name": "left_shoulder_roll_joint",
+   "node": "left_shoulder_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.517,
+   "upper": 2.494,
+   "unit": "radian",
+   "parent": "left_shoulder_pitch_link",
+   "child": "left_shoulder_roll_link"
+  },
+  {
+   "name": "left_shoulder_yaw_joint",
+   "node": "left_shoulder_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "left_shoulder_roll_link",
+   "child": "left_shoulder_yaw_link"
+  },
+  {
+   "name": "left_elbow_joint",
+   "node": "left_elbow_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.986,
+   "upper": 3.071,
+   "unit": "radian",
+   "parent": "left_shoulder_yaw_link",
+   "child": "left_elbow_link"
+  },
+  {
+   "name": "left_wrist_roll_joint",
+   "node": "left_wrist_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "left_elbow_link",
+   "child": "left_wrist_roll_link"
+  },
+  {
+   "name": "left_wrist_pitch_joint",
+   "node": "left_wrist_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.576,
+   "upper": 0.576,
+   "unit": "radian",
+   "parent": "left_wrist_roll_link",
+   "child": "left_wrist_pitch_link"
+  },
+  {
+   "name": "left_wrist_yaw_joint",
+   "node": "left_wrist_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.22,
+   "upper": 1.22,
+   "unit": "radian",
+   "parent": "left_wrist_pitch_link",
+   "child": "left_wrist_yaw_link"
+  },
+  {
+   "name": "right_shoulder_pitch_joint",
+   "node": "right_shoulder_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.618,
+   "upper": 1.833,
+   "unit": "radian",
+   "parent": "torso_link",
+   "child": "right_shoulder_pitch_link"
+  },
+  {
+   "name": "right_shoulder_roll_joint",
+   "node": "right_shoulder_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -2.494,
+   "upper": 0.517,
+   "unit": "radian",
+   "parent": "right_shoulder_pitch_link",
+   "child": "right_shoulder_roll_link"
+  },
+  {
+   "name": "right_shoulder_yaw_joint",
+   "node": "right_shoulder_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "right_shoulder_roll_link",
+   "child": "right_shoulder_yaw_link"
+  },
+  {
+   "name": "right_elbow_joint",
+   "node": "right_elbow_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.986,
+   "upper": 3.071,
+   "unit": "radian",
+   "parent": "right_shoulder_yaw_link",
+   "child": "right_elbow_link"
+  },
+  {
+   "name": "right_wrist_roll_joint",
+   "node": "right_wrist_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "right_elbow_link",
+   "child": "right_wrist_roll_link"
+  },
+  {
+   "name": "right_wrist_pitch_joint",
+   "node": "right_wrist_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.576,
+   "upper": 0.576,
+   "unit": "radian",
+   "parent": "right_wrist_roll_link",
+   "child": "right_wrist_pitch_link"
+  },
+  {
+   "name": "right_wrist_yaw_joint",
+   "node": "right_wrist_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.22,
+   "upper": 1.22,
+   "unit": "radian",
+   "parent": "right_wrist_pitch_link",
+   "child": "right_wrist_yaw_link"
+  }
+ ],
+ "parts": [
+  "pelvis",
+  "left_hip_pitch_link",
+  "left_hip_roll_link",
+  "left_hip_yaw_link",
+  "left_knee_link",
+  "left_ankle_roll_link",
+  "left_ankle_pitch_link",
+  "right_hip_pitch_link",
+  "right_hip_roll_link",
+  "right_hip_yaw_link",
+  "right_knee_link",
+  "right_ankle_roll_link",
+  "right_ankle_pitch_link",
+  "waist_yaw_link",
+  "waist_roll_link",
+  "torso_link",
+  "head_pitch_link",
+  "head_yaw_link",
+  "camera",
+  "imu_in_torso",
+  "imu_in_pelvis",
+  "left_shoulder_pitch_link",
+  "left_shoulder_roll_link",
+  "left_shoulder_yaw_link",
+  "left_elbow_link",
+  "left_wrist_roll_link",
+  "left_wrist_pitch_link",
+  "left_wrist_yaw_link",
+  "left_hand_link",
+  "right_shoulder_pitch_link",
+  "right_shoulder_roll_link",
+  "right_shoulder_yaw_link",
+  "right_elbow_link",
+  "right_wrist_roll_link",
+  "right_wrist_pitch_link",
+  "right_wrist_yaw_link",
+  "right_hand_link"
+ ],
+ "source": "https://github.com/unitreerobotics/unitree_ros",
+ "commit": "ed3803887b2690d445b534084df0c50d7507d76a",
+ "licence": "BSD-3-Clause",
+ "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")"
+}

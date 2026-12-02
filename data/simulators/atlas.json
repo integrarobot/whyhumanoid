@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-30",
+  "reviewedAt": "2026-12-02",
   "simulators": [
     {
       "id": "sim_mujoco",
@@ -105,7 +105,7 @@
       ],
       "availability": {
         "mode": "Runs in browser",
-        "path": "/simulators/#humanoid"
+        "path": "/simulators/#task-lab"
       },
       "reviewedAt": "2026-11-30"
     },
@@ -1208,6 +1208,723 @@
         "path": "/simulators/labs/rwm-lite/"
       },
       "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "sim_webots",
+      "slug": "webots",
+      "name": "Webots",
+      "type": "Simulation environment",
+      "providers": [
+        "Cyberbotics"
+      ],
+      "aliases": [
+        "Webots Robot Simulator"
+      ],
+      "functioning": {
+        "text": "Webots combines a robot and world editor with controllers, actuators and simulated sensors. A controller advances the world in steps and commands the devices defined in the robot model.",
+        "sourceIds": [
+          "project",
+          "motors"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Joint motors expose position, velocity, force or torque commands, PID gains, acceleration and velocity limits. These are useful controls for inspecting a reaching or pulling controller.",
+          "sourceIds": [
+            "motors"
+          ]
+        },
+        {
+          "text": "Official examples cover a collapsing biped, center-of-mass changes, asymmetric friction and contact reaction forces, as well as custom HTML robot windows exchanging messages with controllers.",
+          "sourceIds": [
+            "examples"
+          ]
+        },
+        {
+          "text": "Webots.cloud can share 3D scenes, recorded animations and interactive simulations. The interactive service runs Webots in a remote GPU container and sends a web view to the visitor.",
+          "sourceIds": [
+            "cloud"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A browser view or animation is not evidence that the physics engine runs in the browser. Scene sharing, replay and fresh remote execution must be labelled separately.",
+          "sourceIds": [
+            "cloud",
+            "streaming"
+          ]
+        },
+        {
+          "text": "A suitcase task needs wheel joints, handle contact and a walking controller; a floor pickup needs reaching, grasp contact and balance. The general examples do not validate either task for a commercial humanoid.",
+          "sourceIds": [
+            "examples",
+            "motors"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Native installation is documented for Linux, Windows and macOS. A published interactive web simulation additionally needs its model, controller and deployment configuration on a server.",
+          "sourceIds": [
+            "project",
+            "cloud"
+          ]
+        },
+        {
+          "text": "The basic streaming server and the interactive cloud workflow have different control arrangements. Confirm a working session and supported input controls before advertising an embedded live laboratory.",
+          "sourceIds": [
+            "streaming",
+            "cloud"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Webots source is Apache-2.0. Review the terms of each robot model, texture and third-party asset before redistributing a scene; the engine licence alone does not establish those rights.",
+          "sourceIds": [
+            "project"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "project",
+          "title": "Webots official project",
+          "url": "https://github.com/cyberbotics/webots",
+          "locator": "README: development environment, installation platforms and Apache-2.0 licence"
+        },
+        {
+          "id": "motors",
+          "title": "Webots Motor reference",
+          "url": "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/reference/motor.md",
+          "locator": "Description, fields, motor limits and control API"
+        },
+        {
+          "id": "examples",
+          "title": "Webots official How-to examples",
+          "url": "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/guide/samples-howto.md",
+          "locator": "Biped, center of mass, asymmetric friction, cylinder stack and custom robot windows"
+        },
+        {
+          "id": "cloud",
+          "title": "Webots.cloud documentation",
+          "url": "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/guide/webots-cloud.md",
+          "locator": "Publish 3D scenes and animations; Publish Cloud-Based Simulations"
+        },
+        {
+          "id": "streaming",
+          "title": "Webots Web Streaming documentation",
+          "url": "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/guide/web-streaming.md",
+          "locator": "Description, streaming modes and server setup"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "sim_pybullet",
+      "slug": "pybullet",
+      "name": "PyBullet / Bullet",
+      "type": "Physics engine and Python interface",
+      "providers": [
+        "Bullet Physics"
+      ],
+      "aliases": [
+        "Bullet Physics SDK",
+        "PyBullet",
+        "Bullet"
+      ],
+      "functioning": {
+        "text": "Bullet supplies collision detection and multibody physics. PyBullet exposes that engine to Python so a program can load a model, command joints and step the simulation while reading the resulting state.",
+        "sourceIds": [
+          "project",
+          "ik"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "The official inverse-kinematics example loads a URDF robot, solves for an end-effector target, applies bounded joint position control and compares target and measured link trajectories.",
+          "sourceIds": [
+            "ik"
+          ]
+        },
+        {
+          "text": "The project includes humanoid learning examples and both graphical and non-graphical execution. PyBullet is the project's recommended interface for robotics and reinforcement learning.",
+          "sourceIds": [
+            "project"
+          ]
+        },
+        {
+          "text": "The native example browser supports mouse picking and a configurable timestep, making it useful for inspecting object interaction and numerical settings.",
+          "sourceIds": [
+            "project"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The IK example distinguishes dynamic motor control from directly resetting joint state, which ignores dynamics. A visually successful reach is not a successful physical grasp.",
+          "sourceIds": [
+            "ik"
+          ]
+        },
+        {
+          "text": "For a rolling suitcase, build the wheel and handle constraints explicitly. For a floor pickup, define the grasp and balance controller; a general-purpose engine does not supply a validated humanoid task policy.",
+          "sourceIds": [
+            "project",
+            "ik"
+          ]
+        },
+        {
+          "text": "Native Python execution is not a browser runtime. A JavaScript port or a recorded trajectory needs its own version and execution label.",
+          "sourceIds": [
+            "project"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "PyBullet installs as a Python package. Bullet C++ is documented across Windows, Linux and macOS, with optional OpenGL requirements for graphical examples.",
+          "sourceIds": [
+            "project"
+          ]
+        },
+        {
+          "text": "Use a fixed timestep, recorded solver settings and the same model and controller when repeating an experiment. The official IK example explicitly selects stepped execution.",
+          "sourceIds": [
+            "ik",
+            "project"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Bullet source uses the permissive zlib licence unless an individual file or directory states otherwise. Robot models and other bundled resources still require their own rights review.",
+          "sourceIds": [
+            "project"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "project",
+          "title": "Bullet Physics official repository",
+          "url": "https://github.com/bulletphysics/bullet3",
+          "locator": "README: PyBullet, requirements, licence and example browser usage"
+        },
+        {
+          "id": "ik",
+          "title": "Official PyBullet inverse-kinematics example",
+          "url": "https://github.com/bulletphysics/bullet3/blob/master/examples/pybullet/examples/inverse_kinematics.py",
+          "locator": "URDF load, calculateInverseKinematics, setJointMotorControl2, stepSimulation and resetJointState warning"
+        }
+      ],
+      "availability": {
+        "mode": "Recorded engine output",
+        "path": "/simulators/?engine=pybullet#task-lab"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "sim_drake",
+      "slug": "drake",
+      "name": "Drake",
+      "type": "Model-based robotics toolbox",
+      "providers": [
+        "Toyota Research Institute",
+        "Drake Development Team"
+      ],
+      "aliases": [
+        "Drake robotics",
+        "pydrake"
+      ],
+      "functioning": {
+        "text": "Drake connects multibody dynamics, mathematical optimization and control in a C++ and Python toolbox. It exposes the structure of the model and its equations for planning and analysis alongside simulation.",
+        "sourceIds": [
+          "overview"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Its inverse-kinematics API finds robot postures subject to position, orientation, joint-limit and geometry-distance constraints, useful for inspecting a floor-reaching target before dynamic execution.",
+          "sourceIds": [
+            "ik"
+          ]
+        },
+        {
+          "text": "Contact modelling explicitly treats compliance rather than assuming perfectly rigid physical contact. This is relevant to gripper pads, robot feet and object support.",
+          "sourceIds": [
+            "contact"
+          ]
+        },
+        {
+          "text": "MeshcatPoseSliders exposes roll, pitch, yaw and Cartesian pose sliders for interactive and teleoperation examples; these are controls for a running model, not an autonomous task planner.",
+          "sourceIds": [
+            "sliders"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A feasible IK posture does not establish that a humanoid can walk to it, keep balance, grasp an object or pull a suitcase. Those behaviours require a controller and a dynamic experiment.",
+          "sourceIds": [
+            "ik",
+            "overview"
+          ]
+        },
+        {
+          "text": "Contact compliance and friction remain model choices. A trace should identify the contact model, parameters and integration settings before being compared with another engine.",
+          "sourceIds": [
+            "contact"
+          ]
+        },
+        {
+          "text": "Meshcat is a visual and input interface. It does not move Drake's native C++ or Python computation into the visitor's browser.",
+          "sourceIds": [
+            "sliders",
+            "installation"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Official installation targets include specified Linux and macOS configurations, with pip, APT and binary options. Check the current platform matrix and rendering setup for the selected release.",
+          "sourceIds": [
+            "installation"
+          ]
+        },
+        {
+          "text": "Record the model, task constraints, controller and solver for both luggage pulling and floor pickup. Interactive remote computation requires a running native process behind the web viewer.",
+          "sourceIds": [
+            "ik",
+            "sliders",
+            "installation"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Drake is BSD-3-Clause, with some portions under other permissive licences. Preserve notices and separately check any externally supplied robot model or optimisation solver.",
+          "sourceIds": [
+            "licence",
+            "installation"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "overview",
+          "title": "Drake official overview",
+          "url": "https://drake.mit.edu/",
+          "locator": "Core library and Overview"
+        },
+        {
+          "id": "ik",
+          "title": "Drake InverseKinematics API",
+          "url": "https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_inverse_kinematics.html",
+          "locator": "Detailed Description, constraints and constructor requirements"
+        },
+        {
+          "id": "contact",
+          "title": "Contact Modeling in Drake",
+          "url": "https://drake.mit.edu/doxygen_cxx/group__drake__contacts.html",
+          "locator": "Rigid approximation, compliance in robotics and embracing compliance"
+        },
+        {
+          "id": "sliders",
+          "title": "Drake MeshcatPoseSliders API",
+          "url": "https://drake.mit.edu/doxygen_cxx/classdrake_1_1visualization_1_1_meshcat_pose_sliders.html",
+          "locator": "Detailed Description and Run"
+        },
+        {
+          "id": "installation",
+          "title": "Drake installation and quickstart",
+          "url": "https://drake.mit.edu/installation.html",
+          "locator": "Supported configurations, available versions and installation methods"
+        },
+        {
+          "id": "licence",
+          "title": "Drake BSD licence",
+          "url": "https://github.com/RobotLocomotion/drake/blob/master/LICENSE.TXT",
+          "locator": "BSD-3-Clause and portions under other permissive licences"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "sim_coppeliasim",
+      "slug": "coppeliasim",
+      "name": "CoppeliaSim",
+      "type": "Simulation environment",
+      "providers": [
+        "Coppelia Robotics"
+      ],
+      "aliases": [
+        "V-REP"
+      ],
+      "functioning": {
+        "text": "CoppeliaSim combines scene objects, kinematic motion and dynamics. Its physics backend can be selected from several engines, while scripts or external programs drive joints and step the simulation.",
+        "sourceIds": [
+          "dynamics",
+          "remote"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "The documented physics backends are Bullet, ODE, MuJoCo, Vortex and Newton Dynamics. A result must name the selected backend because these engines have different features and contact behaviour.",
+          "sourceIds": [
+            "dynamics"
+          ]
+        },
+        {
+          "text": "Joint target positions can follow bounded velocity, acceleration and jerk profiles in kinematic mode or instruct a dynamic controller in the applicable joint mode.",
+          "sourceIds": [
+            "joint"
+          ]
+        },
+        {
+          "text": "The ZeroMQ remote API exposes regular and enabled plugin APIs, including IK and motion-planning interfaces, with synchronized stepping and external start, pause and stop control.",
+          "sourceIds": [
+            "remote"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Kinematic animation and dynamic grasping are different experiment modes. A suitcase's wheel interaction or an object's retention in a gripper must be evaluated using the chosen dynamic backend.",
+          "sourceIds": [
+            "dynamics",
+            "joint"
+          ]
+        },
+        {
+          "text": "Newton Dynamics is a different project from NVIDIA/Google DeepMind/Disney Newton. They must not be merged into one catalogue entry or solver label.",
+          "sourceIds": [
+            "dynamics"
+          ]
+        },
+        {
+          "text": "CoppeliaSim Edu cannot be used commercially or by companies. Do not assume that educational use of Why Humanoid? makes the site eligible for that edition.",
+          "sourceIds": [
+            "licensing"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Remote control requires a running CoppeliaSim installation and the appropriate interface plugin and add-on. The Python ZeroMQ client is a client of that process, not a browser physics engine.",
+          "sourceIds": [
+            "remote"
+          ]
+        },
+        {
+          "text": "Confirm the applicable commercial and plugin licences before offering public third-party sessions. Vortex integration additionally documents a vendor licence-key workflow.",
+          "sourceIds": [
+            "licensing",
+            "dynamics"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The application has separate Edu, Pro and Lite terms. Pro and Lite use commercial licences; Edu excludes companies, research institutions and commercial use. The core library is separately GPL-3.0-or-later; plugins retain their own terms.",
+          "sourceIds": [
+            "licensing",
+            "core-licence"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "dynamics",
+          "title": "CoppeliaSim dynamics documentation",
+          "url": "https://manual.coppeliarobotics.com/en/dynamicsModule.htm",
+          "locator": "Supported physics engines and hybrid kinematics/dynamics"
+        },
+        {
+          "id": "joint",
+          "title": "CoppeliaSim joint position target API",
+          "url": "https://manual.coppeliarobotics.com/en/sim/simSetJointTargetPosition.htm",
+          "locator": "Kinematic and dynamic target position behaviour"
+        },
+        {
+          "id": "remote",
+          "title": "CoppeliaSim ZeroMQ remote API",
+          "url": "https://manual.coppeliarobotics.com/en/zmqRemoteApiOverview.htm",
+          "locator": "Remote API, stepping and client examples"
+        },
+        {
+          "id": "licensing",
+          "title": "CoppeliaSim licensing",
+          "url": "https://manual.coppeliarobotics.com/en/licensing.htm",
+          "locator": "Edu, Pro, Lite and geometric/kinematics plugin terms"
+        },
+        {
+          "id": "core-licence",
+          "title": "CoppeliaSim core library licence",
+          "url": "https://github.com/CoppeliaRobotics/coppeliaSimLib",
+          "locator": "Repository licence: GPL version 3 or later; source-file and plugin terms"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "sim_sapien",
+      "slug": "sapien",
+      "name": "SAPIEN",
+      "type": "Simulation framework",
+      "providers": [
+        "Hillbot",
+        "UCSD SU Lab"
+      ],
+      "aliases": [
+        "SAPIEN Embodied AI Platform"
+      ],
+      "functioning": {
+        "text": "SAPIEN builds scenes from rigid actors and articulated links, with PhysX systems advancing physical state and a separate rendering system producing the view. Python programs set materials, drives and simulation steps.",
+        "sourceIds": [
+          "physics",
+          "articulations"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Articulations can be loaded from URDF or built from revolute, prismatic and fixed joints. Joint positions, velocities, friction and damping are accessible.",
+          "sourceIds": [
+            "articulations"
+          ]
+        },
+        {
+          "text": "PhysX joint drives expose position and velocity targets, stiffness, damping and force limits. The documentation also demonstrates an external PID controller.",
+          "sourceIds": [
+            "control"
+          ]
+        },
+        {
+          "text": "Contact queries expose per-point impulse, normal, world position and separation, useful for checking support and gripper-object interaction rather than inferring grasp from appearance.",
+          "sourceIds": [
+            "contact"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The SAPIEN 3.0 physics guide explicitly says rolling resistance is not modelled. A rolling-suitcase experiment therefore needs an explicit wheel or joint-loss model; surface sliding friction alone is insufficient.",
+          "sourceIds": [
+            "physics",
+            "articulations"
+          ]
+        },
+        {
+          "text": "The PID example warns that its gains cannot be transferred directly to manipulation tasks. A floor pickup needs a task-specific reach, grasp and balance controller.",
+          "sourceIds": [
+            "control"
+          ]
+        },
+        {
+          "text": "Capabilities and hardware requirements differ between CPU physics, GPU simulation and rendering. A rendered trajectory is not proof of fresh in-browser physics.",
+          "sourceIds": [
+            "installation",
+            "physics"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The SAPIEN 3.0 installation guide documents Linux and experimental Windows support, with GPU requirements for rendering and NVIDIA hardware for GPU simulation. Check the exact release and backend.",
+          "sourceIds": [
+            "installation"
+          ]
+        },
+        {
+          "text": "Native Python installation and a tested scene are required before advertising a live adapter. Keep the physics timestep, joint losses and drive gains in every exported experiment.",
+          "sourceIds": [
+            "installation",
+            "physics",
+            "control"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The current official SAPIEN repository licence is Apache-2.0. This does not grant rights to every robot or dataset asset used by a downstream environment.",
+          "sourceIds": [
+            "licence"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "physics",
+          "title": "SAPIEN 3.0 physics tutorial",
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/physics.html",
+          "locator": "Physical materials, PhysX systems and rolling-resistance limitation"
+        },
+        {
+          "id": "articulations",
+          "title": "SAPIEN create articulations",
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/create_articulations.html",
+          "locator": "URDF, joints, friction, damping, drives and state queries"
+        },
+        {
+          "id": "control",
+          "title": "SAPIEN drive a robot with PID control",
+          "url": "https://sapien-sim.github.io/docs/user_guide/robotics/pid.html",
+          "locator": "Internal PD drive, force limits, external PID and final warning"
+        },
+        {
+          "id": "contact",
+          "title": "SAPIEN contact tutorial",
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/contact.html",
+          "locator": "get_contacts, contact point data and impulse-to-force example"
+        },
+        {
+          "id": "installation",
+          "title": "SAPIEN 3.0 installation",
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/installation.html",
+          "locator": "Dependencies, platforms, GPU requirements and verification"
+        },
+        {
+          "id": "licence",
+          "title": "SAPIEN official licence",
+          "url": "https://github.com/haosulab/SAPIEN/blob/master/LICENSE",
+          "locator": "Apache-2.0; Hillbot and UCSD SU Lab copyright"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "sim_maniskill",
+      "slug": "maniskill",
+      "name": "ManiSkill",
+      "type": "Robot learning and simulation framework",
+      "providers": [
+        "ManiSkill Team"
+      ],
+      "aliases": [
+        "ManiSkill 3",
+        "ManiSkill3"
+      ],
+      "functioning": {
+        "text": "ManiSkill defines robot-learning tasks, observations, actions and episode outcomes on top of SAPIEN. A chosen controller translates policy actions into joint control signals while the underlying simulator advances the scene.",
+        "sourceIds": [
+          "project",
+          "controllers"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "The framework includes tasks for humanoids, mobile manipulators and single-arm robots, with GPU-parallel simulation and visual data collection.",
+          "sourceIds": [
+            "project"
+          ]
+        },
+        {
+          "text": "Controllers include joint-position PD and end-effector pose control. An end-effector delta pose can be converted by inverse kinematics into joint targets, then driven by PD control.",
+          "sourceIds": [
+            "controllers"
+          ]
+        },
+        {
+          "text": "Robot joint groups can use separate controllers and a robot can expose several controller configurations. This makes action-space and controller choices explicit in a manipulation experiment.",
+          "sourceIds": [
+            "controllers"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "ManiSkill is not an independent physics engine: a result must identify SAPIEN, its backend, the robot, task, action space and controller. Training throughput is not a browser frame rate.",
+          "sourceIds": [
+            "project",
+            "controllers"
+          ]
+        },
+        {
+          "text": "Its README separates permissively licensed rigid-body environments from assets declared CC BY-NC 4.0. Use original primitives or independently cleared assets for a commercial public laboratory.",
+          "sourceIds": [
+            "project"
+          ]
+        },
+        {
+          "text": "A suitcase task inherits SAPIEN's documented rolling-resistance limitation. Floor pickup still needs a defined grasp and success test; a pretrained policy or a humanoid scene does not validate every robot model.",
+          "sourceIds": [
+            "physics",
+            "project",
+            "controllers"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The project best supports Linux. Its current matrix distinguishes CPU simulation, GPU simulation and rendering across Linux, Windows, WSL and macOS; GPU simulation is documented for Linux with NVIDIA hardware.",
+          "sourceIds": [
+            "project"
+          ]
+        },
+        {
+          "text": "The Python package and Vulkan rendering setup are documented. Public fresh execution requires a tested native session or runner; the linked Colab workflow uses remote compute.",
+          "sourceIds": [
+            "project"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The repository is Apache-2.0, while its README declares assets under CC BY-NC 4.0 and notes third-party components. Review code and asset permissions separately.",
+          "sourceIds": [
+            "project",
+            "code-licence"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "project",
+          "title": "ManiSkill 3 official project",
+          "url": "https://github.com/mani-skill/ManiSkill",
+          "locator": "README: features, installation, system support and licence/asset notice"
+        },
+        {
+          "id": "controllers",
+          "title": "ManiSkill controllers and action spaces",
+          "url": "https://maniskill.readthedocs.io/en/latest/user_guide/concepts/controllers.html",
+          "locator": "Controller interpretation, grouped joints, PD joint position and end-effector pose"
+        },
+        {
+          "id": "physics",
+          "title": "Underlying SAPIEN physics",
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/physics.html",
+          "locator": "Rolling-resistance limitation and physical materials"
+        },
+        {
+          "id": "code-licence",
+          "title": "ManiSkill repository licence",
+          "url": "https://github.com/mani-skill/ManiSkill/blob/main/LICENSE",
+          "locator": "Apache-2.0 repository licence"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-02"
     }
   ],
   "resources": [

@@ -1,0 +1,269 @@
+{
+ "id": "bambot_v0",
+ "title": "Bambot v0",
+ "kind": "humanoid",
+ "units": {
+  "length": "metre",
+  "angle": "radian",
+  "up_axis_in_glb": "Y"
+ },
+ "grounded_y": 0.0,
+ "joints": [
+  {
+   "name": "R_Rotation",
+   "node": "R_Rotation",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 1.22014,
+   "upper": 5.05986,
+   "unit": "radian",
+   "parent": "R_base",
+   "child": "R_shoulder"
+  },
+  {
+   "name": "R_Pitch",
+   "node": "R_Pitch",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 1.39467,
+   "upper": 4.88692,
+   "unit": "radian",
+   "parent": "R_shoulder",
+   "child": "R_upper_arm"
+  },
+  {
+   "name": "R_Elbow",
+   "node": "R_Elbow",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 1.39626,
+   "upper": 4.71239,
+   "unit": "radian",
+   "parent": "R_upper_arm",
+   "child": "R_lower_arm"
+  },
+  {
+   "name": "R_Wrist_Pitch",
+   "node": "R_Wrist_Pitch",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 1.48353,
+   "upper": 4.79965,
+   "unit": "radian",
+   "parent": "R_lower_arm",
+   "child": "R_wrist"
+  },
+  {
+   "name": "R_Wrist_Roll",
+   "node": "R_Wrist_Roll",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 0.39774,
+   "upper": 5.9828,
+   "unit": "radian",
+   "parent": "R_wrist",
+   "child": "R_gripper"
+  },
+  {
+   "name": "R_Jaw",
+   "node": "R_Jaw",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 3.14,
+   "upper": 4.88692,
+   "unit": "radian",
+   "parent": "R_gripper",
+   "child": "R_moving_jaw_so101_v1"
+  },
+  {
+   "name": "L_Rotation",
+   "node": "L_Rotation",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 1.22014,
+   "upper": 5.05986,
+   "unit": "radian",
+   "parent": "L_base",
+   "child": "L_shoulder"
+  },
+  {
+   "name": "L_Pitch",
+   "node": "L_Pitch",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 1.39467,
+   "upper": 4.88692,
+   "unit": "radian",
+   "parent": "L_shoulder",
+   "child": "L_upper_arm"
+  },
+  {
+   "name": "L_Elbow",
+   "node": "L_Elbow",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 1.39626,
+   "upper": 4.71239,
+   "unit": "radian",
+   "parent": "L_upper_arm",
+   "child": "L_lower_arm"
+  },
+  {
+   "name": "L_Wrist_Pitch",
+   "node": "L_Wrist_Pitch",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 1.48353,
+   "upper": 4.79965,
+   "unit": "radian",
+   "parent": "L_lower_arm",
+   "child": "L_wrist"
+  },
+  {
+   "name": "L_Wrist_Roll",
+   "node": "L_Wrist_Roll",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 0.39774,
+   "upper": 5.9828,
+   "unit": "radian",
+   "parent": "L_wrist",
+   "child": "L_gripper"
+  },
+  {
+   "name": "L_Jaw",
+   "node": "L_Jaw",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 3.14,
+   "upper": 4.88692,
+   "unit": "radian",
+   "parent": "L_gripper",
+   "child": "L_moving_jaw_so101_v1"
+  },
+  {
+   "name": "left_wheel",
+   "node": "left_wheel",
+   "type": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": null,
+   "upper": null,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "left_wheel_link"
+  },
+  {
+   "name": "back_wheel",
+   "node": "back_wheel",
+   "type": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": null,
+   "upper": null,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "back_wheel_link"
+  },
+  {
+   "name": "right_wheel",
+   "node": "right_wheel",
+   "type": "continuous",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": null,
+   "upper": null,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "right_wheel_link"
+  }
+ ],
+ "parts": [
+  "base_link",
+  "R_base",
+  "R_baseframe",
+  "R_shoulder",
+  "R_upper_arm",
+  "R_lower_arm",
+  "R_wrist",
+  "R_gripper",
+  "R_gripperframe",
+  "R_moving_jaw_so101_v1",
+  "L_base",
+  "L_baseframe",
+  "L_shoulder",
+  "L_upper_arm",
+  "L_lower_arm",
+  "L_wrist",
+  "L_gripper",
+  "L_gripperframe",
+  "L_moving_jaw_so101_v1",
+  "left_motor",
+  "right_motor",
+  "back_motor",
+  "left_wheel",
+  "right_wheel",
+  "back_wheel"
+ ],
+ "source": "https://github.com/timqian/bambot",
+ "commit": "eba23eb2f4db4e0761911f983cd1a9f72e247a7b",
+ "licence": "Apache-2.0",
+ "authors": "Tim Qian"
+}

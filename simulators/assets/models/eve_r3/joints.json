@@ -1,0 +1,460 @@
+{
+ "id": "eve_r3",
+ "title": "1X EVE R3",
+ "kind": "humanoid",
+ "units": {
+  "length": "metre",
+  "angle": "radian",
+  "up_axis_in_glb": "Y"
+ },
+ "grounded_y": 0.0,
+ "joints": [
+  {
+   "name": "j_hip_z",
+   "node": "j_hip_z",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.0472,
+   "upper": 1.0472,
+   "unit": "radian",
+   "parent": "pelvis",
+   "child": "abdomen"
+  },
+  {
+   "name": "j_hip_x",
+   "node": "j_hip_x",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.523599,
+   "upper": 0.523599,
+   "unit": "radian",
+   "parent": "abdomen",
+   "child": "hip_x_link"
+  },
+  {
+   "name": "j_hip_y",
+   "node": "j_hip_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1.57,
+   "upper": 0.174533,
+   "unit": "radian",
+   "parent": "hip_x_link",
+   "child": "thigh"
+  },
+  {
+   "name": "j_knee_y",
+   "node": "j_knee_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 2.583,
+   "unit": "radian",
+   "parent": "thigh",
+   "child": "shin"
+  },
+  {
+   "name": "j_ankle_y",
+   "node": "j_ankle_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1.57,
+   "upper": 0.174533,
+   "unit": "radian",
+   "parent": "shin",
+   "child": "ankle_y_link"
+  },
+  {
+   "name": "j_ankle_x",
+   "node": "j_ankle_x",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.523599,
+   "upper": 0.523599,
+   "unit": "radian",
+   "parent": "ankle_y_link",
+   "child": "base"
+  },
+  {
+   "name": "j_l_wheel_y",
+   "node": "j_l_wheel_y",
+   "type": "continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1e+16,
+   "upper": 1e+16,
+   "unit": "radian",
+   "parent": "base",
+   "child": "l_wheel"
+  },
+  {
+   "name": "j_r_wheel_y",
+   "node": "j_r_wheel_y",
+   "type": "continuous",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1e+16,
+   "upper": 1e+16,
+   "unit": "radian",
+   "parent": "base",
+   "child": "r_wheel"
+  },
+  {
+   "name": "j_r_shoulder_y",
+   "node": "j_r_shoulder_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.4240878,
+   "upper": 0.981049573,
+   "unit": "radian",
+   "parent": "pelvis",
+   "child": "r_scapula"
+  },
+  {
+   "name": "j_r_shoulder_x",
+   "node": "j_r_shoulder_x",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -2.0943951,
+   "upper": 0.0872665,
+   "unit": "radian",
+   "parent": "r_scapula",
+   "child": "r_shoulder"
+  },
+  {
+   "name": "j_r_shoulder_z",
+   "node": "j_r_shoulder_z",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.5410525,
+   "upper": 1.4660761,
+   "unit": "radian",
+   "parent": "r_shoulder",
+   "child": "r_upper_arm"
+  },
+  {
+   "name": "j_r_elbow_y",
+   "node": "j_r_elbow_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.18166,
+   "upper": 0.0,
+   "unit": "radian",
+   "parent": "r_upper_arm",
+   "child": "r_elbow"
+  },
+  {
+   "name": "j_r_elbow_z",
+   "node": "j_r_elbow_z",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.7854,
+   "upper": 1.5708,
+   "unit": "radian",
+   "parent": "r_elbow",
+   "child": "r_lower_arm"
+  },
+  {
+   "name": "j_r_wrist_y",
+   "node": "j_r_wrist_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.785398,
+   "upper": 0.785398,
+   "unit": "radian",
+   "parent": "r_lower_arm",
+   "child": "r_wrist"
+  },
+  {
+   "name": "j_r_wrist_x",
+   "node": "j_r_wrist_x",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.523599,
+   "upper": 1.5708,
+   "unit": "radian",
+   "parent": "r_wrist",
+   "child": "r_palm"
+  },
+  {
+   "name": "j_l_shoulder_y",
+   "node": "j_l_shoulder_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.4240878,
+   "upper": 0.981049573,
+   "unit": "radian",
+   "parent": "pelvis",
+   "child": "l_scapula"
+  },
+  {
+   "name": "j_l_shoulder_x",
+   "node": "j_l_shoulder_x",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.0872665,
+   "upper": 2.0943951,
+   "unit": "radian",
+   "parent": "l_scapula",
+   "child": "l_shoulder"
+  },
+  {
+   "name": "j_l_shoulder_z",
+   "node": "j_l_shoulder_z",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.4660761,
+   "upper": 0.5410525,
+   "unit": "radian",
+   "parent": "l_shoulder",
+   "child": "l_upper_arm"
+  },
+  {
+   "name": "j_l_elbow_y",
+   "node": "j_l_elbow_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.18166,
+   "upper": 0.0,
+   "unit": "radian",
+   "parent": "l_upper_arm",
+   "child": "l_elbow"
+  },
+  {
+   "name": "j_l_elbow_z",
+   "node": "j_l_elbow_z",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.5708,
+   "upper": 0.7854,
+   "unit": "radian",
+   "parent": "l_elbow",
+   "child": "l_lower_arm"
+  },
+  {
+   "name": "j_l_wrist_y",
+   "node": "j_l_wrist_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.785398,
+   "upper": 0.785398,
+   "unit": "radian",
+   "parent": "l_lower_arm",
+   "child": "l_wrist"
+  },
+  {
+   "name": "j_l_wrist_x",
+   "node": "j_l_wrist_x",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -1.5708,
+   "upper": 0.523599,
+   "unit": "radian",
+   "parent": "l_wrist",
+   "child": "l_palm"
+  },
+  {
+   "name": "j_neck_y",
+   "node": "j_neck_y",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.335,
+   "upper": 0.506,
+   "unit": "radian",
+   "parent": "pelvis",
+   "child": "head"
+  }
+ ],
+ "parts": [
+  "pelvis",
+  "abdomen",
+  "hip_x_link",
+  "thigh",
+  "shin",
+  "ankle_y_link",
+  "base",
+  "l_wheel",
+  "r_wheel",
+  "r_scapula",
+  "r_shoulder",
+  "r_upper_arm",
+  "r_elbow",
+  "r_lower_arm",
+  "r_wrist",
+  "r_palm",
+  "qbhand_right_base_link",
+  "qbhand_right_palm_link",
+  "qbhand_right_tendon_virtual_link",
+  "qbhand_right_thumb_knuckle_link",
+  "qbhand_right_thumb_proximal_virtual_link",
+  "qbhand_right_thumb_proximal_link",
+  "qbhand_right_thumb_distal_virtual_link",
+  "qbhand_right_thumb_distal_link",
+  "qbhand_right_index_knuckle_link",
+  "qbhand_right_index_proximal_virtual_link",
+  "qbhand_right_index_proximal_link",
+  "qbhand_right_index_middle_virtual_link",
+  "qbhand_right_index_middle_link",
+  "qbhand_right_index_distal_virtual_link",
+  "qbhand_right_index_distal_link",
+  "qbhand_right_middle_knuckle_link",
+  "qbhand_right_middle_proximal_virtual_link",
+  "qbhand_right_middle_proximal_link",
+  "qbhand_right_middle_middle_virtual_link",
+  "qbhand_right_middle_middle_link",
+  "qbhand_right_middle_distal_virtual_link",
+  "qbhand_right_middle_distal_link",
+  "qbhand_right_ring_knuckle_link",
+  "qbhand_right_ring_proximal_virtual_link",
+  "qbhand_right_ring_proximal_link",
+  "qbhand_right_ring_middle_virtual_link",
+  "qbhand_right_ring_middle_link",
+  "qbhand_right_ring_distal_virtual_link",
+  "qbhand_right_ring_distal_link",
+  "qbhand_right_little_knuckle_link",
+  "qbhand_right_little_proximal_virtual_link",
+  "qbhand_right_little_proximal_link",
+  "qbhand_right_little_middle_virtual_link",
+  "qbhand_right_little_middle_link",
+  "qbhand_right_little_distal_virtual_link",
+  "qbhand_right_little_distal_link",
+  "l_scapula",
+  "l_shoulder",
+  "l_upper_arm",
+  "l_elbow",
+  "l_lower_arm",
+  "l_wrist",
+  "l_palm",
+  "qbhand_left_base_link",
+  "qbhand_left_palm_link",
+  "qbhand_left_tendon_virtual_link",
+  "qbhand_left_thumb_knuckle_link",
+  "qbhand_left_thumb_proximal_virtual_link",
+  "qbhand_left_thumb_proximal_link",
+  "qbhand_left_thumb_distal_virtual_link",
+  "qbhand_left_thumb_distal_link",
+  "qbhand_left_index_knuckle_link",
+  "qbhand_left_index_proximal_virtual_link",
+  "qbhand_left_index_proximal_link",
+  "qbhand_left_index_middle_virtual_link",
+  "qbhand_left_index_middle_link",
+  "qbhand_left_index_distal_virtual_link",
+  "qbhand_left_index_distal_link",
+  "qbhand_left_middle_knuckle_link",
+  "qbhand_left_middle_proximal_virtual_link",
+  "qbhand_left_middle_proximal_link",
+  "qbhand_left_middle_middle_virtual_link",
+  "qbhand_left_middle_middle_link",
+  "qbhand_left_middle_distal_virtual_link",
+  "qbhand_left_middle_distal_link",
+  "qbhand_left_ring_knuckle_link",
+  "qbhand_left_ring_proximal_virtual_link",
+  "qbhand_left_ring_proximal_link",
+  "qbhand_left_ring_middle_virtual_link",
+  "qbhand_left_ring_middle_link",
+  "qbhand_left_ring_distal_virtual_link",
+  "qbhand_left_ring_distal_link",
+  "qbhand_left_little_knuckle_link",
+  "qbhand_left_little_proximal_virtual_link",
+  "qbhand_left_little_proximal_link",
+  "qbhand_left_little_middle_virtual_link",
+  "qbhand_left_little_middle_link",
+  "qbhand_left_little_distal_virtual_link",
+  "qbhand_left_little_distal_link",
+  "head"
+ ],
+ "source": "https://github.com/robot-descriptions/halodi-robot-models",
+ "commit": "5d1d5eb3c15c9979f94b9611142158b9d80127ba",
+ "licence": "Apache-2.0",
+ "authors": "1X / Halodi"
+}

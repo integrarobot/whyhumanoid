@@ -5,6 +5,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DEFAULT_MODEL, EXPECTED, EXPLORER_ANCHOR, REVIEWED_LINKS, SPACE_URL, VIEWER_URL, explorerHref, readExplorer, renderModelExplorer, robotModelExplorerHtml, validateExplorer } from './robot-model-explorer-view.mjs';
 import { buildPages } from './build-pages.mjs';
+// The existing CI entry for the simulator page also covers its task controller and native recordings.
+import './test-task-lab.mjs';
+import './test-task-engines.mjs';
+import './test-task-traces.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -13,7 +17,7 @@ const data = readExplorer({ robotPaths });
 const { files } = buildPages();
 const page = (p) => files.get(`${p.slice(1)}index.html`);
 const html = page('/simulators/');
-const section = html.slice(html.indexOf(`<section id="${EXPLORER_ANCHOR}"`), html.indexOf('<section id="engines"'));
+const section = html.slice(html.indexOf(`<section id="${EXPLORER_ANCHOR}"`));
 const textOf = (s) => s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const clone = () => structuredClone(data);
 
@@ -75,7 +79,7 @@ test('generated block: a first-party card, no iframe in the HTML, allowlisted op
   assert.deepEqual(options.sort(), data.models.map((m) => m.id).sort(), 'the select is the allowlist');
   assert.equal((section.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) ?? []).length, 30);
   assert.match(section, /<script type="module" src="\/simulators\/assets\/model-explorer\.js\?v=[0-9a-f]{10}"><\/script>/);
-  assert.ok(html.indexOf(`id="${EXPLORER_ANCHOR}"`) < html.indexOf('id="engines"') && html.indexOf(`id="${EXPLORER_ANCHOR}"`) > html.indexOf('id="newton"'));
+  assert.ok(html.indexOf(`id="${EXPLORER_ANCHOR}"`) > html.indexOf('id="engines"') && html.indexOf(`id="${EXPLORER_ANCHOR}"`) > html.indexOf('id="method"'), 'the model explorer is at the bottom, after the simulator explanations');
   for (const id of ['humanoid', 'experiment', 'comparison', 'newton', 'engines', 'method']) assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) ?? []).length, 1, `#${id} kept`);
 });
 

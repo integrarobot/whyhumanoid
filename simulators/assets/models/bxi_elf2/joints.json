@@ -1,0 +1,421 @@
+{
+ "id": "bxi_elf2",
+ "title": "BXI Elf2",
+ "kind": "humanoid",
+ "units": {
+  "length": "metre",
+  "angle": "radian",
+  "up_axis_in_glb": "Y"
+ },
+ "grounded_y": 0.0,
+ "joints": [
+  {
+   "name": "l_hip_z_joint",
+   "node": "l_hip_z_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.785,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "l_hip_z_link"
+  },
+  {
+   "name": "l_hip_x_joint",
+   "node": "l_hip_x_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.523,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "l_hip_z_link",
+   "child": "l_hip_x_link"
+  },
+  {
+   "name": "l_hip_y_joint",
+   "node": "l_hip_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.0,
+   "upper": 1.0,
+   "unit": "radian",
+   "parent": "l_hip_x_link",
+   "child": "l_hip_y_link"
+  },
+  {
+   "name": "l_knee_y_joint",
+   "node": "l_knee_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 2.355,
+   "unit": "radian",
+   "parent": "l_hip_y_link",
+   "child": "l_knee_y_link"
+  },
+  {
+   "name": "l_ankle_y_joint",
+   "node": "l_ankle_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.0,
+   "upper": 2.0,
+   "unit": "radian",
+   "parent": "l_knee_y_link",
+   "child": "l_ankle_y_link"
+  },
+  {
+   "name": "l_ankle_x_joint",
+   "node": "l_ankle_x_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.349,
+   "upper": 0.349,
+   "unit": "radian",
+   "parent": "l_ankle_y_link",
+   "child": "l_ankle_x_link"
+  },
+  {
+   "name": "r_hip_z_joint",
+   "node": "r_hip_z_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.785,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "r_hip_z_link"
+  },
+  {
+   "name": "r_hip_x_joint",
+   "node": "r_hip_x_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.785,
+   "upper": 0.523,
+   "unit": "radian",
+   "parent": "r_hip_z_link",
+   "child": "r_hip_x_link"
+  },
+  {
+   "name": "r_hip_y_joint",
+   "node": "r_hip_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.0,
+   "upper": 1.0,
+   "unit": "radian",
+   "parent": "r_hip_x_link",
+   "child": "r_hip_y_link"
+  },
+  {
+   "name": "r_knee_y_joint",
+   "node": "r_knee_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 2.355,
+   "unit": "radian",
+   "parent": "r_hip_y_link",
+   "child": "r_knee_y_link"
+  },
+  {
+   "name": "r_ankle_y_joint",
+   "node": "r_ankle_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.0,
+   "upper": 2.0,
+   "unit": "radian",
+   "parent": "r_knee_y_link",
+   "child": "r_ankle_y_link"
+  },
+  {
+   "name": "r_ankle_x_joint",
+   "node": "r_ankle_x_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.349,
+   "upper": 0.349,
+   "unit": "radian",
+   "parent": "r_ankle_y_link",
+   "child": "r_ankle_x_link"
+  },
+  {
+   "name": "waist_z_joint",
+   "node": "waist_z_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.57,
+   "upper": 1.57,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "waist_z_link"
+  },
+  {
+   "name": "waist_x_joint",
+   "node": "waist_x_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.262,
+   "upper": 0.262,
+   "unit": "radian",
+   "parent": "waist_z_link",
+   "child": "waist_x_link"
+  },
+  {
+   "name": "waist_y_joint",
+   "node": "waist_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.523,
+   "upper": 0.523,
+   "unit": "radian",
+   "parent": "waist_x_link",
+   "child": "waist_y_link"
+  },
+  {
+   "name": "l_shld_y_joint",
+   "node": "l_shld_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.0,
+   "upper": 2.0,
+   "unit": "radian",
+   "parent": "waist_y_link",
+   "child": "l_shld_y_link"
+  },
+  {
+   "name": "l_shld_x_joint",
+   "node": "l_shld_x_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.5,
+   "upper": 1.57,
+   "unit": "radian",
+   "parent": "l_shld_y_link",
+   "child": "l_shld_x_link"
+  },
+  {
+   "name": "l_shld_z_joint",
+   "node": "l_shld_z_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.785,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "l_shld_x_link",
+   "child": "l_shld_z_link"
+  },
+  {
+   "name": "l_elb_y_joint",
+   "node": "l_elb_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.355,
+   "upper": 0.5,
+   "unit": "radian",
+   "parent": "l_shld_z_link",
+   "child": "l_elb_y_link"
+  },
+  {
+   "name": "l_elb_z_joint",
+   "node": "l_elb_z_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.785,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "l_elb_y_link",
+   "child": "l_elb_z_link"
+  },
+  {
+   "name": "r_shld_y_joint",
+   "node": "r_shld_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.0,
+   "upper": 2.0,
+   "unit": "radian",
+   "parent": "waist_y_link",
+   "child": "r_shld_y_link"
+  },
+  {
+   "name": "r_shld_x_joint",
+   "node": "r_shld_x_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -1.57,
+   "upper": 0.5,
+   "unit": "radian",
+   "parent": "r_shld_y_link",
+   "child": "r_shld_x_link"
+  },
+  {
+   "name": "r_shld_z_joint",
+   "node": "r_shld_z_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.785,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "r_shld_x_link",
+   "child": "r_shld_z_link"
+  },
+  {
+   "name": "r_elb_y_joint",
+   "node": "r_elb_y_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.355,
+   "upper": 0.5,
+   "unit": "radian",
+   "parent": "r_shld_z_link",
+   "child": "r_elb_y_link"
+  },
+  {
+   "name": "r_elb_z_joint",
+   "node": "r_elb_z_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.785,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "r_elb_y_link",
+   "child": "r_elb_z_link"
+  }
+ ],
+ "parts": [
+  "base_link",
+  "l_hip_z_link",
+  "l_hip_x_link",
+  "l_hip_y_link",
+  "l_knee_y_link",
+  "l_ankle_y_link",
+  "l_ankle_x_link",
+  "r_hip_z_link",
+  "r_hip_x_link",
+  "r_hip_y_link",
+  "r_knee_y_link",
+  "r_ankle_y_link",
+  "r_ankle_x_link",
+  "waist_z_link",
+  "waist_x_link",
+  "waist_y_link",
+  "l_shld_y_link",
+  "l_shld_x_link",
+  "l_shld_z_link",
+  "l_elb_y_link",
+  "l_elb_z_link",
+  "r_shld_y_link",
+  "r_shld_x_link",
+  "r_shld_z_link",
+  "r_elb_y_link",
+  "r_elb_z_link",
+  "logo_link"
+ ],
+ "source": "https://github.com/bxirobotics/robot_models",
+ "commit": "a190d0f428b30ab92fa578f60085003691e3053d",
+ "licence": "Apache-2.0",
+ "authors": "BXI Robotics"
+}
