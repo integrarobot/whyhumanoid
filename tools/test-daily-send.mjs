@@ -220,7 +220,27 @@ test('intake ids: news_ plus 20 lowercase hex as a story id or as the intake_id 
   const twice = clone(edition());
   twice.stories[0].intake_id = id;
   twice.stories[1].intake_id = id;
-  assert.ok(editionProblems(twice).some((p) => p.startsWith('stories[1].intake_id: the intake item')));
+  assert.ok(editionProblems(twice).some((p) => p.startsWith('stories[1]: the intake item')));
+  // The same intake item through different fields (Codex, 2 Dec 2026): an intake id used as a story id and as
+  // another story's intake_id is one item used twice, in both directions and across lead and stories.
+  const leadThenLink = clone(edition());
+  leadThenLink.lead.id = 'news_aaaaaaaaaaaaaaaaaaaa';
+  leadThenLink.stories[1].id = 'other-slug';
+  leadThenLink.stories[1].intake_id = 'news_aaaaaaaaaaaaaaaaaaaa';
+  assert.ok(editionProblems(leadThenLink).includes('stories[1]: the intake item "news_aaaaaaaaaaaaaaaaaaaa" is already used by lead'));
+  const linkThenStory = clone(edition());
+  linkThenStory.lead.intake_id = 'news_bbbbbbbbbbbbbbbbbbbb';
+  linkThenStory.stories[0].id = 'news_bbbbbbbbbbbbbbbbbbbb';
+  assert.ok(editionProblems(linkThenStory).includes('stories[0]: the intake item "news_bbbbbbbbbbbbbbbbbbbb" is already used by lead'));
+  const storyThenStory = clone(edition());
+  storyThenStory.stories[0].id = 'news_cccccccccccccccccccc';
+  storyThenStory.stories[1].intake_id = 'news_cccccccccccccccccccc';
+  assert.ok(editionProblems(storyThenStory).some((p) => p.startsWith('stories[1]: the intake item "news_cccccccccccccccccccc"')));
+  // A story whose id and intake_id name the same item counts once.
+  const self = clone(edition());
+  self.stories[0].id = 'news_dddddddddddddddddddd';
+  self.stories[0].intake_id = 'news_dddddddddddddddddddd';
+  assert.deepEqual(editionProblems(self), []);
 });
 
 test('optional intro and glance: checked like any text, rendered in the edition heading', () => {

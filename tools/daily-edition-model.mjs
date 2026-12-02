@@ -233,9 +233,12 @@ export function editionProblems(e, { now, allowFuture = false, sampleUrls = [] }
   const seenTitle = new Map();
   const seenIntake = new Map();
   for (const [at, s] of all) {
-    if (typeof s.intake_id === 'string') {
-      if (seenIntake.has(s.intake_id)) out.push(`${at}.intake_id: the intake item "${s.intake_id}" is already used by ${seenIntake.get(s.intake_id)}`);
-      else seenIntake.set(s.intake_id, at);
+    // Each story's effective intake identity: its explicit intake_id and/or an id that is itself an intake id. One
+    // intake item backs at most one story, whichever of the two fields names it (conflicts are reported above).
+    const intake = new Set([s.intake_id, s.id].filter((v) => typeof v === 'string' && INTAKE_ID.test(v)));
+    for (const v of intake) {
+      if (seenIntake.has(v)) out.push(`${at}: the intake item "${v}" is already used by ${seenIntake.get(v)}`);
+      else seenIntake.set(v, at);
     }
     if (typeof s.id === 'string') {
       if (seenId.has(s.id)) out.push(`${at}.id: duplicate story id "${s.id}" (first at ${seenId.get(s.id)})`);
