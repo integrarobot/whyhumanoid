@@ -48,3 +48,6 @@
 .ofr-verdict strong{color:var(--bone)}
 /* Each fact keeps its <div> wrapper; on the offer page its dt/dd take the .kv label and value columns. */
 .ofr-page .kv > div{display:contents}
+/* Inline identifiers (offer and version ids in the footer and elsewhere) wrap on phones instead of widening the page;
+   tables keep their own .scroll container, and nothing is hidden (Codex, 2 Dec 2026: Machina, Ocean Aero, Square Robot at 360px). */
+.ofr-page :not(pre) > code{overflow-wrap:anywhere;word-break:break-word}
