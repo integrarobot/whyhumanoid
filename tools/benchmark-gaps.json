@@ -14,15 +14,15 @@
   "evidence": {
     "digit-gxo": {
       "robot": "agility-digit",
-      "case": "dep_agility_digit_gxo_spanx",
-      "record": "rec_agility_gxo_007",
+      "case": "agility-digit-gxo-spanx",
+      "source": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
       "publicTask": "material_handling",
       "context": "GXO describes ongoing Digit use in logistics. This case documents the workflow in operation."
     },
     "figure-bmw": {
       "robot": "figure-02",
-      "case": "dep_figure_bmw_spartanburg_2025",
-      "record": "rec_figure_bmw2025_001",
+      "case": "figure-bmw-spartanburg-2025",
+      "source": "https://figure.ai/news/production-at-bmw",
       "publicTask": "machine_tending",
       "context": "Figure reports repeated sheet-metal loading into a welding fixture at BMW Spartanburg."
     },
@@ -33,8 +33,8 @@
     },
     "g1-sorting": {
       "robot": "unitree-g1",
-      "case": "dep_unitree_g1_idlogistics_griesheim_2026",
-      "record": "rec_unitree_idlogistics_griesheim_001",
+      "case": "unitree-g1-idlogistics-griesheim-2026",
+      "source": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
       "publicTask": "material_handling",
       "context": "ID Logistics reports a sorting demonstration with G1 EDU6 at Griesheim, ahead of a planned operating pilot."
     },
@@ -61,8 +61,8 @@
     },
     "aitu-peacebird": {
       "robot": "aitu-aini",
-      "case": "dep_aitu_peacebird_ningbo",
-      "record": "rec_aitu_peacebird_002",
+      "case": "aitu-peacebird-ningbo",
+      "source": "https://www.gkzhan.com/news/detail/197614.html",
       "publicTask": "machine_tending",
       "context": "Aitu reports work on jacket cuffs at PEACEBIRD."
     }

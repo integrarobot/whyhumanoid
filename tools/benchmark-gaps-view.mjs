@@ -21,7 +21,7 @@ const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function benchmarkGapModel(atlas, cases, profiles, spec) {
   const rowsById = new Map(atlas.results.map((r) => [r.id, r]));
   const benchById = new Map(atlas.benchmarks.map((b) => [b.id, b]));
-  const casesById = new Map(cases.map((c) => [c.id, c]));
+  const casesBySlug = new Map(cases.map((c) => [c.slug, c]));
   const locations = locate(atlas);
   const evidence = new Map();
   for (const [id, entry] of Object.entries(spec.evidence)) {
@@ -44,12 +44,13 @@ export function benchmarkGapModel(atlas, cases, profiles, spec) {
         model: r.model, url: `${locations[r.id]}#${r.id}`, profile,
       });
     } else {
-      const deployment = casesById.get(entry.case);
-      const record = deployment?.public_records.find((r) => r.record_id === entry.record);
+      const deployment = casesBySlug.get(entry.case);
+      const records = deployment?.public_records.filter((r) => r.source_url === entry.source && r.task_category === entry.publicTask
+        && r.manufacturer === robot.deployment?.[0] && r.robot_model === robot.deployment?.[1]) ?? [];
+      const [record] = records;
       const env = deploymentEnvironments[record?.operational_status];
-      if (!env || !robot.deployment || record.manufacturer !== robot.deployment[0] || record.robot_model !== robot.deployment[1]
-        || !entry.publicTask || record.task_category !== entry.publicTask
-        || !/^https:\/\/[^\s]+$/.test(record.source_url ?? '')) {
+      if (!env || !robot.deployment || !entry.publicTask || !/^https:\/\/[^\s]+$/.test(entry.source ?? '')
+        || records.some((r) => r.operational_status !== record.operational_status || r.verification_status !== record.verification_status || r.publication_date !== record.publication_date)) {
         throw new Error(`Industrial gap evidence ${id}: public case, sourced status, robot or task does not match`);
       }
       evidence.set(id, {

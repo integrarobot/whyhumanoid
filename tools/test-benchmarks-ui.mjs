@@ -94,7 +94,7 @@ test('an industrial evidence reference cannot silently switch robots or cases', 
   wrongRobot.evidence['g1-sorting'].robot = 'agility-digit';
   assert.throws(() => benchmarkGapModel(atlas, cases, links, wrongRobot), /g1-sorting.*does not match/);
   const missingRecord = gapSpec();
-  missingRecord.evidence['figure-bmw'].record = 'rec_missing';
+  missingRecord.evidence['figure-bmw'].source = 'https://example.com/unmatched-source';
   assert.throws(() => benchmarkGapModel(atlas, cases, links, missingRecord), /figure-bmw.*does not match/);
 });
 
