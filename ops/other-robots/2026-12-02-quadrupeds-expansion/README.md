@@ -1,6 +1,6 @@
 # Quadruped manufacturers: reviewed catalogue expansion
 
-Reviewed: 2026-12-02. Source: final native catalogue readback at 2026-12-02T10:06:37.000Z.
+Reviewed: 2026-12-02. Source: final native catalogue readback at 2026-12-02T10:21:32.000Z.
 
 46 new model/family records, 25 new manufacturer providers and 25 explicit company links. ANYbotics receives two additive platform/source cells; its existing evidence is retained. The 135 previous models and all existing cases, families, scenarios and links are retained. The snapshot contains 181 models, 46 providers and 96 links.
 
@@ -8,7 +8,7 @@ Three reviewed OEM identities (Keybotic, MangDang and Vbot / Vita Dynamics) have
 
 This review covers the confirmed quadruped manufacturers found in the existing company and legacy Other Robots catalogue, with current documented product lines and specifically sourced historical versions. It is not a complete historical registry. Prototype, reservation and programme labels remain source-specific; an accessible product page is not stock or delivery evidence.
 
-Content SHA-256: `2dc775674ee3a09c90925fc7bcfdafd79682e5561b96bedf98724a719404efcc`.
+Content SHA-256: `fc9ce619907546ab91bcf32a48533e34cb50f4512fbda9ac1b65f507fc262f95`.
 
 | Manufacturer profile | Reviewed model IDs |
 |---|---|
@@ -104,3 +104,5 @@ Every new model has its own source URL, checked date, configuration scope and li
 | UGOT | Configurable educational kit; quadruped assembly | [UBTECH Robotics](https://www.ubtrobot.com/cn/ai-education/products/ugot); [UBTECH Robotics](https://owebsite-cdn.ubtrobot.com/resources/file/2023/11/30/488167378722885.pdf) |
 | PHYBOT D1 | Wheel-legged cargo/passenger platform; WRC exhibitor documentation | [PHYBOT](https://www.worldrobotconference.com/expo/product/766.html); [PHYBOT / World Robot Conference](https://www.worldrobotconference.com/expo/company/475.html) |
 | XPENG Robot Unicorn | 2021 ridable quadruped demonstration; Little White Dragon | [XPENG Robotics](https://www.youtube.com/watch?v=NsYC3FAD2dM) |
+
+Final source correction: Qilin’s documented proposal for K2 joint missions is labelled conceptual, with no joint-operation case claimed. This is the only cell changed from the first reviewed native readback.
