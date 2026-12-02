@@ -18,6 +18,7 @@ import { pathToFileURL } from 'node:url';
 import { buildOtherRobotsSnapshot, otherRobotsProblems, placeNames, readOtherRobots, snapshotProblems } from '../server/src/other-robots/atlas.js';
 import * as geo from '../server/src/search/geo.js';
 import * as vocabulary from '../server/src/search/vocabulary.js';
+import { declaredMakerRoutes, readMakersConfig } from './other-robots-makers.mjs';
 
 const root = new URL('../', import.meta.url);
 export const OTHER_ROBOTS_FILE = 'data/other-robots/atlas.json';
@@ -29,6 +30,9 @@ const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 export function siteReferences() {
   const sitemap = readFileSync(new URL('sitemap.xml', root), 'utf8');
   const pages = new Set([...sitemap.matchAll(/<loc>https:\/\/whyhumanoid\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]));
+  // Company pages declared by the reviewed maker file (tools/other-robots-makers.json) are valid targets before they
+  // are published; the file is validated first and its manufacturer chain is enforced when the pages are built.
+  for (const route of declaredMakerRoutes(readMakersConfig(root))) pages.add(route);
   const pagesJson = read('data/pages.json');
   const integrators = new Set(Object.entries(pagesJson.companies).filter(([k]) => k.startsWith('int_')).map(([, v]) => v));
   const legacy = read('data/preview/other-robots.json').rows;

@@ -5727,6 +5727,27 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "orm_keybotic": {
+      "slugs": [
+        "keybotic"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_mangdang": {
+      "slugs": [
+        "mangdang"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_vbot": {
+      "slugs": [
+        "vbot"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -9095,6 +9116,144 @@
     ],
     "OR-M-UNITREE-B2-EX": [
       "unitree-b2-ex"
+    ],
+    "OR-M-DEEP-ROBOTICS-X30": [
+      "deep-robotics-x30"
+    ],
+    "OR-M-DEEP-ROBOTICS-M20": [
+      "deep-robotics-m20"
+    ],
+    "OR-M-DEEP-ROBOTICS-S10": [
+      "deep-robotics-s10"
+    ],
+    "OR-M-DEEP-ROBOTICS-X50": [
+      "deep-robotics-x50"
+    ],
+    "OR-M-DEEP-ROBOTICS-X20": [
+      "deep-robotics-x20"
+    ],
+    "OR-M-ANYBOTICS-ANYMAL-C": [
+      "anybotics-anymal-c"
+    ],
+    "OR-M-ANYBOTICS-ANYMAL-D": [
+      "anybotics-anymal-d"
+    ],
+    "OR-M-GENISOM-L1": [
+      "genisom-l1"
+    ],
+    "OR-M-GENISOM-L1-W": [
+      "genisom-l1-w"
+    ],
+    "OR-M-GENISOM-L1-MAKER": [
+      "genisom-l1-maker"
+    ],
+    "OR-M-GENISOM-L2": [
+      "genisom-l2"
+    ],
+    "OR-M-GENISOM-M1": [
+      "genisom-m1"
+    ],
+    "OR-M-MIRRORME-PANTHER-X": [
+      "mirrorme-panther-x"
+    ],
+    "OR-M-MIRRORME-BAOBAO": [
+      "mirrorme-baobao"
+    ],
+    "OR-M-MIRRORME-APOLLO": [
+      "mirrorme-apollo"
+    ],
+    "OR-M-MIRRORME-PANTHER-W": [
+      "mirrorme-panther-w"
+    ],
+    "OR-M-MIRRORME-PANTHER-II": [
+      "mirrorme-panther-ii"
+    ],
+    "OR-M-MAGICLAB-MAGICDOG": [
+      "magiclab-magicdog"
+    ],
+    "OR-M-MAGICLAB-MAGICDOG-W": [
+      "magiclab-magicdog-w"
+    ],
+    "OR-M-MAGICLAB-MAGICDOG-Y1": [
+      "magiclab-magicdog-y1"
+    ],
+    "OR-M-LIMX-W1": [
+      "limx-w1"
+    ],
+    "OR-M-RAINBOW-RBQ-10": [
+      "rainbow-rbq-10"
+    ],
+    "OR-M-RAINBOW-RBQ-10W": [
+      "rainbow-rbq-10w"
+    ],
+    "OR-M-XIAOMI-CYBERDOG": [
+      "xiaomi-cyberdog"
+    ],
+    "OR-M-XIAOMI-CYBERDOG2": [
+      "xiaomi-cyberdog2"
+    ],
+    "OR-M-PUDU-D5": [
+      "pudu-d5"
+    ],
+    "OR-M-PUDU-D5-W": [
+      "pudu-d5-w"
+    ],
+    "OR-M-PUDU-D1": [
+      "pudu-d1"
+    ],
+    "OR-M-NEURA-QUADRUPED": [
+      "neura-quadruped"
+    ],
+    "OR-M-DOBOT-ROVER-X1": [
+      "dobot-rover-x1"
+    ],
+    "OR-M-DOBOT-ROVER-X1-W": [
+      "dobot-rover-x1-w"
+    ],
+    "OR-M-ENGINEAI-JS01": [
+      "engineai-js01"
+    ],
+    "OR-M-AMC-KYRO": [
+      "amc-kyro"
+    ],
+    "OR-M-MANGDANG-MINI-PUPPER-1": [
+      "mangdang-mini-pupper-1"
+    ],
+    "OR-M-MANGDANG-MINI-PUPPER4": [
+      "mangdang-mini-pupper4"
+    ],
+    "OR-M-LUMOS-LUD": [
+      "lumos-lud"
+    ],
+    "OR-M-GLROAD-P1Z-XL": [
+      "glroad-p1z-xl"
+    ],
+    "OR-M-GLROAD-D2-W": [
+      "glroad-d2-w"
+    ],
+    "OR-M-GUANGGU-DONGZHI-Q1": [
+      "guanggu-dongzhi-q1"
+    ],
+    "OR-M-JINGCHU-HEIBAO": [
+      "jingchu-heibao"
+    ],
+    "OR-M-KEPLER-QILIN": [
+      "kepler-qilin"
+    ],
+    "OR-M-WESTLAKE-AOTIAN-U1": [
+      "westlake-aotian-u1"
+    ],
+    "OR-M-VBOT-SUPERDOG": [
+      "vbot-superdog"
+    ],
+    "OR-M-UBTECH-UGOT": [
+      "ubtech-ugot"
+    ],
+    "OR-M-PHYBOT-D1": [
+      "phybot-d1"
+    ],
+    "OR-M-XPENG-ROBOTICS-UNICORN": [
+      "xpeng-robotics-unicorn"
     ]
   },
   "other_robot_pages": [
@@ -9207,6 +9366,52 @@
     "/other-robots/models/unitree-as2-w/",
     "/other-robots/models/unitree-b2-w/",
     "/other-robots/models/unitree-go2-w/",
-    "/other-robots/models/unitree-b2-ex/"
+    "/other-robots/models/unitree-b2-ex/",
+    "/other-robots/models/deep-robotics-x30/",
+    "/other-robots/models/deep-robotics-m20/",
+    "/other-robots/models/deep-robotics-s10/",
+    "/other-robots/models/deep-robotics-x50/",
+    "/other-robots/models/deep-robotics-x20/",
+    "/other-robots/models/anybotics-anymal-c/",
+    "/other-robots/models/anybotics-anymal-d/",
+    "/other-robots/models/genisom-l1/",
+    "/other-robots/models/genisom-l1-w/",
+    "/other-robots/models/genisom-l1-maker/",
+    "/other-robots/models/genisom-l2/",
+    "/other-robots/models/genisom-m1/",
+    "/other-robots/models/mirrorme-panther-x/",
+    "/other-robots/models/mirrorme-baobao/",
+    "/other-robots/models/mirrorme-apollo/",
+    "/other-robots/models/mirrorme-panther-w/",
+    "/other-robots/models/mirrorme-panther-ii/",
+    "/other-robots/models/magiclab-magicdog/",
+    "/other-robots/models/magiclab-magicdog-w/",
+    "/other-robots/models/magiclab-magicdog-y1/",
+    "/other-robots/models/limx-w1/",
+    "/other-robots/models/rainbow-rbq-10/",
+    "/other-robots/models/rainbow-rbq-10w/",
+    "/other-robots/models/xiaomi-cyberdog/",
+    "/other-robots/models/xiaomi-cyberdog2/",
+    "/other-robots/models/pudu-d5/",
+    "/other-robots/models/pudu-d5-w/",
+    "/other-robots/models/pudu-d1/",
+    "/other-robots/models/neura-quadruped/",
+    "/other-robots/models/dobot-rover-x1/",
+    "/other-robots/models/dobot-rover-x1-w/",
+    "/other-robots/models/engineai-js01/",
+    "/other-robots/models/amc-kyro/",
+    "/other-robots/models/mangdang-mini-pupper-1/",
+    "/other-robots/models/mangdang-mini-pupper4/",
+    "/other-robots/models/lumos-lud/",
+    "/other-robots/models/glroad-p1z-xl/",
+    "/other-robots/models/glroad-d2-w/",
+    "/other-robots/models/guanggu-dongzhi-q1/",
+    "/other-robots/models/jingchu-heibao/",
+    "/other-robots/models/kepler-qilin/",
+    "/other-robots/models/westlake-aotian-u1/",
+    "/other-robots/models/vbot-superdog/",
+    "/other-robots/models/ubtech-ugot/",
+    "/other-robots/models/phybot-d1/",
+    "/other-robots/models/xpeng-robotics-unicorn/"
   ]
 }

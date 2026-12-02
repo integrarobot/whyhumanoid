@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "note": "Explicit reviewed manufacturer identities for existing Other Robots catalogue makers without another company page. Model relationships are maintained in the native catalogue and must validate.",
+  "makers": [
+    {
+      "provider_id": "OR-P-KEYBOTIC",
+      "company_id": "orm_keybotic",
+      "slug": "keybotic",
+      "name": "Keybotic",
+      "url": "https://keybotic.com/",
+      "source_url": "https://keybotic.com/technology/",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "provider_id": "OR-P-MANGDANG",
+      "company_id": "orm_mangdang",
+      "slug": "mangdang",
+      "name": "MangDang",
+      "url": "https://mangdang.store/",
+      "source_url": "https://mangdang.store/",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "provider_id": "OR-P-VBOT",
+      "company_id": "orm_vbot",
+      "slug": "vbot",
+      "name": "Vbot / Vita Dynamics",
+      "url": "https://www.vbot.cn/",
+      "source_url": "https://www.vbot.cn/About",
+      "checked_at": "2026-12-02"
+    }
+  ]
+}
