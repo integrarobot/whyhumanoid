@@ -6,11 +6,24 @@
 // signup before production. Base https://api.resend.com, Authorization: Bearer NEWSLETTER_RESEND_API_KEY. Only the
 // current /contacts, /segments and /topics endpoints, never the deprecated /audiences ones:
 //   GET    /contacts/{email}                       lookup: { id, email, unsubscribed, ... }; 404 when there is none
-//   POST   /contacts                               only for a contact that does not exist yet:
-//                                                  { email, unsubscribed: false, segments: [{ id }], topics: [{ id, subscription: 'opt_in' }] }
+//   POST   /contacts                               { email, unsubscribed: false, segments: [{ id }], topics: [{ id, subscription: 'opt_in' }] }
 //   POST   /contacts/{contact_id}/segments/{segment_id}   adds an existing contact to the segment (no body)
 //   PATCH  /contacts/{contact_id}/topics          body is a top-level JSON array: [{ id, subscription: 'opt_in' }]
-// A contact with the global unsubscribed: true is only read: never a POST or PATCH, so a global opt-out is never reset.
+//
+// POST /contacts IS AN UPSERT (Codex's live probe with a synthetic address, 2 Dec 2026): a duplicate create answers 201,
+// and it resets an existing contact's global opt-out to unsubscribed: false even when the field is left out. The API
+// documents no create-only or conditional create. So, in this adapter:
+// - every attempt starts with a GET; POST /contacts is sent only right after an explicit 404 from that GET, never as an
+//   upsert, a retry or a fallback after any other answer (a non-404 GET error is sync_failed and nothing is written);
+// - an existing contact keeps its global flag: with unsubscribed: true it is only read (provider_unsubscribed, no POST
+//   or PATCH); otherwise only the scoped steps run (segment, then this list's topic), never touching other topics;
+// - a POST whose outcome is unknown (timeout, network error, 5xx) is create_unconfirmed: the next attempt starts with a
+//   GET and reconciles, never re-POSTs blindly;
+// - the caller (server/src/newsletter/service.js) holds a D1 lease on the address for the whole GET, create and
+//   segment and topic path, so our own writers cannot race. That lease serialises this service only: it is no
+//   provider-level guarantee, and it cannot stop another integration or the dashboard creating the contact between our
+//   GET and POST. Single-writer assumption: NEWSLETTER_RESEND_API_KEY is the only Contacts API writer on the account;
+//   the account's other keys only send.
 // The real topics default to opt_out, so the confirmed opt-in always sets subscription 'opt_in' explicitly.
 //
 // Configuration (Worker environment only, never in Git): NEWSLETTER_RESEND_API_KEY (secret), NEWSLETTER_SEGMENT_ID and
@@ -48,16 +61,18 @@ export function createResendContactsProvider({ apiKey, segmentId, topicId, fetch
       const found = await call('GET', `/contacts/${encodeURIComponent(email)}`);
       if (found.error) return failed(found.error);
       if (found.status === 404) {
-        // A new contact: the only case where unsubscribed:false is sent.
+        // Explicit 404 only, under the caller's lease. The POST upserts, so its outcome must be known: an unknown
+        // outcome is reconciled by the next attempt's GET, never by another POST.
         const created = await call('POST', '/contacts', {
           email,
           unsubscribed: false,
           segments: [{ id: segmentId }],
           topics: optIn,
         });
-        if (created.error) return failed(created.error);
+        if (created.error) return { status: 'create_unconfirmed', error: created.error };
+        if (created.status >= 500) return { status: 'create_unconfirmed', error: `http_${created.status}` };
         if (!created.ok) return failed(`http_${created.status}`);
-        if (typeof created.data?.id !== 'string' || !created.data.id) return failed('bad_response');
+        if (typeof created.data?.id !== 'string' || !created.data.id) return { status: 'create_unconfirmed', error: 'bad_response' };
         return { status: 'synced', contactId: created.data.id };
       }
       if (!found.ok) return failed(`http_${found.status}`);

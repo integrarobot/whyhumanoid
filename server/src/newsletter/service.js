@@ -165,30 +165,70 @@ export async function subscribeNewsletter(request, { db, config, mailer, now }) 
   }
 }
 
+const RETRY = { delivery: 'retry_pending', message: 'Your subscription is confirmed and recorded. We could not add you to the sending list just now and will try again.' };
 const DELIVERY = {
   synced: { delivery: 'list_connected', message: 'Your subscription is confirmed. You will receive Why Humanoid? Daily from its first issue.' },
   not_configured: { delivery: 'list_not_connected', message: 'Your subscription is confirmed and recorded. The sending list is not connected yet; you will be added to it before the first issue is sent.' },
-  sync_failed: { delivery: 'retry_pending', message: 'Your subscription is confirmed and recorded. We could not add you to the sending list just now and will try again.' },
+  sync_failed: RETRY,
+  create_unconfirmed: RETRY,
+  busy: RETRY,
   provider_unsubscribed: { delivery: 'unsubscribed_at_provider', message: `Your confirmation is recorded, but this address unsubscribed from our emails earlier, so we have left that choice unchanged. To receive the briefing again, write to ${SUPPORT_EMAIL}.` },
 };
 
-const SYNC_EVENTS = { synced: 'provider_synced', provider_unsubscribed: 'provider_unsubscribed', sync_failed: 'provider_sync_failed', not_configured: 'provider_not_configured' };
+const SYNC_EVENTS = { synced: 'provider_synced', provider_unsubscribed: 'provider_unsubscribed', sync_failed: 'provider_sync_failed', create_unconfirmed: 'provider_create_unconfirmed', not_configured: 'provider_not_configured' };
+// Long enough for the whole path (at most four provider calls of 8 seconds each), short enough that an abandoned lease
+// only delays the bounded retry.
+export const LEASE_SECONDS = 120;
 
-// Adds one confirmed subscriber at the provider and records the outcome (an event only when the state changes).
-export async function syncSubscriber({ db, provider, email, list, previous, now }) {
-  let result;
-  try {
-    result = await provider.sync(email);
-  } catch {
-    result = { status: 'sync_failed', error: 'exception' };
+// The per-address writer lease (migration 0009, newsletter_provider_leases): one atomic upsert that succeeds only when
+// no unexpired lease exists. Returns the owner token, or null when another writer of this service holds the address.
+async function takeLease(db, emailKey, now) {
+  const owner = randomToken('lease_', 16);
+  const row = await db.prepare(`INSERT INTO newsletter_provider_leases (email_sha256, owner, expires_at) VALUES (?, ?, ?)
+      ON CONFLICT (email_sha256) DO UPDATE SET owner = excluded.owner, expires_at = excluded.expires_at
+      WHERE newsletter_provider_leases.expires_at < ? RETURNING owner`)
+    .bind(emailKey, owner, now + LEASE_SECONDS, now).first();
+  return row?.owner === owner ? owner : null;
+}
+const releaseLease = (db, emailKey, owner) => db.prepare('DELETE FROM newsletter_provider_leases WHERE email_sha256 = ? AND owner = ?').bind(emailKey, owner).run();
+
+// Adds one confirmed subscriber at the provider and records the outcome (an event only when the state changes). This
+// confirmed-subscriber sync is the only code that may create a provider contact. The lease covers the whole provider
+// path, so two of our writers never interleave a lookup and an (upserting) create for the same address; a busy
+// address is left untouched for the bounded retry. Under the lease the row is read again, so a writer that waited
+// does not repeat work another writer finished.
+export async function syncSubscriber({ db, provider, email, list, now }) {
+  const read = () => db.prepare("SELECT provider_status FROM newsletter_subscribers WHERE email = ? AND list = ? AND status = 'confirmed'").bind(email, list).first();
+  const record = async (result, previous) => {
+    const error = ['sync_failed', 'create_unconfirmed'].includes(result.status) ? String(result.error ?? 'unknown').slice(0, 40) : null;
+    await db.prepare(`UPDATE newsletter_subscribers SET provider_status = ?, provider_contact_id = COALESCE(?, provider_contact_id),
+        provider_checked_at = ?, provider_error = ?, updated_at = ? WHERE email = ? AND list = ? AND status = 'confirmed'`)
+      .bind(result.status, typeof result.contactId === 'string' ? result.contactId.slice(0, 128) : null, now, error, now, email, list).run();
+    if (result.status !== previous) await event(db, email, list, SYNC_EVENTS[result.status], now);
+    return result.status;
+  };
+  if (!provider?.configured) {
+    const row = await read();
+    return row ? record({ status: 'not_configured' }, row.provider_status) : 'not_configured';
   }
-  if (!SYNC_EVENTS[result?.status]) result = { status: 'sync_failed', error: 'bad_result' };
-  const error = result.status === 'sync_failed' ? String(result.error ?? 'unknown').slice(0, 40) : null;
-  await db.prepare(`UPDATE newsletter_subscribers SET provider_status = ?, provider_contact_id = COALESCE(?, provider_contact_id),
-      provider_checked_at = ?, provider_error = ?, updated_at = ? WHERE email = ? AND list = ? AND status = 'confirmed'`)
-    .bind(result.status, typeof result.contactId === 'string' ? result.contactId.slice(0, 128) : null, now, error, now, email, list).run();
-  if (result.status !== previous) await event(db, email, list, SYNC_EVENTS[result.status], now);
-  return result.status;
+  const emailKey = await sha256Hex(email);
+  const owner = await takeLease(db, emailKey, now);
+  if (!owner) return 'busy';
+  try {
+    const row = await read();
+    if (!row) return 'not_configured';
+    if (['synced', 'provider_unsubscribed'].includes(row.provider_status)) return row.provider_status;
+    let result;
+    try {
+      result = await provider.sync(email);
+    } catch {
+      result = { status: 'sync_failed', error: 'exception' };
+    }
+    if (!SYNC_EVENTS[result?.status] || result.status === 'not_configured') result = { status: 'sync_failed', error: 'bad_result' };
+    return await record(result, row.provider_status);
+  } finally {
+    await releaseLease(db, emailKey, owner);
+  }
 }
 
 // POST /v1/newsletter/confirm {token}: the one-time link's token, posted by the confirmation page.
@@ -210,24 +250,29 @@ export async function confirmNewsletter(request, { db, config, provider, now }) 
     .bind(now, now, await sha256Hex(token), now).first();
   if (!row) return invalid();
   await event(db, row.email, row.list, 'confirmed', now, row.consent_version);
-  const status = await syncSubscriber({ db, provider, email: row.email, list: row.list, previous: 'not_synced', now });
+  const status = await syncSubscriber({ db, provider, email: row.email, list: row.list, now });
   return privateJson(200, { ok: true, status: 'confirmed', ...DELIVERY[status] });
 }
 
-// Scheduled retry (Worker scheduled()): a bounded batch of confirmed rows not yet on the provider's list. Never sends
-// an email, never touches an address that unsubscribed at the provider, and does nothing without a configured provider.
+// Scheduled retry (Worker scheduled()): a bounded batch of confirmed rows not yet on the provider's list, including
+// creates whose outcome is unknown (each attempt starts with a lookup). Never sends an email, never touches an address
+// that unsubscribed at the provider, skips addresses another writer holds, and does nothing without a provider.
 export async function retryNewsletterSync({ db, provider, now, limit = 25, minAgeSeconds = 900 }) {
   await db.prepare("DELETE FROM newsletter_subscribers WHERE status = 'pending' AND token_expires_at < ?").bind(now).run();
-  if (!provider?.configured) return { attempted: 0, synced: 0 };
+  await db.prepare('DELETE FROM newsletter_provider_leases WHERE expires_at < ?').bind(now).run();
+  if (!provider?.configured) return { attempted: 0, synced: 0, busy: 0 };
   const { results } = await db.prepare(`SELECT email, list, provider_status FROM newsletter_subscribers
-      WHERE status = 'confirmed' AND provider_status IN ('not_synced', 'sync_failed', 'not_configured')
+      WHERE status = 'confirmed' AND provider_status IN ('not_synced', 'sync_failed', 'create_unconfirmed', 'not_configured')
         AND (provider_checked_at IS NULL OR provider_checked_at <= ?)
       ORDER BY COALESCE(provider_checked_at, 0), email LIMIT ?`)
     .bind(now - minAgeSeconds, limit).all();
   let synced = 0;
+  let busy = 0;
   for (const r of results) {
-    if ((await syncSubscriber({ db, provider, email: r.email, list: r.list, previous: r.provider_status, now })) === 'synced') synced += 1;
+    const status = await syncSubscriber({ db, provider, email: r.email, list: r.list, now });
+    if (status === 'synced') synced += 1;
+    if (status === 'busy') busy += 1;
   }
-  return { attempted: results.length, synced };
+  return { attempted: results.length, synced, busy };
 }
 

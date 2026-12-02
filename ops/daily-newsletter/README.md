@@ -26,11 +26,12 @@ create, schedule or send briefings, does not add a Worker cron and does not impo
    only when the reader presses **Confirm subscription** (link scanners confirm nothing). One atomic `UPDATE ...
    RETURNING` confirms a pending, unexpired token and clears it; anything else is a generic
    `400 {error:'link_invalid_or_expired'}`.
-5. After confirming, the subscriber is added at Resend (`server/src/newsletter/provider.js`). The answer says honestly
-   which of four outcomes happened: `list_connected`, `list_not_connected` (provider not configured: recorded as
-   `not_configured`), `retry_pending` (`sync_failed`, short code stored) or `unsubscribed_at_provider`.
+5. After confirming, the subscriber is added at Resend (`server/src/newsletter/provider.js`, under a per-address lease;
+   see the contract below). The answer says honestly which outcome happened: `list_connected`, `list_not_connected`
+   (provider not configured: recorded as `not_configured`), `retry_pending` (`sync_failed` or `create_unconfirmed`,
+   short code stored, or the address busy with another of our writers) or `unsubscribed_at_provider`.
 6. `scheduled()` in `server/src/worker.js` calls `retryNewsletterSync`: a bounded batch (25) of confirmed rows in
-   `not_synced`, `sync_failed` or `not_configured`, at most every 15 minutes per row; it never sends email and never
+   `not_synced`, `sync_failed`, `create_unconfirmed` or `not_configured`, each attempt starting with a GET, at most every 15 minutes per row; it never sends email and never
    touches `provider_unsubscribed`. **Both Worker environments have `crons = []` today**, so this retry runs only once
    a cron trigger exists; adding one is a separate decision. Expired pending rows are deleted lazily on the next signup
    or scheduled run.
@@ -42,10 +43,12 @@ Unsubscribing is the provider's: every briefing must carry Resend's unsubscribe 
 - `newsletter_subscribers`, key `(email, list)`, list `daily_en`: `status` pending or confirmed, `consent_version`,
   `consent_text_sha256`, `source` (`news_page` or `news_page_form`), `requested_at`, `confirmed_at`, `token_sha256`
   (unique, cleared on confirmation), `token_expires_at`, `provider_contact_id`, `provider_status` (`not_synced`,
-  `synced`, `provider_unsubscribed`, `sync_failed`, `not_configured`), `provider_checked_at`, `provider_error` (short
+  `synced`, `provider_unsubscribed`, `sync_failed`, `create_unconfirmed`, `not_configured`), `provider_checked_at`, `provider_error` (short
   code only, never a response body), `updated_at`.
 - `newsletter_consent_events`: `requested`, `confirmed` and provider outcome changes with time and consent version,
   keyed by the SHA-256 of the normalised address (pseudonymous, not anonymous). No plaintext address.
+- `newsletter_provider_leases`: the per-address writer lease (SHA-256 key, owner token, expiry); a row exists only
+  while a sync runs or until an abandoned lease expires.
 - Never in Git, logs, public JSON or exports. Erasure request to the support address: delete the row and the events
   for `sha256(email)`, and the contact at Resend.
 
@@ -83,14 +86,36 @@ opt-in sets `subscription: 'opt_in'` explicitly.
 Verified against the official docs on 2 Dec 2026; Codex re-verifies with a controlled owner signup before production.
 Base `https://api.resend.com`, `Authorization: Bearer NEWSLETTER_RESEND_API_KEY`; never the deprecated `/audiences`.
 
-1. `GET /contacts/{email}`: lookup. A contact with the global `unsubscribed: true` is recorded as
-   `provider_unsubscribed` and nothing else is called: a global opt-out is never reset.
-2. `POST /contacts` `{email, unsubscribed: false, segments: [{id}], topics: [{id, subscription: 'opt_in'}]}`: only after
-   a 404.
+1. `GET /contacts/{email}`: lookup, the first call of every attempt.
+2. `POST /contacts` `{email, unsubscribed: false, segments: [{id}], topics: [{id, subscription: 'opt_in'}]}`.
 3. `POST /contacts/{contact_id}/segments/{segment_id}`: an existing contact joins the segment.
 4. `PATCH /contacts/{contact_id}/topics`: the body is a top-level JSON array `[{id, subscription: 'opt_in'}]`.
 
-429, 5xx, network errors and timeouts (8 s) are `sync_failed`.
+**`POST /contacts` is an upsert** (Codex's live probe with a synthetic address, nothing sent, 2 Dec 2026): a duplicate
+create answers 201, and it resets an existing contact's global opt-out to `unsubscribed: false`, even when the field is
+left out. The verified API documents no create-only or conditional create. So:
+
+- `POST /contacts` is sent only right after an explicit 404 from the GET of the same attempt. It is never an upsert,
+  a retry, or a fallback after any other answer: a non-404 GET error (4xx, 5xx, timeout, network) is `sync_failed`
+  and nothing is written.
+- An existing contact keeps its global flag. With `unsubscribed: true` it is only read: `provider_unsubscribed`, no
+  POST and no PATCH, ever. Otherwise only the scoped steps run after the explicit confirmation: the segment, then this
+  list's topic. Topics of other lists are never touched.
+- A create whose outcome is unknown (timeout, network error, 5xx, or a 201 without an id) is `create_unconfirmed`. The
+  next attempt starts with a GET and reconciles (a contact found there gets the scoped steps, or stays untouched if it
+  opted out); it never re-POSTs blindly. A 4xx answer to the create is `sync_failed`.
+- The whole GET, create and segment and topic path runs under a per-address lease in D1
+  (`newsletter_provider_leases`, keyed by the SHA-256 of the normalised address, owner token, 120-second expiry), taken
+  with one atomic upsert that succeeds only when no unexpired lease exists and released by its owner at the end. A
+  writer that cannot take it gets `busy`: the row is left as it is for the bounded retry, never written in parallel.
+  Under the lease the row is read again, so a writer that waited does not repeat a sync another writer finished.
+- **Confirmed-subscriber sync is the only code that creates contacts.** The future daily publishing CLI, and any other
+  tool, must never create, upsert or re-import contacts.
+
+Limits, stated plainly: the lease serialises this service's own writers only. It is not a provider-level atomic
+guarantee and cannot stop another integration or the Resend dashboard from creating or changing the contact between
+our GET and POST. Single-writer assumption: the dedicated `NEWSLETTER_RESEND_API_KEY` is the only Contacts API writer
+on the account; the account's other two keys only send. If that ever changes, this design has to be reviewed first.
 
 ## Verification for Codex (before acceptance)
 
@@ -99,7 +124,8 @@ Base `https://api.resend.com`, `Authorization: Bearer NEWSLETTER_RESEND_API_KEY`
 2. TEST Worker only: apply the migration `npx wrangler d1 migrations apply whyhumanoid-premium-test --remote --env test`,
    deploy, set the three `NEWSLETTER_*` values, then a controlled owner signup: the confirmation email arrives, the
    link confirms once (a second click fails), the contact appears in the segment with the topic opted in, and a
-   contact unsubscribed at Resend stays unsubscribed after a new signup and confirmation.
+   contact unsubscribed at Resend stays unsubscribed after a new signup and confirmation (no POST or PATCH to it in the
+   Resend logs).
 3. Production, only after acceptance and in this order: `npx wrangler d1 migrations apply whyhumanoid-premium --remote
    --env production` (or the D1 console with `0009_newsletter.sql`; `CREATE ... IF NOT EXISTS`, safe to rerun), then
    the Worker deploy, then the site. A Worker with these routes before the migration answers 500 on signup.

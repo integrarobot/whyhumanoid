@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { setup, T0 } from './helpers.js';
 import { CONSENT_TEXT, CONSENT_TEXT_SHA256, CONSENT_VERSION, NEWSLETTER_LIST } from '../src/newsletter/consent.js';
 import { createMemoryNewsletterProvider, createResendContactsProvider } from '../src/newsletter/provider.js';
-import { retryNewsletterSync } from '../src/newsletter/service.js';
+import { LEASE_SECONDS, retryNewsletterSync, syncSubscriber } from '../src/newsletter/service.js';
 import { sha256Hex } from '../src/crypto.js';
 
 const SITE = { origin: 'https://whyhumanoid.com', 'cf-connecting-ip': '192.0.2.10' };
@@ -146,7 +146,7 @@ test('an address that unsubscribed at the provider is left untouched, also after
   assert.equal((await row(ctx)).provider_status, 'provider_unsubscribed');
   // Never retried.
   ctx.setNow(T0 + 7200);
-  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider, now: ctx.now() }), { attempted: 0, synced: 0 });
+  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider, now: ctx.now() }), { attempted: 0, synced: 0, busy: 0 });
   assert.deepEqual(provider.contacts.get(EMAIL), { id: 'contact_fx_old', unsubscribed: true });
 });
 
@@ -165,7 +165,7 @@ test('a provider failure is recorded as sync_failed with a short code, then the 
   assert.equal((await retryNewsletterSync({ db: ctx.db, provider, now: T0 + 60 })).attempted, 0);
   provider.fail = null;
   const sent = ctx.mailer.outbox.length;
-  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider, now: T0 + 3600 }), { attempted: 1, synced: 1 });
+  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider, now: T0 + 3600 }), { attempted: 1, synced: 1, busy: 0 });
   r = await row(ctx);
   assert.equal(r.provider_status, 'synced');
   assert.equal(r.provider_error, null);
@@ -182,9 +182,9 @@ test('without a provider the confirmation is recorded as not_configured and says
   assert.equal(body.delivery, 'list_not_connected');
   assert.match(body.message, /not connected yet/);
   assert.equal((await row(ctx)).provider_status, 'not_configured');
-  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider: { configured: false }, now: T0 + 3600 }), { attempted: 0, synced: 0 });
+  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider: { configured: false }, now: T0 + 3600 }), { attempted: 0, synced: 0, busy: 0 });
   const provider = createMemoryNewsletterProvider();
-  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider, now: T0 + 3600 }), { attempted: 1, synced: 1 });
+  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider, now: T0 + 3600 }), { attempted: 1, synced: 1, busy: 0 });
 });
 
 test('consent is required, with the current version; the address must be valid', async () => {
@@ -364,4 +364,186 @@ test('Resend adapter: failures are short codes; without key, segment or topic no
     assert.deepEqual(await p.sync(EMAIL), { status: 'not_configured' });
   }
   assert.equal(called, false);
+});
+
+// ---- Regression (Codex's live probe, 2 Dec 2026): POST /contacts is an upsert. ----
+// This fake implements Resend's observed semantics with global state: POST /contacts always answers 201, `unsubscribed`
+// defaults to false and overwrites an existing contact (resetting a global opt-out), segments and topics merge. Every
+// call waits a little so concurrent writers really interleave. Fake ids only.
+function upsertResend({ delayMs = 5, getStatus = null, postHangsAfterCreate = false } = {}) {
+  const contacts = new Map();
+  const log = [];
+  let seq = 0;
+  const wait = (ms, signal) => new Promise((resolve, reject) => {
+    const t = setTimeout(resolve, ms);
+    signal?.addEventListener('abort', () => { clearTimeout(t); reject(signal.reason); });
+  });
+  const fake = {
+    contacts,
+    log,
+    getStatus,
+    postHangsAfterCreate,
+    posts: () => log.filter((r) => r.method === 'POST' && r.path === '/contacts').length,
+    writesTo: (email) => log.filter((r) => r.method !== 'GET' && (r.path === '/contacts' ? r.body?.email === email : r.path.includes(`/contacts/${contacts.get(email)?.id}/`))),
+    async fetchImpl(url, init) {
+      const u = new URL(url);
+      const path = decodeURIComponent(u.pathname);
+      const body = init.body === undefined ? undefined : JSON.parse(init.body);
+      log.push({ method: init.method, path, body });
+      await wait(delayMs, init.signal);
+      const m = /^\/contacts\/([^/]+)(?:\/(segments|topics)(?:\/(.+))?)?$/.exec(path);
+      if (init.method === 'GET' && m && !m[2]) {
+        if (fake.getStatus) return Response.json({ message: 'synthetic' }, { status: fake.getStatus });
+        const c = [...contacts.values()].find((x) => x.email === m[1] || x.id === m[1]);
+        return c ? Response.json({ object: 'contact', id: c.id, email: c.email, unsubscribed: c.unsubscribed }) : Response.json({ name: 'not_found' }, { status: 404 });
+      }
+      if (init.method === 'POST' && path === '/contacts') {
+        const existing = contacts.get(body.email);
+        const c = existing ?? { id: `ct_fake_${++seq}`, email: body.email, segments: new Set(), topics: new Map() };
+        c.unsubscribed = body.unsubscribed ?? false; // the upsert resets a global opt-out
+        for (const s of body.segments ?? []) c.segments.add(s.id);
+        for (const t of body.topics ?? []) c.topics.set(t.id, t.subscription);
+        contacts.set(body.email, c);
+        if (fake.postHangsAfterCreate) { fake.postHangsAfterCreate = false; await wait(60_000, init.signal); }
+        return Response.json({ object: 'contact', id: c.id }, { status: 201 });
+      }
+      const c = m && [...contacts.values()].find((x) => x.id === m[1]);
+      if (!c) return Response.json({ name: 'not_found' }, { status: 404 });
+      if (init.method === 'POST' && m[2] === 'segments') { c.segments.add(m[3]); return Response.json({ id: c.id }); }
+      if (init.method === 'PATCH' && m[2] === 'topics') { for (const t of body) c.topics.set(t.id, t.subscription); return Response.json({ id: c.id }); }
+      return new Response('{}', { status: 400 });
+    },
+  };
+  return fake;
+}
+const upsertProvider = (fake, timeoutMs = 200) => createResendContactsProvider({ apiKey: KEY, segmentId: SEG, topicId: TOPIC, fetchImpl: fake.fetchImpl, timeoutMs });
+const confirmedRow = (ctx, email = EMAIL, provider_status = 'not_synced') => ctx.db.prepare(`INSERT INTO newsletter_subscribers
+    (email, list, status, consent_version, consent_text_sha256, source, requested_at, confirmed_at, provider_status, updated_at)
+    VALUES (?, 'daily_en', 'confirmed', ?, ?, 'news_page', ?, ?, ?, ?)`).bind(email, CONSENT_VERSION, CONSENT_TEXT_SHA256, T0, T0, provider_status, T0).run();
+
+test('upsert fake: parallel writers for one address make exactly one POST; the lease is released afterwards', async () => {
+  const fake = upsertResend();
+  const provider = upsertProvider(fake);
+  const ctx = await setup({ newsletterProvider: provider });
+  await confirmedRow(ctx);
+  const results = await Promise.all([
+    syncSubscriber({ db: ctx.db, provider, email: EMAIL, list: NEWSLETTER_LIST, now: T0 }),
+    retryNewsletterSync({ db: ctx.db, provider, now: T0 }),
+    syncSubscriber({ db: ctx.db, provider, email: EMAIL, list: NEWSLETTER_LIST, now: T0 }),
+  ]);
+  assert.equal(fake.posts(), 1, 'one create, whatever the interleaving');
+  assert.equal(results.filter((r) => r === 'busy').length + (results[1].busy ?? 0), 2, 'the other writers found the address busy');
+  assert.equal((await row(ctx)).provider_status, 'synced');
+  assert.equal((await ctx.db.prepare('SELECT COUNT(*) AS n FROM newsletter_provider_leases').first()).n, 0, 'lease released');
+  // A later writer reads the finished state under the lease and calls nothing.
+  const before = fake.log.length;
+  assert.equal(await syncSubscriber({ db: ctx.db, provider, email: EMAIL, list: NEWSLETTER_LIST, now: T0 + 1 }), 'synced');
+  assert.equal(fake.log.length, before);
+});
+
+test('upsert fake: parallel confirmations and retries for one address make one POST, and an opt-out right after the create is never reset', async () => {
+  const fake = upsertResend({ delayMs: 20 });
+  const provider = createResendContactsProvider({ apiKey: KEY, segmentId: SEG, topicId: TOPIC, fetchImpl: (u, i) => fake.fetchImpl(u, i), timeoutMs: 500 });
+  const ctx = await setup({ newsletterProvider: provider });
+  await signup(ctx);
+  const token = tokenOf(ctx.mailer.outbox[0]);
+  // The person opts out at the provider as soon as the contact exists.
+  const original = fake.fetchImpl;
+  fake.fetchImpl = async (url, init) => {
+    const r = await original(url, init);
+    if (init.method === 'POST' && new URL(url).pathname === '/contacts') fake.contacts.get(EMAIL).unsubscribed = true;
+    return r;
+  };
+  const confirmed = async () => { for (;;) { if ((await row(ctx))?.status === 'confirmed') return; await new Promise((r) => setTimeout(r, 1)); } };
+  const retriesDuringSync = (async () => { await confirmed(); return Promise.all([retryNewsletterSync({ db: ctx.db, provider, now: T0 }), retryNewsletterSync({ db: ctx.db, provider, now: T0 })]); })();
+  const [a, b, retries] = await Promise.all([confirm(ctx, token), confirm(ctx, token), retriesDuringSync]);
+  assert.deepEqual([a.status, b.status].sort(), [200, 400], 'one confirmation wins');
+  assert.ok(retries.reduce((n, x) => n + x.busy, 0) >= 1, 'the retries ran while the confirmation held the lease');
+  assert.equal(fake.posts(), 1, 'exactly one create');
+  assert.equal(fake.contacts.get(EMAIL).unsubscribed, true, 'the opt-out stays');
+  // Later attempts read the opt-out or the finished row and never write.
+  const before = fake.log.filter((x) => x.method !== 'GET').length;
+  await ctx.db.prepare("UPDATE newsletter_subscribers SET provider_status = 'sync_failed', provider_checked_at = ?").bind(T0).run();
+  await retryNewsletterSync({ db: ctx.db, provider, now: T0 + 3600 });
+  assert.equal(fake.log.filter((x) => x.method !== 'GET').length, before);
+  assert.equal((await row(ctx)).provider_status, 'provider_unsubscribed');
+  assert.equal(fake.contacts.get(EMAIL).unsubscribed, true);
+});
+
+test('upsert fake: an existing global opt-out gets no POST and no PATCH, also from concurrent and later attempts', async () => {
+  const fake = upsertResend();
+  fake.contacts.set(EMAIL, { id: 'ct_fake_old', email: EMAIL, unsubscribed: true, segments: new Set(), topics: new Map([['topic_other_list', 'opt_out']]) });
+  const provider = upsertProvider(fake);
+  const ctx = await setup({ newsletterProvider: provider });
+  await signup(ctx);
+  const [res] = await Promise.all([confirm(ctx, tokenOf(ctx.mailer.outbox[0])), retryNewsletterSync({ db: ctx.db, provider, now: T0 })]);
+  assert.equal((await res.json()).delivery, 'unsubscribed_at_provider');
+  assert.equal(await syncSubscriber({ db: ctx.db, provider, email: EMAIL, list: NEWSLETTER_LIST, now: T0 + 7200 }), 'provider_unsubscribed');
+  assert.deepEqual(fake.log.filter((r) => r.method !== 'GET'), [], 'no write of any kind');
+  const c = fake.contacts.get(EMAIL);
+  assert.equal(c.unsubscribed, true);
+  assert.deepEqual([...c.topics], [['topic_other_list', 'opt_out']], 'other lists untouched');
+});
+
+test('upsert fake: an ambiguous create (POST times out after the contact was created) is reconciled by a GET, never a second POST', async () => {
+  const fake = upsertResend({ postHangsAfterCreate: true });
+  const provider = upsertProvider(fake, 50);
+  const ctx = await setup({ newsletterProvider: provider });
+  await signup(ctx);
+  const res = await confirm(ctx, tokenOf(ctx.mailer.outbox[0]));
+  assert.equal((await res.json()).delivery, 'retry_pending');
+  let r = await row(ctx);
+  assert.equal(r.provider_status, 'create_unconfirmed');
+  assert.equal(r.provider_error, 'timeout');
+  assert.equal(fake.posts(), 1);
+  assert.equal(fake.contacts.get(EMAIL).unsubscribed, false, 'the provider did create it');
+  fake.log.length = 0;
+  assert.deepEqual(await retryNewsletterSync({ db: ctx.db, provider, now: T0 + 3600 }), { attempted: 1, synced: 1, busy: 0 });
+  assert.deepEqual(fake.log.map((x) => `${x.method} ${x.path}`), [`GET /contacts/${EMAIL}`, `POST /contacts/ct_fake_1/segments/${SEG}`, 'PATCH /contacts/ct_fake_1/topics']);
+  r = await row(ctx);
+  assert.equal(r.provider_status, 'synced');
+  assert.equal(r.provider_contact_id, 'ct_fake_1');
+  assert.deepEqual((await events(ctx)).map((e) => e.event), ['requested', 'confirmed', 'provider_create_unconfirmed', 'provider_synced']);
+});
+
+test('upsert fake: if the person opts out after an ambiguous create, the reconciling GET leaves the opt-out alone', async () => {
+  const fake = upsertResend({ postHangsAfterCreate: true });
+  const provider = upsertProvider(fake, 50);
+  const ctx = await setup({ newsletterProvider: provider });
+  await signup(ctx);
+  await confirm(ctx, tokenOf(ctx.mailer.outbox[0]));
+  fake.contacts.get(EMAIL).unsubscribed = true;
+  fake.log.length = 0;
+  await retryNewsletterSync({ db: ctx.db, provider, now: T0 + 3600 });
+  assert.deepEqual(fake.log.map((x) => x.method), ['GET']);
+  assert.equal(fake.contacts.get(EMAIL).unsubscribed, true);
+  assert.equal((await row(ctx)).provider_status, 'provider_unsubscribed');
+});
+
+test('upsert fake: a non-404 GET error never leads to a POST', async () => {
+  for (const status of [400, 401, 403, 429, 500, 503]) {
+    const fake = upsertResend({ getStatus: status });
+    const provider = upsertProvider(fake);
+    const ctx = await setup({ newsletterProvider: provider });
+    await confirmedRow(ctx);
+    assert.equal(await syncSubscriber({ db: ctx.db, provider, email: EMAIL, list: NEWSLETTER_LIST, now: T0 }), 'sync_failed');
+    assert.deepEqual(fake.log.map((x) => x.method), ['GET'], `GET ${status}: nothing written`);
+    assert.equal((await row(ctx)).provider_error, `http_${status}`);
+  }
+  const offline = createResendContactsProvider({ apiKey: KEY, segmentId: SEG, topicId: TOPIC, fetchImpl: async (url, init) => { if (init.method !== 'GET') throw new Error('no write expected'); throw new TypeError('network'); } });
+  assert.deepEqual(await offline.sync(EMAIL), { status: 'sync_failed', error: 'network' });
+});
+
+test('a held lease means busy: nothing is called and the row waits for the retry; an expired lease is taken over', async () => {
+  const fake = upsertResend();
+  const provider = upsertProvider(fake);
+  const ctx = await setup({ newsletterProvider: provider });
+  await confirmedRow(ctx);
+  const key = createHash('sha256').update(EMAIL).digest('hex');
+  await ctx.db.prepare('INSERT INTO newsletter_provider_leases (email_sha256, owner, expires_at) VALUES (?, ?, ?)').bind(key, 'lease_other', T0 + LEASE_SECONDS).run();
+  assert.equal(await syncSubscriber({ db: ctx.db, provider, email: EMAIL, list: NEWSLETTER_LIST, now: T0 }), 'busy');
+  assert.equal(fake.log.length, 0);
+  assert.equal((await row(ctx)).provider_status, 'not_synced');
+  assert.equal(await syncSubscriber({ db: ctx.db, provider, email: EMAIL, list: NEWSLETTER_LIST, now: T0 + LEASE_SECONDS + 1 }), 'synced');
+  assert.equal(fake.posts(), 1);
 });
