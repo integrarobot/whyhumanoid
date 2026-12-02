@@ -1,0 +1,87 @@
+{
+  "id": "WH-20261202-1455-fase1-noticias-02-12",
+  "tarea": "Actualización semanal de Why Humanoid?, fase 1 de 3: sección de noticias de la edición del 02/12/2026 de la newsletter de Integrarobot, plan de escritura para Codex",
+  "origen": "Tarea programada de los miércoles a las 14:00, hora de Madrid (decisiones de Javier del 18/11/2026, solo la sección de noticias, y del 26/11/2026, reparto en tres fases)",
+  "fecha": "2026-12-02T14:55:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Fase 1 de 3: plan entregado; sin escribir en el libro ni publicar.",
+    "Edición leída: «Los cimientos sobre los que se está construyendo la robótica humanoide», 02/12/2026. Sección «Más noticias sobre Inteligencia Artificial y robótica», 18 noticias en seis apartados; el bloque inicial «De un vistazo» solo resume noticias que se repiten debajo y no se cuenta dos veces. Se localizó en el mapa del sitio de 2026: el archivo de la newsletter era una copia antigua y el feed no era accesible desde esta ejecución.",
+    "Libro descargado completo (modificado a las 12:33:51 UTC del 02/12) y validado con check-workbook. Cada noticia se ha comparado con todas las pestañas, por la novedad concreta y no solo por la empresa.",
+    "Plan WP-20261202-integrarobot-los-cimientos: 7 operaciones y 21 celdas, todas en pestañas gratuitas, así que no hay carga privada ni fichero en Drive. Software, huecos libres del primer bloque (filas 5, 13 y 23, vaciadas al pasar los simuladores a su pestaña): Pro-0 de Proception (política de manipulación diestra entrenada con 750 demostraciones humanas; 81,7 % de éxito completo en tres tareas de 20 intentos, según Proception), Abstract (inferencia en la nube de ocho modelos de acción para robots) y Lute-0 de Lute (modelo vídeo-acción con tacto; 20 M USD entre presemilla y semilla). Other Robots, filas 77 a 79: Ardan de Verne Robotics (robot de trabajo de dos brazos, de diseño no humanoide, con entrega prevista en 2027), Sunrise Robotics (células de dos brazos para fábricas; Serie A de 40 M USD) y TerraFirma (maquinaria pesada robótica semiautónoma; Serie B de 290 M USD con valoración de 2.900 M USD). Humanoids, fila 106 (XPENG Next-Gen IRON): disponibilidad con los objetivos de la nota del 25/11 (formación en tiendas desde el primer trimestre de 2027 y lanzamiento público en el segundo) y aviso de que esa nota describe un IRON de 76 grados de libertad sin decir cómo se relaciona con el de 82 de 2025, cuyas cifras se conservan.",
+    "Ya incorporadas: AA-Robotics-Sim (Benchmarks fila 27 y sus resultados), Qualia (Software fila 85 y su perfil; la financiación no es un campo de Software), Volvo Cars y Hexagon con AEON (Deployments fila 209, publicada el 01/12), Neuromeka en un ensayo quirúrgico con animales (Deployments fila 233) y PIA Automation con Siemens y el I-Bot 2.0 de AGIBOT (Deployments fila 232; el integrador ya está publicado). Las filas 232 y 233 se escribieron hoy fuera de este plan y aún no están en la web.",
+    "Fuera de alcance, con motivo: SoftBank compra el Robotics and AI Institute (propiedad de un instituto de investigación, sin producto ni despliegue), IntelliProve (software de constantes vitales por vídeo, sin integración nombrada), Tesla y los activos de EMAG (notificación de control de concentraciones pendiente, fabricante de máquinas herramienta) y NEURA Gym Aragón (memorando para un centro futuro, que no es un despliegue).",
+    "Pendientes de verificación, añadidas a known_pending: Samsung y su primer humanoide propio para el CES 2027 (solo un informe de ChosunBiz) y UBTECH Walker S3 (presentado el 29/11; sus cifras solo constan en fuentes secundarias que recogen afirmaciones de la empresa).",
+    "Recuentos antes, en filas de la hoja sin cabecera: Humanoids 223, Deployments 232, Software 151 (136 entradas listadas) y Other Robots 488 (555 entradas). Después de esta fase, iguales: no se ha escrito nada. Previstos con el plan: Software 139 entradas, Other Robots 558 entradas, Humanoids con una fila actualizada; el resto, sin cambios.",
+    "Repositorio: plan público, fichero de la ejecución ops/weekly-update/runs/2026-12-02.json y state.json con el traspaso en awaiting_write, las dos pendientes nuevas y la línea de la ejecución (PR 443)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Edición leída (02/12/2026)",
+      "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta"
+    },
+    {
+      "etiqueta": "PR de la fase 1",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/443"
+    },
+    {
+      "etiqueta": "Plan público",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json"
+    },
+    {
+      "etiqueta": "Fichero de la ejecución",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/runs/2026-12-02.json"
+    },
+    {
+      "etiqueta": "Estado de la actualización semanal",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/state.json"
+    },
+    {
+      "etiqueta": "Fuente: Proception Pro-0",
+      "url": "https://www.proception.ai/research/pro-0"
+    },
+    {
+      "etiqueta": "Fuente: XPENG, 25/11/2026",
+      "url": "https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174"
+    },
+    {
+      "etiqueta": "Fuente: Lute, 25/11/2026",
+      "url": "https://www.lute.one/news/seed"
+    },
+    {
+      "etiqueta": "Fuente: Abstract",
+      "url": "https://abstract.inc/"
+    },
+    {
+      "etiqueta": "Fuente: TerraFirma, 01/12/2026",
+      "url": "https://www.businesswire.com/news/home/20261201217174/en/TerraFirma-Raises-$290-Million-Series-B-Led-by-Felicis-to-Grow-Its-Robotic-Construction-Operations"
+    },
+    {
+      "etiqueta": "Fuente: Sunrise Robotics, 01/12/2026",
+      "url": "https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe"
+    },
+    {
+      "etiqueta": "Fuente: Verne Robotics Ardan, 30/11/2026",
+      "url": "https://www.roboticstomorrow.com/news/2026/11/30/verne-robotics-introduces-ardan-the-robot-youll-want-to-hug-pairing-approachable-design-with-frontier-physical-ai/27450/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: fase de investigación y plan. Sin escritura en el libro, sin regeneración de datos, sin publicación ni importación. Solo se guardan en main el plan, el fichero de la ejecución y el estado (PR 443)."
+  ],
+  "verificaciones": [
+    "check-workbook sobre la descarga del 02/12 (12:33:51 UTC): todas las pestañas, cabeceras y la importación completa son compatibles.",
+    "workbook-plan check: plan válido, sin valores privados en claro. Preflight contra la descarga: 21 celdas por escribir, 0 ya escritas, 0 conflictos; grupos y huecos correctos.",
+    "Simulación sobre una copia, fuera de Git y sin guardar nada: check-workbook (software de 136 a 139, other-robots de 555 a 558), export-database solo de software y other-robots, sync-humanoids y export-humanoids (solo cambia el registro público 104 de XPENG, además de valoraciones de mercado), export-public, export-software (las tres entradas nuevas quedan sin clasificación editorial), relations --check, search-tags, build-pages (558 otros robots), build-site y check-public, todo en verde.",
+    "Cada valor del plan se ha contrastado con su fuente primaria o con la nota de la empresa; las cifras de empresa se presentan como tales.",
+    "No se ha comprobado producción ni la API desde esta ejecución: no hacía falta, porque no se publica nada."
+  ],
+  "pendientes": [
+    "Escritura de las 21 celdas y su recibo (Codex, fase 2).",
+    "Relectura independiente, publicación e importación del lote (Claude, fase 3, solo tras el recibo). Las filas 232 y 233 de Deployments, escritas hoy fuera del plan, deben quedar justificadas por quien las escribió antes de publicarlas con el lote.",
+    "known_pending: Samsung (CES 2027) y UBTECH Walker S3, a la espera de fuente oficial; Simplexity sigue como estaba.",
+    "No se pudieron leer desde esta ejecución las páginas de Atomico y NEURA ni los mensajes de X enlazados (UBTECH, Qualia, Abstract y TerraFirma); se usaron otras fuentes primarias donde existían."
+  ],
+  "siguiente_accion": "Codex, con la automatización «Incorporar newsletters a Why Humanoid?» (diaria, 15:00 Europe/Madrid): comprueba el SHA-256 del plan en main, hace el preflight en la hoja viva, escribe las 21 celdas con el conector nativo de Google Sheets, relee y deja el recibo. Después, Claude hace la fase 3. La edición del 02/12 no se marca como procesada hasta entonces."
+}
