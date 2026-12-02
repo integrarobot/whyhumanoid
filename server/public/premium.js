@@ -68,9 +68,11 @@
   // Account panel: what this visitor can do, from the server's answer only.
   function renderAccess() {
     const me = state.me;
-    const reports = ['reports', 'order', 'request'].includes(parseHash()?.view);
-    document.title = reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
-    $('acc-anon-title').textContent = reports ? 'Request a company report' : 'The full Why Humanoid? database';
+    const view = parseHash()?.view;
+    const planner = ['planner', 'opsPlanner'].includes(view);
+    const reports = ['reports', 'order', 'request'].includes(view) || planner;
+    document.title = planner ? 'Deployment Planner · Why Humanoid?' : reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
+    $('acc-anon-title').textContent = planner ? 'Deployment Planner' : reports ? 'Request a company report' : 'The full Why Humanoid? database';
     $('access-data-copy').hidden = reports;
     $('access-report-copy').hidden = !reports;
     $('access').hidden = reports && Boolean(me);
@@ -721,6 +723,9 @@
     if ((m = /^deployment-updates(?:\?(.*))?$/.exec(raw)) || (m = /^deployment-updates\/.+$/.exec(h))) return { view: 'updates', query: m[1] ?? '' };
     // One milestone of a case: #case/<deployment_id>/<update_id> (stable, survives reload and opens in a new tab).
     if ((m = /^case\/([A-Za-z0-9_.:-]+?)(?:\/(du_[0-9a-f]{12}))?$/.exec(h))) return { view: 'case', id: m[1], update: m[2] ?? null };
+    // Deployment Planner (2 Dec 2026): #planner, #planner/<case>[/<tab>][?f=overdue|blocked], and the operator's release.
+    if ((m = /^planner(?:\/(case_[A-Za-z0-9_-]{6,64})(?:\/([a-z]+))?)?(?:\?.*)?$/.exec(h))) return { view: 'planner', id: m[1] ?? null, tab: m[2] ?? null };
+    if ((m = /^ops\/planner\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'opsPlanner', id: m[1] };
     if (h === 'keys') return { view: 'keys' };
     if (h === 'ops') return { view: 'ops' };
     if ((m = /^ops\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'ops', id: m[1] };
@@ -740,6 +745,8 @@
     viewToken += 1;
     // Leaving a questionnaire never loses typing: the unsaved answers captured at the last keystroke are sent now.
     flushDraft();
+    plFlush();
+    if (plDlg?.open) plCloseDlg(true);
     const r = parseHash() || { view: 'dataset', id: 'deployments' };
     renderAccess();
     if (r.view === 'robot') await showRobot(r.id);
@@ -752,6 +759,8 @@
     else if (r.view === 'requestOps') await showRequestOps(r.id);
     else if (r.view === 'updates') await showUpdates(r.query);
     else if (r.view === 'case') await showCase(r.id, r.update);
+    else if (r.view === 'planner') await showPlanner(r);
+    else if (r.view === 'opsPlanner') await showOpsPlanner(r.id);
     else if (r.view === 'keys') await showKeys();
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
@@ -959,6 +968,8 @@
       (state.session ? `<h3>Your information requests</h3>${requests.length ? `<ul class="ord-list">${requests.map((q) => `<li><a href="#requests/${esc(q.id)}">${esc(q.service_name)}</a> · ${esc(human(q.status))}</li>`).join('')}</ul>` : '<p>No information requests yet.</p>'}<h3>Your orders</h3>${orders.length ? `<ul class="ord-list">${orders.map((o) => `<li><a href="#reports/${esc(o.id)}">${esc(o.service_name)}</a> ${statusBadge(o.status)} <span class="lbl">ordered ${when(o.created_at)}${o.due_at ? ' · report due by ' + esc(o.due_utc) : ''}</span></li>`).join('')}</ul>` : '<p>No orders yet.</p>'}` : '');
     panel.querySelectorAll('[data-report-signin]').forEach((b) => b.addEventListener('click', () => { scrollToReport(); $('email').focus({ preventScroll: true }); }));
     panel.querySelectorAll('.intake-start').forEach(b => b.addEventListener('click', async () => {
+      // The Robot integration diagnostic starts from a Deployment Planner case: one shared intake, no second form.
+      if (b.dataset.service === 'humanoid-adoption-assessment') { location.hash = '#planner'; notice('Create a case (or open one), fill in its context, tasks and requirements, then request the diagnostic from its Diagnostic tab.'); return; }
       b.disabled = true;
       const r = await api('/v1/reports/requests', {method:'POST',body:{service:b.dataset.service}});
       if (r.status === 201 || r.status === 200) { location.hash = '#requests/' + r.data.request.id; return; }
@@ -989,6 +1000,7 @@
     const r=await api('/v1/reports/requests/'+encodeURIComponent(id)); if(stale(t)) return;
     if(r.status!==200) {loaded(); panel.innerHTML='<h2 id="db-title">Request not found</h2><p>Sign in with the email address used for this request.</p>'; return;}
     const q=r.data.request, form=await formFor(q.service,true); if(stale(t)) return; loaded();
+    if(q.case_id) {panel.innerHTML=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>This request is managed in your Deployment Planner case: its information comes from the case, with no second form.</p><p><a class="btn" href="#planner/${esc(q.case_id)}/diagnostic">Open the case</a></p>`; return;}
     if(!form) {panel.innerHTML='<p>The form could not be loaded. Please try again.</p>'; return;}
     const values=ORD.pending?.requestId===id ? ORD.pending.answers : q.answers || {};
     const head=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>1. Company information → 2. Our review → 3. Payment link → 4. PDF within 24 hours of confirmed payment.</p>`;
@@ -1179,13 +1191,14 @@
     const t = claim('Agent access');
     const docs = '<p>Setup for the HTTP API, MCP clients and the command-line tool: <a href="https://whyhumanoid.com/agents/">whyhumanoid.com/agents</a>. Fair use: 60 requests a minute and 5,000 a day per key.</p>';
     if (!state.session) { panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>Sign in to create API keys for your agents. They read the catalogue with your subscription: no extra charge.</p>${docs}`; return; }
-    const r = await api('/v1/api-keys');
+    const [r, pc] = await Promise.all([api('/v1/api-keys'), api('/v1/planner/cases')]);
     if (stale(t)) return;
     loaded();
+    state.plannerKeys = pc.status === 200 && pc.data.cases.some((c) => c.planner === 'active');
     const keys = r.status === 200 ? r.data.keys : [];
     panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>Your agents read the catalogue with your account: complete Deployments and Components while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available. No extra charge; a revoked key stops working at once.</p>${docs}` +
       (created ? `<div class="notice"><p><b>Your new key</b> (shown once; store it like a password):</p><p><code class="key">${esc(created)}</code></p></div>` : '') +
-      (full() ? `<form id="key-form" class="row"><label>Label <input id="key-label" maxlength="60" value="agent"></label> <button class="btn" type="submit">Create a key</button></form>` : '<p><b>Keys need an active data subscription.</b> Without one, the public catalogue needs no key at all.</p>') +
+      (full() || state.plannerKeys ? `<form id="key-form" class="row"><label>Label <input id="key-label" maxlength="60" value="agent"></label> <button class="btn" type="submit">Create a key</button></form>` : '<p><b>Keys need an active data subscription or an open Deployment Planner</b> (for read-only access to a case you choose). Without either, the public catalogue needs no key at all.</p>') +
       `<h3>Your keys</h3>${keys.length ? `<ul class="ord-list">${keys.map((k) => `<li><code>${esc(k.id)}…</code> ${esc(k.label || '')} <span class="lbl">created ${when(k.created_at)}${k.last_used_at ? ' · last used ' + when(k.last_used_at) : ''}${k.revoked_at ? ' · revoked ' + when(k.revoked_at) : ''}</span>${k.revoked_at ? '' : ` <button class="btn ghost key-revoke" type="button" data-id="${esc(k.id)}">Revoke</button>`}</li>`).join('')}</ul>` : '<p>No keys yet.</p>'}`;
     $('key-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1350,7 +1363,7 @@
     if (stale(t)) return;
     loaded();
     const values = o.answers || {};
-    panel.innerHTML = `<p class="lbl"><a href="#ops">Operator queue</a> / ${esc(o.id)}</p><h2 id="db-title">${esc(o.service_name)}</h2><p>${statusBadge(o.status)} <span class="lbl">${esc(o.mode)} · ${esc(o.account_email || '')} · paid ${o.paid_at ? when(o.paid_at) : 'no'}${o.submitted_at ? ' · submitted ' + when(o.submitted_at) + ' · due ' + esc(o.due_utc) : ''}${o.delivered_at ? ' · delivered ' + when(o.delivered_at) : ''}</span></p>` +
+    panel.innerHTML = `<p class="lbl"><a href="#ops">Operator queue</a> / ${esc(o.id)}</p><h2 id="db-title">${esc(o.service_name)}</h2>${o.service === 'humanoid-adoption-assessment' && o.paid_at ? `<p><a class="btn ghost" href="#ops/planner/${esc(o.id)}">Planner and professional release</a></p>` : ''}<p>${statusBadge(o.status)} <span class="lbl">${esc(o.mode)} · ${esc(o.account_email || '')} · paid ${o.paid_at ? when(o.paid_at) : 'no'}${o.submitted_at ? ' · submitted ' + when(o.submitted_at) + ' · due ' + esc(o.due_utc) : ''}${o.delivered_at ? ' · delivered ' + when(o.delivered_at) : ''}</span></p>` +
       (o.delivery_note ? `<p><b>Delivery record:</b> ${esc(o.delivery_note)}</p>` : '') +
       `<h3>Brief${o.submitted ? ' (submitted, form ' + esc(o.form_version || '') + ')' : ' (draft, not submitted)'}</h3><dl class="db-kv">${allFields(form).filter((f) => answered(f, values[f.id])).map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : values[f.id])}</dd>`).join('') || '<dd>No answers yet.</dd>'}</dl>` +
       `<h3>Work</h3><label>Note <textarea id="ops-note" rows="3" maxlength="2000">${esc(o.operator_note || '')}</textarea></label><div class="row">` +
@@ -1364,6 +1377,681 @@
       showOps(o.id);
     }));
     panel.querySelectorAll('.ops-resend').forEach((b) => b.addEventListener('click', async () => { await opsAction('/v1/ops/outbox/retry', { method: 'POST', body: { ids: [b.dataset.id] } }); showOps(o.id); }));
+  }
+
+  // ---- Deployment Planner (2 Dec 2026, server/src/planner/) -----------------------------------------------------------
+  // A private, persisted workspace per case: everything lives on the server (owner checks on every request); this view
+  // only renders it. Every change is saved as you go with the case revision it was made against; a change made elsewhere
+  // first stops the save and asks for a reload (nothing is overwritten silently). Nothing of a case is kept in the
+  // browser's storage. #planner, #planner/<case>[/<tab>], #planner/<case>/print; operators: #ops/planner/<order>.
+  const PL = { model: null, view: null, id: null, queue: Promise.resolve(), conflict: false, timers: new Map(), planView: 'list', filters: { status: '', overdue: false, blocked: false, q: '' }, open: null };
+  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
+  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export']);
+  const PL_PHASE = { exploring: 'Exploring', diagnostic_requested: 'Diagnostic requested', diagnostic_in_progress: 'Diagnostic in preparation', planning: 'Planning', pilot: 'Pilot', scaling: 'Scaling', paused: 'Paused' };
+  const PL_COLUMNS = [['todo', 'To do'], ['in_progress', 'In progress'], ['blocked', 'Blocked'], ['done', 'Done']];
+  const PL_ORIGIN = { professional: 'From the diagnosis', operator: 'From our analyst', owner: 'Added by your team' };
+  const PL_PROBLEM = { ...PROBLEM, not_a_number: 'Enter a number', not_a_date: 'Enter a date (YYYY-MM-DD)', not_a_reference: 'Choose one of the listed records', unknown_field: 'Not a field of this record', invalid_progress: 'Each entry needs a date and a measure', too_many: 'Too many entries', invalid_economics: 'Check the scenario inputs', self_reference: 'A record cannot depend on itself', too_large: 'Too long overall', choose_up_to_three_in_scope: 'Mark at most three tasks as in scope', requirements_and_answers_too_long: 'Requirements and answers are too long for one submission' };
+  const plUrl = (tab, extra = '') => `#planner/${PL.id}${tab && tab !== 'overview' ? '/' + tab : ''}${extra}`;
+  const plItems = (kind) => (PL.view?.items || []).filter((i) => i.kind === kind).sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+  const plTitle = (i) => i.data.title || i.data.question || PL.model.kinds[i.kind].label;
+  const plStatus = (kind, s) => (PL.model.kinds[kind].statuses.find(([k]) => k === s) || [s, human(s || '')])[1];
+  const plOverdue = (i) => Boolean(i.due_on) && i.due_on < PL.view.today && (i.kind === 'action' ? i.status !== 'done' : i.status === 'planned');
+  const plFmtDate = (d) => (d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
+  function plSetSave(text, bad = false) { PL.saveText = [text, bad]; document.querySelectorAll('.pl-save').forEach((el) => { el.textContent = text; el.classList.toggle('bad', bad); }); }
+  async function plModel() {
+    if (!PL.model) { const r = await api('/v1/planner/model'); if (r.status === 200) PL.model = r.data; }
+    return PL.model;
+  }
+  async function plLoad(id) {
+    const r = await api(`/v1/planner/cases/${encodeURIComponent(id)}`);
+    if (r.status === 200) { if (PL.id !== id) PL.saveText = null; PL.view = r.data; PL.id = id; PL.conflict = false; }
+    return r;
+  }
+  // Every write goes through one queue, so the revision each one carries is the one the previous write returned.
+  function plSend(path, body) {
+    const job = PL.queue.then(async () => {
+      if (PL.conflict) return { status: 409, data: { error: 'revision_conflict' } };
+      plSetSave('Saving…');
+      const r = await api(`/v1/planner/cases/${PL.id}${path}`, { method: 'POST', body: { ...body, revision: PL.view.case.revision } });
+      if (r.status === 200 || r.status === 201) {
+        if (Number.isInteger(r.data.revision)) PL.view.case.revision = r.data.revision;
+        if (r.data.item) { const at = PL.view.items.findIndex((i) => i.id === r.data.item.id); if (at >= 0) PL.view.items[at] = r.data.item; else PL.view.items.push(r.data.item); }
+        plSetSave('All changes saved at ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      } else if (r.status === 409 && r.data.error === 'revision_conflict') {
+        PL.conflict = true; plConflict();
+      } else if (r.status === 422) plSetSave('Not saved: check the fields marked below.', true);
+      else if (r.status === 403 && r.data.error === 'planner_entitlement_required') plSetSave('Not saved: this part opens with the delivered diagnostic.', true);
+      else if (r.status === 409 && r.data.error === 'case_archived') plSetSave('Not saved: this case is archived. Restore it from the overview to edit.', true);
+      else plSetSave(`Not saved (${r.data.error || 'no connection'}). Your text is still on screen; try again.`, true);
+      return r;
+    });
+    PL.queue = job.catch(() => {});
+    return job;
+  }
+  function plConflict() {
+    plSetSave('Not saved: this case changed elsewhere.', true);
+    document.getElementById('pl-conflict')?.remove();
+    const box = document.createElement('div');
+    box.id = 'pl-conflict'; box.className = 'notice error'; box.setAttribute('role', 'alert');
+    box.innerHTML = '<p><b>This case was changed in another window or by our team.</b> Your last change was not saved, so nothing was overwritten. Copy any text you need from the form, then load the latest version.</p><div class="row"><button class="btn" type="button" id="pl-reload">Load the latest version</button></div>';
+    (document.querySelector('.pl-dlg[open] .db-dlg-body') || $('db-panel')).prepend(box);
+    box.querySelector('#pl-reload').onclick = async () => { plCloseDlg(true); await plLoad(PL.id); render(true); };
+  }
+  // Debounced autosave per form; leaving the view sends whatever is waiting.
+  function plLater(key, fn, ms = 800) {
+    clearTimeout(PL.timers.get(key)?.t);
+    plSetSave('Unsaved changes…');
+    PL.timers.set(key, { fn, t: setTimeout(() => { PL.timers.delete(key); fn(); }, ms) });
+  }
+  function plFlush() { for (const [key, v] of PL.timers) { clearTimeout(v.t); PL.timers.delete(key); v.fn(); } return PL.queue; }
+
+  // ---- Generic record forms, from the server's model ----
+  function plFieldHtml(f, v, problem) {
+    const id = `pf-${f.id}`;
+    const err = problem ? `<p class="q-err" id="${id}-err">${esc(PL_PROBLEM[problem] || human(problem))}</p>` : '';
+    const hint = f.hint ? `<p class="q-hint" id="${id}-hint">${esc(f.hint)}</p>` : '';
+    const aria = `${[f.hint ? id + '-hint' : '', problem ? id + '-err' : ''].filter(Boolean).length ? ` aria-describedby="${[f.hint ? id + '-hint' : '', problem ? id + '-err' : ''].filter(Boolean).join(' ')}"` : ''}${problem ? ' aria-invalid="true"' : ''}`;
+    const req = f.required ? ' <span class="req" aria-hidden="true">*</span>' : '';
+    const label = `<label for="${id}">${esc(f.label)}${req}</label>`;
+    let input;
+    if (f.kind === 'paragraph') input = `<textarea id="${id}" name="${f.id}" rows="3" maxlength="4000"${aria}>${esc(v ?? '')}</textarea>`;
+    else if (f.kind === 'text') input = `<input id="${id}" name="${f.id}" type="text" maxlength="200" value="${esc(v ?? '')}"${aria}${f.required ? ' required' : ''}>`;
+    else if (f.kind === 'number') input = `<input id="${id}" name="${f.id}" type="number" step="any" inputmode="decimal" value="${v ?? ''}"${aria}>`;
+    else if (f.kind === 'date') input = `<input id="${id}" name="${f.id}" type="date" value="${esc(v ?? '')}"${aria}>`;
+    else if (f.kind === 'select') input = `<select id="${id}" name="${f.id}"${aria}><option value="">Not set</option>${f.options.map(([k, t]) => `<option value="${esc(k)}"${v === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+    else if (f.kind === 'ref') input = `<select id="${id}" name="${f.id}"${aria}><option value="">None</option>${plItems(f.refKind).filter((x) => x.id !== PL.open).map((x) => `<option value="${esc(x.id)}"${v === x.id ? ' selected' : ''}>${esc(plTitle(x))}</option>`).join('')}</select>`;
+    else if (f.kind === 'urls') input = `<textarea id="${id}" name="${f.id}" rows="2" placeholder="https://… (one per line)"${aria}>${esc((v || []).join('\n'))}</textarea>`;
+    else if (f.kind === 'multi') return `<fieldset class="q-f"><legend>${esc(f.label)}</legend><div class="q-multi">${f.options.map(([k, t]) => `<label><input type="checkbox" name="${f.id}" value="${esc(k)}"${(v || []).includes(k) ? ' checked' : ''}> ${esc(t)}</label>`).join('')}</div>${err}</fieldset>`;
+    else if (f.kind === 'progress') return plProgressHtml(f, v, err);
+    else if (f.kind === 'economics') return plEconomicsHtml(v, err);
+    else return '';
+    return `<div class="q-f">${label}${hint}${input}${err}</div>`;
+  }
+  function plProgressHtml(f, v, err) {
+    const row = (e = {}) => `<div class="pl-prog" role="group" aria-label="Progress entry"><label>Date <input type="date" data-k="date" value="${esc(e.date || '')}"></label><label>Measure <input type="text" maxlength="200" data-k="measure" value="${esc(e.measure || '')}"></label><label>Value <input type="text" maxlength="200" data-k="value" value="${esc(e.value || '')}"></label><label>Note <input type="text" maxlength="4000" data-k="note" value="${esc(e.note || '')}"></label><button type="button" class="btn ghost" data-prog-del>Remove</button></div>`;
+    return `<fieldset class="q-f" data-progress="${f.id}"><legend>${esc(f.label)}</legend><p class="q-hint">Recorded as declared by your team. It is not robot telemetry or an independent acceptance.</p><div class="pl-progs">${(v || []).map(row).join('')}</div><button type="button" class="btn ghost" data-prog-add>Add a progress entry</button>${err}<template data-prog-row>${row()}</template></fieldset>`;
+  }
+  // Economic scenario inputs: the fields of the shared economics core (assets/economics-core.js), each with its basis.
+  function plEconomicsHtml(file, err) {
+    const E = PL.model.economics;
+    const f = file && file.schema_version ? file : JSON.parse(JSON.stringify(E.empty));
+    const get = (o, p) => p.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
+    const num = (spec, base, path) => {
+      const fv = get(base, spec.path.split('.').slice(spec.path.startsWith('scenario') ? 1 : 0).join('.')) || {};
+      const key = path + spec.path.split('.').slice(-2).join('.');
+      return `<div class="pl-econ-f"><label>${esc(spec.label)} <span class="lbl">${esc(spec.unit.replace(/\bC\b/, f.currency))}</span><input type="number" step="any" inputmode="decimal" data-econ="${esc(key)}" data-part="value" value="${fv.value ?? ''}"></label><label class="pl-basis">Basis <select data-econ="${esc(key)}" data-part="basis">${E.bases.map((b) => `<option value="${b}"${fv.basis === b ? ' selected' : ''}>${esc(human(b))}</option>`).join('')}</select></label><label class="pl-basis">Source <input type="text" maxlength="500" data-econ="${esc(key)}" data-part="source" value="${esc(fv.source || '')}"></label></div>`;
+    };
+    const scen = (sc, i) => `<fieldset class="pl-econ-s"><legend>${esc(sc.label || 'Scenario ' + sc.id)}</legend>
+      <label>Name <input type="text" maxlength="200" data-econ="scenarios.${i}.label" data-part="raw" value="${esc(sc.label || '')}"></label>
+      <label>Acquisition <select data-econ="scenarios.${i}.kind" data-part="raw"><option value="purchase"${sc.kind === 'purchase' ? ' selected' : ''}>Purchase</option><option value="raas"${sc.kind === 'raas' ? ' selected' : ''}>Robots as a service (RaaS)</option></select></label>
+      <label>Capacity entered as <select data-econ="scenarios.${i}.capacity_mode" data-part="raw"><option value="observed"${sc.capacity_mode === 'observed' ? ' selected' : ''}>Observed accepted units per hour</option><option value="factored"${sc.capacity_mode === 'factored' ? ' selected' : ''}>Availability, use, rate and accepted fraction</option></select></label>
+      ${E.scenario_fields.filter((s) => !(sc.kind === 'purchase' && /^raas\./.test(s.path)) && !(sc.kind === 'raas' && /^purchase\./.test(s.path))).map((s) => num(s, sc, `scenarios.${i}.`)).join('')}</fieldset>`;
+    return `<fieldset class="q-f pl-econ" data-economics><legend>Scenario inputs</legend><p class="q-hint">One task, one currency, one period. Leave unknown values empty: they stay unknown and the results that need them are marked as not estimable. Released hours are not cash savings unless you say how they turn into cash.</p>
+      <div class="pl-econ-f"><label>Currency <input type="text" maxlength="3" data-econ="currency" data-part="raw" value="${esc(f.currency)}"></label><label>Task <input type="text" maxlength="500" data-econ="task.name" data-part="raw" value="${esc(f.task.name || '')}"></label><label>Unit <input type="text" maxlength="500" data-econ="task.unit" data-part="raw" value="${esc(f.task.unit || '')}"></label><label>Accepted result <input type="text" maxlength="500" data-econ="task.acceptance" data-part="raw" value="${esc(f.task.acceptance || '')}"></label></div>
+      ${E.task_fields.concat(E.baseline_fields).map((s) => num(s, f, '')).join('')}
+      ${f.scenarios.map(scen).join('')}${err}</fieldset>`;
+  }
+  function plCollectEconomics(box, base) {
+    const f = JSON.parse(JSON.stringify(base && base.schema_version ? base : PL.model.economics.empty));
+    box.querySelectorAll('[data-econ]').forEach((el) => {
+      const path = el.dataset.econ.split('.'), part = el.dataset.part;
+      let o = f;
+      for (const k of path.slice(0, -1)) { o[k] ??= {}; o = o[k]; }
+      const last = path[path.length - 1];
+      if (part === 'raw') { o[last] = path[0] === 'currency' ? el.value.trim().toUpperCase() : el.value; return; }
+      o[last] ??= { value: null, unit: '', basis: 'user_assumption', source: '', date: '', conditions: '' };
+      if (part === 'value') o[last].value = el.value.trim() === '' ? null : Number(el.value);
+      else o[last][part] = el.value;
+    });
+    return f;
+  }
+  function plCollect(form, kind, item) {
+    const data = {};
+    for (const f of PL.model.kinds[kind].fields) {
+      if (f.kind === 'multi') { const v = [...form.querySelectorAll(`input[name="${f.id}"]:checked`)].map((x) => x.value); if (v.length) data[f.id] = v; continue; }
+      if (f.kind === 'progress') {
+        const rows = [...form.querySelectorAll(`[data-progress="${f.id}"] .pl-prog`)].map((r) => Object.fromEntries([...r.querySelectorAll('[data-k]')].map((x) => [x.dataset.k, x.value.trim()]).filter(([, x]) => x)));
+        const kept = rows.filter((r) => Object.keys(r).length);
+        if (kept.length) data[f.id] = kept;
+        continue;
+      }
+      if (f.kind === 'economics') { const box = form.querySelector('[data-economics]'); if (box) data[f.id] = plCollectEconomics(box, item?.data?.economics); continue; }
+      const el = form.elements[f.id];
+      if (!el) continue;
+      const v = el.value;
+      if (f.kind === 'number') { if (v.trim() !== '') data[f.id] = Number(v); }
+      else if (f.kind === 'urls') { const list = v.split('\n').map((x) => x.trim()).filter(Boolean); if (list.length) data[f.id] = list; }
+      else if (String(v).trim() !== '') data[f.id] = v;
+    }
+    const out = { data };
+    if (form.elements.__status) out.status = form.elements.__status.value;
+    if (form.elements.__due) out.due_on = form.elements.__due.value || null;
+    return out;
+  }
+  function plFormHtml(kind, item, problems = {}) {
+    const k = PL.model.kinds[kind];
+    const st = `<div class="q-f"><label for="pf-status">Status</label><select id="pf-status" name="__status">${k.statuses.map(([v, t]) => `<option value="${v}"${(item?.status ?? k.default_status) === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
+    const due = k.dated ? `<div class="q-f"><label for="pf-due">${kind === 'milestone' ? 'Date' : 'Due date'}</label><input id="pf-due" name="__due" type="date" value="${esc(item?.due_on || '')}"></div>` : '';
+    return `<div class="pl-grid2">${st}${due}</div>` + k.fields.map((f) => plFieldHtml(f, item?.data?.[f.id], problems[f.id])).join('');
+  }
+  function plWireForm(form, onChange) {
+    form.addEventListener('input', onChange);
+    form.addEventListener('change', onChange);
+    form.addEventListener('click', (e) => {
+      const add = e.target.closest('[data-prog-add]');
+      if (add) { const fs = add.closest('[data-progress]'); fs.querySelector('.pl-progs').insertAdjacentHTML('beforeend', fs.querySelector('template').innerHTML); fs.querySelector('.pl-progs .pl-prog:last-child input')?.focus(); return; }
+      const del = e.target.closest('[data-prog-del]');
+      if (del) { del.closest('.pl-prog').remove(); onChange(); }
+    });
+  }
+
+  // ---- The record editor (a dialog; Escape closes it, focus returns to the opener) ----
+  let plDlg = null, plOpener = null;
+  function plCloseDlg(skipRender = false) {
+    if (!plDlg?.open) return;
+    plDlg.dataset.skip = skipRender ? '1' : '';
+    plDlg.close();
+  }
+  async function plEdit(kind, itemId, opener) {
+    plOpener = opener || document.activeElement;
+    if (!plDlg) {
+      plDlg = document.createElement('dialog');
+      plDlg.className = 'db-dlg pl-dlg';
+      plDlg.setAttribute('aria-labelledby', 'pl-dlg-title');
+      document.body.appendChild(plDlg);
+      plDlg.addEventListener('close', async () => {
+        document.documentElement.classList.remove('dlg-open');
+        const was = PL.open;
+        PL.open = null;
+        await plFlush();
+        if (plDlg.dataset.skip !== '1' && parseHash()?.view === 'planner') await plRenderTab();
+        // Focus returns to the record's own control in the redrawn view (or to what opened the editor).
+        (document.querySelector(`[data-edit="${was}"]`) || (plOpener?.isConnected ? plOpener : null) || $('db-title'))?.focus?.();
+      });
+    }
+    const item = PL.view.items.find((i) => i.id === itemId);
+    if (!item) return;
+    PL.open = item.id;
+    const pro = item.origin !== 'owner';
+    plDlg.innerHTML = `<div class="db-dlg-head"><div class="db-dlg-id"><span class="lbl">${esc(PL.model.kinds[kind].label)} · ${esc(PL_ORIGIN[item.origin] || '')}</span><h3 id="pl-dlg-title">${esc(plTitle(item))}</h3></div><button type="button" data-close>Close</button></div>` +
+      `<div class="db-dlg-body">${pro ? `<p class="notice">${item.origin === 'professional' ? 'This record came from the professional diagnosis. You can change it for your working plan; the issued diagnosis stays as it was, and your edits are not a new professional review.' : 'Asked by our analyst. Answer it here; your answer travels with your next submission.'}</p>` : ''}<p id="pl-dlg-save" class="lbl pl-save" role="status" aria-live="polite">Changes are saved as you type.</p><form class="pl-form" novalidate>${plFormHtml(kind, item)}</form></div>` +
+      `<div class="db-dlg-foot"><button type="button" data-delete>Remove</button><button type="button" data-close>Done</button></div>`;
+    const form = plDlg.querySelector('form');
+    const save = async () => {
+      const body = plCollect(form, kind, item);
+      const r = await plSend(`/items/${item.id}`, body);
+      if (r.status === 422) {
+        const problems = Object.fromEntries((r.data.problems || []).map((p) => [String(p.field).split('.')[0], p.problem]));
+        form.querySelectorAll('.q-err').forEach((x) => x.remove());
+        form.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+        for (const [field, problem] of Object.entries(problems)) {
+          const el = form.querySelector(`[name="${field}"]`) || form.querySelector(`[data-progress="${field}"]`) || form.querySelector('[data-economics]');
+          if (el) { el.setAttribute('aria-invalid', 'true'); el.insertAdjacentHTML('afterend', `<p class="q-err">${esc(PL_PROBLEM[problem] || human(problem))}</p>`); }
+        }
+      } else if (r.status === 200) {
+        form.querySelectorAll('.q-err').forEach((x) => x.remove());
+        plDlg.querySelector('#pl-dlg-title').textContent = plTitle(r.data.item || item);
+        if (kind === 'scenario') plDlg.querySelector('.pl-econ-out')?.remove(), form.insertAdjacentHTML('afterend', plScenarioResults(r.data.item));
+      }
+    };
+    plWireForm(form, () => plLater('dlg', save));
+    if (kind === 'scenario') form.insertAdjacentHTML('afterend', plScenarioResults(item));
+    plDlg.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => plCloseDlg()));
+    plDlg.querySelector('[data-delete]').onclick = async () => {
+      if (!confirm(`Remove “${plTitle(item)}” from the plan? It stays in the history.`)) return;
+      PL.timers.delete('dlg');
+      const r = await plSend(`/items/${item.id}/delete`, {});
+      if (r.status === 200) { PL.view.items = PL.view.items.filter((i) => i.id !== item.id); plCloseDlg(); notice('Removed. It stays in the history of this case.'); }
+    };
+    document.documentElement.classList.add('dlg-open');
+    if (typeof plDlg.showModal === 'function') plDlg.showModal(); else plDlg.setAttribute('open', '');
+    (form.querySelector('[name="title"],[name="question"],[name="scope"]') || form.querySelector('input,select,textarea'))?.focus();
+  }
+  function plScenarioResults(item) {
+    const res = item?.economics_results;
+    if (!res) return '';
+    if (res.errors) return `<div class="pl-econ-out"><p class="rel-note">The scenario cannot be calculated yet: ${res.errors.slice(0, 3).map(esc).join('; ')}</p></div>`;
+    const show = (o) => (!o ? '·' : o.status === 'ok' ? esc(typeof o.value === 'number' ? Math.round(o.value * 100) / 100 : JSON.stringify(o.value)) : o.status === 'not_estimable' ? `Not estimable (missing: ${(o.missing || []).map((m) => esc(m.split('.').slice(-1)[0].replace(/_/g, ' '))).join(', ')})` : esc(human(o.status)) + (o.value !== undefined ? ' ' + esc(Math.round(o.value * 10) / 10) + ' ' + esc(o.unit || '') : ''));
+    return `<div class="pl-econ-out"><h4>Results</h4><p class="rel-note">${esc(res.label)}</p>${res.results.map((r) => `<h5>${esc(r.label)} (${esc(r.kind === 'raas' ? 'RaaS' : 'purchase')})</h5><dl class="db-kv">${['annual_net_cash', 'net_cash_over_horizon', 'scenario_roi', 'recovery', 'total_cost_per_accepted_task', 'net_released_internal_hours'].map((k) => `<dt>${esc(human(k))}</dt><dd>${show(r.outputs[k])}</dd>`).join('')}</dl>`).join('')}</div>`;
+  }
+  async function plAdd(kind, data, extra = {}) {
+    const r = await plSend('/items', { kind, data, ...extra });
+    if (r.status === 201) return r.data.item;
+    if (r.status === 422) notice('Not added: ' + (r.data.problems || []).map((p) => `${p.field} (${PL_PROBLEM[p.problem] || p.problem})`).join(', '), true);
+    if (r.status === 409 && r.data.error === 'pilot_exists') notice('This case already has a pilot. Edit it instead.', true);
+    return null;
+  }
+  // A one-line "add" form: create the record, then open it to fill in the rest.
+  function plAddForm(kind, label, extra = '') {
+    return `<form class="pl-add" data-add="${kind}"><label><span class="lbl">${esc(label)}</span><input name="title" type="text" maxlength="${kind === 'question' ? 4000 : 200}" required autocomplete="off"></label>${extra}<button class="btn" type="submit">Add</button></form>`;
+  }
+  function plWireAdds(panel) {
+    panel.querySelectorAll('form[data-add]').forEach((f) => f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const kind = f.dataset.add, title = f.elements.title.value.trim();
+      if (!title) return;
+      const data = kind === 'question' ? { question: title } : kind === 'requirement' ? { title, level: f.elements.level?.value || 'preferred' } : { title };
+      const extra = {};
+      if (f.elements.due?.value) extra.due_on = f.elements.due.value;
+      f.querySelector('button').disabled = true;
+      const item = await plAdd(kind, data, extra);
+      f.querySelector('button').disabled = false;
+      if (!item) return;
+      f.reset();
+      await plRenderTab();
+      plEdit(kind, item.id, document.querySelector(`[data-edit="${item.id}"]`));
+    }));
+    panel.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => { const it = PL.view.items.find((i) => i.id === b.dataset.edit); if (it) plEdit(it.kind, it.id, b); }));
+    // Quick status changes (list and board use the same record; no dragging needed).
+    panel.querySelectorAll('select[data-move]').forEach((s) => s.addEventListener('change', async () => {
+      const r = await plSend(`/items/${s.dataset.move}`, { status: s.value });
+      if (r.status === 200) { const keep = s.dataset.move; await plRenderTab(); document.querySelector(`select[data-move="${keep}"]`)?.focus(); }
+    }));
+  }
+  const plBadge = (i) => `${i.origin !== 'owner' ? `<span class="dst pl-pro">${esc(PL_ORIGIN[i.origin])}</span>` : ''}${plOverdue(i) ? '<span class="dst unc">Overdue</span>' : ''}${i.status === 'blocked' ? '<span class="dst pilot">Blocked</span>' : ''}`;
+  const plEditBtn = (i) => `<button type="button" class="pl-title" data-edit="${esc(i.id)}">${esc(plTitle(i))}</button>`;
+  function plRecordList(kind, cols) {
+    const items = plItems(kind);
+    if (!items.length) return '<p class="db-empty">None yet.</p>';
+    return `<ul class="pl-list">${items.map((i) => `<li>${plEditBtn(i)} ${plBadge(i)}<span class="lbl">${esc(plStatus(kind, i.status))}${cols ? ' · ' + cols(i) : ''}</span></li>`).join('')}</ul>`;
+  }
+
+  // ---- Views ----
+  async function showPlanner(r) {
+    const panel = $('db-panel');
+    mark('planner');
+    const t = claim('Deployment Planner');
+    if (!state.session) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p>Plan a robot deployment for your company in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a></p>'; return; }
+    if (!(await plModel())) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p class="db-empty">The Planner could not be loaded. Reload the page to try again.</p>'; return; }
+    if (stale(t)) return;
+    if (!r.id) return plShowList(t);
+    if (PL.id !== r.id || !PL.view || r.reload) { const res = await plLoad(r.id); if (stale(t)) return; if (res.status !== 200) { loaded(); panel.innerHTML = '<h2 id="db-title">Case not found</h2><p>This case is not in your account. <a href="#planner">Your cases</a></p>'; return; } }
+    loaded();
+    PL.tab = r.tab || 'overview';
+    if (r.tab === 'print') return plPrint();
+    await plRenderTab();
+  }
+  async function plShowList(t) {
+    const r = await api('/v1/planner/cases');
+    if (stale(t)) return;
+    loaded();
+    const cases = r.status === 200 ? r.data.cases : [];
+    const pl = { active: 'Planner open', pending: 'Diagnostic paid · Planner opens at delivery', none: 'Free workspace' };
+    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>One private workspace per project: the context, the tasks and requirements, then the plan you manage (actions, milestones, options, costs, the pilot and decisions). The context, tasks and requirements are free and are the information the Robot integration diagnostic starts from. The plan opens with the delivered diagnostic, populated from its professional release. <a href="https://whyhumanoid.com/deployment-planner/">How it works</a></p></div></div>` +
+      `<form id="pl-new" class="pl-add pl-new"><label><span class="lbl">Project name</span><input name="name" type="text" maxlength="200" required placeholder="For example: packing line, store-to-ward deliveries"></label><label><span class="lbl">Objective (optional)</span><input name="objective" type="text" maxlength="4000"></label><button class="btn" type="submit">Create a case</button></form>` +
+      (cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><h3><a href="#planner/${esc(c.id)}">${esc(c.name)}</a></h3>${c.objective ? `<p>${esc(c.objective)}</p>` : ''}<p class="pl-meta"><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${esc(pl[c.planner] || c.planner)}${c.archived ? ' · archived' : ''}</span></p>` +
+        `<p class="pl-figs">${c.planner === 'active' ? `<span>${c.overview.actions.open} open actions</span><span class="${c.overview.actions.overdue ? 'bad' : ''}">${c.overview.actions.overdue} overdue</span><span class="${c.overview.actions.blocked ? 'warn' : ''}">${c.overview.actions.blocked} blocked</span><span>${c.overview.next_milestone ? `Next milestone: ${esc(c.overview.next_milestone.title)}, ${esc(plFmtDate(c.overview.next_milestone.due_on))}` : 'No upcoming milestone'}</span>` : ''}<span>${c.overview.open_questions} open questions</span><span>${c.overview.requirement_unknowns} requirements with unknowns</span></p>` +
+        (c.recent_changes.length ? `<p class="lbl">Last change ${when(c.recent_changes[0].at)}: ${esc(c.recent_changes[0].summary)}</p>` : '') + '</li>').join('')}</ul>` : '<p class="db-empty">No cases yet. Create one above: a name is enough to start.</p>');
+    $('pl-new').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      f.querySelector('button').disabled = true;
+      const c = await api('/v1/planner/cases', { method: 'POST', body: { name: f.elements.name.value, objective: f.elements.objective.value } });
+      f.querySelector('button').disabled = false;
+      if (c.status === 201) { PL.view = c.data; PL.id = c.data.case.id; location.hash = `#planner/${c.data.case.id}/context`; return; }
+      notice(c.data.error === 'case_limit_reached' ? 'You have the maximum number of open cases. Archive one to create another.' : 'The case could not be created. Check the name and try again.', true);
+    });
+  }
+  async function plRenderTab() {
+    const v = PL.view, c = v.case, tab = PL.tab;
+    const open = v.planner.active;
+    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${esc(l)}${PL_ENTITLED.has(k) && !open ? ' <span class="lbl" aria-label="opens with the diagnostic">·</span>' : ''}</a>`).join('')}</nav>`;
+    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
+    const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
+    let body;
+    if (PL_ENTITLED.has(tab) && !open) body = plLocked(tab);
+    else if (tab === 'context') body = plContextHtml();
+    else if (tab === 'tasks') body = `<h3>Tasks</h3><p>Any work you are considering, whatever the sector: describe what is done today, what counts as accepted, how often and how much it varies. Unknown values are fine. Mark up to three as in scope for the diagnostic.</p>${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
+    else if (tab === 'requirements') body = `<h3>Requirements</h3><p>Mandatory or preferred conditions, where they come from, the evidence and what is still unknown. An unknown limits a conclusion; it never stops you planning.</p>${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
+    else if (tab === 'diagnostic') body = await plDiagnosticHtml();
+    else if (tab === 'plan') body = plPlanHtml();
+    else if (tab === 'options') body = `<h3>Options</h3><p>Approaches and providers from the diagnosis and any you add. They are not ranked and carry no fit score; a cost value is shown with what it covers, its basis and date.</p>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Scenarios based on your inputs with the shared economics calculator. Not measured ROI. A supplier charge is not the whole cost to your company, and released hours are not cash savings by themselves.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
+    else if (tab === 'pilot') body = plPilotHtml();
+    else if (tab === 'history') body = plHistoryHtml();
+    else if (tab === 'export') body = plExportHtml();
+    else body = plOverviewHtml();
+    $('db-panel').innerHTML = head + (tab === 'overview' || tab === 'history' ? flags : '') + body;
+    plWireTab(tab);
+  }
+  function plLocked(tab) {
+    const what = { plan: 'actions and milestones in list, board and timeline views', options: 'options, quotes, assumptions and economic scenarios', pilot: 'the pilot definition, declared progress and decisions', export: 'print view, CSV and JSON exports, and read-only access for your agents' }[tab];
+    const st = PL.view.planner.status;
+    return `<div class="panel pl-locked"><h3>Opens with the Robot integration diagnostic</h3><p>This part holds ${esc(what)}. It opens when the diagnostic is delivered, already populated from the professional release: the PDF and the same plan, ready to manage. No subscription is needed.</p><p>${st === 'pending' ? '<b>Your diagnostic is paid and in preparation.</b> This part opens at delivery.' : 'Your context, tasks and requirements are the information the diagnostic starts from. <a href="' + plUrl('diagnostic') + '">Request the diagnostic</a> (US$1,000, one-off, after we confirm the information is sufficient).'}</p></div>`;
+  }
+  function plOverviewHtml() {
+    const v = PL.view, o = v.overview, c = v.case, open = v.planner.active;
+    const phases = PL.model.owner_phases.includes(c.phase) ? PL.model.owner_phases : [c.phase, ...PL.model.owner_phases];
+    return `<form id="pl-case" class="pl-form panel" novalidate><div class="q-f"><label for="pl-name">Project name</label><input id="pl-name" name="name" type="text" maxlength="200" value="${esc(c.name)}" required></div><div class="q-f"><label for="pl-obj">Objective</label><textarea id="pl-obj" name="objective" rows="2" maxlength="4000">${esc(c.objective)}</textarea></div>` +
+      `<div class="q-f"><label for="pl-phase">Phase</label><select id="pl-phase" name="phase"${!PL.model.owner_phases.includes(c.phase) ? ' aria-describedby="pl-phase-hint"' : ''}>${phases.map((p) => `<option value="${p}"${p === c.phase ? ' selected' : ''}${!PL.model.owner_phases.includes(p) ? ' disabled' : ''}>${esc(PL_PHASE[p] || p)}</option>`).join('')}</select>${!PL.model.owner_phases.includes(c.phase) ? '<p class="q-hint" id="pl-phase-hint">Set by the diagnostic while it is in progress.</p>' : ''}</div></form>` +
+      `<div class="pl-figs-grid">${open ? `<div><span class="lbl">Open actions</span><b>${o.actions.open}</b></div><div><span class="lbl">Overdue</span><b class="${o.actions.overdue ? 'bad' : ''}">${o.actions.overdue}</b>${o.actions.overdue ? ` <a href="${plUrl('plan', '?f=overdue')}">See them</a>` : ''}</div><div><span class="lbl">Blocked</span><b class="${o.actions.blocked ? 'warn' : ''}">${o.actions.blocked}</b>${o.actions.blocked ? ` <a href="${plUrl('plan', '?f=blocked')}">See them</a>` : ''}</div><div><span class="lbl">Done</span><b>${o.actions.done}</b></div><div><span class="lbl">Next milestone</span><b>${o.next_milestone ? esc(o.next_milestone.title) + ' · ' + esc(plFmtDate(o.next_milestone.due_on)) : 'None'}</b></div>` : ''}<div><span class="lbl">Open questions</span><b>${o.open_questions}</b></div><div><span class="lbl">Requirements with unknowns</span><b>${o.requirement_unknowns}</b></div></div>` +
+      `<p class="rel-note">Completing an action is progress on your plan. It is not, by itself, readiness for a pilot or a verified deployment.</p>` +
+      `<h3>Recent changes</h3>${v.history.length ? `<ul class="ord-list">${v.history.slice(0, 8).map((e) => `<li><span class="lbl">${when(e.at)}${e.actor !== 'owner' ? ' · ' + esc(e.actor === 'operator' ? 'our analyst' : 'system') : ''}</span> ${esc(e.summary)}</li>`).join('')}</ul><p><a href="${plUrl('history')}">Full history</a></p>` : '<p class="db-empty">No changes yet.</p>'}` +
+      `<p class="row"><button class="btn ghost" type="button" id="pl-archive">${c.archived ? 'Restore this case' : 'Archive this case'}</button></p>`;
+  }
+  function plContextHtml() {
+    const ctx = PL.view.case.context || {};
+    const groups = new Map();
+    for (const f of PL.model.context_fields) { const k = f.section || 'Company'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
+    return `<h3>Company and operating context</h3><p>The same information the Robot integration diagnostic starts from: one place, no second form. Any sector, size or level of automation, including none. Estimates, ranges and “Unknown” are valid answers; write in English or Spanish. Use roles, not names, and leave out personal data and third parties' confidential information.</p><form id="q-form" class="pl-ctx" novalidate>${[...groups].map(([name, fields]) => `<section class="panel"><h4>${esc(name)}</h4>${fields.map((f) => fieldHtml(f, ctx[f.id], {}) + (f.extra ? fieldHtml(f.extra, ctx[f.extra.id], {}) : '')).join('')}</section>`).join('')}</form>`;
+  }
+  async function plDiagnosticHtml() {
+    const r = await api(`/v1/planner/cases/${PL.id}/diagnostic`);
+    if (r.status !== 200) return '<p class="db-empty">The diagnostic status could not be loaded.</p>';
+    const d = r.data, q = d.request, form = await formFor('humanoid-adoption-assessment', true);
+    PL.diag = d;
+    const labels = Object.fromEntries((form?.fields || []).flatMap((f) => (f.extra ? [f, f.extra] : [f])).map((f) => [f.id, f.label]));
+    const questions = plItems('question');
+    const qs = `<h3>Questions from our review</h3>${questions.length ? `<ul class="pl-list">${questions.map((i) => `<li>${plEditBtn(i)} <span class="lbl">${esc(plStatus('question', i.status))}${i.data.answer ? '' : ' · not answered'}</span></li>`).join('')}</ul>` : '<p class="db-empty">No questions.</p>'}${plAddForm('question', 'Add your own question or note')}`;
+    const steps = '<p>1. Your context, tasks and requirements → 2. Our review of whether they are sufficient → 3. Payment link (US$1,000, one-off, no subscription) → 4. The PDF within 24 hours of confirmed payment, with this plan populated from the same professional release.</p>';
+    let state_;
+    if (!q || ['rejected', 'paid'].includes(q.status) && !d.other_open_request) state_ = q?.status === 'paid' ? `<div class="notice">Paid. ${d.request.order_id ? `<a href="#reports/${esc(d.request.order_id)}">Order and delivery deadline</a>.` : ''} The plan opens here when the diagnostic is delivered.</div>` : (d.other_open_request ? `<div class="notice">Another diagnostic request is open in your account${d.other_open_request.case_id ? ` (<a href="#planner/${esc(d.other_open_request.case_id)}/diagnostic">its case</a>)` : ''}. One request can be open at a time.</div>` : `<button class="btn" type="button" id="pl-diag-start">Request the diagnostic for this case · no payment yet</button>`);
+    else if (['draft', 'needs_information'].includes(q.status)) state_ = (q.review_note ? `<div class="notice"><b>Our review:</b> ${esc(q.review_note)}</div>` : '') + (d.problems.length ? `<div class="notice error"><p><b>Still needed before submitting:</b></p><ul>${d.problems.map((p) => `<li>${esc(labels[p.field] || human(p.field))}: ${esc(PL_PROBLEM[p.problem] || human(p.problem))} ${p.field === 'tasks' ? `<a href="${plUrl('tasks')}">Tasks</a>` : `<a href="${plUrl('context')}">Context</a>`}</li>`).join('')}</ul></div>` : `<form id="pl-diag-submit" class="q-ack"><label><input type="checkbox" name="ack" required> ${esc(labels.acknowledgement || 'I have reviewed this information and am authorised to share it for this report.')}</label><div class="row"><button class="btn" type="submit">Submit for review · no payment</button></div></form>`);
+    else if (q.status === 'submitted') state_ = '<div class="notice">Submitted for our review. We will email you a payment link once the information is sufficient, or ask for what is missing here. No payment or deadline has started. Later changes to this case are not part of the submitted scope.</div>';
+    else if (q.status === 'approved') state_ = '<div class="notice">Your information was reviewed and approved. Pay US$1,000 once, with no subscription; the report deadline starts at confirmed payment. The approved scope is fixed: later edits here do not change it.</div><button class="btn" type="button" id="pl-diag-pay">Pay US$1,000 for this diagnostic</button>';
+    else state_ = `<p>${esc(human(q.status))}</p>`;
+    const preview = q && ['draft', 'needs_information'].includes(q.status) ? `<details class="pl-preview"><summary>What will be sent (from this case)</summary>${form ? requestAnswers(form, d.derived) : ''}</details>` : q?.answers ? `<details class="pl-preview"><summary>What was submitted (revision ${q.revision})</summary>${form ? requestAnswers(form, q.answers) : ''}</details>` : '';
+    return `<h3>Robot integration diagnostic</h3>${steps}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
+  }
+  function plFilterItems(items) {
+    const f = PL.filters, q = f.q.trim().toLowerCase();
+    return items.filter((i) => (!f.status || i.status === f.status) && (!f.overdue || plOverdue(i)) && (!f.blocked || i.status === 'blocked') && (!q || JSON.stringify(i.data).toLowerCase().includes(q)));
+  }
+  function plPlanHtml() {
+    const qf = new URLSearchParams((location.hash.split('?')[1]) || '');
+    if (qf.get('f') === 'overdue') { PL.filters.overdue = true; PL.filters.blocked = false; } else if (qf.get('f') === 'blocked') { PL.filters.blocked = true; PL.filters.overdue = false; }
+    const vw = PL.planView, f = PL.filters;
+    const actions = plFilterItems(plItems('action'));
+    const views = [['list', 'List'], ['board', 'Board'], ['timeline', 'Timeline']].map(([k, l]) => `<button type="button" class="pl-vw" data-view="${k}" aria-pressed="${vw === k}">${l}</button>`).join('');
+    const filters = `<form class="upd-f pl-filters" id="pl-filters" aria-label="Filter actions"><label><span class="lbl">Status</span><select name="status"><option value="">Any</option>${PL_COLUMNS.map(([k, l]) => `<option value="${k}"${f.status === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label><label><span class="lbl">Text</span><input type="search" name="q" value="${esc(f.q)}" autocomplete="off"></label><label class="upd-check"><input type="checkbox" name="overdue"${f.overdue ? ' checked' : ''}> <span>Overdue only</span></label><label class="upd-check"><input type="checkbox" name="blocked"${f.blocked ? ' checked' : ''}> <span>Blocked only</span></label></form>`;
+    const move = (i) => `<label class="pl-move"><span class="sr">Status of ${esc(plTitle(i))}</span><select data-move="${esc(i.id)}" aria-label="Status of ${esc(plTitle(i))}">${PL_COLUMNS.map(([k, l]) => `<option value="${k}"${i.status === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
+    let content;
+    if (vw === 'board') {
+      content = `<div class="pl-board">${PL_COLUMNS.map(([k, l]) => { const col = actions.filter((i) => i.status === k); return `<section class="pl-col" aria-labelledby="col-${k}"><h4 id="col-${k}">${l} <span class="lbl">${col.length}</span></h4><ul>${col.map((i) => `<li class="pl-card">${plEditBtn(i)}<p class="lbl">${[i.data.owner_label, i.due_on ? 'due ' + plFmtDate(i.due_on) : ''].filter(Boolean).map(esc).join(' · ')}</p>${plBadge(i)}${move(i)}</li>`).join('') || '<li class="db-empty">None</li>'}</ul></section>`; }).join('')}</div>`;
+    } else if (vw === 'timeline') {
+      const dated = [...plItems('milestone'), ...actions].filter((i) => i.due_on).sort((a, b) => a.due_on.localeCompare(b.due_on));
+      const months = new Map();
+      for (const i of dated) { const m = i.due_on.slice(0, 7); if (!months.has(m)) months.set(m, []); months.get(m).push(i); }
+      const undated = actions.filter((i) => !i.due_on);
+      content = (dated.length ? `<ol class="pl-time">${[...months].map(([m, list]) => `<li><h4>${esc(new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }))}</h4><ul>${list.map((i) => `<li class="${i.kind === 'milestone' ? 'pl-ms' : ''}"><span class="lbl">${esc(plFmtDate(i.due_on))} · ${i.kind === 'milestone' ? 'Milestone' : 'Action'} · ${esc(plStatus(i.kind, i.status))}</span> ${plEditBtn(i)} ${plBadge(i)}</li>`).join('')}</ul></li>`).join('')}</ol>` : '<p class="db-empty">Nothing dated yet.</p>') + (undated.length ? `<h4>No date</h4><ul class="pl-list">${undated.map((i) => `<li>${plEditBtn(i)} ${plBadge(i)}</li>`).join('')}</ul>` : '');
+    } else {
+      content = actions.length ? `<div class="db-scroll"><table class="db-table pl-table"><thead><tr><th scope="col">Action</th><th scope="col">Status</th><th scope="col">Due</th><th scope="col">Responsible</th><th scope="col">Priority</th></tr></thead><tbody>${actions.map((i) => `<tr><td data-label="Action">${plEditBtn(i)} ${plBadge(i)}</td><td data-label="Status">${move(i)}</td><td data-label="Due">${esc(plFmtDate(i.due_on)) || '<span class="lbl">no date</span>'}</td><td data-label="Responsible">${esc(i.data.owner_label || '')}</td><td data-label="Priority">${esc(human(i.data.priority || ''))}</td></tr>`).join('')}</tbody></table></div>` : '<p class="db-empty">No action matches.</p>';
+    }
+    const ms = plItems('milestone');
+    return `<h3>Actions</h3>${plAddForm('action', 'New action', '<label><span class="lbl">Due (optional)</span><input name="due" type="date"></label>')}<div class="pl-viewbar" role="group" aria-label="View">${views}</div>${filters}<p class="lbl" role="status">${actions.length} of ${plItems('action').length} actions shown</p>${content}` +
+      `<h3>Milestones</h3>${plAddForm('milestone', 'New milestone', '<label><span class="lbl">Date (optional)</span><input name="due" type="date"></label>')}${ms.length ? `<ul class="pl-list">${ms.map((i) => `<li>${plEditBtn(i)} ${plBadge(i)}<span class="lbl">${esc(plStatus('milestone', i.status))}${i.due_on ? ' · ' + esc(plFmtDate(i.due_on)) : ''}</span></li>`).join('')}</ul>` : '<p class="db-empty">No milestones yet.</p>'}`;
+  }
+  function plPilotHtml() {
+    const p = plItems('pilot')[0];
+    const pilot = p ? `<form id="pl-pilot" class="pl-form panel" novalidate><p class="lbl">${esc(PL_ORIGIN[p.origin])}</p>${plFormHtml('pilot', p)}</form>` : '<p>No pilot yet.</p><button type="button" class="btn" id="pl-pilot-new">Define a pilot</button>';
+    return `<h3>Pilot</h3><p>Scope, measures, provisional targets, acceptance, review and stop criteria, and the next decisions. Progress is recorded as your team declares it.</p>${pilot}<h3>Decisions</h3>${plAddForm('decision', 'New decision')}${plRecordList('decision', (i) => esc(i.data.decided_on ? plFmtDate(i.data.decided_on) : 'no date'))}`;
+  }
+  function plHistoryHtml() {
+    const v = PL.view, open = v.planner.active;
+    const rel = v.releases.length ? (open ? `<ul class="pl-list">${v.releases.map((r) => `<li><b>Professional diagnosis</b> <span class="lbl">issued ${when(r.issued_at)}${r.approved_revision ? ' · approved information revision ' + r.approved_revision : ''}</span> <button type="button" class="btn ghost" data-rel-read="${esc(r.id)}">Read</button> <button type="button" class="btn ghost" data-rel-pdf="${esc(r.id)}">Download PDF</button> <button type="button" class="btn ghost" data-rel-cmp="${esc(r.id)}">Compare with the current plan</button></li>`).join('')}</ul><div id="pl-rel-out" aria-live="polite"></div>` : '<p>The professional diagnosis is available with the Planner.</p>') : '<p class="db-empty">No professional diagnosis yet.</p>';
+    return `<h3>Professional diagnosis</h3><p>The diagnosis stays exactly as it was issued. Your edits to the plan are working changes: they are not professionally reviewed and do not start a new review.</p>${rel}<h3>Changes and decisions</h3>${v.history.length ? `<ol class="pl-hist">${v.history.map((e) => `<li><span class="lbl">${when(e.at)} · revision ${e.revision} · ${esc(e.actor === 'operator' ? 'our analyst' : e.actor === 'system' ? 'system' : 'your team')}</span> ${esc(e.summary)}</li>`).join('')}</ol>` : '<p class="db-empty">No changes yet.</p>'}`;
+  }
+  function plReleaseHtml(rel) {
+    const c = rel.content || {};
+    const list = (arr, fn) => (arr && arr.length ? `<ul class="ord-list">${arr.map(fn).join('')}</ul>` : '<p class="db-empty">None.</p>');
+    const kv = (o, keys) => `<dl class="db-kv">${keys.filter((k) => o && nz(o[k])).map((k) => `<dt>${esc(human(k))}</dt><dd>${esc(Array.isArray(o[k]) ? o[k].join('\n') : o[k])}</dd>`).join('')}</dl>`;
+    return `<article class="panel pl-release"><h3>Professional diagnosis, issued ${when(rel.issued_at)}</h3><p class="lbl">Content ${esc((rel.content_sha256 || '').slice(0, 12))} · PDF ${esc((rel.pdf?.sha256 || '').slice(0, 12))}</p><p>${esc(c.summary || '')}</p><p><b>Recommendation:</b> ${esc(human(c.recommendation || ''))}. ${esc(c.recommendation_rationale || '')}</p>` +
+      `<h4>Task priorities</h4>${list(c.priorities, (p) => `<li><b>${esc(p.task)}</b> (${esc(human(p.priority))}): ${esc(p.rationale)}</li>`)}<h4>Alternatives</h4>${list(c.alternatives, (a) => `<li><b>${esc(a.title)}</b> ${a.approach ? '· ' + esc(human(a.approach)) : ''}${a.provider ? ' · ' + esc(a.provider) : ''}${a.quote_amount !== undefined ? ` · ${esc(a.quote_amount)} ${esc(a.quote_currency || '')} (${esc(human(a.quote_basis || ''))})` : ''}${a.constraints ? `<br>${esc(a.constraints)}` : ''}${(a.source_urls || []).map((u) => ' ' + link(u, 'source')).join('')}</li>`)}` +
+      `<h4>Provider options</h4>${list(c.providers, (p) => `<li><b>${esc(p.name)}</b> · confidence ${esc(p.confidence)}${p.role ? ' · ' + esc(p.role) : ''}: ${esc(p.rationale)}</li>`)}${c.provider_scope_note ? `<p class="rel-note">${esc(c.provider_scope_note)}</p>` : ''}<h4>Economics</h4>${kv(c.economics, ['currency', 'period', 'notes'])}<h4>Preparation</h4>${list(c.preparation, (p) => `<li>${esc(p.title)}${p.details ? ': ' + esc(p.details) : ''}</li>`)}<h4>First pilot proposal</h4>${kv(c.pilot, ['scope', 'measures', 'targets', 'acceptance', 'review_criteria', 'stop_criteria', 'next_decisions'])}</article>`;
+  }
+  function plCompareHtml(cmp) {
+    const label = { unchanged: 'Unchanged', progressed: 'Status or date updated', edited: 'Edited by your team', removed: 'Removed by your team' };
+    return `<section class="panel"><h3>Current plan compared with the diagnosis</h3><p class="rel-note">${esc(cmp.note)}</p><p class="pl-figs">${Object.entries(cmp.counts).map(([k, n]) => `<span>${n} ${esc(k === 'added' ? 'added by your team' : (label[k] || k).toLowerCase())}</span>`).join('')}</p><div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Record</th><th scope="col">Type</th><th scope="col">State</th><th scope="col">As issued</th><th scope="col">Now</th></tr></thead><tbody>${cmp.records.map((x) => `<tr><td>${esc(x.original?.data?.title || x.current?.data?.title || x.source_key)}</td><td>${esc(PL.model.kinds[x.kind].label)}</td><td>${esc(label[x.state])}</td><td>${esc(x.original ? plStatus(x.kind, x.original.status) + (x.original.due_on ? ' · ' + x.original.due_on : '') : '')}</td><td>${esc(x.current ? plStatus(x.kind, x.current.status) + (x.current.due_on ? ' · ' + x.current.due_on : '') : 'removed')}</td></tr>`).join('')}</tbody></table></div>${cmp.added.length ? `<h4>Added by your team</h4><ul class="ord-list">${cmp.added.map((a) => `<li>${esc(PL.model.kinds[a.kind].label)}: ${esc(a.title)}</li>`).join('')}</ul>` : ''}</section>`;
+  }
+  function plExportHtml() {
+    return `<h3>Export</h3><p>Private downloads of this case. The CSV files are safe to open in a spreadsheet (cells that could run as formulas are prefixed).</p><div class="row"><a class="btn ghost" href="${plUrl('print')}">Print view (save as PDF)</a><button class="btn ghost" type="button" data-dl="export/actions.csv">Actions and milestones (CSV)</button><button class="btn ghost" type="button" data-dl="export/requirements.csv">Requirements (CSV)</button><button class="btn ghost" type="button" data-dl="export.json">Whole plan (JSON)</button></div>` +
+      `<h3>Read access for your agents</h3><p>Give one of your API keys read-only access to this case, for the HTTP API and the MCP tools <code>get_deployment_plan</code> and <code>get_deployment_plan_gaps</code>. Agents cannot change the plan, pay or contact anyone. A key without access to this case cannot see it; revoking applies at once.</p><div id="pl-grants" aria-live="polite"><p class="lbl">Loading…</p></div>`;
+  }
+  async function plGrants() {
+    const host = $('pl-grants');
+    if (!host) return;
+    const r = await api(`/v1/planner/cases/${PL.id}/grants`);
+    if (!host.isConnected) return;
+    if (r.status !== 200) { host.innerHTML = '<p class="db-empty">Agent access could not be loaded.</p>'; return; }
+    const { grants, keys } = r.data;
+    const active = grants.filter((g) => g.active);
+    host.innerHTML = (active.length ? `<ul class="ord-list">${active.map((g) => `<li><code>${esc(g.key_id)}…</code> ${esc(g.label || '')} <span class="lbl">read access since ${when(g.created_at)}</span> <button type="button" class="btn ghost" data-revoke="${esc(g.id)}">Revoke</button></li>`).join('')}</ul>` : '<p>No agent has access to this case.</p>') +
+      (keys.length ? `<form id="pl-grant" class="row"><label>API key <select name="key">${keys.map((k) => `<option value="${esc(k.id)}">${esc(k.id)}… ${esc(k.label || '')}</option>`).join('')}</select></label><button class="btn" type="submit">Give read access to this case</button></form>` : '<p>You have no API keys. <a href="#keys">Create one in Agent access</a>, then come back.</p>');
+    host.querySelector('#pl-grant')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const g = await api(`/v1/planner/cases/${PL.id}/grants`, { method: 'POST', body: { key_id: e.target.elements.key.value } });
+      if (g.status !== 201) notice('Access could not be given. Check that the key is still active.', true);
+      plGrants();
+    });
+    host.querySelectorAll('[data-revoke]').forEach((b) => b.addEventListener('click', async () => { await api(`/v1/planner/cases/${PL.id}/grants/${b.dataset.revoke}/revoke`, { method: 'POST', body: {} }); plGrants(); }));
+  }
+  // Private downloads: fetched with the session, then saved; the file never has a public address.
+  async function plDownload(path, name) {
+    try {
+      const res = await fetch(`${API}${path}`, { credentials: 'same-origin', cache: 'no-store' });
+      if (!res.ok) { notice('The download could not be prepared. Reload and try again.', true); return; }
+      const blob = await res.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+    } catch { notice('The download could not be prepared (no connection).', true); }
+  }
+  function plWireTab(tab) {
+    const panel = $('db-panel');
+    plWireAdds(panel);
+    if (tab === 'overview' && $('pl-case')) {
+      const form = $('pl-case');
+      const save = () => plSend('', { name: form.elements.name.value, objective: form.elements.objective.value, ...(PL.model.owner_phases.includes(form.elements.phase.value) ? { phase: form.elements.phase.value } : {}) }).then((r) => { if (r.status === 200) PL.view.case = { ...PL.view.case, name: form.elements.name.value.trim(), objective: form.elements.objective.value.trim(), phase: form.elements.phase.value }; });
+      form.addEventListener('input', () => plLater('case', save));
+      form.addEventListener('change', () => plLater('case', save, 10));
+      $('pl-archive').onclick = async () => { const r = await plSend('/archive', PL.view.case.archived ? { restore: true } : {}); if (r.status === 200) { await plLoad(PL.id); plRenderTab(); } };
+    }
+    if (tab === 'context') {
+      const form = $('q-form'), def = { fields: PL.model.context_fields };
+      const save = async () => {
+        const r = await plSend('', { context: collect(def) });
+        if (r.status === 200) { PL.view.case.context = collect(def); form.querySelectorAll('.q-err').forEach((x) => x.remove()); }
+        if (r.status === 422) for (const p of r.data.problems || []) { const el = document.getElementById('q-' + p.field); if (el && !el.parentElement.querySelector('.q-err')) el.insertAdjacentHTML('afterend', `<p class="q-err">${esc(PL_PROBLEM[p.problem] || human(p.problem))}</p>`); }
+      };
+      form.oninput = () => plLater('context', save);
+      form.onchange = () => plLater('context', save);
+      form.onclick = (e) => { const b = e.target.closest('.q-unknown'); if (b) { const el = $(b.dataset.for); if (el && !el.value.trim()) { el.value = 'Unknown'; plLater('context', save); } } };
+    }
+    if (tab === 'diagnostic') {
+      $('pl-diag-start')?.addEventListener('click', async (e) => {
+        e.target.disabled = true;
+        const r = await api(`/v1/planner/cases/${PL.id}/diagnostic`, { method: 'POST', body: {} });
+        if (r.status !== 200) { e.target.disabled = false; notice(r.data.error === 'diagnostic_open_for_other_case' ? 'Another case already has an open diagnostic request.' : r.data.error === 'request_in_review' ? 'You have a diagnostic request under review. It continues on its own; contact us to move it to this case.' : 'The request could not be opened. Try again.', true); return; }
+        await plLoad(PL.id); plRenderTab();
+      });
+      $('pl-diag-submit')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await plFlush();
+        const b = e.target.querySelector('button'); b.disabled = true;
+        const r = await api(`/v1/planner/cases/${PL.id}/diagnostic/submit`, { method: 'POST', body: { revision: PL.view.case.revision, acknowledgement: e.target.elements.ack.checked } });
+        if (r.status === 200) { notice('Submitted for review. Check your email for confirmation.'); await plLoad(PL.id); return plRenderTab(); }
+        b.disabled = false;
+        if (r.status === 409 && r.data.error === 'revision_conflict') { notice('This case changed since you opened this page. Review what will be sent, then submit again.', true); await plLoad(PL.id); return plRenderTab(); }
+        notice(r.status === 422 ? 'Not submitted: some information is still needed (listed above).' : 'Not submitted. Try again.', true);
+      });
+      $('pl-diag-pay')?.addEventListener('click', async (e) => {
+        e.target.disabled = true;
+        const pay = await api('/v1/reports/orders', { method: 'POST', body: { service: 'humanoid-adoption-assessment', request_id: PL.diag.request.id } });
+        if (pay.status === 200 && pay.data.already_paid) { location.hash = '#reports/' + pay.data.order_id; return; }
+        if (pay.status === 200 && pay.data.url) { location.assign(pay.data.url); return; }
+        e.target.disabled = false;
+        notice(`Payment could not be opened (${pay.data.error || 'connection'}). No new payment was started. Contact ${SUPPORT} if this continues.`, true);
+      });
+    }
+    if (tab === 'plan') {
+      panel.querySelectorAll('.pl-vw').forEach((b) => b.addEventListener('click', () => { PL.planView = b.dataset.view; plRenderTab().then(() => document.querySelector(`.pl-vw[data-view="${b.dataset.view}"]`)?.focus()); }));
+      const f = $('pl-filters');
+      if (!f) return;
+      f.addEventListener('change', () => { PL.filters = { status: f.elements.status.value, q: f.elements.q.value, overdue: f.elements.overdue.checked, blocked: f.elements.blocked.checked }; if (location.hash.includes('?')) history.replaceState(null, '', location.pathname + location.search + plUrl('plan')); rendered = location.hash; const name = document.activeElement?.name; plRenderTab().then(() => name && $('pl-filters')?.elements[name]?.focus()); });
+      f.addEventListener('submit', (e) => e.preventDefault());
+      f.elements.q.addEventListener('input', () => plLater('filter', () => { PL.filters.q = f.elements.q.value; plRenderTab().then(() => { const q = $('pl-filters').elements.q; q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); }, 300));
+    }
+    if (tab === 'pilot') {
+      const form = $('pl-pilot');
+      if (form) { const p = plItems('pilot')[0]; plWireForm(form, () => plLater('pilot', () => plSend(`/items/${p.id}`, plCollect(form, 'pilot', p)))); }
+      $('pl-pilot-new')?.addEventListener('click', async () => { const it = await plAdd('pilot', {}); if (it) plRenderTab(); });
+    }
+    if (tab === 'history') {
+      const out = $('pl-rel-out');
+      panel.querySelectorAll('[data-rel-read]').forEach((b) => b.addEventListener('click', async () => { const r = await api(`/v1/planner/cases/${PL.id}/releases/${b.dataset.relRead}`); out.innerHTML = r.status === 200 ? plReleaseHtml(r.data.release) : '<p class="db-empty">The diagnosis could not be loaded.</p>'; out.querySelector('h3')?.setAttribute('tabindex', '-1'); out.querySelector('h3')?.focus(); }));
+      panel.querySelectorAll('[data-rel-pdf]').forEach((b) => b.addEventListener('click', () => plDownload(`/v1/planner/cases/${PL.id}/releases/${b.dataset.relPdf}/pdf`, 'robot-integration-diagnostic.pdf')));
+      panel.querySelectorAll('[data-rel-cmp]').forEach((b) => b.addEventListener('click', async () => { const r = await api(`/v1/planner/cases/${PL.id}/releases/${b.dataset.relCmp}/compare`); out.innerHTML = r.status === 200 ? plCompareHtml(r.data) : '<p class="db-empty">The comparison could not be loaded.</p>'; out.querySelector('h3')?.setAttribute('tabindex', '-1'); out.querySelector('h3')?.focus(); }));
+    }
+    if (tab === 'export') {
+      panel.querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => plDownload(`/v1/planner/cases/${PL.id}/${b.dataset.dl}`, `${PL.view.case.name.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 60)}-${b.dataset.dl.replace('export/', '').replace('export.', 'plan.')}`)));
+      plGrants();
+    }
+  }
+  // Print view: the whole plan on one page, ready for the browser's print or save-as-PDF. Not the professional report.
+  function plPrint() {
+    const v = PL.view, c = v.case;
+    const sec = (title, kind, fields) => { const items = plItems(kind); return items.length ? `<h3>${esc(title)}</h3><table class="db-table pl-print-t"><thead><tr><th>${esc(PL.model.kinds[kind].label)}</th><th>Status</th>${fields.map((f) => `<th>${esc(f[1])}</th>`).join('')}<th>Origin</th></tr></thead><tbody>${items.map((i) => `<tr><td>${esc(plTitle(i))}</td><td>${esc(plStatus(kind, i.status))}</td>${fields.map(([k]) => `<td>${esc(k === 'due_on' ? plFmtDate(i.due_on) : Array.isArray(i.data[k]) ? i.data[k].join(', ') : i.data[k] ?? '')}</td>`).join('')}<td>${esc(PL_ORIGIN[i.origin])}</td></tr>`).join('')}</tbody></table>` : ''; };
+    const pilot = plItems('pilot')[0];
+    $('db-panel').innerHTML = `<div class="pl-print-bar row"><a href="${plUrl('export')}">Back</a><button class="btn" type="button" id="pl-print-go">Print or save as PDF</button></div><article class="pl-print"><h2 id="db-title">${esc(c.name)}</h2><p>${esc(c.objective)}</p><p class="lbl">${esc(PL_PHASE[c.phase] || c.phase)} · printed ${esc(new Date().toLocaleDateString('en-GB'))} · revision ${c.revision}</p><p class="rel-note">Working plan as recorded by its owner. Records from the professional diagnosis are marked; the issued diagnosis itself is the PDF report. Declared progress is as entered.</p>` +
+      sec('Tasks', 'task', [['frequency', 'Frequency'], ['accepted_result', 'Accepted result']]) + sec('Requirements', 'requirement', [['level', 'Level'], ['unknowns', 'Unknowns'], ['fit', 'Fit']]) +
+      (v.planner.active ? sec('Actions', 'action', [['due_on', 'Due'], ['owner_label', 'Responsible'], ['priority', 'Priority']]) + sec('Milestones', 'milestone', [['due_on', 'Date']]) + sec('Options', 'option', [['approach', 'Approach'], ['provider', 'Provider'], ['quote_amount', 'Value'], ['quote_currency', 'Currency'], ['quote_basis', 'Basis']]) + sec('Assumptions', 'assumption', [['value', 'Value'], ['basis', 'Basis']]) + (pilot ? `<h3>Pilot</h3><dl class="db-kv">${['scope', 'measures', 'targets', 'acceptance', 'review_criteria', 'stop_criteria', 'next_decisions'].filter((k) => pilot.data[k]).map((k) => `<dt>${esc(human(k))}</dt><dd>${esc(pilot.data[k])}</dd>`).join('')}</dl>` : '') + sec('Decisions', 'decision', [['decided_on', 'Date'], ['rationale', 'Rationale']]) : '') + '</article>';
+    $('pl-print-go').onclick = () => window.print();
+  }
+
+  // ---- Operator: the professional release of a diagnostic order (#ops/planner/<order>) ----
+  const OPR = { data: null, timer: null };
+  async function showOpsPlanner(orderId) {
+    const panel = $('db-panel');
+    mark('ops');
+    const t = claim('Planner and professional release');
+    const r = await api(`/v1/ops/planner/orders/${encodeURIComponent(orderId)}`);
+    if (stale(t)) return;
+    loaded();
+    if (r.status === 401 || r.status === 403) { await showMfaGate(panel, r.data.error); return; }
+    if (r.status !== 200) { panel.innerHTML = `<p><a href="#ops/${esc(orderId)}">Order</a></p><h2 id="db-title">Planner and professional release</h2><p>${esc(r.data.error === 'not_a_diagnostic_order' ? 'This order is not a Robot integration diagnostic.' : 'Not found.')}</p>`; return; }
+    await plModel();
+    OPR.data = r.data;
+    const d = r.data, rel = d.release;
+    const head = `<p class="lbl"><a href="#ops">Operator queue</a> / <a href="#ops/${esc(orderId)}">${esc(orderId)}</a> / Planner</p><h2 id="db-title">Planner and professional release</h2><p>Order ${esc(d.order.status)}${d.order.due_at ? ' · due ' + when(d.order.due_at) : ''}${d.order.approved_revision ? ' · approved information revision ' + d.order.approved_revision : ''} · Planner right: ${esc(d.right?.status || 'none')}${d.right?.source === 'migration' ? ' (earlier buyer, reviewed migration)' : ''}</p>`;
+    if (!d.case) {
+      panel.innerHTML = head + `<p>This order has no planning case yet. Create it from the information the buyer submitted (nothing else is added). ${d.order.status === 'delivered' ? 'This order was delivered before the Planner existed: the buyer gets the Planner from the delivered material, with no new payment and no change to the order.' : ''}</p><button class="btn" type="button" id="opr-case">Create the buyer's case</button>`;
+      $('opr-case').onclick = async () => { const c = await opsAction(`/v1/ops/planner/orders/${orderId}/case`, { method: 'POST', body: {} }); if (c.status !== 201) notice('Not created: ' + (c.data.error || 'error'), true); showOpsPlanner(orderId); };
+      return;
+    }
+    const cv = d.case;
+    const ctxSummary = `<details class="pl-preview"><summary>The buyer's case: context, tasks and requirements (revision ${cv.case.revision})</summary><dl class="db-kv">${PL.model.context_fields.filter((f) => nz(cv.case.context[f.id])).map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(cv.case.context[f.id])}</dd>`).join('')}</dl><h4>Tasks</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'task').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc(i.status)}</span></li>`).join('')}</ul><h4>Requirements</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'requirement').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc([i.data.level, i.data.fit, i.data.unknowns ? 'unknowns: ' + i.data.unknowns : ''].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></details>`;
+    if (!rel) {
+      panel.innerHTML = head + ctxSummary + '<p>No release yet. The release holds the structured diagnosis that populates the buyer\'s Planner, bound to the approved information and to the PDF.</p><button class="btn" type="button" id="opr-rel">Start the professional release</button>';
+      $('opr-rel').onclick = async () => { const c = await opsAction(`/v1/ops/planner/orders/${orderId}/release`, { method: 'POST', body: {} }); if (c.status !== 200) notice('Not started: ' + (c.data.error || 'error'), true); showOpsPlanner(orderId); };
+      return;
+    }
+    if (rel.status === 'issued') {
+      panel.innerHTML = head + `<div class="notice">Issued and delivered ${when(rel.issued_at)}. The release cannot change. Content ${esc(rel.content_sha256.slice(0, 12))}, PDF ${esc(rel.pdf.sha256.slice(0, 12))} (${esc(rel.pdf.name)}).</div><p>${esc(rel.delivery_note || '')}</p><button class="btn ghost" type="button" id="opr-pdf">Download the PDF</button>` + plReleaseHtml(rel) + ctxSummary;
+      $('opr-pdf').onclick = () => plDownload(`/v1/ops/planner/releases/${rel.id}/pdf`, rel.pdf.name);
+      return;
+    }
+    panel.innerHTML = head + ctxSummary + `<p>Author the substantive diagnosis: priorities and rationale, evidence-backed alternatives, economics, preparation, provider options (three, or a written scope agreement for fewer; never invented) and the first pilot. Customer input is context, not the diagnosis. Drafts save as you go.</p><p id="opr-save" class="lbl pl-save" role="status" aria-live="polite">Draft revision ${rel.draft_revision}</p><form id="opr-form" class="pl-form" novalidate>${d.sections.map((s) => oprSectionHtml(s, rel.content[s.id])).join('')}</form>` +
+      `<section class="panel"><h3>Professional PDF</h3><p>${rel.pdf ? `Attached: ${esc(rel.pdf.name)}, ${Math.round(rel.pdf.bytes / 1024)} KB, sha256 ${esc(rel.pdf.sha256.slice(0, 12))}…` : 'No PDF attached.'}</p><label>PDF file (up to 10 MB) <input type="file" id="opr-pdf-file" accept="application/pdf"></label></section>` +
+      `<section class="panel" id="opr-deliver-box"><h3>Deliver both outputs</h3><div id="opr-check"></div><label>Delivery note (when and to which address the PDF was emailed) <textarea id="opr-note" rows="2" maxlength="2000"></textarea></label><div class="row"><button class="btn" type="button" id="opr-deliver">Deliver the PDF and the populated Planner</button></div><p class="lbl">Delivery issues the release (it cannot change afterwards), seeds the buyer's Planner, opens it and records the order as delivered, in one step. If anything is missing, nothing is delivered.</p></section>`;
+    oprCheck(d.check, rel);
+    const form = $('opr-form');
+    oprWire(form);
+    const save = async () => {
+      const content = oprCollect(form, d.sections);
+      const s = await opsAction(`/v1/ops/planner/releases/${rel.id}`, { method: 'POST', body: { draft_revision: rel.draft_revision, content } });
+      if (s.status === 200) { rel.draft_revision = s.data.draft_revision; rel.content = content; $('opr-save').textContent = `Draft saved (revision ${s.data.draft_revision}).`; oprCheck({ complete: s.data.complete, problems: s.data.problems, content_sha256: s.data.content_sha256, pdf: Boolean(rel.pdf) }, rel); }
+      else if (s.status === 409) { $('opr-save').textContent = 'Not saved: the draft changed elsewhere. Reload this page.'; }
+      else $('opr-save').textContent = 'Not saved: ' + ((s.data.problems || []).map((p) => `${p.field} (${p.problem})`).join(', ') || s.data.error || 'error');
+    };
+    const queue = () => { clearTimeout(OPR.timer); $('opr-save').textContent = 'Unsaved changes…'; OPR.timer = setTimeout(save, 1500); };
+    form.addEventListener('input', queue); form.addEventListener('change', queue);
+    form.addEventListener('click', (e) => {
+      const add = e.target.closest('[data-opr-add]');
+      if (add) { const sec = d.sections.find((s) => s.id === add.dataset.oprAdd); add.insertAdjacentHTML('beforebegin', oprEntryHtml(sec, {}, Date.now())); queue(); }
+      const del = e.target.closest('[data-opr-del]');
+      if (del) { del.closest('.opr-entry').remove(); queue(); }
+    });
+    $('opr-pdf-file').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 10 * 1024 * 1024) { notice('The PDF is over 10 MB.', true); return; }
+      const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(file); });
+      clearTimeout(OPR.timer); await save();
+      const u = await opsAction(`/v1/ops/planner/releases/${rel.id}/pdf`, { method: 'POST', body: { draft_revision: rel.draft_revision, name: file.name, data_base64: b64 } });
+      if (u.status !== 200) { notice('The PDF was not attached: ' + (u.data.error || 'error'), true); return; }
+      showOpsPlanner(orderId);
+    };
+    $('opr-deliver').onclick = async () => {
+      clearTimeout(OPR.timer); await save();
+      const c = OPR.check || {};
+      const out = await opsAction(`/v1/ops/planner/releases/${rel.id}/deliver`, { method: 'POST', body: { content_sha256: c.content_sha256, pdf_sha256: rel.pdf?.sha256, delivery_note: $('opr-note').value } });
+      if (out.status === 200) { notice('Delivered: the release is issued and the buyer\'s Planner is open.'); showOpsPlanner(orderId); return; }
+      const why = { release_pdf_missing: 'Attach the PDF first.', release_changed: 'The draft or PDF changed: reload and review again.', scope_mismatch: 'The release does not match the approved information of the paid order.', delivery_note_required: 'Write the delivery note.', planner_right_missing: 'The buyer has no Planner right for this order.', order_not_open: 'The order is not open for delivery.', delivery_incomplete_retry: 'The delivery did not complete. Nothing was delivered; try again.' };
+      notice(out.status === 422 ? 'Not delivered: the release is incomplete (see the checklist).' : (why[out.data.error] || 'Not delivered: ' + (out.data.error || 'error')), true);
+      if (out.status === 422) oprCheck({ ...c, complete: false, problems: out.data.problems }, rel);
+    };
+  }
+  function oprCheck(check, rel) {
+    OPR.check = check;
+    const host = $('opr-check');
+    if (!host) return;
+    const items = [[check?.complete, 'Every required section is complete'], [Boolean(rel.pdf), 'The PDF is attached'], [true, 'Bound to the approved information of the paid order (checked at delivery)']];
+    host.innerHTML = `<ul class="opr-check">${items.map(([ok, t]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? 'Done' : 'Missing'}: ${esc(t)}</li>`).join('')}</ul>${(check?.problems || []).length ? `<p class="q-err">Still needed: ${check.problems.map((p) => esc(`${p.field} (${human(p.problem)})`)).join('; ')}</p>` : ''}<p class="lbl">Content ${esc((check?.content_sha256 || '').slice(0, 12))} · PDF ${esc((rel.pdf?.sha256 || '').slice(0, 12))}</p>`;
+  }
+  const oprFields = (s) => (s.record ? PL.model.kinds[s.record].fields.filter((f) => !['ref', 'progress'].includes(f.kind)).concat(s.dated ? [{ id: 'due_on', label: s.record === 'milestone' ? 'Date' : 'Due date', kind: 'date' }] : []) : s.entry);
+  function oprInput(f, v, name) {
+    if (f.kind === 'paragraph') return `<label>${esc(f.label)}${f.required ? ' *' : ''}<textarea data-f="${name}" rows="3" maxlength="4000">${esc(v ?? '')}</textarea></label>`;
+    if (f.kind === 'select') return `<label>${esc(f.label)}${f.required ? ' *' : ''}<select data-f="${name}"><option value="">Not set</option>${f.options.map(([k, t]) => `<option value="${esc(k)}"${v === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+    if (f.kind === 'number') return `<label>${esc(f.label)}<input type="number" step="any" data-f="${name}" data-num value="${v ?? ''}"></label>`;
+    if (f.kind === 'date') return `<label>${esc(f.label)}<input type="date" data-f="${name}" value="${esc(v ?? '')}"></label>`;
+    if (f.kind === 'urls') return `<label>${esc(f.label)} (one per line)<textarea data-f="${name}" data-urls rows="2">${esc((v || []).join('\n'))}</textarea></label>`;
+    if (f.kind === 'multi') return `<fieldset><legend>${esc(f.label)}</legend>${f.options.map(([k, t]) => `<label><input type="checkbox" data-f="${name}" data-multi value="${esc(k)}"${(v || []).includes(k) ? ' checked' : ''}> ${esc(t)}</label>`).join(' ')}</fieldset>`;
+    if (f.kind === 'economics') return `<label>${esc(f.label)}: an export of the scenario calculator (JSON) <input type="file" accept="application/json" data-econ-file="${name}"></label><input type="hidden" data-f="${name}" data-json value="${esc(v ? JSON.stringify(v) : '')}"><span class="lbl">${v ? 'A scenario is attached.' : 'No scenario attached.'}</span>`;
+    return `<label>${esc(f.label)}${f.required ? ' *' : ''}<input type="text" maxlength="200" data-f="${name}" value="${esc(v ?? '')}"></label>`;
+  }
+  const oprEntryHtml = (s, v, n) => `<fieldset class="opr-entry" data-entry="${s.id}"><legend>${esc(s.label)} entry</legend>${oprFields(s).map((f) => oprInput(f, v?.[f.id], f.id)).join('')}<button type="button" class="btn ghost" data-opr-del>Remove this entry</button></fieldset>`;
+  function oprSectionHtml(s, v) {
+    if (s.kind === 'list') return `<section class="panel" data-sec="${s.id}"><h3>${esc(s.label)}${s.required ? ' *' : ''}</h3>${(v || []).map((e, i) => oprEntryHtml(s, e, i)).join('')}<button type="button" class="btn ghost" data-opr-add="${s.id}">Add an entry</button></section>`;
+    if (s.kind === 'group') return `<section class="panel" data-sec="${s.id}" data-group><h3>${esc(s.label)}</h3>${oprFields(s).map((f) => oprInput(f, v?.[f.id], f.id)).join('')}</section>`;
+    return `<section class="panel" data-sec="${s.id}" data-scalar>${oprInput(s, v, s.id)}</section>`;
+  }
+  function oprRead(box) {
+    const out = {};
+    box.querySelectorAll('[data-f]').forEach((el) => {
+      if (el.closest('.opr-entry') !== box.closest('.opr-entry') && !box.classList.contains('opr-entry')) { if (el.closest('.opr-entry')) return; }
+      const k = el.dataset.f;
+      if (el.dataset.multi !== undefined) { if (el.checked) (out[k] ??= []).push(el.value); return; }
+      const v = el.value;
+      if (el.dataset.json !== undefined) { if (v) try { out[k] = JSON.parse(v); } catch { /* invalid file: server reports it */ } return; }
+      if (el.dataset.urls !== undefined) { const l = v.split('\n').map((x) => x.trim()).filter(Boolean); if (l.length) out[k] = l; return; }
+      if (el.dataset.num !== undefined) { if (v.trim() !== '') out[k] = Number(v); return; }
+      if (v.trim() !== '') out[k] = v;
+    });
+    return out;
+  }
+  function oprCollect(form, sections) {
+    const content = {};
+    for (const s of sections) {
+      const box = form.querySelector(`[data-sec="${s.id}"]`);
+      if (!box) continue;
+      if (s.kind === 'list') { const list = [...box.querySelectorAll('.opr-entry')].map(oprRead).filter((e) => Object.keys(e).length); if (list.length) content[s.id] = list; }
+      else if (s.kind === 'group') { const g = oprRead(box); if (Object.keys(g).length) content[s.id] = g; }
+      else { const v = oprRead(box)[s.id]; if (v !== undefined) content[s.id] = v; }
+    }
+    return content;
+  }
+  function oprWire(form) {
+    form.addEventListener('change', async (e) => {
+      const input = e.target.closest('[data-econ-file]');
+      if (!input || !input.files[0]) return;
+      const text = await input.files[0].text();
+      let file;
+      try { const parsed = JSON.parse(text); file = parsed.inputs || parsed; } catch { notice('That file is not a scenario export (JSON).', true); return; }
+      const hidden = input.closest('label').nextElementSibling;
+      hidden.value = JSON.stringify(file);
+      hidden.nextElementSibling.textContent = 'Scenario attached (saving).';
+      form.dispatchEvent(new Event('input'));
+    });
   }
 
   // Signed in is what the server says: /v1/me answers 200 only with a valid session cookie.
@@ -1410,7 +2098,7 @@
   // Only local report routes are accepted, and the hint expires with the sign-in link.
   function rememberReportDestination() {
     try {
-      if (['reports', 'order', 'request'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
+      if (['reports', 'order', 'request', 'planner'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
       else localStorage.removeItem('wh_report_login_return');
     } catch { /* sign-in still works when storage is unavailable */ }
   }
@@ -1418,7 +2106,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem('wh_report_login_return') || 'null');
       localStorage.removeItem('wh_report_login_return');
-      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+)$/.test(saved.hash)) return saved.hash;
+      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?)$/.test(saved.hash)) return saved.hash;
     } catch { /* ignore invalid or unavailable storage */ }
     return '';
   }
