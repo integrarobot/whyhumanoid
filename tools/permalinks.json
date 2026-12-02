@@ -9027,6 +9027,15 @@
     ],
     "OR-M-KEYI-LOONA-PETBOT": [
       "keyi-loona-petbot"
+    ],
+    "OR-M-JETBOT-NANO-REFERENCE": [
+      "jetbot-nano-reference"
+    ],
+    "OR-M-MINI-PUPPER-2": [
+      "mini-pupper-2"
+    ],
+    "OR-M-MEARM-V3": [
+      "mearm-v3"
     ]
   },
   "other_robot_pages": [
@@ -9125,6 +9134,9 @@
     "/other-robots/models/normacore-elrobot/",
     "/other-robots/models/naver-ambidex/",
     "/other-robots/models/flexiv-rizon-4/",
-    "/other-robots/models/keyi-loona-petbot/"
+    "/other-robots/models/keyi-loona-petbot/",
+    "/other-robots/models/jetbot-nano-reference/",
+    "/other-robots/models/mini-pupper-2/",
+    "/other-robots/models/mearm-v3/"
   ]
 }
