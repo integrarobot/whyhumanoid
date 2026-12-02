@@ -3,6 +3,7 @@
 // Every row keeps its sheet row and its preview rank: the position of its sheet row among the non-empty data
 // rows of the tab, in workbook order. The public preview is rank <= 10.
 
+import { publicText } from '../public/text.js';
 import { cleanValue, redactPrivateLinks } from './clean.js';
 import { PREVIEW_ROWS } from '../datasets.js';
 import { publicValues } from '../access/fields.js';
@@ -70,7 +71,7 @@ export function normalizeTab(spec, values) {
       if (spec.clean && value !== null) {
         const full = cleanValue(value, { field, mode: 'full', editorial });
         data[field] = full.value;
-        previewData[field] = cleanValue(value, { field, mode: 'preview', editorial }).value;
+        previewData[field] = publicText(cleanValue(value, { field, mode: 'preview', editorial }).value);
         for (const s of full.stripped) review.push({ sheetRow, field, action: 'stripped', reason: s.reason });
         for (const r of full.rewritten) review.push({ sheetRow, field, action: 'rewritten', reason: r.reason });
         for (const f of full.flagged) review.push({ sheetRow, field, action: 'flagged', reason: f.reason, key: f.key });
@@ -81,7 +82,7 @@ export function normalizeTab(spec, values) {
         const kept = spec.scrub && safe.value !== null ? spec.scrub(field, safe.value) : safe.value;
         if (kept !== safe.value) review.push({ sheetRow, field, action: 'stripped', reason: 'editorial_note' });
         data[field] = kept;
-        previewData[field] = kept;
+        previewData[field] = publicText(kept);
       }
     });
     // Rows the sheet itself excludes (duplicates, editorial resources) stay as internal provenance only.

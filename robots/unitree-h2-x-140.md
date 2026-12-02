@@ -6,7 +6,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 
 ## Before comparing
 
-Security-patrol positioning: check intended use and local rules. Weight varies by configuration. Do not transfer H2 values
+Security-patrol positioning: check intended use and local rules. Weight varies by configuration. H2 specifications do not establish this model’s specifications
 
 ## Specifications
 
@@ -53,7 +53,7 @@ Security-patrol positioning: check intended use and local rules. Weight varies b
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

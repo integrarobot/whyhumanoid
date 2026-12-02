@@ -2672,17 +2672,102 @@
       }
     ],
     "excluded_unverified": [],
-    "rewritten": []
+    "rewritten": [
+      {
+        "id": 1,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 1,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 2,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 4,
+        "field": "Rounds"
+      },
+      {
+        "id": 25,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 28,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 36,
+        "field": "Rounds"
+      },
+      {
+        "id": 52,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 55,
+        "field": "Model checked"
+      },
+      {
+        "id": 83,
+        "field": "Rounds"
+      },
+      {
+        "id": 83,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 90,
+        "field": "Sources / checked"
+      },
+      {
+        "id": 93,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 98,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 98,
+        "field": "Sources / checked"
+      },
+      {
+        "id": 132,
+        "field": "Rounds"
+      },
+      {
+        "id": 134,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 136,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 140,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 197,
+        "field": "Sources / checked"
+      },
+      {
+        "id": 217,
+        "field": "Buyer checks"
+      }
+    ]
   },
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "1846ca98b35694f84d8bd30f816a35b420bd20efad26a1560c68189fd0dafd25",
-      "bytes": 421780
+      "sha256": "63e5334fe9005d5c1a77ad6a9a27af3d5a179c12fe7b9afe163c658e6718087b",
+      "bytes": 421934
     },
     "humanoids-catalogue.csv": {
-      "sha256": "8208e108bc5cc95eb19e225423f24be8cad94755bc8b793a32102f8d886ddced",
-      "bytes": 265578
+      "sha256": "45ab34ca49ef4067d82730fcd43f77b900f2f4fe5c2b5a973299178c9c6dc701",
+      "bytes": 265732
     }
   }
 }

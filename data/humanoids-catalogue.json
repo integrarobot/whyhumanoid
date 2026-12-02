@@ -54,8 +54,8 @@
    "Investors": "EQT Ventures; OpenAI Startup Fund; Tiger Global; Sandwater; Samsung NEXT; Skagerak Capital; Nistad Group",
    "Rounds": "Series B: USD 100M (2024-01). >USD 125M raised over the preceding 12 months; secondary transactions tracked separately.",
    "Release": "NEO Home Robot: version date to be confirmed",
-   "Height (cm)": "167.64",
-   "Weight (kg)": "29.94",
+   "Height (cm)": "~168 (5 ft 6 in; rounded conversion)",
+   "Weight (kg)": "~30 (66 lb; rounded conversion)",
    "Walk (km/h)": "5.04",
    "Run (km/h)": "22.32",
    "Payload/carry (kg)": "24.95 carry; 69.85 lift; 8.16 per arm",
@@ -100,7 +100,7 @@
    "Voice": "Not disclosed",
    "Clothed?": "Yes",
    "Model checked": "Alice | technical specifications pending; partial website/funding review",
-   "Platform / mobility": "Bipedal humanoid; ALICE 4/5 have two articulated legs. The master does not specify the generation; ALICE M1 is a separate mobile-base model.",
+   "Platform / mobility": "Bipedal humanoid; ALICE 4/5 have two articulated legs. The robot generation is not specified; ALICE M1 is a separate mobile-base model.",
    "DoF / grippers": null,
    "Sensors / compute": null,
    "Battery / charging": null,
@@ -160,7 +160,7 @@
    "Stock": "Private",
    "Valuation": "RMB ~50,000M: reported valuation under negotiation (2026-10-14), closing NOT confirmed",
    "Investors": "A complete investor syndicate for the new round was not verified",
-   "Rounds": "RMB 1,000–1,500M under negotiation, according to Caijing / TechNode (2026-10-14). Do not record as raised or add to totals.",
+   "Rounds": "RMB 1,000–1,500M under negotiation, according to Caijing / TechNode (2026-10-14). The amount was under negotiation, rather than capital raised.",
    "Release": "2024-08-18 (Lingxi X1 launch, AgiBot launch event)",
    "Height (cm)": "130",
    "Weight (kg)": "33",
@@ -934,7 +934,7 @@
    "Battery / charging": null,
    "Price / availability": null,
    "Autonomy / supervision": "Teleoperation with gravity compensation and bilateral feedback",
-   "Buyer checks": "HTML extraction shows zero-valued counters: do not use as specifications",
+   "Buyer checks": "The available page extraction contains zero-valued counters; specifications remain unverified",
    "Sources / checked": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://openarm.dev/\n2026-11-19 | Added: YouTube | https://openarm.dev/"
   },
   {
@@ -1036,7 +1036,7 @@
    "Voice": "Integrated conversation / voice",
    "Clothed?": "Yes",
    "Model checked": "Full-body Ameca; not Desktop",
-   "Platform / mobility": "Social humanoid; locomotion not established in this sheet",
+   "Platform / mobility": "Social humanoid; locomotion not established by the available evidence",
    "DoF / grippers": "61 actuated movements: head/face 27; upper body 34",
    "Sensors / compute": "Two 8 MP cameras; spatial microphones; integrated PC",
    "Battery / charging": null,
@@ -1312,7 +1312,7 @@
    "Stock": "Private",
    "Valuation": "Not disclosed in the announcement",
    "Investors": "CDP Venture Capital (AI fund, lead); AMD Ventures; Duferco; Eni Next; RoboIT; Tether",
-   "Rounds": "EUR 70M closed (2025-12-09). Do not retain USD 81M without a dated exchange rate.",
+   "Rounds": "EUR 70M closed (2025-12-09). Reported in EUR; no dated USD conversion is established.",
    "Release": "2026",
    "Height (cm)": "170",
    "Weight (kg)": "70",
@@ -1900,7 +1900,7 @@
    "Voice": "Not disclosed",
    "Clothed?": "No",
    "Model checked": "LUS | technical specifications pending; partial website/funding review",
-   "Platform / mobility": "Bipedal humanoid; LUS family. Exact LUS generation remains unspecified in the master.",
+   "Platform / mobility": "Bipedal humanoid; LUS family. The exact LUS generation remains unspecified.",
    "DoF / grippers": null,
    "Sensors / compute": null,
    "Battery / charging": null,
@@ -2007,7 +2007,7 @@
    "Software": "Not found",
    "Voice": "Voice",
    "Clothed?": "No",
-   "Model checked": "MenteeBot; public specifications (do not automatically attribute to gen 3)",
+   "Model checked": "MenteeBot; public specifications (generation 3 attribution is not established)",
    "Platform / mobility": "Bipedal humanoid",
    "DoF / grippers": "40 DoF",
    "Sensors / compute": null,
@@ -2968,7 +2968,7 @@
    "Stock": "Private",
    "Valuation": "Not verified",
    "Investors": "Shunwei Capital and Yunfeng Capital (co-leads, 2026-04 round, Caixin); Series A+ investors not named by the company",
-   "Rounds": "RMB 1,000M (2026-04, Caixin Global); Series A+: RMB 1,500M (2026-06, company news). Do not add to a total without checking overlap",
+   "Rounds": "RMB 1,000M (2026-04, Caixin Global); Series A+: RMB 1,500M (2026-06, company news). Overlap between the reported rounds has not been established",
    "Release": "Not disclosed",
    "Height (cm)": "160",
    "Weight (kg)": "70",
@@ -2980,7 +2980,7 @@
    "Voice": "Not disclosed",
    "Clothed?": "No",
    "Model checked": "Moz | technical specifications pending; partial website/funding review",
-   "Platform / mobility": "Wheeled dual-arm mobile manipulator; Moz1 platform. Exact master generation requires confirmation.",
+   "Platform / mobility": "Wheeled dual-arm mobile manipulator; Moz1 platform. The exact generation requires confirmation.",
    "DoF / grippers": null,
    "Sensors / compute": null,
    "Battery / charging": null,
@@ -3239,7 +3239,7 @@
    "Price / availability": null,
    "Autonomy / supervision": null,
    "Buyer checks": null,
-   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://robotics.tokyo/\n2026-11-19 | Added: YouTube | https://robotics.tokyo/\n2026-11-23 | Platform / mobility only reviewed: Official Torobo brochure specifies omnidirectional mobile base. Do not transfer bipedal prototype mobility to this unresolved generation. | https://robotics.tokyo/data/brochure_Torobo_v2_a4_en_20240610.pdf"
+   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://robotics.tokyo/\n2026-11-19 | Added: YouTube | https://robotics.tokyo/\n2026-11-23 | Platform / mobility only reviewed: Official Torobo brochure specifies omnidirectional mobile base. Bipedal prototype mobility is not established for this generation. | https://robotics.tokyo/data/brochure_Torobo_v2_a4_en_20240610.pdf"
   },
   {
    "id": 91,
@@ -3346,7 +3346,7 @@
    "Battery / charging": "864 Wh / 15 Ah; replaceable battery; hours unspecified",
    "Price / availability": "Development platform; enquire about price and variant",
    "Autonomy / supervision": "Locomotion and SDK; manipulation/autonomy depend on development",
-   "Buyer checks": "Published 3.3 m/s; >5 m/s is potential. Do not transfer H1-2's 21 kg peak / 7 kg rated payload to H1",
+   "Buyer checks": "Published 3.3 m/s; >5 m/s is potential. H1-2's 21 kg peak / 7 kg rated payload does not establish H1 payload",
    "Sources / checked": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20260818_10829204.shtml\nhttps://www.unitree.com/h1/\n2026-11-19 | Added: Careers | https://www.unitree.com/position/"
   },
   {
@@ -3520,14 +3520,14 @@
    "Voice": "Not disclosed",
    "Clothed?": "Not disclosed",
    "Model checked": "Isaac | technical specifications pending; partial website/funding review",
-   "Platform / mobility": "Unknown; master identifies Isaac without generation. Isaac 1 uses a wheeled base; Isaac 0 is stationary. Resolve the model before assigning a mobility class.",
+   "Platform / mobility": "Unknown; the record identifies Isaac without a generation. Isaac 1 uses a wheeled base; Isaac 0 is stationary. Resolve the model before assigning a mobility class.",
    "DoF / grippers": null,
    "Sensors / compute": null,
    "Battery / charging": null,
    "Price / availability": null,
    "Autonomy / supervision": null,
    "Buyer checks": null,
-   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.weaverobotics.com/\n2026-11-19 | Added: YouTube, Careers | https://www.weaverobotics.com/\n2026-11-23 | Platform / mobility only reviewed: Official Isaac 1 page explicitly states wheeled base; master says only Isaac, so generation caveat required. | https://www.weaverobotics.com/isaac-1"
+   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.weaverobotics.com/\n2026-11-19 | Added: YouTube, Careers | https://www.weaverobotics.com/\n2026-11-23 | Platform / mobility only reviewed: Official Isaac 1 page explicitly states wheeled base; the record names Isaac without establishing a generation. | https://www.weaverobotics.com/isaac-1"
   },
   {
    "id": 99,
@@ -4660,7 +4660,7 @@
    "Stock": "Private",
    "Valuation": "Not disclosed",
    "Investors": "Angel (2026-04, closed 2026-04-29): Yunqi Capital (lead); Shunwei Capital; Honghui Fund; Xiaomi Strategic Investment; Galaxea / Xinghaitu (industry investor, founder's former company); BV Baidu Ventures; Inno Angel Fund; Tsinghua Alumni Seed Fund; Orient Fortune Capital. Pre-A (2026-08-03): Shunwei Capital and Matrix Partners China (co-leads); new: Zhongding Capital, Jiukun Ventures, Junshan Capital, SEE Fund, Liepin Investment, Yuanno Capital; existing shareholders followed on. One English outlet names IDG as co-lead: conflicts with Chinese sources (Matrix Partners China = 经纬创投)",
-   "Rounds": "Angel: tens of millions of USD (2026-04). Pre-A: ~USD 100M scale, exact amount undisclosed (2026-08-03); website says USD 100M+, Caixin says hundreds of millions. Do not sum as audited total.",
+   "Rounds": "Angel: tens of millions of USD (2026-04). Pre-A: ~USD 100M scale, exact amount undisclosed (2026-08-03); website says USD 100M+, Caixin says hundreds of millions. An audited funding total is not established.",
    "Release": "Company founded 2026-03-03; no product released. Poke-Aurora world-action model and RoboAPI technical preview: 2026-10-30. Founder targets first usable home robots in China ~2028",
    "Height (cm)": "Not disclosed",
    "Weight (kg)": "Not disclosed",
@@ -4744,7 +4744,7 @@
    "Voice": "Not disclosed",
    "Clothed?": "Not disclosed",
    "Model checked": "Darwin-0; name only in the website image text, no specification sheet published",
-   "Platform / mobility": "Not stated by the company. Its GitHub organisation says \"Humanoid Robots\"; the website image shows two arms on a stand at a server rack. Do not assume humanoid form or mobility.",
+   "Platform / mobility": "Not stated by the company. Its GitHub organisation says \"Humanoid Robots\"; the website image shows two arms on a stand at a server rack. Humanoid form and mobility are not established.",
    "DoF / grippers": "Not disclosed",
    "Sensors / compute": "Not disclosed",
    "Battery / charging": "Not disclosed",
@@ -4822,7 +4822,7 @@
    "Battery / charging": "Not disclosed",
    "Price / availability": "Price and launch date not disclosed; LG to pursue domestic pilot safety certification with KIRIA (MOU signed 2026-11-13, no timeline)",
    "Autonomy / supervision": "Autonomous navigation; VLA plans and executes actions; CES household tasks were demonstrations, not deployments",
-   "Buyer checks": "LG's CES releases call it a home robot; LG lists it among its humanoid robots in the KIRIA release (2026-11-16). Do not carry over KAPEX specifications. LG does not say CLOiD uses AXIUM actuators.",
+   "Buyer checks": "LG's CES releases call it a home robot; LG lists it among its humanoid robots in the KIRIA release (2026-11-16). KAPEX specifications do not establish CLOiD specifications. LG does not say CLOiD uses AXIUM actuators.",
    "Sources / checked": "2026-11-18 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://lg.co.kr/media/release/29743\nhttps://www.lg.com/global/newsroom/news/home-appliance-solution/lg-electronics-presents-lg-cloid-home-robot-to-demonstrate-zero-labor-home-at-ces-2026/\nhttps://www.lg.co.kr/media/release/30790"
   },
   {
@@ -4966,7 +4966,7 @@
    "Battery / charging": "Dual hot-swappable batteries, 20 Ah (1.152 kWh) total; magnetic body charging",
    "Price / availability": "USD 25,400 for H2-X (tax and shipping excluded, manufacturer page accessed 2026-11-19); H2-X EDU: contact sales. Warranty 8 / 12 months",
    "Autonomy / supervision": "Autonomy level not quantified (company)",
-   "Buyer checks": "Security-patrol positioning: check intended use and local rules. Weight varies by configuration. Do not transfer H2 values",
+   "Buyer checks": "Security-patrol positioning: check intended use and local rules. Weight varies by configuration. H2 specifications do not establish this model’s specifications",
    "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.unitree.com/H2-X/\n2026-11-19 | Added: YouTube | https://www.unitree.com/\n2026-11-19 | Added: Careers | https://www.unitree.com/position/\n2026-11-19 | Added: Release | https://x.com/UnitreeRobotics (post 2026-10-21, cited in https://www.techrepublic.com/article/news-unitree-h2-x-humanoid-robot-security-rescue-china-apac/)"
   },
   {
@@ -7019,7 +7019,7 @@
    "Price / availability": "Price not disclosed",
    "Autonomy / supervision": "Not verified",
    "Buyer checks": "Travel speed shown as \"1.2\" (DEX-M) without clear unit",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://richtechrobotics.com/solutions/dex\n2026-11-19 | Corrected: Stock Nasdaq: RR → NASDAQ:RR | sheet convention EXCHANGE:TICKER (formatting only)"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://richtechrobotics.com/solutions/dex\n2026-11-19 | Corrected: Stock Nasdaq: RR → NASDAQ:RR"
   },
   {
    "id": 198,
@@ -7738,7 +7738,7 @@
    "Battery / charging": "Two battery compartments and autonomous charging shown; capacity and loaded runtime not established from reviewed originals",
    "Price / availability": "OEM sales enquiry; no official price, stock or delivery commitment verified. BotsDex prices are not adopted as OEM terms",
    "Autonomy / supervision": "OEM advertises autonomous charging and reception workflows. Manual requires trained operators, safe separation and monitoring for remote operation; no quantified independent task trial reviewed",
-   "Buyer checks": "Use flat, dry, stable surfaces and trained operators. Manual warns an emergency stop can remove joint support and collapse the robot. Do not equate 24/7 wording with battery endurance or unattended public operation",
+   "Buyer checks": "Use flat, dry, stable surfaces and trained operators. Manual warns an emergency stop can remove joint support and collapse the robot. The 24/7 claim does not establish battery endurance or unattended public operation",
    "Sources / checked": "2026-12-01 | OEM identity, diagram and operating manual reviewed; manufacturer claims, not whole-robot verification. Product: application sections and Product Specifications diagram. Manual: sections 1.1, 1.2 and 2.1. Shared corporate links/classification inherited from the existing Agibot record, not re-audited.\nhttps://www.agibot.com/products/A3Ultra\nhttps://www.agibot.com/DOCS/OS/a3/ultra-user-manual\nhttps://cms-tos.agibot.com/editorial/en/todo-20261119/db9978bf80ea0b43-a3-spec-fixed.png"
   },
   {

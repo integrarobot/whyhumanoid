@@ -13,7 +13,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not disclosed; initial deployments targeted for early 2027 (YC company page)
-- **Platform and mobility**: Not stated by the company. Its GitHub organisation says "Humanoid Robots"; the website image shows two arms on a stand at a server rack. Do not assume humanoid form or mobility.
+- **Platform and mobility**: Not stated by the company. Its GitHub organisation says "Humanoid Robots"; the website image shows two arms on a stand at a server rack. Humanoid form and mobility are not established.
 - **Degrees of freedom and grippers**: Not disclosed
 - **Sensors and compute**: Not disclosed
 - **Battery and charging**: Not disclosed
@@ -55,7 +55,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

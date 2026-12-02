@@ -29,7 +29,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 - **Company country**: China
 - **Listing**: Private
 - **Valuation**: RMB ~50,000M: reported valuation under negotiation (2026-10-14), closing NOT confirmed
-- **Rounds**: RMB 1,000–1,500M under negotiation, according to Caijing / TechNode (2026-10-14). Do not record as raised or add to totals.
+- **Rounds**: RMB 1,000–1,500M under negotiation, according to Caijing / TechNode (2026-10-14). The amount was under negotiation, rather than capital raised.
 - **Investors**: A complete investor syndicate for the new round was not verified
 - **Careers**: Not found
 
@@ -51,7 +51,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

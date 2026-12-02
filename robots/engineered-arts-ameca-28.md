@@ -17,7 +17,7 @@ confirm cloud connectivity and privacy
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2021
-- **Platform and mobility**: Social humanoid; locomotion not established in this sheet
+- **Platform and mobility**: Social humanoid; locomotion not established by the available evidence
 - **Degrees of freedom and grippers**: 61 actuated movements: head/face 27; upper body 34
 - **Sensors and compute**: Two 8 MP cameras; spatial microphones; integrated PC
 - **Software**: Tritium UI / AI / OS; third-party voice and language services
@@ -57,7 +57,7 @@ confirm cloud connectivity and privacy
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

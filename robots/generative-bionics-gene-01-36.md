@@ -27,7 +27,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 - **Company country**: Italy
 - **Listing**: Private
 - **Valuation**: Not disclosed in the announcement
-- **Rounds**: EUR 70M closed (2025-12-09). Do not retain USD 81M without a dated exchange rate.
+- **Rounds**: EUR 70M closed (2025-12-09). Reported in EUR; no dated USD conversion is established.
 - **Investors**: CDP Venture Capital (AI fund, lead); AMD Ventures; Duferco; Eni Next; RoboIT; Tether
 - **Careers**: Not found
 
@@ -48,7 +48,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

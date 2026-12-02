@@ -45,7 +45,7 @@ function humanoids(cat, review, classification = { records: [] }) {
   const software = cat.records.filter((rec) => kindOf.get(rec.id) === 'software');
   const uncertain = cat.records.filter((rec) => kindOf.get(rec.id) === 'uncertain');
   for (const rec of cat.records) {
-    if (kindOf.get(rec.id) === 'software') continue;
+    if (['software', 'uncertain'].includes(kindOf.get(rec.id))) continue;
     const v = String(rec[r.field] ?? '').trim();
     const ex = excludedById.get(rec.id);
     if (ex) {
@@ -87,7 +87,7 @@ function humanoids(cat, review, classification = { records: [] }) {
     const xs = dated.filter((d) => +d.date.start.slice(0, 4) === y);
     columns.push({ key: String(y), label: String(y), t: minIso(`${y}-12-31`, snapshot), value: xs.length, partial: y === y1, items: xs.map((d) => d.name).sort() });
   }
-  const total = cat.records.length - software.length;
+  const total = cat.records.length - software.length - uncertain.length;
   return {
     id: 'humanoids', label: 'Humanoids', path: '/humanoids/', type: 'columns',
     title: 'Humanoid models introduced per year',
@@ -109,7 +109,7 @@ function humanoids(cat, review, classification = { records: [] }) {
       note: [
         `Release dates as the records write them: ${['day', 'month', 'year'].map((p) => `${dated.filter((d) => d.date.precision === p).length} to the ${p}`).join(', ')}; each is placed in its year.`,
         software.length ? `${plural(software.length, 'software or AI model')} recorded in the Humanoids tab (${software.map((x) => `${x.Lab} ${x.Robot}`).join(', ')}) ${software.length === 1 ? 'is' : 'are'} not a robot and outside this count.` : '',
-        uncertain.length ? `${plural(uncertain.length, 'entry', 'entries')} of uncertain scope (${uncertain.map((x) => `${x.Lab} ${x.Robot}`).join(', ')}) ${uncertain.length === 1 ? 'is' : 'are'} inside it, undated.` : '',
+        uncertain.length ? `${plural(uncertain.length, 'entry', 'entries')} of uncertain scope (${uncertain.map((x) => `${x.Lab} ${x.Robot}`).join(', ')}) is listed separately and excluded from the robot count.` : '',
       ].filter(Boolean).join(' '),
     },
     status: 'partial',
@@ -131,7 +131,7 @@ export const DEPLOYMENT_STAGES = [
 export function stageAt(records, iso) {
   const live = records.filter((r) => r.date && r.date.end <= iso);
   if (!live.length) return null;
-  return live.map((r) => r.key).sort((a, b) => CASE_RANK[a] - CASE_RANK[b])[0];
+  return currentStatus(live.map((r) => ({ ...r, publication_date: r.publication_date ?? (r.date.precision === 'year' ? r.date.start.slice(0,4) : r.date.precision === 'month' ? r.date.start.slice(0,7) : r.date.start) })), (r) => r.key).key;
 }
 function deployments(prev) {
   const snapshot = isoOf(prev.snapshot);
@@ -141,7 +141,7 @@ function deployments(prev) {
     if (!groups.has(k)) groups.set(k, []);
     const d = parseDate(r.publication_date);
     // Published by the snapshot at the latest: a date of this year or month counts at the snapshot, not after it.
-    groups.get(k).push({ key: STATUS_KEY(r.operational_status), date: d && { ...d, end: minIso(d.end, snapshot) } });
+    groups.get(k).push({ key: STATUS_KEY(r.operational_status), publication_date: r.publication_date, date: d && { ...d, end: minIso(d.end, snapshot) } });
   }
   const cases = [...groups.values()];
   const rawCases = [...prev.rows.reduce((m, r) => m.set(r.deployment_id || r.record_id, [...(m.get(r.deployment_id || r.record_id) ?? []), r]), new Map()).values()];
@@ -172,12 +172,12 @@ function deployments(prev) {
   const current = Object.fromEntries(DEPLOYMENT_STAGES.map((s) => [s.key, 0]));
   for (const rs of rawCases) { const c = currentStatus(rs, (r) => STATUS_KEY(r.operational_status)); if (c.dated) current[c.key] += 1; }
   const allNow = Object.fromEntries(DEPLOYMENT_STAGES.map((s) => [s.key, 0]));
-  for (const rs of cases) allNow[rs.map((r) => r.key).sort((a, b) => CASE_RANK[a] - CASE_RANK[b])[0]] += 1;
+  for (const rs of rawCases) allNow[currentStatus(rs, (r) => STATUS_KEY(r.operational_status)).key] += 1;
   return {
     id: 'deployments', label: 'Deployments', path: '/deployments/', type: 'stack',
-    title: 'Deployment cases documented, by the most advanced status documented so far',
-    subtitle: 'Follow what public sources had documented by each date. This shows the history of the evidence, rather than when each robot started work: each case counts from its first dated report, at the most advanced status documented by the end of each quarter.',
-    meaning: 'Publication date of each source record, as recorded (evidence chronology, not the date work started). A year-only date counts from 31 December of that year and a month from its last day, or from the snapshot date for the current year or month. The status is the most advanced one documented by that date: a later status is never drawn earlier, and a later source that says less does not erase it, so this series cannot show a regression. Undated records stay outside the series.',
+    title: 'Deployment cases by their latest reported status',
+    subtitle: 'Follow what public sources had documented by each date. This shows the history of the evidence, rather than when each robot started work: each case counts from its first dated report, at the latest reported status by the end of each quarter.',
+    meaning: 'Publication date of each source record, as recorded (evidence chronology, not the date work started). A year-only date counts from 31 December of that year and a month from its last day, or from the snapshot date for the current year or month. The status follows the latest dated source available by that date, using the same rule as the case listing. Later reports can change the status in either direction. Overlapping date periods use the shared tie rule. Undated records stay outside the series.',
     unit: 'cases', precision: 'quarter',
     domain: { start: `${y0}-01-01`, end: snapshot },
     series: DEPLOYMENT_STAGES,
@@ -192,7 +192,7 @@ function deployments(prev) {
         { reason: 'Cases whose records all lack a publication date', count: neverDated },
         { reason: `Records without a publication date (of ${prev.rows.length})`, count: prev.rows.length - datedRecords },
       ],
-      note: `${coarseNow} records dated only by the current year or month count from the snapshot date. ${someUndated} placed ${someUndated === 1 ? 'case also has' : 'cases also have'} undated records, which are left out of their status. This chart counts the most advanced status documented by each date; the current summaries on the home page and in the Deployments section use each case's latest dated source instead, so their totals differ: currently ${DEPLOYMENT_STAGES.slice().reverse().map((s) => `${current[s.key]} ${s.label.toLowerCase()}`).join(', ')} among the ${cases.length - neverDated} dated cases. Undated evidence is kept apart and never assigned a date.`,
+      note: `${coarseNow} records dated only by the current year or month count from the snapshot date. ${someUndated} placed ${someUndated === 1 ? 'case also has' : 'cases also have'} undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently ${DEPLOYMENT_STAGES.slice().reverse().map((s) => `${current[s.key]} ${s.label.toLowerCase()}`).join(', ')} among the ${cases.length - neverDated} dated cases. Undated evidence is kept apart and never assigned a date.`,
     },
     status: neverDated ? 'partial' : 'complete',
     status_note: `${last.value} of ${cases.length} cases placed in time; ${plural(neverDated, 'case')} with no dated record ${neverDated === 1 ? 'stays' : 'stay'} in the date-unknown bar, outside the time series.`,

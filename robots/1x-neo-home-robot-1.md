@@ -10,8 +10,8 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 
 ## Specifications
 
-- **Height (cm)**: 167.64
-- **Weight (kg)**: 29.94
+- **Height (cm)**: ~168 (5 ft 6 in; rounded conversion)
+- **Weight (kg)**: ~30 (66 lb; rounded conversion)
 - **Payload or carry (kg)**: 24.95 carry; 69.85 lift; 8.16 per arm
 - **Runtime (hours)**: 4
 - **Walking speed (km/h)**: 5.04
@@ -61,7 +61,7 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

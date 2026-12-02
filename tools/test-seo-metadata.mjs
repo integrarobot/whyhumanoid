@@ -1,3 +1,4 @@
+import './test-publication.mjs';
 // Sitemap dates and structured data (1 Dec 2026): ops/seo/sitemap-lastmod.md and ops/seo/structured-data.md.
 // Run: node --no-warnings --test tools/test-seo-metadata.mjs   (CI runs it from tools/, after npm ci: it needs jsdom)
 //

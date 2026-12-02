@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "release_id": "a9a171c57baf02bf43e8ef0590749193b089d685478384e8a75e56aad10e887d",
+ "input_hashes": {
+  "review": "361fc017aa65b41b890715bfc2f17a368c9fb93371c1e5447825c508f79df7ee",
+  "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
+  "humanoids": "f370862c7063bf64ddaa5eac49b2220da577ca9234cd552bf1c30c02b85548db",
+  "deployments": "7359187be5550e5e141330f8746ce29bcb9a2d31db1d7e51a62f1dfbafe4b582",
+  "hardware": "2ccfd59fbcc3867a330c1de2e390ee6bff77bd23d0bed651a8d8a2ab70f0e6f8",
+  "integrators": "ad84e7f67db2d731f7268494d033bc47bdf7544753f151ee41c436b56f21c318",
+  "datasets": "4c0508f39dd29e640d7c9f7aa2084b839373a758b0a843fb32a699decb5278cc",
+  "benchmarks": "4073ff1ffd5eb1ca834f16d70bc58ced71dc76dc8026afd37a54296b16a6233a",
+  "reports": "c692f7aa465d1d207190adf6e8433ada42f83bb369203ac82841487bf23b79c9",
+  "software": "c11757c1c10b742bef5f09a3667019ff9274c2c00d8b26b421ef60124e4bf838",
+  "simulators": "4af6f92c7191a41369103ce02aa87bed693085133809ba8a0cc7d48d197d71e9",
+  "index": "abe8983f7ca9e9fb2d2479d17007ad16359d135f4745101ed5c9324908643f79",
+  "otherRobots": "87e503eb5996f3b23cd81f5e48aac1acf3c41b4977452bf289db034c90c8f873",
+  "offers": "733968c633602bc2bdd384ce1faf06b3328e16aa364d1a340e094a02548da9ec"
+ },
+ "counts": {
+  "humanoids": 217,
+  "deployments": 138,
+  "components": 77,
+  "integrators": 60,
+  "software": 133,
+  "simulators": 18,
+  "datasets": 37,
+  "benchmarks": 26,
+  "investment": 277,
+  "other-robots": 555,
+  "reports": 13
+ },
+ "deployments": {
+  "cases": 138,
+  "records": 230,
+  "dated_cases": 132,
+  "undated_cases": 6,
+  "status": {
+   "op": 8,
+   "pilot": 64,
+   "ann": 34,
+   "unc": 26
+  }
+ },
+ "introductions": {
+  "dated": 70,
+  "by_year": {
+   "2016": 1,
+   "2017": 1,
+   "2018": 0,
+   "2019": 1,
+   "2020": 0,
+   "2021": 2,
+   "2022": 1,
+   "2023": 6,
+   "2024": 19,
+   "2025": 25,
+   "2026": 14
+  }
+ }
+}

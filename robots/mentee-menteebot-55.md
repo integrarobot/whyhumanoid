@@ -49,13 +49,13 @@ Specify generation when buying; 24/7 availability is not hours per battery
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
-- **Model identity**: MenteeBot; public specifications (do not automatically attribute to gen 3)
+- **Model identity**: MenteeBot; public specifications (generation 3 attribution is not established)
 - <https://www.sec.gov/Archives/edgar/data/1910139/000110465926047712/R19.htm>
 - <https://www.menteebot.com/bot/>
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

@@ -32,7 +32,7 @@ test('several sources about one deployment are one case; its status is the lates
   assert.equal(a.slug, 'fx-dep-a-site');
   assert.equal(a.status.key, 'op');
   assert.equal(a.status.as_of, '2025-02-01');
-  assert.equal(a.review.label, 'Confirmed by the customer or operator');
+  assert.equal(a.review.label, 'Reported by the customer or operator');
   assert.deepEqual(a.sources.map((s) => s.url), ['https://news-1.example.com/', 'https://news-2.example.com/']);
   assert.equal(a.first_date, '2025-01-01');
   assert.ok(!('history' in a), 'the detailed timeline is paid');

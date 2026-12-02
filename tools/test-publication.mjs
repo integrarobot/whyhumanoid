@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+import { publication } from './publication.mjs';
+import { publicCases, REVIEW_LABELS } from '../server/src/public/cases.js';
+import { publicText } from '../server/src/public/text.js';
+import { textProblems } from './check-public-text.mjs';
+const root = new URL('../', import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), 'utf8');
+const release = publication();
+const home = read('index.html');
+function metricProblems(html) {
+  const dom = new JSDOM(html);
+  const problems = [];
+  for (const el of dom.window.document.querySelectorAll('[data-metric], [data-public-metric]')) {
+    const key = el.dataset.metric ?? el.dataset.publicMetric;
+    if (!(key in release.counts)) continue;
+    const value = Number(el.querySelector('b')?.textContent.replaceAll(',', ''));
+    if (value !== release.counts[key]) problems.push(`${key}: ${value} != ${release.counts[key]}`);
+  }
+  dom.window.close();
+  return problems;
+}
+test('one release pins the public inputs; every annotated metric agrees, including repeated counters', () => {
+  assert.deepEqual(JSON.parse(read('data/public/release.json')), release.manifest);
+  assert.deepEqual(metricProblems(home), []);
+  assert.ok(metricProblems(home.replace(`id="h-n">${release.counts.humanoids}`, `id="h-n">${release.counts.humanoids + 1}`)).length, 'a conflicting counter must block publication');
+  const embedded = JSON.parse(/id="data">([^]*?)<\/script>/.exec(home)[1]);
+  assert.deepEqual(embedded.publication, release.manifest);
+  assert.deepEqual(embedded.introductions, release.introductions);
+  const page = new JSDOM(home);
+  assert.equal(page.window.document.querySelector('#r-n').textContent, String(release.counts.humanoids), 'the initial HTML also has the canonical count');
+  assert.doesNotMatch(page.window.document.querySelector('.readouts').textContent, /\d+de /);
+  page.window.close();
+  assert.equal(embedded.categoryNavigation.length, 11);
+  assert.ok(embedded.categoryNavigation.every((c) => c.count === release.counts[c.id]));
+  assert.ok(!embedded.categoryNavigation.some((c) => /entities|data-space|container-handling|task-evaluations/.test(c.id)));
+});
+test('historical chart ends at the identical latest-source status; no dated case counted as undated', () => {
+  const final = release.evolution.charts.find((c) => c.id === 'deployments').columns.at(-1);
+  assert.deepEqual(final.segments, release.manifest.deployments.status);
+  assert.equal(final.value, release.manifest.deployments.dated_cases);
+  assert.equal(final.value + release.manifest.deployments.undated_cases, release.counts.deployments);
+});
+test('all evidence records remain under their case, with public fields only and distinct source wording', () => {
+  const original = JSON.parse(read('data/preview/deployments.json')).rows;
+  const cases = publicCases(original);
+  assert.equal(cases.reduce((n,c) => n + c.public_records.length,0), original.length);
+  assert.deepEqual(cases.flatMap((c) => c.record_ids).sort(), original.map((r) => r.record_id).sort());
+  assert.equal(REVIEW_LABELS.customer_confirmed, 'Reported by the customer or operator');
+  const synthetic = publicCases([{ record_id: 'fx_public', deployment_id: 'fx_case', operational_status: 'planned', publication_date: '2026-11-01', verification_status: 'customer_confirmed', claim_text: 'PRIVATE' }])[0];
+  assert.ok(!('claim_text' in synthetic.public_records[0]));
+  const page = new JSDOM(read('deployments/index.html'));
+  assert.equal(page.window.document.querySelectorAll('#dcs > .dc').length, cases.length);
+  assert.equal(page.window.document.querySelectorAll('#dcs .dc-records > ol > li').length, original.length);
+  assert.equal(page.window.document.querySelectorAll('#dcs > .dc[data-status="op"]').length, release.manifest.deployments.status.op);
+  assert.equal(page.window.document.querySelectorAll('#dcs > .dc[data-status="undated"]').length, release.manifest.deployments.undated_cases);
+  page.window.close();
+});
+test('editorial instructions fail the guard; reviewed wording retains uncertainty and safety advice', () => {
+  for (const text of ['Do not record as raised', 'Not identified in supplied excerpt', 'No URL in the sheet', 'Legacy payload claim', '70de 218', 'sin datos']) assert.ok(textProblems(text).length, text);
+  const funding = publicText('RMB 1,000–1,500M under negotiation. Do not record as raised or add to totals.');
+  assert.match(funding, /under negotiation/);
+  assert.deepEqual(textProblems(funding), []);
+  assert.equal(publicText('Not identified in supplied excerpt'), null);
+  assert.equal(publicText('Use trained operators. An emergency stop may cause collapse.'), 'Use trained operators. An emergency stop may cause collapse.');
+  assert.deepEqual(textProblems('Manufacturer specification sheet; Do not enter the robot work area.'), []);
+});
+test('NEO conversions retain original units without implying centimetre or gram precision', () => {
+  const neo = JSON.parse(read('data/humanoids-catalogue.json')).records.find((r) => r.id === 1);
+  assert.match(neo['Height (cm)'], /~168.*5 ft 6 in/);
+  assert.match(neo['Weight (kg)'], /~30.*66 lb/);
+});

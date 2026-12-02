@@ -2,9 +2,12 @@
 // Guard for the public repository and the GitHub Pages site. Fails if premium data or workbook links could
 // leak through Git, the published site or the free export. Run in CI on every pull request.
 
+import './check-public-text.mjs';
+import { publication } from './publication.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { isInternalField, readDatabase, validateDatabase } from './export-database.mjs';
+import { CATEGORIES } from '../server/src/access/matrix.js';
 import { DATASETS, DATASETS_BY_ID } from '../server/src/datasets.js';
 import { buildPages } from './build-pages.mjs';
 import { projectionProblems } from './export-public.mjs';
@@ -17,6 +20,7 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root }).toString().split('\0').filter(Boolean);
 const failures = [];
 const fail = (file, rule, detail) => failures.push(`${file}: ${rule}${detail ? ` (${detail})` : ''}`);
+if (JSON.stringify(JSON.parse(read('data/public/release.json'))) !== JSON.stringify(publication().manifest)) fail('data/public/release.json', 'release inputs or canonical metrics are stale');
 
 // Files GitHub Pages publishes: everything tracked except what _config.yml excludes.
 const excluded = [...read('_config.yml').matchAll(/^\s*-\s*(\S+)\s*$/gm)].map((m) => m[1].replace(/\/$/, ''));
@@ -82,7 +86,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -145,7 +149,8 @@ if (page.models.length !== exported.records.length) fail('index.html', `embeds $
 // and no other field (validateDatabase), or no row when counted only. Full rows of those tabs live only in the backend
 // database. No file of the old open export (data/database/) may come back.
 for (const problem of validateDatabase(database.index, database.tabs)) fail('data/preview', problem);
-if (JSON.stringify(page.database) !== JSON.stringify(database.index)) fail('index.html', 'embedded database index differs from data/preview/index.json');
+const publicIndex = { ...database.index, tabs: database.index.tabs.filter((t) => t.offer !== false && CATEGORIES.some((c) => c.id === t.category)) };
+if (JSON.stringify(page.database) !== JSON.stringify(publicIndex)) fail('index.html', 'embedded public category index differs from the canonical public projection');
 for (const file of tracked.filter((f) => f.startsWith('data/database/'))) fail(file, 'full rows of a premium tab must not be published (paywall)');
 if (/data\/database\//.test(read('index.html'))) fail('index.html', 'loads the old full export (data/database)');
 if (page.access?.open !== false) fail('index.html', 'page is still in open-database mode');
@@ -154,7 +159,7 @@ for (const t of page.database.tabs) if (page.database.tabs && t.rows) fail('inde
 // Rule 8 (approved split, phase 1, 17 Nov 2026; narrowed 24 Nov 2026): data/public/projection.json holds only
 // allowlisted keys of server/src/public/projection.js (counts and summaries; never sites, task descriptions, metrics,
 // claims, evidence levels, observation dates or notes).
-for (const problem of projectionProblems(JSON.parse(read('data/public/projection.json')))) fail('data/public/projection.json', problem);
+for (const problem of projectionProblems(JSON.parse(read('data/public/projection.json')))) fail('data/public/projection.json', 'data/public/release.json', problem);
 
 // Rule 7 (permanent pages, 17 Nov 2026): robots/, companies/, sitemap.xml, 404.html and data/pages.json are exactly the
 // build of tools/build-pages.mjs, which reads only public inputs (free catalogue, public rows, public relations).

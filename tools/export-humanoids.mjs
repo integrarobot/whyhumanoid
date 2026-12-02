@@ -21,6 +21,7 @@ import { FLAG_RULES, STRIP_RULES, cleanValue } from '../server/src/import/clean.
 const editorial = JSON.parse(readFileSync(new URL('../server/src/editorial/humanoids.json', import.meta.url), 'utf8')).rewrites;
 import { HUMANOIDS_FIELDS } from '../server/src/humanoids-fields.js';
 import { isInternalHumanoidRow } from '../server/src/datasets.js';
+import { publicRecord } from '../server/src/public/text.js';
 
 const root = new URL('../', import.meta.url);
 export const LEGACY_REF = 'efca179';
@@ -98,7 +99,11 @@ export function buildExport(snapshot, updates = readVerifiedUpdates()) {
   // The public file names where each record went; the review evidence (workbook tabs and rows) stays in
   // tools/humanoids-identity.json and tools/humanoids-verified-updates.json.
   const moved = candidates.filter((r) => movedIds.has(r.id)).map((r) => { const { id, name, to } = movedIds.get(r.id); return { id, name, to, record: r }; });
-  const records = candidates.filter((r) => !withheld.includes(r) && !movedIds.has(r.id));
+  const records = candidates.filter((r) => !withheld.includes(r) && !movedIds.has(r.id)).map((r) => {
+    const clean = publicRecord(r);
+    for (const field of fields) if (clean[field] !== r[field]) fullReview.push({ id: r.id, field, action: 'rewritten', reason: 'reviewed_public_presentation' });
+    return clean;
+  });
   const updatedKeys = new Set(updates.updated.map((u) => `${u.id}|${u.field}`));
   const notUpdated = (r) => !updatedKeys.has(`${r.id}|${r.field}`);
   const excluded = [];
@@ -136,7 +141,7 @@ export function buildExport(snapshot, updates = readVerifiedUpdates()) {
         rules: { strip: STRIP_RULES.map(([r]) => r), flag: FLAG_RULES.map(([r]) => r) },
         stripped: review.filter((r) => r.action === 'stripped' && notUpdated(r)).map(({ id, field, reason }) => ({ id, field, reason })),
         excluded_unverified: review.filter((r) => r.action === 'excluded_unverified' && notUpdated(r)).map(({ id, field, key }) => ({ id, field, key })),
-        rewritten: review.filter((r) => r.action === 'rewritten' && notUpdated(r)).map(({ id, field, key }) => ({ id, field, key })),
+        rewritten: [...review.filter((r) => r.action === 'rewritten' && notUpdated(r)), ...fullReview.filter((r) => r.reason === 'reviewed_public_presentation')].map(({ id, field, key }) => ({ id, field, ...(key ? { key } : {}) })),
       },
       license: null,
       files: {

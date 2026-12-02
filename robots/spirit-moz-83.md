@@ -13,7 +13,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not disclosed
-- **Platform and mobility**: Wheeled dual-arm mobile manipulator; Moz1 platform. Exact master generation requires confirmation.
+- **Platform and mobility**: Wheeled dual-arm mobile manipulator; Moz1 platform. The exact generation requires confirmation.
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: No
@@ -27,7 +27,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 - **Company country**: China
 - **Listing**: Private
 - **Valuation**: Not verified
-- **Rounds**: RMB 1,000M (2026-04, Caixin Global); Series A+: RMB 1,500M (2026-06, company news). Do not add to a total without checking overlap
+- **Rounds**: RMB 1,000M (2026-04, Caixin Global); Series A+: RMB 1,500M (2026-06, company news). Overlap between the reported rounds has not been established
 - **Investors**: Shunwei Capital and Yunfeng Capital (co-leads, 2026-04 round, Caixin); Series A+ investors not named by the company
 - **Careers**: https://www.spirit-ai.com/career
 
@@ -49,7 +49,7 @@ Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say.
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 
