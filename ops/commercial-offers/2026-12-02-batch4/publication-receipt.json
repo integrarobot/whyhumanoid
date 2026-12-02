@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-02T14:42:41.197Z",
+  "first_published_at": "2026-12-02T14:42:28Z",
+  "version_ids_published": [
+    "ofv_bedrock_auv_survey_service_v1",
+    "ofv_diligent_moxi_hospital_raas_v1",
+    "ofv_machina_robotic_metal_forming_service_v1",
+    "ofv_nimble_robotic_fulfillment_service_v1",
+    "ofv_ocean_aero_environmental_mission_service_v1",
+    "ofv_square_robot_inservice_tank_inspection_v1"
+  ],
+  "current_offers": 37,
+  "versions": 39,
+  "changed_cells": 12,
+  "previous_33_publication_times_unchanged": true,
+  "substantive_changes": 0,
+  "counts": {
+    "Commercial Offers": 39,
+    "Offer Charges": 54,
+    "Offer Responsibilities": 343,
+    "Offer Evidence": 470
+  },
+  "current_native_readback": "publication-master-batch.json",
+  "historical_reviewed_readback": "master-batch.json",
+  "public_verification": {
+    "checked_at": "2026-12-02T14:41:40.121Z",
+    "passed": 2586,
+    "total": 2586,
+    "head": "9a954a199a4e4e29949d66ba3e5ad96073a623bc",
+    "content_sha256": "ab79b6d8bfbbd54602e4f62f4d6e64949e2497d8f94fa3061bbc924a8cf6ed1f"
+  },
+  "values_sha256": "694da1daa03957dbbdef6fb1c52fbab530b1e1bb3b52e2b8d09dff8975b0155d"
+}
