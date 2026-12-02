@@ -18,6 +18,8 @@ export const REPORT_SERVICES = Object.freeze([
     category: 'deployments',
     name: 'Robot integration diagnostic',
     summary: 'Which of your tasks are worth testing with robots, which robot approaches suit them (including alternatives to humanoids), the constraints, economics based on your inputs, and a practical plan for a pilot and next steps.',
+    // What is delivered (2 Dec 2026): the PDF together with the private Deployment Planner from the same release.
+    delivery: 'Delivered as a private PDF report together with your private Deployment Planner, populated from the same professional release. No subscription needed.',
   },
   {
     id: 'component-manufacturing-study',

@@ -1,0 +1,409 @@
+// Real-browser check of the Deployment Planner in the subscriber app (2 Dec 2026), against a local server: the real app
+// (server/public), the real API (server/src/app.js) on Node's SQLite, synthetic data, a memory mailer and a synthetic
+// Stripe test-mode purchase and delivery. Nothing leaves this machine.
+//   node tools/verify-planner.mjs [--shots <dir>]
+// Checks: sign-in, list and case views at 320, 390 and 1280 px without page overflow; status changes in list and board
+// persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
+// conflict between two windows is shown and nothing is overwritten; a late refresh keeps what is being typed; a failed
+// save keeps a working Retry; a delayed save of one case never lands in another
+// case after navigating; a late same-case read never rolls the case back; a late read of one case never becomes the active case (tab entry and editor refresh); locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
+// and delivers both outputs; the owner pays an approved diagnostic from the case; agent read access is granted and
+// revoked in the Export tab and MCP follows; no script errors.
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const { setup, sendWebhook, operatorSignIn, T0 } = await import('../server/test/helpers.js');
+const { FIXTURES, deliveredCase, ownerWithCase } = await import('../server/test/planner-fixtures.js');
+const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
+const shots = arg('--shots');
+if (shots) mkdirSync(shots, { recursive: true });
+
+const ctx = await setup();
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url, base);
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  if (url.pathname.startsWith('/v1/')) {
+    const r = await browserApp(new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) }));
+    res.writeHead(r.status, { ...Object.fromEntries([...r.headers].filter(([k]) => k !== 'set-cookie')), ...(r.headers.getSetCookie().length ? { 'set-cookie': r.headers.getSetCookie() } : {}) });
+    res.end(Buffer.from(await r.arrayBuffer()));
+    return;
+  }
+  const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+  if (!['index.html', 'premium.js'].includes(file)) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type': file.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' });
+  res.end(readFileSync(`${root}server/public/${file}`));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+// localhost (not 127.0.0.1) so the browser keeps the session cookie on plain http.
+const base = `http://localhost:${server.address().port}`;
+ctx.config.allowedOrigins.push(base);
+ctx.config.appUrl = `${base}/`;
+// The browser talks to a second app on the same database whose operator passkeys belong to this local origin (a
+// virtual authenticator in Chromium), under its own enrollment code; seeding used the first app.
+const { createApp } = await import('../server/src/app.js');
+const { sha256Hex } = await import('../server/src/crypto.js');
+const OPERATOR_CODE = 'local-browser-check-code-0001';
+const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base], operatorEnrollCodeSha256: await sha256Hex(OPERATOR_CODE) }, gateway: ctx.gateway, mailer: ctx.mailer, clock: () => ctx.now(), log: { error() {} } });
+
+// Seed: a delivered case and a second, free case for the same owner; a free-only owner.
+const A = await deliveredCase(ctx, 'owner@example.com', FIXTURES.agriculture, { sendWebhook, T0, operatorSignIn });
+const bMade = await (await ctx.call('POST', '/v1/planner/cases', { token: A.session, body: { name: 'Second independent project', objective: 'Untouched objective' } })).json();
+const B = bMade.case.id;
+const free = await ownerWithCase(ctx, 'free@example.com', FIXTURES.noRobots);
+const { purchaseDiagnostic } = await import('../server/test/planner-fixtures.js');
+const buyer = await ownerWithCase(ctx, 'buyer@example.com', FIXTURES.healthcare);
+const { orderId: paidOrder } = await purchaseDiagnostic(ctx, buyer, (await operatorSignIn(ctx)).session, { sendWebhook, T0 });
+const apiCase = async (id, token = A.session) => (await ctx.call('GET', `/v1/planner/cases/${id}`, { token })).json();
+
+const results = [];
+const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
+const browser = await chromium.launch();
+const errors = [];
+async function signedIn(email, viewport) {
+  const context = await browser.newContext({ viewport });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(`${email}: ${e.message}`));
+  await browserApp(new Request(`${base}/v1/auth/magic-link`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ email }) }));
+  const token = /#login=(\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];
+  await page.goto(`${base}/#login=${token}`);
+  await page.focus('#confirm-login-btn');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.getElementById('who') && !document.getElementById('who').hidden);
+  return page;
+}
+const go = async (page, hash) => { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForFunction(() => !document.getElementById('db-panel').hasAttribute('aria-busy')); await page.waitForTimeout(250); };
+const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+try {
+  const page = await signedIn('owner@example.com', { width: 1280, height: 900 });
+  await go(page, '#planner');
+  check((await page.locator('.pl-cases > li').count()) === 2, 'the case list shows both cases');
+  // List and board share one record; a status change persists across a reload.
+  await go(page, `#planner/${A.caseId}/plan`);
+  const first = page.locator('select[data-move]').first();
+  const firstId = await first.getAttribute('data-move');
+  await first.selectOption('blocked');
+  await page.waitForFunction(() => /saved/.test(document.getElementById('pl-save')?.textContent || ''));
+  await page.reload();
+  await page.waitForSelector(`select[data-move="${firstId}"]`);
+  check((await page.locator(`select[data-move="${firstId}"]`).inputValue()) === 'blocked', 'a status change persists across a reload');
+  await page.click('.pl-vw[data-view="board"]');
+  check((await page.locator('#col-blocked + ul .pl-card').count()) === 1, 'the board shows the same record as blocked');
+  await page.click('.pl-vw[data-view="list"]');
+  await page.check('input[name="blocked"]');
+  await page.waitForTimeout(200);
+  check((await page.locator('.pl-table tbody tr').count()) === 1, 'the blocked filter');
+  await page.uncheck('input[name="blocked"]');
+  await page.waitForTimeout(200);
+  // Keyboard only: add an action, edit it in the dialog, Escape returns focus to the record.
+  await page.focus('form[data-add="action"] input[name="title"]');
+  await page.keyboard.type('Keyboard added action');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('dialog.pl-dlg[open]');
+  check(await page.evaluate(() => document.activeElement?.name === 'title'), 'the editor opens with focus on the title');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type(' Details typed with the keyboard.');
+  await page.waitForFunction(() => /saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => document.activeElement?.classList.contains('pl-title') && /Keyboard added action/.test(document.activeElement.textContent)), 'Escape returns focus to the record');
+  const saved = (await apiCase(A.caseId)).items.find((i) => i.data.title === 'Keyboard added action');
+  check(saved?.data.details === 'Details typed with the keyboard.', 'the dialog edit is stored');
+  // A slow refresh after the editor closes never erases what the user starts typing meanwhile.
+  await go(page, `#planner/${A.caseId}/plan`);
+  let releaseGet;
+  const heldGet = new Promise((r) => { releaseGet = r; });
+  let armedGet = false;
+  await page.route(`**/v1/planner/cases/${A.caseId}`, async (route) => {
+    if (route.request().method() === 'GET' && armedGet) { armedGet = false; await heldGet; }
+    await route.continue();
+  });
+  await page.click('.pl-table .pl-title >> nth=0');
+  await page.waitForSelector('dialog.pl-dlg[open]');
+  armedGet = true;
+  await page.click('dialog.pl-dlg .db-dlg-foot [data-close]');
+  await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+  await page.click('form[data-add="action"] input[name="title"]');
+  await page.keyboard.type('Typed during the refresh');
+  releaseGet();
+  await page.waitForTimeout(700);
+  await page.unroute(`**/v1/planner/cases/${A.caseId}`);
+  check((await page.inputValue('form[data-add="action"] input[name="title"]')) === 'Typed during the refresh', 'a late refresh keeps what was typed meanwhile');
+  check(await page.evaluate(() => document.activeElement?.name === 'title' && document.activeElement.closest('form')?.dataset.add === 'action'), 'a late refresh keeps the keyboard focus');
+  await page.keyboard.type(' and after');
+  check((await page.inputValue('form[data-add="action"] input[name="title"]')) === 'Typed during the refresh and after', 'typing continues after the refresh');
+  await page.fill('form[data-add="action"] input[name="title"]', '');
+
+  // A same-case read that started before a write of this window and returns after it never rolls the case back: the
+  // newer record stays on screen and the next save is accepted (no false conflict).
+  {
+    let releaseRead;
+    const heldRead = new Promise((r) => { releaseRead = r; });
+    let armedRead = false;
+    const pattern = `**/v1/planner/cases/${A.caseId}`;
+    // The server answers at once (the state before the write); the answer reaches the page only later.
+    await page.route(pattern, async (route) => {
+      if (route.request().method() === 'GET' && armedRead) { armedRead = false; const response = await route.fetch(); await heldRead; await route.fulfill({ response }); return; }
+      await route.continue();
+    });
+    await page.click('.pl-table .pl-title >> nth=0');
+    await page.waitForSelector('dialog.pl-dlg[open]');
+    armedRead = true;
+    await page.click('dialog.pl-dlg .db-dlg-foot [data-close]');
+    await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await page.fill('form[data-add="action"] input[name="title"]', 'Added while a read was pending');
+    await page.press('form[data-add="action"] input[name="title"]', 'Enter');
+    await page.waitForSelector('dialog.pl-dlg[open]');
+    // The older answer arrives while the new action's editor is open; then the user keeps editing.
+    releaseRead();
+    await page.waitForTimeout(900);
+    await page.unroute(pattern);
+    check((await page.locator('.pl-table .pl-title', { hasText: 'Added while a read was pending' }).count()) === 1, 'a late same-case read keeps the newer record on screen');
+    await page.fill('dialog.pl-dlg [name="details"]', 'Edited after the late read');
+    await page.waitForFunction(() => /saved|Not saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
+    check((await page.locator('#pl-conflict').count()) === 0, 'the next save after a late read is not a false conflict');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await page.waitForTimeout(400);
+    check((await apiCase(A.caseId)).items.find((i) => i.data.title === 'Added while a read was pending')?.data.details === 'Edited after the late read', 'the next save after a late read is stored');
+  }
+
+  // A persistent server error: the change stays visible with Retry after the editor closes, and is stored on Retry.
+  const target = (await apiCase(A.caseId)).items.find((i) => i.kind === 'action' && i.data.title === 'Agree the pilot measures');
+  await page.route(`**/v1/planner/cases/${A.caseId}/items/${target.id}`, (route) => (route.request().method() === 'POST'
+    ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'temporary_failure' }) })
+    : route.continue()));
+  await page.click(`[data-edit="${target.id}"]`);
+  await page.waitForSelector('dialog.pl-dlg[open]');
+  await page.fill('dialog.pl-dlg [name="details"]', 'Details written during an outage');
+  await page.waitForSelector('dialog.pl-dlg .pl-failed [data-retry]');
+  await page.click('dialog.pl-dlg .db-dlg-foot [data-close]');
+  await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+  await page.waitForTimeout(600);
+  check((await page.locator('#db-panel .pl-failed [data-retry]').count()) === 1, 'after closing the editor the failed change keeps its Retry on the page');
+  check(!(await apiCase(A.caseId)).items.find((i) => i.id === target.id).data.details, 'the failed change is not stored while the server fails');
+  // An unrelated successful change does not discard the failed one.
+  await page.locator(`select[data-move]:not([data-move="${target.id}"])`).first().selectOption('in_progress');
+  await page.waitForTimeout(600);
+  check((await page.locator('#db-panel .pl-failed [data-retry]').count()) === 1, 'an unrelated saved change keeps the failed one listed');
+  await page.unroute(`**/v1/planner/cases/${A.caseId}/items/${target.id}`);
+  await page.click('#db-panel .pl-failed [data-retry]');
+  await page.waitForFunction(() => !document.querySelector('.pl-failed'));
+  check((await apiCase(A.caseId)).items.find((i) => i.id === target.id).data.details === 'Details written during an outage', 'Retry stores exactly the failed change once the server recovers');
+
+  // The overview and the history include the new action at once, without a reload.
+  const open = (await apiCase(A.caseId)).overview.actions.open;
+  await go(page, `#planner/${A.caseId}`);
+  check(await page.evaluate((n) => [...document.querySelectorAll('.pl-figs-grid > div')].some((d) => d.querySelector('.lbl')?.textContent === 'Open actions' && d.querySelector('b')?.textContent === String(n)), open), `the overview shows ${open} open actions without a reload`);
+  check(/Action added: Keyboard added action/.test(await page.textContent('#db-panel')), 'recent changes include the new action');
+  await go(page, `#planner/${A.caseId}/history`);
+  check(/Action added: Keyboard added action/.test(await page.textContent('.pl-hist')), 'the history includes the new action');
+
+  // A delayed save of case A, then navigation to case B: B is never written; A gets both edits.
+  await go(page, `#planner/${A.caseId}`);
+  let release;
+  const held = new Promise((r) => { release = r; });
+  let heldOnce = false;
+  await page.route(`**/v1/planner/cases/${A.caseId}`, async (route) => {
+    if (route.request().method() === 'POST' && !heldOnce) { heldOnce = true; await held; }
+    await route.continue();
+  });
+  await page.fill('#pl-name', 'Renamed case A');
+  await page.waitForTimeout(1000); // the rename is sent and held
+  await page.fill('#pl-obj', 'Objective typed while the rename was pending');
+  await page.evaluate((h) => { location.hash = h; }, `#planner/${B}`);
+  await page.waitForTimeout(400);
+  release();
+  await page.waitForFunction((id) => location.hash.includes(id) && document.getElementById('db-title')?.textContent === 'Second independent project', B);
+  await page.unroute(`**/v1/planner/cases/${A.caseId}`);
+  const a = await apiCase(A.caseId), b = await apiCase(B);
+  check(a.case.name === 'Renamed case A' && a.case.objective === 'Objective typed while the rename was pending', 'case A keeps both edits made before leaving it');
+  check(b.case.name === 'Second independent project' && b.case.objective === 'Untouched objective', 'case B is untouched by a late save of case A');
+  check(!b.history.some((e) => e.kind === 'case_renamed'), 'case B has no rename in its history');
+
+  // A slow read of case A that returns after the user has moved to case B never makes A the active case: a task added in
+  // the visible B form lands in B only. Variants: a tab entry and the refresh after the record editor closes.
+  const taskTitles = async (id) => (await apiCase(id)).items.filter((i) => i.kind === 'task').map((i) => i.data.title).sort();
+  for (const variant of ['tab entry', 'editor refresh']) {
+    const before = { a: await taskTitles(A.caseId), b: await taskTitles(B) };
+    let releaseA;
+    const heldA = new Promise((r) => { releaseA = r; });
+    let armedA = variant === 'tab entry';
+    const pattern = `**/v1/planner/cases/${A.caseId}`;
+    await go(page, '#planner');
+    if (variant === 'editor refresh') {
+      await go(page, `#planner/${A.caseId}/tasks`);
+      await page.click('.pl-list .pl-title >> nth=0');
+      await page.waitForSelector('dialog.pl-dlg[open]');
+    }
+    await page.route(pattern, async (route) => { if (route.request().method() === 'GET' && armedA) { armedA = false; await heldA; } await route.continue(); });
+    if (variant === 'tab entry') await page.evaluate((h) => { location.hash = h; }, `#planner/${A.caseId}/tasks`);
+    else { armedA = true; await page.click('dialog.pl-dlg .db-dlg-foot [data-close]'); }
+    await page.waitForTimeout(300);
+    await page.evaluate((h) => { location.hash = h; }, `#planner/${B}/tasks`);
+    await page.waitForFunction(() => document.getElementById('db-title')?.textContent === 'Second independent project' && document.querySelector('form[data-add="task"]'));
+    releaseA();
+    await page.waitForTimeout(600);
+    await page.unroute(pattern);
+    const title = `Task intended only for the second project (${variant})`;
+    await page.fill('form[data-add="task"] input[name="title"]', title);
+    await page.press('form[data-add="task"] input[name="title"]', 'Enter');
+    await page.waitForSelector('dialog.pl-dlg[open]');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await page.waitForTimeout(400);
+    const after = { a: await taskTitles(A.caseId), b: await taskTitles(B) };
+    check(JSON.stringify(after.a) === JSON.stringify(before.a), `${variant}: a late read of case A leaves case A unchanged`);
+    check(after.b.includes(title) && after.b.length === before.b.length + 1, `${variant}: the task added in the visible form lands in case B`);
+    check((await page.textContent('#db-title')) === 'Second independent project', `${variant}: case B stays on screen`);
+  }
+
+  // Two windows on the same case: the second save is refused, shown, and the first value stays.
+  const other = await page.context().newPage();
+  other.on('pageerror', (e) => errors.push(`second window: ${e.message}`));
+  await other.goto(`${base}/#planner/${A.caseId}/context`);
+  await other.waitForSelector('#q-city');
+  await go(page, `#planner/${A.caseId}/context`);
+  await other.fill('#q-city', 'Second window town');
+  await other.waitForFunction(() => /saved/.test(document.getElementById('pl-save')?.textContent || ''));
+  await page.fill('#q-site', 'First window edit');
+  await page.waitForSelector('#pl-conflict');
+  check((await apiCase(A.caseId)).case.context.city === 'Second window town', 'a stale window never overwrites a newer change');
+  await page.click('#pl-reload');
+  await page.waitForTimeout(500);
+  check((await page.inputValue('#q-city')) === 'Second window town', 'loading the latest version shows the newer value');
+  await other.close();
+
+  // Every tab at three widths without page overflow; screenshots on request.
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 860 });
+    for (const tab of ['', '/context', '/tasks', '/requirements', '/diagnostic', '/plan', '/options', '/pilot', '/history', '/export']) {
+      await go(page, `#planner/${A.caseId}${tab}`);
+      check((await overflow(page)) <= 0, `no page overflow at ${width}px on ${tab || '/overview'}`);
+      if (shots && ['', '/plan'].includes(tab)) await page.screenshot({ path: `${shots}/planner-${width}${tab.replace('/', '-') || '-overview'}.png`, fullPage: true });
+    }
+    await go(page, `#planner/${A.caseId}/plan`);
+    await page.click('.pl-vw[data-view="board"]');
+    check((await overflow(page)) <= 0, `no page overflow at ${width}px on the board`);
+    await page.click('.pl-vw[data-view="list"]');
+  }
+
+  // A free case: the plan explains how it opens; the context and the diagnostic request work.
+  const freePage = await signedIn('free@example.com', { width: 390, height: 860 });
+  await go(freePage, `#planner/${free.caseId}/plan`);
+  check(/Opens with the Robot integration diagnostic/.test(await freePage.textContent('#db-panel')), 'plan management is explained before the diagnostic');
+  await go(freePage, `#planner/${free.caseId}/diagnostic`);
+  await freePage.click('#pl-diag-start');
+  await freePage.waitForSelector('#pl-diag-submit, .notice.error');
+  check(/What will be sent/.test(await freePage.textContent('#db-panel')), 'the diagnostic shows what will be sent from the case');
+  check((await overflow(freePage)) <= 0, 'no overflow on the free diagnostic at 390px');
+
+  // The operator authors and delivers the release in the browser: passkey enrollment and assertion with a virtual
+  // authenticator, the structured release, the PDF upload and the delivery of both outputs.
+  const op = await signedIn('operator@example.com', { width: 1280, height: 900 });
+  const cdp = await op.context().newCDPSession(op);
+  await cdp.send('WebAuthn.enable');
+  await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
+  await go(op, '#ops');
+  await op.fill('#pk-code', OPERATOR_CODE);
+  await op.click('#pk-enroll button[type="submit"]');
+  await op.waitForSelector('[data-pk="go"]');
+  await op.click('[data-pk="go"]');
+  await op.waitForSelector('h3:text("Paid and pending orders")');
+  await go(op, `#ops/${paidOrder}`);
+  await op.click(`a[href="#ops/planner/${paidOrder}"]`);
+  await op.waitForSelector('#opr-rel');
+  await op.click('#opr-rel');
+  await op.waitForSelector('#opr-form');
+  await op.fill('[data-sec="summary"] textarea', 'Supply runs are a candidate after the lift constraint is measured.');
+  await op.selectOption('[data-sec="recommendation"] select', 'prepare');
+  await op.fill('[data-sec="recommendation_rationale"] textarea', 'Shared lifts and door timing must be measured first.');
+  const entry = async (section, values) => {
+    await op.click(`[data-opr-add="${section}"]`);
+    const e = op.locator(`[data-sec="${section}"] .opr-entry`).last();
+    for (const [k, v] of Object.entries(values)) {
+      const el = e.locator(`[data-f="${k}"]`).first();
+      if ((await el.evaluate((x) => x.tagName)) === 'SELECT') await el.selectOption(v); else await el.fill(v);
+    }
+  };
+  await entry('priorities', { task: 'Deliver supply carts to wards', priority: 'high', rationale: 'Most staff hours.' });
+  await entry('alternatives', { title: 'Autonomous delivery cart', approach: 'amr', provider: 'Example Mobile Robots (fictional)' });
+  await entry('actions', { title: 'Measure lift waiting times for two weeks', owner_label: 'General services lead', due_on: '2027-02-20' });
+  await op.fill('[data-sec="provider_scope_note"] textarea', 'Provider options deferred by written agreement until the lift study is done.');
+  await op.waitForFunction(() => /Draft saved/.test(document.getElementById('opr-save')?.textContent || ''), null, { timeout: 10000 });
+  check(/Done: Every required section is complete/.test(await op.textContent('#opr-check')), 'the operator checklist shows a complete release');
+  const pdf = Buffer.from('%PDF-1.4\n% synthetic browser check\n%%EOF\n');
+  await op.setInputFiles('#opr-pdf-file', { name: 'diagnostic-check.pdf', mimeType: 'application/pdf', buffer: pdf });
+  await op.waitForFunction(() => /Attached: diagnostic-check\.pdf/.test(document.body.textContent), null, { timeout: 10000 });
+  await op.fill('#opr-note', 'PDF emailed to the buyer (local check).');
+  await op.click('#opr-deliver');
+  await op.waitForFunction(() => /Issued and delivered/.test(document.getElementById('db-panel').textContent), null, { timeout: 10000 });
+  const delivered = await (await ctx.call('GET', `/v1/planner/cases/${buyer.caseId}`, { token: buyer.session })).json();
+  check(delivered.planner.status === 'active' && delivered.items.some((i) => i.origin === 'professional' && i.data.title === 'Measure lift waiting times for two weeks' && i.due_on === '2027-02-20'), 'the browser delivery opens the buyer\'s Planner with the professional records');
+  check((await (await ctx.call('GET', `/v1/reports/orders/${paidOrder}`, { token: buyer.session })).json()).order.status === 'delivered', 'the order is recorded as delivered');
+
+  // The owner pays the approved diagnostic from the Diagnostic tab: the checkout request carries the real request id.
+  {
+    const freeOwner = (await ctx.db.prepare("SELECT id FROM accounts WHERE email = 'free@example.com'").first()).id;
+    await go(freePage, `#planner/${free.caseId}/diagnostic`);
+    const ack = freePage.locator('#pl-diag-submit input[name="ack"]');
+    if (await ack.count()) { await ack.check(); await freePage.click('#pl-diag-submit button[type="submit"]'); await freePage.waitForFunction(() => /Submitted for our review/.test(document.getElementById('db-panel').textContent)); }
+    const request = await ctx.db.prepare("SELECT id, revision, status FROM report_requests WHERE account_id = ? AND case_id = ?").bind(freeOwner, free.caseId).first();
+    check(request?.status === 'submitted', 'the diagnostic is submitted from the case');
+    // The analyst approves in the operator queue of the browser (passkey session from the operator check above).
+    await go(op, `#ops/requests/${request.id}`);
+    await op.check('#review-sufficient');
+    await op.click('[data-review="approve"]');
+    await op.waitForFunction(() => /Review saved/.test(document.getElementById('status')?.textContent || ''));
+    check((await ctx.db.prepare('SELECT status FROM report_requests WHERE id = ?').bind(request.id).first()).status === 'approved', 'the analyst approves the submitted revision in the operator queue');
+    await freePage.route('https://checkout.stripe.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Synthetic checkout</title>' }));
+    await go(freePage, `#planner/${free.caseId}`);
+    await go(freePage, `#planner/${free.caseId}/diagnostic`);
+    await freePage.waitForSelector('#pl-diag-pay');
+    const [req, res] = await Promise.all([
+      freePage.waitForRequest((r) => r.url().endsWith('/v1/reports/orders') && r.method() === 'POST'),
+      freePage.waitForResponse((r) => r.url().endsWith('/v1/reports/orders') && r.request().method() === 'POST'),
+      freePage.click('#pl-diag-pay'),
+    ]);
+    check(JSON.parse(req.postData()).request_id === request.id, 'the Pay button posts the real request id');
+    await freePage.waitForURL(/checkout\.stripe\.com/);
+    check(res.status() === 200, 'the checkout for the approved diagnostic opens (200, then the synthetic Stripe page)');
+  }
+
+  // Agent access from the Export tab: a key without a subscription, read access granted and revoked through the UI, and
+  // MCP answering accordingly.
+  {
+    const key = (await (await ctx.call('POST', '/v1/api-keys', { token: A.session, body: { label: 'planning agent' } })).json()).api_key;
+    check(typeof key === 'string', 'a Planner owner without a subscription creates an API key');
+    const mcp = (method, params) => ctx.call('POST', '/mcp', { token: key, body: { jsonrpc: '2.0', id: 1, method, params }, headers: { accept: 'application/json, text/event-stream' } });
+    const toolNames = async () => ((await (await mcp('tools/list', {})).json()).result?.tools ?? []).map((t) => t.name);
+    check(!(await toolNames()).includes('get_deployment_plan'), 'without a grant the key has no plan tools');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await go(page, `#planner/${A.caseId}/export`);
+    await page.waitForSelector('#pl-grant select[name="key"]');
+    await page.click('#pl-grant button[type="submit"]');
+    await page.waitForSelector('#pl-grants [data-revoke]');
+    check(/read access since/.test(await page.textContent('#pl-grants')), 'the grant is listed in the Export tab');
+    check((await toolNames()).includes('get_deployment_plan'), 'with the grant the key lists the plan tools');
+    const plan = await (await mcp('tools/call', { name: 'get_deployment_plan', arguments: { case_id: A.caseId } })).json();
+    check(JSON.parse(plan.result?.content?.[0]?.text ?? '{}').case?.id === A.caseId, 'get_deployment_plan reads the granted case');
+    await page.click('#pl-grants [data-revoke]');
+    await page.waitForFunction(() => /No agent has access to this case/.test(document.getElementById('pl-grants')?.textContent || ''));
+    check(!(await toolNames()).includes('get_deployment_plan'), 'after revoking in the UI the key has no plan tools');
+    check((await ctx.call('GET', `/v1/planner/cases/${A.caseId}`, { token: key })).status === 404, 'after revoking the key cannot read the case');
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
+check(errors.length === 0, `no script errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+const failed = results.filter(([ok]) => !ok);
+console.log(`Planner browser check: ${results.length - failed.length}/${results.length} passed.`);
+process.exit(failed.length ? 1 : 0);

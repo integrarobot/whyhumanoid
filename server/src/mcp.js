@@ -2,7 +2,9 @@
 // (@modelcontextprotocol/sdk, Streamable HTTP transport for web-standard runtimes, stateless, JSON responses).
 // Same credentials (an agent API key or a session as a Bearer token), same entitlement check, same public/paid field
 // boundary and same fair-use limits as the HTTP API: a tool never returns what the matching API route would not.
-// Read-only tools only. No custom report data, accounts, orders or operational tables are reachable.
+// Read-only tools only. No custom report data, accounts, orders or operational tables are reachable, except the
+// Deployment Planner cases an API key was explicitly granted (planner:read, per case, revocable): for such a key only,
+// get_deployment_plan and get_deployment_plan_gaps read those cases. A key without a grant sees neither tool.
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
@@ -22,6 +24,8 @@ import { OTHER_ROBOTS_PATH, readPublicOtherRobots } from './other-robots/public.
 import { OFFERS_PATH, readPublicOffers } from './offers/public.js';
 import { OfferInputError, COMPARE_SIZE, FIND_LIMIT, CHANGES_LIMIT, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
 import { MODALITIES, OFFER_STATUS, PARTY_ROLES } from './offers/contract.js';
+import { caseView, readableCase } from './planner/service.js';
+import { agentPlan, planGaps } from './planner/export.js';
 
 // Published snapshots of the categories that are not database tables (free, public files of the site).
 export const ATLASES = Object.freeze({
@@ -53,7 +57,7 @@ export const MAX_REQUEST_BODY_BYTES = 64 * 1024;
 export const READ_ONLY_ANNOTATIONS = Object.freeze({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
 const readOnly = (title) => ({ title, annotations: { title, ...READ_ONLY_ANNOTATIONS } });
 
-export async function handleMcp(request, { db, now, authed, isEntitledAccount, fetchPublic, config }) {
+export async function handleMcp(request, { db, now, authed, isEntitledAccount, plannerCases = async () => [], fetchPublic, config }) {
   // A missing credential is a visitor (public values only); a wrong, revoked or expired one is refused.
   const hasCredential = request.headers.has('authorization');
   const account = hasCredential ? await authed(request, now) : null;
@@ -236,6 +240,27 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
     description: 'Whether this connection has an active data subscription, and the fair-use limits.',
     inputSchema: {},
   }, async () => text({ authenticated: Boolean(account), credential: account?.kind ?? null, subscription_active: entitled, limits: USAGE_LIMITS, manage: `${config.appUrl}#account`, support: SUPPORT_EMAIL }));
+
+  // Deployment Planner (2 Dec 2026): only for an API key with at least one active planner:read grant. Each call checks
+  // the grant again, so a revocation applies to the next call.
+  const granted = await plannerCases(account);
+  if (granted.length) {
+    const PLAN_ANNOTATIONS = { ...READ_ONLY_ANNOTATIONS, idempotentHint: true };
+    const planCase = async (caseId) => {
+      try { return await caseView(db, await readableCase(db, account, caseId), now); } catch (e) { if (e instanceof HttpError && e.status === 404) return null; throw e; }
+    };
+    const caseInput = { case_id: z.string().regex(/^case_[A-Za-z0-9_-]{6,64}$/).describe(`Deployment Planner case id granted to this key: ${granted.join(', ')}`) };
+    server.registerTool('get_deployment_plan', {
+      title: 'Read a deployment plan', annotations: { title: 'Read a deployment plan', ...PLAN_ANNOTATIONS },
+      description: 'A private Deployment Planner case this API key was granted (planner:read): context, tasks, requirements, actions, milestones, options, assumptions, scenarios, pilot, decisions, review needs and recent changes. Owner records are the company\'s working plan, not professionally reviewed; declared progress is as entered. Read-only.',
+      inputSchema: caseInput,
+    }, async ({ case_id: id }) => { const v = await planCase(id); return v ? text(agentPlan(v)) : { ...text({ error: 'case_not_found' }), isError: true }; });
+    server.registerTool('get_deployment_plan_gaps', {
+      title: 'Gaps in a deployment plan', annotations: { title: 'Gaps in a deployment plan', ...PLAN_ANNOTATIONS },
+      description: 'What a granted Deployment Planner case does not establish yet: requirement unknowns and conflicts, open questions, blocked or overdue actions, missing owners or dates, options without cost values, assumptions to check, scenario outputs that are not estimable, an incomplete pilot and review needs. Never a score. Read-only.',
+      inputSchema: caseInput,
+    }, async ({ case_id: id }) => { const v = await planCase(id); return v ? text(planGaps(v)) : { ...text({ error: 'case_not_found' }), isError: true }; });
+  }
 
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MAX_REQUEST_BODY_BYTES });
   await server.connect(transport);

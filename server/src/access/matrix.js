@@ -134,7 +134,7 @@ export const DATASET_ACCESS = Object.freeze({
 // server/src/orders/services.js; until it is true the site says "Not available to order yet". The ids are kept from
 // 23 Nov 2026 (stable anchors).
 export const SERVICES = Object.freeze(REPORT_SERVICES.map((s) => Object.freeze({
-  id: s.id, category: s.category, name: s.name, summary: s.summary,
+  id: s.id, category: s.category, name: s.name, summary: s.summary, ...(s.delivery ? { delivery: s.delivery } : {}),
   price: 'US$1,000', status: REPORTS_LIVE_OPEN ? 'available' : 'not_available', included_in_subscription: false, orderable: REPORTS_LIVE_OPEN,
 })));
 

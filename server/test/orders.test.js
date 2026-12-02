@@ -220,8 +220,10 @@ test('privacy: another account can neither read nor edit nor submit an order; re
 
 test('operator queue: operators only (not subscribers); brief, work state, delivery record, outbox retries', async () => {
   const ctx = await setup({ adminToken: 'admin-fixture-token' });
-  const { orderId, session } = await paidOrder(ctx);
-  await ctx.call('POST', `/v1/reports/orders/${orderId}/submit`, { token: session, body: { answers: completeAnswers(INTEGRATION) } });
+  // The PDF-only delivery record is for the diversification report (and the thesis); the integration diagnostic is
+  // delivered through the Planner release (test/planner-delivery.test.js).
+  const { orderId, session } = await paidOrder(ctx, { service: DIVERSIFICATION });
+  await ctx.call('POST', `/v1/reports/orders/${orderId}/submit`, { token: session, body: { answers: completeAnswers(DIVERSIFICATION) } });
   assert.equal((await ctx.call('GET', '/v1/ops/orders')).status, 401);
   assert.equal((await ctx.call('GET', '/v1/ops/orders', { token: session })).status, 403, 'the buyer is not an operator');
   const op = await operatorSignIn(ctx);

@@ -701,7 +701,8 @@ const subscriptionCta = (what) => `<p class="cta"><a href="/subscribe/">${esc(wh
 function serviceHtml(id) {
   const sv = SERVICES.find((x) => x.id === id);
   if (!sv) return '';
-  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p><p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? '<p class="cta"><a href="/app/#reports">Order this report →</a></p>' : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
+  const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>; start by describing your context and tasks there, free.</p>` : '';
+  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? '<p class="cta"><a href="/app/#reports">Order this report →</a></p>' : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
   return `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
@@ -1362,6 +1363,30 @@ function evidencePage() {
     head: `<link rel="stylesheet" href="/assets/evidence.css?v=${assetVersion('assets/evidence.css')}">`, tail: `<script src="/assets/evidence.js?v=${assetVersion('assets/evidence.js')}" defer></script>` });
 }
 
+// Deployment Planner (2 Dec 2026): a plain public explanation of the private planning workspace in the app.
+function plannerPage() {
+  const body = `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, 'Deployment Planner']])}
+<article class="entity">
+<p class="kicker">Private workspace</p>
+<h1>Deployment Planner</h1>
+<p class="lede">Plan a robot deployment for your company in one private place: the work, the requirements, the options and costs, the actions and the first pilot, kept up to date by your team.</p>
+<section><h2>Start free</h2><p>Sign in and create a case for any project, in any sector, whether or not you already use robots. Describe the operating context, the tasks you are considering (what is done today, what counts as an accepted result, how often and how much it varies) and the requirements, with their source, evidence and what is still unknown. Unknown values are fine: they limit a conclusion, never the use of the tool. You can write in English or Spanish.</p></section>
+<section><h2>With the Robot integration diagnostic</h2><p>The case is also the information the <a href="/deployments/#report-humanoid-adoption-assessment">Robot integration diagnostic</a> starts from, with no second form. We review whether it is sufficient before any payment, and the approved scope is fixed when you pay. Delivery is a private PDF report together with your private Planner, populated from the same professional release: priorities and rationale, alternatives with their sources, provider options, required preparation, economics based on your inputs, and a first pilot proposal. ${esc(BEFORE_PAYMENT)} No data subscription is needed.</p></section>
+<section><h2>What you manage</h2><ul>
+<li>Actions and milestones, with a responsible role, due dates, status and priority, in list, board and timeline views; filter what is late or blocked.</li>
+<li>Options and quotes, assumptions with their basis, and economic scenarios calculated with the same model as the <a href="/deployments/#economics">deployment economics calculator</a>.</li>
+<li>The pilot: scope, measures, provisional targets, acceptance, review and stop criteria, and the progress your team declares.</li>
+<li>Decisions and a dated history of changes, with the issued diagnosis kept as it was and compared with your current plan.</li>
+<li>Exports: a print view, spreadsheets of requirements and actions, and the whole plan as JSON.</li>
+</ul></section>
+<section><h2>What it is not</h2><p>The Planner records your plan; it does not control robots or contact suppliers. Progress you record is as declared, not telemetry or an acceptance certificate. Scenarios are based on your inputs, not measured returns. Options are not ranked or scored, and public catalogue evidence is not a guarantee at your site. Editing the plan does not start a new professional review.</p></section>
+<section><h2>Private by design</h2><p>Cases are visible only to your account. Nothing of a case is published, kept in your browser's storage or shared with other accounts. Your agents can read a case only through read-only access you grant to one of your API keys, for that case, and you can revoke it at any time (<a href="/agents/">agent setup</a>).</p></section>
+<p class="cta"><a href="/app/#planner">Open the Deployment Planner →</a></p>
+<p class="meta">Questions: <a href="/contact/">contact us</a>.</p>
+</article>`;
+  return page({ title: 'Deployment Planner · Why Humanoid?', description: 'A private workspace to plan a robot deployment: tasks, requirements, options and costs, actions and the first pilot. Free to start; populated by the Robot integration diagnostic.', path: '/deployment-planner/', body, section: 'deployments' });
+}
+
 function contactPage() {
   return page({ title: 'Contact Javier · Why Humanoid?', description: 'Send Javier Martín at Integrarobot a question, correction or project enquiry.', path: '/contact/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Contact']])}\n${contactBody(API_ORIGIN)}`,
     head: `<link rel="stylesheet" href="/assets/contact.css?v=${assetVersion('assets/contact.css')}">\n`,
@@ -1531,7 +1556,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model))];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model))];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -1621,6 +1646,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('subscribe/index.html', subscribePage(model));
   files.set('agents/index.html', agentsPage());
   files.set('evidence/index.html', evidencePage());
+  files.set('deployment-planner/index.html', plannerPage());
   files.set('agents/demo/index.html', demoPage());
   files.set('privacy/index.html', privacyPage());
   files.set('about/index.html', aboutPage());

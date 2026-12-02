@@ -48,6 +48,9 @@ import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
+import { plannerRoutes } from './planner/routes.js';
+import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
+import { runPlannerSchema, validPlannerSchemaRequest } from './planner/schema.js';
 
 const MAX_API_KEYS = 5;
 
@@ -476,7 +479,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/api-keys$/,
       async (request, now) => {
-        const account = await requireAccess(request, now);
+        // A data subscription, or an active Deployment Planner right (keys for read-only planner:read grants of a case;
+        // such a key reads the catalogue only at its public values, like any credential without a subscription).
+        const account = await requireAuth(request, now);
+        if (!hasAccess(await getEntitlement(db, account.accountId), now) && !(await hasActivePlanner(db, account.accountId, now))) throw new HttpError(403, 'subscription_required');
         if (account.kind !== 'session') throw new HttpError(403, 'session_required');
         const active = await db
           .prepare("SELECT COUNT(*) AS n FROM credentials WHERE account_id = ? AND kind = 'api_key' AND revoked_at IS NULL")
@@ -592,6 +598,21 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
+    // Schema-only operation for the Deployment Planner (2 Dec 2026, server/src/planner/schema.js): the hardcoded statements
+    // of migration 0010, on the import's authentication. The body is exactly { "operation": "schema-0010" } with an
+    // optional boolean "dry_run"; anything else is refused. A dry run only reads.
+    [
+      'POST',
+      /^\/v1\/admin\/schema\/deployment-planner$/,
+      async (request, now) => {
+        await requireImportAuth(request, now);
+        const body = await readJson(request, 2_000);
+        if (!validPlannerSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+        const receipt = await runPlannerSchema(db, { dryRun: body.dry_run === true, now });
+        return privateJson(receipt.ok ? 200 : 500, receipt);
+      },
+    ],
+
     // ---- Agent API keys (sessions only): create (above), list, revoke. The key itself is shown once at creation;
     // a key is identified afterwards by the first 12 characters of its hash.
     [
@@ -635,7 +656,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
               ...s, price: terms.display, currency: terms.currency.toUpperCase(), unit_amount: terms.unitAmount,
               included_in_subscription: false, subscription_required: false,
               before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : BEFORE_PAYMENT,
-              limits: thesis ? INVESTMENT_THESIS_LIMITS : REPORT_LIMITS,
+              limits: thesis ? INVESTMENT_THESIS_LIMITS : (s.delivery ?? REPORT_LIMITS),
               intake_first: !thesis,
               intake_available: !thesis && intakeReady({config, mailer}),
               checkout_available: thesis && reportCheckoutState({ config, gateway, mailer, service: s.id }) === 'ready' && Boolean(config.reportPriceIds?.[s.id]),
@@ -794,12 +815,15 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['GET', /^\/v1\/ops\/mfa\/passkeys$/, async (request, now) => privateJson(200, { passkeys: await mfa.list(await operatorIdentity(request, now), now) })],
     ['POST', /^\/v1\/ops\/mfa\/passkeys\/([A-Za-z0-9_-]{16,512})\/remove$/, async (request, now, match) => privateJson(200, await mfa.remove(await operatorIdentity(request, now), match[1], now))],
 
+    // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
+    ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
+
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
     // and fair-use limits as the HTTP API. Read-only tools.
     [
       'POST',
       /^\/mcp$/,
-      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), isEntitledAccount: async (account) => Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now)), fetchPublic, config }),
+      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), isEntitledAccount: async (account) => Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now)), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config }),
     ],
     [
       'GET',
@@ -840,7 +864,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       }
       response = await route[2](request, now, url.pathname.match(route[1]), url);
     } catch (error) {
-      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.code === 'login_rate_limited' ? { detail: 'Too many sign-in requests from this network. Try again later.', support: SUPPORT_EMAIL } : error.status === 429 && !['contact_rate_limited', 'newsletter_rate_limited'].includes(error.code) ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
+      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.body && typeof error.body === 'object' ? error.body : {}), ...(error.code === 'login_rate_limited' ? { detail: 'Too many sign-in requests from this network. Try again later.', support: SUPPORT_EMAIL } : error.status === 429 && !['contact_rate_limited', 'newsletter_rate_limited'].includes(error.code) ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
       else {
         log.error?.('unhandled error', error);
         response = json(500, { error: 'internal_error' });
