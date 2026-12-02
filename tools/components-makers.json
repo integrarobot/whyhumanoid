@@ -543,6 +543,69 @@
     "role": "Manufacturer",
     "url": "https://www.pollen-robotics.com/"
    }
+  ],
+  "CMP-PWR-004": [
+   {
+    "name": "Grepow",
+    "role": "Manufacturer",
+    "url": "https://www.grepow.com/robotics/humanoid-robot.html"
+   }
+  ],
+  "CMP-PWR-005": [
+   {
+    "name": "Grepow",
+    "role": "Manufacturer",
+    "url": "https://www.grepow.com/robotics/humanoid-robot.html"
+   }
+  ],
+  "CMP-PWR-006": [
+   {
+    "name": "Grepow",
+    "role": "Manufacturer",
+    "url": "https://www.grepow.com/robotics/humanoid-robot.html"
+   }
+  ],
+  "CMP-PWR-007": [
+   {
+    "name": "RRC power solutions",
+    "role": "Manufacturer",
+    "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/RRC2054"
+   }
+  ],
+  "CMP-PWR-008": [
+   {
+    "name": "RRC power solutions",
+    "role": "Manufacturer",
+    "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/RRC2054-2"
+   }
+  ],
+  "CMP-PWR-009": [
+   {
+    "name": "RRC power solutions",
+    "role": "Manufacturer",
+    "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/POWERBLOQ%20400"
+   }
+  ],
+  "CMP-PWR-010": [
+   {
+    "name": "Saft",
+    "role": "Manufacturer",
+    "url": "https://saft4u.saft.com/en/download_file/e7fbd69b-da0c-41ae-930f-4e5d6a001c04/English"
+   }
+  ],
+  "CMP-PWR-011": [
+   {
+    "name": "Amprius Technologies",
+    "role": "Manufacturer",
+    "url": "https://amprius.com/products/sa03/"
+   }
+  ],
+  "CMP-PWR-012": [
+   {
+    "name": "Samsung SDI",
+    "role": "Developer",
+    "url": "https://news.samsungsdi.com/global/articleView?seq=453"
+   }
   ]
  },
  "related": [

@@ -357,6 +357,7 @@
   <url><loc>https://whyhumanoid.com/companies/amc-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/amerevo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/amphenol/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/amprius-technologies/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ams/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/analog-devices/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/angel-robotics/</loc></url>
@@ -530,6 +531,7 @@
   <url><loc>https://whyhumanoid.com/companies/glroad/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/gmo-ai-and-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/goblin/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/grepow/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/guangdong-huayan-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/topstar/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/guanggu-dongzhi/</loc></url>
@@ -803,10 +805,13 @@
   <url><loc>https://whyhumanoid.com/companies/rollvis-sa/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/roper-technologies/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/rovimatica/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/rrc-power-solutions/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/rte/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ruway/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/saft/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/saic-gm/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/samsara/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/samsung-sdi/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/sanctuary-ai/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/santec-holdings/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/sap/</loc></url>
@@ -1581,6 +1586,15 @@
   <url><loc>https://whyhumanoid.com/components/cmp-cmu-004/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-act-004/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-act-005/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-004/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-005/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-006/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-007/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-008/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-009/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-010/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-011/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-012/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-008/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/agility-digit-gxo-spanx/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/agility-digit-schaeffler-cheraw/</loc></url>
