@@ -184,7 +184,9 @@ export function newsArticleLd(it, e, headline) {
 // Every editorial page: path (repository-relative file) -> HTML. page, crumbs, assetVersion and redirect (the moved-page
 // template) come from tools/build-pages.mjs.
 // While the sections are not live (switch off, or before the embargo date in Europe/Madrid) every page is noindex.
-export function editorialPages(store, { page, crumbs, assetVersion, redirect = null, today = madridToday() }) {
+// newsTop ({ html, head }, tools/daily-preview-view.mjs) puts the daily briefing preview at the top of /news/ only,
+// before the archive; without it the pages are exactly as before.
+export function editorialPages(store, { page, crumbs, assetVersion, redirect = null, today = madridToday(), newsTop = null }) {
   const noindex = !isLive(store.config, today);
   const years = yearsOf(store.config);
   const editions = readyEditions(store);
@@ -209,14 +211,15 @@ export function editorialPages(store, { page, crumbs, assetVersion, redirect = n
     const list = year ? groups.filter((e) => e.published_on.startsWith(String(year))) : groups;
     const shown = isNews ? list.filter((e) => e.items.length) : list;
     const title = isNews ? 'Robotics and physical AI news' : 'Blog';
+    const top = isNews && !year ? newsTop : null;
     const body = `${year ? crumbs([[`/${section}/`, isNews ? 'News' : 'Blog'], [null, String(year)]]) : ''}<p class="kicker">${isNews ? 'News' : 'Blog'}</p>
 <h1>${esc(year ? `${title}, ${year}` : title)}</h1>
 <p class="lede">${esc(isNews ? NEWS_LEDE : BLOG_LEDE)}</p>
-${yearNav(years, section, year)}
+${top ? `${top.html}\n` : ''}${yearNav(years, section, year)}
 ${shown.length ? `${searchForm(isNews ? 'Search the news' : 'Search the blog')}\n${isNews ? itemGroups(shown) : editionCards(shown)}` : NONE(isNews ? 'news items' : 'blog articles')}`;
     const path = year ? yearPath(section, year) : `/${section}/`;
     const description = year ? yearDescription(isNews, year, shown) : (isNews ? NEWS_LEDE : BLOG_LEDE);
-    return page({ title: `${year ? `${title}, ${year}` : title} · Why Humanoid?`, description, path, body, noindex, head: head(), tail });
+    return page({ title: `${year ? `${title}, ${year}` : title} · Why Humanoid?`, description, path, body, noindex, head: `${head()}${top?.head ?? ''}`, tail });
   };
   for (const section of ['blog', 'news']) {
     files.set(`${section}/index.html`, listPage(section, null));

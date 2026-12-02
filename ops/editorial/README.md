@@ -310,6 +310,28 @@ The weekly feed changes data only and never this display.
   aliases. `tools/editorial-history.json` records the 787 historical item ids with the SHA-256 of their published text;
   the tests check that they keep their addresses and texts, while the feed adds items without any count to update.
 
+## Daily briefing preview (Javier, 2 Dec 2026)
+
+`/news/` opens, after its heading and lede and before the archive, with **The daily briefing · An email preview**: a
+visual mockup of how a daily Why Humanoid? email could look. It is a pilot edition whose 18 stories (19 sources) are
+grouped into one illustrative day, labelled visibly `Pilot edition · Stories grouped into one illustrative day`.
+
+- Source: the reviewed fixture `editorial/daily-preview.json` (not published: `editorial` is excluded in
+  `_config.yml`). Renderer: `tools/daily-preview-view.mjs`, with its validator (`dailyPreviewProblems`); stylesheet:
+  `assets/daily-preview.css`, scoped to `.dp`, loaded on `/news/` only. `tools/build-pages.mjs` passes it to
+  `editorialPages` as `newsTop`; without it the pages are exactly as before.
+- It carries no date, sends nothing, has no subscription, sign-up, button, recipient or address, and its stories are
+  not archive entries: no item page, no sitemap address, no search entry, no company relation, no export, API or MCP.
+- Layout: a "Jump to news archive" link, the envelope (Subject, Preview), the email (masthead, Robotics & Physical AI
+  Daily, subject, 18 developments · About 6 minutes, greeting, Today at a glance, lead story, five numbered sections:
+  Research & Models, Industry & Products, Funding & Deals, Deployments & Operations, Hardware & Infrastructure, and
+  the reply and forward copy), then the `News archive` heading (`#news-archive`) over the unchanged archive.
+- The copy keeps its source distinctions (company claims, targets, an animal trial, simulation, a proof of concept).
+  A new pilot edition is a new reviewed fixture; the validator refuses a date, another label, a Policy section, a
+  non-https source, a story without a source, images and sign-up or address copy.
+- Tests: `node --no-warnings --test tools/test-daily-preview.mjs` (in CI): fixture, validator, deterministic rendering,
+  and every other editorial page byte for byte unchanged.
+
 Never part of this stream:
 - workbook or Sheets schema changes;
 - subscription, payments or the catalogue;

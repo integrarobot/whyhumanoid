@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "note": "Visual mockup of a possible daily email, shown at the top of /news/ only (Javier, 2 Dec 2026). A pilot edition: its stories are grouped into one illustrative day, so it carries no date. It is not part of the dated News archive, is not exported, sends nothing and has no subscription. Rendered by tools/daily-preview-view.mjs; contract in ops/editorial/README.md, \"Daily briefing preview\".",
+  "label": "Pilot edition · Stories grouped into one illustrative day",
+  "kicker": "Robotics & Physical AI Daily",
+  "edition": "Pilot edition",
+  "reading_time": "About 6 minutes",
+  "subject": "Humanoid AI gets a new benchmark, Volvo trains AEON, and Lute announces $20M",
+  "preview": "Plus: Samsung’s CES plans, Proception’s human-only training data, and new funding for robotic construction.",
+  "greeting": "Good morning. Today’s briefing covers robot learning, factory trials, new hardware and financing, with each development grouped by topic.",
+  "glance": [
+    "**Research:** Language models control a simulated humanoid, with uneven results across tasks.",
+    "**Deployments:** Volvo trains AEON; Siemens and PIA test material feeding.",
+    "**Funding:** Lute announces $20M, Sunrise $40M and TerraFirma $290M."
+  ],
+  "lead": {
+    "heading": "Language models ace navigation, struggle with manipulation",
+    "paragraphs": [
+      "[Artificial Analysis](https://artificialanalysis.ai/articles/aa-robotics-sim) introduces AA-Robotics-Sim, a benchmark giving language models control of a simulated Unitree G1 across ten tasks. Models get five practice episodes per task before evaluation on ten new scenes.",
+      "GPT-6.2 Astra leads with a **71.0 benchmark score**, completing 61 of 100 evaluation episodes. Every tested model scores full marks on navigation, but none completes the laundry task. The benchmark uses NVIDIA Isaac Sim; these results do not establish performance on physical humanoids."
+    ]
+  },
+  "sections": [
+    {
+      "id": "research",
+      "title": "Research & Models",
+      "stories": [
+        "**[Proception](https://www.proception.ai/research/pro-0)** reports **81.7% full success** across three short manipulation tasks with Pro-0, trained on 750 human demonstrations and no on-robot training data. A wearable glove and wrist camera align human demonstrations with the robot. Touch helps refine the recorded hand poses; the deployed policy uses images only."
+      ]
+    },
+    {
+      "id": "industry",
+      "title": "Industry & Products",
+      "stories": [
+        "**[XPENG](https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174)** unveils its Turing Physical AI architecture and IRON humanoid, with 76 degrees of freedom and more than 1,500 tactile sensing points. Store-assistant training is scheduled for Q1 2027, with public release targeted for Q2. Both dates remain company targets.",
+        "**[Samsung](https://biz.chosun.com/en/en-it/2026/11/24/K5Y3J6CFYFBGHC4X6L4VJ7BNK4)** plans to unveil its first internally developed humanoid at CES 2027, according to ChosunBiz. The report describes hands with 20 motors each and a development unit focused on dexterous manipulation. Precise assembly is an intended application, not an established production result.",
+        "**[UBTECH](https://x.com/UBTECHRobotics/status/2127055351891759342)** previews its next-generation Walker S3 industrial humanoid, describing it as lighter, faster and stronger. The announcement promises further details without quantifying those improvements in the post.",
+        "**[Verne Robotics](https://vernerobotics.com/ardan)** introduces Ardan, a two-arm robot for business workflows. Its launch material presents electrical-panel assembly, packaged-goods handling and lab-tray preparation. Verne describes training from demonstrations recorded with wearable data-capture equipment, followed by testing against the customer’s requirements."
+      ]
+    },
+    {
+      "id": "funding",
+      "title": "Funding & Deals",
+      "stories": [
+        "**[SoftBank](https://www.therobotreport.com/softbank-acquires-marc-raiberts-robotics-and-ai-institute/)** has completed its acquisition of Marc Raibert’s Robotics and AI Institute from Hyundai Motor Group, The Robot Report reports. Financial terms were not disclosed. The institute researches mobility, manipulation, perception and intelligence.",
+        "**[IntelliProve](https://thenextweb.com/news/intelliprove-2-7m-seed-face-scan-humanoid-robots)** raises **€2.7M in seed funding**, led by Miles Ahead, for camera-based health sensing. The company is pursuing humanoid integrations and further certification. It says it works with robotics partners but has not named them.",
+        "**[Qualia](https://x.com/Fabian13Kerj/status/2127309938662027460)** announces **$9M** for its robot-data understanding platform. The company analyzes robot recordings to help teams inspect and select training data, and says it leads five tasks across three public robot-video benchmarks. Those comparisons are company-reported.",
+        "**[Tesla](https://teslahubs.com/es/blogs/tips/tesla-seeks-approval-to-acquire-german-machine-tool-maker-emag)** has filed for German competition approval to acquire assets from machine-tool maker EMAG. The filing concerns an asset purchase, not a completed acquisition. EMAG supplies equipment used to manufacture precision parts, including components for humanoid drive systems.",
+        "**[Abstract](https://x.com/quantbagel/status/2125650766438523377)** announces **$2.5M from HF0** for cloud inference for robots. Its founder claims a 30 ms round trip and access to eight robot models through one API, including π0.5 and MolmoAct2. That latency is a provider claim.",
+        "**[Lute](https://www.lute.one/news/seed)** announces **$20M across seed and pre-seed funding** for tactile robot models. Its Lute-0 model combines vision and touch. The company reports matching or beating π0.5 on an internal retail-task evaluation; the comparison is not an independent benchmark.",
+        "**[Sunrise Robotics](https://atomico.com/insights/our-investment-in-sunrise-robotics-building-intelligent-robots-for-the-factory-floor)** announces an Atomico-led **[$40M Series A](https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe)** combining equity and debt. The company builds dual-arm manufacturing cells trained in simulated versions of customer workstations. Funding will support deployments, hiring and expansion beyond electronics manufacturing.",
+        "**[TerraFirma](https://x.com/TerraFirma_Inc/status/2127804347408933288)** raises a **$290M Series B at a $2.9B valuation**, led by Felicis. The robotic-construction company says it has deployed more than 80 machines and completed or started more than 18 contracts across three continents. Those operating figures are company-reported."
+      ]
+    },
+    {
+      "id": "deployments",
+      "title": "Deployments & Operations",
+      "stories": [
+        "**[Volvo Cars and Hexagon](https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/)** are training and validating AEON robots at Volvo’s Ghent plant in Belgium. A broader factory pilot is planned for the first half of 2027, with production use targeted from mid-year. The current phase is training and validation.",
+        "**[Neuromeka](https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live)** says its humanoid platform assisted a live-animal thyroidectomy trial led by Pusan National University Yangsan Hospital. The robot prepared instruments in response to the surgeon’s voice commands. This was an animal research trial, not surgery on a human patient.",
+        "**[PIA Automation and Siemens](https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/)** are testing AGIBOT’s I-Bot 2.0 at Siemens’ Amberg plant, feeding parts into a relay-production line. The proof of concept prioritizes stability, with six minutes currently allowed per full cycle. Direct connection to line controls is still a next step."
+      ]
+    },
+    {
+      "id": "hardware",
+      "title": "Hardware & Infrastructure",
+      "stories": [
+        "**[NEURA Robotics](https://neura-robotics.com/neura-robotics-aragon-government-costa-group-physical-ai/)** signs a memorandum with Aragón’s government and Costa Group for a robot-training hub and Physical AI testing zone. The project envisages investment in the tens of millions of euros and targets a mid-2027 opening. Testing in public areas would require the relevant permissions."
+      ]
+    }
+  ],
+  "closing": "**Was this briefing useful?** Reply with the development you want us to follow next. Know someone tracking robotics closely? Forward them this edition."
+}

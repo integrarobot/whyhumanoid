@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
 <link rel="stylesheet" href="/assets/editorial.css?v=e0a82c896a">
+<link rel="stylesheet" href="/assets/daily-preview.css?v=f7ab53bfde">
 </head>
 <body>
 <header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
@@ -35,6 +36,80 @@
 <p class="kicker">News</p>
 <h1>Robotics and physical AI news</h1>
 <p class="lede">Integrarobot news on robotics and physical AI, in English. Each roundup keeps its original order and links to its sources.</p>
+<section class="dp" id="daily-briefing" aria-labelledby="dp-h">
+<div class="dp-intro">
+<p class="dp-eyebrow">The daily briefing</p>
+<h2 id="dp-h">An email preview</h2>
+<p class="dp-label">Pilot edition · Stories grouped into one illustrative day</p>
+<p class="dp-about">How a daily Why Humanoid? email could look, with 18 real developments and their sources. It is a design preview: nothing is sent, there is no subscription, and these stories are not part of the dated archive below.</p>
+<p class="dp-skip"><a href="#news-archive">Jump to news archive</a></p>
+</div>
+<div class="dp-frame">
+<dl class="dp-envelope">
+<div><dt>Subject</dt><dd>Humanoid AI gets a new benchmark, Volvo trains AEON, and Lute announces $20M</dd></div>
+<div><dt>Preview</dt><dd>Plus: Samsung’s CES plans, Proception’s human-only training data, and new funding for robotic construction.</dd></div>
+</dl>
+<article class="dp-mail" aria-labelledby="dp-subject">
+<header class="dp-mast"><img src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="28" height="28" alt=""><span class="dp-word">Why Humanoid?</span><span class="dp-ed">Pilot edition</span></header>
+<p class="dp-kicker">Robotics &amp; Physical AI Daily</p>
+<h3 class="dp-subject" id="dp-subject">Humanoid AI gets a new benchmark, Volvo trains AEON, and Lute announces $20M</h3>
+<p class="dp-meta"><span>18 developments</span><span>About 6 minutes</span></p>
+<p class="dp-greet">Good morning. Today’s briefing covers robot learning, factory trials, new hardware and financing, with each development grouped by topic.</p>
+<section class="dp-glance" aria-labelledby="dp-glance-h">
+<h4 id="dp-glance-h">Today at a glance</h4>
+<ul><li><strong>Research:</strong> Language models control a simulated humanoid, with uneven results across tasks.</li><li><strong>Deployments:</strong> Volvo trains AEON; Siemens and PIA test material feeding.</li><li><strong>Funding:</strong> Lute announces $20M, Sunrise $40M and TerraFirma $290M.</li></ul>
+</section>
+<section class="dp-lead" aria-labelledby="dp-lead-h">
+<p class="dp-num">Lead story</p>
+<h4 id="dp-lead-h">Language models ace navigation, struggle with manipulation</h4>
+<p><a href="https://artificialanalysis.ai/articles/aa-robotics-sim" rel="noopener noreferrer">Artificial Analysis</a> introduces AA-Robotics-Sim, a benchmark giving language models control of a simulated Unitree G1 across ten tasks. Models get five practice episodes per task before evaluation on ten new scenes.</p>
+<p>GPT-6.2 Astra leads with a <strong>71.0 benchmark score</strong>, completing 61 of 100 evaluation episodes. Every tested model scores full marks on navigation, but none completes the laundry task. The benchmark uses NVIDIA Isaac Sim; these results do not establish performance on physical humanoids.</p>
+</section>
+<section class="dp-sec" aria-labelledby="dp-sec-research">
+<p class="dp-num">01 · 1 development</p>
+<h4 id="dp-sec-research">Research &amp; Models</h4>
+<p class="dp-row"><a href="https://www.proception.ai/research/pro-0" rel="noopener noreferrer"><strong>Proception</strong></a> reports <strong>81.7% full success</strong> across three short manipulation tasks with Pro-0, trained on 750 human demonstrations and no on-robot training data. A wearable glove and wrist camera align human demonstrations with the robot. Touch helps refine the recorded hand poses; the deployed policy uses images only.</p>
+</section>
+<section class="dp-sec" aria-labelledby="dp-sec-industry">
+<p class="dp-num">02 · 4 developments</p>
+<h4 id="dp-sec-industry">Industry &amp; Products</h4>
+<p class="dp-row"><a href="https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174" rel="noopener noreferrer"><strong>XPENG</strong></a> unveils its Turing Physical AI architecture and IRON humanoid, with 76 degrees of freedom and more than 1,500 tactile sensing points. Store-assistant training is scheduled for Q1 2027, with public release targeted for Q2. Both dates remain company targets.</p>
+<p class="dp-row"><a href="https://biz.chosun.com/en/en-it/2026/11/24/K5Y3J6CFYFBGHC4X6L4VJ7BNK4" rel="noopener noreferrer"><strong>Samsung</strong></a> plans to unveil its first internally developed humanoid at CES 2027, according to ChosunBiz. The report describes hands with 20 motors each and a development unit focused on dexterous manipulation. Precise assembly is an intended application, not an established production result.</p>
+<p class="dp-row"><a href="https://x.com/UBTECHRobotics/status/2127055351891759342" rel="noopener noreferrer"><strong>UBTECH</strong></a> previews its next-generation Walker S3 industrial humanoid, describing it as lighter, faster and stronger. The announcement promises further details without quantifying those improvements in the post.</p>
+<p class="dp-row"><a href="https://vernerobotics.com/ardan" rel="noopener noreferrer"><strong>Verne Robotics</strong></a> introduces Ardan, a two-arm robot for business workflows. Its launch material presents electrical-panel assembly, packaged-goods handling and lab-tray preparation. Verne describes training from demonstrations recorded with wearable data-capture equipment, followed by testing against the customer’s requirements.</p>
+</section>
+<section class="dp-sec" aria-labelledby="dp-sec-funding">
+<p class="dp-num">03 · 8 developments</p>
+<h4 id="dp-sec-funding">Funding &amp; Deals</h4>
+<p class="dp-row"><a href="https://www.therobotreport.com/softbank-acquires-marc-raiberts-robotics-and-ai-institute/" rel="noopener noreferrer"><strong>SoftBank</strong></a> has completed its acquisition of Marc Raibert’s Robotics and AI Institute from Hyundai Motor Group, The Robot Report reports. Financial terms were not disclosed. The institute researches mobility, manipulation, perception and intelligence.</p>
+<p class="dp-row"><a href="https://thenextweb.com/news/intelliprove-2-7m-seed-face-scan-humanoid-robots" rel="noopener noreferrer"><strong>IntelliProve</strong></a> raises <strong>€2.7M in seed funding</strong>, led by Miles Ahead, for camera-based health sensing. The company is pursuing humanoid integrations and further certification. It says it works with robotics partners but has not named them.</p>
+<p class="dp-row"><a href="https://x.com/Fabian13Kerj/status/2127309938662027460" rel="noopener noreferrer"><strong>Qualia</strong></a> announces <strong>$9M</strong> for its robot-data understanding platform. The company analyzes robot recordings to help teams inspect and select training data, and says it leads five tasks across three public robot-video benchmarks. Those comparisons are company-reported.</p>
+<p class="dp-row"><a href="https://teslahubs.com/es/blogs/tips/tesla-seeks-approval-to-acquire-german-machine-tool-maker-emag" rel="noopener noreferrer"><strong>Tesla</strong></a> has filed for German competition approval to acquire assets from machine-tool maker EMAG. The filing concerns an asset purchase, not a completed acquisition. EMAG supplies equipment used to manufacture precision parts, including components for humanoid drive systems.</p>
+<p class="dp-row"><a href="https://x.com/quantbagel/status/2125650766438523377" rel="noopener noreferrer"><strong>Abstract</strong></a> announces <strong>$2.5M from HF0</strong> for cloud inference for robots. Its founder claims a 30 ms round trip and access to eight robot models through one API, including π0.5 and MolmoAct2. That latency is a provider claim.</p>
+<p class="dp-row"><a href="https://www.lute.one/news/seed" rel="noopener noreferrer"><strong>Lute</strong></a> announces <strong>$20M across seed and pre-seed funding</strong> for tactile robot models. Its Lute-0 model combines vision and touch. The company reports matching or beating π0.5 on an internal retail-task evaluation; the comparison is not an independent benchmark.</p>
+<p class="dp-row"><a href="https://atomico.com/insights/our-investment-in-sunrise-robotics-building-intelligent-robots-for-the-factory-floor" rel="noopener noreferrer"><strong>Sunrise Robotics</strong></a> announces an Atomico-led <a href="https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe" rel="noopener noreferrer"><strong>$40M Series A</strong></a> combining equity and debt. The company builds dual-arm manufacturing cells trained in simulated versions of customer workstations. Funding will support deployments, hiring and expansion beyond electronics manufacturing.</p>
+<p class="dp-row"><a href="https://x.com/TerraFirma_Inc/status/2127804347408933288" rel="noopener noreferrer"><strong>TerraFirma</strong></a> raises a <strong>$290M Series B at a $2.9B valuation</strong>, led by Felicis. The robotic-construction company says it has deployed more than 80 machines and completed or started more than 18 contracts across three continents. Those operating figures are company-reported.</p>
+</section>
+<section class="dp-sec" aria-labelledby="dp-sec-deployments">
+<p class="dp-num">04 · 3 developments</p>
+<h4 id="dp-sec-deployments">Deployments &amp; Operations</h4>
+<p class="dp-row"><a href="https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/" rel="noopener noreferrer"><strong>Volvo Cars and Hexagon</strong></a> are training and validating AEON robots at Volvo’s Ghent plant in Belgium. A broader factory pilot is planned for the first half of 2027, with production use targeted from mid-year. The current phase is training and validation.</p>
+<p class="dp-row"><a href="https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live" rel="noopener noreferrer"><strong>Neuromeka</strong></a> says its humanoid platform assisted a live-animal thyroidectomy trial led by Pusan National University Yangsan Hospital. The robot prepared instruments in response to the surgeon’s voice commands. This was an animal research trial, not surgery on a human patient.</p>
+<p class="dp-row"><a href="https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/" rel="noopener noreferrer"><strong>PIA Automation and Siemens</strong></a> are testing AGIBOT’s I-Bot 2.0 at Siemens’ Amberg plant, feeding parts into a relay-production line. The proof of concept prioritizes stability, with six minutes currently allowed per full cycle. Direct connection to line controls is still a next step.</p>
+</section>
+<section class="dp-sec" aria-labelledby="dp-sec-hardware">
+<p class="dp-num">05 · 1 development</p>
+<h4 id="dp-sec-hardware">Hardware &amp; Infrastructure</h4>
+<p class="dp-row"><a href="https://neura-robotics.com/neura-robotics-aragon-government-costa-group-physical-ai/" rel="noopener noreferrer"><strong>NEURA Robotics</strong></a> signs a memorandum with Aragón’s government and Costa Group for a robot-training hub and Physical AI testing zone. The project envisages investment in the tens of millions of euros and targets a mid-2027 opening. Testing in public areas would require the relevant permissions.</p>
+</section>
+<footer class="dp-foot">
+<p><strong>Was this briefing useful?</strong> Reply with the development you want us to follow next. Know someone tracking robotics closely? Forward them this edition.</p>
+<p class="dp-sign"><img src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="18" height="18" alt=""><span>Why Humanoid? · Robotics &amp; Physical AI Daily · Pilot edition</span></p>
+</footer>
+</article>
+</div>
+</section>
+<h2 class="dp-archive" id="news-archive">News archive</h2>
 <nav class="jump" aria-label="Years"><a href="/news/2025/">2025</a><a href="/news/2026/">2026</a></nav>
 <form class="ed-search" role="search" hidden onsubmit="return false"><label for="ed-q">Search the news</label><input id="ed-q" type="search" autocomplete="off"><p class="ed-count" aria-live="polite"></p></form>
 <section class="ed-month" data-ed-group><h3 id="m-2026-11">November 2026</h3>
