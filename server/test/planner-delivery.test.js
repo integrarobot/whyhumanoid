@@ -272,3 +272,46 @@ test('a draft changed between the checks and the delivery transaction leaves eve
   assert.equal(done.history.filter((e) => e.kind === 'release_delivered').length, 1);
   assert.equal((await orderRow(ctx, orderId)).status, 'delivered');
 });
+
+test('two operators creating the case of the same order at once: one case, one right, one set of tasks; the loser gets the winner', async () => {
+  for (const path of ['legacy', 'request']) {
+    const ctx = await setup();
+    const op = (await operatorSignIn(ctx)).session;
+    const buyer = await signIn(ctx, `race-${path}@example.com`);
+    let orderId;
+    if (path === 'legacy') {
+      orderId = 'ord_legacy_race';
+      await ctx.db.prepare(`INSERT INTO report_orders (id, account_id, service, status, mode, price_id, amount, currency, created_at, paid_at, submitted_json, submitted_at, due_at, delivered_at, delivery_note, updated_at)
+          VALUES (?, ?, 'humanoid-adoption-assessment', 'delivered', 'test', 'price_report_integration_fixture', 100000, 'usd', ?, ?, ?, ?, ?, ?, 'PDF emailed (historical record)', ?)`)
+        .bind(orderId, buyer.accountId, T0 - 9e5, T0 - 9e5, JSON.stringify({ company_name: 'Race Co (fictional)', tasks: ['Check stock levels'] }), T0 - 8e5, T0 - 7e5, T0 - 7e5, T0 - 7e5).run();
+    } else {
+      const { intakeQuestionnaireFor } = await import('../src/orders/questionnaire.js');
+      const answers = Object.fromEntries(intakeQuestionnaireFor('humanoid-adoption-assessment').fields.filter((f) => f.required).map((f) => [f.id, f.kind === 'ack' ? true : f.kind === 'select' ? f.options[0][0] : f.kind === 'tasks' ? ['Check stock levels'] : 'Unknown']));
+      const req = (await (await ctx.call('POST', '/v1/reports/requests', { token: buyer.session, body: { service: 'humanoid-adoption-assessment' } })).json()).request;
+      await ctx.call('POST', `/v1/reports/requests/${req.id}/submit`, { token: buyer.session, body: { answers } });
+      await ops(ctx, op, 'POST', `/v1/ops/requests/${req.id}/review`, { action: 'approve', sufficient: true, revision: 1 });
+      orderId = (await (await ctx.call('POST', '/v1/reports/orders', { token: buyer.session, body: { service: 'humanoid-adoption-assessment', request_id: req.id } })).json()).order_id;
+      const s = [...ctx.reportSessions.values()][0];
+      await sendWebhook(ctx, { id: 'evt_race', object: 'event', type: 'checkout.session.completed', created: T0, livemode: false, data: { object: { ...s, status: 'complete', payment_status: 'paid', payment_intent: 'pi_r' } } });
+    }
+    // The second operator's request runs just before the first one's transaction.
+    const batch = ctx.db.batch.bind(ctx.db);
+    let inner = null, armed = true;
+    ctx.db.batch = async (statements) => {
+      if (armed) { armed = false; inner = await ops(ctx, op, 'POST', `/v1/ops/planner/orders/${orderId}/case`, {}); }
+      return batch(statements);
+    };
+    const outer = await ops(ctx, op, 'POST', `/v1/ops/planner/orders/${orderId}/case`, {});
+    ctx.db.batch = batch;
+    assert.equal(inner.status, 201, path);
+    const winner = (await inner.json()).case_id;
+    assert.equal(outer.status, 409, path);
+    assert.deepEqual(await outer.json(), { error: 'case_exists', case_id: winner });
+    const count = async (sql, ...a) => Number((await ctx.db.prepare(sql).bind(...a).first()).n);
+    assert.equal(await count('SELECT COUNT(*) AS n FROM planner_cases WHERE account_id = ?', buyer.accountId), 1, path);
+    assert.equal(await count('SELECT COUNT(*) AS n FROM planner_entitlements WHERE order_id = ? AND case_id = ?', orderId, winner), 1);
+    assert.equal(await count("SELECT COUNT(*) AS n FROM planner_items WHERE kind = 'task'"), 1);
+    assert.equal(await count("SELECT COUNT(*) AS n FROM planner_events WHERE kind = 'case_created'"), 1);
+    if (path === 'request') assert.equal((await ctx.db.prepare('SELECT case_id FROM report_requests').first()).case_id, winner);
+  }
+});

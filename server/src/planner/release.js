@@ -182,20 +182,31 @@ export async function createCaseForOrder(db, orderId, operator, now) {
   const source = order.status === 'delivered' ? 'migration' : 'diagnostic_order';
   const tasks = Array.isArray(answers.tasks) ? answers.tasks.map((t) => String(t).trim()).filter(Boolean).slice(0, 3) : [];
   const name = `${String(answers.company_name || 'Company').slice(0, 120)}: robot integration plan`;
+  // One transaction under an order guard: the case is inserted only while the order has no Planner right and its
+  // request no case; the right, the request link, the tasks and the event exist only with this transaction's case. A
+  // concurrent attempt that loses inserts nothing and gets the winner's case.
+  const free = `NOT EXISTS (SELECT 1 FROM planner_entitlements WHERE order_id = ?)${request ? ' AND NOT EXISTS (SELECT 1 FROM report_requests WHERE id = ? AND case_id IS NOT NULL)' : ''}`;
+  const freeArgs = [order.id, ...(request ? [request.id] : [])];
+  const ours = 'EXISTS (SELECT 1 FROM planner_entitlements WHERE order_id = ? AND case_id = ?)';
   await db.batch([
-    db.prepare(`INSERT INTO planner_cases (id, account_id, name, objective, phase, revision, context_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)`)
-      .bind(id, order.account_id, name, String(answers.decision ?? '').slice(0, 4000), source === 'migration' ? 'planning' : 'diagnostic_in_progress', JSON.stringify(ctx), now, now),
+    db.prepare(`INSERT INTO planner_cases (id, account_id, name, objective, phase, revision, context_json, created_at, updated_at) SELECT ?, ?, ?, ?, ?, 1, ?, ?, ? WHERE ${free}`)
+      .bind(id, order.account_id, name, String(answers.decision ?? '').slice(0, 4000), source === 'migration' ? 'planning' : 'diagnostic_in_progress', JSON.stringify(ctx), now, now, ...freeArgs),
+    db.prepare(`INSERT OR IGNORE INTO planner_entitlements (id, case_id, account_id, order_id, source, status, created_at) SELECT ?, ?, ?, ?, ?, 'pending', ? WHERE EXISTS (SELECT 1 FROM planner_cases WHERE id = ?)`)
+      .bind(newId('pe'), id, order.account_id, order.id, source, now, id),
     ...tasks.map((t, i) => {
       const title = t.split('\n')[0].slice(0, 200);
-      return db.prepare("INSERT INTO planner_items (id, case_id, kind, data_json, status, position, origin, created_at, updated_at) VALUES (?, ?, 'task', ?, 'in_scope', ?, 'owner', ?, ?)")
-        .bind(newId('itm'), id, JSON.stringify({ title, ...(t.length > title.length ? { process: t.slice(0, 4000) } : {}) }), i + 1, now, now);
+      return db.prepare(`INSERT INTO planner_items (id, case_id, kind, data_json, status, position, origin, created_at, updated_at) SELECT ?, ?, 'task', ?, 'in_scope', ?, 'owner', ?, ? WHERE ${ours}`)
+        .bind(newId('itm'), id, JSON.stringify({ title, ...(t.length > title.length ? { process: t.slice(0, 4000) } : {}) }), i + 1, now, now, order.id, id);
     }),
-    db.prepare("INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary) VALUES (?, ?, 1, ?, 'operator', 'case_created', ?)")
-      .bind(newId('evt'), id, now, `Case created from the information submitted for diagnostic order ${order.id}`),
-    ...(request ? [db.prepare('UPDATE report_requests SET case_id = ? WHERE id = ? AND case_id IS NULL').bind(id, request.id)] : []),
-    db.prepare(`INSERT OR IGNORE INTO planner_entitlements (id, case_id, account_id, order_id, source, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)`)
-      .bind(newId('pe'), id, order.account_id, order.id, source, now),
+    db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary) SELECT ?, ?, 1, ?, 'operator', 'case_created', ? WHERE ${ours}`)
+      .bind(newId('evt'), id, now, `Case created from the information submitted for diagnostic order ${order.id}`, order.id, id),
+    ...(request ? [db.prepare(`UPDATE report_requests SET case_id = ? WHERE id = ? AND case_id IS NULL AND ${ours}`).bind(id, request.id, order.id, id)] : []),
   ]);
+  const won = await db.prepare('SELECT case_id FROM planner_entitlements WHERE order_id = ?').bind(order.id).first();
+  if (won?.case_id !== id) {
+    const existing = won?.case_id ?? (request ? (await db.prepare('SELECT case_id FROM report_requests WHERE id = ?').bind(request.id).first())?.case_id : null);
+    throw Object.assign(new HttpError(409, 'case_exists'), { body: { case_id: existing ?? null } });
+  }
   return { case_id: id, source };
 }
 
