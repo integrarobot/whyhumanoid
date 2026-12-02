@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261202-0921-other-robots-sexta-tanda",
+  "tarea": "Enriquecer diez fichas mínimas de Other Robots con fuentes verificadas, coordinar con Claude y comprobar publicación",
+  "origen": "Javier, encargo en el chat de Codex del 2026-12-02",
+  "fecha": "2026-12-02T09:21:02+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; investigación, maestro y verificación independiente por Codex",
+  "cambios": [
+    "Diez fichas enriquecidas: Acrobot Workshop Bot, Reasonable Outdoor Mobile Robot, Bumperbot, T-Top, Andino, Arduinobot, openDog V3, Pogobot, Stack-chan y Stanford Doggo.",
+    "Diez modelos añadidos, de 114 a 124 en la instantánea de esta entrega; 70 vínculos y las otras colecciones preservados. Se reutilizan las diez URL canónicas existentes sin duplicados.",
+    "Fuentes primarias, capacidades atribuidas, requisitos y límites publicados. Doggo conserva el aviso de fin de soporte; se separan sus especificaciones de Pupper v3, y el firmware comunitario de Stack-chan del de fábrica. No se adoptan costes o puntuaciones de Robotheca."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Stanford Doggo",
+      "url": "https://whyhumanoid.com/other-robots/stanford-doggo/"
+    },
+    {
+      "etiqueta": "Stack-chan",
+      "url": "https://whyhumanoid.com/other-robots/stack-chan/"
+    },
+    {
+      "etiqueta": "Publicación de Claude",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/414"
+    }
+  ],
+  "despliegue": [
+    "PR414 head c3e294c0f6d5d3e6935e16d56ba530e7d454c282, CI requerida 46838469869 correcta; fusión normal 564220577238e280be5f26c3a965ee844bf01076.",
+    "Pages 46839340443 y CI main 46839344455 correctos, ambos al primer intento, igual que la CI del PR. No requirió despliegue de Worker.",
+    "Producción verificada independientemente: 555 URL, diez textos/metadatos exactos, 142 controles de navegador y 18 HTTP/MCP correctos."
+  ],
+  "verificaciones": [
+    "Maestro: seis tablas releídas con paridad exacta; 220 celdas literales nuevas y diez enlaces oficiales propios. Filas anteriores, formatos, tabla y desplegable nativo preservados. Comprobación mediante metadatos, sin inspección del renderizado de Google Sheets.",
+    "Los 18 archivos del PR coinciden byte a byte con el candidato independiente. Se preservan las otras 545 fichas heredadas y 84 páginas previas de modelos; sitemap y permalinks intactos.",
+    "726 controles estáticos, 142 de Chrome y 33 pruebas de catálogo/SEO/CSP correctos; guardias del head exacto sin problemas en 3168 HTML y 6517 archivos rastreados.",
+    "555/555 URL públicas con HTTP200, canónica propia, un H1 e indexabilidad; diez textos/metadatos idénticos al head aceptado. Chrome a 390/1366 px y sin JavaScript: 142/142 controles, fuentes legibles y sin desbordamiento.",
+    "18/18 controles con HTTP y SDK oficial MCP; instantáneas web/API/MCP idénticas a la fuente aceptada, content SHA256 59837fc2be498c31c20d152f29942fe3ccc0043fed64a6e133ba31c50c9f9fdd."
+  ],
+  "pendientes": [
+    "Quedan otras fichas mínimas por investigar. Los precios y descripciones históricos no se revalidan automáticamente; no se ensaya hardware ni se mide mejora de posiciones SEO."
+  ],
+  "siguiente_accion": "Tanda terminada. Continuar con otro lote cuando Javier lo solicite, manteniendo identidad, fuentes y verificación de publicación."
+}
