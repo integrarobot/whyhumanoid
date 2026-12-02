@@ -1,0 +1,66 @@
+{
+  "id": "WH-20261202-0911-ofertas-comerciales-agentes",
+  "tarea": "Crear cuatro tablas nativas y un primer lote contrastado de ofertas para comparar compra, RaaS y servicios robotizados, integrarlo con Claude en web/API/MCP y verificar producción.",
+  "origen": "Javier, encargo explícito de 2026-12-02.",
+  "fecha": "2026-12-02T09:11:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude (implementación y publicación web) y Codex (maestro, coordinación, revisión, Worker y verificación).",
+  "cambios": [
+    "Creadas las tablas Commercial Offers, Offer Charges, Offer Responsibilities y Offer Evidence: 13 ofertas de ocho proveedores, 26 conceptos de coste, 81 responsabilidades y 195 registros de evidencia; 5.779 celdas relecturadas sin diferencias.",
+    "Lote inicial: cinco compras, cuatro RaaS, un alquiler y tres servicios; tareas distintas, cobertura y operación según fuentes, importes desconocidos sin convertirlos en cero.",
+    "Publicadas /offers/ y 13 fichas permanentes, filtros, comparación y enlaces desde Deployments y modelos relacionados; corrección de rejilla de escritorio y etiquetas legibles.",
+    "API y MCP comparten find_offers, get_offer, compare_offers y offer_changes; atlas público y cuatro comandos CLI.",
+    "Comparación distingue cargos del proveedor de costes retenidos por el cliente, incluso excluidos del paquete; coste total del cliente no modelado, sin ganador ni totales falsos.",
+    "Registrada primera publicación real en las 13 ofertas, 2026-12-02T07:44:58Z, y paso a published: 26 celdas cambiadas, 5.753 intactas. Recibo inicial conservado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ofertas comerciales",
+      "url": "https://whyhumanoid.com/offers/"
+    },
+    {
+      "etiqueta": "API de ofertas",
+      "url": "https://whyhumanoid.com/v1/offers"
+    },
+    {
+      "etiqueta": "Atlas de ofertas",
+      "url": "https://whyhumanoid.com/v1/atlases/commercial-offers"
+    },
+    {
+      "etiqueta": "MCP oficial",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/mcp"
+    },
+    {
+      "etiqueta": "Integración inicial PR407",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/407"
+    },
+    {
+      "etiqueta": "Publicación y costes PR412",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/412"
+    },
+    {
+      "etiqueta": "Maquetación PR413",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/413"
+    }
+  ],
+  "despliegue": [
+    "PR407 fusionado c88e6b1101e175961e8674b3caa052c1ff6ce2fa; CI46833646500, Pages46834514090 y main CI46834515249 correctos al primer intento.",
+    "PR412 fusionado d4c69a4e3631cca15c08817e68bc25c47fcf576c; CI46835705989, Pages46836511109 y main CI46836512841 correctos al primer intento.",
+    "PR413 fusionado 15a1e4123d301d469a55d4308ee7e92822d61b5c; CI46837194524 correcta al segundo intento tras fallo de arranque de Chrome en el primero (infraestructura, sin bypass); Pages 46838379514 y main CI 46838382257 correctos, intentos 1/1.",
+    "Worker final TEST deff976d-0b3f-44be-825e-162ba382b3f1 y producción 06d6a6c9-db12-4e59-90b7-aa578a3e2aeb, fuente b698e88690034d78ebf27e8bcfcaf4a00227a8df. Configuración, bindings, secretos, runtime y horarios conservados; no migración ni cobro real."
+  ],
+  "verificaciones": [
+    "401/401 pruebas de regresión de servidor, ofertas, CLI/MCP y CSP; guardias de publicación y CSP sin problemas.",
+    "1.209/1.209 controles independientes finales en local, TEST real y producción: cuatro colecciones exactas, 13 fichas/195 evidencias, 78 pares sin totales inventados, paridad HTTP/MCP con cliente oficial y 13 eventos de primera publicación.",
+    "Navegador a 360/1.440 px con/sin JavaScript, filtros y comparación sin IDs técnicos visibles; capturas inspeccionadas.",
+    "130/130 controles de maquetación de las 13 fichas en local y producción: etiqueta/valor en escritorio, apilado en móvil y sin desbordamiento de página.",
+    "Hash público/API/MCP final idéntico al maestro: cb9d45bcb9a1539f5c7ba2d85b4241ea891d883b2c51cc847d8691b5bff48229.",
+    "Native readback y XLSX coinciden en 5.779 celdas antes de publicación; relectura posterior acredita solo los 26 cambios autorizados de metadatos."
+  ],
+  "pendientes": [
+    "La investigación no encontró una tarifa numérica pública completa en este lote; importes y presupuestos específicos permanecen desconocidos. No se ofrece TCO ni recomendación económica completa.",
+    "El servidor MCP oficial publica once herramientas y está verificado; el conector precargado en el chat conserva seis definiciones anteriores. No se acredita actualización de ese catálogo del cliente."
+  ],
+  "siguiente_accion": "Mantener las cuatro tablas desde el maestro y el flujo de exportación existente; futuras tarifas/condiciones requieren fuente, fecha y versión. No ampliar permisos ni cambiar precios por esta entrega. Javier confirma recepción cuando corresponda."
+}
