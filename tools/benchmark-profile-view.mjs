@@ -89,6 +89,19 @@ export function profileModel(atlas, spec) {
   if (rest.length) sections.push({ label: capabilities.length ? 'Other tasks' : null, rows: rest });
 
   const outcomes = spec.outcomes ? { success: group(spec.outcomes.success_group, 'outcome successes'), incident: group(spec.outcomes.incident_group, 'outcome incidents') } : null;
+  const featured = spec.featured ? {
+    ...spec.featured,
+    success: results.find((r) => r.id === spec.featured.success_id),
+    progress: results.find((r) => r.id === spec.featured.progress_id),
+  } : null;
+  if (featured) {
+    const { success, progress } = featured;
+    const key = success && configKey(success);
+    if (success?.unit !== 'episodes' || success.value == null || !success.n_evals || progress?.value == null
+      || !tasks.some((t) => t.success?.map.get(key) === success && t.score?.map.get(key) === progress)) {
+      p(`profile ${spec.slug}: featured success and progress must select the same task and configuration in the matrix`);
+    }
+  }
 
   // Columns: every configuration with an observation in the selected groups, ordered by the headline score (one
   // comparability group, higher first by the source's direction); configurations without a headline value go last.
@@ -99,7 +112,7 @@ export function profileModel(atlas, spec) {
   const order = (c) => { const r = hs?.map.get(c.key); return r?.value == null ? -Infinity : hs.first.direction === 'lower' ? -r.value : r.value; };
   const columns = [...configs.values()].sort((a, z) => order(z) - order(a));
   const used = new Set(selected.flatMap((s) => s.rows.map((r) => r.id)));
-  return { problems, bm, spec, results, headline, tasks, sections, outcomes, columns, gaps, used };
+  return { problems, bm, spec, results, headline, tasks, sections, outcomes, columns, gaps, used, featured };
 }
 
 // ---------- rendering ----------
@@ -128,9 +141,12 @@ const sourcesOf = (rows) => {
 
 function protocolSection(m) {
   const { bm, spec, headline } = m;
-  const points = (spec.protocol?.points ?? []).map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.text)} <span class="bp-cite">Source: <a href="${esc(bm.source_url ?? bm.url)}" rel="noopener noreferrer">${esc(host(bm.source_url ?? bm.url))}</a>, ${esc(x.source_locator)}</span></dd></div>`).join('');
+  const points = (spec.protocol?.points ?? []).map((x) => {
+    const source = x.source_url ?? bm.source_url ?? bm.url;
+    return `<div><dt>${esc(x.label)}</dt><dd>${esc(x.text)} <span class="bp-cite">Source: <a href="${esc(source)}" rel="noopener noreferrer">${esc(host(source))}</a>, ${esc(x.source_locator)}</span></dd></div>`;
+  }).join('');
   const dated = m.results.filter((r) => r.result_date);
-  const runDates = dated.length ? `${dated.length} of ${m.results.length} observations carry a result date from their source.` : `Not disclosed: none of the ${m.results.length} observations carries a run date from the source.${bm.public_date ? ` ${longDate(bm.public_date)} is when the results were announced, not when the episodes were run.` : ''}`;
+  const runDates = spec.protocol?.run_dates ?? (dated.length ? `${dated.length} of ${m.results.length} observations carry a result date from their source.` : `Not disclosed: none of the ${m.results.length} observations carries a run date from the source.${bm.public_date ? ` ${longDate(bm.public_date)} is when the results were announced, not when the episodes were run.` : ''}`);
   const top = headline?.score && m.columns[0] ? m.columns[0] : null;
   const topScore = top ? headline.score.map.get(top.key) : null;
   const topSuccess = top && headline.success ? headline.success.map.get(top.key) : null;
@@ -146,7 +162,7 @@ function protocolSection(m) {
   }).join('') : '';
   return `<section class="bp-sec" id="protocol" aria-labelledby="h-protocol">
 <h2 id="h-protocol">Protocol</h2>
-<p class="bp-sim"><b>Environment.</b> ${esc(bm.environment ?? 'Environment not recorded')} · ${esc(bm.embodiment ?? 'Embodiment not recorded')}.${bm.setting === 'sim' ? ' Results describe this simulated stack; they are not measurements of a physical robot.' : ''}</p>
+<p class="bp-sim"><b>Environment.</b> ${esc(bm.environment ?? 'Environment not recorded')} · ${esc(spec.protocol?.embodiment ?? bm.embodiment ?? 'Embodiment not recorded')}.${bm.setting === 'sim' ? ' Results describe this simulated stack; they are not measurements of a physical robot.' : ''}</p>
 <dl class="bp-points">${points}</dl>
 <dl class="kv bp-dates">
 <dt>Announced</dt><dd>${bm.public_date ? `${esc(longDate(bm.public_date))} (${esc(String(bm.public_date_meaning ?? '').replace(/_/g, ' '))}), <a href="${esc(bm.public_date_source_url)}" rel="noopener noreferrer">${esc(host(bm.public_date_source_url))}</a>` : 'Not recorded'}</dd>
@@ -221,7 +237,25 @@ function coverageSection(m) {
   const groups = [...new Set(other.map((r) => r.track ?? r.metric))];
   return `<section class="bp-sec" id="coverage" aria-labelledby="h-coverage">
 <h2 id="h-coverage">Coverage of this profile</h2>
-<p>This page shows ${m.used.size} of the ${m.results.length} ${esc(m.bm.name)} observations in the Atlas.${other.length ? ` The other ${other.length} (${esc(groups.join(', '))}) are on the Atlas <a href="${esc(resultsOf(m.bm))}">results pages</a>.` : ''}${m.gaps.length ? ` Selected but not in the Atlas: ${esc(m.gaps.map((g) => g.group).join(', '))}; shown as “Not reported”.` : ''} Reported values are as published by ${esc(host(m.bm.source_url ?? m.bm.url))}, not replicated by Why Humanoid?.</p>
+<p>This page shows ${m.used.size} of the ${m.results.length} ${esc(m.bm.name)} observations in the Atlas.${other.length ? ` The other ${other.length} (${esc(groups.join(', '))}) are on the Atlas <a href="${esc(resultsOf(m.bm))}">results pages</a>.` : ''}${m.gaps.length ? ` Selected but not in the Atlas: ${esc(m.gaps.map((g) => g.group).join(', '))}; shown as “Not reported”.` : ''} ${m.featured ? 'Each result links to its original source. Why Humanoid? did not rerun these trials.' : `Reported values are as published by ${esc(host(m.bm.source_url ?? m.bm.url))}, not replicated by Why Humanoid?.`}</p>
+</section>`;
+}
+
+function featuredSection(m) {
+  const { featured, spec } = m;
+  if (!featured) return '';
+  const { success, progress } = featured;
+  return `<section class="bp-sec" id="featured-result" aria-labelledby="h-featured-result">
+<h2 id="h-featured-result">${esc(featured.title)}</h2>
+<p>${esc(success.model)} · ${esc(success.embodiment)} · ${esc(success.model_configuration)}</p>
+<div class="bp-cards">
+<div class="bp-card"><p class="bp-k">${esc(success.metric)}</p><p class="bp-v">${cell(success)}</p><p class="bp-d">${esc(success.uncertainty ?? '')}</p>
+<nav class="bp-toc" aria-label="Featured result evidence"><a href="#protocol">Read the protocol</a><a href="${esc(success.source_url)}" rel="noopener noreferrer">Open official result source</a></nav></div>
+<div class="bp-card"><p class="bp-k">${esc(progress.metric)}</p><p class="bp-v">${scoreValue(progress, spec.score_decimals)}</p><p class="bp-d">Average share of scored steps completed across the ${esc(progress.n_evals)} trials.</p></div>
+</div>
+<p>${esc(success.n_evals - success.value)} of ${esc(success.n_evals)} trials did not complete the task (total trials minus full successes).</p>
+<p>${esc(featured.evidence)}</p>
+<p><a href="${esc(featured.trials_url)}" rel="noopener noreferrer">Open official trial records</a> · <a href="${esc(featured.video_url)}" rel="noopener noreferrer">Watch the organizer’s example</a></p>
 </section>`;
 }
 
@@ -231,8 +265,8 @@ export function renderBenchmarkProfile(atlas, spec) {
   located = atlasCore.locate(atlas);
   const { bm } = m;
   const html = `<p class="kicker">Benchmark profile · ${esc(spec.version ?? bm.name)}<span class="badge">Free</span></p>
-<h1>${esc(bm.name)}</h1>
-<p class="lede">${esc(spec.summary)}</p>
+<h1>${esc(spec.title ?? bm.name)}</h1>
+<p class="lede">${esc(spec.summary)}</p>${m.featured ? `\n${featuredSection(m)}` : ''}
 <p class="note">Source: <a href="${esc(bm.source_url ?? bm.url)}" rel="noopener noreferrer">${esc(bm.name)}, ${esc(host(bm.source_url ?? bm.url))}</a>. Reported results below link to their observations on the <a href="${esc(resultsOf(bm))}">results pages</a> of the Robotics Evaluation Atlas, and derived counts are labelled. Why Humanoid? did not rerun the benchmark. Checked ${esc(longDate(bm.checked_at))}.</p>
 <nav class="bp-toc" aria-label="On this page"><a href="#protocol">Protocol</a>${m.tasks.length ? '<a href="#matrix">Task by model</a>' : ''}${m.outcomes ? '<a href="#outcomes">Outcomes and failures</a>' : ''}<a href="#coverage">Coverage</a><a href="/benchmarks/#${esc(bm.id)}">In the Atlas</a></nav>
 ${protocolSection(m)}

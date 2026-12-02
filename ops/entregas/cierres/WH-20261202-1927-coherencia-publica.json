@@ -1,0 +1,49 @@
+{
+  "id": "WH-20261202-1927-coherencia-publica",
+  "tarea": "Publicar las correcciones de credibilidad y verificar web, API y MCP en producción.",
+  "origen": "Javier, autorización expresa de publicación con comprobaciones locales.",
+  "fecha": "2026-12-02T19:27:30+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Métricas y hashes de una publicación común, con bloqueo de cifras contradictorias y texto editorial interno.",
+    "Deployments agrupado en 140 casos con sus 232 registros desplegables; estado y atribución separados.",
+    "Navegación de 11 categorías y medidas de NEO redondeadas con unidades originales."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Web",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Cambios PR450",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/450"
+    },
+    {
+      "etiqueta": "CI del candidato integrado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46935562979"
+    },
+    {
+      "etiqueta": "Pages publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46939210103"
+    },
+    {
+      "etiqueta": "Manifiesto público",
+      "url": "https://whyhumanoid.com/data/public/release.json"
+    }
+  ],
+  "despliegue": [
+    "PR450 fusionado en fe28e73740d75aacc41962ccfb5496f407867e1d; CI del candidato integrado y Pages correctos.",
+    "Worker de producción 736ad751-9746-44d3-8e6b-d6de4752a730 activo; runtime y bindings conservados.",
+    "Manifiesto de producción idéntico al candidato: SHA-256 51ec35b836d7c302d8191b4dc8cef52406dc703012bae0ebce0e344ae4f926f5."
+  ],
+  "verificaciones": [
+    "427 pruebas de servidor y comprobaciones locales de datos, generación y páginas correctas; CI de GitHub correcto.",
+    "Web en producción: 66 controles correctos en móvil y escritorio, con y sin JavaScript.",
+    "API y MCP oficial en producción: 17 controles correctos; 232 registros conciliados y atlas coherente con la publicación.",
+    "La web y su API se comprobaron por su ruta normal. Para workers.dev se usó otro edge de Cloudflare por un fallo de conectividad de esta conexión, conservando hostname y TLS."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente de esta entrega; las guardias de CI comprobarán las próximas publicaciones."
+}

@@ -8064,7 +8064,8 @@
     "/benchmarks/results/aa-robotics-sim/",
     "/benchmarks/results/aa-robotics-sim/2/",
     "/benchmarks/results/aa-robotics-sim/3/",
-    "/benchmarks/results/aa-robotics-sim/4/"
+    "/benchmarks/results/aa-robotics-sim/4/",
+    "/benchmarks/robocolosseum/"
   ],
   "safety": [
     "/deployments/safety/",

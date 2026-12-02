@@ -18,16 +18,17 @@ const located = atlasCore.locate(atlas);
 const specs = readProfileSpecs();
 const aa = specs.find((s) => s.benchmark_id === 'bm-aa-robotics-sim');
 const PATH = '/benchmarks/aa-robotics-sim/';
+const G1_PATH = '/benchmarks/robocolosseum/';
 const page = () => new JSDOM(file('benchmarks/aa-robotics-sim/index.html')).window.document;
 
 test('the profile spec selects observations and holds no result values', () => {
-  assert.equal(specs.length, 1, 'the public pilot is AA-Robotics-Sim only');
+  assert.equal(specs.length, 2);
   assert.equal(benchmarkProfilePath(aa.slug), PATH);
   const walk = (v, at) => {
     if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${at}[${i}]`));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { assert.ok(!['value', 'n_evals', 'result_id'].includes(k), `${at}.${k}: no result values in the spec`); walk(x, `${at}.${k}`); }
   };
-  walk(aa, 'aa');
+  for (const spec of specs) walk(spec, spec.slug);
   const m = profileModel(atlas, aa);
   assert.deepEqual(m.problems, []);
   assert.deepEqual(m.gaps, []);
@@ -111,11 +112,13 @@ test('the generated page: every number is an Atlas observation of the right grou
 test('integration: the Atlas links the profile, the sitemap and the registry list it, nothing else changed in the Atlas', () => {
   const atlasPage = new JSDOM(file('benchmarks/index.html')).window.document;
   const links = [...atlasPage.querySelectorAll('a.bp-link')];
-  assert.deepEqual(links.map((a) => a.getAttribute('href')), [PATH]);
-  assert.ok(links[0].closest('#bm-aa-robotics-sim'), 'from the AA-Robotics-Sim entry');
+  assert.deepEqual(links.map((a) => a.getAttribute('href')).sort(), [PATH, G1_PATH]);
+  assert.equal(atlasPage.querySelector('#bm-aa-robotics-sim .bp-link').getAttribute('href'), PATH);
+  assert.equal(atlasPage.querySelector('#bm-robocolosseum .bp-link').getAttribute('href'), G1_PATH);
+  assert.equal(atlasPage.querySelector('.bp-featured-link').getAttribute('href'), G1_PATH);
   assert.ok(file('sitemap.xml').includes(`<loc>https://whyhumanoid.com${PATH}</loc>`));
   // The registry holds the profile and, since 1 Dec 2026, the Atlas results pages, nothing else.
-  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks, [PATH, ...atlasCore.resultsPaths(atlas)]);
+  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks.sort(), [PATH, G1_PATH, ...atlasCore.resultsPaths(atlas)].sort());
   // The Atlas keeps its observation views, filters, comparison and deep links; every observation is on a results page.
   assert.ok(atlasPage.querySelectorAll('#obs tbody tr').length > 0);
   for (const id of ['obs-bm', 'cmp-group', 'results', 'compare', 'observations', 'resources']) assert.ok(atlasPage.getElementById(id), id);
@@ -127,6 +130,30 @@ test('integration: the Atlas links the profile, the sitemap and the registry lis
     assert.ok(file(`${path.slice(1)}index.html`).includes(`<tr id="${id}"`), `${href} has its row`);
   }
   for (const a of page().querySelectorAll('a[href^="/benchmarks/results/"]:not([data-res])')) assert.equal(a.getAttribute('href'), '/benchmarks/results/aa-robotics-sim/');
+});
+
+test('RoboColosseum resolves all physical G1 cells and cites the featured result', () => {
+  const spec = specs.find((s) => s.slug === 'robocolosseum');
+  const m = profileModel(atlas, spec);
+  assert.deepEqual(m.problems, []);
+  assert.deepEqual(m.gaps, []);
+  assert.equal(m.tasks.length, 5);
+  assert.equal(m.columns.length, 6);
+  assert.equal(m.used.size, 60);
+  const { success, progress } = m.featured;
+  assert.equal(success.model, 'UnifoLM-WLA-1.0');
+  assert.equal(success.value, 12);
+  assert.equal(success.n_evals, 25);
+  assert.equal(progress.value, 72.8);
+  const page = new JSDOM(file('benchmarks/robocolosseum/index.html')).window.document;
+  assert.match(page.querySelector('#featured-result').textContent, /12\/25/);
+  assert.equal(page.querySelector('#featured-result a[data-res]').getAttribute('href'), `${located[success.id]}#${success.id}`);
+  assert.ok(page.querySelector('#featured-result a[href="#protocol"]'));
+  assert.ok([...page.querySelectorAll('#featured-result a')].some((a) => a.href === success.source_url));
+  assert.ok(file('sitemap.xml').includes(`<loc>https://whyhumanoid.com${G1_PATH}</loc>`));
+  const wrongTask = structuredClone(spec);
+  wrongTask.featured.progress_id = spec.featured.success_id.replace('load-clothes', 'fold-towel').replace(/success$/, 'progress');
+  assert.match(profileModel(atlas, wrongTask).problems.join(), /same task and configuration/);
 });
 
 // ---------- a second, synthetic benchmark through the same template ----------
