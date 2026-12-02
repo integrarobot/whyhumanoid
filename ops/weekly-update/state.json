@@ -192,6 +192,15 @@
       "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
       "file": "ops/weekly-update/runs/2026-12-02.json",
       "close": "WH-20261202-1455-fase1-noticias-02-12"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "phase 2 (native writer and complete master reconciliation)",
+      "subject": "Seven operations, 21 cells written and read back; publication pending",
+      "result": "written",
+      "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
+      "receipt": "ops/weekly-update/receipts/WP-20261202-integrarobot-los-cimientos-write.json",
+      "close": "WH-20261202-1516-maestro-newsletter-escrito-publicacion-p"
     }
   ],
   "handoffs": [
@@ -549,14 +558,35 @@
       "editions": [
         "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 7,
       "cells": 21,
       "private_cells": 0,
       "public_plan_sha256": "06c59ca52fc92569394db5314757456f39c520ca1c2de4b29a827f32769178dd",
       "private_payload": null,
       "basis": "workbook modified 2026-12-02T12:33:51.070Z; preflight 21 cells, 0 conflicts",
-      "notes_for_phase_3": "Deployments rows 232 and 233 (items 16 and 17) were written on 2026-12-02 outside this plan and are not yet published; account for their writer before bundling them. Software slots 5, 13 and 23 are in the first block (group null)."
+      "notes_for_phase_3": "Deployments rows 232 and 233 (items 16 and 17) were written on 2026-12-02 outside this plan and are not yet published; account for their writer before bundling them. Software slots 5, 13 and 23 are in the first block (group null).",
+      "write_receipt": {
+        "file": "ops/weekly-update/receipts/WP-20261202-integrarobot-los-cimientos-write.json",
+        "date": "2026-12-02",
+        "cells_written": 21,
+        "already_written": 0,
+        "conflicts": 0,
+        "planned_cell_readback_differences": 0,
+        "neighbour_cells_checked": 55,
+        "workbook_modified_time_after": "2026-12-02T14:06:10.807Z",
+        "native_table_change": "OtherRobotsCatalog A1:C76 to A1:C79; all other table ranges preserved"
+      },
+      "independent_readback": {
+        "status": "pending_phase_3",
+        "planned_cells_checked": 21,
+        "differences": 0,
+        "strict_previous_export_check": "failed: 1777 off-plan cells in concurrent commercial-offers batch; exact four-table candidate separately reconciled, not silently waived"
+      },
+      "publication_blockers": [
+        "Existing Claude Code session could not be contacted: CUA kernel startup fails on the workspace path interpreted as a filesystem glob. Receipt is queued in Git for phase 3. A later internal-documentation read was rejected by automatic approval review; no application action was executed. Javier explicitly authorized that retry. The authorized read then failed at kernel startup with the same workspace glob configuration error, before any application action. Authorization is granted; do not ask again.",
+        "No existing scoped import covers Other Robots. A full import would remove published CMP-TAC-005, absent from the source; do not remove it or change the import workflow as a newsletter phase. Resolve the publication route separately before importing."
+      ]
     }
   ]
 }

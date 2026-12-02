@@ -1,0 +1,87 @@
+{
+  "plan_id": "WP-20261202-integrarobot-los-cimientos",
+  "main": "88ac387e9108a1707ecdaf8f68f20d2d0ba3b480",
+  "plan_sha256": "06c59ca52fc92569394db5314757456f39c520ca1c2de4b29a827f32769178dd",
+  "written": 21,
+  "already_written": 0,
+  "conflicts": 0,
+  "readback_differences": 0,
+  "neighbor_cells_checked": 55,
+  "issues": [],
+  "tables": [
+    {
+      "title": "Humanoids",
+      "tables": [
+        {
+          "name": "HumanoidsCatalog",
+          "range": {
+            "sheetId": 973484009,
+            "startRowIndex": 0,
+            "endRowIndex": 224,
+            "startColumnIndex": 0,
+            "endColumnIndex": 32
+          }
+        }
+      ]
+    },
+    {
+      "title": "Software",
+      "tables": [
+        {
+          "name": "SoftwareCatalog",
+          "range": {
+            "sheetId": 1417609496,
+            "startRowIndex": 0,
+            "endRowIndex": 140,
+            "startColumnIndex": 0,
+            "endColumnIndex": 3
+          }
+        }
+      ]
+    },
+    {
+      "title": "Other Robots",
+      "tables": [
+        {
+          "name": "OtherRobotsCatalog",
+          "range": {
+            "sheetId": 556385993,
+            "startRowIndex": 0,
+            "endRowIndex": 79,
+            "startColumnIndex": 0,
+            "endColumnIndex": 3
+          }
+        },
+        {
+          "name": "EducationalRobotsCatalog",
+          "range": {
+            "sheetId": 556385993,
+            "startRowIndex": 0,
+            "endRowIndex": 489,
+            "startColumnIndex": 4,
+            "endColumnIndex": 7
+          }
+        }
+      ]
+    }
+  ],
+  "credentials_sharing_identities_changed": false,
+  "new_native_url_links": 6,
+  "modified_time_after": "2026-12-02T14:06:10.807Z",
+  "table_change": "OtherRobotsCatalog A1:C76 extended to A1:C79; other tables unchanged",
+  "native_visual_review": "CUA unavailable; verified native format, links, validation, chips, text runs, notes and table ranges through Sheets API.",
+  "note": "Six new URL strings gained their matching native hyperlinks. No unrelated format, validation, chip, rich-text or note changed.",
+  "full_workbook_readback": {
+    "planned_differences": 0,
+    "outside_plan_cells": 1777,
+    "gate": "failed; concurrent four-tab commercial-offers batch, separately reconciled but not silently waived"
+  },
+  "concurrent_offer_tables_exact": {
+    "Commercial Offers": true,
+    "Offer Charges": true,
+    "Offer Responsibilities": true,
+    "Offer Evidence": true
+  },
+  "publication_status": "pending; source writes verified, no website deployment or D1 import in this run",
+  "no_raw_private_export_in_git": true
+}

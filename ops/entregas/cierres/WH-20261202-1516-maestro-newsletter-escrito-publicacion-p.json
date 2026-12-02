@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261202-1516-maestro-newsletter-escrito-publicacion-p",
+  "tarea": "Conciliar todas las tablas activas del maestro y publicar diferencias válidas; incorporar planes semanales pendientes por el escritor nativo.",
+  "origen": "Tarea diaria de Codex autorizada por Javier; fuente operativa: maestro completo.",
+  "fecha": "2026-12-02T15:16:06+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Escrito WP-20261202-integrarobot-los-cimientos: siete operaciones, 21 celdas públicas, cero conflictos. Altas de Pro-0, Abstract, Lute-0, Ardan, Sunrise Robotics y TerraFirma; disponibilidad y cautelas de IRON actualizadas.",
+    "OtherRobotsCatalog ampliada de A1:C76 a A1:C79; conservadas las otras tablas y la lista educativa paralela.",
+    "Handoff en estado written y recibo saneado versionado; plan y edición no marcados publicados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Plan revisado en main",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/443"
+    },
+    {
+      "etiqueta": "Recibo del escritor",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/receipts/WP-20261202-integrarobot-los-cimientos-write.json"
+    }
+  ],
+  "despliegue": [
+    "No hay importación D1 ni publicación de estos registros en esta ejecución; solo recibo y estado documental."
+  ],
+  "verificaciones": [
+    "40 pestañas visibles inventariadas con cabeceras nativas; cuatro archivos ocultos excluidos. Contraste de las tablas de datos y de los bloques auxiliares con sus contratos, sin convertir fórmulas bursátiles en cambios editoriales.",
+    "Relectura nativa: 21 valores exactos y 55 celdas vecinas conservadas. Seis enlaces nuevos corresponden exactamente a sus URL. Formatos, validación, chips, notas y texto enriquecido conservados; CUA impide revisión visual.",
+    "Preflight posterior: 21 celdas ya escritas, cero pendientes y cero conflictos. SHA-256 del plan sin cambios.",
+    "Control integral con exportación previa: cero diferencias en las 21 celdas, 1777 cambios ajenos en cuatro tablas de ofertas comerciales. Corresponden exactamente al candidato del cuarto lote escrito por otra tarea; la guardia estricta sigue fallando y no se declara superada.",
+    "API/MCP: seis tablas completas, 20850 campos comunes contrastados; tres altas Software, tres Other Robots, tres campos IRON y dos Deployments aún pendientes. Resto de diferencias de Humanoids: tres valoraciones variables. CMP-TAC-005 servido pero ausente del maestro.",
+    "Atlas MCP de Datasets, Benchmarks, Reports e Integrators idénticos a main; 98 tesis idénticas. Simulators, enlaces de Components, enlaces comerciales de robots, hardware, atlas Other Robots y Deployment Updates coinciden con la fuente.",
+    "Diez instantáneas de la web pública leídas con Chrome aislado: HTTP200 y bytes idénticos a main. Confirma la versión publicada anterior, no la incorporación del lote nuevo."
+  ],
+  "pendientes": [
+    "Claude Code no accesible por fallo de inicio del kernel CUA, que interpreta la carpeta como patrón glob. Recibo preparado en Git; no se ha enviado por la UI de Claude. Un reintento de lectura de la documentación interna de CUA fue rechazado por la revisión automática por alcance no verificable; no se ejecutó ninguna acción en Claude. Javier autorizó expresamente ese reintento. La lectura autorizada volvió a fallar antes de abrir Claude por el error de configuración glob del directorio. La autorización está concedida; no se necesita pedirla de nuevo.",
+    "La publicación del lote necesita relectura independiente y una ruta de importación que preserve CMP-TAC-005: Other Robots no tiene alcance acotado vigente; la importación completa lo eliminaría. El contrato semanal impide cambiar el workflow dentro de una fase editorial.",
+    "Dos Deployments ya escritos por otra tarea siguen sin publicar: filas 232 y 233 del maestro (AgiBot–PIA–Siemens Amberg y Neuromeka–PNUYH). Las seis ofertas comerciales concurrentes las publica su tarea propietaria."
+  ],
+  "siguiente_accion": "Claude recoge el recibo de main, reconcilia el lote concurrente y resuelve por separado la ruta de importación; después PR revisado, CI, Pages e importación con cuota y cola recién comprobadas. Codex verifica cada registro en producción."
+}
