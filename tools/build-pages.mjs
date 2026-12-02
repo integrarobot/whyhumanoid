@@ -50,7 +50,7 @@ import { routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
-import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, renderCasesPage, renderMakerModels, renderFamily, renderLanding, renderLegacyRelated, renderModelPage, renderModelProfile, renderModelsDirectory, renderProvidersPage, renderWorkflow } from './other-robots-view.mjs';
+import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, renderCasesPage, renderMakerModels, makerModelsJump, renderFamily, renderLanding, renderLegacyRelated, renderModelPage, renderModelProfile, renderModelsDirectory, renderProvidersPage, renderWorkflow } from './other-robots-view.mjs';
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
 import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
@@ -586,7 +586,7 @@ function companyPage(c, model) {
 <h1>${esc(c.name)}</h1>
 ${c.categories?.length ? `<p class="meta">In ${c.categories.map((id) => { const k = CATEGORIES_BY_ID.get(id); return `<a href="${k.path}">${esc(k.label)}</a>`; }).join(' · ')}</p>` : ''}
 <p class="lede">${esc(summary)}</p>
-${companyNewsJump(news)}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}<div class="co-facts">
+${companyNewsJump(news)}${makerModelsJump(makerModelCount)}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}<div class="co-facts">
 ${keyFacts([
     ...(c.robotList.length ? [['Robots in the catalogue', c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join('<br>')]] : []),
     ...(used.length ? [['Catalogue robots in its records', used.map((x) => { const rb = model.robotById.get(x.robot); return `<a href="${rb.path}">${esc(rb.name)} by ${esc(rb.lab)}</a> <span class="dim">${esc(statusText(x.status))}${x.level === 'family' ? ' · the records name its model line, not this version' : ''}</span>`; }).join('<br>')]] : []),
@@ -615,7 +615,7 @@ ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta
 <section><h2>Sources</h2>${sources.length ? `<ul class="sources">${sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 <p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot ${esc(model.snapshot)}), the public summary of every deployment case (snapshot ${esc(model.projSnapshot)}), the public identity register and the free Investment and Integrators categories${c.integrator ? ` (Integrators snapshot ${esc(String(model.integrators.snapshot ?? '').slice(0, 10))})` : ''}. No corporate data is added.</p>
 </article>`;
-  return page({ head: `${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
+  return page({ head: `${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
 }
 
 // ---------- index pages, redirects, sitemap, 404 ----------

@@ -405,6 +405,16 @@ test('maker association: only a manufacturer provider with one reviewed company 
   assert.deepEqual(ids(mm, '/companies/unitree/'), []);
   assert.equal(mm.makerCompanyOf('OR-M-UNITREE-GO2'), null);
 
+  // Only a documented company link establishes the maker: conceptual or announced links attribute nothing.
+  for (const status of ['conceptual', 'announced']) {
+    const weak = clone();
+    weak.links.find((l) => l.link_id === 'OR-L-UNITREE-MANUFACTURER-PAGE').evidence_status = status;
+    const mw = of(weak);
+    assert.deepEqual(ids(mw, '/companies/unitree/'), [], `${status} link: no models`);
+    assert.equal(mw.makerCompanyOf('OR-M-UNITREE-GO2'), null, `${status} link: no back-link`);
+    assert.deepEqual(ids(mw, '/companies/boston-dynamics/'), ['OR-M-BD-SPOT', 'OR-M-BD-STRETCH'], `${status}: other documented makers unchanged`);
+  }
+
   // Ambiguous: a manufacturer linked to two companies attributes nothing to either.
   const two = clone();
   two.links.push({ ...real.links.find((l) => l.link_id === 'OR-L-UNITREE-MANUFACTURER-PAGE'), link_id: 'OR-L-SYNTH-2', to_id_or_url: '/companies/other/' });
@@ -427,8 +437,10 @@ test('maker association: only a manufacturer provider with one reviewed company 
   // Rendering: canonical model addresses, the maker's own wording, no section without models, no quadruped label.
   const html = renderMakerModels(m, '/companies/unitree/', { humanoids: true });
   for (const x of m.makerModelsOf('/companies/unitree/')) assert.ok(html.includes(`href="${x.path}"`), x.model_id);
-  assert.match(html, /does not mean they work with its humanoids/);
-  assert.match(html, /not stock or delivery/);
+  assert.match(html, /listed separately from this maker's humanoids/);
+  assert.match(html, /contact the manufacturer for a current offer/);
+  assert.doesNotMatch(html, /provider record|reviewed/i, 'no implementation wording for visitors');
+  assert.doesNotMatch(renderMakerModels(m, '/companies/anybotics/'), /humanoids/, 'no humanoid clause for a maker without humanoids');
   // The section adds no morphology label of its own: any such word comes only from a model's recorded version text.
   const own = m.makerModelsOf('/companies/unitree/').reduce((h, x) => h.split(x.version ?? '\u0000').join(''), html);
   assert.doesNotMatch(own, /quadruped|biped/i, 'no morphology label beyond the recorded architecture');
@@ -448,11 +460,13 @@ test('built site: maker sections and reciprocal manufacturer links match the rev
   for (const c of pm.companies) {
     const html = read(`${c.path.slice(1)}index.html`);
     const want = m.makerModelsOf(c.path);
-    const sec = html.match(/<section id="other-robots-from-this-maker">[\s\S]*?<\/section>/)?.[0] ?? null;
+    const sec = html.match(/<section id="other-robots-from-this-maker"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? null;
     assert.equal(Boolean(sec), want.length > 0, `${c.path}: maker section iff reviewed models`);
     if (!sec) continue;
     sections++;
     assert.deepEqual([...sec.matchAll(/<a href="(\/other-robots\/[^"]+)"><b>/g)].map((x) => x[1]), want.map((x) => x.path), `${c.path}: exact models in order`);
+    assert.ok(html.includes(`<p class="co-news-jump"><a href="#other-robots-from-this-maker">Other robots: ${want.length}</a></p>`), `${c.path}: header jump with the count`);
+    assert.ok(html.includes('/assets/other-robots.css?v='), `${c.path}: section styles (scroll margin) loaded`);
   }
   assert.equal(sections, 3, 'Boston Dynamics, Unitree and ANYbotics');
   for (const [c, id] of [['companies/boston-dynamics/', 'bd-spot'], ['companies/unitree/', 'unitree-go2-w'], ['companies/anybotics/', 'anybotics-anymal-x']]) {

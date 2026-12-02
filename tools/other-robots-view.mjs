@@ -88,7 +88,8 @@ export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorN
   // provider's roles include manufacturer, it has exactly one reviewed related_page link to an existing company page,
   // and its platforms name the models by id. Never from a maker name, an integrator's platform list or a website. A
   // model claimed for two different companies is attributed to neither. Humanoid models stay with the Humanoids list.
-  const makerLinks = (pid) => [...new Set(snap.links.filter((l) => l.relation === 'related_page' && l.from_id === pid && /^\/companies\/[a-z0-9-]+\/$/.test(l.to_id_or_url ?? '')).map((l) => l.to_id_or_url))];
+  // Only a documented link counts: a conceptual or merely announced link never establishes who makes a model.
+  const makerLinks = (pid) => [...new Set(snap.links.filter((l) => l.relation === 'related_page' && l.evidence_status === 'documented' && l.from_id === pid && /^\/companies\/[a-z0-9-]+\/$/.test(l.to_id_or_url ?? '')).map((l) => l.to_id_or_url))];
   const claims = new Map();
   for (const p of providers) {
     if (!(p.roles ?? []).includes('manufacturer')) continue;
@@ -441,5 +442,8 @@ export function renderMakerModels(m, companyPath, { humanoids = false } = {}) {
   const xs = m?.makerModelsOf(companyPath) ?? [];
   if (!xs.length) return '';
   const card = (x) => `<li><a href="${esc(x.path)}"><b>${esc(x.name)}</b></a><span>${esc([x.version, x.architecture ? ARCHITECTURES[x.architecture] : null, list(x.families.map((f) => FAMILIES[f])), x.availability ? `${AVAILABILITY[x.availability]} (as the sources state it)` : 'Availability not established'].filter(Boolean).join(' · '))}</span></li>`;
-  return `<section id="other-robots-from-this-maker"><h2>Other robots from this maker</h2><p class="key">Models of the maker's reviewed provider record in <a href="${OR_PATH}">Other Robots</a>${humanoids ? ', separate from its humanoid robots. Listing them here does not mean they work with its humanoids' : ''}. Availability is as the sources state it, not stock or delivery.</p><ul class="cards">${xs.map(card).join('')}</ul></section>`;
+  return `<section id="${MAKER_SECTION_ID}" class="orx-sec"><h2>Other robots from this maker</h2><p class="key">Models documented in <a href="${OR_PATH}">Other Robots</a>${humanoids ? ", listed separately from this maker's humanoids" : ''}. Each profile includes sources and configuration details. Availability labels describe the status in the cited sources; contact the manufacturer for a current offer.</p><ul class="cards">${xs.map(card).join('')}</ul></section>`;
 }
+export const MAKER_SECTION_ID = 'other-robots-from-this-maker';
+// The header jump to that section, beside the Integrarobot news jump (same native text-link style).
+export const makerModelsJump = (n) => (n ? `<p class="co-news-jump"><a href="#${MAKER_SECTION_ID}">Other robots: ${n}</a></p>` : '');
