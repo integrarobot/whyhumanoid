@@ -39,7 +39,7 @@ export function initPhysicalLab(root) {
     for (const field of fields.filter((el) => /^objectOffset/.test(el.dataset.phyInput))) field.disabled = !movablePickup;
     for (const field of fields.filter((el) => ['speed', 'gripForce'].includes(el.dataset.phyInput))) field.disabled = !(activeRuntime && selected === 'g1_box' && q('task').value === 'transport');
     const m = model(), f = candidateFixture(), runtime = ['mujoco', 'bullet'].includes(engine), info = availability?.engineRecords?.find((e) => (e.engine ?? e.id ?? e.slug) === engine), compatible = runtime && m?.availability === 'source-description-ready' && m.runtimes?.[engine] === 'source-description-ready';
-    q('engine-note').textContent = engine === 'mujoco' ? 'Fresh MuJoCo computation in your browser' : engine === 'bullet' ? 'Fresh Bullet / Ammo computation in your browser' : `${info?.name ?? engine} · native runtime required`;
+    q('engine-note').textContent = engine === 'mujoco' ? 'Fresh MuJoCo computation in your browser' : engine === 'bullet' ? 'Fresh Bullet / Ammo computation in your browser' : `${info?.name ?? engine} · task runtime not connected`;
     q('model-note').textContent = m?.variant ?? m?.limitations?.[0] ?? 'Source physical geometry, masses and inertias';
     q('task-note').textContent = f ? `Physical controller execution checked. ${f.successConfirmed ? 'Task success has been observed in a checked run.' : 'Task success is not confirmed; this attempt can fail.'}` : 'No verified task controller for this engine and model. Dynamics inspection may still be available.';
     const box = q('availability'); box.dataset.level = compatible ? 'ready' : 'blocked';
