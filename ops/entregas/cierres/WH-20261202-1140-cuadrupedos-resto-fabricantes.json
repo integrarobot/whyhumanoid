@@ -1,0 +1,67 @@
+{
+  "id": "WH-20261202-1140-cuadrupedos-resto-fabricantes",
+  "tarea": "Añadir los cuadrúpedos ausentes del resto de fabricantes a Other Robots y enlazarlos desde la ficha de cada fabricante",
+  "origen": "Javier, continuación expresa en el chat de Codex del 2026-12-02",
+  "fecha": "2026-12-02T11:40:54+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex (investigación, maestro, coordinación y verificación independiente) y Claude (implementación y publicación)",
+  "cambios": [
+    "46 nuevas fichas de modelos, familias o configuraciones documentadas. Se revisan 26 fabricantes adicionales o ampliados; con Boston Dynamics y Unitree hay 28 fichas de fabricante y 70 enlaces recíprocos de modelo.",
+    "Tres fichas nuevas de directorio: Keybotic, MangDang y Vbot / Vita Dynamics, mediante identidades explícitas revisadas con ID estable orm_, fuente y cadena documentada. No se inventan filas humanoides ni perfiles de integrador. Rainbow usa la ficha fabricante existente.",
+    "Maestro: modelos A137:V182, 25 proveedores A23:N47 y 25 relaciones A73:I97; ANYbotics amplía solo plataformas y fuentes. Tablas y desplegables conservados, enlaces propios correctos y ancho de identificadores ajustado. Lectura completa de 6.120 celdas idéntica al candidato. Totales: 181 modelos, 46 proveedores, 96 relaciones, 23 casos, 7 familias, 4 escenarios; 135 modelos y 71 relaciones anteriores íntegros. La lista histórica de 555 entradas se conserva.",
+    "Versiones con ruedas, kits educativos, reservas, prototipos y documentación histórica se distinguen expresamente. NEURA es una reserva; RBQ-10W figura como próximo y Mini Pupper 4 como programa previo a producción. No se infieren existencias, prestaciones reproducidas ni descatalogación.",
+    "Corrección previa a publicar: únicamente P177 identifica la cooperación Qilin/K2 como propuesta conceptual, con nota explícita y sin caso de operación conjunta. La primera cabeza se retira antes de fusionarse y se acepta una nueva tras relectura y verificación.",
+    "Los 135 objetos de modelo previos y los casos/familias/escenarios conservan sus datos. Los 621 bloques News anteriores permanecen idénticos; las 3 empresas nuevas no reciben noticias inventadas.",
+    "Sin nueva arquitectura, Worker, importación D1, precios, acceso ni automatizaciones. Los datos se mantienen en el maestro y las fichas se generan desde relaciones revisadas; no se mantiene una segunda lista manual en cada empresa."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Modelos de Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/models/"
+    },
+    {
+      "etiqueta": "DEEP Robotics",
+      "url": "https://whyhumanoid.com/companies/deep/#other-robots-from-this-maker"
+    },
+    {
+      "etiqueta": "GENISOM",
+      "url": "https://whyhumanoid.com/companies/genisom/#other-robots-from-this-maker"
+    },
+    {
+      "etiqueta": "MirrorMe",
+      "url": "https://whyhumanoid.com/companies/mirrorme/#other-robots-from-this-maker"
+    },
+    {
+      "etiqueta": "Keybotic",
+      "url": "https://whyhumanoid.com/companies/keybotic/"
+    },
+    {
+      "etiqueta": "MangDang",
+      "url": "https://whyhumanoid.com/companies/mangdang/"
+    },
+    {
+      "etiqueta": "Vbot",
+      "url": "https://whyhumanoid.com/companies/vbot/"
+    },
+    {
+      "etiqueta": "Implementación publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/427"
+    }
+  ],
+  "despliegue": [
+    "PR427 cabeza aceptada 2155f929f13e303dbb375501c26082906190d88c; CI requerida 46860759236 correcta al primer intento. Fusión normal a988a9a1b02bfc0115f368c1a9420be22eda1491; CI de main 46862001085 correcta al primer intento.",
+    "Pages 46861998863 queda sustituido por un cierre concurrente. El descendiente ac79ee2572a5e359a3acfe04299de38599209143 conserva exactamente los 101 archivos aceptados; Pages 46862365343 y CI 46862366745 terminan correctamente al primer intento. Producción comprobada contra ese despliegue.",
+    "Fuente corregida 15539d7, exportada 2026-12-02T10:21:32.000Z. Contenido SHA-256 fc9ce619907546ab91bcf32a48533e34cb50f4512fbda9ac1b65f507fc262f95; archivo b61b5115d573ca3002a48d9e28028482d4c6111d9a5b01e6de3017c6814ef7b8."
+  ],
+  "verificaciones": [
+    "Fuentes originales por modelo, versión, fecha de consulta y localizador. Archivo de primarios disponibles con hashes. Las páginas ANYbotics/Keybotic se leen en la consulta web aunque la descarga directa no responda; no se inventa una copia. Aotian U1 tiene un reportaje original fechado, con disponibilidad actual no establecida.",
+    "Valores nativos y datos anteriores comparados íntegros; tablas, dropdowns y enlaces conservados. Revisión visual sobre XLSX fresco, importado y renderizado sin reescritura. No se afirma inspección visual autenticada de Sheets.",
+    "Revisión independiente de 101 archivos; 71 pruebas pertinentes correctas en la primera versión y 37 afectadas correctas tras la corrección mínima. Exportador válido contra la relectura nativa, 3.096 controles de contenido locales y 621 bloques News anteriores conservados.",
+    "Producción: 1.084/1.084 controles de contenido en 98 páginas; 28 fabricantes y 70 fichas relacionadas con identidad, fuentes, versiones, requisitos, límites y enlaces exactos. Instantánea íntegra de 181 modelos igual a la fuente aceptada.",
+    "Producción: 1.578/1.578 controles de Chromium y 20/20 específicos Qilin/familia, a 390/1440 con/sin JavaScript, teclado, ancla despejada y navegación recíproca. Capturas móviles públicas inspeccionadas; móvil emulado. Las primeras 7 mediciones de ancho se hicieron antes de cargar CSS; diagnóstico reproducible de 686 a 390 px, verificador corregido para esperar load, aserciones intactas y ejecución final completa correcta, sin cambio de producto.",
+    "18/18 controles HTTP/SDK oficial MCP correctos: igualdad íntegra web/API/MCP, descubrimiento y contratos heredados, rechazo de credenciales sintéticas inválidas y acceso de pago conservado."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener altas y revisiones en el maestro con su evidencia y relación explícita al fabricante; el flujo de publicación existente regenera las fichas. No se afirma cobertura histórica mundial exhaustiva ni verificación independiente de las prestaciones."
+}
