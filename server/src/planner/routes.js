@@ -5,6 +5,7 @@
 import { privateJson, readJson } from '../http.js';
 import E from '../../../assets/economics-core.js';
 import { CHARACTERISTICS, KINDS, PHASES } from './model.js';
+import { diagnosticView, startDiagnostic, submitDiagnostic } from './diagnostic.js';
 import { CONTEXT_FIELDS, OWNER_PHASES, archiveCase, caseView, createCase, deleteItem, findCase, grantedCaseIds, listCases, readableCase, updateCase, writeItem } from './service.js';
 
 const CASE = '(case_[A-Za-z0-9_-]{6,64})';
@@ -21,7 +22,7 @@ export function plannerModel() {
   };
 }
 
-export function plannerRoutes({ db, requireSession, requireAuth }) {
+export function plannerRoutes({ db, config, mailer, notify, requireSession, requireAuth }) {
   const result = (r) => privateJson(r.saved === false ? 422 : 200, r);
   return [
     ['GET', /^\/v1\/planner\/model$/, async () => privateJson(200, plannerModel())],
@@ -59,6 +60,20 @@ export function plannerRoutes({ db, requireSession, requireAuth }) {
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/items/${ITEM}/delete$`), async (request, now, m) => {
       const account = await requireSession(request, now);
       return result(await deleteItem(db, account, m[1], m[2], await readJson(request), now));
+    }],
+    // The diagnostic from this case: what will be sent (derived from the case), start or link the request, submit it.
+    ['GET', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
+      const account = await requireSession(request, now);
+      return privateJson(200, await diagnosticView(db, account, m[1]));
+    }],
+    ['POST', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
+      const account = await requireSession(request, now);
+      return privateJson(200, await startDiagnostic(db, { config, mailer }, account, m[1], now));
+    }],
+    ['POST', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic/submit$`), async (request, now, m) => {
+      const account = await requireSession(request, now);
+      const r = await submitDiagnostic(db, { config, notify }, account, m[1], await readJson(request), now);
+      return privateJson(r.submitted ? 200 : 422, r);
     }],
   ];
 }

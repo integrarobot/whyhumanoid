@@ -8,6 +8,7 @@ import { newId } from '../crypto.js';
 import { INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, reportDeliveryHours, reportPrice } from './services.js';
 import { QUESTIONNAIRE_VERSION, progress, validateAnswers } from './questionnaire.js';
 import { SUPPORT_EMAIL } from '../support.js';
+import { paidStatements } from '../planner/diagnostic.js';
 
 const OPEN_STATUSES = ['awaiting_questionnaire'];
 // Checkout Sessions of a report expire 2 hours after the order is created (Stripe allows 30 minutes to 24 hours). An
@@ -216,6 +217,8 @@ export async function applyReportSession({ db, config, session, now, notify, eve
       .bind(request ? 'awaiting_report' : 'awaiting_questionnaire', paidAt, typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id ?? null, dueAt, now, order.id),
     ...(request ? [db.prepare("UPDATE report_requests SET status='paid',order_id=?,updated_at=? WHERE id=? AND status='approved' AND EXISTS(SELECT 1 FROM report_orders WHERE id=? AND paid_at IS NOT NULL)").bind(order.id,now,request.id,order.id)] : []),
     ...paidMessages({...order,paid_at:paidAt,due_at:dueAt}, account.email, config).map((m) => outboxStatement(db, now, m, 'paid_at IS NOT NULL')),
+    // Deployment Planner (2 Dec 2026): a request made from a case links its pending Planner right to this order, once.
+    ...(request?.case_id ? paidStatements(db, order.id, now) : []),
   ]);
   const repaired = results.slice(1).some((x) => x?.meta?.changes);
   if (results[0].meta.changes || repaired) notify?.();

@@ -187,3 +187,39 @@ test('writes need the browser session: an API key changes nothing and cannot rea
   assert.equal((await r.json()).error, 'session_required');
   assert.equal((await ctx.call('GET', `/v1/planner/cases/${o.caseId}`, { token: key })).status, 404, 'a catalogue key without a grant sees no case');
 });
+
+// A one-shot hook around the database transaction: run `between` just before or just after the next transaction.
+function interleave(ctx, when, between) {
+  const batch = ctx.db.batch.bind(ctx.db);
+  let armed = true;
+  ctx.db.batch = async (statements) => {
+    if (!armed) return batch(statements);
+    armed = false;
+    if (when === 'before') await between();
+    const results = await batch(statements);
+    if (when === 'after') await between();
+    return results;
+  };
+}
+
+test('each write answers with the revision it produced, even when another write lands before its response', async () => {
+  const ctx = await setup();
+  const o = await ownerWithCase(ctx, 'interleave@example.com');
+  const base = o.revision;
+  let second;
+  interleave(ctx, 'after', async () => {
+    second = await ctx.call('POST', `/v1/planner/cases/${o.caseId}`, { token: o.session, body: { revision: base + 1, context: { budget: 'Second writer' } } });
+  });
+  const first = await ctx.call('POST', `/v1/planner/cases/${o.caseId}`, { token: o.session, body: { revision: base, context: { budget: 'First writer' } } });
+  const a = await first.json(), b = await second.json();
+  assert.deepEqual([first.status, a.revision], [200, base + 1]);
+  assert.deepEqual([second.status, b.revision], [200, base + 2]);
+  // The first writer's revision is now stale: resubmitting with it is refused, not silently accepted.
+  const stale = await ctx.call('POST', `/v1/planner/cases/${o.caseId}`, { token: o.session, body: { revision: a.revision, context: { budget: 'Stale state' } } });
+  assert.equal(stale.status, 409);
+  assert.equal((await stale.json()).revision, base + 2);
+  const v = (await getCase(ctx, o)).body;
+  assert.equal(v.case.context.budget, 'Second writer');
+  const revs = v.history.filter((e) => e.kind === 'context_changed').map((e) => e.revision).sort((x, y) => x - y);
+  assert.deepEqual(revs.slice(-2), [base + 1, base + 2]);
+});

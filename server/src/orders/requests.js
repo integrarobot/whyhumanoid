@@ -5,6 +5,7 @@ import { SUPPORT_EMAIL } from '../support.js';
 import { REPORT_SERVICES, REPORT_SERVICES_BY_ID } from './services.js';
 import { INTAKE_VERSION, intakeQuestionnaireFor, validateIntakeAnswers } from './questionnaire.js';
 import { reportCheckoutState } from './orders.js';
+import { recordReview } from '../planner/diagnostic.js';
 
 export const companyReport = service => REPORT_SERVICES.some(s => s.id === service);
 export const intakeReady = ({config, mailer}) => Boolean(mailer?.configured && (config.operatorEmails?.length || config.adminToken));
@@ -21,7 +22,7 @@ async function find(db,id,accountId=null) {
 export function requestView(row,{answers=false}={}) {
   return {id:row.id,service:row.service,service_name:REPORT_SERVICES_BY_ID.get(row.service)?.name,status:row.status,
     revision:row.revision,form_version:row.form_version,submitted_at:row.submitted_at,approved_at:row.approved_at,
-    review_note:row.review_note,order_id:row.order_id,created_at:row.created_at,updated_at:row.updated_at,
+    review_note:row.review_note,order_id:row.order_id,case_id:row.case_id??null,created_at:row.created_at,updated_at:row.updated_at,
     ...(answers?{answers:parse(editable(row)?row.draft_json:row.submitted_json),editable:editable(row)}:{})};
 }
 export async function listRequests(db,accountId=null) {
@@ -50,6 +51,8 @@ export async function startRequest({db,config,mailer,account,service,now}) {
 }
 export async function saveRequest({db,accountId,id,answers,now}) {
   const row=await find(db,id,accountId);
+  // A request made from a Deployment Planner case is edited in the case (one shared intake), never here.
+  if(row.case_id) throw new HttpError(409,'managed_in_planner');
   if(!editable(row)) throw new HttpError(409,'request_locked');
   const result=validateIntakeAnswers(row.service,answers);
   if(result.error) return {saved:false,problems:result.problems||[{field:'form',problem:result.error}]};
@@ -64,8 +67,9 @@ function mailStatement(db,now,{id,kind,to,subject,body},condition,params=[]) {
     SELECT ?,?,?,?,?,?,'pending',0,?,? WHERE EXISTS(SELECT 1 FROM report_requests WHERE id = ? AND ${condition})`)
     .bind(newId('ntf'),id,kind,to,subject,body,now,now,id,...params);
 }
-export async function submitRequest({db,config,account,id,answers,now,notify}) {
+export async function submitRequest({db,config,account,id,answers,now,notify,fromPlanner=false}) {
   const row=await find(db,id,account.accountId);
+  if(row.case_id && !fromPlanner) throw new HttpError(409,'managed_in_planner');
   if(!editable(row)) {
     if(row.status==='rejected') throw new HttpError(409,'request_locked');
     return {submitted:true,already:true,request:requestView(row,{answers:true})};
@@ -117,6 +121,7 @@ export async function reviewRequest({db,config,gateway,mailer,id,action,note,rev
     mailStatement(db,now,{id,kind:`request_${action}_v${row.revision}`,to:customer,subject:`${action==='approve'?'Payment link ready':action==='reject'?'Request review':'More information needed'}: ${service}`,body},'status=? AND revision=?',[next,row.revision]),
   ]);
   if(!changes[0].meta.changes) throw new HttpError(409,'request_review_changed');
+  await recordReview(db,row,{action,note:reason,now});
   await notify?.();
   return getRequest(db,id);
 }

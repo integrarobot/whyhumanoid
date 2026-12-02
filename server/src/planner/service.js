@@ -54,25 +54,37 @@ export async function entitlementOf(db, caseId, now) {
   return { status, active: status === 'active', entitlements: results };
 }
 
-// One transaction: the revision bump and every statement of the write, each conditioned on this write's token.
+// One transaction: the revision bump and every statement of the write, each conditioned on this write's token. The
+// revision this write creates is decided before the transaction (expected + 1) and set by the conditional UPDATE inside
+// it, so the response always names the revision this write produced, never a later one written by someone else. A
+// system write with no expected revision reads the current one and applies the same conditional write, retrying a few
+// times if another write lands in between.
 export async function commit(db, { caseId, accountId = null, expected, now, statements, events = [], allowArchived = false }) {
-  const token = newId('wtk');
-  const guard = 'EXISTS (SELECT 1 FROM planner_cases WHERE id = ? AND write_token = ?)';
-  const bump = db.prepare(`UPDATE planner_cases SET revision = revision + 1, write_token = ?, updated_at = ? WHERE id = ?${accountId ? ' AND account_id = ?' : ''}${expected === null ? '' : ' AND revision = ?'}${allowArchived ? '' : ' AND archived_at IS NULL'}`)
-    .bind(token, now, caseId, ...(accountId ? [accountId] : []), ...(expected === null ? [] : [expected]));
-  const results = await db.batch([
-    bump,
-    ...statements({ guard, args: [caseId, token] }),
-    ...events.map((e) => db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary, item_id)
-        SELECT ?, id, revision, ?, ?, ?, ?, ? FROM planner_cases WHERE id = ? AND write_token = ?`)
-      .bind(newId('evt'), now, e.actor ?? 'owner', e.kind, String(e.summary).slice(0, 500), e.itemId ?? null, caseId, token)),
-  ]);
-  if (!results[0].meta.changes) {
+  for (let attempt = 0; ; attempt += 1) {
+    let base = expected;
+    if (base === null) {
+      const cur = await db.prepare('SELECT revision FROM planner_cases WHERE id = ?').bind(caseId).first();
+      if (!cur) throw new HttpError(404, 'case_not_found');
+      base = cur.revision;
+    }
+    const revision = base + 1;
+    const token = newId('wtk');
+    const guard = 'EXISTS (SELECT 1 FROM planner_cases WHERE id = ? AND write_token = ?)';
+    const bump = db.prepare(`UPDATE planner_cases SET revision = ?, write_token = ?, updated_at = ? WHERE id = ? AND revision = ?${accountId ? ' AND account_id = ?' : ''}${allowArchived ? '' : ' AND archived_at IS NULL'}`)
+      .bind(revision, token, now, caseId, base, ...(accountId ? [accountId] : []));
+    const results = await db.batch([
+      bump,
+      ...statements({ guard, args: [caseId, token] }),
+      ...events.map((e) => db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary, item_id)
+          SELECT ?, id, ?, ?, ?, ?, ?, ? FROM planner_cases WHERE id = ? AND write_token = ?`)
+        .bind(newId('evt'), revision, now, e.actor ?? 'owner', e.kind, String(e.summary).slice(0, 500), e.itemId ?? null, caseId, token)),
+    ]);
+    if (results[0].meta.changes) return { results, revision };
     const row = await db.prepare('SELECT revision, archived_at FROM planner_cases WHERE id = ?').bind(caseId).first();
     if (row?.archived_at && !allowArchived) throw new HttpError(409, 'case_archived');
+    if (expected === null && attempt < 4) continue;
     throw conflict(row?.revision ?? null);
   }
-  return { results, revision: (await db.prepare('SELECT revision FROM planner_cases WHERE id = ?').bind(caseId).first()).revision };
 }
 
 const expectRevision = (body) => {
@@ -198,7 +210,7 @@ export async function writeItem(db, account, caseId, itemId, body, now, { actor 
     dueOn = body.due_on || null;
   }
   const position = body.position === undefined ? existing?.position : body.position;
-  if (position !== undefined && position !== null && !(Number.isInteger(position) && position >= 0 && position <= 1_000_000)) throw new HttpError(400, 'invalid_position');
+  if (body.position !== undefined && !(Number.isInteger(position) && position >= 0 && position <= 1_000_000)) throw new HttpError(400, 'invalid_position');
   if (row.revision !== expected) throw conflict(row.revision);
   const json = JSON.stringify(data);
   if (!existing) {
@@ -313,20 +325,25 @@ export async function caseView(db, row, now, { events = 100 } = {}) {
 // Explicit review needs: what changed after the approved diagnostic scope, and after the professional release.
 async function reviewFlags(db, row, items, releases, request) {
   const flags = [];
-  const inputsChangedAfter = async (t) => {
-    const n = await db.prepare("SELECT COUNT(*) AS n FROM planner_events WHERE case_id = ? AND at > ? AND actor = 'owner' AND (kind = 'context_changed' OR kind LIKE 'task_%' OR kind LIKE 'requirement_%')").bind(row.id, t).first();
+  // Owner changes to the inputs of the diagnosis made after a given case revision.
+  const inputsChangedAfter = async (revision) => {
+    const n = await db.prepare("SELECT COUNT(*) AS n FROM planner_events WHERE case_id = ? AND revision > ? AND actor = 'owner' AND (kind = 'context_changed' OR kind LIKE 'task_%' OR kind LIKE 'requirement_%')").bind(row.id, revision).first();
     return Number(n?.n ?? 0);
   };
   if (request?.case_revision != null && ['submitted', 'approved', 'paid'].includes(request.status) && row.revision > request.case_revision) {
-    const n = await inputsChangedAfter(request.submitted_at ?? 0);
+    const n = await inputsChangedAfter(request.case_revision);
     if (n) flags.push({ kind: 'scope_frozen', message: `${n} change${n === 1 ? '' : 's'} to the context, tasks or requirements after the diagnostic scope was submitted. They are not part of the requested diagnostic; ask us if they should be.` });
   }
   const latest = releases[0];
   if (latest) {
-    const n = await inputsChangedAfter(latest.issued_at);
+    const at = await db.prepare("SELECT MAX(revision) AS r FROM planner_events WHERE case_id = ? AND kind = 'release_delivered' AND item_id = ?").bind(row.id, latest.id).first();
+    const n = await inputsChangedAfter(Number(at?.r ?? 0));
     if (n) flags.push({ kind: 'inputs_changed_after_release', message: `${n} change${n === 1 ? '' : 's'} to the context, tasks or requirements since the professional diagnosis was issued. The diagnosis does not cover them; editing the plan is not a new professional review.` });
-    const edited = items.filter((i) => i.release_id === latest.id && i.updated_at > latest.issued_at).length;
-    if (edited) flags.push({ kind: 'professional_records_edited', message: `${edited} record${edited === 1 ? '' : 's'} from the professional diagnosis edited by your team. Your edits are shown as working changes, not as reviewed.` });
+    // Seeded records of this release that the owner's team changed or removed after delivery (removed ones included).
+    const touched = await db.prepare("SELECT COUNT(DISTINCT e.item_id) AS n FROM planner_events e JOIN planner_items i ON i.id = e.item_id WHERE e.case_id = ? AND e.revision > ? AND e.actor = 'owner' AND i.release_id = ?")
+      .bind(row.id, Number(at?.r ?? 0), latest.id).first();
+    const edited = Number(touched?.n ?? 0);
+    if (edited) flags.push({ kind: 'professional_records_edited', message: `${edited} record${edited === 1 ? '' : 's'} from the professional diagnosis changed or removed by your team. Your edits are shown as working changes, not as reviewed.` });
   }
   return flags;
 }
