@@ -96,7 +96,7 @@ test('an unchanged tab rewrites no row and no search document', async () => {
 });
 
 test('only reviewed dataset scopes can be imported; a bad tab or bad config changes nothing', async () => {
-  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations', 'software', 'deployment-updates']);
+  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations', 'software', 'other-robots', 'deployment-updates']);
   assert.deepEqual(GRAPH_DATASETS, ['deployments', 'entities', 'evidence-links']);
   const db = createTestDb();
   await runImport(db, base(), T0, { relationsConfig: config });
@@ -170,7 +170,7 @@ test('a dry run can never become a full import: every other shape is refused bef
 test('the workflow stops a dry run outside the scoped import; the snapshot column is in no index', async () => {
   const { readFileSync } = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /options: \[all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates\]/);
+  assert.match(wf, /options: \[all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates, newsletter-catalogue\]/);
   assert.ok(wf.indexOf('unknown scope') < wf.indexOf('/v1/admin/import'), 'the guards run before the import request');
   const sql = ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql']
     .map((m) => readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8')).join('\n');
@@ -1063,4 +1063,38 @@ test('benchmark_ids: results follow their benchmark_id, never an id prefix; link
   const { import_runs: _a, ...rest } = await allTables(db2);
   const { import_runs: _b, ...restBefore } = before;
   assert.deepEqual(rest, restBefore, 'checked against the Datasets D1 serves; nothing written');
+});
+
+
+test('Other Robots scoped import preserves Components absent from the source and matches full directory normalisation', async () => {
+  const db = createTestDb();
+  const original = base();
+  assert.equal((await runImport(db, original, T0, { relationsConfig: config })).ok, true);
+  const before = await table(db, "SELECT * FROM premium_rows WHERE dataset <> 'other-robots' ORDER BY dataset, row_id");
+  const beforeDocs = await table(db, "SELECT * FROM search_docs WHERE dataset <> 'other-robots' ORDER BY scope, dataset, row_id");
+  const source = structuredClone(original);
+  source['Other Robots'].push(['New work robot', 'https://work-robot.example.com/', 'New robot reported by its maker']);
+  delete source.Components;
+  const beforeAll = await table(db, 'SELECT * FROM premium_rows ORDER BY dataset, row_id');
+  const dry = await runScopedImport(db, source, T0 + 60, { datasets: ['other-robots'], dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.equal(dry.changes['other-robots'].added, 1);
+  assert.equal(dry.changes['other-robots'].removed, 0);
+  assert.deepEqual(await table(db, 'SELECT * FROM premium_rows ORDER BY dataset, row_id'), beforeAll);
+  const result = await runScopedImport(db, source, T0 + 60, { datasets: ['other-robots'] });
+  assert.equal(result.ok, true, result.error);
+  assert.equal(result.changes['other-robots'].added, 1);
+  assert.deepEqual(await table(db, "SELECT * FROM premium_rows WHERE dataset <> 'other-robots' ORDER BY dataset, row_id"), before);
+  assert.deepEqual(await table(db, "SELECT * FROM search_docs WHERE dataset <> 'other-robots' ORDER BY scope, dataset, row_id"), beforeDocs);
+  const full = createTestDb();
+  assert.equal((await runImport(full, original, T0, { relationsConfig: config })).ok, true);
+  source.Components = original.Components;
+  assert.equal((await runImport(full, source, T0 + 60, { relationsConfig: config })).ok, true);
+  const directory = async (x) => (await rowsState(x, 'other-robots')).map(({row_id, ...row}) => row).sort((a,b) => a.position - b.position);
+  assert.deepEqual(await directory(db), await directory(full), 'independent identity registries yield the same directory values and order');
+  const searchable = async (x) => (await docsState(x, 'other-robots')).map(({row_id, link, ...doc}) => doc).sort((a,b) => a.scope.localeCompare(b.scope) || a.position - b.position);
+  assert.deepEqual(await searchable(db), await searchable(full));
+  const retry = await runScopedImport(db, source, T0 + 120, { datasets: ['other-robots'] });
+  assert.equal(retry.ok, true, retry.error);
+  assert.deepEqual(retry.changes['other-robots'], { added: 0, changed: 0, removed: 0, unchanged: dry.changes['other-robots'].unchanged + 1 });
 });
