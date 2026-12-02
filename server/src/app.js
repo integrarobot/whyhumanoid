@@ -812,7 +812,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['POST', /^\/v1\/ops\/mfa\/passkeys\/([A-Za-z0-9_-]{16,512})\/remove$/, async (request, now, match) => privateJson(200, await mfa.remove(await operatorIdentity(request, now), match[1], now))],
 
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
-    ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth }),
+    ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
 
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
     // and fair-use limits as the HTTP API. Read-only tools.

@@ -284,19 +284,45 @@ export function overview(items, day) {
   };
 }
 
+// The case list with its overview figures in a constant number of D1 reads, whatever the number of cases (Workers
+// limit queries per invocation): one read each for the cases, their Planner rights, the record counts, the next
+// milestones and the latest history entries.
 export async function listCases(db, accountId, now, { caseIds = null } = {}) {
-  const { results } = await db.prepare('SELECT * FROM planner_cases WHERE account_id = ? ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100').bind(accountId).all();
   const day = today(now);
-  const out = [];
-  for (const c of results) {
-    if (caseIds && !caseIds.includes(c.id)) continue;
-    const ent = await entitlementOf(db, c.id, now);
-    const items = (await db.prepare("SELECT * FROM planner_items WHERE case_id = ? AND deleted_at IS NULL AND kind IN ('action','milestone','question','requirement')").bind(c.id).all()).results.map(itemFromRow)
-      .filter((i) => ent.active || FREE_KINDS.includes(i.kind));
-    const recent = (await db.prepare('SELECT at, actor, summary FROM planner_events WHERE case_id = ? ORDER BY at DESC, revision DESC LIMIT 3').bind(c.id).all()).results;
-    out.push({ id: c.id, name: c.name, objective: c.objective, phase: c.phase, revision: c.revision, updated_at: c.updated_at, archived: Boolean(c.archived_at), planner: ent.status, overview: overview(items, day), recent_changes: recent });
-  }
-  return out;
+  const { results: cases } = await db.prepare('SELECT id, name, objective, phase, revision, updated_at, archived_at FROM planner_cases WHERE account_id = ? ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100').bind(accountId).all();
+  const owned = "case_id IN (SELECT id FROM planner_cases WHERE account_id = ?)";
+  const { results: rights } = await db.prepare(`SELECT case_id, status, term_ends_at FROM planner_entitlements WHERE ${owned}`).bind(accountId).all();
+  const { results: counts } = await db.prepare(`SELECT case_id,
+      SUM(kind = 'action') AS actions, SUM(kind = 'action' AND status = 'done') AS done, SUM(kind = 'action' AND status = 'blocked') AS blocked,
+      SUM(kind = 'action' AND status != 'done' AND due_on IS NOT NULL AND due_on < ?) AS overdue,
+      SUM(kind = 'milestone' AND status = 'planned' AND due_on IS NOT NULL AND due_on < ?) AS overdue_milestones,
+      SUM(kind = 'question' AND status = 'open') AS open_questions,
+      SUM(kind = 'requirement' AND status != 'dropped' AND (json_extract(data_json, '$.unknowns') IS NOT NULL OR COALESCE(json_extract(data_json, '$.fit'), 'unknown') = 'unknown')) AS requirement_unknowns
+    FROM planner_items WHERE deleted_at IS NULL AND ${owned} GROUP BY case_id`).bind(day, day, accountId).all();
+  const { results: next } = await db.prepare(`SELECT case_id, id, json_extract(data_json, '$.title') AS title, MIN(due_on) AS due_on FROM planner_items
+    WHERE deleted_at IS NULL AND kind = 'milestone' AND status = 'planned' AND due_on >= ? AND ${owned} GROUP BY case_id`).bind(day, accountId).all();
+  const { results: recent } = await db.prepare(`SELECT case_id, at, actor, summary FROM (SELECT case_id, at, actor, summary, ROW_NUMBER() OVER (PARTITION BY case_id ORDER BY at DESC, revision DESC) AS rn
+    FROM planner_events WHERE ${owned}) WHERE rn <= 3 ORDER BY case_id, rn`).bind(accountId).all();
+  const by = (rows) => rows.reduce((m, r) => m.set(r.case_id, [...(m.get(r.case_id) ?? []), r]), new Map());
+  const R = by(rights), C = by(counts), N = by(next), E = by(recent);
+  return cases.filter((c) => !caseIds || caseIds.includes(c.id)).map((c) => {
+    const live = (R.get(c.id) ?? []).filter((e) => e.term_ends_at == null || Number(e.term_ends_at) > now);
+    const planner = live.some((e) => e.status === 'active') ? 'active' : live.some((e) => e.status === 'pending') ? 'pending' : 'none';
+    const k = C.get(c.id)?.[0] ?? {};
+    const plan = planner === 'active';
+    const n = (v) => Number(v ?? 0);
+    const m = N.get(c.id)?.[0];
+    return {
+      id: c.id, name: c.name, objective: c.objective, phase: c.phase, revision: c.revision, updated_at: c.updated_at, archived: Boolean(c.archived_at), planner,
+      overview: {
+        actions: plan ? { total: n(k.actions), done: n(k.done), open: n(k.actions) - n(k.done), blocked: n(k.blocked), overdue: n(k.overdue) } : { total: 0, done: 0, open: 0, blocked: 0, overdue: 0 },
+        next_milestone: plan && m ? { id: m.id, title: m.title, due_on: m.due_on } : null,
+        overdue_milestones: plan ? n(k.overdue_milestones) : 0,
+        open_questions: n(k.open_questions), requirement_unknowns: n(k.requirement_unknowns),
+      },
+      recent_changes: (E.get(c.id) ?? []).map(({ at, actor, summary }) => ({ at, actor, summary })),
+    };
+  });
 }
 
 // The whole case for its owner (or a granted agent): records the entitlement allows, history, releases and review flags.

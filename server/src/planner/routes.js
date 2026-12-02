@@ -2,14 +2,17 @@
 // passkey assertion) before reading anything; another account's case answers exactly like a missing one. Responses are
 // private and never cached. Writes need the browser session; agent API keys only read, and only cases granted to them.
 
-import { privateJson, readJson } from '../http.js';
+import { HttpError, privateJson, readJson } from '../http.js';
 import E from '../../../assets/economics-core.js';
 import { CHARACTERISTICS, KINDS, PHASES } from './model.js';
 import { diagnosticView, startDiagnostic, submitDiagnostic } from './diagnostic.js';
+import { compareWithRelease, createCaseForOrder, createRelease, deliverRelease, operatorOrderPlanner, ownerRelease, pdfResponse, releasePdf, releaseView, saveRelease, uploadPdf, PDF_MAX_BYTES } from './release.js';
 import { CONTEXT_FIELDS, OWNER_PHASES, archiveCase, caseView, createCase, deleteItem, findCase, grantedCaseIds, listCases, readableCase, updateCase, writeItem } from './service.js';
 
 const CASE = '(case_[A-Za-z0-9_-]{6,64})';
 const ITEM = '(itm_[A-Za-z0-9_-]{6,64})';
+const ORDER = '(ord_[A-Za-z0-9_-]{6,64})';
+const REL = '(rel_[A-Za-z0-9_-]{6,64})';
 export const PLANNER_ITEM_BYTES = 200_000;
 
 // The record model for the app's forms: kinds, fields, statuses and the economics core's field list.
@@ -22,7 +25,7 @@ export function plannerModel() {
   };
 }
 
-export function plannerRoutes({ db, config, mailer, notify, requireSession, requireAuth }) {
+export function plannerRoutes({ db, config, mailer, notify, requireSession, requireAuth, requireOperator }) {
   const result = (r) => privateJson(r.saved === false ? 422 : 200, r);
   return [
     ['GET', /^\/v1\/planner\/model$/, async () => privateJson(200, plannerModel())],
@@ -74,6 +77,64 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
       const account = await requireSession(request, now);
       const r = await submitDiagnostic(db, { config, notify }, account, m[1], await readJson(request), now);
       return privateJson(r.submitted ? 200 : 422, r);
+    }],
+
+    // The issued professional release of a case (Planner right required), its private PDF and the comparison with the
+    // current working records.
+    ['GET', new RegExp(`^/v1/planner/cases/${CASE}/releases/${REL}$`), async (request, now, m) => {
+      const account = await requireAuth(request, now);
+      const r = await ownerRelease(db, await readableCase(db, account, m[1]), m[2], now);
+      return privateJson(200, { release: releaseView(r) });
+    }],
+    ['GET', new RegExp(`^/v1/planner/cases/${CASE}/releases/${REL}/pdf$`), async (request, now, m) => {
+      const account = await requireSession(request, now);
+      const r = await ownerRelease(db, await findCase(db, m[1], account.accountId), m[2], now);
+      const bytes = await releasePdf(db, r.id);
+      if (!bytes) throw new HttpError(404, 'pdf_not_found');
+      return pdfResponse(bytes, r.pdf_name);
+    }],
+    ['GET', new RegExp(`^/v1/planner/cases/${CASE}/releases/${REL}/compare$`), async (request, now, m) => {
+      const account = await requireAuth(request, now);
+      const row = await readableCase(db, account, m[1]);
+      await ownerRelease(db, row, m[2], now);
+      return privateJson(200, await compareWithRelease(db, row.id, m[2]));
+    }],
+
+    // ---- Operator: the Planner side of a diagnostic order. Reading needs the operator passkey session; creating the
+    // case or the release, uploading the PDF and delivering need a fresh assertion; saving a draft needs the session's.
+    ['GET', new RegExp(`^/v1/ops/planner/orders/${ORDER}$`), async (request, now, m) => {
+      await requireOperator(request, now);
+      return privateJson(200, await operatorOrderPlanner(db, m[1], now, (row) => caseView(db, row, now)));
+    }],
+    ['POST', new RegExp(`^/v1/ops/planner/orders/${ORDER}/case$`), async (request, now, m) => {
+      const operator = await requireOperator(request, now, { fresh: true });
+      return privateJson(201, await createCaseForOrder(db, m[1], operator, now));
+    }],
+    ['POST', new RegExp(`^/v1/ops/planner/orders/${ORDER}/release$`), async (request, now, m) => {
+      const operator = await requireOperator(request, now, { fresh: true });
+      return privateJson(200, { release: await createRelease(db, m[1], operator, now) });
+    }],
+    ['POST', new RegExp(`^/v1/ops/planner/releases/${REL}$`), async (request, now, m) => {
+      await requireOperator(request, now);
+      const r = await saveRelease(db, m[1], await readJson(request, 500_000), now);
+      return privateJson(r.saved ? 200 : 422, r);
+    }],
+    ['POST', new RegExp(`^/v1/ops/planner/releases/${REL}/pdf$`), async (request, now, m) => {
+      await requireOperator(request, now, { fresh: true });
+      return privateJson(200, await uploadPdf(db, m[1], await readJson(request, Math.ceil(PDF_MAX_BYTES * 4 / 3) + 4_096), now));
+    }],
+    ['GET', new RegExp(`^/v1/ops/planner/releases/${REL}/pdf$`), async (request, now, m) => {
+      await requireOperator(request, now);
+      const r = await db.prepare('SELECT id, pdf_name FROM planner_releases WHERE id = ?').bind(m[1]).first();
+      const bytes = r ? await releasePdf(db, r.id) : null;
+      if (!bytes) throw new HttpError(404, 'pdf_not_found');
+      return pdfResponse(bytes, r.pdf_name);
+    }],
+    ['POST', new RegExp(`^/v1/ops/planner/releases/${REL}/deliver$`), async (request, now, m) => {
+      const operator = await requireOperator(request, now, { fresh: true });
+      const r = await deliverRelease(db, m[1], await readJson(request), operator, now, { config });
+      if (r.delivered && !r.already) await notify?.();
+      return privateJson(r.delivered ? 200 : 422, r);
     }],
   ];
 }

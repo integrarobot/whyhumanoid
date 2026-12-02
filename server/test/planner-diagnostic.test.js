@@ -194,3 +194,70 @@ test('an edit in the same second as the submission is still flagged as outside t
   assert.equal((await write(ctx, o, `/items/${task.id}/delete`, {})).status, 200);
   assert.match((await getCase(ctx, o)).body.review[0].message, /^2 changes /);
 });
+
+test('submission is one transaction with the case guard: a concurrent case edit leaves no transition and no email; a retry succeeds', async () => {
+  const ctx = await setup();
+  const o = await ownerWithCase(ctx, 'atomic-submit@example.com', FIXTURES.agriculture);
+  const requestId = (await (await start(ctx, o)).json()).request.id;
+  await refresh(ctx, o);
+  const mails = async () => Number((await ctx.db.prepare('SELECT COUNT(*) AS n FROM notification_outbox WHERE order_id = ?').bind(requestId).first()).n);
+  // Just before the submission's transaction, the owner edits the context in another window.
+  const batch = ctx.db.batch.bind(ctx.db);
+  let armed = true;
+  ctx.db.batch = async (statements) => {
+    if (armed && statements.length > 3) {
+      armed = false;
+      const r = await ctx.call('POST', `/v1/planner/cases/${o.caseId}`, { token: o.session, body: { revision: o.revision, context: { budget: 'Edited in another window' } } });
+      assert.equal(r.status, 200);
+    }
+    return batch(statements);
+  };
+  const lost = await submit(ctx, o);
+  assert.equal(lost.status, 409);
+  assert.equal((await lost.json()).revision, o.revision + 1);
+  const req = await ctx.db.prepare('SELECT status, revision, case_revision FROM report_requests WHERE id = ?').bind(requestId).first();
+  assert.deepEqual({ ...req }, { status: 'draft', revision: 0, case_revision: null });
+  assert.equal(await mails(), 0);
+  assert.equal(Number((await ctx.db.prepare('SELECT COUNT(*) AS n FROM report_request_revisions WHERE request_id = ?').bind(requestId).first()).n), 0);
+  ctx.db.batch = batch;
+  await refresh(ctx, o);
+  const ok = await submit(ctx, o);
+  assert.equal(ok.status, 200);
+  const body = await ok.json();
+  const after = await ctx.db.prepare('SELECT status, revision, case_revision, submitted_json FROM report_requests WHERE id = ?').bind(requestId).first();
+  assert.deepEqual([after.status, after.revision, after.case_revision], ['submitted', 1, o.revision]);
+  assert.equal(JSON.parse(after.submitted_json).budget, 'Edited in another window');
+  assert.equal(body.case_revision, o.revision);
+  assert.equal(await mails(), 2);
+  assert.equal((await getCase(ctx, o)).body.history.filter((e) => e.kind === 'diagnostic_submitted').length, 1);
+});
+
+test('a replayed paid event never moves the case back into diagnosis; a missing right is repaired once', async () => {
+  const ctx = await setup();
+  const { purchaseDiagnostic } = await import('./planner-fixtures.js');
+  const o = await ownerWithCase(ctx, 'replay@example.com', FIXTURES.healthcare);
+  const op = (await operatorSignIn(ctx)).session;
+  const { orderId } = await purchaseDiagnostic(ctx, o, op, { sendWebhook, T0 });
+  const session = [...ctx.reportSessions.values()].find((s) => s.metadata.wh_order_id === orderId);
+  const due = (await ctx.db.prepare('SELECT due_at FROM report_orders WHERE id = ?').bind(orderId).first()).due_at;
+  assert.equal((await getCase(ctx, o)).body.case.phase, 'diagnostic_in_progress');
+  // The owner pauses the case; a new signed event for the same Checkout changes nothing.
+  await refresh(ctx, o);
+  assert.equal((await write(ctx, o, '', { phase: 'paused' })).status, 200);
+  const before = (await getCase(ctx, o)).body;
+  ctx.setNow(T0 + 3600);
+  await sendWebhook(ctx, paidEvent(session, 'evt_replay_new_id'));
+  assert.equal((await ctx.call('POST', `/v1/reports/orders/${orderId}/reconcile`, { token: o.session })).status, 200);
+  const after = (await getCase(ctx, o)).body;
+  assert.deepEqual([after.case.phase, after.case.revision, after.history.length], ['paused', before.case.revision, before.history.length]);
+  // The right goes missing (synthetic repair case): the next event restores it once, still without touching the phase.
+  await ctx.db.prepare('DELETE FROM planner_entitlements WHERE order_id = ?').bind(orderId).run();
+  await sendWebhook(ctx, paidEvent(session, 'evt_replay_repair'));
+  await sendWebhook(ctx, paidEvent(session, 'evt_replay_repair_again'));
+  const rights = (await ctx.db.prepare('SELECT status FROM planner_entitlements WHERE order_id = ?').bind(orderId).all()).results;
+  assert.deepEqual(rights.map((r) => r.status), ['pending']);
+  const repaired = (await getCase(ctx, o)).body;
+  assert.equal(repaired.case.phase, 'paused');
+  assert.equal(repaired.history.filter((e) => e.kind === 'diagnostic_paid').length, 1);
+  assert.equal((await ctx.db.prepare('SELECT due_at FROM report_orders WHERE id = ?').bind(orderId).first()).due_at, due);
+});

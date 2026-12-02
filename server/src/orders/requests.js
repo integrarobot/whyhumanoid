@@ -31,6 +31,7 @@ export async function listRequests(db,accountId=null) {
     : await db.prepare("SELECT r.*, a.email AS account_email FROM report_requests r JOIN accounts a ON a.id=r.account_id WHERE r.status != 'draft' ORDER BY CASE r.status WHEN 'submitted' THEN 0 WHEN 'needs_information' THEN 1 ELSE 2 END,r.updated_at DESC LIMIT 200").all();
   return results.map(r=>({...requestView(r),...(!accountId?{account_email:r.account_email}:{} )}));
 }
+export {find as findRequest};
 export async function getRequest(db,id,accountId=null) {
   const row=await find(db,id,accountId);
   const {results:history}=await db.prepare('SELECT revision,form_version,submitted_at FROM report_request_revisions WHERE request_id = ? ORDER BY revision').bind(id).all();
@@ -67,15 +68,13 @@ function mailStatement(db,now,{id,kind,to,subject,body},condition,params=[]) {
     SELECT ?,?,?,?,?,?,'pending',0,?,? WHERE EXISTS(SELECT 1 FROM report_requests WHERE id = ? AND ${condition})`)
     .bind(newId('ntf'),id,kind,to,subject,body,now,now,id,...params);
 }
-export async function submitRequest({db,config,account,id,answers,now,notify,fromPlanner=false}) {
-  const row=await find(db,id,account.accountId);
-  if(row.case_id && !fromPlanner) throw new HttpError(409,'managed_in_planner');
-  if(!editable(row)) {
-    if(row.status==='rejected') throw new HttpError(409,'request_locked');
-    return {submitted:true,already:true,request:requestView(row,{answers:true})};
-  }
+// The statements of one submission (the request transition, its immutable revision and its two emails), built once
+// for the request routes and for a Planner case. With `link` (a Planner case), every statement also requires the case
+// write guard of the same transaction, and the transition records the case revision the answers were derived from.
+export function submissionPlan({db,config,account,row,answers,now,link=null}) {
+  const id=row.id;
   const checked=validateIntakeAnswers(row.service,answers,{final:true});
-  if(checked.error) return {submitted:false,problems:checked.problems||[{field:'form',problem:checked.error}]};
+  if(checked.error) return {problems:checked.problems||[{field:'form',problem:checked.error}]};
   const text=JSON.stringify(checked.answers);
   if(text.length>MAX_BYTES) throw new HttpError(413,'answers_too_large');
   const rev=row.revision+1,service=REPORT_SERVICES_BY_ID.get(row.service),form=intakeQuestionnaireFor(row.service);
@@ -85,12 +84,25 @@ export async function submitRequest({db,config,account,id,answers,now,notify,fro
     {id,kind:`request_operator_v${rev}`,to:SUPPORT_EMAIL,subject:`[Why Humanoid?] Information to review: ${service.name} (${id}, v${rev})`,body:`New company information for review BEFORE payment.\n\nCustomer email: ${account.email}\nRequest: ${id}\nRevision: ${rev}\nService: ${service.name}\n\n${full}\n\nReview the request, ask for missing information, or approve it to send the payment link.\nPrivate operator queue: ${config.appUrl}#ops/requests/${id}\nNo payment or delivery deadline has started.`},
     {id,kind:`request_customer_v${rev}`,to:account.email,subject:`Information received for review: ${service.name}`,body:`Your company information has been stored for our review. We will check that it is sufficient and ask for anything missing before sending a payment link. Submitting information does not charge you or start the report deadline.\n\nReview your information: ${requestUrl(config,id)}\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`},
   ];
-  const result=await db.batch([
-    db.prepare("UPDATE report_requests SET status='submitted',draft_json=?,submitted_json=?,form_version=?,revision=?,submitted_at=?,review_note=NULL,approved_at=NULL,approved_revision=NULL,updated_at=? WHERE id=? AND status IN ('draft','needs_information') AND revision=?")
-      .bind(text,text,INTAKE_VERSION,rev,now,now,id,row.revision),
-    db.prepare('INSERT OR IGNORE INTO report_request_revisions(request_id,revision,answers_json,form_version,submitted_at) SELECT id,revision,submitted_json,form_version,submitted_at FROM report_requests WHERE id=? AND revision=?').bind(id,rev),
-    ...messages.map(m=>mailStatement(db,now,m,"status='submitted' AND revision=?",[rev])),
-  ]);
+  const g=link?` AND ${link.guard}`:'',ga=link?link.args:[];
+  const statements=[
+    db.prepare(`UPDATE report_requests SET status='submitted',draft_json=?,submitted_json=?,form_version=?,revision=?,submitted_at=?,review_note=NULL,approved_at=NULL,approved_revision=NULL,updated_at=?${link?',case_revision=?':''} WHERE id=? AND status IN ('draft','needs_information') AND revision=?${link?' AND case_id=?':''}${g}`)
+      .bind(text,text,INTAKE_VERSION,rev,now,now,...(link?[link.caseRevision]:[]),id,row.revision,...(link?[link.caseId]:[]),...ga),
+    db.prepare(`INSERT OR IGNORE INTO report_request_revisions(request_id,revision,answers_json,form_version,submitted_at) SELECT id,revision,submitted_json,form_version,submitted_at FROM report_requests WHERE id=? AND revision=?${g}`).bind(id,rev,...ga),
+    ...messages.map(m=>mailStatement(db,now,m,`status='submitted' AND revision=?${g}`,[rev,...ga])),
+  ];
+  return {rev,statements};
+}
+export async function submitRequest({db,config,account,id,answers,now,notify}) {
+  const row=await find(db,id,account.accountId);
+  if(row.case_id) throw new HttpError(409,'managed_in_planner');
+  if(!editable(row)) {
+    if(row.status==='rejected') throw new HttpError(409,'request_locked');
+    return {submitted:true,already:true,request:requestView(row,{answers:true})};
+  }
+  const plan=submissionPlan({db,config,account,row,answers,now});
+  if(plan.problems) return {submitted:false,problems:plan.problems};
+  const result=await db.batch(plan.statements);
   await notify?.();
   return {submitted:true,already:!result[0].meta.changes,request:await getRequest(db,id,account.accountId)};
 }

@@ -121,3 +121,58 @@ export async function write(ctx, owner, path, body) {
   if (b.revision !== undefined && r.status < 300) owner.revision = b.revision;
   return { status: r.status, body: b };
 }
+
+// The real purchase of a diagnostic from a case: start, submit, operator approval, Stripe test-mode payment (signed
+// webhook). Returns { requestId, orderId }.
+export async function purchaseDiagnostic(ctx, owner, op, { sendWebhook, T0 }) {
+  const started = await (await ctx.call('POST', `/v1/planner/cases/${owner.caseId}/diagnostic`, { token: owner.session, body: {} })).json();
+  const requestId = started.request.id;
+  owner.revision = (await getCase(ctx, owner)).body.case.revision;
+  const sub = await ctx.call('POST', `/v1/planner/cases/${owner.caseId}/diagnostic/submit`, { token: owner.session, body: { revision: owner.revision, acknowledgement: true } });
+  assert.equal(sub.status, 200, await sub.clone().text());
+  const rev = (await ctx.db.prepare('SELECT revision FROM report_requests WHERE id = ?').bind(requestId).first()).revision;
+  const approved = await ctx.call('POST', `/v1/ops/requests/${requestId}/review`, { token: op, body: { action: 'approve', sufficient: true, revision: rev } });
+  assert.equal(approved.status, 200, await approved.clone().text());
+  const pay = await (await ctx.call('POST', '/v1/reports/orders', { token: owner.session, body: { service: 'humanoid-adoption-assessment', request_id: requestId } })).json();
+  const session = [...ctx.reportSessions.values()].find((s) => s.metadata.wh_order_id === pay.order_id);
+  const hook = await sendWebhook(ctx, { id: `evt_paid_${pay.order_id}`, object: 'event', type: 'checkout.session.completed', created: T0, livemode: false, data: { object: { ...session, status: 'complete', payment_status: 'paid', payment_intent: 'pi_fixture' } } });
+  assert.equal((await hook.json()).outcome, 'order_paid');
+  owner.revision = (await getCase(ctx, owner)).body.case.revision;
+  return { requestId, orderId: pay.order_id };
+}
+
+// A complete professional release for the agricultural fixture (fictional providers and values).
+export const RELEASE_CONTENT = {
+  summary: 'Crate handling is a reasonable first candidate. The weight range and the dust need checking on site before any choice.',
+  recommendation: 'pilot',
+  recommendation_rationale: 'One repetitive task with a clear accepted result and a measurable baseline.',
+  priorities: [{ task: 'Move full crates to pallets', priority: 'high', rationale: 'Highest volume and the clearest acceptance criterion.' }],
+  alternatives: [
+    { title: 'Palletising cobot cell', approach: 'cobot', provider: 'Example Automation (fictional)', source_urls: ['https://example.com/cobot-cell'], constraints: 'Needs a fixed pallet position.', quote_amount: 85000, quote_currency: 'EUR', quote_scope: 'Equipment and installation', quote_basis: 'quoted', quote_date: '2026-11-20' },
+    { title: 'Keep manual work with a lift assist', approach: 'process_change', constraints: 'Does not raise line speed.', quote_basis: 'unknown' },
+  ],
+  providers: [
+    { name: 'Example Integrator One (fictional)', role: 'Integrator', confidence: 'medium', rationale: 'Documented palletising projects; service coverage stated for the country.', source_urls: ['https://example.com/integrator-one'] },
+    { name: 'Example Integrator Two (fictional)', role: 'Specialist', confidence: 'low', rationale: 'Offers the cell; no documented delivered case found.' },
+  ],
+  provider_scope_note: 'Only two defensible provider options were found; the buyer agreed in writing to a two-option comparison.',
+  economics: { currency: 'EUR', period: 'Per year', notes: 'Accepted throughput of the cell is unknown; no saving is claimed.' },
+  preparation: [{ title: 'Measure crate weights for one week', details: 'Record the heaviest and lightest crates.' }],
+  requirements: [{ title: 'No fruit damage', level: 'mandatory', source: 'Buyer quality rule', unknowns: 'Damage threshold not measured', fit: 'unknown' }],
+  pilot: { scope: 'One line, one shift, four weeks.', measures: 'Crates per hour; damaged fruit per 1,000 crates.', targets: 'Provisional: the current manual rate.', acceptance: 'Rate at or above the manual rate with no increase in damage.', stop_criteria: 'Any safety incident or a rise in damage.', review_criteria: 'Weekly review with the shed supervisor.', next_decisions: 'Extend, change or stop after week four.' },
+  actions: [{ title: 'Request two site visits', owner_label: 'Operations lead', priority: 'high', due_on: '2027-02-01' }, { title: 'Agree the pilot measures', due_on: '2027-02-15' }],
+  milestones: [{ title: 'Pilot go or no-go', due_on: '2027-04-01' }],
+};
+
+// A synthetic PDF over one chunk (512 KiB), so storage, hashing and reassembly are exercised.
+export function syntheticPdf(size = 700_000) {
+  const head = '%PDF-1.4\n% synthetic test document\n';
+  const tail = '\n%%EOF\n';
+  const bytes = new Uint8Array(size);
+  bytes.set(new TextEncoder().encode(head));
+  for (let i = head.length; i < size - tail.length; i += 1) bytes[i] = 32 + (i % 90);
+  bytes.set(new TextEncoder().encode(tail), size - tail.length);
+  return bytes;
+}
+export const toBase64 = (bytes) => Buffer.from(bytes).toString('base64');
+export async function sha256(bytes) { return Buffer.from(await crypto.subtle.digest('SHA-256', bytes)).toString('hex'); }

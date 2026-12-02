@@ -7,7 +7,7 @@
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { INTAKE_VERSION, MAX_TASKS, validateIntakeAnswers } from '../orders/questionnaire.js';
-import { intakeReady, requestView, submitRequest } from '../orders/requests.js';
+import { getRequest, intakeReady, requestView, submissionPlan } from '../orders/requests.js';
 import { CHARACTERISTICS, KINDS } from './model.js';
 import { CONTEXT_FIELDS, DIAGNOSTIC_SERVICE, commit, conflict, findCase, itemFromRow } from './service.js';
 
@@ -117,8 +117,10 @@ export async function startDiagnostic(db, { config, mailer }, account, caseId, n
   return diagnosticView(db, account, caseId);
 }
 
-// Submits the answers derived from the case revision the owner reviewed. A newer case revision answers 409: the owner
-// reviews what will be sent again. The request then follows the existing review flow unchanged.
+// Submits the answers derived from the case revision the owner reviewed, in ONE transaction with the case write guard:
+// the request transition, its immutable revision, the two emails, the case revision it was derived from, the case phase
+// and the history entry all require the guard, so a concurrent case edit leaves no partial write (409, retry cleanly).
+// Notifications are sent only after the transaction won. The request then follows the existing review flow unchanged.
 export async function submitDiagnostic(db, { config, notify }, account, caseId, body, now) {
   const row = await findCase(db, caseId, account.accountId);
   if (!Number.isInteger(body?.revision)) throw new HttpError(400, 'revision_required');
@@ -126,20 +128,29 @@ export async function submitDiagnostic(db, { config, notify }, account, caseId, 
   if (body.acknowledgement !== true) return { submitted: false, problems: [{ field: 'acknowledgement', problem: 'must_be_true' }] };
   const request = await db.prepare(`SELECT * FROM report_requests WHERE case_id = ? AND status IN (${OPEN.map(() => '?').join(',')})`).bind(caseId, ...OPEN).first();
   if (!request) throw new HttpError(409, 'diagnostic_not_started');
+  if (!['draft', 'needs_information'].includes(request.status)) return { submitted: true, already: true, request: await getRequest(db, request.id, account.accountId), case_revision: request.case_revision };
   const derived = await deriveAnswers(db, row, { acknowledgement: true });
   if (derived.problems.length) return { submitted: false, problems: derived.problems };
-  const result = await submitRequest({ db, config, account, id: request.id, answers: derived.answers, now, notify, fromPlanner: true });
-  if (!result.submitted || result.already) return result;
-  const submitted = await db.prepare('SELECT revision FROM report_requests WHERE id = ?').bind(request.id).first();
+  let plan = null;
+  const revision = row.revision + 1;
   await commit(db, {
     caseId, accountId: account.accountId, expected: row.revision, now,
-    events: [{ kind: 'diagnostic_submitted', summary: `Diagnostic information submitted for review (request revision ${submitted.revision}, case revision ${row.revision})` }],
-    statements: ({ guard, args }) => [
-      db.prepare(`UPDATE report_requests SET case_revision = ? WHERE id = ? AND revision = ? AND status = 'submitted' AND ${guard}`).bind(row.revision, request.id, submitted.revision, ...args),
-      db.prepare(`UPDATE planner_cases SET phase = 'diagnostic_requested' WHERE id = ? AND phase IN ('exploring', 'planning', 'paused', 'diagnostic_requested') AND ${guard}`).bind(caseId, ...args),
-    ],
+    statements: ({ guard, args }) => {
+      plan = submissionPlan({ db, config, account, row: request, answers: derived.answers, now, link: { guard, args, caseRevision: row.revision, caseId } });
+      if (plan.problems) throw Object.assign(new HttpError(422, 'invalid_answers'), { body: { problems: plan.problems } });
+      const submitted = "EXISTS (SELECT 1 FROM report_requests WHERE id = ? AND status = 'submitted' AND revision = ? AND case_revision = ?)";
+      return [
+        ...plan.statements,
+        db.prepare(`UPDATE planner_cases SET phase = 'diagnostic_requested' WHERE id = ? AND phase IN ('exploring', 'planning', 'paused', 'diagnostic_requested') AND ${guard} AND ${submitted}`).bind(caseId, ...args, request.id, plan.rev, row.revision),
+        db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary) SELECT ?, ?, ?, ?, 'owner', 'diagnostic_submitted', ? WHERE ${guard} AND ${submitted}`)
+          .bind(newId('evt'), caseId, revision, now, `Diagnostic information submitted for review (request revision ${plan.rev}, case revision ${row.revision})`, ...args, request.id, plan.rev, row.revision),
+      ];
+    },
   });
-  return { ...result, case_revision: row.revision };
+  const after = await db.prepare('SELECT status, revision, case_revision FROM report_requests WHERE id = ?').bind(request.id).first();
+  if (after.status !== 'submitted' || after.revision !== plan.rev || after.case_revision !== row.revision) throw new HttpError(409, 'request_changed_retry');
+  await notify?.();
+  return { submitted: true, already: false, request: await getRequest(db, request.id, account.accountId), case_revision: row.revision, revision };
 }
 
 // The analyst's review of a case-linked request, recorded on the case: a request for more information becomes an open
@@ -159,17 +170,21 @@ export async function recordReview(db, request, { action, note, now }) {
 }
 
 // At confirmed payment (inside the payment transaction of server/src/orders/orders.js): the pending Planner right of
-// the case, once per order, and the case's diagnostic phase. Repeated events change nothing.
+// the case, once per order. The phase change and its history entry happen only in the transaction that inserts that
+// right (a fresh id that exists afterwards only if this insert won), and only from a pre-diagnostic phase: a replayed or
+// reconciled payment never moves a paused, planning or delivered case back into diagnosis. A missing right is repaired
+// by a later event; the order's deadline is never touched here.
 export function paidStatements(db, orderId, now) {
-  const paid = 'EXISTS (SELECT 1 FROM report_orders WHERE id = ? AND paid_at IS NOT NULL)';
+  const id = newId('pe');
+  const inserted = 'EXISTS (SELECT 1 FROM planner_entitlements WHERE id = ?)';
   const caseOf = '(SELECT r.case_id FROM report_orders o JOIN report_requests r ON r.id = o.request_id WHERE o.id = ?)';
   return [
     db.prepare(`INSERT OR IGNORE INTO planner_entitlements (id, case_id, account_id, order_id, source, status, created_at)
         SELECT ?, r.case_id, o.account_id, o.id, 'diagnostic_order', 'pending', ? FROM report_orders o JOIN report_requests r ON r.id = o.request_id
-        WHERE o.id = ? AND o.paid_at IS NOT NULL AND r.case_id IS NOT NULL`).bind(newId('pe'), now, orderId),
-    db.prepare(`UPDATE planner_cases SET phase = 'diagnostic_in_progress', revision = revision + 1, write_token = NULL, updated_at = ? WHERE id = ${caseOf} AND phase IN ('exploring', 'diagnostic_requested', 'planning', 'paused') AND ${paid}`).bind(now, orderId, orderId),
+        WHERE o.id = ? AND o.paid_at IS NOT NULL AND r.case_id IS NOT NULL`).bind(id, now, orderId),
+    db.prepare(`UPDATE planner_cases SET phase = 'diagnostic_in_progress', revision = revision + 1, write_token = NULL, updated_at = ? WHERE id = ${caseOf} AND phase IN ('exploring', 'diagnostic_requested') AND ${inserted}`).bind(now, orderId, id),
     db.prepare(`INSERT OR IGNORE INTO planner_events (id, case_id, revision, at, actor, kind, summary)
-        SELECT ?, c.id, c.revision, ?, 'system', 'diagnostic_paid', 'Payment confirmed for the approved diagnostic scope; the Planner opens with the delivered diagnostic' FROM planner_cases c WHERE c.id = ${caseOf} AND ${paid}`)
-      .bind(`evt_paid_${orderId}`, now, orderId, orderId),
+        SELECT ?, c.id, c.revision, ?, 'system', 'diagnostic_paid', 'Payment confirmed for the approved diagnostic scope; the Planner opens with the delivered diagnostic' FROM planner_cases c WHERE c.id = ${caseOf} AND ${inserted}`)
+      .bind(`evt_paid_${orderId}`, now, orderId, id),
   ];
 }
