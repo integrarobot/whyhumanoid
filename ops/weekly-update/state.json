@@ -584,7 +584,7 @@
         "strict_previous_export_check": "failed: 1777 off-plan cells in concurrent commercial-offers batch; exact four-table candidate separately reconciled, not silently waived"
       },
       "publication_blockers": [
-        "Existing Claude Code session could not be contacted: CUA kernel startup fails on the workspace path interpreted as a filesystem glob. Receipt is queued in Git for phase 3. A later internal-documentation read was rejected by automatic approval review; no application action was executed. Reattempt authorization requested, not assumed.",
+        "Existing Claude Code session could not be contacted: CUA kernel startup fails on the workspace path interpreted as a filesystem glob. Receipt is queued in Git for phase 3. A later internal-documentation read was rejected by automatic approval review; no application action was executed. Javier explicitly authorized that retry. The authorized read then failed at kernel startup with the same workspace glob configuration error, before any application action. Authorization is granted; do not ask again.",
         "No existing scoped import covers Other Robots. A full import would remove published CMP-TAC-005, absent from the source; do not remove it or change the import workflow as a newsletter phase. Resolve the publication route separately before importing."
       ]
     }
