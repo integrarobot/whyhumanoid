@@ -1,0 +1,67 @@
+/* The daily briefing preview at the top of /news/ (tools/daily-preview-view.mjs). Everything is scoped to .dp and
+   the archive heading .dp-archive; tokens, fonts and colours come from pages.css. */
+.dp{margin:30px 0 0}
+.dp-intro,.dp-frame{max-width:680px;margin-left:auto;margin-right:auto}
+.dp-intro{margin-bottom:18px}
+.dp-eyebrow{margin:0 0 6px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.dp-intro h2{font-family:var(--f-serif);font-weight:400;font-size:var(--fs-feature);line-height:1.1;letter-spacing:0;text-transform:none;color:var(--bone);border:0;padding:0;margin:0 0 12px}
+.dp-label{display:inline-block;margin:0 0 12px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--neon) 45%,transparent);color:var(--neon);font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;line-height:1.4}
+.dp-about{margin:0 0 14px;color:var(--bone-2);font-size:var(--fs-small);line-height:1.6;max-width:62ch}
+.dp-skip{margin:0}
+.dp-skip a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-2);color:var(--bone);text-decoration:none;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}
+.dp-skip a::after{content:"↓";margin-left:10px;color:var(--amber)}
+.dp-skip a:hover,.dp-skip a:focus-visible{border-color:var(--amber);color:var(--amber-hi)}
+
+/* The email: an envelope line, then the paper. */
+.dp-frame{border:1px solid var(--line-2);background:var(--ink-2);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.dp-envelope{margin:0;padding:12px clamp(16px,4vw,28px);display:grid;gap:6px;background:var(--ink-3);border-bottom:1px solid var(--line-2);font-family:var(--f-mono);font-size:var(--fs-meta);line-height:1.5}
+.dp-envelope div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px}
+.dp-envelope dt{color:var(--bone-3);font-size:var(--fs-caption);letter-spacing:.1em;text-transform:uppercase;padding-top:.15em}
+.dp-envelope dd{margin:0;color:var(--bone);overflow-wrap:anywhere}
+.dp-mail{padding:26px clamp(18px,5vw,44px) 30px;background:var(--ink-1);color:var(--bone)}
+.dp-mast{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid var(--amber)}
+.dp-mast img{width:28px;height:28px;flex:0 0 28px}
+.dp-word{font-weight:600;font-size:17px;letter-spacing:.01em}
+.dp-ed{margin-left:auto;font-family:var(--f-mono);font-size:var(--fs-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--neon)}
+.dp-mail .dp-kicker{margin:22px 0 8px;font-size:13px;line-height:1.4;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.dp .dp-subject{font-family:var(--f-serif);font-weight:400;font-size:clamp(28px,4.6vw,40px);line-height:1.08;letter-spacing:-.005em;text-transform:none;color:var(--bone);margin:0 0 14px}
+.dp-mail .dp-meta{display:flex;line-height:1.5;flex-wrap:wrap;gap:4px 0;margin:0 0 20px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--bone-3)}
+.dp-meta span+span::before{content:"·";margin:0 10px;color:var(--amber)}
+.dp-mail p{font-size:16.5px;line-height:1.68;margin:0 0 1em}
+.dp-mail a{color:var(--amber-hi);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.dp-mail a:hover{color:var(--bone)}
+.dp-mail a:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.dp-mail a strong{color:inherit}
+.dp-mail strong{font-weight:650;color:var(--bone)}
+.dp .dp-mail h4{font-family:var(--f-serif);font-weight:400;font-size:clamp(22px,3vw,26px);line-height:1.15;letter-spacing:0;text-transform:none;color:var(--bone);margin:2px 0 12px}
+.dp-num{margin:0 0 2px!important;font-family:var(--f-mono);font-size:var(--fs-caption)!important;line-height:1.5!important;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+
+/* At a glance and the lead: the two places neon green marks. */
+.dp-glance{margin:22px 0 28px;padding:14px 18px 10px;background:var(--ink-0);border:1px solid var(--line-2)}
+.dp .dp-glance h4{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--neon);margin:0 0 6px}
+.dp-glance ul{list-style:none;margin:0;padding:0}
+.dp-glance li{position:relative;padding-left:18px;margin:0 0 8px;font-size:16px;line-height:1.55}
+.dp-glance li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--neon)}
+.dp-lead{margin:0 0 8px;padding:4px 0 2px 18px;border-left:3px solid var(--neon)}
+.dp-lead .dp-num{color:var(--neon)}
+.dp .dp-lead h4{font-size:clamp(25px,3.6vw,32px)}
+
+/* Five sections: numbered kicker, short amber rule, compact rows. */
+.dp-sec{position:relative;margin-top:28px;padding-top:18px;border-top:1px solid var(--line-2)}
+.dp-sec::before{content:"";position:absolute;left:0;top:-1px;width:64px;height:2px;background:var(--amber)}
+.dp-mail .dp-row{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.dp-mail .dp-row:last-child{border-bottom:0;padding-bottom:0}
+.dp-foot{margin-top:30px;padding-top:18px;border-top:2px solid var(--amber)}
+.dp-foot p{color:var(--bone-2)}
+.dp-foot p:first-child strong{color:var(--bone)}
+.dp-mail .dp-sign{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--f-mono);font-size:var(--fs-caption);line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-3)}
+.dp-sign img{flex:0 0 18px}
+
+/* The archive below. */
+.dp-archive{scroll-margin-top:88px;margin:44px 0 16px}
+@media (max-width:420px){
+  .dp-envelope div{grid-template-columns:1fr;gap:0}
+  .dp-mail p{font-size:16px}
+  .dp-lead{padding-left:14px}
+}
+@media (forced-colors:active){.dp-sec::before,.dp-glance li::before{background:CanvasText}}

@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261202-0740-daily-newsletter-preview",
+  "tarea": "Maqueta visual inglesa del correo diario de Why Humanoid? en la parte superior de News",
+  "origen": "Javier, petición expresa del 2026-12-02",
+  "fecha": "2026-12-02T07:40:48+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; coordinación, revisión y publicación verificada por Codex",
+  "cambios": [
+    "Maqueta de una columna con la identidad visual de Why Humanoid?, lectura rápida, noticia principal y cinco áreas temáticas.",
+    "Dieciocho noticias y diecinueve fuentes del texto inglés revisado, agrupadas en un día ilustrativo y etiquetadas como piloto.",
+    "Muestra encima del archivo en /news/, con enlace para saltar a él; las 787 noticias existentes conservan sus textos, fuentes y URLs.",
+    "Generador, estilo acotado y fixture revisado; sin envíos de correo ni alta de suscripción."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Maqueta en News",
+      "url": "https://whyhumanoid.com/news/#daily-briefing"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/401"
+    },
+    {
+      "etiqueta": "Commit de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/b1f64768c2bacec84a4438dfa00625b14566ca2c"
+    },
+    {
+      "etiqueta": "CI del PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46825581152"
+    },
+    {
+      "etiqueta": "GitHub Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46826200692"
+    }
+  ],
+  "despliegue": [
+    "PR 401 revisado en 72c74481454e0ac8b84151d851a61aead47efc0c, CI 46825581152 correcto, merge b1f64768c2bacec84a4438dfa00625b14566ca2c; GitHub Pages 46826200692 completado correctamente. Comprobación independiente en la página pública: 62 controles correctos y cero fallos."
+  ],
+  "verificaciones": [
+    "38/38 pruebas editoriales y de maqueta; generador actual.",
+    "Coincidencia exacta de los 19 párrafos de 18 noticias y de las 19 fuentes con la copia inglesa revisada.",
+    "62/62 controles independientes en la candidata y 62/62 en producción: 320, 390, 768 y 1440 píxeles, sin desbordamientos; edición legible sin JavaScript.",
+    "Archivo de 787 entradas exactamente conservado en texto, fuentes y enlaces permanentes; buscador y salto al archivo funcionan.",
+    "Capturas públicas de móvil y escritorio inspeccionadas; cinco áreas temáticas, identidad de Why Humanoid? y etiqueta de piloto visibles.",
+    "CI del PR, test y dependency-audit, completado correctamente; Pages desplegado."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede revisar la maqueta publicada. Una implementación de envío o captación requiere un encargo aparte."
+}
