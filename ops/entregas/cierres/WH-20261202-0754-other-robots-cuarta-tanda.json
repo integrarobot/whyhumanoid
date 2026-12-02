@@ -1,0 +1,55 @@
+{
+  "id": "WH-20261202-0754-other-robots-cuarta-tanda",
+  "tarea": "Enriquecer otra tanda de fichas mínimas de Other Robots con fuentes verificadas, coordinar con Claude y comprobar publicación",
+  "origen": "Javier, encargo en el chat de Codex del 2026-12-02",
+  "fecha": "2026-12-02T07:54:48+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; investigación, maestro y verificación independiente por Codex",
+  "cambios": [
+    "Enriquecidas diez fichas educativas y de investigación: JPL Open Source Rover, Sawppy the Rover, Thor, BCN3D Moveo, PAROL6, OpenBot, MuSHR, Zooids, Barkour Robot y AcroMonk.",
+    "Diez modelos añadidos al maestro. Atlas con 104 modelos y 70 relaciones. Se reutilizan las diez direcciones canónicas heredadas, sin páginas adicionales ni relaciones redundantes.",
+    "Fuentes de los autores, configuración, montaje, control, software y límites visibles. Revisiones y cuerpos alternativos separados; sin adoptar precios de Robotheca, stock ni rendimiento independiente no acreditado.",
+    "Generador existente conservado, sin cambios de código, Worker, API, MCP o acceso."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "JPL Open Source Rover",
+      "url": "https://whyhumanoid.com/other-robots/jpl-open-source-rover/"
+    },
+    {
+      "etiqueta": "PAROL6",
+      "url": "https://whyhumanoid.com/other-robots/parol6/"
+    },
+    {
+      "etiqueta": "Zooids",
+      "url": "https://whyhumanoid.com/other-robots/zooids/"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/403"
+    }
+  ],
+  "despliegue": [
+    "PR403 head ece9e8a07e037c9b7422961038064807213f63af; CI requerida 46827342641 correcta al primer intento.",
+    "Fusión b769f14e61c943df6c3148a668569c60d13668b1; Pages 46827832595 y CI de main 46827834694 completados correctamente al primer intento.",
+    "Producción comprobada independientemente: 555 URLs, diez comparaciones exactas de contenido/metadatos, 142 controles de navegador y 18 HTTP/MCP correctos; no requirió despliegue del Worker."
+  ],
+  "verificaciones": [
+    "Maestro: relectura de las seis pestañas, 220 celdas añadidas y corrección de prosa en U105 releída exactamente, diez enlaces oficiales propios y tabla ampliada a fila 105. Sin fórmulas o chips copiados, formatos y desplegable preservados. Inspección visual autenticada nativa indisponible; se comprueban valores y metadatos.",
+    "Los 94 modelos, 70 relaciones y otras colecciones anteriores se conservan exactamente. Fuente pública content SHA256 c6ef8ab503340d4abc1e17cdd83979b412363c2f3a51a0e617174b3fb67a5690.",
+    "Los 18 archivos del PR coinciden byte a byte con el candidato independiente; permalinks y sitemap preservados. Las otras 545 fichas heredadas y 84 páginas anteriores de modelos conservan sus cuerpos.",
+    "730 controles de contenido/enlaces,142 de Chromium y 33 pruebas de módulo/SEO/CSP correctos. Guardias sobre la cabeza exacta: 3154 HTML sin problemas CSP y contenido público correcto.",
+    "555/555 URLs públicas con HTTP200, canónica propia, un H1 e indexabilidad; comparación exacta de las diez páginas cambiadas contra el head aceptado.",
+    "142/142 controles públicos de Chromium móvil/escritorio y sin JavaScript, con fuentes desplegables. 18/18 controles HTTP/SDK oficial MCP; instantáneas web/API/MCP idénticas."
+  ],
+  "pendientes": [
+    "Quedan otras fichas mínimas por investigar.",
+    "Las descripciones históricas de directorio permanecen; sus precios no se validan ni se adoptan como precios actuales en los modelos nuevos. No se ensaya hardware ni se mide cambio de posicionamiento SEO."
+  ],
+  "siguiente_accion": "La tanda queda cerrada. Codex y Claude podrán continuar con otras fichas cuando Javier lo solicite, manteniendo identidad, fuentes y límites."
+}
