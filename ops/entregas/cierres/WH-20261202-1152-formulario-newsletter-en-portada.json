@@ -1,0 +1,49 @@
+{
+  "id": "WH-20261202-1152-formulario-newsletter-en-portada",
+  "tarea": "Situar en portada el formulario de suscripción a Why Humanoid? Daily con visibilidad en escritorio y móvil",
+  "origen": "Javier, petición expresa en este chat el 2026-12-02",
+  "fecha": "2026-12-02T11:52:17+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión y comprobación pública de Codex",
+  "cambios": [
+    "Formulario compacto en el bloque inicial: columna derecha junto a la introducción en escritorio y después de la introducción, antes del buscador, en móvil.",
+    "Propuesta en inglés, botón Subscribe free y enlace a la edición de ejemplo; consentimiento y confirmación de alta compartidos con News.",
+    "Estilos del alta extraídos a un recurso compartido; el formulario de News conserva exactamente su DOM y su funcionamiento.",
+    "Se conserva buscador, ofertas y gráfico; en móvil el alta precede ahora al buscador. No se modifican backend, contactos, datos maestros ni automatizaciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Formulario en portada",
+      "url": "https://whyhumanoid.com/#daily-signup"
+    },
+    {
+      "etiqueta": "Muestra",
+      "url": "https://whyhumanoid.com/news/#daily-briefing"
+    },
+    {
+      "etiqueta": "PR429",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/429"
+    },
+    {
+      "etiqueta": "CI requerida correcta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46863756530"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46864810497"
+    }
+  ],
+  "despliegue": [
+    "PR429 head d0950d612a8325871990e5ed5e164c4c18cb9b50, fusión normal 50e504d13d4e48d3d95ef0f6f17d3d718a9e6137; CI requerida46863756530 y Pages46864810497 correctos. Codex verifica la portada pública y paridad DOM/CSS/JavaScript con main."
+  ],
+  "verificaciones": [
+    "57/57 pruebas editoriales y controles de News ejecutados sin node_modules; ambos generadores --check pasan. La primera CI falló por una nueva dependencia de prueba y quedó corregida, sin alterar el orden de CI ni eliminar cobertura.",
+    "Chromium público a1440x900 y390x844 con y sin JavaScript: formulario único, consentimiento requerido sin marcar, misma versión2026-12-02.1 y sin desbordamientos.",
+    "Respuesta202 simulada en la web: estado de confirmación, correo y casilla restablecidos; cero correos reales y cero nuevas altas.",
+    "Formulario de News idéntico al DOM anterior; ancla de muestra existente; CSS y JavaScript públicos200 y hashes idénticos a main.",
+    "Comprobaciones adicionales320,375,768 y1024 sin desbordamientos; teclado y ruta nativa comprobados por el verificador de Claude. El fallo preexistente del H1 de Other Robots en verify-mobile se identifica en main y no se modifica en este PR."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede revisar y utilizar el formulario publicado. La operación del diario continúa por su flujo existente."
+}
