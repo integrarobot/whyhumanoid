@@ -5,6 +5,21 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DEPLOYMENTS_PUBLIC, PUBLIC_FIELDS, publicValues } from '../src/access/fields.js';
 import { caseSlug, publicCases, robotText } from '../src/public/cases.js';
+import { publicRecord } from '../src/public/text.js';
+
+test('public presentation keeps source records intact and preserves original units without false precision', () => {
+  const source = { Lab: '1X', Robot: 'NEO (Home Robot)', 'Height (cm)': '167.64', 'Weight (kg)': '29.94' };
+  const shown = publicRecord(source);
+  assert.equal(shown['Height (cm)'], '~168 (5 ft 6 in; rounded conversion)');
+  assert.equal(shown['Weight (kg)'], '~30 (66 lb; rounded conversion)');
+  assert.equal(source['Height (cm)'], '167.64', 'the source value is not overwritten');
+  const record = { record_id: 'fx_public', source_publisher: 'Not identified in supplied excerpt', claim_text: 'private source claim' };
+  const preview = publicValues('deployments', record);
+  assert.equal(preview.source_publisher, null);
+  assert.equal(preview.record_id, record.record_id);
+  assert.ok(!('claim_text' in preview));
+  assert.equal(record.source_publisher, 'Not identified in supplied excerpt');
+});
 
 const rec = (i, over = {}) => publicValues('deployments', {
   record_id: `fx_rec_${i}`, organization_id: 'org_fx_a', organization_name: 'Example Logistics', organization_role: 'customer_operator',
