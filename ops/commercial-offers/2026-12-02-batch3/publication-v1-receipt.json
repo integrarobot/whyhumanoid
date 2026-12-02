@@ -1,0 +1,21 @@
+{
+  "first_published_at": "2026-12-02T12:13:52Z",
+  "readback_at": "2026-12-02T12:13:54.762Z",
+  "written_cells": 16,
+  "rows": 8,
+  "prior_versions_unchanged": true,
+  "proof": "public-v1-verification.json",
+  "merge": "24811403b41879a9e48bbad08e37423296b3e1c4",
+  "pages_run": 46878334350,
+  "current_native_readback": "publication-v1-master-batch.json",
+  "historical_reviewed_readback": "master-batch.json",
+  "values_sha256": "9511b032bcda90e2cac45c5c060b90f98fefd6f35352156a8d5f42c38d534585",
+  "counts": {
+    "Offer Charges": 46,
+    "Offer Evidence": 398,
+    "Commercial Offers": 31,
+    "Offer Responsibilities": 234
+  },
+  "substantive_changes": false,
+  "initial_release_content_sha256": "71c14933f9d4819240269f307d772e3447dbce2dac871e3b8a11cb5739a0b332"
+}
