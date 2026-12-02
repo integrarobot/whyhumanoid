@@ -7,7 +7,6 @@ import { madridToday, readStore } from './editorial-model.mjs';
 import { editorialPages, editorialUrls } from './editorial-view.mjs';
 import { ARCHIVE_ID, DAILY_LABEL, DAILY_SECTIONS, dailyPreviewProblems, dailyStories, dailyUrls, readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
 import { checkInboxBody, confirmBody, renderDailySignup, SAMPLE_HREF } from './daily-signup-view.mjs';
-import { parse } from 'parse5';
 import { CONSENT_TEXT, CONSENT_VERSION } from '../server/src/newsletter/consent.js';
 
 const root = new URL('../', import.meta.url);
@@ -146,17 +145,9 @@ test('the built /news/ page: the signup once, above the sample, with its script;
 // The compact home variant (2 Dec 2026): the same fields, consent and honeypot as /news/, placed in the home page hero
 // right after the introduction and before search. The browser behaviour is checked by tools/verify-daily-signup.mjs.
 const formFields = (html) => html.slice(html.indexOf('<label class="ds-label"'), html.indexOf('<div class="ds-trap"'));
-const allIds = (html) => {
-  const ids = [];
-  const queue = [parse(html)];
-  while (queue.length) {
-    const node = queue.pop();
-    queue.push(...(node.childNodes ?? []));
-    if (node.content) queue.push(node.content);
-    for (const a of node.attrs ?? []) if (a.name === 'id') ids.push(a.value);
-  }
-  return ids;
-};
+// IDs of our own generated markup, without a parser (this step runs before npm ci): every id attribute, skipping the contents
+// of script blocks, whose JSON and code are not markup. tools/verify-daily-signup.mjs checks the live DOM in a browser.
+const allIds = (html) => [...html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1').matchAll(/<[a-z][^<>]*?\sid="([^"]*)"/gi)].map((m) => m[1]);
 
 test('the home variant shares the /news/ fields, consent and honeypot, and links to the sample', () => {
   const home = renderDailySignup({ variant: 'home' });
@@ -164,9 +155,12 @@ test('the home variant shares the /news/ fields, consent and honeypot, and links
   assert.equal(formFields(home), formFields(news), 'email, consent and version are the same markup');
   assert.ok(formFields(news).includes('<input type="hidden" name="consent_version"'));
   for (const part of ['<div class="ds-trap" aria-hidden="true"><label for="ds-website">Leave this field empty</label><input id="ds-website" name="website" tabindex="-1" autocomplete="off"></div>',
-    '<button class="ds-submit" id="ds-submit" type="submit">Subscribe</button>', '<p class="ds-status" id="ds-status" role="status" aria-live="polite" tabindex="-1"></p>']) {
+    '<p class="ds-status" id="ds-status" role="status" aria-live="polite" tabindex="-1"></p>']) {
     assert.ok(home.includes(part) && news.includes(part), part);
   }
+  assert.ok(home.includes('<button class="ds-submit" id="ds-submit" type="submit">Subscribe free</button>'), 'home: Subscribe free');
+  assert.ok(news.includes('<button class="ds-submit" id="ds-submit" type="submit">Subscribe</button>'), '/news/: Subscribe');
+  for (const html of [home, news]) assert.equal(html.split('<button').length - 1, 1, 'one call to action');
   assert.equal(SAMPLE_HREF, '/news/#daily-briefing');
   assert.match(home, /<a class="ds-sample" href="\/news\/#daily-briefing">See a sample<\/a>/);
   assert.match(home, /<p class="ds-eyebrow">Why Humanoid\? Daily<\/p>\n<h2 id="ds-h">Robotics, in your inbox\.<\/h2>/);

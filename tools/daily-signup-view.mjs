@@ -27,7 +27,7 @@ ${actions}
 <p class="ds-note">We will email you a link to confirm. You are only added to the list once you click it. Read our <a href="/privacy/">privacy information</a>.</p>
 <p class="ds-status" id="ds-status" role="status" aria-live="polite" tabindex="-1"></p>`;
 
-const submit = '<button class="ds-submit" id="ds-submit" type="submit">Subscribe</button>';
+const submit = (text = 'Subscribe') => `<button class="ds-submit" id="ds-submit" type="submit">${text}</button>`;
 
 export function renderDailySignup({ variant = 'news' } = {}) {
   if (variant === 'home') {
@@ -36,7 +36,7 @@ export function renderDailySignup({ variant = 'news' } = {}) {
 <h2 id="ds-h">Robotics, in your inbox.</h2>
 <p class="ds-about">A source-linked briefing on humanoid robotics and physical AI. Free, Monday to Friday at 14:00, Madrid time. <span class="ds-first">The first issues are being prepared.</span></p>
 <form class="ds-form" id="ds-form" method="post" action="${SUBSCRIBE_API_PATH}">
-${fields(`<div class="ds-actions">${submit}<a class="ds-sample" href="${SAMPLE_HREF}">See a sample</a></div>`)}
+${fields(`<div class="ds-actions">${submit('Subscribe free')}<a class="ds-sample" href="${SAMPLE_HREF}">See a sample</a></div>`)}
 </form>
 </section>`;
   }
@@ -46,7 +46,7 @@ ${fields(`<div class="ds-actions">${submit}<a class="ds-sample" href="${SAMPLE_H
 <h2 id="ds-h">Get Why Humanoid? Daily</h2>
 <p class="ds-about">A short email on humanoid robots and physical AI, with the source of every story. Planned for Monday to Friday at 14:00, Madrid time. It has not started yet: confirmed subscribers will receive it from the first issue.</p>
 <form class="ds-form" id="ds-form" method="post" action="${SUBSCRIBE_API_PATH}">
-${fields(submit)}
+${fields(submit())}
 </form>
 </section>`;
 }
