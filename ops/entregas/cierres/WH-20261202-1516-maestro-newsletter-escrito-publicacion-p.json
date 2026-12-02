@@ -34,7 +34,7 @@
     "Diez instantáneas de la web pública leídas con Chrome aislado: HTTP200 y bytes idénticos a main. Confirma la versión publicada anterior, no la incorporación del lote nuevo."
   ],
   "pendientes": [
-    "Claude Code no accesible por fallo de inicio del kernel CUA, que interpreta la carpeta como patrón glob. Recibo preparado en Git; no se ha enviado por la UI de Claude.",
+    "Claude Code no accesible por fallo de inicio del kernel CUA, que interpreta la carpeta como patrón glob. Recibo preparado en Git; no se ha enviado por la UI de Claude. Un reintento de lectura de la documentación interna de CUA fue rechazado por la revisión automática por alcance no verificable; no se ejecutó ninguna acción en Claude. Autorización del reintento solicitada a Javier, sin asumir respuesta.",
     "La publicación del lote necesita relectura independiente y una ruta de importación que preserve CMP-TAC-005: Other Robots no tiene alcance acotado vigente; la importación completa lo eliminaría. El contrato semanal impide cambiar el workflow dentro de una fase editorial.",
     "Dos Deployments ya escritos por otra tarea siguen sin publicar: rec_agibot_pia_siemens_amberg_001 y rec_neuromeka_pnuyh_saramh_001. Las seis ofertas comerciales concurrentes las publica su tarea propietaria."
   ],
