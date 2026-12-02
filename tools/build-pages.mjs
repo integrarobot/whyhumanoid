@@ -1583,8 +1583,10 @@ export function buildPages(registry = readRegistry()) {
   // fixture editorial/daily-preview.json (tools/daily-preview-view.mjs). Not part of the archive or the sitemap.
   // Why Humanoid? Daily signup (2 Dec 2026, tools/daily-signup-view.mjs): the double opt-in form above that sample,
   // the only call to action, with its script; the two noindex pages of the flow stay outside the sitemap.
-  const dailyCss = `<link rel="stylesheet" href="/assets/daily-preview.css?v=${assetVersion('assets/daily-preview.css')}">\n`;
-  const newsTop = { html: `${renderDailySignup()}\n${renderDailyPreview(readDailyPreview(root))}`, head: `${dailyCss}<script src="/assets/daily-signup.js?v=${assetVersion('assets/daily-signup.js')}" defer></script>\n` };
+  // The signup has its own stylesheet (assets/daily-signup.css), shared with the home page hero (tools/build-site.mjs).
+  const dailyCss = `<link rel="stylesheet" href="/assets/daily-signup.css?v=${assetVersion('assets/daily-signup.css')}">\n`;
+  const previewCss = `<link rel="stylesheet" href="/assets/daily-preview.css?v=${assetVersion('assets/daily-preview.css')}">\n`;
+  const newsTop = { html: `${renderDailySignup()}\n${renderDailyPreview(readDailyPreview(root))}`, head: `${previewCss}${dailyCss}<script src="/assets/daily-signup.js?v=${assetVersion('assets/daily-signup.js')}" defer></script>\n` };
   for (const [f, html] of editorialPages(editorialStore, { page, crumbs, assetVersion, redirect: redirectPage, newsTop, relatedCompanies: (id) => relatedCompaniesHtml(model.news.byItem.get(id)) })) files.set(f, html);
   files.set(`${CHECK_INBOX_PATH.slice(1)}index.html`, page({ title: 'Check your inbox · Why Humanoid? Daily', description: 'Confirm your Why Humanoid? Daily subscription with the link we have emailed you.', path: CHECK_INBOX_PATH, noindex: true, head: dailyCss,
     body: `${crumbs([['/news/', 'News'], [null, 'Check your inbox']])}\n${checkInboxBody()}` }));

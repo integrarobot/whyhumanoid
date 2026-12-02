@@ -1,0 +1,50 @@
+/* Why Humanoid? Daily signup (tools/daily-signup-view.mjs): the form on /news/ (.ds), its compact variant in the home
+   page hero (.ds.ds-home) and the check-your-inbox and confirmation pages of its flow (.ds-page). Tokens and fonts come
+   from the page: assets/pages.css on generated pages, the inline styles of index.html on the home page. */
+.ds{max-width:680px;margin:30px auto 0;padding:22px clamp(16px,4vw,28px) 20px;border:1px solid var(--line-2);border-top:2px solid var(--amber);background:var(--ink-2)}
+.ds-eyebrow{margin:0 0 6px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.ds h2{font-family:var(--f-serif);font-weight:400;font-size:var(--fs-feature);line-height:1.1;letter-spacing:0;text-transform:none;color:var(--bone);border:0;padding:0;margin:0 0 12px}
+.ds-about{margin:0 0 16px;color:var(--bone-2);font-size:var(--fs-small);line-height:1.6;max-width:62ch}
+.ds-form{margin:0}
+.ds-label{display:block;font-weight:600;margin:0 0 .45rem}
+.ds-form input[type=email]{box-sizing:border-box;width:100%;min-width:0;min-height:48px;background:var(--ink-0);border:1px solid var(--line-2);border-radius:4px;padding:.75rem 1rem;color:var(--bone);font:inherit;font-size:1rem}
+.ds-consent{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;margin:14px 0 16px}
+.ds-consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--amber)}
+.ds-consent label{font-size:var(--fs-small);line-height:1.55;color:var(--bone)}
+.ds-submit{border:0;border-radius:4px;background:var(--amber);color:var(--ink-0);padding:.8rem 1.4rem;min-height:48px;font:inherit;font-weight:600;cursor:pointer}
+.ds-submit:disabled{opacity:.6;cursor:wait}
+.ds-form input:focus-visible,.ds-submit:focus-visible,.ds a:focus-visible,.ds-page a:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+.ds-note{margin:12px 0 0;font-size:var(--fs-small);line-height:1.6;color:var(--bone-2)}
+.ds a,.ds-page a{color:var(--amber-hi)}
+.ds-status{margin:12px 0 0;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.ds-status:empty{display:none}
+.ds-status[data-state=error]{color:#ffb4a9}
+.ds-status[data-state=success]{color:#b6d6ba}
+.ds-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ds-page{max-width:680px}
+.ds-page .ds-submit{margin:4px 0 0}
+@media (max-width:420px){.ds-submit{width:100%}}
+@media (forced-colors:active){.ds{border-top-color:CanvasText}}
+
+/* The compact home variant: beside the introduction on wide screens, right after it on phones (index.html places it in
+   the hero grid). Same fields, labels and script as /news/; a higher-contrast field and the hero's button style. */
+.ds.ds-home{max-width:none;margin:0;padding:clamp(18px,2vw,26px) clamp(16px,2.2vw,28px);background:var(--ink-2);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ds-home .ds-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;letter-spacing:.12em}
+.ds-home .ds-eyebrow::before{content:"";width:8px;height:8px;flex:none;background:var(--neon)}
+.ds-home h2{margin:0 0 10px}
+.ds-home .ds-about{margin:0 0 18px;font-size:15px;line-height:1.55;color:var(--bone-2)}
+.ds-home .ds-first{color:var(--bone)}
+.ds-home .ds-label{font-family:var(--f-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--bone);margin:0 0 8px}
+.ds-home .ds-form input[type=email]{min-height:52px;border-color:var(--bone-3);border-radius:2px;font-size:16px}
+.ds-home .ds-form input[type=email]:hover{border-color:var(--bone-2)}
+.ds-home .ds-form input[type=email]:focus{border-color:var(--amber)}
+.ds-home .ds-consent{margin:14px 0 16px}
+.ds-home .ds-consent label{font-size:14px;line-height:1.5}
+.ds-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.ds-home .ds-submit{min-height:48px;padding:0 24px;border-radius:2px;font-family:var(--f-mono);font-size:var(--fs-label);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.ds-home .ds-submit:hover{background:var(--amber-hi)}
+.ds-sample{display:inline-flex;align-items:center;min-height:44px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.ds-sample::after{content:"→";margin-left:8px}
+.ds-sample:hover{text-decoration:underline}
+.ds-home .ds-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--bone-3)}
+@media (max-width:420px){.ds-actions{gap:4px 20px}}

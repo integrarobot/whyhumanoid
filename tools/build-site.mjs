@@ -36,6 +36,7 @@ import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { heroOrder, makerHeroLinks } from './robot-routes.mjs';
 import { homeTasks } from './other-robots-view.mjs';
 import { categoryIcon, taskIcon } from './icons.mjs';
+import { renderDailySignup } from './daily-signup-view.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
 // premium.whyhumanoid.com is set up as a custom domain.
@@ -449,6 +450,11 @@ export function renderIndex(html, data) {
   const evolution = JSON.parse(readFileSync(new URL('data/evolution/charts.json', root), 'utf8'));
   const ver = (f) => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 10);
   const carousel = renderEvolutionCarousel(evolution).replace('<!-- evolution:start -->', `<!-- evolution:start -->\n      <link rel="stylesheet" href="/assets/evolution.css?v=${ver('assets/evolution.css')}">`).replace('<!-- evolution:end -->', `<script src="/assets/evolution.js?v=${ver('assets/evolution.js')}" defer></script>\n      <!-- evolution:end -->`);
+  // Why Humanoid? Daily (2 Dec 2026): the compact signup in the hero, right after the introduction, with the same
+  // shared stylesheet and script as /news/ (tools/daily-signup-view.mjs). The page carries this one form.
+  const signup = /<!-- daily-signup:start -->[\s\S]*?<!-- daily-signup:end -->/;
+  if (!signup.test(html)) throw new Error('index.html has no daily-signup block');
+  const signupBlock = `<!-- daily-signup:start -->\n      <link rel="stylesheet" href="/assets/daily-signup.css?v=${ver('assets/daily-signup.css')}">\n${renderDailySignup({ variant: 'home' })}\n      <script src="/assets/daily-signup.js?v=${ver('assets/daily-signup.js')}" defer></script>\n      <!-- daily-signup:end -->`;
   const projection = JSON.parse(readFileSync(new URL('data/public/projection.json', root), 'utf8'));
   const explorer = /<!-- adoption-explorer:start -->[\s\S]*?<!-- adoption-explorer:end -->/;
   if (!explorer.test(html)) throw new Error('index.html has no adoption explorer block');
@@ -461,6 +467,7 @@ export function renderIndex(html, data) {
   const visitsScript = `<script src="/assets/site-visits.js?v=${ver('assets/site-visits.js')}" defer></script>`;
   return html.replace(cats, () => renderCategories(data))
     .replace(adoption, () => carousel)
+    .replace(signup, () => signupBlock)
     .replace(explorer, () => `<!-- adoption-explorer:start -->\n${adoptionStyles}\n${renderHomeAdoption(cases, projection.companies, String(deploymentData.snapshot).slice(0, 10))}\n<!-- adoption-explorer:end -->`)
     .replace(counts, () => renderStatistics(metrics, visitsScript))
     .replace(footer, () => renderFooterStatistics(metrics))
