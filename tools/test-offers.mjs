@@ -222,46 +222,69 @@ test('unsupported inputs are errors, never silently ignored', () => {
 });
 
 // ---------- the committed snapshot (the real master batch) ----------
-test('the committed snapshot is the current native readback: counts, references, no draft, no fixture', () => {
+// Native readbacks, oldest first. The last one is the current source of the committed snapshot; the earlier ones stay
+// as history and must keep producing their releases (Codex, 2 Dec 2026).
+const BATCH2 = 'ops/commercial-offers/2026-12-02-batch2';
+const PUBLICATION_CONTENT = 'cb9d45bcb9a1539f5c7ba2d85b4241ea891d883b2c51cc847d8691b5bff48229';
+test('the committed snapshot is the current native readback: counts, references, no draft, no fixture', async () => {
+  const { createHash } = await import('node:crypto');
   const s = readOffersSnapshot();
   assert.ok(s, 'data/commercial-offers/atlas.json is published');
   assert.deepEqual(checkOffersSnapshot(s), []);
-  // The current readback is the one the publication receipt names; the initial batch stays as historical input.
+  // Current source: the second batch, exactly the bytes its native receipt names.
+  const receipt2 = JSON.parse(read(`${BATCH2}/native-receipt.json`));
+  const raw2 = read(`${BATCH2}/master-batch.json`);
+  assert.equal(createHash('sha256').update(raw2).digest('hex'), receipt2.values_sha256, 'the readback file is the receipted one');
+  const fresh = offersFromExport(JSON.parse(raw2), { exportedAt: s.exported_at, previous: s });
+  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
+  assert.equal(s.exported_at, new Date(receipt2.checked_at).toISOString(), 'exported at the readback time');
+  assert.deepEqual(s.counts, { offers: receipt2.counts['Commercial Offers'], charges: receipt2.counts['Offer Charges'], responsibilities: receipt2.counts['Offer Responsibilities'], evidence: receipt2.counts['Offer Evidence'] });
+  assert.deepEqual(s.counts, { offers: 23, charges: 38, responsibilities: 170, evidence: 332 });
+  assert.doesNotMatch(JSON.stringify(s), /SYNTHETIC|\.example\//);
+
+  // History: the initial readback still yields the initial release, the publication readback the published one, and
+  // each later release follows from the earlier without any immutability violation.
   const receipt = JSON.parse(read('ops/commercial-offers/first-publication-receipt.json'));
   assert.equal(receipt.historical_initial_readback, 'initial-master-batch.json');
-  const batch = JSON.parse(read(`ops/commercial-offers/${receipt.current_native_readback}`));
-  const fresh = offersFromExport(batch, { exportedAt: s.exported_at, previous: s });
-  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
-  assert.deepEqual(s.counts, { offers: 13, charges: 26, responsibilities: 81, evidence: 195 });
-  assert.doesNotMatch(JSON.stringify(s), /SYNTHETIC|\.example\//);
-  // The initial release, rebuilt from the historical readback, moves to the current one without any immutability
-  // violation: only first_published_at (stamped once, from the verified release) and reviewed -> published.
   const initial = offersFromExport(JSON.parse(read('ops/commercial-offers/initial-master-batch.json')), { exportedAt: '2026-12-02T07:17:55.000Z', previous: null });
   assert.equal(initial.content_sha256, receipt.initial_content_sha256, 'the historical readback still yields the initial release');
   assert.ok(initial.offers.every((o) => o.first_published_at === null && o.review_state === 'reviewed'));
-  assert.deepEqual(immutabilityProblems(initial, s), []);
-  for (const k of ['charges', 'responsibilities', 'evidence']) assert.deepEqual(s[k], initial[k], `${k} unchanged`);
+  const published = offersFromExport(JSON.parse(read(`ops/commercial-offers/${receipt.current_native_readback}`)), { exportedAt: '2026-12-02T07:45:40.000Z', previous: initial });
+  assert.equal(published.content_sha256, PUBLICATION_CONTENT, 'the publication readback still yields the published release');
+  assert.deepEqual(immutabilityProblems(initial, published), []);
+  assert.deepEqual(immutabilityProblems(published, s), []);
+  for (const k of ['charges', 'responsibilities', 'evidence']) assert.deepEqual(published[k], initial[k], `${k} unchanged by the publication stamp`);
   const before = new Map(initial.offers.map((o) => [o.offer_version_id, o]));
-  for (const o of s.offers) {
+  for (const o of published.offers) {
     const changed = Object.keys(o).filter((f) => JSON.stringify(o[f]) !== JSON.stringify(before.get(o.offer_version_id)[f]));
     assert.deepEqual(changed, ['first_published_at', 'review_state'], `${o.offer_version_id}: only the publication stamp`);
     assert.equal(o.first_published_at, receipt.first_published_at);
     assert.equal(o.review_state, 'published');
   }
-  // Publication events: one per version, dated by the verified release, never by a source or build date.
+  // The second batch adds ten versions and their records; every earlier record is byte-identical.
+  const prior = new Map(published.offers.map((o) => [o.offer_version_id, o]));
+  for (const o of published.offers) assert.deepEqual(s.offers.find((x) => x.offer_version_id === o.offer_version_id), o, `${o.offer_version_id} unchanged`);
+  for (const [k, id] of [['charges', 'charge_id'], ['responsibilities', 'responsibility_id'], ['evidence', 'evidence_id']]) {
+    const now = new Map(s[k].map((r) => [r[id], r]));
+    for (const r of published[k]) assert.deepEqual(now.get(r[id]), r, `${k} ${r[id]} unchanged`);
+  }
+  const added = s.offers.filter((o) => !prior.has(o.offer_version_id));
+  assert.equal(added.length, 10);
+  assert.ok(added.every((o) => o.first_published_at === null && o.review_state === 'reviewed'), 'new versions wait for a verified release');
+
+  // Publication events: only the verified release dates versions; the ten new ones have no publication time yet.
   const pub = offerChanges(offerIndex(s), { basis: 'published', limit: 100 });
   assert.equal(pub.total, 13);
-  assert.equal(pub.versions_without_publication_time, 0);
-  assert.equal(pub.changes.length, 13);
+  assert.equal(pub.versions_without_publication_time, 10);
   assert.ok(pub.changes.every((e) => e.first_published_at === receipt.first_published_at && e.publication_time_known));
   const x = offerIndex(s);
-  // No complete public tariff: every comparison stays partial and totals never appear.
+  // Never a customer total and never a decision comparability; a supplier subtotal only when charges are comparable.
   const ids = [...x.offers.keys()];
   for (let i = 0; i + 1 < ids.length; i += 2) {
     const c = compareOffers(x, { offers: [ids[i], ids[i + 1]], task: s.offers.find((o) => o.offer_id === ids[i]).task_ref, period_months: 12, robots: 1 });
-    assert.equal(c.charge_comparability.comparable, false);
     assert.equal(c.decision_comparability.comparable, false);
-    assert.ok(c.offers.every((o) => o.economics.supplier_charges.subtotal === null && o.economics.total_customer_cost === null));
+    assert.ok(c.offers.every((o) => o.economics.total_customer_cost === null));
+    if (!c.charge_comparability.comparable) assert.ok(c.offers.every((o) => o.economics.supplier_charges.subtotal === null));
   }
   // Distinct task ids stay distinct.
   assert.ok(new Set(s.offers.map((o) => o.task_ref)).size >= 5);
@@ -273,6 +296,15 @@ test('pages: static content without JavaScript, every source linked, no syntheti
   const index = renderOffersIndex(m);
   for (const o of m.offers) assert.ok(index.includes(`href="${o.path}"`), o.id);
   assert.match(index, /<form class="ofr-filters" hidden/);
+  // Renting or financing for a term never implies who owns the robots (First Class financing, 2 Dec 2026): the
+  // introduction defers to the agreement and each offer keeps its own ownership terms and evidence.
+  assert.ok(index.includes('You use the robots for an agreed term; ownership and end-of-term options depend on the agreement.'));
+  assert.doesNotMatch(index, /ownership stays with the provider/i);
+  const lease = m.offers.find((o) => o.id === 'off_first_class_floor_cleaning_lease');
+  assert.ok(lease, 'the financed lease is listed');
+  const leasePage = renderOfferPage(m, lease);
+  assert.ok(leasePage.includes(lease.v.asset_ownership_terms.replace(/&/g, '&amp;')), 'the lease keeps its own ownership terms');
+  assert.doesNotMatch(leasePage, /ownership stays with the provider/i);
   for (const o of m.offers) {
     const html = renderOfferPage(m, o);
     for (const e of offerIndex(s).evidence.get(o.v.offer_version_id) ?? []) assert.ok(html.includes(`id="${e.evidence_id}"`), `${o.id}: ${e.evidence_id}`);
