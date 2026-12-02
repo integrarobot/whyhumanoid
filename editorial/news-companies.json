@@ -6,6 +6,263 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/01": {
+      "content_sha256": "ad0f3566ddf20957297d88468e06dee039654251b1e31faf2da075a17ca2f78d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "participant"
+        },
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used"
+        }
+      ],
+      "unmatched_names": [
+        "Artificial Analysis"
+      ],
+      "note": "Third-party simulation using Unitree G1 and NVIDIA Isaac Sim; no real-robot deployment. Weave is a spurious substring candidate."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/02": {
+      "content_sha256": "979e0b0fec3e8ef764e9516f9150607d8397de187b6e0e7e6eb50d2373eb06d0",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Proception"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/03": {
+      "content_sha256": "7b8f7a4ca45b5b64e14ca3a949a8265605a64616a22b80a795db3841ae8905fb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_xpeng",
+          "company_path": "/companies/xpeng/",
+          "relation": "subject"
+        }
+      ],
+      "note": "The source names XPENG and its own IRON; Physical Robotics is a spurious candidate."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/04": {
+      "content_sha256": "2178cea71494f487c83a650e0ba34ad443f30e43392e0e673a8981388b3c3411",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Samsung Electronics"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/05": {
+      "content_sha256": "acc224f4bb521711ff809757e5cbbc25256998a7767835d4264aea7b32d7ece8",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ubtech",
+          "company_path": "/companies/ubtech/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/06": {
+      "content_sha256": "be6fab3b2c271303cb4ccb2877310bf9e9a5e3f68f140e61dd568335a93362c6",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Verne Robotics"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/07": {
+      "content_sha256": "8648f4179f33defd555a3c3121a3b8e23e4cc83c72cce5f06fce3c6a2d92c038",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_softbank-group",
+          "company_path": "/companies/softbank-group/",
+          "relation": "subject"
+        },
+        {
+          "company": "org_hyundai_motor_group",
+          "company_path": "/companies/hyundai-motor-group/",
+          "relation": "participant"
+        }
+      ],
+      "unmatched_names": [
+        "Robotics and AI Institute"
+      ],
+      "note": "The subject is SoftBank purchasing an institute from Hyundai Motor Group, not a transaction by the listed Hyundai Motor entity. The original source attribution is retained."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/08": {
+      "content_sha256": "a621de9ec93d961837c37d8682a44541db9eb0299924800d397bd1129848b5f9",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "IntelliProve"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/09": {
+      "content_sha256": "3e048e536bd94a246ba8b7441eae996856eafec8387e028a1289dd40cb6d3a26",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Qualia"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/10": {
+      "content_sha256": "2b9493013895aab9f614a1c784d2b0e4f265ed0240256e9e5c5b99b31f6c62af",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_tesla",
+          "company_path": "/companies/tesla/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "EMAG"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/11": {
+      "content_sha256": "6ab1392f54565b1fc65957accc45b8dfcd6d131e0d6cdde62b711cf30881724b",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Abstract"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/12": {
+      "content_sha256": "6d32926082ba7ba38bca6791ebd2ecdc96401364bd765fe6b77fc27b2659b0a3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Lute"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/13": {
+      "content_sha256": "67bf318a9f4a0f05f35bd2967c4aa1481f1cef569d4d7aba382081f3896c1beb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Sunrise Robotics"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/14": {
+      "content_sha256": "f44cbbc9398ee76644fd8728a6a5cc25f169f5a82add4f0674b45176cbd684f4",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "TerraFirma"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/15": {
+      "content_sha256": "aabcefdbe2dce2b334e8459c1b642158d65eca9aac74f5702dbdca1535fed517",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_hexagon",
+          "company_path": "/companies/hexagon/",
+          "relation": "subject"
+        },
+        {
+          "company": "org_volvo_cars",
+          "company_path": "/companies/volvo-cars/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/16": {
+      "content_sha256": "79144b9b2bf2342e0490d92fd0aa7e438b10bb0138e4d36bb8ecdf1e128e1168",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_neuromeka",
+          "company_path": "/companies/neuromeka/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "Pusan National University Yangsan Hospital"
+      ],
+      "note": "Neuromeka is the robot provider. The article calls the platform Aire; no catalogue model or generation inferred."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/17": {
+      "content_sha256": "c8851fe1fd9f9f62020ec651d953813a9426ba9280e7e2b7cc6f0d8b4984a7f4",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_agibot",
+          "company_path": "/companies/agibot/",
+          "relation": "participant"
+        },
+        {
+          "company": "int_piagroup.com",
+          "company_path": "/companies/pia-automation/",
+          "relation": "subject"
+        },
+        {
+          "company": "org_siemens",
+          "company_path": "/companies/siemens/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/18": {
+      "content_sha256": "2afbe530249aaf343c0e1c33817187a8e08b954068b2b586f699e6ce72057516",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-02",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_neura",
+          "company_path": "/companies/neura/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "Government of Aragón",
+        "Grupo Costa"
+      ],
+      "note": "Reviewed the complete item and its source identity on 2026-12-02. Link only companies with an established catalogue identity; keep missing companies explicit."
+    },
     "roundup-2026-11-30-qualia-robot-data/01": {
       "content_sha256": "66ac0564c48ac4a277282d5cf2fdbd76b787817fc66290256a3e2c1cc5ef36f7",
       "reviewer": "Claude",

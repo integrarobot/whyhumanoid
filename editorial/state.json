@@ -1,6 +1,6 @@
 {
   "note": "Written by tools/editorial.mjs ingest: the last package and the content hash of every edition and original. No clock.",
-  "last_package_sha256": "120bd1577e89fddd3a300e4b096d30dea598243ce20d134a82a3719f0dae3429",
+  "last_package_sha256": "cad2ef655916fa4263252866f360d48e5562747ad165decf62ccdf6d0cf22761",
   "editions": {
     "nl-2025-01-07-por-que-ahora-asi-entraron-los-llm": "ec28f5d10e462af2fff81a7fc7d417ad91bb7276a3456d5551150b5898472da2",
     "nl-2025-01-10-nvidia-hara-de-pegamento-entre-la": "1e6d40aeb1f692692d3f53dcd6756c338e864e0028c45b991cd86193752abac9",
@@ -122,7 +122,8 @@
     "nl-2026-11-04-furor-con-los-robots-humanoides": "02c5b2cc8ce80217bff4f4dd4fd465d7867db5e1b3f30536b320eea3d99362f7",
     "nl-2026-11-11-que-tiene-que-hacer-apple-en-robotica": "bf2463757807217b2993e807ba5658368e904febee998c2bef5e0337e00a540e",
     "nl-2026-11-18-si-aun-no-usas-agentes-de-ia-mejor": "fe7d2a1a3039ea83fb903f9ddde611d7da0742630b2503cb2d016040eee6fb60",
-    "nl-2026-11-25-why-humanoid": "1b9e81900e5a4a588bb8d83ffc011185d8ed52446b8e4468995e852778d6f5d0"
+    "nl-2026-11-25-why-humanoid": "1b9e81900e5a4a588bb8d83ffc011185d8ed52446b8e4468995e852778d6f5d0",
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta": "860b3a3db79cca57093f42166113249b19b9fabf9f015a2a8dd346d168bf61d8"
   },
   "originals": {
     "nl-2025-01-07-por-que-ahora-asi-entraron-los-llm": "da15644528fdfeecba2745df5ada54058f337296b4b03c30c594f0ba0bd1ae15",
@@ -208,6 +209,7 @@
     "nl-2026-11-04-furor-con-los-robots-humanoides": "63fcc5d42890d80e1446af9dd874fd0a42ea6f623657e727e91dc46c7f7d81e3",
     "nl-2026-11-11-que-tiene-que-hacer-apple-en-robotica": "126fa75f3acd355ccee919a23e419a3a735c8a758160cb1321699c9f02f95f3d",
     "nl-2026-11-18-si-aun-no-usas-agentes-de-ia-mejor": "85f049a1fbaf3a8096e6b393d6d386b4b252765fe0c062ba2315d72899462b7a",
-    "nl-2026-11-25-why-humanoid": "5bf5aed82783572129223fe78a995c762dadb68dc62c57c44bf60eeed10373be"
+    "nl-2026-11-25-why-humanoid": "5bf5aed82783572129223fe78a995c762dadb68dc62c57c44bf60eeed10373be",
+    "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta": "db6ffe8f31eccd5ff59bb8ac3f14bf443dd791203f3d4e2a461ff31b478dcee5"
   }
 }

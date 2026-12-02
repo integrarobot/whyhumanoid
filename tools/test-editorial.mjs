@@ -248,7 +248,9 @@ test('coverage counts by year, exceptions included, and never declares completen
 test('embargo: the switch is refused before embargo_until (Europe/Madrid) and the date must be valid', () => {
   // The store as it stood on the embargo date: a roundup published later (30 Nov 2026) is rightly future on 27 Nov.
   const current = readStore(root);
-  const store = { ...current, roundups: new Map([...current.roundups].filter(([, r]) => r.published_on <= '2026-11-27')) };
+  const store = { ...current, editions: new Map([...current.editions].filter(([, e]) => e.published_on <= '2026-11-27' && e.translation.translated_on <= '2026-11-27')), roundups: new Map([...current.roundups].filter(([, r]) => r.published_on <= '2026-11-27')) };
+  store.inventory = { ...current.inventory, editions: current.inventory.editions.filter(e => store.editions.has(e.edition_id)) };
+  store.originals = new Map([...current.originals].filter(([id]) => store.editions.has(id)));
   assert.ok(storeProblems(current, { today: '2026-11-27' }).some((p) => /roundup-2026-11-30-qualia-robot-data: publication date is outside the live scope/.test(p)), 'a roundup is never published before its own date');
   assert.ok(storeProblems(store, { today: '2026-11-26' }).some((p) => /published before the embargo date/.test(p)), 'the committed switch would be refused a day early');
   const on = { ...store, config: { ...store.config, published: true } };

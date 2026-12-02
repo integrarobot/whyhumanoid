@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { pathToFileURL } from 'node:url';
 // Public projection for the static site (approved split, phase 1, 17 Nov 2026). Reads a PRIVATE workbook export,
 // builds the full relations graph with the reviewed config and keeps only what server/src/public/projection.js
 // allows: the same module the Worker uses for the visitor search. Writes data/public/projection.json, which
@@ -55,7 +56,7 @@ async function exportFrom(file) {
   console.log(`Wrote data/public/projection.json: ${p.companies.length} companies, ${Object.keys(p.robots).length} robots with records, ${p.totals.records} records (counts only).`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const at = process.argv.indexOf('--from');
   if (at > 0) await exportFrom(process.argv[at + 1]);
   else if (process.argv.includes('--check')) {

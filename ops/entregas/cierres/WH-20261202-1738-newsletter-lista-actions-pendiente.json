@@ -1,0 +1,28 @@
+{
+  "id": "WH-20261202-1738-newsletter-lista-actions-pendiente",
+  "tarea": "Incorporar toda la newsletter de hoy, incluido Lute.",
+  "origen": "Petición directa de Javier.",
+  "fecha": "2026-12-02T17:38:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Preparados el artículo, las 18 noticias y las altas de catálogo en PR451. Sin nuevas escrituras del maestro."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Candidato completo",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/451"
+    }
+  ],
+  "despliegue": [
+    "No publicado: GitHub no crea CI ni la simulación de importación aceptada con HTTP204. PR abierto, sin fusión."
+  ],
+  "verificaciones": [
+    "82 pruebas de contenido, guardias de privacidad, 232 filas de Deployments sin diferencias y comprobación de páginas y enlaces: correctas."
+  ],
+  "pendientes": [
+    "Recuperar CI y Pages. La sincronización API/MCP de tres altas Other Robots necesita además el soporte de importación preparado; la conexión rechaza modificar workflows."
+  ],
+  "siguiente_accion": "Codex retoma desde PR451 y el checkpoint local al recuperarse Actions; después verifica publicación e importaciones. Registro de este cierre en main pendiente."
+}

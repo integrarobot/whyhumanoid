@@ -1,0 +1,102 @@
+{
+  "edition_id": "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta",
+  "language": "es",
+  "title": "Los cimientos sobre los que se está construyendo la robótica humanoide",
+  "body_markdown": "Todo lo que está pasando con la IA va a ocurrir con la robótica. El camino está trazado. Se discurre por él de forma más lenta porque lo físico es más duro que lo digital, pero no hay duda de lo que va a ocurrir y cómo va a ocurrir.\n\n¿Por qué estoy tan seguro?\n\nSeguí muy de cerca la IA, aunque nunca me dediqué por completo a ello, sí que lo estudiaba desde que Google hablaba de **web semántica** en los 2000, luego IBM de **sistemas cognitivos** en los 2010 con Watson y todo lo que vino después con las redes neuronales. De aquel entonces recordarás que si no hubiera sido por los **filtros anti-spam**, ahora no estarías recibiendo esta newsletter por email porque esta forma de comunicación habría muerto. También fueron los años donde proliferaron los **sistemas de recomendació**n en comercio electrónico, algo que viví muy de cerca al participar como socio minoritario en una startup que se dedicaba precisamente a eso y se llamaba Brainsins. Luego empresas como Netflix y Spotify lograron parte de su éxito gracias a los algoritmos que predecían qué tipo de contenido podía gustarte más para mantenerte ahí enganchado.\n\nLo que vino después con los **transformers** ya es otra historia que tenemos más reciente y que es la que más nos ayuda a entender por qué lo que ha pasado con la IA Generativa es un buen predictor de lo que va a ocurrir con la IA Física.\n\nPara ilustrarlo me voy a centrar en dos hitos, que precisamente ambos han ocurrido en el mes de septiembre, pero con dos años de diferencia, y están protagonizados por la misma empresa: **OpenAI**.\n\nMe refiero al lanzamiento del modelo razonador, concretamente **OpenAI o1**, lanzado en septiembre de 2024 y del modelo **GPT-6 Astra** con capacidades de control de robots, lanzado en septiembre de 2026.\n\nLo que los modelos razonadores nos trajeron fue la constatación de que el principal problema de la IA Generativa, las **alucinaciones**, podían tener solución, sólo era cuestión de saber esperar a que el LLM tuviera suficiente tiempo para razonar la respuesta en lugar de precipitarse y soltar lo primero que se le ocurría. Por lo tanto, el nivel de **esfuerzo** determinaba la calidad del resultado. Y ahora resulta que de la misma forma cuando aparecen nuevos modelos de frontera como GPT-6 Astra y Claude Opus 5.5 con una mayor capacidad de razonamiento vemos cómo las capacidades que antes se restringían a lo digital ahora se pueden llevar al mundo físico, es decir, al control de robots.\n\n**2024**: La IA no puede contar las erres en “strawberry”\n\n**2026**: La IA demuestra la hipótesis de Riemann\n\n**2030**: La IA controla un robot que te limpia la casa\n\nNo voy a meterme aquí a explicar todo lo que está pasando este año con los Agentes de IA, para eso puedes seguir [mi otra newsletter sobre IA](https://www.liderarmente.com/), pero sí quería decir que todo lo que está pasando con la **IA física** se parece demasiado a lo que ha pasado con la **IA Generativa** y además tiene a las mismas empresas haciendo que ocurra. **NVIDIA** y **Google** sin ir más lejos tienen claro que la robótica es un negocio en el que hay mucho que aportar y del que depende en gran medida mantener su ritmo de crecimiento actual.\n\nY ahora lo importante, para no quedarnos sólo en la historia o la teoría, que como curiosidad puede resultar interesante pero no nos da de comer. ¿Qué tenemos que hacer nosotros al respecto? Pues básicamente lo mismo que hicieron aquellos que vieron venir la ola de la IA, los que se prepararon con el **Big Data** y ahora están recogiendo los frutos de ese trabajo.\n\nPorque los que dedicaron recursos al big data a finales de la década pasada y principios de esta, estaban construyendo los cimientos para alimentar a la IA con el conocimiento específico del negocio, que tan importante resulta como contexto para que la IA pueda dar resultados más precisos, es decir, de mayor calidad. Porque la IA sabe mucho de todo pero poco de lo tuyo y eso es lo que puede marcar la diferencia.\n\nEntonces, **¿cuál es el big data aplicado a la robótica?** En mi opinión es lo mismo pero las técnicas son diferentes, porque el reto con el big data era determinar qué dato era válido y facilitar su acceso a los modelos de IA, y ahora con la robótica lo que necesitamos concretamente son vídeos de las operaciones y explicaciones de los procesos de negocio.\n\n¿Y qué tiene que ver esto con los cimientos de la robótica? es sencillo, lo que están haciendo las empresas al crear modelos de robots humanoides tan variados, como por ejemplo los robots que se desplazan sobre una base móvil en lugar de tener piernas, es poner el foco en lo importante, la captura de datos para el entrenamiento.\n\nAquí podríamos hablar de cuestiones de **seguridad** relativas a dar más estabilidad al robot y que en el caso de caerse no se rompa o de por qué es importante que las startups aceleren en su llegada al mercado para posicionarse de manera temprana. Y un buen ejemplo de ello es la startup inglesa **Humanoid** que destaca visualmente porque su robot no tiene piernas, pero también porque es una de la que más [despliegues](https://whyhumanoid.com/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/) ha logrado por el momento en la industria, con empresas como Siemens, Ford, Martur, Bosch, SAP y Schaeffler.\n\nPor cierto, hablando de **despliegues**, ese es el foco del trabajo que estoy haciendo en **Why Humanoid?** y en mi opinión la mayor diferencia que vamos a encontrar entre la IA Física y la IA Generativa. Porque el lanzamiento de ChatGPT, que acaba de cumplir 4 años, fue masivo y miles de millones de personas se han podido beneficiar de ello hasta ahora, pero en el caso de los robots su llegada al mercado va a ser mucho más progresiva, igual que la IA antes de ChatGPT solo estaba al alcance de unas pocas empresas que podían permitirse contratar ingenieros con conocimientos en la materia.\n\nEn el caso de la adopción de robots también será una cuestión de presupuesto, porque por mucho que empresas como **Unitree** hagan esfuerzos por poner robots en el mercado por unos cuántos miles de euros, cuando llegue el momento de poner a una de esas máquinas un chip de inferencia para la IA que gobierna el robot, como puede ser una GPU de NVIDIA, los precios se van a disparar.\n\nPero lo bueno es que no creo que esto resulte un gran impedimento para la adopción de los robots, porque la gente quiere robots y las empresas necesitan robots. Blanco y en botella ;)\n\nSigo mejorando **Why Humanoid?** y he decidido poner en marcha una **newsletter diaria** para recopilar todo lo que está pasando en materia de robótica y la IA Física. ¿Te apuntas?\n\nSí, me apunto a la [Newsletter diaria de Why Humanoid?](https://whyhumanoid.com/news/)",
+  "more_news": {
+    "status": "present",
+    "note": null,
+    "items": [
+      {
+        "position": 1,
+        "headline": "Los modelos de lenguaje saben guiar a un humanoide simulado. Meter la ropa en la lavadora es otra historia.🧪 Artificial Analysis presenta AA",
+        "body_markdown": "Los modelos de lenguaje saben guiar a un humanoide simulado. Meter la ropa en la lavadora es otra historia.🧪[ Artificial Analysis](https://artificialanalysis.ai/articles/aa-robotics-sim) presenta AA-Robotics-Sim, una prueba en la que distintos modelos de lenguaje controlan un **Unitree G1 simulado** en diez tareas. En cada tarea tienen cinco intentos de práctica para explorar el entorno y tomar notas. Después se evalúan en diez escenas nuevas, con cambios de iluminación, disposición y objetos.\n\nGPT-6.2 Astra lideró la comparativa con **71,0 puntos** y completó **61 de 100 intentos**. Todos los modelos superaron las pruebas de navegación. En la tarea de la lavadora, ninguno acabó con una sola prenda dentro del tambor. La prueba se realizó íntegramente en el simulador NVIDIA Isaac Sim."
+      },
+      {
+        "position": 2,
+        "headline": "🦾 Proception publicó el 10 de noviembre los resultados de Pro-0. El sistema aprendió de 750 demostraciones humanas captadas con un guante tá",
+        "body_markdown": "🦾[ Proception](https://www.proception.ai/research/pro-0) publicó el 10 de noviembre los resultados de Pro-0. El sistema aprendió de **750 demostraciones humanas** captadas con un guante táctil y una cámara en la muñeca. Según el equipo, completó el **81,7 %** de los intentos en tres tareas de manipulación. El tacto ayudó a preparar los datos de entrenamiento. Al ejecutar las tareas, el robot solo usó imágenes."
+      },
+      {
+        "position": 3,
+        "headline": "🤖 XPENG presentó el humanoide IRON y Turing, la arquitectura de IA física que comparte con sus vehículos. La empresa prevé empezar a entrena",
+        "body_markdown": "🤖[ XPENG](https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174) presentó el humanoide **IRON** y Turing, la arquitectura de IA física que comparte con sus vehículos. La empresa prevé empezar a entrenar al robot como asistente en sus tiendas en el primer trimestre de 2027 y sitúa su lanzamiento público en el segundo."
+      },
+      {
+        "position": 4,
+        "headline": "📱 Samsung prepara la presentación de su primer humanoide desarrollado internamente para el CES 2027, según ChosunBiz. El medio describe mano",
+        "body_markdown": "📱[ Samsung](https://biz.chosun.com/en/en-it/2026/11/24/K5Y3J6CFYFBGHC4X6L4VJ7BNK4) prepara la presentación de su primer humanoide desarrollado internamente para el **CES 2027**, según *ChosunBiz*. El medio describe manos con 20 motores cada una, diseñadas para tareas de precisión. El montaje de teléfonos figura entre las aplicaciones a las que aspira la compañía."
+      },
+      {
+        "position": 5,
+        "headline": "🤖 UBTECH mostró la nueva generación de su humanoide industrial Walker S3. En el adelanto que publicó en X, la compañía lo describe como más ",
+        "body_markdown": "🤖[ UBTECH](https://x.com/UBTECHRobotics/status/2127055351891759342) mostró la nueva generación de su humanoide industrial **Walker S3**. En el adelanto que publicó en X, la compañía lo describe como más ligero, rápido y potente que su predecesor."
+      },
+      {
+        "position": 6,
+        "headline": "🦾 Verne Robotics presentó Ardan, un robot móvil de dos brazos para entornos de trabajo. La compañía muestra ejemplos de montaje de cuadros e",
+        "body_markdown": "🦾[ Verne Robotics](https://vernerobotics.com/ardan) presentó **Ardan**, un robot móvil de dos brazos para entornos de trabajo. La compañía muestra ejemplos de montaje de cuadros eléctricos, manipulación de paquetes y preparación de bandejas de laboratorio. Su método consiste en grabar demostraciones humanas con sensores portátiles y comprobar después si el robot cumple los requisitos de cada cliente."
+      },
+      {
+        "position": 7,
+        "headline": "🤝 SoftBank completó la compra del Robotics and AI Institute al grupo Hyundai Motor, según The Robot Report. El instituto, fundado por Marc R",
+        "body_markdown": "🤝[ SoftBank](https://www.therobotreport.com/softbank-acquires-marc-raiberts-robotics-and-ai-institute/) completó la compra del **Robotics and AI Institute** al grupo Hyundai Motor, según *The Robot Report*. El instituto, fundado por Marc Raibert, investiga locomoción, manipulación y percepción robótica. Los términos económicos de la operación siguen sin hacerse públicos."
+      },
+      {
+        "position": 8,
+        "headline": "🩺 IntelliProve captó 2,7 millones de euros en una ronda semilla liderada por Miles Ahead, difundida a mediados de noviembre. Su software est",
+        "body_markdown": "🩺[ IntelliProve](https://thenextweb.com/news/intelliprove-2-7m-seed-face-scan-humanoid-robots) captó **2,7 millones de euros** en una ronda semilla liderada por Miles Ahead, difundida a mediados de noviembre. Su software estima constantes como el pulso y la frecuencia respiratoria a partir de vídeo del rostro. La startup quiere integrarlo en robots humanoides y avanzar en su certificación."
+      },
+      {
+        "position": 9,
+        "headline": "📊 Qualia anunció 9 millones de dólares para desarrollar su plataforma de análisis de grabaciones de robots. El software ayuda a los equipos ",
+        "body_markdown": "📊[ Qualia](https://x.com/Fabian13Kerj/status/2127309938662027460) anunció **9 millones de dólares** para desarrollar su plataforma de análisis de grabaciones de robots. El software ayuda a los equipos a revisar qué ocurrió en cada ejecución y a seleccionar ejemplos para entrenamiento. La empresa afirma que lidera cinco tareas en tres pruebas públicas de vídeo robótico."
+      },
+      {
+        "position": 10,
+        "headline": "⚙️ Tesla notificó a la autoridad alemana de competencia una propuesta para adquirir activos de EMAG, fabricante de máquinas herramienta de p",
+        "body_markdown": "⚙️[ Tesla](https://teslahubs.com/es/blogs/tips/tesla-seeks-approval-to-acquire-german-machine-tool-maker-emag) notificó a la autoridad alemana de competencia una propuesta para **adquirir activos de EMAG**, fabricante de máquinas herramienta de precisión. El alcance de la operación sigue sin concretarse públicamente.[ Aviso del regulador](https://www.finanznachrichten.de/nachrichten-2026-11/70243411-laufende-fusionskontrollverfahren-tesla-emag-gruppe-vermoegenserwerb-019.htm)."
+      },
+      {
+        "position": 11,
+        "headline": "☁️ Abstract anunció 2,5 millones de dólares de HF0 para ejecutar modelos de IA para robots en la nube. El servicio ofrece ocho modelos media",
+        "body_markdown": "☁️[ Abstract](https://x.com/quantbagel/status/2125650766438523377) anunció **2,5 millones de dólares** de HF0 para ejecutar modelos de IA para robots en la nube. El servicio ofrece ocho modelos mediante una sola API, entre ellos π0.5 y MolmoAct2. Su fundador cifra en 30 milisegundos la latencia de ida y vuelta del servicio."
+      },
+      {
+        "position": 12,
+        "headline": "✋ Lute anunció 20 millones de dólares entre sus rondas presemilla y semilla. Su modelo Lute-0 combina visión y tacto para manipular objetos.",
+        "body_markdown": "✋[ Lute](https://www.lute.one/news/seed) anunció **20 millones de dólares** entre sus rondas presemilla y semilla. Su modelo Lute-0 combina visión y tacto para manipular objetos. La empresa afirma que igualó o superó a π0.5 en su propia evaluación de tareas de comercio minorista."
+      },
+      {
+        "position": 13,
+        "headline": "💰 Sunrise Robotics anunció una serie A de 40 millones de dólares liderada por Atomico, que combina capital y deuda. La empresa desarrolla cé",
+        "body_markdown": "💰[ Sunrise Robotics](https://atomico.com/insights/our-investment-in-sunrise-robotics-building-intelligent-robots-for-the-factory-floor) anunció una **serie A de 40 millones de dólares** liderada por Atomico, que combina capital y deuda. La empresa desarrolla células industriales de dos brazos y las entrena en simulaciones de los puestos de trabajo de sus clientes."
+      },
+      {
+        "position": 14,
+        "headline": "🚜 TerraFirma captó 290 millones de dólares en una serie B liderada por Felicis, con una valoración de 2.900 millones. Realiza trabajos de mo",
+        "body_markdown": "🚜[ TerraFirma](https://x.com/TerraFirma_Inc/status/2127804347408933288) captó **290 millones de dólares** en una serie B liderada por Felicis, con una valoración de **2.900 millones**. Realiza trabajos de movimiento de tierras con maquinaria robotizada supervisada desde Texas. Según su inversor, la flota alcanza las 80 máquinas y la empresa ha intervenido en al menos 18 proyectos en tres continentes."
+      },
+      {
+        "position": 15,
+        "headline": "🚗 Volvo Cars y Hexagon están entrenando y validando el humanoide AEON en la planta de Volvo en Gante, Bélgica. Prevén incorporar más unidade",
+        "body_markdown": "🚗[ Volvo Cars y Hexagon](https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/) están entrenando y validando el humanoide **AEON** en la planta de Volvo en Gante, Bélgica. Prevén incorporar más unidades en un piloto durante el primer semestre de 2027 y aspiran a introducirlas en producción a partir de mediados de ese año."
+      },
+      {
+        "position": 16,
+        "headline": "🏥 Neuromeka probó su plataforma humanoide Aire como asistente quirúrgico en una tiroidectomía experimental en un animal vivo. En el ensayo, ",
+        "body_markdown": "🏥[ Neuromeka](https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live) probó su plataforma humanoide **Aire** como asistente quirúrgico en una tiroidectomía experimental en un animal vivo. En el ensayo, dirigido por el Hospital Yangsan de la Universidad Nacional de Pusan, el robot respondió a las órdenes de voz del cirujano y preparó los instrumentos."
+      },
+      {
+        "position": 17,
+        "headline": "🏭 PIA Automation y Siemens están probando el I-Bot 2.0 de AGIBOT para alimentar una línea de fabricación de relés en Amberg, Alemania. En es",
+        "body_markdown": "🏭[ PIA Automation y Siemens](https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/) están probando el **I-Bot 2.0** de AGIBOT para alimentar una línea de fabricación de relés en Amberg, Alemania. En esta fase conceden seis minutos para completar cada ciclo y priorizan la estabilidad. La conexión directa con el sistema de control de la línea sigue pendiente."
+      },
+      {
+        "position": 18,
+        "headline": "📍 NEURA Robotics firmó un memorando con el Gobierno de Aragón y Grupo Costa para crear NEURA Gym Aragón, un centro de entrenamiento para rob",
+        "body_markdown": "📍[ NEURA Robotics](https://neura-robotics.com/neura-robotics-aragon-government-costa-group-physical-ai/) firmó un memorando con el Gobierno de Aragón y Grupo Costa para crear **NEURA Gym Aragón**, un centro de entrenamiento para robots, y una zona para probarlos en condiciones reales. El plan contempla una inversión de decenas de millones de euros y fija mediados de 2027 como objetivo de apertura."
+      }
+    ]
+  }
+}

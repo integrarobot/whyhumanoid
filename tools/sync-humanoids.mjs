@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { pathToFileURL } from 'node:url';
 // Regenerates tools/humanoids-verified-updates.json from a saved copy of the backend's public Humanoids preview,
 // so the free catalogue keeps equal to what a verified import serves.
 //
@@ -67,7 +68,7 @@ async function previewFromExport(file, snapshot) {
   return { preview: { preview_rows: 'all', snapshot, rows: results.map((r) => JSON.parse(r.preview_data ?? r.data)) }, sheetRows: results.map((r) => r.sheet_row) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const fromExport = arg('--from-export') ? await previewFromExport(arg('--from-export'), arg('--snapshot')) : null;
   const preview = fromExport?.preview ?? JSON.parse(readFileSync(arg('--preview'), 'utf8'));
   const sheetRows = fromExport?.sheetRows ?? (arg('--sheet-rows') ?? '').split(',').filter(Boolean).map(Number);

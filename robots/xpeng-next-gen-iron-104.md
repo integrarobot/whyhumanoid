@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/xpeng-next-gen-iron-104/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-01. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-02. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON height/weight (press citing 178/70 refers to gen 1). Some press quotes 2,250 TOPS vs official 3,000 TOPS effective
+First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON height/weight (press citing 178/70 refers to gen 1). Some press quotes 2,250 TOPS vs official 3,000 TOPS effective. XPENG's 2026-11-25 release describes IRON with 76 DoF, more than 1,500 tactile sensing points over more than 80% of key body areas and three Turing AI chips, and introduces its Turing Physical AI Architecture (VLA 3.0); it does not say how this IRON relates to the 82-DoF Next-Gen IRON of AI Day 2025, so this row keeps the 2025 figures
 
 ## Specifications
 
@@ -28,7 +28,7 @@ First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON 
 
 ## Market
 
-- **Price and availability**: Not on sale; large-scale production targeted by end of 2026, first deployments in commercial service scenarios (XPENG AI Day 2025)
+- **Price and availability**: Not on sale; XPENG's 2026-11-25 release targets IRON's official public release for Q2 2027, with store-assistant training in XPENG retail stores from Q1 2027 (company targets, not operation). Earlier target (XPENG AI Day 2025): large-scale production by end of 2026, first deployments in commercial service scenarios
 - **B2B clients**: Not disclosed
 
 ## Company
