@@ -179,6 +179,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
       operation: z.enum(Object.keys(PARTY_ROLES)).optional().describe('Who does day-to-day operation: provider, customer, third_party, shared, unknown'),
       status: z.enum(Object.keys(OFFER_STATUS)).optional().describe(`Offer status: ${Object.keys(OFFER_STATUS).join(', ')}`),
       include_withdrawn: z.boolean().optional().describe('Include withdrawn offers; default false'),
+      as_of: z.string().max(10).optional().describe('Date the validity windows are checked against, YYYY-MM-DD; default the snapshot date'),
       limit: z.number().int().min(1).max(FIND_LIMIT.max).optional().describe(`Offers to return, 1 to ${FIND_LIMIT.max}; default ${FIND_LIMIT.default}`),
       offset: z.number().int().min(0).max(100000).optional().describe('Offers to skip before returning; default 0'),
     },
@@ -190,7 +191,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
   }, async ({ id }) => offerTool((ix) => getOffer(ix, id)));
   server.registerTool('compare_offers', {
     ...readOnly('Compare commercial offers'),
-    description: `Compare ${COMPARE_SIZE.min} to ${COMPARE_SIZE.max} offers for one request. Returns technical fit, commercial eligibility and economics separately: known cost components, typed missing reasons and, only when every offer is complete and currency, tax basis, task, acceptance and material responsibilities agree, totals. Never a ranking or a winner; unknown is never zero or an exclusion.`,
+    description: `Compare ${COMPARE_SIZE.min} to ${COMPARE_SIZE.max} offers for one request. Returns technical fit, commercial eligibility, validity at as_of and economics separately: supplier charge components with typed missing reasons, a supplier charge subtotal only when charge_comparability holds (task supplied and matching, complete charges, one currency and tax basis, known minimum commitments, same acceptance units, valid offers), and costs the customer keeps as customer_retained_cost_not_modelled. total_customer_cost is always null and decision_comparability always false in this version. Never a ranking or a winner; unknown is never zero or an exclusion.`,
     inputSchema: {
       offers: z.array(z.string().max(170)).min(COMPARE_SIZE.min).max(COMPARE_SIZE.max).describe('Offer ids (off_...) or offer version ids (ofv_..._v<n>) to compare'),
       task: z.string().max(80).optional().describe('Reviewed task id task_<slug>_v<n> the work must match'),
@@ -200,6 +201,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
       output_quantity: z.number().int().min(1).max(100000000).optional().describe('Accepted outputs over the period; needs output_unit'),
       output_unit: z.enum(['accepted_inspection', 'accepted_output']).optional().describe('Unit of output_quantity: accepted_inspection or accepted_output'),
       operating_hours: z.number().int().min(1).max(10000000).optional().describe('System hours over the period'),
+      as_of: z.string().max(10).optional().describe('Date the validity windows are checked against, YYYY-MM-DD; default the snapshot date'),
     },
   }, async (args) => offerTool((ix) => compareOffers(ix, drop(args))));
   server.registerTool('offer_changes', {

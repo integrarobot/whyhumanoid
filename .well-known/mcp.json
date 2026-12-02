@@ -317,6 +317,11 @@
                 "description": "Include withdrawn offers; default false",
                 "type": "boolean"
               },
+              "as_of": {
+                "description": "Date the validity windows are checked against, YYYY-MM-DD; default the snapshot date",
+                "type": "string",
+                "maxLength": 10
+              },
               "limit": {
                 "description": "Offers to return, 1 to 50; default 20",
                 "type": "integer",
@@ -375,7 +380,7 @@
         {
           "name": "compare_offers",
           "title": "Compare commercial offers",
-          "description": "Compare 2 to 4 offers for one request. Returns technical fit, commercial eligibility and economics separately: known cost components, typed missing reasons and, only when every offer is complete and currency, tax basis, task, acceptance and material responsibilities agree, totals. Never a ranking or a winner; unknown is never zero or an exclusion.",
+          "description": "Compare 2 to 4 offers for one request. Returns technical fit, commercial eligibility, validity at as_of and economics separately: supplier charge components with typed missing reasons, a supplier charge subtotal only when charge_comparability holds (task supplied and matching, complete charges, one currency and tax basis, known minimum commitments, same acceptance units, valid offers), and costs the customer keeps as customer_retained_cost_not_modelled. total_customer_cost is always null and decision_comparability always false in this version. Never a ranking or a winner; unknown is never zero or an exclusion.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -431,6 +436,11 @@
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 10000000
+              },
+              "as_of": {
+                "description": "Date the validity windows are checked against, YYYY-MM-DD; default the snapshot date",
+                "type": "string",
+                "maxLength": 10
               }
             },
             "required": [

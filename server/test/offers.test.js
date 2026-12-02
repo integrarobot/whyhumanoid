@@ -62,7 +62,10 @@ test('HTTP: find, get, compare and changes over the snapshot, with strict parame
   const cmp = await get('/v1/offers/compare?offers=off_synth_purchase,off_synth_raas&task=task_plant_inspection_rounds_v1&territory=DE&period_months=36&robots=2');
   assert.equal(cmp.status, 200);
   assert.deepEqual(cmp.body, compareOffers(offerIndex(snap), { offers: ['off_synth_purchase', 'off_synth_raas'], task: 'task_plant_inspection_rounds_v1', territory: 'DE', period_months: 36, robots: 2 }));
-  assert.deepEqual(cmp.body.offers.map((o) => o.economics.total), [104000, 110000]);
+  assert.deepEqual(cmp.body.offers.map((o) => o.economics.supplier_charges.subtotal), [104000, 110000]);
+  assert.ok(cmp.body.offers.every((o) => o.economics.total_customer_cost === null));
+  assert.equal(cmp.body.decision_comparability.comparable, false);
+  assert.equal((await get('/v1/offers/changes?since=2026-02-31')).status, 400);
   assert.equal((await get('/v1/offers/compare?offers=off_synth_purchase')).status, 400);
   const changes = await get('/v1/offers/changes?basis=published');
   assert.equal(changes.body.total, 0, 'nothing is dated by publication before a verified release');
@@ -82,8 +85,8 @@ test('MCP: four offer tools with the same answers as HTTP; invalid input is an e
     const ix = offerIndex(snap);
     assert.deepEqual(parse(await client.callTool({ name: 'find_offers', arguments: { modality: 'raas' } })), findOffers(ix, { modality: 'raas' }));
     const cmp = parse(await client.callTool({ name: 'compare_offers', arguments: { offers: ['off_synth_purchase', 'off_synth_managed'], task: 'task_plant_inspection_rounds_v1', period_months: 12, robots: 2, output_quantity: 1200, output_unit: 'accepted_inspection' } }));
-    assert.equal(cmp.economic_comparability.comparable, false);
-    assert.ok(cmp.offers.every((o) => o.economics.total === null), 'no totals when scope differs');
+    assert.equal(cmp.decision_comparability.comparable, false);
+    assert.ok(cmp.offers.every((o) => o.economics.total_customer_cost === null), 'never a customer total');
     const bad = await client.callTool({ name: 'get_offer', arguments: { id: 'not-an-id' } });
     assert.equal(bad.isError, true);
     assert.equal(parse(bad).error, 'invalid_parameter');

@@ -67,12 +67,12 @@ test('minimums, deposits and included work: a floor is not a fee, a deposit is n
   assert.match(problems((r) => { r.charges.find((c) => c.charge_id === 'och_raas_setup').covers_responsibility_ids = ['orp_raas_mnt']; }), /already paid by och_raas_month; an included activity is not counted twice/);
   assert.match(problems((r) => { r.charges.find((c) => c.charge_id === 'och_raas_setup').covers_responsibility_ids = ['orp_pur_mnt']; }), /covers orp_pur_mnt of another version/);
   const c = compareOffers(ix(), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, territory: 'DE', period_months: 36, robots: 2 });
-  const raas = c.offers[1].economics;
+  const raas = c.offers[1].economics.supplier_charges;
   assert.equal(raas.refundable_deposits_not_counted.length, 1);
-  assert.equal(c.offers[0].economics.optional_not_counted.length, 1);
-  assert.equal(raas.total, 110000, '1,500 × 2 robots × 36 months + 2,000 setup; the deposit is listed, not added');
+  assert.equal(c.offers[0].economics.supplier_charges.optional_not_counted.length, 1);
+  assert.equal(raas.subtotal, 110000, 'supplier charges: 1,500 × 2 robots × 36 months + 2,000 setup; the deposit is listed, not added');
   const m = compareOffers(ix(), { offers: ['off_synth_managed', 'off_synth_patrol'], period_months: 12, output_quantity: 600, output_unit: 'accepted_inspection' });
-  const comp = m.offers[0].economics.known_components[0];
+  const comp = m.offers[0].economics.supplier_charges.known_components[0];
   assert.equal(comp.computed, 12000, '50 rounds a month × 12 = 600 per month, below the 1,000 minimum, so the floor applies');
 });
 
@@ -95,29 +95,67 @@ test('exact model vs family, undisclosed hardware, supplier roles and coverage a
   assert.equal(findOffers(x, { operation: 'provider' }).offers.every((o) => o.modality === 'robotized_service'), true);
 });
 
-test('comparisons: semantically equivalent purchase and RaaS give totals; different scope or acceptance never do', () => {
+test('comparisons: supplier charge subtotals are not customer costs; decision comparability is never claimed', () => {
   const x = ix();
+  // Purchase and RaaS of the same robot, same task: supplier subtotals compare, the customer cost does not.
   const ok = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, territory: 'DE', period_months: 36, robots: 2 });
-  assert.equal(ok.economic_comparability.comparable, true);
-  assert.deepEqual(ok.offers.map((o) => o.economics.total), [104000, 110000]);
-  assert.match(ok.economic_comparability.notes[0], /asset_ownership_differs/);
+  assert.equal(ok.charge_comparability.comparable, true);
+  assert.deepEqual(ok.offers.map((o) => o.economics.supplier_charges.subtotal), [104000, 110000]);
+  assert.ok(ok.offers.every((o) => o.economics.total_customer_cost === null), 'the customer cost is never computed');
+  assert.equal(ok.decision_comparability.comparable, false);
+  for (const r of ['total_customer_cost_not_modelled', 'customer_retained_costs_not_modelled', 'acceptance_or_workload_equivalence_not_established']) assert.ok(ok.decision_comparability.reasons.includes(r), r);
+  assert.deepEqual(ok.offers[0].economics.customer_retained_costs.map((r) => r.activity), ['asset_ownership', 'day_to_day_operation', 'supervision', 'exception_handling', 'charging'], 'the customer operates, supervises, handles exceptions and charges: costs not modelled, never zero');
+  assert.ok(ok.offers[0].economics.customer_retained_costs.every((r) => r.reason === 'customer_retained_cost_not_modelled'));
+  assert.match(ok.decision_comparability.notes[0], /asset_ownership_differs/);
   assert.ok(!('winner' in ok) && !ok.offers.some((o) => 'rank' in o));
+  // Without the caller's task nothing is comparable.
+  const noTask = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], period_months: 36, robots: 2 });
+  assert.equal(noTask.charge_comparability.comparable, false);
+  assert.ok(noTask.charge_comparability.reasons.includes('task_not_supplied'));
+  assert.ok(noTask.offers.every((o) => o.economics.supplier_charges.subtotal === null));
+  assert.equal(noTask.offers[0].economics.supplier_charges.status, 'complete', 'components stay useful');
+  // An unknown minimum commitment on a rental or RaaS blocks both comparabilities.
+  const rec = syntheticRecords();
+  rec.offers.find((o) => o.offer_id === 'off_synth_raas').minimum_term_months = null;
+  const noTerm = compareOffers(ix(rec), { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  assert.ok(noTerm.charge_comparability.reasons.includes('minimum_commitment_unknown:off_synth_raas'));
+  assert.ok(noTerm.decision_comparability.reasons.includes('minimum_commitment_unknown:off_synth_raas'));
+  // A managed service: the provider operates and accepts; still no customer total.
   const svc = compareOffers(x, { offers: ['off_synth_raas', 'off_synth_managed'], task: TASK, period_months: 12, robots: 2, output_quantity: 1200, output_unit: 'accepted_inspection' });
-  assert.equal(svc.economic_comparability.comparable, false);
-  assert.ok(svc.economic_comparability.reasons.includes('scope_differs:day_to_day_operation'));
-  assert.ok(svc.offers.every((o) => o.economics.total === null));
+  assert.equal(svc.offers[1].economics.supplier_charges.status, 'complete');
+  assert.ok(!svc.offers[1].economics.customer_retained_costs.some((r) => r.activity === 'day_to_day_operation'), 'the provider operates the managed service');
+  assert.ok(svc.decision_comparability.reasons.includes('scope_differs:day_to_day_operation'));
+  assert.equal(svc.decision_comparability.comparable, false);
   const insp = compareOffers(x, { offers: ['off_synth_managed', 'off_synth_patrol'], task: TASK, period_months: 12, output_quantity: 1200, output_unit: 'accepted_inspection' });
-  assert.ok(insp.economic_comparability.reasons.includes('acceptance_definitions_differ'), 'an accepted round is not an accepted patrol');
-  const currencies = compareOffers(x, { offers: ['off_synth_raas', 'off_synth_rental'], period_months: 12, robots: 1 });
-  assert.equal(currencies.offers[1].economics.status, 'not_estimable', 'a starting price alone gives no cost');
-  assert.deepEqual(currencies.offers[1].economics.missing.map((m) => m.reason).slice(0, 1), ['starting_price_only']);
-  assert.ok(currencies.offers.every((o) => o.economics.total === null));
-  const missingInput = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'] });
-  assert.ok(missingInput.offers[0].economics.missing.some((m) => m.reason === 'robots_required'), 'missing request inputs are named');
-  const term = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], period_months: 6, robots: 1 });
-  assert.ok(term.offers[1].economics.missing.some((m) => m.reason === 'minimum_term_longer_than_period'));
-  const quote = compareOffers(x, { offers: ['off_synth_quote', 'off_synth_raas'], period_months: 12, robots: 1 });
-  assert.equal(quote.offers[0].economics.status, 'not_estimable');
+  assert.ok(insp.charge_comparability.reasons.includes('acceptance_definitions_differ'), 'an accepted round is not an accepted patrol');
+  assert.ok(insp.offers.every((o) => o.economics.supplier_charges.subtotal === null));
+  const currencies = compareOffers(x, { offers: ['off_synth_raas', 'off_synth_rental'], task: TASK, period_months: 12, robots: 1 });
+  assert.equal(currencies.offers[1].economics.supplier_charges.status, 'not_estimable', 'a starting price alone gives no charge');
+  assert.deepEqual(currencies.offers[1].economics.supplier_charges.missing.map((m) => m.reason).slice(0, 1), ['starting_price_only']);
+  const missingInput = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK });
+  assert.ok(missingInput.offers[0].economics.supplier_charges.missing.some((m) => m.reason === 'robots_required'), 'missing request inputs are named');
+  const term = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 6, robots: 1 });
+  assert.ok(term.offers[1].economics.supplier_charges.missing.some((m) => m.reason === 'minimum_term_longer_than_period'));
+  const quote = compareOffers(x, { offers: ['off_synth_quote', 'off_synth_raas'], task: TASK, period_months: 12, robots: 1 });
+  assert.equal(quote.offers[0].economics.supplier_charges.status, 'not_estimable');
+});
+
+test('validity windows are disclosed against an as-of date; no window is not proof of anything', () => {
+  const rec = syntheticRecords();
+  rec.offers.find((o) => o.offer_id === 'off_synth_raas').valid_to = '2026-06-30';
+  rec.offers.find((o) => o.offer_id === 'off_synth_purchase').valid_from = '2026-12-31';
+  const x = ix(rec);
+  const f = findOffers(x, {});
+  assert.equal(f.as_of, '2026-12-02', 'default: the snapshot date');
+  const by = Object.fromEntries(f.offers.map((o) => [o.offer_id, o.validity]));
+  assert.equal(by.off_synth_raas, 'expired');
+  assert.equal(by.off_synth_purchase, 'not_yet_valid');
+  assert.equal(by.off_synth_managed, 'no_validity_stated');
+  assert.equal(f.validity_counts.expired, 1);
+  assert.equal(findOffers(x, { as_of: '2026-05-01' }).offers.find((o) => o.offer_id === 'off_synth_raas').validity, 'current');
+  const c = compareOffers(x, { offers: ['off_synth_purchase', 'off_synth_raas'], task: TASK, period_months: 36, robots: 2 });
+  assert.ok(c.charge_comparability.reasons.includes('validity_expired:off_synth_raas'));
+  assert.ok(c.charge_comparability.reasons.includes('validity_not_yet_valid:off_synth_purchase'));
 });
 
 test('commitments are promises, not measurements; sources and limits travel with every record', () => {
@@ -167,6 +205,8 @@ test('unsupported inputs are errors, never silently ignored', () => {
   assert.equal(err(() => compareOffers(x, { offers: ['off_synth_raas', 'off_synth_purchase'], output_quantity: 5 })), 'invalid_parameter');
   assert.equal(err(() => getOffer(x, 'off_nope')), 'not_found');
   assert.equal(err(() => offerChanges(x, { since: 'yesterday' })), 'invalid_parameter');
+  assert.equal(err(() => offerChanges(x, { since: '2026-02-31' })), 'invalid_parameter', 'a calendar date that does not exist');
+  assert.equal(err(() => findOffers(x, { as_of: '2026-13-01' })), 'invalid_parameter');
 });
 
 // ---------- the committed snapshot (the real master batch) ----------
@@ -184,9 +224,10 @@ test('the committed snapshot is the validated master batch: counts, references, 
   // No complete public tariff: every comparison stays partial and totals never appear.
   const ids = [...x.offers.keys()];
   for (let i = 0; i + 1 < ids.length; i += 2) {
-    const c = compareOffers(x, { offers: [ids[i], ids[i + 1]], period_months: 12, robots: 1 });
-    assert.equal(c.economic_comparability.comparable, false);
-    assert.ok(c.offers.every((o) => o.economics.total === null));
+    const c = compareOffers(x, { offers: [ids[i], ids[i + 1]], task: s.offers.find((o) => o.offer_id === ids[i]).task_ref, period_months: 12, robots: 1 });
+    assert.equal(c.charge_comparability.comparable, false);
+    assert.equal(c.decision_comparability.comparable, false);
+    assert.ok(c.offers.every((o) => o.economics.supplier_charges.subtotal === null && o.economics.total_customer_cost === null));
   }
   // Distinct task ids stay distinct.
   assert.ok(new Set(s.offers.map((o) => o.task_ref)).size >= 5);

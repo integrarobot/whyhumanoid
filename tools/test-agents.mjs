@@ -78,7 +78,8 @@ test('CLI: a subscriber key reads every field of Deployments; without a key, the
   const found = JSON.parse((await cli(['offers', '--modality', 'raas'])).out);
   assert.ok(found.offers.length && found.offers.every((o) => o.modality === 'raas'), 'the CLI reads /v1/offers');
   const cmp = JSON.parse((await cli(['compare-offers', 'off_anybotics_anymal_x_purchase,off_anybotics_anymal_x_raas', '--period-months', '36', '--robots', '2'])).out);
-  assert.equal(cmp.economic_comparability.comparable, false, 'no public tariff: no totals');
+  assert.equal(cmp.charge_comparability.comparable, false, 'no public tariff: no subtotal');
+  assert.equal(cmp.decision_comparability.comparable, false);
   const bad = await cli(['offers', '--territory', 'Germany']);
   assert.notEqual(bad.code, 0);
   assert.match(bad.err, /invalid_parameter/);

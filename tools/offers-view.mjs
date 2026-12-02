@@ -102,7 +102,7 @@ ${sel('provider', 'Provider', providers)}
 ${byTask.map(([t, list]) => `<section class="ofr-group" aria-labelledby="ofr-task-${esc(t ?? 'other')}"><h2 id="ofr-task-${esc(t ?? 'other')}">${esc(t ? taskLabel(t) : 'Task not classified')} <span class="dim">${list.length} offer${list.length === 1 ? '' : 's'}</span></h2>
 <ul class="ofr-cards">${list.map((o) => card(m, o)).join('\n')}</ul></section>`).join('\n')}
 <section class="ofr-compare" id="compare" aria-labelledby="ofr-compare-h"><h2 id="ofr-compare-h">Compare offers</h2>
-<p class="key">Pick two to four offers above, then state the task, country, period and volume. The comparison keeps three answers apart: whether the hardware fits the task, whether the offer is open to you, and whether the costs can be compared. It shows totals only when every offer is complete for your request and their currency, tax, task, acceptance and responsibilities agree; otherwise it lists what is missing. There is no winner. Without JavaScript, use <a href="/agents/">the API or the MCP tool compare_offers</a>.</p>
+<p class="key">Pick two to four offers above, then state the task, country, period and volume. The comparison keeps three answers apart: whether the hardware fits the task, whether the offer is open to you, and whether the supplier charges can be compared. It shows a supplier charge subtotal only when every offer is complete for your task, period and volume, in one currency and tax basis, with known minimum commitments; that subtotal is what the provider bills, not your total cost. What you keep doing (operating, supervising, charging...) is listed as a cost not modelled, never as zero. There is no winner. Without JavaScript, use <a href="/agents/">the API or the MCP tool compare_offers</a>.</p>
 <form class="ofr-compare-form" hidden>
 ${sel('task', 'Task', tasks.map((t) => [t, taskLabel(t)]))}
 <label>Country (ISO code)<input name="territory" maxlength="2" autocomplete="off" pattern="[A-Za-z]{2}"></label>
@@ -111,6 +111,7 @@ ${sel('task', 'Task', tasks.map((t) => [t, taskLabel(t)]))}
 <label>Accepted outputs over the period<input name="output_quantity" type="number" min="1" inputmode="numeric"></label>
 <label>Output unit<select name="output_unit"><option value="">None</option><option value="accepted_inspection">Accepted inspections</option><option value="accepted_output">Accepted outputs</option></select></label>
 <label>System hours over the period<input name="operating_hours" type="number" min="1" inputmode="numeric"></label>
+<label>As of (date)<input name="as_of" type="date"></label>
 <button type="submit">Compare selected</button>
 <p class="ofr-compare-msg" aria-live="polite"></p>
 </form>

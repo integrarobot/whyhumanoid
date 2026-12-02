@@ -89,13 +89,25 @@ is a `not_disclosed` charge with its research observation.
 
 ## Comparison rules (service.js)
 
-`compare_offers` returns technical fit, commercial eligibility and economics separately. Economics lists known
-components with their basis, typed missing reasons (quote required, starting price only, tiered price, missing request
-input, unit or period not established, responsibility not established, minimum term longer than the period...), and
-optional support and refundable deposits apart. Totals appear only when every offer is complete for the request and
-currency, tax basis, task, acceptance and the material responsibilities (operation, supervision, exceptions,
-maintenance, parts, software, charging, acceptance and rework) agree. Asset ownership differences are a note. No
-ranking and no winner. The first batch has no complete public tariff, so its comparisons are partial by design.
+`compare_offers` returns, per offer, technical fit, commercial eligibility, validity at `as_of` (default the snapshot
+date: `current`, `expired`, `not_yet_valid` or `no_validity_stated`, which proves neither) and economics:
+
+- `supplier_charges`: what the provider bills for the request, from fixed prices only: known components with their
+  basis, typed missing reasons (quote required, starting price only, tiered price, missing request input, unit or
+  period not established, minimum term longer than the period...), optional support and refundable deposits apart,
+  and a `subtotal`.
+- `customer_retained_costs`: activities the customer (or a third party) keeps, as `customer_retained_cost_not_modelled`;
+  `responsibilities_not_established` for material activities nobody has established. A known customer responsibility is
+  never a zero cost.
+- `total_customer_cost`: always `null` in version 1; no total-cost engine.
+
+Across the offers, `charge_comparability` holds only when the caller supplied the task and every offer matches it,
+every supplier charge set is complete, currency and tax basis agree and are known, rental and RaaS minimum commitments
+are known, accepted-output units agree and every offer is valid at `as_of`; only then are subtotals shown.
+`decision_comparability` (the total cost of getting the work done) is always false in version 1, with its reasons
+(customer costs not modelled, scope differences, acceptance or workload equivalence not established...). Asset
+ownership differences are a note. No ranking and no winner. The first batch has no complete public tariff, so even
+supplier subtotals never appear.
 
 ## Not in this release
 

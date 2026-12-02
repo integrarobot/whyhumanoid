@@ -92,8 +92,8 @@ const norm = (s) => String(s ?? '').toLowerCase();
 
 // ---- Input validation helpers.
 const ALLOWED = {
-  find: ['q', 'task', 'modality', 'territory', 'provider', 'model', 'operation', 'status', 'include_withdrawn', 'limit', 'offset'],
-  compare: ['offers', 'task', 'territory', 'period_months', 'robots', 'output_quantity', 'output_unit', 'operating_hours'],
+  find: ['q', 'task', 'modality', 'territory', 'provider', 'model', 'operation', 'status', 'include_withdrawn', 'as_of', 'limit', 'offset'],
+  compare: ['offers', 'task', 'territory', 'period_months', 'robots', 'output_quantity', 'output_unit', 'operating_hours', 'as_of'],
   changes: ['offer', 'basis', 'since', 'limit', 'offset'],
 };
 function onlyKeys(params, kind) {
@@ -110,6 +110,17 @@ const intParam = (v, name, min, max) => {
   return n;
 };
 const territoryParam = (v) => { if (v === undefined) return undefined; const t = String(v).toUpperCase(); if (!COUNTRY_CODES.has(t)) fail('invalid_parameter', 'territory must be an ISO 3166-1 alpha-2 country code'); return t; };
+const realDay = (s) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false; const [y, m, d] = s.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d; };
+const dayParam = (v, name) => { if (v === undefined) return undefined; const s = String(v); if (!realDay(s)) fail('invalid_parameter', `${name} must be a real calendar date, YYYY-MM-DD`); return s; };
+// The as-of date of a request: given by the caller, or the day the snapshot was exported.
+export const asOfDefault = (ix) => String(ix.snap.exported_at).slice(0, 10);
+// Whether an offer's stated validity covers a date. Without a stated window the offer is not proven current or stale.
+export function validityAt(v, day) {
+  if (!v.valid_from && !v.valid_to) return 'no_validity_stated';
+  if (v.valid_from && day < v.valid_from) return 'not_yet_valid';
+  if (v.valid_to && day > v.valid_to) return 'expired';
+  return 'current';
+}
 const boolParam = (v, name) => { if (v === undefined) return undefined; if (v === true || v === 'true') return true; if (v === false || v === 'false') return false; return fail('invalid_parameter', `${name} must be true or false`); };
 
 // ---- find_offers.
@@ -127,6 +138,7 @@ export function findOffers(ix, params = {}) {
   const model = params.model === undefined ? undefined : String(params.model);
   if (model !== undefined && !/^(humanoid:\d{1,6}|other_robot_model:OR-M-[A-Z0-9-]{1,80})$/.test(model)) fail('invalid_parameter', 'model is humanoid:<catalogue id> or other_robot_model:OR-M-...');
   const includeWithdrawn = boolParam(params.include_withdrawn, 'include_withdrawn') ?? false;
+  const asOf = dayParam(params.as_of, 'as_of') ?? asOfDefault(ix);
   const limit = intParam(params.limit, 'limit', 1, FIND_LIMIT.max) ?? FIND_LIMIT.default;
   const offset = intParam(params.offset, 'offset', 0, 100000) ?? 0;
 
@@ -149,7 +161,7 @@ export function findOffers(ix, params = {}) {
       const hay = norm([v.title, v.provider_name, v.task_description, v.sector, v.environment, v.deliverable, v.modality_label, v.configuration_notes].join(' '));
       if (!q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) continue;
     }
-    rows.push({ ...offerSummary(ix, v), ...(territory ? { territory_match: tm } : {}), ...(model ? { model_match: mm } : {}) });
+    rows.push({ ...offerSummary(ix, v), validity: validityAt(v, asOf), ...(territory ? { territory_match: tm } : {}), ...(model ? { model_match: mm } : {}) });
   }
   const tasks = [...new Set([...ix.offers.keys()].map((id) => currentVersion(ix, id).task_ref).filter(Boolean))].sort().map((t) => ({ task_ref: t, label: taskLabel(t) }));
   return {
@@ -157,9 +169,11 @@ export function findOffers(ix, params = {}) {
     limit,
     offset,
     offers: rows.slice(offset, offset + limit),
+    as_of: asOf,
+    validity_counts: Object.fromEntries(['current', 'no_validity_stated', 'not_yet_valid', 'expired'].map((k) => [k, rows.filter((r) => r.validity === k).length])),
     tasks,
     excluded,
-    note: 'Ordered by offer id, not ranked. territory_match: stated, region_stated, project_country_only (a documented project, not coverage) or not_established (kept, not excluded). Offers outside a stated territory and offers whose hardware is not disclosed are counted in excluded, not hidden silently.',
+    note: 'Ordered by offer id, not ranked. validity says whether the stated validity window covers as_of (default: the snapshot date): current, expired, not_yet_valid or no_validity_stated (not proven current or stale; availability is a separate, unknown fact). territory_match: stated, region_stated, project_country_only (a documented project, not coverage) or not_established (kept, not excluded). Offers outside a stated territory and offers whose hardware is not disclosed are counted in excluded, not hidden silently.',
     snapshot: snapshotRef(ix.snap),
   };
 }
@@ -207,6 +221,10 @@ export function getOffer(ix, id) {
 
 // ---- compare_offers.
 const PERIODS = { monthly: 1, quarterly: 3, annual: 12 };
+// Supplier charges for one request: the charges the provider bills, computed only from fixed prices, with typed
+// missing reasons. Version 1 never computes the customer's total cost: what the customer keeps doing (operation,
+// supervision, charging...) is a cost this atlas does not model, listed as customer_retained_cost_not_modelled, never 0.
+const CUSTOMER_SIDE = ['customer', 'shared', 'third_party'];
 function economics(ix, v, req) {
   const cs = ix.charges.get(v.offer_version_id) ?? [];
   const rs = ix.responsibilities.get(v.offer_version_id) ?? [];
@@ -229,21 +247,31 @@ function economics(ix, v, req) {
     else known.push({ charge_id: c.charge_id, charge_kind: c.charge_kind, description: c.description, amount: c.amount, currency: c.currency, billing_unit: c.billing_unit, billing_period: c.billing_period, tax_basis: c.tax_basis, computed: r.total, basis: r.basis });
   }
   if (currencies.size > 1) missing.push({ subject: 'charges', reason: 'mixed_currencies' });
-  for (const a of MATERIAL_ACTIVITIES) {
-    const rows = rs.filter((r) => r.activity === a);
-    if (!rows.length || rows.some((r) => r.inclusion_status === 'unknown' || r.party_role === 'unknown')) missing.push({ subject: `responsibility:${a}`, reason: 'responsibility_not_established' });
-  }
   if (v.minimum_term_months !== null && req.period_months !== undefined && v.minimum_term_months > req.period_months) missing.push({ subject: 'minimum_term_months', reason: 'minimum_term_longer_than_period' });
   const complete = !missing.length && known.length > 0;
+  // Who else bears cost: activities the customer (or a third party) keeps, and activities nobody has established.
+  const retained = [];
+  const unestablished = [];
+  for (const a of Object.keys(ACTIVITIES)) {
+    const rows = rs.filter((r) => r.activity === a);
+    if (!rows.length || rows.some((r) => r.inclusion_status === 'unknown' || r.party_role === 'unknown')) { if (MATERIAL_ACTIVITIES.includes(a)) unestablished.push({ activity: a, reason: 'responsibility_not_established' }); continue; }
+    if (rows.some((r) => CUSTOMER_SIDE.includes(r.party_role) && ['included', 'optional'].includes(r.inclusion_status))) retained.push({ activity: a, party_role: rows.map((r) => r.party_role).join('+'), reason: 'customer_retained_cost_not_modelled' });
+  }
   return {
-    status: complete ? 'complete' : known.length ? 'partial' : 'not_estimable',
-    currency: currencies.size === 1 ? [...currencies][0] : null,
-    tax_basis: taxes.size === 1 ? [...taxes][0] : taxes.size ? 'mixed' : null,
-    known_components: known,
-    optional_not_counted: optional,
-    refundable_deposits_not_counted: deposits,
-    missing,
-    total: complete ? Math.round(known.reduce((t, k) => t + k.computed, 0) * 100) / 100 : null,
+    supplier_charges: {
+      status: complete ? 'complete' : known.length ? 'partial' : 'not_estimable',
+      currency: currencies.size === 1 ? [...currencies][0] : null,
+      tax_basis: taxes.size === 1 ? [...taxes][0] : taxes.size ? 'mixed' : null,
+      known_components: known,
+      optional_not_counted: optional,
+      refundable_deposits_not_counted: deposits,
+      missing,
+      subtotal: complete ? Math.round(known.reduce((t, k) => t + k.computed, 0) * 100) / 100 : null,
+    },
+    customer_retained_costs: retained,
+    responsibilities_not_established: unestablished,
+    // Version 1 never models the customer's total cost; a known customer responsibility is not a zero cost.
+    total_customer_cost: null,
   };
 }
 // The cost of one fixed charge for the requested volume and period, or the input that is missing.
@@ -298,6 +326,7 @@ export function compareOffers(ix, params = {}) {
     output_quantity: intParam(params.output_quantity, 'output_quantity', 1, 100000000),
     output_unit: params.output_unit === undefined ? undefined : vocabParam(params.output_unit, { accepted_inspection: 1, accepted_output: 1 }, 'output_unit'),
     operating_hours: intParam(params.operating_hours, 'operating_hours', 1, 10000000),
+    as_of: dayParam(params.as_of, 'as_of') ?? asOfDefault(ix),
   };
   if ((req.output_quantity === undefined) !== (req.output_unit === undefined)) fail('invalid_parameter', 'output_quantity and output_unit go together');
   const vs = ids.map((id) => getOffer(ix, id).offer);
@@ -314,35 +343,46 @@ export function compareOffers(ix, params = {}) {
     if (v.customer_eligibility) elig.push('customer_eligibility_conditions_apply');
     return {
       ...offerSummary(ix, v),
+      validity: validityAt(v, req.as_of),
       technical_fit: { status: fit, model_scope: v.model_scope, model_refs: v.model_refs, notes: fitReasons },
       commercial_eligibility: { notes: elig, customer_eligibility: v.customer_eligibility, minimum_term_months: v.minimum_term_months, site_requirements: v.site_requirements, customer_inputs: v.customer_inputs },
       economics: economics(ix, v, req),
       responsibilities: Object.fromEntries(Object.keys(ACTIVITIES).map((a) => [a, party(ix, v, a)])),
     };
   });
-  // Economic comparability across the offers.
-  const reasons = [];
-  if (rows.some((r) => r.economics.status !== 'complete')) reasons.push('missing_or_incomplete_charges');
-  const cur = new Set(rows.map((r) => r.economics.currency));
-  if (cur.size > 1) reasons.push('currencies_differ');
-  const tax = new Set(rows.map((r) => r.economics.tax_basis));
-  if (tax.size > 1 || tax.has('unknown') || tax.has('mixed')) reasons.push('tax_basis_differs_or_unknown');
-  const scope = MATERIAL_ACTIVITIES.filter((a) => new Set(rows.map((r) => `${r.responsibilities[a].party_role}/${r.responsibilities[a].inclusion_status}`)).size > 1);
-  if (scope.length) reasons.push(...scope.map((a) => `scope_differs:${a}`));
-  const tasks = new Set(vs.map((v) => v.task_ref));
-  if (tasks.size > 1 || tasks.has(null)) reasons.push('task_differs_or_not_established');
+  // Charge comparability: the supplier subtotals answer the same request in the same terms.
+  const sc = rows.map((r) => r.economics.supplier_charges);
+  const charge = [];
+  if (!req.task) charge.push('task_not_supplied');
+  else if (vs.some((v) => v.task_ref !== req.task)) charge.push('task_differs_or_not_established');
+  if (sc.some((x) => x.status !== 'complete')) charge.push('missing_or_incomplete_charges');
+  if (new Set(sc.map((x) => x.currency)).size > 1) charge.push('currencies_differ');
+  const tax = new Set(sc.map((x) => x.tax_basis));
+  if (tax.size > 1 || tax.has('unknown') || tax.has('mixed')) charge.push('tax_basis_differs_or_unknown');
+  for (const v of vs) if (['equipment_rental', 'raas'].includes(v.modality) && v.minimum_term_months === null) charge.push(`minimum_commitment_unknown:${v.offer_id}`);
   const units = new Set(vs.flatMap((v) => (ix.charges.get(v.offer_version_id) ?? []).filter((c) => ['accepted_inspection', 'accepted_output'].includes(c.billing_unit)).map((c) => `${c.billing_unit}:${c.unit_definition}`)));
-  if (units.size > 1) reasons.push('acceptance_definitions_differ');
-  if (new Set(vs.map((v) => v.acceptance_criteria ?? '')).size > 1 && vs.some((v) => ['robotized_service', 'raas'].includes(v.modality))) reasons.push('acceptance_criteria_differ');
-  const comparable = !reasons.length;
+  if (units.size > 1) charge.push('acceptance_definitions_differ');
+  for (const r of rows) if (r.validity !== 'current' && r.validity !== 'no_validity_stated') charge.push(`validity_${r.validity}:${r.offer_id}`);
+  const chargeComparable = !charge.length;
+  if (!chargeComparable) for (const x of sc) x.subtotal = null;
+  // Decision comparability (total cost of the outcome): never established by charges alone in version 1.
+  const decision = ['total_customer_cost_not_modelled'];
+  if (!req.task) decision.push('task_not_supplied');
+  const scope = MATERIAL_ACTIVITIES.filter((a) => new Set(rows.map((r) => `${r.responsibilities[a].party_role}/${r.responsibilities[a].inclusion_status}`)).size > 1);
+  decision.push(...scope.map((a) => `scope_differs:${a}`));
+  if (rows.some((r) => r.economics.customer_retained_costs.length)) decision.push('customer_retained_costs_not_modelled');
+  if (rows.some((r) => r.economics.responsibilities_not_established.length)) decision.push('responsibilities_not_established');
+  if (vs.some((v) => !v.acceptance_criteria) || new Set(vs.map((v) => v.acceptance_criteria)).size > 1) decision.push('acceptance_or_workload_equivalence_not_established');
+  for (const v of vs) if (['equipment_rental', 'raas'].includes(v.modality) && v.minimum_term_months === null) decision.push(`minimum_commitment_unknown:${v.offer_id}`);
+  if (!chargeComparable) decision.push('supplier_charges_not_comparable');
   const notes = [];
-  if (new Set(rows.map((r) => r.asset_ownership.party_role)).size > 1) notes.push('asset_ownership_differs: residual value, disposal and balance-sheet effects are not part of these totals');
-  for (const r of rows) if (!comparable) r.economics.total = null;
+  if (new Set(rows.map((r) => r.asset_ownership.party_role)).size > 1) notes.push('asset_ownership_differs: residual value, disposal and balance-sheet effects are not part of any subtotal');
   return {
     request: Object.fromEntries(Object.entries(req).filter(([, x]) => x !== undefined)),
     offers: rows,
-    economic_comparability: { comparable, reasons, notes },
-    note: 'No ranking and no winner. Totals appear only when every offer is complete for this request and their currency, tax basis, task, acceptance and material responsibilities agree; unknown values stay unknown, never zero. Optional support and refundable deposits are listed, not added.',
+    charge_comparability: { comparable: chargeComparable, reasons: charge, meaning: 'Supplier charge subtotals only: what the provider bills for this request. Not the customer cost.' },
+    decision_comparability: { comparable: false, reasons: [...new Set(decision)], notes, meaning: 'The total cost of getting the work done, customer costs included. Version 1 never establishes it.' },
+    note: 'No ranking and no winner. A supplier charge subtotal appears only when every offer is complete for this request and task, currency, tax basis, minimum commitment, acceptance units and validity agree; it is never the customer cost. What the customer keeps doing is listed as customer_retained_cost_not_modelled, never counted as zero. Optional support and refundable deposits are listed, not added.',
     snapshot: snapshotRef(ix.snap),
   };
 }
@@ -352,7 +392,7 @@ export function offerChanges(ix, params = {}) {
   onlyKeys(params, 'changes');
   const basis = params.basis === undefined ? 'recorded' : vocabParam(params.basis, { recorded: 1, published: 1 }, 'basis');
   const since = params.since === undefined ? undefined : String(params.since);
-  if (since !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(since)) fail('invalid_parameter', 'since is YYYY-MM-DD');
+  if (since !== undefined && !realDay(since)) fail('invalid_parameter', 'since must be a real calendar date, YYYY-MM-DD');
   const offer = params.offer === undefined ? undefined : String(params.offer);
   if (offer !== undefined && !ID.offer.test(offer)) fail('invalid_parameter', 'offer is an offer id (off_...)');
   const limit = intParam(params.limit, 'limit', 1, CHANGES_LIMIT.max) ?? CHANGES_LIMIT.default;
