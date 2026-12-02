@@ -53,7 +53,7 @@ ${(c.featuredProfiles ?? []).map((p) => `<p><a class="bp-featured-link" href="${
 <div class="cov" aria-labelledby="cov-h"><p class="cov-h" id="cov-h">Every resource in the catalogue. <span class="cov-key"><span class="tile-key has" aria-hidden="true"></span> numerical results extracted · <span class="tile-key" aria-hidden="true"></span> awaiting extraction</span></p>
 <ol class="tiles">${tiles}</ol></div>
 <p class="prov">Data as of ${esc(fmtDate(String(atlas.snapshot.exported_at ?? '').slice(0, 10)))}. Results are transcribed from public sources and not independently replicated. Selected results are not complete leaderboards, nor the current state of the art.</p>
-<nav class="views" aria-label="Atlas views"><a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">Observations</a><a href="${core.RESULTS_PATH}">All ${n.observations} observations</a><a href="#resources">All ${n.resources} resources</a></nav>
+<nav class="views" aria-label="Atlas views">${c.gapMap ? '<a href="#industrial-gaps">Industrial evidence gaps</a>' : ''}<a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">Observations</a><a href="${core.RESULTS_PATH}">All ${n.observations} observations</a><a href="#resources">All ${n.resources} resources</a></nav>
 </header>`;
 }
 
@@ -246,6 +246,7 @@ function method(atlas) {
 export function renderAtlas(atlas, c) {
   return `<div class="atlas" id="atlas" data-atlas="${esc(c.dataUrl ?? '/data/benchmarks/atlas.json')}">
 ${head(atlas, c)}
+${c.gapMap ?? ''}
 <section class="atlas-sec" id="results" aria-labelledby="res-h">
 <div class="sec-h"><h2 id="res-h">Results</h2><p>What models achieved, on each source's own scale and protocol. Selected source-reported observations: not full leaderboards, not the current state of the art, not replicated by Why Humanoid?. Choose a mark or a model for its conditions and citation.</p></div>
 <div class="panels">${pawPanel(atlas)}${piqPanel(atlas)}</div>

@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
 <link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
 <link rel="stylesheet" href="/assets/benchmark-results.css?v=84041325c6">
+<link rel="stylesheet" href="/assets/benchmark-gaps.css?v=5d1e18cd7e">
 <link rel="stylesheet" href="/assets/evolution.css?v=ea9315a83d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Benchmarks"}]}</script>
 </head>
@@ -52,7 +53,7 @@
 <div class="cov" aria-labelledby="cov-h"><p class="cov-h" id="cov-h">Every resource in the catalogue. <span class="cov-key"><span class="tile-key has" aria-hidden="true"></span> numerical results extracted · <span class="tile-key" aria-hidden="true"></span> awaiting extraction</span></p>
 <ol class="tiles"><li><a class="tile has" href="#bm-libero" data-bm="bm-libero" title="LIBERO: 156 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">LIBERO</span></a></li><li><a class="tile has" href="#bm-calvin" data-bm="bm-calvin" title="CALVIN: 289 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">CALVIN</span></a></li><li><a class="tile has" href="#bm-roboeval" data-bm="bm-roboeval" title="RoboEval: 98 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">RoboEval</span></a></li><li><a class="tile has" href="#bm-roboarena" data-bm="bm-roboarena" title="RoboArena: 24 observations"><span class="set set-real" role="img" aria-label="Real robot" title="Real robot"></span><span class="tl">RoboArena</span></a></li><li><a class="tile has" href="#bm-polaris" data-bm="bm-polaris" title="Polaris: 60 observations"><span class="set set-paired" role="img" aria-label="Simulation with real-robot validation" title="Simulation with real-robot validation"></span><span class="tl">Polaris</span></a></li><li><a class="tile has" href="#bm-realm" data-bm="bm-realm" title="REALM: 57 observations"><span class="set set-paired" role="img" aria-label="Simulation with real-robot validation" title="Simulation with real-robot validation"></span><span class="tl">REALM</span></a></li><li><a class="tile has" href="#bm-physics-iq" data-bm="bm-physics-iq" title="Physics IQ: 10 observations"><span class="set set-observation" role="img" aria-label="Video or observations, no robot actuation" title="Video or observations, no robot actuation"></span><span class="tl">Physics IQ</span></a></li><li><a class="tile has" href="#bm-robodojo" data-bm="bm-robodojo" title="RoboDojo: 190 observations"><span class="set set-paired" role="img" aria-label="Simulation with real-robot validation" title="Simulation with real-robot validation"></span><span class="tl">RoboDojo</span></a></li><li><a class="tile has" href="#bm-paw" data-bm="bm-paw" title="Poke and Wiggle: 24 observations"><span class="set set-real" role="img" aria-label="Real robot" title="Real robot"></span><span class="tl">Poke and Wiggle</span></a></li><li><a class="tile has" href="#bm-robocolosseum" data-bm="bm-robocolosseum" title="RoboColosseum: 168 observations"><span class="set set-real" role="img" aria-label="Real robot" title="Real robot"></span><span class="tl">RoboColosseum</span></a></li><li><a class="tile has" href="#bm-molmospaces" data-bm="bm-molmospaces" title="MolmoSpaces-Bench: 566 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">MolmoSpaces-Bench</span></a></li><li><a class="tile has" href="#bm-spatialbench" data-bm="bm-spatialbench" title="SpatialBench: 20 observations"><span class="set set-observation" role="img" aria-label="Video or observations, no robot actuation" title="Video or observations, no robot actuation"></span><span class="tl">SpatialBench</span></a></li><li><a class="tile has" href="#bm-rlbench" data-bm="bm-rlbench" title="RLBench: 9 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">RLBench</span></a></li><li><a class="tile has" href="#bm-simpler" data-bm="bm-simpler" title="SIMPLER: 106 observations"><span class="set set-paired" role="img" aria-label="Simulation with real-robot validation" title="Simulation with real-robot validation"></span><span class="tl">SIMPLER</span></a></li><li><a class="tile has" href="#bm-maniskill3" data-bm="bm-maniskill3" title="ManiSkill3: 54 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">ManiSkill3</span></a></li><li><a class="tile has" href="#bm-vlabench" data-bm="bm-vlabench" title="VLABench: 21 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">VLABench</span></a></li><li><a class="tile has" href="#bm-robotwin2" data-bm="bm-robotwin2" title="RoboTwin 2.0: 76 observations"><span class="set set-paired" role="img" aria-label="Simulation with real-robot validation" title="Simulation with real-robot validation"></span><span class="tl">RoboTwin 2.0</span></a></li><li><a class="tile has" href="#bm-behavior1k" data-bm="bm-behavior1k" title="BEHAVIOR-1K: 160 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">BEHAVIOR-1K</span></a></li><li><a class="tile has" href="#bm-gensim2" data-bm="bm-gensim2" title="GenSim2: 22 observations"><span class="set set-paired" role="img" aria-label="Simulation with real-robot validation" title="Simulation with real-robot validation"></span><span class="tl">GenSim2</span></a></li><li><a class="tile has" href="#bm-openeqa" data-bm="bm-openeqa" title="OpenEQA: 49 observations"><span class="set set-observation" role="img" aria-label="Video or observations, no robot actuation" title="Video or observations, no robot actuation"></span><span class="tl">OpenEQA</span></a></li><li><a class="tile has" href="#bm-humanoidbench" data-bm="bm-humanoidbench" title="HumanoidBench: 186 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">HumanoidBench</span></a></li><li><a class="tile has" href="#bm-arnold" data-bm="bm-arnold" title="ARNOLD: 60 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">ARNOLD</span></a></li><li><a class="tile has" href="#bm-wgo-bench" data-bm="bm-wgo-bench" title="WGO-Bench: 3 observations"><span class="set set-observation" role="img" aria-label="Video or observations, no robot actuation" title="Video or observations, no robot actuation"></span><span class="tl">WGO-Bench</span></a></li><li><a class="tile has" href="#bm-robometerbench" data-bm="bm-robometerbench" title="RobometerBench: 1 observations"><span class="set set-observation" role="img" aria-label="Video or observations, no robot actuation" title="Video or observations, no robot actuation"></span><span class="tl">RobometerBench</span></a></li><li><a class="tile has" href="#bm-roborewardbench" data-bm="bm-roborewardbench" title="RoboRewardBench: 1 observations"><span class="set set-observation" role="img" aria-label="Video or observations, no robot actuation" title="Video or observations, no robot actuation"></span><span class="tl">RoboRewardBench</span></a></li><li><a class="tile has" href="#bm-aa-robotics-sim" data-bm="bm-aa-robotics-sim" title="AA-Robotics-Sim: 307 observations"><span class="set set-sim" role="img" aria-label="Simulation" title="Simulation"></span><span class="tl">AA-Robotics-Sim</span></a></li></ol></div>
 <p class="prov">Data as of 2 Dec 2026. Results are transcribed from public sources and not independently replicated. Selected results are not complete leaderboards, nor the current state of the art.</p>
-<nav class="views" aria-label="Atlas views"><a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">Observations</a><a href="/benchmarks/results/">All 2717 observations</a><a href="#resources">All 26 resources</a></nav>
+<nav class="views" aria-label="Atlas views"><a href="#industrial-gaps">Industrial evidence gaps</a><a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">Observations</a><a href="/benchmarks/results/">All 2717 observations</a><a href="#resources">All 26 resources</a></nav>
 </header>
 <section class="evo evo-sec" id="evolution" aria-labelledby="evo-h-benchmarks">
 <div class="evo-head"><p class="lbl">Evolution · replay of dated records, not live activity</p><h2 id="evo-h-benchmarks">Dated publications and announcements of robotics benchmarks</h2><p class="evo-sub">25 of 26 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.</p></div>
@@ -91,6 +92,103 @@
 <p>No result is compared across groups, versions, tracks or benchmarks.</p>
 <p class="meta">Sources: <a href="https://github.com/google-deepmind/physics-IQ-benchmark" rel="noopener">Physics-IQ leaderboard (as transcribed)</a> · <a href="/data/benchmarks/atlas.json">Robotics Evaluation Atlas, snapshot 2026-12-02</a> · <a href="/data/evolution/charts.json">chart data</a>.</p>
 </details>
+</section>
+<section class="atlas-sec gap-map" id="industrial-gaps" aria-labelledby="gap-h">
+<div class="sec-h"><h2 id="gap-h">Industrial evidence gaps</h2>
+<p>What the reviewed evidence says about a task, and what still needs to be measured for industrial use.</p></div>
+<p class="gap-scope">Selected public observations and deployment reports, reviewed <time datetime="2026-12-02">2026-12-02</time>. Each result or case applies to its own reported conditions.</p>
+<form class="gap-filters" aria-label="Filter industrial evidence" hidden>
+<label>Task<select name="gap_task"><option value="">All tasks</option><option value="container-handling">Move containers</option><option value="sheet-metal">Load sheet-metal parts</option><option value="warehouse-sorting">Sort items in a warehouse</option><option value="warehouse-navigation">Navigate a warehouse</option><option value="bimanual-manipulation">Manipulate with two arms</option><option value="laundry">Load laundry</option><option value="cuff-sewing">Handle fabric for cuff sewing</option></select></label>
+<label>Robot<select name="gap_robot"><option value="">All robots</option><option value="unitree-g1">Unitree G1</option><option value="agility-digit">Agility Robotics Digit</option><option value="figure-02">Figure 02</option><option value="roboeval-dual-arm">RoboEval dual-arm robot</option><option value="aitu-aini">Aitu AiNi</option></select></label>
+<label>Environment<select name="gap_env"><option value="">All environments</option><option value="sim">Simulation</option><option value="real">Controlled physical test</option><option value="field">Field test or pilot</option><option value="operation">Reported operation</option></select></label>
+<button type="reset">Clear filters</button></form>
+<p class="gap-count" role="status" hidden></p>
+<p class="gap-empty" hidden>No reviewed evidence matches these filters. Try another task, robot or environment.</p>
+<div class="gap-rows"><article class="gap-row" id="gap-container-endurance" data-gap-row data-task="container-handling">
+<div class="gap-task"><small>Sustained operation</small><h3>Move containers</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="unitree-g1" data-env="real">
+<div class="gap-source-h"><strong>Unitree G1</strong><span>Controlled physical test</span></div>
+<small>RoboColosseum · UnifoLM-WLA-1.0 · Full successes 0/25</small><p>RoboColosseum tests a short box-carry task with a task-specific policy.</p>
+<div class="gap-links"><a href="/benchmarks/results/robocolosseum/2/#res-robocolosseum-g1-carry-box-v1-unifolm-wla-g1-success">View RoboColosseum observation</a></div>
+</li><li data-gap-evidence data-robot="agility-digit" data-env="operation">
+<div class="gap-source-h"><strong>Agility Robotics Digit</strong><span>Reported operation</span></div>
+<small>In operation · Reported by the customer or operator · 2026-10-26</small><p>GXO describes ongoing Digit use in logistics. This case documents the workflow in operation.</p>
+<div class="gap-links"><a href="/deployments/agility-digit-gxo-spanx/">Deployments: GXO Logistics</a> <a href="https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/" rel="noopener noreferrer">Source report</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>Per-shift completion, unplanned downtime and interventions by robot, with the hours and cycles observed.</p></div>
+</article><article class="gap-row" id="gap-sheet-metal-endurance" data-gap-row data-task="sheet-metal">
+<div class="gap-task"><small>Sustained operation</small><h3>Load sheet-metal parts</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="figure-02" data-env="field">
+<div class="gap-source-h"><strong>Figure 02</strong><span>Field test or pilot</span></div>
+<small>Pilot · Reported by the vendor · 2025-11-19</small><p>Figure reports repeated sheet-metal loading into a welding fixture at BMW Spartanburg.</p>
+<div class="gap-links"><a href="/deployments/figure-bmw-spartanburg-2025/">Deployments: BMW Group (Plant Spartanburg)</a> <a href="https://figure.ai/news/production-at-bmw" rel="noopener noreferrer">Source report</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>A shift-level record of accepted loads, stops and time to restart, with the number of robots observed.</p></div>
+</article><article class="gap-row" id="gap-sorting-recovery" data-gap-row data-task="warehouse-sorting">
+<div class="gap-task"><small>Recovery after failures</small><h3>Sort items in a warehouse</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="unitree-g1" data-env="field">
+<div class="gap-source-h"><strong>Unitree G1</strong><span>Field test or pilot</span></div>
+<small>Testing or demonstration · Reported by the customer or operator · 2026-11</small><p>ID Logistics reports a sorting demonstration with G1 EDU6 at Griesheim, ahead of a planned operating pilot.</p>
+<div class="gap-links"><a href="/deployments/unitree-g1-idlogistics-griesheim-2026/">Deployments: ID Logistics</a> <a href="https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf" rel="noopener noreferrer">Source report</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>Recovery attempts and outcomes after pick failures or blocked output, including time lost and operator help.</p></div>
+</article><article class="gap-row" id="gap-navigation-recovery" data-gap-row data-task="warehouse-navigation">
+<div class="gap-task"><small>Recovery after failures</small><h3>Navigate a warehouse</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="unitree-g1" data-env="sim">
+<div class="gap-source-h"><strong>Unitree G1</strong><span>Simulation</span></div>
+<small>AA-Robotics-Sim · GPT-6.2 Astra · Full successes 10/10</small><p>AA-Robotics-Sim scores route completion in held-out warehouse scenes.</p>
+<div class="gap-links"><a href="/benchmarks/results/aa-robotics-sim/#res-aa-robotics-sim-v01-gpt-6-2-astra-warehouse-navigation-full-success">View AA-Robotics-Sim observation</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>A physical test tracking how often navigation resumes after an obstruction or loss of localization, and when staff intervene.</p></div>
+</article><article class="gap-row" id="gap-container-energy" data-gap-row data-task="container-handling">
+<div class="gap-task"><small>Energy under load</small><h3>Move containers</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="unitree-g1" data-env="real">
+<div class="gap-source-h"><strong>Unitree G1</strong><span>Controlled physical test</span></div>
+<small>RoboColosseum · UnifoLM-WLA-1.0 · Full successes 0/25</small><p>RoboColosseum tests a short box-carry task with a task-specific policy.</p>
+<div class="gap-links"><a href="/benchmarks/results/robocolosseum/2/#res-robocolosseum-g1-carry-box-v1-unifolm-wla-g1-success">View RoboColosseum observation</a></div>
+</li><li data-gap-evidence data-robot="agility-digit" data-env="operation">
+<div class="gap-source-h"><strong>Agility Robotics Digit</strong><span>Reported operation</span></div>
+<small>In operation · Reported by the customer or operator · 2026-10-26</small><p>GXO describes ongoing Digit use in logistics. This case documents the workflow in operation.</p>
+<div class="gap-links"><a href="/deployments/agility-digit-gxo-spanx/">Deployments: GXO Logistics</a> <a href="https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/" rel="noopener noreferrer">Source report</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>Energy per completed move, with load mass, route, duty cycle and charging time documented.</p></div>
+</article><article class="gap-row" id="gap-sorting-safety" data-gap-row data-task="warehouse-sorting">
+<div class="gap-task"><small>Interaction safety</small><h3>Sort items in a warehouse</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="unitree-g1" data-env="field">
+<div class="gap-source-h"><strong>Unitree G1</strong><span>Field test or pilot</span></div>
+<small>Testing or demonstration · Reported by the customer or operator · 2026-11</small><p>ID Logistics reports a sorting demonstration with G1 EDU6 at Griesheim, ahead of a planned operating pilot.</p>
+<div class="gap-links"><a href="/deployments/unitree-g1-idlogistics-griesheim-2026/">Deployments: ID Logistics</a> <a href="https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf" rel="noopener noreferrer">Source report</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>Documented safety validation for the stated workcell and operating conditions, including human access and protective stops.</p></div>
+</article><article class="gap-row" id="gap-bimanual-contact" data-gap-row data-task="bimanual-manipulation">
+<div class="gap-task"><small>Interaction safety</small><h3>Manipulate with two arms</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="roboeval-dual-arm" data-env="sim">
+<div class="gap-source-h"><strong>RoboEval dual-arm robot</strong><span>Simulation</span></div>
+<small>RoboEval · ACT · Environment collision count 2.6275 source-native units</small><p>RoboEval counts simulated contact with the environment across bimanual tasks.</p>
+<div class="gap-links"><a href="/benchmarks/results/roboeval/#res-roboeval-n30-f254cb7bb5f38653">View RoboEval observation</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>Physical contact measurements and application-specific validation for any operation near people.</p></div>
+</article><article class="gap-row" id="gap-laundry-deformation" data-gap-row data-task="laundry">
+<div class="gap-task"><small>Deformable materials</small><h3>Load laundry</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="unitree-g1" data-env="sim">
+<div class="gap-source-h"><strong>Unitree G1</strong><span>Simulation</span></div>
+<small>AA-Robotics-Sim · GPT-6.2 Astra · Full successes 0/10</small><p>AA-Robotics-Sim scores laundry in Isaac Sim with its agent and control stack.</p>
+<div class="gap-links"><a href="/benchmarks/results/aa-robotics-sim/2/#res-aa-robotics-sim-v01-gpt-6-2-astra-load-laundry-full-success">View AA-Robotics-Sim observation</a></div>
+</li><li data-gap-evidence data-robot="unitree-g1" data-env="real">
+<div class="gap-source-h"><strong>Unitree G1</strong><span>Controlled physical test</span></div>
+<small>RoboColosseum · UnifoLM-WLA-1.0 · Full successes 12/25</small><p>RoboColosseum scores five steps with physical fabrics and a task-specific policy.</p>
+<div class="gap-links"><a href="/benchmarks/results/robocolosseum/2/#res-robocolosseum-g1-load-clothes-v1-unifolm-wla-g1-success">View RoboColosseum observation</a> <a href="/benchmarks/robocolosseum/">Benchmark protocol</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>Repeated runs across fabric types, garment sizes and initial folds, with the same scoring protocol.</p></div>
+</article><article class="gap-row" id="gap-cuff-deformation" data-gap-row data-task="cuff-sewing">
+<div class="gap-task"><small>Deformable materials</small><h3>Handle fabric for cuff sewing</h3></div>
+<div class="gap-evidence"><h4>Reviewed evidence</h4><ul><li data-gap-evidence data-robot="aitu-aini" data-env="field">
+<div class="gap-source-h"><strong>Aitu AiNi</strong><span>Field test or pilot</span></div>
+<small>Pilot · Reported by the vendor · 2026-11-20</small><p>Aitu reports work on jacket cuffs at PEACEBIRD.</p>
+<div class="gap-links"><a href="/deployments/aitu-peacebird-ningbo/">Deployments: PEACEBIRD</a> <a href="https://www.gkzhan.com/news/detail/197614.html" rel="noopener noreferrer">Source report</a></div>
+</li></ul></div>
+<div class="gap-missing"><h4>Missing measurement</h4><p>Accepted and rejected pieces by fabric and pattern, with rework and interventions during changeovers.</p></div>
+</article></div>
 </section>
 <section class="atlas-sec" id="results" aria-labelledby="res-h">
 <div class="sec-h"><h2 id="res-h">Results</h2><p>What models achieved, on each source's own scale and protocol. Selected source-reported observations: not full leaderboards, not the current state of the art, not replicated by Why Humanoid?. Choose a mark or a model for its conditions and citation.</p></div>
@@ -1525,7 +1623,7 @@
 </article>
 </main>
 <script src="/assets/atlas-core.js?v=933874832e" defer></script>
-<script src="/assets/atlas.js?v=e10fce0857" defer></script>
+<script src="/assets/atlas.js?v=bbcacba811" defer></script>
 <script src="/assets/evolution.js?v=005971685f" defer></script>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
 <script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>

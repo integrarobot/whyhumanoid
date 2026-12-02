@@ -56,6 +56,48 @@
   function setParam(k, v) { if (v === null || v === undefined || v === '' || v === false) params.delete(k); else params.set(k, v === true ? '1' : v); save(); }
   function reveal(el) { if (!el) return; el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); }
 
+  // The industrial map is already in the HTML. Match robot and environment on the same piece of evidence.
+  var gapForm = $('#industrial-gaps .gap-filters');
+  if (gapForm) {
+    var gapFields = Array.from(gapForm.querySelectorAll('select'));
+    var gapRows = $$('[data-gap-row]');
+    var gapCount = $('#industrial-gaps .gap-count');
+    var gapEmpty = $('#industrial-gaps .gap-empty');
+
+    function showGaps() {
+      var task = gapForm.elements.gap_task.value;
+      var robot = gapForm.elements.gap_robot.value;
+      var env = gapForm.elements.gap_env.value;
+      var count = 0;
+      gapRows.forEach(function (row) {
+        var matches = 0;
+        row.querySelectorAll('[data-gap-evidence]').forEach(function (item) {
+          item.hidden = Boolean((robot && item.dataset.robot !== robot) || (env && item.dataset.env !== env));
+          if (!item.hidden) matches += 1;
+        });
+        row.hidden = !matches || Boolean(task && row.dataset.task !== task);
+        if (!row.hidden) count += 1;
+      });
+      gapCount.textContent = count + (count === 1 ? ' gap shown' : ' gaps shown');
+      gapEmpty.hidden = count > 0;
+    }
+
+    gapFields.forEach(function (field) {
+      field.value = params.get(field.name) || '';
+      if (field.selectedIndex < 0) field.value = '';
+      field.addEventListener('change', function () { showGaps(); setParam(field.name, field.value); });
+    });
+    gapForm.addEventListener('reset', function (event) {
+      event.preventDefault();
+      gapFields.forEach(function (field) { field.value = ''; params.delete(field.name); });
+      showGaps();
+      save();
+    });
+    showGaps();
+    gapForm.hidden = false;
+    gapCount.hidden = false;
+  }
+
   // ---------- results: detail of one observation or of one model ----------
   var resDetail = $('#res-detail');
   function kvs(pairs) { return '<dl class="d-kv">' + pairs.filter(function (p) { return p[1] !== null && p[1] !== undefined && p[1] !== ''; }).map(function (p) { return '<dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd>'; }).join('') + '</dl>'; }

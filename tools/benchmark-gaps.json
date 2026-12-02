@@ -1,0 +1,144 @@
+{
+  "reviewed": "2026-12-02",
+  "robots": {
+    "unitree-g1": {
+      "label": "Unitree G1",
+      "embodiments": ["Physical Unitree G1", "Simulated Unitree G1 (29 joints, Dex3 three-finger hands, single RGB-D head camera)"],
+      "deployment": ["Unitree", "G1"]
+    },
+    "agility-digit": { "label": "Agility Robotics Digit", "deployment": ["Agility Robotics", "Digit"] },
+    "figure-02": { "label": "Figure 02", "deployment": ["Figure AI", "Figure 02"] },
+    "aitu-aini": { "label": "Aitu AiNi", "deployment": ["Aitu Technology", "AiNi (艾妮)"] },
+    "roboeval-dual-arm": { "label": "RoboEval dual-arm robot", "embodiments": ["Dual-arm robot"] }
+  },
+  "evidence": {
+    "digit-gxo": {
+      "robot": "agility-digit",
+      "case": "agility-digit-gxo-spanx",
+      "source": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+      "publicTask": "material_handling",
+      "context": "GXO describes ongoing Digit use in logistics. This case documents the workflow in operation."
+    },
+    "figure-bmw": {
+      "robot": "figure-02",
+      "case": "figure-bmw-spartanburg-2025",
+      "source": "https://figure.ai/news/production-at-bmw",
+      "publicTask": "machine_tending",
+      "context": "Figure reports repeated sheet-metal loading into a welding fixture at BMW Spartanburg."
+    },
+    "g1-carry": {
+      "robot": "unitree-g1",
+      "result": "res-robocolosseum-g1-carry-box-v1-unifolm-wla-g1-success",
+      "context": "RoboColosseum tests a short box-carry task with a task-specific policy."
+    },
+    "g1-sorting": {
+      "robot": "unitree-g1",
+      "case": "unitree-g1-idlogistics-griesheim-2026",
+      "source": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+      "publicTask": "material_handling",
+      "context": "ID Logistics reports a sorting demonstration with G1 EDU6 at Griesheim, ahead of a planned operating pilot."
+    },
+    "g1-navigation-sim": {
+      "robot": "unitree-g1",
+      "result": "res-aa-robotics-sim-v01-gpt-6-2-astra-warehouse-navigation-full-success",
+      "context": "AA-Robotics-Sim scores route completion in held-out warehouse scenes."
+    },
+    "roboeval-contact-sim": {
+      "robot": "roboeval-dual-arm",
+      "result": "res-roboeval-n30-f254cb7bb5f38653",
+      "context": "RoboEval counts simulated contact with the environment across bimanual tasks."
+    },
+    "g1-laundry-sim": {
+      "robot": "unitree-g1",
+      "result": "res-aa-robotics-sim-v01-gpt-6-2-astra-load-laundry-full-success",
+      "context": "AA-Robotics-Sim scores laundry in Isaac Sim with its agent and control stack."
+    },
+    "g1-laundry-physical": {
+      "robot": "unitree-g1",
+      "result": "res-robocolosseum-g1-load-clothes-v1-unifolm-wla-g1-success",
+      "profile": true,
+      "context": "RoboColosseum scores five steps with physical fabrics and a task-specific policy."
+    },
+    "aitu-peacebird": {
+      "robot": "aitu-aini",
+      "case": "aitu-peacebird-ningbo",
+      "source": "https://www.gkzhan.com/news/detail/197614.html",
+      "publicTask": "machine_tending",
+      "context": "Aitu reports work on jacket cuffs at PEACEBIRD."
+    }
+  },
+  "rows": [
+    {
+      "id": "container-endurance",
+      "task": "container-handling",
+      "taskLabel": "Move containers",
+      "requirement": "Sustained operation",
+      "evidence": ["g1-carry", "digit-gxo"],
+      "missing": "Per-shift completion, unplanned downtime and interventions by robot, with the hours and cycles observed."
+    },
+    {
+      "id": "sheet-metal-endurance",
+      "task": "sheet-metal",
+      "taskLabel": "Load sheet-metal parts",
+      "requirement": "Sustained operation",
+      "evidence": ["figure-bmw"],
+      "missing": "A shift-level record of accepted loads, stops and time to restart, with the number of robots observed."
+    },
+    {
+      "id": "sorting-recovery",
+      "task": "warehouse-sorting",
+      "taskLabel": "Sort items in a warehouse",
+      "requirement": "Recovery after failures",
+      "evidence": ["g1-sorting"],
+      "missing": "Recovery attempts and outcomes after pick failures or blocked output, including time lost and operator help."
+    },
+    {
+      "id": "navigation-recovery",
+      "task": "warehouse-navigation",
+      "taskLabel": "Navigate a warehouse",
+      "requirement": "Recovery after failures",
+      "evidence": ["g1-navigation-sim"],
+      "missing": "A physical test tracking how often navigation resumes after an obstruction or loss of localization, and when staff intervene."
+    },
+    {
+      "id": "container-energy",
+      "task": "container-handling",
+      "taskLabel": "Move containers",
+      "requirement": "Energy under load",
+      "evidence": ["g1-carry", "digit-gxo"],
+      "missing": "Energy per completed move, with load mass, route, duty cycle and charging time documented."
+    },
+    {
+      "id": "sorting-safety",
+      "task": "warehouse-sorting",
+      "taskLabel": "Sort items in a warehouse",
+      "requirement": "Interaction safety",
+      "evidence": ["g1-sorting"],
+      "missing": "Documented safety validation for the stated workcell and operating conditions, including human access and protective stops."
+    },
+    {
+      "id": "bimanual-contact",
+      "task": "bimanual-manipulation",
+      "taskLabel": "Manipulate with two arms",
+      "requirement": "Interaction safety",
+      "evidence": ["roboeval-contact-sim"],
+      "missing": "Physical contact measurements and application-specific validation for any operation near people."
+    },
+    {
+      "id": "laundry-deformation",
+      "task": "laundry",
+      "taskLabel": "Load laundry",
+      "requirement": "Deformable materials",
+      "evidence": ["g1-laundry-sim", "g1-laundry-physical"],
+      "missing": "Repeated runs across fabric types, garment sizes and initial folds, with the same scoring protocol."
+    },
+    {
+      "id": "cuff-deformation",
+      "task": "cuff-sewing",
+      "taskLabel": "Handle fabric for cuff sewing",
+      "requirement": "Deformable materials",
+      "evidence": ["aitu-peacebird"],
+      "missing": "Accepted and rejected pieces by fabric and pattern, with rework and interventions during changeovers."
+    }
+  ]
+}

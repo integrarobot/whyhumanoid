@@ -5,6 +5,8 @@ import { createRequire } from 'node:module';
 import { JSDOM } from 'jsdom';
 import { renderAtlas, renderResultsPage, renderResultsIndex, resultPages, sampleResults } from './atlas-view.mjs';
 import { checkBenchmarkResults, rowProblems, SUMMARY_MAX_BYTES, SUMMARY_MAX_ROWS } from './check-benchmark-results.mjs';
+import { benchmarkGapModel, gapSpec } from './benchmark-gaps-view.mjs';
+import { publicCases } from '../server/src/public/cases.js';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const atlasText = read('data/benchmarks/atlas.json');
@@ -19,8 +21,8 @@ const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const settle = async () => { for (let i = 0; i < 8; i += 1) await new Promise((r) => setTimeout(r, 0)); };
 // The page with its scripts; fetch serves the public snapshot (or fails) and counts its calls.
 // fail: every request fails; failFirst: only the first one; gate: a promise that holds the response until it resolves.
-function enhanced(url = 'https://whyhumanoid.com/benchmarks/', width = 1440, { fail = false, failFirst = false, gate = null } = {}) {
-  const dom = new JSDOM(html, { runScripts: 'outside-only', url });
+function enhanced(url = 'https://whyhumanoid.com/benchmarks/', width = 1440, { fail = false, failFirst = false, gate = null, markup = html } = {}) {
+  const dom = new JSDOM(markup, { runScripts: 'outside-only', url });
   dom.window.matchMedia = (query) => ({ matches: query.includes('min-width:1120px') ? width >= 1120 : false, addListener() {}, removeListener() {} });
   dom.window.HTMLElement.prototype.scrollIntoView = function () { this.dataset.scrolled = 'true'; };
   dom.fetches = [];
@@ -35,6 +37,66 @@ function enhanced(url = 'https://whyhumanoid.com/benchmarks/', width = 1440, { f
   return dom;
 }
 const visible = (d) => [...d.querySelectorAll('#obs tbody tr')].filter((r) => !r.hidden);
+
+test('the industrial map has static gaps and links only to documented public evidence', () => {
+  const d = new JSDOM(read('benchmarks/index.html')).window.document;
+  assert.ok(d.querySelector('.views a[href="#industrial-gaps"]'));
+  const map = d.querySelector('#industrial-gaps');
+  assert.equal(map.querySelectorAll('[data-gap-row]:not([hidden])').length, 9);
+  assert.equal(map.querySelector('form').hidden, true, 'filters are shown only when they can work');
+  const links = [...map.querySelectorAll('a[href^="/deployments/"]')].map((a) => a.getAttribute('href'));
+  assert.deepEqual([...new Set(links)].sort(), [
+    '/deployments/agility-digit-gxo-spanx/', '/deployments/aitu-peacebird-ningbo/',
+    '/deployments/figure-bmw-spartanburg-2025/', '/deployments/unitree-g1-idlogistics-griesheim-2026/',
+  ]);
+  for (const path of links) assert.ok(read(path.slice(1) + 'index.html').includes('rel="canonical"'));
+  const laundry = map.querySelector('#gap-laundry-deformation');
+  assert.match(laundry.textContent, /Controlled physical test[\s\S]*12\/25/);
+  assert.match(laundry.textContent, /Simulation[\s\S]*0\/10/);
+  assert.equal(laundry.querySelector('a[href^="/deployments/"]'), null, 'no industrial deployment inferred from laundry benchmarks');
+  assert.match(map.querySelector('#gap-sorting-safety').textContent, /Testing or demonstration/);
+});
+
+test('industrial filters combine on the same evidence, restore from the URL and clear independently', () => {
+  const dom = enhanced('https://whyhumanoid.com/benchmarks/?gap_task=container-handling&gap_robot=unitree-g1&gap_env=operation&set=real#industrial-gaps', 390, { markup: read('benchmarks/index.html') });
+  const d = dom.window.document;
+  const map = d.querySelector('#industrial-gaps');
+  const rows = () => [...map.querySelectorAll('[data-gap-row]:not([hidden])')];
+  const select = (name, value) => {
+    const field = map.querySelector(`select[name="${name}"]`);
+    field.value = value;
+    field.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  };
+  assert.equal(map.querySelector('form').hidden, false);
+  assert.equal(map.querySelector('.gap-empty').hidden, false, 'Digit’s operation cannot make Unitree’s lab result match');
+  assert.equal(rows().length, 0);
+  select('gap_robot', 'agility-digit');
+  assert.equal(rows().length, 2);
+  assert.ok(rows().every((row) => row.querySelector('li:not([hidden]) [href="/deployments/agility-digit-gxo-spanx/"]')));
+  assert.ok(rows().every((row) => row.querySelector('[data-robot="unitree-g1"]').hidden));
+  select('gap_env', 'field');
+  select('gap_robot', 'unitree-g1');
+  select('gap_task', 'warehouse-sorting');
+  assert.equal(rows().length, 2);
+  assert.ok(rows().every((row) => row.querySelector('a[href="/deployments/unitree-g1-idlogistics-griesheim-2026/"]')));
+  assert.equal(new URL(dom.window.location.href).searchParams.get('gap_task'), 'warehouse-sorting');
+  map.querySelector('form').reset();
+  assert.equal(rows().length, 9);
+  assert.equal(new URL(dom.window.location.href).search, '?set=real');
+  assert.deepEqual(dom.fetches, [], 'changing gap filters needs no Atlas payload or private data');
+  dom.window.close();
+});
+
+test('an industrial evidence reference cannot silently switch robots or cases', () => {
+  const cases = publicCases(JSON.parse(read('data/preview/deployments.json')).rows);
+  const links = { 'bm-robocolosseum': '/benchmarks/robocolosseum/' };
+  const wrongRobot = gapSpec();
+  wrongRobot.evidence['g1-sorting'].robot = 'agility-digit';
+  assert.throws(() => benchmarkGapModel(atlas, cases, links, wrongRobot), /g1-sorting.*does not match/);
+  const missingRecord = gapSpec();
+  missingRecord.evidence['figure-bmw'].source = 'https://example.com/unmatched-source';
+  assert.throws(() => benchmarkGapModel(atlas, cases, links, missingRecord), /figure-bmw.*does not match/);
+});
 
 test('the summary embeds no dataset and no full table, and stays under its size limit', () => {
   assert.ok(Buffer.byteLength(html) < SUMMARY_MAX_BYTES, `${Buffer.byteLength(html)} bytes`);
