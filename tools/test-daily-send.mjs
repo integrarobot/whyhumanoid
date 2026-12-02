@@ -1,0 +1,672 @@
+// Why Humanoid? Daily sender (Javier, 2 Dec 2026): the ready-edition contract, the email template, the Europe/Madrid
+// schedule across DST, the frozen copy and the private ledger, privacy, dry runs, and the absence of any contacts call.
+// Never touches the network: every provider call goes to an in-memory fake Resend.
+// node --no-warnings --test tools/test-daily-send.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DAILY_SECTIONS } from './daily-preview-view.mjs';
+import { TOPICS, broadcastName, canonicalJson, editionProblems, isValidDate, madridDate, scheduleProblems, sendInstant } from './daily-edition-model.mjs';
+import { FOOTER_MARK, ICON_URL, TEXT_FOOTER_MARK, UNSUBSCRIBE_PLACEHOLDER, contentDigest, renderEdition } from './daily-edition-render.mjs';
+import { REPO_ROOT, SAMPLE_FILE, main, provider, sampleUrls } from './daily-send.mjs';
+
+const KEY = 're_SYNTHETIC_test_key_9f8e7d6c5b4a';
+const DATE = '2026-12-02'; // a Wednesday in CET
+const BEFORE = new Date('2026-12-02T09:00:00Z');
+const SAMPLE = sampleUrls();
+
+const story = (id, topic, n = 1) => ({ id, topic, title: `Synthetic story ${id}`, summary: `A synthetic summary for ${id}, written for the test suite only. It reports what its source says.`, sources: Array.from({ length: n }, (_, i) => `https://news.fixture-source.org/${id}/${i}`) });
+function edition(date = DATE, patch = {}) {
+  const e = {
+    format: 'wh-daily-edition',
+    version: 1,
+    edition_id: `wh-daily-${date}`,
+    date,
+    subject: 'Synthetic subject for the sender tests',
+    preheader: 'Synthetic preheader: three developments, each with its source.',
+    review: { status: 'reviewed', reviewer: 'Test reviewer', reviewed_at: `${date}T08:30:00Z` },
+    lead: { id: 'lead-story', title: 'Synthetic lead story', summary: 'The synthetic lead summary. It names no real company and is never sent.', sources: ['https://news.fixture-source.org/lead'] },
+    stories: [story('funding-one', 'funding'), story('research-one', 'research', 2)],
+  };
+  return { ...e, ...patch };
+}
+const clone = (v) => JSON.parse(JSON.stringify(v));
+
+function privateDir() {
+  const dir = mkdtempSync(join(tmpdir(), 'wh-daily-test-'));
+  chmodSync(dir, 0o700);
+  return join(dir, 'editions');
+}
+const ENV = (dir, extra = {}) => ({ WH_DAILY_DIR: dir, NEWSLETTER_RESEND_API_KEY: KEY, NEWSLETTER_SEGMENT_ID: 'seg-0001', NEWSLETTER_TOPIC_ID: 'topic-0001', NEWSLETTER_FROM: 'Why Humanoid? <daily@send.fixture-source.org>', ...extra });
+
+// In-memory Resend: POST /broadcasts, GET /broadcasts, GET /broadcasts/:id, POST /broadcasts/:id/send. Anything else is
+// recorded and answered 404, and the tests assert that no contacts path is ever requested.
+function fakeResend({ listNames = true, onCreate, onSend } = {}) {
+  const calls = [];
+  const broadcasts = [];
+  let n = 0;
+  const reply = (status, body) => new Response(body === undefined ? '' : JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+  async function fetch(url, init = {}) {
+    const u = new URL(url);
+    const body = init.body ? JSON.parse(init.body) : undefined;
+    calls.push({ method: init.method, path: u.pathname + u.search, host: u.host, auth: init.headers?.Authorization, body });
+    assert.equal(init.headers?.Authorization, `Bearer ${KEY}`);
+    if (init.method === 'POST' && u.pathname === '/broadcasts') {
+      const b = { id: `00000000-0000-4000-8000-${String(++n).padStart(12, '0')}`, name: body.name, segment_id: body.segment_id, topic_id: body.topic_id, subject: body.subject, status: 'draft', scheduled_at: null, sent_at: null, created_at: new Date().toISOString() };
+      const create = () => { broadcasts.push(b); return reply(201, { id: b.id }); };
+      return onCreate ? onCreate({ create, b, body, reply }) : create();
+    }
+    if (init.method === 'GET' && u.pathname === '/broadcasts') return reply(200, { object: 'list', has_more: false, data: broadcasts.map(({ id, name, status, created_at }) => (listNames ? { id, name, status, created_at } : { id, status, created_at })) });
+    const one = u.pathname.match(/^\/broadcasts\/([^/]+)$/);
+    if (init.method === 'GET' && one) { const b = broadcasts.find((x) => x.id === one[1]); return b ? reply(200, { object: 'broadcast', ...b }) : reply(404, { name: 'not_found' }); }
+    const send = u.pathname.match(/^\/broadcasts\/([^/]+)\/send$/);
+    if (init.method === 'POST' && send) {
+      const b = broadcasts.find((x) => x.id === send[1]);
+      if (!b) return reply(404, { name: 'not_found' });
+      const apply = () => { b.status = 'scheduled'; b.scheduled_at = body.scheduled_at; return reply(200, { id: b.id }); };
+      return onSend ? onSend({ apply, b, body, reply }) : apply();
+    }
+    return reply(404, { name: 'not_found' });
+  }
+  return { fetch, calls, broadcasts, posts: () => calls.filter((c) => c.method === 'POST' && c.path === '/broadcasts').length };
+}
+const noNetwork = () => { throw new Error('the network must not be called'); };
+
+async function run(argv, { env, fetch = noNetwork, now = BEFORE } = {}) {
+  let stdout = '';
+  let stderr = '';
+  const code = await main(argv, { env, fetch, now: () => now, stdout: (s) => { stdout += s; }, stderr: (s) => { stderr += s; } });
+  return { code, out: JSON.parse(stdout), stdout, stderr };
+}
+function editionFile(e) {
+  const dir = mkdtempSync(join(tmpdir(), 'wh-daily-input-'));
+  const file = join(dir, 'edition.json');
+  writeFileSync(file, JSON.stringify(e));
+  return file;
+}
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? [join(dir, d.name), ...walk(join(dir, d.name))] : [join(dir, d.name)]));
+const ledgerOf = (dir, date = DATE) => JSON.parse(readFileSync(join(dir, date, 'ledger.json'), 'utf8'));
+
+// ---------------- The ready-edition contract ----------------
+
+test('topics: six fixed topics, the first five being the pilot preview sections in order', () => {
+  assert.equal(TOPICS.length, 6);
+  assert.deepEqual(TOPICS.slice(0, 5), DAILY_SECTIONS);
+  assert.equal(new Set(TOPICS.map(([id]) => id)).size, 6);
+  assert.ok(!TOPICS.some(([, t]) => /policy/i.test(t)));
+});
+
+test('a valid reviewed edition passes, with and without the clock', () => {
+  assert.deepEqual(editionProblems(edition()), []);
+  assert.deepEqual(editionProblems(edition(), { now: BEFORE, sampleUrls: SAMPLE }), []);
+});
+
+test('provider merge syntax is refused anywhere in the content', () => {
+  const cases = [
+    (e) => { e.stories[0].summary = 'Hello {{{RESEND_UNSUBSCRIBE_URL}}} there'; },
+    (e) => { e.lead.title = 'Broken }} title'; },
+    (e) => { e.subject = 'Hi {{contact.first_name}}'; },
+    (e) => { e.review.reviewer = 'A {{ reviewer'; },
+    (e) => { e.stories[1].sources[0] = 'https://news.fixture-source.org/{{x}}'; },
+    (e) => { e.preheader = 'Pre }}'; },
+  ];
+  for (const mutate of cases) {
+    const e = clone(edition());
+    mutate(e);
+    const p = editionProblems(e);
+    assert.ok(p.some((x) => /\{\{ or \}\}/.test(x)), JSON.stringify(p));
+  }
+  const keyed = { ...clone(edition()), '{{x}}': 1 };
+  assert.ok(editionProblems(keyed).some((x) => /key: contains \{\{/.test(x)));
+});
+
+test('markup, entities, Markdown, addresses, line breaks and control characters are refused, located', () => {
+  const bad = ['Bold <b>claim</b>', 'An &amp; entity', 'See [this](https://a.org)', 'An image ![x](y)', 'Visit https://a.org now', 'Mail press@fixture-source.org', 'Two\nlines', 'Bell \u0007 here', 'Zero​width', 'Bidi ‮ text', '  padded'];
+  for (const s of bad) {
+    const e = clone(edition());
+    e.stories[0].summary = s;
+    const p = editionProblems(e);
+    assert.ok(p.length && p.every((x) => x.startsWith('stories[0].summary')), `${JSON.stringify(s)} -> ${JSON.stringify(p)}`);
+  }
+});
+
+test('story ids never repeat, including the lead, and titles never repeat', () => {
+  const e = clone(edition());
+  e.stories[1].id = 'funding-one';
+  assert.ok(editionProblems(e).includes('stories[1].id: duplicate story id "funding-one" (first at stories[0])'));
+  const lead = clone(edition());
+  lead.stories[0].id = 'lead-story';
+  assert.ok(editionProblems(lead).some((x) => /stories\[0\]\.id: duplicate story id "lead-story" \(first at lead\)/.test(x)));
+  const title = clone(edition());
+  title.stories[1].title = title.lead.title.toUpperCase();
+  assert.ok(editionProblems(title).some((x) => /stories\[1\]\.title: repeats the title of lead/.test(x)));
+});
+
+test('an unreviewed edition is refused', () => {
+  const draft = clone(edition());
+  draft.review.status = 'draft';
+  assert.ok(editionProblems(draft).some((x) => /review\.status: must be "reviewed"/.test(x)));
+  const { review, ...none } = clone(edition());
+  assert.ok(editionProblems(none).some((x) => /review: missing; an unreviewed edition is never sent/.test(x)));
+  const blank = clone(edition());
+  blank.review.reviewer = '';
+  assert.ok(editionProblems(blank).includes('review.reviewer: is empty'));
+  const old = clone(edition());
+  old.review.reviewed_at = '2026-11-28T10:00:00Z';
+  assert.ok(editionProblems(old).some((x) => /review must be from the edition day or the day before/.test(x)));
+  const future = clone(edition());
+  future.review.reviewed_at = '2026-12-02T12:00:00Z';
+  assert.ok(editionProblems(future, { now: BEFORE }).includes('review.reviewed_at: is in the future'));
+});
+
+test('the illustrative pilot and anything flagged as a sample are refused', async () => {
+  const pilot = JSON.parse(readFileSync(join(REPO_ROOT, SAMPLE_FILE), 'utf8'));
+  assert.match(editionProblems(pilot)[0], /illustrative pilot or a sample/);
+  assert.match(editionProblems({ ...edition(), sample: true })[0], /illustrative pilot or a sample/);
+  const words = clone(edition());
+  words.subject = 'Pilot edition of the daily';
+  assert.ok(editionProblems(words).includes('subject: reads as a pilot, sample or placeholder'));
+  // Content derived from the pilot: most of its sources are the pilot's.
+  assert.ok(SAMPLE.length >= 19);
+  const derived = clone(edition());
+  derived.lead.sources = [SAMPLE[0]];
+  derived.stories[0].sources = [SAMPLE[1]];
+  assert.ok(editionProblems(derived, { sampleUrls: SAMPLE }).some((x) => /sources are those of the illustrative pilot/.test(x)));
+  // The CLI refuses the pilot file itself, by path.
+  const r = await run(['validate', join(REPO_ROOT, SAMPLE_FILE)], { env: {} });
+  assert.equal(r.code, 1);
+  assert.match(r.out.error, /illustrative pilot/);
+});
+
+test('an empty edition is refused', () => {
+  const e = clone(edition());
+  delete e.lead;
+  e.stories = [];
+  const p = editionProblems(e);
+  assert.ok(p.includes('$: the edition is empty (no lead and no stories)'));
+  const leadOnly = clone(edition());
+  leadOnly.stories = [];
+  assert.ok(editionProblems(leadOnly).includes('stories: needs at least one story under a topic besides the lead'));
+});
+
+test('stale, future, weekend and invalid dates are refused', () => {
+  const stale = edition('2026-12-01', { review: { status: 'reviewed', reviewer: 'Test reviewer', reviewed_at: '2026-12-01T08:00:00Z' } });
+  assert.ok(editionProblems(stale, { now: BEFORE }).some((x) => /before today .* a stale edition is never sent/.test(x)));
+  assert.ok(editionProblems(stale, { now: BEFORE, allowFuture: true }).some((x) => /stale/.test(x)));
+  const tomorrow = edition('2026-12-03', { review: { status: 'reviewed', reviewer: 'Test reviewer', reviewed_at: '2026-12-02T08:00:00Z' } });
+  assert.ok(editionProblems(tomorrow, { now: BEFORE }).some((x) => /only today's edition/.test(x)));
+  assert.deepEqual(editionProblems(tomorrow, { now: BEFORE, allowFuture: true }), []);
+  const saturday = edition('2026-12-05', { review: { status: 'reviewed', reviewer: 'Test reviewer', reviewed_at: '2026-12-05T08:00:00Z' } });
+  assert.ok(editionProblems(saturday).some((x) => /weekend/.test(x)));
+  const invalid = edition('2026-02-30');
+  assert.ok(editionProblems(invalid).some((x) => /not a valid YYYY-MM-DD date/.test(x)));
+  const id = clone(edition());
+  id.edition_id = 'wh-daily-2026-12-03';
+  assert.ok(editionProblems(id).some((x) => /edition_id/.test(x)));
+});
+
+test('source URLs: https, public, no credentials, no IP, no port, no private documents', () => {
+  const bad = ['http://news.fixture-source.org/a', 'https://user:pw@news.fixture-source.org/a', 'javascript:alert(1)', 'https://127.0.0.1/a', 'https://localhost/a', 'https://docs.google.com/presentation/x', 'https://drive.google.com/x', 'https://news.fixture-source.org:8443/a', 'https://news.fixture-source.org/a b', 'https://news.fixture-source.org/"x', 'not a url', 'https://intranet/a'];
+  for (const u of bad) {
+    const e = clone(edition());
+    e.stories[0].sources = [u];
+    const p = editionProblems(e);
+    assert.ok(p.some((x) => x.startsWith('stories[0].sources[0]')), `${u} -> ${JSON.stringify(p)}`);
+  }
+  const none = clone(edition());
+  none.stories[0].sources = [];
+  assert.ok(editionProblems(none).some((x) => /needs at least one source URL/.test(x)));
+  const twice = clone(edition());
+  twice.stories[1].sources = [twice.stories[1].sources[0], twice.stories[1].sources[0]];
+  assert.ok(editionProblems(twice).includes('stories[1].sources: repeats a URL'));
+});
+
+test('validation is all-or-none, with every problem located', () => {
+  const e = clone(edition());
+  e.version = 2;
+  e.stories[0].topic = 'policy';
+  e.stories[1].sources = ['http://a.org'];
+  e.extra = 1;
+  const p = editionProblems(e);
+  for (const at of ['version:', 'stories[0].topic:', 'stories[1].sources[0]:', '$: unknown field extra']) assert.ok(p.some((x) => x.startsWith(at)), at);
+  assert.throws(() => renderEdition(e), (err) => err.problems.length === p.length);
+});
+
+// ---------------- The template ----------------
+
+test('email HTML: tables and inline CSS only, the PNG icon by absolute https URL, no SVG, no online-view link', () => {
+  const { html } = renderEdition(edition());
+  assert.match(html, /<table role="presentation"/);
+  assert.doesNotMatch(html, /<style|<script|<link|class=|<svg|\.svg|<div[^>]*class/i);
+  assert.ok(html.includes(`<img src="${ICON_URL}"`));
+  assert.equal(ICON_URL, 'https://whyhumanoid.com/assets/whyhumanoid-icon-256.png');
+  for (const m of html.matchAll(/<(?:td|p|h1|h2|h3|a|body|div|img)\b[^>]*>/g)) assert.match(m[0], /style="/, m[0]);
+  assert.doesNotMatch(html, /view (this edition )?online|in your browser/i);
+  assert.doesNotMatch(renderEdition(edition()).text, /view (this edition )?online|in your browser/i);
+  assert.equal(readFileSync(join(REPO_ROOT, 'assets/whyhumanoid-icon-256.png')).subarray(1, 4).toString(), 'PNG');
+});
+
+test('the unsubscribe placeholder is written once by the footer, in both parts, and never above it', () => {
+  const { html, text } = renderEdition(edition());
+  for (const [s, mark] of [[html, FOOTER_MARK], [text, TEXT_FOOTER_MARK]]) {
+    assert.equal(s.split(UNSUBSCRIBE_PLACEHOLDER).length, 2);
+    assert.ok(s.indexOf(UNSUBSCRIBE_PLACEHOLDER) > s.lastIndexOf(mark));
+    assert.doesNotMatch(s.slice(0, s.lastIndexOf(mark)), /\{\{|\}\}/);
+    assert.equal((s.match(/\{\{\{?|\}\}\}?/g) ?? []).length, 2);
+  }
+  assert.ok(html.includes(`<a href="${UNSUBSCRIBE_PLACEHOLDER}"`));
+  assert.ok(text.includes(`Unsubscribe: ${UNSUBSCRIBE_PLACEHOLDER}`));
+});
+
+test('everything is escaped', () => {
+  const e = clone(edition());
+  e.stories[0].title = 'AT&T\'s "robot" beats <10 ms > target';
+  e.stories[0].sources = ['https://news.fixture-source.org/a?x=1&y=2'];
+  const { html, text } = renderEdition(e);
+  assert.ok(html.includes('AT&amp;T&#39;s &quot;robot&quot; beats &lt;10 ms &gt; target'));
+  assert.ok(html.includes('href="https://news.fixture-source.org/a?x=1&amp;y=2"'));
+  assert.ok(text.includes('AT&T\'s "robot" beats <10 ms > target'));
+  assert.ok(text.includes('Source: https://news.fixture-source.org/a?x=1&y=2'));
+});
+
+test('only populated topics are rendered, in the fixed order; the lead appears once', () => {
+  const e = clone(edition());
+  e.stories = [story('safety-one', 'safety'), story('research-one', 'research')];
+  const { html, text } = renderEdition(e);
+  assert.ok(html.indexOf('Research &amp; Models') < html.indexOf('Safety &amp; Standards'));
+  for (const t of ['Industry', 'Funding', 'Deployments', 'Hardware']) { assert.ok(!html.includes(`${t} &amp;`), t); assert.ok(!text.includes(t.toUpperCase()), t); }
+  assert.equal(html.split('Synthetic lead story').length, 2);
+  assert.equal(text.split('Synthetic lead story').length, 2);
+});
+
+test('rendering is deterministic and the digest covers the JSON, the HTML and the text', () => {
+  const a = renderEdition(edition());
+  const b = renderEdition(clone(edition()));
+  assert.equal(a.html, b.html);
+  assert.equal(a.text, b.text);
+  assert.equal(a.digest, b.digest);
+  assert.match(a.digest, /^[a-f0-9]{64}$/);
+  // Key order does not matter: the JSON is canonical.
+  const reordered = Object.fromEntries(Object.entries(edition()).reverse());
+  assert.equal(renderEdition(reordered).digest, a.digest);
+  const changed = clone(edition());
+  changed.stories[0].summary += ' One more sentence.';
+  assert.notEqual(renderEdition(changed).digest, a.digest);
+  assert.notEqual(contentDigest(a.json, a.html, `${a.text} `), a.digest);
+  assert.equal(broadcastName(DATE, a.digest), `wh-daily-${DATE}-${a.digest.slice(0, 12)}`);
+  assert.equal(a.json, canonicalJson(edition()));
+});
+
+// ---------------- Europe/Madrid schedule ----------------
+
+test('14:00 Europe/Madrid is 13:00 UTC in winter and 12:00 UTC in summer, across the DST weeks', () => {
+  const expect = {
+    '2026-12-02': '13:00', '2026-01-15': '13:00', '2026-07-15': '12:00',
+    // Last Sunday of March 2026 is 29 March: the Friday before is CET, the Monday after CEST, the Sunday itself CEST.
+    '2026-03-26': '13:00', '2026-03-27': '13:00', '2026-03-29': '12:00', '2026-03-30': '12:00', '2026-03-31': '12:00',
+    // Last Sunday of October 2026 is 25 October.
+    '2026-10-22': '12:00', '2026-10-23': '12:00', '2026-10-25': '13:00', '2026-10-26': '13:00', '2026-10-27': '13:00',
+    // 2027: 28 March and 31 October.
+    '2027-03-26': '13:00', '2027-03-29': '12:00', '2027-10-29': '12:00', '2027-11-01': '13:00',
+  };
+  for (const [date, hm] of Object.entries(expect)) {
+    const t = sendInstant(date);
+    assert.equal(t.toISOString(), `${date}T${hm}:00.000Z`, date);
+    assert.equal(madridDate(t), date);
+    assert.equal(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t), '14:00');
+  }
+});
+
+test('schedule rules: weekdays only, today only, before the cut-off; transition weekends refused', () => {
+  const at = (iso) => new Date(iso);
+  assert.deepEqual(scheduleProblems('2026-03-27', at('2026-03-27T12:00:00Z')), []);
+  assert.deepEqual(scheduleProblems('2026-03-30', at('2026-03-30T11:00:00Z')), []);
+  assert.deepEqual(scheduleProblems('2026-10-23', at('2026-10-23T11:49:00Z')), []);
+  assert.deepEqual(scheduleProblems('2026-10-26', at('2026-10-26T12:49:00Z')), []);
+  for (const d of ['2026-03-28', '2026-03-29', '2026-10-24', '2026-10-25']) assert.ok(scheduleProblems(d, at(`${d}T08:00:00Z`)).some((x) => /weekdays only/.test(x)), d);
+  // Late: 10 minutes before 14:00 Madrid is the cut-off.
+  assert.ok(scheduleProblems('2026-12-02', at('2026-12-02T12:51:00Z')).some((x) => /too late/.test(x)));
+  assert.deepEqual(scheduleProblems('2026-12-02', at('2026-12-02T12:49:00Z')), []);
+  assert.ok(scheduleProblems('2026-07-15', at('2026-07-15T11:55:00Z')).some((x) => /too late/.test(x)));
+  assert.ok(scheduleProblems('2026-07-15', at('2026-07-15T13:00:00Z')).some((x) => /too late/.test(x)));
+  // Summer: 12:30 UTC is already past 14:00 Madrid; in winter it is before.
+  assert.ok(scheduleProblems('2026-03-30', at('2026-03-30T12:30:00Z')).some((x) => /too late/.test(x)));
+  assert.deepEqual(scheduleProblems('2026-03-27', at('2026-03-27T12:30:00Z')), []);
+  // Stale and future.
+  assert.ok(scheduleProblems('2026-12-01', BEFORE).some((x) => /not today/.test(x)));
+  assert.ok(scheduleProblems('2026-12-03', BEFORE).some((x) => /not today/.test(x)));
+  // Madrid's day, not UTC's: 23:30 UTC on 1 Dec is already 2 Dec in Madrid.
+  assert.deepEqual(scheduleProblems('2026-12-02', at('2026-12-01T23:30:00Z')), []);
+  for (const d of ['2026-02-30', '2026-13-01', '2026-1-1', 'today', '']) { assert.equal(isValidDate(d), false); assert.match(scheduleProblems(d, BEFORE)[0], /not a valid/); assert.throws(() => sendInstant(d)); }
+});
+
+// ---------------- The CLI: freeze, ledger, provider ----------------
+
+test('validate and preview never call the network; preview freezes private files', async () => {
+  const dir = privateDir();
+  const file = editionFile(edition());
+  const v = await run(['validate', file], { env: {} });
+  assert.equal(v.code, 0, v.stdout);
+  assert.equal(v.out.network, 'none');
+  const p = await run(['preview', file], { env: { WH_DAILY_DIR: dir } });
+  assert.equal(p.code, 0, p.stdout);
+  assert.deepEqual(readdirSync(join(dir, DATE)).sort(), ['edition.json', 'email.html', 'email.txt', 'ledger.json', 'manifest.json']);
+  const manifest = JSON.parse(readFileSync(join(dir, DATE, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.digest, renderEdition(edition()).digest);
+  assert.equal(ledgerOf(dir).state, 'frozen');
+  // A second preview of the same edition changes nothing.
+  const again = await run(['preview', file], { env: { WH_DAILY_DIR: dir } });
+  assert.equal(again.out.frozen, 'already frozen, unchanged');
+});
+
+test('a full draft and schedule: intent written before each call, the stored id scheduled for 13:00 UTC', async () => {
+  const dir = privateDir();
+  const env = ENV(dir);
+  const fake = fakeResend({
+    onCreate: ({ create }) => {
+      const l = ledgerOf(dir);
+      assert.equal(l.state, 'draft_intent');
+      assert.deepEqual([l.events.at(-1).kind, l.events.at(-1).call], ['intent', 'POST /broadcasts']);
+      return create();
+    },
+    onSend: ({ apply, b, body }) => {
+      const l = ledgerOf(dir);
+      assert.equal(l.state, 'schedule_intent');
+      assert.equal(l.events.at(-1).call, `POST /broadcasts/${b.id}/send`);
+      assert.equal(body.scheduled_at, '2026-12-02T13:00:00.000Z');
+      return apply();
+    },
+  });
+  const d = await run(['draft', editionFile(edition())], { env, fetch: fake.fetch });
+  assert.equal(d.code, 0, d.stdout);
+  const created = fake.calls.find((c) => c.method === 'POST');
+  const r = renderEdition(edition());
+  assert.deepEqual(Object.keys(created.body).sort(), ['from', 'html', 'name', 'segment_id', 'subject', 'text', 'topic_id']);
+  assert.deepEqual([created.body.segment_id, created.body.topic_id, created.body.name, created.body.html, created.body.text], ['seg-0001', 'topic-0001', broadcastName(DATE, r.digest), r.html, r.text]);
+  assert.equal(created.host, 'api.resend.com');
+  const id = ledgerOf(dir).broadcast_id;
+  assert.equal(id, fake.broadcasts[0].id);
+  // Drafting again creates nothing.
+  const d2 = await run(['draft'], { env, fetch: fake.fetch });
+  assert.equal(d2.code, 0);
+  assert.equal(fake.posts(), 1);
+  const s = await run(['schedule'], { env, fetch: fake.fetch });
+  assert.equal(s.code, 0, s.stdout);
+  assert.deepEqual([s.out.broadcast_id, s.out.scheduled_at, s.out.state], [id, '2026-12-02T13:00:00.000Z', 'scheduled']);
+  const sendCalls = fake.calls.filter((c) => c.path.endsWith('/send'));
+  assert.deepEqual(sendCalls.map((c) => c.path), [`/broadcasts/${id}/send`]);
+  // Scheduling again sends nothing.
+  const s2 = await run(['schedule'], { env, fetch: fake.fetch });
+  assert.equal(s2.code, 0);
+  assert.equal(fake.calls.filter((c) => c.path.endsWith('/send')).length, 1);
+  assert.ok(fake.calls.every((c) => !/contact/i.test(c.path)));
+  // Status: scheduled, delivery not established; then sent, still not delivery.
+  const st = await run(['status'], { env, fetch: fake.fetch });
+  assert.deepEqual([st.out.stage, st.out.delivery], ['scheduled', 'not established']);
+  fake.broadcasts[0].status = 'sent';
+  const sent = await run(['status'], { env, fetch: fake.fetch });
+  assert.deepEqual([sent.out.stage, sent.out.delivery], ['sent', 'not established']);
+  fake.broadcasts[0].status = 'draft';
+  assert.equal((await run(['status'], { env, fetch: fake.fetch })).out.stage, 'draft');
+});
+
+test('summer: the schedule is 12:00 UTC', async () => {
+  const dir = privateDir();
+  const fake = fakeResend();
+  const now = new Date('2026-07-15T09:00:00Z');
+  const e = edition('2026-07-15');
+  assert.equal((await run(['draft', editionFile(e)], { env: ENV(dir), fetch: fake.fetch, now })).code, 0);
+  const s = await run(['schedule'], { env: ENV(dir), fetch: fake.fetch, now });
+  assert.equal(s.out.scheduled_at, '2026-07-15T12:00:00.000Z');
+});
+
+test('an ambiguous draft (timeout after creation) is reconciled by name without a second POST', async () => {
+  const dir = privateDir();
+  let first = true;
+  const fake = fakeResend({ onCreate: ({ create }) => { if (first) { first = false; create(); throw Object.assign(new Error('timed out'), { name: 'TimeoutError' }); } return create(); } });
+  const d = await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(d.code, 3, d.stdout);
+  assert.equal(ledgerOf(dir).state, 'draft_unknown');
+  const again = await run(['draft'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(again.code, 0, again.stdout);
+  assert.match(again.out.note, /reconciled/);
+  assert.equal(fake.posts(), 1);
+  assert.equal(ledgerOf(dir).broadcast_id, fake.broadcasts[0].id);
+  const s = await run(['schedule'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(s.code, 0);
+  assert.deepEqual(fake.calls.filter((c) => c.path.endsWith('/send')).map((c) => c.path), [`/broadcasts/${fake.broadcasts[0].id}/send`]);
+});
+
+test('reconciliation also works when the list omits names (each recent broadcast is read)', async () => {
+  const dir = privateDir();
+  let first = true;
+  const fake = fakeResend({ listNames: false, onCreate: ({ create, reply }) => { if (first) { first = false; create(); return reply(502, { name: 'bad_gateway' }); } return create(); } });
+  assert.equal((await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch })).code, 3);
+  const again = await run(['draft'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(again.code, 0, again.stdout);
+  assert.equal(fake.posts(), 1);
+});
+
+test('an unknown outcome stops without a second POST; only an explicit person-confirmed flag retries', async () => {
+  const dir = privateDir();
+  let first = true;
+  const fake = fakeResend({ onCreate: ({ create }) => { if (first) { first = false; throw new TypeError('fetch failed'); } return create(); } });
+  assert.equal((await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch })).code, 3);
+  const again = await run(['draft'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(again.code, 3);
+  assert.match(again.out.error, /unknown .* no broadcast named .* was found\. Nothing was created/);
+  assert.equal(fake.posts(), 1);
+  const confirmed = await run(['draft', '--confirm-no-broadcast'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(confirmed.code, 0, confirmed.stdout);
+  assert.equal(fake.broadcasts.length, 1);
+  assert.ok(ledgerOf(dir).events.some((e) => e.kind === 'operator'));
+});
+
+test('a duplicate broadcast name blocks the day; nothing is created or scheduled', async () => {
+  const dir = privateDir();
+  let first = true;
+  const fake = fakeResend({ onCreate: ({ create, b }) => { if (first) { first = false; create(); fake.broadcasts.push({ ...b, id: '00000000-0000-4000-8000-0000000000ff' }); throw Object.assign(new Error('t'), { name: 'TimeoutError' }); } return create(); } });
+  assert.equal((await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch })).code, 3);
+  const again = await run(['draft'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(again.code, 3);
+  assert.match(again.out.error, /2 broadcasts are named/);
+  assert.equal(ledgerOf(dir).state, 'blocked');
+  assert.equal((await run(['draft'], { env: ENV(dir), fetch: fake.fetch })).code, 3);
+  assert.equal((await run(['schedule'], { env: ENV(dir), fetch: fake.fetch })).code, 1);
+  assert.equal(fake.posts(), 1);
+  assert.equal(fake.calls.filter((c) => c.path.endsWith('/send')).length, 0);
+});
+
+test('a definite rejection records it and creates nothing; a list failure during reconciliation stops', async () => {
+  const dir = privateDir();
+  const fake = fakeResend({ onCreate: ({ reply }) => reply(422, { name: 'validation_error', message: 'from domain not verified for daily@send.fixture-source.org' }) });
+  const d = await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(d.code, 1);
+  assert.equal(ledgerOf(dir).state, 'draft_rejected');
+  assert.ok(!JSON.stringify(ledgerOf(dir)).includes('daily@send'), 'provider messages are stored without addresses');
+  assert.equal(fake.broadcasts.length, 0);
+
+  const dir2 = privateDir();
+  const failing = fakeResend({ onCreate: () => { throw new TypeError('fetch failed'); } });
+  assert.equal((await run(['draft', editionFile(edition())], { env: ENV(dir2), fetch: failing.fetch })).code, 3);
+  const brokenList = async (url, init) => (init.method === 'GET' ? new Response('oops', { status: 503 }) : failing.fetch(url, init));
+  const r = await run(['draft'], { env: ENV(dir2), fetch: brokenList });
+  assert.equal(r.code, 3);
+  assert.match(r.out.error, /could not list broadcasts/);
+});
+
+test('schedule checks the stored draft first: wrong topic or segment blocks; an ambiguous schedule is re-read, not re-created', async () => {
+  const dir = privateDir();
+  const fake = fakeResend();
+  await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch });
+  fake.broadcasts[0].topic_id = null;
+  const s = await run(['schedule'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(s.code, 3);
+  assert.match(s.out.error, /topic_id/);
+  assert.equal(ledgerOf(dir).state, 'blocked');
+
+  const dir2 = privateDir();
+  let first = true;
+  const f2 = fakeResend({ onSend: ({ apply }) => { if (first) { first = false; apply(); throw Object.assign(new Error('t'), { name: 'TimeoutError' }); } return apply(); } });
+  await run(['draft', editionFile(edition())], { env: ENV(dir2), fetch: f2.fetch });
+  assert.equal((await run(['schedule'], { env: ENV(dir2), fetch: f2.fetch })).code, 3);
+  assert.equal(ledgerOf(dir2).state, 'schedule_unknown');
+  const again = await run(['schedule'], { env: ENV(dir2), fetch: f2.fetch });
+  assert.equal(again.code, 0, again.stdout);
+  assert.match(again.out.note, /already scheduled/);
+  assert.equal(f2.calls.filter((c) => c.path.endsWith('/send')).length, 1);
+  assert.equal(f2.posts(), 1);
+});
+
+test('changed frozen bytes, a different edition for a frozen day, and replacement only before any provider call', async () => {
+  const dir = privateDir();
+  const fake = fakeResend();
+  const file = editionFile(edition());
+  assert.equal((await run(['preview', file], { env: { WH_DAILY_DIR: dir } })).code, 0);
+  const changed = clone(edition());
+  changed.subject = 'A corrected synthetic subject';
+  const other = editionFile(changed);
+  const refused = await run(['preview', other], { env: { WH_DAILY_DIR: dir } });
+  assert.equal(refused.code, 1);
+  assert.match(refused.out.error, /already frozen with digest/);
+  const replaced = await run(['preview', other, '--replace'], { env: { WH_DAILY_DIR: dir } });
+  assert.equal(replaced.code, 0, replaced.stdout);
+  assert.ok(readdirSync(join(dir, DATE)).some((f) => f.startsWith('superseded-')));
+  // Tampering with the frozen HTML stops the draft before any call.
+  const html = join(dir, DATE, 'email.html');
+  const original = readFileSync(html, 'utf8');
+  writeFileSync(html, original.replace('Synthetic lead story', 'Tampered lead story'));
+  const d = await run(['draft'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(d.code, 3);
+  assert.match(d.out.error, /email\.html: changed after it was frozen/);
+  assert.equal(fake.calls.length, 0);
+  writeFileSync(html, original);
+  chmodSync(html, 0o600);
+  assert.equal((await run(['draft'], { env: ENV(dir), fetch: fake.fetch })).code, 0);
+  // After a provider call, the frozen copy can no longer be replaced.
+  const late = await run(['preview', file, '--replace'], { env: { WH_DAILY_DIR: dir } });
+  assert.equal(late.code, 1);
+  assert.match(late.out.error, /provider call has been made/);
+  // Tampering with edition.json after drafting stops the schedule.
+  const json = join(dir, DATE, 'edition.json');
+  writeFileSync(json, readFileSync(json, 'utf8').replace('corrected synthetic subject', 'other subject'));
+  const s = await run(['schedule'], { env: ENV(dir), fetch: fake.fetch });
+  assert.equal(s.code, 3);
+  assert.match(s.out.error, /edition\.json: changed after it was frozen/);
+  assert.equal(fake.calls.filter((c) => c.path.endsWith('/send')).length, 0);
+});
+
+test('a stale, weekend or late run refuses before any call', async () => {
+  const dir = privateDir();
+  const fake = fakeResend();
+  const file = editionFile(edition());
+  const late = await run(['draft', file], { env: ENV(dir), fetch: fake.fetch, now: new Date('2026-12-02T12:55:00Z') });
+  assert.equal(late.code, 1);
+  assert.ok(late.out.problems.some((x) => /too late/.test(x)));
+  const nextDay = await run(['draft', file], { env: ENV(dir), fetch: fake.fetch, now: new Date('2026-12-03T09:00:00Z') });
+  assert.equal(nextDay.code, 1);
+  assert.ok(nextDay.out.problems.some((x) => /stale/.test(x)));
+  // Drafted today, scheduled tomorrow: the schedule finds no edition for tomorrow.
+  assert.equal((await run(['draft', file], { env: ENV(dir), fetch: fake.fetch })).code, 0);
+  assert.equal((await run(['schedule'], { env: ENV(dir), fetch: fake.fetch, now: new Date('2026-12-03T09:00:00Z') })).code, 1);
+  const weekend = await run(['schedule'], { env: ENV(dir), fetch: fake.fetch, now: new Date('2026-12-05T09:00:00Z') });
+  assert.equal(weekend.code, 1);
+  assert.equal(fake.calls.filter((c) => c.path.endsWith('/send')).length, 0);
+});
+
+// ---------------- Privacy and configuration ----------------
+
+test('the key never appears in output or files; files are 0600 and directories 0700', async () => {
+  const dir = privateDir();
+  const fake = fakeResend({ onSend: ({ reply }) => reply(403, { name: 'forbidden', message: `key ${KEY} not allowed` }) });
+  const outputs = [];
+  for (const argv of [['preview', editionFile(edition())], ['draft'], ['draft', '--dry-run'], ['schedule', '--dry-run'], ['schedule'], ['status']]) {
+    const r = await run(argv, { env: ENV(dir), fetch: fake.fetch });
+    outputs.push(r.stdout, r.stderr);
+  }
+  assert.ok(outputs.join('').length > 0);
+  for (const s of outputs) assert.ok(!s.includes(KEY), s);
+  for (const f of walk(dir)) {
+    const st = statSync(f);
+    if (st.isDirectory()) assert.equal(st.mode & 0o777, 0o700, f);
+    else { assert.equal(st.mode & 0o777, 0o600, f); assert.ok(!readFileSync(f, 'utf8').includes(KEY), f); }
+  }
+  assert.equal(statSync(dir).mode & 0o777, 0o700);
+  assert.equal(ledgerOf(dir).state, 'schedule_rejected');
+  assert.ok(JSON.stringify(ledgerOf(dir)).includes('[redacted]'));
+});
+
+test('the private directory is refused inside the repository, inside any Git work tree, relative, or open to others', async () => {
+  const file = editionFile(edition());
+  const inside = await run(['preview', file], { env: { WH_DAILY_DIR: join(REPO_ROOT, 'private-daily') } });
+  assert.equal(inside.code, 1);
+  assert.match(inside.out.error, /inside the repository/);
+  const tree = mkdtempSync(join(tmpdir(), 'wh-daily-git-'));
+  mkdirSync(join(tree, '.git'));
+  assert.match((await run(['preview', file], { env: { WH_DAILY_DIR: join(tree, 'x') } })).out.error, /inside a Git work tree/);
+  assert.match((await run(['preview', file], { env: { WH_DAILY_DIR: 'relative/dir' } })).out.error, /absolute/);
+  const open = mkdtempSync(join(tmpdir(), 'wh-daily-open-'));
+  chmodSync(open, 0o755);
+  assert.match((await run(['preview', file], { env: { WH_DAILY_DIR: open } })).out.error, /readable or writable by others/);
+  rmSync(tree, { recursive: true, force: true });
+});
+
+test('configuration comes from the environment only; a missing topic is a hard error with no call', async () => {
+  const dir = privateDir();
+  const file = editionFile(edition());
+  for (const flag of ['--api-key=x', '--key', '--topic=t', '--segment=s', '--from=a', '--host=h']) {
+    const r = await run(['draft', file, flag], { env: ENV(dir) });
+    assert.equal(r.code, 2, flag);
+    assert.match(r.out.error, /environment only/);
+  }
+  const noTopic = await run(['draft', file], { env: ENV(dir, { NEWSLETTER_TOPIC_ID: '' }) });
+  assert.equal(noTopic.code, 1);
+  assert.ok(noTopic.out.problems.some((x) => /NEWSLETTER_TOPIC_ID: missing; without a topic/.test(x)));
+  const dryNoTopic = await run(['draft', file, '--dry-run'], { env: ENV(dir, { NEWSLETTER_TOPIC_ID: '' }) });
+  assert.equal(dryNoTopic.code, 1);
+  assert.equal((await run(['draft', file], { env: ENV(dir, { NEWSLETTER_RESEND_API_KEY: '' }) })).code, 1);
+  for (const host of ['http://api.resend.com', 'https://api.resend.com/v2', 'api.resend.com:8443', '127.0.0.1', 'https://u:p@api.resend.com']) {
+    const r = await run(['draft', file], { env: ENV(dir, { NEWSLETTER_API_HOST: host }) });
+    assert.equal(r.code, 1, host);
+    assert.ok(r.out.problems.some((x) => /NEWSLETTER_API_HOST/.test(x)), host);
+  }
+  assert.equal((await run(['draft', file], { env: ENV(dir, { NEWSLETTER_FROM: 'no address' }) })).code, 1);
+  // A custom https host is honoured.
+  const fake = fakeResend();
+  assert.equal((await run(['draft', file], { env: ENV(dir, { NEWSLETTER_API_HOST: 'https://api.eu.fixture-source.org' }), fetch: fake.fetch })).code, 0);
+  assert.equal(fake.calls[0].host, 'api.eu.fixture-source.org');
+});
+
+test('dry runs print the exact requests and never reach the network or write', async () => {
+  const dir = privateDir();
+  const file = editionFile(edition());
+  const env = ENV(dir, { NEWSLETTER_RESEND_API_KEY: '' });
+  const d = await run(['draft', file, '--dry-run'], { env });
+  assert.equal(d.code, 0, d.stdout);
+  const r = renderEdition(edition());
+  assert.deepEqual(d.out.request, { method: 'POST', url: 'https://api.resend.com/broadcasts', headers: { Authorization: 'Bearer [redacted]', 'Content-Type': 'application/json' }, body: { segment_id: 'seg-0001', topic_id: 'topic-0001', from: 'Why Humanoid? <daily@send.fixture-source.org>', subject: edition().subject, html: r.html, text: r.text, name: broadcastName(DATE, r.digest) } });
+  assert.throws(() => statSync(join(dir, DATE)));
+  // After a real preview and draft, the schedule dry run names the stored id and the instant.
+  const fake = fakeResend();
+  await run(['draft', file], { env: ENV(dir), fetch: fake.fetch });
+  const before = fake.calls.length;
+  const ledgerBefore = readFileSync(join(dir, DATE, 'ledger.json'), 'utf8');
+  const s = await run(['schedule', '--dry-run'], { env, fetch: noNetwork });
+  assert.equal(s.code, 0, s.stdout);
+  assert.deepEqual(s.out.request, { method: 'POST', url: `https://api.resend.com/broadcasts/${fake.broadcasts[0].id}/send`, headers: { Authorization: 'Bearer [redacted]', 'Content-Type': 'application/json' }, body: { scheduled_at: '2026-12-02T13:00:00.000Z' } });
+  assert.equal(fake.calls.length, before);
+  assert.equal(readFileSync(join(dir, DATE, 'ledger.json'), 'utf8'), ledgerBefore);
+  assert.equal(fake.broadcasts[0].status, 'draft');
+});
+
+test('no contacts call is ever made, and the provider wrapper refuses any path outside broadcasts', async () => {
+  const seen = [];
+  const call = provider({ host: 'api.resend.com', key: KEY, fetch: async (u) => { seen.push(u); return new Response('{}'); } });
+  for (const p of ['/contacts', '/audiences/x/contacts', '/broadcasts/../contacts', '/segments/x', '/emails', '/broadcasts/x/contacts']) await assert.rejects(call('POST', p, {}), /refused provider path/);
+  await assert.rejects(call('DELETE', '/broadcasts/x'), /refused provider method/);
+  assert.equal(seen.length, 0);
+  const src = readFileSync(new URL('./daily-send.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(src.replace(/\/contact\/i|contacts endpoint|contact writer|contacts call/g, ''), /contacts/i);
+});

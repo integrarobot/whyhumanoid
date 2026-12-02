@@ -1,0 +1,263 @@
+// Why Humanoid? Daily: the ready-edition contract (Javier, 2 Dec 2026). Pure: no file, network or clock access; the
+// caller passes `now` for every time-relative rule. Codex produces one reviewed "ready edition" JSON per weekday; the
+// sender (tools/daily-send.mjs) validates it with editionProblems, renders it (tools/daily-edition-render.mjs), freezes
+// it in a private directory outside Git and schedules it through Resend Broadcasts for 14:00 Europe/Madrid.
+// Procedure: ops/daily-newsletter/sender.md.
+
+export const EDITION_FORMAT = 'wh-daily-edition';
+export const EDITION_VERSION = 1;
+export const TIME_ZONE = 'Europe/Madrid';
+export const SEND_HOUR = 14; // 14:00 Europe/Madrid: 13:00 UTC in winter (CET), 12:00 UTC in summer (CEST)
+export const SCHEDULE_LEAD_MINUTES = 10; // a draft or a schedule closer than this to the send time is refused as late
+
+// Six fixed topics. The first five are the sections of the reviewed pilot preview (tools/daily-preview-view.mjs,
+// DAILY_SECTIONS), in its order; Safety & Standards is the sixth. The pilot deliberately has no Policy section, so
+// none is added here. Only populated topics are rendered, always in this order.
+export const TOPICS = [
+  ['research', 'Research & Models'],
+  ['industry', 'Industry & Products'],
+  ['funding', 'Funding & Deals'],
+  ['deployments', 'Deployments & Operations'],
+  ['hardware', 'Hardware & Infrastructure'],
+  ['safety', 'Safety & Standards'],
+];
+export const TOPIC_IDS = TOPICS.map(([id]) => id);
+export const topicTitle = (id) => TOPICS.find(([k]) => k === id)?.[1];
+
+const TOP_KEYS = ['format', 'version', 'edition_id', 'date', 'subject', 'preheader', 'review', 'lead', 'stories'];
+const REVIEW_KEYS = ['status', 'reviewer', 'reviewed_at'];
+const LEAD_KEYS = ['id', 'title', 'summary', 'sources'];
+const STORY_KEYS = ['id', 'topic', 'title', 'summary', 'sources'];
+export const LIMITS = { subject: 120, preheader: 160, title: 160, summary: 1200, leadSummary: 2000, reviewer: 80, sources: 4, stories: 24, id: 64, url: 2000 };
+
+// The illustrative pilot (editorial/daily-preview.json) is never an edition.
+const PILOT_LABEL = 'Pilot edition · Stories grouped into one illustrative day';
+const SAMPLE_WORDS = /\b(?:pilot edition|illustrative day|sample edition|lorem ipsum|placeholder)\b/i;
+
+const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// C0 and C1 controls, zero-width and bidirectional formatting characters, and the byte order mark.
+const CONTROL = /[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁤⁦-⁩﻿]/;
+const MARKUP = [
+  [/\{\{|\}\}/, 'contains {{ or }} (provider merge syntax is reserved for the template)'],
+  [/<\s*[a-z!/?]/i, 'contains markup'],
+  [/&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/i, 'contains an HTML entity'],
+  [/!\[|\]\(/, 'contains Markdown link or image syntax'],
+  [/\bhttps?:\/\/|\bwww\./i, 'contains a web address (sources go in the sources list)'],
+  [/[^\s@]+@[^\s@]+\.[a-z]{2,}/i, 'contains an email address'],
+];
+const PRIVATE_HOST = /(?:^|\.)(?:docs\.google\.com|drive\.google\.com|sheets\.google\.com|localhost|local|internal|test|example|invalid)$/i;
+
+// ---- Dates and the Europe/Madrid clock (Intl only, never a hardcoded offset) ----
+
+const PARTS = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+export function madridParts(instant) {
+  const o = Object.fromEntries(PARTS.formatToParts(instant).filter((p) => p.type !== 'literal').map((p) => [p.type, Number(p.value)]));
+  return { year: o.year, month: o.month, day: o.day, hour: o.hour, minute: o.minute, second: o.second };
+}
+const pad = (n, w = 2) => String(n).padStart(w, '0');
+export const madridDate = (instant) => { const p = madridParts(instant); return `${pad(p.year, 4)}-${pad(p.month)}-${pad(p.day)}`; };
+
+export function isValidDate(s) {
+  const m = DATE.exec(String(s ?? ''));
+  if (!m) return false;
+  const [y, mo, d] = m.slice(1).map(Number);
+  const t = new Date(Date.UTC(y, mo - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d;
+}
+// 0 Sunday ... 6 Saturday, for a calendar date (no time zone involved).
+export const weekdayOf = (date) => { const [y, m, d] = date.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); };
+export const isWeekday = (date) => isValidDate(date) && ![0, 6].includes(weekdayOf(date));
+export const addDays = (date, n) => { const [y, m, d] = date.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
+
+// Offset of Europe/Madrid from UTC at an instant, in milliseconds (+1 h in CET, +2 h in CEST).
+function offsetAt(ms) {
+  const p = madridParts(new Date(ms));
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+}
+
+// The absolute instant of 14:00 Europe/Madrid on a calendar date. 14:00 is never inside a DST gap or overlap (those
+// happen at 02:00 and 03:00), and the result is checked against the Intl clock before it is returned.
+export function sendInstant(date, hour = SEND_HOUR) {
+  if (!isValidDate(date)) throw new Error(`invalid date: ${date}`);
+  const [y, m, d] = date.split('-').map(Number);
+  const wall = Date.UTC(y, m - 1, d, hour, 0, 0);
+  let t = wall - offsetAt(wall);
+  const second = wall - offsetAt(t);
+  if (second !== t) t = second;
+  const p = madridParts(new Date(t));
+  if (madridDate(new Date(t)) !== date || p.hour !== hour || p.minute !== 0 || p.second !== 0) throw new Error(`no single ${hour}:00 ${TIME_ZONE} instant on ${date}`);
+  return new Date(t);
+}
+
+// Problems with sending the edition of `date` at 14:00 Europe/Madrid, judged at `now`: a weekday, today, and not late.
+export function scheduleProblems(date, now) {
+  if (!isValidDate(date)) return [`date: ${JSON.stringify(date)} is not a valid YYYY-MM-DD date`];
+  const out = [];
+  if (!isWeekday(date)) out.push(`date: ${date} is a ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][weekdayOf(date)]}; the daily is sent on weekdays only`);
+  const today = madridDate(now);
+  if (date !== today) out.push(`date: ${date} is not today in ${TIME_ZONE} (${today}); a stale or future edition is never sent`);
+  const at = sendInstant(date);
+  if (now.getTime() > at.getTime() - SCHEDULE_LEAD_MINUTES * 60_000) out.push(`time: too late to schedule ${date} for 14:00 ${TIME_ZONE} (${at.toISOString()}); the cut-off is ${SCHEDULE_LEAD_MINUTES} minutes before`);
+  return out;
+}
+
+// ---- The edition ----
+
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const keysProblem = (at, v, keys) => {
+  const extra = Object.keys(v).filter((k) => !keys.includes(k));
+  const missing = keys.filter((k) => !(k in v));
+  return [
+    ...(extra.length ? [`${at}: unknown field${extra.length > 1 ? 's' : ''} ${extra.join(', ')}`] : []),
+    ...(missing.length ? [`${at}: missing ${missing.join(', ')}`] : []),
+  ];
+};
+
+function textProblems(at, v, max) {
+  if (typeof v !== 'string') return [`${at}: must be a string`];
+  const out = [];
+  if (!v.trim()) out.push(`${at}: is empty`);
+  else if (v !== v.trim()) out.push(`${at}: has leading or trailing spaces`);
+  if (/\s{2,}/.test(v)) out.push(`${at}: has repeated spaces or a line break`);
+  if (v.length > max) out.push(`${at}: longer than ${max} characters`);
+  if (CONTROL.test(v)) out.push(`${at}: contains a control, zero-width or bidirectional character`);
+  for (const [re, why] of MARKUP) if (re.test(v)) out.push(`${at}: ${why}`);
+  return out;
+}
+
+export function urlProblems(at, u) {
+  if (typeof u !== 'string' || !u) return [`${at}: must be a non-empty string`];
+  if (u.length > LIMITS.url) return [`${at}: longer than ${LIMITS.url} characters`];
+  if (CONTROL.test(u) || /\s/.test(u)) return [`${at}: contains spaces or control characters`];
+  if (/\{\{|\}\}/.test(u)) return [`${at}: contains {{ or }} (provider merge syntax is reserved for the template)`];
+  if (/["'<>\\`]/.test(u)) return [`${at}: contains a quote, angle bracket, backslash or backtick`];
+  let url;
+  try { url = new URL(u); } catch { return [`${at}: not a valid URL`]; }
+  const out = [];
+  if (url.protocol !== 'https:' || !/^https:\/\//i.test(u)) out.push(`${at}: must be https`);
+  if (url.username || url.password) out.push(`${at}: must not carry credentials`);
+  if (/^[\d.]+$/.test(url.hostname) || url.hostname.startsWith('[')) out.push(`${at}: must name a public host, not an IP address`);
+  else if (!url.hostname.includes('.') || PRIVATE_HOST.test(url.hostname)) out.push(`${at}: must be a public source (${url.hostname})`);
+  if (url.port) out.push(`${at}: must not name a port`);
+  return out;
+}
+
+function storyProblems(at, s, keys, maxSummary) {
+  if (!isObj(s)) return [`${at}: must be an object`];
+  const out = keysProblem(at, s, keys);
+  if (typeof s.id !== 'string' || !SLUG.test(s.id) || s.id.length > LIMITS.id) out.push(`${at}.id: must be a lowercase slug of at most ${LIMITS.id} characters`);
+  if (keys.includes('topic') && !TOPIC_IDS.includes(s.topic)) out.push(`${at}.topic: must be one of ${TOPIC_IDS.join(', ')}`);
+  out.push(...textProblems(`${at}.title`, s.title, LIMITS.title), ...textProblems(`${at}.summary`, s.summary, maxSummary));
+  if (!Array.isArray(s.sources) || !s.sources.length) out.push(`${at}.sources: needs at least one source URL (facts come from sources only)`);
+  else {
+    if (s.sources.length > LIMITS.sources) out.push(`${at}.sources: at most ${LIMITS.sources}`);
+    s.sources.forEach((u, i) => out.push(...urlProblems(`${at}.sources[${i}]`, u)));
+    if (new Set(s.sources).size !== s.sources.length) out.push(`${at}.sources: repeats a URL`);
+  }
+  return out;
+}
+
+// Every string anywhere in the value, with its location (merge syntax is refused everywhere, keys included).
+function* strings(v, at = '$') {
+  if (typeof v === 'string') yield [at, v];
+  else if (Array.isArray(v)) for (let i = 0; i < v.length; i++) yield* strings(v[i], `${at}[${i}]`);
+  else if (isObj(v)) for (const [k, x] of Object.entries(v)) { yield [`${at} key`, k]; yield* strings(x, `${at}.${k}`); }
+}
+
+// All problems with a ready edition, located. `now` (a Date) enables the time-relative rules: the date must be today in
+// Europe/Madrid (or, with `allowFuture`, today or later: preview and validate may run the day before) and the review
+// must not be in the future. `sampleUrls` are the source URLs of the illustrative pilot.
+export function editionProblems(e, { now, allowFuture = false, sampleUrls = [] } = {}) {
+  if (!isObj(e)) return ['$: the edition must be a JSON object'];
+  if ('sample' in e || 'label' in e || 'glance' in e || 'sections' in e || e.edition === 'Pilot edition') {
+    return ['$: this is the illustrative pilot or a sample (editorial/daily-preview.json); it is never sent'];
+  }
+  const out = [];
+  for (const [at, s] of strings(e)) if (/\{\{|\}\}/.test(s)) out.push(`${at}: contains {{ or }} (provider merge syntax is reserved for the template)`);
+  out.push(...keysProblem('$', e, TOP_KEYS));
+  if (e.format !== EDITION_FORMAT) out.push(`format: must be "${EDITION_FORMAT}"`);
+  if (e.version !== EDITION_VERSION) out.push(`version: must be ${EDITION_VERSION}`);
+  const dateOk = isValidDate(e.date);
+  if (!dateOk) out.push(`date: ${JSON.stringify(e.date)} is not a valid YYYY-MM-DD date (${TIME_ZONE})`);
+  else if (!isWeekday(e.date)) out.push(`date: ${e.date} is a weekend day; the daily is sent on weekdays only`);
+  if (e.edition_id !== `wh-daily-${e.date}`) out.push(`edition_id: must be "wh-daily-<date>"${dateOk ? ` ("wh-daily-${e.date}")` : ''}`);
+  out.push(...textProblems('subject', e.subject, LIMITS.subject), ...textProblems('preheader', e.preheader, LIMITS.preheader));
+  if (SAMPLE_WORDS.test(`${e.subject ?? ''} ${e.preheader ?? ''}`)) out.push('subject: reads as a pilot, sample or placeholder');
+
+  // Review: an unreviewed edition is refused.
+  if (!isObj(e.review)) out.push('review: missing; an unreviewed edition is never sent');
+  else {
+    out.push(...keysProblem('review', e.review, REVIEW_KEYS));
+    if (e.review.status !== 'reviewed') out.push(`review.status: must be "reviewed" (found ${JSON.stringify(e.review.status ?? null)}); an unreviewed edition is never sent`);
+    out.push(...textProblems('review.reviewer', e.review.reviewer, LIMITS.reviewer));
+    const at = e.review.reviewed_at;
+    const t = typeof at === 'string' && INSTANT.test(at) ? Date.parse(at) : NaN;
+    if (!Number.isFinite(t)) out.push('review.reviewed_at: must be an ISO 8601 instant with Z or an offset');
+    else if (dateOk) {
+      const day = madridDate(new Date(t));
+      if (day !== e.date && day !== addDays(e.date, -1)) out.push(`review.reviewed_at: reviewed on ${day}; a review must be from the edition day or the day before`);
+      if (now && t > now.getTime() + 5 * 60_000) out.push('review.reviewed_at: is in the future');
+    }
+  }
+
+  // Content: a lead and at least one story under a fixed topic.
+  const hasLead = isObj(e.lead);
+  const stories = Array.isArray(e.stories) ? e.stories : [];
+  if (!hasLead && !stories.length) out.push('$: the edition is empty (no lead and no stories)');
+  if (!hasLead) out.push('lead: required');
+  else out.push(...storyProblems('lead', e.lead, LEAD_KEYS, LIMITS.leadSummary));
+  if (!Array.isArray(e.stories)) out.push('stories: must be a list');
+  else if (!stories.length) out.push('stories: needs at least one story under a topic besides the lead');
+  else if (stories.length > LIMITS.stories) out.push(`stories: at most ${LIMITS.stories}`);
+  stories.forEach((s, i) => out.push(...storyProblems(`stories[${i}]`, s, STORY_KEYS, LIMITS.summary)));
+
+  // The lead appears once; story ids and titles never repeat.
+  const all = [...(hasLead ? [['lead', e.lead]] : []), ...stories.map((s, i) => [`stories[${i}]`, s])].filter(([, s]) => isObj(s));
+  const seenId = new Map();
+  const seenTitle = new Map();
+  for (const [at, s] of all) {
+    if (typeof s.id === 'string') {
+      if (seenId.has(s.id)) out.push(`${at}.id: duplicate story id "${s.id}" (first at ${seenId.get(s.id)})`);
+      else seenId.set(s.id, at);
+    }
+    if (typeof s.title === 'string') {
+      const k = s.title.toLowerCase();
+      if (seenTitle.has(k)) out.push(`${at}.title: repeats the title of ${seenTitle.get(k)}`);
+      else seenTitle.set(k, at);
+    }
+  }
+
+  // Derived from the illustrative pilot: half or more of its sources are the pilot's.
+  const urls = all.flatMap(([, s]) => (Array.isArray(s.sources) ? s.sources : []));
+  const sample = new Set(sampleUrls);
+  if (urls.length && sample.size && urls.filter((u) => sample.has(u)).length * 2 >= urls.length) out.push('$: most sources are those of the illustrative pilot (editorial/daily-preview.json); it is never sent');
+
+  if (now && dateOk) {
+    const today = madridDate(now);
+    if (e.date < today) out.push(`date: ${e.date} is before today in ${TIME_ZONE} (${today}); a stale edition is never sent`);
+    else if (e.date > today && !allowFuture) out.push(`date: ${e.date} is not today in ${TIME_ZONE} (${today}); only today's edition is drafted or scheduled`);
+  }
+  return [...new Set(out)];
+}
+
+export function assertEdition(e, opts) {
+  const problems = editionProblems(e, opts);
+  if (problems.length) {
+    const err = new Error(`the edition is not ready (${problems.length} problem${problems.length > 1 ? 's' : ''}):\n- ${problems.join('\n- ')}`);
+    err.problems = problems;
+    throw err;
+  }
+  return e;
+}
+
+// Populated topics in their fixed order, each with its stories in edition order.
+export const populatedTopics = (e) => TOPICS.map(([id, title]) => ({ id, title, stories: e.stories.filter((s) => s.topic === id) })).filter((t) => t.stories.length);
+
+// Canonical JSON: keys sorted at every level, two-space indent, final newline. The frozen edition.json is these bytes.
+const sortKeys = (v) => (Array.isArray(v) ? v.map(sortKeys) : isObj(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : v);
+export const canonicalJson = (v) => `${JSON.stringify(sortKeys(v), null, 2)}\n`;
+
+// The deterministic, owned broadcast name: date plus the first 12 hex characters of the content digest.
+export const broadcastName = (date, digest) => `wh-daily-${date}-${digest.slice(0, 12)}`;
