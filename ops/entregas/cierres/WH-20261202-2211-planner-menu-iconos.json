@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261202-2211-planner-menu-iconos",
+  "tarea": "Quitar los puntos del menú de secciones del Deployment Planner y explicar y diferenciar cada sección con iconos",
+  "origen": "Javier, petición del 2026-12-02 transmitida por Codex",
+  "fecha": "2026-12-02T22:11:26+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión visual y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "Sin puntos marcadores en las etiquetas de las diez secciones del caso, en cualquier estado de derecho; las reglas de acceso no cambian.",
+    "Cada sección lleva un icono de contorno propio (SVG inline decorativo, sin dependencias) junto a su etiqueta de texto visible, y la sección activa muestra un encabezado con el mismo icono y una o dos frases sobre para qué sirve.",
+    "Textos de guía de Tasks, Requirements, Context, Pilot e History acortados para no repetir la entradilla; cambio solo de interfaz en la app publicada por GitHub Pages, sin Worker, esquema ni cambio del pin de TEST."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR460",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/460"
+    },
+    {
+      "etiqueta": "App",
+      "url": "https://whyhumanoid.com/app/#planner"
+    }
+  ],
+  "despliegue": [
+    "PR460 head 4967bf7487852879a905f576b2ef455623ad0cb3, CI requerida 46969305278 correcta; fusión normal 01d81332eabb28814efebac37393a00e2f42caf7; Pages 46971104817 correcto al primer intento. Solo GitHub Pages: sin despliegue de Worker ni migración, y el pin del sitio de TEST no cambia."
+  ],
+  "verificaciones": [
+    "build-app --check, check-public y check-csp correctos; verificador del Planner 82/82, sin desbordamiento en las diez secciones a 320, 390 y 1280 px.",
+    "Revisión visual independiente de Codex: 60/60 vistas (10 secciones x 1280/390/320 x caso gratuito y entregado), diez iconos distintos con etiqueta visible, sin puntos, pestaña y entradilla correctas, sin errores de página; humo final a 320 px en las seis secciones con texto cambiado.",
+    "En producción, whyhumanoid.com/app/ sirve premium.js?v=2509fff84007 con SHA-256 2509fff84007b66d68ad3d7ea4852fcaf7b0911164234c524fa19b13b9a86ce4, idéntico a app/premium.js de main; el HTML publicado contiene el CSS nuevo de la entradilla y el JS no contiene el marcador antiguo. Las únicas diferencias del HTML servido con el repositorio son inserciones del borde de Cloudflare ajenas a este cambio."
+  ],
+  "pendientes": [
+    "Ninguno."
+  ],
+  "siguiente_accion": "Sin acción adicional; usar el Planner con el nuevo menú."
+}
