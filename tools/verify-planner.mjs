@@ -7,7 +7,8 @@
 // conflict between two windows is shown and nothing is overwritten; a late refresh keeps what is being typed; a failed
 // save keeps a working Retry; a delayed save of one case never lands in another
 // case after navigating; a late same-case read never rolls the case back; a late read of one case never becomes the active case (tab entry and editor refresh); locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
-// and delivers both outputs; no script errors.
+// and delivers both outputs; the owner pays an approved diagnostic from the case; agent read access is granted and
+// revoked in the Export tab and MCP follows; no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -347,6 +348,57 @@ try {
   const delivered = await (await ctx.call('GET', `/v1/planner/cases/${buyer.caseId}`, { token: buyer.session })).json();
   check(delivered.planner.status === 'active' && delivered.items.some((i) => i.origin === 'professional' && i.data.title === 'Measure lift waiting times for two weeks' && i.due_on === '2027-02-20'), 'the browser delivery opens the buyer\'s Planner with the professional records');
   check((await (await ctx.call('GET', `/v1/reports/orders/${paidOrder}`, { token: buyer.session })).json()).order.status === 'delivered', 'the order is recorded as delivered');
+
+  // The owner pays the approved diagnostic from the Diagnostic tab: the checkout request carries the real request id.
+  {
+    const freeOwner = (await ctx.db.prepare("SELECT id FROM accounts WHERE email = 'free@example.com'").first()).id;
+    await go(freePage, `#planner/${free.caseId}/diagnostic`);
+    const ack = freePage.locator('#pl-diag-submit input[name="ack"]');
+    if (await ack.count()) { await ack.check(); await freePage.click('#pl-diag-submit button[type="submit"]'); await freePage.waitForFunction(() => /Submitted for our review/.test(document.getElementById('db-panel').textContent)); }
+    const request = await ctx.db.prepare("SELECT id, revision, status FROM report_requests WHERE account_id = ? AND case_id = ?").bind(freeOwner, free.caseId).first();
+    check(request?.status === 'submitted', 'the diagnostic is submitted from the case');
+    // The analyst approves in the operator queue of the browser (passkey session from the operator check above).
+    await go(op, `#ops/requests/${request.id}`);
+    await op.check('#review-sufficient');
+    await op.click('[data-review="approve"]');
+    await op.waitForFunction(() => /Review saved/.test(document.getElementById('status')?.textContent || ''));
+    check((await ctx.db.prepare('SELECT status FROM report_requests WHERE id = ?').bind(request.id).first()).status === 'approved', 'the analyst approves the submitted revision in the operator queue');
+    await freePage.route('https://checkout.stripe.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Synthetic checkout</title>' }));
+    await go(freePage, `#planner/${free.caseId}`);
+    await go(freePage, `#planner/${free.caseId}/diagnostic`);
+    await freePage.waitForSelector('#pl-diag-pay');
+    const [req, res] = await Promise.all([
+      freePage.waitForRequest((r) => r.url().endsWith('/v1/reports/orders') && r.method() === 'POST'),
+      freePage.waitForResponse((r) => r.url().endsWith('/v1/reports/orders') && r.request().method() === 'POST'),
+      freePage.click('#pl-diag-pay'),
+    ]);
+    check(JSON.parse(req.postData()).request_id === request.id, 'the Pay button posts the real request id');
+    await freePage.waitForURL(/checkout\.stripe\.com/);
+    check(res.status() === 200, 'the checkout for the approved diagnostic opens (200, then the synthetic Stripe page)');
+  }
+
+  // Agent access from the Export tab: a key without a subscription, read access granted and revoked through the UI, and
+  // MCP answering accordingly.
+  {
+    const key = (await (await ctx.call('POST', '/v1/api-keys', { token: A.session, body: { label: 'planning agent' } })).json()).api_key;
+    check(typeof key === 'string', 'a Planner owner without a subscription creates an API key');
+    const mcp = (method, params) => ctx.call('POST', '/mcp', { token: key, body: { jsonrpc: '2.0', id: 1, method, params }, headers: { accept: 'application/json, text/event-stream' } });
+    const toolNames = async () => ((await (await mcp('tools/list', {})).json()).result?.tools ?? []).map((t) => t.name);
+    check(!(await toolNames()).includes('get_deployment_plan'), 'without a grant the key has no plan tools');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await go(page, `#planner/${A.caseId}/export`);
+    await page.waitForSelector('#pl-grant select[name="key"]');
+    await page.click('#pl-grant button[type="submit"]');
+    await page.waitForSelector('#pl-grants [data-revoke]');
+    check(/read access since/.test(await page.textContent('#pl-grants')), 'the grant is listed in the Export tab');
+    check((await toolNames()).includes('get_deployment_plan'), 'with the grant the key lists the plan tools');
+    const plan = await (await mcp('tools/call', { name: 'get_deployment_plan', arguments: { case_id: A.caseId } })).json();
+    check(JSON.parse(plan.result?.content?.[0]?.text ?? '{}').case?.id === A.caseId, 'get_deployment_plan reads the granted case');
+    await page.click('#pl-grants [data-revoke]');
+    await page.waitForFunction(() => /No agent has access to this case/.test(document.getElementById('pl-grants')?.textContent || ''));
+    check(!(await toolNames()).includes('get_deployment_plan'), 'after revoking in the UI the key has no plan tools');
+    check((await ctx.call('GET', `/v1/planner/cases/${A.caseId}`, { token: key })).status === 404, 'after revoking the key cannot read the case');
+  }
 } finally {
   await browser.close();
   server.close();
