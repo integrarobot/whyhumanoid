@@ -7,7 +7,7 @@
       "name": "Wandercraft Calvin-40",
       "variant": "No public physical description located",
       "sourceVersion": null,
-      "sourceUrl": "https://en.wandercraft.eu/calvin",
+      "sourceUrl": "https://www.wandercraft.eu/calvin",
       "license": null,
       "manifestUrl": null,
       "urdfUrl": null,
@@ -36,7 +36,7 @@
     {
       "id": "limx_luna",
       "name": "LimX Luna",
-      "variant": "27 moving joints, HU_L04_01 serial URDF; parallel linkages are present only in the separate upstream MJCF",
+      "variant": "Serial physical configuration with 27 moving joints.",
       "sourceVersion": "e49a9a800409411a956cee4afbed82346061e7cf",
       "sourceUrl": "https://github.com/limxdynamics/luna-description/blob/e49a9a800409411a956cee4afbed82346061e7cf/HU_L04_description/urdf/HU_L04_01.urdf",
       "license": "Apache-2.0",
@@ -403,7 +403,7 @@
     {
       "id": "unitree_h1_2",
       "name": "Unitree H1-2",
-      "variant": "51 moving joints, dexterous-hand URDF configuration",
+      "variant": "Full dexterous-hand model with 51 moving joints and 39 motors.",
       "sourceVersion": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
       "sourceUrl": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/h1_2_description/h1_2.urdf",
       "license": "BSD-3-Clause",
@@ -1050,7 +1050,7 @@
     {
       "id": "unitree_h2",
       "name": "Unitree H2",
-      "variant": "H2.urdf, 31 moving joints; open-chain description (not H2_loop)",
+      "variant": "Open-chain physical model with 31 moving joints.",
       "sourceVersion": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
       "sourceUrl": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/h2_description/H2.urdf",
       "license": "BSD-3-Clause",
@@ -1444,7 +1444,7 @@
     {
       "id": "bxi_elf2",
       "name": "BXI Elf2",
-      "variant": "25 moving joints, elf2_dof25 URDF",
+      "variant": "Source physical model with 25 moving joints.",
       "sourceVersion": "a190d0f428b30ab92fa578f60085003691e3053d",
       "sourceUrl": "https://github.com/bxirobotics/robot_models/blob/a190d0f428b30ab92fa578f60085003691e3053d/elf2_dof25/urdf/elf2_dof25.urdf",
       "license": "Apache-2.0",
@@ -1809,7 +1809,7 @@
     {
       "id": "unitree_r1",
       "name": "Unitree R1",
-      "variant": "26 moving joints, R1.urdf configuration",
+      "variant": "Complete model with 26 moving joints, including the head.",
       "sourceVersion": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
       "sourceUrl": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/r1_description/R1.urdf",
       "license": "BSD-3-Clause",
@@ -3214,7 +3214,7 @@
   "additionalModels": [
     {
       "id": "g1_box",
-      "name": "Unitree G1 \u00b7 LSY rigid-hand research configuration",
+      "name": "Unitree G1 · LSY rigid-hand research configuration",
       "variant": "29 actuated joints with rigid dummy hands; LSY research configuration, not Dex3 fingers",
       "sourceVersion": "9c0213de26f92fa924fbf69497fc701f750b394c",
       "sourceUrl": "https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation/tree/9c0213de26f92fa924fbf69497fc701f750b394c/assets/mujoco/g1_29dof_dummyhands.xml",

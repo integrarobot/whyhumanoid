@@ -1,0 +1,55 @@
+{
+  "id": "bullet-ammo",
+  "name": "Bullet / Ammo WebAssembly",
+  "version": "Bullet 3.27 \u00b7 task build 2026-12-02",
+  "commit": "d3afe76132fc76b0f9b2359cbaef47a3766e7fbb",
+  "source": "https://github.com/bulletphysics/bullet3/tree/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb",
+  "bindingCommit": "c8779e60159d428f11ff1eb553dc9b6b6e2d317a",
+  "bindingSource": "https://github.com/kripken/ammo.js/tree/c8779e60159d428f11ff1eb553dc9b6b6e2d317a",
+  "runtime": "Fresh WebAssembly computation",
+  "licence": "zlib",
+  "precision": "float64",
+  "formulation": "Featherstone articulated-body dynamics with native impulse contacts",
+  "patches": [
+    "Source scalar joint armature enters the ABA denominator and cached inverse inertia used by contact impulses. Scope: one-DoF revolute/prismatic joints.",
+    "Read-only world-frame link state and native point-impulse diagnostics exposed to JavaScript.",
+    "Ammo IDL scalar bindings use float64; legacy callbacks and character-controller APIs removed.",
+    "A read-only native batch raycaster returns the same ordered metric camera rays, without integrating physics or using recorded images.",
+    "An original-vertex graph hull accelerates native support queries over an offline certified Qhull adjacency graph; geometry is unchanged, equal-support tie-breaking can differ."
+  ],
+  "compiler": {
+    "emscripten": "7.0.1",
+    "emsdkCommit": "f559de0f48344b1b192db65556a227e92248eb57",
+    "cmake": "3.31.6",
+    "optimisation": "-O3",
+    "memoryGrowth": true,
+    "exportName": "WhTaskBullet",
+    "incomingModuleJsApi": [
+      "wasmBinary",
+      "locateFile"
+    ]
+  },
+  "recipe": "ops/simulators/physical-runtimes/build-task-bullet.sh",
+  "files": [
+    {
+      "path": "ammo.wasm.js",
+      "bytes": 810407,
+      "sha256": "b994a9a6365ef372e5f737141e2f1e40ca4983632bd08560373f4ba1519958fc"
+    },
+    {
+      "path": "ammo.wasm.wasm",
+      "bytes": 1082219,
+      "sha256": "29eb721ec0c1ce3f822bc0aeb367832bd98688130818b8ee7081cabe6ca2a314"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1022,
+      "sha256": "885cd516a8420acb7c3e0b1a7119913b686495001ae564e3229740460e8cff59"
+    },
+    {
+      "path": "AMMO-LICENSE",
+      "bytes": 905,
+      "sha256": "f9a230c1a7f6cb856a80b31041e8c0228c5eece8ef6f564b79b3bc8097927a97"
+    }
+  ]
+}

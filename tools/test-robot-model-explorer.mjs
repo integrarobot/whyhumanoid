@@ -12,9 +12,16 @@ import './test-task-traces.mjs';
 import './test-physical-models.mjs';
 import './test-physical-tasks.mjs';
 import './test-physical-lab.mjs';
+import './test-source-task-controllers.mjs';
+import './test-physical-lab-state.mjs';
 import '../ops/simulators/physical-runtimes/verify-bullet.mjs';
 import '../ops/simulators/physical-runtimes/verify-g1-bullet.mjs';
 import '../ops/simulators/physical-runtimes/verify-policy-parity.mjs';
+import '../ops/simulators/physical-runtimes/verify-bullet-articulated-inertia.mjs';
+import '../ops/simulators/physical-runtimes/verify-bullet-coupled-dynamics.mjs';
+import '../ops/simulators/physical-runtimes/verify-bullet-hulls.mjs';
+import '../ops/simulators/physical-runtimes/verify-bullet-depth.mjs';
+import '../ops/simulators/physical-runtimes/verify-bullet-worker-loader.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');

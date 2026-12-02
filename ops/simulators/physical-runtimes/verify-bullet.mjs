@@ -34,6 +34,13 @@ test('full inertia diagonalisation retains products of inertia and its principal
   for(let r=0;r<3;r++)for(let c=0;c<3;c++)close(reconstructed[r][c],original[r][c],1e-10);
   assert.throws(()=>principalAxes([[1,0,0],[0,-1,0],[0,0,1]]),/positive/u);
 });
+test('native borrowed quaternion getter storage is copied without being destroyed',()=>{
+  const witness=new A.btTransform();witness.setIdentity();const borrowed=A.getPointer(witness.getRotation());
+  assert.equal(A.getPointer(witness.getRotation()),borrowed,'The pinned binding returns shared native value storage');A.destroy(witness);
+  const guarded=new Proxy(A,{get(target,key){if(key==='destroy')return value=>{assert.notEqual(A.getPointer(value),borrowed,'Only objects allocated by this adapter may be destroyed');target.destroy(value);};return Reflect.get(target,key);}});
+  const rt=createBulletWorld(guarded,pendulum(),{fixedBase:true});
+  try{for(let i=0;i<20;i++)assert.ok(rt.step(.001,{hinge:{torque:1}}).robot.basePosition.every(Number.isFinite));}finally{rt.dispose();}
+});
 test('real compiled MuJoCo conversion preserves a nonzero reference, off-origin hinge and compiled geom frames',async()=>{
   const M=await loadMujoco({wasmBinary:file('simulators/assets/vendor/mujoco/mujoco.wasm')});
   const model=M.MjModel.from_xml_string('<mujoco><compiler angle="radian"/><worldbody><body name="base" pos="0 0 1.2"><freejoint/><inertial pos="0 0 0" mass="2" diaginertia=".05 .05 .05"/><geom type="box" size=".05 .05 .05"/><body name="arm" pos=".4 0 0"><inertial pos="0 0 -.2" quat=".9238795325 0 0 .3826834324" mass="1" diaginertia=".015 .012 .004"/><joint name="offset_hinge" axis="0 1 0" pos=".1 0 0" ref=".4" range="-1 1" actuatorfrcrange="-2 2"/><geom name="arm_geom" type="box" size=".05 .05 .2" pos="0 0 -.2"/></body></body></worldbody></mujoco>');
@@ -78,6 +85,14 @@ test('a free base falls under gravity instead of following a prescribed root pos
   try {const before=rt.state();let after;for(let n=0;n<100;n++)after=rt.step(.002);assert.ok(after.robot.basePosition[2]<before.robot.basePosition[2]-.15);assert.ok(rt.getBodyState('falling').linearVelocity[2]<-1.8);}
   finally{rt.dispose();}
 });
+test('native split impulse corrects initial floor penetration without injecting kinetic velocity',()=>{
+  const velocities=[];
+  for(const splitImpulse of [false,true]){
+    const rt=createBulletWorld(A,model([body('penetrating',1)]),{gravity:[0,0,0],basePose:{position:[0,0,.0475],quaternion:[0,0,0,1]},splitImpulse});
+    try{rt.step(.0002);velocities.push(rt.getBodyState('penetrating').linearVelocity[2]);}finally{rt.dispose();}
+  }
+  assert.ok(velocities[0]>1);assert.ok(Math.abs(velocities[1])<1e-5,`Native split correction retains zero physical vertical velocity: ${velocities}.`);
+});
 test('direct neural-policy torques bypass PD while respecting the same physical actuator limit',()=>{
   const rt=createBulletWorld(A,pendulum(),{fixedBase:true});
   try {const first=rt.step(.002,{hinge:{torque:1000}});assert.equal(first.joints[0].torque,2);const second=rt.step(.002,{hinge:{torque:-1000,maxEffort:.5}});assert.equal(second.joints[0].torque,-.5);assert.doesNotThrow(()=>rt.step(.002,{hinge:null}));}
@@ -102,6 +117,19 @@ test('robot collision geometry supports an object through actual computed robot-
   const rt=createBulletWorld(A,model([body('support',1,[.4,.4,.2])]),{fixedBase:true,basePose:{position:[0,0,1],quaternion:[0,0,0,1]},task:'pickup',parameters:{mass:2,position:[0,0,1.6]}});
   try {let s;for(let n=0;n<600;n++)s=rt.step(.002);assert.ok(s.contacts.some(c=>[c.a,c.b].includes('support')&&[c.a,c.b].includes('task-object')&&c.impulse>0));close(s.object.position[2],1.19,.01);assert.equal(s.graspEngaged,false);assert.equal(s.forceN,0);}
   finally{rt.dispose();}
+});
+test('grasp contact replacement excludes only the reviewed hand body and retains other robot-payload collisions',()=>{
+  const torso=body('torso',5,[.6,.6,.2]),hand=body('hand',1,[.4,.4,.2]);
+  const m=model([torso,hand],[{name:'hand_hinge',type:'revolute',parent:'torso',child:'hand',origin:{xyz:[0,0,.5]},axis:[0,1,0],limit:{lower:-.1,upper:.1,effort:2,velocity:2}}]);
+  const rt=createBulletWorld(A,m,{fixedBase:true,basePose:{position:[0,0,.4],quaternion:[0,0,0,1]},gripperLinks:['hand'],task:'pickup',parameters:{mass:1,position:[0,0,1.4]}});
+  try{
+    let s;for(let i=0;i<600;i++)s=rt.step(.002);assert.ok(s.contacts.some(c=>[c.a,c.b].includes('hand')&&[c.a,c.b].includes('task-object')&&c.impulse>0));
+    assert.equal(s.bodies.filter(b=>b.name==='hand').length,1);
+    rt.setPayloadHandCollisions(false);for(let i=0;i<600;i++)s=rt.step(.002);
+    assert.ok(!s.contacts.some(c=>[c.a,c.b].includes('hand')&&[c.a,c.b].includes('task-object')));
+    assert.ok(s.contacts.some(c=>[c.a,c.b].includes('torso')&&[c.a,c.b].includes('task-object')&&c.impulse>0));close(s.object.position[2],.59,.01);
+    assert.equal(rt.raycast([3,0,1],[3,0,-1]).body,'floor');
+  }finally{rt.dispose();}
 });
 test('near-point coupling conserves pair momentum and creates off-centre torque; a distant hand cannot engage',()=>{
   for(const distance of [.18,1]){

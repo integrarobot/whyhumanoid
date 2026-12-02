@@ -1,6 +1,6 @@
 import { createPhysicalViewport } from './physical-viewport.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const BASE = new URL('./', import.meta.url);
 const format = { mass: (v) => `${v.toFixed(1)} kg`, friction: (v) => v.toFixed(2), speed: (v) => `${v.toFixed(2)} m/s`, gripForce: (v) => `${v.toFixed(0)} N`, kp: (v) => v.toFixed(0), kd: (v) => v.toFixed(1), objectOffsetX: (v) => `${v.toFixed(2)} m`, objectOffsetY: (v) => `${v.toFixed(2)} m` };
 const fallbackG1 = { id: 'g1_box', name: 'Unitree G1 · rigid-hand research configuration', availability: 'source-description-ready', manifestUrl: '/simulators/assets/physical-models/g1_box/manifest.json', sourceUrl: 'https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation', license: 'BSD-3-Clause model · Apache-2.0 controller', runtimes: { mujoco: 'source-description-ready', bullet: 'source-description-ready' }, sourceMissing: [], limitations: ['Research configuration with rigid hands; no actuated fingers.'] };
@@ -24,7 +24,7 @@ export function initPhysicalLab(root) {
     const loading = state === 'loading', running = state === 'running', have = !!record?.metadata, blocked = state === 'blocked' || state === 'error';
     q('run').disabled = loading || running || dirty || blocked || !taskReady;
     q('probe').disabled = loading || running || dirty || blocked || !probeReady;
-    q('pause').disabled = !['running', 'paused', 'replaying'].includes(state);
+    q('pause').disabled = !['running', 'paused', 'replaying'].includes(state) || (dirty && state === 'paused' && !inspectingTrace);
     q('pause').textContent = state === 'paused' ? inspectingTrace ? 'Play measured trace' : 'Resume' : 'Pause';
     q('step').disabled = loading || running || dirty || blocked || !probeReady || state === 'complete';
     q('replay').disabled = running || loading || !(record?.frames?.length > 1);
@@ -34,10 +34,11 @@ export function initPhysicalLab(root) {
   }
   function describeAvailability() {
     const activeRuntime = ['mujoco', 'bullet'].includes(engine);
-    const movablePickup = activeRuntime && selected === 'g1_box' && q('task').value === 'pickup';
+    const movablePickup = activeRuntime && !!candidateFixture() && q('task').value === 'pickup';
     q('pickup-position').hidden = !movablePickup;
     for (const field of fields.filter((el) => /^objectOffset/.test(el.dataset.phyInput))) field.disabled = !movablePickup;
-    for (const field of fields.filter((el) => ['speed', 'gripForce'].includes(el.dataset.phyInput))) field.disabled = !(activeRuntime && selected === 'g1_box' && q('task').value === 'transport');
+    for (const field of fields.filter((el) => el.dataset.phyInput === 'speed')) field.disabled = !(activeRuntime && !!candidateFixture() && q('task').value === 'transport');
+    for (const field of fields.filter((el) => el.dataset.phyInput === 'gripForce')) field.disabled = !(activeRuntime && !!candidateFixture() && (q('task').value === 'transport' || selected !== 'g1_box' || engine === 'bullet'));
     const m = model(), f = candidateFixture(), runtime = ['mujoco', 'bullet'].includes(engine), info = availability?.engineRecords?.find((e) => (e.engine ?? e.id ?? e.slug) === engine), compatible = runtime && m?.availability === 'source-description-ready' && m.runtimes?.[engine] === 'source-description-ready';
     q('engine-note').textContent = engine === 'mujoco' ? 'Fresh MuJoCo computation in your browser' : engine === 'bullet' ? 'Fresh Bullet / Ammo computation in your browser' : `${info?.name ?? engine} · task runtime not connected`;
     q('model-note').textContent = m?.variant ?? m?.limitations?.[0] ?? 'Source physical geometry, masses and inertias';
@@ -59,19 +60,26 @@ export function initPhysicalLab(root) {
     const sourceURL = typeof source === 'object' ? source.url ?? m?.sourceUrl : typeof source === 'string' ? source : m?.sourceUrl;
     const revision = metadata.model?.sourceVersion ?? source?.commit ?? m?.sourceVersion;
     q('source-links').replaceChildren();
-    const entries = [[sourceURL, 'Model source'], [m?.licenseUrl, m?.license ?? 'Model licence']].filter(([url]) => url);
+    const entries = [[sourceURL, 'Model source'], [m?.licenseUrl, m?.license ?? 'Model licence'], [metadata.controllerSource?.url ?? metadata.controllerSource?.policyUrl ?? metadata.policy?.source?.url ?? (typeof metadata.policy?.source === 'string' ? metadata.policy.source : null), 'Controller source']].filter(([url]) => url);
     if (selected === 'g1_box') entries.push(['/simulators/assets/physical-models/g1_box/THIRD-PARTY-NOTICES.md', 'Model and controller notices']);
+    else if (candidateFixture()) entries.push(['/simulators/assets/physical-unitree-control/THIRD-PARTY-NOTICES.md', 'Controller notices']);
     entries.forEach(([url, label], i) => { if (i) q('source-links').append(document.createTextNode(' · ')); q('source-links').append(safeLink(url, label)); });
     if (revision) q('source-links').append(document.createTextNode(` · revision ${revision.slice(0, 12)}`));
     const physical = metadata.physics ?? metadata.robot ?? 'Source link masses, full inertias, frame transforms, joint limits and collision geometry are used by the selected engine.';
     const contact = metadata.grasp ?? metadata.contact ?? 'No task grasp is attached during a dynamics probe.';
+    const controller = typeof metadata.controllerSource === 'string' ? metadata.controllerSource : metadata.controller;
+    const modelConfiguration = metadata.modelConfiguration ?? (typeof metadata.configuration === 'string' ? metadata.configuration : null);
     const gapNotes = [...new Set((metadata.conversionGaps ?? []).map((gap) => typeof gap === 'string' ? gap : gap.consequence).filter(Boolean))];
-    q('method').textContent = [physical, contact, metadata.transfer, metadata.depth, metadata.conversion?.contacts, ...gapNotes, metadata.scope].filter(Boolean).join(' ');
+    q('method').textContent = [modelConfiguration, controller, physical, contact, metadata.transfer, metadata.depth, metadata.conversion?.contacts, metadata.collisionProfile?.reason, ...gapNotes, metadata.scope].filter((v) => typeof v === 'string' && v).join(' ');
   }
   function taskDefaults() {
-    const pickup = q('task').value === 'pickup', mass = root.querySelector('[data-phy-input="mass"]');
-    mass.value = pickup ? '.6' : '2'; root.querySelector('[data-phy-value="mass"]').textContent = format.mass(Number(mass.value));
-    q('object-note').textContent = pickup ? 'Pickup uses measured physical hand contact. The rigid research hands have no actuated fingers.' : 'Transport uses an ideal compliant handle connector. It reacts on the robot and suitcase; finger closure is not modelled.';
+    const pickup = q('task').value === 'pickup', defaults = candidateFixture()?.settings ?? { mass: pickup ? .6 : 2, friction: .6, speed: .35, gripForce: 80 };
+    for (const field of fields) {
+      const key = field.dataset.phyInput, value = defaults[key] ?? (/^objectOffset/.test(key) ? 0 : null);
+      if (value === null) continue;
+      field.value = String(value); root.querySelector(`[data-phy-value="${key}"]`).textContent = format[key](Number(field.value));
+    }
+    q('object-note').textContent = pickup ? 'Pickup requires measured hand contact. Source task controllers use an explicitly ideal contact-activated grip; finger closure is not simulated.' : 'Transport uses an ideal compliant handle connector. It reacts on the robot and suitcase; finger closure is not modelled.';
   }
   function updateFrame(next, phase) {
     frame = next; viewport?.update(next);
@@ -103,8 +111,9 @@ export function initPhysicalLab(root) {
     terminate(); const mine = generation; autoplay = options.autoplay ?? null; dirty = false; fixture = null; inspectingTrace = false; taskReady = false; probeReady = false; record = null; frame = null; viewport?.setup([]); resetResult(); q('error').hidden = true; q('timeline').max = '1'; q('timeline').value = '0';
     root.querySelectorAll('[data-phy-metric]').forEach((el) => { el.textContent = '—'; }); q('time').textContent = '0.00 s'; q('timeline-value').textContent = '0.00 s'; q('phase').textContent = 'No physical world loaded'; q('method').textContent = 'No physical world is loaded for this selection. The availability message identifies its source and runtime requirements.'; q('source-links').replaceChildren(); if (model()?.sourceUrl) q('source-links').append(safeLink(model().sourceUrl, 'Model source')); drawChart();
     if (!describeAvailability()) { status('Physical model unavailable', 'blocked'); return; }
+    const worldConfiguration = config();
     status('Loading source geometry and physical engine…', 'loading');
-    const current = new Worker(new URL('./physical-worker.js', import.meta.url)); worker = current;
+    const current = new Worker(new URL(`./physical-worker.js?v=${VERSION}`, import.meta.url)); worker = current;
     current.onerror = (event) => { if (mine === generation) fail(`The physical engine could not continue: ${event.message || 'runtime or memory limit'}. Some source models require more browser memory. Try a smaller model or reset.`); };
     current.onmessage = ({ data }) => {
       if (mine !== generation || current !== worker || data.session !== mine) return;
@@ -113,19 +122,20 @@ export function initPhysicalLab(root) {
       else if (data.type === 'ready') {
         try { viewport.setup(data.geometry); } catch (error) { fail(`The physical geometry could not be rendered: ${error.message}`); return; }
         taskReady = data.taskReady; probeReady = data.probeReady; fixture = data.fixture;
-        record = { schemaVersion: 1, laboratoryVersion: VERSION, configuration: config(), metadata: data.metadata, fixture, duration: data.duration, runKind: null, frames: [data.frame], measurements: [], outcome: null };
-        sourceDetails(data.metadata); updateFrame(data.frame); status(`${engine === 'mujoco' ? 'MuJoCo' : 'Bullet'} · physical model ready`, 'ready'); drawChart();
-        if (autoplay && (autoplay === 'probe' ? probeReady : taskReady)) { record.runKind = autoplay; lastKind = autoplay; current.postMessage({ type: 'run', session: mine, kind: autoplay }); autoplay = null; }
+        record = { schemaVersion: 1, laboratoryVersion: VERSION, configuration: worldConfiguration, metadata: data.metadata, fixture, duration: data.duration, runKind: null, frames: [data.frame], measurements: [], outcome: null };
+        sourceDetails(data.metadata); updateFrame(data.frame); status(dirty ? 'Settings changed · apply and reset' : `${engine === 'mujoco' ? 'MuJoCo' : 'Bullet'} · physical model ready`, 'ready'); drawChart();
+        if (autoplay && !dirty && (autoplay === 'probe' ? probeReady : taskReady)) { record.runKind = autoplay; lastKind = autoplay; current.postMessage({ type: 'run', session: mine, kind: autoplay }); }
+        autoplay = null;
       } else if (data.type === 'running') { record.runKind = data.kind; record.duration = data.duration; lastKind = data.kind; status(data.kind === 'task' ? 'Running physical task' : 'Running joint PD dynamics probe', 'running'); q('outcome').textContent = data.kind === 'task' ? 'The outcome will be checked against measured lift, travel, physical contacts and robot stability.' : 'Dynamics probe: motor torques and contacts are integrated; task completion is not evaluated.'; }
       else if (data.type === 'frame') {
         if (!record) return;
         if (data.frame.time > record.frames.at(-1).time + 1e-8) record.frames.push(data.frame);
         record.measurements.push(...(data.measurements ?? [])); record.summary = data.summary;
         pendingFrame = data; if (data.final) flushFrame(); else scheduleFrame();
-      } else if (data.type === 'paused') { if (state !== 'replaying') { flushFrame(); status(inspectingTrace ? 'Inspecting measured motion · no new physics' : 'Physical simulation paused', 'paused'); } }
+      } else if (data.type === 'paused') { if (state !== 'replaying') { flushFrame(); status(dirty ? 'Settings changed · apply and reset' : inspectingTrace ? 'Inspecting measured motion · no new physics' : 'Physical simulation paused', 'paused'); } }
       else if (data.type === 'complete') { flushFrame(); record.outcome = data.outcome; record.summary = data.summary; q('outcome').textContent = data.outcome.text; if (data.outcome.passed !== null) q('outcome').dataset.passed = String(data.outcome.passed); status(data.outcome.kind === 'task' ? 'Physical task complete · measured outcome below' : 'Dynamics probe complete', 'complete'); }
     };
-    current.postMessage({ type: 'init', session: mine, configuration: config() });
+    current.postMessage({ type: 'init', session: mine, configuration: worldConfiguration });
   }
   function replay(fromCurrent = false) {
     if (!(record?.frames?.length > 1)) return;
@@ -141,12 +151,12 @@ export function initPhysicalLab(root) {
     q('source-gaps').replaceChildren(); const list = document.createElement('ul'); for (const m of models.filter((m) => m.availability !== 'source-description-ready')) { const li = document.createElement('li'); li.append(document.createTextNode(`${m.name}: ${m.sourceMissing?.join(' ') || m.limitations?.join(' ') || 'Physical execution is not available.'} `)); if (m.sourceUrl) li.append(safeLink(m.sourceUrl, 'Source')); list.append(li); } q('source-gaps').append(list);
     q('other-engines').replaceChildren(); const engines = availability?.engineRecords ?? []; if (engines.length) { const ul = document.createElement('ul'); for (const e of engines) { const li = document.createElement('li'); li.textContent = `${e.name ?? e.engine ?? e.id}: ${e.reason ?? e.scope ?? e.status}. `; if (e.sourceUrl ?? e.primaryUrl) li.append(safeLink(e.sourceUrl ?? e.primaryUrl, 'Official source')); ul.append(li); } q('other-engines').append(ul); } else { const p = document.createElement('p'); p.textContent = 'Other simulator profiles describe native access. Their engines are not connected to this physical task laboratory.'; q('other-engines').append(p); }
   }
-  fields.forEach((input) => input.addEventListener('input', () => { const v = Number(input.value); root.querySelector(`[data-phy-value="${input.dataset.phyInput}"]`).textContent = format[input.dataset.phyInput](v); dirty = true; describeAvailability(); controls(); }));
-  root.querySelectorAll('[data-phy-engine]').forEach((button) => button.addEventListener('click', () => { engine = button.dataset.phyEngine; root.querySelectorAll('[data-phy-engine]').forEach((b) => b.setAttribute('aria-pressed', String(b === button))); restart(); }));
-  q('model').addEventListener('change', () => { selected = q('model').value; restart(); });
+  fields.forEach((input) => input.addEventListener('input', () => { const v = Number(input.value); root.querySelector(`[data-phy-value="${input.dataset.phyInput}"]`).textContent = format[input.dataset.phyInput](v); dirty = true; if (state === 'running') worker?.postMessage({ type: 'pause', session: generation }); describeAvailability(); controls(); }));
+  root.querySelectorAll('[data-phy-engine]').forEach((button) => button.addEventListener('click', () => { engine = button.dataset.phyEngine; root.querySelectorAll('[data-phy-engine]').forEach((b) => b.setAttribute('aria-pressed', String(b === button))); taskDefaults(); restart(); }));
+  q('model').addEventListener('change', () => { selected = q('model').value; taskDefaults(); restart(); });
   q('task').addEventListener('change', () => { taskDefaults(); restart(); });
   q('run').addEventListener('click', () => start('task')); q('probe').addEventListener('click', () => start('probe')); q('apply').addEventListener('click', () => restart()); q('reset').addEventListener('click', () => restart());
-  q('pause').addEventListener('click', () => { if (state === 'replaying') { endReplay(); status('Measured replay paused', 'paused'); } else if (state === 'running') worker?.postMessage({ type: 'pause', session: generation }); else if (state === 'paused' && inspectingTrace) replay(true); else if (state === 'paused') worker?.postMessage({ type: 'run', session: generation, kind: lastKind }); });
+  q('pause').addEventListener('click', () => { if (state === 'replaying') { endReplay(); status('Measured replay paused', 'paused'); } else if (state === 'running') worker?.postMessage({ type: 'pause', session: generation }); else if (state === 'paused' && inspectingTrace) replay(true); else if (state === 'paused' && !dirty) worker?.postMessage({ type: 'run', session: generation, kind: lastKind }); });
   q('step').addEventListener('click', () => { if (inspectingTrace && record?.frames?.length) { const target = frame.time + .05; let i = Number(q('timeline').value); while (i + 1 < record.frames.length && record.frames[i + 1].time < target) i++; if (i + 1 < record.frames.length) i++; q('timeline').value = String(i); updateFrame(record.frames[i], { label: 'Recorded engine state' }); drawChart(); } else { if (record && !record.runKind) { record.runKind = 'probe'; record.duration = 3; lastKind = 'probe'; } worker?.postMessage({ type: 'step', session: generation, kind: record?.runKind ?? 'probe' }); } }); q('replay').addEventListener('click', () => replay()); q('export').addEventListener('click', exportExperiment);
   q('timeline').addEventListener('input', () => { endReplay(); inspectingTrace = true; worker?.postMessage({ type: 'pause', session: generation }); const i = Number(q('timeline').value); if (record?.frames[i]) { updateFrame(record.frames[i], { label: 'Recorded engine state' }); status('Inspecting measured motion · no new physics', 'paused'); drawChart(); } });
   root.querySelectorAll('[data-phy-camera]').forEach((b) => b.addEventListener('click', () => { viewport?.camera(b.dataset.phyCamera); root.querySelectorAll('[data-phy-camera]').forEach((other) => other.setAttribute('aria-pressed', String(other === b))); })); root.querySelectorAll('[data-phy-zoom]').forEach((b) => b.addEventListener('click', () => viewport?.zoom(b.dataset.phyZoom === 'in' ? .82 : 1.22)));

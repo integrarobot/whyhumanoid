@@ -13,13 +13,17 @@ test('model availability distinguishes complete dynamic source data from rendera
   assert.equal(index.models.find(m=>m.id==='unitree_h1_2').runtimes.bullet,'blocked-mimic-constraints');
   for(const m of ready){const source=json(m.manifestUrl.slice(1));assert.ok(source.source&&source.links.length>10&&source.joints.length>10);for(const asset of m.assets){assert.equal(createHash('sha256').update(read(asset.url.slice(1))).digest('hex'),asset.sha256,`${m.id}/${asset.path}: original asset integrity`);}}
 });
-test('task readiness is specific to engine, physical model and task, and preserves failed transfers',()=>{
+test('task readiness is specific to engine, physical model and task, with measured source evidence',()=>{
   assert.equal(availability.engineRecords.length,18);assert.equal(new Set(availability.engineRecords.map(e=>e.engine)).size,18);
-  assert.equal(availability.fixtures.length,4);const keys=new Set();
-  for(const f of availability.fixtures){const key=[f.engine,f.modelId,f.task].join('/');assert.ok(!keys.has(key));keys.add(key);assert.equal(f.modelId,'g1_box');assert.equal(f.verified,true);assert.ok(f.evidence.length);assert.equal(f.successConfirmed,f.engine==='mujoco');assert.equal(f.expectedOutcome,f.engine==='mujoco'?'passed':'failed');}
+  assert.equal(availability.fixtures.length,14);const keys=new Set();
+  for(const f of availability.fixtures){const key=[f.engine,f.modelId,f.task].join('/');assert.ok(!keys.has(key));keys.add(key);assert.ok(['g1_box','unitree_h2','unitree_h1_2','unitree_r1','limx_luna','bxi_elf2'].includes(f.modelId));assert.equal(f.verified,true);assert.ok(f.evidence.length);assert.equal(f.successConfirmed,true);assert.equal(f.expectedOutcome,'passed');}
   const evidence=json('ops/simulators/physical-control/g1-baselines.json');assert.equal(evidence.results.length,4);
   for(const file of evidence.files)assert.equal(createHash('sha256').update(read(file.path)).digest('hex'),file.sha256,`${file.path}: fixture evidence is current`);
-  for(const r of evidence.results){assert.ok(r.steps>400&&r.elapsedSimulationS>.4);if(r.engine==='bullet'){assert.equal(r.stopReason,'robot-fell');assert.ok(r.summary.fallAtS>0);}else assert.equal(r.summary.fallAtS,null);}
+  for(const r of evidence.results){assert.ok(r.steps>400&&r.elapsedSimulationS>=5.99);assert.equal(r.stopReason,'duration-reached');assert.equal(r.summary.fallAtS,null);}
+  const prior=json('ops/simulators/physical-control/g1-transfer-before-controller-fix.json');assert.ok(prior.results.filter(r=>r.engine==='bullet').every(r=>r.summary.fallAtS>0),'Earlier failed Bullet transfers remain part of the evidence.');
+  const source=json('ops/simulators/task-controllers/baselines.json');assert.equal(source.results.length,10);
+  for(const file of source.files)assert.equal(createHash('sha256').update(read(file.path)).digest('hex'),file.sha256,`${file.path}: source controller evidence is current`);
+  for(const r of source.results){assert.equal(r.passed,true);assert.equal(r.summary.fallAtS,null);if(r.mode==='pickup')assert.ok(r.heldOver30cmS>2);else assert.ok(r.objectTiltDeg<25&&r.summary.maximumObjectTravelM>1);}
 });
 test('the articulated lab leads the page, the simulator profiles follow, and the visual demo is secondary',()=>{
   const dom=new JSDOM(simulatorLanding(simulatorsAtlas(),{explorer:'<section id="model-explorer-test"></section>'})),d=dom.window.document;

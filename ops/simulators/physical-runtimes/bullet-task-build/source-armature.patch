@@ -1,0 +1,61 @@
+diff --git a/src/BulletDynamics/Featherstone/btMultiBody.cpp b/src/BulletDynamics/Featherstone/btMultiBody.cpp
+index 579b7ea..acfad20 100644
+--- a/src/BulletDynamics/Featherstone/btMultiBody.cpp
++++ b/src/BulletDynamics/Featherstone/btMultiBody.cpp
+@@ -996,7 +996,7 @@ void btMultiBody::computeAccelerationsArticulatedBodyAlgorithmMultiDof(btScalar
+ 			for (int dof2 = 0; dof2 < m_links[i].m_dofCount; ++dof2)
+ 			{
+ 				const btSpatialForceVector &hDof2 = h[m_links[i].m_dofOffset + dof2];
+-				D_row[dof2] = m_links[i].m_axes[dof].dot(hDof2);
++				D_row[dof2] = m_links[i].m_axes[dof].dot(hDof2) + (dof==dof2?m_links[i].m_whJointArmature:0);
+ 			}
+ 		}
+ 
+@@ -2464,3 +2464,17 @@ bool btMultiBody::isLinkAndAllAncestorsKinematic(const int i) const
+ 	}
+ 	return isBaseKinematic();
+ }
++
++// Why Humanoid? bindings expose native articulated state and inverse inertia.
++btTransform btMultiBody::getLinkWorldTransform(int link) const {return link<0?getBaseWorldTransform():m_links[link].m_cachedWorldTransform;}
++btVector3 btMultiBody::getLinkLinearVelocityWorld(int link) const {if(link<0)return getBaseVel();btAlignedObjectArray<btVector3> omega,velocity;omega.resize(getNumLinks()+1);velocity.resize(getNumLinks()+1);compTreeLinkVelocities(&omega[0],&velocity[0]);return localDirToWorld(link,velocity[link+1]);}
++btVector3 btMultiBody::getLinkAngularVelocityWorld(int link) const {if(link<0)return getBaseOmega();btAlignedObjectArray<btVector3> omega,velocity;omega.resize(getNumLinks()+1);velocity.resize(getNumLinks()+1);compTreeLinkVelocities(&omega[0],&velocity[0]);return localDirToWorld(link,omega[link+1]);}
++btAlignedObjectArray<btScalar> btMultiBody::unitPointImpulseResponse(int link,const btVector3& point,const btVector3& direction){
++ btAlignedObjectArray<btScalar> scratchR,jacobian,result;
++ btAlignedObjectArray<btVector3> scratchV,origins;btAlignedObjectArray<btMatrix3x3> scratchM;btAlignedObjectArray<btQuaternion> rotations;
++ forwardKinematics(rotations,origins);
++ computeAccelerationsArticulatedBodyAlgorithmMultiDof(0,scratchR,scratchV,scratchM,false,false,false);
++ jacobian.resize(6+getNumDofs());result.resize(6+getNumDofs());
++ fillContactJacobianMultiDof(link,point,direction,&jacobian[0],scratchR,scratchV,scratchM);
++ calcAccelerationDeltasMultiDof(&jacobian[0],&result[0],scratchR,scratchV);return result;
++}
+diff --git a/src/BulletDynamics/Featherstone/btMultiBody.h b/src/BulletDynamics/Featherstone/btMultiBody.h
+index 345970d..df30487 100644
+--- a/src/BulletDynamics/Featherstone/btMultiBody.h
++++ b/src/BulletDynamics/Featherstone/btMultiBody.h
+@@ -637,6 +637,13 @@ public:
+ 		return m_hasSelfCollision;
+ 	}
+ 
++
++ void setJointArmature(int link,btScalar value){m_links[link].m_whJointArmature=value;}
++ void setLinkCollider(int link,btMultiBodyLinkCollider* collider){m_links[link].m_collider=collider;}
++ btTransform getLinkWorldTransform(int link) const;
++ btVector3 getLinkLinearVelocityWorld(int link) const;
++ btVector3 getLinkAngularVelocityWorld(int link) const;
++ btAlignedObjectArray<btScalar> unitPointImpulseResponse(int link,const btVector3& point,const btVector3& direction);
+ 	void finalizeMultiDof();
+ 
+ 	void useRK4Integration(bool use) { m_useRK4 = use; }
+diff --git a/src/BulletDynamics/Featherstone/btMultiBodyLink.h b/src/BulletDynamics/Featherstone/btMultiBodyLink.h
+index 5a14293..b033742 100644
+--- a/src/BulletDynamics/Featherstone/btMultiBodyLink.h
++++ b/src/BulletDynamics/Featherstone/btMultiBodyLink.h
+@@ -46,6 +46,7 @@ enum btMultiBodyLinkFlags
+ 
+ struct btMultibodyLink
+ {
++ btScalar m_whJointArmature=0;
+ 	BT_DECLARE_ALIGNED_ALLOCATOR();
+ 
+ 	btScalar m_mass;           // mass of link

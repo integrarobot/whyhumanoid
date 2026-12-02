@@ -1,6 +1,6 @@
-import {loadBullet,loadCollisionVertices,loadVisualMeshes} from './bullet-loader.js';
-import {createBulletWorld} from './bullet-runtime.js';
-import {compilePhysicalModel,origin,identity,compose,inverse,qrotate,scale,unit,point} from './bullet-math.js';
+import {loadBullet,loadCollisionVertices,loadVisualMeshes} from './bullet-loader.js?v=task-controllers-20261202';
+import {createBulletWorld} from './bullet-runtime.js?v=task-controllers-20261202';
+import {compilePhysicalModel,origin,identity,compose,inverse,qrotate,scale,unit,point} from './bullet-math.js?v=task-controllers-20261202';
 
 export function initializeBulletJointPose(manifest,positions={}) {
   return {...manifest,joints:manifest.joints.map((j)=>{

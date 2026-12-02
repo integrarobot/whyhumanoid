@@ -1,0 +1,2478 @@
+{
+  "schema": "physical-policy-v1",
+  "id": "nvidia-agile-h2-transfer",
+  "source": "https://huggingface.co/nvidia/agile_wbc_unitree_h2",
+  "commit": "222da1dfecdb708fb77a64096451ce162feec2da",
+  "sourceSha256": "c9f9f1d2e5460683967921ead8ed00d165bd1cde623b5efaa0b0ea4f327cfe06",
+  "sha256": "f84488ae83638353efdd455752862eb05dc35a907586183bd0067130fcac53c8",
+  "tensors": {
+    "_tensor_constant0": {
+      "offset": 0,
+      "shape": [],
+      "length": 1
+    },
+    "_tensor_constant4": {
+      "offset": 1,
+      "shape": [
+        1,
+        3
+      ],
+      "length": 3
+    },
+    "_tensor_constant9": {
+      "offset": 4,
+      "shape": [
+        1,
+        14
+      ],
+      "length": 14
+    },
+    "_tensor_constant12": {
+      "offset": 18,
+      "shape": [
+        1,
+        14
+      ],
+      "length": 14
+    },
+    "_tensor_constant13": {
+      "offset": 32,
+      "shape": [],
+      "length": 1
+    },
+    "_tensor_constant19": {
+      "offset": 33,
+      "shape": [
+        256,
+        255
+      ],
+      "length": 65280
+    },
+    "_tensor_constant20": {
+      "offset": 65313,
+      "shape": [
+        256
+      ],
+      "length": 256
+    },
+    "_tensor_constant21": {
+      "offset": 65569,
+      "shape": [
+        256,
+        256
+      ],
+      "length": 65536
+    },
+    "_tensor_constant22": {
+      "offset": 131105,
+      "shape": [
+        256
+      ],
+      "length": 256
+    },
+    "_tensor_constant23": {
+      "offset": 131361,
+      "shape": [
+        128,
+        256
+      ],
+      "length": 32768
+    },
+    "_tensor_constant24": {
+      "offset": 164129,
+      "shape": [
+        128
+      ],
+      "length": 128
+    },
+    "_tensor_constant25": {
+      "offset": 164257,
+      "shape": [
+        14,
+        128
+      ],
+      "length": 1792
+    },
+    "_tensor_constant26": {
+      "offset": 166049,
+      "shape": [
+        14
+      ],
+      "length": 14
+    },
+    "_tensor_constant28": {
+      "offset": 166063,
+      "shape": [
+        1,
+        14
+      ],
+      "length": 14
+    },
+    "_tensor_constant29": {
+      "offset": 166077,
+      "shape": [
+        1,
+        14
+      ],
+      "length": 14
+    },
+    "val_49": {
+      "offset": 166091,
+      "shape": [],
+      "length": 1
+    },
+    "val_227": {
+      "offset": 166092,
+      "shape": [],
+      "length": 1
+    },
+    "joint_pos_kp_gains": {
+      "offset": 166093,
+      "shape": [
+        1,
+        14
+      ],
+      "length": 14
+    },
+    "joint_pos_kd_gains": {
+      "offset": 166107,
+      "shape": [
+        1,
+        14
+      ],
+      "length": 14
+    }
+  },
+  "initial": {
+    "h_policy_actions_in": [
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "h_policy_base_ang_vel_in": [
+      [
+        [
+          -2.7435398397557265e-09,
+          -2.509841223741205e-09,
+          1.2049479192199897e-09
+        ]
+      ],
+      [
+        [
+          -2.7435398397557265e-09,
+          -2.509841223741205e-09,
+          1.2049479192199897e-09
+        ]
+      ],
+      [
+        [
+          -2.7435398397557265e-09,
+          -2.509841223741205e-09,
+          1.2049479192199897e-09
+        ]
+      ],
+      [
+        [
+          -2.7435398397557265e-09,
+          -2.509841223741205e-09,
+          1.2049479192199897e-09
+        ]
+      ],
+      [
+        [
+          -2.7435398397557265e-09,
+          -2.509841223741205e-09,
+          1.2049479192199897e-09
+        ]
+      ]
+    ],
+    "h_policy_controlled_joint_pos_in": [
+      [
+        [
+          -0.011338010430335999,
+          0.01215159147977829,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.05138801038265228,
+          -0.04628610610961914,
+          0.0,
+          0.0,
+          0.0028805136680603027,
+          -0.0006437301635742188
+        ]
+      ],
+      [
+        [
+          -0.011338010430335999,
+          0.01215159147977829,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.05138801038265228,
+          -0.04628610610961914,
+          0.0,
+          0.0,
+          0.0028805136680603027,
+          -0.0006437301635742188
+        ]
+      ],
+      [
+        [
+          -0.011338010430335999,
+          0.01215159147977829,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.05138801038265228,
+          -0.04628610610961914,
+          0.0,
+          0.0,
+          0.0028805136680603027,
+          -0.0006437301635742188
+        ]
+      ],
+      [
+        [
+          -0.011338010430335999,
+          0.01215159147977829,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.05138801038265228,
+          -0.04628610610961914,
+          0.0,
+          0.0,
+          0.0028805136680603027,
+          -0.0006437301635742188
+        ]
+      ],
+      [
+        [
+          -0.011338010430335999,
+          0.01215159147977829,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.05138801038265228,
+          -0.04628610610961914,
+          0.0,
+          0.0,
+          0.0028805136680603027,
+          -0.0006437301635742188
+        ]
+      ]
+    ],
+    "h_policy_controlled_joint_vel_in": [
+      [
+        [
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      ]
+    ],
+    "h_policy_projected_gravity_in": [
+      [
+        [
+          -0.06805190443992615,
+          0.013757821172475815,
+          -0.9975869059562683
+        ]
+      ],
+      [
+        [
+          -0.06805190443992615,
+          0.013757821172475815,
+          -0.9975869059562683
+        ]
+      ],
+      [
+        [
+          -0.06805190443992615,
+          0.013757821172475815,
+          -0.9975869059562683
+        ]
+      ],
+      [
+        [
+          -0.06805190443992615,
+          0.013757821172475815,
+          -0.9975869059562683
+        ]
+      ],
+      [
+        [
+          -0.06805190443992615,
+          0.013757821172475815,
+          -0.9975869059562683
+        ]
+      ]
+    ],
+    "h_policy_velocity_commands_in": [
+      [
+        [
+          -0.12039151787757874,
+          0.3535585403442383,
+          0.9108099937438965
+        ]
+      ],
+      [
+        [
+          -0.12039151787757874,
+          0.3535585403442383,
+          0.9108099937438965
+        ]
+      ],
+      [
+        [
+          -0.12039151787757874,
+          0.3535585403442383,
+          0.9108099937438965
+        ]
+      ],
+      [
+        [
+          -0.12039151787757874,
+          0.3535585403442383,
+          0.9108099937438965
+        ]
+      ],
+      [
+        [
+          -0.12039151787757874,
+          0.3535585403442383,
+          0.9108099937438965
+        ]
+      ]
+    ],
+    "last_action_in": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "nodes": [
+    {
+      "op": "Mul",
+      "inputs": [
+        "robot_root_ang_vel_b",
+        "_tensor_constant0"
+      ],
+      "outputs": [
+        "mul"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_base_ang_vel_in",
+        "val_28",
+        "val_36",
+        "val_28"
+      ],
+      "outputs": [
+        "val_4"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_base_ang_vel_in",
+        "val_36",
+        "val_6",
+        "val_28"
+      ],
+      "outputs": [
+        "val_7"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "val_7",
+        "val_4"
+      ],
+      "outputs": [
+        "roll"
+      ],
+      "attributes": {
+        "axis": 0
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "mul",
+        "val_10"
+      ],
+      "outputs": [
+        "view"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Unsqueeze",
+      "inputs": [
+        "view",
+        "val_20"
+      ],
+      "outputs": [
+        "val_21"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "ScatterND",
+      "inputs": [
+        "roll",
+        "val_18",
+        "val_21"
+      ],
+      "outputs": [
+        "h_policy_base_ang_vel_out"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "h_policy_base_ang_vel_out"
+      ],
+      "outputs": [
+        "transpose"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "robot_root_quat_w",
+        "val_28",
+        "val_32",
+        "val_36",
+        "val_36"
+      ],
+      "outputs": [
+        "slice_1"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "robot_root_quat_w",
+        "val_32",
+        "val_44",
+        "val_36",
+        "val_36"
+      ],
+      "outputs": [
+        "slice_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Split",
+      "inputs": [
+        "slice_1"
+      ],
+      "outputs": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "attributes": {
+        "num_outputs": 3,
+        "axis": -1
+      }
+    },
+    {
+      "op": "Split",
+      "inputs": [
+        "_tensor_constant4"
+      ],
+      "outputs": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "attributes": {
+        "num_outputs": 3,
+        "axis": -1
+      }
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a2",
+        "b3"
+      ],
+      "outputs": [
+        "tmp"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a3",
+        "b2"
+      ],
+      "outputs": [
+        "tmp_0"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "tmp",
+        "tmp_0"
+      ],
+      "outputs": [
+        "c1"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a3",
+        "b1"
+      ],
+      "outputs": [
+        "tmp_1"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a1",
+        "b3"
+      ],
+      "outputs": [
+        "tmp_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "tmp_1",
+        "tmp_2"
+      ],
+      "outputs": [
+        "c2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a1",
+        "b2"
+      ],
+      "outputs": [
+        "tmp_3"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a2",
+        "b1"
+      ],
+      "outputs": [
+        "tmp_4"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "tmp_3",
+        "tmp_4"
+      ],
+      "outputs": [
+        "c3"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "outputs": [
+        "cross"
+      ],
+      "attributes": {
+        "axis": -1
+      }
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "cross",
+        "val_49"
+      ],
+      "outputs": [
+        "mul_1"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "slice_2",
+        "mul_1"
+      ],
+      "outputs": [
+        "mul_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "_tensor_constant4",
+        "mul_2"
+      ],
+      "outputs": [
+        "sub"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Split",
+      "inputs": [
+        "mul_1"
+      ],
+      "outputs": [
+        "b1_2",
+        "b2_2",
+        "b3_2"
+      ],
+      "attributes": {
+        "num_outputs": 3,
+        "axis": -1
+      }
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a2",
+        "b3_2"
+      ],
+      "outputs": [
+        "tmp_5"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a3",
+        "b2_2"
+      ],
+      "outputs": [
+        "tmp_0_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "tmp_5",
+        "tmp_0_2"
+      ],
+      "outputs": [
+        "c1_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a3",
+        "b1_2"
+      ],
+      "outputs": [
+        "tmp_1_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a1",
+        "b3_2"
+      ],
+      "outputs": [
+        "tmp_2_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "tmp_1_2",
+        "tmp_2_2"
+      ],
+      "outputs": [
+        "c2_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a1",
+        "b2_2"
+      ],
+      "outputs": [
+        "tmp_3_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "a2",
+        "b1_2"
+      ],
+      "outputs": [
+        "tmp_4_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "tmp_3_2",
+        "tmp_4_2"
+      ],
+      "outputs": [
+        "c3_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "c1_2",
+        "c2_2",
+        "c3_2"
+      ],
+      "outputs": [
+        "cross_1"
+      ],
+      "attributes": {
+        "axis": -1
+      }
+    },
+    {
+      "op": "Add",
+      "inputs": [
+        "sub",
+        "cross_1"
+      ],
+      "outputs": [
+        "add"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_projected_gravity_in",
+        "val_28",
+        "val_36",
+        "val_28"
+      ],
+      "outputs": [
+        "val_54"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_projected_gravity_in",
+        "val_36",
+        "val_6",
+        "val_28"
+      ],
+      "outputs": [
+        "val_57"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "val_57",
+        "val_54"
+      ],
+      "outputs": [
+        "roll_1"
+      ],
+      "attributes": {
+        "axis": 0
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "add",
+        "val_10"
+      ],
+      "outputs": [
+        "view_1"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Unsqueeze",
+      "inputs": [
+        "view_1",
+        "val_20"
+      ],
+      "outputs": [
+        "val_71"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "ScatterND",
+      "inputs": [
+        "roll_1",
+        "val_18",
+        "val_71"
+      ],
+      "outputs": [
+        "h_policy_projected_gravity_out"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "h_policy_projected_gravity_out"
+      ],
+      "outputs": [
+        "transpose_1"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_velocity_commands_in",
+        "val_28",
+        "val_36",
+        "val_28"
+      ],
+      "outputs": [
+        "val_79"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_velocity_commands_in",
+        "val_36",
+        "val_6",
+        "val_28"
+      ],
+      "outputs": [
+        "val_82"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "val_82",
+        "val_79"
+      ],
+      "outputs": [
+        "roll_2"
+      ],
+      "attributes": {
+        "axis": 0
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "base_velocity",
+        "val_10"
+      ],
+      "outputs": [
+        "view_2"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Unsqueeze",
+      "inputs": [
+        "view_2",
+        "val_20"
+      ],
+      "outputs": [
+        "val_96"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "ScatterND",
+      "inputs": [
+        "roll_2",
+        "val_18",
+        "val_96"
+      ],
+      "outputs": [
+        "h_policy_velocity_commands_out"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "h_policy_velocity_commands_out"
+      ],
+      "outputs": [
+        "transpose_2"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "robot_joint_pos"
+      ],
+      "outputs": [
+        "val_100"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "op": "GatherND",
+      "inputs": [
+        "val_100",
+        "val_106"
+      ],
+      "outputs": [
+        "val_107"
+      ],
+      "attributes": {
+        "batch_dims": 0
+      }
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "val_107"
+      ],
+      "outputs": [
+        "index"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "index",
+        "_tensor_constant9"
+      ],
+      "outputs": [
+        "sub_1"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_controlled_joint_pos_in",
+        "val_28",
+        "val_36",
+        "val_28"
+      ],
+      "outputs": [
+        "val_112"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_controlled_joint_pos_in",
+        "val_36",
+        "val_114",
+        "val_28"
+      ],
+      "outputs": [
+        "val_115"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "val_115",
+        "val_112"
+      ],
+      "outputs": [
+        "roll_3"
+      ],
+      "attributes": {
+        "axis": 0
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "sub_1",
+        "val_10"
+      ],
+      "outputs": [
+        "view_3"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Unsqueeze",
+      "inputs": [
+        "view_3",
+        "val_20"
+      ],
+      "outputs": [
+        "val_129"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "ScatterND",
+      "inputs": [
+        "roll_3",
+        "val_18",
+        "val_129"
+      ],
+      "outputs": [
+        "h_policy_controlled_joint_pos_out"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "h_policy_controlled_joint_pos_out"
+      ],
+      "outputs": [
+        "transpose_3"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "robot_joint_vel"
+      ],
+      "outputs": [
+        "val_133"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "op": "GatherND",
+      "inputs": [
+        "val_133",
+        "val_106"
+      ],
+      "outputs": [
+        "val_139"
+      ],
+      "attributes": {
+        "batch_dims": 0
+      }
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "val_139"
+      ],
+      "outputs": [
+        "index_1"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "op": "Sub",
+      "inputs": [
+        "index_1",
+        "_tensor_constant12"
+      ],
+      "outputs": [
+        "sub_2"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "sub_2",
+        "_tensor_constant13"
+      ],
+      "outputs": [
+        "mul_3"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_controlled_joint_vel_in",
+        "val_28",
+        "val_36",
+        "val_28"
+      ],
+      "outputs": [
+        "val_144"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_controlled_joint_vel_in",
+        "val_36",
+        "val_114",
+        "val_28"
+      ],
+      "outputs": [
+        "val_147"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "val_147",
+        "val_144"
+      ],
+      "outputs": [
+        "roll_4"
+      ],
+      "attributes": {
+        "axis": 0
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "mul_3",
+        "val_10"
+      ],
+      "outputs": [
+        "view_4"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Unsqueeze",
+      "inputs": [
+        "view_4",
+        "val_20"
+      ],
+      "outputs": [
+        "val_161"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "ScatterND",
+      "inputs": [
+        "roll_4",
+        "val_18",
+        "val_161"
+      ],
+      "outputs": [
+        "h_policy_controlled_joint_vel_out"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "h_policy_controlled_joint_vel_out"
+      ],
+      "outputs": [
+        "transpose_4"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_actions_in",
+        "val_28",
+        "val_36",
+        "val_28"
+      ],
+      "outputs": [
+        "val_169"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Slice",
+      "inputs": [
+        "h_policy_actions_in",
+        "val_36",
+        "val_114",
+        "val_28"
+      ],
+      "outputs": [
+        "val_172"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "val_172",
+        "val_169"
+      ],
+      "outputs": [
+        "roll_5"
+      ],
+      "attributes": {
+        "axis": 0
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "last_action_in",
+        "val_10"
+      ],
+      "outputs": [
+        "view_5"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Unsqueeze",
+      "inputs": [
+        "view_5",
+        "val_20"
+      ],
+      "outputs": [
+        "val_186"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "ScatterND",
+      "inputs": [
+        "roll_5",
+        "val_18",
+        "val_186"
+      ],
+      "outputs": [
+        "h_policy_actions_out"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Transpose",
+      "inputs": [
+        "h_policy_actions_out"
+      ],
+      "outputs": [
+        "transpose_5"
+      ],
+      "attributes": {
+        "perm": [
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "transpose",
+        "val_193"
+      ],
+      "outputs": [
+        "view_6"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "transpose_1",
+        "val_193"
+      ],
+      "outputs": [
+        "view_7"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "transpose_2",
+        "val_193"
+      ],
+      "outputs": [
+        "view_8"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "transpose_3",
+        "val_193"
+      ],
+      "outputs": [
+        "view_9"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "transpose_4",
+        "val_193"
+      ],
+      "outputs": [
+        "view_10"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Reshape",
+      "inputs": [
+        "transpose_5",
+        "val_193"
+      ],
+      "outputs": [
+        "view_11"
+      ],
+      "attributes": {
+        "allowzero": 1
+      }
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        "view_6",
+        "view_7",
+        "view_8",
+        "view_9",
+        "view_10",
+        "view_11"
+      ],
+      "outputs": [
+        "cat"
+      ],
+      "attributes": {
+        "axis": -1
+      }
+    },
+    {
+      "op": "Gemm",
+      "inputs": [
+        "cat",
+        "_tensor_constant19",
+        "_tensor_constant20"
+      ],
+      "outputs": [
+        "linear"
+      ],
+      "attributes": {
+        "beta": 1.0,
+        "transB": 1,
+        "alpha": 1.0,
+        "transA": 0
+      }
+    },
+    {
+      "op": "Elu",
+      "inputs": [
+        "linear"
+      ],
+      "outputs": [
+        "val_218"
+      ],
+      "attributes": {
+        "alpha": 1.0
+      }
+    },
+    {
+      "op": "Gemm",
+      "inputs": [
+        "val_218",
+        "_tensor_constant21",
+        "_tensor_constant22"
+      ],
+      "outputs": [
+        "linear_1"
+      ],
+      "attributes": {
+        "beta": 1.0,
+        "transB": 1,
+        "alpha": 1.0,
+        "transA": 0
+      }
+    },
+    {
+      "op": "Elu",
+      "inputs": [
+        "linear_1"
+      ],
+      "outputs": [
+        "val_222"
+      ],
+      "attributes": {
+        "alpha": 1.0
+      }
+    },
+    {
+      "op": "Gemm",
+      "inputs": [
+        "val_222",
+        "_tensor_constant23",
+        "_tensor_constant24"
+      ],
+      "outputs": [
+        "linear_2"
+      ],
+      "attributes": {
+        "beta": 1.0,
+        "transB": 1,
+        "alpha": 1.0,
+        "transA": 0
+      }
+    },
+    {
+      "op": "Elu",
+      "inputs": [
+        "linear_2"
+      ],
+      "outputs": [
+        "val_226"
+      ],
+      "attributes": {
+        "alpha": 1.0
+      }
+    },
+    {
+      "op": "Gemm",
+      "inputs": [
+        "val_226",
+        "_tensor_constant25",
+        "_tensor_constant26"
+      ],
+      "outputs": [
+        "last_action_out"
+      ],
+      "attributes": {
+        "beta": 1.0,
+        "transB": 1,
+        "alpha": 1.0,
+        "transA": 0
+      }
+    },
+    {
+      "op": "Mul",
+      "inputs": [
+        "last_action_out",
+        "val_227"
+      ],
+      "outputs": [
+        "mul_4"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Add",
+      "inputs": [
+        "mul_4",
+        "_tensor_constant9"
+      ],
+      "outputs": [
+        "add_1"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Max",
+      "inputs": [
+        "add_1",
+        "_tensor_constant28"
+      ],
+      "outputs": [
+        "val_228"
+      ],
+      "attributes": {}
+    },
+    {
+      "op": "Min",
+      "inputs": [
+        "val_228",
+        "_tensor_constant29"
+      ],
+      "outputs": [
+        "joint_pos"
+      ],
+      "attributes": {}
+    }
+  ],
+  "config": {
+    "models": {
+      "Velocity-H2-History-v0": {
+        "inputs": [
+          {
+            "name": "robot_root_ang_vel_b",
+            "dtype": "float32",
+            "shape": [
+              1,
+              3
+            ],
+            "type": "tensor",
+            "kind": "state/body/angular_velocity",
+            "element_names": [
+              [
+                "x",
+                "y",
+                "z"
+              ]
+            ],
+            "isaaclab_connection": "state:robot:root_ang_vel_b"
+          },
+          {
+            "name": "h_policy_base_ang_vel_in",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              3
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "robot_root_quat_w",
+            "dtype": "float32",
+            "shape": [
+              1,
+              4
+            ],
+            "type": "tensor",
+            "kind": "state/body/rotation",
+            "element_names": [
+              [
+                "qx",
+                "qy",
+                "qz",
+                "qw"
+              ]
+            ],
+            "isaaclab_connection": "state:robot:root_quat_w"
+          },
+          {
+            "name": "h_policy_projected_gravity_in",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              3
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "base_velocity",
+            "dtype": "float32",
+            "shape": [
+              1,
+              3
+            ],
+            "type": "tensor",
+            "kind": "command/body/velocity",
+            "element_names": [
+              [
+                "lin_vel_x",
+                "lin_vel_y",
+                "ang_vel_z"
+              ]
+            ],
+            "isaaclab_connection": "command:base_velocity"
+          },
+          {
+            "name": "h_policy_velocity_commands_in",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              3
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "robot_joint_pos",
+            "dtype": "float32",
+            "shape": [
+              1,
+              31
+            ],
+            "type": "tensor",
+            "kind": "state/joint/position",
+            "element_names": [
+              [
+                "left_hip_pitch_joint",
+                "right_hip_pitch_joint",
+                "waist_yaw_joint",
+                "left_hip_roll_joint",
+                "right_hip_roll_joint",
+                "waist_roll_joint",
+                "left_hip_yaw_joint",
+                "right_hip_yaw_joint",
+                "waist_pitch_joint",
+                "left_knee_joint",
+                "right_knee_joint",
+                "head_pitch_joint",
+                "left_shoulder_pitch_joint",
+                "right_shoulder_pitch_joint",
+                "left_ankle_roll_joint",
+                "right_ankle_roll_joint",
+                "head_yaw_joint",
+                "left_shoulder_roll_joint",
+                "right_shoulder_roll_joint",
+                "left_ankle_pitch_joint",
+                "right_ankle_pitch_joint",
+                "left_shoulder_yaw_joint",
+                "right_shoulder_yaw_joint",
+                "left_elbow_joint",
+                "right_elbow_joint",
+                "left_wrist_roll_joint",
+                "right_wrist_roll_joint",
+                "left_wrist_pitch_joint",
+                "right_wrist_pitch_joint",
+                "left_wrist_yaw_joint",
+                "right_wrist_yaw_joint"
+              ]
+            ],
+            "isaaclab_connection": "state:robot:joint_pos"
+          },
+          {
+            "name": "h_policy_controlled_joint_pos_in",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              14
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "robot_joint_vel",
+            "dtype": "float32",
+            "shape": [
+              1,
+              31
+            ],
+            "type": "tensor",
+            "kind": "state/joint/velocity",
+            "element_names": [
+              [
+                "left_hip_pitch_joint",
+                "right_hip_pitch_joint",
+                "waist_yaw_joint",
+                "left_hip_roll_joint",
+                "right_hip_roll_joint",
+                "waist_roll_joint",
+                "left_hip_yaw_joint",
+                "right_hip_yaw_joint",
+                "waist_pitch_joint",
+                "left_knee_joint",
+                "right_knee_joint",
+                "head_pitch_joint",
+                "left_shoulder_pitch_joint",
+                "right_shoulder_pitch_joint",
+                "left_ankle_roll_joint",
+                "right_ankle_roll_joint",
+                "head_yaw_joint",
+                "left_shoulder_roll_joint",
+                "right_shoulder_roll_joint",
+                "left_ankle_pitch_joint",
+                "right_ankle_pitch_joint",
+                "left_shoulder_yaw_joint",
+                "right_shoulder_yaw_joint",
+                "left_elbow_joint",
+                "right_elbow_joint",
+                "left_wrist_roll_joint",
+                "right_wrist_roll_joint",
+                "left_wrist_pitch_joint",
+                "right_wrist_pitch_joint",
+                "left_wrist_yaw_joint",
+                "right_wrist_yaw_joint"
+              ]
+            ],
+            "isaaclab_connection": "state:robot:joint_vel"
+          },
+          {
+            "name": "h_policy_controlled_joint_vel_in",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              14
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "last_action_in",
+            "dtype": "float32",
+            "shape": [
+              1,
+              14
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "h_policy_actions_in",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              14
+            ],
+            "type": "tensor"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "joint_pos",
+            "dtype": "float32",
+            "shape": [
+              1,
+              14
+            ],
+            "type": "tensor",
+            "kind": "target/joint/position",
+            "element_names": [
+              [
+                "left_hip_pitch_joint",
+                "right_hip_pitch_joint",
+                "left_hip_roll_joint",
+                "right_hip_roll_joint",
+                "waist_roll_joint",
+                "left_hip_yaw_joint",
+                "right_hip_yaw_joint",
+                "waist_pitch_joint",
+                "left_knee_joint",
+                "right_knee_joint",
+                "left_ankle_roll_joint",
+                "right_ankle_roll_joint",
+                "left_ankle_pitch_joint",
+                "right_ankle_pitch_joint"
+              ]
+            ],
+            "isaaclab_connection": "write:robot:set_joint_position_target_index"
+          },
+          {
+            "name": "h_policy_base_ang_vel_out",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              3
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "h_policy_projected_gravity_out",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              3
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "h_policy_velocity_commands_out",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              3
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "h_policy_controlled_joint_pos_out",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              14
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "h_policy_controlled_joint_vel_out",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              14
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "last_action_out",
+            "dtype": "float32",
+            "shape": [
+              1,
+              14
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "h_policy_actions_out",
+            "dtype": "float32",
+            "shape": [
+              5,
+              1,
+              14
+            ],
+            "type": "tensor"
+          },
+          {
+            "name": "joint_pos_kp_gains",
+            "dtype": "float32",
+            "shape": [
+              1,
+              14
+            ],
+            "type": "tensor",
+            "kind": "kp",
+            "element_names": [
+              [
+                "left_hip_pitch_joint",
+                "right_hip_pitch_joint",
+                "left_hip_roll_joint",
+                "right_hip_roll_joint",
+                "waist_roll_joint",
+                "left_hip_yaw_joint",
+                "right_hip_yaw_joint",
+                "waist_pitch_joint",
+                "left_knee_joint",
+                "right_knee_joint",
+                "left_ankle_roll_joint",
+                "right_ankle_roll_joint",
+                "left_ankle_pitch_joint",
+                "right_ankle_pitch_joint"
+              ]
+            ],
+            "isaaclab_connection": "write:robot:write_joint_stiffness_to_sim_index"
+          },
+          {
+            "name": "joint_pos_kd_gains",
+            "dtype": "float32",
+            "shape": [
+              1,
+              14
+            ],
+            "type": "tensor",
+            "kind": "kd",
+            "element_names": [
+              [
+                "left_hip_pitch_joint",
+                "right_hip_pitch_joint",
+                "left_hip_roll_joint",
+                "right_hip_roll_joint",
+                "waist_roll_joint",
+                "left_hip_yaw_joint",
+                "right_hip_yaw_joint",
+                "waist_pitch_joint",
+                "left_knee_joint",
+                "right_knee_joint",
+                "left_ankle_roll_joint",
+                "right_ankle_roll_joint",
+                "left_ankle_pitch_joint",
+                "right_ankle_pitch_joint"
+              ]
+            ],
+            "isaaclab_connection": "write:robot:write_joint_damping_to_sim_index"
+          }
+        ],
+        "parameters": {
+          "model_path": "agile_velocity.onnx",
+          "md5sum": "9a840af95381a8751f096eb440e28d0e",
+          "sha256sum": "c9f9f1d2e5460683967921ead8ed00d165bd1cde623b5efaa0b0ea4f327cfe06",
+          "backend": "onnx",
+          "opset_version": 20
+        }
+      }
+    },
+    "pipeline": {
+      "data_flow": {},
+      "feedback_flow": {
+        "Velocity-H2-History-v0/h_policy_actions_out": [
+          "Velocity-H2-History-v0/h_policy_actions_in"
+        ],
+        "Velocity-H2-History-v0/h_policy_base_ang_vel_out": [
+          "Velocity-H2-History-v0/h_policy_base_ang_vel_in"
+        ],
+        "Velocity-H2-History-v0/h_policy_controlled_joint_pos_out": [
+          "Velocity-H2-History-v0/h_policy_controlled_joint_pos_in"
+        ],
+        "Velocity-H2-History-v0/h_policy_controlled_joint_vel_out": [
+          "Velocity-H2-History-v0/h_policy_controlled_joint_vel_in"
+        ],
+        "Velocity-H2-History-v0/h_policy_projected_gravity_out": [
+          "Velocity-H2-History-v0/h_policy_projected_gravity_in"
+        ],
+        "Velocity-H2-History-v0/h_policy_velocity_commands_out": [
+          "Velocity-H2-History-v0/h_policy_velocity_commands_in"
+        ],
+        "Velocity-H2-History-v0/last_action_out": [
+          "Velocity-H2-History-v0/last_action_in"
+        ]
+      },
+      "initial_values": "agile_velocity_initial_values.safetensors",
+      "inputs": {
+        "Velocity-H2-History-v0": [
+          "robot_root_ang_vel_b",
+          "robot_root_quat_w",
+          "base_velocity",
+          "robot_joint_pos",
+          "robot_joint_vel"
+        ]
+      },
+      "outputs": {
+        "Velocity-H2-History-v0": [
+          "joint_pos",
+          "joint_pos_kp_gains",
+          "joint_pos_kd_gains"
+        ]
+      },
+      "configs": {
+        "frequency": 50.0
+      }
+    },
+    "system information": {
+      "cuda version": "12.8",
+      "leapp config version": "1.1",
+      "leapp version": "0.5.2",
+      "os": "Ubuntu 24.04",
+      "python version": "3.12.12",
+      "torch version": "2.11.0+cu128"
+    },
+    "agile": {
+      "articulations": {
+        "robot": {
+          "joint_names": [
+            "left_hip_pitch_joint",
+            "right_hip_pitch_joint",
+            "waist_yaw_joint",
+            "left_hip_roll_joint",
+            "right_hip_roll_joint",
+            "waist_roll_joint",
+            "left_hip_yaw_joint",
+            "right_hip_yaw_joint",
+            "waist_pitch_joint",
+            "left_knee_joint",
+            "right_knee_joint",
+            "head_pitch_joint",
+            "left_shoulder_pitch_joint",
+            "right_shoulder_pitch_joint",
+            "left_ankle_roll_joint",
+            "right_ankle_roll_joint",
+            "head_yaw_joint",
+            "left_shoulder_roll_joint",
+            "right_shoulder_roll_joint",
+            "left_ankle_pitch_joint",
+            "right_ankle_pitch_joint",
+            "left_shoulder_yaw_joint",
+            "right_shoulder_yaw_joint",
+            "left_elbow_joint",
+            "right_elbow_joint",
+            "left_wrist_roll_joint",
+            "right_wrist_roll_joint",
+            "left_wrist_pitch_joint",
+            "right_wrist_pitch_joint",
+            "left_wrist_yaw_joint",
+            "right_wrist_yaw_joint"
+          ],
+          "default_joint_pos": [
+            -0.10000000149011612,
+            -0.10000000149011612,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.30000001192092896,
+            0.30000001192092896,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.20000000298023224,
+            -0.20000000298023224,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "default_joint_stiffness": [
+            200.0,
+            200.0,
+            300.0,
+            200.0,
+            200.0,
+            300.0,
+            200.0,
+            200.0,
+            300.0,
+            300.0,
+            300.0,
+            100.0,
+            90.0,
+            90.0,
+            20.0,
+            20.0,
+            100.0,
+            60.0,
+            60.0,
+            40.0,
+            40.0,
+            20.0,
+            20.0,
+            60.0,
+            60.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "default_joint_damping": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            8.0,
+            8.0,
+            5.0,
+            2.0,
+            2.0,
+            0.5,
+            0.5,
+            5.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.4000000059604645,
+            0.4000000059604645,
+            1.0,
+            1.0,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224
+          ]
+        }
+      }
+    }
+  },
+  "constants": {
+    "val_6": [
+      15
+    ],
+    "val_10": [
+      -1
+    ],
+    "val_18": [
+      [
+        -1
+      ]
+    ],
+    "val_28": [
+      0
+    ],
+    "val_32": [
+      3
+    ],
+    "val_36": [
+      1
+    ],
+    "val_44": [
+      4
+    ],
+    "val_106": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ],
+      [
+        19
+      ],
+      [
+        20
+      ]
+    ],
+    "val_114": [
+      70
+    ],
+    "val_193": [
+      1,
+      -1
+    ],
+    "val_20": [
+      0,
+      1
+    ]
+  }
+}

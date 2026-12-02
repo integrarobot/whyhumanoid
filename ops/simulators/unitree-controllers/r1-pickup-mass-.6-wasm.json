@@ -1,0 +1,72 @@
+{
+  "robot": "r1",
+  "task": "pickup",
+  "passed": false,
+  "heldOver30cmS": 0,
+  "approachTravelM": 0.8791641357956175,
+  "timestep": 0.001,
+  "steps": 20000,
+  "time": 20.00000000000146,
+  "bodyTravel": 0.8479354035062266,
+  "objectFinal": {
+    "position": [
+      1.1620431066877854,
+      -0.45129678957160624,
+      0.08994286659620808
+    ],
+    "quaternionXyzw": [
+      -2.5232356516602423e-11,
+      -2.335019252355317e-11,
+      0.018530674072910293,
+      0.9998282923174373
+    ],
+    "speed": 1.838786342367368e-10,
+    "massKg": 0.6,
+    "travelM": 0.07276815675779878,
+    "liftM": -0.005057133403791922
+  },
+  "objectTiltDeg": 0,
+  "handContactObserved": true,
+  "maxMotorEffortRatio": 1,
+  "summary": {
+    "maximumLiftM": 0,
+    "maximumObjectTravelM": 0.07287413408023725,
+    "maximumGripForceN": 86.29617950540776,
+    "maximumGripTorqueNm": 4.132376990853755,
+    "fallAtS": null,
+    "objectContactBodies": [
+      "world",
+      "right_wrist_roll_link"
+    ],
+    "floorContactBodies": [
+      "left_ankle_roll_link",
+      "right_ankle_roll_link",
+      "task_object"
+    ],
+    "initialObjectPosition": [
+      1.1120990378352595,
+      -0.39837425538831406,
+      0.095
+    ],
+    "initialRobotPosition": [
+      0,
+      0,
+      0.7351855479955944
+    ],
+    "grasp": {
+      "engaged": false,
+      "contactAtS": 8.71500000000061,
+      "contactPoint": [
+        1.201852740146904,
+        -0.3363148637312765,
+        0.11065513584081996
+      ],
+      "forceN": 0,
+      "torqueNm": 0,
+      "maximumForceN": 86.29617950540776,
+      "maximumTorqueNm": 4.132376990853755
+    },
+    "velocityRatingExceeded": []
+  },
+  "wallS": 7.489185750000001
+}

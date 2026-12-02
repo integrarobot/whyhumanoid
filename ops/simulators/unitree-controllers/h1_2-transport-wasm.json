@@ -1,0 +1,140 @@
+{
+  "robot": "h1_2",
+  "task": "transport",
+  "timestep": 0.001,
+  "steps": 8000,
+  "time": 8.000000000001005,
+  "bodyTravel": 2.3125167366436203,
+  "objectFinal": {
+    "position": [
+      2.3088056472084526,
+      -0.38478936773184674,
+      0.36021336792396164
+    ],
+    "quaternionXyzw": [
+      -0.0031465138048198437,
+      0.00025578501581737596,
+      -0.0701021489897143,
+      0.997534822816691
+    ],
+    "speed": 0.393308314914757,
+    "massKg": 2,
+    "travelM": 2.7138134737055646,
+    "liftM": 0.00021336792396164928
+  },
+  "objectTiltDeg": 0.36175392199995404,
+  "handContactObserved": false,
+  "maxMotorEffortRatio": 1,
+  "summary": {
+    "maximumLiftM": 0.01706981061933549,
+    "maximumObjectTravelM": 2.7138134737055646,
+    "maximumGripForceN": 6.55222016088822,
+    "maximumGripTorqueNm": null,
+    "fallAtS": null,
+    "objectContactBodies": [
+      "world"
+    ],
+    "floorContactBodies": [
+      "task_wheel_b0",
+      "task_wheel_b1",
+      "task_wheel_f0",
+      "task_wheel_f1",
+      "left_ankle_roll_link",
+      "right_ankle_roll_link"
+    ],
+    "initialObjectPosition": [
+      -0.4,
+      -0.22,
+      0.36
+    ],
+    "initialRobotPosition": [
+      0,
+      0,
+      1.018117544307392
+    ],
+    "grasp": null,
+    "velocityRatingExceeded": [
+      {
+        "name": "left_ankle_pitch_joint",
+        "maximumRadS": 16.24307732065216,
+        "sourceRatingRadS": 9
+      },
+      {
+        "name": "left_ankle_roll_joint",
+        "maximumRadS": 34.894239266400255,
+        "sourceRatingRadS": 9
+      },
+      {
+        "name": "right_ankle_pitch_joint",
+        "maximumRadS": 17.217939895315503,
+        "sourceRatingRadS": 9
+      },
+      {
+        "name": "right_ankle_roll_joint",
+        "maximumRadS": 34.95346711255358,
+        "sourceRatingRadS": 9
+      },
+      {
+        "name": "L_thumb_proximal_yaw_joint",
+        "maximumRadS": 58.676226373990346,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_thumb_proximal_pitch_joint",
+        "maximumRadS": 3.273623413393654,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_index_proximal_joint",
+        "maximumRadS": 17.251146337369697,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_middle_proximal_joint",
+        "maximumRadS": 8.070120005273342,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_ring_proximal_joint",
+        "maximumRadS": 6.850716680892996,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "L_pinky_proximal_joint",
+        "maximumRadS": 13.57276801195638,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_thumb_proximal_yaw_joint",
+        "maximumRadS": 53.04652937870411,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_thumb_proximal_pitch_joint",
+        "maximumRadS": 4.04191877157926,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_index_proximal_joint",
+        "maximumRadS": 13.441335602961654,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_middle_proximal_joint",
+        "maximumRadS": 7.26170192791932,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_ring_proximal_joint",
+        "maximumRadS": 6.166589870614605,
+        "sourceRatingRadS": 0.5
+      },
+      {
+        "name": "R_pinky_proximal_joint",
+        "maximumRadS": 13.783580691657834,
+        "sourceRatingRadS": 0.5
+      }
+    ]
+  },
+  "wallS": 4.288626042
+}

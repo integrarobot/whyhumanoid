@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {createG1BulletWorld} from '../../../simulators/assets/physical-g1-bullet.js';
+import {createG1World} from '../../../simulators/assets/physical-g1.js';
+const root=new URL('../../../',import.meta.url),require=createRequire(import.meta.url);
+const {loadTaskBullet}=await import('../../../simulators/assets/physical-engines/bullet-loader.js');
+const A=process.env.WH_BULLET_BUILD?await require(`${process.env.WH_BULLET_BUILD}/ammo.wasm.js`)({wasmBinary:readFileSync(`${process.env.WH_BULLET_BUILD}/ammo.wasm.wasm`)}):await loadTaskBullet();
+if(process.env.WH_BULLET_BUILD)A.WH_BUILD={id:'bullet-ammo',name:'Bullet / Ammo.js articulated study build',commit:A.btMultiBody?.prototype?.finalizeMultiDof?'d3afe76132fc76b0f9b2359cbaef47a3766e7fbb':'c8779e60159d428f11ff1eb553dc9b6b6e2d317a',version:A.btMultiBody?.prototype?.finalizeMultiDof?'Bullet 3.27 + source scalar armature':'Ammo bundled Bullet 2.82 + study patches',bindingCommit:'c8779e60159d428f11ff1eb553dc9b6b6e2d317a',precision:'float64',runtime:'locally built WebAssembly',path:process.env.WH_BULLET_BUILD};
+const fetchAsset=async(url)=>{const u=new URL(url,'https://local.invalid');return new Response(readFileSync(u.protocol==='file:'?u:new URL(u.pathname.slice(1),root)));};
+const [mode='transport',settingsJSON='{}',durationString='1']=process.argv.slice(2),settings={mass:mode==='pickup'?.6:2,...JSON.parse(settingsJSON.startsWith('@')?readFileSync(settingsJSON.slice(1),'utf8'):settingsJSON)},duration=Number(durationString);
+const world=await createG1BulletWorld({ammo:A,mode,settings,fetchAsset});
+try{let frame=world.snapshot(),peak=0;for(let i=0;i<Math.ceil(duration/world.timestep);i++){frame=world.step();for(const j of frame.joints){if(![j.position,j.velocity,j.torque].every(Number.isFinite))throw new Error(`Nonfinite joint ${j.name}`);if(Math.abs(j.torque)>(j.effortLimit??Infinity)+1e-8)throw new Error(`Source effort exceeded ${j.name}`);}const velocities=frame.joints.map(j=>({name:j.name,q:j.position,dq:j.velocity,tau:j.torque})).sort((a,b)=>Math.abs(b.dq)-Math.abs(a.dq));peak=Math.max(peak,Math.abs(velocities[0].dq));if(i<5||i%50===49)console.log(JSON.stringify({time:frame.time,root:frame.robot,object:frame.object,control:frame.control,top:velocities.slice(0,5),contacts:frame.contactDetails.slice(0,16),summary:frame.summary}));if(frame.summary.fallAtS!==null&&frame.time>frame.summary.fallAtS+.15)break;}console.log(JSON.stringify({final:true,settings,summary:frame.summary,peakJointVelocity:peak,root:frame.robot,object:frame.object,control:frame.control,metadata:world.metadata,solverStats:world.native.getSolverStats()}));}finally{world.dispose();}

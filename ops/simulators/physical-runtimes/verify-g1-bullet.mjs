@@ -1,14 +1,12 @@
 // Independent cross-engine initial-observation and real Bullet rollout checks.
-// This does not require the transferred policy to succeed in another solver.
+// Full finite-duration task outcomes are checked by check-g1-task.mjs; these isolate observations and motor limits.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createRequire} from 'node:module';
-import {fileURLToPath} from 'node:url';
 import {createG1World} from '../../../simulators/assets/physical-g1.js';
 import {createG1BulletWorld} from '../../../simulators/assets/physical-g1-bullet.js';
 const root=new URL('../../../',import.meta.url),file=(p)=>readFileSync(new URL(p,root));
-const require=createRequire(import.meta.url),A=await require(fileURLToPath(new URL('simulators/assets/vendor/ammo/ammo.wasm.js',root)))({wasmBinary:file('simulators/assets/vendor/ammo/ammo.wasm.wasm')});
+const {loadTaskBullet}=await import('../../../simulators/assets/physical-engines/bullet-loader.js');const A=await loadTaskBullet();
 const fetchAsset=async(url)=>{const u=new URL(url,'https://local.invalid');return new Response(readFileSync(u.protocol==='file:'?u:new URL(u.pathname.slice(1),root)));};
 for(const mode of ['transport','pickup'])test(`G1 ${mode}: initial policy observations agree and subsequent measurements come from real Bullet`,async()=>{
   const options={mode,settings:{mass:mode==='pickup'?.6:2,friction:.6,speed:.35,gripForce:80},fetchAsset};
@@ -38,6 +36,11 @@ for(const mode of ['transport','pickup'])test(`G1 ${mode}: initial policy observ
     assert.ok(Math.abs(last.time-.5)<1e-9);assert.ok(seenContacts,'Native contacts are generated during the rollout.');
     assert.ok(Math.hypot(...last.robot.basePosition.map((v,i)=>v-start[i]))>.005,'The root evolves under native dynamics.');
     assert.ok(bullet.controller.lastObservation.every(Number.isFinite));
-    assert.match(bullet.metadata.transfer,/not for this maximal-coordinate Bullet conversion/u);
+    assert.match(bullet.metadata.transfer,/not for this Bullet contact/u);
   }finally{bullet?.dispose();mujoco.dispose();}
+});
+test('source rotor inertia keeps torque feedback stable at the declared 1 ms native step',async()=>{
+  const world=await createG1BulletWorld({mode:'transport',settings:{mass:2},fetchAsset,ammo:A});
+  try{let peak=0;assert.equal(world.timestep,.001);assert.match(world.engine.formulation,/Featherstone/);assert.ok(world.manifest.joints.filter(j=>j.type!=='fixed').every(j=>j.dynamics.armature===.01));assert.ok(!world.metadata.conversionGaps.some(g=>g.kind==='armature-not-mapped'));for(let i=0;i<50;i++){const f=world.step();for(const j of f.joints){peak=Math.max(peak,Math.abs(j.velocity));assert.ok(Math.abs(j.torque)<=j.effortLimit+1e-9);}}assert.ok(peak<10,`Source armature removes the previous >100 rad/s numerical explosion; measured ${peak}`);}
+  finally{world.dispose();}
 });

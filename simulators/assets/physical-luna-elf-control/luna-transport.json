@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "limx_luna",
+  "task": "transport",
+  "source": {
+    "url": "https://github.com/limxdynamics/luna-description/blob/e49a9a800409411a956cee4afbed82346061e7cf/HU_L04_description/urdf/HU_L04_01.urdf",
+    "revision": "e49a9a800409411a956cee4afbed82346061e7cf",
+    "urdfSha256": "057869168668a0bfd53465e0b38507e2abfc8383a89f4811e6af7c8b2914447e",
+    "variant": "27 moving joints, HU_L04_01 serial URDF; parallel linkages are present only in the separate upstream MJCF",
+    "license": "Apache-2.0"
+  },
+  "method": "Experimental NVIDIA Agile H2 velocity policy transferred to the27-source-joint Luna model. Only motor torques are applied; the source free base and suitcase remain integrated.",
+  "policy": {
+    "descriptor": "../physical-unitree-control/h2-agile.json",
+    "source": "https://huggingface.co/nvidia/agile_wbc_unitree_h2",
+    "sourceRevision": "222da1dfecdb708fb77a64096451ce162feec2da",
+    "gainScale": 1.1,
+    "actionScale": 1,
+    "commandVelocity": 0.6,
+    "periodSeconds": 0.02,
+    "hipAxisMapping": {
+      "pitchProjection": 0.86602655,
+      "leftPitchYawComponent": -0.5,
+      "rightPitchYawComponent": 0.5
+    },
+    "absentPolicyInputs": "Wrist roll and pitch inputs are zero; these do not create physical joints or bodies.",
+    "hipMappingKind": "empirical-pitch-yaw-mixture",
+    "coordinateProfile": "Checked experimental observation/target mixture. The pitch/yaw coefficients are transfer parameters, not an exact source-coordinate conversion. Both robots have oblique 30-degree hip-pitch axes in their world joint frames."
+  },
+  "initialJointTargets": {
+    "left_hip_pitch_joint": -0.11546990273002153,
+    "right_hip_pitch_joint": -0.11546990273002153,
+    "waist_yaw_joint": 0,
+    "left_hip_roll_joint": 0,
+    "right_hip_roll_joint": 0,
+    "waist_roll_joint": 0,
+    "left_hip_yaw_joint": -0.057734951365010764,
+    "right_hip_yaw_joint": 0.057734951365010764,
+    "waist_pitch_joint": 0,
+    "left_knee_joint": 0.30000001192092896,
+    "right_knee_joint": 0.30000001192092896,
+    "head_pitch_joint": 0,
+    "left_shoulder_pitch_joint": 0,
+    "right_shoulder_pitch_joint": 0,
+    "left_ankle_roll_joint": 0,
+    "right_ankle_roll_joint": 0,
+    "head_yaw_joint": 0,
+    "left_shoulder_roll_joint": 0,
+    "right_shoulder_roll_joint": 0,
+    "left_ankle_pitch_joint": -0.20000000298023224,
+    "right_ankle_pitch_joint": -0.20000000298023224,
+    "left_shoulder_yaw_joint": 0,
+    "right_shoulder_yaw_joint": 0,
+    "left_elbow_joint": 0,
+    "right_elbow_joint": 0,
+    "left_wrist_yaw_joint": 0,
+    "right_wrist_yaw_joint": 0
+  },
+  "handBody": "right_wrist_yaw_link",
+  "handPoint": [
+    0,
+    0,
+    -0.121
+  ],
+  "object": {
+    "initialPosition": [
+      -0.55,
+      -0.3,
+      0.36
+    ],
+    "massKg": 2,
+    "shape": "Source task suitcase with four free rolling wheels"
+  },
+  "grip": {
+    "kind": "explicit-ideal-compliant-handle",
+    "stiffnessNPerM": 20,
+    "dampingNsPerM": 2,
+    "restLengthM": 0.5,
+    "releaseForceN": 80,
+    "fingersSimulated": false
+  },
+  "timing": {
+    "duration": 16
+  },
+  "nativeEvidence": {
+    "durationSeconds": 15.999999999996572,
+    "objectTravel": [
+      3.141841375714736,
+      -0.2686385866102096,
+      -9.362663789480585e-05
+    ],
+    "robotTravel": [
+      2.773334735006715,
+      -0.8839539599064177,
+      -0.11810634458685232
+    ],
+    "objectTiltDeg": 0.0016991268922985868,
+    "fallAtS": null,
+    "maximumHandleForceN": 4.041438745866111,
+    "scope": "Native MuJoCo4.0.1,1ms step,2kg case,.8floorfriction. Transferred policy success in this fixture is not a hardware or general robustness claim.",
+    "configurationGainScale": 0.9
+  },
+  "wasmEvidence": {
+    "engine": "MuJoCo4.0.1 WebAssembly",
+    "durationSeconds": 16,
+    "configurationGainScale": 1.1,
+    "commandVelocity": 0.6,
+    "objectTravel": [
+      1.7136726475261335,
+      0.44360985727168945,
+      -9.296389523166804e-05
+    ],
+    "finalObjectTiltDeg": 0.0011409106006362842,
+    "maximumObjectTiltDeg": 21.83567441594727,
+    "fallAtS": null,
+    "handleConnected": true,
+    "maximumHandleForceN": 7.140690400534284,
+    "scope": "Checked fixture. Nearby commands and gains can fail; this is not a robust hardware controller."
+  }
+}

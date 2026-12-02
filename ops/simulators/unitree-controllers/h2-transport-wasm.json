@@ -1,0 +1,58 @@
+{
+  "robot": "unitree_h2",
+  "task": "transport",
+  "settings": {
+    "mass": 2,
+    "friction": 0.8,
+    "speed": 0.5,
+    "gripForce": 80
+  },
+  "time": 8.000000000001005,
+  "bodyTravelM": 2.2571279113432174,
+  "objectTiltDeg": 18.72151491357332,
+  "objectFinal": {
+    "position": [
+      2.102565048159925,
+      -0.2837977246790961,
+      0.3995034592625546
+    ],
+    "quaternionXyzw": [
+      -0.15958064833812663,
+      0.03145007560442905,
+      -0.08151519628641801,
+      0.9833108268471605
+    ],
+    "speed": 0.17715376234452895,
+    "massKg": 2,
+    "travelM": 2.503378111661504,
+    "liftM": 0.03950345926255461
+  },
+  "handContactObserved": false,
+  "maximumTorqueNm": 172.8203248360849,
+  "summary": {
+    "maximumLiftM": 0.18200827689876553,
+    "maximumObjectTravelM": 2.5036119635210836,
+    "maximumGripForceN": 23.060506909055228,
+    "fallAtS": null,
+    "objectContactBodies": [
+      "right_knee_link",
+      "right_ankle_pitch_link",
+      "pelvis",
+      "right_hip_roll_link",
+      "left_hip_roll_link",
+      "right_hip_yaw_link"
+    ],
+    "initialObjectPosition": [
+      -0.4,
+      -0.22,
+      0.36
+    ],
+    "initialRobotPosition": [
+      0,
+      0,
+      1.034581651716341
+    ],
+    "contactGraspAtS": null
+  },
+  "wallS": 1.412302
+}

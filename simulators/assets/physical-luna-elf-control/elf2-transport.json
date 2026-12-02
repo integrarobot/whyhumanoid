@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "bxi_elf2",
+  "source": {
+    "url": "https://github.com/bxirobotics/robot_models/blob/a190d0f428b30ab92fa578f60085003691e3053d/elf2_dof25/urdf/elf2_dof25.urdf",
+    "revision": "a190d0f428b30ab92fa578f60085003691e3053d",
+    "urdfSha256": "d7a04ca245b606bba8c11dbe726aaeeaa692924663e7d135eefb3f3af9fb8bb9",
+    "variant": "25 moving joints, elf2_dof25 URDF",
+    "license": "Apache-2.0"
+  },
+  "handBody": "r_elb_z_link",
+  "endEffector": "Source forearm-end collision cylinder; no finger or gripper actuator is present.",
+  "collisionProfile": {
+    "exclude": [
+      [
+        "l_hip_z_link",
+        "l_hip_y_link"
+      ],
+      [
+        "r_hip_z_link",
+        "r_hip_y_link"
+      ],
+      [
+        "waist_z_link",
+        "waist_y_link"
+      ]
+    ],
+    "reason": "These convex assembly hulls penetrate by24\u201330mm in nominal source URDF configuration. The matching manufacturer MJCF disables contact on the hip and waist gimbal shells. This explicit conversion profile excludes only these three internal pairs and retains every source shape for external contact.",
+    "sourceUrl": "https://github.com/bxirobotics/robot_descriptions/blob/a190d0f428b30ab92fa578f60085003691e3053d/elf2_dof25/xml/elf2_dof25.xml",
+    "sourceSha256": "dfcf6d56905b5ab3342f170ba573ceae7faf7972ac1dc1de0b21e49e2ad36dd0",
+    "scope": "A documented simulation contact-filter conversion, not measured hardware collision calibration."
+  },
+  "task": "transport",
+  "method": "Experimental R1 walking policy with exact SO(3) hip-coordinate retargeting and a source-geometry elbow zero offset. Bounded mass-matrix stable PD applies only actual Elf2 motor torques; no source inertial parameter is changed.",
+  "policy": {
+    "kind": "r1-retarget",
+    "source": {
+      "url": "https://github.com/spacemit-robotics/humanoid_unitree_r1",
+      "policyUrl": "https://archive.spacemit.com/spacemit-ai/model_zoo/rl/humanoid_unitree_r1/motion/policy.onnx",
+      "license": "Apache-2.0",
+      "licenseScope": "Repository LICENSE/NOTICE; repository declares bundled policy resources and download script. External policy archive has no separate per-file licence.",
+      "source": "unitree_rl_mjlab exported 2026-03-20_14-29-13",
+      "repositoryCommit": "4c03fd3f8588699ca065aa0ae9f640667b190ec4",
+      "licenceBasis": "Apache-2.0 component describes bundled policy resources and publishes this exact archive URL; NOTICE credits unitree_rl_mjlab. No separate per-policy licence or restriction was found."
+    },
+    "descriptor": "../physical-unitree-control/r1-walk.json",
+    "gainScale": 1.5,
+    "commandVelocity": 0.4,
+    "periodSeconds": 0.02,
+    "hipPitchAxisDegrees": {
+      "left": -25,
+      "right": 25
+    },
+    "elbowOffsetRad": -1.4668577474882307,
+    "absentPolicyInputs": "Orthogonal source wrist-roll observations remain at their0reference; Elf2 forearm-yaw motors and the extra waist-pitch motor are independently held at0, with source caps."
+  },
+  "initialJointTargets": {
+    "l_hip_z_joint": 0.042204029964254104,
+    "l_hip_x_joint": -0.0019135168814929937,
+    "l_hip_y_joint": -0.09060387985134077,
+    "l_knee_y_joint": 0.3,
+    "l_ankle_y_joint": -0.2,
+    "l_ankle_x_joint": 0.0,
+    "r_hip_z_joint": -0.042204029964254104,
+    "r_hip_x_joint": 0.0019135168814929937,
+    "r_hip_y_joint": -0.09060387985134077,
+    "r_knee_y_joint": 0.3,
+    "r_ankle_y_joint": -0.2,
+    "r_ankle_x_joint": 0.0,
+    "waist_z_joint": 0.0,
+    "waist_x_joint": 0.0,
+    "waist_y_joint": 0,
+    "l_shld_y_joint": 0.35,
+    "l_shld_x_joint": 0.18,
+    "l_shld_z_joint": 0.0,
+    "l_elb_y_joint": -0.5968577474882307,
+    "l_elb_z_joint": 0,
+    "r_shld_y_joint": 0.35,
+    "r_shld_x_joint": -0.18,
+    "r_shld_z_joint": 0.0,
+    "r_elb_y_joint": -0.5968577474882307,
+    "r_elb_z_joint": 0
+  },
+  "handPoint": [
+    0,
+    0,
+    -0.24
+  ],
+  "object": {
+    "initialPosition": [
+      -0.55,
+      -0.3,
+      0.36
+    ],
+    "massKg": 2
+  },
+  "grip": {
+    "kind": "explicit-ideal-compliant-handle",
+    "stiffnessNPerM": 20,
+    "dampingNsPerM": 2,
+    "restLengthM": 0.5,
+    "releaseForceN": 80,
+    "fingersSimulated": false
+  },
+  "timing": {
+    "duration": 12
+  },
+  "nativeEvidence": {
+    "durationSeconds": 11.999999999998789,
+    "objectTravel": [
+      2.72955772023842,
+      -0.035155108304898985,
+      -9.367519968123128e-05
+    ],
+    "robotTravel": [
+      2.4448862495631074,
+      -0.6225419940956237,
+      -0.017130218269415298
+    ],
+    "objectTiltDeg": 0.02819959373450838,
+    "fallAtS": null,
+    "maximumHandleForceN": 3.062343600539441,
+    "scope": "Native MuJoCo4.0.1,1ms step,2kg case,.8floorfriction, explicit internal assembly exclusions. Native fixture success, not general transfer robustness or hardware validation."
+  }
+}
