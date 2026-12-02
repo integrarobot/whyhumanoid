@@ -45,6 +45,7 @@ import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { CATEGORIES, CATEGORIES_BY_ID, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
 import { hostKey, urlKey } from '../server/src/import/identity.js';
 import { renderEvolutionSection } from './evolution-view.mjs';
+import { OFFERS_PATH, offersModel, offersPaths, readOffersAtlas, renderOfferPage, renderOffersIndex } from './offers-view.mjs';
 import { routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
@@ -87,7 +88,7 @@ if (!readFileSync(new URL('assets/pages.css', root), 'utf8').includes(FOOTER_CSS
 const assetVersion = (f) => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 10);
 // blog and news: the editorial sections (tools/editorial-view.mjs), outside the ten categories; newsletter holds the
 // redirects of the Blog's former addresses.
-const GENERATED_DIRS = ['robots', 'companies', 'reports', 'method', 'subscribe', 'blog', 'newsletter', 'news', 'wiki', ...CATEGORIES.map((c) => c.path.slice(1, -1))];
+const GENERATED_DIRS = ['robots', 'companies', 'reports', 'method', 'subscribe', 'blog', 'newsletter', 'news', 'wiki', 'offers', ...CATEGORIES.map((c) => c.path.slice(1, -1))];
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -627,7 +628,7 @@ function redirectPage(to, label) {
   return page({ title: `Moved: ${label} · Why Humanoid?`, description: `The page for ${label} has moved.`, path: to, body, noindex: true, refresh: to });
 }
 function gonePage(path, kind) {
-  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : kind === 'wiki article' ? ['/wiki/', 'Wiki articles'] : kind === 'benchmark profile' ? ['/benchmarks/', 'benchmarks'] : kind === 'safety page' ? ['/deployments/', 'deployment cases'] : ['/companies/', 'companies'];
+  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : kind === 'wiki article' ? ['/wiki/', 'Wiki articles'] : kind === 'benchmark profile' ? ['/benchmarks/', 'benchmarks'] : kind === 'safety page' ? ['/deployments/', 'deployment cases'] : kind === 'commercial offer' ? ['/offers/', 'commercial offers'] : ['/companies/', 'companies'];
   const body = `<h1>No longer in the public catalogue</h1><p class="lede">This ${kind} page is no longer published. See all <a href="${index[0]}">${index[1]}</a>.</p>`;
   return page({ title: `Not in the public catalogue · Why Humanoid?`, description: `This ${kind} is no longer in the public catalogue.`, path, body, noindex: true });
 }
@@ -764,6 +765,7 @@ function deploymentsCategory(model) {
     cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
     head: categoryHead(c, model), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
+    offersPath: offersFor(model) ? OFFERS_PATH : null,
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
     title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
@@ -1089,6 +1091,47 @@ let orCache;
 const orSnapshot = () => (orCache ??= existsSync(new URL('data/other-robots/atlas.json', root)) ? read('data/other-robots/atlas.json') : null);
 const orHead = () => `<link rel="stylesheet" href="/assets/other-robots.css?v=${assetVersion('assets/other-robots.css')}">\n`;
 const orTail = () => `\n<script src="/assets/other-robots.js?v=${assetVersion('assets/other-robots.js')}" defer></script>`;
+// Commercial offers (2 Dec 2026): /offers/ and /offers/<slug>/ from data/commercial-offers/atlas.json once it is
+// published (tools/export-offers.mjs). References link to the robot, Other Robots and Integrators pages they resolve to.
+let offersCache;
+function offersFor(model) {
+  if (offersCache !== undefined) return offersCache;
+  const snap = readOffersAtlas();
+  if (!snap) return (offersCache = null);
+  const or = orModel(model);
+  return (offersCache = offersModel(snap, {
+    modelPath: (r) => {
+      if (r.kind === 'humanoid') { const rb = model.robotById.get(r.id); return rb ? { path: rb.path, label: `${rb.name} by ${rb.lab}` } : null; }
+      const x = or?.modelsById.get(r.id);
+      return x ? { path: x.path, label: [x.manufacturer, x.name, x.version].filter(Boolean).join(' ') } : null;
+    },
+    providerPath: (ref) => {
+      const [kind, id] = String(ref).split(/:(.*)/s);
+      if (kind === 'integrator') return model.providerCompany.get(id)?.path ?? null;
+      if (kind === 'other_provider') return or?.byId.get(id)?.path ?? null;
+      return null;
+    },
+  }));
+}
+// Offer pages: the offers index, one page per offer.
+function offerPages(model) {
+  const m = offersFor(model);
+  if (!m) return [];
+  const head = `<link rel="stylesheet" href="/assets/offers.css?v=${assetVersion('assets/offers.css')}">\n`;
+  const tail = `\n<script src="/assets/offers.js?v=${assetVersion('assets/offers.js')}" defer></script>`;
+  const out = [['offers/index.html', page({ title: 'Commercial offers: buy, rent, RaaS or robot-delivered services · Why Humanoid?', description: `${m.offers.length} ways to get robot work done, as their sources state them: purchase, rental, robots as a service and robot-delivered services, with charges, responsibilities, territory and sources. No ranking.`, path: OFFERS_PATH, body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Commercial offers']])}${renderOffersIndex(m)}`, head, tail })]];
+  for (const o of m.offers) out.push([`${o.path.slice(1)}index.html`, page({ title: `${o.v.title}: ${o.v.provider_name} offer · Why Humanoid?`, description: clip(`${o.v.provider_name}: ${o.v.modality_label ?? ''} for ${o.v.task_description ?? o.v.task_ref ?? 'robot work'}. Charges, who does what, territory, sources and what is still unknown.`), path: o.path, body: `${crumbs([['/', 'Why Humanoid?'], [OFFERS_PATH, 'Commercial offers'], [null, o.v.title]])}${renderOfferPage(m, o)}`, head, type: 'article' })]);
+  return out;
+}
+// Offer links on a company or robot page: offers whose provider or listed model is that page's.
+function offerLinksHtml(model, { company = null, robot = null }) {
+  const m = offersFor(model);
+  if (!m) return '';
+  const list = m.offers.filter((o) => (company && m.providerPath(o.v.provider_ref) === company.path) || (robot && (o.v.model_refs ?? []).some((r) => r.kind === 'humanoid' && r.id === robot.id)));
+  if (!list.length) return '';
+  return `<section id="offers"><h2>Commercial offers</h2><ul class="links">${list.map((o) => `<li><a href="${o.path}">${esc(o.v.title)}</a> <span class="dim">${esc(o.summary.modality_text)}${o.v.provider_name && robot ? `, ${esc(o.v.provider_name)}` : ''}</span></li>`).join('')}</ul><p class="key">As their sources state them, with charges, responsibilities and gaps on each offer page. Not a quotation or a recommendation.</p></section>`;
+}
+
 let orModelCache;
 function orModel(model, registry = readRegistry()) {
   const snap = orSnapshot();
@@ -1448,7 +1491,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model)];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model))];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -1493,6 +1536,7 @@ export function buildPages(registry = readRegistry()) {
   model.news = companyNews(newsSidecar, newsItems, model, { live: editorialLive(editorialStore.config) });
   for (const c of model.companies) files.set(`${c.path.slice(1)}index.html`, companyPage(c, model));
   for (const r of model.otherRobots) files.set(`${r.path.slice(1)}index.html`, otherRobotPage(r, model));
+  for (const [f, html] of offerPages(model)) files.set(f, html);
   // Blog and News (editorial/, tools/editorial-view.mjs): noindex and outside the sitemap until live; /newsletter/
   // addresses redirect to the Blog.
   // The daily briefing preview (Javier, 2 Dec 2026): a pilot email mockup at the top of /news/ only, from the reviewed
@@ -1562,6 +1606,8 @@ export function buildPages(registry = readRegistry()) {
   // Benchmark results pages (1 Dec 2026) join the same list: a page that the pagination no longer needs points to the index.
   next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths(), ...benchmarkResultsPaths()])];
   next.safety = [...new Set([...(registry.safety ?? []), ...safetyPaths(safetySnapshot())])];
+  // Commercial offers (2 Dec 2026): offer ids are stable, so every published offer address keeps answering.
+  next.offers = [...new Set([...(registry.offers ?? []), ...offersPaths(offersFor(model))])];
   // News item pages (/news/<edition_id>/<NN>/, 1 Dec 2026): append-only, and every registered address must still be
   // built, because an item URL keeps showing the same story (ops/editorial/README.md, News item identity).
   const newsPaths = [...files.keys()].filter((f) => /^news\/[^/]+\/\d{2}\/index\.html$/.test(f)).map((f) => `/${f.slice(0, -'index.html'.length)}`).sort();
@@ -1651,6 +1697,7 @@ export function buildPages(registry = readRegistry()) {
   for (const path of next.wiki) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'wiki article'));
   for (const path of next.benchmarks) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, path.startsWith('/benchmarks/results/') ? redirectPage('/benchmarks/results/', 'the benchmark results') : gonePage(path, 'benchmark profile'));
   for (const path of next.safety) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'safety page'));
+  for (const path of next.offers) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'commercial offer'));
   for (const path of next.other_robot_pages) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'other robot'));
   for (const key of Object.keys(moves)) if (otherByKey.has(key)) throw new Error(`other-robots move ${key}: the entry is still listed in Other Robots`);
   return { files, registry: next, model };

@@ -19,6 +19,9 @@ import { queryEvidence } from './evidence/service.js';
 import { queryUpdates } from './deployments/service.js';
 import { CHANGE_TYPES } from './deployments/updates.js';
 import { OTHER_ROBOTS_PATH, readPublicOtherRobots } from './other-robots/public.js';
+import { OFFERS_PATH, readPublicOffers } from './offers/public.js';
+import { OfferInputError, COMPARE_SIZE, FIND_LIMIT, CHANGES_LIMIT, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
+import { MODALITIES, OFFER_STATUS, PARTY_ROLES, TASKS } from './offers/contract.js';
 
 // Published snapshots of the categories that are not database tables (free, public files of the site).
 export const ATLASES = Object.freeze({
@@ -29,6 +32,7 @@ export const ATLASES = Object.freeze({
   integrators: { title: 'Integrators atlas', path: '/data/integrators/atlas.json' },
   evolution: { title: 'Evolution charts (seven categories)', path: '/data/evolution/charts.json' },
   'other-robots': { title: 'Other Robots atlas (structured models, cases and providers)', path: OTHER_ROBOTS_PATH },
+  'commercial-offers': { title: 'Commercial offers atlas (purchase, rental, RaaS and robot-delivered services)', path: OFFERS_PATH },
 });
 
 const text = (value) => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
@@ -135,11 +139,15 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
 
   server.registerTool('get_atlas', {
     ...readOnly('Read a published atlas'),
-    description: 'A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) or other-robots (structured models, cases, providers, links, families and workflows with sources and limitations). Public for everyone. Legacy Other Robots rows remain in get_rows.',
+    description: 'A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) or commercial-offers (offers, charges, responsibilities and evidence). Public for everyone. Legacy Other Robots rows remain in get_rows.',
     inputSchema: { name: z.enum(Object.keys(ATLASES)).describe(`Atlas to read: ${Object.keys(ATLASES).join(', ')}`) },
   }, async ({ name }) => {
     if (name === 'other-robots') {
       try { return text(await readPublicOtherRobots(fetchPublic)); }
+      catch { return { ...text({ error: 'atlas_unavailable' }), isError: true }; }
+    }
+    if (name === 'commercial-offers') {
+      try { return text(await readPublicOffers(fetchPublic)); }
       catch { return { ...text({ error: 'atlas_unavailable' }), isError: true }; }
     }
     if (!fetchPublic) return text({ error: 'atlas_unavailable' });
@@ -147,6 +155,64 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
     if (!response.ok) return text({ error: 'atlas_unavailable', status: response.status });
     return { content: [{ type: 'text', text: await response.text() }] };
   });
+
+  // Commercial offers (2 Dec 2026): the same deterministic service as /v1/offers, over the validated public snapshot.
+  const offerTool = async (run) => {
+    let ix;
+    try { ix = offerIndex(await readPublicOffers(fetchPublic)); } catch { return { ...text({ error: 'atlas_unavailable' }), isError: true }; }
+    try { return text(run(ix)); } catch (e) {
+      if (e instanceof OfferInputError) return { ...text({ error: e.code, detail: e.detail ?? null }), isError: true };
+      throw e;
+    }
+  };
+  const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+  server.registerTool('find_offers', {
+    ...readOnly('Find commercial offers'),
+    description: 'Ways to obtain a robot or a robot-delivered result, as their sources state them: equipment purchase, rental, RaaS and robotized services, each with its provider, task, territory basis and price status. Filters are strict and bounded; results are ordered by offer id, never ranked. territory_match separates stated coverage from documented project countries and not established. Public for everyone.',
+    inputSchema: {
+      q: z.string().max(100).optional().describe('Words that must all appear in the title, provider, task, sector, environment or deliverable'),
+      task: z.enum(Object.keys(TASKS)).optional().describe(`Task: ${Object.keys(TASKS).join(', ')}`),
+      modality: z.enum(Object.keys(MODALITIES)).optional().describe(`Acquisition mode: ${Object.keys(MODALITIES).join(', ')}`),
+      territory: z.string().length(2).optional().describe('ISO 3166-1 alpha-2 country code; offers outside a stated territory are counted in excluded'),
+      provider: z.string().max(220).optional().describe('provider_ref: other_provider:OR-P-..., integrator:int_... or organisation_url:https://...'),
+      model: z.string().max(100).optional().describe('humanoid:<catalogue id> or other_robot_model:OR-M-...; family refs are marked model_family'),
+      operation: z.enum(Object.keys(PARTY_ROLES)).optional().describe('Who does day-to-day operation: provider, customer, third_party, shared, unknown'),
+      status: z.enum(Object.keys(OFFER_STATUS)).optional().describe(`Offer status: ${Object.keys(OFFER_STATUS).join(', ')}`),
+      include_withdrawn: z.boolean().optional().describe('Include withdrawn offers; default false'),
+      limit: z.number().int().min(1).max(FIND_LIMIT.max).optional().describe(`1 to ${FIND_LIMIT.max}; default ${FIND_LIMIT.default}`),
+      offset: z.number().int().min(0).max(100000).optional(),
+    },
+  }, async (args) => offerTool((ix) => findOffers(ix, drop(args))));
+  server.registerTool('get_offer', {
+    ...readOnly('Read one commercial offer'),
+    description: 'One offer (its current version) or one exact version: conditions, every charge, the responsibility matrix (who owns, operates, maintains...), every source with its checked date, the version history and typed gaps. Not a quotation or an availability check.',
+    inputSchema: { id: z.string().max(170).describe('Offer id (off_...) or offer version id (ofv_..._v<n>)') },
+  }, async ({ id }) => offerTool((ix) => getOffer(ix, id)));
+  server.registerTool('compare_offers', {
+    ...readOnly('Compare commercial offers'),
+    description: `Compare ${COMPARE_SIZE.min} to ${COMPARE_SIZE.max} offers for one request. Returns technical fit, commercial eligibility and economics separately: known cost components, typed missing reasons and, only when every offer is complete and currency, tax basis, task, acceptance and material responsibilities agree, totals. Never a ranking or a winner; unknown is never zero or an exclusion.`,
+    inputSchema: {
+      offers: z.array(z.string().max(170)).min(COMPARE_SIZE.min).max(COMPARE_SIZE.max).describe('Offer or version ids'),
+      task: z.enum(Object.keys(TASKS)).optional(),
+      territory: z.string().length(2).optional().describe('ISO 3166-1 alpha-2 country code'),
+      period_months: z.number().int().min(1).max(240).optional().describe('Period of the comparison in months'),
+      robots: z.number().int().min(1).max(10000).optional().describe('Robots or systems needed'),
+      output_quantity: z.number().int().min(1).max(100000000).optional().describe('Accepted outputs over the period; needs output_unit'),
+      output_unit: z.enum(['accepted_inspection', 'accepted_output']).optional(),
+      operating_hours: z.number().int().min(1).max(10000000).optional().describe('System hours over the period'),
+    },
+  }, async (args) => offerTool((ix) => compareOffers(ix, drop(args))));
+  server.registerTool('offer_changes', {
+    ...readOnly('Commercial offer changes'),
+    description: 'New offers, new versions and withdrawals. basis recorded (when the research recorded a version) or published (when first verified live on Why Humanoid?; versions without a publication time never match and are counted).',
+    inputSchema: {
+      offer: z.string().max(170).optional().describe('One offer id (off_...)'),
+      basis: z.enum(['recorded', 'published']).optional(),
+      since: z.string().max(10).optional().describe('YYYY-MM-DD'),
+      limit: z.number().int().min(1).max(CHANGES_LIMIT.max).optional(),
+      offset: z.number().int().min(0).max(100000).optional(),
+    },
+  }, async (args) => offerTool((ix) => offerChanges(ix, drop(args))));
 
   server.registerTool('get_relations', {
     ...readOnly('Read the relations graph'),
