@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-01T07:28:11Z",
+ "snapshot": "2026-12-02T14:42:29.665Z",
  "totals": {
-  "records": 230,
-  "deployments": 138,
-  "organisations": 92
+  "records": 232,
+  "deployments": 140,
+  "organisations": 93
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 16,
-   "pilot": 106,
+   "pilot": 108,
    "ann": 46,
    "unc": 62
   },
@@ -40,6 +40,10 @@
     "records": 11
    },
    {
+    "key": "electronics_manufacturing",
+    "records": 9
+   },
+   {
     "key": "apparel_manufacturing",
     "records": 8
    },
@@ -48,16 +52,12 @@
     "records": 8
    },
    {
-    "key": "electronics_manufacturing",
+    "key": "healthcare",
     "records": 8
    },
    {
     "key": "multiple",
     "records": 8
-   },
-   {
-    "key": "healthcare",
-    "records": 7
    },
    {
     "key": "not_disclosed",
@@ -99,7 +99,7 @@
    },
    {
     "key": "Germany",
-    "records": 31
+    "records": 32
    },
    {
     "key": "Multiple countries (not named)",
@@ -130,8 +130,12 @@
     "records": 3
    },
    {
+    "key": "South Korea",
+    "records": 3
+   },
+   {
     "key": "other",
-    "records": 42
+    "records": 40
    }
   ],
   "by_year": [
@@ -153,7 +157,7 @@
    },
    {
     "key": "2026",
-    "records": 133
+    "records": 135
    },
    {
     "key": "other",
@@ -2020,6 +2024,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_pusan_national_university_yangsan_hospital",
+    "name": "Pusan National University Yangsan Hospital"
+   },
+   "maker": {
+    "company": "mfr_neuromeka",
+    "name": "Neuromeka"
+   },
+   "robot_recorded": "Neuromeka Aire (SARAM-H research platform)",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "South Korea"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_renault_group",
     "name": "Renault Group"
    },
@@ -2231,6 +2268,39 @@
    "sector": "logistics",
    "countries": [
     "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_siemens",
+    "name": "Siemens"
+   },
+   "maker": {
+    "company": "mfr_agibot",
+    "name": "AgiBot"
+   },
+   "robot_recorded": "AGIBOT I-Bot",
+   "robot": null,
+   "level": null,
+   "sector": "electronics_manufacturing",
+   "countries": [
+    "Germany"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -4820,7 +4890,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 15
+    "maker": 16
    },
    "countries": [],
    "robots": [
@@ -4835,22 +4905,24 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 15,
+    "records": 16,
     "status": {
      "op": 0,
-     "pilot": 3,
+     "pilot": 4,
      "ann": 2,
      "unc": 10
     },
     "sectors": [
      "automotive_components",
      "consumer_electronics_manufacturing",
+     "electronics_manufacturing",
      "multiple",
      "retail",
      "semiconductors"
     ],
     "site_countries": [
-     "China"
+     "China",
+     "Germany"
     ],
     "years": [
      2025,
@@ -4964,19 +5036,37 @@
        2026
       ],
       "records": 1
+     },
+     {
+      "name": "Siemens",
+      "company": "org_siemens",
+      "robot_recorded": "AGIBOT I-Bot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": null,
-    "robot_recorded": "AgiBot G2",
-    "country": "China",
+    "organization_name": "Siemens",
+    "robot_recorded": "AGIBOT I-Bot",
+    "country": "Germany",
     "status": "pilot",
     "verification_status": "vendor_reported",
-    "source_publisher": "AgiBot",
-    "source_url": "https://www.agibot.com/news/newsroom/post-134",
-    "publication_date": "2026-11-06"
+    "source_publisher": "PIA Automation",
+    "source_url": "https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/",
+    "publication_date": "2026-11-26"
    }
   },
   {
@@ -11467,6 +11557,69 @@
    }
   },
   {
+   "id": "mfr_neuromeka",
+   "slug": "neuromeka",
+   "name": "Neuromeka",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Pusan National University Yangsan Hospital",
+      "company": "org_pusan_national_university_yangsan_hospital",
+      "robot_recorded": "Neuromeka Aire (SARAM-H research platform)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Pusan National University Yangsan Hospital",
+    "robot_recorded": "Neuromeka Aire (SARAM-H research platform)",
+    "country": "South Korea",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Seoul Economic Daily",
+    "source_url": "https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live",
+    "publication_date": "2026-11-25"
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -12226,7 +12379,7 @@
    "name": "Siemens",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 4
+    "customer_operator": 5
    },
    "countries": [
     "Germany"
@@ -12243,10 +12396,10 @@
    },
    "as_maker": null,
    "as_organisation": {
-    "records": 4,
+    "records": 5,
     "status": {
      "op": 0,
-     "pilot": 4,
+     "pilot": 5,
      "ann": 0,
      "unc": 0
     },
@@ -12278,6 +12431,24 @@
        2026
       ],
       "records": 4
+     },
+     {
+      "name": "AgiBot",
+      "company": "mfr_agibot",
+      "robot_recorded": "AGIBOT I-Bot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
@@ -17898,6 +18069,73 @@
     "source_publisher": "ID Logistics",
     "source_url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
     "publication_date": "2026-11"
+   }
+  },
+  {
+   "id": "org_pusan_national_university_yangsan_hospital",
+   "slug": "pusan-national-university-yangsan-hospital",
+   "name": "Pusan National University Yangsan Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "South Korea"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_pusan_national_university_yangsan_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Neuromeka",
+      "company": "mfr_neuromeka",
+      "robot_recorded": "Neuromeka Aire (SARAM-H research platform)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Pusan National University Yangsan Hospital",
+    "robot_recorded": "Neuromeka Aire (SARAM-H research platform)",
+    "country": "South Korea",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Seoul Economic Daily",
+    "source_url": "https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live",
+    "publication_date": "2026-11-25"
    }
   }
  ],

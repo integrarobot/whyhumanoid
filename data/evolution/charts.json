@@ -24,7 +24,7 @@
    "precision": "year",
    "domain": {
     "start": "2016-01-01",
-    "end": "2026-12-01"
+    "end": "2026-12-02"
    },
    "columns": [
     {
@@ -174,7 +174,7 @@
     {
      "key": "2026",
      "label": "2026",
-     "t": "2026-12-01",
+     "t": "2026-12-02",
      "value": 14,
      "partial": true,
      "items": [
@@ -211,7 +211,7 @@
      "2026": 14
     }
    },
-   "summary": "70 dated introductions from 2016 to 2026; 2025 has the most (25). 2026 counts to 2026-12-01.",
+   "summary": "70 dated introductions from 2016 to 2026; 2025 has the most (25). 2026 counts to 2026-12-02.",
    "coverage": {
     "included": 70,
     "total": 218,
@@ -264,7 +264,7 @@
    "status_note": "Partial: 148 of 218 catalogue robots have no usable release date.",
    "sources": [
     {
-     "label": "Free Humanoids catalogue, snapshot 2026-12-01",
+     "label": "Free Humanoids catalogue, snapshot 2026-12-02",
      "url": "/data/humanoids-catalogue.json"
     }
    ],
@@ -335,7 +335,7 @@
    "precision": "quarter",
    "domain": {
     "start": "2022-01-01",
-    "end": "2026-12-01"
+    "end": "2026-12-02"
    },
    "series": [
     {
@@ -601,13 +601,13 @@
     {
      "key": "2026-Q4",
      "label": "",
-     "long": "Q4 2026 (to 2026-12-01)",
-     "t": "2026-12-01",
-     "value": 132,
+     "long": "Q4 2026 (to 2026-12-02)",
+     "t": "2026-12-02",
+     "value": 134,
      "segments": {
       "ann": 32,
       "unc": 25,
-      "pilot": 65,
+      "pilot": 67,
       "op": 10
      },
      "partial": true
@@ -625,24 +625,24 @@
     }
    },
    "final": {
-    "cases": 132,
+    "cases": 134,
     "segments": {
      "ann": 32,
      "unc": 25,
-     "pilot": 65,
+     "pilot": 67,
      "op": 10
     },
     "all_records_now": {
      "ann": 32,
      "unc": 28,
-     "pilot": 67,
+     "pilot": 69,
      "op": 11
     }
    },
-   "summary": "By 2026-12-01, 132 of 138 cases have a dated source: 10 in operation, 65 pilot or trial, 25 unconfirmed, 32 announced.",
+   "summary": "By 2026-12-02, 134 of 140 cases have a dated source: 10 in operation, 67 pilot or trial, 25 unconfirmed, 32 announced.",
    "coverage": {
-    "included": 132,
-    "total": 138,
+    "included": 134,
+    "total": 140,
     "unit": "cases",
     "excluded": [
      {
@@ -650,17 +650,17 @@
       "count": 6
      },
      {
-      "reason": "Records without a publication date (of 230)",
+      "reason": "Records without a publication date (of 232)",
       "count": 19
      }
     ],
-    "note": "3 records dated only by the current year or month count from the snapshot date. 9 placed cases also have undated records, which are left out of their status. This chart counts the most advanced status documented by each date; the current summaries on the home page and in the Deployments section use each case's latest dated source instead, so their totals differ: currently 8 in operation, 64 pilot or trial, 26 unconfirmed, 34 announced among the 132 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "3 records dated only by the current year or month count from the snapshot date. 9 placed cases also have undated records, which are left out of their status. This chart counts the most advanced status documented by each date; the current summaries on the home page and in the Deployments section use each case's latest dated source instead, so their totals differ: currently 8 in operation, 66 pilot or trial, 26 unconfirmed, 34 announced among the 134 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "132 of 138 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "134 of 140 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
-     "label": "Deployments public summaries, snapshot 2026-12-01",
+     "label": "Deployments public summaries, snapshot 2026-12-02",
      "url": "/data/preview/deployments.json"
     }
    ],
@@ -811,12 +811,12 @@
       "91"
      ],
      [
-      "Q4 2026 (to 2026-12-01)",
+      "Q4 2026 (to 2026-12-02)",
       "10",
-      "65",
+      "67",
       "25",
       "32",
-      "132"
+      "134"
      ]
     ]
    }

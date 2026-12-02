@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { pathToFileURL } from 'node:url';
 // Builds the free public Humanoids catalogue: every customer row of the Humanoids tab, in workbook order, with
 // the 32 public fields and public (cleaned) values. Rows the sheet itself marks as internal (a duplicate, an
 // editorial entry) are never published. Full values and the 12 other tabs are paid and never written here.
@@ -163,7 +164,7 @@ function reviewMarkdown(review) {
   ].join('\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
   const out = buildExport(readLegacySnapshot(arg('--from')));
   const dataDir = new URL('data/', root);

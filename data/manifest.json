@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-01T16:44:23Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-01T16:44:23Z",
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-02T14:42:29.665Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-02T14:42:29.665Z",
   "record_count": 218,
   "verified_import": {
     "environment": "workbook export",
-    "snapshot": "2026-12-01T16:44:23Z",
-    "import_run": "workbook export of 2026-12-01T16:44:23Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export). Five reviewed Humanoids rows A220:AF224 added on 1 Dec 2026 (Agibot A3 Ultra, Fourier GR-2, Ubtech Walker X, Ubtech Cruzr 1S, Pudu FlashBot Arm; master write, five follow-up corrections and readback by Codex). The computed GOOGLEFINANCE Valuation of records 72 (Realbotix Aria), 86 (Tesla Optimus Gen 2) and 91 (Ubtech Walker S1) is set, with Javier's approval of 1 Dec 2026, to the values the production API served after the scoped stocks-humanoids import run 46705904858 (snapshot 2026-12-01T17:40:51.000Z, verified record by record by Codex): 41,788,220.00, 1,673,439,626,880.00 and 25,721,240,083.60 (as the API displays it; see PR 214)",
+    "snapshot": "2026-12-02T14:42:29.665Z",
+    "import_run": "workbook export of 2026-12-02T14:42:29.665Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
     "updated": [
       {
         "id": 1,
@@ -1193,10 +1193,6 @@
       {
         "id": 72,
         "field": "Linkedin"
-      },
-      {
-        "id": 72,
-        "field": "Valuation"
       },
       {
         "id": 72,
@@ -2677,12 +2673,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "1846ca98b35694f84d8bd30f816a35b420bd20efad26a1560c68189fd0dafd25",
-      "bytes": 421780
+      "sha256": "a130ae4060cc53a4503af2b02036dc45a36808a6174d0e08a64f7a7ee5a4c261",
+      "bytes": 422573
     },
     "humanoids-catalogue.csv": {
-      "sha256": "8208e108bc5cc95eb19e225423f24be8cad94755bc8b793a32102f8d886ddced",
-      "bytes": 265578
+      "sha256": "3e3f8e3d107be511fb41971774b876a991837523a473fd4865d5a1cd8bc8268f",
+      "bytes": 266366
     }
   }
 }

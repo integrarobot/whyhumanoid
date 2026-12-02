@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { pathToFileURL } from 'node:url';
 // Writes data/evolution/charts.json: the seven evolution charts (Humanoids, Deployments, Components, Integrators,
 // Datasets, Benchmarks, Reports) from the public snapshots and the reviewed date decisions (tools/evolution-review.json).
 // The section pages and the home carousel are rendered from this file by tools/build-pages.mjs and tools/build-site.mjs.
@@ -23,7 +24,7 @@ export function evolutionSources() {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const out = new URL('data/evolution/charts.json', root);
   const next = `${JSON.stringify(buildEvolution(evolutionSources()), null, 1)}\n`;
   if (process.argv.includes('--check')) {

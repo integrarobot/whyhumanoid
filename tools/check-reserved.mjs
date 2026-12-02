@@ -11,6 +11,8 @@
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { PUBLIC_FIELDS } from '../server/src/access/fields.js';
+import { readStore } from './editorial-model.mjs';
+import { newsInventory } from './news-companies-model.mjs';
 
 const root = new URL('../', import.meta.url);
 const MIN = 8; // shorter values (a city like "Austin", a number) are too common to attribute
@@ -40,7 +42,10 @@ const publicText = [
   // Integrators and their sourced project evidence are free in full. A task independently recorded there can also
   // occur in a paid deployment row; its existing public company profile must not be mistaken for a new paid leak.
   'data/integrators/atlas.json', 'data/integrators/evidence.json',
-].map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n');
+].map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n')
+  // Reviewed, ready News is independently public and appears in company histories. A shared place name
+  // (for example British Columbia in an older Amazon item) is not disclosure of a paid deployment field.
+  + '\n' + newsInventory(readStore(root)).map((item) => item.text).join('\n');
 const published = [...files('robots/'), ...files('humanoids/'), ...files('companies/'), ...files('deployments/'), ...files('components/'), ...files('subscribe/'), ...files('method/'), 'data/pages.json', 'sitemap.xml', 'index.html', 'app/index.html', '404.html']
   .map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n');
 const variants = (v) => [v, v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')];
