@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261202-2135-deployment-planner",
+  "tarea": "Implementar el Deployment Planner, espacio privado de planificación por caso integrado con el Robot integration diagnostic, y publicarlo en TEST y producción",
+  "origen": "Javier, encargo del 2026-12-02 coordinado por Codex",
+  "fecha": "2026-12-02T21:35:35+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5 (implementación); codex/gpt-6 (revisión, despliegue Worker, migración y verificación independiente)",
+  "cambios": [
+    "Planner privado en la app (#planner): casos con contexto, tareas y requisitos gratis como entrada única del diagnóstico; acciones, hitos (lista, tablero y cronología), opciones, supuestos, escenarios económicos, piloto, decisiones, historial, exportaciones y accesos de agentes con un diagnóstico entregado, sin suscripción.",
+    "Diagnóstico desde el caso con envío atómico y alcance congelado; el pago crea un derecho pendiente por pedido, idempotente ante repeticiones; el operador (passkey) entrega PDF y Planner poblado desde la misma versión profesional en una sola transacción, y la entrega solo PDF del diagnóstico queda bloqueada en el servidor.",
+    "Migración aditiva 0010 (siete tablas, disparadores de inmutabilidad y dos columnas nulas en report_requests), aplicada con la operación acotada schema-0010 del flujo de importación.",
+    "Herramientas MCP get_deployment_plan y get_deployment_plan_gaps solo con acceso planner:read por caso, revocable; página pública /deployment-planner/ y oferta del diagnóstico que nombra PDF y Planner, con precio US$1,000 sin cambios."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployment Planner",
+      "url": "https://whyhumanoid.com/deployment-planner/"
+    },
+    {
+      "etiqueta": "PR456",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/456"
+    }
+  ],
+  "despliegue": [
+    "PR456 head 37a05bd0d1f0ac9331f7ccd5be1f3da70ef6c746, CI requerida 46961966688 correcta; fusión normal 848a1920537112ba98f7e0f9cdca545ba0f82530; Pages 46963266151 y CI main 46963269427 correctas al primer intento.",
+    "TEST: Worker versión b9c6a6ca-6174-468e-a868-05145264c0a6, despliegue deab7e6e-3855-457e-8cc2-5714c85ab96a; schema-0010 dry-run 46963571185 (24 planificados) y real 46963752194 (24 creados).",
+    "Producción: Worker versión fe071482-432b-4554-8e8c-6d02129f8db2, despliegue c730829a-d03e-404d-b835-81080b19150e (anterior 736ad751), bundle 2829831 bytes SHA-256 15a98c4f2887704ba3e4bea2ab25ad165e4e10f20d12e1b448fa1a65828721bd; schema-0010 dry-run 46964358609 (24 planificados) y real 46964628580 (24 creados), sin lectura del libro ni reescritura de filas existentes."
+  ],
+  "verificaciones": [
+    "Servidor 463/463 y verificador de navegador del Planner 82/82 sobre el head aceptado, con flujos sintéticos de compra, entrega, conflictos, carreras de lectura y escritura, recuperación de fallos, teclado y 320/390/1280 px.",
+    "Codex reprodujo de forma independiente 7/7 flujos de pago e intake y 7/7 de accesos de agentes con el SDK oficial MCP, revocación y descargas privadas, además de las regresiones de concurrencia corregidas durante la revisión.",
+    "Comprobación en la nube de solo lectura (2026-12-02T20:34:54Z) en TEST, producción y whyhumanoid.com/v1: salud, modelo público, rutas privadas anónimas 401, MCP anónimo sin herramientas del Planner y sin datos privados; datasets, access, atlases y billing idénticos a la línea base; /v1/reports/services solo cambia la descripción de entrega del diagnóstico, con precio US$1,000 USD y los demás servicios sin cambios.",
+    "Codex verificó de forma independiente producción y TEST con sondas HTTPS desde ES, DE y US, humo en whyhumanoid.com/v1 y cinco controles del frontend, incluido el hash exacto del JS publicado."
+  ],
+  "pendientes": [
+    "Pago y correo simulados en las pruebas funcionales de extremo a extremo; la verificación en producción no hizo cargos, correos ni inicios de sesión reales.",
+    "verify-benchmark-profile.mjs da 78/79 por el control móvil G1 heredado del PR457, ajeno al Planner y sin defecto del Planner asociado."
+  ],
+  "siguiente_accion": "Usar el Planner en la próxima solicitud del diagnóstico y migrar compradores anteriores con la ruta revisada del operador cuando corresponda."
+}
