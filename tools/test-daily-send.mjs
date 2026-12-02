@@ -8,9 +8,9 @@ import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, s
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DAILY_SECTIONS } from './daily-preview-view.mjs';
-import { TOPICS, broadcastName, canonicalJson, editionProblems, isValidDate, madridDate, scheduleProblems, sendInstant } from './daily-edition-model.mjs';
-import { FOOTER_MARK, ICON_URL, TEXT_FOOTER_MARK, UNSUBSCRIBE_PLACEHOLDER, contentDigest, renderEdition } from './daily-edition-render.mjs';
-import { REPO_ROOT, SAMPLE_FILE, main, provider, sampleUrls } from './daily-send.mjs';
+import { INTAKE_ID, TOPICS, broadcastName, canonicalJson, editionProblems, isValidDate, madridDate, scheduleProblems, sendInstant } from './daily-edition-model.mjs';
+import { COLORS, FOOTER_MARK, ICON_URL, KICKER, TEXT_FOOTER_MARK, UNSUBSCRIBE_PLACEHOLDER, contentDigest, readingMinutes, renderEdition } from './daily-edition-render.mjs';
+import { READBACK_FIELDS, REPO_ROOT, SAMPLE_FILE, main, provider, sampleUrls } from './daily-send.mjs';
 
 const KEY = 're_SYNTHETIC_test_key_9f8e7d6c5b4a';
 const DATE = '2026-12-02'; // a Wednesday in CET
@@ -43,7 +43,7 @@ const ENV = (dir, extra = {}) => ({ WH_DAILY_DIR: dir, NEWSLETTER_RESEND_API_KEY
 
 // In-memory Resend: POST /broadcasts, GET /broadcasts, GET /broadcasts/:id, POST /broadcasts/:id/send. Anything else is
 // recorded and answered 404, and the tests assert that no contacts path is ever requested.
-function fakeResend({ listNames = true, onCreate, onSend } = {}) {
+function fakeResend({ listItem = ({ id, name, status, created_at }) => ({ id, name, status, created_at }), onCreate, onSend } = {}) {
   const calls = [];
   const broadcasts = [];
   let n = 0;
@@ -54,16 +54,17 @@ function fakeResend({ listNames = true, onCreate, onSend } = {}) {
     calls.push({ method: init.method, path: u.pathname + u.search, host: u.host, auth: init.headers?.Authorization, body });
     assert.equal(init.headers?.Authorization, `Bearer ${KEY}`);
     if (init.method === 'POST' && u.pathname === '/broadcasts') {
-      const b = { id: `00000000-0000-4000-8000-${String(++n).padStart(12, '0')}`, name: body.name, segment_id: body.segment_id, topic_id: body.topic_id, subject: body.subject, status: 'draft', scheduled_at: null, sent_at: null, created_at: new Date().toISOString() };
-      const create = () => { broadcasts.push(b); return reply(201, { id: b.id }); };
+      const b = { id: `00000000-0000-4000-8000-${String(++n).padStart(12, '0')}`, name: body.name, segment_id: body.segment_id, topic_id: body.topic_id, from: body.from, subject: body.subject, preview_text: body.preview_text, html: body.html, text: body.text, status: body.send === false ? 'draft' : 'sending', scheduled_at: null, sent_at: null, created_at: new Date().toISOString() };
+      Object.defineProperty(b, '_id', { value: b.id }); // the fake's own key, so a test may remove or change the visible id
+      const create = () => { broadcasts.push(b); return reply(200, { id: b.id, object: 'broadcast' }); };
       return onCreate ? onCreate({ create, b, body, reply }) : create();
     }
-    if (init.method === 'GET' && u.pathname === '/broadcasts') return reply(200, { object: 'list', has_more: false, data: broadcasts.map(({ id, name, status, created_at }) => (listNames ? { id, name, status, created_at } : { id, status, created_at })) });
+    if (init.method === 'GET' && u.pathname === '/broadcasts') return reply(200, { object: 'list', has_more: false, data: broadcasts.map(listItem) });
     const one = u.pathname.match(/^\/broadcasts\/([^/]+)$/);
-    if (init.method === 'GET' && one) { const b = broadcasts.find((x) => x.id === one[1]); return b ? reply(200, { object: 'broadcast', ...b }) : reply(404, { name: 'not_found' }); }
+    if (init.method === 'GET' && one) { const b = broadcasts.find((x) => x._id === one[1]); return b ? reply(200, { object: 'broadcast', ...b }) : reply(404, { name: 'not_found' }); }
     const send = u.pathname.match(/^\/broadcasts\/([^/]+)\/send$/);
     if (init.method === 'POST' && send) {
-      const b = broadcasts.find((x) => x.id === send[1]);
+      const b = broadcasts.find((x) => x._id === send[1]);
       if (!b) return reply(404, { name: 'not_found' });
       const apply = () => { b.status = 'scheduled'; b.scheduled_at = body.scheduled_at; return reply(200, { id: b.id }); };
       return onSend ? onSend({ apply, b, body, reply }) : apply();
@@ -91,11 +92,15 @@ const ledgerOf = (dir, date = DATE) => JSON.parse(readFileSync(join(dir, date, '
 
 // ---------------- The ready-edition contract ----------------
 
-test('topics: six fixed topics, the first five being the pilot preview sections in order', () => {
+test('topics: six fixed topics, the five pilot preview sections in order, then Policy & Geopolitics', () => {
   assert.equal(TOPICS.length, 6);
   assert.deepEqual(TOPICS.slice(0, 5), DAILY_SECTIONS);
   assert.equal(new Set(TOPICS.map(([id]) => id)).size, 6);
-  assert.ok(!TOPICS.some(([, t]) => /policy/i.test(t)));
+  assert.deepEqual(TOPICS[5], ['policy', 'Policy & Geopolitics']);
+  assert.ok(!TOPICS.some(([id]) => id === 'safety'));
+  const safety = clone(edition());
+  safety.stories[0].topic = 'safety';
+  assert.ok(editionProblems(safety).some((x) => x.startsWith('stories[0].topic: must be one of research, industry, funding, deployments, hardware, policy')));
 });
 
 test('a valid reviewed edition passes, with and without the clock', () => {
@@ -191,6 +196,43 @@ test('an empty edition is refused', () => {
   assert.ok(editionProblems(leadOnly).includes('stories: needs at least one story under a topic besides the lead'));
 });
 
+test('intake ids: news_ plus 20 lowercase hex as a story id or as the intake_id provenance link, once per edition', () => {
+  const id = 'news_0123456789abcdef0123';
+  assert.match(id, INTAKE_ID);
+  const e = clone(edition());
+  e.lead.id = id;
+  e.lead.intake_id = id;
+  e.stories[0].intake_id = 'news_aaaaaaaaaaaaaaaaaaaa';
+  assert.deepEqual(editionProblems(e), []);
+  assert.ok(renderEdition(e).json.includes('"intake_id": "news_aaaaaaaaaaaaaaaaaaaa"'));
+  for (const bad of ['news_0123456789ABCDEF0123', 'news_0123', 'news-0123456789abcdef0123', 'item_0123456789abcdef0123']) {
+    const x = clone(edition());
+    x.stories[0].intake_id = bad;
+    assert.ok(editionProblems(x).some((p) => p.startsWith('stories[0].intake_id: must be an intake id')), bad);
+  }
+  const upper = clone(edition());
+  upper.stories[0].id = 'news_0123456789ABCDEF0123';
+  assert.ok(editionProblems(upper).some((p) => p.startsWith('stories[0].id:')));
+  const mismatch = clone(edition());
+  mismatch.stories[0].id = id;
+  mismatch.stories[0].intake_id = 'news_bbbbbbbbbbbbbbbbbbbb';
+  assert.ok(editionProblems(mismatch).includes('stories[0].intake_id: differs from the story id, which is itself an intake id'));
+  const twice = clone(edition());
+  twice.stories[0].intake_id = id;
+  twice.stories[1].intake_id = id;
+  assert.ok(editionProblems(twice).some((p) => p.startsWith('stories[1].intake_id: the intake item')));
+});
+
+test('optional intro and glance: checked like any text, rendered in the edition heading', () => {
+  const e = { ...clone(edition()), intro: 'Good afternoon. Three synthetic developments, grouped by topic.', glance: ['Funding: a synthetic round, as announced.', 'Research: a synthetic paper, as its authors report.'] };
+  assert.deepEqual(editionProblems(e), []);
+  const { html, text } = renderEdition(e);
+  assert.ok(html.includes('Today at a glance') && html.includes('Good afternoon. Three synthetic'));
+  assert.ok(text.includes('TODAY AT A GLANCE\n- Funding: a synthetic round, as announced.'));
+  assert.ok(!renderEdition(edition()).html.includes('Today at a glance'));
+  for (const [k, v] of [['glance', []], ['glance', ['a', 'b', 'c', 'd']], ['glance', ['Has {{x}}']], ['intro', 'Line\nbreak'], ['intro', '']]) assert.ok(editionProblems({ ...clone(edition()), [k]: v }).some((p) => p.startsWith(k)), `${k}=${JSON.stringify(v)}`);
+});
+
 test('stale, future, weekend and invalid dates are refused', () => {
   const stale = edition('2026-12-01', { review: { status: 'reviewed', reviewer: 'Test reviewer', reviewed_at: '2026-12-01T08:00:00Z' } });
   assert.ok(editionProblems(stale, { now: BEFORE }).some((x) => /before today .* a stale edition is never sent/.test(x)));
@@ -226,7 +268,7 @@ test('source URLs: https, public, no credentials, no IP, no port, no private doc
 test('validation is all-or-none, with every problem located', () => {
   const e = clone(edition());
   e.version = 2;
-  e.stories[0].topic = 'policy';
+  e.stories[0].topic = 'regulation';
   e.stories[1].sources = ['http://a.org'];
   e.extra = 1;
   const p = editionProblems(e);
@@ -246,6 +288,26 @@ test('email HTML: tables and inline CSS only, the PNG icon by absolute https URL
   assert.doesNotMatch(html, /view (this edition )?online|in your browser/i);
   assert.doesNotMatch(renderEdition(edition()).text, /view (this edition )?online|in your browser/i);
   assert.equal(readFileSync(join(REPO_ROOT, 'assets/whyhumanoid-icon-256.png')).subarray(1, 4).toString(), 'PNG');
+});
+
+test('the approved identity: ink background, bone text, amber rules and links, neon lead and glance, serif headline', () => {
+  const e = { ...clone(edition()), glance: ['A synthetic line.'] };
+  const { html, text } = renderEdition(e);
+  assert.match(html, new RegExp(`<body bgcolor="${COLORS.ink0}" style="[^"]*background-color:${COLORS.ink0}`));
+  assert.ok(html.includes(`bgcolor="${COLORS.ink1}"`));
+  assert.ok(html.includes(`border-bottom:2px solid ${COLORS.amber}`) && html.includes(`border-top:2px solid ${COLORS.amber}`));
+  assert.ok(html.includes(`border-left:3px solid ${COLORS.neon}`));
+  assert.ok(new RegExp(`color:${COLORS.neon};">Lead story<`).test(html));
+  assert.ok(new RegExp(`color:${COLORS.neon};">Today at a glance<`).test(html));
+  assert.ok(new RegExp(`<a href="https://news[^"]*" style="color:${COLORS.amberHi};`).test(html));
+  assert.match(html, /<h1 style="[^"]*font-family:Georgia,'Times New Roman',Times,serif;[^"]*">Synthetic subject for the sender tests<\/h1>/);
+  assert.doesNotMatch(html, /@font-face|fonts\.googleapis|Instrument Serif|#ffffff|#fff\b/i);
+  // The edition heading: kicker, subject, date, count and reading time, above the lead.
+  const heading = html.indexOf('Synthetic subject for the sender tests</h1>');
+  assert.ok(html.indexOf(KICKER.replace('&', '&amp;')) < heading && heading < html.indexOf('Lead story'));
+  assert.ok(html.includes(`Wednesday, 2 December 2026 <span style="color:${COLORS.amber};">&middot;</span> 3 developments <span style="color:${COLORS.amber};">&middot;</span> About 1 minute`));
+  assert.ok(text.startsWith(`WHY HUMANOID? DAILY · ${KICKER.toUpperCase()}\nWednesday, 2 December 2026 · 3 developments · About 1 minute\n\nSynthetic subject for the sender tests`));
+  assert.equal(readingMinutes({ ...e, stories: Array.from({ length: 10 }, (_, i) => ({ ...story(`s${i}`, 'funding'), summary: 'word '.repeat(40).trim() })) }), 3);
 });
 
 test('the unsubscribe placeholder is written once by the footer, in both parts, and never above it', () => {
@@ -273,9 +335,11 @@ test('everything is escaped', () => {
 
 test('only populated topics are rendered, in the fixed order; the lead appears once', () => {
   const e = clone(edition());
-  e.stories = [story('safety-one', 'safety'), story('research-one', 'research')];
+  e.stories = [story('policy-one', 'policy'), story('research-one', 'research')];
   const { html, text } = renderEdition(e);
-  assert.ok(html.indexOf('Research &amp; Models') < html.indexOf('Safety &amp; Standards'));
+  assert.ok(html.indexOf('Research &amp; Models') < html.indexOf('Policy &amp; Geopolitics'));
+  assert.ok(html.includes('01 &middot; 1 development') && html.includes('02 &middot; 1 development'));
+  assert.ok(text.indexOf('01 · RESEARCH & MODELS') < text.indexOf('02 · POLICY & GEOPOLITICS'));
   for (const t of ['Industry', 'Funding', 'Deployments', 'Hardware']) { assert.ok(!html.includes(`${t} &amp;`), t); assert.ok(!text.includes(t.toUpperCase()), t); }
   assert.equal(html.split('Synthetic lead story').length, 2);
   assert.equal(text.split('Synthetic lead story').length, 2);
@@ -383,8 +447,9 @@ test('a full draft and schedule: intent written before each call, the stored id 
   assert.equal(d.code, 0, d.stdout);
   const created = fake.calls.find((c) => c.method === 'POST');
   const r = renderEdition(edition());
-  assert.deepEqual(Object.keys(created.body).sort(), ['from', 'html', 'name', 'segment_id', 'subject', 'text', 'topic_id']);
-  assert.deepEqual([created.body.segment_id, created.body.topic_id, created.body.name, created.body.html, created.body.text], ['seg-0001', 'topic-0001', broadcastName(DATE, r.digest), r.html, r.text]);
+  assert.deepEqual(Object.keys(created.body).sort(), ['from', 'html', 'name', 'preview_text', 'segment_id', 'send', 'subject', 'text', 'topic_id']);
+  assert.deepEqual([created.body.segment_id, created.body.topic_id, created.body.name, created.body.html, created.body.text, created.body.preview_text, created.body.send], ['seg-0001', 'topic-0001', broadcastName(DATE, r.digest), r.html, r.text, edition().preheader, false]);
+  assert.equal(ledgerOf(dir).events.filter((e) => e.kind === 'intent').map((e) => e.call).join(','), `POST /broadcasts,GET /broadcasts/${fake.broadcasts[0].id}`);
   assert.equal(created.host, 'api.resend.com');
   const id = ledgerOf(dir).broadcast_id;
   assert.equal(id, fake.broadcasts[0].id);
@@ -433,20 +498,72 @@ test('an ambiguous draft (timeout after creation) is reconciled by name without 
   assert.equal(again.code, 0, again.stdout);
   assert.match(again.out.note, /reconciled/);
   assert.equal(fake.posts(), 1);
+  // Matched in the list by exact name, then read back in full (the list omits topic_id and the content).
+  const id0 = fake.broadcasts[0].id;
+  assert.deepEqual(fake.calls.filter((c) => c.method === 'GET').map((c) => c.path), ['/broadcasts?limit=100', `/broadcasts/${id0}`]);
   assert.equal(ledgerOf(dir).broadcast_id, fake.broadcasts[0].id);
   const s = await run(['schedule'], { env: ENV(dir), fetch: fake.fetch });
   assert.equal(s.code, 0);
   assert.deepEqual(fake.calls.filter((c) => c.path.endsWith('/send')).map((c) => c.path), [`/broadcasts/${fake.broadcasts[0].id}/send`]);
 });
 
-test('reconciliation also works when the list omits names (each recent broadcast is read)', async () => {
-  const dir = privateDir();
-  let first = true;
-  const fake = fakeResend({ listNames: false, onCreate: ({ create, reply }) => { if (first) { first = false; create(); return reply(502, { name: 'bad_gateway' }); } return create(); } });
-  assert.equal((await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch })).code, 3);
-  const again = await run(['draft'], { env: ENV(dir), fetch: fake.fetch });
-  assert.equal(again.code, 0, again.stdout);
-  assert.equal(fake.posts(), 1);
+test('reconciliation fails closed on a listed broadcast without an id or a name', async () => {
+  for (const listItem of [({ id, status }) => ({ id, status }), ({ name, status }) => ({ name, status }), ({ id, status }) => ({ id, name: null, status })]) {
+    const dir = privateDir();
+    let first = true;
+    const fake = fakeResend({ listItem, onCreate: ({ create, reply }) => { if (first) { first = false; create(); return reply(502, { name: 'bad_gateway' }); } return create(); } });
+    assert.equal((await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch })).code, 3);
+    const again = await run(['draft'], { env: ENV(dir), fetch: fake.fetch });
+    assert.equal(again.code, 3, again.stdout);
+    assert.match(again.out.error, /without an id or name/);
+    assert.equal(ledgerOf(dir).state, 'draft_unknown');
+    assert.equal(fake.posts(), 1);
+    assert.equal(fake.calls.filter((c) => /^\/broadcasts\/[^/?]+$/.test(c.path)).length, 0, 'an incomplete list item is never read one by one');
+  }
+});
+
+test('a reconciled draft with the deterministic name but changed content is refused and blocks the day', async () => {
+  for (const field of ['html', 'text', 'subject', 'from', 'preview_text', 'topic_id', 'segment_id']) {
+    const dir = privateDir();
+    let first = true;
+    const fake = fakeResend({ onCreate: ({ create, b }) => { if (first) { first = false; create(); b[field] = `${b[field]} edited`; throw Object.assign(new Error('t'), { name: 'TimeoutError' }); } return create(); } });
+    assert.equal((await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch })).code, 3);
+    const again = await run(['draft'], { env: ENV(dir), fetch: fake.fetch });
+    assert.equal(again.code, 3, field);
+    assert.match(again.out.error, new RegExp(`differs in ${field}`));
+    assert.equal(ledgerOf(dir).state, 'blocked');
+    assert.equal(fake.posts(), 1);
+    assert.equal((await run(['schedule'], { env: ENV(dir), fetch: fake.fetch })).code, 1);
+    assert.equal(fake.calls.filter((c) => c.path.endsWith('/send')).length, 0);
+  }
+});
+
+test('the draft is read back right after creation: a provider copy that differs, or lacks a field, blocks the day', async () => {
+  for (const [field, value] of [['html', 'normalised'], ['text', undefined], ['name', undefined], ['id', undefined], ['id', '00000000-0000-4000-8000-0000000000aa'], ['segment_id', 'seg-other'], ['topic_id', undefined], ['preview_text', 'edited preview'], ['preview_text', undefined]]) {
+    const dir = privateDir();
+    const fake = fakeResend({ onCreate: ({ create, b }) => { const r = create(); if (value === undefined) delete b[field]; else b[field] = value; return r; } });
+    const d = await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch });
+    assert.equal(d.code, 3, field);
+    assert.match(d.out.error, new RegExp(`(missing|differs in) ${field}`));
+    assert.equal(ledgerOf(dir).state, 'blocked');
+    assert.equal(ledgerOf(dir).broadcast_id, fake.broadcasts[0]._id);
+  }
+  assert.deepEqual(READBACK_FIELDS, ['id', 'name', 'segment_id', 'topic_id', 'from', 'subject', 'preview_text', 'html', 'text']);
+});
+
+test('schedule refuses a draft whose body, subject or sender was edited in the dashboard after the freeze', async () => {
+  for (const [field, edit] of [['html', (v) => v.replace('Synthetic lead story', 'Edited lead story')], ['text', (v) => `${v}\nP.S. edited`], ['subject', () => 'An edited subject'], ['from', () => 'Someone Else <other@send.fixture-source.org>'], ['preview_text', () => 'An edited preview']]) {
+    const dir = privateDir();
+    const fake = fakeResend();
+    assert.equal((await run(['draft', editionFile(edition())], { env: ENV(dir), fetch: fake.fetch })).code, 0);
+    fake.broadcasts[0][field] = edit(fake.broadcasts[0][field]);
+    const s = await run(['schedule'], { env: ENV(dir), fetch: fake.fetch });
+    assert.equal(s.code, 3, field);
+    assert.match(s.out.error, new RegExp(`differs in ${field}`));
+    assert.equal(ledgerOf(dir).state, 'blocked');
+    assert.equal(fake.calls.filter((c) => c.path.endsWith('/send')).length, 0, field);
+    assert.equal(fake.broadcasts[0].status, 'draft');
+  }
 });
 
 test('an unknown outcome stops without a second POST; only an explicit person-confirmed flag retries', async () => {
@@ -627,16 +744,16 @@ test('configuration comes from the environment only; a missing topic is a hard e
   const dryNoTopic = await run(['draft', file, '--dry-run'], { env: ENV(dir, { NEWSLETTER_TOPIC_ID: '' }) });
   assert.equal(dryNoTopic.code, 1);
   assert.equal((await run(['draft', file], { env: ENV(dir, { NEWSLETTER_RESEND_API_KEY: '' }) })).code, 1);
-  for (const host of ['http://api.resend.com', 'https://api.resend.com/v2', 'api.resend.com:8443', '127.0.0.1', 'https://u:p@api.resend.com']) {
+  // The API host is fixed: setting the old option is refused rather than silently ignored.
+  for (const host of ['https://api.resend.com', 'https://api.eu.fixture-source.org', 'http://api.resend.com']) {
     const r = await run(['draft', file], { env: ENV(dir, { NEWSLETTER_API_HOST: host }) });
     assert.equal(r.code, 1, host);
-    assert.ok(r.out.problems.some((x) => /NEWSLETTER_API_HOST/.test(x)), host);
+    assert.ok(r.out.problems.some((x) => /NEWSLETTER_API_HOST: not supported; the API host is fixed at https:\/\/api\.resend\.com/.test(x)), host);
   }
   assert.equal((await run(['draft', file], { env: ENV(dir, { NEWSLETTER_FROM: 'no address' }) })).code, 1);
-  // A custom https host is honoured.
   const fake = fakeResend();
-  assert.equal((await run(['draft', file], { env: ENV(dir, { NEWSLETTER_API_HOST: 'https://api.eu.fixture-source.org' }), fetch: fake.fetch })).code, 0);
-  assert.equal(fake.calls[0].host, 'api.eu.fixture-source.org');
+  assert.equal((await run(['draft', file], { env: ENV(dir), fetch: fake.fetch })).code, 0);
+  assert.ok(fake.calls.every((c) => c.host === 'api.resend.com'));
 });
 
 test('dry runs print the exact requests and never reach the network or write', async () => {
@@ -646,7 +763,7 @@ test('dry runs print the exact requests and never reach the network or write', a
   const d = await run(['draft', file, '--dry-run'], { env });
   assert.equal(d.code, 0, d.stdout);
   const r = renderEdition(edition());
-  assert.deepEqual(d.out.request, { method: 'POST', url: 'https://api.resend.com/broadcasts', headers: { Authorization: 'Bearer [redacted]', 'Content-Type': 'application/json' }, body: { segment_id: 'seg-0001', topic_id: 'topic-0001', from: 'Why Humanoid? <daily@send.fixture-source.org>', subject: edition().subject, html: r.html, text: r.text, name: broadcastName(DATE, r.digest) } });
+  assert.deepEqual(d.out.request, { method: 'POST', url: 'https://api.resend.com/broadcasts', headers: { Authorization: 'Bearer [redacted]', 'Content-Type': 'application/json' }, body: { segment_id: 'seg-0001', topic_id: 'topic-0001', from: 'Why Humanoid? <daily@send.fixture-source.org>', subject: edition().subject, preview_text: edition().preheader, html: r.html, text: r.text, name: broadcastName(DATE, r.digest), send: false } });
   assert.throws(() => statSync(join(dir, DATE)));
   // After a real preview and draft, the schedule dry run names the stored id and the instant.
   const fake = fakeResend();
@@ -663,7 +780,7 @@ test('dry runs print the exact requests and never reach the network or write', a
 
 test('no contacts call is ever made, and the provider wrapper refuses any path outside broadcasts', async () => {
   const seen = [];
-  const call = provider({ host: 'api.resend.com', key: KEY, fetch: async (u) => { seen.push(u); return new Response('{}'); } });
+  const call = provider({ key: KEY, fetch: async (u) => { seen.push(u); return new Response('{}'); } });
   for (const p of ['/contacts', '/audiences/x/contacts', '/broadcasts/../contacts', '/segments/x', '/emails', '/broadcasts/x/contacts']) await assert.rejects(call('POST', p, {}), /refused provider path/);
   await assert.rejects(call('DELETE', '/broadcasts/x'), /refused provider method/);
   assert.equal(seen.length, 0);

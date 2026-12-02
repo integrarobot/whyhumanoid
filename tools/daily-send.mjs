@@ -4,7 +4,9 @@
 // CLI validates it, renders it, freezes the exact bytes in a private directory outside Git (WH_DAILY_DIR), and creates
 // and schedules one Resend broadcast for 14:00 Europe/Madrid, with a durable private ledger written before every
 // provider call. It never calls a contacts endpoint (the signup is the sole contact writer), never reads or prints a
-// subscriber address, and takes its key, segment, topic, sender and host from the environment only.
+// subscriber address, and takes its key, segment, topic and sender from the environment only. The API host is fixed:
+// https://api.resend.com (tests inject fetch). Before scheduling, the provider draft is read back and must equal the
+// frozen content exactly (subject, html, text, from, id, name, segment and topic); anything missing or different stops.
 //
 //   node tools/daily-send.mjs validate <edition.json>
 //   node tools/daily-send.mjs preview  <edition.json> [--replace]
@@ -24,12 +26,12 @@ import { renderEdition } from './daily-edition-render.mjs';
 
 export const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const SAMPLE_FILE = 'editorial/daily-preview.json';
-export const DEFAULT_HOST = 'api.resend.com';
+export const API_HOST = 'api.resend.com';
 export const TIMEOUT_MS = 30_000;
 const FILES = ['edition.json', 'email.html', 'email.txt'];
 const MAX_EDITION_BYTES = 1_000_000;
 const ID = /^[A-Za-z0-9_-]{1,100}$/;
-export const STATES = ['frozen', 'draft_intent', 'draft_unknown', 'draft_rejected', 'draft_created', 'schedule_intent', 'schedule_unknown', 'schedule_rejected', 'scheduled', 'blocked'];
+export const STATES = ['frozen', 'draft_intent', 'draft_unknown', 'draft_rejected', 'draft_stored', 'draft_created', 'schedule_intent', 'schedule_unknown', 'schedule_rejected', 'scheduled', 'blocked'];
 
 export class Refusal extends Error {
   constructor(message, { exit = 1, problems, extra } = {}) { super(message); this.exit = exit; this.problems = problems; this.extra = extra; }
@@ -38,20 +40,14 @@ const attention = (message, extra) => new Refusal(message, { exit: 3, extra });
 
 // ---- Trusted configuration: environment only ----
 
-const HOST = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/;
 const ADDR = '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}';
 const FROM = new RegExp(`^(?:${ADDR}|[^<>{}"\\u0000-\\u001f\\u007f]{1,80} <${ADDR}>)$`);
 
 export function readConfig(env, { key = false, send = false } = {}) {
   const problems = [];
   const cfg = {};
-  let host = String(env.NEWSLETTER_API_HOST ?? '').trim() || DEFAULT_HOST;
-  if (/^[a-z][a-z0-9+.-]*:/i.test(host)) {
-    if (!/^https:\/\//i.test(host)) problems.push('NEWSLETTER_API_HOST: must be https');
-    host = host.replace(/^https:\/\//i, '').replace(/\/$/, '');
-  }
-  if (!HOST.test(host.toLowerCase()) || host !== host.toLowerCase() || /^[\d.]+$/.test(host)) problems.push('NEWSLETTER_API_HOST: must be a lowercase host name only (no path, port, credentials or IP address)');
-  cfg.host = host;
+  if (String(env.NEWSLETTER_API_HOST ?? '').trim()) problems.push(`NEWSLETTER_API_HOST: not supported; the API host is fixed at https://${API_HOST}`);
+  cfg.host = API_HOST;
   if (key) {
     const k = env.NEWSLETTER_RESEND_API_KEY;
     if (!k) problems.push('NEWSLETTER_RESEND_API_KEY: missing (the dedicated newsletter key, from the environment only)');
@@ -253,13 +249,13 @@ const PATH = /^\/broadcasts(?:\/[A-Za-z0-9_-]{1,100}(?:\/send)?)?(?:\?(?:limit=\
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const clean = (s, key) => String(s ?? '').split(key || '\u0000').join('[redacted]').replace(EMAIL, '[address]').replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 300);
 
-export function provider({ host, key, fetch, timeoutMs = TIMEOUT_MS }) {
+export function provider({ key, fetch, timeoutMs = TIMEOUT_MS }) {
   return async function call(method, path, body) {
     if (!PATH.test(path) || /contact/i.test(path)) throw new Error(`refused provider path ${path}`);
     if (!['GET', 'POST'].includes(method)) throw new Error(`refused provider method ${method}`);
     let res;
     try {
-      res = await fetch(`https://${host}${path}`, {
+      res = await fetch(`https://${API_HOST}${path}`, {
         method,
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': 'whyhumanoid-daily-sender/1' },
         body: body === undefined ? undefined : JSON.stringify(body),
@@ -284,7 +280,7 @@ const parseInstant = (s) => {
   const t = Date.parse(s.replace(' ', 'T').replace(/([+-]\d{2})$/, '$1:00'));
   return Number.isFinite(t) ? t : NaN;
 };
-const summary = (b) => (b && typeof b === 'object' ? { id: b.id ?? null, name: b.name ?? null, status: b.status ?? null, segment_id: b.segment_id ?? b.audience_id ?? null, topic_id: b.topic_id ?? null, scheduled_at: b.scheduled_at ?? null, sent_at: b.sent_at ?? null } : null);
+const summary = (b) => (b && typeof b === 'object' ? { id: b.id ?? null, name: b.name ?? null, status: b.status ?? null, segment_id: b.segment_id ?? null, topic_id: b.topic_id ?? null, scheduled_at: b.scheduled_at ?? null, sent_at: b.sent_at ?? null } : null);
 
 // ---- Commands ----
 
@@ -327,7 +323,33 @@ async function previewCmd({ file, flags }, ctx) {
   } finally { release(); }
 }
 
-const createBody = (cfg, f) => ({ segment_id: cfg.segment_id, topic_id: cfg.topic_id, from: cfg.from, subject: f.subject, html: f.html, text: f.text, name: f.name });
+// The draft request. `send: false` keeps it a draft explicitly; preview_text is the edition's preheader (the model
+// refuses merge syntax and markup in it like in any other text). Resend returns 200 {id, object} (Codex, live probe on
+// owned TEST resources, 2 Dec 2026).
+const createBody = (cfg, f) => ({ segment_id: cfg.segment_id, topic_id: cfg.topic_id, from: cfg.from, subject: f.subject, preview_text: f.edition.preheader, html: f.html, text: f.text, name: f.name, send: false });
+// Read a provider broadcast back and require it to equal the frozen content and the configuration, field by field and
+// byte for byte. Any field missing or different fails closed: the day is blocked and nothing is scheduled. A read that
+// does not succeed changes no state. Exact equality is deliberate: Codex's live probe (2 Dec 2026, owned TEST
+// resources) found GET /broadcasts/{id} returns these fields byte for byte; never loosen the comparison.
+export const READBACK_FIELDS = ['id', 'name', 'segment_id', 'topic_id', 'from', 'subject', 'preview_text', 'html', 'text'];
+async function readback(call, dayDir, ledger, id, frozen, cfg, ctx, purpose) {
+  commit(dayDir, ledger, ctx, { kind: 'intent', call: `GET /broadcasts/${id}`, purpose });
+  const res = await call('GET', `/broadcasts/${id}`);
+  if (res.kind !== 'ok' || !res.data || typeof res.data !== 'object') {
+    commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, http: res.status ?? null, reason: res.reason ?? 'empty readback' });
+    throw attention(`${ledger.date}: could not read broadcast ${id} back (${res.reason ?? 'empty'}); nothing was scheduled. Run the command again`);
+  }
+  const want = { id, name: frozen.name, segment_id: cfg.segment_id, topic_id: cfg.topic_id, from: cfg.from, subject: frozen.subject, preview_text: frozen.edition.preheader, html: frozen.html, text: frozen.text };
+  const missing = READBACK_FIELDS.filter((f) => typeof res.data[f] !== 'string');
+  const differ = READBACK_FIELDS.filter((f) => !missing.includes(f) && res.data[f] !== want[f]);
+  if (missing.length || differ.length) {
+    const reason = [missing.length && `missing ${missing.join(', ')}`, differ.length && `differs in ${differ.join(', ')}`].filter(Boolean).join('; ');
+    commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, http: res.status, reason: `readback ${reason}` }, { state: 'blocked' });
+    throw attention(`${ledger.date}: broadcast ${id} does not equal the frozen edition and configuration (${reason}); blocked, nothing was scheduled. A person must check it in Resend`);
+  }
+  return summary(res.data);
+}
+
 const shown = (host, method, path, body) => ({ method, url: `https://${host}${path}`, headers: { Authorization: 'Bearer [redacted]', 'Content-Type': 'application/json' }, ...(body ? { body } : {}) });
 
 async function draftCmd({ file, flags }, ctx) {
@@ -361,10 +383,16 @@ async function draftCmd({ file, flags }, ctx) {
     if (late.length) throw new Refusal('not draftable now', { problems: late });
     const ledger = readLedger(dayDir, frozen);
     ctx.secret = cfg.key;
-    const call = provider({ host: cfg.host, key: cfg.key, fetch: ctx.fetch, timeoutMs: ctx.timeoutMs });
+    const call = provider({ key: cfg.key, fetch: ctx.fetch, timeoutMs: ctx.timeoutMs });
     const done = (extra = {}) => ({ ok: true, command: 'draft', date: today, digest: frozen.digest, broadcast_name: frozen.name, broadcast_id: ledger.broadcast_id, state: ledger.state, ...extra });
 
-    if (['draft_created', 'schedule_intent', 'schedule_unknown', 'schedule_rejected', 'scheduled'].includes(ledger.state)) return done({ note: 'the draft already exists; nothing was created' });
+    if (['schedule_intent', 'schedule_unknown', 'schedule_rejected', 'scheduled'].includes(ledger.state)) return done({ note: 'the draft already exists; nothing was created' });
+    if (['draft_stored', 'draft_created'].includes(ledger.state)) {
+      if (!ID.test(ledger.broadcast_id ?? '')) throw attention(`${today}: the stored broadcast id is malformed; stop`);
+      const b = await readback(call, dayDir, ledger, ledger.broadcast_id, frozen, cfg, ctx, 'read back the stored draft');
+      commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${ledger.broadcast_id}`, reason: 'readback equals the frozen edition' }, { state: 'draft_created', provider_status: b.status });
+      return done({ note: 'the draft already exists and equals the frozen edition; nothing was created' });
+    }
     if (ledger.state === 'blocked') throw attention(`${today}: the ledger is blocked (${ledger.events.at(-1)?.reason ?? 'see the ledger'}); a person must resolve it`);
 
     if (['draft_intent', 'draft_unknown'].includes(ledger.state)) {
@@ -379,7 +407,9 @@ async function draftCmd({ file, flags }, ctx) {
     const res = await call('POST', '/broadcasts', createBody(cfg, frozen));
     const id = res.kind === 'ok' ? res.data?.id : null;
     if (res.kind === 'ok' && typeof id === 'string' && ID.test(id)) {
-      commit(dayDir, ledger, ctx, { kind: 'result', call: 'POST /broadcasts', http: res.status, broadcast_id: id }, { state: 'draft_created', broadcast_id: id });
+      commit(dayDir, ledger, ctx, { kind: 'result', call: 'POST /broadcasts', http: res.status, broadcast_id: id }, { state: 'draft_stored', broadcast_id: id });
+      const b = await readback(call, dayDir, ledger, id, frozen, cfg, ctx, 'read back the new draft');
+      commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, reason: 'readback equals the frozen edition' }, { state: 'draft_created', provider_status: b.status });
       return done();
     }
     if (res.kind === 'rejected') {
@@ -392,11 +422,13 @@ async function draftCmd({ file, flags }, ctx) {
 }
 
 // Look for the deterministic name among the account's broadcasts. One match is adopted; two or more block the day.
-// NOTE: the exact list contract (fields, pagination with limit/after) needs live verification (sender.md).
+// Every list item must carry a string id and name; one without either fails closed. List items match by exact name
+// only (the list omits topic_id and the content), so the single candidate is then read back in full and must equal the
+// frozen edition. Live probe (Codex, 2 Dec 2026): the list is {object, data, has_more}, items carry name, after=<id>
+// pages.
 async function reconcileDraft(call, dayDir, ledger, frozen, cfg, ctx) {
   const matches = [];
   let path = '/broadcasts?limit=100';
-  let gets = 0;
   for (let page = 0; page < 5 && path; page++) {
     commit(dayDir, ledger, ctx, { kind: 'intent', call: `GET ${path}`, purpose: 'reconcile by name' });
     const res = await call('GET', path);
@@ -404,17 +436,12 @@ async function reconcileDraft(call, dayDir, ledger, frozen, cfg, ctx) {
       commit(dayDir, ledger, ctx, { kind: 'result', call: `GET ${path}`, http: res.status ?? null, reason: res.reason ?? 'unexpected list shape' }, { state: 'draft_unknown' });
       throw attention(`${ledger.date}: could not list broadcasts to reconcile (${res.reason ?? 'unexpected list shape'}); nothing was created`);
     }
-    for (const b of res.data.data) {
-      let name = b?.name;
-      if (name === undefined && typeof b?.id === 'string' && ID.test(b.id) && gets < 25) {
-        gets++;
-        commit(dayDir, ledger, ctx, { kind: 'intent', call: `GET /broadcasts/${b.id}`, purpose: 'reconcile by name' });
-        const one = await call('GET', `/broadcasts/${b.id}`);
-        if (one.kind !== 'ok') throw attention(`${ledger.date}: could not read broadcast ${b.id} while reconciling; nothing was created`);
-        name = one.data?.name;
-      }
-      if (name === frozen.name) matches.push(b.id);
+    const incomplete = res.data.data.filter((b) => !(b && typeof b.id === 'string' && ID.test(b.id) && typeof b.name === 'string')).length;
+    if (incomplete) {
+      commit(dayDir, ledger, ctx, { kind: 'result', call: `GET ${path}`, http: res.status, reason: `${incomplete} listed broadcast${incomplete > 1 ? 's' : ''} without an id or name` }, { state: 'draft_unknown' });
+      throw attention(`${ledger.date}: the broadcast list has ${incomplete} item${incomplete > 1 ? 's' : ''} without an id or name, so the earlier draft cannot be reconciled; nothing was created`);
     }
+    for (const b of res.data.data) if (b.name === frozen.name) matches.push(b.id);
     const last = res.data.data.at(-1)?.id;
     path = res.data.has_more && typeof last === 'string' && ID.test(last) ? `/broadcasts?limit=100&after=${last}` : null;
   }
@@ -427,13 +454,7 @@ async function reconcileDraft(call, dayDir, ledger, frozen, cfg, ctx) {
     return 'none';
   }
   const id = matches[0];
-  commit(dayDir, ledger, ctx, { kind: 'intent', call: `GET /broadcasts/${id}`, purpose: 'confirm the reconciled draft' });
-  const one = await call('GET', `/broadcasts/${id}`);
-  const b = summary(one.data);
-  if (one.kind !== 'ok' || (b.name !== null && b.name !== frozen.name) || (b.topic_id !== null && b.topic_id !== cfg.topic_id) || (b.segment_id !== null && b.segment_id !== cfg.segment_id)) {
-    commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, http: one.status ?? null, reason: 'the reconciled broadcast does not match the configuration' }, { state: 'blocked' });
-    throw attention(`${ledger.date}: broadcast ${id} is named ${frozen.name} but does not match the configured segment or topic; blocked`);
-  }
+  const b = await readback(call, dayDir, ledger, id, frozen, cfg, ctx, 'read back the reconciled draft');
   commit(dayDir, ledger, ctx, { kind: 'result', call: 'reconcile', matches: 1, broadcast_id: id, provider_status: b.status }, { state: 'draft_created', broadcast_id: id, provider_status: b.status });
   return 'adopted';
 }
@@ -463,33 +484,21 @@ async function scheduleCmd({ flags }, ctx) {
     const at = sendInstant(today).toISOString();
     const done = (extra = {}) => ({ ok: true, command: 'schedule', date: today, broadcast_id: ledger.broadcast_id, scheduled_at: ledger.scheduled_at, state: ledger.state, ...extra });
     if (ledger.state === 'scheduled') return done({ note: 'already scheduled; nothing was sent again' });
-    if (!['draft_created', 'schedule_rejected', 'schedule_intent', 'schedule_unknown'].includes(ledger.state) || !ledger.broadcast_id) throw new Refusal(`${today}: no stored draft id (ledger state ${ledger.state}); run draft first`);
+    if (!['draft_stored', 'draft_created', 'schedule_rejected', 'schedule_intent', 'schedule_unknown'].includes(ledger.state) || !ledger.broadcast_id) throw new Refusal(`${today}: no stored draft id (ledger state ${ledger.state}); run draft first`);
     ctx.secret = cfg.key;
-    const call = provider({ host: cfg.host, key: cfg.key, fetch: ctx.fetch, timeoutMs: ctx.timeoutMs });
+    const call = provider({ key: cfg.key, fetch: ctx.fetch, timeoutMs: ctx.timeoutMs });
     const id = ledger.broadcast_id;
     if (!ID.test(id)) throw attention(`${today}: the stored broadcast id is malformed; stop`);
 
-    // Pre-flight on THAT stored id: it must be our draft, for the configured segment and topic.
-    commit(dayDir, ledger, ctx, { kind: 'intent', call: `GET /broadcasts/${id}`, purpose: 'pre-flight before scheduling' });
-    const pre = await call('GET', `/broadcasts/${id}`);
-    if (pre.kind !== 'ok' || !pre.data) throw attention(`${today}: could not read broadcast ${id} before scheduling (${pre.reason ?? 'empty'}); nothing was scheduled`);
-    const b = summary(pre.data);
-    const mismatch = [
-      b.id !== null && b.id !== id && 'id',
-      b.name !== null && b.name !== frozen.name && 'name',
-      b.segment_id !== cfg.segment_id && 'segment_id',
-      b.topic_id !== cfg.topic_id && 'topic_id',
-    ].filter(Boolean);
-    if (mismatch.length) {
-      commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, http: pre.status, reason: `does not match: ${mismatch.join(', ')}` }, { state: 'blocked' });
-      throw attention(`${today}: broadcast ${id} does not match the configuration (${mismatch.join(', ')}); blocked, nothing was scheduled`);
-    }
+    // Pre-flight on THAT stored id: read it back; it must equal the frozen edition and the configuration exactly, so
+    // an edit made in the dashboard after the freeze is never sent.
+    const b = await readback(call, dayDir, ledger, id, frozen, cfg, ctx, 'pre-flight readback before scheduling');
     if (b.status !== 'draft') {
       if (b.status === 'scheduled' && parseInstant(b.scheduled_at) === Date.parse(at)) {
-        commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, http: pre.status, reason: 'already scheduled at the expected instant' }, { state: 'scheduled', scheduled_at: at, provider_status: b.status });
+        commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, reason: 'already scheduled at the expected instant' }, { state: 'scheduled', scheduled_at: at, provider_status: b.status });
         return done({ note: 'reconciled: already scheduled at the expected instant; nothing was sent again' });
       }
-      commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, http: pre.status, provider_status: b.status, reason: 'not a draft' }, { provider_status: b.status });
+      commit(dayDir, ledger, ctx, { kind: 'result', call: `GET /broadcasts/${id}`, provider_status: b.status, reason: 'not a draft' }, { provider_status: b.status });
       throw attention(`${today}: broadcast ${id} is ${b.status ?? 'in an unknown state'}${b.scheduled_at ? ` for ${b.scheduled_at}` : ''}, not a draft; nothing was scheduled. Check it with status`);
     }
 
@@ -524,7 +533,7 @@ async function statusCmd({ flags }, ctx) {
   if (!ledger.broadcast_id) return { ...base, stage: 'not_created', network: 'none' };
   if (!ID.test(ledger.broadcast_id)) throw attention(`${date}: the stored broadcast id is malformed`);
   ctx.secret = cfg.key;
-  const call = provider({ host: cfg.host, key: cfg.key, fetch: ctx.fetch, timeoutMs: ctx.timeoutMs });
+  const call = provider({ key: cfg.key, fetch: ctx.fetch, timeoutMs: ctx.timeoutMs });
   const res = await call('GET', `/broadcasts/${ledger.broadcast_id}`);
   if (res.kind !== 'ok') return { ...base, ok: false, stage: 'unknown', provider_error: res.reason ?? res.detail };
   const b = summary(res.data);

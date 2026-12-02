@@ -10,25 +10,28 @@ export const TIME_ZONE = 'Europe/Madrid';
 export const SEND_HOUR = 14; // 14:00 Europe/Madrid: 13:00 UTC in winter (CET), 12:00 UTC in summer (CEST)
 export const SCHEDULE_LEAD_MINUTES = 10; // a draft or a schedule closer than this to the send time is refused as late
 
-// Six fixed topics. The first five are the sections of the reviewed pilot preview (tools/daily-preview-view.mjs,
-// DAILY_SECTIONS), in its order; Safety & Standards is the sixth. The pilot deliberately has no Policy section, so
-// none is added here. Only populated topics are rendered, always in this order.
+// Six fixed topics, the approved handoff and private-queue vocabulary. The first five are the sections of the reviewed
+// pilot preview (tools/daily-preview-view.mjs, DAILY_SECTIONS), in its order; Policy & Geopolitics is the sixth (the
+// pilot had no Policy stories, which did not remove the theme). Safety and standards stories go under Policy when
+// relevant. Only populated topics are rendered, always in this order.
 export const TOPICS = [
   ['research', 'Research & Models'],
   ['industry', 'Industry & Products'],
   ['funding', 'Funding & Deals'],
   ['deployments', 'Deployments & Operations'],
   ['hardware', 'Hardware & Infrastructure'],
-  ['safety', 'Safety & Standards'],
+  ['policy', 'Policy & Geopolitics'],
 ];
 export const TOPIC_IDS = TOPICS.map(([id]) => id);
 export const topicTitle = (id) => TOPICS.find(([k]) => k === id)?.[1];
 
 const TOP_KEYS = ['format', 'version', 'edition_id', 'date', 'subject', 'preheader', 'review', 'lead', 'stories'];
+const TOP_OPTIONAL = ['intro', 'glance'];
 const REVIEW_KEYS = ['status', 'reviewer', 'reviewed_at'];
 const LEAD_KEYS = ['id', 'title', 'summary', 'sources'];
 const STORY_KEYS = ['id', 'topic', 'title', 'summary', 'sources'];
-export const LIMITS = { subject: 120, preheader: 160, title: 160, summary: 1200, leadSummary: 2000, reviewer: 80, sources: 4, stories: 24, id: 64, url: 2000 };
+const STORY_OPTIONAL = ['intake_id'];
+export const LIMITS = { subject: 120, preheader: 160, intro: 400, glance: 3, glanceLine: 160, title: 160, summary: 1200, leadSummary: 2000, reviewer: 80, sources: 4, stories: 24, id: 64, url: 2000 };
 
 // The illustrative pilot (editorial/daily-preview.json) is never an edition.
 const PILOT_LABEL = 'Pilot edition · Stories grouped into one illustrative day';
@@ -37,6 +40,10 @@ const SAMPLE_WORDS = /\b(?:pilot edition|illustrative day|sample edition|lorem i
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// Private intake queue ids (Codex): news_ plus 20 lowercase hex characters. A story id is a slug or such an id; the
+// optional intake_id keeps the provenance link to the exact intake item.
+export const INTAKE_ID = /^news_[0-9a-f]{20}$/;
+const STORY_ID = (id) => typeof id === 'string' && id.length <= LIMITS.id && (SLUG.test(id) || INTAKE_ID.test(id));
 // C0 and C1 controls, zero-width and bidirectional formatting characters, and the byte order mark.
 const CONTROL = /[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁤⁦-⁩﻿]/;
 const MARKUP = [
@@ -106,8 +113,8 @@ export function scheduleProblems(date, now) {
 // ---- The edition ----
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
-const keysProblem = (at, v, keys) => {
-  const extra = Object.keys(v).filter((k) => !keys.includes(k));
+const keysProblem = (at, v, keys, optional = []) => {
+  const extra = Object.keys(v).filter((k) => !keys.includes(k) && !optional.includes(k));
   const missing = keys.filter((k) => !(k in v));
   return [
     ...(extra.length ? [`${at}: unknown field${extra.length > 1 ? 's' : ''} ${extra.join(', ')}`] : []),
@@ -146,8 +153,10 @@ export function urlProblems(at, u) {
 
 function storyProblems(at, s, keys, maxSummary) {
   if (!isObj(s)) return [`${at}: must be an object`];
-  const out = keysProblem(at, s, keys);
-  if (typeof s.id !== 'string' || !SLUG.test(s.id) || s.id.length > LIMITS.id) out.push(`${at}.id: must be a lowercase slug of at most ${LIMITS.id} characters`);
+  const out = keysProblem(at, s, keys, STORY_OPTIONAL);
+  if (!STORY_ID(s.id)) out.push(`${at}.id: must be a lowercase slug of at most ${LIMITS.id} characters or an intake id (news_ and 20 lowercase hex)`);
+  if ('intake_id' in s && !(typeof s.intake_id === 'string' && INTAKE_ID.test(s.intake_id))) out.push(`${at}.intake_id: must be an intake id (news_ and 20 lowercase hex)`);
+  else if (INTAKE_ID.test(s.id ?? '') && 'intake_id' in s && s.intake_id !== s.id) out.push(`${at}.intake_id: differs from the story id, which is itself an intake id`);
   if (keys.includes('topic') && !TOPIC_IDS.includes(s.topic)) out.push(`${at}.topic: must be one of ${TOPIC_IDS.join(', ')}`);
   out.push(...textProblems(`${at}.title`, s.title, LIMITS.title), ...textProblems(`${at}.summary`, s.summary, maxSummary));
   if (!Array.isArray(s.sources) || !s.sources.length) out.push(`${at}.sources: needs at least one source URL (facts come from sources only)`);
@@ -171,12 +180,12 @@ function* strings(v, at = '$') {
 // must not be in the future. `sampleUrls` are the source URLs of the illustrative pilot.
 export function editionProblems(e, { now, allowFuture = false, sampleUrls = [] } = {}) {
   if (!isObj(e)) return ['$: the edition must be a JSON object'];
-  if ('sample' in e || 'label' in e || 'glance' in e || 'sections' in e || e.edition === 'Pilot edition') {
+  if ('sample' in e || 'label' in e || 'sections' in e || 'kicker' in e || 'note' in e || e.edition === 'Pilot edition') {
     return ['$: this is the illustrative pilot or a sample (editorial/daily-preview.json); it is never sent'];
   }
   const out = [];
   for (const [at, s] of strings(e)) if (/\{\{|\}\}/.test(s)) out.push(`${at}: contains {{ or }} (provider merge syntax is reserved for the template)`);
-  out.push(...keysProblem('$', e, TOP_KEYS));
+  out.push(...keysProblem('$', e, TOP_KEYS, TOP_OPTIONAL));
   if (e.format !== EDITION_FORMAT) out.push(`format: must be "${EDITION_FORMAT}"`);
   if (e.version !== EDITION_VERSION) out.push(`version: must be ${EDITION_VERSION}`);
   const dateOk = isValidDate(e.date);
@@ -184,7 +193,12 @@ export function editionProblems(e, { now, allowFuture = false, sampleUrls = [] }
   else if (!isWeekday(e.date)) out.push(`date: ${e.date} is a weekend day; the daily is sent on weekdays only`);
   if (e.edition_id !== `wh-daily-${e.date}`) out.push(`edition_id: must be "wh-daily-<date>"${dateOk ? ` ("wh-daily-${e.date}")` : ''}`);
   out.push(...textProblems('subject', e.subject, LIMITS.subject), ...textProblems('preheader', e.preheader, LIMITS.preheader));
-  if (SAMPLE_WORDS.test(`${e.subject ?? ''} ${e.preheader ?? ''}`)) out.push('subject: reads as a pilot, sample or placeholder');
+  if ('intro' in e) out.push(...textProblems('intro', e.intro, LIMITS.intro));
+  if ('glance' in e) {
+    if (!Array.isArray(e.glance) || !e.glance.length || e.glance.length > LIMITS.glance) out.push(`glance: when present, a list of 1 to ${LIMITS.glance} lines`);
+    else e.glance.forEach((g, i) => out.push(...textProblems(`glance[${i}]`, g, LIMITS.glanceLine)));
+  }
+  if (SAMPLE_WORDS.test([e.subject, e.preheader, e.intro, ...(Array.isArray(e.glance) ? e.glance : [])].filter((x) => typeof x === 'string').join(' '))) out.push('subject: reads as a pilot, sample or placeholder');
 
   // Review: an unreviewed edition is refused.
   if (!isObj(e.review)) out.push('review: missing; an unreviewed edition is never sent');
@@ -217,7 +231,12 @@ export function editionProblems(e, { now, allowFuture = false, sampleUrls = [] }
   const all = [...(hasLead ? [['lead', e.lead]] : []), ...stories.map((s, i) => [`stories[${i}]`, s])].filter(([, s]) => isObj(s));
   const seenId = new Map();
   const seenTitle = new Map();
+  const seenIntake = new Map();
   for (const [at, s] of all) {
+    if (typeof s.intake_id === 'string') {
+      if (seenIntake.has(s.intake_id)) out.push(`${at}.intake_id: the intake item "${s.intake_id}" is already used by ${seenIntake.get(s.intake_id)}`);
+      else seenIntake.set(s.intake_id, at);
+    }
     if (typeof s.id === 'string') {
       if (seenId.has(s.id)) out.push(`${at}.id: duplicate story id "${s.id}" (first at ${seenId.get(s.id)})`);
       else seenId.set(s.id, at);
