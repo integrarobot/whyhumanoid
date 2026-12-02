@@ -1,5 +1,5 @@
 // Why Humanoid? Daily signup (2 Dec 2026): the double opt-in form at the top of /news/, above the illustrative sample
-// (tools/daily-preview-view.mjs), its compact variant in the home page hero, and the two static noindex pages of the flow: /news/check-your-inbox/ (where the
+// (tools/daily-preview-view.mjs), its compact band on the home page, and the two static noindex pages of the flow: /news/check-your-inbox/ (where the
 // no-JavaScript form lands) and /news/confirm/ (the confirmation link's page; the token travels in the #fragment and
 // assets/daily-confirm.js posts it). The consent label is CONSENT_TEXT from the Worker (server/src/newsletter/consent.js),
 // so what the reader ticks is what the server records. The form posts to the site's own origin (/v1/* is routed to the
@@ -14,8 +14,10 @@ export const SIGNUP_ID = 'daily-signup';
 export { CHECK_INBOX_PATH, CONFIRM_PATH };
 
 // The fields are shared by both variants, so the consent, the honeypot and the post stay identical wherever the form is.
-// variant 'home' (2 Dec 2026): the compact form in the home page hero (index.html, tools/build-site.mjs), with its own
-// heading and a link to the sample on /news/. Each page carries one form, so the IDs stay unique within it.
+// variant 'home' (2 Dec 2026): the compact band on the home page, after the hero and its charts and right before the
+// statistics (index.html, tools/build-site.mjs), with its own heading and a link to the sample on /news/. The copy sits in
+// .ds-copy, left of the form on wide screens and above it on phones; the DOM order is the reading and focus order. Each
+// page carries one form, so the IDs stay unique within it.
 export const SAMPLE_HREF = '/news/#daily-briefing';
 
 const fields = (actions) => `<label class="ds-label" for="ds-email">Email</label>
@@ -32,9 +34,11 @@ const submit = (text = 'Subscribe') => `<button class="ds-submit" id="ds-submit"
 export function renderDailySignup({ variant = 'news' } = {}) {
   if (variant === 'home') {
     return `<section class="ds ds-home" id="${SIGNUP_ID}" aria-labelledby="ds-h">
+<div class="ds-copy">
 <p class="ds-eyebrow">Why Humanoid? Daily</p>
 <h2 id="ds-h">Robotics, in your inbox.</h2>
 <p class="ds-about">A source-linked briefing on humanoid robotics and physical AI. Free, Monday to Friday at 14:00, Madrid time. <span class="ds-first">The first issues are being prepared.</span></p>
+</div>
 <form class="ds-form" id="ds-form" method="post" action="${SUBSCRIBE_API_PATH}">
 ${fields(`<div class="ds-actions">${submit('Subscribe free')}<a class="ds-sample" href="${SAMPLE_HREF}">See a sample</a></div>`)}
 </form>

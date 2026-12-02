@@ -450,11 +450,12 @@ export function renderIndex(html, data) {
   const evolution = JSON.parse(readFileSync(new URL('data/evolution/charts.json', root), 'utf8'));
   const ver = (f) => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 10);
   const carousel = renderEvolutionCarousel(evolution).replace('<!-- evolution:start -->', `<!-- evolution:start -->\n      <link rel="stylesheet" href="/assets/evolution.css?v=${ver('assets/evolution.css')}">`).replace('<!-- evolution:end -->', `<script src="/assets/evolution.js?v=${ver('assets/evolution.js')}" defer></script>\n      <!-- evolution:end -->`);
-  // Why Humanoid? Daily (2 Dec 2026): the compact signup in the hero, right after the introduction, with the same
-  // shared stylesheet and script as /news/ (tools/daily-signup-view.mjs). The page carries this one form.
+  // Why Humanoid? Daily (2 Dec 2026): the compact signup band after the hero and its charts, right before the
+  // statistics (Javier, 2 Dec 2026: horizontal, across the full width, so the charts keep their place in the hero), with
+  // the same shared stylesheet and script as /news/ (tools/daily-signup-view.mjs). The page carries this one form.
   const signup = /<!-- daily-signup:start -->[\s\S]*?<!-- daily-signup:end -->/;
   if (!signup.test(html)) throw new Error('index.html has no daily-signup block');
-  const signupBlock = `<!-- daily-signup:start -->\n      <link rel="stylesheet" href="/assets/daily-signup.css?v=${ver('assets/daily-signup.css')}">\n${renderDailySignup({ variant: 'home' })}\n      <script src="/assets/daily-signup.js?v=${ver('assets/daily-signup.js')}" defer></script>\n      <!-- daily-signup:end -->`;
+  const signupBlock = `<!-- daily-signup:start -->\n    <link rel="stylesheet" href="/assets/daily-signup.css?v=${ver('assets/daily-signup.css')}">\n${renderDailySignup({ variant: 'home' })}\n    <script src="/assets/daily-signup.js?v=${ver('assets/daily-signup.js')}" defer></script>\n    <!-- daily-signup:end -->`;
   const projection = JSON.parse(readFileSync(new URL('data/public/projection.json', root), 'utf8'));
   const explorer = /<!-- adoption-explorer:start -->[\s\S]*?<!-- adoption-explorer:end -->/;
   if (!explorer.test(html)) throw new Error('index.html has no adoption explorer block');

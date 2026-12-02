@@ -1,5 +1,5 @@
-/* Why Humanoid? Daily signup (tools/daily-signup-view.mjs): the form on /news/ (.ds), its compact variant in the home
-   page hero (.ds.ds-home) and the check-your-inbox and confirmation pages of its flow (.ds-page). Tokens and fonts come
+/* Why Humanoid? Daily signup (tools/daily-signup-view.mjs): the form on /news/ (.ds), its compact band on the home
+   page (.ds.ds-home) and the check-your-inbox and confirmation pages of its flow (.ds-page). Tokens and fonts come
    from the page: assets/pages.css on generated pages, the inline styles of index.html on the home page. */
 .ds{max-width:680px;margin:30px auto 0;padding:22px clamp(16px,4vw,28px) 20px;border:1px solid var(--line-2);border-top:2px solid var(--amber);background:var(--ink-2)}
 .ds-eyebrow{margin:0 0 6px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
@@ -26,14 +26,20 @@
 @media (max-width:420px){.ds-submit{width:100%}}
 @media (forced-colors:active){.ds{border-top-color:CanvasText}}
 
-/* The compact home variant: beside the introduction on wide screens, right after it on phones (index.html places it in
-   the hero grid). Same fields, labels and script as /news/; a higher-contrast field and the hero's button style. */
-.ds.ds-home{max-width:none;margin:0;padding:clamp(18px,2vw,26px) clamp(16px,2.2vw,28px);background:var(--ink-2);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.ds-home .ds-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;letter-spacing:.12em}
+/* The compact home band (Javier, 2 Dec 2026): after the hero and its charts, right before the statistics, across the full
+   width (index.html places it). From 900 px the copy sits on the left and the form on the right; from 1200 px the form
+   puts the email field on its own row, then the consent beside the actions, so the reading and Tab order stay the DOM
+   order. Phones stack the copy,
+   the field, the consent and a full-width button. Same fields, labels and script as /news/; a higher-contrast field and
+   the hero's button style. */
+.ds.ds-home{max-width:none;margin:0 0 28px;padding:clamp(18px,2vw,24px) clamp(16px,2.2vw,28px);background:var(--ink-2)}
+.ds-home .ds-copy{min-width:0;margin:0 0 18px}
+.ds-home .ds-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;letter-spacing:.12em}
 .ds-home .ds-eyebrow::before{content:"";width:8px;height:8px;flex:none;background:var(--neon)}
-.ds-home h2{margin:0 0 10px}
-.ds-home .ds-about{margin:0 0 18px;font-size:15px;line-height:1.55;color:var(--bone-2)}
+.ds-home h2{margin:0 0 8px}
+.ds-home .ds-about{margin:0;font-size:15px;line-height:1.55;color:var(--bone-2);max-width:52ch}
 .ds-home .ds-first{color:var(--bone)}
+.ds-home .ds-form{min-width:0}
 .ds-home .ds-label{font-family:var(--f-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--bone);margin:0 0 8px}
 .ds-home .ds-form input[type=email]{min-height:52px;border-color:var(--bone-3);border-radius:2px;font-size:16px}
 .ds-home .ds-form input[type=email]:hover{border-color:var(--bone-2)}
@@ -47,4 +53,15 @@
 .ds-sample::after{content:"→";margin-left:8px}
 .ds-sample:hover{text-decoration:underline}
 .ds-home .ds-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--bone-3)}
+@media (min-width:900px){
+  .ds.ds-home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,4vw,64px);align-items:center}
+  .ds-home .ds-copy{margin:0}
+}
+/* The consent beside the actions only where the consent keeps a comfortable measure; narrower bands keep the flow. */
+@media (min-width:1200px){
+  .ds-home .ds-form{display:grid;grid-template-columns:minmax(320px,1fr) auto;column-gap:28px;align-items:center}
+  .ds-home .ds-label,.ds-home .ds-form input[type=email],.ds-home .ds-note,.ds-home .ds-status{grid-column:1/-1}
+  .ds-home .ds-consent{margin:12px 0 0}
+  .ds-home .ds-actions{margin:12px 0 0}
+}
 @media (max-width:420px){.ds-actions{gap:4px 20px}}
