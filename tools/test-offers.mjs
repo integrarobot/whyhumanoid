@@ -226,6 +226,8 @@ test('unsupported inputs are errors, never silently ignored', () => {
 // as history and must keep producing their releases (Codex, 2 Dec 2026).
 const BATCH2 = 'ops/commercial-offers/2026-12-02-batch2';
 const BATCH3 = 'ops/commercial-offers/2026-12-02-batch3';
+const BATCH4 = 'ops/commercial-offers/2026-12-02-batch4';
+const BATCH3_FINAL_CONTENT = 'b56a5990690de685adc64b66dcd416a1bb1c2d35916e85075e1f3191a00f511d';
 const BATCH2_PUBLISHED_CONTENT = '812e2b3f0df9ae568cdd7aaab6e5af6bd2d8074f344022d251a83bb976067162';
 const PUBLICATION_CONTENT = 'cb9d45bcb9a1539f5c7ba2d85b4241ea891d883b2c51cc847d8691b5bff48229';
 test('the committed snapshot is the current native readback: counts, references, no draft, no fixture', async () => {
@@ -233,20 +235,26 @@ test('the committed snapshot is the current native readback: counts, references,
   const s = readOffersSnapshot();
   assert.ok(s, 'data/commercial-offers/atlas.json is published');
   assert.deepEqual(checkOffersSnapshot(s), []);
-  // Current source: the third batch's final publication readback (the two v2 versions stamped), exactly the bytes
-  // its receipt names. The handoff, v1 publication, reviewed and every earlier readback stay as history below.
+  // Current source: the fourth batch's reviewed readback (six new versions, not yet stamped), exactly the bytes its
+  // receipt names. The third batch's final publication readback and every earlier readback stay as history below.
+  const receipt4 = JSON.parse(read(`${BATCH4}/master-readback-receipt.json`));
+  assert.equal(receipt4.values_file, 'master-batch.json');
+  assert.equal(receipt4.previous_current_source, '../2026-12-02-batch3/publication-master-batch.json');
+  const raw4 = read(`${BATCH4}/master-batch.json`);
+  assert.equal(createHash('sha256').update(raw4).digest('hex'), receipt4.values_sha256, 'the readback file is the receipted one');
+  const fresh = offersFromExport(JSON.parse(raw4), { exportedAt: s.exported_at, previous: s });
+  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
+  assert.equal(s.exported_at, new Date(receipt4.checked_at).toISOString(), 'exported at the readback time');
+  assert.equal(s.content_sha256, receipt4.content_sha256, 'the content the receipt expects');
+  assert.deepEqual(s.counts, { offers: receipt4.counts['Commercial Offers'], charges: receipt4.counts['Offer Charges'], responsibilities: receipt4.counts['Offer Responsibilities'], evidence: receipt4.counts['Offer Evidence'] });
+  assert.deepEqual(s.counts, { offers: 39, charges: 54, responsibilities: 343, evidence: 470 });
+  assert.doesNotMatch(JSON.stringify(s), /SYNTHETIC|\.example\//);
+  // History: the third batch's final publication readback, exactly the bytes of its receipt.
   const pubFinal = JSON.parse(read(`${BATCH3}/publication-receipt.json`));
   assert.equal(pubFinal.current_native_readback, 'publication-master-batch.json');
   assert.equal(pubFinal.historical_reviewed_readback, 'handoff-master-batch.json');
   const rawPubFinal = read(`${BATCH3}/publication-master-batch.json`);
   assert.equal(createHash('sha256').update(rawPubFinal).digest('hex'), pubFinal.values_sha256, 'the readback file is the receipted one');
-  const fresh = offersFromExport(JSON.parse(rawPubFinal), { exportedAt: s.exported_at, previous: s });
-  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
-  assert.equal(s.exported_at, new Date(pubFinal.checked_at).toISOString(), 'exported at the readback time');
-  assert.deepEqual(s.counts, { offers: pubFinal.counts['Commercial Offers'], charges: pubFinal.counts['Offer Charges'], responsibilities: pubFinal.counts['Offer Responsibilities'], evidence: pubFinal.counts['Offer Evidence'] });
-  assert.deepEqual(s.counts, { offers: 33, charges: 48, responsibilities: 252, evidence: 418 });
-  assert.equal(new Set(s.offers.map((o) => o.offer_id)).size, pubFinal.current_offers, 'version rows vs current offers');
-  assert.doesNotMatch(JSON.stringify(s), /SYNTHETIC|\.example\//);
   const handoff = JSON.parse(read(`${BATCH3}/handoff-receipt.json`));
   assert.equal(handoff.historical_published_readback, 'publication-v1-master-batch.json');
   const rawHandoff = read(`${BATCH3}/handoff-master-batch.json`);
@@ -358,11 +366,14 @@ test('the committed snapshot is the current native readback: counts, references,
   }
   // The final publication stamp is metadata only: for the two v2 versions only first_published_at (empty -> the
   // verified release) and reviewed -> published; the 31 earlier versions and every child record are unchanged.
-  assert.deepEqual(immutabilityProblems(hand, s), []);
-  for (const k of ['charges', 'responsibilities', 'evidence']) assert.deepEqual(s[k], hand[k], `${k} unchanged by the final stamp`);
+  const pubF = offersFromExport(JSON.parse(rawPubFinal), { exportedAt: new Date(pubFinal.checked_at).toISOString(), previous: hand });
+  assert.equal(pubF.content_sha256, BATCH3_FINAL_CONTENT, 'the batch-3 final readback still yields its verified release');
+  assert.equal(new Set(pubF.offers.map((o) => o.offer_id)).size, pubFinal.current_offers);
+  assert.deepEqual(immutabilityProblems(hand, pubF), []);
+  for (const k of ['charges', 'responsibilities', 'evidence']) assert.deepEqual(pubF[k], hand[k], `${k} unchanged by the final stamp`);
   const stamped = [];
   for (const o of hand.offers) {
-    const now = s.offers.find((x) => x.offer_version_id === o.offer_version_id);
+    const now = pubF.offers.find((x) => x.offer_version_id === o.offer_version_id);
     const changed = Object.keys(now).filter((f) => JSON.stringify(now[f]) !== JSON.stringify(o[f]));
     if (!changed.length) continue;
     assert.deepEqual(changed, ['first_published_at', 'review_state'], `${o.offer_version_id}: only the publication stamp`);
@@ -371,14 +382,33 @@ test('the committed snapshot is the current native readback: counts, references,
     stamped.push(o.offer_version_id);
   }
   assert.deepEqual(stamped.sort(), [...pubFinal.version_ids_published].sort(), 'exactly the two v2 versions are stamped');
+  // The fourth batch adds six reviewed versions (Square Robot, Nimble, Machina, Diligent, Bedrock, Ocean Aero) and
+  // their records; the 33 earlier versions and every earlier charge, responsibility and evidence row are unchanged.
+  assert.deepEqual(immutabilityProblems(pubF, s), []);
+  for (const o of pubF.offers) assert.deepEqual(s.offers.find((x) => x.offer_version_id === o.offer_version_id), o, `${o.offer_version_id} unchanged`);
+  for (const [k, id] of [['charges', 'charge_id'], ['responsibilities', 'responsibility_id'], ['evidence', 'evidence_id']]) {
+    const now = new Map(s[k].map((r) => [r[id], r]));
+    for (const r of pubF[k]) assert.deepEqual(now.get(r[id]), r, `${k} ${r[id]} unchanged`);
+  }
+  assert.equal(pubF.offers.length, receipt4.previous_versions_unchanged);
+  const added6 = s.offers.filter((o) => !pubF.offers.some((x) => x.offer_version_id === o.offer_version_id));
+  assert.deepEqual(added6.map((o) => o.offer_version_id).sort(), [...receipt4.new_version_ids].sort());
+  assert.ok(added6.every((o) => o.first_published_at === null && o.review_state === 'reviewed'), 'the six wait for their verified release');
+  assert.ok(added6.every((o) => !pubF.offers.some((x) => x.offer_id === o.offer_id)), 'six new offers, not new versions of earlier ones');
+  const currentIds = [...offerIndex(s).offers.keys()];
+  assert.equal(currentIds.length, 37);
+  const cur = currentIds.map((id) => currentVersion(offerIndex(s), id));
+  assert.equal(new Set(cur.map((v) => v.provider_ref)).size, 28, 'providers of the current offers');
+  assert.equal(new Set(cur.map((v) => v.task_ref)).size, 24, 'distinct tasks of the current offers');
   const ixNow = offerIndex(s);
-  assert.equal(findOffers(ixNow, {}).total, 31, 'find_offers lists the 31 current offers');
+  assert.equal(findOffers(ixNow, {}).total, 37, 'find_offers lists the 37 current offers');
   for (const v of added4) assert.equal(currentVersion(ixNow, v.offer_id).offer_version_id, v.offer_version_id, `${v.offer_id}: v2 is current`);
 
-  // Publication events: all 33 versions are dated by their verified releases, never by a source or build date.
+  // Publication events: the 33 published versions are dated by their verified releases, never by a source or build
+  // date; the six fourth-batch versions have no publication time yet.
   const pub = offerChanges(offerIndex(s), { basis: 'published', limit: 100 });
   assert.equal(pub.total, 33);
-  assert.equal(pub.versions_without_publication_time, 0);
+  assert.equal(pub.versions_without_publication_time, 6);
   const stamps = new Set([receipt.first_published_at, pubReceipt2.first_published_at, pubReceipt3.first_published_at, pubFinal.first_published_at]);
   assert.ok(pub.changes.every((e) => stamps.has(e.first_published_at) && e.publication_time_known));
   const x = offerIndex(s);
@@ -404,6 +434,10 @@ test('pages: static content without JavaScript, every source linked, no syntheti
   // introduction defers to the agreement and each offer keeps its own ownership terms and evidence.
   assert.ok(index.includes('You use the robots for an agreed term; ownership and end-of-term options depend on the agreement.'));
   assert.doesNotMatch(index, /ownership stays with the provider/i);
+  // Groups by number of offers, most first (Javier, 2 Dec 2026): industrial inspection rounds stays first with eight.
+  assert.match(index, /<section class="ofr-group" aria-labelledby="ofr-task-task_industrial_inspection_rounds_v1">/);
+  assert.equal(index.indexOf('<section class="ofr-group"'), index.indexOf('<section class="ofr-group" aria-labelledby="ofr-task-task_industrial_inspection_rounds_v1">'), 'inspection rounds is the first group');
+  assert.equal(m.offers.filter((o) => o.v.task_ref === 'task_industrial_inspection_rounds_v1').length, 8);
   // Delivery handoffs (Codex, 2 Dec 2026): a card whose day-to-day row names the provider, the merchant and the
   // recipient is captioned as operation and handoffs, never as everyone "operating" the robot; the offer page keeps
   // each party's own scope note.

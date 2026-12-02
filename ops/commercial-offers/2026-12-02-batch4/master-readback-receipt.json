@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-02T14:06:24.134Z",
+  "recorded_at": "2026-12-02T14:04:44Z",
+  "values_file": "master-batch.json",
+  "values_sha256": "4d1f2625529967b3dc4e6214ebfe63b3ad8ca73d9f7c27732f29134a2e4b1609",
+  "previous_current_source": "../2026-12-02-batch3/publication-master-batch.json",
+  "previous_versions_unchanged": 33,
+  "new_version_ids": [
+    "ofv_square_robot_inservice_tank_inspection_v1",
+    "ofv_nimble_robotic_fulfillment_service_v1",
+    "ofv_machina_robotic_metal_forming_service_v1",
+    "ofv_diligent_moxi_hospital_raas_v1",
+    "ofv_bedrock_auv_survey_service_v1",
+    "ofv_ocean_aero_environmental_mission_service_v1"
+  ],
+  "counts": {
+    "Commercial Offers": 39,
+    "Offer Charges": 54,
+    "Offer Responsibilities": 343,
+    "Offer Evidence": 470
+  },
+  "native_tables_preserved": true,
+  "exact_full_native_readback": true,
+  "new_first_published_at_blank": true,
+  "review_state": "reviewed",
+  "content_sha256": "ab79b6d8bfbbd54602e4f62f4d6e64949e2497d8f94fa3061bbc924a8cf6ed1f"
+}
