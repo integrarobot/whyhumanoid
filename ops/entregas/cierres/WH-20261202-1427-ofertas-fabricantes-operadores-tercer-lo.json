@@ -1,0 +1,56 @@
+{
+  "id": "WH-20261202-1427-ofertas-fabricantes-operadores-tercer-lo",
+  "tarea": "Ampliar Commercial offers con fabricantes y desarrolladores que operan sus propios robots y venden el servicio",
+  "origen": "Javier: sigue ampliando la sección con más ofertas, especialmente de fabricantes que operan sus propios robots y venden el servicio",
+  "fecha": "2026-12-02T14:27:35+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6 y claude/opus-5.5",
+  "cambios": [
+    "Ocho ofertas nuevas: PaintJet, Rugged Robotics, Hullbot, Greensea IQ, Saildrone, Neptune Robotics, Serve Robotics y Starship Technologies. Total 31 ofertas vigentes de 22 proveedores para 18 tareas.",
+    "33 versiones históricas, 48 cargos, 252 responsabilidades y 418 evidencias. Las dos revisiones de reparto distinguen operador, comercio que prepara/carga y destinatario que recoge; las versiones anteriores se conservan.",
+    "Fuentes separadas para desarrollo del robot, operación y propiedad. Tarifas no publicadas desconocidas, sin inventar costes ni ahorro. Rondas de inspección industrial conserva la primera posición con ocho ofertas.",
+    "Reutilización acotada de una validación de ofertas solo para bytes idénticos, con lectura actualizada, validación completa de cualquier cambio y protección contra mutaciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Commercial offers",
+      "url": "https://whyhumanoid.com/offers/"
+    },
+    {
+      "etiqueta": "Ocho programas nuevos",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/436"
+    },
+    {
+      "etiqueta": "Revisiones de responsabilidades",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/437"
+    },
+    {
+      "etiqueta": "Sello final de publicación y rótulo de comparación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/438"
+    },
+    {
+      "etiqueta": "Mejora de lectura del catálogo para agentes",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/439"
+    }
+  ],
+  "despliegue": [
+    "PR 436: merge 24811403b41879a9e48bbad08e37423296b3e1c4; CI 46877071223 y Pages 46878334350 correctos.",
+    "PR 437: merge 310eecd0b124bd3bfdb0b6bb6ce613138e25646f; CI 46880296975 y Pages 46881987224 correctos.",
+    "PR 438: head 50499cfe97ba5069872a0e0f8ffcb104fa893b72, merge 89e0f4c21672b9b1bc159c0f2643ac2e715dddb7; CI 46883159643 y Pages 46884465215 correctos.",
+    "PR 439: head 1769d3d4f486282c69033c277eac33c91aa313c8, merge 6c470bc57a8705b6fcff14d7c45038444e56ca47; CI requerida 46887266563, CI de main 46888859036 y Pages 46888856615 correctos.",
+    "Worker TEST af4ab0a4-128f-44c0-86ba-44f640f45542, despliegue 169bb7b2-d4e7-452d-b6a6-f352328d2435; PROD 3cf5b904-09b8-4944-abe0-8b06867ef1c0, despliegue 60173694-f594-4c4a-a781-ba0d023fed65. Ambos códigos remotos descargados e idénticos por SHA-256 a los revisados; bindings, variables, runtime, observabilidad, rutas y cron conservados.",
+    "Instantánea final b56a5990690de685adc64b66dcd416a1bb1c2d35916e85075e1f3191a00f511d comprobada a 2026-12-02T13:26:25.840Z."
+  ],
+  "verificaciones": [
+    "Relectura nativa completa exacta de las cuatro tablas. Ocho primeras versiones y dos revisiones selladas solo después de comprobar publicación real; sellos y contenido anteriores conservados.",
+    "2.258/2.258 controles públicos de las revisiones: HTTP, MCP oficial, versiones vigentes e históricas, fuentes, filtros y móvil/escritorio con y sin JavaScript.",
+    "17/17 pruebas independientes de ofertas/CSP, exportación exacta y 20/20 de caché, ofertas, MCP y límites; CI requerida correcta.",
+    "56/56 controles finales: atlas idéntico, 31 ofertas vigentes y 33 eventos de publicación sin fechas desconocidas, fichas, MCP oficial y comparación real en móvil/escritorio.",
+    "TEST pasa 23 controles del Worker y búsqueda de informes separada; conserva su fuente estática anterior fijada. Producción pasa 25 controles, incluidos paridad de las cinco herramientas de ofertas, límites de acceso y búsqueda de informes.",
+    "Se conserva el fallo previo 1102; la causa remota exacta CPU/memoria no quedó demostrada. Tras la mejora, la comprobación real del MCP final pasó sin ese error.",
+    "El conflicto estricto de subida se revisó descargando el código activo y contrastándolo byte a byte con el despliegue revisado anterior. La nueva versión no recibió tráfico hasta comprobar bindings y runtime. Sin cambios de plan, migraciones de datos ni acciones de newsletter."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Usar las ofertas desde web, API y MCP; precios, cobertura efectiva y condiciones no publicados requieren confirmación del proveedor."
+}
