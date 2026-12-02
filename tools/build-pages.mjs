@@ -915,7 +915,7 @@ function simulatorPages(files) {
   const taskAssets = ['task-lab', 'task-engine-picker'].map((name) => `<link rel="stylesheet" href="/simulators/assets/${name}.css?v=${assetVersion(`simulators/assets/${name}.css`)}">\n<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).join('\n');
   const physicalAssets = `<link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=${assetVersion('simulators/assets/physical-lab.css')}">\n<script type="module" src="/simulators/assets/physical-lab.js?v=${assetVersion('simulators/assets/physical-lab.js')}"></script>\n`;
   const landingHead = simulatorStyle() + physicalAssets + taskAssets + `<script type="module" src="/simulators/assets/task-native.js?v=${assetVersion('simulators/assets/task-native.js')}"></script>` + ['legacy-labs'].map((name) =>
-    `<script type="module" src="/simulators/assets/${name}.js"></script>`).concat(calvinAssets).join('\n');
+    `<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).concat(calvinAssets).join('\n');
   files.set('simulators/index.html', page({
     title: 'Simulators: run and compare robot physics · Why Humanoid?',
     description: 'Run articulated robot physics in MuJoCo and Bullet, test G1 object handling, inspect source robot dynamics and compare simulator requirements.',
