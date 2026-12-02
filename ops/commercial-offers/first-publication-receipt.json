@@ -1,0 +1,21 @@
+{
+  "first_published_at": "2026-12-02T07:44:58Z",
+  "basis": "First independently verified public web, HTTP API and official MCP client release, after Pages and required CI succeeded. This is not a source or build date.",
+  "initial_content_sha256": "7e95fa56c5417c162773ceec6a5741bf7a9c95c4784d651c73683cdba60068c7",
+  "initial_merge_commit": "c88e6b1101e175961e8674b3caa052c1ff6ce2fa",
+  "pages_run": 46834514090,
+  "main_ci_run": 46834515249,
+  "production_checks_passed": 1204,
+  "production_checks_total": 1204,
+  "master_changes": {
+    "first_published_at": "blank -> 2026-12-02T07:44:58Z",
+    "review_state": "reviewed -> published",
+    "offer_rows": 13,
+    "cells": 26,
+    "other_cells_unchanged": 5753
+  },
+  "current_native_readback": "publication-master-batch.json",
+  "historical_initial_readback": "initial-master-batch.json",
+  "initial_batch_preserved": true,
+  "source_price_claim_changes": false
+}
