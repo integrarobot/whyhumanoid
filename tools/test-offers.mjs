@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { buildOffersSnapshot, immutabilityProblems, offersProblems, readOffers, snapshotProblems } from '../server/src/offers/atlas.js';
-import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from '../server/src/offers/service.js';
+import { OfferInputError, compareOffers, currentVersion, findOffers, getOffer, offerChanges, offerIndex } from '../server/src/offers/service.js';
 import { syntheticRecords, syntheticWorkbook } from './fixtures/commercial-offers/synthetic.mjs';
 import { checkOffersSnapshot, offerReferences, offersFromExport, readOffersSnapshot } from './export-offers.mjs';
 import { offersModel, renderOfferPage, renderOffersIndex } from './offers-view.mjs';
@@ -233,17 +233,26 @@ test('the committed snapshot is the current native readback: counts, references,
   const s = readOffersSnapshot();
   assert.ok(s, 'data/commercial-offers/atlas.json is published');
   assert.deepEqual(checkOffersSnapshot(s), []);
-  // Current source: the third batch's reviewed readback, exactly the bytes its native receipt names. The second
-  // batch's publication readback and every earlier readback stay as history below.
+  // Current source: the third batch's handoff readback (two clarifying v2 versions), exactly the bytes its receipt
+  // names. The batch-3 reviewed and v1 publication readbacks and every earlier readback stay as history below.
+  const handoff = JSON.parse(read(`${BATCH3}/handoff-receipt.json`));
+  assert.equal(handoff.current_native_readback, 'handoff-master-batch.json');
+  assert.equal(handoff.historical_published_readback, 'publication-v1-master-batch.json');
+  const rawHandoff = read(`${BATCH3}/handoff-master-batch.json`);
+  assert.equal(createHash('sha256').update(rawHandoff).digest('hex'), handoff.values_sha256, 'the readback file is the receipted one');
+  const fresh = offersFromExport(JSON.parse(rawHandoff), { exportedAt: s.exported_at, previous: s });
+  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
+  assert.equal(s.exported_at, new Date(handoff.checked_at).toISOString(), 'exported at the readback time');
+  assert.deepEqual(s.counts, { offers: handoff.counts['Commercial Offers'], charges: handoff.counts['Offer Charges'], responsibilities: handoff.counts['Offer Responsibilities'], evidence: handoff.counts['Offer Evidence'] });
+  assert.deepEqual(s.counts, { offers: 33, charges: 48, responsibilities: 252, evidence: 418 });
+  assert.equal(new Set(s.offers.map((o) => o.offer_id)).size, handoff.current_offers, 'version rows vs current offers');
+  assert.doesNotMatch(JSON.stringify(s), /SYNTHETIC|\.example\//);
   const receipt3 = JSON.parse(read(`${BATCH3}/native-receipt.json`));
   const raw3 = read(`${BATCH3}/master-batch.json`);
-  assert.equal(createHash('sha256').update(raw3).digest('hex'), receipt3.values_sha256, 'the readback file is the receipted one');
-  const fresh = offersFromExport(JSON.parse(raw3), { exportedAt: s.exported_at, previous: s });
-  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
-  assert.equal(s.exported_at, new Date(receipt3.checked_at).toISOString(), 'exported at the readback time');
-  assert.deepEqual(s.counts, { offers: receipt3.counts['Commercial Offers'], charges: receipt3.counts['Offer Charges'], responsibilities: receipt3.counts['Offer Responsibilities'], evidence: receipt3.counts['Offer Evidence'] });
-  assert.deepEqual(s.counts, { offers: 31, charges: 46, responsibilities: 234, evidence: 398 });
-  assert.doesNotMatch(JSON.stringify(s), /SYNTHETIC|\.example\//);
+  assert.equal(createHash('sha256').update(raw3).digest('hex'), receipt3.values_sha256);
+  const pubReceipt3 = JSON.parse(read(`${BATCH3}/publication-v1-receipt.json`));
+  const rawPub3 = read(`${BATCH3}/publication-v1-master-batch.json`);
+  assert.equal(createHash('sha256').update(rawPub3).digest('hex'), pubReceipt3.values_sha256);
   // The second batch's publication readback is the exact bytes of its receipt.
   const pubReceipt2 = JSON.parse(read(`${BATCH2}/publication-receipt.json`));
   assert.equal(pubReceipt2.current_native_readback, 'publication-master-batch.json');
@@ -302,24 +311,55 @@ test('the committed snapshot is the current native readback: counts, references,
   }
   for (const o of published.offers) assert.equal(pub2.offers.find((x) => x.offer_version_id === o.offer_version_id).first_published_at, receipt.first_published_at);
 
-  // The third batch adds eight reviewed versions and their records; every batch-2 published record is byte-identical
-  // and keeps its publication time, and the eight wait for their own verified release.
+  // The third batch's reviewed release adds eight versions; every batch-2 published record is byte-identical.
+  const reviewed3 = offersFromExport(JSON.parse(raw3), { exportedAt: new Date(receipt3.checked_at).toISOString(), previous: pub2 });
+  assert.equal(reviewed3.content_sha256, pubReceipt3.initial_release_content_sha256, 'the reviewed batch-3 readback still yields its release');
+  assert.deepEqual(immutabilityProblems(pub2, reviewed3), []);
   const prior3 = new Map(pub2.offers.map((o) => [o.offer_version_id, o]));
-  for (const o of pub2.offers) assert.deepEqual(s.offers.find((x) => x.offer_version_id === o.offer_version_id), o, `${o.offer_version_id} unchanged`);
+  for (const o of pub2.offers) assert.deepEqual(reviewed3.offers.find((x) => x.offer_version_id === o.offer_version_id), o, `${o.offer_version_id} unchanged`);
   for (const [k, id] of [['charges', 'charge_id'], ['responsibilities', 'responsibility_id'], ['evidence', 'evidence_id']]) {
-    const now = new Map(s[k].map((r) => [r[id], r]));
+    const now = new Map(reviewed3[k].map((r) => [r[id], r]));
     for (const r of pub2[k]) assert.deepEqual(now.get(r[id]), r, `${k} ${r[id]} unchanged`);
   }
-  const added3 = s.offers.filter((o) => !prior3.has(o.offer_version_id));
+  const added3 = reviewed3.offers.filter((o) => !prior3.has(o.offer_version_id));
   assert.equal(added3.length, 8);
-  assert.ok(added3.every((o) => o.first_published_at === null && o.review_state === 'reviewed'), 'new versions wait for a verified release');
+  assert.ok(added3.every((o) => o.first_published_at === null && o.review_state === 'reviewed'), 'reviewed before their verified release');
+  // The batch-3 v1 publication stamp is metadata only: the eight get first_published_at and reviewed -> published.
+  const pub3 = offersFromExport(JSON.parse(rawPub3), { exportedAt: new Date(pubReceipt3.readback_at).toISOString(), previous: reviewed3 });
+  assert.deepEqual(immutabilityProblems(reviewed3, pub3), []);
+  for (const k of ['charges', 'responsibilities', 'evidence']) assert.deepEqual(pub3[k], reviewed3[k], `${k} unchanged by the batch-3 publication stamp`);
+  for (const o of reviewed3.offers) {
+    const now = pub3.offers.find((x) => x.offer_version_id === o.offer_version_id);
+    const changed = Object.keys(now).filter((f) => JSON.stringify(now[f]) !== JSON.stringify(o[f]));
+    if (prior3.has(o.offer_version_id)) { assert.deepEqual(changed, [], `${o.offer_version_id}: earlier version untouched`); continue; }
+    assert.deepEqual(changed, ['first_published_at', 'review_state'], `${o.offer_version_id}: only the publication stamp`);
+    assert.equal(now.first_published_at, pubReceipt3.first_published_at);
+    assert.equal(now.review_state, 'published');
+  }
+  // The handoff release adds two v2 versions (Serve and Starship) and their records; every v1 record stays as history.
+  assert.deepEqual(immutabilityProblems(pub3, s), []);
+  for (const o of pub3.offers) assert.deepEqual(s.offers.find((x) => x.offer_version_id === o.offer_version_id), o, `${o.offer_version_id} unchanged`);
+  for (const [k, id] of [['charges', 'charge_id'], ['responsibilities', 'responsibility_id'], ['evidence', 'evidence_id']]) {
+    const now = new Map(s[k].map((r) => [r[id], r]));
+    for (const r of pub3[k]) assert.deepEqual(now.get(r[id]), r, `${k} ${r[id]} unchanged`);
+  }
+  const added4 = s.offers.filter((o) => !pub3.offers.some((x) => x.offer_version_id === o.offer_version_id));
+  assert.deepEqual(added4.map((o) => o.offer_version_id).sort(), [...handoff.version_ids_added].sort());
+  assert.ok(added4.every((o) => o.first_published_at === null && o.review_state === 'reviewed'), 'v2 versions wait for their verified release');
+  for (const v of added4) {
+    const rs = s.responsibilities.filter((r) => r.offer_version_id === v.offer_version_id && r.activity === 'day_to_day_operation');
+    assert.deepEqual(rs.map((r) => `${r.party_role}/${r.inclusion_status}`).sort(), ['customer/excluded', 'provider/included', 'third_party/excluded'], `${v.offer_version_id}: provider operates; merchant and recipient handoffs are separate`);
+  }
+  const ixNow = offerIndex(s);
+  assert.equal(findOffers(ixNow, {}).total, 31, 'find_offers lists the 31 current offers');
+  for (const v of added4) assert.equal(currentVersion(ixNow, v.offer_id).offer_version_id, v.offer_version_id, `${v.offer_id}: v2 is current`);
 
-  // Publication events: the 23 published versions are dated by their verified releases, never by a source or build
-  // date; the eight new versions have no publication time yet.
+  // Publication events: the 31 published versions are dated by their verified releases, never by a source or build
+  // date; the two v2 versions have no publication time yet.
   const pub = offerChanges(offerIndex(s), { basis: 'published', limit: 100 });
-  assert.equal(pub.total, 23);
-  assert.equal(pub.versions_without_publication_time, 8);
-  const stamps = new Set([receipt.first_published_at, pubReceipt2.first_published_at]);
+  assert.equal(pub.total, 31);
+  assert.equal(pub.versions_without_publication_time, 2);
+  const stamps = new Set([receipt.first_published_at, pubReceipt2.first_published_at, pubReceipt3.first_published_at]);
   assert.ok(pub.changes.every((e) => stamps.has(e.first_published_at) && e.publication_time_known));
   const x = offerIndex(s);
   // Never a customer total and never a decision comparability; a supplier subtotal only when charges are comparable.
