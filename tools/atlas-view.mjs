@@ -43,6 +43,7 @@ function head(atlas, c) {
 <p class="kicker">Category ${c.index} of ${c.total} · Benchmarks${c.badge ?? ''}</p>
 <h1>Robotics Evaluation Atlas</h1>
 <p class="lede">Explore what robotics benchmarks test, what models achieve, and where evidence is still missing.</p>
+${(c.featuredProfiles ?? []).map((p) => `<p><a class="bp-featured-link" href="${esc(c.profiles[p.benchmark_id])}">${esc(p.entry_label)}</a></p>`).join('')}
 <dl class="atlas-counts">
 <div><dt>Benchmark resources</dt><dd>${n.resources}</dd></div>
 <div><dt>With numerical results</dt><dd>${n.resources_with_results}</dd></div>

@@ -123,11 +123,11 @@ test('an inconsistent Benchmark Results tab makes the whole import fail', async 
   assert.match(result.error, /Benchmarks: .*not in the Benchmarks catalogue/);
 });
 
-test('the committed snapshot covers all 26 resources with 2657 observations: the 22 of 30 Nov 2026 unchanged, the original 34 values, the Qualia batch and AA-Robotics-Sim v0.1', () => {
+test('the committed snapshot covers all 26 resources and preserves the original 34 values', () => {
   const atlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
   assert.deepEqual(snapshotProblems(atlas), []);
   const c = atlas.counts;
-  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [26, 26, 2657, 0]);
+  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [26, 26, 2717, 0]);
   const ids = atlas.benchmarks.map((b) => b.id);
   for (const id of ['bm-libero', 'bm-calvin', 'bm-roboeval', 'bm-roboarena', 'bm-polaris', 'bm-realm', 'bm-physics-iq', 'bm-robodojo', 'bm-paw', 'bm-robocolosseum', 'bm-molmospaces', 'bm-spatialbench', 'bm-rlbench', 'bm-simpler', 'bm-maniskill3', 'bm-vlabench', 'bm-robotwin2', 'bm-behavior1k', 'bm-gensim2', 'bm-openeqa', 'bm-humanoidbench', 'bm-arnold', 'bm-wgo-bench', 'bm-robometerbench', 'bm-roborewardbench', 'bm-aa-robotics-sim']) assert.ok(ids.includes(id), id);
   const paw = atlas.results.filter((r) => r.benchmark_id === 'bm-paw');
@@ -149,9 +149,9 @@ test('the committed snapshot covers all 26 resources with 2657 observations: the
   assert.equal(newResources.length, 24);
   for (const id of newResources) {
     assert.ok(atlas.benchmarks.find((b) => b.id === id).observations > 0, `${id}: pending resource now has numerical results`);
-    assert.ok(atlas.results.filter((r) => r.benchmark_id === id).every((r) => r.checked_at === '2026-11-30'), `${id}: source-check date is explicit`);
+    assert.ok(atlas.results.filter((r) => r.benchmark_id === id).every((r) => /^2026-(?:11-30|12-02)$/.test(r.checked_at)), `${id}: source-check date is explicit`);
   }
-  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 420);
+  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 430);
   const originalValues = {
   "res-paw-agentic-d10-1-1": 65,
   "res-paw-agentic-d10-1-2": 73,
@@ -192,7 +192,7 @@ test('the committed snapshot covers all 26 resources with 2657 observations: the
   assert.equal(Object.keys(originalValues).length, 34);
   assert.equal(atlas.results.find((r) => r.id === 'res-paw-agentic-d10-1-1').value, 65);
   for (const b of atlas.benchmarks) assert.deepEqual(b.capabilities, capabilitiesOf(b.capability_tags), `${b.id}: groups follow the reviewed vocabulary`);
-  assert.equal(atlas.snapshot.exported_at, '2026-11-30T18:17:53.000Z');
+  assert.ok(Date.parse(atlas.snapshot.exported_at) >= Date.parse('2026-12-02T00:00:00.000Z'));
   // First public dates (25 Nov 2026): 21 of the first 22, SpatialBench undated; the three of the Qualia batch and
   // AA-Robotics-Sim dated; each with its meaning and source.
   const dated = atlas.benchmarks.filter((b) => b.public_date);

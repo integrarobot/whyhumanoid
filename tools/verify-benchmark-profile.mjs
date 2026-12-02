@@ -1,4 +1,4 @@
-// Real-browser check of the benchmark profile /benchmarks/aa-robotics-sim/ (30 Nov 2026), locally or in production.
+// Real-browser checks of benchmark profiles, locally or in production.
 //   node tools/verify-benchmark-profile.mjs                       serves this checkout on 127.0.0.1
 //   node tools/verify-benchmark-profile.mjs --base https://whyhumanoid.com [--shots <dir>]
 // At 320, 390, 768 and 1366 px: no page overflow (wide tables scroll inside their own focusable region), native
@@ -35,6 +35,7 @@ const results = [];
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
 const browser = await chromium.launch(server || !process.env.HTTPS_PROXY ? {} : { proxy: { server: process.env.HTTPS_PROXY } });
 const PATH = '/benchmarks/aa-robotics-sim/';
+const G1_PATH = '/benchmarks/robocolosseum/';
 const ignored = (u) => /cloudflareinsights|fonts\.g/.test(u);
 
 for (const width of [320, 390, 768, 1366]) {
@@ -109,6 +110,36 @@ for (const width of [320, 390, 768, 1366]) {
   const href = await p.$eval('#bm-aa-robotics-sim a.bp-link', (a) => a.getAttribute('href'));
   check(href === PATH, 'Atlas entry links to the profile');
   await p.close();
+}
+
+// Follow the mobile entry from the Atlas to the washer result, protocol and original source.
+for (const [width, javaScriptEnabled] of [[320, true], [390, true], [390, false]]) {
+  const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, javaScriptEnabled });
+  const p = await context.newPage();
+  const label = `G1 ${width}px${javaScriptEnabled ? '' : ' without JS'}`;
+  await p.goto(`${base}/benchmarks/`, { waitUntil: 'domcontentloaded' });
+  const entry = p.getByRole('link', { name: 'RoboColosseum on Unitree G1: washer-loading results' });
+  const aboveFold = await entry.boundingBox();
+  check(aboveFold && aboveFold.y + aboveFold.height <= 844, `${label}: Atlas entry starts within the first screen`);
+  await entry.click();
+  check(new URL(p.url()).pathname === G1_PATH, `${label}: Atlas entry opens the G1 profile`);
+  const result = p.locator('#featured-result');
+  check(await result.getByRole('link', { name: '12/25' }).isVisible(), `${label}: washer full successes 12/25`);
+  check((await result.textContent()).includes('72.8'), `${label}: mean progress also displayed`);
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${label}: no page overflow`);
+  const source = result.getByRole('link', { name: 'Open official result source' });
+  check(await source.getAttribute('href') === 'https://robocolosseum.ai/leaderboard?robot=g1&track=fine-tuning', `${label}: direct official source`);
+  check(await result.getByRole('link', { name: 'Watch the organizer’s example' }).getAttribute('href') === 'https://x.com/RoboColosseum/status/2128146964617609725', `${label}: organizer video post`);
+  if (shots && javaScriptEnabled) await p.screenshot({ path: `${shots}/g1-${width}.png`, fullPage: false });
+  await result.getByRole('link', { name: 'Read the protocol' }).click();
+  check(new URL(p.url()).hash === '#protocol' && (await p.locator('#protocol').textContent()).includes('same 100 demonstrations'), `${label}: protocol anchor and adaptation details`);
+  if (javaScriptEnabled) await p.getByRole('button', { name: 'Full successes' }).click();
+  const row = p.locator('#matrix-success').getByRole('row', { name: /^Load clothes into the washing machine/ });
+  await row.getByRole('link', { name: '12/25' }).click();
+  const observation = p.locator('tr:target');
+  check(await observation.isVisible() && (await observation.getAttribute('id'))?.endsWith('unifolm-wla-g1-success'), `${label}: matrix opens the washer observation`);
+  check(await observation.getByRole('link', { name: 'robocolosseum.ai' }).getAttribute('href') === 'https://robocolosseum.ai/leaderboard?robot=g1&track=fine-tuning', `${label}: observation carries the same official source`);
+  await context.close();
 }
 
 await browser.close();

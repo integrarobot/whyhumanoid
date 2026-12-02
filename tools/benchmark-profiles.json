@@ -42,6 +42,42 @@
         "source_locator": "Bonus task"
       },
       "score_decimals": 1
+    },
+    {
+      "benchmark_id": "bm-robocolosseum",
+      "slug": "robocolosseum",
+      "title": "RoboColosseum on Unitree G1",
+      "version": "Unitree G1 Fine-tune",
+      "reviewed_at": "2026-12-02",
+      "entry_label": "RoboColosseum on Unitree G1: washer-loading results",
+      "summary": "Five manipulation tasks on a physical Unitree G1. See which fine-tuned robot policies complete each task and how far they get.",
+      "featured": {
+        "title": "Load clothes into the washing machine",
+        "success_id": "res-robocolosseum-g1-load-clothes-v1-unifolm-wla-g1-success",
+        "progress_id": "res-robocolosseum-g1-load-clothes-v1-unifolm-wla-g1-progress",
+        "evidence": "RoboColosseum operated the evaluation and published the results. Unitree supplied the policy. Why Humanoid? checked the leaderboard against the public trial records and the organizer’s announcement.",
+        "trials_url": "https://robocolosseum.ai/api/eval/review/fine-tuning?robot_id=g1",
+        "video_url": "https://x.com/RoboColosseum/status/2128146964617609725"
+      },
+      "protocol": {
+        "embodiment": "Unitree G1 humanoid",
+        "run_dates": "The leaderboard snapshot was checked on 2 December 2026. Its summary rows give no trial dates.",
+        "points": [
+          { "label": "Robot and evaluator", "text": "RoboColosseum runs this evaluation on a physical Unitree G1 with whole-body control.", "source_locator": "Physical setup", "source_url": "https://huggingface.co/docs/lerobot/main/en/robocolosseum#physical-setup" },
+          { "label": "Fine-tune track", "text": "Each policy is adapted to one predefined task with the same 100 demonstrations for that task. The leaderboard records 25 trials per policy and task in this snapshot.", "source_locator": "Overview", "source_url": "https://huggingface.co/docs/lerobot/main/en/robocolosseum#overview" },
+          { "label": "Washer-loading task", "text": "A trial counts as a full success when the robot passes all five scored steps. Progress is the mean share of steps passed per trial. A model can earn partial credit without completing the task.", "source_locator": "Washer-loading trial and criteria", "source_url": "https://x.com/RoboColosseum/status/2128146964617609725" },
+          { "label": "Open track", "text": "Open uses blind comparisons of two policies facing the same new instruction and scene without task-specific adaptation.", "source_locator": "Open Track", "source_url": "https://huggingface.co/docs/lerobot/main/en/robocolosseum#overview" }
+        ]
+      },
+      "matrix": {
+        "tasks": [
+          { "score_group": "robocolosseum-g1-ft-2026-12-02-load-clothes-v1-progress", "success_group": "robocolosseum-g1-ft-2026-12-02-load-clothes-v1-success" },
+          { "score_group": "robocolosseum-g1-ft-2026-12-02-plate-into-rack-v1-progress", "success_group": "robocolosseum-g1-ft-2026-12-02-plate-into-rack-v1-success" },
+          { "score_group": "robocolosseum-g1-ft-2026-12-02-carry-box-v1-progress", "success_group": "robocolosseum-g1-ft-2026-12-02-carry-box-v1-success" },
+          { "score_group": "robocolosseum-g1-ft-2026-12-02-fold-towel-v1-progress", "success_group": "robocolosseum-g1-ft-2026-12-02-fold-towel-v1-success" },
+          { "score_group": "robocolosseum-g1-ft-2026-12-02-hang-keys-v1-progress", "success_group": "robocolosseum-g1-ft-2026-12-02-hang-keys-v1-success" }
+        ]
+      }
     }
   ]
 }
