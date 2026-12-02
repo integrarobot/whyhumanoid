@@ -84,7 +84,9 @@ export function renderOffersIndex(m) {
   const countries = [...new Set(m.offers.flatMap((o) => (o.v.territories ?? []).filter((t) => !t.startsWith('region:'))))].sort((a, b) => country(a).localeCompare(country(b)));
   const providers = [...new Map(m.offers.map((o) => [o.v.provider_ref, o.v.provider_name])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
   const sel = (name, label, opts) => `<label>${esc(label)}<select name="${name}"><option value="">All</option>${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label>`;
-  const byTask = [...tasks, null].map((t) => [t, m.offers.filter((o) => (t ? o.v.task_ref === t : !o.v.task_ref))]).filter(([, list]) => list.length);
+  // Groups with the most offers first (Javier, 2 Dec 2026); ties keep the task order (Array.prototype.sort is stable).
+  // The filter dropdown keeps its own alphabetical order.
+  const byTask = [...tasks, null].map((t) => [t, m.offers.filter((o) => (t ? o.v.task_ref === t : !o.v.task_ref))]).filter(([, list]) => list.length).sort((a, b) => b[1].length - a[1].length);
   return `<p class="kicker">Commercial offers</p>
 <h1>Ways to get robot work done</h1>
 <p class="lede">Buy the equipment, rent it, subscribe to robots as a service, or pay a provider for the result: each offer as its sources state it, with its charges, who does what, the territory it claims and what is still unknown. Free to read; not a quotation, an availability check or a recommendation.</p>
