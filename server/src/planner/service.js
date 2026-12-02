@@ -1,0 +1,346 @@
+// Deployment Planner cases (2 Dec 2026): private, owned by one account, stored only in D1. Every write names the case
+// revision it was made against; a stale write changes nothing and answers 409 with the current revision, so two windows
+// never overwrite each other silently. Each write and its history event are one D1 transaction, bound to the revision
+// bump by a write token (a concurrent writer whose bump failed can never insert under another writer's revision).
+//
+// Free for any signed-in account: the case, its context, tasks, requirements and questions (the shared intake of the
+// Robot integration diagnostic). Plan management (actions, milestones, options, assumptions, economic scenarios, the
+// pilot, decisions, release comparison, exports and agent grants) needs an active Planner entitlement on the case.
+
+import { HttpError } from '../http.js';
+import { newId } from '../crypto.js';
+import { intakeQuestionnaireFor, validateIntakeAnswers } from '../orders/questionnaire.js';
+import E from '../../../assets/economics-core.js';
+import { FREE_KINDS, KINDS, MAX_CASES_PER_ACCOUNT, MAX_ITEMS_PER_CASE, PHASES, LIMITS, validDate, validStatus, validateItem } from './model.js';
+
+export const DIAGNOSTIC_SERVICE = 'humanoid-adoption-assessment';
+export const OWNER_PHASES = ['exploring', 'planning', 'pilot', 'scaling', 'paused'];
+const MAX_CONTEXT_BYTES = 160_000;
+
+// The context of a case is the company and operating part of the diagnostic intake (same fields, same validation):
+// the candidate tasks come from the task records, and the authorisation is given when the diagnostic is requested.
+export const CONTEXT_FIELDS = intakeQuestionnaireFor(DIAGNOSTIC_SERVICE).fields.filter((f) => !['tasks', 'acknowledgement'].includes(f.id));
+const CONTEXT_IDS = new Set(CONTEXT_FIELDS.flatMap((f) => (f.extra ? [f.id, f.extra.id] : [f.id])));
+
+export const today = (now) => new Date(now * 1000).toISOString().slice(0, 10);
+const parse = (s, fallback = {}) => { try { return s ? JSON.parse(s) : fallback; } catch { return fallback; } };
+export const conflict = (revision) => Object.assign(new HttpError(409, 'revision_conflict'), { body: { revision } });
+
+// Economics scenario inputs are an economics-core file (assets/economics-core.js), validated by the same core the
+// public calculator uses; results are recomputed on every read, never stored.
+export const economicsCheck = (v) => {
+  const r = E.validateFile(v);
+  return r.ok ? { value: v } : { problem: 'invalid_economics' };
+};
+export const economicsResults = (file) => {
+  try {
+    const r = E.computeAll(file);
+    return r.ok ? { label: 'Scenario based on your inputs. Not measured ROI, a recommendation or a validation of any robot.', model_version: E.MODEL_VERSION, results: r.results } : { errors: r.errors };
+  } catch { return { errors: ['calculation_failed'] }; }
+};
+
+export async function findCase(db, caseId, accountId) {
+  const row = await db.prepare('SELECT * FROM planner_cases WHERE id = ?').bind(caseId).first();
+  // Another account's case answers exactly like a missing one.
+  if (!row || (accountId && row.account_id !== accountId)) throw new HttpError(404, 'case_not_found');
+  return row;
+}
+
+// The Planner right of a case: active when an active, unexpired entitlement exists; pending between payment and delivery.
+export async function entitlementOf(db, caseId, now) {
+  const { results } = await db.prepare('SELECT id, order_id, source, status, release_id, term_ends_at, created_at, activated_at FROM planner_entitlements WHERE case_id = ? ORDER BY created_at').bind(caseId).all();
+  const live = results.filter((e) => e.term_ends_at == null || Number(e.term_ends_at) > now);
+  const status = live.some((e) => e.status === 'active') ? 'active' : live.some((e) => e.status === 'pending') ? 'pending' : 'none';
+  return { status, active: status === 'active', entitlements: results };
+}
+
+// One transaction: the revision bump and every statement of the write, each conditioned on this write's token.
+export async function commit(db, { caseId, accountId = null, expected, now, statements, events = [], allowArchived = false }) {
+  const token = newId('wtk');
+  const guard = 'EXISTS (SELECT 1 FROM planner_cases WHERE id = ? AND write_token = ?)';
+  const bump = db.prepare(`UPDATE planner_cases SET revision = revision + 1, write_token = ?, updated_at = ? WHERE id = ?${accountId ? ' AND account_id = ?' : ''}${expected === null ? '' : ' AND revision = ?'}${allowArchived ? '' : ' AND archived_at IS NULL'}`)
+    .bind(token, now, caseId, ...(accountId ? [accountId] : []), ...(expected === null ? [] : [expected]));
+  const results = await db.batch([
+    bump,
+    ...statements({ guard, args: [caseId, token] }),
+    ...events.map((e) => db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary, item_id)
+        SELECT ?, id, revision, ?, ?, ?, ?, ? FROM planner_cases WHERE id = ? AND write_token = ?`)
+      .bind(newId('evt'), now, e.actor ?? 'owner', e.kind, String(e.summary).slice(0, 500), e.itemId ?? null, caseId, token)),
+  ]);
+  if (!results[0].meta.changes) {
+    const row = await db.prepare('SELECT revision, archived_at FROM planner_cases WHERE id = ?').bind(caseId).first();
+    if (row?.archived_at && !allowArchived) throw new HttpError(409, 'case_archived');
+    throw conflict(row?.revision ?? null);
+  }
+  return { results, revision: (await db.prepare('SELECT revision FROM planner_cases WHERE id = ?').bind(caseId).first()).revision };
+}
+
+const expectRevision = (body) => {
+  if (!Number.isInteger(body?.revision) || body.revision < 0) throw new HttpError(400, 'revision_required');
+  return body.revision;
+};
+const text = (v, max, field, required = false) => {
+  if (v === undefined) return undefined;
+  if (typeof v !== 'string') throw Object.assign(new HttpError(400, 'invalid_field'), { body: { field } });
+  const s = v.trim();
+  if (s.length > max) throw Object.assign(new HttpError(400, 'too_long'), { body: { field } });
+  if (required && !s) throw Object.assign(new HttpError(400, 'required'), { body: { field } });
+  return s;
+};
+
+export function validateContext(raw) {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'invalid_context' };
+  const unknown = Object.keys(raw).filter((k) => !CONTEXT_IDS.has(k));
+  const checked = validateIntakeAnswers(DIAGNOSTIC_SERVICE, raw, { final: false });
+  const problems = [...unknown.map((k) => ({ field: k, problem: 'unknown_field' })), ...(checked.problems ?? [])];
+  if (problems.length) return { error: 'invalid_context', problems };
+  const context = Object.fromEntries(Object.entries(checked.answers).filter(([k]) => CONTEXT_IDS.has(k)));
+  if (JSON.stringify(context).length > MAX_CONTEXT_BYTES) return { error: 'invalid_context', problems: [{ field: 'context', problem: 'too_large' }] };
+  return { context };
+}
+
+export async function createCase(db, account, body, now) {
+  const name = text(body.name, LIMITS.text, 'name', true);
+  const objective = text(body.objective ?? '', LIMITS.paragraph, 'objective') ?? '';
+  const n = await db.prepare('SELECT COUNT(*) AS n FROM planner_cases WHERE account_id = ? AND archived_at IS NULL').bind(account.accountId).first();
+  if (Number(n?.n ?? 0) >= MAX_CASES_PER_ACCOUNT) throw new HttpError(409, 'case_limit_reached');
+  const id = newId('case');
+  await db.batch([
+    db.prepare("INSERT INTO planner_cases (id, account_id, name, objective, phase, revision, context_json, created_at, updated_at) VALUES (?, ?, ?, ?, 'exploring', 1, '{}', ?, ?)").bind(id, account.accountId, name, objective, now, now),
+    db.prepare("INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary) VALUES (?, ?, 1, ?, 'owner', 'case_created', ?)").bind(newId('evt'), id, now, `Case created: ${name}`),
+  ]);
+  return id;
+}
+
+export async function updateCase(db, account, caseId, body, now) {
+  const row = await findCase(db, caseId, account.accountId);
+  const expected = expectRevision(body);
+  const sets = [], args = [], events = [];
+  const name = text(body.name, LIMITS.text, 'name', true);
+  if (name !== undefined && name !== row.name) { sets.push('name = ?'); args.push(name); events.push({ kind: 'case_renamed', summary: `Renamed to ${name}` }); }
+  const objective = text(body.objective, LIMITS.paragraph, 'objective');
+  if (objective !== undefined && objective !== row.objective) { sets.push('objective = ?'); args.push(objective); events.push({ kind: 'objective_changed', summary: 'Objective changed' }); }
+  if (body.phase !== undefined && body.phase !== row.phase) {
+    if (!OWNER_PHASES.includes(body.phase)) throw new HttpError(400, 'invalid_phase');
+    sets.push('phase = ?'); args.push(body.phase); events.push({ kind: 'phase_changed', summary: `Phase: ${row.phase.replace(/_/g, ' ')} → ${body.phase.replace(/_/g, ' ')}` });
+  }
+  if (body.context !== undefined) {
+    const merged = { ...parse(row.context_json), ...(body.context && typeof body.context === 'object' && !Array.isArray(body.context) ? body.context : { invalid: true }) };
+    for (const [k, v] of Object.entries(merged)) if (v === '' || v === null || (Array.isArray(v) && !v.length)) delete merged[k];
+    const checked = validateContext(merged);
+    if (checked.error) return { saved: false, problems: checked.problems };
+    const next = JSON.stringify(checked.context);
+    if (next !== row.context_json) {
+      sets.push('context_json = ?', 'context_updated_at = ?'); args.push(next, now);
+      const changed = [...new Set([...Object.keys(parse(row.context_json)), ...Object.keys(checked.context)])].filter((k) => JSON.stringify(parse(row.context_json)[k]) !== JSON.stringify(checked.context[k]));
+      const labels = changed.map((k) => CONTEXT_FIELDS.find((f) => f.id === k || f.extra?.id === k)).filter(Boolean).map((f) => f.label);
+      events.push({ kind: 'context_changed', summary: `Context changed: ${labels.slice(0, 4).join('; ')}${labels.length > 4 ? ` and ${labels.length - 4} more` : ''}` });
+    }
+  }
+  if (!sets.length) return { saved: true, revision: row.revision, unchanged: true };
+  if (row.revision !== expected) throw conflict(row.revision);
+  const { revision } = await commit(db, {
+    caseId, accountId: account.accountId, expected, now, events,
+    statements: ({ guard, args: g }) => [db.prepare(`UPDATE planner_cases SET ${sets.join(', ')} WHERE id = ? AND ${guard}`).bind(...args, caseId, ...g)],
+  });
+  return { saved: true, revision };
+}
+
+export async function archiveCase(db, account, caseId, body, now) {
+  await findCase(db, caseId, account.accountId);
+  const expected = expectRevision(body);
+  const restore = body.restore === true;
+  const { revision } = await commit(db, {
+    caseId, accountId: account.accountId, expected, now, allowArchived: true,
+    events: [{ kind: restore ? 'case_restored' : 'case_archived', summary: restore ? 'Case restored' : 'Case archived' }],
+    statements: ({ guard, args }) => [db.prepare(`UPDATE planner_cases SET archived_at = ? WHERE id = ? AND ${guard}`).bind(restore ? null : now, caseId, ...args)],
+  });
+  return { saved: true, revision };
+}
+
+const itemTitle = (kind, data) => data.title || data.question?.slice(0, 80) || KINDS[kind].label;
+const statusLabel = (kind, s) => KINDS[kind].statusOptions.find(([k]) => k === s)?.[1] ?? s;
+
+async function checkRefs(db, caseId, kind, data) {
+  for (const f of KINDS[kind].fields.filter((x) => x.kind === 'ref')) {
+    if (!data[f.id]) continue;
+    const ref = await db.prepare('SELECT kind FROM planner_items WHERE id = ? AND case_id = ? AND deleted_at IS NULL').bind(data[f.id], caseId).first();
+    if (!ref || ref.kind !== f.refKind) return [{ field: f.id, problem: 'not_a_reference' }];
+  }
+  return [];
+}
+
+// Creates or updates one record. body: { revision, kind (create), data, status, due_on, position }.
+export async function writeItem(db, account, caseId, itemId, body, now, { actor = 'owner' } = {}) {
+  const row = await findCase(db, caseId, account.accountId);
+  const expected = expectRevision(body);
+  const existing = itemId ? await db.prepare('SELECT * FROM planner_items WHERE id = ? AND case_id = ? AND deleted_at IS NULL').bind(itemId, caseId).first() : null;
+  if (itemId && !existing) throw new HttpError(404, 'item_not_found');
+  const kind = existing?.kind ?? body.kind;
+  const spec = KINDS[kind];
+  if (!spec) throw new HttpError(400, 'unknown_kind');
+  if (!FREE_KINDS.includes(kind) && !(await entitlementOf(db, caseId, now)).active) throw new HttpError(403, 'planner_entitlement_required');
+  let data = existing ? parse(existing.data_json) : null;
+  if (body.data !== undefined || !existing) {
+    const checked = validateItem(kind, body.data ?? {}, { economics: economicsCheck });
+    if (checked.error) return { saved: false, problems: checked.problems ?? [{ field: 'data', problem: checked.error }] };
+    const refs = await checkRefs(db, caseId, kind, checked.data);
+    if (itemId && checked.data.depends_on === itemId) refs.push({ field: 'depends_on', problem: 'self_reference' });
+    if (refs.length) return { saved: false, problems: refs };
+    data = checked.data;
+  }
+  const status = body.status === undefined ? existing?.status ?? spec.defaultStatus : body.status;
+  if (!validStatus(kind, status)) throw new HttpError(400, 'invalid_status');
+  let dueOn = existing?.due_on ?? null;
+  if (body.due_on !== undefined) {
+    if (!spec.dated) throw new HttpError(400, 'not_dated');
+    if (body.due_on !== null && body.due_on !== '' && !validDate(body.due_on)) throw new HttpError(400, 'invalid_due_on');
+    dueOn = body.due_on || null;
+  }
+  const position = body.position === undefined ? existing?.position : body.position;
+  if (position !== undefined && position !== null && !(Number.isInteger(position) && position >= 0 && position <= 1_000_000)) throw new HttpError(400, 'invalid_position');
+  if (row.revision !== expected) throw conflict(row.revision);
+  const json = JSON.stringify(data);
+  if (!existing) {
+    const count = await db.prepare('SELECT COUNT(*) AS n, MAX(position) AS p FROM planner_items WHERE case_id = ? AND deleted_at IS NULL').bind(caseId).first();
+    if (Number(count?.n ?? 0) >= MAX_ITEMS_PER_CASE) throw new HttpError(409, 'item_limit_reached');
+    if (spec.single && await db.prepare('SELECT 1 FROM planner_items WHERE case_id = ? AND kind = ? AND deleted_at IS NULL').bind(caseId, kind).first()) throw new HttpError(409, `${kind}_exists`);
+    const id = newId('itm');
+    const { revision } = await commit(db, {
+      caseId, accountId: account.accountId, expected, now,
+      events: [{ actor, kind: `${kind}_added`, summary: `${spec.label} added: ${itemTitle(kind, data)}`, itemId: id }],
+      statements: ({ guard, args }) => [db.prepare(`INSERT INTO planner_items (id, case_id, kind, data_json, status, due_on, position, origin, created_at, updated_at)
+          SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${guard}`).bind(id, caseId, kind, json, status, dueOn, position ?? Number(count?.p ?? 0) + 1, actor === 'operator' ? 'operator' : 'owner', now, now, ...args)],
+    });
+    return { saved: true, revision, item: await itemView(db, id) };
+  }
+  const changes = [];
+  if (json !== existing.data_json) changes.push('details edited');
+  if (status !== existing.status) changes.push(`${statusLabel(kind, existing.status)} → ${statusLabel(kind, status)}`);
+  if (dueOn !== existing.due_on) changes.push(dueOn ? `due ${dueOn}` : 'no due date');
+  if (!changes.length && position === existing.position) return { saved: true, revision: row.revision, item: await itemView(db, itemId), unchanged: true };
+  const { revision } = await commit(db, {
+    caseId, accountId: account.accountId, expected, now,
+    events: changes.length ? [{ actor, kind: `${kind}_updated`, summary: `${spec.label} "${itemTitle(kind, data)}": ${changes.join(', ')}`, itemId }] : [],
+    statements: ({ guard, args }) => [db.prepare(`UPDATE planner_items SET data_json = ?, status = ?, due_on = ?, position = ?, updated_at = ? WHERE id = ? AND case_id = ? AND deleted_at IS NULL AND ${guard}`)
+      .bind(json, status, dueOn, position ?? existing.position, now, itemId, caseId, ...args)],
+  });
+  return { saved: true, revision, item: await itemView(db, itemId) };
+}
+
+export async function deleteItem(db, account, caseId, itemId, body, now) {
+  const row = await findCase(db, caseId, account.accountId);
+  const expected = expectRevision(body);
+  const existing = await db.prepare('SELECT * FROM planner_items WHERE id = ? AND case_id = ? AND deleted_at IS NULL').bind(itemId, caseId).first();
+  if (!existing) throw new HttpError(404, 'item_not_found');
+  if (!FREE_KINDS.includes(existing.kind) && !(await entitlementOf(db, caseId, now)).active) throw new HttpError(403, 'planner_entitlement_required');
+  if (row.revision !== expected) throw conflict(row.revision);
+  const { revision } = await commit(db, {
+    caseId, accountId: account.accountId, expected, now,
+    events: [{ kind: `${existing.kind}_removed`, summary: `${KINDS[existing.kind].label} removed: ${itemTitle(existing.kind, parse(existing.data_json))}`, itemId }],
+    statements: ({ guard, args }) => [db.prepare(`UPDATE planner_items SET deleted_at = ?, updated_at = ? WHERE id = ? AND case_id = ? AND deleted_at IS NULL AND ${guard}`).bind(now, now, itemId, caseId, ...args)],
+  });
+  return { saved: true, revision };
+}
+
+export function itemFromRow(r) {
+  const data = parse(r.data_json);
+  return {
+    id: r.id, kind: r.kind, data, status: r.status, due_on: r.due_on, position: r.position, origin: r.origin,
+    release_id: r.release_id, source_key: r.source_key, created_at: r.created_at, updated_at: r.updated_at,
+    ...(r.kind === 'scenario' && data.economics ? { economics_results: economicsResults(data.economics) } : {}),
+  };
+}
+async function itemView(db, id) {
+  const r = await db.prepare('SELECT * FROM planner_items WHERE id = ?').bind(id).first();
+  return r ? itemFromRow(r) : null;
+}
+
+const OPEN_ACTION = (i) => i.kind === 'action' && i.status !== 'done';
+export const isOverdue = (i, day) => Boolean(i.due_on) && i.due_on < day && (i.kind === 'action' ? i.status !== 'done' : i.kind === 'milestone' ? i.status === 'planned' : false);
+
+// Overview figures of a case, from its records.
+export function overview(items, day) {
+  const actions = items.filter((i) => i.kind === 'action');
+  const milestones = items.filter((i) => i.kind === 'milestone' && i.status === 'planned' && i.due_on).sort((a, b) => a.due_on.localeCompare(b.due_on));
+  return {
+    actions: { total: actions.length, done: actions.filter((i) => i.status === 'done').length, open: actions.filter(OPEN_ACTION).length, blocked: actions.filter((i) => i.status === 'blocked').length, overdue: actions.filter((i) => isOverdue(i, day)).length },
+    next_milestone: milestones.find((m) => m.due_on >= day) ? { id: milestones.find((m) => m.due_on >= day).id, title: milestones.find((m) => m.due_on >= day).data.title, due_on: milestones.find((m) => m.due_on >= day).due_on } : null,
+    overdue_milestones: milestones.filter((m) => m.due_on < day).length,
+    open_questions: items.filter((i) => i.kind === 'question' && i.status === 'open').length,
+    requirement_unknowns: items.filter((i) => i.kind === 'requirement' && i.status !== 'dropped' && (i.data.unknowns || !i.data.fit || i.data.fit === 'unknown')).length,
+  };
+}
+
+export async function listCases(db, accountId, now, { caseIds = null } = {}) {
+  const { results } = await db.prepare('SELECT * FROM planner_cases WHERE account_id = ? ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100').bind(accountId).all();
+  const day = today(now);
+  const out = [];
+  for (const c of results) {
+    if (caseIds && !caseIds.includes(c.id)) continue;
+    const ent = await entitlementOf(db, c.id, now);
+    const items = (await db.prepare("SELECT * FROM planner_items WHERE case_id = ? AND deleted_at IS NULL AND kind IN ('action','milestone','question','requirement')").bind(c.id).all()).results.map(itemFromRow)
+      .filter((i) => ent.active || FREE_KINDS.includes(i.kind));
+    const recent = (await db.prepare('SELECT at, actor, summary FROM planner_events WHERE case_id = ? ORDER BY at DESC, revision DESC LIMIT 3').bind(c.id).all()).results;
+    out.push({ id: c.id, name: c.name, objective: c.objective, phase: c.phase, revision: c.revision, updated_at: c.updated_at, archived: Boolean(c.archived_at), planner: ent.status, overview: overview(items, day), recent_changes: recent });
+  }
+  return out;
+}
+
+// The whole case for its owner (or a granted agent): records the entitlement allows, history, releases and review flags.
+export async function caseView(db, row, now, { events = 100 } = {}) {
+  const ent = await entitlementOf(db, row.id, now);
+  const day = today(now);
+  const items = (await db.prepare('SELECT * FROM planner_items WHERE case_id = ? AND deleted_at IS NULL ORDER BY kind, position, created_at').bind(row.id).all()).results.map(itemFromRow)
+    .filter((i) => ent.active || FREE_KINDS.includes(i.kind));
+  const history = (await db.prepare('SELECT revision, at, actor, kind, summary, item_id FROM planner_events WHERE case_id = ? ORDER BY at DESC, revision DESC LIMIT ?').bind(row.id, events).all()).results;
+  const releases = (await db.prepare("SELECT id, order_id, approved_revision, content_sha256, pdf_sha256, pdf_name, pdf_bytes, issued_at, delivered_at, source FROM planner_releases WHERE case_id = ? AND status = 'issued' ORDER BY issued_at DESC").bind(row.id).all()).results;
+  const request = await db.prepare('SELECT id, status, revision, case_revision, approved_revision, approved_at, submitted_at, review_note, order_id FROM report_requests WHERE case_id = ? ORDER BY created_at DESC LIMIT 1').bind(row.id).first();
+  const order = request?.order_id ? await db.prepare('SELECT id, status, paid_at, due_at, delivered_at FROM report_orders WHERE id = ?').bind(request.order_id).first() : null;
+  return {
+    case: { id: row.id, name: row.name, objective: row.objective, phase: row.phase, revision: row.revision, context: parse(row.context_json), context_updated_at: row.context_updated_at, created_at: row.created_at, updated_at: row.updated_at, archived: Boolean(row.archived_at) },
+    today: day,
+    planner: { status: ent.status, active: ent.active, term: ent.entitlements.some((e) => e.term_ends_at) ? 'fixed' : 'none' },
+    items,
+    overview: overview(items, day),
+    history,
+    releases: ent.active ? releases : releases.map((r) => ({ id: r.id, issued_at: r.issued_at })),
+    diagnostic: request ? { request_id: request.id, status: request.status, revision: request.revision, case_revision: request.case_revision, approved_revision: request.approved_revision, approved_at: request.approved_at, submitted_at: request.submitted_at, review_note: request.review_note, order: order ? { id: order.id, status: order.status, paid_at: order.paid_at, due_at: order.due_at, delivered_at: order.delivered_at } : null } : null,
+    review: await reviewFlags(db, row, items, releases, request),
+  };
+}
+
+// Explicit review needs: what changed after the approved diagnostic scope, and after the professional release.
+async function reviewFlags(db, row, items, releases, request) {
+  const flags = [];
+  const inputsChangedAfter = async (t) => {
+    const n = await db.prepare("SELECT COUNT(*) AS n FROM planner_events WHERE case_id = ? AND at > ? AND actor = 'owner' AND (kind = 'context_changed' OR kind LIKE 'task_%' OR kind LIKE 'requirement_%')").bind(row.id, t).first();
+    return Number(n?.n ?? 0);
+  };
+  if (request?.case_revision != null && ['submitted', 'approved', 'paid'].includes(request.status) && row.revision > request.case_revision) {
+    const n = await inputsChangedAfter(request.submitted_at ?? 0);
+    if (n) flags.push({ kind: 'scope_frozen', message: `${n} change${n === 1 ? '' : 's'} to the context, tasks or requirements after the diagnostic scope was submitted. They are not part of the requested diagnostic; ask us if they should be.` });
+  }
+  const latest = releases[0];
+  if (latest) {
+    const n = await inputsChangedAfter(latest.issued_at);
+    if (n) flags.push({ kind: 'inputs_changed_after_release', message: `${n} change${n === 1 ? '' : 's'} to the context, tasks or requirements since the professional diagnosis was issued. The diagnosis does not cover them; editing the plan is not a new professional review.` });
+    const edited = items.filter((i) => i.release_id === latest.id && i.updated_at > latest.issued_at).length;
+    if (edited) flags.push({ kind: 'professional_records_edited', message: `${edited} record${edited === 1 ? '' : 's'} from the professional diagnosis edited by your team. Your edits are shown as working changes, not as reviewed.` });
+  }
+  return flags;
+}
+
+// The case a credential may read: its owner's browser session, or an agent API key with an active planner:read grant
+// on that case (and still the owner's key). A catalogue key without a grant gets the same 404 as a missing case.
+export async function readableCase(db, account, caseId) {
+  if (account.kind === 'session') return findCase(db, caseId, account.accountId);
+  const grant = await db.prepare("SELECT 1 FROM planner_grants g JOIN planner_cases c ON c.id = g.case_id WHERE g.case_id = ? AND g.credential_id = ? AND g.account_id = ? AND c.account_id = ? AND g.revoked_at IS NULL AND g.scope = 'planner:read'")
+    .bind(caseId, account.tokenHash, account.accountId, account.accountId).first();
+  if (!grant) throw new HttpError(404, 'case_not_found');
+  return findCase(db, caseId, account.accountId);
+}
+export async function grantedCaseIds(db, account) {
+  const { results } = await db.prepare("SELECT case_id FROM planner_grants WHERE credential_id = ? AND account_id = ? AND revoked_at IS NULL AND scope = 'planner:read'").bind(account.tokenHash, account.accountId).all();
+  return results.map((r) => r.case_id);
+}
