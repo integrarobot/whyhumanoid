@@ -69,7 +69,7 @@ function card(m, o) {
 <p class="ofr-provider">${esc(v.provider_name)}</p>
 <dl class="ofr-mini">
 <div><dt>Task</dt><dd>${esc(taskLabel(v.task_ref) ?? 'Not classified')}</dd></div>
-<div><dt>Operates it</dt><dd>${esc(partyText(s.day_to_day_operation))}</dd></div>
+<div><dt>Operation and handoffs</dt><dd>${esc(partyText(s.day_to_day_operation))}</dd></div>
 <div><dt>Owns the robots</dt><dd>${esc(partyText(s.asset_ownership))}</dd></div>
 <div><dt>Territory</dt><dd>${v.territory_basis === 'not_established' ? na('Not established') : `${esc(territoryText(v))} <span class="dim">(${esc(TERRITORY_BASIS[v.territory_basis].toLowerCase())})</span>`}</dd></div>
 <div><dt>Price</dt><dd>${esc(price)}</dd></div>

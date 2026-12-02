@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-02T12:15:33.000Z",
+  "current_offers": 31,
+  "versions": 33,
+  "version_ids_added": [
+    "ofv_serve_sidewalk_delivery_v2",
+    "ofv_starship_grocery_delivery_v2"
+  ],
+  "prior_versions_unchanged": true,
+  "counts": {
+    "Offer Evidence": 418,
+    "Offer Charges": 48,
+    "Commercial Offers": 33,
+    "Offer Responsibilities": 252
+  },
+  "current_native_readback": "handoff-master-batch.json",
+  "historical_published_readback": "publication-v1-master-batch.json",
+  "values_sha256": "e7607125c90d20d6c655ae96b532b221c6de0f822f811d908a9507d68baa1fc2",
+  "reason": "Separate commercial-buyer packing/loading from third-party recipient collection; provider robot operation and commercial scope unchanged."
+}
