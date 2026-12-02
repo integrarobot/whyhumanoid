@@ -1,0 +1,5 @@
+{
+ "version": 1,
+ "note": "Reviewed manufacturer companies that exist only in Other Robots (tools/other-robots-makers.mjs). One entry per manufacturer provider, with a stable orm_ id, slug, display name and official website, each from a checked primary source. Empty until verified identities are supplied.",
+ "makers": []
+}
