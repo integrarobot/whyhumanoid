@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261202-0658-mfa-test-inscripcion",
+  "tarea": "Validar MFA en TEST, publicar la versión segura y preparar la inscripción real",
+  "origen": "Javier, continuación del 2026-12-02 en Codex",
+  "fecha": "2026-12-02T06:58:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude (implementación inicial); Codex (correcciones, despliegue y verificación)",
+  "cambios": [
+    "Migración 0008 aplicada y verificada en TEST y producción.",
+    "MFA publicado tras superar TEST real; cuenta sintética eliminada y configuración original de TEST restaurada.",
+    "Hash preparado localmente por el propietario configurado sin leer su código; fichero temporal del hash eliminado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Segundo factor publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/391"
+    },
+    {
+      "etiqueta": "Registro del propietario",
+      "url": "https://whyhumanoid.com/app/#ops"
+    }
+  ],
+  "despliegue": [
+    "TEST f634b13d y producción c7c622b7 desde la versión revisada; runtime, ajustes, secretos originales y cron preservados.",
+    "PR391 fusionado en 9d9f6afb; CI de la cabeza y de main correctas, Pages 46820004436 correcta."
+  ],
+  "verificaciones": [
+    "TEST real: 33/33 navegador virtual, 13/13 MCP/acceso y 10/10 rechazos de autenticación; fixtures eliminados y cuatro tablas MFA vacías.",
+    "Producción: 104/104 navegador público, 29/29 paridad/cabeceras, 13/13 MCP y 20/20 rechazos de autenticación. Sin correo, pago ni importación real en pruebas automatizadas."
+  ],
+  "pendientes": [
+    "Inscripción y verificación real de la primera passkey: el propietario tiene las instrucciones y controla su navegador; aún no se acredita su finalización.",
+    "Respaldo independiente pendiente de otro dispositivo o llave FIDO2. Las recomendaciones adicionales de DNS/correo y SHA de Actions siguen abiertas."
+  ],
+  "siguiente_accion": "Javier inicia sesión en /app/#ops, introduce su código y confirma Register passkey y Verify with passkey. Al devolver el control, Codex verifica el alta y el acceso sin leer secretos."
+}
