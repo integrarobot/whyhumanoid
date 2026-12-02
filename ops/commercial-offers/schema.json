@@ -1,0 +1,113 @@
+{
+  "version": "1.0.0",
+  "tables": {
+    "Commercial Offers": {
+      "headers": [
+        "offer_id",
+        "offer_version_id",
+        "title",
+        "provider_ref",
+        "provider_name",
+        "provider_url",
+        "modality",
+        "modality_label",
+        "offer_status",
+        "task_ref",
+        "task_description",
+        "sector",
+        "environment",
+        "deliverable",
+        "acceptance_criteria",
+        "model_refs",
+        "model_scope",
+        "configuration_notes",
+        "territories",
+        "territory_basis",
+        "customer_eligibility",
+        "site_requirements",
+        "customer_inputs",
+        "minimum_term_months",
+        "exit_terms",
+        "asset_ownership_terms",
+        "commercial_link_refs",
+        "enquiry_url",
+        "valid_from",
+        "valid_to",
+        "recorded_at",
+        "last_checked_at",
+        "review_due_at",
+        "first_published_at",
+        "review_state",
+        "limitations"
+      ]
+    },
+    "Offer Charges": {
+      "headers": [
+        "charge_id",
+        "offer_version_id",
+        "charge_kind",
+        "description",
+        "price_status",
+        "amount",
+        "amount_max",
+        "currency",
+        "billing_unit",
+        "unit_definition",
+        "billing_period",
+        "included_quantity",
+        "minimum_billable_quantity",
+        "minimum_charge_amount",
+        "tier_conditions",
+        "tax_basis",
+        "refundable",
+        "refund_conditions",
+        "applies_when",
+        "covers_responsibility_ids",
+        "limitations"
+      ]
+    },
+    "Offer Responsibilities": {
+      "headers": [
+        "responsibility_id",
+        "offer_version_id",
+        "activity",
+        "party_role",
+        "party_ref",
+        "inclusion_status",
+        "scope_notes",
+        "commitment_kind",
+        "commitment_value",
+        "commitment_unit",
+        "commitment_conditions",
+        "limitations"
+      ]
+    },
+    "Offer Evidence": {
+      "headers": [
+        "evidence_id",
+        "offer_version_id",
+        "subject_type",
+        "subject_id",
+        "field_name",
+        "claim_text",
+        "support_relation",
+        "source_url",
+        "source_locator",
+        "source_publisher",
+        "source_role",
+        "source_publication_date",
+        "observed_at",
+        "checked_at",
+        "claim_scope",
+        "evidence_kind",
+        "related_record_refs",
+        "supersedes_evidence_id",
+        "limitations"
+      ]
+    }
+  },
+  "native_storage": {
+    "dates": "ISO date or UTC timestamp literals, not locale-dependent date serials",
+    "refundable": "nullable true/false strings; blank means unknown; no native BOOLEAN auto-default"
+  }
+}
