@@ -179,8 +179,8 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
       operation: z.enum(Object.keys(PARTY_ROLES)).optional().describe('Who does day-to-day operation: provider, customer, third_party, shared, unknown'),
       status: z.enum(Object.keys(OFFER_STATUS)).optional().describe(`Offer status: ${Object.keys(OFFER_STATUS).join(', ')}`),
       include_withdrawn: z.boolean().optional().describe('Include withdrawn offers; default false'),
-      limit: z.number().int().min(1).max(FIND_LIMIT.max).optional().describe(`1 to ${FIND_LIMIT.max}; default ${FIND_LIMIT.default}`),
-      offset: z.number().int().min(0).max(100000).optional(),
+      limit: z.number().int().min(1).max(FIND_LIMIT.max).optional().describe(`Offers to return, 1 to ${FIND_LIMIT.max}; default ${FIND_LIMIT.default}`),
+      offset: z.number().int().min(0).max(100000).optional().describe('Offers to skip before returning; default 0'),
     },
   }, async (args) => offerTool((ix) => findOffers(ix, drop(args))));
   server.registerTool('get_offer', {
@@ -192,13 +192,13 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
     ...readOnly('Compare commercial offers'),
     description: `Compare ${COMPARE_SIZE.min} to ${COMPARE_SIZE.max} offers for one request. Returns technical fit, commercial eligibility and economics separately: known cost components, typed missing reasons and, only when every offer is complete and currency, tax basis, task, acceptance and material responsibilities agree, totals. Never a ranking or a winner; unknown is never zero or an exclusion.`,
     inputSchema: {
-      offers: z.array(z.string().max(170)).min(COMPARE_SIZE.min).max(COMPARE_SIZE.max).describe('Offer or version ids'),
-      task: z.string().max(80).optional().describe('Reviewed task id task_<slug>_v<n>'),
+      offers: z.array(z.string().max(170)).min(COMPARE_SIZE.min).max(COMPARE_SIZE.max).describe('Offer ids (off_...) or offer version ids (ofv_..._v<n>) to compare'),
+      task: z.string().max(80).optional().describe('Reviewed task id task_<slug>_v<n> the work must match'),
       territory: z.string().length(2).optional().describe('ISO 3166-1 alpha-2 country code'),
-      period_months: z.number().int().min(1).max(240).optional().describe('Period of the comparison in months'),
+      period_months: z.number().int().min(1).max(240).optional().describe('Period of the comparison in months, 1 to 240'),
       robots: z.number().int().min(1).max(10000).optional().describe('Robots or systems needed'),
       output_quantity: z.number().int().min(1).max(100000000).optional().describe('Accepted outputs over the period; needs output_unit'),
-      output_unit: z.enum(['accepted_inspection', 'accepted_output']).optional(),
+      output_unit: z.enum(['accepted_inspection', 'accepted_output']).optional().describe('Unit of output_quantity: accepted_inspection or accepted_output'),
       operating_hours: z.number().int().min(1).max(10000000).optional().describe('System hours over the period'),
     },
   }, async (args) => offerTool((ix) => compareOffers(ix, drop(args))));
@@ -207,10 +207,10 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
     description: 'New offers, new versions and withdrawals. basis recorded (when the research recorded a version) or published (when first verified live on Why Humanoid?; versions without a publication time never match and are counted).',
     inputSchema: {
       offer: z.string().max(170).optional().describe('One offer id (off_...)'),
-      basis: z.enum(['recorded', 'published']).optional(),
-      since: z.string().max(10).optional().describe('YYYY-MM-DD'),
-      limit: z.number().int().min(1).max(CHANGES_LIMIT.max).optional(),
-      offset: z.number().int().min(0).max(100000).optional(),
+      basis: z.enum(['recorded', 'published']).optional().describe('Date basis: recorded (research) or published (first verified live); default recorded'),
+      since: z.string().max(10).optional().describe('Earliest date on that basis, YYYY-MM-DD'),
+      limit: z.number().int().min(1).max(CHANGES_LIMIT.max).optional().describe(`Changes to return, 1 to ${CHANGES_LIMIT.max}; default ${CHANGES_LIMIT.default}`),
+      offset: z.number().int().min(0).max(100000).optional().describe('Changes to skip before returning; default 0'),
     },
   }, async (args) => offerTool((ix) => offerChanges(ix, drop(args))));
 

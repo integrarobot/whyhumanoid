@@ -21,7 +21,7 @@ const root = new URL('../', import.meta.url);
 const CLI = fileURLToPath(new URL('agents/whyhumanoid.mjs', root));
 
 const ctx = await setup();
-for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators', 'other-robots']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
+for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators', 'other-robots', 'commercial-offers']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
 const server = createServer(async (req, res) => {
   const chunks = [];
   for await (const c of req) chunks.push(c);
@@ -71,11 +71,22 @@ test('CLI: a subscriber key reads every field of Deployments; without a key, the
   const other = await cli(['atlas', 'other-robots']);
   assert.equal(other.code, 0, other.err);
   assert.deepEqual(JSON.parse(other.out), JSON.parse(await readFile(new URL('data/other-robots/atlas.json', root), 'utf8')));
+  const offers = await cli(['atlas', 'commercial-offers']);
+  assert.equal(offers.code, 0, offers.err);
+  assert.equal(JSON.parse(offers.out).content_sha256, JSON.parse(await readFile(new URL('data/commercial-offers/atlas.json', root), 'utf8')).content_sha256);
+  assert.match(help.out, /compare-offers <id,id\[,id,id\]>/);
+  const found = JSON.parse((await cli(['offers', '--modality', 'raas'])).out);
+  assert.ok(found.offers.length && found.offers.every((o) => o.modality === 'raas'), 'the CLI reads /v1/offers');
+  const cmp = JSON.parse((await cli(['compare-offers', 'off_anybotics_anymal_x_purchase,off_anybotics_anymal_x_raas', '--period-months', '36', '--robots', '2'])).out);
+  assert.equal(cmp.economic_comparability.comparable, false, 'no public tariff: no totals');
+  const bad = await cli(['offers', '--territory', 'Germany']);
+  assert.notEqual(bad.code, 0);
+  assert.match(bad.err, /invalid_parameter/);
 });
 
 // What directories read from tools/list (25 Nov 2026): the seven tools, each with its title and the read-only
 // annotations, the same for visitors and subscribers.
-test('MCP tools/list: seven read-only tools with their titles and annotations, for visitors and subscribers', async () => {
+test('MCP tools/list: eleven read-only tools with their titles and annotations, for visitors and subscribers', async () => {
   const expected = {
     list_categories: 'List categories',
     search_catalogue: 'Search the catalogue',
@@ -84,6 +95,10 @@ test('MCP tools/list: seven read-only tools with their titles and annotations, f
     get_relations: 'Read the relations graph',
     account_status: 'Account status',
     query_evidence: 'Query public evidence with semantic controls',
+    find_offers: 'Find commercial offers',
+    get_offer: 'Read one commercial offer',
+    compare_offers: 'Compare commercial offers',
+    offer_changes: 'Commercial offer changes',
   };
   for (const credential of [null, key]) {
     const client = await mcp(credential);

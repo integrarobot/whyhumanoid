@@ -31,6 +31,7 @@ curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/humano
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployments/preview'
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/verification'
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/other-robots'
+curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/offers?modality=raas'
 ```
 
 Use comma-separated IDs from earlier search facets in tags. The hq: prefix filters company country, site: filters deployment country, and platform: filters robot mobility. Only records with the corresponding tags can match. Send free text as `q` over HTTP and `query` in MCP. Search returns paginated results and the available facets. Humanoid row responses include verification.by_row_id keyed by the unchanged row id. Read metrics.payload_sustained_bilateral_kg for sustained bilateral payload; Pending_Audit and not_disclosed are not zero. Do not parse the legacy Payload/carry (kg) string into this metric. Apply client-side thresholds only to this exact metric with its evidence tier, freshness and conditions; compare only matching reviewed comparison_group values. Peak, single-arm and unclassified payload remain separate. The server has no numeric payload filter.
@@ -48,6 +49,19 @@ curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deploy
 Read the complete public snapshot at `https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/other-robots`, or call MCP `get_atlas` with `{"name":"other-robots"}`. It contains models, cases, providers, links, families and scenarios, plus `version`, `exported_at`, `counts` and `content_sha256`. Web, API and MCP read the same reviewed public snapshot. The legacy `get_rows` table and `/v1/datasets/other-robots` remain the mixed archive; they are not a list of the structured models.
 
 The full atlas is returned without pagination or search filters. Check model versions, dated case status, control modes, sources and limitations. A case without a linked reviewed model stays family-only; its description can still name an unprofiled model. conceptual workflows are not deployments. Invalid or unavailable source content returns `atlas_unavailable` (HTTP 503 or MCP tool error). These data need no key; an invalid, expired or revoked credential is refused. Reconnect MCP clients to refresh the tool schema when adding this atlas.
+
+## Commercial offers
+
+How a customer can get robot work done, offer by offer: `equipment_purchase`, `equipment_rental`, `raas` or `robotized_service`. Ownership, operation and billing are separate fields: RaaS never implies that the provider operates, and an hourly price never implies a rental. Each offer has charges (an unknown price is `null`, never zero), a responsibility matrix (who owns, operates, maintains...), a territory basis (a documented project country is not coverage), sources with checked dates, typed gaps and a version history.
+
+```sh
+curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/offers?task=task_industrial_inspection_rounds_v1&territory=US'
+curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/offers/off_anybotics_anymal_x_raas'
+curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/offers/compare?offers=off_anybotics_anymal_x_purchase,off_anybotics_anymal_x_raas&period_months=36&robots=2'
+curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/offers/changes?basis=recorded'
+```
+
+MCP: `find_offers`, `get_offer`, `compare_offers` and `offer_changes`, the same deterministic service; `get_atlas` with `{"name":"commercial-offers"}` returns the whole snapshot with its `content_sha256`. Parameters are strict: an unknown one is an error. `compare_offers` returns technical fit, commercial eligibility and economics separately, and totals only when every offer is complete for the request and their currency, tax basis, task, acceptance and material responsibilities agree. There is no ranking and no winner. Tasks are reviewed task ids (`task_<slug>_v<n>`); different ids are different tasks. A connected client that cached its tool list before these tools existed must refresh it (reconnect or call tools/list); the server lists them for everyone.
 
 ## Attribute verification
 

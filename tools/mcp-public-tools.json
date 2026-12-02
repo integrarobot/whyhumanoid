@@ -174,7 +174,7 @@
   {
     "name": "get_atlas",
     "title": "Read a published atlas",
-    "description": "A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) or other-robots (structured models, cases, providers, links, families and workflows with sources and limitations). Public for everyone. Legacy Other Robots rows remain in get_rows.",
+    "description": "A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) or commercial-offers (offers, charges, responsibilities and evidence). Public for everyone. Legacy Other Robots rows remain in get_rows.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -187,9 +187,10 @@
             "reports",
             "integrators",
             "evolution",
-            "other-robots"
+            "other-robots",
+            "commercial-offers"
           ],
-          "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots"
+          "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots, commercial-offers"
         }
       },
       "required": [
@@ -199,6 +200,262 @@
     },
     "annotations": {
       "title": "Read a published atlas",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "find_offers",
+    "title": "Find commercial offers",
+    "description": "Ways to obtain a robot or a robot-delivered result, as their sources state them: equipment purchase, rental, RaaS and robotized services, each with its provider, task, territory basis and price status. Filters are strict and bounded; results are ordered by offer id, never ranked. territory_match separates stated coverage from documented project countries and not established. Public for everyone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "description": "Words that must all appear in the title, provider, task, sector, environment or deliverable",
+          "type": "string",
+          "maxLength": 100
+        },
+        "task": {
+          "description": "Reviewed task id task_<slug>_v<n>; each result lists the task ids present (tasks)",
+          "type": "string",
+          "maxLength": 80
+        },
+        "modality": {
+          "description": "Acquisition mode: equipment_purchase, equipment_rental, raas, robotized_service, mixed, unknown",
+          "type": "string",
+          "enum": [
+            "equipment_purchase",
+            "equipment_rental",
+            "raas",
+            "robotized_service",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "territory": {
+          "description": "ISO 3166-1 alpha-2 country code; offers outside a stated territory are counted in excluded",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "provider": {
+          "description": "provider_ref: other_provider:OR-P-..., integrator:int_... or organisation_url:https://...",
+          "type": "string",
+          "maxLength": 220
+        },
+        "model": {
+          "description": "humanoid:<catalogue id> or other_robot_model:OR-M-...; family refs are marked model_family",
+          "type": "string",
+          "maxLength": 100
+        },
+        "operation": {
+          "description": "Who does day-to-day operation: provider, customer, third_party, shared, unknown",
+          "type": "string",
+          "enum": [
+            "provider",
+            "customer",
+            "third_party",
+            "shared",
+            "unknown"
+          ]
+        },
+        "status": {
+          "description": "Offer status: provider_advertised, enquiry_only, pilot_only, reservation, unavailable, withdrawn, unknown",
+          "type": "string",
+          "enum": [
+            "provider_advertised",
+            "enquiry_only",
+            "pilot_only",
+            "reservation",
+            "unavailable",
+            "withdrawn",
+            "unknown"
+          ]
+        },
+        "include_withdrawn": {
+          "description": "Include withdrawn offers; default false",
+          "type": "boolean"
+        },
+        "limit": {
+          "description": "Offers to return, 1 to 50; default 20",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "offset": {
+          "description": "Offers to skip before returning; default 0",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Find commercial offers",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_offer",
+    "title": "Read one commercial offer",
+    "description": "One offer (its current version) or one exact version: conditions, every charge, the responsibility matrix (who owns, operates, maintains...), every source with its checked date, the version history and typed gaps. Not a quotation or an availability check.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 170,
+          "description": "Offer id (off_...) or offer version id (ofv_..._v<n>)"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Read one commercial offer",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "compare_offers",
+    "title": "Compare commercial offers",
+    "description": "Compare 2 to 4 offers for one request. Returns technical fit, commercial eligibility and economics separately: known cost components, typed missing reasons and, only when every offer is complete and currency, tax basis, task, acceptance and material responsibilities agree, totals. Never a ranking or a winner; unknown is never zero or an exclusion.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offers": {
+          "minItems": 2,
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 170
+          },
+          "description": "Offer ids (off_...) or offer version ids (ofv_..._v<n>) to compare"
+        },
+        "task": {
+          "description": "Reviewed task id task_<slug>_v<n> the work must match",
+          "type": "string",
+          "maxLength": 80
+        },
+        "territory": {
+          "description": "ISO 3166-1 alpha-2 country code",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "period_months": {
+          "description": "Period of the comparison in months, 1 to 240",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 240
+        },
+        "robots": {
+          "description": "Robots or systems needed",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "output_quantity": {
+          "description": "Accepted outputs over the period; needs output_unit",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "output_unit": {
+          "description": "Unit of output_quantity: accepted_inspection or accepted_output",
+          "type": "string",
+          "enum": [
+            "accepted_inspection",
+            "accepted_output"
+          ]
+        },
+        "operating_hours": {
+          "description": "System hours over the period",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        }
+      },
+      "required": [
+        "offers"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Compare commercial offers",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "offer_changes",
+    "title": "Commercial offer changes",
+    "description": "New offers, new versions and withdrawals. basis recorded (when the research recorded a version) or published (when first verified live on Why Humanoid?; versions without a publication time never match and are counted).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offer": {
+          "description": "One offer id (off_...)",
+          "type": "string",
+          "maxLength": 170
+        },
+        "basis": {
+          "description": "Date basis: recorded (research) or published (first verified live); default recorded",
+          "type": "string",
+          "enum": [
+            "recorded",
+            "published"
+          ]
+        },
+        "since": {
+          "description": "Earliest date on that basis, YYYY-MM-DD",
+          "type": "string",
+          "maxLength": 10
+        },
+        "limit": {
+          "description": "Changes to return, 1 to 200; default 50",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "offset": {
+          "description": "Changes to skip before returning; default 0",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Commercial offer changes",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,

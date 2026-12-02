@@ -28,7 +28,7 @@ export function priceText(c) {
   if (c.price_status === 'fixed') return `${money(c.amount, c.currency)}${unit}${period}`;
   if (c.price_status === 'from') return `From ${money(c.amount, c.currency)}${unit}${period}`;
   if (c.price_status === 'range') return `${money(c.amount, c.currency)} to ${money(c.amount_max, null)}${unit}${period}`;
-  return PRICE_STATUS[c.price_status];
+  return `${PRICE_STATUS[c.price_status]}${c.currency ? ` (currency stated: ${c.currency})` : ''}`;
 }
 const chargeConditions = (c) => [
   c.unit_definition && `Unit: ${c.unit_definition}`,
