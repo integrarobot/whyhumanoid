@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261202-1058-daily-newsletter-prueba-real",
+  "tarea": "Prueba real y activación del diario de Why Humanoid?",
+  "origen": "Javier: excelente, mandame la prueba, 2026-12-02",
+  "fecha": "2026-12-02T10:58:47+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex: pruebas operativas y verificación del sistema implementado con Claude",
+  "cambios": [
+    "Prueba solicitada desde el formulario público, correo de confirmación recibido y alta confirmada en la lista inglesa del propietario.",
+    "Verificada la repetición segura del enlace y la pertenencia al segmento y tema de producción.",
+    "Campaña de TEST programada para el 2026-12-03 a las 14:00 Madrid, cancelada inmediatamente y eliminada junto con su único contacto temporal.",
+    "Copia visual de las dieciocho noticias de la maqueta enviada únicamente al propietario con aviso de muestra y asunto de prueba.",
+    "Guardas del envío activadas tras los recibos; se mantienen preparación a las 13:00, envío a las 14:00 y control a las 14:15 laborables en Europe/Madrid."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Formulario publicado",
+      "url": "https://whyhumanoid.com/news/#daily-signup"
+    },
+    {
+      "etiqueta": "Alta implementada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/415"
+    },
+    {
+      "etiqueta": "Emisor implementado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/419"
+    }
+  ],
+  "despliegue": [
+    "No aplica: prueba operativa sobre la versión publicada y activación de guardas privadas; sin cambios de código público ni nuevo despliegue de Worker."
+  ],
+  "verificaciones": [
+    "Correo de confirmación encontrado en el buzón; respuesta confirmed, HTTP200 y repetición already_confirmed, HTTP200.",
+    "Proveedor: contacto activo, segmento y tema ingleses correctos, sin modificar otros contactos.",
+    "Programación aceptada, HTTP200 con milisegundos; relectura2026-12-03 13:00:00+00 equivalente a las 14:00 Europe/Madrid. Cancelación HTTP200, vuelta a draft y borrado de campaña y contacto comprobados por HTTP404.",
+    "Copia visual recibida en INBOX como multipart/alternative con HTML y texto; aviso de muestra y colores aprobados conservados, sin variables de proveedor pendientes.",
+    "Dos correos solicitados y recibidos por el propietario; cero campañas enviadas a la lista de suscriptores.",
+    "Cola vacía, cero ediciones reales y muestra excluida del emisor diario."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier aporta nuevos enlaces; Codex los contrasta y prepara el diario inglés para las 14:00 Madrid, sin reutilizar la muestra.",
+  "corrige": "WH-20261202-1021-daily-newsletter-alta-y-operacion"
+}
