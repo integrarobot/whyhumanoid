@@ -383,7 +383,9 @@ test('maker association: only a manufacturer provider with one reviewed company 
   assert.equal(m.makerCompanyOf('OR-M-BD-SPOT'), '/companies/boston-dynamics/');
   assert.equal(m.makerCompanyOf('OR-M-UNITREE-GO2-W'), '/companies/unitree/');
   // The pre-existing reviewed ANYbotics chain is shown the same way: no exception for or against it.
-  assert.deepEqual(ids(m, '/companies/anybotics/'), ['OR-M-ANYBOTICS-ANYMAL-X']);
+  // The reviewed source adds the dated ANYmal C and D generations (2 Dec 2026); the original ANYmal X stays.
+  assert.deepEqual(ids(m, '/companies/anybotics/'), ['OR-M-ANYBOTICS-ANYMAL-C', 'OR-M-ANYBOTICS-ANYMAL-D', 'OR-M-ANYBOTICS-ANYMAL-X']);
+  assert.ok(ids(m, '/companies/anybotics/').includes('OR-M-ANYBOTICS-ANYMAL-X'), 'ANYmal X keeps its maker association');
   assert.equal(m.makerCompanyOf('OR-M-ANYBOTICS-ANYMAL-X'), '/companies/anybotics/');
   // The published atlas, read independently: every manufacturer provider with exactly one documented company link
   // to an existing page (or a reviewed declared route) attributes its platforms, and no other company has a section.

@@ -603,6 +603,7 @@
   <url><loc>https://whyhumanoid.com/companies/keenon-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/keli-sensing-technology/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kepler/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/keybotic/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/keyence/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/khameleon/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kinco-automation-shanghai/</loc></url>
@@ -637,6 +638,7 @@
   <url><loc>https://whyhumanoid.com/companies/mabel/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/magiclab/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/magna/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/mangdang/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/martur-fompak/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/marvell-technology/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/matrix-robotics/</loc></url>
@@ -903,6 +905,7 @@
   <url><loc>https://whyhumanoid.com/companies/valmet/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/vanar/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/vandri-robotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/vbot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/vh-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/via-technologies/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/vibe-robotics/</loc></url>
@@ -1825,6 +1828,52 @@
   <url><loc>https://whyhumanoid.com/other-robots/models/unitree-b2-w/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/unitree-go2-w/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/unitree-b2-ex/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/deep-robotics-x30/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/deep-robotics-m20/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/deep-robotics-s10/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/deep-robotics-x50/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/deep-robotics-x20/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/anybotics-anymal-c/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/anybotics-anymal-d/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/genisom-l1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/genisom-l1-w/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/genisom-l1-maker/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/genisom-l2/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/genisom-m1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/mirrorme-panther-x/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/mirrorme-baobao/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/mirrorme-apollo/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/mirrorme-panther-w/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/mirrorme-panther-ii/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/magiclab-magicdog/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/magiclab-magicdog-w/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/magiclab-magicdog-y1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/limx-w1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/rainbow-rbq-10/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/rainbow-rbq-10w/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/xiaomi-cyberdog/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/xiaomi-cyberdog2/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/pudu-d5/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/pudu-d5-w/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/pudu-d1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/neura-quadruped/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/dobot-rover-x1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/dobot-rover-x1-w/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/engineai-js01/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/amc-kyro/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/mangdang-mini-pupper-1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/mangdang-mini-pupper4/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/lumos-lud/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/glroad-p1z-xl/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/glroad-d2-w/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/guanggu-dongzhi-q1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/jingchu-heibao/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/kepler-qilin/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/westlake-aotian-u1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/vbot-superdog/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/ubtech-ugot/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/phybot-d1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/xpeng-robotics-unicorn/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/warehouse/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/factory/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/hospitality/</loc></url>
