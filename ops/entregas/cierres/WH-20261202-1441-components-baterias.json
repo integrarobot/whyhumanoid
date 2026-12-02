@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261202-1441-components-baterias",
+  "tarea": "Ampliar Components empezando por baterías, con fuentes primarias y sin inventar relaciones",
+  "origen": "Javier",
+  "fecha": "2026-12-02T14:41:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Nueve registros en inglés CMP-PWR-004 a CMP-PWR-012: ocho productos comerciales listados y una muestra en desarrollo.",
+    "40 especificaciones estructuradas con fuente y condiciones; diferenciados celdas, packs y prototipo.",
+    "Catálogo de 68 a 77 productos; energía de 3 a 12. Preservadas todas las filas públicas anteriores y las tres relaciones existentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/?fam=power_battery#catalogue"
+    },
+    {
+      "etiqueta": "Propuesta",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/440"
+    },
+    {
+      "etiqueta": "Importación de producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46891984480"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46891961876"
+    },
+    {
+      "etiqueta": "Publicación web",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46893596193"
+    }
+  ],
+  "despliegue": [
+    "PR440 integrado en 9d0bcbe134446fcd1e1eec37ee0c4c2194bf6720. CI46891961876 correcto. Pages46893596193 completado correctamente desde ese commit; fichas y copia pública verificadas en producción."
+  ],
+  "verificaciones": [
+    "Maestro: relectura de 405 celdas nuevas; tabla y bloques anteriores/inferiores conservados. Metadatos de formato comprobados; sin revisión visual nativa de Sheets.",
+    "425 pruebas de servidor, 27 de coherencia/evolución, 22 de anatomía/enlaces/SEO y comprobación de pasaportes correctas.",
+    "Escritorio 1366 y móvil 390: doce productos de energía y nueve fichas nuevas, sin desbordamientos ni errores de página.",
+    "API y MCP: 77 filas públicas coinciden campo a campo con la publicación candidata; detalle técnico anónimo HTTP401.",
+    "Importación real: HTTP200, nueve altas, cero bajas o cambios previos, cero avisos; 185 escrituras estimadas.",
+    "Guardia de valores reservados acotada a Components: 1042 valores privados comprobados, sin aparición fuera de los campos públicos."
+  ],
+  "pendientes": [
+    "La cobertura de proveedores no es exhaustiva. Ninguno de los modelos añadidos tiene una instalación en un humanoide concreto acreditada por las fuentes revisadas.",
+    "La muestra Samsung SDI mantiene su objetivo de producción como plan; no se presume venta actual."
+  ],
+  "siguiente_accion": "Mantener las fuentes y ampliar BMS, cargadores y otras familias en futuros lotes según nuevas evidencias."
+}
