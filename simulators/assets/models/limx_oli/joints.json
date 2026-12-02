@@ -1,0 +1,892 @@
+{
+ "id": "limx_oli",
+ "title": "LimX Oli",
+ "kind": "humanoid",
+ "units": {
+  "length": "metre",
+  "angle": "radian",
+  "up_axis_in_glb": "Y"
+ },
+ "grounded_y": 0.0,
+ "joints": [
+  {
+   "name": "left_hip_pitch_joint",
+   "node": "left_hip_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.9063075164942306,
+    -0.42261884192030513
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "left_hip_pitch_link"
+  },
+  {
+   "name": "left_hip_roll_joint",
+   "node": "left_hip_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.8727,
+   "upper": 2.094,
+   "unit": "radian",
+   "parent": "left_hip_pitch_link",
+   "child": "left_hip_roll_link"
+  },
+  {
+   "name": "left_hip_yaw_joint",
+   "node": "left_hip_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "left_hip_roll_link",
+   "child": "left_hip_yaw_link"
+  },
+  {
+   "name": "left_knee_joint",
+   "node": "left_knee_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.087,
+   "upper": 2.583,
+   "unit": "radian",
+   "parent": "left_hip_yaw_link",
+   "child": "left_knee_link"
+  },
+  {
+   "name": "left_ankle_pitch_joint",
+   "node": "left_ankle_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1.012,
+   "upper": 0.611,
+   "unit": "radian",
+   "parent": "left_knee_link",
+   "child": "left_ankle_pitch_link"
+  },
+  {
+   "name": "left_ankle_roll_joint",
+   "node": "left_ankle_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.436,
+   "upper": 0.436,
+   "unit": "radian",
+   "parent": "left_ankle_pitch_link",
+   "child": "left_ankle_roll_link"
+  },
+  {
+   "name": "right_hip_pitch_joint",
+   "node": "right_hip_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.9063075164942306,
+    0.42261884192030513
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "right_hip_pitch_link"
+  },
+  {
+   "name": "right_hip_roll_joint",
+   "node": "right_hip_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -2.094,
+   "upper": 0.8727,
+   "unit": "radian",
+   "parent": "right_hip_pitch_link",
+   "child": "right_hip_roll_link"
+  },
+  {
+   "name": "right_hip_yaw_joint",
+   "node": "right_hip_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "right_hip_roll_link",
+   "child": "right_hip_yaw_link"
+  },
+  {
+   "name": "right_knee_joint",
+   "node": "right_knee_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.087,
+   "upper": 2.583,
+   "unit": "radian",
+   "parent": "right_hip_yaw_link",
+   "child": "right_knee_link"
+  },
+  {
+   "name": "right_ankle_pitch_joint",
+   "node": "right_ankle_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1.012,
+   "upper": 0.611,
+   "unit": "radian",
+   "parent": "right_knee_link",
+   "child": "right_ankle_pitch_link"
+  },
+  {
+   "name": "right_ankle_roll_joint",
+   "node": "right_ankle_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.436,
+   "upper": 0.436,
+   "unit": "radian",
+   "parent": "right_ankle_pitch_link",
+   "child": "right_ankle_roll_link"
+  },
+  {
+   "name": "waist_yaw_joint",
+   "node": "waist_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -2.618,
+   "upper": 2.618,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "waist_yaw_link"
+  },
+  {
+   "name": "waist_roll_joint",
+   "node": "waist_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.524,
+   "upper": 0.524,
+   "unit": "radian",
+   "parent": "waist_yaw_link",
+   "child": "waist_roll_link"
+  },
+  {
+   "name": "waist_pitch_joint",
+   "node": "waist_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.524,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "waist_roll_link",
+   "child": "waist_pitch_link"
+  },
+  {
+   "name": "left_shoulder_pitch_joint",
+   "node": "left_shoulder_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.792,
+   "upper": 2.792,
+   "unit": "radian",
+   "parent": "waist_pitch_link",
+   "child": "left_shoulder_pitch_link"
+  },
+  {
+   "name": "left_shoulder_roll_joint",
+   "node": "left_shoulder_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -0.087,
+   "upper": 3.229,
+   "unit": "radian",
+   "parent": "left_shoulder_pitch_link",
+   "child": "left_shoulder_roll_link"
+  },
+  {
+   "name": "left_shoulder_yaw_joint",
+   "node": "left_shoulder_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -3.403,
+   "upper": 1.571,
+   "unit": "radian",
+   "parent": "left_shoulder_roll_link",
+   "child": "left_shoulder_yaw_link"
+  },
+  {
+   "name": "left_elbow_joint",
+   "node": "left_elbow_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.443,
+   "upper": 1.571,
+   "unit": "radian",
+   "parent": "left_shoulder_yaw_link",
+   "child": "left_elbow_link"
+  },
+  {
+   "name": "left_wrist_yaw_joint",
+   "node": "left_wrist_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -2.356,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "left_elbow_link",
+   "child": "left_wrist_yaw_link"
+  },
+  {
+   "name": "left_wrist_pitch_joint",
+   "node": "left_wrist_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1.571,
+   "upper": 1.571,
+   "unit": "radian",
+   "parent": "left_wrist_yaw_link",
+   "child": "left_wrist_pitch_link"
+  },
+  {
+   "name": "left_wrist_roll_joint",
+   "node": "left_wrist_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -1.571,
+   "upper": 1.571,
+   "unit": "radian",
+   "parent": "left_wrist_pitch_link",
+   "child": "left_wrist_roll_link"
+  },
+  {
+   "name": "left_thumb_metacarpal_joint",
+   "node": "left_thumb_metacarpal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 0.0,
+   "upper": 1.5184,
+   "unit": "radian",
+   "parent": "left_palm_link",
+   "child": "left_thumb_metacarpal_link"
+  },
+  {
+   "name": "left_thumb_proximal_joint",
+   "node": "left_thumb_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.0472,
+   "unit": "radian",
+   "parent": "left_thumb_metacarpal_link",
+   "child": "left_thumb_proximal_link"
+  },
+  {
+   "name": "left_thumb_distal_joint",
+   "node": "left_thumb_distal_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.0472,
+   "unit": "radian",
+   "parent": "left_thumb_proximal_link",
+   "child": "left_thumb_distal_link"
+  },
+  {
+   "name": "left_index_proximal_joint",
+   "node": "left_index_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.4661,
+   "unit": "radian",
+   "parent": "left_palm_link",
+   "child": "left_index_proximal_link"
+  },
+  {
+   "name": "left_index_distal_joint",
+   "node": "left_index_distal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.693,
+   "unit": "radian",
+   "parent": "left_index_proximal_link",
+   "child": "left_index_distal_link"
+  },
+  {
+   "name": "left_middle_proximal_joint",
+   "node": "left_middle_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.4661,
+   "unit": "radian",
+   "parent": "left_palm_link",
+   "child": "left_middle_proximal_link"
+  },
+  {
+   "name": "left_middle_distal_joint",
+   "node": "left_middle_distal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.693,
+   "unit": "radian",
+   "parent": "left_middle_proximal_link",
+   "child": "left_middle_distal_link"
+  },
+  {
+   "name": "left_ring_proximal_joint",
+   "node": "left_ring_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.4661,
+   "unit": "radian",
+   "parent": "left_palm_link",
+   "child": "left_ring_proximal_link"
+  },
+  {
+   "name": "left_ring_distal_joint",
+   "node": "left_ring_distal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.693,
+   "unit": "radian",
+   "parent": "left_ring_proximal_link",
+   "child": "left_ring_distal_link"
+  },
+  {
+   "name": "left_pinky_proximal_joint",
+   "node": "left_pinky_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.4661,
+   "unit": "radian",
+   "parent": "left_palm_link",
+   "child": "left_pinky_proximal_link"
+  },
+  {
+   "name": "left_pinky_distal_joint",
+   "node": "left_pinky_distal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.693,
+   "unit": "radian",
+   "parent": "left_pinky_proximal_link",
+   "child": "left_pinky_distal_link"
+  },
+  {
+   "name": "right_shoulder_pitch_joint",
+   "node": "right_shoulder_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.792,
+   "upper": 2.792,
+   "unit": "radian",
+   "parent": "waist_pitch_link",
+   "child": "right_shoulder_pitch_link"
+  },
+  {
+   "name": "right_shoulder_roll_joint",
+   "node": "right_shoulder_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -3.229,
+   "upper": 0.087,
+   "unit": "radian",
+   "parent": "right_shoulder_pitch_link",
+   "child": "right_shoulder_roll_link"
+  },
+  {
+   "name": "right_shoulder_yaw_joint",
+   "node": "right_shoulder_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -1.571,
+   "upper": 3.403,
+   "unit": "radian",
+   "parent": "right_shoulder_roll_link",
+   "child": "right_shoulder_yaw_link"
+  },
+  {
+   "name": "right_elbow_joint",
+   "node": "right_elbow_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -2.443,
+   "upper": 1.571,
+   "unit": "radian",
+   "parent": "right_shoulder_yaw_link",
+   "child": "right_elbow_link"
+  },
+  {
+   "name": "right_wrist_yaw_joint",
+   "node": "right_wrist_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.785,
+   "upper": 2.356,
+   "unit": "radian",
+   "parent": "right_elbow_link",
+   "child": "right_wrist_yaw_link"
+  },
+  {
+   "name": "right_wrist_pitch_joint",
+   "node": "right_wrist_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -1.571,
+   "upper": 1.571,
+   "unit": "radian",
+   "parent": "right_wrist_yaw_link",
+   "child": "right_wrist_pitch_link"
+  },
+  {
+   "name": "right_wrist_roll_joint",
+   "node": "right_wrist_roll_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": -1.571,
+   "upper": 1.571,
+   "unit": "radian",
+   "parent": "right_wrist_pitch_link",
+   "child": "right_wrist_roll_link"
+  },
+  {
+   "name": "right_thumb_metacarpal_joint",
+   "node": "right_thumb_metacarpal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": 0.0,
+   "upper": 1.5184,
+   "unit": "radian",
+   "parent": "right_palm_link",
+   "child": "right_thumb_metacarpal_link"
+  },
+  {
+   "name": "right_thumb_proximal_joint",
+   "node": "right_thumb_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.0472,
+   "unit": "radian",
+   "parent": "right_thumb_metacarpal_link",
+   "child": "right_thumb_proximal_link"
+  },
+  {
+   "name": "right_thumb_distal_joint",
+   "node": "right_thumb_distal_joint",
+   "type": "revolute",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.0472,
+   "unit": "radian",
+   "parent": "right_thumb_proximal_link",
+   "child": "right_thumb_distal_link"
+  },
+  {
+   "name": "right_index_proximal_joint",
+   "node": "right_index_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.4661,
+   "unit": "radian",
+   "parent": "right_palm_link",
+   "child": "right_index_proximal_link"
+  },
+  {
+   "name": "right_index_distal_joint",
+   "node": "right_index_distal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.693,
+   "unit": "radian",
+   "parent": "right_index_proximal_link",
+   "child": "right_index_distal_link"
+  },
+  {
+   "name": "right_middle_proximal_joint",
+   "node": "right_middle_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.4661,
+   "unit": "radian",
+   "parent": "right_palm_link",
+   "child": "right_middle_proximal_link"
+  },
+  {
+   "name": "right_middle_distal_joint",
+   "node": "right_middle_distal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.693,
+   "unit": "radian",
+   "parent": "right_middle_proximal_link",
+   "child": "right_middle_distal_link"
+  },
+  {
+   "name": "right_ring_proximal_joint",
+   "node": "right_ring_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.4661,
+   "unit": "radian",
+   "parent": "right_palm_link",
+   "child": "right_ring_proximal_link"
+  },
+  {
+   "name": "right_ring_distal_joint",
+   "node": "right_ring_distal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.693,
+   "unit": "radian",
+   "parent": "right_ring_proximal_link",
+   "child": "right_ring_distal_link"
+  },
+  {
+   "name": "right_pinky_proximal_joint",
+   "node": "right_pinky_proximal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.4661,
+   "unit": "radian",
+   "parent": "right_palm_link",
+   "child": "right_pinky_proximal_link"
+  },
+  {
+   "name": "right_pinky_distal_joint",
+   "node": "right_pinky_distal_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": 0.0,
+   "upper": 1.693,
+   "unit": "radian",
+   "parent": "right_pinky_proximal_link",
+   "child": "right_pinky_distal_link"
+  },
+  {
+   "name": "head_yaw_joint",
+   "node": "head_yaw_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lower": -0.785,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "waist_pitch_link",
+   "child": "head_yaw_link"
+  },
+  {
+   "name": "head_pitch_joint",
+   "node": "head_pitch_joint",
+   "type": "revolute",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lower": -0.524,
+   "upper": 0.785,
+   "unit": "radian",
+   "parent": "head_yaw_link",
+   "child": "head_pitch_link"
+  }
+ ],
+ "parts": [
+  "base_link",
+  "left_hip_pitch_link",
+  "left_hip_roll_link",
+  "left_hip_yaw_link",
+  "left_knee_link",
+  "left_ankle_pitch_link",
+  "left_ankle_roll_link",
+  "contact_foot_center_L",
+  "contact_foot_heel_L",
+  "contact_foot_tip_L",
+  "right_hip_pitch_link",
+  "right_hip_roll_link",
+  "right_hip_yaw_link",
+  "right_knee_link",
+  "right_ankle_pitch_link",
+  "right_ankle_roll_link",
+  "contact_foot_center_R",
+  "contact_foot_heel_R",
+  "contact_foot_tip_R",
+  "waist_yaw_link",
+  "waist_roll_link",
+  "waist_pitch_link",
+  "left_shoulder_pitch_link",
+  "left_shoulder_roll_link",
+  "left_shoulder_yaw_link",
+  "left_elbow_link",
+  "left_wrist_yaw_link",
+  "left_wrist_pitch_link",
+  "left_wrist_roll_link",
+  "left_hand_contact",
+  "left_hand_manip",
+  "right_shoulder_pitch_link",
+  "right_shoulder_roll_link",
+  "right_shoulder_yaw_link",
+  "right_elbow_link",
+  "right_wrist_yaw_link",
+  "right_wrist_pitch_link",
+  "right_wrist_roll_link",
+  "right_hand_contact",
+  "right_hand_manip",
+  "head_yaw_link",
+  "head_pitch_link",
+  "left_transition_link",
+  "left_palm_link",
+  "left_thumb_metacarpal_link",
+  "left_thumb_proximal_link",
+  "left_thumb_distal_link",
+  "left_thumb_tip_link",
+  "left_index_proximal_link",
+  "left_index_distal_link",
+  "left_index_tip_link",
+  "left_middle_proximal_link",
+  "left_middle_distal_link",
+  "left_middle_tip_link",
+  "left_ring_proximal_link",
+  "left_ring_distal_link",
+  "left_ring_tip_link",
+  "left_pinky_proximal_link",
+  "left_pinky_distal_link",
+  "left_pinky_tip_link",
+  "right_transition_link",
+  "right_palm_link",
+  "right_thumb_metacarpal_link",
+  "right_thumb_proximal_link",
+  "right_thumb_distal_link",
+  "right_thumb_tip_link",
+  "right_index_proximal_link",
+  "right_index_distal_link",
+  "right_index_tip_link",
+  "right_middle_proximal_link",
+  "right_middle_distal_link",
+  "right_middle_tip_link",
+  "right_ring_proximal_link",
+  "right_ring_distal_link",
+  "right_ring_tip_link",
+  "right_pinky_proximal_link",
+  "right_pinky_distal_link",
+  "right_pinky_tip_link"
+ ],
+ "source": "https://github.com/limxdynamics/humanoid-description",
+ "commit": "cfbacf6a8bf0e52f7fac98dcd34eedac0b9e9d30",
+ "licence": "Apache-2.0",
+ "authors": "LimX Dynamics"
+}

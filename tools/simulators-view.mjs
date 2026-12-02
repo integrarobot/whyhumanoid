@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { renderTaskEngineButtons, renderTaskEngineDescription } from './task-engine-view.mjs';
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -39,7 +40,8 @@ export const versionedSimulatorReviews = () => JSON.parse(read("data/simulators/
 
 export const simulatorPath = (slug) => `/simulators/${slug}/`;
 export const experimentPaths = {
-  mujoco: ["/simulators/#humanoid", "Run the MuJoCo experiment", "Runs in your browser"],
+  mujoco: ["/simulators/#task-lab", "Run the MuJoCo task lab", "Runs in your browser"],
+  pybullet: ["/simulators/?engine=pybullet#task-lab", "Replay the PyBullet tasks", "Recorded native CPU tasks"],
   newton: ["/simulators/#newton", "Inspect Newton CPU output", "Recorded CPU run"],
   "genesis-world": ["/simulators/labs/native/?engine=genesis", "Inspect the Genesis ramp", "Recorded CPU run"],
   gazebo: ["/simulators/labs/native/?engine=gazebo", "Inspect the Gazebo ramp", "Recorded DART run"],
@@ -68,7 +70,7 @@ export function simulatorProfile(record, reviewedAt) {
   const runtime = experimentPaths[record.slug];
   return `<article class="entity simulator-profile">
 <p class="kicker">${escape(record.type)}</p><h1>${escape(record.name)}</h1>
-<p class="meta">${escape(record.providers.join(" · "))} · Sources reviewed ${escape(reviewedAt)}</p>
+<p class="meta">${escape(record.providers.join(" · "))} · Sources reviewed ${escape(record.reviewedAt ?? reviewedAt)}</p>
 <p class="lede">${fact(record.functioning)}</p>
 ${runtime ? `<p class="cta"><a href="${escape(runtime[0])}">${escape(runtime[1])}</a> · ${escape(runtime[2])}</p>` : ""}
 ${record.slug === "robotic-world-model" ? learnedRun() : ""}
@@ -91,12 +93,20 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
 <p>${escape(record.functioning.text)}</p>
 ${runtime ? `<p class="sources"><a href="${escape(runtime[0])}">${escape(runtime[1])}</a></p>` : ""}</article>`;
   }).join("\n");
+  const taskLab = read('tools/simulators/task-lab.html')
+    .replace(/<div data-task-engine-buttons[^>]*><\/div>/, `<div data-task-engine-buttons class="task-engine-buttons" role="group" aria-label="Simulator">${renderTaskEngineButtons(atlas)}</div>`)
+    .replace('<p data-task-error', `<div class="task-native" data-task-native hidden><label for="task-native-preset">Recorded PyBullet test</label><select id="task-native-preset" data-task-native-preset><optgroup label="Pull a wheeled suitcase"><option value="transport-default">Standard load · 2 kg / 90 N</option><option value="transport-heavy-weak">Heavy load · 12 kg / 30 N</option></optgroup><optgroup label="Pick up from the floor"><option value="pickup-default">Standard load · 2 kg / 90 N</option><option value="pickup-heavy-weak">Heavy load · 12 kg / 30 N</option></optgroup></select><p>Replay an actual native CPU run. Loading a preset replaces the scene settings with those used in that recording. Edited settings require a new native run.</p><button type="button" data-task-native-load class="primary">Load and replay PyBullet test</button><p data-task-native-status role="status">Four recorded tests are available.</p></div><p data-task-error`);
+  const library = /<section id="engines"[\s\S]*?<\/section>/.exec(hero)?.[0]
+    .replace('<div id="engine-grid" class="engine-grid"></div>', `<div id="engine-grid" class="engine-grid">${cards}</div>`);
+  if (!library || !taskLab.includes('data-task-engine="mujoco"')) throw new Error('Task laboratory or engine library is missing.');
   return `<div class="page simulators-lab">${hero
-    .replace('<div id="engine-grid" class="engine-grid"></div>', `<div id="engine-grid" class="engine-grid">${cards}</div>`)
-    .replace('<section id="engines"', () => `${explorer}${explorer ? '\n    ' : ''}<section id="engines"`)
+    .replace(/<section id="engines"[\s\S]*?<\/section>/, '')
+    .replace('<section id="humanoid"', `${taskLab}\n${renderTaskEngineDescription(atlas)}\n${library}\n<details class="secondary-labs"><summary>More experiments: perturbations, friction and recorded engine output</summary>\n<section id="humanoid"`)
+    .replace('<section id="method"', '</details>\n<section id="method"')
     .replaceAll('./assets/', '/simulators/assets/')
-    .replaceAll('./native/', '/simulators/labs/native/').trim()}
+    .replaceAll('./native/', '/simulators/labs/native/').replace(/[ \t]+\n/g, '\n').trim()}
 <section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · ${(atlas.resources ?? []).map(({ url, name }) => `<a href="${escape(url)}">${escape(name)}</a>`).join(" · ")}</p></section>
+${explorer}
 </div>`;
 }
 

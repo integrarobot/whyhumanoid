@@ -1,0 +1,591 @@
+[
+  {
+    "file_name": "preview/limx_luna/limx_luna.glb",
+    "thumbnail": "thumbs/limx_luna.webp",
+    "id": "limx_luna",
+    "title": "LimX Luna",
+    "kind": "humanoid",
+    "license": "Apache-2.0",
+    "authors": "LimX Dynamics",
+    "triangles": 268358,
+    "dimensions_m": [
+      0.479,
+      1.598,
+      0.271
+    ],
+    "dof": 27,
+    "tags": [
+      "humanoid",
+      "limx",
+      "legged",
+      "gripper",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "luna-description",
+    "urdf": "HU_L04_description/urdf/HU_L04_01.urdf",
+    "preview_bytes": 3201396,
+    "files": {
+      "web": "objects/limx_luna/limx_luna.glb",
+      "ktx2": "objects_ktx2/limx_luna/limx_luna.glb",
+      "lod1": "lods/limx_luna/limx_luna_lod1.glb",
+      "lod2": "lods/limx_luna/limx_luna_lod2.glb",
+      "lod3": "lods/limx_luna/limx_luna_lod3.glb",
+      "mobile": "mobile/limx_luna/limx_luna.glb",
+      "engine": "engine/limx_luna/limx_luna.glb",
+      "collision": "collision/limx_luna/limx_luna_collision.glb"
+    },
+    "web_bytes": 5711636,
+    "ktx2_bytes": 5997492,
+    "lod1_bytes": 3447740,
+    "lod2_bytes": 1425268,
+    "lod3_bytes": 479016,
+    "mobile_bytes": 2169944,
+    "engine_bytes": 15751956,
+    "collision_bytes": 364764,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  },
+  {
+    "file_name": "preview/unitree_h1_2/unitree_h1_2.glb",
+    "thumbnail": "thumbs/unitree_h1_2.webp",
+    "id": "unitree_h1_2",
+    "title": "Unitree H1-2",
+    "kind": "humanoid",
+    "license": "BSD-3-Clause",
+    "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+    "triangles": 181258,
+    "dimensions_m": [
+      0.511,
+      1.788,
+      0.592
+    ],
+    "dof": 51,
+    "tags": [
+      "humanoid",
+      "unitree",
+      "legged",
+      "lidar",
+      "camera",
+      "gripper",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "unitree_ros",
+    "urdf": "robots/h1_2_description/h1_2.urdf",
+    "preview_bytes": 2161964,
+    "files": {
+      "web": "objects/unitree_h1_2/unitree_h1_2.glb",
+      "ktx2": "objects_ktx2/unitree_h1_2/unitree_h1_2.glb",
+      "lod1": "lods/unitree_h1_2/unitree_h1_2_lod1.glb",
+      "lod2": "lods/unitree_h1_2/unitree_h1_2_lod2.glb",
+      "lod3": "lods/unitree_h1_2/unitree_h1_2_lod3.glb",
+      "mobile": "mobile/unitree_h1_2/unitree_h1_2.glb",
+      "engine": "engine/unitree_h1_2/unitree_h1_2.glb",
+      "collision": "collision/unitree_h1_2/unitree_h1_2_collision.glb"
+    },
+    "web_bytes": 3747308,
+    "ktx2_bytes": 3783780,
+    "lod1_bytes": 2295156,
+    "lod2_bytes": 1032108,
+    "lod3_bytes": 404000,
+    "mobile_bytes": 1509960,
+    "engine_bytes": 9969264,
+    "collision_bytes": 486952,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  },
+  {
+    "file_name": "preview/unitree_h2/unitree_h2.glb",
+    "thumbnail": "thumbs/unitree_h2.webp",
+    "id": "unitree_h2",
+    "title": "Unitree H2",
+    "kind": "humanoid",
+    "license": "BSD-3-Clause",
+    "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+    "triangles": 139647,
+    "dimensions_m": [
+      0.447,
+      1.832,
+      0.561
+    ],
+    "dof": 31,
+    "tags": [
+      "humanoid",
+      "unitree",
+      "legged",
+      "camera",
+      "gripper",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "unitree_ros",
+    "urdf": "robots/h2_description/H2.urdf",
+    "preview_bytes": 1297596,
+    "files": {
+      "web": "objects/unitree_h2/unitree_h2.glb",
+      "ktx2": "objects_ktx2/unitree_h2/unitree_h2.glb",
+      "lod1": "lods/unitree_h2/unitree_h2_lod1.glb",
+      "lod2": "lods/unitree_h2/unitree_h2_lod2.glb",
+      "lod3": "lods/unitree_h2/unitree_h2_lod3.glb",
+      "mobile": "mobile/unitree_h2/unitree_h2.glb",
+      "engine": "engine/unitree_h2/unitree_h2.glb",
+      "collision": "collision/unitree_h2/unitree_h2_collision.glb"
+    },
+    "web_bytes": 2396052,
+    "ktx2_bytes": 2681912,
+    "lod1_bytes": 1747592,
+    "lod2_bytes": 615060,
+    "lod3_bytes": 252356,
+    "mobile_bytes": 974060,
+    "engine_bytes": 7291644,
+    "collision_bytes": 255008,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  },
+  {
+    "file_name": "preview/limx_oli/limx_oli.glb",
+    "thumbnail": "thumbs/limx_oli.webp",
+    "id": "limx_oli",
+    "title": "LimX Oli",
+    "kind": "humanoid",
+    "license": "Apache-2.0",
+    "authors": "LimX Dynamics",
+    "triangles": 171483,
+    "dimensions_m": [
+      0.53,
+      1.618,
+      0.299
+    ],
+    "dof": 53,
+    "tags": [
+      "humanoid",
+      "limx",
+      "legged",
+      "gripper",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "humanoid-description",
+    "urdf": "HU_D04_description/urdf/HU_D04_01_with_hand.urdf",
+    "preview_bytes": 3319488,
+    "files": {
+      "web": "objects/limx_oli/limx_oli.glb",
+      "ktx2": "objects_ktx2/limx_oli/limx_oli.glb",
+      "lod1": "lods/limx_oli/limx_oli_lod1.glb",
+      "lod2": "lods/limx_oli/limx_oli_lod2.glb",
+      "lod3": "lods/limx_oli/limx_oli_lod3.glb",
+      "mobile": "mobile/limx_oli/limx_oli.glb",
+      "engine": "engine/limx_oli/limx_oli.glb",
+      "collision": "collision/limx_oli/limx_oli_collision.glb"
+    },
+    "web_bytes": 3950016,
+    "ktx2_bytes": 4235880,
+    "lod1_bytes": 3038192,
+    "lod2_bytes": 1568324,
+    "lod3_bytes": 637512,
+    "mobile_bytes": 2294620,
+    "engine_bytes": 10522396,
+    "collision_bytes": 154520,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  },
+  {
+    "file_name": "preview/bxi_elf2/bxi_elf2.glb",
+    "thumbnail": "thumbs/bxi_elf2.webp",
+    "id": "bxi_elf2",
+    "title": "BXI Elf2",
+    "kind": "humanoid",
+    "license": "Apache-2.0",
+    "authors": "BXI Robotics",
+    "triangles": 326526,
+    "dimensions_m": [
+      0.504,
+      1.418,
+      0.252
+    ],
+    "dof": 25,
+    "tags": [
+      "humanoid",
+      "legged",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "bxi_robot_models",
+    "urdf": "elf2_dof25/urdf/elf2_dof25.urdf",
+    "preview_bytes": 3640936,
+    "files": {
+      "web": "objects/bxi_elf2/bxi_elf2.glb",
+      "ktx2": "objects_ktx2/bxi_elf2/bxi_elf2.glb",
+      "lod1": "lods/bxi_elf2/bxi_elf2_lod1.glb",
+      "lod2": "lods/bxi_elf2/bxi_elf2_lod2.glb",
+      "lod3": "lods/bxi_elf2/bxi_elf2_lod3.glb",
+      "mobile": "mobile/bxi_elf2/bxi_elf2.glb",
+      "engine": "engine/bxi_elf2/bxi_elf2.glb",
+      "collision": "collision/bxi_elf2/bxi_elf2_collision.glb"
+    },
+    "web_bytes": 7109064,
+    "ktx2_bytes": 7394916,
+    "lod1_bytes": 4092904,
+    "lod2_bytes": 1534080,
+    "lod3_bytes": 465392,
+    "mobile_bytes": 2199376,
+    "engine_bytes": 20948412,
+    "collision_bytes": 232876,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  },
+  {
+    "file_name": "preview/unitree_r1/unitree_r1.glb",
+    "thumbnail": "thumbs/unitree_r1.webp",
+    "id": "unitree_r1",
+    "title": "Unitree R1",
+    "kind": "humanoid",
+    "license": "BSD-3-Clause",
+    "authors": "2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\")",
+    "triangles": 145250,
+    "dimensions_m": [
+      0.363,
+      1.231,
+      0.369
+    ],
+    "dof": 26,
+    "tags": [
+      "humanoid",
+      "unitree",
+      "legged",
+      "camera",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "unitree_ros",
+    "urdf": "robots/r1_description/R1.urdf",
+    "preview_bytes": 1411028,
+    "files": {
+      "web": "objects/unitree_r1/unitree_r1.glb",
+      "ktx2": "objects_ktx2/unitree_r1/unitree_r1.glb",
+      "lod1": "lods/unitree_r1/unitree_r1_lod1.glb",
+      "lod2": "lods/unitree_r1/unitree_r1_lod2.glb",
+      "lod3": "lods/unitree_r1/unitree_r1_lod3.glb",
+      "mobile": "mobile/unitree_r1/unitree_r1.glb",
+      "engine": "engine/unitree_r1/unitree_r1.glb",
+      "collision": "collision/unitree_r1/unitree_r1_collision.glb"
+    },
+    "web_bytes": 2644568,
+    "ktx2_bytes": 2930440,
+    "lod1_bytes": 1978880,
+    "lod2_bytes": 676964,
+    "lod3_bytes": 297120,
+    "mobile_bytes": 1061708,
+    "engine_bytes": 7830368,
+    "collision_bytes": 355352,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  },
+  {
+    "file_name": "preview/ergocub_sn003/ergocub_sn003.glb",
+    "thumbnail": "thumbs/ergocub_sn003.webp",
+    "id": "ergocub_sn003",
+    "title": "IIT ergoCub",
+    "kind": "humanoid",
+    "license": "BSD-3-Clause",
+    "authors": "2022, iCub Tech",
+    "triangles": 46906,
+    "dimensions_m": [
+      0.604,
+      1.485,
+      0.341
+    ],
+    "dof": 57,
+    "tags": [
+      "humanoid",
+      "legged",
+      "lidar",
+      "camera",
+      "gripper",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "ergocub-software",
+    "urdf": "urdf/ergoCub/robots/ergoCubSN003/model.urdf",
+    "preview_bytes": 1080836,
+    "files": {
+      "web": "objects/ergocub_sn003/ergocub_sn003.glb",
+      "ktx2": "objects_ktx2/ergocub_sn003/ergocub_sn003.glb",
+      "lod1": "lods/ergocub_sn003/ergocub_sn003_lod1.glb",
+      "lod2": "lods/ergocub_sn003/ergocub_sn003_lod2.glb",
+      "lod3": "lods/ergocub_sn003/ergocub_sn003_lod3.glb",
+      "mobile": "mobile/ergocub_sn003/ergocub_sn003.glb",
+      "engine": "engine/ergocub_sn003/ergocub_sn003.glb",
+      "collision": "collision/ergocub_sn003/ergocub_sn003_collision.glb"
+    },
+    "web_bytes": 1347076,
+    "ktx2_bytes": 1632976,
+    "lod1_bytes": 1121108,
+    "lod2_bytes": 656456,
+    "lod3_bytes": 387584,
+    "mobile_bytes": 1008492,
+    "engine_bytes": 4034612,
+    "collision_bytes": 735272,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  },
+  {
+    "file_name": "preview/bambot_v0/bambot_v0.glb",
+    "thumbnail": "thumbs/bambot_v0.webp",
+    "id": "bambot_v0",
+    "title": "Bambot v0",
+    "kind": "humanoid",
+    "license": "Apache-2.0",
+    "authors": "Tim Qian",
+    "triangles": 607458,
+    "dimensions_m": [
+      0.488,
+      0.924,
+      0.555
+    ],
+    "dof": 15,
+    "tags": [
+      "humanoid",
+      "wheeled",
+      "gripper",
+      "dual-arm",
+      "mobile",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "bambot",
+    "urdf": "website/public/URDFs/bambot_v0.urdf",
+    "preview_bytes": 3391136,
+    "files": {
+      "web": "objects/bambot_v0/bambot_v0.glb",
+      "ktx2": "objects_ktx2/bambot_v0/bambot_v0.glb",
+      "lod1": "lods/bambot_v0/bambot_v0_lod1.glb",
+      "lod2": "lods/bambot_v0/bambot_v0_lod2.glb",
+      "lod3": "lods/bambot_v0/bambot_v0_lod3.glb",
+      "mobile": "mobile/bambot_v0/bambot_v0.glb",
+      "engine": "engine/bambot_v0/bambot_v0.glb",
+      "collision": "collision/bambot_v0/bambot_v0_collision.glb"
+    },
+    "web_bytes": 4961076,
+    "ktx2_bytes": 5210452,
+    "lod1_bytes": 3403496,
+    "lod2_bytes": 1325716,
+    "lod3_bytes": 421884,
+    "mobile_bytes": 1713836,
+    "engine_bytes": 17044044,
+    "collision_bytes": 250368,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  },
+  {
+    "file_name": "preview/eve_r3/eve_r3.glb",
+    "thumbnail": "thumbs/eve_r3.webp",
+    "id": "eve_r3",
+    "title": "1X EVE R3",
+    "kind": "humanoid",
+    "license": "Apache-2.0",
+    "authors": "1X / Halodi",
+    "triangles": 65366,
+    "dimensions_m": [
+      0.61,
+      1.827,
+      0.632
+    ],
+    "dof": 23,
+    "tags": [
+      "humanoid",
+      "wheeled",
+      "legged",
+      "gripper",
+      "mobile",
+      "ros",
+      "urdf",
+      "cc0-pbr",
+      "articulated"
+    ],
+    "repo": "halodi-robot-models",
+    "urdf": "eve_r3_description/urdf/eve_r3.urdf",
+    "preview_bytes": 673076,
+    "files": {
+      "web": "objects/eve_r3/eve_r3.glb",
+      "ktx2": "objects_ktx2/eve_r3/eve_r3.glb",
+      "lod1": "lods/eve_r3/eve_r3_lod1.glb",
+      "lod2": "lods/eve_r3/eve_r3_lod2.glb",
+      "lod3": "lods/eve_r3/eve_r3_lod3.glb",
+      "mobile": "mobile/eve_r3/eve_r3.glb",
+      "engine": "engine/eve_r3/eve_r3.glb",
+      "collision": "collision/eve_r3/eve_r3_collision.glb"
+    },
+    "web_bytes": 872528,
+    "ktx2_bytes": 1268932,
+    "lod1_bytes": 640112,
+    "lod2_bytes": 335036,
+    "lod3_bytes": 183920,
+    "mobile_bytes": 698664,
+    "engine_bytes": 3948384,
+    "collision_bytes": 361152,
+    "extensions": {
+      "web": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "ktx2": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "mobile": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "engine": []
+    }
+  }
+]

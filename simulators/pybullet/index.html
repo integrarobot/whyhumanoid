@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PyBullet / Bullet: capabilities, requirements and licence · Why Humanoid?</title>
+<meta name="description" content="Bullet supplies collision detection and multibody physics. PyBullet exposes that engine to Python so a program can load a model, command joints and step the…">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/pybullet/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/pybullet/">
+<meta property="og:title" content="PyBullet / Bullet: capabilities, requirements and licence · Why Humanoid?">
+<meta property="og:description" content="Bullet supplies collision detection and multibody physics. PyBullet exposes that engine to Python so a program can load a model, command joints and step the…">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=2e8510b41e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"PyBullet / Bullet"}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">PyBullet / Bullet</span></nav>
+<article class="entity simulator-profile">
+<p class="kicker">Physics engine and Python interface</p><h1>PyBullet / Bullet</h1>
+<p class="meta">Bullet Physics · Sources reviewed 2026-12-02</p>
+<p class="lede">Bullet supplies collision detection and multibody physics. PyBullet exposes that engine to Python so a program can load a model, command joints and step the simulation while reading the resulting state. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
+<p class="cta"><a href="/simulators/?engine=pybullet#task-lab">Replay the PyBullet tasks</a> · Recorded native CPU tasks</p>
+
+<section><h2>Capabilities</h2><ul><li>The official inverse-kinematics example loads a URDF robot, solves for an end-effector target, applies bounded joint position control and compares target and measured link trajectories. <a href="#source-2" aria-label="Source 2">[2]</a></li><li>The project includes humanoid learning examples and both graphical and non-graphical execution. PyBullet is the project&#39;s recommended interface for robotics and reinforcement learning. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>The native example browser supports mouse picking and a configurable timestep, making it useful for inspecting object interaction and numerical settings. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section><h2>Runtime requirements</h2><ul><li>PyBullet installs as a Python package. Bullet C++ is documented across Windows, Linux and macOS, with optional OpenGL requirements for graphical examples. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>Use a fixed timestep, recorded solver settings and the same model and controller when repeating an experiment. The official IK example explicitly selects stepped execution. <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section><h2>Limits</h2><ul><li>The IK example distinguishes dynamic motor control from directly resetting joint state, which ignores dynamics. A visually successful reach is not a successful physical grasp. <a href="#source-2" aria-label="Source 2">[2]</a></li><li>For a rolling suitcase, build the wheel and handle constraints explicitly. For a floor pickup, define the grasp and balance controller; a general-purpose engine does not supply a validated humanoid task policy. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Native Python execution is not a browser runtime. A JavaScript port or a recorded trajectory needs its own version and execution label. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section><h2>Licence and access</h2><ul><li>Bullet source uses the permissive zlib licence unless an individual file or directory states otherwise. Robot models and other bundled resources still require their own rights review. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section><h2>Official sources</h2><ol><li id="source-1"><a href="https://github.com/bulletphysics/bullet3">Bullet Physics official repository</a> · README: PyBullet, requirements, licence and example browser usage</li><li id="source-2"><a href="https://github.com/bulletphysics/bullet3/blob/master/examples/pybullet/examples/inverse_kinematics.py">Official PyBullet inverse-kinematics example</a> · URDF load, calculateInverseKinematics, setJointMotorControl2, stepSimulation and resetJointState warning</li></ol></section>
+<p><a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+</article>
+
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

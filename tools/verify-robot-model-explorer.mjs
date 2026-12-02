@@ -289,7 +289,9 @@ for (const mode of ['abort', 'fail', 'hang']) {
   await p.goto(`${base}/simulators/`, { waitUntil: 'load' });
   for (const id of ['humanoid', 'experiment', 'comparison', 'newton', 'robot-explorer', 'engines', 'method']) check(await p.locator(`#${id}`).count() === 1, `simulators: #${id} present`);
   const order = await p.evaluate(() => [...document.querySelectorAll('main section[id]')].map((s) => s.id));
-  check(order.indexOf('robot-explorer') === order.indexOf('engines') - 1, `simulators: explorer sits before the engine library (${order.join(',')})`);
+  check(order.indexOf('robot-explorer') > order.indexOf('method') && order.indexOf('robot-explorer') > order.indexOf('engines'), `simulators: explorer follows the lab explanations (${order.join(',')})`);
+  await p.locator('.secondary-labs > summary').click();
+  await p.waitForFunction(() => document.querySelector('#humanoid-view canvas') && document.querySelector('#viewport canvas'));
   await p.locator('#run').click();
   await p.waitForFunction(() => !/^0\.000/.test(document.querySelector('#metric-time')?.textContent ?? ''), null, { timeout: 30000 }).catch(() => {});
   check(!/^0\.000/.test(await p.locator('#metric-time').textContent()), 'MuJoCo friction experiment runs');

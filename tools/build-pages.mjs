@@ -906,13 +906,13 @@ const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy', 'rwm-lite'];
 const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/lab.css?v=${assetVersion('simulators/assets/lab.css')}">\n`;
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
-  const calvinAssets = `<link rel="stylesheet" href="/simulators/assets/calvin.css?v=${assetVersion('simulators/assets/calvin.css')}">
-<script type="module" src="/simulators/assets/humanoid.js?v=${assetVersion('simulators/assets/humanoid.js')}"></script>`;
-  const landingHead = simulatorStyle() + ['lab', 'newton-playback'].map((name) =>
+  const calvinAssets = `<link rel="stylesheet" href="/simulators/assets/calvin.css?v=${assetVersion('simulators/assets/calvin.css')}">`;
+  const taskAssets = ['task-lab', 'task-engine-picker'].map((name) => `<link rel="stylesheet" href="/simulators/assets/${name}.css?v=${assetVersion(`simulators/assets/${name}.css`)}">\n<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).join('\n');
+  const landingHead = simulatorStyle() + taskAssets + `<script type="module" src="/simulators/assets/task-native.js?v=${assetVersion('simulators/assets/task-native.js')}"></script>` + ['legacy-labs'].map((name) =>
     `<script type="module" src="/simulators/assets/${name}.js"></script>`).concat(calvinAssets).join('\n');
   files.set('simulators/index.html', page({
     title: 'Simulators: run and compare robot physics · Why Humanoid?',
-    description: 'Run real MuJoCo experiments, compare native simulator output and explore source-linked simulator profiles.',
+    description: 'Configure humanoid object-handling tasks, run guided MuJoCo experiments and explore simulator workflows and robot models.',
     path: '/simulators/', section: 'simulators', body: simulatorLanding(atlas, { explorer: renderModelExplorer(explorerData(), { scriptSrc: `/simulators/assets/model-explorer.js?v=${assetVersion('simulators/assets/model-explorer.js')}` }) }), head: landingHead, wide: true,
   }));
   const software = versionedSimulatorReviews();

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulators: run and compare robot physics · Why Humanoid?</title>
-<meta name="description" content="Run real MuJoCo experiments, compare native simulator output and explore source-linked simulator profiles.">
+<meta name="description" content="Configure humanoid object-handling tasks, run guided MuJoCo experiments and explore simulator workflows and robot models.">
 <link rel="canonical" href="https://whyhumanoid.com/simulators/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Why Humanoid?">
 <meta property="og:url" content="https://whyhumanoid.com/simulators/">
 <meta property="og:title" content="Simulators: run and compare robot physics · Why Humanoid?">
-<meta property="og:description" content="Run real MuJoCo experiments, compare native simulator output and explore source-linked simulator profiles.">
+<meta property="og:description" content="Configure humanoid object-handling tasks, run guided MuJoCo experiments and explore simulator workflows and robot models.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -28,10 +28,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=2e8510b41e">
-<script type="module" src="/simulators/assets/lab.js"></script>
-<script type="module" src="/simulators/assets/newton-playback.js"></script>
-<link rel="stylesheet" href="/simulators/assets/calvin.css?v=be45e547f5">
-<script type="module" src="/simulators/assets/humanoid.js?v=ef87f60c25"></script></head>
+<link rel="stylesheet" href="/simulators/assets/task-lab.css?v=d49eba4138">
+<script type="module" src="/simulators/assets/task-lab.js?v=cc54b677b6"></script>
+<link rel="stylesheet" href="/simulators/assets/task-engine-picker.css?v=8b0ec1a437">
+<script type="module" src="/simulators/assets/task-engine-picker.js?v=942f5b6fb1"></script><script type="module" src="/simulators/assets/task-native.js?v=0e3421e0c6"></script><script type="module" src="/simulators/assets/legacy-labs.js"></script>
+<link rel="stylesheet" href="/simulators/assets/calvin.css?v=be45e547f5"></head>
 <body>
 <header class="top"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/reports/">Reports</a></nav></header>
 <main class="wide">
@@ -39,11 +40,287 @@
       <div>
         <p class="eyebrow kicker">Simulators <span class="badge">Free</span></p>
         <h1>Robotics simulation lab</h1>
-        <p>Run a physics experiment, change the conditions and watch what the engine computes. Then explore the tools behind robot training, control and virtual test environments.</p>
+        <p>Choose a simulator, a humanoid and a task. Change the scene, follow the control sequence and inspect the forces and motion.</p>
       </div>
-      <aside class="hero-note"><strong>Can this surface hold?</strong><p>A robot relies on the answer every time a foot lands or a gripper takes a load. Start with one object, one slope and a question you can test.</p></aside>
+      <aside class="hero-note"><strong>Two tasks, visible decisions</strong><p>Pull a wheeled suitcase or pick an object off the floor. See what changes between approaching, reaching, making contact and moving the load.</p></aside>
     </header>
-    <section id="humanoid" class="experiment humanoid" aria-labelledby="humanoid-title">
+    <section id="task-lab" class="experiment task-lab" data-task-lab aria-labelledby="task-lab-title">
+  <div class="experiment-header">
+    <div><p class="eyebrow">Explore a task, one condition at a time</p><h2 id="task-lab-title">Humanoid task laboratory</h2></div>
+    <span class="status" data-task-status role="status">MuJoCo · ready to load</span>
+  </div>
+  <div class="task-engine-picker"><p class="task-label">Simulator</p><div data-task-engine-buttons class="task-engine-buttons" role="group" aria-label="Simulator"><button type="button" data-task-engine="mujoco" data-engine-name="MuJoCo" aria-pressed="true" aria-controls="task-engine-description">MuJoCo</button>
+<button type="button" data-task-engine="newton" data-engine-name="Newton" aria-pressed="false" aria-controls="task-engine-description">Newton</button>
+<button type="button" data-task-engine="isaac-sim" data-engine-name="NVIDIA Isaac Sim" aria-pressed="false" aria-controls="task-engine-description">NVIDIA Isaac Sim</button>
+<button type="button" data-task-engine="genesis-world" data-engine-name="Genesis World" aria-pressed="false" aria-controls="task-engine-description">Genesis World</button>
+<button type="button" data-task-engine="gazebo" data-engine-name="Gazebo" aria-pressed="false" aria-controls="task-engine-description">Gazebo</button>
+<button type="button" data-task-engine="uaibot" data-engine-name="UAIbot" aria-pressed="false" aria-controls="task-engine-description">UAIbot</button>
+<button type="button" data-task-engine="bambot" data-engine-name="BamBot" aria-pressed="false" aria-controls="task-engine-description">BamBot</button>
+<button type="button" data-task-engine="reachy-2" data-engine-name="Reachy 2 Simulation" aria-pressed="false" aria-controls="task-engine-description">Reachy 2 Simulation</button>
+<button type="button" data-task-engine="lucky-engine" data-engine-name="Lucky Engine" aria-pressed="false" aria-controls="task-engine-description">Lucky Engine</button>
+<button type="button" data-task-engine="abb-robotstudio" data-engine-name="ABB RobotStudio" aria-pressed="false" aria-controls="task-engine-description">ABB RobotStudio</button>
+<button type="button" data-task-engine="simulink" data-engine-name="Simulink" aria-pressed="false" aria-controls="task-engine-description">Simulink</button>
+<button type="button" data-task-engine="robotic-world-model" data-engine-name="Robotic World Model" aria-pressed="false" aria-controls="task-engine-description">Robotic World Model</button>
+<button type="button" data-task-engine="webots" data-engine-name="Webots" aria-pressed="false" aria-controls="task-engine-description">Webots</button>
+<button type="button" data-task-engine="pybullet" data-engine-name="PyBullet / Bullet" aria-pressed="false" aria-controls="task-engine-description">PyBullet / Bullet</button>
+<button type="button" data-task-engine="drake" data-engine-name="Drake" aria-pressed="false" aria-controls="task-engine-description">Drake</button>
+<button type="button" data-task-engine="coppeliasim" data-engine-name="CoppeliaSim" aria-pressed="false" aria-controls="task-engine-description">CoppeliaSim</button>
+<button type="button" data-task-engine="sapien" data-engine-name="SAPIEN" aria-pressed="false" aria-controls="task-engine-description">SAPIEN</button>
+<button type="button" data-task-engine="maniskill" data-engine-name="ManiSkill" aria-pressed="false" aria-controls="task-engine-description">ManiSkill</button></div></div>
+  <div class="task-choices">
+    <div class="task-task-picker"><p class="task-label">Test</p><div class="task-tests" role="group" aria-label="Choose a robot task"><button type="button" data-task-test="transport" aria-pressed="true"><span>01</span> Pull a wheeled suitcase</button><button type="button" data-task-test="pickup" aria-pressed="false"><span>02</span> Pick up from the floor</button></div></div>
+    <div class="task-model-picker"><label for="task-model" class="task-label">Robot appearance</label><select id="task-model" data-task-model><option value="calvin">Wandercraft Calvin · illustration</option></select><p data-task-model-state role="status">Calvin illustration · guided motion</p><p data-task-visual-reach class="task-geometry-note" hidden></p></div>
+  </div>
+  <div class="task-workspace">
+    <div class="task-scene">
+      <div class="task-scene-bar"><span data-task-scene-title>Wheeled transport</span><div role="group" aria-label="Camera view"><button type="button" data-task-camera="perspective" aria-pressed="true">3D</button><button type="button" data-task-camera="side" aria-pressed="false">Side</button><button type="button" data-task-camera="top" aria-pressed="false">Top</button><button type="button" data-task-zoom="in" aria-label="Zoom in">+</button><button type="button" data-task-zoom="out" aria-label="Zoom out">−</button></div></div>
+      <div data-task-view class="task-viewport" tabindex="0" role="img" aria-label="Interactive task scene: guided humanoid and a dynamic object"><p class="task-view-message">Preparing the 3D task scene…</p></div>
+      <div class="viewer-caption"><span data-task-current-phase>Initial conditions</span><span>Metres · Z up · guided robot</span></div>
+      <div class="task-overlay-choices" role="group" aria-label="Scene overlays"><label><input type="checkbox" data-task-overlay="route" checked> Route</label><label><input type="checkbox" data-task-overlay="force" checked> Tow / grip force</label><label><input type="checkbox" data-task-overlay="support" checked> Support guide</label><label><input type="checkbox" data-task-overlay="collision"> Object collision shape</label></div>
+    </div>
+    <div class="task-settings">
+      <details open><summary>Scene and object</summary><div class="task-setting-body">
+        <p data-task-object-note>A four-wheel suitcase is pulled by a compliant tow. Wheels and floor contact are computed by MuJoCo.</p>
+        <label for="task-mass">Object mass <output for="task-mass" data-task-value="mass">2.0 kg</output></label><input id="task-mass" data-task-input="mass" type="range" min=".5" max="12" step=".5" value="2">
+        <label for="task-friction">Floor friction <output for="task-friction" data-task-value="friction">0.60</output></label><input id="task-friction" data-task-input="friction" type="range" min=".05" max="1.5" step=".05" value=".6">
+        <label for="task-distance"><span data-task-distance-label>Destination distance</span> <output for="task-distance" data-task-value="distance">1.50 m</output></label><input id="task-distance" data-task-input="distance" type="range" min=".6" max="3" step=".1" value="1.5">
+        <label for="task-offset">Object side position <output for="task-offset" data-task-value="offset">−0.35 m</output></label><input id="task-offset" data-task-input="offset" type="range" min="-.6" max=".6" step=".05" value="-.35">
+        <div class="task-mini-actions"><button type="button" data-task-position="left">Move left</button><button type="button" data-task-position="centre">Centre</button><button type="button" data-task-position="right">Move right</button></div>
+      </div></details>
+      <details open><summary>Motion and coupling</summary><div class="task-setting-body">
+        <label for="task-speed">Route speed setting <output for="task-speed" data-task-value="speed">0.40 m/s</output></label><input id="task-speed" data-task-input="speed" type="range" min=".15" max=".8" step=".05" value=".4">
+        <label for="task-grip">Tow / grip force limit <output for="task-grip" data-task-value="grip">90 N</output></label><input id="task-grip" data-task-input="grip" type="range" min="30" max="180" step="10" value="90">
+        <p>The route and reach are prescribed. The object can lag, fall or fail to lift when the bounded coupling cannot carry the load.</p>
+      </div></details>
+      <button type="button" data-task-run class="primary">Run task in MuJoCo</button>
+      <p data-task-execution-note>Object dynamics run locally in your browser. The robot follows a guided trajectory.</p>
+      <button type="button" data-task-use-mujoco hidden>Switch to MuJoCo to run this task</button>
+      <div class="task-native" data-task-native hidden><label for="task-native-preset">Recorded PyBullet test</label><select id="task-native-preset" data-task-native-preset><optgroup label="Pull a wheeled suitcase"><option value="transport-default">Standard load · 2 kg / 90 N</option><option value="transport-heavy-weak">Heavy load · 12 kg / 30 N</option></optgroup><optgroup label="Pick up from the floor"><option value="pickup-default">Standard load · 2 kg / 90 N</option><option value="pickup-heavy-weak">Heavy load · 12 kg / 30 N</option></optgroup></select><p>Replay an actual native CPU run. Loading a preset replaces the scene settings with those used in that recording. Edited settings require a new native run.</p><button type="button" data-task-native-load class="primary">Load and replay PyBullet test</button><p data-task-native-status role="status">Four recorded tests are available.</p></div><p data-task-error role="alert" hidden></p>
+    </div>
+  </div>
+  <div class="task-transport">
+    <div class="task-playback-buttons"><button type="button" data-task-pause disabled>Pause</button><button type="button" data-task-step>Step</button><button type="button" data-task-reset>Reset</button><button type="button" data-task-replay disabled>Replay</button><button type="button" data-task-export>Export experiment</button></div>
+    <label for="task-timeline">Timeline <output for="task-timeline" data-task-timeline-value>0.00 s</output></label><input id="task-timeline" data-task-timeline type="range" min="0" max="1" value="0" step="1" disabled>
+  </div>
+  <div class="task-phases" role="list" aria-label="Task sequence"><div data-task-phase="0" role="listitem"><span>01</span><b>Plan route</b></div><div data-task-phase="1" role="listitem"><span>02</span><b>Prepare tow</b></div><div data-task-phase="2" role="listitem"><span>03</span><b>Take up load</b></div><div data-task-phase="3" role="listitem"><span>04</span><b>Walk and pull</b></div><div data-task-phase="4" role="listitem"><span>05</span><b>Settle and check</b></div></div>
+  <div class="task-internals">
+    <div><p class="eyebrow">What the controller is doing</p><h3 data-task-internal-title>Plan route</h3><p data-task-internal-explanation>Set the destination, object mass and surface. The route is a prescribed smooth path; no learned navigation policy runs in this demonstration.</p></div>
+    <dl><div><dt>Robot motion</dt><dd data-task-robot-control>Guided path + illustrative joints</dd></div><div><dt>Hand coupling</dt><dd data-task-coupling>Not engaged</dd></div><div><dt>Balance</dt><dd>Support guide only; balance is not solved</dd></div><div><dt>Object physics</dt><dd data-task-physics>MuJoCo · not started</dd></div></dl>
+  </div>
+  <div class="task-metrics"><dl><dt>Engine time</dt><dd data-task-metric="time">0.00 s</dd></dl><dl><dt>Object height</dt><dd data-task-metric="height">0.36 m</dd></dl><dl><dt>Object speed</dt><dd data-task-metric="speed">0.00 m/s</dd></dl><dl><dt>Coupling force</dt><dd data-task-metric="force">0.0 N</dd></dl><dl><dt>Object contacts</dt><dd data-task-metric="contacts">—</dd></dl><dl><dt>Target error</dt><dd data-task-metric="error">—</dd></dl></div>
+  <div class="task-results"><div class="task-result-bar"><p data-task-result role="status">Run the task to measure its outcome.</p><label for="task-chart-metric">Plot <select id="task-chart-metric" data-task-chart-metric><option value="height">Object height</option><option value="force">Coupling force</option><option value="speed">Object speed</option></select></label></div><canvas data-task-chart class="task-chart" role="img" aria-label="Object measurements over engine time; numeric values are shown above and available in the export"></canvas><p class="task-small" data-task-trace-summary>No measured trace yet. The preview shows the prescribed starting scene.</p></div>
+  <details class="task-method"><summary>What this experiment calculates</summary><div><p>MuJoCo calculates gravity, object inertia, floor contact, wheel joints and the force applied to the object. Transport uses a bounded horizontal tow at the suitcase’s centre of mass, so handle torque is omitted. Pickup uses a bounded three-axis coupling after the guided hand reaches the object; finger contact is not modelled.</p><p>The humanoid’s path, crouch and joint poses are guided illustrations. Changing the appearance does not load that robot’s dynamics, actuators, sensors or trained policy. The support area illustrates a control concept; it does not demonstrate dynamic stability. These tests are not evidence of any real robot’s performance.</p><p>The experiment export includes the exact scene, settings, engine version, raw object measurements and limitations. Other simulator buttons show an adapted configuration workflow and documented access; their native engines do not run inside this task scene.</p></div></details>
+  <noscript><p class="task-noscript">Enable JavaScript and WebGL to run the task. The engine profiles below explain the simulation methods and access requirements.</p></noscript>
+</section>
+
+<section id="task-engine-description" class="task-engine-description" aria-labelledby="task-engine-title" data-task-engine-description>
+<header><p class="eyebrow">Selected simulator</p><h2 id="task-engine-title" data-engine-title>MuJoCo</h2><p data-engine-focus>Contacts, constraints and actuator response</p><p class="status" data-engine-mode>Task physics runs in your browser</p></header>
+<div data-engine-panel="mujoco">
+<p>MuJoCo advances a multibody model in time. An MJCF model defines bodies, joints, actuators, contact geometry and sensors. The engine computes forces and constraints before integrating the next state. <a href="https://mujoco.readthedocs.io/en/stable/overview.html">[source]</a></p>
+<ol class="task-engine-steps"><li>Define bodies, wheel hinges and contact geoms in MJCF.</li><li>Move the guided task target; compute object contact and force response.</li><li>Inspect measured object motion and the controller phases.</li></ol>
+<p>Run the task here with MuJoCo WebAssembly. The object has simulated dynamics; the robot follows a guided trajectory.</p>
+
+<p class="task-engine-links"><a href="/simulators/mujoco/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="newton" hidden>
+<p>Newton uses NVIDIA Warp to represent simulated worlds, articulations, collisions and solvers behind a common Python interface. The selected solver advances the model and writes the next simulation state. <a href="https://newton-physics.github.io/newton/stable/guide/overview.html">[source]</a> <a href="https://newton-physics.github.io/newton/stable/faq.html">[source]</a></p>
+<ol class="task-engine-steps"><li>Build articulated bodies and collision shapes in Newton.</li><li>Choose a solver that supports the joints and contacts in the task.</li><li>Record solver, Warp version and device with the results.</li></ol>
+<p><strong>This task is a configuration plan for Newton.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Solver to configure<select data-engine-setting="solver"><option>XPBD</option><option>MuJoCo</option><option>Featherstone</option></select></label><label>Compute target<select data-engine-setting="device"><option>CPU</option><option>CUDA GPU</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/newton/">Full profile, requirements and licences</a> · <a href="/simulators/#newton">Open existing experience</a> <span>(Recorded engine output)</span></p>
+</div>
+<div data-engine-panel="isaac-sim" hidden>
+<p>Isaac Sim combines USD-based scene composition, physics, rendering and robot integration in an Omniverse application. The physics backend updates the scene and sensor models provide synthetic observations to scripts or a robot stack. <a href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">[source]</a></p>
+<ol class="task-engine-steps"><li>Create a USD scene with a supported humanoid articulation.</li><li>Configure joint drives, collision geometry and sensors in PhysX.</li><li>Run locally in Isaac Sim; validate actuator and contact settings.</li></ol>
+<p><strong>This task is a configuration plan for NVIDIA Isaac Sim.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Control workflow<select data-engine-setting="workflow"><option>Articulation drives</option><option>ROS 2 bridge</option></select></label><label>Observation setup<select data-engine-setting="observation"><option>Joint state and contacts</option><option>RGB-D cameras</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/isaac-sim/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="genesis-world" hidden>
+<p>Genesis World exposes a unified multiphysics simulation and rendering stack through Python. Its Quadrants compiler targets different compute backends. The simulation updates scene state across its configured solvers, and Nyx provides a photorealistic rendering option. <a href="https://genesis-world.readthedocs.io/en/latest/">[source]</a> <a href="https://github.com/Genesis-Embodied-AI/genesis-world">[source]</a></p>
+<ol class="task-engine-steps"><li>Import a reviewed robot model and build the rigid solver scene.</li><li>Define grasp/handle constraints and joint control targets.</li><li>Run the task and collect contact and object state per environment.</li></ol>
+<p><strong>This task is a configuration plan for Genesis World.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Backend to configure<select data-engine-setting="device"><option>CPU</option><option>GPU</option></select></label><label>Control approach<select data-engine-setting="control"><option>Joint position targets</option><option>Joint velocity targets</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/genesis-world/">Full profile, requirements and licences</a> · <a href="/simulators/labs/native/?engine=genesis">Open existing experience</a> <span>(Recorded engine output)</span></p>
+</div>
+<div data-engine-panel="gazebo" hidden>
+<p>Gazebo loads a world and robot models from SDF. A server runs simulation systems such as physics and sensors. A separate GUI can display state while plugins and ROS 2 bridges connect controllers and other software. <a href="https://gazebosim.org/docs/harmonic/getstarted/">[source]</a> <a href="https://gazebosim.org/docs/harmonic/ros_installation/">[source]</a></p>
+<ol class="task-engine-steps"><li>Define the world, wheel joints and collision properties in SDF.</li><li>Connect a controller and the selected sensor systems.</li><li>Run Gazebo with the selected physics backend; log its exact version.</li></ol>
+<p><strong>This task is a configuration plan for Gazebo.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Controller interface<select data-engine-setting="control"><option>gz-sim systems</option><option>ROS 2 control</option></select></label><label>Sensor setup<select data-engine-setting="observation"><option>Joint and contact sensors</option><option>RGB-D and IMU</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/gazebo/">Full profile, requirements and licences</a> · <a href="/simulators/labs/native/?engine=gazebo">Open existing experience</a> <span>(Recorded engine output)</span></p>
+</div>
+<div data-engine-panel="uaibot" hidden>
+<p>UAIbot presents robots and geometric objects in interactive 3D. In UAIbotJS, link configuration and transforms define the robot pose, and the animation loop renders scenes that can respond to user input. <a href="https://uaibot.github.io/">[source]</a> <a href="https://uaibot.github.io/docs/User_Guide/UAIbotJS_quickstart.html">[source]</a></p>
+<ol class="task-engine-steps"><li>Represent the robot kinematic chain and the hand target.</li><li>Solve joint configurations along the approach and lift path.</li><li>Inspect the trajectory; this does not establish contact-force dynamics.</li></ol>
+<p><strong>This task is a configuration plan for UAIbot.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Study<select data-engine-setting="study"><option>Forward kinematics</option><option>Inverse kinematics</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/uaibot/">Full profile, requirements and licences</a> · <a href="/simulators/labs/uaibot/">Open existing experience</a> <span>(Runs in browser)</span></p>
+</div>
+<div data-engine-panel="bambot" hidden>
+<p>BamBot offers browser scenes selected by robot model. The project connects simulated scenes, low-cost robot designs and assembly guides so users can explore a model before building hardware. <a href="https://bambot.org/">[source]</a> <a href="https://github.com/timqian/bambot">[source]</a></p>
+<ol class="task-engine-steps"><li>Use the supported robot configuration and the official environment.</li><li>Define the controller interface for that robot.</li><li>A humanoid suitcase task needs a separate model and controller.</li></ol>
+<p><strong>This task is a configuration plan for BamBot.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+
+<p class="task-engine-links"><a href="/simulators/bambot/">Full profile, requirements and licences</a> · <a href="/simulators/labs/bambot/">Open existing experience</a> <span>(Runs in browser)</span></p>
+</div>
+<div data-engine-panel="reachy-2" hidden>
+<p>Pollen Robotics provides a standalone Reachy 2 container. Its launch configuration starts a simulated robot and exposes interfaces to view and program it. The provider documents Gazebo and MuJoCo launch examples. <a href="https://hub.docker.com/r/pollenrobotics/reachy2">[source]</a></p>
+<ol class="task-engine-steps"><li>Use the official Reachy 2 model and its robot-specific joint interfaces.</li><li>Plan mobile-base approach and arm motion for the task.</li><li>The generic humanoid visuals here do not convert Reachy into a walking robot.</li></ol>
+<p><strong>This task is a configuration plan for Reachy 2 Simulation.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+
+<p class="task-engine-links"><a href="/simulators/reachy-2/">Full profile, requirements and licences</a> · <a href="/simulators/labs/reachy/">Open existing experience</a> <span>(Runs in browser)</span></p>
+</div>
+<div data-engine-panel="lucky-engine" hidden>
+<p>Lucky Engine combines a desktop scene editor and MuJoCo physics. The editor assembles robots and objects, launches the scene and supports a vendor workflow for recording simulation data. <a href="https://luckyrobots.com/download">[source]</a> <a href="https://docs.luckyrobots.com/stable/get-started/">[source]</a></p>
+<ol class="task-engine-steps"><li>Check supported robots and scene import in the provider environment.</li><li>Configure the robot-specific control and perception interface.</li><li>Confirm access and redistribution rights before deploying a shared runtime.</li></ol>
+<p><strong>This task is a configuration plan for Lucky Engine.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+
+<p class="task-engine-links"><a href="/simulators/lucky-engine/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="abb-robotstudio" hidden>
+<p>RobotStudio models industrial robot cells and uses ABB virtual controllers to run and check robot programs before commissioning. The cloud product provides browser access and collaboration with the desktop workflow. <a href="https://one.robotics.abb.com/en/software/p/RobotStudio">[source]</a> <a href="https://www.abb.com/global/en/areas/robotics/products/software/robotstudio-suite/robotstudio-cloud">[source]</a></p>
+<ol class="task-engine-steps"><li>Use an ABB robot and a station compatible with RobotStudio.</li><li>Program the handling sequence with the supported virtual controller.</li><li>A walking humanoid is outside this robot-specific task configuration.</li></ol>
+<p><strong>This task is a configuration plan for ABB RobotStudio.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+
+<p class="task-engine-links"><a href="/simulators/abb-robotstudio/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="simulink" hidden>
+<p>Simulink models dynamic systems as block diagrams. Simulation evaluates blocks and model states along a time axis using a configured solver. Robotics applications typically specify a plant, controller, signals and required toolboxes. <a href="https://www.mathworks.com/products/simulink.html">[source]</a> <a href="https://www.mathworks.com/help/simulink/slref/simulink-concepts-simulation.html">[source]</a></p>
+<ol class="task-engine-steps"><li>Build the physical plant with the required licensed toolboxes.</li><li>Connect the controller, trajectory generator and measurement blocks.</li><li>Specify the contact model and solver, then run in the licensed environment.</li></ol>
+<p><strong>This task is a configuration plan for Simulink.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Controller study<select data-engine-setting="control"><option>Joint tracking</option><option>Force control</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/simulink/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="robotic-world-model" hidden>
+<p>The published research models learn to predict robot-state transitions from data. Predicted rollouts provide a simulation environment for robust policy optimization and offline model-based reinforcement learning in the tasks studied. <a href="https://github.com/leggedrobotics/robotic_world_model">[source]</a> <a href="https://sites.google.com/view/roboticworldmodel">[source]</a></p>
+<ol class="task-engine-steps"><li>Use state and action histories compatible with the learned checkpoint.</li><li>Forecast the states within the model’s documented training domain.</li><li>The published ANYmal checkpoint does not simulate a humanoid suitcase task.</li></ol>
+<p><strong>This task is a configuration plan for Robotic World Model.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+
+<p class="task-engine-links"><a href="/simulators/robotic-world-model/">Full profile, requirements and licences</a> · <a href="/simulators/labs/rwm-lite/">Open existing experience</a> <span>(Runs in browser)</span></p>
+</div>
+<div data-engine-panel="webots" hidden>
+<p>Webots combines a robot and world editor with controllers, actuators and simulated sensors. A controller advances the world in steps and commands the devices defined in the robot model. <a href="https://github.com/cyberbotics/webots">[source]</a> <a href="https://raw.githubusercontent.com/cyberbotics/webots/master/docs/reference/motor.md">[source]</a></p>
+<ol class="task-engine-steps"><li>Build a world with Robot, Solid, wheel HingeJoint and contact properties.</li><li>Read device sensors and send motor position/velocity commands.</li><li>Use a Supervisor to reset trials and evaluate object displacement.</li></ol>
+<p><strong>This task is a configuration plan for Webots.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Controller language<select data-engine-setting="language"><option>Python</option><option>C++</option></select></label><label>Devices to configure<select data-engine-setting="observation"><option>Position and touch sensors</option><option>Camera and inertial unit</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/webots/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="pybullet" hidden>
+<p>Bullet supplies collision detection and multibody physics. PyBullet exposes that engine to Python so a program can load a model, command joints and step the simulation while reading the resulting state. <a href="https://github.com/bulletphysics/bullet3">[source]</a> <a href="https://github.com/bulletphysics/bullet3/blob/master/examples/pybullet/examples/inverse_kinematics.py">[source]</a></p>
+<ol class="task-engine-steps"><li>Load robot and object URDFs; set mass and contact dynamics.</li><li>Configure joint motors and an explicit grasp/handle constraint.</li><li>Step PyBullet and read joint, base and contact states.</li></ol>
+<p><strong>Four recorded task runs are available in the laboratory above.</strong> Choose a task preset to replay real PyBullet CPU output, inspect the timeline and export its samples. Changing parameters prepares a new configuration; it does not recalculate these recordings.</p>
+<div class="task-engine-fields"><label>Run mode<select data-engine-setting="connection"><option>DIRECT</option><option>GUI</option></select></label><label>Motor interface<select data-engine-setting="control"><option>POSITION_CONTROL</option><option>TORQUE_CONTROL</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/pybullet/">Full profile, requirements and licences</a> · <a href="/simulators/?engine=pybullet#task-lab">Open existing experience</a> <span>(Recorded engine output)</span></p>
+</div>
+<div data-engine-panel="drake" hidden>
+<p>Drake connects multibody dynamics, mathematical optimization and control in a C++ and Python toolbox. It exposes the structure of the model and its equations for planning and analysis alongside simulation. <a href="https://drake.mit.edu/">[source]</a></p>
+<ol class="task-engine-steps"><li>Build a MultibodyPlant and a SceneGraph from reviewed model files.</li><li>Choose contact properties and solve kinematic targets or trajectories.</li><li>Connect the controller in a Diagram and evaluate simulated state.</li></ol>
+<p><strong>This task is a configuration plan for Drake.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Contact model to configure<select data-engine-setting="contact"><option>Point contact</option><option>Hydroelastic contact</option></select></label><label>Controller design<select data-engine-setting="control"><option>Inverse dynamics</option><option>Joint position targets</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/drake/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="coppeliasim" hidden>
+<p>CoppeliaSim combines scene objects, kinematic motion and dynamics. Its physics backend can be selected from several engines, while scripts or external programs drive joints and step the simulation. <a href="https://manual.coppeliarobotics.com/en/dynamicsModule.htm">[source]</a> <a href="https://manual.coppeliarobotics.com/en/zmqRemoteApiOverview.htm">[source]</a></p>
+<ol class="task-engine-steps"><li>Set the dynamic scene, joint modes and collision properties.</li><li>Choose an installed engine and implement the task controller.</li><li>Run with an appropriate commercial licence and collect scene signals.</li></ol>
+<p><strong>This task is a configuration plan for CoppeliaSim.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Dynamics engine to configure<select data-engine-setting="physics"><option>MuJoCo</option><option>Bullet</option><option>ODE</option><option>Vortex</option></select></label><label>Control interface<select data-engine-setting="control"><option>Python remote API</option><option>Embedded script</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/coppeliasim/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="sapien" hidden>
+<p>SAPIEN builds scenes from rigid actors and articulated links, with PhysX systems advancing physical state and a separate rendering system producing the view. Python programs set materials, drives and simulation steps. <a href="https://sapien-sim.github.io/docs/user_guide/getting_started/physics.html">[source]</a> <a href="https://sapien-sim.github.io/docs/user_guide/getting_started/create_articulations.html">[source]</a></p>
+<ol class="task-engine-steps"><li>Create PhysX actors and a robot articulation with collision shapes.</li><li>Model the wheel axle and rolling losses explicitly; contact friction alone is insufficient.</li><li>Step the scene and read articulation, drive and contact state.</li></ol>
+<p><strong>This task is a configuration plan for SAPIEN.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Drive mode<select data-engine-setting="control"><option>Position drives</option><option>Velocity drives</option></select></label><label>Observation setup<select data-engine-setting="observation"><option>Articulation and object state</option><option>RGB-D rendering</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/sapien/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="maniskill" hidden>
+<p>ManiSkill defines robot-learning tasks, observations, actions and episode outcomes on top of SAPIEN. A chosen controller translates policy actions into joint control signals while the underlying simulator advances the scene. <a href="https://github.com/mani-skill/ManiSkill">[source]</a> <a href="https://maniskill.readthedocs.io/en/latest/user_guide/concepts/controllers.html">[source]</a></p>
+<ol class="task-engine-steps"><li>Implement a task on SAPIEN using original or appropriately licensed assets.</li><li>Define reset conditions, controller and observation spaces.</li><li>Specify success independently of rewards; record failures and interventions.</li></ol>
+<p><strong>This task is a configuration plan for ManiSkill.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+<div class="task-engine-fields"><label>Controller to configure<select data-engine-setting="control"><option>Joint-space position</option><option>End-effector pose</option></select></label><label>Observation mode<select data-engine-setting="observation"><option>State</option><option>RGB-D</option></select></label></div>
+<p class="task-engine-links"><a href="/simulators/maniskill/">Full profile, requirements and licences</a></p>
+</div>
+<details class="task-plan"><summary>Inspect the task configuration</summary><p>Generic scene and controller inputs plus simulator workflow choices. This JSON is an implementation brief; it is not an executable robot model or a completed native-engine test.</p><pre data-engine-plan></pre><button type="button" data-engine-export>Export task plan</button></details>
+</section>
+<section id="engines" class="library" aria-labelledby="library-title">
+      <header><p class="eyebrow">Engine library</p><h2 id="library-title">Choose what to simulate</h2><p>Compare the engine, workflow and execution requirements behind each simulator.</p></header>
+      <div id="engine-grid" class="engine-grid"><article class="engine"><p class="mode">Runs in your browser</p>
+<h3><a href="/simulators/mujoco/">MuJoCo</a></h3>
+<p>MuJoCo advances a multibody model in time. An MJCF model defines bodies, joints, actuators, contact geometry and sensors. The engine computes forces and constraints before integrating the next state.</p>
+<p class="sources"><a href="/simulators/#task-lab">Run the MuJoCo task lab</a></p></article>
+<article class="engine"><p class="mode">Recorded CPU run</p>
+<h3><a href="/simulators/newton/">Newton</a></h3>
+<p>Newton uses NVIDIA Warp to represent simulated worlds, articulations, collisions and solvers behind a common Python interface. The selected solver advances the model and writes the next simulation state.</p>
+<p class="sources"><a href="/simulators/#newton">Inspect Newton CPU output</a></p></article>
+<article class="engine"><p class="mode">Simulation environment</p>
+<h3><a href="/simulators/isaac-sim/">NVIDIA Isaac Sim</a></h3>
+<p>Isaac Sim combines USD-based scene composition, physics, rendering and robot integration in an Omniverse application. The physics backend updates the scene and sensor models provide synthetic observations to scripts or a robot stack.</p>
+</article>
+<article class="engine"><p class="mode">Recorded CPU run</p>
+<h3><a href="/simulators/genesis-world/">Genesis World</a></h3>
+<p>Genesis World exposes a unified multiphysics simulation and rendering stack through Python. Its Quadrants compiler targets different compute backends. The simulation updates scene state across its configured solvers, and Nyx provides a photorealistic rendering option.</p>
+<p class="sources"><a href="/simulators/labs/native/?engine=genesis">Inspect the Genesis ramp</a></p></article>
+<article class="engine"><p class="mode">Recorded DART run</p>
+<h3><a href="/simulators/gazebo/">Gazebo</a></h3>
+<p>Gazebo loads a world and robot models from SDF. A server runs simulation systems such as physics and sensors. A separate GUI can display state while plugins and ROS 2 bridges connect controllers and other software.</p>
+<p class="sources"><a href="/simulators/labs/native/?engine=gazebo">Inspect the Gazebo ramp</a></p></article>
+<article class="engine"><p class="mode">Runs in your browser</p>
+<h3><a href="/simulators/uaibot/">UAIbot</a></h3>
+<p>UAIbot presents robots and geometric objects in interactive 3D. In UAIbotJS, link configuration and transforms define the robot pose, and the animation loop renders scenes that can respond to user input.</p>
+<p class="sources"><a href="/simulators/labs/uaibot/">Run the UAIbot kinematics lab</a></p></article>
+<article class="engine"><p class="mode">Runs in your browser</p>
+<h3><a href="/simulators/bambot/">BamBot</a></h3>
+<p>BamBot offers browser scenes selected by robot model. The project connects simulated scenes, low-cost robot designs and assembly guides so users can explore a model before building hardware.</p>
+<p class="sources"><a href="/simulators/labs/bambot/">Run the BamBot drive lab</a></p></article>
+<article class="engine"><p class="mode">Runs in your browser via MuJoCo</p>
+<h3><a href="/simulators/reachy-2/">Reachy 2 Simulation</a></h3>
+<p>Pollen Robotics provides a standalone Reachy 2 container. Its launch configuration starts a simulated robot and exposes interfaces to view and program it. The provider documents Gazebo and MuJoCo launch examples.</p>
+<p class="sources"><a href="/simulators/labs/reachy/">Run the official Reachy 2 model</a></p></article>
+<article class="engine"><p class="mode">Simulation environment</p>
+<h3><a href="/simulators/lucky-engine/">Lucky Engine</a></h3>
+<p>Lucky Engine combines a desktop scene editor and MuJoCo physics. The editor assembles robots and objects, launches the scene and supports a vendor workflow for recording simulation data.</p>
+</article>
+<article class="engine"><p class="mode">Industrial simulation and commissioning</p>
+<h3><a href="/simulators/abb-robotstudio/">ABB RobotStudio</a></h3>
+<p>RobotStudio models industrial robot cells and uses ABB virtual controllers to run and check robot programs before commissioning. The cloud product provides browser access and collaboration with the desktop workflow.</p>
+</article>
+<article class="engine"><p class="mode">Engineering simulation environment</p>
+<h3><a href="/simulators/simulink/">Simulink</a></h3>
+<p>Simulink models dynamic systems as block diagrams. Simulation evaluates blocks and model states along a time axis using a configured solver. Robotics applications typically specify a plant, controller, signals and required toolboxes.</p>
+</article>
+<article class="engine"><p class="mode">Runs in your browser</p>
+<h3><a href="/simulators/robotic-world-model/">Robotic World Model</a></h3>
+<p>The published research models learn to predict robot-state transitions from data. Predicted rollouts provide a simulation environment for robust policy optimization and offline model-based reinforcement learning in the tasks studied.</p>
+<p class="sources"><a href="/simulators/labs/rwm-lite/">Run the RWM-U Lite forecast</a></p></article>
+<article class="engine"><p class="mode">Simulation environment</p>
+<h3><a href="/simulators/webots/">Webots</a></h3>
+<p>Webots combines a robot and world editor with controllers, actuators and simulated sensors. A controller advances the world in steps and commands the devices defined in the robot model.</p>
+</article>
+<article class="engine"><p class="mode">Recorded native CPU tasks</p>
+<h3><a href="/simulators/pybullet/">PyBullet / Bullet</a></h3>
+<p>Bullet supplies collision detection and multibody physics. PyBullet exposes that engine to Python so a program can load a model, command joints and step the simulation while reading the resulting state.</p>
+<p class="sources"><a href="/simulators/?engine=pybullet#task-lab">Replay the PyBullet tasks</a></p></article>
+<article class="engine"><p class="mode">Model-based robotics toolbox</p>
+<h3><a href="/simulators/drake/">Drake</a></h3>
+<p>Drake connects multibody dynamics, mathematical optimization and control in a C++ and Python toolbox. It exposes the structure of the model and its equations for planning and analysis alongside simulation.</p>
+</article>
+<article class="engine"><p class="mode">Simulation environment</p>
+<h3><a href="/simulators/coppeliasim/">CoppeliaSim</a></h3>
+<p>CoppeliaSim combines scene objects, kinematic motion and dynamics. Its physics backend can be selected from several engines, while scripts or external programs drive joints and step the simulation.</p>
+</article>
+<article class="engine"><p class="mode">Simulation framework</p>
+<h3><a href="/simulators/sapien/">SAPIEN</a></h3>
+<p>SAPIEN builds scenes from rigid actors and articulated links, with PhysX systems advancing physical state and a separate rendering system producing the view. Python programs set materials, drives and simulation steps.</p>
+</article>
+<article class="engine"><p class="mode">Robot learning and simulation framework</p>
+<h3><a href="/simulators/maniskill/">ManiSkill</a></h3>
+<p>ManiSkill defines robot-learning tasks, observations, actions and episode outcomes on top of SAPIEN. A chosen controller translates policy actions into joint control signals while the underlying simulator advances the scene.</p>
+</article></div>
+      <noscript><p><a href="https://mujoco.org/">MuJoCo</a> · <a href="https://newton-physics.github.io/newton/stable/">Newton</a> · <a href="https://docs.isaacsim.omniverse.nvidia.com/">Isaac Sim</a> · <a href="https://genesis-world.readthedocs.io/">Genesis World</a> · <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic</a></p></noscript>
+    </section>
+<details class="secondary-labs"><summary>More experiments: perturbations, friction and recorded engine output</summary>
+<section id="humanoid" class="experiment humanoid" aria-labelledby="humanoid-title">
       <div class="experiment-header">
         <div><p class="eyebrow">Articulated dynamics</p><h2 id="humanoid-title">Perturb Calvin</h2></div>
         <div id="humanoid-status" class="status" role="status">MuJoCo · starts on demand</div>
@@ -193,7 +470,16 @@
         </div>
       </div>
     </section>
-    <section id="robot-explorer" class="experiment model-explorer" aria-labelledby="rme-title" data-rme data-rme-viewer="https://codepawl-open-robots-glb-viewer.static.hf.space/" data-rme-default="unitree_h2">
+
+    </details>
+<section id="method" class="method">
+      <header><p class="eyebrow">Experiment method</p><h2>What did we measure?</h2></header>
+      <p>A 0.20 kg cube, 12 cm on each side, starts 2 mm above a rigid ramp. MuJoCo integrates 600 steps of 2 ms under Earth gravity. Downslope travel projects the centre of mass displacement onto the ramp axis. The ideal sticking threshold is the tangent of the ramp angle. Solver settings, contact geometry and friction rules affect the measured outcome.</p>
+      <p>The previous run stays in the chart to compare one changed condition at a time. JSON exports include the input, the MuJoCo version, the scene XML and every recorded step. The scene tests passive contact. It gives no estimate of robot grip performance by itself.</p>
+      <p><a href="https://mujoco.readthedocs.io/en/4.0.1/computation/index.html">MuJoCo computation and contacts</a> · <a href="https://github.com/google-deepmind/mujoco/tree/4.0.1/wasm">MuJoCo WebAssembly bindings</a></p>
+    </section>
+<section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · <a href="https://github.com/knmcguire/best-of-robot-simulators">Robot Simulators</a> · <a href="https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place?showPreview=true&amp;showAssistant=true&amp;linkId=47334046">Robotics Pick and Place</a></p></section>
+<section id="robot-explorer" class="experiment model-explorer" aria-labelledby="rme-title" data-rme data-rme-viewer="https://codepawl-open-robots-glb-viewer.static.hf.space/" data-rme-default="unitree_h2">
 <div class="experiment-header">
 <div><p class="eyebrow">Kinematic model · not a physics simulation</p><h2 id="rme-title">Robot model explorer</h2></div>
 <div class="status">Third-party viewer · hosted on Hugging Face</div>
@@ -270,65 +556,6 @@
 </details>
 <script type="module" src="/simulators/assets/model-explorer.js?v=b39dae9ccf"></script>
 </section>
-    <section id="engines" class="library" aria-labelledby="library-title">
-      <header><p class="eyebrow">Engine library</p><h2 id="library-title">Choose what to simulate</h2><p>Compare the engine, workflow and execution requirements behind each simulator.</p></header>
-      <div id="engine-grid" class="engine-grid"><article class="engine"><p class="mode">Runs in your browser</p>
-<h3><a href="/simulators/mujoco/">MuJoCo</a></h3>
-<p>MuJoCo advances a multibody model in time. An MJCF model defines bodies, joints, actuators, contact geometry and sensors. The engine computes forces and constraints before integrating the next state.</p>
-<p class="sources"><a href="/simulators/#humanoid">Run the MuJoCo experiment</a></p></article>
-<article class="engine"><p class="mode">Recorded CPU run</p>
-<h3><a href="/simulators/newton/">Newton</a></h3>
-<p>Newton uses NVIDIA Warp to represent simulated worlds, articulations, collisions and solvers behind a common Python interface. The selected solver advances the model and writes the next simulation state.</p>
-<p class="sources"><a href="/simulators/#newton">Inspect Newton CPU output</a></p></article>
-<article class="engine"><p class="mode">Simulation environment</p>
-<h3><a href="/simulators/isaac-sim/">NVIDIA Isaac Sim</a></h3>
-<p>Isaac Sim combines USD-based scene composition, physics, rendering and robot integration in an Omniverse application. The physics backend updates the scene and sensor models provide synthetic observations to scripts or a robot stack.</p>
-</article>
-<article class="engine"><p class="mode">Recorded CPU run</p>
-<h3><a href="/simulators/genesis-world/">Genesis World</a></h3>
-<p>Genesis World exposes a unified multiphysics simulation and rendering stack through Python. Its Quadrants compiler targets different compute backends. The simulation updates scene state across its configured solvers, and Nyx provides a photorealistic rendering option.</p>
-<p class="sources"><a href="/simulators/labs/native/?engine=genesis">Inspect the Genesis ramp</a></p></article>
-<article class="engine"><p class="mode">Recorded DART run</p>
-<h3><a href="/simulators/gazebo/">Gazebo</a></h3>
-<p>Gazebo loads a world and robot models from SDF. A server runs simulation systems such as physics and sensors. A separate GUI can display state while plugins and ROS 2 bridges connect controllers and other software.</p>
-<p class="sources"><a href="/simulators/labs/native/?engine=gazebo">Inspect the Gazebo ramp</a></p></article>
-<article class="engine"><p class="mode">Runs in your browser</p>
-<h3><a href="/simulators/uaibot/">UAIbot</a></h3>
-<p>UAIbot presents robots and geometric objects in interactive 3D. In UAIbotJS, link configuration and transforms define the robot pose, and the animation loop renders scenes that can respond to user input.</p>
-<p class="sources"><a href="/simulators/labs/uaibot/">Run the UAIbot kinematics lab</a></p></article>
-<article class="engine"><p class="mode">Runs in your browser</p>
-<h3><a href="/simulators/bambot/">BamBot</a></h3>
-<p>BamBot offers browser scenes selected by robot model. The project connects simulated scenes, low-cost robot designs and assembly guides so users can explore a model before building hardware.</p>
-<p class="sources"><a href="/simulators/labs/bambot/">Run the BamBot drive lab</a></p></article>
-<article class="engine"><p class="mode">Runs in your browser via MuJoCo</p>
-<h3><a href="/simulators/reachy-2/">Reachy 2 Simulation</a></h3>
-<p>Pollen Robotics provides a standalone Reachy 2 container. Its launch configuration starts a simulated robot and exposes interfaces to view and program it. The provider documents Gazebo and MuJoCo launch examples.</p>
-<p class="sources"><a href="/simulators/labs/reachy/">Run the official Reachy 2 model</a></p></article>
-<article class="engine"><p class="mode">Simulation environment</p>
-<h3><a href="/simulators/lucky-engine/">Lucky Engine</a></h3>
-<p>Lucky Engine combines a desktop scene editor and MuJoCo physics. The editor assembles robots and objects, launches the scene and supports a vendor workflow for recording simulation data.</p>
-</article>
-<article class="engine"><p class="mode">Industrial simulation and commissioning</p>
-<h3><a href="/simulators/abb-robotstudio/">ABB RobotStudio</a></h3>
-<p>RobotStudio models industrial robot cells and uses ABB virtual controllers to run and check robot programs before commissioning. The cloud product provides browser access and collaboration with the desktop workflow.</p>
-</article>
-<article class="engine"><p class="mode">Engineering simulation environment</p>
-<h3><a href="/simulators/simulink/">Simulink</a></h3>
-<p>Simulink models dynamic systems as block diagrams. Simulation evaluates blocks and model states along a time axis using a configured solver. Robotics applications typically specify a plant, controller, signals and required toolboxes.</p>
-</article>
-<article class="engine"><p class="mode">Runs in your browser</p>
-<h3><a href="/simulators/robotic-world-model/">Robotic World Model</a></h3>
-<p>The published research models learn to predict robot-state transitions from data. Predicted rollouts provide a simulation environment for robust policy optimization and offline model-based reinforcement learning in the tasks studied.</p>
-<p class="sources"><a href="/simulators/labs/rwm-lite/">Run the RWM-U Lite forecast</a></p></article></div>
-      <noscript><p><a href="https://mujoco.org/">MuJoCo</a> · <a href="https://newton-physics.github.io/newton/stable/">Newton</a> · <a href="https://docs.isaacsim.omniverse.nvidia.com/">Isaac Sim</a> · <a href="https://genesis-world.readthedocs.io/">Genesis World</a> · <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic</a></p></noscript>
-    </section>
-    <section id="method" class="method">
-      <header><p class="eyebrow">Experiment method</p><h2>What did we measure?</h2></header>
-      <p>A 0.20 kg cube, 12 cm on each side, starts 2 mm above a rigid ramp. MuJoCo integrates 600 steps of 2 ms under Earth gravity. Downslope travel projects the centre of mass displacement onto the ramp axis. The ideal sticking threshold is the tangent of the ramp angle. Solver settings, contact geometry and friction rules affect the measured outcome.</p>
-      <p>The previous run stays in the chart to compare one changed condition at a time. JSON exports include the input, the MuJoCo version, the scene XML and every recorded step. The scene tests passive contact. It gives no estimate of robot grip performance by itself.</p>
-      <p><a href="https://mujoco.readthedocs.io/en/4.0.1/computation/index.html">MuJoCo computation and contacts</a> · <a href="https://github.com/google-deepmind/mujoco/tree/4.0.1/wasm">MuJoCo WebAssembly bindings</a></p>
-    </section>
-<section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · <a href="https://github.com/knmcguire/best-of-robot-simulators">Robot Simulators</a> · <a href="https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place?showPreview=true&amp;showAssistant=true&amp;linkId=47334046">Robotics Pick and Place</a></p></section>
 </div>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
