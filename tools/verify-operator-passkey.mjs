@@ -76,7 +76,8 @@ for (const [w, h] of [[390, 844], [1366, 900]]) {
   await page.click('#pk-prompt [data-pk="go"]');
   await page.waitForFunction(() => /Information to review before payment/.test(document.getElementById('db-panel')?.innerText ?? ''), null, { timeout: 10000 }).catch(() => {});
   check(/Information to review before payment/.test(await opsText(page)), `${w}: after the passkey the queue opens`);
-  const change = await page.evaluate(async () => { const r = await fetch('/v1/ops/outbox/retry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}', credentials: 'same-origin' }); return r.status; });
+  // Scope the step-up probe to an unguessable nonexistent notification, so this verifier never retries the real queue.
+  const change = await page.evaluate(async (probeId) => { const r = await fetch('/v1/ops/outbox/retry', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids: [probeId] }), credentials: 'same-origin' }); return r.status; }, `ntf_security_${crypto.randomUUID().replaceAll('-', '')}`);
   check(change === 200, `${w}: a change within 5 minutes of the assertion passes (${change})`);
   await page.waitForSelector('#pk-list [data-pk-remove]');
   const firstKey = await page.locator('#pk-list [data-pk-remove]').first().getAttribute('data-pk-remove');
