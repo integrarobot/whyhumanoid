@@ -59,7 +59,8 @@ const app = createApp({
     reportsCheckoutEnabled: true, reportPriceIds: REPORT_PRICES, operatorEmails: ['operator@example.com'], operatorNotifyEmail: 'orders@example.com',
     // Operator passkeys (security CY-07), local only: the SHA-256 of a test enrollment code from the environment; absent, the queue stays closed.
     operatorEnrollCodeSha256: process.env.STAGING_OPERATOR_CODE_SHA256 || null },
-  fetchPublic: async (path) => { try { return new Response(await readFile(join(site, path)), { status: 200 }); } catch { return new Response('not found', { status: 404 }); } },
+  // Like Pages: JSON files carry their content type, which the atlas readers require.
+  fetchPublic: async (path) => { try { return new Response(await readFile(join(site, path)), { status: 200, headers: path.endsWith('.json') ? { 'content-type': 'application/json' } : {} }); } catch { return new Response('not found', { status: 404 }); } },
 });
 
 async function signedReportEvent(sessionId, outcome) {
