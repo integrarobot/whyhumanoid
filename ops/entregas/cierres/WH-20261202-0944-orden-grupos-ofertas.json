@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261202-0944-orden-grupos-ofertas",
+  "tarea": "Mostrar primero Rondas de inspección industrial, ocho ofertas, ordenando los grupos de /offers/ por número de opciones.",
+  "origen": "Javier, petición explícita de 2026-12-02.",
+  "fecha": "2026-12-02T09:44:23+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude (cambio y publicación) y Codex (coordinación, revisión y comprobación pública).",
+  "cambios": [
+    "Grupos de ofertas ordenados por cantidad descendente; los empates conservan su orden previo.",
+    "Industrial inspection rounds, 8 offers aparece primero; orden de cantidades 8, 2, 1, 1, 1.",
+    "Se conservan las 13 tarjetas, el selector alfabético y los filtros. Solo cambian tools/offers-view.mjs y offers/index.html. Maestro, datos, precios, fuentes, API y MCP no cambian."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ofertas",
+      "url": "https://whyhumanoid.com/offers/"
+    },
+    {
+      "etiqueta": "PR421",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/421"
+    }
+  ],
+  "despliegue": [
+    "PR421, head adcdedbbca689d80d08bb912ed8be779c74da30b, fusionado normalmente en fba6ae80bb93ed86ebbb216cb4b7d449cb760a59 tras CI46842904898 correcta al primer intento.",
+    "Pages46843659210 correcta al primer intento y orden publicado observado en el navegador. No se requiere despliegue de Worker."
+  ],
+  "verificaciones": [
+    "Inspección de los dos archivos: orden 8/2/1/1/1, HTML de las trece tarjetas y filtros idénticos al padre.",
+    "Guardias CSP y publicación correctas; sin nuevo conjunto de pruebas para este cambio reversible de presentación.",
+    "24/24 controles en producción: primer grupo correcto, cantidades descendentes, trece ofertas conservadas, sin errores ni desbordamiento, a 360/1440 px con y sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar el orden por cantidad al incorporar ofertas; Javier confirma recepción cuando corresponda."
+}
