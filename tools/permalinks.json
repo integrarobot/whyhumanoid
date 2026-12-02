@@ -7983,6 +7983,22 @@
     "/deployments/safety/",
     "/deployments/safety/agility/"
   ],
+  "offers": [
+    "/offers/",
+    "/offers/anybotics-anymal-x-purchase/",
+    "/offers/anybotics-anymal-x-raas/",
+    "/offers/ascento-guard-raas/",
+    "/offers/boston-dynamics-spot-lease/",
+    "/offers/boston-dynamics-spot-purchase/",
+    "/offers/chironix-anymal-purchase/",
+    "/offers/chironix-anymal-raas/",
+    "/offers/flyability-elios3-light-purchase/",
+    "/offers/gecko-aerial-scans/",
+    "/offers/gecko-asset-inspection/",
+    "/offers/gresco-anymal-purchase/",
+    "/offers/gresco-anymal-raas/",
+    "/offers/invert-turnkey-inspection/"
+  ],
   "news": [
     "/news/nl-2025-01-07-por-que-ahora-asi-entraron-los-llm/01/",
     "/news/nl-2025-01-07-por-que-ahora-asi-entraron-los-llm/02/",

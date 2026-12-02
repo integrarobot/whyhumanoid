@@ -24,8 +24,16 @@ Commands
                                    Search across categories
   rows <table> [--query text] [--limit n] [--offset n]
                                    Rows of one table (e.g. deployments, hardware, humanoids, software)
-  atlas <datasets|benchmarks|simulators|reports|integrators|evolution|other-robots>
+  atlas <datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers>
                                    A published atlas (public)
+  offers [--task id] [--modality m] [--territory CC] [--provider ref] [--model ref] [--query words] [--limit n]
+                                   Commercial offers: purchase, rental, RaaS and robot-delivered services (public)
+  offer <off_...|ofv_..._vN>       One offer: charges, who does what, sources and gaps (public)
+  compare-offers <id,id[,id,id]> [--task id] [--territory CC] [--period-months n] [--robots n]
+                 [--output-quantity n --output-unit accepted_inspection] [--operating-hours n]
+                                   Fit, eligibility and cost comparability; never a winner (public)
+  offer-changes [--basis recorded|published] [--since YYYY-MM-DD]
+                                   New offers, versions and withdrawals (public)
   account                          Your access and subscription state (needs a key)
 
 Options
@@ -35,7 +43,7 @@ Options
 
 Fair use: 60 requests a minute and 5,000 a day per key. Help: javier@integrarobot.com`;
 
-const ATLASES = { datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json' };
+const ATLASES = { datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json' };
 
 function parse(argv) {
   const positional = [];
@@ -55,7 +63,7 @@ async function call(base, path, key) {
   if (response.status === 401) throw new Error('The API key was refused (unknown, revoked or expired). Create a new one at https://whyhumanoid.com/app/#keys');
   if (response.status === 403) throw new Error('This needs an active data subscription: https://whyhumanoid.com/subscribe/');
   if (response.status === 429) throw new Error(`Fair-use limit reached; try again in ${response.headers.get('retry-after') ?? 'a few'} seconds.`);
-  if (!response.ok) throw new Error(`The API answered ${response.status} (${body.error ?? 'error'}). Help: javier@integrarobot.com`);
+  if (!response.ok) throw new Error(`The API answered ${response.status} (${body.error ?? 'error'}${body.detail ? `: ${body.detail}` : ''}). Help: javier@integrarobot.com`);
   return body;
 }
 
@@ -96,6 +104,21 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
     const response = await fetch(new URL(ATLASES[name], site));
     if (!response.ok) throw new Error(`The site answered ${response.status}`);
     result = await response.json();
+  } else if (command === 'offers' || command === 'offer' || command === 'compare-offers' || command === 'offer-changes') {
+    // Commercial offers (2 Dec 2026): the same service as /v1/offers and the MCP tools; options map to its parameters.
+    const map = { task: 'task', modality: 'modality', territory: 'territory', provider: 'provider', model: 'model', query: 'q', limit: 'limit', offset: 'offset', operation: 'operation', status: 'status', 'period-months': 'period_months', robots: 'robots', 'output-quantity': 'output_quantity', 'output-unit': 'output_unit', 'operating-hours': 'operating_hours', basis: 'basis', since: 'since' };
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries(opts)) if (map[k] && v !== undefined) p.set(map[k], v);
+    if (command === 'offer') {
+      if (!/^(off|ofv)_[a-z0-9_-]+$/.test(args[0] ?? '')) throw new Error('offer needs an offer id (off_...) or a version id (ofv_..._vN)');
+      result = await call(api, `/v1/offers/${args[0]}`, key);
+    } else if (command === 'compare-offers') {
+      if (!args[0]) throw new Error('compare-offers needs two to four offer ids separated by commas');
+      p.set('offers', args[0]);
+      result = await call(api, `/v1/offers/compare?${p}`, key);
+    } else {
+      result = await call(api, `${command === 'offers' ? '/v1/offers' : '/v1/offers/changes'}${[...p].length ? `?${p}` : ''}`, key);
+    }
   } else if (command === 'account') {
     if (!key) throw new Error('account needs an API key (WHYHUMANOID_API_KEY or --key)');
     result = await call(api, '/v1/me', key);
