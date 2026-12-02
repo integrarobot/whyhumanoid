@@ -388,6 +388,10 @@ test('pages: static content without JavaScript, every source linked, no syntheti
   // recipient is captioned as operation and handoffs, never as everyone "operating" the robot; the offer page keeps
   // each party's own scope note.
   assert.doesNotMatch(index, /<dt>Operates it<\/dt>/);
+  // The comparison table (assets/offers.js) uses the same truthful caption for that row.
+  const compareJs = read('assets/offers.js');
+  assert.match(compareJs, /row\('Operation and handoffs', function \(o\) \{ return o\.responsibilities\.day_to_day_operation/);
+  assert.doesNotMatch(compareJs, /Operates it/);
   for (const id of ['off_serve_sidewalk_delivery', 'off_starship_grocery_delivery']) {
     const card = index.match(new RegExp(`<li class="ofr-card" id="${id}"[\\s\\S]*?</li>`))?.[0] ?? '';
     assert.match(card, /<dt>Operation and handoffs<\/dt><dd>Provider \+ Customer \+ Third party<\/dd>/, `${id}: three workflow roles under a truthful caption`);

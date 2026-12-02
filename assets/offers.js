@@ -70,7 +70,7 @@
       row('How you get it', function (o) { return o.modality_text; });
       row('Technical fit', function (o) { return nice(o.technical_fit.status) + (o.technical_fit.notes.length ? '; ' + o.technical_fit.notes.map(reason).join(', ') : ''); });
       row('Eligibility', function (o) { return o.commercial_eligibility.notes.map(reason).join('; ') || 'No condition recorded'; });
-      row('Operates it', function (o) { return o.responsibilities.day_to_day_operation.party_role ? nice(o.responsibilities.day_to_day_operation.party_role) : 'not recorded'; });
+      row('Operation and handoffs', function (o) { return o.responsibilities.day_to_day_operation.party_role ? nice(o.responsibilities.day_to_day_operation.party_role) : 'not recorded'; });
       row('Owns the robots', function (o) { return o.responsibilities.asset_ownership.party_role ? nice(o.responsibilities.asset_ownership.party_role) : 'not recorded'; });
       row('Validity on ' + c.request.as_of, function (o) { return nice(o.validity); });
       row('Known supplier charges', function (o) { var s = o.economics.supplier_charges; return s.known_components.map(function (k) { return k.description + ': ' + k.currency + ' ' + k.computed.toLocaleString('en-US') + ' (' + k.basis + ')'; }).join('; ') || 'None'; });
