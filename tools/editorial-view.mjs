@@ -7,7 +7,7 @@
 // constructs becomes markup (paragraphs, ## and ### headings, lists, quotes, bold, italic, code, http(s) links).
 // Raw HTML is refused by validation before it gets here; anything else that slips through is shown as text.
 // Images are never shown (Javier, 27 Nov 2026): no picture, alt text, caption or fallback link. The store keeps them.
-import { BARE_URL, findLinks, isLive, itemCorrection, linkTarget, madridToday, readyEditions, readyNewsGroups, reviewedHeadline, trimUrl, yearsOf } from './editorial-model.mjs';
+import { BARE_URL, findLinks, isLive, itemCorrection, linkTarget, madridToday, newsItemText, readyEditions, readyNewsGroups, reviewedHeadline, trimUrl, yearsOf } from './editorial-model.mjs';
 import { SITE_URL, jsonLdScript, organization, organizationRef, websiteRef } from './structured-data.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -135,7 +135,7 @@ ${e.items.map((it) => newsEntry(it, e)).join('\n')}</div>`).join('\n')}</section
 // One News entry in a list: the whole English body once, as written, with its own source links, and a small separate
 // permalink to the item page that does not repeat the text (Javier, 27 Nov 2026). No generated heading, no excerpt,
 // no numbering. An item recorded with a headline and no body (allowed by validation) shows its headline as its text.
-const newsText = (it) => (String(it.body_markdown ?? '').trim() ? it.body_markdown : it.headline);
+export const newsText = newsItemText;
 function newsEntry(it, e) {
   const label = `Permalink to news item ${it.position} of ${e.items.length}, ${longDate(e.published_on)}`;
   return `<article class="ed-entry" data-ed-text="${esc(fullText(newsText(it)).toLowerCase())}"><div class="ed-body">
@@ -143,7 +143,7 @@ ${renderMarkdown(newsText(it))}
 </div>${it.correction ? correctionNote(it.correction) : ''}<a class="ed-permalink" href="${itemPath(it)}" aria-label="${esc(label)}">Permalink</a></article>`;
 }
 // A dated editorial correction, outside the item's text, which stays as published (editorial/news-headlines.json).
-const correctionNote = (c) => `<p class="note ed-correction"><strong>Correction (${esc(longDate(c.date))}):</strong> ${esc(c.text)} Sources: ${c.sources.map((u, i) => anchor(u, esc(sourceLabel(u)))).join(', ')}.</p>`;
+export const correctionNote = (c) => `<p class="note ed-correction"><strong>Correction (${esc(longDate(c.date))}):</strong> ${esc(c.text)} Sources: ${c.sources.map((u, i) => anchor(u, esc(sourceLabel(u)))).join(', ')}.</p>`;
 const sourceLabel = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const correctionDescription = (c) => `Correction (${longDate(c.date)}): ${c.text}`;
 
@@ -184,9 +184,10 @@ export function newsArticleLd(it, e, headline) {
 // Every editorial page: path (repository-relative file) -> HTML. page, crumbs, assetVersion and redirect (the moved-page
 // template) come from tools/build-pages.mjs.
 // While the sections are not live (switch off, or before the embargo date in Europe/Madrid) every page is noindex.
-// newsTop ({ html, head }, tools/daily-preview-view.mjs) puts the daily briefing preview at the top of /news/ only,
-// before the archive; without it the pages are exactly as before.
-export function editorialPages(store, { page, crumbs, assetVersion, redirect = null, today = madridToday(), newsTop = null }) {
+// relatedCompanies (item id -> HTML, tools/news-companies-view.mjs) adds the reviewed Related companies of an item page,
+// outside its text; newsTop ({ html, head }, tools/daily-preview-view.mjs) puts the daily briefing preview at the top
+// of /news/ only, before the archive. Without them the pages are exactly as before.
+export function editorialPages(store, { page, crumbs, assetVersion, redirect = null, today = madridToday(), newsTop = null, relatedCompanies = () => '' }) {
   const noindex = !isLive(store.config, today);
   const years = yearsOf(store.config);
   const editions = readyEditions(store);
@@ -260,7 +261,7 @@ ${renderMarkdown(e.body_markdown)}
 ${it.correction ? `${correctionNote(it.correction)}\n` : ''}<div class="ed-body">
 ${renderMarkdown(newsText(it))}
 </div>
-<nav class="ed-pager" aria-label="Items in this edition">${prev ? `<a href="${itemPath(prev)}" rel="prev">Previous item</a>` : '<span></span>'}${next ? `<a href="${itemPath(next)}" rel="next">Next item</a>` : '<span></span>'}</nav>
+${relatedCompanies(it.id) ? `${relatedCompanies(it.id)}\n` : ''}<nav class="ed-pager" aria-label="Items in this edition">${prev ? `<a href="${itemPath(prev)}" rel="prev">Previous item</a>` : '<span></span>'}${next ? `<a href="${itemPath(next)}" rel="next">Next item</a>` : '<span></span>'}</nav>
 </article>`;
     files.set(`news/${it.id}/index.html`, page({ title: it.docTitle, description: (it.correction ? correctionDescription(it.correction) : excerpt(it.body_markdown, 155)) || `News item ${it.position} of ${e.publication ? 'the roundup' : 'the Blog article'} ${e.title}.`, path: itemPath(it), body, type: 'article', noindex, head: `${head()}${jsonLdScript(newsArticleLd(it, e, headline))}\n` }));
   }

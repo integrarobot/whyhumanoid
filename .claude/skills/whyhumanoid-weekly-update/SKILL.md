@@ -112,6 +112,15 @@ Siete gráficos, uno por sección (Humanoids, Deployments, Components, Integrato
 2. `node tools/build-pages.mjs`, `node tools/build-site.mjs` y `node --no-warnings --test tools/test-evolution.mjs`.
 3. Con Playwright, `node tools/verify-evolution.mjs` (local; `--quick` acorta la rotación) y, tras publicar, `node tools/verify-evolution.mjs --base https://whyhumanoid.com`.
 
+## Historial de noticias por empresa (Javier, 02/12/2026)
+
+Las noticias de News se enlazan a las páginas de empresa con `editorial/news-companies.json` (contrato en `ops/editorial/README.md`, «Company news histories»). La construcción falla si una noticia publicada no tiene evaluación vigente, así que:
+
+- **Edición nueva de la newsletter** (feed editorial de Codex) y **resumen de los viernes** (ruta de preparación `node tools/editorial.mjs stage-roundup --file <roundup.json>`): después de preparar la edición o el resumen y sus titulares, y antes de `build-pages`, ejecuta `node tools/news-companies.mjs incremental`, revisa cada noticia listada contra su texto y su corrección (`candidates --out <fichero>` solo propone), registra con `node tools/news-companies.mjs apply --from <decisiones.json> --reviewer <nombre>` y pasa `node tools/news-companies.mjs check`.
+- Una corrección nueva o un texto cambiado deja la evaluación obsoleta: se revisa de nuevo. `incremental` también avisa cuando un nombre sin empresa en el catálogo ya tiene página, o cuando cambia la página canónica de una empresa.
+- Nunca se enlaza por un dominio o una plataforma, por un nombre genérico sin contexto ni de matriz a filial. Un producto o una marca identifican a su fabricante si una fuente revisada lo establece sin ambigüedad (con la fuente en la nota), sin asignar un modelo o una generación que la noticia no nombra. Un cambio de página canónica hace fallar la construcción hasta revisarlo de nuevo con `apply`. Lo dudoso queda en `needs_review` con su nota, que se informa en el cierre.
+- No es una pestaña del libro ni una importación: sin D1, sin Worker y sin cambios en la API o el MCP.
+
 ## Verification Standard: mandatory attribute-update workflow
 
 Updated: 2026-11-27. Full procedure and exact column order: [Verification operations](../../../ops/verification/README.md). These requirements belong to the existing three phases and do not create a schedule or promise autonomous physical testing.

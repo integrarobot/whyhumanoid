@@ -660,8 +660,16 @@ test('a dated, sourced correction is shown outside the unchanged item text (Skil
   assert.doesNotMatch(head.match(/<meta name="description" content="([^"]*)">/)[1], /buys Zebra Technologies/, 'the description does not repeat the whole-company claim');
   assert.match(head, /<meta property="og:description" content="Correction \(1 December 2026\): Skild AI acquired/);
   for (const f of ['news/index.html', 'news/2026/index.html']) assert.equal(read(f).split(note).length - 1, 1, `${f}: the correction travels with the item`);
-  const others = Object.entries(store.headlines.headlines).filter(([, e]) => e.correction).map(([k]) => k);
-  assert.deepEqual(others, [id], 'one correction in the store');
+  const others = Object.entries(store.headlines.headlines).filter(([, e]) => e.correction).map(([k]) => k).sort();
+  const optimus = 'nl-2025-07-02-why-humaniod/04';
+  assert.deepEqual(others, [optimus, id].sort(), 'the two reviewed corrections in the store');
+  // Neuralink and Optimus (Codex review, 2 Dec 2026): the source describes a proposed future use, not a collaboration.
+  const oItem = store.editions.get(optimus.split('/')[0]).more_news.items[3];
+  assert.equal(itemTextSha(oItem), 'a0fe501e4301372fa399dc9a902c95743e56d6ac61dfdf4241ec2741db9bd2c2', 'its historical body is unchanged');
+  assert.equal(store.headlines.headlines[optimus].body_sha256, itemTextSha(oItem));
+  assert.deepEqual(store.headlines.headlines[optimus].correction, { date: '2026-12-02', text: 'The linked report describes Musk\'s proposed future use of Neuralink to control Optimus. It does not establish that a collaboration was underway.', sources: ['https://officechai.com/ai/neuralink-could-enable-people-to-inhabit-an-optimus-robot-elon-musk/'] });
+  const oNote = '<p class="note ed-correction"><strong>Correction (2 December 2026):</strong> The linked report describes Musk&#39;s proposed future use of Neuralink to control Optimus. It does not establish that a collaboration was underway.';
+  for (const f of [`news/${optimus}/index.html`, 'news/index.html', 'news/2025/index.html']) assert.equal(read(f).split(oNote).length - 1, 1, `${f}: the correction is shown once`);
   assert.equal(store.headlines.headlines['nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/07'].headline, 'AI² Robotics raises funding to scale its AlphaBot robot', 'no amount without a currency');
   const synthetic = ingested();
   const h = syntheticHeadlines(synthetic);

@@ -53,8 +53,10 @@ import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, 
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
 import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
-import { readStore as readEditorialStore } from './editorial-model.mjs';
+import { isLive as editorialLive, readStore as readEditorialStore } from './editorial-model.mjs';
 import { readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
+import { companyNews, newsCompanyProblems, newsInventory, readNewsCompanies } from './news-companies-model.mjs';
+import { companyNewsJump, directoryNewsCells, relatedCompaniesHtml, renderCompanyNews } from './news-companies-view.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { BRAND_HEAD, renderBrandMark } from './brand-view.mjs';
@@ -554,6 +556,7 @@ function companySummary(c) {
 const keyFacts = (pairs, links, skipEmpty = false) => (pairs.length || links.length || !skipEmpty ? `<section><h2>Key facts</h2>${pairs.length || !skipEmpty ? kv(pairs) : ''}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>` : '');
 function companyPage(c, model) {
   const summary = companySummary(c);
+  const news = model.news?.byCompany.get(c.path) ?? [];
   const facts = companyFacts(c);
   const link = (f) => [...new Set(c.robotList.map((rb) => rb.record[f]).filter((u) => /^https?:\/\//.test(u ?? '')))];
   const links = LINK_FIELDS.flatMap(([l, f]) => link(f).map((u) => ext(u, `${l} ↗`)));
@@ -579,7 +582,7 @@ function companyPage(c, model) {
 <h1>${esc(c.name)}</h1>
 ${c.categories?.length ? `<p class="meta">In ${c.categories.map((id) => { const k = CATEGORIES_BY_ID.get(id); return `<a href="${k.path}">${esc(k.label)}</a>`; }).join(' · ')}</p>` : ''}
 <p class="lede">${esc(summary)}</p>
-</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}<div class="co-facts">
+${companyNewsJump(news)}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}<div class="co-facts">
 ${keyFacts([
     ...(c.robotList.length ? [['Robots in the catalogue', c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join('<br>')]] : []),
     ...(used.length ? [['Catalogue robots in its records', used.map((x) => { const rb = model.robotById.get(x.robot); return `<a href="${rb.path}">${esc(rb.name)} by ${esc(rb.lab)}</a> <span class="dim">${esc(statusText(x.status))}${x.level === 'family' ? ' · the records name its model line, not this version' : ''}</span>`; }).join('<br>')]] : []),
@@ -589,6 +592,7 @@ ${keyFacts([
     ...(e ? [['Identity record', `${esc(e.canonical_name || c.name)}${nz(e.entity_type) ? ` · ${esc(human(e.entity_type))}` : ''}${nz(e.reviewed_at) ? ` · reviewed ${esc(e.reviewed_at)}` : ''}`]] : []),
   ], links, Boolean(c.integrator))}
 </div></div>
+${renderCompanyNews(c, news)}
 ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); return `<section><h2>Listing</h2>${kv([
     ['Ticker', text(l.ticker)], ['Exchange', text(l.exchange)], ['Country as recorded', text(l.country)],
     ...(x?.segment ? [['Segment as recorded', esc(x.segment)]] : []),
@@ -607,15 +611,15 @@ ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta
 <section><h2>Sources</h2>${sources.length ? `<ul class="sources">${sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 <p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot ${esc(model.snapshot)}), the public summary of every deployment case (snapshot ${esc(model.projSnapshot)}), the public identity register and the free Investment and Integrators categories${c.integrator ? ` (Integrators snapshot ${esc(String(model.integrators.snapshot ?? '').slice(0, 10))})` : ''}. No corporate data is added.</p>
 </article>`;
-  return page({ head: `${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? 'humanoid robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary} Public facts and sources.`), path: c.path, body, type: 'article' });
+  return page({ head: `${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? 'humanoid robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary} Public facts and sources.`), path: c.path, body, type: 'article' });
 }
 
 // ---------- index pages, redirects, sitemap, 404 ----------
 function companiesIndex(model) {
   const rows = [...model.companies].sort((a, b) => a.name.localeCompare(b.name)).map((c) =>
-    `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td></tr>`).join('');
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Companies']])}<h1>Companies</h1><p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records and the makers those records name. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Deployment records</th><th scope="col">Country as recorded</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td>${directoryNewsCells(c, model.news?.byCompany.get(c.path))}</tr>`).join('');
+  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Companies']])}<h1>Companies</h1><p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records and the makers those records name. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription. The last two columns count the Integrarobot News items reviewed as related to each company and give the latest publication date; the table is alphabetical, not a ranking.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Deployment records</th><th scope="col">Country as recorded</th><th scope="col">Integrarobot news</th><th scope="col">Latest coverage</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   return page({ title: 'Companies: humanoid robot makers and operators · Why Humanoid?', description: `All ${model.companies.length} companies in Why Humanoid?: humanoid robot makers and the organisations in deployment records, with public facts and record summaries.`, path: '/companies/', body });
 }
 function redirectPage(to, label) {
@@ -1479,6 +1483,14 @@ export function buildPages(registry = readRegistry()) {
     // Keep the short discovery example anchored to the catalogue ID, even if the robot is renamed.
     if (Number(rb.id) === 16) files.set('robots/atlas.md', markdown);
   }
+  // Company news histories (Javier, 2 Dec 2026): the reviewed relations of every ready News item
+  // (editorial/news-companies.json). A missing or stale assessment, or any structural error, stops the build.
+  const editorialStore = readEditorialStore(root);
+  const newsItems = newsInventory(editorialStore);
+  const newsSidecar = readNewsCompanies(root);
+  const newsProblems = newsCompanyProblems(newsSidecar, newsItems, model);
+  if (newsProblems.errors.length) throw new Error(`editorial/news-companies.json: ${newsProblems.errors.slice(0, 10).join('; ')}${newsProblems.errors.length > 10 ? ` and ${newsProblems.errors.length - 10} more` : ''} (node tools/news-companies.mjs check)`);
+  model.news = companyNews(newsSidecar, newsItems, model, { live: editorialLive(editorialStore.config) });
   for (const c of model.companies) files.set(`${c.path.slice(1)}index.html`, companyPage(c, model));
   for (const r of model.otherRobots) files.set(`${r.path.slice(1)}index.html`, otherRobotPage(r, model));
   // Blog and News (editorial/, tools/editorial-view.mjs): noindex and outside the sitemap until live; /newsletter/
@@ -1486,7 +1498,7 @@ export function buildPages(registry = readRegistry()) {
   // The daily briefing preview (Javier, 2 Dec 2026): a pilot email mockup at the top of /news/ only, from the reviewed
   // fixture editorial/daily-preview.json (tools/daily-preview-view.mjs). Not part of the archive or the sitemap.
   const newsTop = { html: renderDailyPreview(readDailyPreview(root)), head: `<link rel="stylesheet" href="/assets/daily-preview.css?v=${assetVersion('assets/daily-preview.css')}">\n` };
-  for (const [f, html] of editorialPages(readEditorialStore(root), { page, crumbs, assetVersion, redirect: redirectPage, newsTop })) files.set(f, html);
+  for (const [f, html] of editorialPages(editorialStore, { page, crumbs, assetVersion, redirect: redirectPage, newsTop, relatedCompanies: (id) => relatedCompaniesHtml(model.news.byItem.get(id)) })) files.set(f, html);
   // Wiki (Javier, 30 Nov 2026): robotics concepts with encyclopedia article structure, from knowledge/wiki/ (validated
   // in tools/wiki-model.mjs, outside the published site). Free, indexed and in the sitemap.
   const wiki = loadWiki();

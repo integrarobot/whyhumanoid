@@ -1,0 +1,10 @@
+/* Integrarobot news on company pages (tools/news-companies-view.mjs). Item text uses .ed-body from editorial.css. */
+.co-news-jump{margin:10px 0 0;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase}
+.co-news-item{margin:0;padding:16px 0;border-top:1px solid var(--line);max-width:72ch}
+.co-news-item h3{font-family:var(--f-serif);font-weight:400;font-size:var(--fs-card-sub);text-transform:none;letter-spacing:0;margin:0 0 6px}
+.co-news-item .meta a{overflow-wrap:anywhere}
+.co-news-rel{color:var(--amber-hi)}
+.co-news-item .ed-body p:last-child,.co-news-item .ed-body ul:last-child,.co-news-item .ed-body ol:last-child{margin-bottom:0}
+.co-news-year{margin:18px 0 0;border-top:1px solid var(--line-2)}
+.co-news-year>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase;color:var(--bone-2)}
+.co-news-year>summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}

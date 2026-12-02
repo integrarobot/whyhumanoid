@@ -628,7 +628,15 @@
     },
     "nl-2025-07-02-why-humaniod/04": {
       "headline": "Neuralink and Optimus begin working together on brain-controlled robots",
-      "body_sha256": "a0fe501e4301372fa399dc9a902c95743e56d6ac61dfdf4241ec2741db9bd2c2"
+      "body_sha256": "a0fe501e4301372fa399dc9a902c95743e56d6ac61dfdf4241ec2741db9bd2c2",
+      "note": "The linked report (OfficeChai, 30 June 2025) describes Elon Musk's proposed future use of Neuralink to control Tesla's Optimus; the item text says the two are starting to collaborate. The body is unchanged and a dated correction is shown outside it (Codex review, 2 Dec 2026).",
+      "correction": {
+        "date": "2026-12-02",
+        "text": "The linked report describes Musk's proposed future use of Neuralink to control Optimus. It does not establish that a collaboration was underway.",
+        "sources": [
+          "https://officechai.com/ai/neuralink-could-enable-people-to-inhabit-an-optimus-robot-elon-musk/"
+        ]
+      }
     },
     "nl-2025-07-02-why-humaniod/05": {
       "headline": "Samsung shows interest in supplying cameras for humanoid robots",
