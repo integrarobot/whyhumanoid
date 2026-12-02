@@ -6,8 +6,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildOffersSnapshot, contentHash, readOffers, snapshotContent } from '../src/offers/atlas.js';
 import { MAX_ATLAS_BYTES, OFFERS_PATH, createOffersCache, readPublicOffers, sharedOffersValidations } from '../src/offers/public.js';
-import { compareOffers, findOffers, getOffer, offerChanges, offerIndex } from '../src/offers/service.js';
+import { compareOffers, currentVersion, findOffers, getOffer, offerChanges, offerIndex } from '../src/offers/service.js';
 import { syntheticWorkbook } from '../../tools/fixtures/commercial-offers/synthetic.mjs';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { setup } from './helpers.js';
 
 const snapshot = (exportedAt = '2026-12-02T10:00:00.000Z') => buildOffersSnapshot(readOffers(syntheticWorkbook()), { exportedAt });
@@ -145,6 +147,27 @@ test('Worker: HTTP and MCP calls with unchanged bytes reuse one validation; a ch
   const start = sharedOffersValidations();
   for (let i = 0; i < 3; i++) assert.equal((await ctx.call('GET', '/v1/offers')).status, 200);
   assert.equal(sharedOffersValidations(), start + 1);
+  // The official MCP client on the same Worker: a real tools/call over the unchanged bytes reuses that validation.
+  const client = new Client({ name: 'offers-cache-test', version: '1.0.0' });
+  let status = null;
+  await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), { fetch: async (url, init = {}) => {
+    const r = await ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: Object.fromEntries(new Headers(init.headers)) });
+    if (init.method === 'POST' && String(init.body).includes('"tools/call"')) status = r.status;
+    return r;
+  } }));
+  try {
+    const result = await client.callTool({ name: 'find_offers', arguments: {} });
+    assert.equal(status, 200);
+    assert.notEqual(result.isError, true);
+    const found = JSON.parse(result.content[0].text);
+    assert.deepEqual(found, findOffers(offerIndex(a), {}));
+    // Expected current total: offers whose current (latest) version is not withdrawn; the fixture has 7 offers, one withdrawn.
+    const ix = offerIndex(a);
+    const current = [...ix.offers.keys()].filter((id) => currentVersion(ix, id).offer_status !== 'withdrawn');
+    assert.equal(found.total, current.length);
+    assert.deepEqual([found.total, found.excluded.withdrawn], [6, 1]);
+  } finally { await client.close(); }
+  assert.equal(sharedOffersValidations(), start + 1, 'the MCP call reused the validation');
   const b = snapshot('2026-12-03T10:00:00.000Z');
   ctx.publicFiles.set(OFFERS_PATH, JSON.stringify(b));
   assert.equal((await (await ctx.call('GET', '/v1/atlases/commercial-offers')).json()).exported_at, b.exported_at);
