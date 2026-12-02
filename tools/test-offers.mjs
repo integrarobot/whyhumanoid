@@ -384,6 +384,19 @@ test('pages: static content without JavaScript, every source linked, no syntheti
   // introduction defers to the agreement and each offer keeps its own ownership terms and evidence.
   assert.ok(index.includes('You use the robots for an agreed term; ownership and end-of-term options depend on the agreement.'));
   assert.doesNotMatch(index, /ownership stays with the provider/i);
+  // Delivery handoffs (Codex, 2 Dec 2026): a card whose day-to-day row names the provider, the merchant and the
+  // recipient is captioned as operation and handoffs, never as everyone "operating" the robot; the offer page keeps
+  // each party's own scope note.
+  assert.doesNotMatch(index, /<dt>Operates it<\/dt>/);
+  for (const id of ['off_serve_sidewalk_delivery', 'off_starship_grocery_delivery']) {
+    const card = index.match(new RegExp(`<li class="ofr-card" id="${id}"[\\s\\S]*?</li>`))?.[0] ?? '';
+    assert.match(card, /<dt>Operation and handoffs<\/dt><dd>Provider \+ Customer \+ Third party<\/dd>/, `${id}: three workflow roles under a truthful caption`);
+    const o = m.offers.find((x) => x.id === id);
+    const page = renderOfferPage(m, o);
+    for (const r of s.responsibilities.filter((x) => x.offer_version_id === o.v.offer_version_id && x.activity === 'day_to_day_operation')) {
+      assert.ok(page.includes(r.scope_notes.replace(/&/g, '&amp;').replace(/'/g, '&#39;')), `${id}: ${r.party_role} scope note shown`);
+    }
+  }
   const lease = m.offers.find((o) => o.id === 'off_first_class_floor_cleaning_lease');
   assert.ok(lease, 'the financed lease is listed');
   const leasePage = renderOfferPage(m, lease);
