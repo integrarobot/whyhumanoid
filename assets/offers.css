@@ -46,3 +46,5 @@
 .ofr-sources li:target{outline:1px solid var(--amber);outline-offset:6px}
 .ofr-verdict{padding:12px 14px;border:1px solid var(--line-2);background:var(--ink-1);margin:0 0 12px}
 .ofr-verdict strong{color:var(--bone)}
+/* Each fact keeps its <div> wrapper; on the offer page its dt/dd take the .kv label and value columns. */
+.ofr-page .kv > div{display:contents}

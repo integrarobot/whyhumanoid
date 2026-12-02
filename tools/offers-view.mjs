@@ -163,7 +163,7 @@ export function renderOfferPage(m, o) {
 ${fact('How you get it', `${esc(MODALITIES[v.modality])}${v.modality_label ? ` <span class="dim">(the provider says: ${esc(v.modality_label)})</span>` : ''}`)}
 ${fact('Status', esc(OFFER_STATUS[v.offer_status]))}
 ${fact('Task described', esc(v.task_description))}
-${fact('Task', `${esc(taskLabel(v.task_ref) ?? 'Not classified')}${v.task_ref ? ` <span class="dim">(${esc(v.task_ref)}; offers with another task id are a different task)</span>` : ''}`)}
+${fact('Task', esc(taskLabel(v.task_ref) ?? 'Not classified'))}
 ${fact('Sector', esc(v.sector))}
 ${fact('Environment', esc(v.environment))}
 ${fact('What is delivered', esc(v.deliverable))}
