@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261202-0709-simulators-laboratorio-publicado",
+  "tarea": "Publicar el PR395 de Simulators y comprobar el nuevo laboratorio en la web pública",
+  "origen": "Javier, autorización expresa de fusión y publicación del PR395 en el chat de Codex del 2026-12-02",
+  "fecha": "2026-12-02T07:09:05+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex, implementación y verificación con agentes colaboradores",
+  "cambios": [
+    "PR395 fusionado: laboratorio principal con transporte de maleta y recogida del suelo, controles de escena/movimiento/fuerza, fases, mediciones, gráficos, replay y exportación.",
+    "Calvin inicial y nueve modelos visuales adicionales dentro del escenario; 18 selectores con flujos adaptados y seis fichas nuevas; explicaciones bajo el laboratorio y Robot model explorer al final.",
+    "MuJoCo calcula la dinámica del objeto en el navegador; PyBullet ofrece cuatro grabaciones nativas verificadas. Los experimentos anteriores y sus enlaces siguen disponibles con carga diferida."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Laboratorio publicado",
+      "url": "https://whyhumanoid.com/simulators/#task-lab"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/395"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46821720511"
+    },
+    {
+      "etiqueta": "CI de main",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46821721265"
+    }
+  ],
+  "despliegue": [
+    "Candidato cf9dc36ad0fe29a5b47cff99a7c43fa531418381; PR395 fusionado en fee6cf11364d1f196616862402e77f3c6c94d4f3 el 2026-12-02T06:03:46Z, tras autorización expresa de Javier y CI requerida correcta.",
+    "GitHub Pages 46821720511 y CI de main 46821721265 completados correctamente.",
+    "Producción comprobada independientemente en la web pública: 133 controles de recursos/atlas/MCP, 8 comparaciones de contenido HTML, 34 controles de tareas y nueve modelos cargados bajo la CSP real."
+  ],
+  "verificaciones": [
+    "133 controles de producción correctos: 131 archivos públicos accesibles, igualdad exacta de los recursos no HTML, atlas de 18 perfiles/dos recursos y paridad estructural exacta con MCP get_atlas simulators en el endpoint documentado.",
+    "Ocho páginas publicadas: título, canónica, H1 y texto completo de main coinciden con el candidato aprobado.",
+    "34 controles reales de Chromium a 320/390/768/1440 px: ambas tareas MuJoCo, resultados, exportación con escena y muestras reales, cuatro presets PyBullet, selección de motor, regreso a MuJoCo y ejecución del laboratorio anterior; cero errores JavaScript.",
+    "Nueve GLB cargados efectivamente, con créditos y licencia HTTP200 por modelo. Tres vistas distintas, zoom operativo, H2 en móvil de 390 px sin desbordamiento ni solicitudes fallidas.",
+    "32 pruebas focalizadas previas correctas y CI completa en verde: datos públicos, construcción, render, API y clientes de agentes.",
+    "Maestro verificado: seis altas y dos rutas de experiencia releídas exactamente; 18 perfiles y dos recursos preservados."
+  ],
+  "pendientes": [
+    "El movimiento del humanoide es guiado y los modelos son visuales; no se han calibrado masas, articulaciones, agarre o equilibrio de cada robot real. El alcance se explica en la interfaz y las exportaciones.",
+    "Las otras opciones ofrecen flujos de configuración y sus experiencias existentes; esta publicación no incorpora la ejecución nativa de las dos tareas para todos los motores."
+  ],
+  "siguiente_accion": "Publicación verificada, sin acción pendiente para operar esta versión. Cualquier ampliación de motores nativos o de dinámica específica requiere una implementación y verificación separadas.",
+  "corrige": "WH-20261202-0658-simulators-laboratorio-pendiente-publica"
+}

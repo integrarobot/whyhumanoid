@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261202-0658-simulators-laboratorio-pendiente-publica",
+  "tarea": "Ampliar Simulators con laboratorio de tareas, selección de simuladores y humanoides y nuevas fichas",
+  "origen": "Javier, encargo en el chat de Codex del 2026-12-02",
+  "fecha": "2026-12-02T06:58:30+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex, implementación y verificación con agentes colaboradores",
+  "cambios": [
+    "Laboratorio principal con transporte de maleta y recogida del suelo; controles, fases, capas, mediciones, replay y exportación.",
+    "Calvin inicial y nueve humanoides visuales locales; 18 botones de simulador y seis fichas nuevas; explicaciones bajo el laboratorio y explorador al final.",
+    "MuJoCo calcula dinámica del objeto; cuatro ejecuciones nativas PyBullet reproducidas en dos procesos. Los demás motores ofrecen configuración documentada y conservan sus experiencias previas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Candidato revisable",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/395"
+    },
+    {
+      "etiqueta": "CI correcta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46820341157"
+    }
+  ],
+  "despliegue": [
+    "No desplegado: la revisión automática rechazó fusionar PR395 en main por requerir autorización expresa de Javier para ese merge de producción.",
+    "Candidato cf9dc36ad0fe29a5b47cff99a7c43fa531418381. PR395 abierto y fusionable; jobs dependency-audit y test correctos."
+  ],
+  "verificaciones": [
+    "Maestro: seis altas y dos rutas de experiencia releídas exactamente; atlas verificado con 18 perfiles y dos recursos.",
+    "32 pruebas focalizadas y 34 controles finales de Chromium de 320 a 1440 px, sin errores JavaScript.",
+    "Nueve GLB comprobados bajo CSP, con licencias y recuperación ante cambios concurrentes/errores.",
+    "PyBullet 3.2.7 CPU: cuatro trazas repetidas muestra a muestra en dos procesos; recogida de 12 kg con 30 N falla, sin imponer fracaso artificial al transporte pesado.",
+    "CI completa correcta: construcción, datos públicos, render, API y clientes de agentes."
+  ],
+  "pendientes": [
+    "Javier debe autorizar expresamente fusionar PR395 para publicar.",
+    "Tras fusionar: esperar Pages y CI de main y verificar web pública, recursos, tareas y atlas/MCP.",
+    "Este cierre está guardado localmente y su integración en main queda pendiente de la misma limitación de fusión."
+  ],
+  "siguiente_accion": "Con la autorización de Javier, Codex fusiona el candidato exacto, comprueba el despliegue y deja el cierre final de publicación; hasta entonces no se modifica producción."
+}
