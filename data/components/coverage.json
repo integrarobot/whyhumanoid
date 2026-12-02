@@ -35,18 +35,32 @@
      "CMP-ACT-005"
     ],
     "exported_at": "2026-12-01T16:12:45.995Z"
+   },
+   {
+    "ids": [
+     "CMP-PWR-004",
+     "CMP-PWR-005",
+     "CMP-PWR-006",
+     "CMP-PWR-007",
+     "CMP-PWR-008",
+     "CMP-PWR-009",
+     "CMP-PWR-010",
+     "CMP-PWR-011",
+     "CMP-PWR-012"
+    ],
+    "exported_at": "2026-12-02T13:24:01.298Z"
    }
   ]
  },
  "counts": {
-  "products": 68,
+  "products": 77,
   "software": 1,
-  "references": 177,
+  "references": 188,
   "by_class": {
-   "commercial": 55,
+   "commercial": 63,
    "early_access": 1,
    "discontinued": 1,
-   "research": 11
+   "research": 12
   },
   "by_principle": {
    "optical_camera": 10,
@@ -56,7 +70,7 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 49
+   "not_applicable": 58
   },
   "by_family": {
    "Tactile sensor": 18,
@@ -92,7 +106,14 @@
    "Stereo camera with host-computed depth": 1,
    "Embedded AI system-on-module": 1,
    "Parallel actuator (3 rotational degrees of freedom)": 1,
-   "Parallel actuator (2 rotational degrees of freedom)": 1
+   "Parallel actuator (2 rotational degrees of freedom)": 1,
+   "Semi-solid pouch cell": 2,
+   "High-rate pouch cell": 1,
+   "Smart lithium-ion battery pack": 2,
+   "CAN-enabled lithium-ion battery pack": 1,
+   "Prismatic lithium-ion cell": 1,
+   "Silicon-anode lithium-ion pouch cell": 1,
+   "All-solid-state pouch battery prototype": 1
   },
   "by_component_class": {
    "tactile_sensor": 18,
@@ -106,7 +127,7 @@
    "vision_sensor": 9,
    "compute_module": 4,
    "encoder": 2,
-   "power_battery": 3,
+   "power_battery": 12,
    "screw": 1,
    "motor_drive": 3,
    "bearing": 2
@@ -114,7 +135,7 @@
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 49
+   "checked": 58
   },
   "notes_rows": 24
  },
@@ -187,7 +208,16 @@
    "CMP-VIS-009",
    "CMP-CMU-004",
    "CMP-ACT-004",
-   "CMP-ACT-005"
+   "CMP-ACT-005",
+   "CMP-PWR-004",
+   "CMP-PWR-005",
+   "CMP-PWR-006",
+   "CMP-PWR-007",
+   "CMP-PWR-008",
+   "CMP-PWR-009",
+   "CMP-PWR-010",
+   "CMP-PWR-011",
+   "CMP-PWR-012"
   ],
   "software": [
    "CMP-TAC-008"

@@ -5748,6 +5748,41 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "cmp_amprius.com": {
+      "slugs": [
+        "amprius-technologies"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_grepow.com": {
+      "slugs": [
+        "grepow"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_rrc-ps.com": {
+      "slugs": [
+        "rrc-power-solutions"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_saft4u.saft.com": {
+      "slugs": [
+        "saft"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_news.samsungsdi.com": {
+      "slugs": [
+        "samsung-sdi"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

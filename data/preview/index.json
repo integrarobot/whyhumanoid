@@ -495,10 +495,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 68,
-   "source_rows_total": 68,
-   "preview_entries": 68,
-   "preview_source_rows": 68,
+   "entries_total": 77,
+   "source_rows_total": 77,
+   "preview_entries": 77,
+   "preview_source_rows": 77,
    "fields": [
     "name",
     "group",
@@ -602,6 +602,20 @@
       "CMP-ACT-005"
      ],
      "snapshot": "2026-12-01T16:12:45.995Z"
+    },
+    {
+     "ids": [
+      "CMP-PWR-004",
+      "CMP-PWR-005",
+      "CMP-PWR-006",
+      "CMP-PWR-007",
+      "CMP-PWR-008",
+      "CMP-PWR-009",
+      "CMP-PWR-010",
+      "CMP-PWR-011",
+      "CMP-PWR-012"
+     ],
+     "snapshot": "2026-12-02T13:28:00Z"
     }
    ]
   },
