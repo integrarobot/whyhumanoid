@@ -385,8 +385,19 @@ test('maker association: only a manufacturer provider with one reviewed company 
   // The pre-existing reviewed ANYbotics chain is shown the same way: no exception for or against it.
   assert.deepEqual(ids(m, '/companies/anybotics/'), ['OR-M-ANYBOTICS-ANYMAL-X']);
   assert.equal(m.makerCompanyOf('OR-M-ANYBOTICS-ANYMAL-X'), '/companies/anybotics/');
-  // Exactly these three companies have a maker association in the published atlas.
-  assert.deepEqual([...companies].filter((c) => m.makerModelsOf(c).length).sort(), ['/companies/anybotics/', '/companies/boston-dynamics/', '/companies/unitree/']);
+  // The published atlas, read independently: every manufacturer provider with exactly one documented company link
+  // to an existing page (or a reviewed declared route) attributes its platforms, and no other company has a section.
+  // Boston Dynamics, Unitree and ANYbotics stay among them.
+  const pages = JSON.parse(readFileSync(new URL('../data/pages.json', import.meta.url), 'utf8')).companies;
+  const { declaredMakerRoutes, readMakersConfig } = await import('./other-robots-makers.mjs');
+  const realPaths = new Set([...Object.values(pages), ...declaredMakerRoutes(readMakersConfig())]);
+  const mr = of(clone(), realPaths);
+  const expected = new Set(real.providers.filter((p) => p.roles.includes('manufacturer')).map((p) => {
+    const to = [...new Set(real.links.filter((l) => l.relation === 'related_page' && l.evidence_status === 'documented' && l.from_id === p.provider_id && /^\/companies\/[a-z0-9-]+\/$/.test(l.to_id_or_url)).map((l) => l.to_id_or_url))];
+    return to.length === 1 && realPaths.has(to[0]) && p.platforms.some((id) => mr.modelsById.get(id)?.kind !== 'humanoid' && mr.makerCompanyOf(id) === to[0]) ? to[0] : null;
+  }).filter(Boolean));
+  assert.deepEqual([...realPaths].filter((c) => mr.makerModelsOf(c).length).sort(), [...expected].sort());
+  for (const c of ['/companies/anybotics/', '/companies/boston-dynamics/', '/companies/unitree/']) assert.ok(expected.has(c), c);
   // Without the set of existing company pages nothing is attributed (unresolved company).
   assert.deepEqual(ids(of(clone(), new Set()), '/companies/unitree/'), []);
 
@@ -468,7 +479,8 @@ test('built site: maker sections and reciprocal manufacturer links match the rev
     assert.ok(html.includes(`<p class="co-news-jump"><a href="#other-robots-from-this-maker">Other robots: ${want.length}</a></p>`), `${c.path}: header jump with the count`);
     assert.ok(html.includes('/assets/other-robots.css?v='), `${c.path}: section styles (scroll margin) loaded`);
   }
-  assert.equal(sections, 3, 'Boston Dynamics, Unitree and ANYbotics');
+  assert.equal(sections, pm.companies.filter((c) => m.makerModelsOf(c.path).length).length, 'one section per company with reviewed maker models');
+  assert.ok(sections >= 3, 'Boston Dynamics, Unitree and ANYbotics at least');
   for (const [c, id] of [['companies/boston-dynamics/', 'bd-spot'], ['companies/unitree/', 'unitree-go2-w'], ['companies/anybotics/', 'anybotics-anymal-x']]) {
     assert.ok(read(`${c}index.html`).includes(`href="/other-robots/models/${id}/"`), `${c}: lists ${id}`);
     assert.ok(read(`other-robots/models/${id}/index.html`).includes(`<dt>Manufacturer</dt><dd><a href="/${c}">`), `${id}: links back to /${c}`);
@@ -481,4 +493,72 @@ test('built site: maker sections and reciprocal manufacturer links match the rev
     if (to) assert.ok(dd.startsWith(`<a href="${to}">`), `${x.model_id}: links its maker's company page`);
     else assert.ok(!dd.includes('/companies/'), `${x.model_id}: no company link without the reviewed association`);
   }
+});
+
+// ---- Reviewed maker companies (tools/other-robots-makers.json, Javier, 2 Dec 2026): a manufacturer that exists only
+// in Other Robots gets a company page from an explicit entry; collisions and broken chains stop the build.
+test('maker companies: the reviewed file is strict and its declared routes are the only addition to site references', async () => {
+  const { makersConfigProblems, declaredMakerRoutes, makerChainProblems, readMakersConfig } = await import('./other-robots-makers.mjs');
+  assert.deepEqual(makersConfigProblems(readMakersConfig()), [], 'the committed file is valid');
+  const entry = (o = {}) => ({ provider_id: 'OR-P-SYNTH-QUAD', company_id: 'orm_synth_quad', slug: 'synth-quad', name: 'Synth Quad', url: 'https://synth-quad.example.org/', source_url: 'https://synth-quad.example.org/about', checked_at: '2026-12-02', ...o });
+  const cfg = (...makers) => ({ version: 1, note: 'synthetic', makers });
+  assert.deepEqual(makersConfigProblems(cfg(entry())), []);
+  assert.deepEqual([...declaredMakerRoutes(cfg(entry()))], ['/companies/synth-quad/']);
+  const bad = [
+    [{ provider_id: 'synth' }, /provider_id must be/], [{ company_id: 'mfr_synth' }, /company_id must be orm_/], [{ slug: 'Synth Quad' }, /slug must be/],
+    [{ url: 'http://synth.example.org/' }, /url must be an https/], [{ url: 'https://user:pw@synth.example.org/' }, /url must be an https/],
+    [{ name: '<b>Synth</b>' }, /name must be plain text/], [{ checked_at: '2026-02-31x' }, /checked_at/], [{ aliases: 'Synth' }, /aliases/],
+    [{ extra: 1 }, /unknown field extra/], [{ source_url: undefined }, /source_url is required/],
+  ];
+  for (const [o, re] of bad) { const e = entry(o); for (const k of Object.keys(o)) if (o[k] === undefined) delete e[k]; has(makersConfigProblems(cfg(e)), re); }
+  has(makersConfigProblems(cfg(entry(), entry({ company_id: 'orm_other' }))), /provider_id OR-P-SYNTH-QUAD repeats/);
+  has(makersConfigProblems(cfg(entry(), entry({ provider_id: 'OR-P-OTHER', company_id: 'orm_other' }))), /slug synth-quad repeats/);
+  has(makersConfigProblems({ version: 2, makers: [] }), /version must be 1/);
+  assert.throws(() => declaredMakerRoutes(cfg(entry({ slug: 'Bad Slug' }))), /not valid/);
+
+  // The chain the build requires: a manufacturer provider, a published platform, exactly one documented link.
+  const snap = (over = {}) => ({
+    models: [{ model_id: 'OR-M-SYNTH-QUAD', name: 'SQ-1' }],
+    providers: [{ provider_id: 'OR-P-SYNTH-QUAD', name: 'Synth Quad', roles: ['manufacturer'], platforms: ['OR-M-SYNTH-QUAD'], ...over.provider }],
+    links: over.links ?? [{ link_id: 'OR-L-SQ', from_id: 'OR-P-SYNTH-QUAD', relation: 'related_page', to_id_or_url: '/companies/synth-quad/', evidence_status: 'documented' }],
+  });
+  assert.deepEqual(makerChainProblems(cfg(entry()), snap()), []);
+  has(makerChainProblems(cfg(entry()), snap({ provider: { roles: ['distributor'] } })), /is not a manufacturer/);
+  has(makerChainProblems(cfg(entry()), snap({ provider: { platforms: ['OR-M-NOPE'] } })), /lists no published model/);
+  has(makerChainProblems(cfg(entry()), snap({ links: [] })), /needs exactly one documented related_page/);
+  for (const status of ['conceptual', 'announced']) has(makerChainProblems(cfg(entry()), snap({ links: [{ link_id: 'L', from_id: 'OR-P-SYNTH-QUAD', relation: 'related_page', to_id_or_url: '/companies/synth-quad/', evidence_status: status }] })), /needs exactly one documented/);
+  has(makerChainProblems(cfg(entry()), snap({ links: [{ link_id: 'L', from_id: 'OR-P-SYNTH-QUAD', relation: 'related_page', to_id_or_url: '/companies/elsewhere/', evidence_status: 'documented' }] })), /found \/companies\/elsewhere\//);
+  has(makerChainProblems(cfg(entry({ provider_id: 'OR-P-MISSING' })), snap()), /is not in the Other Robots snapshot/);
+
+  // The exporter accepts exactly the declared routes on top of the sitemap.
+  const { siteReferences } = await import('./export-other-robots.mjs');
+  const refs = siteReferences();
+  for (const r of declaredMakerRoutes(readMakersConfig())) assert.ok(refs.pages.has(r), r);
+  assert.ok(!refs.pages.has('/companies/synth-quad/'), 'an undeclared route is never accepted');
+});
+
+test('maker companies: a declared entry builds one page; a collision with an existing company stops the build', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { publicModel } = await import('./build-pages.mjs');
+  const real = JSON.parse(readFileSync(new URL('../data/other-robots/atlas.json', import.meta.url), 'utf8'));
+  const orSnapshot = JSON.parse(JSON.stringify(real));
+  orSnapshot.models.push({ ...real.models.find((x) => x.model_id === 'OR-M-BD-SPOT'), model_id: 'OR-M-SYNTH-QUAD', name: 'SQ-1', manufacturer: 'Synth Quad' });
+  orSnapshot.providers.push({ ...real.providers.find((p) => p.provider_id === 'OR-P-UNITREE'), provider_id: 'OR-P-SYNTH-QUAD', name: 'Synth Quad', platforms: ['OR-M-SYNTH-QUAD'] });
+  orSnapshot.links.push({ ...real.links.find((l) => l.link_id === 'OR-L-UNITREE-MANUFACTURER-PAGE'), link_id: 'OR-L-SYNTH-QUAD', from_id: 'OR-P-SYNTH-QUAD', to_id_or_url: '/companies/synth-quad/' });
+  const entry = { provider_id: 'OR-P-SYNTH-QUAD', company_id: 'orm_synth_quad', slug: 'synth-quad', name: 'Synth Quad', url: 'https://synth-quad.example.org/', source_url: 'https://synth-quad.example.org/about', checked_at: '2026-12-02' };
+  const makers = (e = entry) => ({ version: 1, note: 'synthetic', makers: [e] });
+  const pm = publicModel(undefined, { makers: makers(), orSnapshot });
+  const c = pm.companies.find((x) => x.id === 'orm_synth_quad');
+  assert.ok(c && c.path === '/companies/synth-quad/' && c.categories.includes('other-robots') && c.directoryOnly && !c.integrator && !c.robotList.length);
+  assert.deepEqual(c.orMaker.models, ['SQ-1']);
+  assert.equal(pm.companies.filter((x) => x.slug === 'synth-quad').length, 1);
+  // Collisions with existing companies (name, alias, website host, slug) and a broken chain stop the build.
+  for (const [o, re] of [[{ name: 'Unitree Robotics' }, /matches the existing company page \/companies\/unitree\//], [{ aliases: ['Boston Dynamics'] }, /\/companies\/boston-dynamics\//], [{ url: 'https://www.unitree.com/products' }, /matches the existing company page \/companies\/unitree\//], [{ slug: 'unitree' }, /needs exactly one documented related_page|matches the existing/]]) {
+    assert.throws(() => publicModel(undefined, { makers: makers({ ...entry, ...o }), orSnapshot }), re, JSON.stringify(o));
+  }
+  const noLink = JSON.parse(JSON.stringify(orSnapshot));
+  noLink.links = noLink.links.filter((l) => l.link_id !== 'OR-L-SYNTH-QUAD');
+  assert.throws(() => publicModel(undefined, { makers: makers(), orSnapshot: noLink }), /needs exactly one documented related_page/);
+  // The committed (empty or reviewed) file builds the published site unchanged.
+  assert.ok(publicModel().companies.every((x) => !x.id.startsWith('orm_') || x.orMaker));
 });

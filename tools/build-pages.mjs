@@ -50,6 +50,7 @@ import { routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
+import { companyRoute, declaredMakerRoutes, makerChainProblems, readMakersConfig } from './other-robots-makers.mjs';
 import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, renderCasesPage, renderMakerModels, makerModelsJump, renderFamily, renderLanding, renderLegacyRelated, renderModelPage, renderModelProfile, renderModelsDirectory, renderProvidersPage, renderWorkflow } from './other-robots-view.mjs';
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
@@ -157,7 +158,8 @@ function slugFor(key, name, previous, taken) {
   return slug;
 }
 
-export function publicModel(registry = readRegistry()) {
+// opts.makers / opts.orSnapshot: synthetic inputs for tests only (the build reads the committed files).
+export function publicModel(registry = readRegistry(), opts = {}) {
   const exported = read('data/humanoids-catalogue.json');
   const overrides = read('tools/humanoids-facet-overrides.json').overrides;
   const { models } = buildData(exported, overrides, null);
@@ -276,6 +278,35 @@ export function publicModel(registry = readRegistry()) {
     c.integrator = p;
     c.categories.add('integrators');
     providerCompany.set(p.id, c);
+  }
+  // Other Robots makers without another company page (Javier, 2 Dec 2026): only the explicit, reviewed entries of
+  // tools/other-robots-makers.json, each with its documented manufacturer chain in the published snapshot. An entry
+  // that matches an existing company (name, alias, website or slug) stops the build: that provider must point to the
+  // existing page instead. Never a humanoid row or an integrator profile.
+  const orMakers = opts.makers ?? readMakersConfig(root);
+  declaredMakerRoutes(orMakers);
+  if (orMakers.makers.length) {
+    const snap = opts.orSnapshot ?? (existsSync(new URL('data/other-robots/atlas.json', root)) ? read('data/other-robots/atlas.json') : null);
+    const chain = snap ? makerChainProblems(orMakers, snap) : ['data/other-robots/atlas.json is missing'];
+    if (chain.length) throw new Error(`Other Robots makers:\n- ${chain.join('\n- ')}`);
+    const modelName = new Map(snap.models.map((m) => [m.model_id, m.name]));
+    for (const e of orMakers.makers) {
+      const h = companyHost(e.url);
+      const clash = [e.name, ...(e.aliases ?? [])].map((n) => byName.get(companyNameKey(n))).find(Boolean) ?? (h ? byHost.get(h) : null) ?? companies.find((c) => c.slug === e.slug || c.id === e.company_id);
+      if (clash) throw new Error(`${e.company_id} (${e.name}) matches the existing company page ${clash.path}; point ${e.provider_id}'s related_page there instead`);
+      const prior = registry.companies?.[e.company_id]?.slugs ?? [];
+      if (prior.length && prior[prior.length - 1] !== e.slug) throw new Error(`${e.company_id}: slug ${e.slug} differs from its published address ${companyRoute(prior[prior.length - 1])}`);
+      const provider = snap.providers.find((p) => p.provider_id === e.provider_id);
+      const c = {
+        id: e.company_id, name: e.name, slug: e.slug, path: companyRoute(e.slug), names: [e.name, ...(e.aliases ?? [])], hosts: h ? [h] : [],
+        robots: [], robotList: [], asMaker: [], asOrg: [], organization_ids: [], roles: {}, listings: [], integrator: null,
+        categories: new Set(['other-robots']), directoryOnly: true,
+        orMaker: { ...e, models: provider.platforms.map((id) => modelName.get(id)).filter(Boolean) },
+      };
+      usedSlugs.add(c.slug);
+      companies.push(c);
+      remember(c);
+    }
   }
   for (const c of companies) c.categories = CATEGORIES.filter((k) => c.categories.has(k.id)).map((k) => k.id);
   companies.sort((a, b) => a.name.localeCompare(b.name));
@@ -551,6 +582,7 @@ function companySummary(c) {
     parts.push(`${c.name} is in the Integrators category as ${st}: ${c.integrator.fields.roles.toLowerCase()}.`);
   }
   if (c.components?.length) parts.push(`${c.name} is recorded for ${c.components.map((r) => `${r.name} (${r.role.toLowerCase()})`).join(', ')} in the Components category.`);
+  if (c.orMaker?.models.length) parts.push(`${c.name} makes ${list(c.orMaker.models)}, ${c.orMaker.models.length === 1 ? 'a robot model' : 'robot models'} listed in Other Robots.`);
   if (!parts.length) parts.push(`${c.name} is in the Why Humanoid? database.`);
   return parts.join(' ');
 }
@@ -564,7 +596,7 @@ function companyPage(c, model) {
   const news = model.news?.byCompany.get(c.path) ?? [];
   const facts = companyFacts(c);
   const link = (f) => [...new Set(c.robotList.map((rb) => rb.record[f]).filter((u) => /^https?:\/\//.test(u ?? '')))];
-  const links = LINK_FIELDS.flatMap(([l, f]) => link(f).map((u) => ext(u, `${l} ↗`)));
+  const links = [...LINK_FIELDS.flatMap(([l, f]) => link(f).map((u) => ext(u, `${l} ↗`))), ...(c.orMaker ? [ext(c.orMaker.url, 'Website ↗')] : [])];
   // Robots in its records, from the projection: each with its statuses as recorded, never as robots "in use".
   const used = (c.as_organisation?.counterparts ?? []).filter((x) => x.robot !== null && x.robot !== undefined && model.robotById.get(x.robot));
   const e = c.entity;
@@ -574,6 +606,7 @@ function companyPage(c, model) {
     ...(e?.reference_url ? [e.reference_url] : []),
     ...(c.evidence?.source_url ? [c.evidence.source_url] : []),
     ...(c.integrator?.sources ?? []),
+    ...(c.orMaker ? [c.orMaker.source_url] : []),
     ...(c.listings || []).flatMap((l) => [l.source, ...String(l.etf_sources ?? '').split(/[\s|,;]+/)].filter((u) => /^https?:\/\//.test(u ?? ''))),
   ])];
   const roles = Object.entries(c.roles || {}).map(([k, n]) => `${ROLE[k] || human(k)} (${n} record${n === 1 ? '' : 's'})`);
@@ -622,7 +655,7 @@ ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta
 // ---------- index pages, redirects, sitemap, 404 ----------
 function companiesIndex(model) {
   const rows = [...model.companies].sort((a, b) => a.name.localeCompare(b.name)).map((c) =>
-    `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td>${directoryNewsCells(c, model.news?.byCompany.get(c.path))}</tr>`).join('');
+    `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', c.orMaker ? 'Maker of robots in Other Robots' : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td>${directoryNewsCells(c, model.news?.byCompany.get(c.path))}</tr>`).join('');
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Companies']])}<h1>Companies</h1><p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records and the makers those records name. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription. The last two columns count the Integrarobot News items reviewed as related to each company and give the latest publication date; the table is alphabetical, not a ranking.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Deployment records</th><th scope="col">Country as recorded</th><th scope="col">Integrarobot news</th><th scope="col">Latest coverage</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   return page({ title: 'Companies: humanoid robot makers and operators · Why Humanoid?', description: `All ${model.companies.length} companies in Why Humanoid?: humanoid robot makers and the organisations in deployment records, with public facts and record summaries.`, path: '/companies/', body });
