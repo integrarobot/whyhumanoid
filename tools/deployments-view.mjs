@@ -110,7 +110,7 @@ export function renderHomeAdoption(cases, companies, snapshot) {
   return renderAdoptionSummary(cases, { home: true, snapshot, table });
 }
 
-export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '' }) {
+export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', offersPath = null }) {
   const byStatus = statusCounts(cases);
   const sectors = sectorCounts(cases);
   const countries = countryCounts(cases);
@@ -124,7 +124,7 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
 ${offer}
 ${renderAdoptionSummary(cases)}
 ${renderAgenteFramework()}
-${safety ? `${safety}\n` : ''}${renderEconomics()}
+${safety ? `${safety}\n` : ''}${renderEconomics({ offersPath })}
 ${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
 <form class="dc-filters" id="dc-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Agility, BMW, Digit"></label>

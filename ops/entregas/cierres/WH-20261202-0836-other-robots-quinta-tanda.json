@@ -1,0 +1,55 @@
+{
+  "id": "WH-20261202-0836-other-robots-quinta-tanda",
+  "tarea": "Enriquecer otra tanda de fichas mínimas de Other Robots con fuentes verificadas, coordinar con Claude y comprobar publicación",
+  "origen": "Javier, encargo en el chat de Codex del 2026-12-02",
+  "fecha": "2026-12-02T08:36:32+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; investigación, maestro y verificación independiente por Codex",
+  "cambios": [
+    "Enriquecidas diez fichas: OpenPyRo-A1, Faze4, Sixi 2, Mini-Arm, LeLamp, OpenScout, CUBOTino autonomous, COSI Measure, UKMARSBOT y Open Mobile Robotic Manipulator.",
+    "Diez modelos añadidos al maestro. Atlas con 114 modelos y 70 relaciones. Diez canónicas heredadas reutilizadas, sin páginas adicionales ni relaciones redundantes.",
+    "Fuentes de los autores, configuración, montaje, control, software y límites visibles. COSI sigue el traslado a GitLab; LeLamp separa diseño abierto y sucesor futuro; funciones deshabilitadas o planeadas no se presentan como disponibles.",
+    "No se infiere movilidad de OpenPyRo ni se adoptan precios de Robotheca. Generador existente conservado, sin cambios de código, Worker, API, MCP o acceso."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "OpenPyRo-A1",
+      "url": "https://whyhumanoid.com/other-robots/openpyro/"
+    },
+    {
+      "etiqueta": "COSI Measure",
+      "url": "https://whyhumanoid.com/other-robots/cosi-measure/"
+    },
+    {
+      "etiqueta": "CUBOTino autonomous",
+      "url": "https://whyhumanoid.com/other-robots/cubotino-autonomous/"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/408"
+    }
+  ],
+  "despliegue": [
+    "PR408 head 8c78060d1afe2391e277ba93f9b84e208231cc43; CI requerida 46832688380 correcta al primer intento.",
+    "Fusión 1ddd98b8a2ab82754a605fa744ae2c80a2f08cce; Pages 46833296627 y CI de main 46833297644 completados correctamente al primer intento.",
+    "Producción comprobada independientemente: 555 URLs, diez comparaciones exactas de contenido/metadatos, 142 controles de navegador y 18 HTTP/MCP correctos; no requirió despliegue del Worker."
+  ],
+  "verificaciones": [
+    "Maestro: relectura exacta de seis pestañas, 220 celdas añadidas, arquitectura F106 sin inferir, diez enlaces oficiales propios y tabla ampliada a fila 115. Sin fórmulas o chips copiados, formatos y desplegable preservados. Inspección visual autenticada nativa indisponible; se comprueban valores y metadatos.",
+    "Los 104 modelos, 70 relaciones y otras colecciones anteriores se conservan exactamente. Fuente pública content SHA256 ce7ee32e495e57074a08ff2e3ed65e3cf5ecafa983d5d01fd7b9f06a8971a459.",
+    "Los 18 archivos del PR coinciden byte a byte con el candidato independiente; permalinks y sitemap preservados. Las otras 545 fichas heredadas y 84 páginas anteriores de modelos conservan sus cuerpos.",
+    "729 controles de contenido/enlaces, 142 de Chromium y 33 pruebas de módulo/SEO/CSP correctos. Guardias sobre la cabeza exacta: 3154 HTML sin problemas CSP y contenido público correcto.",
+    "555/555 URLs públicas con HTTP200, canónica propia, un H1 e indexabilidad; comparación exacta de las diez páginas cambiadas contra el head aceptado.",
+    "142/142 controles públicos de Chromium móvil/escritorio y sin JavaScript, con fuentes desplegables. 18/18 controles HTTP/SDK oficial MCP; instantáneas web/API/MCP idénticas."
+  ],
+  "pendientes": [
+    "Quedan otras fichas mínimas por investigar.",
+    "Las descripciones históricas de directorio permanecen; sus precios y afirmaciones no se revalidan ni se adoptan automáticamente en los modelos nuevos. No se ensaya hardware ni se mide cambio de posicionamiento SEO."
+  ],
+  "siguiente_accion": "La tanda queda cerrada. Codex y Claude podrán continuar con otras fichas cuando Javier lo solicite, manteniendo identidad, fuentes y límites."
+}
