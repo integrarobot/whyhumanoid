@@ -387,3 +387,8 @@ export async function grantedCaseIds(db, account) {
   const { results } = await db.prepare("SELECT case_id FROM planner_grants WHERE credential_id = ? AND account_id = ? AND revoked_at IS NULL AND scope = 'planner:read'").bind(account.tokenHash, account.accountId).all();
   return results.map((r) => r.case_id);
 }
+
+// Whether the account holds an active Planner right on any of its cases (for creating API keys without a subscription).
+export async function hasActivePlanner(db, accountId, now) {
+  return Boolean(await db.prepare("SELECT 1 FROM planner_entitlements e JOIN planner_cases c ON c.id = e.case_id WHERE c.account_id = ? AND e.status = 'active' AND (e.term_ends_at IS NULL OR e.term_ends_at > ?) LIMIT 1").bind(accountId, now).first());
+}

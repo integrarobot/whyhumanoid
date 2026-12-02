@@ -49,6 +49,7 @@ import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/pub
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
 import { plannerRoutes } from './planner/routes.js';
+import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
 import { runPlannerSchema, validPlannerSchemaRequest } from './planner/schema.js';
 
 const MAX_API_KEYS = 5;
@@ -478,7 +479,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/api-keys$/,
       async (request, now) => {
-        const account = await requireAccess(request, now);
+        // A data subscription, or an active Deployment Planner right (keys for read-only planner:read grants of a case;
+        // such a key reads the catalogue only at its public values, like any credential without a subscription).
+        const account = await requireAuth(request, now);
+        if (!hasAccess(await getEntitlement(db, account.accountId), now) && !(await hasActivePlanner(db, account.accountId, now))) throw new HttpError(403, 'subscription_required');
         if (account.kind !== 'session') throw new HttpError(403, 'session_required');
         const active = await db
           .prepare("SELECT COUNT(*) AS n FROM credentials WHERE account_id = ? AND kind = 'api_key' AND revoked_at IS NULL")
@@ -819,7 +823,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     [
       'POST',
       /^\/mcp$/,
-      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), isEntitledAccount: async (account) => Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now)), fetchPublic, config }),
+      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), isEntitledAccount: async (account) => Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now)), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config }),
     ],
     [
       'GET',

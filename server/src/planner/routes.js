@@ -5,6 +5,8 @@
 import { HttpError, privateJson, readJson } from '../http.js';
 import E from '../../../assets/economics-core.js';
 import { CHARACTERISTICS, KINDS, PHASES } from './model.js';
+import { csvResponse, exportCsv, exportJson, planGaps, requirePlanner } from './export.js';
+import { listGrants, createGrant, revokeGrant } from './grants.js';
 import { diagnosticView, startDiagnostic, submitDiagnostic } from './diagnostic.js';
 import { compareWithRelease, createCaseForOrder, createRelease, deliverRelease, operatorOrderPlanner, ownerRelease, pdfResponse, releasePdf, releaseView, saveRelease, uploadPdf, PDF_MAX_BYTES } from './release.js';
 import { CONTEXT_FIELDS, OWNER_PHASES, archiveCase, caseView, createCase, deleteItem, findCase, grantedCaseIds, listCases, readableCase, updateCase, writeItem } from './service.js';
@@ -98,6 +100,36 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
       const row = await readableCase(db, account, m[1]);
       await ownerRelease(db, row, m[2], now);
       return privateJson(200, await compareWithRelease(db, row.id, m[2]));
+    }],
+
+    // Exports (Planner right required): versioned JSON, and requirements and actions as formula-safe CSV.
+    ['GET', new RegExp(`^/v1/planner/cases/${CASE}/export\\.json$`), async (request, now, m) => {
+      const account = await requireAuth(request, now);
+      const body = await exportJson(db, await readableCase(db, account, m[1]), now);
+      return privateJson(200, body, { 'content-disposition': `attachment; filename="deployment-plan-${m[1]}.json"` });
+    }],
+    ['GET', new RegExp(`^/v1/planner/cases/${CASE}/export/(requirements|actions)\\.csv$`), async (request, now, m) => {
+      const account = await requireAuth(request, now);
+      return csvResponse(await exportCsv(db, await readableCase(db, account, m[1]), now, m[2]), `${m[2]}-${m[1]}.csv`);
+    }],
+    ['GET', new RegExp(`^/v1/planner/cases/${CASE}/gaps$`), async (request, now, m) => {
+      const account = await requireAuth(request, now);
+      return privateJson(200, planGaps(await caseView(db, await readableCase(db, account, m[1]), now)));
+    }],
+    // Agent access: read-only planner:read grants of this case to the owner's API keys (session only).
+    ['GET', new RegExp(`^/v1/planner/cases/${CASE}/grants$`), async (request, now, m) => {
+      const account = await requireSession(request, now);
+      return privateJson(200, await listGrants(db, account, await findCase(db, m[1], account.accountId), now));
+    }],
+    ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants$`), async (request, now, m) => {
+      const account = await requireSession(request, now);
+      const row = await findCase(db, m[1], account.accountId);
+      await requirePlanner(db, row, now);
+      return privateJson(201, await createGrant(db, account, row, await readJson(request), now));
+    }],
+    ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants/(pg_[A-Za-z0-9_-]{6,64})/revoke$`), async (request, now, m) => {
+      const account = await requireSession(request, now);
+      return privateJson(200, await revokeGrant(db, account, await findCase(db, m[1], account.accountId), m[2], now));
     }],
 
     // ---- Operator: the Planner side of a diagnostic order. Reading needs the operator passkey session; creating the

@@ -176,3 +176,17 @@ export function syntheticPdf(size = 700_000) {
 }
 export const toBase64 = (bytes) => Buffer.from(bytes).toString('base64');
 export async function sha256(bytes) { return Buffer.from(await crypto.subtle.digest('SHA-256', bytes)).toString('hex'); }
+
+// A case whose diagnostic was bought and delivered through the real routes (operator release with its PDF).
+export async function deliveredCase(ctx, email, fixture, { sendWebhook, T0, operatorSignIn }) {
+  const o = await ownerWithCase(ctx, email, fixture);
+  const op = (await operatorSignIn(ctx)).session;
+  const { orderId } = await purchaseDiagnostic(ctx, o, op, { sendWebhook, T0 });
+  const rel = (await (await ctx.call('POST', `/v1/ops/planner/orders/${orderId}/release`, { token: op, body: {} })).json()).release;
+  const saved = await (await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}`, { token: op, body: { draft_revision: rel.draft_revision, content: RELEASE_CONTENT } })).json();
+  const pdf = await (await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}/pdf`, { token: op, body: { draft_revision: saved.draft_revision, name: 'diagnostic.pdf', data_base64: toBase64(syntheticPdf(2048)) } })).json();
+  const d = await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}/deliver`, { token: op, body: { content_sha256: saved.content_sha256, pdf_sha256: pdf.pdf.sha256, delivery_note: 'PDF emailed (test).' } });
+  assert.equal(d.status, 200, await d.clone().text());
+  o.revision = (await getCase(ctx, o)).body.case.revision;
+  return { ...o, orderId, releaseId: rel.id, op };
+}
