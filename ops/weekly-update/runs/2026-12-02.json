@@ -1,0 +1,204 @@
+{
+ "date": "2026-12-02",
+ "kind": "scheduled (phase 1: research and plan)",
+ "requested_by": "weekly scheduled task, Wednesday 14:00 Europe/Madrid",
+ "result": "awaiting_write",
+ "scope": "news section only of each edition after last_processed_edition (2026-11-25), plus known_pending",
+ "editions": [
+  {
+   "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+   "title": "Los cimientos sobre los que se está construyendo la robótica humanoide",
+   "published": "2026-12-02 (page shows 'dic 2'; modified 2026-12-02T10:52:42Z)",
+   "section_processed": "Más noticias sobre Inteligencia Artificial y robótica: 18 stories under six sub-headings; its opening 'De un vistazo' block only summarises stories repeated below and is not counted twice; the post has no other news section",
+   "found_via": "https://www.integrarobot.com/sitemap/2026 (newest entry; the /archive page was a stale snapshot ending at 2026-11-18 and /feed was not reachable from this run)"
+  }
+ ],
+ "basis": {
+  "workbook_modified_time": "2026-12-02T12:33:51.070Z",
+  "method": "full .xlsx download through the Google Drive connector (read-only), converted with tools/workbook-xlsx-to-json.py; check-workbook passed (every current tab title, header row and the full import)"
+ },
+ "plan": {
+  "plan_id": "WP-20261202-integrarobot-los-cimientos",
+  "file": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
+  "sha256": "06c59ca52fc92569394db5314757456f39c520ca1c2de4b29a827f32769178dd",
+  "operations": 7,
+  "cells": 21,
+  "private_cells": 0,
+  "private_payload": "none: every planned cell is in a free tab (Software, Other Robots, Humanoids), so the values are in the public plan and no Drive file is needed",
+  "preflight": "21 cells, 21 to write, 0 already written, 0 conflicts, groups and slots correct",
+  "simulate": "on a copy of the export, outside Git: check-workbook passed (software 136 to 139, other-robots 555 to 558); export-database --only software,other-robots; sync-humanoids and export-humanoids (only Humanoids public id 104 changes, plus live Valuation cells); export-public; export-software (136 enrichment rows, 136 of 139 memberships classified, the three new entries unclassified); relations --check passed; search-tags ran; build-pages (558 other robots), build-site and check-public passed. Nothing saved."
+ },
+ "items": [
+  {
+   "order": 1,
+   "item": "Artificial Analysis AA-Robotics-Sim",
+   "outcome": "already_incorporated",
+   "where": "Benchmarks row 27 and Benchmark Results; published 2026-11-30"
+  },
+  {
+   "order": 2,
+   "item": "Proception Pro-0",
+   "outcome": "planned",
+   "op": "op-001 Software!A5:C5 (first block)"
+  },
+  {
+   "order": 3,
+   "item": "XPENG Turing Physical AI Architecture and IRON",
+   "outcome": "planned",
+   "op": "op-002 Humanoids!AC106, AE106, AF106 (Price / availability, Buyer checks, Sources / checked); the 76 DoF of the 2026 release is noted, not transferred to the 2025 Next-Gen IRON figures; store-training and public-release targets already in Deployments row 208"
+  },
+  {
+   "order": 4,
+   "item": "Samsung first in-house humanoid at CES 2027 (ChosunBiz)",
+   "outcome": "pending_verification",
+   "needs": "Samsung announcement or CES 2027 unveiling with model and specifications"
+  },
+  {
+   "order": 5,
+   "item": "UBTECH Walker S3",
+   "outcome": "pending_verification",
+   "needs": "official UBTECH product page, release or specification sheet; launch figures of 2026-11-29 found only in secondary reports"
+  },
+  {
+   "order": 6,
+   "item": "Verne Robotics Ardan",
+   "outcome": "planned",
+   "op": "op-003 Other Robots!A77:C77"
+  },
+  {
+   "order": 7,
+   "item": "SoftBank acquires the Robotics and AI Institute",
+   "outcome": "out_of_scope",
+   "why": "ownership of a research institute; no product, deployment or humanoid maker"
+  },
+  {
+   "order": 8,
+   "item": "IntelliProve EUR 2.7M seed",
+   "outcome": "out_of_scope",
+   "why": "health-sensing software; no robot product or named integration"
+  },
+  {
+   "order": 9,
+   "item": "Qualia USD 9M",
+   "outcome": "already_incorporated",
+   "where": "Software row 85 and profile row 151; funding is not a Software field"
+  },
+  {
+   "order": 10,
+   "item": "Tesla notification to acquire EMAG assets",
+   "outcome": "out_of_scope",
+   "why": "pending merger-control notification; machine-tool maker, not a catalogue product"
+  },
+  {
+   "order": 11,
+   "item": "Abstract cloud inference for robot models",
+   "outcome": "planned",
+   "op": "op-004 Software!A13:C13 (first block)"
+  },
+  {
+   "order": 12,
+   "item": "Lute USD 20M and Lute-0",
+   "outcome": "planned",
+   "op": "op-005 Software!A23:C23 (first block)"
+  },
+  {
+   "order": 13,
+   "item": "Sunrise Robotics USD 40M Series A",
+   "outcome": "planned",
+   "op": "op-006 Other Robots!A78:C78"
+  },
+  {
+   "order": 14,
+   "item": "TerraFirma USD 290M Series B",
+   "outcome": "planned",
+   "op": "op-007 Other Robots!A79:C79"
+  },
+  {
+   "order": 15,
+   "item": "Volvo Cars and Hexagon AEON",
+   "outcome": "already_incorporated",
+   "where": "Deployments row 209, published in the 2026-12-01 snapshot"
+  },
+  {
+   "order": 16,
+   "item": "Neuromeka humanoid platform in a live-animal surgery trial",
+   "outcome": "already_incorporated",
+   "where": "Deployments row 233, written 2026-12-02 outside this plan, not yet published"
+  },
+  {
+   "order": 17,
+   "item": "PIA Automation and Siemens with AGIBOT I-Bot 2.0",
+   "outcome": "already_incorporated",
+   "where": "Deployments row 232, written 2026-12-02 outside this plan, not yet published; Integrators row 30 published 2026-12-01"
+  },
+  {
+   "order": 18,
+   "item": "NEURA Gym Aragon memorandum",
+   "outcome": "out_of_scope",
+   "why": "memorandum for a future facility; not a deployment, product or dataset"
+  }
+ ],
+ "totals": "7 planned (7 operations), 5 already incorporated, 4 out of scope, 2 pending verification (18)",
+ "dedupe": {
+  "searched": [
+   "AA-Robotics",
+   "Artificial Analysis",
+   "Proception",
+   "Pro-0",
+   "XPENG",
+   "IRON",
+   "Samsung",
+   "Walker S3",
+   "UBTECH",
+   "Verne",
+   "Ardan",
+   "Robotics and AI Institute",
+   "Raibert",
+   "SoftBank",
+   "IntelliProve",
+   "Qualia",
+   "EMAG",
+   "Abstract",
+   "Lute",
+   "Sunrise",
+   "TerraFirma",
+   "Volvo",
+   "Hexagon",
+   "AEON",
+   "Neuromeka",
+   "Pusan",
+   "PIA",
+   "Amberg",
+   "I-Bot",
+   "NEURA",
+   "NEURA Gym",
+   "Aragon",
+   "Costa Group"
+  ],
+  "tabs": "all tabs of the download except the dated archive tabs",
+  "result": "Proception exists as Other Robots row 60 (hands and gloves), Pro-0 does not; no Verne, Abstract, Lute, Sunrise, TerraFirma, IntelliProve, EMAG, RAI Institute or NEURA Gym entries; Walker S3 absent (UBTECH rows 93, 145, 222, 223)"
+ },
+ "inventory": {
+  "before": {
+   "Humanoids": 223,
+   "Deployments": 232,
+   "Software": "151 sheet rows, 136 listed entries",
+   "Other Robots": "488 sheet rows, 555 entries"
+  },
+  "planned_after": {
+   "Humanoids": "223 (one row updated)",
+   "Software": "151 sheet rows, 139 listed entries",
+   "Other Robots": "488 sheet rows, 558 entries",
+   "others": "unchanged"
+  },
+  "unit": "sheet rows without the header, from the download of 2026-12-02 (modified 12:33:51 UTC)"
+ },
+ "outside_this_plan": {
+  "deployments_unpublished": "Deployments rows 232 and 233 are in the workbook and absent from data/preview (site snapshot 2026-12-01T07:28:11Z). They were written on 2026-12-02 outside any weekly plan. Phase 3 bundles them only after their writer accounts for them, as on 2026-11-26.",
+  "software_slots": "Software rows 5, 13 and 23 are empty entry slots of the first block, vacated when the simulators moved to their own tab; rows 2 to 86 otherwise hold the first block and SOFTWARE FOR UNITREE is at row 87, so no preparation is needed",
+  "other_robots_legacy": "new entries go into the legacy Other Robots A:C list as in the 2026-11-25 plan; atlas model profiles (Other Robot Models) are a separate step of the atlas workflow"
+ },
+ "limits_of_this_run": "web fetches limited to pages reached through search results or already linked from reviewed copies; not retrieved: Atomico and NEURA pages, the X posts (UBTECH, Qualia, Abstract founder, TerraFirma), ChosunBiz, TNW and finanznachrichten. Production and the API were not checked from this run.",
+ "changes": "plan, this file and state.json only; no workbook write, no data regeneration, no publication, no import",
+ "next": "Codex: automation 'Incorporar newsletters a Why Humanoid?' (daily 15:00 Europe/Madrid) runs the preflight on the live sheet, writes the 21 cells and gives the receipt; then Claude reads back and publishes (phase 3)"
+}
