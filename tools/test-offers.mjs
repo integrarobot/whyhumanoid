@@ -296,6 +296,15 @@ test('pages: static content without JavaScript, every source linked, no syntheti
   const index = renderOffersIndex(m);
   for (const o of m.offers) assert.ok(index.includes(`href="${o.path}"`), o.id);
   assert.match(index, /<form class="ofr-filters" hidden/);
+  // Renting or financing for a term never implies who owns the robots (First Class financing, 2 Dec 2026): the
+  // introduction defers to the agreement and each offer keeps its own ownership terms and evidence.
+  assert.ok(index.includes('You use the robots for an agreed term; ownership and end-of-term options depend on the agreement.'));
+  assert.doesNotMatch(index, /ownership stays with the provider/i);
+  const lease = m.offers.find((o) => o.id === 'off_first_class_floor_cleaning_lease');
+  assert.ok(lease, 'the financed lease is listed');
+  const leasePage = renderOfferPage(m, lease);
+  assert.ok(leasePage.includes(lease.v.asset_ownership_terms.replace(/&/g, '&amp;')), 'the lease keeps its own ownership terms');
+  assert.doesNotMatch(leasePage, /ownership stays with the provider/i);
   for (const o of m.offers) {
     const html = renderOfferPage(m, o);
     for (const e of offerIndex(s).evidence.get(o.v.offer_version_id) ?? []) assert.ok(html.includes(`id="${e.evidence_id}"`), `${o.id}: ${e.evidence_id}`);
