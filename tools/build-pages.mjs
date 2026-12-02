@@ -56,6 +56,7 @@ import { wikiPages } from './wiki-view.mjs';
 import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
 import { isLive as editorialLive, readStore as readEditorialStore } from './editorial-model.mjs';
 import { readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
+import { CHECK_INBOX_PATH, CONFIRM_PATH, checkInboxBody, confirmBody, renderDailySignup } from './daily-signup-view.mjs';
 import { companyNews, newsCompanyProblems, newsInventory, readNewsCompanies } from './news-companies-model.mjs';
 import { companyNewsJump, directoryNewsCells, relatedCompaniesHtml, renderCompanyNews } from './news-companies-view.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
@@ -1420,12 +1421,13 @@ ${kv([
     ['Market data and headlines on company pages', 'On the page of a listed company, quotes, charts, financials, profiles and optional stories are TradingView widgets: when you scroll to them, your browser loads them from TradingView, which receives that request (such as your IP address and browser) under its own privacy policy. Recent headlines: your browser asks our API for the headlines of that company only; our server reads them from Yahoo Finance and keeps a shared copy for 30 minutes, and does not store who asked. The links to Google Finance, Yahoo Finance and Google News open those sites.'],
     ['Custom report questionnaires', 'Your answers are stored in your account, visible only to you and the authorised people reviewing your request and preparing your report. For integration and diversification, the full submitted brief is emailed through Resend to Integrarobot and kept in the recipient mailbox so we can review whether the information is sufficient before offering payment. We use this information to review your request, prepare and deliver your report and answer you about it. It is not published, not used for the public catalogue and not used for marketing.'],
     ['Contact form', 'We use your name, email, subject and message to answer your enquiry. The form sends them through Resend to Javier Martín at Integrarobot. Messages are kept in the recipient mailbox, not in the catalogue database, and are not used for marketing. To limit spam, Cloudflare processes your IP address and our database temporarily keeps an hour-specific fingerprint and request counts.'],
-    ['Emails', 'Emails about your account and orders are sent through Resend. We do not send marketing emails from this service.'],
+    ['Why Humanoid? Daily', `If you sign up for the daily email briefing, our database keeps your email address, the version of the consent you gave, when you asked and when you confirmed, whether the address is confirmed and whether it has been added to the sending list. Resend processes your address to send you a confirmation link; you are added to the list only if you click it. If you never confirm, the request expires after 48 hours and is then deleted, together with its record of what was asked and when. If you confirm, we keep that record of your consent while the subscription exists and as long as needed to show that consent was given. Once you confirm, Resend keeps your address to send the briefing and to manage unsubscribing. Every briefing has an unsubscribe link. To limit abuse, our database temporarily keeps hourly or daily fingerprints and request counts. To delete your signup record and its consent record, write to ${SUPPORT_EMAIL}.`],
+    ['Emails', 'Emails about your account and orders are sent through Resend. The only newsletter is Why Humanoid? Daily, sent through Resend only to addresses that have confirmed their subscription. We do not send other marketing emails.'],
     ['Where data is kept', 'The app and its database run on Cloudflare. Payment data stays with Stripe.'],
     ['Your choices', `Ask us at ${SUPPORT_EMAIL} for a copy of your information or to delete it. Deleting an account does not delete payment records that Stripe or we must keep.`],
   ])}
 </article>`;
-  return page({ title: 'Privacy · Why Humanoid?', description: 'What Why Humanoid? collects, why, and who processes it: sign-in email, Stripe payments, API key fingerprints, custom report questionnaires and emails.', path: '/privacy/', body });
+  return page({ title: 'Privacy · Why Humanoid?', description: 'What Why Humanoid? collects, why, and who processes it: sign-in email, Stripe payments, API key fingerprints, custom report questionnaires, the daily email briefing and emails.', path: '/privacy/', body });
 }
 
 // ---------- method and report (approved split, phase 2) ----------
@@ -1546,8 +1548,15 @@ export function buildPages(registry = readRegistry()) {
   // addresses redirect to the Blog.
   // The daily briefing preview (Javier, 2 Dec 2026): a pilot email mockup at the top of /news/ only, from the reviewed
   // fixture editorial/daily-preview.json (tools/daily-preview-view.mjs). Not part of the archive or the sitemap.
-  const newsTop = { html: renderDailyPreview(readDailyPreview(root)), head: `<link rel="stylesheet" href="/assets/daily-preview.css?v=${assetVersion('assets/daily-preview.css')}">\n` };
+  // Why Humanoid? Daily signup (2 Dec 2026, tools/daily-signup-view.mjs): the double opt-in form above that sample,
+  // the only call to action, with its script; the two noindex pages of the flow stay outside the sitemap.
+  const dailyCss = `<link rel="stylesheet" href="/assets/daily-preview.css?v=${assetVersion('assets/daily-preview.css')}">\n`;
+  const newsTop = { html: `${renderDailySignup()}\n${renderDailyPreview(readDailyPreview(root))}`, head: `${dailyCss}<script src="/assets/daily-signup.js?v=${assetVersion('assets/daily-signup.js')}" defer></script>\n` };
   for (const [f, html] of editorialPages(editorialStore, { page, crumbs, assetVersion, redirect: redirectPage, newsTop, relatedCompanies: (id) => relatedCompaniesHtml(model.news.byItem.get(id)) })) files.set(f, html);
+  files.set(`${CHECK_INBOX_PATH.slice(1)}index.html`, page({ title: 'Check your inbox · Why Humanoid? Daily', description: 'Confirm your Why Humanoid? Daily subscription with the link we have emailed you.', path: CHECK_INBOX_PATH, noindex: true, head: dailyCss,
+    body: `${crumbs([['/news/', 'News'], [null, 'Check your inbox']])}\n${checkInboxBody()}` }));
+  files.set(`${CONFIRM_PATH.slice(1)}index.html`, page({ title: 'Confirm your subscription · Why Humanoid? Daily', description: 'Confirm your Why Humanoid? Daily subscription.', path: CONFIRM_PATH, noindex: true, head: `<meta name="referrer" content="no-referrer">\n${dailyCss}`,
+    body: `${crumbs([['/news/', 'News'], [null, 'Confirm subscription']])}\n${confirmBody()}`, tail: `\n<script src="/assets/daily-confirm.js?v=${assetVersion('assets/daily-confirm.js')}" defer></script>` }));
   // Wiki (Javier, 30 Nov 2026): robotics concepts with encyclopedia article structure, from knowledge/wiki/ (validated
   // in tools/wiki-model.mjs, outside the published site). Free, indexed and in the sitemap.
   const wiki = loadWiki();

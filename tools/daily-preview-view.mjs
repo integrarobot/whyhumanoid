@@ -1,8 +1,10 @@
 // The daily briefing preview (Javier, 2 Dec 2026): a visual mockup of a possible Why Humanoid? daily email, shown at
 // the top of /news/ only, before the dated archive. Its content is a small reviewed fixture,
 // editorial/daily-preview.json: a pilot edition whose stories are grouped into one illustrative day, so it carries no
-// date and never joins the archive, the sitemap, the company histories or any export. Nothing is sent and there is no
-// subscription, sign-up or button. Static HTML, readable without JavaScript, styled by assets/daily-preview.css.
+// date and never joins the archive, the sitemap, the company histories or any export. It is an illustrative sample,
+// not a current issue, and has no form or button of its own: the signup for the real briefing sits above it
+// (tools/daily-signup-view.mjs, 2 Dec 2026). Static HTML, readable without JavaScript, styled by
+// assets/daily-preview.css.
 import { readFileSync } from 'node:fs';
 import { BRAND_LOGO_URL } from './brand-view.mjs';
 import { esc, inline } from './editorial-view.mjs';
@@ -69,7 +71,7 @@ ${s.stories.map((t) => `<p class="dp-row">${md(t)}</p>`).join('\n')}
 <p class="dp-eyebrow">The daily briefing</p>
 <h2 id="dp-h">An email preview</h2>
 <p class="dp-label">${esc(p.label)}</p>
-<p class="dp-about">How a daily Why Humanoid? email could look, with ${count} real developments and their sources. It is a design preview: nothing is sent, there is no subscription, and these stories are not part of the dated archive below.</p>
+<p class="dp-about">How a daily Why Humanoid? email could look, with ${count} real developments and their sources. It is an illustrative sample, not a current issue: the daily briefing will be sent to confirmed subscribers once it starts, and these stories are not part of the dated archive below.</p>
 <p class="dp-skip"><a href="#${ARCHIVE_ID}">Jump to news archive</a></p>
 </div>
 <div class="dp-frame">
