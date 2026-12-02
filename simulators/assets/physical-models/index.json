@@ -1,0 +1,3634 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-02",
+  "models": [
+    {
+      "id": "calvin",
+      "name": "Wandercraft Calvin-40",
+      "variant": "No public physical description located",
+      "sourceVersion": null,
+      "sourceUrl": "https://en.wandercraft.eu/calvin",
+      "license": null,
+      "manifestUrl": null,
+      "urdfUrl": null,
+      "mjcfUrl": null,
+      "assets": [],
+      "availability": "blocked",
+      "sourceMissing": [
+        "Versioned URDF/MJCF or equivalent physical model.",
+        "Per-link mass, centre of mass and inertia tensors.",
+        "Collision geometry and joint/actuator specification.",
+        "Rights to redistribute a physical description."
+      ],
+      "runtimes": {
+        "mujoco": "blocked-no-source-model",
+        "bullet": "blocked-no-source-model"
+      },
+      "tasks": {
+        "transport": "blocked",
+        "pickup": "blocked"
+      },
+      "limitations": [
+        "No public physical model was located in the manufacturer material, robot-description indexes or targeted repository searches checked on 2026-12-02. This is a scoped search result, not proof that no private model exists.",
+        "The existing Calvin illustration is not substituted with a generic humanoid."
+      ]
+    },
+    {
+      "id": "limx_luna",
+      "name": "LimX Luna",
+      "variant": "27 moving joints, HU_L04_01 serial URDF; parallel linkages are present only in the separate upstream MJCF",
+      "sourceVersion": "e49a9a800409411a956cee4afbed82346061e7cf",
+      "sourceUrl": "https://github.com/limxdynamics/luna-description/blob/e49a9a800409411a956cee4afbed82346061e7cf/HU_L04_description/urdf/HU_L04_01.urdf",
+      "license": "Apache-2.0",
+      "licenseUrl": "/simulators/assets/physical-models/limx_luna/LICENSE.txt",
+      "manifestUrl": "/simulators/assets/physical-models/limx_luna/manifest.json",
+      "urdfUrl": "/simulators/assets/physical-models/limx_luna/model.urdf",
+      "mjcfUrl": null,
+      "assets": [
+        {
+          "path": "model.urdf",
+          "url": "/simulators/assets/physical-models/limx_luna/model.urdf",
+          "sha256": "057869168668a0bfd53465e0b38507e2abfc8383a89f4811e6af7c8b2914447e",
+          "bytes": 37019
+        },
+        {
+          "path": "meshes/HU_L04_01/base_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/base_link.STL",
+          "sha256": "be2e8f8f5ea025d4b5f423f8bcf61bcea3365249667e7896f864074da4d672a9",
+          "bytes": 3579884
+        },
+        {
+          "path": "collision-vertices/base_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/base_link.STL.f32",
+          "sha256": "dea31baaade8fb3640794a87fa9be65a86201e8dbff79f6164be7524338db5f6",
+          "bytes": 426144
+        },
+        {
+          "path": "meshes/HU_L04_01/left_hip_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_hip_pitch_link.STL",
+          "sha256": "34d3a9c80ece71d27d963e95938b26003c12f23a03fba8def533644cc19558f8",
+          "bytes": 603784
+        },
+        {
+          "path": "collision-vertices/left_hip_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_hip_pitch_link.STL.f32",
+          "sha256": "ef5c87c1adbd55cd97720d100c45ce72568fa4b7e26cf744c6a3a6cef3b93dd3",
+          "bytes": 71676
+        },
+        {
+          "path": "meshes/HU_L04_01/left_hip_roll_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_hip_roll_link.STL",
+          "sha256": "e24b0fc38de7c6303bd0fb831bdfc620865c7f072a9faa136810df550413879e",
+          "bytes": 1667784
+        },
+        {
+          "path": "collision-vertices/left_hip_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_hip_roll_link.STL.f32",
+          "sha256": "159dd8f79dea2f160df8e50873e1bd6436b110c88084ee0413ac65032d66f9f6",
+          "bytes": 198804
+        },
+        {
+          "path": "meshes/HU_L04_01/left_hip_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_hip_yaw_link.STL",
+          "sha256": "61a452e944c438411283593010c45c544770acb45a7490cdcfa5f0cb776631bb",
+          "bytes": 1602484
+        },
+        {
+          "path": "collision-vertices/left_hip_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_hip_yaw_link.STL.f32",
+          "sha256": "952a0d3d575a1ed1d3ff4bba04c1a1d76d4414c38ab2eca2ac05d2bbab835738",
+          "bytes": 191784
+        },
+        {
+          "path": "meshes/HU_L04_01/left_knee_link_collision.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_knee_link_collision.STL",
+          "sha256": "b28c208de3afc42e41471d3f210d0f56ee2755c10dc6ed4b028c55b0bae3c6e9",
+          "bytes": 1197484
+        },
+        {
+          "path": "collision-vertices/left_knee_link_collision.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_knee_link_collision.STL.f32",
+          "sha256": "b5f1e135900ce9e93a6f8c60da904cc43df50f67d3b54bd35e8af5215d4a4eca",
+          "bytes": 142872
+        },
+        {
+          "path": "meshes/HU_L04_01/left_knee_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_knee_link.STL",
+          "sha256": "0c6a4389c762c24f6784acf8dac5f44bc6aeb4e05e80b74348b42adaee77d18f",
+          "bytes": 1266784
+        },
+        {
+          "path": "meshes/HU_L04_01/left_ankle_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_ankle_pitch_link.STL",
+          "sha256": "8fa687c777867cc04dc92ce62e959c12dd213177c1e1ba2b93a9cda73db338c0",
+          "bytes": 167284
+        },
+        {
+          "path": "meshes/HU_L04_01/left_ankle_roll_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_ankle_roll_link.STL",
+          "sha256": "333aea44d25a5eb36d93b331388e9fecb1458c0f8d84bd3e6c734580dd548d9f",
+          "bytes": 5000084
+        },
+        {
+          "path": "meshes/HU_L04_01/right_hip_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_hip_pitch_link.STL",
+          "sha256": "30506fc78b91a26e8e406b5d060c1407377df2be97827aaa2969c9d8d3934eb4",
+          "bytes": 602684
+        },
+        {
+          "path": "collision-vertices/right_hip_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_hip_pitch_link.STL.f32",
+          "sha256": "bf954c59c37ae791133fd87c12e08308c7ce572ac59522e8bca4e253e9854c19",
+          "bytes": 71520
+        },
+        {
+          "path": "meshes/HU_L04_01/right_hip_roll_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_hip_roll_link.STL",
+          "sha256": "0d083c563108514b63474e54c10996b7fd810250ec701373d5c821ed46d2be1f",
+          "bytes": 1610284
+        },
+        {
+          "path": "collision-vertices/right_hip_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_hip_roll_link.STL.f32",
+          "sha256": "ea64f8322e076f56b3f433f42ca4b198ed94620c1db4fba5a8bd7bbcfb08a465",
+          "bytes": 191904
+        },
+        {
+          "path": "meshes/HU_L04_01/right_hip_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_hip_yaw_link.STL",
+          "sha256": "6b3a3f8b8cdfeda9d70a2f87ab4285b46699b3713e6abd233273e6ff485072cc",
+          "bytes": 1612684
+        },
+        {
+          "path": "collision-vertices/right_hip_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_hip_yaw_link.STL.f32",
+          "sha256": "5151b84caa04bf36f8945876338681c96ca2fcb4bc3e92a040a04083f33ac3a0",
+          "bytes": 192588
+        },
+        {
+          "path": "meshes/HU_L04_01/right_knee_link_collision.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_knee_link_collision.STL",
+          "sha256": "ef12da52068a00265a9ac396728dc80a0a2cd768c1b64f477b40814347a40cd3",
+          "bytes": 1195084
+        },
+        {
+          "path": "collision-vertices/right_knee_link_collision.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_knee_link_collision.STL.f32",
+          "sha256": "6779e0f748116f952d7c957ae13b44dc22282c41900123edc5e1325c2f47f234",
+          "bytes": 142584
+        },
+        {
+          "path": "meshes/HU_L04_01/right_knee_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_knee_link.STL",
+          "sha256": "281f4a854d12306025e06a8a95779e8afce89d9bcdc9cdadbb287ff89e53427a",
+          "bytes": 1263584
+        },
+        {
+          "path": "meshes/HU_L04_01/right_ankle_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_ankle_pitch_link.STL",
+          "sha256": "0cea1284af98fa031dd0edddbb3ed2b995a4b45f5235e9c4f0cb23a9c396efc7",
+          "bytes": 167284
+        },
+        {
+          "path": "meshes/HU_L04_01/right_ankle_roll_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_ankle_roll_link.STL",
+          "sha256": "fe509b6ff4623a88cd6a7f2f212416f9d5439cd700b97b6d60667c1a0953cac3",
+          "bytes": 5000084
+        },
+        {
+          "path": "meshes/HU_L04_01/waist_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/waist_yaw_link.STL",
+          "sha256": "714748a847edac40bf734d911302500bce701d5083c4e99c710af68fb29b6b24",
+          "bytes": 3256684
+        },
+        {
+          "path": "meshes/HU_L04_01/waist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/waist_roll_link.STL",
+          "sha256": "927b0bba70fd209cba6ec42f3623a2e33d739dd7b78bd368381710714c2e5fe1",
+          "bytes": 702584
+        },
+        {
+          "path": "meshes/HU_L04_01/waist_pitch_link_collision.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/waist_pitch_link_collision.STL",
+          "sha256": "47ead041b7e5893d0d7f3ac187e8264b5be86547013ac03fc5875a1560335470",
+          "bytes": 3907934
+        },
+        {
+          "path": "collision-vertices/waist_pitch_link_collision.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/waist_pitch_link_collision.STL.f32",
+          "sha256": "5b3f56d2c81277c799e488f31c354fdc39fc99d6bc79f60cee5876d3c9f0d3e1",
+          "bytes": 462096
+        },
+        {
+          "path": "meshes/HU_L04_01/waist_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/waist_pitch_link.STL",
+          "sha256": "2c5069dc34f7e7dad08a0f88d8dc62cc4fecd0f6fefb6822dccc88f9b6cd5eb9",
+          "bytes": 4606334
+        },
+        {
+          "path": "meshes/HU_L04_01/head_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/head_yaw_link.STL",
+          "sha256": "89d20df602a60cba0d4a261cee5be37a4dd5bdef5c97ad5e904a6875cfe65adb",
+          "bytes": 340284
+        },
+        {
+          "path": "meshes/HU_L04_01/head_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/head_pitch_link.STL",
+          "sha256": "9341feb15cbb73fa9ed0703db8e62251eb48e1e3db87f4fa3fa22891a1e0af75",
+          "bytes": 4653634
+        },
+        {
+          "path": "collision-vertices/head_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/head_pitch_link.STL.f32",
+          "sha256": "c155e9183276b3bda4030bcd963ddb4eb2c6048b10b9cb1070c48a38587818fe",
+          "bytes": 556764
+        },
+        {
+          "path": "meshes/HU_L04_01/left_shoulder_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_shoulder_pitch_link.STL",
+          "sha256": "eaab488127c9bfaeaf3e3d1e793e09e4d9e36c6f0404d4ddc76d38acc44f0775",
+          "bytes": 1493784
+        },
+        {
+          "path": "collision-vertices/left_shoulder_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_shoulder_pitch_link.STL.f32",
+          "sha256": "119980779aed2b0586322be320284b3342018b6d2d72cafce81715d1ea514fc9",
+          "bytes": 178956
+        },
+        {
+          "path": "meshes/HU_L04_01/left_shoulder_roll_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_shoulder_roll_link.STL",
+          "sha256": "5be0230de69ba4a25161172afbcff05a291fd00fcb2448a7527712c564a5e6fc",
+          "bytes": 1181684
+        },
+        {
+          "path": "collision-vertices/left_shoulder_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_shoulder_roll_link.STL.f32",
+          "sha256": "665934973b1557a4ecc1f2b3162f60e81a5d09a5d1e46e8a09a04805a82baf2d",
+          "bytes": 140544
+        },
+        {
+          "path": "meshes/HU_L04_01/left_shoulder_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_shoulder_yaw_link.STL",
+          "sha256": "a69569598c2da12100d8ecd1e692a6a121a40eefa4b698469d14e736a6674042",
+          "bytes": 2316884
+        },
+        {
+          "path": "collision-vertices/left_shoulder_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_shoulder_yaw_link.STL.f32",
+          "sha256": "052daa0235173712b0df9fd911b1447dc20532587c00cf7f3700dcb0a3d6a78b",
+          "bytes": 277692
+        },
+        {
+          "path": "meshes/HU_L04_01/left_elbow_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_elbow_link.STL",
+          "sha256": "c6de89b7e9163f0e1619b91916f878b1ef83235936a4ea5dcf9c30e565e0364f",
+          "bytes": 4462884
+        },
+        {
+          "path": "collision-vertices/left_elbow_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_elbow_link.STL.f32",
+          "sha256": "e51d2532f66f821b3a7ab1558f8539d4711625df853f54d4a14d6d9c8233630b",
+          "bytes": 644280
+        },
+        {
+          "path": "meshes/HU_L04_01/left_wrist_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/left_wrist_yaw_link.STL",
+          "sha256": "61bab9dea0b4dbf4e2e3fa85f1c62ffab6d34ef7b8bc015cb72e34a9697529cb",
+          "bytes": 2024784
+        },
+        {
+          "path": "collision-vertices/left_wrist_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/left_wrist_yaw_link.STL.f32",
+          "sha256": "4d3d40a859560a94ab66501130fb6795ee3c980541d73d2b06dfd08d39fb7f6a",
+          "bytes": 242316
+        },
+        {
+          "path": "meshes/HU_L04_01/right_shoulder_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_shoulder_pitch_link.STL",
+          "sha256": "e5f3c68400b57328597461fb3ee47807ca69a37449469ff430e41fa25e4e2f76",
+          "bytes": 1502184
+        },
+        {
+          "path": "collision-vertices/right_shoulder_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_shoulder_pitch_link.STL.f32",
+          "sha256": "a9363cecf58192bcec314a522877be8a3db9b73bcf0f675b6030a6be2b90c638",
+          "bytes": 179916
+        },
+        {
+          "path": "meshes/HU_L04_01/right_shoulder_roll_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_shoulder_roll_link.STL",
+          "sha256": "40d484dd81628e7ee6004c52a8203ecf150cf8d71a876be18492fdf4b122e807",
+          "bytes": 1940384
+        },
+        {
+          "path": "collision-vertices/right_shoulder_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_shoulder_roll_link.STL.f32",
+          "sha256": "44f762268a4f3f31fb0b336928c56dc9ee13be6e323e46847621ffbf3b598895",
+          "bytes": 230712
+        },
+        {
+          "path": "meshes/HU_L04_01/right_shoulder_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_shoulder_yaw_link.STL",
+          "sha256": "d51a667e7762391b70e8a4274554724ed6078fe7d88e453d1ca9e69e1dae0b72",
+          "bytes": 2313284
+        },
+        {
+          "path": "collision-vertices/right_shoulder_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_shoulder_yaw_link.STL.f32",
+          "sha256": "476a9f2fe30e64f867c735252feeb80acbbcdae4088a1e91b9a58652a7dd4c7f",
+          "bytes": 277320
+        },
+        {
+          "path": "meshes/HU_L04_01/right_elbow_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_elbow_link.STL",
+          "sha256": "b5558281f425fa814ab2424efd9c28a9246a5cb522130ef4fbd8ae2faf79e79c",
+          "bytes": 4495184
+        },
+        {
+          "path": "collision-vertices/right_elbow_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_elbow_link.STL.f32",
+          "sha256": "fbf6b911e2c086739963f45aa17b5fdbe5473080b9058ad2603abfcdad8da5e5",
+          "bytes": 648024
+        },
+        {
+          "path": "meshes/HU_L04_01/right_wrist_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/limx_luna/meshes/HU_L04_01/right_wrist_yaw_link.STL",
+          "sha256": "048a782edba100d59afe0ca6527f31923df8d1ba3d6275517cbbd2d4633808e3",
+          "bytes": 2104984
+        },
+        {
+          "path": "collision-vertices/right_wrist_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/limx_luna/collision-vertices/right_wrist_yaw_link.STL.f32",
+          "sha256": "defe331e753e12e2a240eeb0477a3f2ffb1877cb9119e4fd6f87c94b8eafbe15",
+          "bytes": 237792
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "/simulators/assets/physical-models/limx_luna/LICENSE.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        {
+          "path": "NOTICE.txt",
+          "url": "/simulators/assets/physical-models/limx_luna/NOTICE.txt",
+          "sha256": "ff83772ba1d2dbb54cb8044589cac41f2103b5cd1f9c4691ba804bf8f2f8cd69",
+          "bytes": 281
+        }
+      ],
+      "availability": "source-description-ready",
+      "sourceMissing": [],
+      "runtimes": {
+        "mujoco": "source-description-ready",
+        "bullet": "source-description-ready"
+      },
+      "tasks": {
+        "transport": "controller-and-task-validation-required",
+        "pickup": "controller-and-task-validation-required"
+      },
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied.",
+        "This URDF is a serial 27-joint model. The separate manufacturer MJCF includes ankle and waist parallel linkages; they are not silently added to this URDF model.",
+        "The source base_imu inertia triggers a magnitude warning relative to its primitive collision geometry; its values remain unchanged."
+      ],
+      "audit": {
+        "cadgenVersion": "0.7.5",
+        "urdfValidation": "passed-with-source-warnings",
+        "massKg": 55.64202795999999,
+        "links": 39,
+        "movingJoints": 27,
+        "mimicJoints": 0
+      }
+    },
+    {
+      "id": "unitree_h1_2",
+      "name": "Unitree H1-2",
+      "variant": "51 moving joints, dexterous-hand URDF configuration",
+      "sourceVersion": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "sourceUrl": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/h1_2_description/h1_2.urdf",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "/simulators/assets/physical-models/unitree_h1_2/LICENSE.txt",
+      "manifestUrl": "/simulators/assets/physical-models/unitree_h1_2/manifest.json",
+      "urdfUrl": "/simulators/assets/physical-models/unitree_h1_2/model.urdf",
+      "mjcfUrl": null,
+      "assets": [
+        {
+          "path": "model.urdf",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/model.urdf",
+          "sha256": "504b0cc9ea5311044876f4be4e3148fbc285aa1439e33b19d93c357a7468066c",
+          "bytes": 53441
+        },
+        {
+          "path": "meshes/pelvis.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/pelvis.STL",
+          "sha256": "dc2cbbeb07d3b63bce9fedeb8cf5252609dca1e89380734d22d5b3c8ded2f15c",
+          "bytes": 672884
+        },
+        {
+          "path": "collision-vertices/pelvis.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/pelvis.STL.f32",
+          "sha256": "92d9155b6e4d375b2abf1998888ede1c91fc9f334b8ecb248dd052efe6ba5b90",
+          "bytes": 80760
+        },
+        {
+          "path": "meshes/left_hip_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_hip_yaw_link.STL",
+          "sha256": "02d63215d895626a21eb7a1742699569441dcdb2c7c5f714726b365158dd3cbc",
+          "bytes": 834984
+        },
+        {
+          "path": "meshes/left_hip_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_hip_pitch_link.STL",
+          "sha256": "76c2f4824fb656da98f0b26c7f39f39fb0f52fbfe381bfc8bad13673d4688b92",
+          "bytes": 1270184
+        },
+        {
+          "path": "collision-vertices/left_hip_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_hip_pitch_link.STL.f32",
+          "sha256": "03cd5656ab9b2790890435baf4dffab6abdd482e634cac200ae5e4162635e7eb",
+          "bytes": 152796
+        },
+        {
+          "path": "meshes/left_hip_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_hip_roll_link.STL",
+          "sha256": "51aa6f60d69c6dc5fa7adc60ba4927b6215820dd635b8add09e4b9faf8037bfb",
+          "bytes": 383184
+        },
+        {
+          "path": "collision-vertices/left_hip_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_hip_roll_link.STL.f32",
+          "sha256": "66215052b4bf2d77fe9f93ac14f5620f2576a218e4ec40f6fb505602ce7eb7a0",
+          "bytes": 45876
+        },
+        {
+          "path": "meshes/left_knee_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_knee_link.STL",
+          "sha256": "3da90b2f6ff1d5df395ab4cd6955fd29bc2d713107c0e05405c983f0c6ac8689",
+          "bytes": 212384
+        },
+        {
+          "path": "meshes/left_ankle_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_ankle_pitch_link.STL",
+          "sha256": "24afc967dfcc867632d756dedff7aa78157c8fdb756a85a3f2a24dde5e5e1d34",
+          "bytes": 34084
+        },
+        {
+          "path": "meshes/left_ankle_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_ankle_roll_link.STL",
+          "sha256": "d27424a8eab6e4aa469bce2bdcdd349892a855913f388b7908fdac121a58b7eb",
+          "bytes": 200484
+        },
+        {
+          "path": "collision-vertices/left_ankle_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_ankle_roll_link.STL.f32",
+          "sha256": "f71cf8575a77e5eeefc3979119e11b2450c992dc38e6d2bc35ce29fa52f9d26b",
+          "bytes": 24072
+        },
+        {
+          "path": "meshes/right_hip_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_hip_yaw_link.STL",
+          "sha256": "9a88980120a954339419747e44f81662b943288bffd31bdac9b96fca9c8aaf50",
+          "bytes": 840384
+        },
+        {
+          "path": "meshes/right_hip_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_hip_pitch_link.STL",
+          "sha256": "62083be6d39df68a4899787a314664a6a4f018c6892da9d2aace0ff9d4dede51",
+          "bytes": 1264684
+        },
+        {
+          "path": "collision-vertices/right_hip_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_hip_pitch_link.STL.f32",
+          "sha256": "eeb85a22c40ac8ce21cc415842495b70766aafccb8b78a4edc46f7fed78fe8cc",
+          "bytes": 152136
+        },
+        {
+          "path": "meshes/right_hip_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_hip_roll_link.STL",
+          "sha256": "1d679aad297f168531ece085b56980c0f6c1820f9992e849ff2bbd40506c05f0",
+          "bytes": 386484
+        },
+        {
+          "path": "collision-vertices/right_hip_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_hip_roll_link.STL.f32",
+          "sha256": "25878939c79eba79f9df30090de17f72d26a845a9acae37ecff86d480a20dce2",
+          "bytes": 46272
+        },
+        {
+          "path": "meshes/right_knee_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_knee_link.STL",
+          "sha256": "3da90b2f6ff1d5df395ab4cd6955fd29bc2d713107c0e05405c983f0c6ac8689",
+          "bytes": 212384
+        },
+        {
+          "path": "meshes/right_ankle_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_ankle_pitch_link.STL",
+          "sha256": "24afc967dfcc867632d756dedff7aa78157c8fdb756a85a3f2a24dde5e5e1d34",
+          "bytes": 34084
+        },
+        {
+          "path": "meshes/right_ankle_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_ankle_roll_link.STL",
+          "sha256": "d27424a8eab6e4aa469bce2bdcdd349892a855913f388b7908fdac121a58b7eb",
+          "bytes": 200484
+        },
+        {
+          "path": "collision-vertices/right_ankle_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_ankle_roll_link.STL.f32",
+          "sha256": "f71cf8575a77e5eeefc3979119e11b2450c992dc38e6d2bc35ce29fa52f9d26b",
+          "bytes": 24072
+        },
+        {
+          "path": "meshes/torso_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/torso_link.STL",
+          "sha256": "cff9af548d3997aa44167864115ad0564e6e4f8f42dbcad114f1c88029faf0e2",
+          "bytes": 2122084
+        },
+        {
+          "path": "collision-vertices/torso_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/torso_link.STL.f32",
+          "sha256": "9fb0fa0893fec4d7af1320998f3c776985fe2163e5197a620c8d1156f9328818",
+          "bytes": 254184
+        },
+        {
+          "path": "meshes/left_shoulder_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_shoulder_pitch_link.STL",
+          "sha256": "c4193b4640d0c1812d91806547a2473f111e6af9f4bb036fcfd98dedace4d755",
+          "bytes": 1968984
+        },
+        {
+          "path": "collision-vertices/left_shoulder_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_shoulder_pitch_link.STL.f32",
+          "sha256": "715bf5ad9af7cd4913dbc29b470e6ee0e8be933ce638df32cc2e07b8ee0457bc",
+          "bytes": 236172
+        },
+        {
+          "path": "meshes/left_shoulder_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_shoulder_roll_link.STL",
+          "sha256": "598d50298bbf041202ace731e5dc892e3ef179cb1068cb95861161cf63db6f1b",
+          "bytes": 1993784
+        },
+        {
+          "path": "collision-vertices/left_shoulder_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_shoulder_roll_link.STL.f32",
+          "sha256": "5fc67cf2b9370d53c1d4291e3881894d8ad662a0f21752c08ba7d267169ce13d",
+          "bytes": 239580
+        },
+        {
+          "path": "meshes/left_shoulder_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_shoulder_yaw_link.STL",
+          "sha256": "3e760b25bd805395132adeffb7916ad43b07e4e5caaf3a7f732987e19dd9d767",
+          "bytes": 2137684
+        },
+        {
+          "path": "collision-vertices/left_shoulder_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_shoulder_yaw_link.STL.f32",
+          "sha256": "748297710133931ec0ff6bc8f8e8bdf3ce0b3ef082cc737aa655977e63e8c759",
+          "bytes": 254556
+        },
+        {
+          "path": "meshes/left_elbow_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_elbow_link.STL",
+          "sha256": "e4b22883f24bff1f2f6c259dd4ff44b8e00504e2b2dc6b2993021cc7985d81f3",
+          "bytes": 1287684
+        },
+        {
+          "path": "collision-vertices/left_elbow_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_elbow_link.STL.f32",
+          "sha256": "dc91c6764b10c58b760ecc2bf2914bc4669b4b8839d5bac088b81e33f84edffd",
+          "bytes": 152520
+        },
+        {
+          "path": "meshes/left_wrist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_wrist_roll_link.STL",
+          "sha256": "a9e5f7c5214f584a91543d0ddfac50331ac8d6316c133140cd1d2397ae23ec50",
+          "bytes": 1243084
+        },
+        {
+          "path": "collision-vertices/left_wrist_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_wrist_roll_link.STL.f32",
+          "sha256": "2cfd9020a2f16d95a5e8efe1876bbf9db20e442aa8ea1c1b8a1ba161512e173c",
+          "bytes": 149256
+        },
+        {
+          "path": "meshes/left_wrist_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/left_wrist_pitch_link.STL",
+          "sha256": "b7bb3eaf1213e27d3ee7d4193a0f0974823ae61c821ff1ec34459d65b7e39583",
+          "bytes": 630184
+        },
+        {
+          "path": "collision-vertices/left_wrist_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/left_wrist_pitch_link.STL.f32",
+          "sha256": "6dbb5a4ab35ee376d7f39b7085ffc7de4d7ac1027caa0911fa01bb2e6b909bd5",
+          "bytes": 75852
+        },
+        {
+          "path": "meshes/wrist_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/wrist_yaw_link.STL",
+          "sha256": "a8bf30a2ab2358e0b023de02436d1ab94de959a169c88a2cf0e4bfaacde7c7b3",
+          "bytes": 53284
+        },
+        {
+          "path": "meshes/right_shoulder_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_shoulder_pitch_link.STL",
+          "sha256": "e3c2e433a8f8706217e68d677cc62b0c7f605ce43d516713be94a285a0124cdc",
+          "bytes": 1966084
+        },
+        {
+          "path": "collision-vertices/right_shoulder_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_shoulder_pitch_link.STL.f32",
+          "sha256": "4a4a35c92bf4f709517b9d82db8a12d84f4e4ed474deef780b035db1c5a7e2c3",
+          "bytes": 235824
+        },
+        {
+          "path": "meshes/right_shoulder_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_shoulder_roll_link.STL",
+          "sha256": "5cd93c255c14f16b6265131c5beaa015fc3e00a6cf80041a0be44d3ec55b8d9c",
+          "bytes": 2015084
+        },
+        {
+          "path": "collision-vertices/right_shoulder_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_shoulder_roll_link.STL.f32",
+          "sha256": "f787be77d5168548856e8d4c02936d027db98e356cf1a5851cd3bf4c947ed69e",
+          "bytes": 242100
+        },
+        {
+          "path": "meshes/right_shoulder_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_shoulder_yaw_link.STL",
+          "sha256": "547b3c72bfbded71c974c34d128b93b491c36a3af780afff6c3a3684277688cb",
+          "bytes": 2158684
+        },
+        {
+          "path": "collision-vertices/right_shoulder_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_shoulder_yaw_link.STL.f32",
+          "sha256": "553aff6c6ff8544b2300d86357020b55b40421d8eb496b5cc7a369b8bff1250d",
+          "bytes": 257088
+        },
+        {
+          "path": "meshes/right_elbow_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_elbow_link.STL",
+          "sha256": "92a70241128492294eeb26189697335d11a3535c361c461bafb6a190dda6e4a0",
+          "bytes": 1286984
+        },
+        {
+          "path": "collision-vertices/right_elbow_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_elbow_link.STL.f32",
+          "sha256": "eb0bed8fdb34758d93c5d4c0077f87b62700478e17f64ba543b2f3d169ee6a8e",
+          "bytes": 152436
+        },
+        {
+          "path": "meshes/right_wrist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_wrist_roll_link.STL",
+          "sha256": "d06e2e62f80ceef841a88055da884fade9235f21b66e272fc51331367a5ea174",
+          "bytes": 1242984
+        },
+        {
+          "path": "collision-vertices/right_wrist_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_wrist_roll_link.STL.f32",
+          "sha256": "38ea3385b7feb953d3130c7901fa04e53e139654ca95fb9604bf5f5f7e9eb713",
+          "bytes": 149244
+        },
+        {
+          "path": "meshes/right_wrist_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/right_wrist_pitch_link.STL",
+          "sha256": "11624373f44c3ac8fcccd09abbb2f5eb9490413a41fb0a9f3de71a01509c05ec",
+          "bytes": 630184
+        },
+        {
+          "path": "collision-vertices/right_wrist_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/right_wrist_pitch_link.STL.f32",
+          "sha256": "529b9fe26cdc2fd30e8e4a90193658d765ebcff2b87a3f133a5e7f25a3bbf2d6",
+          "bytes": 75876
+        },
+        {
+          "path": "meshes/logo_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/logo_link.STL",
+          "sha256": "ef9635c847ca7cd61aeaed86ad599935b648fb6f8688867c0448917b1811511b",
+          "bytes": 145484
+        },
+        {
+          "path": "meshes/L_hand_base_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/L_hand_base_link.STL",
+          "sha256": "33ab4e97801bd5421903a78f5977a44e477ae8653eaf32358d35633e465411e0",
+          "bytes": 1448084
+        },
+        {
+          "path": "collision-vertices/L_hand_base_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/L_hand_base_link.STL.f32",
+          "sha256": "11149ed311da5490246f13704beddba04566ea8925478dda14db6d17877bf8bb",
+          "bytes": 172920
+        },
+        {
+          "path": "meshes/link11_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link11_L.STL",
+          "sha256": "d87cb704d80de840555d0a393117d32f9bd5e91425e0458363e0a799aa4e5339",
+          "bytes": 46584
+        },
+        {
+          "path": "collision-vertices/link11_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link11_L.STL.f32",
+          "sha256": "bb97c1fa0ca4149fb54770b62555f9552c8a0eb49112a19e513508a4b0fefe49",
+          "bytes": 5460
+        },
+        {
+          "path": "meshes/link12_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link12_L.STL",
+          "sha256": "9f35b78a9cab1007ac8b73023a5862ed055d33951b5742f9a783997d38e99551",
+          "bytes": 917284
+        },
+        {
+          "path": "collision-vertices/link12_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link12_L.STL.f32",
+          "sha256": "58f0d56fc553327845a2e6f5a632eda9fb15369e3b89136a706236a5f07c57c0",
+          "bytes": 109824
+        },
+        {
+          "path": "meshes/link13_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link13_L.STL",
+          "sha256": "7e93b55f2ae73fe0f62cd27e81d8a4620211068cb1c9b25e6414e802a37541ee",
+          "bytes": 488584
+        },
+        {
+          "path": "collision-vertices/link13_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link13_L.STL.f32",
+          "sha256": "0e2ea92c93156ae82cad80a7fc1f5c34c066349f88bf8900ef0bc5d8b128bd54",
+          "bytes": 58476
+        },
+        {
+          "path": "meshes/link14_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link14_L.STL",
+          "sha256": "b677bcdcddcd90ff4b005f83daa9e50eb4003d5e67ea4eeefbf857718716c164",
+          "bytes": 155184
+        },
+        {
+          "path": "collision-vertices/link14_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link14_L.STL.f32",
+          "sha256": "32ee3c8fa2b1f1e8f15df8e3e595e9c9d19a2e9ebd72616100c4fbb1886172da",
+          "bytes": 18540
+        },
+        {
+          "path": "meshes/link15_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link15_L.STL",
+          "sha256": "8c601e7aa8e1c91310a75190dfb6b95a8dc981b707e5f104f9ca9ecbea118b34",
+          "bytes": 407184
+        },
+        {
+          "path": "collision-vertices/link15_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link15_L.STL.f32",
+          "sha256": "fe833a61f264812a7cc294712ca99505f93a883a5ab0f7f2206eae02820dafea",
+          "bytes": 48660
+        },
+        {
+          "path": "meshes/link16_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link16_L.STL",
+          "sha256": "7d8508c65db44e2349f37e8ab4c057d204a40093d4733897ae5b51075b00f5e9",
+          "bytes": 329384
+        },
+        {
+          "path": "collision-vertices/link16_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link16_L.STL.f32",
+          "sha256": "e5ae4dcdd785194ea6b1954666ca894d9efb4f2e38336d990f7cbca44f9cd6fa",
+          "bytes": 39444
+        },
+        {
+          "path": "meshes/link17_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link17_L.STL",
+          "sha256": "ca2a68fed635eca290b234fbdc649779036ba5bac753addcb7ce6a086ad95949",
+          "bytes": 407184
+        },
+        {
+          "path": "collision-vertices/link17_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link17_L.STL.f32",
+          "sha256": "16dd5057e0c49f6e6551741a591fbfe270229012597ed11618f7bf076449eb5b",
+          "bytes": 48660
+        },
+        {
+          "path": "meshes/link18_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link18_L.STL",
+          "sha256": "9425aea7ebbf6d1dfb2eb0714fb44dfaea6b6a81c71d6e96c8d3950f636dfa62",
+          "bytes": 182684
+        },
+        {
+          "path": "collision-vertices/link18_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link18_L.STL.f32",
+          "sha256": "d4eab64a75df30c65751e4d1ed972d16ed8d882e6ac665e92244364ba5e32a97",
+          "bytes": 21840
+        },
+        {
+          "path": "meshes/link19_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link19_L.STL",
+          "sha256": "cbb256a70c17e21c995df66807f0755dc136d0312df245112d6d4bfcd29c43a4",
+          "bytes": 407184
+        },
+        {
+          "path": "collision-vertices/link19_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link19_L.STL.f32",
+          "sha256": "0ad799a3209f93ed3ef67e828af7ced0268b817a964c3b2e987fd51d8c29da04",
+          "bytes": 48660
+        },
+        {
+          "path": "meshes/link20_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link20_L.STL",
+          "sha256": "e9145af7a515bce4c1c06d16b5be8900ec3f8375fc8e34d371315ce76f600877",
+          "bytes": 329484
+        },
+        {
+          "path": "collision-vertices/link20_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link20_L.STL.f32",
+          "sha256": "6fdadf00348a92dc89c8c9bdfdf7a10b95180b285b5839d85b694618d6d3789e",
+          "bytes": 39456
+        },
+        {
+          "path": "meshes/link21_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link21_L.STL",
+          "sha256": "180ab4ac01dab60407d0b33819883eb0ec869e4d4f349f786972135c7114fc0d",
+          "bytes": 407184
+        },
+        {
+          "path": "collision-vertices/link21_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link21_L.STL.f32",
+          "sha256": "505766384da1fc6c3d2588bf6a46628ba349faa5b9b010b79aa59590bab288e6",
+          "bytes": 48660
+        },
+        {
+          "path": "meshes/link22_L.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link22_L.STL",
+          "sha256": "5e64ea976ecf08c46e8cb80a5dd56ee3e8c5f36a0573ab3c69160d9337f941e1",
+          "bytes": 413384
+        },
+        {
+          "path": "collision-vertices/link22_L.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link22_L.STL.f32",
+          "sha256": "12c505a5ef6e1f3cc9e6af2616803ea4e3678c121cdb69823e9b5a3075f16a98",
+          "bytes": 49764
+        },
+        {
+          "path": "meshes/R_hand_base_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/R_hand_base_link.STL",
+          "sha256": "b4d84504242a99fa915c4ed5195ce4724c67cb94d9217cd4c254cfb5937ecf5c",
+          "bytes": 1472384
+        },
+        {
+          "path": "collision-vertices/R_hand_base_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/R_hand_base_link.STL.f32",
+          "sha256": "da7a7d9b94724df4bb5131c40378481bff21038588fabaa1cba58ef5058eb9a6",
+          "bytes": 175740
+        },
+        {
+          "path": "meshes/link11_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link11_R.STL",
+          "sha256": "b49b6463f801f0402bac9c65bb989c4097f6d2c1fa1597ba560aedd640561778",
+          "bytes": 46884
+        },
+        {
+          "path": "collision-vertices/link11_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link11_R.STL.f32",
+          "sha256": "7e192f044821aa06fb1151b5d7a4d5068476421448de090c1f3f7df9ed996163",
+          "bytes": 5496
+        },
+        {
+          "path": "meshes/link12_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link12_R.STL",
+          "sha256": "347212bdb22d80fb364dd889de934d6fbb935e38d1f24c682caed84f7b6ea8cb",
+          "bytes": 921984
+        },
+        {
+          "path": "collision-vertices/link12_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link12_R.STL.f32",
+          "sha256": "9c1d12b8c5b06a1930c6de2648994e788b1eef7caf65d50a6ecd95a008459035",
+          "bytes": 110388
+        },
+        {
+          "path": "meshes/link13_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link13_R.STL",
+          "sha256": "c157dfe5b666efb1c3d51342e56f5caad2fc350930ac21ee1e02d956c1034ca3",
+          "bytes": 483284
+        },
+        {
+          "path": "collision-vertices/link13_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link13_R.STL.f32",
+          "sha256": "759b4c980e96136555580a31ee3476b5af8dd8bc6a031466897e277738273088",
+          "bytes": 57840
+        },
+        {
+          "path": "meshes/link14_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link14_R.STL",
+          "sha256": "564aa8c3d2ff0e51b75736a8b01b4c309c7098582a424ea1391ccb75125519d8",
+          "bytes": 155584
+        },
+        {
+          "path": "collision-vertices/link14_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link14_R.STL.f32",
+          "sha256": "1fea6919929d0c165eead58e608e2db3abf9b099f12db76bcb3c6ceb6f114a74",
+          "bytes": 18588
+        },
+        {
+          "path": "meshes/link15_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link15_R.STL",
+          "sha256": "09c120f7fb7761aa97d89240cd8cb8e30c40ee60093cbb8b1c2e13a68a8e3845",
+          "bytes": 411884
+        },
+        {
+          "path": "collision-vertices/link15_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link15_R.STL.f32",
+          "sha256": "3be39b71aa139bb53c30b65fa68c9cb4b46e969273da0c2bde4a1d0d0a89565e",
+          "bytes": 49224
+        },
+        {
+          "path": "meshes/link16_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link16_R.STL",
+          "sha256": "6942ada1189cdf442124c6b8935f3e3a3ae310092a3a1414fdeb0bd6d23578bb",
+          "bytes": 335484
+        },
+        {
+          "path": "collision-vertices/link16_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link16_R.STL.f32",
+          "sha256": "132d1a8f05db58f553f84de84d7add375ab378b05e0aacdb35ad305f9149e9d0",
+          "bytes": 40176
+        },
+        {
+          "path": "meshes/link17_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link17_R.STL",
+          "sha256": "36fc62c609800ce6d4521ae6f3c4c9b8a732be28654f32f04893696c17e6930c",
+          "bytes": 411884
+        },
+        {
+          "path": "collision-vertices/link17_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link17_R.STL.f32",
+          "sha256": "9821a7bef5322689cc847646045d5a3593ff165ea7584b184306556592f62f03",
+          "bytes": 49224
+        },
+        {
+          "path": "meshes/link18_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link18_R.STL",
+          "sha256": "9711fac7df0c09a372e1529f74b9d506d37abf3ebc3241d976ad45e5ee7e2d69",
+          "bytes": 182984
+        },
+        {
+          "path": "collision-vertices/link18_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link18_R.STL.f32",
+          "sha256": "1db2ca89c34bbf94a67514be69e1fbafe9904d240a04adbc2b39fb8e1d412c3e",
+          "bytes": 21876
+        },
+        {
+          "path": "meshes/link19_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link19_R.STL",
+          "sha256": "46619bd6a887615d7dfe850d39a6f5d8f8c5ecfa9429c567338f3a659a5d4d75",
+          "bytes": 411884
+        },
+        {
+          "path": "collision-vertices/link19_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link19_R.STL.f32",
+          "sha256": "82b93f5e41a19d1ca93ec0e0b5461798f1670dae25bfe4df2555e3b556115ef0",
+          "bytes": 49224
+        },
+        {
+          "path": "meshes/link20_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link20_R.STL",
+          "sha256": "a517debff6b924c22ae0f87dbb6aac199a1f130c7fef353a7d659e365f30b1f4",
+          "bytes": 334784
+        },
+        {
+          "path": "collision-vertices/link20_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link20_R.STL.f32",
+          "sha256": "bd368b55c2a15c7a8fc13a3483a0300bf16b5865d58abda96b355050b8de35d1",
+          "bytes": 40092
+        },
+        {
+          "path": "meshes/link21_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link21_R.STL",
+          "sha256": "ed0a29d2376e8874f724bc2c20384eeec93d8268e59bb8c45628335f7ab6742e",
+          "bytes": 411884
+        },
+        {
+          "path": "collision-vertices/link21_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link21_R.STL.f32",
+          "sha256": "7755642f5a8b904401466e26b5856917d231ffb9e37aad3bbfcf28cff989b1fe",
+          "bytes": 49224
+        },
+        {
+          "path": "meshes/link22_R.STL",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/meshes/link22_R.STL",
+          "sha256": "1aa3fb46f689251ee38f5262b71364c680f70d1ad1dd9c6f1cae8c098b0e8422",
+          "bytes": 416484
+        },
+        {
+          "path": "collision-vertices/link22_R.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/collision-vertices/link22_R.STL.f32",
+          "sha256": "55cec3125eb1fc585a40411d3ee8e2a09c85321098535c34d48394738375edde",
+          "bytes": 49944
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "/simulators/assets/physical-models/unitree_h1_2/LICENSE.txt",
+          "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+          "bytes": 1558
+        }
+      ],
+      "availability": "source-description-ready",
+      "sourceMissing": [],
+      "runtimes": {
+        "mujoco": "source-description-ready",
+        "bullet": "blocked-mimic-constraints"
+      },
+      "tasks": {
+        "transport": "controller-and-task-validation-required",
+        "pickup": "controller-and-task-validation-required"
+      },
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied."
+      ],
+      "audit": {
+        "cadgenVersion": "0.7.5",
+        "urdfValidation": "passed-with-source-warnings",
+        "massKg": 67.36758730000003,
+        "links": 58,
+        "movingJoints": 51,
+        "mimicJoints": 12
+      }
+    },
+    {
+      "id": "unitree_h2",
+      "name": "Unitree H2",
+      "variant": "H2.urdf, 31 moving joints; open-chain description (not H2_loop)",
+      "sourceVersion": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "sourceUrl": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/h2_description/H2.urdf",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "/simulators/assets/physical-models/unitree_h2/LICENSE.txt",
+      "manifestUrl": "/simulators/assets/physical-models/unitree_h2/manifest.json",
+      "urdfUrl": "/simulators/assets/physical-models/unitree_h2/model.urdf",
+      "mjcfUrl": null,
+      "assets": [
+        {
+          "path": "model.urdf",
+          "url": "/simulators/assets/physical-models/unitree_h2/model.urdf",
+          "sha256": "ecd8423b947d7b01e3d362876e3e0c66ee9d78e03bc709c504900eee422d2571",
+          "bytes": 33955
+        },
+        {
+          "path": "meshes/pelvis.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/pelvis.stl",
+          "sha256": "1f2a2e99ce060eb1a25efcbadfdd4424347f58e6d954e023dcfcb05d87c55a4e",
+          "bytes": 689984
+        },
+        {
+          "path": "collision-vertices/pelvis.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/pelvis.stl.f32",
+          "sha256": "825c28adb1b09bba9664762a3db1a3d6095f73a564f8d32682901ddffff3c46e",
+          "bytes": 82884
+        },
+        {
+          "path": "meshes/left_hip_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_hip_pitch_link.stl",
+          "sha256": "d1bccf3c881baf960ff75c17d570f9a5871ebbf1f8935f4d8873677533d6d3ec",
+          "bytes": 1269084
+        },
+        {
+          "path": "meshes/left_hip_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_hip_roll_link.stl",
+          "sha256": "32c8554cee739281bee25da955f61dcf4fb828c4deeee94b963403c512875265",
+          "bytes": 204384
+        },
+        {
+          "path": "meshes/left_hip_yaw_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_hip_yaw_link.stl",
+          "sha256": "1222ef2aed7b276e05a86b588d92df934c7feac537ae2491243db2d32fd9aac6",
+          "bytes": 300884
+        },
+        {
+          "path": "collision-vertices/left_hip_yaw_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_hip_yaw_link.stl.f32",
+          "sha256": "ca13e0e338234090c015f04f5cf6bc86af5667253b69211e1be93a4a9fa3761b",
+          "bytes": 36252
+        },
+        {
+          "path": "meshes/left_knee_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_knee_link.stl",
+          "sha256": "f24801b1dde9fd004b2f2178ef65318364a48daede96ab95c8ea2d979a642219",
+          "bytes": 698284
+        },
+        {
+          "path": "meshes/left_ankle_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_ankle_roll_link.stl",
+          "sha256": "65e35f53cf85e55c0c61a6b10e7c2e6e4c3a46b18bf9ce6dffa520ec1e4e5b66",
+          "bytes": 12384
+        },
+        {
+          "path": "meshes/left_ankle_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_ankle_pitch_link.stl",
+          "sha256": "0b15f8fcbfaece06fbbf16684a96d8a31914ab870c55b292ac18203d7c6c7a62",
+          "bytes": 319184
+        },
+        {
+          "path": "collision-vertices/left_ankle_pitch_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_ankle_pitch_link.stl.f32",
+          "sha256": "4825ad04d25aec1db445cd3ebd0d24f65e7d8520a9dd7f04f4dd840f19bf82b4",
+          "bytes": 38268
+        },
+        {
+          "path": "meshes/right_hip_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_hip_pitch_link.stl",
+          "sha256": "33de10c25bee624038bf31bccb41aa84bfea0cd6bca5fcd5dfee8fa84eb0eab1",
+          "bytes": 1278984
+        },
+        {
+          "path": "meshes/right_hip_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_hip_roll_link.stl",
+          "sha256": "a1bc4cf4a5c2ad261af93c29972dce9bd8a1818c78fea513dec46d25b729b9fc",
+          "bytes": 203784
+        },
+        {
+          "path": "meshes/right_hip_yaw_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_hip_yaw_link.stl",
+          "sha256": "9095a160b6c5ba60a8460439f748764baee08bf85ef9d05c0bdc14b7a1c66437",
+          "bytes": 297484
+        },
+        {
+          "path": "collision-vertices/right_hip_yaw_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_hip_yaw_link.stl.f32",
+          "sha256": "ccb07f65b0e1f30905056809889057df756bd49f53a2160e18f61503a0513997",
+          "bytes": 35832
+        },
+        {
+          "path": "meshes/right_knee_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_knee_link.stl",
+          "sha256": "4db181250da6aaec995b4eda88a3729c5144128704c3d949fa9cb5a56f437b1b",
+          "bytes": 700884
+        },
+        {
+          "path": "meshes/right_ankle_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_ankle_roll_link.stl",
+          "sha256": "27cbf682efac52262a35867ce39c969a56e87e00395a7f29ca4840149cf0a96a",
+          "bytes": 12384
+        },
+        {
+          "path": "meshes/right_ankle_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_ankle_pitch_link.stl",
+          "sha256": "6270e30af526c306e4a1006f7ad9a70fe010ffa8451c9630ff98527a5bdce2d1",
+          "bytes": 317784
+        },
+        {
+          "path": "collision-vertices/right_ankle_pitch_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_ankle_pitch_link.stl.f32",
+          "sha256": "e84c8167f0a6682f89a95a7cff86f11079cb7694f1cf61b66c0a707eb87816c6",
+          "bytes": 38100
+        },
+        {
+          "path": "meshes/waist_yaw_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/waist_yaw_link.stl",
+          "sha256": "385f8caecd05d046aabd3cd4721e2d23a27f190646a247f71c8d0c19114456a2",
+          "bytes": 20684
+        },
+        {
+          "path": "meshes/waist_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/waist_roll_link.stl",
+          "sha256": "e229c2617f2c1ed26d29b44bc45cfe9622cfd0dcb6974f1896e4a21941706c7c",
+          "bytes": 13084
+        },
+        {
+          "path": "meshes/torso_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/torso_link.stl",
+          "sha256": "0f0c12bddbe2e29df43f38fbaeb3a65c08d43123fbb62379a1cc58e9c6df47b5",
+          "bytes": 526884
+        },
+        {
+          "path": "collision-vertices/torso_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/torso_link.stl.f32",
+          "sha256": "415ece13f57e981931873e57cf172b96eef19599a6181a47136311f52151aab3",
+          "bytes": 59772
+        },
+        {
+          "path": "meshes/head_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/head_pitch_link.stl",
+          "sha256": "209fd2e1d91b088a75571513628688c5423e3e5ea7c92c750ddae4225c8aac53",
+          "bytes": 216484
+        },
+        {
+          "path": "meshes/head_yaw_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/head_yaw_link.stl",
+          "sha256": "02482147dd11cf6f4f36cd599e4beff78b6d3be65aa799cda410d85a646189ac",
+          "bytes": 766684
+        },
+        {
+          "path": "collision-vertices/head_yaw_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/head_yaw_link.stl.f32",
+          "sha256": "69dc59f3ae8e22591376e3021c5becb53344b0f7d4ed63cf2c992cc7b381b18d",
+          "bytes": 92016
+        },
+        {
+          "path": "meshes/left_shoulder_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_shoulder_pitch_link.stl",
+          "sha256": "7d10e524f5124b8dd37d8b9b61f2ae9342f0605bdc87ba49c6953c2863fa32c9",
+          "bytes": 271484
+        },
+        {
+          "path": "collision-vertices/left_shoulder_pitch_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_pitch_link.stl.f32",
+          "sha256": "b79bbbb7b97fb461f34feb7a0d4586167d245e75614835b0dfc16b315565c31b",
+          "bytes": 32592
+        },
+        {
+          "path": "meshes/left_shoulder_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_shoulder_roll_link.stl",
+          "sha256": "cc86323ffe6477cacc6f6ee2a7e000940432e47ba53d3514716f3539f8c83208",
+          "bytes": 307184
+        },
+        {
+          "path": "collision-vertices/left_shoulder_roll_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_roll_link.stl.f32",
+          "sha256": "6acf410b8283e6e4815cf37f79007f1e2f884240d8930784e4c3fc2a6de64f02",
+          "bytes": 36852
+        },
+        {
+          "path": "meshes/left_shoulder_yaw_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_shoulder_yaw_link.stl",
+          "sha256": "253bde468b2156e13a0172436ab0327001d08b2a7872b729426e2f4a6f70183f",
+          "bytes": 286484
+        },
+        {
+          "path": "collision-vertices/left_shoulder_yaw_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_yaw_link.stl.f32",
+          "sha256": "a5e0dd2b825e5403e29d47ddc49e79bb693e36d41212f00a91ad37276160b24f",
+          "bytes": 34416
+        },
+        {
+          "path": "meshes/left_elbow_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_elbow_link.stl",
+          "sha256": "3da8b8c0a387fd91911a3fb3dda3ce6a0c56903490d9e08b4536216066211b5f",
+          "bytes": 472684
+        },
+        {
+          "path": "collision-vertices/left_elbow_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_elbow_link.stl.f32",
+          "sha256": "64bee84db161876b1e8f8405a702a8a5c8692984bf8742af72c2f213cbe147d5",
+          "bytes": 56832
+        },
+        {
+          "path": "meshes/left_wrist_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_wrist_roll_link.stl",
+          "sha256": "7fed0dde408dd63bec1a5a13721173e66e4a063b68850a2ab7701719da6bec62",
+          "bytes": 206684
+        },
+        {
+          "path": "meshes/left_wrist_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_wrist_pitch_link.stl",
+          "sha256": "6ae7cbf9941e3507546c2d568d0bac32b93eaaafaa83117371f5c7363172bcb3",
+          "bytes": 35084
+        },
+        {
+          "path": "meshes/left_wrist_yaw_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_wrist_yaw_link.stl",
+          "sha256": "c8fc77bf0b8617f9e8405c4a1006280b1605a3b3a130b45428d4be8531d75005",
+          "bytes": 147984
+        },
+        {
+          "path": "collision-vertices/left_wrist_yaw_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_wrist_yaw_link.stl.f32",
+          "sha256": "30bf402b149423e0d3780c71f8e93dc5f2dae4f8e7b9acfe07adc455cf4f695b",
+          "bytes": 17748
+        },
+        {
+          "path": "meshes/left_hand_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_hand_link.stl",
+          "sha256": "b326d6cbdeb2ca202feb193b3103f8194fc594e6177e7d1a73791bcea39d4c47",
+          "bytes": 753684
+        },
+        {
+          "path": "collision-vertices/left_hand_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_hand_link.stl.f32",
+          "sha256": "2cfc017d3d02bbed9318d9cf5f1d76eded43b84fa407e3397e9520298e5e175e",
+          "bytes": 90552
+        },
+        {
+          "path": "meshes/right_shoulder_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_shoulder_pitch_link.stl",
+          "sha256": "e2b725c2592250811135c05004bb5ec6356b357fdf45781cb2affc7e61499cfb",
+          "bytes": 271684
+        },
+        {
+          "path": "collision-vertices/right_shoulder_pitch_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_pitch_link.stl.f32",
+          "sha256": "2bb4de0dba379c273f57c7682ed8f078cd14264a4b2f1a8114cb5c8d7c9c47d6",
+          "bytes": 32616
+        },
+        {
+          "path": "meshes/right_shoulder_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_shoulder_roll_link.stl",
+          "sha256": "be48510290d600d0656cd6055d2a6c58d94665e2f8210fb39ebed8cfdcf0abed",
+          "bytes": 306984
+        },
+        {
+          "path": "collision-vertices/right_shoulder_roll_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_roll_link.stl.f32",
+          "sha256": "b26d7a3fcb54a3c58cd696978c9535055acfd9f564b3e6c532ae957ce4c509b8",
+          "bytes": 36828
+        },
+        {
+          "path": "meshes/right_shoulder_yaw_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_shoulder_yaw_link.stl",
+          "sha256": "78b6403fc846c6f64cd6740ec3432f1933635724f988313fdf848063e261c73d",
+          "bytes": 284684
+        },
+        {
+          "path": "collision-vertices/right_shoulder_yaw_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_yaw_link.stl.f32",
+          "sha256": "ad34d39b4ceda0a8448a5c2c00b566556674b918981774d9b0ff9ec5d805bb8f",
+          "bytes": 34200
+        },
+        {
+          "path": "meshes/right_elbow_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_elbow_link.stl",
+          "sha256": "421fdb043f2775038c72e692a598f96840f1bd2b898ce19b35e240fe5617abc4",
+          "bytes": 477684
+        },
+        {
+          "path": "collision-vertices/right_elbow_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_elbow_link.stl.f32",
+          "sha256": "157957d1d206702334b36ed0d62ee7f2b0cf7bc9fc90ba474cdfbb015b1f11b1",
+          "bytes": 57444
+        },
+        {
+          "path": "meshes/right_wrist_roll_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_wrist_roll_link.stl",
+          "sha256": "545475c0f7377661a9c67a983f4017985578e805045d2d7b42df8d37c5641d7d",
+          "bytes": 206584
+        },
+        {
+          "path": "meshes/right_wrist_pitch_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_wrist_pitch_link.stl",
+          "sha256": "216abd2755c2288dd408afb1b59867cdac3e22ef7a5ee111b54f456b38b25074",
+          "bytes": 35084
+        },
+        {
+          "path": "meshes/right_wrist_yaw_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_wrist_yaw_link.stl",
+          "sha256": "c13910f88609dd2b801c1398150ceb6c82f65ca308bc8e2878f19ea9a3dabda5",
+          "bytes": 147284
+        },
+        {
+          "path": "collision-vertices/right_wrist_yaw_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_wrist_yaw_link.stl.f32",
+          "sha256": "b1548bd8433f2a5f9d7725a198e87fca590f2786899569a3e0e9fbca5d09d10f",
+          "bytes": 17664
+        },
+        {
+          "path": "meshes/right_hand_link.stl",
+          "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_hand_link.stl",
+          "sha256": "8e5d75d26f970b05148436d21973cfe29cc1bc335783cd6e5104d6170bd8a139",
+          "bytes": 754384
+        },
+        {
+          "path": "collision-vertices/right_hand_link.stl.f32",
+          "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_hand_link.stl.f32",
+          "sha256": "ec43de2b575158a5b970210495b80b3c3379390d088c772a3254b9909a7295c5",
+          "bytes": 90636
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "/simulators/assets/physical-models/unitree_h2/LICENSE.txt",
+          "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+          "bytes": 1558
+        }
+      ],
+      "availability": "source-description-ready",
+      "sourceMissing": [],
+      "runtimes": {
+        "mujoco": "source-description-ready",
+        "bullet": "source-description-ready"
+      },
+      "tasks": {
+        "transport": "controller-and-task-validation-required",
+        "pickup": "controller-and-task-validation-required"
+      },
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied.",
+        "H2.urdf is the 31-joint open-chain description; it is not the separate H2_loop closed-linkage model."
+      ],
+      "audit": {
+        "cadgenVersion": "0.7.5",
+        "urdfValidation": "passed-with-source-warnings",
+        "massKg": 75.58745629999999,
+        "links": 37,
+        "movingJoints": 31,
+        "mimicJoints": 0
+      }
+    },
+    {
+      "id": "limx_oli",
+      "name": "LimX Oli",
+      "variant": "53 moving joints, dexterous-hand HU_D04_01 URDF",
+      "sourceVersion": "cfbacf6a8bf0e52f7fac98dcd34eedac0b9e9d30",
+      "sourceUrl": "https://github.com/limxdynamics/humanoid-description/blob/cfbacf6a8bf0e52f7fac98dcd34eedac0b9e9d30/HU_D04_description/urdf/HU_D04_01_with_hand.urdf",
+      "license": "Apache-2.0",
+      "manifestUrl": null,
+      "urdfUrl": null,
+      "mjcfUrl": null,
+      "assets": [],
+      "availability": "blocked",
+      "sourceMissing": [
+        "Matching URDF has only two collision shapes; body and hand collision geometry is absent."
+      ],
+      "runtimes": {
+        "mujoco": "blocked-source-gaps",
+        "bullet": "blocked-source-gaps"
+      },
+      "tasks": {
+        "transport": "blocked",
+        "pickup": "blocked"
+      },
+      "limitations": [
+        "Original source and assets were inspected; missing values are not replaced with engine guesses.",
+        "Source files are retained in the private audit output, not bundled for a non-executable runtime."
+      ]
+    },
+    {
+      "id": "bxi_elf2",
+      "name": "BXI Elf2",
+      "variant": "25 moving joints, elf2_dof25 URDF",
+      "sourceVersion": "a190d0f428b30ab92fa578f60085003691e3053d",
+      "sourceUrl": "https://github.com/bxirobotics/robot_models/blob/a190d0f428b30ab92fa578f60085003691e3053d/elf2_dof25/urdf/elf2_dof25.urdf",
+      "license": "Apache-2.0",
+      "licenseUrl": "/simulators/assets/physical-models/bxi_elf2/LICENSE.txt",
+      "manifestUrl": "/simulators/assets/physical-models/bxi_elf2/manifest.json",
+      "urdfUrl": "/simulators/assets/physical-models/bxi_elf2/model.urdf",
+      "mjcfUrl": null,
+      "assets": [
+        {
+          "path": "model.urdf",
+          "url": "/simulators/assets/physical-models/bxi_elf2/model.urdf",
+          "sha256": "d7a04ca245b606bba8c11dbe726aaeeaa692924663e7d135eefb3f3af9fb8bb9",
+          "bytes": 32470
+        },
+        {
+          "path": "meshes/base_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/base_link.STL",
+          "sha256": "b0fe448a378a128a1fa4891dede5f95c37b0bc4ee870b3ac58f121d02b2fb646",
+          "bytes": 2691584
+        },
+        {
+          "path": "collision-vertices/base_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/base_link.STL.f32",
+          "sha256": "8f29cd4ecd848f84df343111df255a332701e4ec23536fcc52212833dac2a037",
+          "bytes": 322872
+        },
+        {
+          "path": "meshes/l_hip_z_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_hip_z_link.STL",
+          "sha256": "dd7016f5a36b5338cb4475f43f736e4bbd3f98607089029c067bf8c9643e6e14",
+          "bytes": 1166484
+        },
+        {
+          "path": "collision-vertices/l_hip_z_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_z_link.STL.f32",
+          "sha256": "6c0b9899718c4e6fc501532545ddacefc710c6143fbdcb5bc0a8e9c322101c1c",
+          "bytes": 136560
+        },
+        {
+          "path": "meshes/l_hip_x_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_hip_x_link.STL",
+          "sha256": "59fe33dfb8fe4c791aae698a09b70e7a1e7ff60c1b421858a3f994912ea0f33f",
+          "bytes": 4093034
+        },
+        {
+          "path": "collision-vertices/l_hip_x_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_x_link.STL.f32",
+          "sha256": "85988955c1e6c79558ec114e14d2b6d22962d005163ad873af0963fb990d3cf4",
+          "bytes": 487632
+        },
+        {
+          "path": "meshes/l_hip_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_hip_y_link.STL",
+          "sha256": "28d4f6227e432bda4660ea25c63376a77b86cb36b60bf845f6d1a21d315179b4",
+          "bytes": 7848334
+        },
+        {
+          "path": "collision-vertices/l_hip_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_y_link.STL.f32",
+          "sha256": "484c50c86e6d7060afdae1ff343bec18544723896546f4767c8d0cbab4879d0d",
+          "bytes": 946428
+        },
+        {
+          "path": "meshes/l_knee_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_knee_y_link.STL",
+          "sha256": "2efed7e360ca1912da80aae63b47201dfd57e4b5acf72a379ecf612a21a2bfa5",
+          "bytes": 704784
+        },
+        {
+          "path": "collision-vertices/l_knee_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_knee_y_link.STL.f32",
+          "sha256": "ab78f597753b7f089c12cd03903c0aae373c036b18fe391e208db80e85091dbf",
+          "bytes": 84060
+        },
+        {
+          "path": "meshes/l_ankle_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_ankle_y_link.STL",
+          "sha256": "c777ea9b2b0299959013bc78766c5930d9ef35d6177c385893852e09036b0796",
+          "bytes": 30084
+        },
+        {
+          "path": "collision-vertices/l_ankle_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_ankle_y_link.STL.f32",
+          "sha256": "5ecfc80b02350c157f547f5d358394f27c692ae76e01abde21991f5abcc29bb3",
+          "bytes": 3648
+        },
+        {
+          "path": "meshes/l_ankle_x_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_ankle_x_link.STL",
+          "sha256": "2ba34de24c67165051a7d38094e40356e74855217a7f1382e69488d3d82281d0",
+          "bytes": 217084
+        },
+        {
+          "path": "collision-vertices/l_ankle_x_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_ankle_x_link.STL.f32",
+          "sha256": "94e6b5033d6e2f43e041ce284aa21866517b456c7d9ce1a26477d9d28d90fb6e",
+          "bytes": 26160
+        },
+        {
+          "path": "meshes/r_hip_z_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_hip_z_link.STL",
+          "sha256": "7edc0cb35039a01a3c25086dd4e1c9e3abad3c82491c093f517babd98951a088",
+          "bytes": 1166184
+        },
+        {
+          "path": "collision-vertices/r_hip_z_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_z_link.STL.f32",
+          "sha256": "de17d89b1e1010b31c2a231d65394d5153418bc61b9f6b9fe1ef6a27edf9a71d",
+          "bytes": 136524
+        },
+        {
+          "path": "meshes/r_hip_x_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_hip_x_link.STL",
+          "sha256": "00dcbd8a98f11fdd8cf9b18af38a9dc4bcca7b88f5525396f5a12d2b47e3273c",
+          "bytes": 4279234
+        },
+        {
+          "path": "collision-vertices/r_hip_x_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_x_link.STL.f32",
+          "sha256": "65ddd0dad3706970708563bd3994c658c9886cf8e0c61fe0f6aff1e04a682eb1",
+          "bytes": 509556
+        },
+        {
+          "path": "meshes/r_hip_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_hip_y_link.STL",
+          "sha256": "bf4a744416e65d9be365b9bbedc22f9497b78d95deb2f03f8024318e9f13c092",
+          "bytes": 7724884
+        },
+        {
+          "path": "collision-vertices/r_hip_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_y_link.STL.f32",
+          "sha256": "dd8f4f126131e3d8bd93e4ab8f271bcb9114e34f6673a5627c1408e95d44d9ee",
+          "bytes": 922596
+        },
+        {
+          "path": "meshes/r_knee_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_knee_y_link.STL",
+          "sha256": "ee4f8d8141d16818443ecee0842814133d33fa4f5f3c9e77d59f038c70985cc0",
+          "bytes": 703484
+        },
+        {
+          "path": "collision-vertices/r_knee_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_knee_y_link.STL.f32",
+          "sha256": "ae7357ccf8582c6b7a845abd1bd1d79562763da472bce417e2e04fba022ac737",
+          "bytes": 83880
+        },
+        {
+          "path": "meshes/r_ankle_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_ankle_y_link.STL",
+          "sha256": "72474b64dc942759ffb9b6b69e1cdb2e451182d4b4b175a6b50a48f87daaf367",
+          "bytes": 30084
+        },
+        {
+          "path": "collision-vertices/r_ankle_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_ankle_y_link.STL.f32",
+          "sha256": "2741134956c8879f5c0281a59d4dbad30bba3fa752d9d24e961a792ae797c684",
+          "bytes": 3648
+        },
+        {
+          "path": "meshes/r_ankle_x_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_ankle_x_link.STL",
+          "sha256": "2ba34de24c67165051a7d38094e40356e74855217a7f1382e69488d3d82281d0",
+          "bytes": 217084
+        },
+        {
+          "path": "collision-vertices/r_ankle_x_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_ankle_x_link.STL.f32",
+          "sha256": "94e6b5033d6e2f43e041ce284aa21866517b456c7d9ce1a26477d9d28d90fb6e",
+          "bytes": 26160
+        },
+        {
+          "path": "meshes/waist_z_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/waist_z_link.STL",
+          "sha256": "3d1f25587fa8987559da506ba198b13905bbfd576c83265b2d612164ff9a030d",
+          "bytes": 71984
+        },
+        {
+          "path": "collision-vertices/waist_z_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_z_link.STL.f32",
+          "sha256": "d018656e9aa6494581f9d95744155dde24e81b04759777fb166ca8e770e29856",
+          "bytes": 8652
+        },
+        {
+          "path": "meshes/waist_x_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/waist_x_link.STL",
+          "sha256": "b7458bfbeba6100e7d29518181f311fc4d4f33d76b3f28c65c53c1a0f622c9ad",
+          "bytes": 34284
+        },
+        {
+          "path": "collision-vertices/waist_x_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_x_link.STL.f32",
+          "sha256": "f803defb47d7e1f49d90d9179ac62e922d3558d24a42b6de337fff411b89e072",
+          "bytes": 4224
+        },
+        {
+          "path": "meshes/waist_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/waist_y_link.STL",
+          "sha256": "4c246319833e01430a929d6e500f268958d54dc69a14afebe074bdf4f118d03f",
+          "bytes": 5635784
+        },
+        {
+          "path": "collision-vertices/waist_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_y_link.STL.f32",
+          "sha256": "ae4a2057b78fefff3ed5f6f06d93704ba860e3a8f57d2a9c7f7006c04e68fdbc",
+          "bytes": 679140
+        },
+        {
+          "path": "meshes/l_shld_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_shld_y_link.STL",
+          "sha256": "e90561482145616a083fbb176f9a0ea5324f377a2e6882aaaaf6bbc24ef8e690",
+          "bytes": 3129184
+        },
+        {
+          "path": "collision-vertices/l_shld_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_y_link.STL.f32",
+          "sha256": "646c01638633818bb4d1e194cd0f91c7b090c6ff0e6f641ed63ff6dadcf8a272",
+          "bytes": 378780
+        },
+        {
+          "path": "meshes/l_shld_x_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_shld_x_link.STL",
+          "sha256": "431dfa750306f13298d0571e53d041fad4b579792d3a6a7b40bc5eb2a7570d3a",
+          "bytes": 5971034
+        },
+        {
+          "path": "collision-vertices/l_shld_x_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_x_link.STL.f32",
+          "sha256": "3910570468330b59a3fefe9c673324778df5cedbccd32317ca202be033fc5ec5",
+          "bytes": 714060
+        },
+        {
+          "path": "meshes/l_shld_z_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_shld_z_link.STL",
+          "sha256": "98fa7c426714196a374fc0cbbe3ee09dc3c38bae1211030d176f4dddc9c10234",
+          "bytes": 3281984
+        },
+        {
+          "path": "collision-vertices/l_shld_z_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_z_link.STL.f32",
+          "sha256": "72b0859e61700f2d46fc8480052647e2e1c46747084b88555cb6410b33978c24",
+          "bytes": 396720
+        },
+        {
+          "path": "meshes/l_elb_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_elb_y_link.STL",
+          "sha256": "2e5f9b03af5f7e2b6f2dc55b841e70ed190e2131cced18fe1dbef7b4063a3968",
+          "bytes": 5983734
+        },
+        {
+          "path": "collision-vertices/l_elb_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_elb_y_link.STL.f32",
+          "sha256": "b7103552c7eaf4d8e59494c5ab2324070a030ad1f760a696ac4ea89ab072b84a",
+          "bytes": 715740
+        },
+        {
+          "path": "meshes/l_elb_z_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_elb_z_link.STL",
+          "sha256": "aa105d705ec8238b76eee26b75e40fa05173648ab3e82b521e975a5ebdbe1b7a",
+          "bytes": 391984
+        },
+        {
+          "path": "collision-vertices/l_elb_z_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_elb_z_link.STL.f32",
+          "sha256": "8a07348e47a593b4ab9753a4709249bf5d9fb28c4a2302d2318bb0a4092bc19b",
+          "bytes": 46608
+        },
+        {
+          "path": "meshes/r_shld_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_shld_y_link.STL",
+          "sha256": "120835e7adc33d4c32ef913f38850a628d67c7af3c73f20b1ee3c54bc0f64920",
+          "bytes": 3129184
+        },
+        {
+          "path": "collision-vertices/r_shld_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_y_link.STL.f32",
+          "sha256": "c29018f5cb73be8f97e428229d91e6cc81ce84a5377150280b145a2803d780bf",
+          "bytes": 378780
+        },
+        {
+          "path": "meshes/r_shld_x_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_shld_x_link.STL",
+          "sha256": "4299979e03a452e8f98d593ebf112bbd0ad56a6e221244ca66a72d56596b9482",
+          "bytes": 5971034
+        },
+        {
+          "path": "collision-vertices/r_shld_x_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_x_link.STL.f32",
+          "sha256": "59b952791512793cb7ffc39f5e48362ab11cdcbfdae98dfe96a3d75732f4a189",
+          "bytes": 714060
+        },
+        {
+          "path": "meshes/r_shld_z_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_shld_z_link.STL",
+          "sha256": "569836137b94ee5183e97fa84675f1b45ed5e71367398f2c58411873bd02ddb0",
+          "bytes": 3281984
+        },
+        {
+          "path": "collision-vertices/r_shld_z_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_z_link.STL.f32",
+          "sha256": "c59c0e0a4bcd8efc09fe947a2e63593afe97f03338d11fe11a002f6e1ab20e4f",
+          "bytes": 396720
+        },
+        {
+          "path": "meshes/r_elb_y_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_elb_y_link.STL",
+          "sha256": "851bd31f3310c01ed1f1cdd02a51dba66c7a6d66ea69d142697a101c08448e09",
+          "bytes": 5983734
+        },
+        {
+          "path": "collision-vertices/r_elb_y_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_elb_y_link.STL.f32",
+          "sha256": "e905941ef4dbadfe2642872815264ef53fc177dc471f4bb3f0269383f10eb0b3",
+          "bytes": 715740
+        },
+        {
+          "path": "meshes/r_elb_z_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_elb_z_link.STL",
+          "sha256": "3b453c96cfde8fd6c21577488b6a540a2118d8cb846b800e9c34ee366acbc89c",
+          "bytes": 391984
+        },
+        {
+          "path": "collision-vertices/r_elb_z_link.STL.f32",
+          "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_elb_z_link.STL.f32",
+          "sha256": "33c07b48e5a1d9548e4f3c940e1024eb1d0941d473e602b695c45ba023008d02",
+          "bytes": 46608
+        },
+        {
+          "path": "meshes/logo_link.STL",
+          "url": "/simulators/assets/physical-models/bxi_elf2/meshes/logo_link.STL",
+          "sha256": "02c39100f676a63fb0ad67a47222b194009f9f8e4cc02a4381096dfc6fb9d4af",
+          "bytes": 27284
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "/simulators/assets/physical-models/bxi_elf2/LICENSE.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        }
+      ],
+      "availability": "source-description-ready",
+      "sourceMissing": [],
+      "runtimes": {
+        "mujoco": "source-description-ready",
+        "bullet": "source-description-ready"
+      },
+      "tasks": {
+        "transport": "controller-and-task-validation-required",
+        "pickup": "controller-and-task-validation-required"
+      },
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied."
+      ],
+      "audit": {
+        "cadgenVersion": "0.7.5",
+        "urdfValidation": "passed",
+        "massKg": 31.373916359999996,
+        "links": 27,
+        "movingJoints": 25,
+        "mimicJoints": 0
+      }
+    },
+    {
+      "id": "unitree_r1",
+      "name": "Unitree R1",
+      "variant": "26 moving joints, R1.urdf configuration",
+      "sourceVersion": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "sourceUrl": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/r1_description/R1.urdf",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "/simulators/assets/physical-models/unitree_r1/LICENSE.txt",
+      "manifestUrl": "/simulators/assets/physical-models/unitree_r1/manifest.json",
+      "urdfUrl": "/simulators/assets/physical-models/unitree_r1/model.urdf",
+      "mjcfUrl": null,
+      "assets": [
+        {
+          "path": "model.urdf",
+          "url": "/simulators/assets/physical-models/unitree_r1/model.urdf",
+          "sha256": "bbbb069452b16f8a1e1cace210324741ab635cefe3eb173b2425985df4e14b0b",
+          "bytes": 39185
+        },
+        {
+          "path": "meshes/pelvis_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/pelvis_link.STL",
+          "sha256": "c20eb309093e04b9d791af29f94f053c1244540faf80c42543ce8d6b3cfe5ce4",
+          "bytes": 1911634
+        },
+        {
+          "path": "collision-vertices/pelvis_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/pelvis_link.STL.f32",
+          "sha256": "2b480ee52d51f2642e3b1dd11e97898d4eda8db85b2c004ca6b09e897c1b4535",
+          "bytes": 225684
+        },
+        {
+          "path": "meshes/left_hip_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_hip_pitch_link.STL",
+          "sha256": "aca407817f49c1d164c85e025bd1e02f607ba9a3a5834ce6b6473b65e37c189b",
+          "bytes": 538084
+        },
+        {
+          "path": "collision-vertices/left_hip_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_hip_pitch_link.STL.f32",
+          "sha256": "d358b96cb238680ab417a1dee998d7e8e02f99884a281268a159b694b87a175f",
+          "bytes": 64632
+        },
+        {
+          "path": "meshes/left_hip_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_hip_roll_link.STL",
+          "sha256": "c0c625fc25d02b2f49f29a519e07c0c48ca6f9060a301b2147b78cb072bfda08",
+          "bytes": 496584
+        },
+        {
+          "path": "collision-vertices/left_hip_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_hip_roll_link.STL.f32",
+          "sha256": "b1c6e5267da6c9d57bcf88f9d672ce8c603583448d70d37abf69c1fe2366dc78",
+          "bytes": 59508
+        },
+        {
+          "path": "meshes/left_hip_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_hip_yaw_link.STL",
+          "sha256": "d6970cba1e65ede3e2ae3998b699c740486c2854bf07d352b5ab1c6e808f8779",
+          "bytes": 873084
+        },
+        {
+          "path": "collision-vertices/left_hip_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_hip_yaw_link.STL.f32",
+          "sha256": "d0341004b8ad086742d4a46df52172525da6b18957c3b66ca3b8a6f934b37886",
+          "bytes": 105852
+        },
+        {
+          "path": "meshes/left_knee_collision.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_knee_collision.STL",
+          "sha256": "d5449378faf3e943da5f1a3aae6b903cfb58df6fe067dcc2548e6369924b9a3d",
+          "bytes": 63284
+        },
+        {
+          "path": "collision-vertices/left_knee_collision.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_knee_collision.STL.f32",
+          "sha256": "e40890014bfcca2883dc93cf91fc76d1f6cf6abd7925a9648f165faf975c9baa",
+          "bytes": 7608
+        },
+        {
+          "path": "meshes/left_knee_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_knee_link.STL",
+          "sha256": "b8eea93f92b8a12b7f09568ff06bbb7b4cf6ab8910486b3a136ac47cdb478772",
+          "bytes": 898684
+        },
+        {
+          "path": "meshes/left_ankle_A_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_ankle_A_link.STL",
+          "sha256": "aca5329c86ccfd139a3a2c7c77f8ef4a31358475e86fa7b9b4527897da0be23e",
+          "bytes": 31384
+        },
+        {
+          "path": "collision-vertices/left_ankle_A_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_ankle_A_link.STL.f32",
+          "sha256": "45dd5278d6ff0e28ebd79c1aa207f2262ea52c4133b2afcc4b9df87a4be2809f",
+          "bytes": 3780
+        },
+        {
+          "path": "meshes/left_ankle_A_rod_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_ankle_A_rod_link.STL",
+          "sha256": "0a6f89503b949a655bd2d736c87e4cc1ec1e5f940777cee72b085039e9f99efa",
+          "bytes": 110984
+        },
+        {
+          "path": "meshes/left_ankle_B_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_ankle_B_link.STL",
+          "sha256": "3dd3e50515c1cef76646ea7a30896c58259e0abc9a1ae6d0dde332522bb0c101",
+          "bytes": 31384
+        },
+        {
+          "path": "collision-vertices/left_ankle_B_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_ankle_B_link.STL.f32",
+          "sha256": "c7407b722a054595585bd1e64b2e5d7219b3034347c92642a324157ec78bd33b",
+          "bytes": 3780
+        },
+        {
+          "path": "meshes/left_ankle_B_rod_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_ankle_B_rod_link.STL",
+          "sha256": "511e359ef558e0375b95f87729f80d2a45ba36060a95247d6da6af789df82a6f",
+          "bytes": 110984
+        },
+        {
+          "path": "meshes/left_ankle_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_ankle_pitch_link.STL",
+          "sha256": "221ef28b0b402d054f9649a1f382aeadc75e831b5e6b4623a89376b5a97e8107",
+          "bytes": 30084
+        },
+        {
+          "path": "meshes/left_ankle_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_ankle_roll_link.STL",
+          "sha256": "907b910d2a43befe0cfe9990bd457e1f7759c121210aa60cc8ed2a373900dcb5",
+          "bytes": 876084
+        },
+        {
+          "path": "collision-vertices/left_ankle_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_ankle_roll_link.STL.f32",
+          "sha256": "7f473451468c50c4ac360960a21aefff66a69e4f7765a0fbfecc2cd80adb02e0",
+          "bytes": 105168
+        },
+        {
+          "path": "meshes/left_ankle_constraint_A_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_ankle_constraint_A_link.STL",
+          "sha256": "1ed55730009b9ace5df8eb6a1bf07006617eb8d201851b6fa7ae050059b902e2",
+          "bytes": 110984
+        },
+        {
+          "path": "collision-vertices/left_ankle_constraint_A_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_ankle_constraint_A_link.STL.f32",
+          "sha256": "2d64a29cb7387056d780f9d54af03afe6eaa8ec26da0eb3ebcbe9058197d1e9f",
+          "bytes": 13308
+        },
+        {
+          "path": "meshes/left_ankle_constraint_B_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_ankle_constraint_B_link.STL",
+          "sha256": "e5771eb563d0534494ef087f3cd114d155710d8770c6434962975acbf14e3f84",
+          "bytes": 110984
+        },
+        {
+          "path": "collision-vertices/left_ankle_constraint_B_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_ankle_constraint_B_link.STL.f32",
+          "sha256": "7f1e5bf2d43fc5d2a8d4e9c6eb2fcfeb4efdb70dfa9b709b0d46bb5421d723e7",
+          "bytes": 13308
+        },
+        {
+          "path": "meshes/right_hip_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_hip_pitch_link.STL",
+          "sha256": "3183192f20513bb8855cf21008739951427b009c415dbc56499c95b540c302ea",
+          "bytes": 539584
+        },
+        {
+          "path": "collision-vertices/right_hip_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_hip_pitch_link.STL.f32",
+          "sha256": "6ea10a37702a53117798a89c39cc2f93b642970fb2809d10d472b953e8c167ae",
+          "bytes": 64932
+        },
+        {
+          "path": "meshes/right_hip_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_hip_roll_link.STL",
+          "sha256": "a74ec2de69e7b6d1299c925ba3b7e8580e8e9784f5939612a3c28d1595220044",
+          "bytes": 498884
+        },
+        {
+          "path": "collision-vertices/right_hip_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_hip_roll_link.STL.f32",
+          "sha256": "983a3c3c4c3dfed22dffd9e3506142728549ca69142fcb968a09ded1f591f978",
+          "bytes": 59796
+        },
+        {
+          "path": "meshes/right_hip_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_hip_yaw_link.STL",
+          "sha256": "80b614c49b68bf6bd331fcb897cc58323896d18d7f8a4f064a69b4b882a67ffc",
+          "bytes": 864384
+        },
+        {
+          "path": "collision-vertices/right_hip_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_hip_yaw_link.STL.f32",
+          "sha256": "9bbebf86a055d1c86f839e1b537f849b4dffbd563b06c47824a81e4f4d2cdb5d",
+          "bytes": 104424
+        },
+        {
+          "path": "meshes/right_knee_collision.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_knee_collision.STL",
+          "sha256": "f52d21e39aa4cbda3543269b7a28409fab2f5664bd3ed69a5be7168dca1f6860",
+          "bytes": 63684
+        },
+        {
+          "path": "collision-vertices/right_knee_collision.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_knee_collision.STL.f32",
+          "sha256": "07247987c876ad47d7e91565353d6950461e7dd0e15dfe50217da579817387a4",
+          "bytes": 7656
+        },
+        {
+          "path": "meshes/right_knee_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_knee_link.STL",
+          "sha256": "a22b4a2cf9f3a0003a7eab579fbdf5505c3576978074582ce9b7eea5c56529f9",
+          "bytes": 899984
+        },
+        {
+          "path": "meshes/right_ankle_A_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_ankle_A_link.STL",
+          "sha256": "d58e1761fd150814c70060c3ad94b7583db156b51e7b73507dc0c4100593ab5a",
+          "bytes": 31384
+        },
+        {
+          "path": "collision-vertices/right_ankle_A_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_ankle_A_link.STL.f32",
+          "sha256": "8067eb62018604bce5c535b1322775d1ae1d99bac4dc51c7ac398ce8c24a19cb",
+          "bytes": 3780
+        },
+        {
+          "path": "meshes/right_ankle_A_rod_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_ankle_A_rod_link.STL",
+          "sha256": "ce38596dcd8755b26e84306698a2a1808581b1efa675566e6a4fab12464ad2a8",
+          "bytes": 110984
+        },
+        {
+          "path": "meshes/right_ankle_B_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_ankle_B_link.STL",
+          "sha256": "591da4c209994cae72e26fccde7673024f879b5c7626eb9758361087091d02d8",
+          "bytes": 31384
+        },
+        {
+          "path": "collision-vertices/right_ankle_B_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_ankle_B_link.STL.f32",
+          "sha256": "a63bbf391f130b52731dc78b2e07111d1e1fd03839bc15d9f83dcba6b1922a89",
+          "bytes": 3780
+        },
+        {
+          "path": "meshes/right_ankle_B_rod_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_ankle_B_rod_link.STL",
+          "sha256": "8ce875dddb0a45970b562439a8bc841bbf0f8bee5da221c2b3ebce0f67f36d23",
+          "bytes": 110984
+        },
+        {
+          "path": "meshes/right_ankle_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_ankle_pitch_link.STL",
+          "sha256": "7cb97269897f1a49f039b0571acc4f9dec045a7fc327cb123aa886a84e87e7ef",
+          "bytes": 30084
+        },
+        {
+          "path": "meshes/right_ankle_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_ankle_roll_link.STL",
+          "sha256": "6e5838218616c0a3861bdf21c84cc51d9e3c92d368fdb40f0f57e2e9e8f21b52",
+          "bytes": 874584
+        },
+        {
+          "path": "collision-vertices/right_ankle_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_ankle_roll_link.STL.f32",
+          "sha256": "b50bda0e097cf64a154a6a990c2da8a4087403e89a791458d2911d0230575614",
+          "bytes": 104988
+        },
+        {
+          "path": "meshes/right_ankle_constraint_A_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_ankle_constraint_A_link.STL",
+          "sha256": "4c17a00c09cc8d230bc1914b10a0d824fedc3fa29b21131943cf377cad31d7b4",
+          "bytes": 110984
+        },
+        {
+          "path": "collision-vertices/right_ankle_constraint_A_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_ankle_constraint_A_link.STL.f32",
+          "sha256": "eea44b191fa4d0108a5be3d58830073bb53b0243eb1aa3b968e1a6cc413d5111",
+          "bytes": 13308
+        },
+        {
+          "path": "meshes/right_ankle_constraint_B_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_ankle_constraint_B_link.STL",
+          "sha256": "1fea9992e5255199d03bfbc94d553f8a4b48b2bb4a880ba9d9301f48e17d96c4",
+          "bytes": 110984
+        },
+        {
+          "path": "collision-vertices/right_ankle_constraint_B_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_ankle_constraint_B_link.STL.f32",
+          "sha256": "ff8c41e7ace5eb7beabe6ae44e008c15ab99aed67a9821107ff5d773b53e0e91",
+          "bytes": 13308
+        },
+        {
+          "path": "meshes/imu_in_pelvis_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/imu_in_pelvis_link.STL",
+          "sha256": "18991a1994c1b024593434c025423a70f445ceb42474686a010ce02171eeb91b",
+          "bytes": 105484
+        },
+        {
+          "path": "collision-vertices/imu_in_pelvis_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/imu_in_pelvis_link.STL.f32",
+          "sha256": "b4115bfedaaeb3fb5fc45007394c73251186ede2bf14154ab8713a41c87d170d",
+          "bytes": 12984
+        },
+        {
+          "path": "meshes/waist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/waist_roll_link.STL",
+          "sha256": "543684fffebaa20a7869bec461d463ef158915c5bcd224dee1de6e4ff88ba860",
+          "bytes": 366584
+        },
+        {
+          "path": "collision-vertices/waist_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/waist_roll_link.STL.f32",
+          "sha256": "a61b4a088ea5c47d185aced27b55454d97aef298b399b21d3ba61fda1cc73bef",
+          "bytes": 45288
+        },
+        {
+          "path": "meshes/waist_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/waist_yaw_link.STL",
+          "sha256": "30871f7060d90940f47f28faebf2e16f5c368af1bec90f0a1e3f6ec94355943b",
+          "bytes": 4042784
+        },
+        {
+          "path": "collision-vertices/waist_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/waist_yaw_link.STL.f32",
+          "sha256": "d61bb2c70ca6e1cfdc6c3c021b7746a97e615a64c7fea4e8f87e12c5a25e2434",
+          "bytes": 495480
+        },
+        {
+          "path": "meshes/left_shoulder_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_shoulder_pitch_link.STL",
+          "sha256": "858948df8d89f36ef3786489e661aaa549e7a3cc510621ed03dafdbae5ee27ca",
+          "bytes": 420084
+        },
+        {
+          "path": "collision-vertices/left_shoulder_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_shoulder_pitch_link.STL.f32",
+          "sha256": "6bade76a6b4405206692fd44e1a76e0ed78e585b3fef1a096167c988ee63a686",
+          "bytes": 50388
+        },
+        {
+          "path": "meshes/left_shoulder_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_shoulder_roll_link.STL",
+          "sha256": "58e4e257b0706bda3f2e01825bef5c8b01b952d378475b021de146d9ff998d03",
+          "bytes": 542884
+        },
+        {
+          "path": "collision-vertices/left_shoulder_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_shoulder_roll_link.STL.f32",
+          "sha256": "5e0564663c30cba409b63dd7211fef2857aae85a921975e36937833fa36371fd",
+          "bytes": 65076
+        },
+        {
+          "path": "meshes/left_shoulder_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_shoulder_yaw_link.STL",
+          "sha256": "30d6374e86a6edc392300c0e2ba932b306b34080d0fae47a24bb6cf8cc78d70d",
+          "bytes": 649584
+        },
+        {
+          "path": "collision-vertices/left_shoulder_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_shoulder_yaw_link.STL.f32",
+          "sha256": "5e216c4b6d595d6464dbf9ecb0ca86dfb9caf8911a43ec41ea81197a0a027b2e",
+          "bytes": 78180
+        },
+        {
+          "path": "meshes/left_elbow_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_elbow_link.STL",
+          "sha256": "b0b5c5a6cd29ab50b43e019acf253ca85ede50ed432524fae6b1dc8cecaed0da",
+          "bytes": 373384
+        },
+        {
+          "path": "collision-vertices/left_elbow_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_elbow_link.STL.f32",
+          "sha256": "3aa895954933b0f423727aedf3b45266fe60e78b890acd1eee7f467c6a13c9e0",
+          "bytes": 45240
+        },
+        {
+          "path": "meshes/left_wrist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/left_wrist_roll_link.STL",
+          "sha256": "e07a222c29e8ac6b444998f8e60e715f706f187ffbc4e72e4053b71e7e628057",
+          "bytes": 880984
+        },
+        {
+          "path": "collision-vertices/left_wrist_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/left_wrist_roll_link.STL.f32",
+          "sha256": "2a783c65ea29b8a8c9252e608a439bb8027b85b4617381a772aa8f74b7d63b5a",
+          "bytes": 106056
+        },
+        {
+          "path": "meshes/right_shoulder_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_shoulder_pitch_link.STL",
+          "sha256": "a9a17c0fac0c99c47a3393d4bead4ae09c00770155a572b5faa60cb74ed7f145",
+          "bytes": 419584
+        },
+        {
+          "path": "collision-vertices/right_shoulder_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_shoulder_pitch_link.STL.f32",
+          "sha256": "c5e119bf73f520b227da08ccb3e6efacc7037305c63f6e6da886b7fa5981fe53",
+          "bytes": 50328
+        },
+        {
+          "path": "meshes/right_shoulder_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_shoulder_roll_link.STL",
+          "sha256": "97e41a1b567ffda5019cdefe9bfe6b0c637b589d07ccaaece5aa4e6ed2b31d15",
+          "bytes": 535034
+        },
+        {
+          "path": "collision-vertices/right_shoulder_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_shoulder_roll_link.STL.f32",
+          "sha256": "1f29a6d9cba69e7dbdcfd2813cf14fa5849d79c0b4010d21a3a87b789a6a7cca",
+          "bytes": 64452
+        },
+        {
+          "path": "meshes/right_shoulder_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_shoulder_yaw_link.STL",
+          "sha256": "23d2ce5f3dc432ec5bda3916a88b07251c41c8cfa0dce6f6f94ffb9394c57a49",
+          "bytes": 647784
+        },
+        {
+          "path": "collision-vertices/right_shoulder_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_shoulder_yaw_link.STL.f32",
+          "sha256": "8ca6496e51fe3ffbd6f7e1f5b132887c786bfc140350ae73b4eb38c8a7ba9265",
+          "bytes": 79308
+        },
+        {
+          "path": "meshes/right_elbow_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_elbow_link.STL",
+          "sha256": "87b6c05b09814dd6394e6505eb12d5e204c70e445f9566856f8fbf42859b4f8d",
+          "bytes": 360884
+        },
+        {
+          "path": "collision-vertices/right_elbow_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_elbow_link.STL.f32",
+          "sha256": "2e0b6b527788896a3b464d25199821377a38f82a190c2cb0f7ae87e04d43f2ae",
+          "bytes": 43836
+        },
+        {
+          "path": "meshes/right_wrist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/right_wrist_roll_link.STL",
+          "sha256": "1e2a25fb75935db59d841f23b5a90b7a0970fbb8d5ce282690d9a3bdda430a68",
+          "bytes": 881784
+        },
+        {
+          "path": "collision-vertices/right_wrist_roll_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/right_wrist_roll_link.STL.f32",
+          "sha256": "a68cbf3897a0c52fa240515da6c2c8dd13b3cdc4a0c751731a5176d4f55817fc",
+          "bytes": 106104
+        },
+        {
+          "path": "meshes/head_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/head_pitch_link.STL",
+          "sha256": "4033f7accde03fd5324087e050b23f02b7c647b8414ab086b19a455693c1770e",
+          "bytes": 279084
+        },
+        {
+          "path": "collision-vertices/head_pitch_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/head_pitch_link.STL.f32",
+          "sha256": "8452e6c55f04cff410150aa6d5c1f8d8d1e5b73e708bd77a809680563c7aa96e",
+          "bytes": 33396
+        },
+        {
+          "path": "meshes/head_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/head_yaw_link.STL",
+          "sha256": "d70fcb32515ab1296c44b05273f606f8b3cf5a6b95a2bb44dd4d0c58b05c82f1",
+          "bytes": 1122384
+        },
+        {
+          "path": "collision-vertices/head_yaw_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/head_yaw_link.STL.f32",
+          "sha256": "ff7e16d4486562e4d0fc1f910e094338f973e2c2af0fbaa7489cec97d3eddd66",
+          "bytes": 140592
+        },
+        {
+          "path": "meshes/camera_link.STL",
+          "url": "/simulators/assets/physical-models/unitree_r1/meshes/camera_link.STL",
+          "sha256": "550936e40e965c79a1efe66db8a872a861da222a8c785ced10fb1f9d5d2a148f",
+          "bytes": 16384
+        },
+        {
+          "path": "collision-vertices/camera_link.STL.f32",
+          "url": "/simulators/assets/physical-models/unitree_r1/collision-vertices/camera_link.STL.f32",
+          "sha256": "df14a4afc27faadf69b1ff1f3151aa9cc64c04781b6eb6b539fd11d62fe205a1",
+          "bytes": 2244
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "/simulators/assets/physical-models/unitree_r1/LICENSE.txt",
+          "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+          "bytes": 1558
+        }
+      ],
+      "availability": "source-description-ready",
+      "sourceMissing": [],
+      "runtimes": {
+        "mujoco": "source-description-ready",
+        "bullet": "source-description-ready"
+      },
+      "tasks": {
+        "transport": "controller-and-task-validation-required",
+        "pickup": "controller-and-task-validation-required"
+      },
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied.",
+        "Parallel ankle rods are fixed in the selected URDF; this is the manufacturer's serial description, not an independently validated closed-loop transmission model."
+      ],
+      "audit": {
+        "cadgenVersion": "0.7.5",
+        "urdfValidation": "passed-with-source-warnings",
+        "massKg": 29.13788877000001,
+        "links": 41,
+        "movingJoints": 26,
+        "mimicJoints": 0
+      }
+    },
+    {
+      "id": "ergocub_sn003",
+      "name": "IIT ergoCub SN003",
+      "variant": "ergoCubSN003 model.urdf, 57 moving joints; exact serial number configuration",
+      "sourceVersion": "5cb3c36b480f32833b7df599bd5547ebbeabcd37",
+      "sourceUrl": "https://github.com/icub-tech-iit/ergocub-software/blob/5cb3c36b480f32833b7df599bd5547ebbeabcd37/urdf/ergoCub/robots/ergoCubSN003/model.urdf",
+      "license": "BSD-3-Clause",
+      "licenseUrl": "/simulators/assets/physical-models/ergocub_sn003/LICENSE.txt",
+      "manifestUrl": "/simulators/assets/physical-models/ergocub_sn003/manifest.json",
+      "urdfUrl": "/simulators/assets/physical-models/ergocub_sn003/model.urdf",
+      "mjcfUrl": null,
+      "assets": [
+        {
+          "path": "model.urdf",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/model.urdf",
+          "sha256": "e203d7f37e02d104fa983f9013083590812a550f3ded3c42ba21b7e6b3c0acf4",
+          "bytes": 179237
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_root_link.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_root_link.stl",
+          "sha256": "8956d5333d0866c88330eb609f3706a37e940e349815c2df64545873cf816922",
+          "bytes": 73084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_root_link.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_root_link.stl.f32",
+          "sha256": "c3be9cab4e98bb8d81b865e8cb6bbd18938550ad660788058e1f326607009bb7",
+          "bytes": 8616
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hip_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hip_1.stl",
+          "sha256": "0e2f994fbe9509bbeb29dd04934934254f9464e491b3ac7f0f0ca0e8fd1453fd",
+          "bytes": 11284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hip_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hip_1.stl.f32",
+          "sha256": "18b373d1e1bb18c3b0905646a7098eee33f62608a235ca25e18e383440583e00",
+          "bytes": 1368
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hip_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hip_1.stl",
+          "sha256": "c22e6d7c605aea19a24e5037047dfd0fd4b9c8342e75839255b5babf5dcdfba4",
+          "bytes": 58484
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hip_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hip_1.stl.f32",
+          "sha256": "5d3ebf7a1cf012876befe124e62b3147a0ab43b4eab169b6e7e1e92da9020b6f",
+          "bytes": 7020
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_torso_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_torso_1.stl",
+          "sha256": "63c5974ac8614d038d6de00c7647172be71a5c5f6fd19338fc3fad0269c442bd",
+          "bytes": 11184
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_torso_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_torso_1.stl.f32",
+          "sha256": "58ce723c0f5912353cb9f4ac6b4d87f0597759e4c1fa8057d1c330a16ce7e486",
+          "bytes": 1356
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-2_torso_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-2_torso_2.stl",
+          "sha256": "04cd72effc3f5085bad7757d7854ebf629ab3a0efa737291fc80fa39ad1adc2f",
+          "bytes": 48584
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-2_torso_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-2_torso_2.stl.f32",
+          "sha256": "9d7fbc871f5c61730302b0921ab0cc3d82aeec02e4f30ce3d2b1210ba7f01dbf",
+          "bytes": 5832
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-3_chest_wo_neck.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-3_chest_wo_neck.stl",
+          "sha256": "6abd1ea486915dd3c2d45bde0065e2a12a48e926805560f8679d1917c474ffe7",
+          "bytes": 30184
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-3_chest_wo_neck.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-3_chest_wo_neck.stl.f32",
+          "sha256": "2699ef7b76aa502b1a5321a4a37a0f87dfb88df958f1d05c9403b4d3ee59b5fe",
+          "bytes": 3636
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_shoulder_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_shoulder_1.stl",
+          "sha256": "c09cad161a280c491f94321b1a9dd4885c25d4f02b7b77cc04c45ee82413a848",
+          "bytes": 4684
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_shoulder_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_shoulder_1.stl.f32",
+          "sha256": "cf618e6466e6db3f1e094889c3810909e58342892b730864213c59f173385a9f",
+          "bytes": 576
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_shoulder_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_shoulder_1.stl",
+          "sha256": "c6233f30bdae59c9d30206618618077db1a6ba567d48dab92c76a6962a2e3094",
+          "bytes": 4984
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_shoulder_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_shoulder_1.stl.f32",
+          "sha256": "a114ccbdfcfb51e4c5c36091693dce179a15e8927430bc1f533b3a2ec13c0b67",
+          "bytes": 612
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-3_head_neck_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-3_head_neck_1.stl",
+          "sha256": "a0abd81956834ca9b900009ebe295e5fa0c324b30fbfa37b5905f9c0f15fff4a",
+          "bytes": 54184
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-3_head_neck_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-3_head_neck_1.stl.f32",
+          "sha256": "f02997d2bc71ed01edb81846f8c8c36d09198509e6339daaf3e64ae3984d400a",
+          "bytes": 6432
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-3_head_neck_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-3_head_neck_2.stl",
+          "sha256": "6779c565716efab8e21f9a4b85d89f27661770d173e5d1129e13167168083950",
+          "bytes": 295084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-3_head_neck_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-3_head_neck_2.stl.f32",
+          "sha256": "5cd8ae66cfb7a99a6075247fa7b51d2bb4782542dfecf26f2228c28d075e6b60",
+          "bytes": 34884
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-3_head_neck_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-3_head_neck_3.stl",
+          "sha256": "67c07db113be190747a88540dfa43f0ca0fb6e6f673f6de564fb70ea4f3099fb",
+          "bytes": 49084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-3_head_neck_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-3_head_neck_3.stl.f32",
+          "sha256": "912708fc20f83fa84a6e45a05ea4c4316b08cbc35a0f5a01a2fbd9a3c516f81e",
+          "bytes": 5904
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_head.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_head.stl",
+          "sha256": "b8e5243c7010d3c7c2df70220a852af277d91a2968b1ffd7c79a561d2587e4e6",
+          "bytes": 207184
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_head.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_head.stl.f32",
+          "sha256": "57e1c8662daad329ec647b9d1571e26c6d18d052868112bbb9c46b447bb62ef5",
+          "bytes": 24636
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_realsense.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_realsense.stl",
+          "sha256": "15b8bb7802f051d7914367c32b74366f9056658d11482351af818fcc6eb4a33c",
+          "bytes": 9284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_realsense.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_realsense.stl.f32",
+          "sha256": "9411255024f224bd5e844eb36394bf0aadb8cb9ce3eee7239516b9354a8ae9c3",
+          "bytes": 1128
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_shoulder_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_shoulder_2.stl",
+          "sha256": "c2faf9a8040d21f774538f1b11b6467ffad61eade82e0dc312bea1ed37ff7fee",
+          "bytes": 3284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_shoulder_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_shoulder_2.stl.f32",
+          "sha256": "a318a7fa9e94c2026e43466426adc781d6b8148db5fc9b59d972c28dc4d16b47",
+          "bytes": 408
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_shoulder_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_shoulder_3.stl",
+          "sha256": "33346f341502b4f77ba1ae44aabf9e33521a6c6a5a166ffbd23c5f9f0fbd25a3",
+          "bytes": 3284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_shoulder_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_shoulder_3.stl.f32",
+          "sha256": "4b19d74d460dfa35dbf09c6cb3bb63a533a8df1085c7e61097717e8a0baefad9",
+          "bytes": 408
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_upperarm.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_upperarm.stl",
+          "sha256": "8c1673a77429a9ed6fe1ac6e259cda47bf50a0c6ed6072aad0e0e3764c3d0717",
+          "bytes": 7084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_upperarm.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_upperarm.stl.f32",
+          "sha256": "9ab39ff38892c80c42524ee3b173a5a96cdee698e2ab606b7fe36958083c1e85",
+          "bytes": 864
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_forearm.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_forearm.stl",
+          "sha256": "31a42970ff5bb361e36bfb749cb2e7c964d8f0c5c9b608b6c9ec33c9ebd6a1bd",
+          "bytes": 256084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_forearm.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_forearm.stl.f32",
+          "sha256": "28b222ced6b97a61e50268cefee8d6090a8186473dcd2e24737009220ba58562",
+          "bytes": 30684
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_wrist_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_wrist_1.stl",
+          "sha256": "366968f47e156a69300a9613152dc3b5f451debb302bde8a0a7aff0196e97b29",
+          "bytes": 84284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_wrist_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_wrist_1.stl.f32",
+          "sha256": "9c897c881436739ed6f0a4aaf3f9939ca55e3142c30a7dca7b5987d6ea97d396",
+          "bytes": 10080
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_wrist_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_wrist_2.stl",
+          "sha256": "23f8951ddd6353281bb37a05ae36abdab113e7b4c43da57ab6d7caf22531ffb2",
+          "bytes": 8184
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_wrist_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_wrist_2.stl.f32",
+          "sha256": "1cc1f5eca52b8f60d249b2b2a286810d5be9dd0ecc74944ceed427bfa50cba10",
+          "bytes": 996
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_palm.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_palm.stl",
+          "sha256": "c9a974a161d2cb48eda97a5a13182531364d7e33794dbeaa133a635982b0d303",
+          "bytes": 49884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_palm.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_palm.stl.f32",
+          "sha256": "47cbc1c2c3d814d762c21e71a9df59ac4f4c131ae958ef0dc1384f676e992533",
+          "bytes": 5916
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_index_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_index_1.stl",
+          "sha256": "3dbe0e3e4371ca8bd9a565c80cd03b4ea42d4ba333ca7c494edfa898db1e2856",
+          "bytes": 22484
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_index_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_index_1.stl.f32",
+          "sha256": "6850bd1edc3b4112e1512147fd58932e2d3fee207e63da67c4877a221ae4e584",
+          "bytes": 2712
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_middle_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_middle_1.stl",
+          "sha256": "da7004c0f5dc69b073e62bc63cf8a96bcef47985c9c01d0fd1a53bc8198d45b8",
+          "bytes": 15884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_middle_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_middle_1.stl.f32",
+          "sha256": "b35e92f57bc7aacca774fcf1146b67d3621313f3d15768ea74756e30e7487827",
+          "bytes": 1920
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_pinkie_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_pinkie_1.stl",
+          "sha256": "e216eb34002d8a2d2a91441008f9de9aa5d0711f618a858ca244d9dc74338da1",
+          "bytes": 15084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_pinkie_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_pinkie_1.stl.f32",
+          "sha256": "8bcc0f345c6ebbaee931d1179d84fa605c17a1ba6bbec849a94a5b3d490c780e",
+          "bytes": 1824
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_ring_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_ring_1.stl",
+          "sha256": "be7b05b573e88baaebfae74feb379661c7a3facc5da65218326bd5436f8ce974",
+          "bytes": 15084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_ring_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_ring_1.stl.f32",
+          "sha256": "7b93174301d2ba05f688aa0a59bf697b87bfc7cecc1e728df249ace02d1bf81f",
+          "bytes": 1824
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_thumb_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_thumb_1.stl",
+          "sha256": "d4b3a8b1859d57e3cd77d41683e5afd0a4509763119c35a263eca066aaaac93a",
+          "bytes": 12084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_thumb_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_thumb_1.stl.f32",
+          "sha256": "a1d236170faa5f73ac84db63a454b025ee9874bf1113a24eb75719276f652da6",
+          "bytes": 1464
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_thumb_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_thumb_2.stl",
+          "sha256": "1f618ae50f1d51bc1aa0f76f51962d6778dbec9e89e69d2fc4900ae96a496658",
+          "bytes": 14884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_thumb_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_thumb_2.stl.f32",
+          "sha256": "ec21620745b054ae4ef5d1034ab2412be4ff7281491645e6a05dd5cb7c155fb9",
+          "bytes": 1800
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_thumb_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_thumb_3.stl",
+          "sha256": "b3ac5ebbc970a8cca4451ec63f45914e18e5646506e5e6483003983b814bc97f",
+          "bytes": 15884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_thumb_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_thumb_3.stl.f32",
+          "sha256": "c2a634e3a5f5f18b1ec0a04491807885b56fa1a1da1ae836622b6de88dca6c94",
+          "bytes": 1920
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_ring_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_ring_2.stl",
+          "sha256": "fdfc66635db7836ad44a1b44651060c7ea799db473eb25bf54245d52f702c080",
+          "bytes": 12884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_ring_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_ring_2.stl.f32",
+          "sha256": "eb76c6a595503b2af5970e22871e62e5cf8c7b479facd14b1a41f6ed74a75ca8",
+          "bytes": 1560
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_pinkie_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_pinkie_2.stl",
+          "sha256": "3961b86fe0b0d0f03736e731fa9cfc0a79bb490f290431f52bea0090dcf0eede",
+          "bytes": 12684
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_pinkie_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_pinkie_2.stl.f32",
+          "sha256": "ce4bfda4c22d4d3a8eb0275e80b40c08865194c55bb8f79c3c4ecec02530a114",
+          "bytes": 1536
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_middle_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_middle_2.stl",
+          "sha256": "44b3c43055e7bcf0f7ae3a77be268f42478f4064debd383a75ef23bdaac1b0d4",
+          "bytes": 13484
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_middle_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_middle_2.stl.f32",
+          "sha256": "f2357d6146f4f4ca1fcea8a608074d254657b958ee997b9d589a883bb3628ec0",
+          "bytes": 1632
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_index_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_index_2.stl",
+          "sha256": "a8f5909e931dce82b52f4d66caead5b6075fb17e2c3b7159377b6b376e5ab5a7",
+          "bytes": 16284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_index_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_index_2.stl.f32",
+          "sha256": "727352ce6932143195d17ed41947670d6c028720769018a743937fe11485ee92",
+          "bytes": 1956
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hand_index_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hand_index_3.stl",
+          "sha256": "402c308bb8281619725139c14fd5f56c1b0ee8dfacc50bb648126e7340d0c62e",
+          "bytes": 12684
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hand_index_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hand_index_3.stl.f32",
+          "sha256": "2094923891094bc57a17d0a254406acb37c5eede2650bfddd3ddd32dedf8efc3",
+          "bytes": 1536
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_shoulder_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_shoulder_2.stl",
+          "sha256": "d6b0f082772de080a13613d72379672e8a768a56c8ee89a27776ae3d707cae9f",
+          "bytes": 3184
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_shoulder_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_shoulder_2.stl.f32",
+          "sha256": "2809cb96f72b807b6a659785b7a3b62c0d56f77134e8f7ebff5aadf50bc7b8f0",
+          "bytes": 396
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_shoulder_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_shoulder_3.stl",
+          "sha256": "ef1240d9bcce8b9b5ed8a59d14c275ab1bdfc5766cea87e9fe92f107f746f2af",
+          "bytes": 2984
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_shoulder_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_shoulder_3.stl.f32",
+          "sha256": "eeb5c805e8178dc59c1863ac09e89a6328b64597e059387095bf57d6c59815d7",
+          "bytes": 372
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_upperarm.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_upperarm.stl",
+          "sha256": "852865143de2498ca57808c2d1813b99685fbff4390ed5e357d1efadd8f1425a",
+          "bytes": 6684
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_upperarm.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_upperarm.stl.f32",
+          "sha256": "4f2e8f160aea95627b9a5fe59139b4cf4824179b8dc6ca868195ccd77c7aca64",
+          "bytes": 816
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_forearm.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_forearm.stl",
+          "sha256": "dee66dffa0f10ee89ada4c37745f02f8b2dfb6f9270576587673f14e6fb76fd7",
+          "bytes": 34884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_forearm.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_forearm.stl.f32",
+          "sha256": "4093129e7017ce86b000cfaa8fbefd58bb0afe877ed8b7819c3334b0d58b370e",
+          "bytes": 4188
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_wrist_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_wrist_1.stl",
+          "sha256": "0856468a0c2edf3b9614a67e451b651c4877425dfa3b01ae2a40fee0b5b80e09",
+          "bytes": 79884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_wrist_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_wrist_1.stl.f32",
+          "sha256": "8deea324545efa8db5b74ba478d09314aca4f08e60e546db261eb11478644030",
+          "bytes": 9564
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_wrist_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_wrist_2.stl",
+          "sha256": "268b93f79289a4fecd1a91ae4c2ed575c4f5ca943c18c42718fd24eaa5b59dd2",
+          "bytes": 22684
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_wrist_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_wrist_2.stl.f32",
+          "sha256": "ada8b6941d216b7edfc4b30b0a5e5410f3c2cab6bf4c1bfb620a5ea3a53b71e9",
+          "bytes": 2736
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_palm.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_palm.stl",
+          "sha256": "29c41300021b204ceb9298f01cf6fbb95b2676daa153fdad09b4bbbcff5bad5d",
+          "bytes": 137584
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_palm.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_palm.stl.f32",
+          "sha256": "2394590fb23df40ce5f682fffc628e68815aa1659a7928a7d48d87f201ba3355",
+          "bytes": 16344
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_index_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_index_1.stl",
+          "sha256": "bcf91ad60dc8f6b4832a01db6136821b265bb75199ed4521fb02dbc64ad809c3",
+          "bytes": 22284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_index_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_index_1.stl.f32",
+          "sha256": "78c15373d71a4adb1b3ce305e5b49c0d08cc3c6c50e2e382c5c73704720f8b9c",
+          "bytes": 2688
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_middle_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_middle_1.stl",
+          "sha256": "a1e2af77be50f353fe045ace8d132d182eb46d237e64ec8dba686962b04a5bb1",
+          "bytes": 15684
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_middle_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_middle_1.stl.f32",
+          "sha256": "3b9a323be61fdea1bdb5c66ed28eadcd3fa598326bb6e907ea04d93647e314ab",
+          "bytes": 1896
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_pinkie_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_pinkie_1.stl",
+          "sha256": "8994f8655f0c4d7c13c34a84d1e66bd401cdbf20481fd3a68ebbcf60de5dc55e",
+          "bytes": 16484
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_pinkie_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_pinkie_1.stl.f32",
+          "sha256": "4dab4a4842f64f92e814a10419fe9f021d0135fa77b80f08fc8fb64b27c81e03",
+          "bytes": 1992
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_ring_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_ring_1.stl",
+          "sha256": "a8c7082ff70bcec2cd40d999cd65eedaf095dd9544f02493f6cbf592d539f3b8",
+          "bytes": 15284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_ring_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_ring_1.stl.f32",
+          "sha256": "d58be28abe471c8337eba1b9c49ccc13686e4e627e380084df89075f5158663e",
+          "bytes": 1848
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_thumb_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_thumb_1.stl",
+          "sha256": "c2db0a0a22dd63f9f9b5a858b2381b890c68abced22aadef0db2f7693b9b3ed3",
+          "bytes": 37984
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_thumb_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_thumb_1.stl.f32",
+          "sha256": "53bccb43c454a4fd942468a112e0fdecc5ed158836394fcd7d5d19599b1a3c61",
+          "bytes": 4572
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_thumb_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_thumb_2.stl",
+          "sha256": "4432eca7e7fc69dc7a1a9f7cb9aff0095265433e805ea4860036ffba4bd767ff",
+          "bytes": 15284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_thumb_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_thumb_2.stl.f32",
+          "sha256": "8495e2939397fdc1cbe6e45a52f85e35a95d28773f9b0409b983127e7e1f39bf",
+          "bytes": 1848
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_thumb_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_thumb_3.stl",
+          "sha256": "5a0e0f5ce8fa26b3245dc8f296a14a5dc33365b3a0ac1beb7a367ba71d9616b5",
+          "bytes": 15684
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_thumb_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_thumb_3.stl.f32",
+          "sha256": "758ba50b35d6dc6cfff176dfbb5ea183adb776a98039897183d332011392983e",
+          "bytes": 1896
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_ring_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_ring_2.stl",
+          "sha256": "43b54e7f2dad74e41c18abca5c916a0eba41ab4a3cb5c003c2c2d89b080caf5d",
+          "bytes": 13884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_ring_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_ring_2.stl.f32",
+          "sha256": "661e4baf4a4f304a955dc3780d71d91816b14f975440564e873b87ebaeb4d9f9",
+          "bytes": 1680
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_pinkie_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_pinkie_2.stl",
+          "sha256": "856036af326a2033d829b1215f9ef38cb8fda0f22294e7e27abff17ec77fbc35",
+          "bytes": 12484
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_pinkie_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_pinkie_2.stl.f32",
+          "sha256": "4fbe96060097252d4004f4302d64d4a27d06573085e4ccf2e29bc80bb0a4db1d",
+          "bytes": 1512
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_middle_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_middle_2.stl",
+          "sha256": "307361f039eb4f815a52829900f9d2e6b044721e0d477490c89a447146c88d55",
+          "bytes": 13284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_middle_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_middle_2.stl.f32",
+          "sha256": "8a4ead5e76e77d97fdeda15f5c2cb79dd4c6950aec054a8960af598e36f46af4",
+          "bytes": 1608
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_index_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_index_2.stl",
+          "sha256": "78c9d17923fef47bbf6e1de8a820a86c6def49ac9272e389ca3487815ec7ffe7",
+          "bytes": 16884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_index_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_index_2.stl.f32",
+          "sha256": "ba296e8db0d09ef5f79ea0720e1dbba5605a5c62815631bbbf306d6d1f132151",
+          "bytes": 2040
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hand_index_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hand_index_3.stl",
+          "sha256": "787ae6f526fae059638f58ee479de3b71a6aded29fadf90b5852a1c721690032",
+          "bytes": 14284
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hand_index_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hand_index_3.stl.f32",
+          "sha256": "6824b82ca4febf164fc912c6152036f3501630f47bec749f309fa0f3fb51be6b",
+          "bytes": 1728
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hip_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hip_2.stl",
+          "sha256": "cd50b4125a8ce93470afb71be35da558d66fdb17815e5171e1e458c8606eae21",
+          "bytes": 66084
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hip_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hip_2.stl.f32",
+          "sha256": "20851b38b6f0d939706883f41a2df0bbab14a0f37cc083025e3bdce78dae8fa8",
+          "bytes": 7944
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_hip_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_hip_3.stl",
+          "sha256": "87845e4fee3649fb95ffb5dc304e9da41a3241aaf1f3b3b7dc8b9ab5fd784144",
+          "bytes": 131384
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_hip_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_hip_3.stl.f32",
+          "sha256": "ff0ae21460f3c839ecda2dc94b933d24f3aa7be535498d7e374f20052a91282e",
+          "bytes": 15564
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_upper_leg.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_upper_leg.stl",
+          "sha256": "c5ea518e6f040b34a03bd27ae4c6396281570a6464b4c9be12e71773b732b0d3",
+          "bytes": 15984
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_upper_leg.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_upper_leg.stl.f32",
+          "sha256": "6ec72cececffa7aacaec4edb467156e20724d16a399450d4186ea079ae21b501",
+          "bytes": 1932
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_lower_leg.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_lower_leg.stl",
+          "sha256": "90ce347e9587a9f5c36d9570b96f8de7087e009cd7886f064903af1ae9cf1ddd",
+          "bytes": 28484
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_lower_leg.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_lower_leg.stl.f32",
+          "sha256": "d8f41f886ab1ff677cbba48db87afc81223707369a4de9b23dd0ec7e8228f0a7",
+          "bytes": 3432
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_ankle_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_ankle_1.stl",
+          "sha256": "5d3b4a770dddd029d57919ffa3ffe275c0ecfb3472693346f8d64a59eaec825f",
+          "bytes": 10184
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_ankle_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_ankle_1.stl.f32",
+          "sha256": "dacc28b165e93795af783a97fb6cdfcad49b7dafaabea3a939af15b3999a4611",
+          "bytes": 1236
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_ankle_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_ankle_2.stl",
+          "sha256": "97240be3759e7d059d08fb965ece9b3b16dca6f048cc9425a01c6b0cf46668b9",
+          "bytes": 19984
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_r_ankle_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_r_ankle_2.stl.f32",
+          "sha256": "e5f92dbc9b323e3fa2505af1b9cb7534fb676f1a1cf623a9979045a401d8e1bd",
+          "bytes": 2412
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_foot_front.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_foot_front.stl",
+          "sha256": "bf5b3531a1413d631f998590273377d4ce944a9c19fa2d84ed83104e32610aba",
+          "bytes": 4084
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_r_foot_rear.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_r_foot_rear.stl",
+          "sha256": "db2ef9d8766358ee50461a829cb8ad9cac7bbab1b67abef808fe85eafc3f5cd0",
+          "bytes": 4984
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hip_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hip_2.stl",
+          "sha256": "bceb8d06d010b1230e6fba38bc361a21541c83c9af88029388f4955169b84b3f",
+          "bytes": 10884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hip_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hip_2.stl.f32",
+          "sha256": "702b204e77e6c8f086bfe945c642a66b00baac186e219eafa680b5e90b8bff43",
+          "bytes": 1320
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_hip_3.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_hip_3.stl",
+          "sha256": "523dae2817aeaa6fdc8a27f64ea48aa1f82e0e86d4db886f4283f31a1081e614",
+          "bytes": 25684
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_hip_3.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_hip_3.stl.f32",
+          "sha256": "010e2331dad2277c992375d7bbf3e44f12f8c9f5f7c32cba9f9ee6f93aa6c895",
+          "bytes": 3096
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_upper_leg.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_upper_leg.stl",
+          "sha256": "be68ff85ffb54860273ca8414ead40b49e9b3bfc6206c72d1866eeed8186505a",
+          "bytes": 14784
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_upper_leg.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_upper_leg.stl.f32",
+          "sha256": "bec6102011101c0a04b3ab4cf898fdc313a2c7d1b3a92e9e1b3d4d217cef2822",
+          "bytes": 1788
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_lower_leg.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_lower_leg.stl",
+          "sha256": "b85f9c94c3812928ee26fe35eda1f8c38ec207670b99bc74c966e75251649413",
+          "bytes": 31184
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_lower_leg.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_lower_leg.stl.f32",
+          "sha256": "eecaa0b01b9b29f30a4bcfc065b887af0eaed88eab40b730237f276776ba22ca",
+          "bytes": 3756
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_ankle_1.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_ankle_1.stl",
+          "sha256": "18668d753380658b10cb2bb868ecee0c2eaa466a2ad4f7a1137c0dc8b19b8adc",
+          "bytes": 10484
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_ankle_1.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_ankle_1.stl.f32",
+          "sha256": "cd318fbd2cc0e3716f3404e33bbe8ff25ea14db31fd3f0b7b255f61f858b9218",
+          "bytes": 1272
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_ankle_2.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_ankle_2.stl",
+          "sha256": "9a171399b00347fd0addcb2906447e315d3ed2b964912b6973155467e2759d76",
+          "bytes": 21884
+        },
+        {
+          "path": "collision-vertices/sim_ecub_1-1_l_ankle_2.stl.f32",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/collision-vertices/sim_ecub_1-1_l_ankle_2.stl.f32",
+          "sha256": "73a3f6b20e232a995514ce115319b54a3882f2e1c9e19392657f0fb585f06dee",
+          "bytes": 2640
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_foot_front.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_foot_front.stl",
+          "sha256": "50d10432f98be6241f1394aaa87ad8c89629b38ab42145b2a72f0d9bf34f8b26",
+          "bytes": 4284
+        },
+        {
+          "path": "meshes/simmechanics/sim_ecub_1-1_l_foot_rear.stl",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/meshes/simmechanics/sim_ecub_1-1_l_foot_rear.stl",
+          "sha256": "02d2b00ec1cda965f9e1276f6af67eb6a2482e96709f4c33acdcdfeecf4c76b8",
+          "bytes": 4384
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "/simulators/assets/physical-models/ergocub_sn003/LICENSE.txt",
+          "sha256": "60a113652ca748dfd185fa2b573f74079db2e820d6801bafffda83cdabb422d5",
+          "bytes": 1517
+        }
+      ],
+      "availability": "blocked",
+      "sourceMissing": [
+        "Physical actuator effort ratings; the source URDF uses 1e9 caps and its generator CSV leaves effort blank."
+      ],
+      "runtimes": {
+        "mujoco": "blocked-actuator-ratings",
+        "bullet": "blocked-actuator-ratings"
+      },
+      "tasks": {
+        "transport": "controller-and-task-validation-required",
+        "pickup": "controller-and-task-validation-required"
+      },
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied."
+      ],
+      "audit": {
+        "cadgenVersion": "0.7.5",
+        "urdfValidation": "passed-with-source-warnings",
+        "massKg": 57.14344395321695,
+        "links": 205,
+        "movingJoints": 57,
+        "mimicJoints": 0
+      }
+    },
+    {
+      "id": "bambot_v0",
+      "name": "Bambot v0",
+      "variant": "15 moving joints, wheeled mobile manipulator",
+      "sourceVersion": "04d902653794f9f72eeabb09ec90a9af8e397c5b",
+      "sourceUrl": "https://github.com/timqian/bambot/blob/04d902653794f9f72eeabb09ec90a9af8e397c5b/website/public/URDF/bambot_v0.urdf",
+      "license": "Apache-2.0",
+      "manifestUrl": null,
+      "urdfUrl": null,
+      "mjcfUrl": null,
+      "assets": [],
+      "availability": "blocked",
+      "sourceMissing": [
+        "Mass and inertia are absent for base_link and six motor/wheel links.",
+        "Drive-wheel collision geometry is absent."
+      ],
+      "runtimes": {
+        "mujoco": "blocked-source-gaps",
+        "bullet": "blocked-source-gaps"
+      },
+      "tasks": {
+        "transport": "blocked",
+        "pickup": "blocked"
+      },
+      "limitations": [
+        "Original source and assets were inspected; missing values are not replaced with engine guesses.",
+        "Source files are retained in the private audit output, not bundled for a non-executable runtime."
+      ]
+    },
+    {
+      "id": "eve_r3",
+      "name": "1X / Halodi EVE R3",
+      "variant": "23 moving joints, historical EVE R3 mobile manipulator",
+      "sourceVersion": "5d1d5eb3c15c9979f94b9611142158b9d80127ba",
+      "sourceUrl": "https://github.com/robot-descriptions/halodi-robot-models/blob/5d1d5eb3c15c9979f94b9611142158b9d80127ba/eve_r3_description/urdf/eve_r3.urdf",
+      "license": "Apache-2.0; qb_hand meshes BSD-3-Clause",
+      "manifestUrl": null,
+      "urdfUrl": null,
+      "mjcfUrl": null,
+      "assets": [],
+      "availability": "blocked",
+      "sourceMissing": [
+        "The source marks effort and velocity as -1 for moving joints; positive physical actuation limits are unknown."
+      ],
+      "runtimes": {
+        "mujoco": "blocked-source-gaps",
+        "bullet": "blocked-source-gaps"
+      },
+      "tasks": {
+        "transport": "blocked",
+        "pickup": "blocked"
+      },
+      "limitations": [
+        "Original source and assets were inspected; missing values are not replaced with engine guesses.",
+        "Source files are retained in the private audit output, not bundled for a non-executable runtime."
+      ]
+    }
+  ],
+  "scope": "Physical source availability for the original Calvin plus nine appearance choices. Source availability is not task execution or validation. No robot is normalized to an arbitrary height.",
+  "runtimePolicy": "Only documented source mass, inertia, frame, joint and collision data may be loaded. Missing physical data blocks execution; renderable visual geometry is not a substitute.",
+  "additionalModels": [
+    {
+      "id": "g1_box",
+      "name": "Unitree G1 \u00b7 LSY rigid-hand research configuration",
+      "variant": "29 actuated joints with rigid dummy hands; LSY research configuration, not Dex3 fingers",
+      "sourceVersion": "9c0213de26f92fa924fbf69497fc701f750b394c",
+      "sourceUrl": "https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation/tree/9c0213de26f92fa924fbf69497fc701f750b394c/assets/mujoco/g1_29dof_dummyhands.xml",
+      "source": {
+        "url": "https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation",
+        "commit": "9c0213de26f92fa924fbf69497fc701f750b394c",
+        "modelPath": "assets/mujoco/g1_29dof_dummyhands.xml"
+      },
+      "license": "BSD-3-Clause Unitree model; Apache-2.0 LSY task code and policies",
+      "licenseUrl": "/simulators/assets/physical-models/g1_box/THIRD-PARTY-NOTICES.md",
+      "manifestUrl": "/simulators/assets/physical-models/g1_box/manifest.json",
+      "urdfUrl": null,
+      "mjcfUrl": "/simulators/assets/physical-models/g1_box/g1_29dof_dummyhands.xml",
+      "assets": [
+        {
+          "path": "scene_box.xml",
+          "url": "/simulators/assets/physical-models/g1_box/scene_box.xml",
+          "sha256": "0d0ac8f0df7c3c008a64fed9f94c285990751045f368f5b174b72037d4012cb8",
+          "bytes": 389
+        },
+        {
+          "path": "g1_29dof_dummyhands.xml",
+          "url": "/simulators/assets/physical-models/g1_box/g1_29dof_dummyhands.xml",
+          "sha256": "ab0c2698408504c1bd03d855155b779f0c3c8d4f284d0f5c56615f987b74165a",
+          "bytes": 44432
+        },
+        {
+          "path": "ground_box.xml",
+          "url": "/simulators/assets/physical-models/g1_box/ground_box.xml",
+          "sha256": "d88522c8f105bc916619e9b5ce98b58004899533044793b1c762e98783f27630",
+          "bytes": 987
+        },
+        {
+          "path": "meshes/g1/pelvis.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/pelvis.STL",
+          "sha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+          "bytes": 1060884
+        },
+        {
+          "path": "meshes/g1/pelvis_contour_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/pelvis_contour_link.STL",
+          "sha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+          "bytes": 1805184
+        },
+        {
+          "path": "meshes/g1/left_hip_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_hip_pitch_link.STL",
+          "sha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+          "bytes": 181684
+        },
+        {
+          "path": "meshes/g1/left_hip_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_hip_roll_link.STL",
+          "sha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+          "bytes": 192184
+        },
+        {
+          "path": "meshes/g1/left_hip_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_hip_yaw_link.STL",
+          "sha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+          "bytes": 296284
+        },
+        {
+          "path": "meshes/g1/left_knee_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_knee_link.STL",
+          "sha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+          "bytes": 854884
+        },
+        {
+          "path": "meshes/g1/left_ankle_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_ankle_pitch_link.STL",
+          "sha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+          "bytes": 71184
+        },
+        {
+          "path": "meshes/g1/left_ankle_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_ankle_roll_link.STL",
+          "sha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+          "bytes": 653384
+        },
+        {
+          "path": "meshes/g1/right_hip_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_hip_pitch_link.STL",
+          "sha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+          "bytes": 181284
+        },
+        {
+          "path": "meshes/g1/right_hip_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_hip_roll_link.STL",
+          "sha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+          "bytes": 192684
+        },
+        {
+          "path": "meshes/g1/right_hip_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_hip_yaw_link.STL",
+          "sha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+          "bytes": 296284
+        },
+        {
+          "path": "meshes/g1/right_knee_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_knee_link.STL",
+          "sha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+          "bytes": 852284
+        },
+        {
+          "path": "meshes/g1/right_ankle_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_ankle_pitch_link.STL",
+          "sha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+          "bytes": 71184
+        },
+        {
+          "path": "meshes/g1/right_ankle_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_ankle_roll_link.STL",
+          "sha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+          "bytes": 653784
+        },
+        {
+          "path": "meshes/g1/waist_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/waist_yaw_link.STL",
+          "sha256": "2883f20e03f09b669b5b4ce10677ee6b5191c0934b584d7cbaef2d0662856ffb",
+          "bytes": 336284
+        },
+        {
+          "path": "meshes/g1/waist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/waist_roll_link.STL",
+          "sha256": "34f0aa73f41131230be4d25876c944fdf6c24d62553f199ff8b980c15e8913df",
+          "bytes": 24184
+        },
+        {
+          "path": "meshes/g1/torso_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/torso_link.STL",
+          "sha256": "e96d023f0368a4e3450b86ca5d4f10227d8141156a373e7da8cb3c93266523e0",
+          "bytes": 2232984
+        },
+        {
+          "path": "meshes/g1/logo_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/logo_link.STL",
+          "sha256": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+          "bytes": 243384
+        },
+        {
+          "path": "meshes/g1/head_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/head_link.STL",
+          "sha256": "d297328b3569fc85074355e76cba6c889d19de5361224bcd3c5b8ce82e13b9b6",
+          "bytes": 337584
+        },
+        {
+          "path": "meshes/g1/waist_support_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/waist_support_link.STL",
+          "sha256": "1fae9e1bb609848a1667d32eed8d6083ae443538a306843056a2a660f1b2926a",
+          "bytes": 150484
+        },
+        {
+          "path": "meshes/g1/left_shoulder_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_shoulder_pitch_link.STL",
+          "sha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+          "bytes": 176784
+        },
+        {
+          "path": "meshes/g1/left_shoulder_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_shoulder_roll_link.STL",
+          "sha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+          "bytes": 400284
+        },
+        {
+          "path": "meshes/g1/left_shoulder_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_shoulder_yaw_link.STL",
+          "sha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+          "bytes": 249184
+        },
+        {
+          "path": "meshes/g1/left_elbow_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_elbow_link.STL",
+          "sha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+          "bytes": 88784
+        },
+        {
+          "path": "meshes/g1/left_wrist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_wrist_roll_link.STL",
+          "sha256": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c",
+          "bytes": 356184
+        },
+        {
+          "path": "meshes/g1/left_wrist_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_wrist_pitch_link.STL",
+          "sha256": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9",
+          "bytes": 85984
+        },
+        {
+          "path": "meshes/g1/left_wrist_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_wrist_yaw_link.STL",
+          "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b",
+          "bytes": 318684
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand.STL",
+          "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe",
+          "bytes": 2287484
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_0.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_0.obj",
+          "sha256": "12dafa3bfae82580b0eaafcf086ff2090d0c31be9ee625939d46101e9c841f5b",
+          "bytes": 7239
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_1.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_1.obj",
+          "sha256": "7859dc8612c29d59bebe4e0487aa94aff1c0125f5f9e37ca9737817ccb89a90f",
+          "bytes": 2293
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_2.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_2.obj",
+          "sha256": "196346ad70785d8005e71f1cf0c67825949445bfde83b2831da0ea56081088a7",
+          "bytes": 3237
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_3.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_3.obj",
+          "sha256": "8da6a6276ea6cfb7b7b235b371e5b8fd279a22f6cda57e524aa8fd0953564231",
+          "bytes": 6176
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_4.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_4.obj",
+          "sha256": "a153d6cb8f339bde135e47a891b0f1f859446ff86e5a5df82a5019b63dbe5d52",
+          "bytes": 3311
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_5.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_5.obj",
+          "sha256": "d67bb0acc8da0c421d5561b36258ed02747bf736f7131a8684eaf60bf20df41d",
+          "bytes": 2372
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_6.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_6.obj",
+          "sha256": "d004a8e8f9063ffcfc41e524241a8150ea64bec8874c9c4fb452f6540d87bc86",
+          "bytes": 3333
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_7.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_7.obj",
+          "sha256": "322bec20f8a56567f9663975d9a7323bc2faa4163bf95b351c15d07263c30020",
+          "bytes": 29549
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_8.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_8.obj",
+          "sha256": "b736fa1b7ba335837f01b31a2790753699894d5beec3a830dfb2a2942368fba3",
+          "bytes": 2362
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_9.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_9.obj",
+          "sha256": "02e184a517aa7bc4357f7d59d1ab7c65dab9832ad5bffa820d252be31d0c0126",
+          "bytes": 2409
+        },
+        {
+          "path": "meshes/g1/left_rubber_hand_col_10.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/left_rubber_hand_col_10.obj",
+          "sha256": "587412209cce4141468a542c5a78d6b50ef4f9e3c0cd6d675bb6509f9da9df8e",
+          "bytes": 2309
+        },
+        {
+          "path": "meshes/g1/right_shoulder_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_shoulder_pitch_link.STL",
+          "sha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+          "bytes": 176784
+        },
+        {
+          "path": "meshes/g1/right_shoulder_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_shoulder_roll_link.STL",
+          "sha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+          "bytes": 401884
+        },
+        {
+          "path": "meshes/g1/right_shoulder_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_shoulder_yaw_link.STL",
+          "sha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+          "bytes": 249984
+        },
+        {
+          "path": "meshes/g1/right_elbow_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_elbow_link.STL",
+          "sha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+          "bytes": 88784
+        },
+        {
+          "path": "meshes/g1/right_wrist_roll_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_wrist_roll_link.STL",
+          "sha256": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f",
+          "bytes": 356084
+        },
+        {
+          "path": "meshes/g1/right_wrist_pitch_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_wrist_pitch_link.STL",
+          "sha256": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477",
+          "bytes": 79584
+        },
+        {
+          "path": "meshes/g1/right_wrist_yaw_link.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_wrist_yaw_link.STL",
+          "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6",
+          "bytes": 341484
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand.STL",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand.STL",
+          "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67",
+          "bytes": 2192684
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_0.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_0.obj",
+          "sha256": "c5135db13b97475ea9d02976f8d85b8dd13285f987a86daf97a5fa914a406083",
+          "bytes": 12168
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_1.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_1.obj",
+          "sha256": "98995a42bc47c9bd834349e33bde41b2857df9805a848ad2f677a94777f54cef",
+          "bytes": 9663
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_2.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_2.obj",
+          "sha256": "83c5996f60ac30b38d6dcf2431828ede1bdc231d3c87e9f3a76f68d0ef0690f1",
+          "bytes": 8222
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_3.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_3.obj",
+          "sha256": "fa9f38a114be4bcc6a884479fdf03bbdef65c6fea6a4eabac17caa55967694ed",
+          "bytes": 4454
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_4.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_4.obj",
+          "sha256": "20415402ce1c77df6da4d209f1c826cedc196c78a3ecfd8d631e88f1f993cf25",
+          "bytes": 3168
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_5.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_5.obj",
+          "sha256": "14bcf30c86baeaa5de43f6a36b69b07c97e0881920584d26546dbd829cbd0e1c",
+          "bytes": 4760
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_6.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_6.obj",
+          "sha256": "479493850237b9762c304201f7acc7864ae2dcf055fe9d3a07f5743d0bd16816",
+          "bytes": 2312
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_7.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_7.obj",
+          "sha256": "530fa285604c09dfc3aa13b9ccb67ff5e440baff2465e8a6b952776078bb047b",
+          "bytes": 2350
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_8.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_8.obj",
+          "sha256": "21b203cc9347898dc90540563d0221178e99f627de26cfb068b6c3b6fcdd03b9",
+          "bytes": 2364
+        },
+        {
+          "path": "meshes/g1/right_rubber_hand_col_9.obj",
+          "url": "/simulators/assets/physical-models/g1_box/meshes/g1/right_rubber_hand_col_9.obj",
+          "sha256": "7d45538c027dcc237cb6ccdc6106d2c64c7ec5a91ee4eb04439489951e9deef6",
+          "bytes": 5572
+        },
+        {
+          "path": "UNITREE-LICENSE.txt",
+          "url": "/simulators/assets/physical-models/g1_box/UNITREE-LICENSE.txt",
+          "sha256": "a5d73fc4aca9074e3e6fe0b1a0ba763cf9514b2249b7390ed20fe8d53630bf25",
+          "bytes": 1559
+        },
+        {
+          "path": "LSY-LICENSE.txt",
+          "url": "/simulators/assets/physical-models/g1_box/LSY-LICENSE.txt",
+          "sha256": "67c643d3e1cd88c764315cbc53d2571be91167c8a5174e722d60af966645ab4e",
+          "bytes": 11425
+        },
+        {
+          "path": "LSY-NOTICE.txt",
+          "url": "/simulators/assets/physical-models/g1_box/LSY-NOTICE.txt",
+          "sha256": "fb096b9d61828a7af26a0a0c1e7c93cc00fa6b4a03f15356a4397c7ba24d5590",
+          "bytes": 579
+        },
+        {
+          "path": "THIRD-PARTY-NOTICES.md",
+          "url": "/simulators/assets/physical-models/g1_box/THIRD-PARTY-NOTICES.md",
+          "sha256": "96c536d6e0f11c7c0611119d3d89ade0883ad892a63937a2c1df0274d276fbf7",
+          "bytes": 11013
+        }
+      ],
+      "availability": "source-description-ready",
+      "sourceMissing": [],
+      "runtimes": {
+        "mujoco": "source-description-ready",
+        "bullet": "source-description-ready"
+      },
+      "tasks": {
+        "transport": "see-task-availability-fixture",
+        "pickup": "see-task-availability-fixture"
+      },
+      "limitations": [
+        "Source physical description and compatible controller configuration; a checked task fixture is required separately for each engine.",
+        "Rigid research hands have no actuated fingers. The transport connector is an explicit ideal handle model.",
+        "No normalized display scale or substitute robot dynamics."
+      ]
+    }
+  ]
+}

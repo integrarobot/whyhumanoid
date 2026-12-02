@@ -9,6 +9,12 @@ import { buildPages } from './build-pages.mjs';
 import './test-task-lab.mjs';
 import './test-task-engines.mjs';
 import './test-task-traces.mjs';
+import './test-physical-models.mjs';
+import './test-physical-tasks.mjs';
+import './test-physical-lab.mjs';
+import '../ops/simulators/physical-runtimes/verify-bullet.mjs';
+import '../ops/simulators/physical-runtimes/verify-g1-bullet.mjs';
+import '../ops/simulators/physical-runtimes/verify-policy-parity.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');

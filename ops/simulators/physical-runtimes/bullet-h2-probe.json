@@ -1,0 +1,64 @@
+{
+  "source": {
+    "repo": "unitreerobotics/unitree_ros",
+    "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+    "path": "robots/h2_description/H2.urdf"
+  },
+  "engine": {
+    "id": "bullet-ammo",
+    "name": "Bullet / Ammo WebAssembly",
+    "version": "ammo-c8779e60159d",
+    "commit": "c8779e60159d428f11ff1eb553dc9b6b6e2d317a",
+    "runtime": "Fresh WebAssembly computation in browser",
+    "licence": "zlib",
+    "formulation": "Rigid bodies with maximal-coordinate joint constraints"
+  },
+  "modelInfo": {
+    "source": {
+      "repo": "unitreerobotics/unitree_ros",
+      "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "path": "robots/h2_description/H2.urdf"
+    },
+    "bodyGroups": 32,
+    "joints": 31,
+    "massKg": 75.58745629999999,
+    "collisionMode": "Source primitives; convex hulls of original mesh vertices",
+    "jointLosses": "Unspecified source damping/friction add no passive loss; this is an idealisation, not measured hardware loss.",
+    "root": "Free dynamic base unless fixedBase was explicitly requested",
+    "collisionMargin": 0.001,
+    "selfCollision": true
+  },
+  "initial": {
+    "base": [
+      -7.570263218376061e-10,
+      8.359059850554518e-10,
+      1.0500000485061793
+    ],
+    "joints": 31
+  },
+  "final": {
+    "base": [
+      -0.777772150433127,
+      -0.2217575139329364,
+      0.12735013872728232
+    ],
+    "object": {
+      "position": [
+        0.6000000238418579,
+        -0.3499999940395355,
+        0.08999998867511749
+      ],
+      "quaternionXyzw": [
+        5.2775903647273026e-9,
+        2.1367546620965072e-10,
+        -4.353114074176663e-17,
+        1
+      ]
+    },
+    "joints": 31,
+    "contacts": 37
+  },
+  "peakContacts": 37,
+  "seconds": 1.440345208,
+  "heapBytes": 16777216
+}
