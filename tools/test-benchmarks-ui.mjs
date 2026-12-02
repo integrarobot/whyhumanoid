@@ -100,7 +100,7 @@ test('pagination puts every observation on exactly one page, groups whole, pages
   }
 });
 
-test('the built results pages hold all 2,657 observations once, field by field identical to the snapshot', () => {
+test('the built results pages hold every observation once, field by field identical to the snapshot', () => {
   const r = checkBenchmarkResults();
   assert.deepEqual(r.problems, []);
   assert.equal(r.rows, atlas.counts.observations);
