@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/assets/other-robots.css?v=85f382a6ad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Other Robots","item":"https://whyhumanoid.com/other-robots/"},{"@type":"ListItem","position":3,"name":"Reasonable Outdoor Mobile Robot"}]}</script>
 </head>
 <body>
@@ -38,7 +39,15 @@
 <h1>Reasonable Outdoor Mobile Robot</h1>
 <p class="lede">Open-source robot listed on Robotheca. Type: Wheeled. Level: Intermediate. Cost: ¥200,000 ≈ €1,130.</p>
 <section><h2>Key facts</h2><dl class="kv"><dt>List</dt><dd>Educational robot</dd><dt>Website</dt><dd><a href="https://robotheca.org/robots/reasonable-outdoor-mobile-robot" rel="noopener noreferrer">robotheca.org</a></dd></dl></section>
-<p class="meta">As recorded in the Other Robots list, data as of 2026-11-26. Free.</p>
+<section class="orx-sec" id="model-profile"><h2>Model profile</h2>
+<dl class="kv"><dt>Manufacturer</dt><dd>hijimasa</dd><dt>Version</dt><dd><span class="na">Not stated</span></dd><dt>Families</dt><dd><a href="/other-robots/families/transport-logistics/">Transport &amp; Logistics Robots</a></dd><dt>Architecture</dt><dd>Wheeled mobile base</dd><dt>Tasks</dt><dd>Learn and research</dd><dt>Purposes</dt><dd>Education, Research</dd><dt>Environments</dt><dd>Laboratory</dd><dt>Control</dt><dd><span class="na">Not stated in the sources</span></dd><dt>Human assistance</dt><dd>An experienced builder assembles and tunes the base, checks motor firmware and supervises experimental driving and controller integration.</dd><dt>Availability</dt><dd>Research platform <span class="dim">(as the sources state it)</span></dd><dt>Commercial terms</dt><dd><span class="na">No dated terms recorded</span></dd><dt>Website</dt><dd><a href="https://github.com/hijimasa/reasonable-outdoor-mobile-robot" rel="noopener noreferrer">github.com</a></dd></dl>
+<h3>Capabilities as the sources state them</h3><ul><li>An experimental outdoor mobile base intended for personal robotics challenge projects.</li><li>The reference uses DirectDriveTech wheel motors and two 12 V lead-acid batteries in series, with an Arduino motor controller independent of the control PC.</li><li>The author provides CAD, printable parts, wiring, BOM and motor-controller resources, and links separate ROS and ROS 2 controller repositories.</li></ul><p class="key">Maker statements or results as their sources report them, not verified by Why Humanoid?.</p>
+<h3>Requirements</h3><ul><li>Match the CAD/BOM, motor firmware, Arduino controller, battery wiring and independent stop arrangement.</li><li>Review the documented firmware/control warning and validate robot-specific tuning before any challenge or navigation experiment.</li></ul>
+<h3>With humanoids</h3><p><b>No relationship stated.</b> No reviewed source establishes operation alongside a separate humanoid robot.</p>
+<h3>Cases with this exact model</h3><p><span class="na">No case with this exact model is documented yet</span></p>
+<h3>Providers</h3><p><span class="na">No provider documented for this model yet</span></p>
+
+<p class="orx-limits"><b>Limits:</b> The author explicitly states that the robot was not designed to a safety standard; the independent stop circuit does not establish certification. A warning describes severe oscillation with speed feedback on older M1502D_211 motor firmware and a project-specific control workaround. Autonomous outdoor performance, present component availability and a current total build price are not verified.</p><details class="orx-sources"><summary>Sources (1)</summary><ol><li><a href="https://github.com/hijimasa/reasonable-outdoor-mobile-robot" rel="noopener noreferrer">Reasonable Outdoor Mobile Robot reference build and warnings</a> <span class="dim">· hijimasa · Japanese README: overview; safety caveat; motor firmware warning; repository contents and ROS driver links · checked 2 December 2026</span><br><span class="orx-scope">Supports: Author-described design and workflow; performance not independently reproduced.</span></li></ol></details></section><p class="meta">As recorded in the Other Robots list, data as of 2026-11-26. Free.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
