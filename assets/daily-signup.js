@@ -1,4 +1,4 @@
-// Why Humanoid? Daily signup on /news/ (tools/daily-signup-view.mjs). Sends the form as JSON to the site's own API
+// Why Humanoid? Daily signup on /news/ and in the home page hero (tools/daily-signup-view.mjs; one form per page). Sends the form as JSON to the site's own API
 // origin and reports each state in the live region. The typed address stays in the field on any failure. Without
 // JavaScript the same form posts directly and lands on /news/check-your-inbox/.
 (() => {

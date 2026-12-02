@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { madridToday, readStore } from './editorial-model.mjs';
 import { editorialPages, editorialUrls } from './editorial-view.mjs';
 import { ARCHIVE_ID, DAILY_LABEL, DAILY_SECTIONS, dailyPreviewProblems, dailyStories, dailyUrls, readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
-import { checkInboxBody, confirmBody, renderDailySignup } from './daily-signup-view.mjs';
+import { checkInboxBody, confirmBody, renderDailySignup, SAMPLE_HREF } from './daily-signup-view.mjs';
+import { parse } from 'parse5';
 import { CONSENT_TEXT, CONSENT_VERSION } from '../server/src/newsletter/consent.js';
 
 const root = new URL('../', import.meta.url);
@@ -140,6 +141,71 @@ test('the built /news/ page: the signup once, above the sample, with its script;
   assert.match(news, /It is an illustrative sample, not a current issue: the daily briefing will be sent to confirmed subscribers once it starts/);
   assert.doesNotMatch(news, /nothing is sent|there is no subscription/i);
   for (const f of ['news/2026/index.html', 'blog/index.html', 'news/nl-2026-11-25-why-humanoid/01/index.html']) assert.doesNotMatch(read(f), /daily-signup/, `${f}: no signup`);
+});
+
+// The compact home variant (2 Dec 2026): the same fields, consent and honeypot as /news/, placed in the home page hero
+// right after the introduction and before search. The browser behaviour is checked by tools/verify-daily-signup.mjs.
+const formFields = (html) => html.slice(html.indexOf('<label class="ds-label"'), html.indexOf('<div class="ds-trap"'));
+const allIds = (html) => {
+  const ids = [];
+  const queue = [parse(html)];
+  while (queue.length) {
+    const node = queue.pop();
+    queue.push(...(node.childNodes ?? []));
+    if (node.content) queue.push(node.content);
+    for (const a of node.attrs ?? []) if (a.name === 'id') ids.push(a.value);
+  }
+  return ids;
+};
+
+test('the home variant shares the /news/ fields, consent and honeypot, and links to the sample', () => {
+  const home = renderDailySignup({ variant: 'home' });
+  const news = renderDailySignup();
+  assert.equal(formFields(home), formFields(news), 'email, consent and version are the same markup');
+  assert.ok(formFields(news).includes('<input type="hidden" name="consent_version"'));
+  for (const part of ['<div class="ds-trap" aria-hidden="true"><label for="ds-website">Leave this field empty</label><input id="ds-website" name="website" tabindex="-1" autocomplete="off"></div>',
+    '<button class="ds-submit" id="ds-submit" type="submit">Subscribe</button>', '<p class="ds-status" id="ds-status" role="status" aria-live="polite" tabindex="-1"></p>']) {
+    assert.ok(home.includes(part) && news.includes(part), part);
+  }
+  assert.equal(SAMPLE_HREF, '/news/#daily-briefing');
+  assert.match(home, /<a class="ds-sample" href="\/news\/#daily-briefing">See a sample<\/a>/);
+  assert.match(home, /<p class="ds-eyebrow">Why Humanoid\? Daily<\/p>\n<h2 id="ds-h">Robotics, in your inbox\.<\/h2>/);
+  assert.match(home, /Free, Monday to Friday at 14:00, Madrid time\. <span class="ds-first">The first issues are being prepared\.<\/span>/);
+  assert.doesNotMatch(home, /—|crucial|reading time|minutes? read|subscribers|readers|archive/i, 'no long dash, no readership or archive claim');
+  assert.doesNotMatch(news, /ds-home|ds-sample/, '/news/ keeps its own form');
+  assert.throws(() => renderDailySignup({ variant: 'popup' }), /unknown variant/);
+});
+
+test('the built home page: one signup form after the introduction and before search, unique IDs, the shared assets', () => {
+  const home = read('index.html');
+  const forms = [...home.matchAll(/<form\b[^>]*>/g)].map((m) => m[0]);
+  assert.deepEqual(forms.filter((f) => /newsletter/.test(f)), ['<form class="ds-form" id="ds-form" method="post" action="/v1/newsletter/subscribe">']);
+  assert.equal(home.split('<section class="ds ds-home" id="daily-signup"').length - 1, 1);
+  assert.ok(home.includes(renderDailySignup({ variant: 'home' })), 'the generator output, unchanged');
+  const label = /<label for="ds-consent">([^<]+)<\/label>/.exec(home)[1];
+  assert.equal(label.replace(/&amp;/g, '&'), CONSENT_TEXT, 'the label is the consent text the Worker records');
+  assert.ok(home.includes(`<input type="hidden" name="consent_version" value="${CONSENT_VERSION}">`));
+  assert.ok(home.includes('<input id="ds-consent" name="consent" type="checkbox" value="yes" required>'), 'required and unchecked');
+  assert.match(home, /<div class="ds-trap" aria-hidden="true">[\s\S]*?name="website" tabindex="-1"/);
+  const at = (s) => { const i = home.indexOf(s); assert.ok(i > 0, s); return i; };
+  assert.ok(at('<p class="lede">') < at('id="daily-signup"'), 'after the introduction');
+  assert.ok(at('id="daily-signup"') < at('<div class="search">') && at('</section>\n      <script src="/assets/daily-signup.js') < at('<input id="q"'), 'before search');
+  assert.ok(at('<input id="q"') < at('id="evo-car"'), 'the carousel stays after search');
+  assert.match(home, /<link rel="stylesheet" href="\/assets\/daily-signup\.css\?v=[0-9a-f]{10}">/);
+  assert.match(home, /<script src="\/assets\/daily-signup\.js\?v=[0-9a-f]{10}" defer><\/script>/);
+  const ids = allIds(home);
+  assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], 'no duplicate IDs');
+  const [, anchor] = SAMPLE_HREF.split('#');
+  assert.ok(allIds(read('news/index.html')).includes(anchor), `#${anchor} exists on /news/`);
+});
+
+test('the /news/ signup is rendered as before, once, with the shared stylesheet', () => {
+  const news = read('news/index.html');
+  assert.ok(news.includes(renderDailySignup()));
+  assert.match(news, /<link rel="stylesheet" href="\/assets\/daily-preview\.css\?v=[0-9a-f]+">\n<link rel="stylesheet" href="\/assets\/daily-signup\.css\?v=[0-9a-f]+">/);
+  assert.doesNotMatch(news, /ds-home|ds-sample/);
+  assert.doesNotMatch(read('assets/daily-preview.css'), /\.ds[\s{.,-]/, 'the signup rules live in daily-signup.css only');
+  for (const f of ['news/check-your-inbox/index.html', 'news/confirm/index.html']) assert.match(read(f), /<link rel="stylesheet" href="\/assets\/daily-signup\.css\?v=[0-9a-f]+">/, f);
 });
 
 test('the check-your-inbox and confirmation pages: noindex, outside the sitemap and the permalink registry; the token page sends no referrer', () => {

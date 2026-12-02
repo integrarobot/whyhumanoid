@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Mobile and responsive check in a real browser (Playwright), read-only: it only loads public pages.
 //   node tools/verify-mobile.mjs [--base https://whyhumanoid.com] [--shots <dir>]
-// Find first (Javier, 23 and 25 Nov 2026):
-//   - home: title, intro, search, the primary browse action, and search-all come before the two paths and
-//     the statistics; on phones the search field and the primary action sit in the first viewport (320 x 640: the
-//     search field at least);
+// Find first (Javier, 23 and 25 Nov 2026), with the Why Humanoid? Daily signup after the introduction (2 Dec 2026):
+//   - home: title, intro, the signup form, then search, the primary browse action, and search-all come before the two
+//     paths and the statistics; on phones the signup starts in the first viewport, with its email field there from
+//     390 x 844 up (the signup comes before search there, so search is no longer required in the first viewport);
 //   - every page header (home and generated pages): all categories in order, inline when they fit, otherwise behind
 //     an explicit Categories button (aria-expanded, aria-controls) that opens all categories with 44 px targets; keyboard
 //     (Enter, Tab, Escape returns focus), click outside, focus leaving and choosing a link close it;
@@ -81,14 +81,15 @@ for (const [w, h] of VIEWPORTS) {
   const hero = await p.evaluate(() => {
     const r = (s) => document.querySelector(s)?.getBoundingClientRect();
     const order = ['.search .field', '#cta-h', '.hero-paths', '#eco'].map((s) => r(s).top);
-    return { field: r('.search .field'), primary: r('#cta-h'), order, vh: innerHeight, header: r('.hud').bottom };
+    return { email: r('#ds-email'), signup: r('#daily-signup'), lede: r('.hero .lede'), order, vh: innerHeight, header: r('.hud').bottom };
   });
   const tag = `${w}x${h} home`;
   check(hero.order.every((y, i) => i === 0 || y > hero.order[i - 1]), `${tag}: search, primary action, then the two paths and the statistics`);
-  if (phone) {
-    check(hero.field.bottom <= hero.vh, `${tag}: the search field is in the first viewport (${Math.round(hero.field.bottom)} of ${hero.vh})`);
-    if (w > 320) check(hero.primary.bottom <= hero.vh, `${tag}: the primary browse action is in the first viewport (${Math.round(hero.primary.bottom)} of ${hero.vh})`);
-  }
+  if (w < 981) check(hero.signup.top >= hero.lede.bottom && hero.signup.bottom <= hero.order[0], `${tag}: the signup sits between the introduction and search`);
+  else check(hero.signup.top < hero.lede.bottom, `${tag}: the signup sits beside the introduction`);
+  // Short phones (320 x 640, 375 x 667) fill the first screen with the introduction: the signup starts in it there.
+  if (phone) check(hero.signup.top < hero.vh, `${tag}: the signup starts in the first viewport (${Math.round(hero.signup.top)} of ${hero.vh})`);
+  if (phone && hero.vh >= 800) check(hero.email.bottom <= hero.vh, `${tag}: the signup email field is in the first viewport (${Math.round(hero.email.bottom)} of ${hero.vh})`);
   check(await overflow(p) <= 1, `${tag}: no horizontal page overflow`);
   if (SHOTS) await p.screenshot({ path: `${SHOTS}/home_${w}.png` });
   const st = await header(p, tag, { home: true });
