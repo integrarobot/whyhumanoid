@@ -1,0 +1,76 @@
+{
+  "id": "WH-20261202-1021-daily-newsletter-alta-y-operacion",
+  "tarea": "Formulario y operación de Why Humanoid? Daily",
+  "origen": "Javier: alta en News y diario inglés laborable a las 14:00 Europe/Madrid",
+  "fecha": "2026-12-02T10:21:21+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "claude/opus-5.5 (implementación); Codex (despliegue, coordinación y verificación)",
+  "cambios": [
+    "Formulario publicado en News, consentimiento explícito sin marcar y confirmación por correo antes del alta en la lista independiente.",
+    "Registros privados de consentimiento y protección de bajas incluso después de respuestas perdidas; reintento de altas cada quince minutos separado de informes e importaciones.",
+    "Configuración de Resend manteniendo el plan gratuito y los recursos anteriores, con credencial independiente guardada de forma privada.",
+    "Emisor con seis temas, diseño oscuro, ámbar y neón, copia inmutable, borrador antes de programación y comprobación exacta del contenido en el proveedor.",
+    "Cola privada, deduplicación, contraste y clasificación; noticias vinculadas a ediciones con recibos, sin direcciones de suscriptores.",
+    "Preparación laborable a las 13:00 y control a las 14:15 Madrid. El envío de las 14:00 sigue bloqueado hasta verificar las pruebas reales autorizadas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Formulario publicado",
+      "url": "https://whyhumanoid.com/news/#daily-signup"
+    },
+    {
+      "etiqueta": "Privacidad",
+      "url": "https://whyhumanoid.com/privacy/"
+    },
+    {
+      "etiqueta": "PR 415",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/415"
+    },
+    {
+      "etiqueta": "PR 419",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/419"
+    },
+    {
+      "etiqueta": "ci 46847680543",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46847680543"
+    },
+    {
+      "etiqueta": "pages build and deployment 46847677977",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46847677977"
+    },
+    {
+      "etiqueta": "ci 46846872619",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46846872619"
+    },
+    {
+      "etiqueta": "pages build and deployment 46846868901",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46846868901"
+    }
+  ],
+  "despliegue": [
+    "PR415, head 855aa018877e93843abd12c345f680a27fab082f, fusión normal en 36adb0ec63bc730430cb6348e4c5df610cd79248.",
+    "PR419, head e860645ef01120e515f4a3b3ccaadf94b09a1b4c, fusión normal en bb158e38cf69f76667c6723c7962ed418910f2e2.",
+    "ci 46847680543: success, intento 1.",
+    "pages build and deployment 46847677977: success, intento 1.",
+    "ci 46846872619: success, intento 1.",
+    "pages build and deployment 46846868901: success, intento 1.",
+    "Migración0009 aplicada en TEST y producción; tres tablas y columnas releídas iguales al código. Workers desde el head revisado, preservando secretos, configuración, runtime y cron previo.",
+    "Ocho controles públicos en producción sin solicitar correos ni altas reales."
+  ],
+  "verificaciones": [
+    "417/417 pruebas de servidor y40/40 del emisor; regresiones independientes para bajas tras respuestas perdidas, contenido del proveedor modificado y duplicidad de una misma noticia.",
+    "Formulario público a390 y1440px con y sin JavaScript: visible, correo obligatorio, consentimiento sin marcar y sin desbordamiento.",
+    "787 tarjetas del archivo idénticas byte a byte; SHA-256 e4405552a16f0f821f8e5e823497257cf991e7513cc8baa79c8eacdf8e23e20e.",
+    "Ocho controles de la cola y ocho del puente de recibos; envoltorio privado validado y programación rechazada mientras falte la verificación real.",
+    "Contrato real de contactos y borradores probado con recursos propios y limpieza comprobada. Cero correos y ediciones enviados por estas pruebas. La audiencia vacía rechaza programar con422, así que el timestamp sigue sin acreditarse.",
+    "Dos heartbeats activos en este chat a13:00 y14:15 laborables; zona Europe/Madrid comprobada.",
+    "Cola y directorio de ediciones reales vacíos; maqueta de dieciocho enlaces excluida."
+  ],
+  "pendientes": [
+    "La revisión automática ha rechazado crear el contacto temporal y programar la campaña de prueba sin permiso explícito para esos payloads. La autorización de Javier sigue pendiente.",
+    "Tras autorización: comprobar recepción y confirmación reales, programar solo al contacto temporal para mañana, cancelar inmediatamente y limpiar ambos recursos; no enviar la newsletter.",
+    "Solo después se activarán los indicadores de verificación del emisor. No hay primera edición real preparada ni enviada."
+  ],
+  "siguiente_accion": "Javier responde a la autorización de pruebas pendiente; Codex verifica ese ciclo y desbloquea el envío si el resultado es correcto."
+}
