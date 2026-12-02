@@ -643,7 +643,7 @@
           },
           "kept": "bindings, inherited secrets, runtime, settings and cron"
         },
-        "d1_margin_before_import": "577 of 100,000 rows written account-wide at 17:37:06 UTC (Codex, Cloudflare dashboard); no import running or queued",
+        "d1_margin_before_import": "577 of 100,000 rows written account-wide at 17:37:06 UTC (Codex, Cloudflare account-wide D1 analytics); no import running or queued",
         "dry_run": {
           "run": 46934079483,
           "scope": "newsletter-catalogue",
