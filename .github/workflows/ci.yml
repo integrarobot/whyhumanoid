@@ -74,6 +74,8 @@ jobs:
         run: node tools/robot-presentation.mjs --check && node tools/robot-images-coverage.mjs --check
       - name: Newsletter and News store (identity, parents, dates, English-ready state, safe content, idempotent ingestion)
         run: node tools/editorial.mjs check && node tools/news-companies.mjs check && node --no-warnings --test tools/test-editorial.mjs tools/test-news-companies.mjs tools/test-daily-preview.mjs
+      - name: Why Humanoid? Daily sender (ready-edition contract, email template, Europe/Madrid schedule across DST, frozen copy and private ledger; fake provider, no network, no contacts)
+        run: node --no-warnings --test tools/test-daily-send.mjs
       - name: Safety & Standards snapshot (strict tabs, ids, statuses, references, https sources, provenance, linked pages)
         run: node --no-warnings tools/export-safety.mjs --check
       - name: Robot Commercial Links snapshot (strict optional tab, robot and provider references, action and availability fit, https sources)
