@@ -4,7 +4,8 @@
 //   node tools/verify-planner.mjs [--shots <dir>]
 // Checks: sign-in, list and case views at 320, 390 and 1280 px without page overflow; status changes in list and board
 // persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
-// conflict between two windows is shown and nothing is overwritten; a delayed save of one case never lands in another
+// conflict between two windows is shown and nothing is overwritten; a late refresh keeps what is being typed; a failed
+// save keeps a working Retry; a delayed save of one case never lands in another
 // case after navigating; locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
 // and delivers both outputs; no script errors.
 import { createRequire } from 'node:module';
@@ -114,6 +115,54 @@ try {
   check(await page.evaluate(() => document.activeElement?.classList.contains('pl-title') && /Keyboard added action/.test(document.activeElement.textContent)), 'Escape returns focus to the record');
   const saved = (await apiCase(A.caseId)).items.find((i) => i.data.title === 'Keyboard added action');
   check(saved?.data.details === 'Details typed with the keyboard.', 'the dialog edit is stored');
+  // A slow refresh after the editor closes never erases what the user starts typing meanwhile.
+  await go(page, `#planner/${A.caseId}/plan`);
+  let releaseGet;
+  const heldGet = new Promise((r) => { releaseGet = r; });
+  let armedGet = false;
+  await page.route(`**/v1/planner/cases/${A.caseId}`, async (route) => {
+    if (route.request().method() === 'GET' && armedGet) { armedGet = false; await heldGet; }
+    await route.continue();
+  });
+  await page.click('.pl-table .pl-title >> nth=0');
+  await page.waitForSelector('dialog.pl-dlg[open]');
+  armedGet = true;
+  await page.click('dialog.pl-dlg .db-dlg-foot [data-close]');
+  await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+  await page.click('form[data-add="action"] input[name="title"]');
+  await page.keyboard.type('Typed during the refresh');
+  releaseGet();
+  await page.waitForTimeout(700);
+  await page.unroute(`**/v1/planner/cases/${A.caseId}`);
+  check((await page.inputValue('form[data-add="action"] input[name="title"]')) === 'Typed during the refresh', 'a late refresh keeps what was typed meanwhile');
+  check(await page.evaluate(() => document.activeElement?.name === 'title' && document.activeElement.closest('form')?.dataset.add === 'action'), 'a late refresh keeps the keyboard focus');
+  await page.keyboard.type(' and after');
+  check((await page.inputValue('form[data-add="action"] input[name="title"]')) === 'Typed during the refresh and after', 'typing continues after the refresh');
+  await page.fill('form[data-add="action"] input[name="title"]', '');
+
+  // A persistent server error: the change stays visible with Retry after the editor closes, and is stored on Retry.
+  const target = (await apiCase(A.caseId)).items.find((i) => i.kind === 'action' && i.data.title === 'Agree the pilot measures');
+  await page.route(`**/v1/planner/cases/${A.caseId}/items/${target.id}`, (route) => (route.request().method() === 'POST'
+    ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'temporary_failure' }) })
+    : route.continue()));
+  await page.click(`[data-edit="${target.id}"]`);
+  await page.waitForSelector('dialog.pl-dlg[open]');
+  await page.fill('dialog.pl-dlg [name="details"]', 'Details written during an outage');
+  await page.waitForSelector('dialog.pl-dlg .pl-failed [data-retry]');
+  await page.click('dialog.pl-dlg .db-dlg-foot [data-close]');
+  await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+  await page.waitForTimeout(600);
+  check((await page.locator('#db-panel .pl-failed [data-retry]').count()) === 1, 'after closing the editor the failed change keeps its Retry on the page');
+  check(!(await apiCase(A.caseId)).items.find((i) => i.id === target.id).data.details, 'the failed change is not stored while the server fails');
+  // An unrelated successful change does not discard the failed one.
+  await page.locator(`select[data-move]:not([data-move="${target.id}"])`).first().selectOption('in_progress');
+  await page.waitForTimeout(600);
+  check((await page.locator('#db-panel .pl-failed [data-retry]').count()) === 1, 'an unrelated saved change keeps the failed one listed');
+  await page.unroute(`**/v1/planner/cases/${A.caseId}/items/${target.id}`);
+  await page.click('#db-panel .pl-failed [data-retry]');
+  await page.waitForFunction(() => !document.querySelector('.pl-failed'));
+  check((await apiCase(A.caseId)).items.find((i) => i.id === target.id).data.details === 'Details written during an outage', 'Retry stores exactly the failed change once the server recovers');
+
   // The overview and the history include the new action at once, without a reload.
   const open = (await apiCase(A.caseId)).overview.actions.open;
   await go(page, `#planner/${A.caseId}`);

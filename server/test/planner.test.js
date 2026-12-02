@@ -223,3 +223,14 @@ test('each write answers with the revision it produced, even when another write 
   const revs = v.history.filter((e) => e.kind === 'context_changed').map((e) => e.revision).sort((x, y) => x - y);
   assert.deepEqual(revs.slice(-2), [base + 1, base + 2]);
 });
+
+test('the integration diagnostic offer names both outputs; the other services and the shared payment note are unchanged', async () => {
+  const ctx = await setup();
+  const { services, before_payment: before, limits } = await (await ctx.call('GET', '/v1/reports/services')).json();
+  const byId = Object.fromEntries(services.map((s) => [s.id, s]));
+  assert.equal(byId['humanoid-adoption-assessment'].limits, 'Delivered as a private PDF report together with your private Deployment Planner, populated from the same professional release. No subscription needed.');
+  assert.equal(byId['component-manufacturing-study'].limits, 'A private PDF report.');
+  assert.equal(limits, 'A private PDF report.');
+  assert.match(before, /^US\$1,000 · one-off payment · no subscription required\. First submit your company information for review/);
+  assert.deepEqual(services.map((s) => [s.id, s.unit_amount, s.currency]), [['humanoid-adoption-assessment', 100000, 'USD'], ['component-manufacturing-study', 100000, 'USD'], ['investment-thesis', 10000, 'USD']]);
+});

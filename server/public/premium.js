@@ -1389,9 +1389,9 @@
   // Save state per case: its own write queue, the revision its last write returned, a conflict flag and a failed write
   // kept for retry. Every write names its case; a response never touches another case's view.
   const PLC = new Map();
-  const plCase = (id) => { if (!PLC.has(id)) PLC.set(id, { queue: Promise.resolve(), revision: null, conflict: false, failed: null, pending: 0 }); return PLC.get(id); };
+  const plCase = (id) => { if (!PLC.has(id)) PLC.set(id, { queue: Promise.resolve(), revision: null, conflict: false, failed: new Map(), pending: 0, seq: 0 }); return PLC.get(id); };
   const plActive = (id) => PL.id === id && PL.view?.case?.id === id;
-  const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed);
+  const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed.size > 0);
   const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
   const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export']);
   const PL_PHASE = { exploring: 'Exploring', diagnostic_requested: 'Diagnostic requested', diagnostic_in_progress: 'Diagnostic in preparation', planning: 'Planning', pilot: 'Pilot', scaling: 'Scaling', paused: 'Paused' };
@@ -1415,7 +1415,7 @@
     const r = await api(`/v1/planner/cases/${encodeURIComponent(id)}`);
     if (r.status === 200) {
       // A stale "unsaved" or "saving" note never outlives the writes it was about.
-      if (PL.id !== id || (!cs.failed && ![...PL.timers.keys()].some((k) => k.startsWith(id + ':')))) PL.saveText = cs.failed ? PL.saveText : null;
+      if (PL.id !== id || (!cs.failed.size && ![...PL.timers.keys()].some((k) => k.startsWith(id + ':')))) PL.saveText = cs.failed.size ? PL.saveText : null;
       PL.view = r.data; PL.id = id;
       cs.revision = r.data.case.revision; cs.conflict = false;
     }
@@ -1423,8 +1423,12 @@
   }
   // Every write goes through its case's queue, so the revision each one carries is the one the previous write of the
   // same case returned. The body is a snapshot taken when the change was made, never read from the page later.
-  function plSend(caseId, path, body, { after = null } = {}) {
+  // Each operation has a key (the record or case it writes; every creation its own): a failure is kept under its key until
+  // that same operation succeeds, so a later unrelated success never discards it.
+  function plSend(caseId, path, body, { after = null, key = null } = {}) {
     const cs = plCase(caseId);
+    const op = key ?? (path === '/items' ? `create:${(cs.seq += 1)}` : path);
+    cs.failed.delete(op); // this newer change of the same operation replaces a failed one
     cs.pending += 1;
     const job = cs.queue.then(async () => {
       if (cs.conflict) return { status: 409, data: { error: 'revision_conflict' } };
@@ -1433,7 +1437,8 @@
       const active = plActive(caseId);
       if (r.status === 200 || r.status === 201) {
         if (Number.isInteger(r.data.revision)) cs.revision = r.data.revision;
-        cs.failed = null;
+        cs.failed.delete(op);
+        if (active) plShowFailed(caseId);
         if (active) {
           PL.view.case.revision = cs.revision;
           if (r.data.item) { const at = PL.view.items.findIndex((i) => i.id === r.data.item.id); if (at >= 0) PL.view.items[at] = r.data.item; else PL.view.items.push(r.data.item); }
@@ -1441,11 +1446,10 @@
         }
       } else if (r.status === 409 && r.data.error === 'revision_conflict') {
         cs.conflict = true;
-        cs.failed = { path, body };
         if (active) plConflict(); else notice('A change to another case was not saved because that case changed elsewhere. Open it to review and load the latest version.', true);
       } else if (r.status === 422) { if (active) plSetSave('Not saved: check the fields marked below.', true); }
       else {
-        cs.failed = { path, body, error: r.data.error || 'no connection' };
+        cs.failed.set(op, { path, body, label: plOpLabel(path, body), error: r.data.error || 'no connection' });
         const text = r.status === 403 && r.data.error === 'planner_entitlement_required' ? 'Not saved: this part opens with the delivered diagnostic.' : r.status === 409 && r.data.error === 'case_archived' ? 'Not saved: this case is archived. Restore it from the overview to edit.' : `Not saved (${r.data.error || 'no connection'}).`;
         if (active) plFailed(text); else notice(text + ' Open that case again to retry.', true);
       }
@@ -1455,11 +1459,29 @@
     cs.queue = job.catch(() => {});
     return job;
   }
-  // A failed write stays visible in its case with a Retry button; the change is kept until it is saved or discarded.
-  function plFailed(text) {
-    plSetSave(text + ' Your change is kept: retry, or reload to discard it.', true);
-    document.querySelectorAll('.pl-save').forEach((el) => { if (!el.querySelector('button')) el.insertAdjacentHTML('beforeend', ' <button type="button" class="btn ghost" data-retry>Retry</button>'); });
-    document.querySelectorAll('[data-retry]').forEach((b) => (b.onclick = () => { const id = PL.id, cs = plCase(id), f = cs.failed; if (!f) return; cs.failed = null; plSend(id, f.path, f.body); }));
+  // Failed writes stay visible in their case (on every tab, after a case change and in the record editor) with a Retry
+  // that resends exactly the same operations, until they are saved or the case is reloaded to discard them.
+  function plOpLabel(path, body) {
+    const m = /^\/items\/(itm_[A-Za-z0-9_-]+)(\/delete)?$/.exec(path);
+    const item = m ? PL.view?.items.find((i) => i.id === m[1]) : null;
+    if (m) return `${m[2] ? 'Removing' : 'Changes to'} “${item ? plTitle(item) : 'a record'}”`;
+    if (path === '/items') return `New ${PL.model?.kinds[body.kind]?.label.toLowerCase() || 'record'}: ${body.data?.title || body.data?.question || ''}`;
+    if (path === '/archive') return body.restore ? 'Restoring the case' : 'Archiving the case';
+    return 'Changes to the case details';
+  }
+  function plFailed(text) { plSetSave(text + ' Your change is kept: retry, or reload to discard it.', true); plShowFailed(PL.id); }
+  function plShowFailed(caseId) {
+    if (!plActive(caseId)) return;
+    const cs = plCase(caseId);
+    document.querySelectorAll('.pl-failed').forEach((x) => x.remove());
+    if (!cs.failed.size) return;
+    const html = `<div class="notice error pl-failed" role="alert"><p><b>${cs.failed.size === 1 ? 'A change was' : `${cs.failed.size} changes were`} not saved.</b> They are kept on this page until saved.</p><ul>${[...cs.failed.values()].map((f) => `<li>${esc(f.label)} <span class="lbl">${esc(f.error)}</span></li>`).join('')}</ul><div class="row"><button type="button" class="btn" data-retry>Retry</button></div></div>`;
+    const where = [document.querySelector('.pl-dlg[open] .db-dlg-body'), document.getElementById('pl-save')].filter(Boolean);
+    for (const w of where) (w.id === 'pl-save' ? w.insertAdjacentHTML('afterend', html) : w.insertAdjacentHTML('afterbegin', html));
+    document.querySelectorAll('.pl-failed [data-retry]').forEach((b) => (b.onclick = () => {
+      const ops = [...cs.failed.entries()];
+      for (const [key, f] of ops) plSend(caseId, f.path, f.body, { key });
+    }));
   }
   function plConflict() {
     plSetSave('Not saved: this case changed elsewhere.', true);
@@ -1473,7 +1495,7 @@
       // the latest version.
       const id = PL.id, cs = plCase(id);
       for (const [k, v] of [...PL.timers]) if (k.startsWith(id + ':')) { clearTimeout(v.t); PL.timers.delete(k); }
-      cs.failed = null;
+      cs.failed.clear();
       plCloseDlg(true);
       await plLoad(id);
       render(true);
@@ -1612,12 +1634,19 @@
       document.body.appendChild(plDlg);
       plDlg.addEventListener('close', async () => {
         document.documentElement.classList.remove('dlg-open');
+        const restored = document.activeElement; // where the browser put focus as the editor closed
         const was = PL.open;
         PL.open = null;
         await plFlush();
-        if (plDlg.dataset.skip !== '1' && parseHash()?.view === 'planner' && PL.id) { await plLoad(PL.id); await plRenderTab(); }
-        // Focus returns to the record's own control in the redrawn view (or to what opened the editor).
-        (document.querySelector(`[data-edit="${was}"]`) || (plOpener?.isConnected ? plOpener : null) || $('db-title'))?.focus?.();
+        let moved = false;
+        if (plDlg.dataset.skip !== '1' && parseHash()?.view === 'planner' && PL.id) {
+          await plLoad(PL.id);
+          moved = document.activeElement !== restored && $('db-panel').contains(document.activeElement);
+          await plRenderTab();
+        }
+        // Focus returns to the record's own control in the redrawn view (or to what opened the editor), unless the user
+        // has already moved on to another field, whose focus the redraw keeps.
+        if (!moved) (document.querySelector(`[data-edit="${was}"]`) || (plOpener?.isConnected ? plOpener : null) || $('db-title'))?.focus?.();
       });
     }
     const item = PL.view.items.find((i) => i.id === itemId);
@@ -1724,6 +1753,7 @@
     { const res = await plLoad(r.id); if (stale(t)) return; if (res.status !== 200) { loaded(); panel.innerHTML = '<h2 id="db-title">Case not found</h2><p>This case is not in your account. <a href="#planner">Your cases</a></p>'; return; } }
     loaded();
     PL.tab = r.tab || 'overview';
+    delete $('db-panel').dataset.where; // a navigation draws the tab afresh; only redraws in place keep typing
     if (r.tab === 'print') return plPrint();
     await plRenderTab();
   }
@@ -1766,8 +1796,39 @@
     else if (tab === 'history') body = plHistoryHtml();
     else if (tab === 'export') body = plExportHtml();
     else body = plOverviewHtml();
+    const typing = plCapture();
     $('db-panel').innerHTML = head + (tab === 'overview' || tab === 'history' ? flags : '') + body;
     plWireTab(tab);
+    plRestore(typing);
+    plShowFailed(PL.id);
+  }
+  // A redraw (for example the refresh after the record editor closes) never erases what the user has started typing in
+  // the panel: changed fields and the focus (with the caret) of the same case and tab are put back as they were.
+  const plKey = (el) => {
+    const f = el.closest('form');
+    if (el.id) return '#' + el.id;
+    if (f?.dataset.add && el.name) return `add:${f.dataset.add}:${el.name}`;
+    if (f?.id && el.name) return `${f.id}:${el.name}`;
+    return null;
+  };
+  const plDirty = (el) => (el.type === 'checkbox' || el.type === 'radio' ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? [...el.options].some((o) => o.selected !== o.defaultSelected) : el.value !== el.defaultValue);
+  function plCapture() {
+    const panel = $('db-panel');
+    const where = `${PL.id}|${PL.tab}`;
+    if (panel.dataset.where !== where) { panel.dataset.where = where; return null; }
+    const values = [];
+    panel.querySelectorAll('input,textarea,select').forEach((el) => { const k = plKey(el); if (k && plDirty(el)) values.push([k, el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value]); });
+    const a = document.activeElement;
+    const focus = a && panel.contains(a) ? plKey(a) : null;
+    return { values, focus, caret: focus && typeof a.selectionStart === 'number' ? [a.selectionStart, a.selectionEnd] : null };
+  }
+  function plRestore(t) {
+    if (!t) return;
+    const panel = $('db-panel');
+    const find = (k) => [...panel.querySelectorAll('input,textarea,select')].find((el) => plKey(el) === k);
+    for (const [k, v] of t.values) { const el = find(k); if (!el) continue; if (typeof v === 'boolean') el.checked = v; else el.value = v; }
+    const f = t.focus && find(t.focus);
+    if (f) { f.focus({ preventScroll: true }); if (t.caret) try { f.setSelectionRange(t.caret[0], t.caret[1]); } catch { /* not a text field */ } }
   }
   function plLocked(tab) {
     const what = { plan: 'actions and milestones in list, board and timeline views', options: 'options, quotes, assumptions and economic scenarios', pilot: 'the pilot definition, declared progress and decisions', export: 'print view, CSV and JSON exports, and read-only access for your agents' }[tab];
@@ -2141,7 +2202,7 @@
     if (signingOut) return;
     // Planner changes still waiting are sent first; a failed one is not dropped silently.
     await plFlush();
-    if ([...PLC.values()].some((c) => c.failed) && !confirm('Some Planner changes could not be saved. Sign out anyway and lose them?')) return;
+    if ([...PLC.values()].some((c) => c.failed.size) && !confirm('Some Planner changes could not be saved. Sign out anyway and lose them?')) return;
     signingOut = true;
     $('signout').disabled = true;
     try {
