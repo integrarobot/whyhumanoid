@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-02",
+  "scope": "Verified means a fresh physical execution was checked. The expected outcome can be failure. It does not certify hardware fidelity or task success under edited conditions.",
+  "fixtures": [
+    {
+      "engine": "mujoco",
+      "modelId": "g1_box",
+      "task": "transport",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 2,
+        "friction": 0.6,
+        "speed": 0.35,
+        "gripForce": 80,
+        "duration": 6
+      },
+      "scope": "The source motor policy passes the measured task criteria under these conditions. This does not certify hardware performance.",
+      "sourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/physical-control/g1-baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "mujoco",
+      "modelId": "g1_box",
+      "task": "pickup",
+      "verified": true,
+      "successConfirmed": true,
+      "expectedOutcome": "passed",
+      "settings": {
+        "mass": 0.6,
+        "friction": 0.6,
+        "speed": 0.35,
+        "gripForce": 80,
+        "duration": 9.9
+      },
+      "scope": "The source motor policy passes the measured task criteria under these conditions. This does not certify hardware performance.",
+      "sourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/physical-control/g1-baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "bullet",
+      "modelId": "g1_box",
+      "task": "transport",
+      "verified": true,
+      "successConfirmed": false,
+      "expectedOutcome": "failed",
+      "settings": {
+        "mass": 2,
+        "friction": 0.6,
+        "speed": 0.35,
+        "gripForce": 80,
+        "duration": 6
+      },
+      "scope": "The transferred source policy falls in Bullet. The physical attempt is available for inspection; task success has not been achieved.",
+      "sourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/physical-control/g1-baselines.json"
+        }
+      ]
+    },
+    {
+      "engine": "bullet",
+      "modelId": "g1_box",
+      "task": "pickup",
+      "verified": true,
+      "successConfirmed": false,
+      "expectedOutcome": "failed",
+      "settings": {
+        "mass": 0.6,
+        "friction": 0.6,
+        "speed": 0.35,
+        "gripForce": 80,
+        "duration": 9.9
+      },
+      "scope": "The transferred source policy falls in Bullet. The physical attempt is available for inspection; task success has not been achieved.",
+      "sourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
+      "evidence": [
+        {
+          "kind": "wasm-node",
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/physical-control/g1-baselines.json"
+        }
+      ]
+    }
+  ],
+  "engineRecords": [
+    {
+      "engine": "mujoco",
+      "catalogueSlug": "mujoco",
+      "name": "MuJoCo",
+      "status": "available",
+      "reason": "Fresh articulated dynamics using the official MuJoCo WebAssembly runtime.",
+      "sourceUrl": "https://github.com/google-deepmind/mujoco/tree/main/wasm"
+    },
+    {
+      "engine": "newton",
+      "catalogueSlug": "newton",
+      "name": "Newton",
+      "status": "native-runner-required",
+      "reason": "The documented Python/Warp runtime needs a native runner; no public task runner is connected.",
+      "sourceUrl": "https://newton-physics.github.io/newton/stable/guide/installation.html"
+    },
+    {
+      "engine": "isaac-sim",
+      "catalogueSlug": "isaac-sim",
+      "name": "NVIDIA Isaac Sim",
+      "status": "runtime-and-entitlement-required",
+      "reason": "A GPU runtime and streaming service are required. NVIDIA lists additional entitlement requirements for providing Kit-based services to third parties.",
+      "sourceUrl": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/common/license-faq.html"
+    },
+    {
+      "engine": "genesis-world",
+      "catalogueSlug": "genesis-world",
+      "name": "Genesis World",
+      "status": "native-runner-required",
+      "reason": "The documented Python runtime needs a native runner; no public task runner is connected.",
+      "sourceUrl": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html"
+    },
+    {
+      "engine": "gazebo",
+      "catalogueSlug": "gazebo",
+      "name": "Gazebo",
+      "status": "native-runner-required",
+      "reason": "A web viewer still needs the native Gazebo physics process. No public task runner is connected.",
+      "sourceUrl": "https://gazebosim.org/docs/harmonic/install/"
+    },
+    {
+      "engine": "uaibot",
+      "catalogueSlug": "uaibot",
+      "name": "UAIbot",
+      "status": "different-scope",
+      "reason": "The reviewed browser tools provide kinematics and animation; a general articulated contact task solver is not connected.",
+      "sourceUrl": "https://uaibot.github.io/"
+    },
+    {
+      "engine": "bambot",
+      "catalogueSlug": "bambot",
+      "name": "BamBot",
+      "status": "different-scope",
+      "reason": "This robot-specific project is not an independent physics solver. Its source model also lacks required base/wheel physical data.",
+      "sourceUrl": "https://github.com/timqian/bambot"
+    },
+    {
+      "engine": "reachy-2",
+      "catalogueSlug": "reachy-2",
+      "name": "Reachy 2 Simulation",
+      "status": "different-scope",
+      "reason": "A robot-specific simulation package using other physics engines. Reachy 2 does not provide a solver for every humanoid.",
+      "sourceUrl": "https://hub.docker.com/r/pollenrobotics/reachy2"
+    },
+    {
+      "engine": "lucky-engine",
+      "catalogueSlug": "lucky-engine",
+      "name": "Lucky Engine",
+      "status": "provider-access-required",
+      "reason": "Provider account, runtime and applicable commercial rights are required; no public task service is connected.",
+      "sourceUrl": "https://luckyrobots.com/license"
+    },
+    {
+      "engine": "abb-robotstudio",
+      "catalogueSlug": "abb-robotstudio",
+      "name": "ABB RobotStudio",
+      "status": "provider-access-required",
+      "reason": "An ABB-focused station/controller environment requires provider access; it is not a general runtime for these humanoid models.",
+      "sourceUrl": "https://one.robotics.abb.com/en/software/p/RobotStudio"
+    },
+    {
+      "engine": "simulink",
+      "catalogueSlug": "simulink",
+      "name": "Simulink",
+      "status": "provider-access-required",
+      "reason": "The relevant MathWorks runtime, products and access rights are required; no public task service is connected.",
+      "sourceUrl": "https://www.mathworks.com/products/simulink-online.html"
+    },
+    {
+      "engine": "robotic-world-model",
+      "catalogueSlug": "robotic-world-model",
+      "name": "Robotic World Model",
+      "status": "different-scope",
+      "reason": "The reviewed learned model is trained for ANYmal D. It is not a general contact solver for these humanoid tasks.",
+      "sourceUrl": "https://github.com/leggedrobotics/robotic_world_model_lite"
+    },
+    {
+      "engine": "webots",
+      "catalogueSlug": "webots",
+      "name": "Webots",
+      "status": "remote-runner-required",
+      "reason": "Interactive Webots cloud physics runs in remote containers. No hosted session or quota is configured here.",
+      "sourceUrl": "https://github.com/cyberbotics/webots/blob/master/docs/guide/webots-cloud.md"
+    },
+    {
+      "engine": "bullet",
+      "catalogueSlug": "pybullet",
+      "name": "PyBullet / Bullet",
+      "status": "available",
+      "reason": "Bullet computes fresh dynamics through Ammo WebAssembly. This is not the Python PyBullet runtime.",
+      "sourceUrl": "https://github.com/kripken/ammo.js"
+    },
+    {
+      "engine": "drake",
+      "catalogueSlug": "drake",
+      "name": "Drake",
+      "status": "native-runner-required",
+      "reason": "Meshcat visualisation does not run Drake in the browser. A native task runner is required.",
+      "sourceUrl": "https://drake.mit.edu/installation.html"
+    },
+    {
+      "engine": "coppeliasim",
+      "catalogueSlug": "coppeliasim",
+      "name": "CoppeliaSim",
+      "status": "runtime-and-entitlement-required",
+      "reason": "The native application and appropriate commercial/service rights are required. The Edu licence excludes commercial use.",
+      "sourceUrl": "https://manual.coppeliarobotics.com/en/licensing.htm"
+    },
+    {
+      "engine": "sapien",
+      "catalogueSlug": "sapien",
+      "name": "SAPIEN",
+      "status": "native-runner-required",
+      "reason": "The documented PhysX-based Python runtime needs native infrastructure. No public runner is connected.",
+      "sourceUrl": "https://sapien-sim.github.io/docs/user_guide/getting_started/installation.html"
+    },
+    {
+      "engine": "maniskill",
+      "catalogueSlug": "maniskill",
+      "name": "ManiSkill",
+      "status": "native-runner-required",
+      "reason": "ManiSkill is a task framework on SAPIEN, not a separate browser physics engine. Runtime and asset rights need review.",
+      "sourceUrl": "https://github.com/mani-skill/ManiSkill"
+    }
+  ]
+}

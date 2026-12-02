@@ -41,7 +41,7 @@ export const versionedSimulatorReviews = () => JSON.parse(read("data/simulators/
 export const simulatorPath = (slug) => `/simulators/${slug}/`;
 export const experimentPaths = {
   mujoco: ["/simulators/#task-lab", "Run the MuJoCo task lab", "Runs in your browser"],
-  pybullet: ["/simulators/?engine=pybullet#task-lab", "Replay the PyBullet tasks", "Recorded native CPU tasks"],
+  pybullet: ["/simulators/?physical_engine=bullet#task-lab", "Run the Bullet physical lab", "Bullet / Ammo computes in your browser; PyBullet recordings are separate"],
   newton: ["/simulators/#newton", "Inspect Newton CPU output", "Recorded CPU run"],
   "genesis-world": ["/simulators/labs/native/?engine=genesis", "Inspect the Genesis ramp", "Recorded CPU run"],
   gazebo: ["/simulators/labs/native/?engine=gazebo", "Inspect the Gazebo ramp", "Recorded DART run"],
@@ -93,15 +93,17 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
 <p>${escape(record.functioning.text)}</p>
 ${runtime ? `<p class="sources"><a href="${escape(runtime[0])}">${escape(runtime[1])}</a></p>` : ""}</article>`;
   }).join("\n");
-  const taskLab = read('tools/simulators/task-lab.html')
+  const taskLab = read('tools/simulators/task-lab.html').replace('id="task-lab"', 'id="guided-task-lab"')
     .replace(/<div data-task-engine-buttons[^>]*><\/div>/, `<div data-task-engine-buttons class="task-engine-buttons" role="group" aria-label="Simulator">${renderTaskEngineButtons(atlas)}</div>`)
     .replace('<p data-task-error', `<div class="task-native" data-task-native hidden><label for="task-native-preset">Recorded PyBullet test</label><select id="task-native-preset" data-task-native-preset><optgroup label="Pull a wheeled suitcase"><option value="transport-default">Standard load · 2 kg / 90 N</option><option value="transport-heavy-weak">Heavy load · 12 kg / 30 N</option></optgroup><optgroup label="Pick up from the floor"><option value="pickup-default">Standard load · 2 kg / 90 N</option><option value="pickup-heavy-weak">Heavy load · 12 kg / 30 N</option></optgroup></select><p>Replay an actual native CPU run. Loading a preset replaces the scene settings with those used in that recording. Edited settings require a new native run.</p><button type="button" data-task-native-load class="primary">Load and replay PyBullet test</button><p data-task-native-status role="status">Four recorded tests are available.</p></div><p data-task-error`);
   const library = /<section id="engines"[\s\S]*?<\/section>/.exec(hero)?.[0]
     .replace('<div id="engine-grid" class="engine-grid"></div>', `<div id="engine-grid" class="engine-grid">${cards}</div>`);
   if (!library || !taskLab.includes('data-task-engine="mujoco"')) throw new Error('Task laboratory or engine library is missing.');
+  const physical = /<main>([\s\S]*?)<\/main>/.exec(read('tools/simulators/physical.html'))?.[1]?.replace('id="physical-lab"', 'id="task-lab"');
+  if (!physical?.includes('data-physical-lab')) throw new Error('The articulated physical laboratory is missing.');
   return `<div class="page simulators-lab">${hero
     .replace(/<section id="engines"[\s\S]*?<\/section>/, '')
-    .replace('<section id="humanoid"', `${taskLab}\n${renderTaskEngineDescription(atlas)}\n${library}\n<details class="secondary-labs"><summary>More experiments: perturbations, friction and recorded engine output</summary>\n<section id="humanoid"`)
+    .replace('<section id="humanoid"', `${physical}\n${library}\n<details class="secondary-labs"><summary>Earlier guided demo: illustrated robot motion and recorded object physics</summary><p>The illustrated robot follows a prescribed path. This earlier demo does not calculate the selected robot's body dynamics. Use the physical laboratory above for articulated robot physics.</p>\n${taskLab}\n${renderTaskEngineDescription(atlas)}\n</details>\n<details class="secondary-labs"><summary>More experiments: perturbations, friction and recorded engine output</summary>\n<section id="humanoid"`)
     .replace('<section id="method"', '</details>\n<section id="method"')
     .replaceAll('./assets/', '/simulators/assets/')
     .replaceAll('./native/', '/simulators/labs/native/').replace(/[ \t]+\n/g, '\n').trim()}

@@ -1,5 +1,5 @@
 // Additional labs acquire their WebGL contexts only when a visitor opens them.
-const details = document.querySelector('.secondary-labs');
+const details = document.querySelector('#humanoid')?.closest('.secondary-labs');
 if (details) {
   let loading;
   const load = () => {

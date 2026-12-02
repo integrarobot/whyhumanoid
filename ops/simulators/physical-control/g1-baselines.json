@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-02T07:09:17.700Z",
+  "kind": "fresh-wasm-node-computation",
+  "modelSourceRevision": "9c0213de26f92fa924fbf69497fc701f750b394c",
+  "scope": "Research model, rigid hands and ideal compliant transport handle. These checks do not validate the hardware. Bullet failures are measured policy-transfer failures, not successful task fixtures.",
+  "files": [
+    {
+      "path": "simulators/assets/physical-g1.js",
+      "sha256": "629092fea14c56fcab6d93b8bbc945fea4ed894635fac681a1f88b6ccfaec9bc"
+    },
+    {
+      "path": "simulators/assets/physical-g1-bullet.js",
+      "sha256": "1200df391b32cb20697f3838e76b12be567792da91a94a67b8e7a138747bdb5a"
+    },
+    {
+      "path": "simulators/assets/physical-controllers.js",
+      "sha256": "86397f8bf38c4fe45d96f31c579a56ef6ad783ae6bd5a6128b88ef55746b5d40"
+    },
+    {
+      "path": "simulators/assets/physical-engines/bullet-runtime.js",
+      "sha256": "05462d11a9fce9582dffe4c502a6fff0af560e7d16a81d6ef8dddd1104971034"
+    },
+    {
+      "path": "simulators/assets/physical-engines/bullet-mujoco.js",
+      "sha256": "fbc00aea2206ebabe543aa32a2b944e83ac2d68c3d2cca12415efcfce9e4b4d4"
+    },
+    {
+      "path": "simulators/assets/physical-models/g1_box/manifest.json",
+      "sha256": "3b9a6e6c39552c5fb98a9f91d1c6dcb454c97dc1885ee937053116d6336505c1"
+    }
+  ],
+  "results": [
+    {
+      "engine": "mujoco",
+      "task": "transport",
+      "timestep": 0.001,
+      "steps": 6000,
+      "elapsedSimulationS": 6.000000000000338,
+      "stopReason": "duration-reached",
+      "bodyTravelM": 1.6141780085336288,
+      "robotMassKg": 33.33114200000002,
+      "maximumTorqueNm": 32.52753580402582,
+      "summary": {
+        "maximumLiftM": 0.0024550664519931154,
+        "maximumObjectTravelM": 1.7338801478530577,
+        "maximumGripForceN": 8.000000000000016,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world"
+        ],
+        "initialObjectPosition": [
+          0.3357327954641654,
+          0.8134173253882842,
+          0.36
+        ],
+        "initialRobotPosition": [
+          0.5225986242294312,
+          0.17082485556602478,
+          0.7853999733924866
+        ]
+      },
+      "objectFinal": {
+        "position": [
+          0.1456042654115824,
+          -0.9100070301257563,
+          0.35995516604207367
+        ],
+        "quaternionXyzw": [
+          -0.00010250651087716688,
+          -0.000037976431224617785,
+          -0.7440817230591451,
+          0.6680886000071689
+        ],
+        "speed": 0.18029332646900512,
+        "massKg": 2,
+        "travelM": 1.7338801478530577,
+        "liftM": -0.000044833957926315726
+      }
+    },
+    {
+      "engine": "mujoco",
+      "task": "pickup",
+      "timestep": 0.001,
+      "steps": 9900,
+      "elapsedSimulationS": 9.899999999999952,
+      "stopReason": "duration-reached",
+      "bodyTravelM": 1.408121951375055,
+      "robotMassKg": 33.331142000000014,
+      "maximumTorqueNm": 48.40098915032914,
+      "summary": {
+        "maximumLiftM": 0.5674620041630107,
+        "maximumObjectTravelM": 1.5486642032128362,
+        "maximumGripForceN": 44.26685236451505,
+        "fallAtS": null,
+        "objectContactBodies": [
+          "world",
+          "right_wrist_yaw_link",
+          "left_wrist_yaw_link",
+          "right_ankle_roll_link"
+        ],
+        "initialObjectPosition": [
+          0.41970375048616626,
+          -0.13722364540745413,
+          0.14454737951270336
+        ],
+        "initialRobotPosition": [
+          0.5225986242294312,
+          0.17082485556602478,
+          0.7853999733924866
+        ]
+      },
+      "objectFinal": {
+        "position": [
+          -1.0343542533218042,
+          -0.6551458109932423,
+          0.06247326604970462
+        ],
+        "quaternionXyzw": [
+          0.7065736944450278,
+          -0.02745203730599994,
+          0.02745203730413525,
+          -0.7065736943970581
+        ],
+        "speed": 1.2062825444417033e-10,
+        "massKg": 0.6,
+        "travelM": 1.5435439896689347,
+        "liftM": -0.08207411346299873
+      }
+    },
+    {
+      "engine": "bullet",
+      "task": "transport",
+      "timestep": 0.001,
+      "steps": 621,
+      "elapsedSimulationS": 0.6210000000000004,
+      "stopReason": "robot-fell",
+      "bodyTravelM": 0.06925808839828344,
+      "robotMassKg": 33.331142000000014,
+      "maximumTorqueNm": 139,
+      "summary": {
+        "maximumLiftM": 0.018329322338104248,
+        "maximumObjectTravelM": 0.4489211207547717,
+        "maximumGripForceN": 22.850367999857827,
+        "fallAtS": 0.47100000000000036,
+        "objectContactBodies": [
+          "floor"
+        ],
+        "initialObjectPosition": [
+          0.3357327878475189,
+          0.8134173154830933,
+          0.36000001430511475
+        ],
+        "initialRobotPosition": [
+          0.5225986240262526,
+          0.17082486267484825,
+          0.7853999831810915
+        ]
+      },
+      "objectFinal": {
+        "position": [
+          0.310876727104187,
+          0.36518484354019165,
+          0.378329336643219
+        ],
+        "quaternionXyzw": [
+          0.03551139682531357,
+          0.052946582436561584,
+          -0.8140122890472412,
+          0.577338457107544
+        ],
+        "speed": 1.3327920882881465,
+        "massKg": 2,
+        "travelM": 0.4489211207547717,
+        "liftM": 0.018329322338104248
+      }
+    },
+    {
+      "engine": "bullet",
+      "task": "pickup",
+      "timestep": 0.001,
+      "steps": 496,
+      "elapsedSimulationS": 0.4960000000000004,
+      "stopReason": "robot-fell",
+      "bodyTravelM": 0.03876477616403744,
+      "robotMassKg": 33.331142000000014,
+      "maximumTorqueNm": 139,
+      "summary": {
+        "maximumLiftM": 0.05520270764827728,
+        "maximumObjectTravelM": 0.09262628466469491,
+        "maximumGripForceN": 0,
+        "fallAtS": 0.34600000000000025,
+        "objectContactBodies": [
+          "floor",
+          "right_elbow_link",
+          "right_wrist_roll_link"
+        ],
+        "initialObjectPosition": [
+          0.41970375180244446,
+          -0.13722364604473114,
+          0.14454737305641174
+        ],
+        "initialRobotPosition": [
+          0.5225986240262526,
+          0.17082486267484825,
+          0.7853999831810915
+        ]
+      },
+      "objectFinal": {
+        "position": [
+          0.5123141407966614,
+          -0.13893958926200867,
+          0.19973714649677277
+        ],
+        "quaternionXyzw": [
+          -0.04186186194419861,
+          0.15249943733215332,
+          -0.5795940160751343,
+          0.7994137406349182
+        ],
+        "speed": 0.9725688814634705,
+        "massKg": 0.6,
+        "travelM": 0.09262628466469491,
+        "liftM": 0.05518977344036102
+      }
+    }
+  ]
+}

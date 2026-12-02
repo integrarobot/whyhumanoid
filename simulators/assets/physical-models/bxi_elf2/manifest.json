@@ -1,0 +1,3953 @@
+{
+  "schema": "physical-model-v1",
+  "id": "bxi_elf2",
+  "name": "BXI Elf2",
+  "variant": "25 moving joints, elf2_dof25 URDF",
+  "sourceVersion": "a190d0f428b30ab92fa578f60085003691e3053d",
+  "sourceUrl": "https://github.com/bxirobotics/robot_models/blob/a190d0f428b30ab92fa578f60085003691e3053d/elf2_dof25/urdf/elf2_dof25.urdf",
+  "license": "Apache-2.0",
+  "source": {
+    "repo": "bxirobotics/robot_models",
+    "commit": "a190d0f428b30ab92fa578f60085003691e3053d",
+    "path": "elf2_dof25/urdf/elf2_dof25.urdf"
+  },
+  "browserBase": "/simulators/assets/physical-models/bxi_elf2/",
+  "urdfUrl": "/simulators/assets/physical-models/bxi_elf2/model.urdf",
+  "mjcfUrl": null,
+  "package": "elf2_dof25",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "angle": "rad",
+    "inertia": "kg m2"
+  },
+  "rootLink": "base_link",
+  "links": [
+    {
+      "name": "base_link",
+      "inertial": {
+        "mass": 3.24038695,
+        "origin": {
+          "xyz": [
+            0.00030047,
+            8.28e-06,
+            0.03546793
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.02280423,
+          "ixy": 3.8e-07,
+          "ixz": -1.083e-05,
+          "iyy": 0.00335281,
+          "iyz": 1.75e-06,
+          "izz": 0.02410611
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/base_link.STL",
+            "asset": "meshes/base_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/base_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/base_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 26906,
+              "sha256": "8f29cd4ecd848f84df343111df255a332701e4ec23536fcc52212833dac2a037",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/base_link.STL",
+            "asset": "meshes/base_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.75294,
+              0.75294,
+              0.75294,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_hip_z_link",
+      "inertial": {
+        "mass": 1.26002534,
+        "origin": {
+          "xyz": [
+            -0.0951743,
+            -0.00029544,
+            0.01157699
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00250858,
+          "ixy": -1.87e-05,
+          "ixz": -0.00093719,
+          "iyy": 0.00299504,
+          "iyz": 6.14e-06,
+          "izz": 0.00188897
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_hip_z_link.STL",
+            "asset": "meshes/l_hip_z_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_hip_z_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_z_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 11380,
+              "sha256": "6c0b9899718c4e6fc501532545ddacefc710c6143fbdcb5bc0a8e9c322101c1c",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_hip_z_link.STL",
+            "asset": "meshes/l_hip_z_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_hip_x_link",
+      "inertial": {
+        "mass": 1.75826055,
+        "origin": {
+          "xyz": [
+            -0.00349545,
+            -0.05016077,
+            0.00015601
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00145734,
+          "ixy": 0.000276,
+          "ixz": 2.571e-05,
+          "iyy": 0.00183603,
+          "iyz": -4e-08,
+          "izz": 0.00181117
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_hip_x_link.STL",
+            "asset": "meshes/l_hip_x_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_hip_x_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_x_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 40636,
+              "sha256": "85988955c1e6c79558ec114e14d2b6d22962d005163ad873af0963fb990d3cf4",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_hip_x_link.STL",
+            "asset": "meshes/l_hip_x_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_hip_y_link",
+      "inertial": {
+        "mass": 2.66296335,
+        "origin": {
+          "xyz": [
+            0.00237237,
+            0.02408075,
+            -0.04874487
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.02678784,
+          "ixy": 0.00016594,
+          "ixz": 0.00075939,
+          "iyy": 0.02619934,
+          "iyz": -0.00371457,
+          "izz": 0.0045187
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_hip_y_link.STL",
+            "asset": "meshes/l_hip_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_hip_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 78869,
+              "sha256": "484c50c86e6d7060afdae1ff343bec18544723896546f4767c8d0cbab4879d0d",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_hip_y_link.STL",
+            "asset": "meshes/l_hip_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_knee_y_link",
+      "inertial": {
+        "mass": 1.63072153,
+        "origin": {
+          "xyz": [
+            0.00711393,
+            -0.00031499,
+            -0.10977806
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.01042782,
+          "ixy": 1.62e-06,
+          "ixz": -0.00054999,
+          "iyy": 0.01018545,
+          "iyz": -0.00015956,
+          "izz": 0.00140744
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_knee_y_link.STL",
+            "asset": "meshes/l_knee_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_knee_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_knee_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 7005,
+              "sha256": "ab78f597753b7f089c12cd03903c0aae373c036b18fe391e208db80e85091dbf",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_knee_y_link.STL",
+            "asset": "meshes/l_knee_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_ankle_y_link",
+      "inertial": {
+        "mass": 0.01206963,
+        "origin": {
+          "xyz": [
+            0.0,
+            0.0,
+            -0.00046563
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 2.89e-06,
+          "ixy": -0.0,
+          "ixz": -0.0,
+          "iyy": 3.4e-07,
+          "iyz": -0.0,
+          "izz": 3.01e-06
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_ankle_y_link.STL",
+            "asset": "meshes/l_ankle_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_ankle_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_ankle_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 304,
+              "sha256": "5ecfc80b02350c157f547f5d358394f27c692ae76e01abde21991f5abcc29bb3",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_ankle_y_link.STL",
+            "asset": "meshes/l_ankle_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_ankle_x_link",
+      "inertial": {
+        "mass": 0.27064154,
+        "origin": {
+          "xyz": [
+            -0.00088171,
+            0.0,
+            -0.02245193
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00014549,
+          "ixy": -0.0,
+          "ixz": 5.53e-06,
+          "iyy": 0.00071745,
+          "iyz": -0.0,
+          "izz": 0.00081666
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_ankle_x_link.STL",
+            "asset": "meshes/l_ankle_x_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_ankle_x_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_ankle_x_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 2180,
+              "sha256": "94e6b5033d6e2f43e041ce284aa21866517b456c7d9ce1a26477d9d28d90fb6e",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_ankle_x_link.STL",
+            "asset": "meshes/l_ankle_x_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_hip_z_link",
+      "inertial": {
+        "mass": 1.26002506,
+        "origin": {
+          "xyz": [
+            -0.0951743,
+            0.00029543,
+            0.01157699
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00250858,
+          "ixy": 1.87e-05,
+          "ixz": -0.00093719,
+          "iyy": 0.00299504,
+          "iyz": -6.14e-06,
+          "izz": 0.00188897
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_hip_z_link.STL",
+            "asset": "meshes/r_hip_z_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_hip_z_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_z_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 11377,
+              "sha256": "de17d89b1e1010b31c2a231d65394d5153418bc61b9f6b9fe1ef6a27edf9a71d",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_hip_z_link.STL",
+            "asset": "meshes/r_hip_z_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_hip_x_link",
+      "inertial": {
+        "mass": 1.75825984,
+        "origin": {
+          "xyz": [
+            -0.00349545,
+            0.05016077,
+            0.000156
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00145734,
+          "ixy": -0.000276,
+          "ixz": 2.571e-05,
+          "iyy": 0.00183603,
+          "iyz": 4e-08,
+          "izz": 0.00181117
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_hip_x_link.STL",
+            "asset": "meshes/r_hip_x_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_hip_x_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_x_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 42463,
+              "sha256": "65ddd0dad3706970708563bd3994c658c9886cf8e0c61fe0f6aff1e04a682eb1",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_hip_x_link.STL",
+            "asset": "meshes/r_hip_x_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_hip_y_link",
+      "inertial": {
+        "mass": 2.66296401,
+        "origin": {
+          "xyz": [
+            0.00237237,
+            -0.02408076,
+            -0.04874488
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.02678786,
+          "ixy": -0.00016594,
+          "ixz": 0.00075939,
+          "iyy": 0.02619935,
+          "iyz": 0.00371458,
+          "izz": 0.0045187
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_hip_y_link.STL",
+            "asset": "meshes/r_hip_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_hip_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 76883,
+              "sha256": "dd8f4f126131e3d8bd93e4ab8f271bcb9114e34f6673a5627c1408e95d44d9ee",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_hip_y_link.STL",
+            "asset": "meshes/r_hip_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_knee_y_link",
+      "inertial": {
+        "mass": 1.63072158,
+        "origin": {
+          "xyz": [
+            0.00711396,
+            0.00031502,
+            -0.109778
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.01042781,
+          "ixy": -1.62e-06,
+          "ixz": -0.00054998,
+          "iyy": 0.01018544,
+          "iyz": 0.00015955,
+          "izz": 0.00140744
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_knee_y_link.STL",
+            "asset": "meshes/r_knee_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_knee_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_knee_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 6990,
+              "sha256": "ae7357ccf8582c6b7a845abd1bd1d79562763da472bce417e2e04fba022ac737",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_knee_y_link.STL",
+            "asset": "meshes/r_knee_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_ankle_y_link",
+      "inertial": {
+        "mass": 0.01206963,
+        "origin": {
+          "xyz": [
+            0.0,
+            0.0,
+            -0.00046563
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 2.89e-06,
+          "ixy": -0.0,
+          "ixz": -0.0,
+          "iyy": 3.4e-07,
+          "iyz": -0.0,
+          "izz": 3.01e-06
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_ankle_y_link.STL",
+            "asset": "meshes/r_ankle_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_ankle_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_ankle_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 304,
+              "sha256": "2741134956c8879f5c0281a59d4dbad30bba3fa752d9d24e961a792ae797c684",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_ankle_y_link.STL",
+            "asset": "meshes/r_ankle_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_ankle_x_link",
+      "inertial": {
+        "mass": 0.27064154,
+        "origin": {
+          "xyz": [
+            -0.00088171,
+            0.0,
+            -0.02245193
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00014549,
+          "ixy": -0.0,
+          "ixz": 5.53e-06,
+          "iyy": 0.00071745,
+          "iyz": -0.0,
+          "izz": 0.00081666
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_ankle_x_link.STL",
+            "asset": "meshes/r_ankle_x_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_ankle_x_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_ankle_x_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 2180,
+              "sha256": "94e6b5033d6e2f43e041ce284aa21866517b456c7d9ce1a26477d9d28d90fb6e",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_ankle_x_link.STL",
+            "asset": "meshes/r_ankle_x_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "waist_z_link",
+      "inertial": {
+        "mass": 0.21792014,
+        "origin": {
+          "xyz": [
+            -0.00448944,
+            0.0,
+            -0.02389195
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 9.089e-05,
+          "ixy": -0.0,
+          "ixz": 3.456e-05,
+          "iyy": 0.0001491,
+          "iyz": -0.0,
+          "izz": 0.00013001
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/waist_z_link.STL",
+            "asset": "meshes/waist_z_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/waist_z_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_z_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 721,
+              "sha256": "d018656e9aa6494581f9d95744155dde24e81b04759777fb166ca8e770e29856",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/waist_z_link.STL",
+            "asset": "meshes/waist_z_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "waist_x_link",
+      "inertial": {
+        "mass": 0.05316739,
+        "origin": {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 9.7e-06,
+          "ixy": -0.0,
+          "ixz": -0.0,
+          "iyy": 9.7e-06,
+          "iyz": -0.0,
+          "izz": 1.819e-05
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/waist_x_link.STL",
+            "asset": "meshes/waist_x_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/waist_x_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_x_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 352,
+              "sha256": "f803defb47d7e1f49d90d9179ac62e922d3558d24a42b6de337fff411b89e072",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/waist_x_link.STL",
+            "asset": "meshes/waist_x_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "waist_y_link",
+      "inertial": {
+        "mass": 8.1645757,
+        "origin": {
+          "xyz": [
+            -0.00308477,
+            0.00223688,
+            0.1873963
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.12637158,
+          "ixy": -0.00018869,
+          "ixz": -0.0005031,
+          "iyy": 0.08145202,
+          "iyz": -0.00060193,
+          "izz": 0.06836301
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/waist_y_link.STL",
+            "asset": "meshes/waist_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/waist_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 56595,
+              "sha256": "ae4a2057b78fefff3ed5f6f06d93704ba860e3a8f57d2a9c7f7006c04e68fdbc",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/waist_y_link.STL",
+            "asset": "meshes/waist_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_shld_y_link",
+      "inertial": {
+        "mass": 0.53804971,
+        "origin": {
+          "xyz": [
+            0.00068297,
+            -0.00449372,
+            2.22e-06
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00030648,
+          "ixy": 4.03e-06,
+          "ixz": 2e-08,
+          "iyy": 0.00029153,
+          "iyz": 1e-07,
+          "izz": 0.00032312
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_shld_y_link.STL",
+            "asset": "meshes/l_shld_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_shld_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 31565,
+              "sha256": "646c01638633818bb4d1e194cd0f91c7b090c6ff0e6f641ed63ff6dadcf8a272",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_shld_y_link.STL",
+            "asset": "meshes/l_shld_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_shld_x_link",
+      "inertial": {
+        "mass": 0.48847489,
+        "origin": {
+          "xyz": [
+            -2.047e-05,
+            5.316e-05,
+            -0.06162654
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00027194,
+          "ixy": 4e-08,
+          "ixz": -5.4e-07,
+          "iyy": 0.00033709,
+          "iyz": -5.4e-07,
+          "izz": 0.0002884
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_shld_x_link.STL",
+            "asset": "meshes/l_shld_x_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_shld_x_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_x_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 59505,
+              "sha256": "3910570468330b59a3fefe9c673324778df5cedbccd32317ca202be033fc5ec5",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_shld_x_link.STL",
+            "asset": "meshes/l_shld_x_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_shld_z_link",
+      "inertial": {
+        "mass": 0.59309528,
+        "origin": {
+          "xyz": [
+            4.164e-05,
+            0.00022669,
+            -0.2212782
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00136573,
+          "ixy": 5.3e-07,
+          "ixz": -1e-08,
+          "iyy": 0.00133989,
+          "iyz": 1.22e-06,
+          "izz": 0.00030342
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_shld_z_link.STL",
+            "asset": "meshes/l_shld_z_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_shld_z_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_z_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 33060,
+              "sha256": "72b0859e61700f2d46fc8480052647e2e1c46747084b88555cb6410b33978c24",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_shld_z_link.STL",
+            "asset": "meshes/l_shld_z_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_elb_y_link",
+      "inertial": {
+        "mass": 0.50005725,
+        "origin": {
+          "xyz": [
+            5.192e-05,
+            1.999e-05,
+            -0.08561189
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00043713,
+          "ixy": -4e-08,
+          "ixz": -4.9e-07,
+          "iyy": 0.00036043,
+          "iyz": 6.3e-07,
+          "izz": 0.00030266
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_elb_y_link.STL",
+            "asset": "meshes/l_elb_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_elb_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_elb_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 59645,
+              "sha256": "b7103552c7eaf4d8e59494c5ab2324070a030ad1f760a696ac4ea89ab072b84a",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_elb_y_link.STL",
+            "asset": "meshes/l_elb_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "l_elb_z_link",
+      "inertial": {
+        "mass": 0.13457416,
+        "origin": {
+          "xyz": [
+            1.97e-06,
+            -1.756e-05,
+            -0.18282539
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00040001,
+          "ixy": -0.0,
+          "ixz": -2e-08,
+          "iyy": 0.00039996,
+          "iyz": 1.5e-07,
+          "izz": 5.662e-05
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_elb_z_link.STL",
+            "asset": "meshes/l_elb_z_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/l_elb_z_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_elb_z_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 3884,
+              "sha256": "8a07348e47a593b4ab9753a4709249bf5d9fb28c4a2302d2318bb0a4092bc19b",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/l_elb_z_link.STL",
+            "asset": "meshes/l_elb_z_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_shld_y_link",
+      "inertial": {
+        "mass": 0.53804971,
+        "origin": {
+          "xyz": [
+            0.00068297,
+            0.00449372,
+            -2.22e-06
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00030648,
+          "ixy": -4.03e-06,
+          "ixz": -2e-08,
+          "iyy": 0.00029153,
+          "iyz": 1e-07,
+          "izz": 0.00032312
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_shld_y_link.STL",
+            "asset": "meshes/r_shld_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_shld_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 31565,
+              "sha256": "c29018f5cb73be8f97e428229d91e6cc81ce84a5377150280b145a2803d780bf",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_shld_y_link.STL",
+            "asset": "meshes/r_shld_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_shld_x_link",
+      "inertial": {
+        "mass": 0.48847489,
+        "origin": {
+          "xyz": [
+            2.047e-05,
+            -5.316e-05,
+            -0.06162654
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00027194,
+          "ixy": 4e-08,
+          "ixz": 5.4e-07,
+          "iyy": 0.00033709,
+          "iyz": 5.4e-07,
+          "izz": 0.0002884
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_shld_x_link.STL",
+            "asset": "meshes/r_shld_x_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_shld_x_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_x_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 59505,
+              "sha256": "59b952791512793cb7ffc39f5e48362ab11cdcbfdae98dfe96a3d75732f4a189",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_shld_x_link.STL",
+            "asset": "meshes/r_shld_x_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_shld_z_link",
+      "inertial": {
+        "mass": 0.59309528,
+        "origin": {
+          "xyz": [
+            -4.164e-05,
+            -0.00022669,
+            -0.2212782
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00136573,
+          "ixy": 5.3e-07,
+          "ixz": 1e-08,
+          "iyy": 0.00133989,
+          "iyz": -1.22e-06,
+          "izz": 0.00030342
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_shld_z_link.STL",
+            "asset": "meshes/r_shld_z_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_shld_z_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_z_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 33060,
+              "sha256": "c59c0e0a4bcd8efc09fe947a2e63593afe97f03338d11fe11a002f6e1ab20e4f",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_shld_z_link.STL",
+            "asset": "meshes/r_shld_z_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_elb_y_link",
+      "inertial": {
+        "mass": 0.50005725,
+        "origin": {
+          "xyz": [
+            -5.192e-05,
+            -1.999e-05,
+            -0.08561189
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00043713,
+          "ixy": -4e-08,
+          "ixz": 4.9e-07,
+          "iyy": 0.00036043,
+          "iyz": -6.3e-07,
+          "izz": 0.00030266
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_elb_y_link.STL",
+            "asset": "meshes/r_elb_y_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_elb_y_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_elb_y_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 59645,
+              "sha256": "e905941ef4dbadfe2642872815264ef53fc177dc471f4bb3f0269383f10eb0b3",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_elb_y_link.STL",
+            "asset": "meshes/r_elb_y_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "r_elb_z_link",
+      "inertial": {
+        "mass": 0.13457416,
+        "origin": {
+          "xyz": [
+            -1.97e-06,
+            1.756e-05,
+            -0.18282539
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00040001,
+          "ixy": -0.0,
+          "ixz": 2e-08,
+          "iyy": 0.00039996,
+          "iyz": -1.5e-07,
+          "izz": 5.662e-05
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_elb_z_link.STL",
+            "asset": "meshes/r_elb_z_link.STL",
+            "vertexData": {
+              "path": "collision-vertices/r_elb_z_link.STL.f32",
+              "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_elb_z_link.STL.f32",
+              "encoding": "float32-le-xyz",
+              "count": 3884,
+              "sha256": "33c07b48e5a1d9548e4f3c940e1024eb1d0941d473e602b695c45ba023008d02",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/r_elb_z_link.STL",
+            "asset": "meshes/r_elb_z_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.752941176470588,
+              0.752941176470588,
+              0.752941176470588,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "logo_link",
+      "inertial": null,
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/logo_link.STL",
+            "asset": "meshes/logo_link.STL",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "",
+            "rgba": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "l_hip_z_joint",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "l_hip_z_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.1,
+          -0.1008
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.785,
+        "upper": 0.785,
+        "effort": 20.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_hip_x_joint",
+      "type": "revolute",
+      "parent": "l_hip_z_link",
+      "child": "l_hip_x_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.523,
+        "upper": 0.785,
+        "effort": 40.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_hip_y_joint",
+      "type": "revolute",
+      "parent": "l_hip_x_link",
+      "child": "l_hip_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.0,
+        "upper": 1.0,
+        "effort": 100.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_knee_y_joint",
+      "type": "revolute",
+      "parent": "l_hip_y_link",
+      "child": "l_knee_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          -0.3
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": 0.0,
+        "upper": 2.355,
+        "effort": 120.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_ankle_y_joint",
+      "type": "revolute",
+      "parent": "l_knee_y_link",
+      "child": "l_ankle_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          -0.3
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.0,
+        "upper": 2.0,
+        "effort": 12.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_ankle_x_joint",
+      "type": "revolute",
+      "parent": "l_ankle_y_link",
+      "child": "l_ankle_x_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.349,
+        "upper": 0.349,
+        "effort": 6.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_hip_z_joint",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "r_hip_z_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.1,
+          -0.1008
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.785,
+        "upper": 0.785,
+        "effort": 20.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_hip_x_joint",
+      "type": "revolute",
+      "parent": "r_hip_z_link",
+      "child": "r_hip_x_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.785,
+        "upper": 0.523,
+        "effort": 40.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_hip_y_joint",
+      "type": "revolute",
+      "parent": "r_hip_x_link",
+      "child": "r_hip_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.0,
+        "upper": 1.0,
+        "effort": 100.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_knee_y_joint",
+      "type": "revolute",
+      "parent": "r_hip_y_link",
+      "child": "r_knee_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          -0.3
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": 0.0,
+        "upper": 2.355,
+        "effort": 120.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_ankle_y_joint",
+      "type": "revolute",
+      "parent": "r_knee_y_link",
+      "child": "r_ankle_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          -0.3
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.0,
+        "upper": 2.0,
+        "effort": 12.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_ankle_x_joint",
+      "type": "revolute",
+      "parent": "r_ankle_y_link",
+      "child": "r_ankle_x_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.349,
+        "upper": 0.349,
+        "effort": 6.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "waist_z_joint",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "waist_z_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.1167
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -1.57,
+        "upper": 1.57,
+        "effort": 40.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "waist_x_joint",
+      "type": "revolute",
+      "parent": "waist_z_link",
+      "child": "waist_x_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.262,
+        "upper": 0.262,
+        "effort": 50.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "waist_y_joint",
+      "type": "revolute",
+      "parent": "waist_x_link",
+      "child": "waist_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.523,
+        "upper": 0.523,
+        "effort": 50.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_shld_y_joint",
+      "type": "revolute",
+      "parent": "waist_y_link",
+      "child": "l_shld_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.21705,
+          0.30075
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.0,
+        "upper": 2.0,
+        "effort": 27.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_shld_x_joint",
+      "type": "revolute",
+      "parent": "l_shld_y_link",
+      "child": "l_shld_x_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.5,
+        "upper": 1.57,
+        "effort": 27.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_shld_z_joint",
+      "type": "revolute",
+      "parent": "l_shld_x_link",
+      "child": "l_shld_z_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.785,
+        "upper": 0.785,
+        "effort": 7.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_elb_y_joint",
+      "type": "revolute",
+      "parent": "l_shld_z_link",
+      "child": "l_elb_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          -0.24
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.355,
+        "upper": 0.5,
+        "effort": 27.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "l_elb_z_joint",
+      "type": "revolute",
+      "parent": "l_elb_y_link",
+      "child": "l_elb_z_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.785,
+        "upper": 0.785,
+        "effort": 7.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_shld_y_joint",
+      "type": "revolute",
+      "parent": "waist_y_link",
+      "child": "r_shld_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.21705,
+          0.30075
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.0,
+        "upper": 2.0,
+        "effort": 27.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_shld_x_joint",
+      "type": "revolute",
+      "parent": "r_shld_y_link",
+      "child": "r_shld_x_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -1.57,
+        "upper": 0.5,
+        "effort": 27.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_shld_z_joint",
+      "type": "revolute",
+      "parent": "r_shld_x_link",
+      "child": "r_shld_z_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.785,
+        "upper": 0.785,
+        "effort": 7.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_elb_y_joint",
+      "type": "revolute",
+      "parent": "r_shld_z_link",
+      "child": "r_elb_y_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          -0.24
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.355,
+        "upper": 0.5,
+        "effort": 27.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "r_elb_z_joint",
+      "type": "revolute",
+      "parent": "r_elb_y_link",
+      "child": "r_elb_z_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.785,
+        "upper": 0.785,
+        "effort": 7.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "logo_joint",
+      "type": "fixed",
+      "parent": "waist_y_link",
+      "child": "logo_link",
+      "origin": {
+        "xyz": [
+          0.068,
+          -0.025,
+          0.07
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "axisExplicit": false,
+      "limit": {
+        "lower": null,
+        "upper": null,
+        "effort": null,
+        "velocity": null
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    }
+  ],
+  "assets": [
+    {
+      "path": "model.urdf",
+      "url": "/simulators/assets/physical-models/bxi_elf2/model.urdf",
+      "sha256": "d7a04ca245b606bba8c11dbe726aaeeaa692924663e7d135eefb3f3af9fb8bb9",
+      "bytes": 32470
+    },
+    {
+      "path": "meshes/base_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/base_link.STL",
+      "sha256": "b0fe448a378a128a1fa4891dede5f95c37b0bc4ee870b3ac58f121d02b2fb646",
+      "bytes": 2691584
+    },
+    {
+      "path": "collision-vertices/base_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/base_link.STL.f32",
+      "sha256": "8f29cd4ecd848f84df343111df255a332701e4ec23536fcc52212833dac2a037",
+      "bytes": 322872
+    },
+    {
+      "path": "meshes/l_hip_z_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_hip_z_link.STL",
+      "sha256": "dd7016f5a36b5338cb4475f43f736e4bbd3f98607089029c067bf8c9643e6e14",
+      "bytes": 1166484
+    },
+    {
+      "path": "collision-vertices/l_hip_z_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_z_link.STL.f32",
+      "sha256": "6c0b9899718c4e6fc501532545ddacefc710c6143fbdcb5bc0a8e9c322101c1c",
+      "bytes": 136560
+    },
+    {
+      "path": "meshes/l_hip_x_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_hip_x_link.STL",
+      "sha256": "59fe33dfb8fe4c791aae698a09b70e7a1e7ff60c1b421858a3f994912ea0f33f",
+      "bytes": 4093034
+    },
+    {
+      "path": "collision-vertices/l_hip_x_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_x_link.STL.f32",
+      "sha256": "85988955c1e6c79558ec114e14d2b6d22962d005163ad873af0963fb990d3cf4",
+      "bytes": 487632
+    },
+    {
+      "path": "meshes/l_hip_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_hip_y_link.STL",
+      "sha256": "28d4f6227e432bda4660ea25c63376a77b86cb36b60bf845f6d1a21d315179b4",
+      "bytes": 7848334
+    },
+    {
+      "path": "collision-vertices/l_hip_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_hip_y_link.STL.f32",
+      "sha256": "484c50c86e6d7060afdae1ff343bec18544723896546f4767c8d0cbab4879d0d",
+      "bytes": 946428
+    },
+    {
+      "path": "meshes/l_knee_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_knee_y_link.STL",
+      "sha256": "2efed7e360ca1912da80aae63b47201dfd57e4b5acf72a379ecf612a21a2bfa5",
+      "bytes": 704784
+    },
+    {
+      "path": "collision-vertices/l_knee_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_knee_y_link.STL.f32",
+      "sha256": "ab78f597753b7f089c12cd03903c0aae373c036b18fe391e208db80e85091dbf",
+      "bytes": 84060
+    },
+    {
+      "path": "meshes/l_ankle_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_ankle_y_link.STL",
+      "sha256": "c777ea9b2b0299959013bc78766c5930d9ef35d6177c385893852e09036b0796",
+      "bytes": 30084
+    },
+    {
+      "path": "collision-vertices/l_ankle_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_ankle_y_link.STL.f32",
+      "sha256": "5ecfc80b02350c157f547f5d358394f27c692ae76e01abde21991f5abcc29bb3",
+      "bytes": 3648
+    },
+    {
+      "path": "meshes/l_ankle_x_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_ankle_x_link.STL",
+      "sha256": "2ba34de24c67165051a7d38094e40356e74855217a7f1382e69488d3d82281d0",
+      "bytes": 217084
+    },
+    {
+      "path": "collision-vertices/l_ankle_x_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_ankle_x_link.STL.f32",
+      "sha256": "94e6b5033d6e2f43e041ce284aa21866517b456c7d9ce1a26477d9d28d90fb6e",
+      "bytes": 26160
+    },
+    {
+      "path": "meshes/r_hip_z_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_hip_z_link.STL",
+      "sha256": "7edc0cb35039a01a3c25086dd4e1c9e3abad3c82491c093f517babd98951a088",
+      "bytes": 1166184
+    },
+    {
+      "path": "collision-vertices/r_hip_z_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_z_link.STL.f32",
+      "sha256": "de17d89b1e1010b31c2a231d65394d5153418bc61b9f6b9fe1ef6a27edf9a71d",
+      "bytes": 136524
+    },
+    {
+      "path": "meshes/r_hip_x_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_hip_x_link.STL",
+      "sha256": "00dcbd8a98f11fdd8cf9b18af38a9dc4bcca7b88f5525396f5a12d2b47e3273c",
+      "bytes": 4279234
+    },
+    {
+      "path": "collision-vertices/r_hip_x_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_x_link.STL.f32",
+      "sha256": "65ddd0dad3706970708563bd3994c658c9886cf8e0c61fe0f6aff1e04a682eb1",
+      "bytes": 509556
+    },
+    {
+      "path": "meshes/r_hip_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_hip_y_link.STL",
+      "sha256": "bf4a744416e65d9be365b9bbedc22f9497b78d95deb2f03f8024318e9f13c092",
+      "bytes": 7724884
+    },
+    {
+      "path": "collision-vertices/r_hip_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_hip_y_link.STL.f32",
+      "sha256": "dd8f4f126131e3d8bd93e4ab8f271bcb9114e34f6673a5627c1408e95d44d9ee",
+      "bytes": 922596
+    },
+    {
+      "path": "meshes/r_knee_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_knee_y_link.STL",
+      "sha256": "ee4f8d8141d16818443ecee0842814133d33fa4f5f3c9e77d59f038c70985cc0",
+      "bytes": 703484
+    },
+    {
+      "path": "collision-vertices/r_knee_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_knee_y_link.STL.f32",
+      "sha256": "ae7357ccf8582c6b7a845abd1bd1d79562763da472bce417e2e04fba022ac737",
+      "bytes": 83880
+    },
+    {
+      "path": "meshes/r_ankle_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_ankle_y_link.STL",
+      "sha256": "72474b64dc942759ffb9b6b69e1cdb2e451182d4b4b175a6b50a48f87daaf367",
+      "bytes": 30084
+    },
+    {
+      "path": "collision-vertices/r_ankle_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_ankle_y_link.STL.f32",
+      "sha256": "2741134956c8879f5c0281a59d4dbad30bba3fa752d9d24e961a792ae797c684",
+      "bytes": 3648
+    },
+    {
+      "path": "meshes/r_ankle_x_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_ankle_x_link.STL",
+      "sha256": "2ba34de24c67165051a7d38094e40356e74855217a7f1382e69488d3d82281d0",
+      "bytes": 217084
+    },
+    {
+      "path": "collision-vertices/r_ankle_x_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_ankle_x_link.STL.f32",
+      "sha256": "94e6b5033d6e2f43e041ce284aa21866517b456c7d9ce1a26477d9d28d90fb6e",
+      "bytes": 26160
+    },
+    {
+      "path": "meshes/waist_z_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/waist_z_link.STL",
+      "sha256": "3d1f25587fa8987559da506ba198b13905bbfd576c83265b2d612164ff9a030d",
+      "bytes": 71984
+    },
+    {
+      "path": "collision-vertices/waist_z_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_z_link.STL.f32",
+      "sha256": "d018656e9aa6494581f9d95744155dde24e81b04759777fb166ca8e770e29856",
+      "bytes": 8652
+    },
+    {
+      "path": "meshes/waist_x_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/waist_x_link.STL",
+      "sha256": "b7458bfbeba6100e7d29518181f311fc4d4f33d76b3f28c65c53c1a0f622c9ad",
+      "bytes": 34284
+    },
+    {
+      "path": "collision-vertices/waist_x_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_x_link.STL.f32",
+      "sha256": "f803defb47d7e1f49d90d9179ac62e922d3558d24a42b6de337fff411b89e072",
+      "bytes": 4224
+    },
+    {
+      "path": "meshes/waist_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/waist_y_link.STL",
+      "sha256": "4c246319833e01430a929d6e500f268958d54dc69a14afebe074bdf4f118d03f",
+      "bytes": 5635784
+    },
+    {
+      "path": "collision-vertices/waist_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/waist_y_link.STL.f32",
+      "sha256": "ae4a2057b78fefff3ed5f6f06d93704ba860e3a8f57d2a9c7f7006c04e68fdbc",
+      "bytes": 679140
+    },
+    {
+      "path": "meshes/l_shld_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_shld_y_link.STL",
+      "sha256": "e90561482145616a083fbb176f9a0ea5324f377a2e6882aaaaf6bbc24ef8e690",
+      "bytes": 3129184
+    },
+    {
+      "path": "collision-vertices/l_shld_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_y_link.STL.f32",
+      "sha256": "646c01638633818bb4d1e194cd0f91c7b090c6ff0e6f641ed63ff6dadcf8a272",
+      "bytes": 378780
+    },
+    {
+      "path": "meshes/l_shld_x_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_shld_x_link.STL",
+      "sha256": "431dfa750306f13298d0571e53d041fad4b579792d3a6a7b40bc5eb2a7570d3a",
+      "bytes": 5971034
+    },
+    {
+      "path": "collision-vertices/l_shld_x_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_x_link.STL.f32",
+      "sha256": "3910570468330b59a3fefe9c673324778df5cedbccd32317ca202be033fc5ec5",
+      "bytes": 714060
+    },
+    {
+      "path": "meshes/l_shld_z_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_shld_z_link.STL",
+      "sha256": "98fa7c426714196a374fc0cbbe3ee09dc3c38bae1211030d176f4dddc9c10234",
+      "bytes": 3281984
+    },
+    {
+      "path": "collision-vertices/l_shld_z_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_shld_z_link.STL.f32",
+      "sha256": "72b0859e61700f2d46fc8480052647e2e1c46747084b88555cb6410b33978c24",
+      "bytes": 396720
+    },
+    {
+      "path": "meshes/l_elb_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_elb_y_link.STL",
+      "sha256": "2e5f9b03af5f7e2b6f2dc55b841e70ed190e2131cced18fe1dbef7b4063a3968",
+      "bytes": 5983734
+    },
+    {
+      "path": "collision-vertices/l_elb_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_elb_y_link.STL.f32",
+      "sha256": "b7103552c7eaf4d8e59494c5ab2324070a030ad1f760a696ac4ea89ab072b84a",
+      "bytes": 715740
+    },
+    {
+      "path": "meshes/l_elb_z_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/l_elb_z_link.STL",
+      "sha256": "aa105d705ec8238b76eee26b75e40fa05173648ab3e82b521e975a5ebdbe1b7a",
+      "bytes": 391984
+    },
+    {
+      "path": "collision-vertices/l_elb_z_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/l_elb_z_link.STL.f32",
+      "sha256": "8a07348e47a593b4ab9753a4709249bf5d9fb28c4a2302d2318bb0a4092bc19b",
+      "bytes": 46608
+    },
+    {
+      "path": "meshes/r_shld_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_shld_y_link.STL",
+      "sha256": "120835e7adc33d4c32ef913f38850a628d67c7af3c73f20b1ee3c54bc0f64920",
+      "bytes": 3129184
+    },
+    {
+      "path": "collision-vertices/r_shld_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_y_link.STL.f32",
+      "sha256": "c29018f5cb73be8f97e428229d91e6cc81ce84a5377150280b145a2803d780bf",
+      "bytes": 378780
+    },
+    {
+      "path": "meshes/r_shld_x_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_shld_x_link.STL",
+      "sha256": "4299979e03a452e8f98d593ebf112bbd0ad56a6e221244ca66a72d56596b9482",
+      "bytes": 5971034
+    },
+    {
+      "path": "collision-vertices/r_shld_x_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_x_link.STL.f32",
+      "sha256": "59b952791512793cb7ffc39f5e48362ab11cdcbfdae98dfe96a3d75732f4a189",
+      "bytes": 714060
+    },
+    {
+      "path": "meshes/r_shld_z_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_shld_z_link.STL",
+      "sha256": "569836137b94ee5183e97fa84675f1b45ed5e71367398f2c58411873bd02ddb0",
+      "bytes": 3281984
+    },
+    {
+      "path": "collision-vertices/r_shld_z_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_shld_z_link.STL.f32",
+      "sha256": "c59c0e0a4bcd8efc09fe947a2e63593afe97f03338d11fe11a002f6e1ab20e4f",
+      "bytes": 396720
+    },
+    {
+      "path": "meshes/r_elb_y_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_elb_y_link.STL",
+      "sha256": "851bd31f3310c01ed1f1cdd02a51dba66c7a6d66ea69d142697a101c08448e09",
+      "bytes": 5983734
+    },
+    {
+      "path": "collision-vertices/r_elb_y_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_elb_y_link.STL.f32",
+      "sha256": "e905941ef4dbadfe2642872815264ef53fc177dc471f4bb3f0269383f10eb0b3",
+      "bytes": 715740
+    },
+    {
+      "path": "meshes/r_elb_z_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/r_elb_z_link.STL",
+      "sha256": "3b453c96cfde8fd6c21577488b6a540a2118d8cb846b800e9c34ee366acbc89c",
+      "bytes": 391984
+    },
+    {
+      "path": "collision-vertices/r_elb_z_link.STL.f32",
+      "url": "/simulators/assets/physical-models/bxi_elf2/collision-vertices/r_elb_z_link.STL.f32",
+      "sha256": "33c07b48e5a1d9548e4f3c940e1024eb1d0941d473e602b695c45ba023008d02",
+      "bytes": 46608
+    },
+    {
+      "path": "meshes/logo_link.STL",
+      "url": "/simulators/assets/physical-models/bxi_elf2/meshes/logo_link.STL",
+      "sha256": "02c39100f676a63fb0ad67a47222b194009f9f8e4cc02a4381096dfc6fb9d4af",
+      "bytes": 27284
+    },
+    {
+      "path": "LICENSE.txt",
+      "url": "/simulators/assets/physical-models/bxi_elf2/LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "missing-inertial",
+      "link": "logo_link",
+      "hasGeometry": true,
+      "hasCollision": false,
+      "hasVisuals": true,
+      "fixedChild": true,
+      "scope": "No physical value is inferred. Fixed frames with no collision may be merged into their parent without assigning invented mass."
+    }
+  ],
+  "defaults": "Omitted URDF origin is identity, axis is [1,0,0], mesh scale is [1,1,1], per URDF semantics. Missing mass, inertia and actuation limits are never filled.",
+  "scope": "Source robot description, not a validated digital twin. No calibrated contact material, learned policy or hardware actuation identification is implied.",
+  "licenseUrl": "/simulators/assets/physical-models/bxi_elf2/LICENSE.txt"
+}

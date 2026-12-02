@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "project": "kripken/ammo.js",
+  "commit": "c8779e60159d428f11ff1eb553dc9b6b6e2d317a",
+  "retrievedAt": "2026-12-02",
+  "licence": "zlib",
+  "scope": "Official prebuilt WASM and glue, unchanged. Wrapped classes are limited to ammo.idl; btMultiBody and URDF import are not exposed. The build is identified by commit and byte hashes; the Python PyBullet package version is not its version.",
+  "files": [
+    {
+      "path": "ammo.wasm.js",
+      "bytes": 453324,
+      "sha256": "8481c5250507d3f2c0cecff7cc55a34727f52f96590a2304556a43ca4cf4e0b3",
+      "source": "https://raw.githubusercontent.com/kripken/ammo.js/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/builds/ammo.wasm.js"
+    },
+    {
+      "path": "ammo.wasm.wasm",
+      "bytes": 750028,
+      "sha256": "de36b300b25d244a79ae56ef0e7fee5efe2a3281f346a134945eef0b2fbaa5d8",
+      "source": "https://raw.githubusercontent.com/kripken/ammo.js/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/builds/ammo.wasm.wasm"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 905,
+      "sha256": "f9a230c1a7f6cb856a80b31041e8c0228c5eece8ef6f564b79b3bc8097927a97",
+      "source": "https://raw.githubusercontent.com/kripken/ammo.js/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/LICENSE"
+    }
+  ]
+}

@@ -1,0 +1,4498 @@
+{
+  "schema": "physical-model-v1",
+  "id": "unitree_h2",
+  "name": "Unitree H2",
+  "variant": "H2.urdf, 31 moving joints; open-chain description (not H2_loop)",
+  "sourceVersion": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+  "sourceUrl": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/h2_description/H2.urdf",
+  "license": "BSD-3-Clause",
+  "source": {
+    "repo": "unitreerobotics/unitree_ros",
+    "commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+    "path": "robots/h2_description/H2.urdf"
+  },
+  "browserBase": "/simulators/assets/physical-models/unitree_h2/",
+  "urdfUrl": "/simulators/assets/physical-models/unitree_h2/model.urdf",
+  "mjcfUrl": null,
+  "package": "h2_description",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "angle": "rad",
+    "inertia": "kg m2"
+  },
+  "rootLink": "pelvis",
+  "links": [
+    {
+      "name": "pelvis",
+      "inertial": {
+        "mass": 8.5477,
+        "origin": {
+          "xyz": [
+            0.00027091,
+            -3.31e-05,
+            -0.01452551
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.03527375,
+          "ixy": -0.00014759,
+          "ixz": 0.0001177,
+          "iyy": 0.02269029,
+          "iyz": 8.42e-06,
+          "izz": 0.02723664
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/pelvis.stl",
+            "asset": "meshes/pelvis.stl",
+            "vertexData": {
+              "path": "collision-vertices/pelvis.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/pelvis.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 6907,
+              "sha256": "825c28adb1b09bba9664762a3db1a3d6095f73a564f8d32682901ddffff3c46e",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/pelvis.stl",
+            "asset": "meshes/pelvis.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_hip_pitch_link",
+      "inertial": {
+        "mass": 2.8737,
+        "origin": {
+          "xyz": [
+            0.00294368,
+            0.06110195,
+            -0.01735095
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00536755,
+          "ixy": -9.879e-05,
+          "ixz": 1.138e-05,
+          "iyy": 0.00387519,
+          "iyz": 0.00024886,
+          "izz": 0.00403077
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_hip_pitch_link.stl",
+            "asset": "meshes/left_hip_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "dark",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_hip_roll_link",
+      "inertial": {
+        "mass": 0.78507858,
+        "origin": {
+          "xyz": [
+            -0.01757892,
+            -0.00607425,
+            -0.041315
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00157952,
+          "ixy": -2.654e-05,
+          "ixz": -0.00020864,
+          "iyy": 0.00203649,
+          "iyz": -0.00012615,
+          "izz": 0.00228152
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              -0.02,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "sphere",
+            "radius": 0.05
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_hip_roll_link.stl",
+            "asset": "meshes/left_hip_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_hip_yaw_link",
+      "inertial": {
+        "mass": 7.0875,
+        "origin": {
+          "xyz": [
+            0.00069408,
+            -0.01086587,
+            -0.11301456
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.05058,
+          "ixy": -5.547e-05,
+          "ixz": 0.0014668,
+          "iyy": 0.051105,
+          "iyz": -0.003122,
+          "izz": 0.013319
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_hip_yaw_link.stl",
+            "asset": "meshes/left_hip_yaw_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/left_hip_yaw_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_hip_yaw_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 3021,
+              "sha256": "ca13e0e338234090c015f04f5cf6bc86af5667253b69211e1be93a4a9fa3761b",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_hip_yaw_link.stl",
+            "asset": "meshes/left_hip_yaw_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_knee_link",
+      "inertial": {
+        "mass": 4.35340244,
+        "origin": {
+          "xyz": [
+            0.00461331,
+            -0.022549,
+            -0.16715459
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.05108514,
+          "ixy": -7.2e-06,
+          "ixz": -0.00041631,
+          "iyy": 0.05123842,
+          "iyz": 1.339e-05,
+          "izz": 0.00334361
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.01,
+              -0.022549,
+              -0.25
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "cylinder",
+            "radius": 0.025,
+            "length": 0.35
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_knee_link.stl",
+            "asset": "meshes/left_knee_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_ankle_roll_link",
+      "inertial": {
+        "mass": 0.12318157,
+        "origin": {
+          "xyz": [
+            -0.01740632,
+            6.424e-05,
+            -0.0002146
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 3.432e-05,
+          "ixy": 1.2e-07,
+          "ixz": 2e-08,
+          "iyy": 1.45e-05,
+          "iyz": -2e-08,
+          "izz": 4.005e-05
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_ankle_roll_link.stl",
+            "asset": "meshes/left_ankle_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_ankle_pitch_link",
+      "inertial": {
+        "mass": 0.89496747,
+        "origin": {
+          "xyz": [
+            0.032059,
+            0.03700531,
+            -0.02882818
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00060825,
+          "ixy": 4.6e-07,
+          "ixz": 0.00017671,
+          "iyy": 0.00410964,
+          "iyz": -1e-08,
+          "izz": 0.0043749
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_ankle_pitch_link.stl",
+            "asset": "meshes/left_ankle_pitch_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/left_ankle_pitch_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_ankle_pitch_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 3189,
+              "sha256": "4825ad04d25aec1db445cd3ebd0d24f65e7d8520a9dd7f04f4dd840f19bf82b4",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_ankle_pitch_link.stl",
+            "asset": "meshes/left_ankle_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "dark",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_hip_pitch_link",
+      "inertial": {
+        "mass": 2.8737,
+        "origin": {
+          "xyz": [
+            0.00294368,
+            -0.06110195,
+            -0.01735095
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00536755,
+          "ixy": 9.879e-05,
+          "ixz": 1.138e-05,
+          "iyy": 0.00387519,
+          "iyz": -0.00024886,
+          "izz": 0.00403077
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_hip_pitch_link.stl",
+            "asset": "meshes/right_hip_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "dark",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_hip_roll_link",
+      "inertial": {
+        "mass": 0.75122,
+        "origin": {
+          "xyz": [
+            -0.01757892,
+            0.00607425,
+            -0.041315
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00157952,
+          "ixy": 2.654e-05,
+          "ixz": -0.00020864,
+          "iyy": 0.00203649,
+          "iyz": 0.00012615,
+          "izz": 0.00228152
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              -0.038,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "sphere",
+            "radius": 0.05
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_hip_roll_link.stl",
+            "asset": "meshes/right_hip_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_hip_yaw_link",
+      "inertial": {
+        "mass": 7.0875,
+        "origin": {
+          "xyz": [
+            0.00069408,
+            0.01086587,
+            -0.11301456
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.05058,
+          "ixy": 5.547e-05,
+          "ixz": 0.0014668,
+          "iyy": 0.051105,
+          "iyz": 0.003122,
+          "izz": 0.013319
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_hip_yaw_link.stl",
+            "asset": "meshes/right_hip_yaw_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/right_hip_yaw_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_hip_yaw_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 2986,
+              "sha256": "ccb07f65b0e1f30905056809889057df756bd49f53a2160e18f61503a0513997",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_hip_yaw_link.stl",
+            "asset": "meshes/right_hip_yaw_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_knee_link",
+      "inertial": {
+        "mass": 4.35340244,
+        "origin": {
+          "xyz": [
+            0.00461331,
+            0.022549,
+            -0.16715459
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.05108514,
+          "ixy": 7.2e-06,
+          "ixz": -0.00041631,
+          "iyy": 0.05123842,
+          "iyz": -1.339e-05,
+          "izz": 0.00334361
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.01,
+              0.022549,
+              -0.25
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "cylinder",
+            "radius": 0.025,
+            "length": 0.35
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_knee_link.stl",
+            "asset": "meshes/right_knee_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_ankle_roll_link",
+      "inertial": {
+        "mass": 0.12318157,
+        "origin": {
+          "xyz": [
+            -0.01740632,
+            -6.424e-05,
+            -0.0002146
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 3.432e-05,
+          "ixy": -1.2e-07,
+          "ixz": 2e-08,
+          "iyy": 1.45e-05,
+          "iyz": 2e-08,
+          "izz": 4.005e-05
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_ankle_roll_link.stl",
+            "asset": "meshes/right_ankle_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_ankle_pitch_link",
+      "inertial": {
+        "mass": 0.89496747,
+        "origin": {
+          "xyz": [
+            0.032059,
+            -0.03700531,
+            -0.02882818
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00060825,
+          "ixy": -4.6e-07,
+          "ixz": 0.00017671,
+          "iyy": 0.00410964,
+          "iyz": 1e-08,
+          "izz": 0.0043749
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_ankle_pitch_link.stl",
+            "asset": "meshes/right_ankle_pitch_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/right_ankle_pitch_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_ankle_pitch_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 3175,
+              "sha256": "e84c8167f0a6682f89a95a7cff86f11079cb7694f1cf61b66c0a707eb87816c6",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_ankle_pitch_link.stl",
+            "asset": "meshes/right_ankle_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "dark",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "waist_yaw_link",
+      "inertial": {
+        "mass": 0.31293574,
+        "origin": {
+          "xyz": [
+            0.00648295,
+            1.018e-05,
+            0.01760634
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00012048,
+          "ixy": -3e-08,
+          "ixz": 8.09e-06,
+          "iyy": 0.00028436,
+          "iyz": 3e-08,
+          "izz": 0.00033861
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/waist_yaw_link.stl",
+            "asset": "meshes/waist_yaw_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "waist_roll_link",
+      "inertial": {
+        "mass": 0.13841947,
+        "origin": {
+          "xyz": [
+            0.0,
+            0.00061119,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 1.668e-05,
+          "ixy": 0.0,
+          "ixz": 0.0,
+          "iyy": 1.509e-05,
+          "iyz": 0.0,
+          "izz": 2.304e-05
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/waist_roll_link.stl",
+            "asset": "meshes/waist_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "torso_link",
+      "inertial": {
+        "mass": 18.532,
+        "origin": {
+          "xyz": [
+            0.00740421,
+            0.00628045,
+            0.21557476
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.28724318,
+          "ixy": 0.0009898,
+          "ixz": 0.00314913,
+          "iyy": 0.26211219,
+          "iyz": -0.01080762,
+          "izz": 0.09419831
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/torso_link.stl",
+            "asset": "meshes/torso_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/torso_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/torso_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 4981,
+              "sha256": "415ece13f57e981931873e57cf172b96eef19599a6181a47136311f52151aab3",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/torso_link.stl",
+            "asset": "meshes/torso_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "head_pitch_link",
+      "inertial": {
+        "mass": 1.82,
+        "origin": {
+          "xyz": [
+            0.000126,
+            0.018817,
+            0.052939
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.005386858,
+          "ixy": -3.3e-08,
+          "ixz": 2.0867e-05,
+          "iyy": 0.005324406,
+          "iyz": -7.491e-06,
+          "izz": 0.001409942
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/head_pitch_link.stl",
+            "asset": "meshes/head_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "head_yaw_link",
+      "inertial": {
+        "mass": 1.3,
+        "origin": {
+          "xyz": [
+            0.023654,
+            -0.000734,
+            0.042315
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.004367405,
+          "ixy": -7.39e-06,
+          "ixz": 0.000456883,
+          "iyy": 0.005352667,
+          "iyz": 7.463e-06,
+          "izz": 0.004136928
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/head_yaw_link.stl",
+            "asset": "meshes/head_yaw_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/head_yaw_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/head_yaw_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 7668,
+              "sha256": "69dc59f3ae8e22591376e3021c5becb53344b0f7d4ed63cf2c992cc7b381b18d",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/head_yaw_link.stl",
+            "asset": "meshes/head_yaw_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "camera",
+      "inertial": null,
+      "collisions": [],
+      "visuals": []
+    },
+    {
+      "name": "imu_in_torso",
+      "inertial": null,
+      "collisions": [],
+      "visuals": []
+    },
+    {
+      "name": "imu_in_pelvis",
+      "inertial": null,
+      "collisions": [],
+      "visuals": []
+    },
+    {
+      "name": "left_shoulder_pitch_link",
+      "inertial": {
+        "mass": 1.1927,
+        "origin": {
+          "xyz": [
+            -0.0027817,
+            0.050393,
+            -0.023914
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.0017479,
+          "ixy": 2.142e-05,
+          "ixz": -1.982e-05,
+          "iyy": 0.0014061,
+          "iyz": 0.0003514,
+          "izz": 0.0010767
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_shoulder_pitch_link.stl",
+            "asset": "meshes/left_shoulder_pitch_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/left_shoulder_pitch_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_pitch_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 2716,
+              "sha256": "b79bbbb7b97fb461f34feb7a0d4586167d245e75614835b0dfc16b315565c31b",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_shoulder_pitch_link.stl",
+            "asset": "meshes/left_shoulder_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_shoulder_roll_link",
+      "inertial": {
+        "mass": 1.10982649,
+        "origin": {
+          "xyz": [
+            -0.00126759,
+            0.00399799,
+            -0.06652669
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00176503,
+          "ixy": 6.24e-06,
+          "ixz": -7.05e-06,
+          "iyy": 0.00193755,
+          "iyz": 2.293e-05,
+          "izz": 0.00106446
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_shoulder_roll_link.stl",
+            "asset": "meshes/left_shoulder_roll_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/left_shoulder_roll_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_roll_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 3071,
+              "sha256": "6acf410b8283e6e4815cf37f79007f1e2f884240d8930784e4c3fc2a6de64f02",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_shoulder_roll_link.stl",
+            "asset": "meshes/left_shoulder_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_shoulder_yaw_link",
+      "inertial": {
+        "mass": 0.35273875,
+        "origin": {
+          "xyz": [
+            0.00265957,
+            0.01234537,
+            -0.05962197
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00084582,
+          "ixy": -2.693e-05,
+          "ixz": 6.664e-05,
+          "iyy": 0.00084388,
+          "iyz": 0.00017031,
+          "izz": 0.00034964
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_shoulder_yaw_link.stl",
+            "asset": "meshes/left_shoulder_yaw_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/left_shoulder_yaw_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_yaw_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 2868,
+              "sha256": "a5e0dd2b825e5403e29d47ddc49e79bb693e36d41212f00a91ad37276160b24f",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_shoulder_yaw_link.stl",
+            "asset": "meshes/left_shoulder_yaw_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_elbow_link",
+      "inertial": {
+        "mass": 1.70611556,
+        "origin": {
+          "xyz": [
+            0.05067666,
+            -0.02161732,
+            -0.00672238
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00120435,
+          "ixy": -2.735e-05,
+          "ixz": 0.00058516,
+          "iyy": 0.00521721,
+          "iyz": 9.64e-06,
+          "izz": 0.00513912
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_elbow_link.stl",
+            "asset": "meshes/left_elbow_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/left_elbow_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_elbow_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 4736,
+              "sha256": "64bee84db161876b1e8f8405a702a8a5c8692984bf8742af72c2f213cbe147d5",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_elbow_link.stl",
+            "asset": "meshes/left_elbow_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_wrist_roll_link",
+      "inertial": {
+        "mass": 0.77425984,
+        "origin": {
+          "xyz": [
+            0.03591503,
+            -0.00154506,
+            0.00012879
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00065434,
+          "ixy": 1.222e-05,
+          "ixz": 5.9e-07,
+          "iyy": 0.00063941,
+          "iyz": -2.24e-06,
+          "izz": 0.00071548
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_wrist_roll_link.stl",
+            "asset": "meshes/left_wrist_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_wrist_pitch_link",
+      "inertial": {
+        "mass": 0.61525753,
+        "origin": {
+          "xyz": [
+            0.02409627,
+            -0.03176065,
+            0.00135463
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00040102,
+          "ixy": -9.65e-06,
+          "ixz": 3.88e-06,
+          "iyy": 0.00041766,
+          "iyz": -9.3e-07,
+          "izz": 0.000419
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              -0.041013,
+              0.0,
+              -0.001
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_wrist_pitch_link.stl",
+            "asset": "meshes/left_wrist_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_wrist_yaw_link",
+      "inertial": {
+        "mass": 0.19722487,
+        "origin": {
+          "xyz": [
+            0.02744548,
+            -8.76e-06,
+            0.00236406
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00021241,
+          "ixy": -6e-08,
+          "ixz": 7.19e-06,
+          "iyy": 0.0002574,
+          "iyz": 2e-07,
+          "izz": 0.00016801
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_wrist_yaw_link.stl",
+            "asset": "meshes/left_wrist_yaw_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/left_wrist_yaw_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_wrist_yaw_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 1479,
+              "sha256": "30bf402b149423e0d3780c71f8e93dc5f2dae4f8e7b9acfe07adc455cf4f695b",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_wrist_yaw_link.stl",
+            "asset": "meshes/left_wrist_yaw_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "dark",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "left_hand_link",
+      "inertial": {
+        "mass": 0.41885723,
+        "origin": {
+          "xyz": [
+            0.04731758,
+            -0.00706118,
+            0.00403301
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.0003266,
+          "ixy": 9.631e-05,
+          "ixz": -3.8e-06,
+          "iyy": 0.00079378,
+          "iyz": 4.3e-05,
+          "izz": 0.00068092
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_hand_link.stl",
+            "asset": "meshes/left_hand_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/left_hand_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_hand_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 7546,
+              "sha256": "2cfc017d3d02bbed9318d9cf5f1d76eded43b84fa407e3397e9520298e5e175e",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/left_hand_link.stl",
+            "asset": "meshes/left_hand_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "dark",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_shoulder_pitch_link",
+      "inertial": {
+        "mass": 1.1927,
+        "origin": {
+          "xyz": [
+            -0.0027814,
+            -0.050393,
+            -0.023914
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.0017479,
+          "ixy": -2.144e-05,
+          "ixz": -1.982e-05,
+          "iyy": 0.0014061,
+          "iyz": -0.0003514,
+          "izz": 0.0010767
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_shoulder_pitch_link.stl",
+            "asset": "meshes/right_shoulder_pitch_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/right_shoulder_pitch_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_pitch_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 2718,
+              "sha256": "2bb4de0dba379c273f57c7682ed8f078cd14264a4b2f1a8114cb5c8d7c9c47d6",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_shoulder_pitch_link.stl",
+            "asset": "meshes/right_shoulder_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_shoulder_roll_link",
+      "inertial": {
+        "mass": 1.10982142,
+        "origin": {
+          "xyz": [
+            -0.00126782,
+            -0.0039981,
+            -0.06652608
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.0017651,
+          "ixy": -6.25e-06,
+          "ixz": -7.02e-06,
+          "iyy": 0.00193757,
+          "iyz": -2.292e-05,
+          "izz": 0.00106446
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_shoulder_roll_link.stl",
+            "asset": "meshes/right_shoulder_roll_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/right_shoulder_roll_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_roll_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 3069,
+              "sha256": "b26d7a3fcb54a3c58cd696978c9535055acfd9f564b3e6c532ae957ce4c509b8",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_shoulder_roll_link.stl",
+            "asset": "meshes/right_shoulder_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_shoulder_yaw_link",
+      "inertial": {
+        "mass": 0.35274186,
+        "origin": {
+          "xyz": [
+            0.00266059,
+            -0.01234515,
+            -0.05962337
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.0008458,
+          "ixy": 2.693e-05,
+          "ixz": 6.664e-05,
+          "iyy": 0.00084389,
+          "iyz": -0.0001703,
+          "izz": 0.00034963
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_shoulder_yaw_link.stl",
+            "asset": "meshes/right_shoulder_yaw_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/right_shoulder_yaw_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_yaw_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 2850,
+              "sha256": "ad34d39b4ceda0a8448a5c2c00b566556674b918981774d9b0ff9ec5d805bb8f",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_shoulder_yaw_link.stl",
+            "asset": "meshes/right_shoulder_yaw_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_elbow_link",
+      "inertial": {
+        "mass": 1.7061723,
+        "origin": {
+          "xyz": [
+            0.05067838,
+            0.02161708,
+            -0.00672338
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00120445,
+          "ixy": 2.737e-05,
+          "ixz": 0.00058525,
+          "iyy": 0.00521744,
+          "iyz": -9.65e-06,
+          "izz": 0.00513933
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_elbow_link.stl",
+            "asset": "meshes/right_elbow_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/right_elbow_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_elbow_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 4787,
+              "sha256": "157957d1d206702334b36ed0d62ee7f2b0cf7bc9fc90ba474cdfbb015b1f11b1",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_elbow_link.stl",
+            "asset": "meshes/right_elbow_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_wrist_roll_link",
+      "inertial": {
+        "mass": 0.77426501,
+        "origin": {
+          "xyz": [
+            0.03591366,
+            0.00155865,
+            0.00014187
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00065477,
+          "ixy": -1.231e-05,
+          "ixz": 5.5e-07,
+          "iyy": 0.00063944,
+          "iyz": 2.62e-06,
+          "izz": 0.00071586
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_wrist_roll_link.stl",
+            "asset": "meshes/right_wrist_roll_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_wrist_pitch_link",
+      "inertial": {
+        "mass": 0.61583659,
+        "origin": {
+          "xyz": [
+            0.02410006,
+            0.03175232,
+            0.00131986
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00040172,
+          "ixy": 9.63e-06,
+          "ixz": 4e-06,
+          "iyy": 0.0004185,
+          "iyz": 9.4e-07,
+          "izz": 0.00041927
+        }
+      },
+      "collisions": [],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              -0.041013,
+              0.0,
+              -0.001
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_wrist_pitch_link.stl",
+            "asset": "meshes/right_wrist_pitch_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "white",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_wrist_yaw_link",
+      "inertial": {
+        "mass": 0.19722487,
+        "origin": {
+          "xyz": [
+            0.02744548,
+            -8.76e-06,
+            0.00236406
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.00021241,
+          "ixy": 6e-08,
+          "ixz": 7.21e-06,
+          "iyy": 0.00025742,
+          "iyz": -1.9e-07,
+          "izz": 0.00016802
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_wrist_yaw_link.stl",
+            "asset": "meshes/right_wrist_yaw_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/right_wrist_yaw_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_wrist_yaw_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 1472,
+              "sha256": "b1548bd8433f2a5f9d7725a198e87fca590f2786899569a3e0e9fbca5d09d10f",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_wrist_yaw_link.stl",
+            "asset": "meshes/right_wrist_yaw_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "dark",
+            "rgba": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "right_hand_link",
+      "inertial": {
+        "mass": 0.41885723,
+        "origin": {
+          "xyz": [
+            0.04731758,
+            0.00706118,
+            0.00403301
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "explicit": true
+        },
+        "inertia": {
+          "ixx": 0.0003266,
+          "ixy": -9.631e-05,
+          "ixz": -3.8e-06,
+          "iyy": 0.00079378,
+          "iyz": -4.3e-05,
+          "izz": 0.00068092
+        }
+      },
+      "collisions": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_hand_link.stl",
+            "asset": "meshes/right_hand_link.stl",
+            "vertexData": {
+              "path": "collision-vertices/right_hand_link.stl.f32",
+              "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_hand_link.stl.f32",
+              "encoding": "float32-le-xyz",
+              "count": 7553,
+              "sha256": "ec43de2b575158a5b970210495b80b3c3379390d088c772a3254b9909a7295c5",
+              "scope": "Original mesh vertices; using their convex hull is an engine approximation, not the original triangle surface."
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "explicit": true
+          },
+          "geometry": {
+            "type": "mesh",
+            "sourceFilename": "meshes/right_hand_link.stl",
+            "asset": "meshes/right_hand_link.stl",
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "material": {
+            "name": "dark",
+            "rgba": null
+          }
+        }
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "left_hip_pitch_joint",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "left_hip_pitch_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.08038,
+          -0.046407
+        ],
+        "rpy": [
+          -0.5236,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.4525975,
+        "upper": 2.7754225,
+        "effort": 360.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_hip_roll_joint",
+      "type": "revolute",
+      "parent": "left_hip_pitch_link",
+      "child": "left_hip_roll_link",
+      "origin": {
+        "xyz": [
+          0.041774,
+          0.0635,
+          -0.019
+        ],
+        "rpy": [
+          0.5236,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.467441,
+        "upper": 2.1688605,
+        "effort": 360.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_hip_yaw_joint",
+      "type": "revolute",
+      "parent": "left_hip_roll_link",
+      "child": "left_hip_yaw_link",
+      "origin": {
+        "xyz": [
+          -0.028187,
+          -0.0095,
+          -0.0737
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.827,
+        "upper": 2.827,
+        "effort": 360.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_knee_joint",
+      "type": "revolute",
+      "parent": "left_hip_yaw_link",
+      "child": "left_knee_link",
+      "origin": {
+        "xyz": [
+          -0.010308,
+          0.022549,
+          -0.31959
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.08725,
+        "upper": 2.53025,
+        "effort": 360.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_ankle_roll_joint",
+      "type": "revolute",
+      "parent": "left_knee_link",
+      "child": "left_ankle_roll_link",
+      "origin": {
+        "xyz": [
+          0.032719,
+          -0.023002,
+          -0.49662
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.3490658503,
+        "upper": 0.296705972783,
+        "effort": 19.0,
+        "velocity": 100.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_ankle_pitch_joint",
+      "type": "revolute",
+      "parent": "left_ankle_roll_link",
+      "child": "left_ankle_pitch_link",
+      "origin": {
+        "xyz": [
+          -0.014516,
+          -0.0373,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -1.13446401358,
+        "upper": 0.61086523808,
+        "effort": 66.88,
+        "velocity": 28.61
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_hip_pitch_joint",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "right_hip_pitch_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.08038,
+          -0.046407
+        ],
+        "rpy": [
+          0.5236,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.4525975,
+        "upper": 2.7754225,
+        "effort": 360.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_hip_roll_joint",
+      "type": "revolute",
+      "parent": "right_hip_pitch_link",
+      "child": "right_hip_roll_link",
+      "origin": {
+        "xyz": [
+          0.041774,
+          -0.0635,
+          -0.019
+        ],
+        "rpy": [
+          -0.5236,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.1688605,
+        "upper": 0.467441,
+        "effort": 360.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_hip_yaw_joint",
+      "type": "revolute",
+      "parent": "right_hip_roll_link",
+      "child": "right_hip_yaw_link",
+      "origin": {
+        "xyz": [
+          -0.028187,
+          0.0095,
+          -0.0737
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.827,
+        "upper": 2.827,
+        "effort": 360.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_knee_joint",
+      "type": "revolute",
+      "parent": "right_hip_yaw_link",
+      "child": "right_knee_link",
+      "origin": {
+        "xyz": [
+          -0.010308,
+          -0.022549,
+          -0.31959
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.08725,
+        "upper": 2.53025,
+        "effort": 360.0,
+        "velocity": 20.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_ankle_roll_joint",
+      "type": "revolute",
+      "parent": "right_knee_link",
+      "child": "right_ankle_roll_link",
+      "origin": {
+        "xyz": [
+          0.032719,
+          0.023002,
+          -0.49662
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.296705972783,
+        "upper": 0.3490658503,
+        "effort": 19.0,
+        "velocity": 100.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_ankle_pitch_joint",
+      "type": "revolute",
+      "parent": "right_ankle_roll_link",
+      "child": "right_ankle_pitch_link",
+      "origin": {
+        "xyz": [
+          -0.014516,
+          0.0373,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -1.13446401358,
+        "upper": 0.61086523808,
+        "effort": 66.88,
+        "velocity": 28.61
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "waist_yaw_joint",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "waist_yaw_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.090537
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -1.7453,
+        "upper": 1.7453,
+        "effort": 120.0,
+        "velocity": 28.375
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "waist_roll_joint",
+      "type": "revolute",
+      "parent": "waist_yaw_link",
+      "child": "waist_roll_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0325
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.5236,
+        "upper": 0.5236,
+        "effort": 180.0,
+        "velocity": 28.375
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "waist_pitch_joint",
+      "type": "revolute",
+      "parent": "waist_roll_link",
+      "child": "torso_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.43633,
+        "upper": 0.5236,
+        "effort": 180.0,
+        "velocity": 28.375
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "head_pitch_joint",
+      "type": "revolute",
+      "parent": "torso_link",
+      "child": "head_pitch_link",
+      "origin": {
+        "xyz": [
+          -0.0001147,
+          -0.0189,
+          0.4218
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.5236,
+        "upper": 0.83775,
+        "effort": 50.0,
+        "velocity": 10.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "head_yaw_joint",
+      "type": "revolute",
+      "parent": "head_pitch_link",
+      "child": "head_yaw_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0189,
+          0.1335
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -1.7453,
+        "upper": 1.7453,
+        "effort": 50.0,
+        "velocity": 10.0
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "camera",
+      "type": "fixed",
+      "parent": "head_yaw_link",
+      "child": "camera",
+      "origin": {
+        "xyz": [
+          0.08667,
+          0.03,
+          0.0099
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "axisExplicit": false,
+      "limit": {
+        "lower": null,
+        "upper": null,
+        "effort": null,
+        "velocity": null
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "imu_in_torso_joint",
+      "type": "fixed",
+      "parent": "torso_link",
+      "child": "imu_in_torso",
+      "origin": {
+        "xyz": [
+          -0.06382,
+          -0.06538,
+          0.29588
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "axisExplicit": false,
+      "limit": {
+        "lower": null,
+        "upper": null,
+        "effort": null,
+        "velocity": null
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "imu_in_pelvis_joint",
+      "type": "fixed",
+      "parent": "pelvis",
+      "child": "imu_in_pelvis",
+      "origin": {
+        "xyz": [
+          -0.055,
+          0.0,
+          -0.0589
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "axisExplicit": false,
+      "limit": {
+        "lower": null,
+        "upper": null,
+        "effort": null,
+        "velocity": null
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_shoulder_pitch_joint",
+      "type": "revolute",
+      "parent": "torso_link",
+      "child": "left_shoulder_pitch_link",
+      "origin": {
+        "xyz": [
+          0.0030848,
+          0.11,
+          0.36008
+        ],
+        "rpy": [
+          0.26914,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.618,
+        "upper": 1.833,
+        "effort": 130.0,
+        "velocity": 21.9
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_shoulder_roll_joint",
+      "type": "revolute",
+      "parent": "left_shoulder_pitch_link",
+      "child": "left_shoulder_roll_link",
+      "origin": {
+        "xyz": [
+          -0.0032074,
+          0.059938,
+          -0.039865
+        ],
+        "rpy": [
+          -0.26914,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.517,
+        "upper": 2.494,
+        "effort": 60.0,
+        "velocity": 18.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_shoulder_yaw_joint",
+      "type": "revolute",
+      "parent": "left_shoulder_roll_link",
+      "child": "left_shoulder_yaw_link",
+      "origin": {
+        "xyz": [
+          -0.0025601,
+          0.0036752,
+          -0.10421
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.618,
+        "upper": 2.618,
+        "effort": 60.0,
+        "velocity": 18.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_elbow_joint",
+      "type": "revolute",
+      "parent": "left_shoulder_yaw_link",
+      "child": "left_elbow_link",
+      "origin": {
+        "xyz": [
+          0.016655,
+          0.02211,
+          -0.12792
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.986,
+        "upper": 3.071,
+        "effort": 60.0,
+        "velocity": 18.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_wrist_roll_joint",
+      "type": "revolute",
+      "parent": "left_elbow_link",
+      "child": "left_wrist_roll_link",
+      "origin": {
+        "xyz": [
+          0.13119,
+          -0.021497,
+          -0.013769
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.618,
+        "upper": 2.618,
+        "effort": 60.0,
+        "velocity": 18.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_wrist_pitch_joint",
+      "type": "revolute",
+      "parent": "left_wrist_roll_link",
+      "child": "left_wrist_pitch_link",
+      "origin": {
+        "xyz": [
+          0.079007,
+          0.031144,
+          0.00145104
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.576,
+        "upper": 0.576,
+        "effort": 10.0,
+        "velocity": 37.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_wrist_yaw_joint",
+      "type": "revolute",
+      "parent": "left_wrist_pitch_link",
+      "child": "left_wrist_yaw_link",
+      "origin": {
+        "xyz": [
+          0.02827,
+          -0.031045,
+          -0.0016247
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -1.22,
+        "upper": 1.22,
+        "effort": 10.0,
+        "velocity": 37.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_hand_joint",
+      "type": "fixed",
+      "parent": "left_wrist_yaw_link",
+      "child": "left_hand_link",
+      "origin": {
+        "xyz": [
+          0.05771524,
+          0.0,
+          -0.00014865
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "axisExplicit": false,
+      "limit": {
+        "lower": null,
+        "upper": null,
+        "effort": null,
+        "velocity": null
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_shoulder_pitch_joint",
+      "type": "revolute",
+      "parent": "torso_link",
+      "child": "right_shoulder_pitch_link",
+      "origin": {
+        "xyz": [
+          0.0030848,
+          -0.11,
+          0.36008
+        ],
+        "rpy": [
+          -0.26914,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.618,
+        "upper": 1.833,
+        "effort": 130.0,
+        "velocity": 21.9
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_shoulder_roll_joint",
+      "type": "revolute",
+      "parent": "right_shoulder_pitch_link",
+      "child": "right_shoulder_roll_link",
+      "origin": {
+        "xyz": [
+          -0.0032074,
+          -0.059938,
+          -0.039865
+        ],
+        "rpy": [
+          0.26914,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.494,
+        "upper": 0.517,
+        "effort": 60.0,
+        "velocity": 18.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_shoulder_yaw_joint",
+      "type": "revolute",
+      "parent": "right_shoulder_roll_link",
+      "child": "right_shoulder_yaw_link",
+      "origin": {
+        "xyz": [
+          -0.0025601,
+          -0.0036752,
+          -0.10421
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.618,
+        "upper": 2.618,
+        "effort": 60.0,
+        "velocity": 18.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_elbow_joint",
+      "type": "revolute",
+      "parent": "right_shoulder_yaw_link",
+      "child": "right_elbow_link",
+      "origin": {
+        "xyz": [
+          0.016655,
+          -0.02211,
+          -0.12792
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.986,
+        "upper": 3.071,
+        "effort": 60.0,
+        "velocity": 18.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_wrist_roll_joint",
+      "type": "revolute",
+      "parent": "right_elbow_link",
+      "child": "right_wrist_roll_link",
+      "origin": {
+        "xyz": [
+          0.13119,
+          0.021497,
+          -0.013769
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -2.618,
+        "upper": 2.618,
+        "effort": 60.0,
+        "velocity": 18.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_wrist_pitch_joint",
+      "type": "revolute",
+      "parent": "right_wrist_roll_link",
+      "child": "right_wrist_pitch_link",
+      "origin": {
+        "xyz": [
+          0.079007,
+          -0.031144,
+          0.00145104
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -0.576,
+        "upper": 0.576,
+        "effort": 10.0,
+        "velocity": 37.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_wrist_yaw_joint",
+      "type": "revolute",
+      "parent": "right_wrist_pitch_link",
+      "child": "right_wrist_yaw_link",
+      "origin": {
+        "xyz": [
+          0.02827,
+          0.031045,
+          -0.0016247
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axisExplicit": true,
+      "limit": {
+        "lower": -1.22,
+        "upper": 1.22,
+        "effort": 10.0,
+        "velocity": 37.7
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_hand_joint",
+      "type": "fixed",
+      "parent": "right_wrist_yaw_link",
+      "child": "right_hand_link",
+      "origin": {
+        "xyz": [
+          0.05824125,
+          0.0,
+          -0.00017221
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "explicit": true
+      },
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "axisExplicit": false,
+      "limit": {
+        "lower": null,
+        "upper": null,
+        "effort": null,
+        "velocity": null
+      },
+      "dynamics": {
+        "damping": null,
+        "friction": null
+      },
+      "mimic": null
+    }
+  ],
+  "assets": [
+    {
+      "path": "model.urdf",
+      "url": "/simulators/assets/physical-models/unitree_h2/model.urdf",
+      "sha256": "ecd8423b947d7b01e3d362876e3e0c66ee9d78e03bc709c504900eee422d2571",
+      "bytes": 33955
+    },
+    {
+      "path": "meshes/pelvis.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/pelvis.stl",
+      "sha256": "1f2a2e99ce060eb1a25efcbadfdd4424347f58e6d954e023dcfcb05d87c55a4e",
+      "bytes": 689984
+    },
+    {
+      "path": "collision-vertices/pelvis.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/pelvis.stl.f32",
+      "sha256": "825c28adb1b09bba9664762a3db1a3d6095f73a564f8d32682901ddffff3c46e",
+      "bytes": 82884
+    },
+    {
+      "path": "meshes/left_hip_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_hip_pitch_link.stl",
+      "sha256": "d1bccf3c881baf960ff75c17d570f9a5871ebbf1f8935f4d8873677533d6d3ec",
+      "bytes": 1269084
+    },
+    {
+      "path": "meshes/left_hip_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_hip_roll_link.stl",
+      "sha256": "32c8554cee739281bee25da955f61dcf4fb828c4deeee94b963403c512875265",
+      "bytes": 204384
+    },
+    {
+      "path": "meshes/left_hip_yaw_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_hip_yaw_link.stl",
+      "sha256": "1222ef2aed7b276e05a86b588d92df934c7feac537ae2491243db2d32fd9aac6",
+      "bytes": 300884
+    },
+    {
+      "path": "collision-vertices/left_hip_yaw_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_hip_yaw_link.stl.f32",
+      "sha256": "ca13e0e338234090c015f04f5cf6bc86af5667253b69211e1be93a4a9fa3761b",
+      "bytes": 36252
+    },
+    {
+      "path": "meshes/left_knee_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_knee_link.stl",
+      "sha256": "f24801b1dde9fd004b2f2178ef65318364a48daede96ab95c8ea2d979a642219",
+      "bytes": 698284
+    },
+    {
+      "path": "meshes/left_ankle_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_ankle_roll_link.stl",
+      "sha256": "65e35f53cf85e55c0c61a6b10e7c2e6e4c3a46b18bf9ce6dffa520ec1e4e5b66",
+      "bytes": 12384
+    },
+    {
+      "path": "meshes/left_ankle_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_ankle_pitch_link.stl",
+      "sha256": "0b15f8fcbfaece06fbbf16684a96d8a31914ab870c55b292ac18203d7c6c7a62",
+      "bytes": 319184
+    },
+    {
+      "path": "collision-vertices/left_ankle_pitch_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_ankle_pitch_link.stl.f32",
+      "sha256": "4825ad04d25aec1db445cd3ebd0d24f65e7d8520a9dd7f04f4dd840f19bf82b4",
+      "bytes": 38268
+    },
+    {
+      "path": "meshes/right_hip_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_hip_pitch_link.stl",
+      "sha256": "33de10c25bee624038bf31bccb41aa84bfea0cd6bca5fcd5dfee8fa84eb0eab1",
+      "bytes": 1278984
+    },
+    {
+      "path": "meshes/right_hip_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_hip_roll_link.stl",
+      "sha256": "a1bc4cf4a5c2ad261af93c29972dce9bd8a1818c78fea513dec46d25b729b9fc",
+      "bytes": 203784
+    },
+    {
+      "path": "meshes/right_hip_yaw_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_hip_yaw_link.stl",
+      "sha256": "9095a160b6c5ba60a8460439f748764baee08bf85ef9d05c0bdc14b7a1c66437",
+      "bytes": 297484
+    },
+    {
+      "path": "collision-vertices/right_hip_yaw_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_hip_yaw_link.stl.f32",
+      "sha256": "ccb07f65b0e1f30905056809889057df756bd49f53a2160e18f61503a0513997",
+      "bytes": 35832
+    },
+    {
+      "path": "meshes/right_knee_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_knee_link.stl",
+      "sha256": "4db181250da6aaec995b4eda88a3729c5144128704c3d949fa9cb5a56f437b1b",
+      "bytes": 700884
+    },
+    {
+      "path": "meshes/right_ankle_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_ankle_roll_link.stl",
+      "sha256": "27cbf682efac52262a35867ce39c969a56e87e00395a7f29ca4840149cf0a96a",
+      "bytes": 12384
+    },
+    {
+      "path": "meshes/right_ankle_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_ankle_pitch_link.stl",
+      "sha256": "6270e30af526c306e4a1006f7ad9a70fe010ffa8451c9630ff98527a5bdce2d1",
+      "bytes": 317784
+    },
+    {
+      "path": "collision-vertices/right_ankle_pitch_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_ankle_pitch_link.stl.f32",
+      "sha256": "e84c8167f0a6682f89a95a7cff86f11079cb7694f1cf61b66c0a707eb87816c6",
+      "bytes": 38100
+    },
+    {
+      "path": "meshes/waist_yaw_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/waist_yaw_link.stl",
+      "sha256": "385f8caecd05d046aabd3cd4721e2d23a27f190646a247f71c8d0c19114456a2",
+      "bytes": 20684
+    },
+    {
+      "path": "meshes/waist_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/waist_roll_link.stl",
+      "sha256": "e229c2617f2c1ed26d29b44bc45cfe9622cfd0dcb6974f1896e4a21941706c7c",
+      "bytes": 13084
+    },
+    {
+      "path": "meshes/torso_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/torso_link.stl",
+      "sha256": "0f0c12bddbe2e29df43f38fbaeb3a65c08d43123fbb62379a1cc58e9c6df47b5",
+      "bytes": 526884
+    },
+    {
+      "path": "collision-vertices/torso_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/torso_link.stl.f32",
+      "sha256": "415ece13f57e981931873e57cf172b96eef19599a6181a47136311f52151aab3",
+      "bytes": 59772
+    },
+    {
+      "path": "meshes/head_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/head_pitch_link.stl",
+      "sha256": "209fd2e1d91b088a75571513628688c5423e3e5ea7c92c750ddae4225c8aac53",
+      "bytes": 216484
+    },
+    {
+      "path": "meshes/head_yaw_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/head_yaw_link.stl",
+      "sha256": "02482147dd11cf6f4f36cd599e4beff78b6d3be65aa799cda410d85a646189ac",
+      "bytes": 766684
+    },
+    {
+      "path": "collision-vertices/head_yaw_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/head_yaw_link.stl.f32",
+      "sha256": "69dc59f3ae8e22591376e3021c5becb53344b0f7d4ed63cf2c992cc7b381b18d",
+      "bytes": 92016
+    },
+    {
+      "path": "meshes/left_shoulder_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_shoulder_pitch_link.stl",
+      "sha256": "7d10e524f5124b8dd37d8b9b61f2ae9342f0605bdc87ba49c6953c2863fa32c9",
+      "bytes": 271484
+    },
+    {
+      "path": "collision-vertices/left_shoulder_pitch_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_pitch_link.stl.f32",
+      "sha256": "b79bbbb7b97fb461f34feb7a0d4586167d245e75614835b0dfc16b315565c31b",
+      "bytes": 32592
+    },
+    {
+      "path": "meshes/left_shoulder_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_shoulder_roll_link.stl",
+      "sha256": "cc86323ffe6477cacc6f6ee2a7e000940432e47ba53d3514716f3539f8c83208",
+      "bytes": 307184
+    },
+    {
+      "path": "collision-vertices/left_shoulder_roll_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_roll_link.stl.f32",
+      "sha256": "6acf410b8283e6e4815cf37f79007f1e2f884240d8930784e4c3fc2a6de64f02",
+      "bytes": 36852
+    },
+    {
+      "path": "meshes/left_shoulder_yaw_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_shoulder_yaw_link.stl",
+      "sha256": "253bde468b2156e13a0172436ab0327001d08b2a7872b729426e2f4a6f70183f",
+      "bytes": 286484
+    },
+    {
+      "path": "collision-vertices/left_shoulder_yaw_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_shoulder_yaw_link.stl.f32",
+      "sha256": "a5e0dd2b825e5403e29d47ddc49e79bb693e36d41212f00a91ad37276160b24f",
+      "bytes": 34416
+    },
+    {
+      "path": "meshes/left_elbow_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_elbow_link.stl",
+      "sha256": "3da8b8c0a387fd91911a3fb3dda3ce6a0c56903490d9e08b4536216066211b5f",
+      "bytes": 472684
+    },
+    {
+      "path": "collision-vertices/left_elbow_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_elbow_link.stl.f32",
+      "sha256": "64bee84db161876b1e8f8405a702a8a5c8692984bf8742af72c2f213cbe147d5",
+      "bytes": 56832
+    },
+    {
+      "path": "meshes/left_wrist_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_wrist_roll_link.stl",
+      "sha256": "7fed0dde408dd63bec1a5a13721173e66e4a063b68850a2ab7701719da6bec62",
+      "bytes": 206684
+    },
+    {
+      "path": "meshes/left_wrist_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_wrist_pitch_link.stl",
+      "sha256": "6ae7cbf9941e3507546c2d568d0bac32b93eaaafaa83117371f5c7363172bcb3",
+      "bytes": 35084
+    },
+    {
+      "path": "meshes/left_wrist_yaw_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_wrist_yaw_link.stl",
+      "sha256": "c8fc77bf0b8617f9e8405c4a1006280b1605a3b3a130b45428d4be8531d75005",
+      "bytes": 147984
+    },
+    {
+      "path": "collision-vertices/left_wrist_yaw_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_wrist_yaw_link.stl.f32",
+      "sha256": "30bf402b149423e0d3780c71f8e93dc5f2dae4f8e7b9acfe07adc455cf4f695b",
+      "bytes": 17748
+    },
+    {
+      "path": "meshes/left_hand_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/left_hand_link.stl",
+      "sha256": "b326d6cbdeb2ca202feb193b3103f8194fc594e6177e7d1a73791bcea39d4c47",
+      "bytes": 753684
+    },
+    {
+      "path": "collision-vertices/left_hand_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/left_hand_link.stl.f32",
+      "sha256": "2cfc017d3d02bbed9318d9cf5f1d76eded43b84fa407e3397e9520298e5e175e",
+      "bytes": 90552
+    },
+    {
+      "path": "meshes/right_shoulder_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_shoulder_pitch_link.stl",
+      "sha256": "e2b725c2592250811135c05004bb5ec6356b357fdf45781cb2affc7e61499cfb",
+      "bytes": 271684
+    },
+    {
+      "path": "collision-vertices/right_shoulder_pitch_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_pitch_link.stl.f32",
+      "sha256": "2bb4de0dba379c273f57c7682ed8f078cd14264a4b2f1a8114cb5c8d7c9c47d6",
+      "bytes": 32616
+    },
+    {
+      "path": "meshes/right_shoulder_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_shoulder_roll_link.stl",
+      "sha256": "be48510290d600d0656cd6055d2a6c58d94665e2f8210fb39ebed8cfdcf0abed",
+      "bytes": 306984
+    },
+    {
+      "path": "collision-vertices/right_shoulder_roll_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_roll_link.stl.f32",
+      "sha256": "b26d7a3fcb54a3c58cd696978c9535055acfd9f564b3e6c532ae957ce4c509b8",
+      "bytes": 36828
+    },
+    {
+      "path": "meshes/right_shoulder_yaw_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_shoulder_yaw_link.stl",
+      "sha256": "78b6403fc846c6f64cd6740ec3432f1933635724f988313fdf848063e261c73d",
+      "bytes": 284684
+    },
+    {
+      "path": "collision-vertices/right_shoulder_yaw_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_shoulder_yaw_link.stl.f32",
+      "sha256": "ad34d39b4ceda0a8448a5c2c00b566556674b918981774d9b0ff9ec5d805bb8f",
+      "bytes": 34200
+    },
+    {
+      "path": "meshes/right_elbow_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_elbow_link.stl",
+      "sha256": "421fdb043f2775038c72e692a598f96840f1bd2b898ce19b35e240fe5617abc4",
+      "bytes": 477684
+    },
+    {
+      "path": "collision-vertices/right_elbow_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_elbow_link.stl.f32",
+      "sha256": "157957d1d206702334b36ed0d62ee7f2b0cf7bc9fc90ba474cdfbb015b1f11b1",
+      "bytes": 57444
+    },
+    {
+      "path": "meshes/right_wrist_roll_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_wrist_roll_link.stl",
+      "sha256": "545475c0f7377661a9c67a983f4017985578e805045d2d7b42df8d37c5641d7d",
+      "bytes": 206584
+    },
+    {
+      "path": "meshes/right_wrist_pitch_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_wrist_pitch_link.stl",
+      "sha256": "216abd2755c2288dd408afb1b59867cdac3e22ef7a5ee111b54f456b38b25074",
+      "bytes": 35084
+    },
+    {
+      "path": "meshes/right_wrist_yaw_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_wrist_yaw_link.stl",
+      "sha256": "c13910f88609dd2b801c1398150ceb6c82f65ca308bc8e2878f19ea9a3dabda5",
+      "bytes": 147284
+    },
+    {
+      "path": "collision-vertices/right_wrist_yaw_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_wrist_yaw_link.stl.f32",
+      "sha256": "b1548bd8433f2a5f9d7725a198e87fca590f2786899569a3e0e9fbca5d09d10f",
+      "bytes": 17664
+    },
+    {
+      "path": "meshes/right_hand_link.stl",
+      "url": "/simulators/assets/physical-models/unitree_h2/meshes/right_hand_link.stl",
+      "sha256": "8e5d75d26f970b05148436d21973cfe29cc1bc335783cd6e5104d6170bd8a139",
+      "bytes": 754384
+    },
+    {
+      "path": "collision-vertices/right_hand_link.stl.f32",
+      "url": "/simulators/assets/physical-models/unitree_h2/collision-vertices/right_hand_link.stl.f32",
+      "sha256": "ec43de2b575158a5b970210495b80b3c3379390d088c772a3254b9909a7295c5",
+      "bytes": 90636
+    },
+    {
+      "path": "LICENSE.txt",
+      "url": "/simulators/assets/physical-models/unitree_h2/LICENSE.txt",
+      "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+      "bytes": 1558
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "missing-inertial",
+      "link": "camera",
+      "hasGeometry": false,
+      "hasCollision": false,
+      "hasVisuals": false,
+      "fixedChild": true,
+      "scope": "No physical value is inferred. Fixed frames with no collision may be merged into their parent without assigning invented mass."
+    },
+    {
+      "kind": "missing-inertial",
+      "link": "imu_in_torso",
+      "hasGeometry": false,
+      "hasCollision": false,
+      "hasVisuals": false,
+      "fixedChild": true,
+      "scope": "No physical value is inferred. Fixed frames with no collision may be merged into their parent without assigning invented mass."
+    },
+    {
+      "kind": "missing-inertial",
+      "link": "imu_in_pelvis",
+      "hasGeometry": false,
+      "hasCollision": false,
+      "hasVisuals": false,
+      "fixedChild": true,
+      "scope": "No physical value is inferred. Fixed frames with no collision may be merged into their parent without assigning invented mass."
+    }
+  ],
+  "defaults": "Omitted URDF origin is identity, axis is [1,0,0], mesh scale is [1,1,1], per URDF semantics. Missing mass, inertia and actuation limits are never filled.",
+  "scope": "Source robot description, not a validated digital twin. No calibrated contact material, learned policy or hardware actuation identification is implied.",
+  "licenseUrl": "/simulators/assets/physical-models/unitree_h2/LICENSE.txt"
+}
