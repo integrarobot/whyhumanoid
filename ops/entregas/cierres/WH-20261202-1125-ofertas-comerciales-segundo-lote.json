@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261202-1125-ofertas-comerciales-segundo-lote",
+  "tarea": "Añadir casos contrastados para comparar compra, RaaS y servicios robotizados en Commercial offers",
+  "origen": "Javier: sigue mejorando esa sección añadiendo más casos",
+  "fecha": "2026-12-02T11:25:03+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6 y claude/opus-5.5",
+  "cambios": [
+    "Diez ofertas nuevas de seis proveedores; total 23 ofertas de 14 proveedores para 12 tareas.",
+    "38 cargos, 170 responsabilidades y 332 evidencias; registros anteriores conservados.",
+    "Reserva de NEO, operación propia de inVia y Monumental, y compra/financiación/RaaS de limpieza diferenciadas; ocho ofertas de inspección siguen primero."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Commercial offers",
+      "url": "https://whyhumanoid.com/offers/"
+    },
+    {
+      "etiqueta": "Integración del segundo lote",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/424"
+    },
+    {
+      "etiqueta": "Historial de publicación verificada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/426"
+    }
+  ],
+  "despliegue": [
+    "PR 424: head 2d79f7cac5f7612be4fc5af6f4016572a5880ec4, merge 393572f040fa24b4db65d85bd4313d4286c588e2; CI 46856922895 y Pages 46857973377 correctos.",
+    "PR 426: head 0460af489b74db3ccbb0c3b0c6e856fd63951631, mergeb2d4080f8c66a2ff65424e6fe680d2a19c79245f; CI 46859200305 y Pages 46860434019 correctos.",
+    "Instantánea final 812e2b3f0df9ae568cdd7aaab6e5af6bd2d8074f344022d251a83bb976067162 comprobada en producción a 2026-12-02T10:24:28.796Z."
+  ],
+  "verificaciones": [
+    "Relectura nativa exacta de las cuatro tablas; solo veinte celdas adicionales para sellar la publicación de los diez casos nuevos.",
+    "1.836/1.836 controles del contenido publicado: fichas, fuentes, filtros, móvil/escritorio con y sin JavaScript y paridad HTTP/MCP oficial.",
+    "49/49 controles finales: instantánea completa idéntica, 23 eventos publicados sin fechas desconocidas, fichas y MCP coincidentes.",
+    "Pruebas independientes de ofertas, CSP, inmutabilidad y exportación correctas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Usar la sección y sus herramientas de agentes; las cotizaciones y condiciones comerciales no publicadas requieren confirmación del proveedor."
+}
