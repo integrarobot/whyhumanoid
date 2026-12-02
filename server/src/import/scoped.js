@@ -51,7 +51,8 @@ export const LINK_DATASETS = ['component-classification', 'component-robot-relat
 // dossier or other tab's validation reads. normalizeTab applies the full import's rules: the canonical directory
 // (header and section rows out, exact identities merged, reconciliation reported), identities from identity_registry
 // (prefix sw) and the enrichment block H:W, whose problems stop the import; H:W itself is never stored in D1.
-export const DIRECTORY_DATASETS = ['software'];
+// The legacy Other Robots directory is also independent of the graph and Components.
+export const DIRECTORY_DATASETS = ['software', 'other-robots'];
 // Since 1 Dec 2026 the optional Deployment Updates tab (ops/deployments/history-contract.md, section 7.3), always alone:
 // it replaces only its own rows. The Deployments tab of the same read is used only to hash the records the reviewed rows
 // reference, which must equal the revisions D1 serves now (run the deployments scope first otherwise); the milestones

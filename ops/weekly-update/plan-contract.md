@@ -175,3 +175,13 @@ One entry per plan:
 - `independent_readback`;
 - `publication`: PR, commit, Pages run, import run and production snapshot;
 - open defects and their fixes.
+
+
+## Publication support, 2 December 2026
+
+The separate import-support change adds the `newsletter-catalogue` workflow scope: Humanoids, Software,
+the legacy Other Robots directory and the three Deployments graph tables, in one transaction.
+It uses the existing normalisation, identity reconciliation, graph and search rebuilding rules, dry-run and quota
+checks. It neither reads nor replaces Components, so a product missing from the workbook is not deleted by a
+newsletter release. The structured Other Robots atlas keeps its separate existing publication path.
+Content phases continue to use the established workflow without modifying it.

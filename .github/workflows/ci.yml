@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Manual run of the same jobs on a branch (2 Dec 2026), for when a pull_request event does not start CI.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -38,7 +40,7 @@ jobs:
         run: node tools/check-public.mjs
       - name: Delivery register (ops/entregas) is valid and append-only
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
         run: node --test tools/test-entregas.mjs && node tools/entregas.mjs --check --base "$BASE"
       - name: Workbook write plans follow the contract and hold no private value in clear (ops/weekly-update/plans)
         run: node --no-warnings --test tools/test-workbook-plan.mjs && node tools/workbook-plan.mjs check

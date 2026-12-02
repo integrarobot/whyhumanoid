@@ -10,9 +10,9 @@ on:
         default: test
         required: true
       scope:
-        description: 'all = full import of every tab; deployments = only the Deployments graph tabs (Deployments, Clean Entities, Evidence Relations); stocks = only the Investment tab of listed companies; stocks-humanoids = the Investment and Humanoids tabs; integrators = only the Integrators tab; stocks-humanoids-integrators = Investment, Humanoids and Integrators in one import; components = only the Components tab (product table and related software); benchmarks = Benchmarks and Benchmark Results together; component-links = only the Component Classification and Component Robot Relations tabs; component-links-products = those two tabs plus the Components products named in component_ids (added or replaced, nothing else of the product table read, nothing removed); software = only the Software directory (its enrichment block validated, not stored); software-benchmarks = Software, Benchmarks and Benchmark Results in one import; deployment-updates = only the optional Deployment Updates tab (the Deployments tab is read only to check that the records it references match what D1 serves; run deployments first if they differ; needs migration 0007 and the Worker that reads it); the scoped ones write only what changed'
+        description: 'all = full import of every tab; deployments = only the Deployments graph tabs (Deployments, Clean Entities, Evidence Relations); stocks = only the Investment tab of listed companies; stocks-humanoids = the Investment and Humanoids tabs; integrators = only the Integrators tab; stocks-humanoids-integrators = Investment, Humanoids and Integrators in one import; components = only the Components tab (product table and related software); benchmarks = Benchmarks and Benchmark Results together; component-links = only the Component Classification and Component Robot Relations tabs; component-links-products = those two tabs plus the Components products named in component_ids (added or replaced, nothing else of the product table read, nothing removed); software = only the Software directory (its enrichment block validated, not stored); software-benchmarks = Software, Benchmarks and Benchmark Results in one import; newsletter-catalogue = Humanoids, Software, the legacy Other Robots directory and the Deployments graph tabs together, leaving Components and all other categories untouched; deployment-updates = only the optional Deployment Updates tab (the Deployments tab is read only to check that the records it references match what D1 serves; run deployments first if they differ; needs migration 0007 and the Worker that reads it); the scoped ones write only what changed'
         type: choice
-        options: [all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates]
+        options: [all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates, newsletter-catalogue]
         default: all
         required: true
       operation:
@@ -99,6 +99,7 @@ jobs:
             benchmarks) datasets='["benchmarks", "benchmark-results"]' ;;
             component-links) datasets='["component-classification", "component-robot-relations"]' ;;
             component-links-products) datasets='["hardware", "component-classification", "component-robot-relations"]' ;;
+            newsletter-catalogue) datasets='["humanoids", "software", "other-robots", "deployments", "entities", "evidence-links"]' ;;
             software) datasets='["software"]' ;;
             software-benchmarks) datasets='["software", "benchmarks", "benchmark-results"]' ;;
             deployment-updates) datasets='["deployment-updates"]' ;;
