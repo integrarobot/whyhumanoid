@@ -1410,11 +1410,15 @@
     if (!PL.model) { const r = await api('/v1/planner/model'); if (r.status === 200) PL.model = r.data; }
     return PL.model;
   }
-  async function plLoad(id) {
+  // Reads become the active case and view only if the navigation that asked for them is still current (`guard`); an
+  // abandoned read changes nothing on screen or in the active state.
+  const plGuard = (caseId) => { const tok = viewToken; return () => viewToken === tok && parseHash()?.view === 'planner' && parseHash()?.id === caseId; };
+  async function plLoad(id, guard) {
     const cs = plCase(id);
     await cs.queue; // this case's own writes land before it is read back
     const r = await api(`/v1/planner/cases/${encodeURIComponent(id)}`);
-    if (r.status === 200) {
+    r.applied = r.status === 200 && (!guard || guard());
+    if (r.applied) {
       // A stale "unsaved" or "saving" note never outlives the writes it was about.
       if (PL.id !== id || (!cs.failed.size && ![...PL.timers.keys()].some((k) => k.startsWith(id + ':')))) PL.saveText = cs.failed.size ? PL.saveText : null;
       PL.view = r.data; PL.id = id;
@@ -1447,12 +1451,12 @@
         }
       } else if (r.status === 409 && r.data.error === 'revision_conflict') {
         cs.conflict = true;
-        if (active) plConflict(); else notice('A change to another case was not saved because that case changed elsewhere. Open it to review and load the latest version.', true);
+        if (active) plConflict(caseId); else notice('A change to another case was not saved because that case changed elsewhere. Open it to review and load the latest version.', true);
       } else if (r.status === 422) { if (active) plSetSave('Not saved: check the fields marked below.', true); }
       else {
         cs.failed.set(op, { path, body, label: plOpLabel(path, body), error: r.data.error || 'no connection' });
         const text = r.status === 403 && r.data.error === 'planner_entitlement_required' ? 'Not saved: this part opens with the delivered diagnostic.' : r.status === 409 && r.data.error === 'case_archived' ? 'Not saved: this case is archived. Restore it from the overview to edit.' : `Not saved (${r.data.error || 'no connection'}).`;
-        if (active) plFailed(text); else notice(text + ' Open that case again to retry.', true);
+        if (active) plFailed(text, caseId); else notice(text + ' Open that case again to retry.', true);
       }
       if (after) after(r, active);
       return r;
@@ -1470,7 +1474,7 @@
     if (path === '/archive') return body.restore ? 'Restoring the case' : 'Archiving the case';
     return 'Changes to the case details';
   }
-  function plFailed(text) { plSetSave(text + ' Your change is kept: retry, or reload to discard it.', true); plShowFailed(PL.id); }
+  function plFailed(text, caseId) { plSetSave(text + ' Your change is kept: retry, or reload to discard it.', true); plShowFailed(caseId); }
   function plShowFailed(caseId) {
     if (!plActive(caseId)) return;
     const cs = plCase(caseId);
@@ -1484,7 +1488,7 @@
       for (const [key, f] of ops) plSend(caseId, f.path, f.body, { key });
     }));
   }
-  function plConflict() {
+  function plConflict(caseId) {
     plSetSave('Not saved: this case changed elsewhere.', true);
     document.getElementById('pl-conflict')?.remove();
     const box = document.createElement('div');
@@ -1494,11 +1498,11 @@
     box.querySelector('#pl-reload').onclick = async () => {
       // Changes made on the outdated version are discarded (the banner asked to copy them first), never sent on top of
       // the latest version.
-      const id = PL.id, cs = plCase(id);
+      const id = caseId, cs = plCase(id);
       for (const [k, v] of [...PL.timers]) if (k.startsWith(id + ':')) { clearTimeout(v.t); PL.timers.delete(k); }
       cs.failed.clear();
       plCloseDlg(true);
-      await plLoad(id);
+      await plLoad(id, plGuard(id));
       render(true);
     };
   }
@@ -1626,7 +1630,8 @@
     plDlg.dataset.skip = skipRender ? '1' : '';
     plDlg.close();
   }
-  async function plEdit(kind, itemId, opener) {
+  async function plEdit(kind, itemId, opener, caseId = PL.id) {
+    if (!plActive(caseId)) return;
     plOpener = opener || document.activeElement;
     if (!plDlg) {
       plDlg = document.createElement('dialog');
@@ -1636,15 +1641,15 @@
       plDlg.addEventListener('close', async () => {
         document.documentElement.classList.remove('dlg-open');
         const restored = document.activeElement; // where the browser put focus as the editor closed
-        const was = PL.open;
+        const was = PL.open, caseId = plDlg.dataset.case, guard = plGuard(caseId);
         PL.open = null;
         await plFlush();
         let moved = false;
-        if (plDlg.dataset.skip !== '1' && parseHash()?.view === 'planner' && PL.id) {
-          await plLoad(PL.id);
-          moved = document.activeElement !== restored && $('db-panel').contains(document.activeElement);
-          await plRenderTab();
-        }
+        if (plDlg.dataset.skip === '1' || !guard()) return;
+        const res = await plLoad(caseId, guard);
+        if (!res.applied) return; // the user went elsewhere meanwhile: nothing of this case is drawn
+        moved = document.activeElement !== restored && $('db-panel').contains(document.activeElement);
+        await plRenderTab();
         // Focus returns to the record's own control in the redrawn view (or to what opened the editor), unless the user
         // has already moved on to another field, whose focus the redraw keeps.
         if (!moved) (document.querySelector(`[data-edit="${was}"]`) || (plOpener?.isConnected ? plOpener : null) || $('db-title'))?.focus?.();
@@ -1653,12 +1658,12 @@
     const item = PL.view.items.find((i) => i.id === itemId);
     if (!item) return;
     PL.open = item.id;
+    plDlg.dataset.case = caseId;
     const pro = item.origin !== 'owner';
     plDlg.innerHTML = `<div class="db-dlg-head"><div class="db-dlg-id"><span class="lbl">${esc(PL.model.kinds[kind].label)} · ${esc(PL_ORIGIN[item.origin] || '')}</span><h3 id="pl-dlg-title">${esc(plTitle(item))}</h3></div><button type="button" data-close>Close</button></div>` +
       `<div class="db-dlg-body">${pro ? `<p class="notice">${item.origin === 'professional' ? 'This record came from the professional diagnosis. You can change it for your working plan; the issued diagnosis stays as it was, and your edits are not a new professional review.' : 'Asked by our analyst. Answer it here; your answer travels with your next submission.'}</p>` : ''}<p id="pl-dlg-save" class="lbl pl-save" role="status" aria-live="polite">Changes are saved as you type.</p><form class="pl-form" novalidate>${plFormHtml(kind, item)}</form></div>` +
       `<div class="db-dlg-foot"><button type="button" data-delete>Remove</button><button type="button" data-close>Done</button></div>`;
     const form = plDlg.querySelector('form');
-    const caseId = PL.id;
     const onSaved = (r) => {
       if (PL.open !== item.id || !plDlg.open) return;
       if (r.status === 422) {
@@ -1696,8 +1701,8 @@
     const show = (o) => (!o ? '·' : o.status === 'ok' ? esc(typeof o.value === 'number' ? Math.round(o.value * 100) / 100 : JSON.stringify(o.value)) : o.status === 'not_estimable' ? `Not estimable (missing: ${(o.missing || []).map((m) => esc(m.split('.').slice(-1)[0].replace(/_/g, ' '))).join(', ')})` : esc(human(o.status)) + (o.value !== undefined ? ' ' + esc(Math.round(o.value * 10) / 10) + ' ' + esc(o.unit || '') : ''));
     return `<div class="pl-econ-out"><h4>Results</h4><p class="rel-note">${esc(res.label)}</p>${res.results.map((r) => `<h5>${esc(r.label)} (${esc(r.kind === 'raas' ? 'RaaS' : 'purchase')})</h5><dl class="db-kv">${['annual_net_cash', 'net_cash_over_horizon', 'scenario_roi', 'recovery', 'total_cost_per_accepted_task', 'net_released_internal_hours'].map((k) => `<dt>${esc(human(k))}</dt><dd>${show(r.outputs[k])}</dd>`).join('')}</dl>`).join('')}</div>`;
   }
-  async function plAdd(kind, data, extra = {}) {
-    const r = await plSend(PL.id, '/items', { kind, data, ...extra });
+  async function plAdd(caseId, kind, data, extra = {}) {
+    const r = await plSend(caseId, '/items', { kind, data, ...extra });
     if (r.status === 201) return r.data.item;
     if (r.status === 422) notice('Not added: ' + (r.data.problems || []).map((p) => `${p.field} (${PL_PROBLEM[p.problem] || p.problem})`).join(', '), true);
     if (r.status === 409 && r.data.error === 'pilot_exists') notice('This case already has a pilot. Edit it instead.', true);
@@ -1707,7 +1712,7 @@
   function plAddForm(kind, label, extra = '') {
     return `<form class="pl-add" data-add="${kind}"><label><span class="lbl">${esc(label)}</span><input name="title" type="text" maxlength="${kind === 'question' ? 4000 : 200}" required autocomplete="off"></label>${extra}<button class="btn" type="submit">Add</button></form>`;
   }
-  function plWireAdds(panel) {
+  function plWireAdds(panel, caseId) {
     panel.querySelectorAll('form[data-add]').forEach((f) => f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const kind = f.dataset.add, title = f.elements.title.value.trim();
@@ -1716,18 +1721,18 @@
       const extra = {};
       if (f.elements.due?.value) extra.due_on = f.elements.due.value;
       f.querySelector('button').disabled = true;
-      const caseId = PL.id;
-      const item = await plAdd(kind, data, extra);
+      if (!plActive(caseId)) return;
+      const item = await plAdd(caseId, kind, data, extra);
       f.querySelector('button').disabled = false;
       if (!item || !plActive(caseId)) return;
       f.reset();
       await plRenderTab();
-      plEdit(kind, item.id, document.querySelector(`[data-edit="${item.id}"]`));
+      plEdit(kind, item.id, document.querySelector(`[data-edit="${item.id}"]`), caseId);
     }));
-    panel.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => { const it = PL.view.items.find((i) => i.id === b.dataset.edit); if (it) plEdit(it.kind, it.id, b); }));
+    panel.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => { if (!plActive(caseId)) return; const it = PL.view.items.find((i) => i.id === b.dataset.edit); if (it) plEdit(it.kind, it.id, b, caseId); }));
     // Quick status changes (list and board use the same record; no dragging needed).
     panel.querySelectorAll('select[data-move]').forEach((s) => s.addEventListener('change', async () => {
-      const caseId = PL.id;
+      if (!plActive(caseId)) return;
       const r = await plSend(caseId, `/items/${s.dataset.move}`, { status: s.value });
       if (r.status === 200 && plActive(caseId)) { const keep = s.dataset.move; await plRenderTab(); document.querySelector(`select[data-move="${keep}"]`)?.focus(); }
     }));
@@ -1751,7 +1756,7 @@
     if (!r.id) return plShowList(t);
     // Every view of a case is drawn from the server's current state (render has already sent and awaited every pending
     // change), so the overview figures, history and review flags always include saved work.
-    { const res = await plLoad(r.id); if (stale(t)) return; if (res.status !== 200) { loaded(); panel.innerHTML = '<h2 id="db-title">Case not found</h2><p>This case is not in your account. <a href="#planner">Your cases</a></p>'; return; } }
+    { const res = await plLoad(r.id, () => !stale(t)); if (stale(t)) return; if (res.status !== 200) { loaded(); panel.innerHTML = '<h2 id="db-title">Case not found</h2><p>This case is not in your account. <a href="#planner">Your cases</a></p>'; return; } }
     loaded();
     PL.tab = r.tab || 'overview';
     delete $('db-panel').dataset.where; // a navigation draws the tab afresh; only redraws in place keep typing
@@ -1775,12 +1780,12 @@
       f.querySelector('button').disabled = true;
       const c = await api('/v1/planner/cases', { method: 'POST', body: { name: f.elements.name.value, objective: f.elements.objective.value } });
       f.querySelector('button').disabled = false;
-      if (c.status === 201) { PL.view = c.data; PL.id = c.data.case.id; location.hash = `#planner/${c.data.case.id}/context`; return; }
+      if (c.status === 201) { location.hash = `#planner/${c.data.case.id}/context`; return; }
       notice(c.data.error === 'case_limit_reached' ? 'You have the maximum number of open cases. Archive one to create another.' : 'The case could not be created. Check the name and try again.', true);
     });
   }
   async function plRenderTab() {
-    const v = PL.view, c = v.case, tab = PL.tab;
+    const v = PL.view, c = v.case, tab = PL.tab, id = PL.id, tok = viewToken;
     const open = v.planner.active;
     const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${esc(l)}${PL_ENTITLED.has(k) && !open ? ' <span class="lbl" aria-label="opens with the diagnostic">·</span>' : ''}</a>`).join('')}</nav>`;
     const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
@@ -1797,6 +1802,8 @@
     else if (tab === 'history') body = plHistoryHtml();
     else if (tab === 'export') body = plExportHtml();
     else body = plOverviewHtml();
+    // A tab body that needed its own read (the diagnostic) is drawn only if this case is still the one on screen.
+    if (viewToken !== tok || PL.id !== id || PL.view !== v) return;
     const typing = plCapture();
     $('db-panel').innerHTML = head + (tab === 'overview' || tab === 'history' ? flags : '') + body;
     plWireTab(tab);
@@ -1865,7 +1872,7 @@
     if (!q || ['rejected', 'paid'].includes(q.status) && !d.other_open_request) state_ = q?.status === 'paid' ? `<div class="notice">Paid. ${d.request.order_id ? `<a href="#reports/${esc(d.request.order_id)}">Order and delivery deadline</a>.` : ''} The plan opens here when the diagnostic is delivered.</div>` : (d.other_open_request ? `<div class="notice">Another diagnostic request is open in your account${d.other_open_request.case_id ? ` (<a href="#planner/${esc(d.other_open_request.case_id)}/diagnostic">its case</a>)` : ''}. One request can be open at a time.</div>` : `<button class="btn" type="button" id="pl-diag-start">Request the diagnostic for this case · no payment yet</button>`);
     else if (['draft', 'needs_information'].includes(q.status)) state_ = (q.review_note ? `<div class="notice"><b>Our review:</b> ${esc(q.review_note)}</div>` : '') + (d.problems.length ? `<div class="notice error"><p><b>Still needed before submitting:</b></p><ul>${d.problems.map((p) => `<li>${esc(labels[p.field] || human(p.field))}: ${esc(PL_PROBLEM[p.problem] || human(p.problem))} ${p.field === 'tasks' ? `<a href="${plUrl('tasks')}">Tasks</a>` : `<a href="${plUrl('context')}">Context</a>`}</li>`).join('')}</ul></div>` : `<form id="pl-diag-submit" class="q-ack"><label><input type="checkbox" name="ack" required> ${esc(labels.acknowledgement || 'I have reviewed this information and am authorised to share it for this report.')}</label><div class="row"><button class="btn" type="submit">Submit for review · no payment</button></div></form>`);
     else if (q.status === 'submitted') state_ = '<div class="notice">Submitted for our review. We will email you a payment link once the information is sufficient, or ask for what is missing here. No payment or deadline has started. Later changes to this case are not part of the submitted scope.</div>';
-    else if (q.status === 'approved') state_ = '<div class="notice">Your information was reviewed and approved. Pay US$1,000 once, with no subscription; the report deadline starts at confirmed payment. The approved scope is fixed: later edits here do not change it.</div><button class="btn" type="button" id="pl-diag-pay">Pay US$1,000 for this diagnostic</button>';
+    else if (q.status === 'approved') state_ = '<div class="notice">Your information was reviewed and approved. Pay US$1,000 once, with no subscription; the report deadline starts at confirmed payment. The approved scope is fixed: later edits here do not change it.</div><button class="btn" type="button" id="pl-diag-pay" data-request="${esc(q.id)}">Pay US$1,000 for this diagnostic</button>';
     else state_ = `<p>${esc(human(q.status))}</p>`;
     const preview = q && ['draft', 'needs_information'].includes(q.status) ? `<details class="pl-preview"><summary>What will be sent (from this case)</summary>${form ? requestAnswers(form, d.derived) : ''}</details>` : q?.answers ? `<details class="pl-preview"><summary>What was submitted (revision ${q.revision})</summary>${form ? requestAnswers(form, q.answers) : ''}</details>` : '';
     return `<h3>Robot integration diagnostic</h3>${steps}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
@@ -1924,10 +1931,10 @@
     return `<h3>Export</h3><p>Private downloads of this case. The CSV files are safe to open in a spreadsheet (cells that could run as formulas are prefixed).</p><div class="row"><a class="btn ghost" href="${plUrl('print')}">Print view (save as PDF)</a><button class="btn ghost" type="button" data-dl="export/actions.csv">Actions and milestones (CSV)</button><button class="btn ghost" type="button" data-dl="export/requirements.csv">Requirements (CSV)</button><button class="btn ghost" type="button" data-dl="export.json">Whole plan (JSON)</button></div>` +
       `<h3>Read access for your agents</h3><p>Give one of your API keys read-only access to this case, for the HTTP API and the MCP tools <code>get_deployment_plan</code> and <code>get_deployment_plan_gaps</code>. Agents cannot change the plan, pay or contact anyone. A key without access to this case cannot see it; revoking applies at once.</p><div id="pl-grants" aria-live="polite"><p class="lbl">Loading…</p></div>`;
   }
-  async function plGrants() {
+  async function plGrants(caseId) {
     const host = $('pl-grants');
     if (!host) return;
-    const r = await api(`/v1/planner/cases/${PL.id}/grants`);
+    const r = await api(`/v1/planner/cases/${caseId}/grants`);
     if (!host.isConnected) return;
     if (r.status !== 200) { host.innerHTML = '<p class="db-empty">Agent access could not be loaded.</p>'; return; }
     const { grants, keys } = r.data;
@@ -1936,11 +1943,11 @@
       (keys.length ? `<form id="pl-grant" class="row"><label>API key <select name="key">${keys.map((k) => `<option value="${esc(k.id)}">${esc(k.id)}… ${esc(k.label || '')}</option>`).join('')}</select></label><button class="btn" type="submit">Give read access to this case</button></form>` : '<p>You have no API keys. <a href="#keys">Create one in Agent access</a>, then come back.</p>');
     host.querySelector('#pl-grant')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const g = await api(`/v1/planner/cases/${PL.id}/grants`, { method: 'POST', body: { key_id: e.target.elements.key.value } });
+      const g = await api(`/v1/planner/cases/${caseId}/grants`, { method: 'POST', body: { key_id: e.target.elements.key.value } });
       if (g.status !== 201) notice('Access could not be given. Check that the key is still active.', true);
-      plGrants();
+      plGrants(caseId);
     });
-    host.querySelectorAll('[data-revoke]').forEach((b) => b.addEventListener('click', async () => { await api(`/v1/planner/cases/${PL.id}/grants/${b.dataset.revoke}/revoke`, { method: 'POST', body: {} }); plGrants(); }));
+    host.querySelectorAll('[data-revoke]').forEach((b) => b.addEventListener('click', async () => { await api(`/v1/planner/cases/${caseId}/grants/${b.dataset.revoke}/revoke`, { method: 'POST', body: {} }); plGrants(caseId); }));
   }
   // Private downloads: fetched with the session, then saved; the file never has a public address.
   async function plDownload(path, name) {
@@ -1956,19 +1963,18 @@
   }
   function plWireTab(tab) {
     const panel = $('db-panel');
-    plWireAdds(panel);
+    const caseId = PL.id; // every control of this drawing writes to this case only
+    plWireAdds(panel, caseId);
     if (tab === 'overview' && $('pl-case')) {
       const form = $('pl-case');
-      const caseId = PL.id;
       const snap = () => ({ name: form.elements.name.value, objective: form.elements.objective.value, ...(PL.model.owner_phases.includes(form.elements.phase.value) ? { phase: form.elements.phase.value } : {}) });
       const queue = (ms) => { const body = snap(); plLater('case', caseId, '', body, { ms, after: (r, active) => { if (r.status === 200 && active) PL.view.case = { ...PL.view.case, name: body.name.trim(), objective: body.objective.trim(), ...(body.phase ? { phase: body.phase } : {}) }; } }); };
       form.addEventListener('input', () => queue(800));
       form.addEventListener('change', () => queue(10));
-      $('pl-archive').onclick = async () => { await plFlush(); const r = await plSend(caseId, '/archive', PL.view.case.archived ? { restore: true } : {}); if (r.status === 200 && plActive(caseId)) { await plLoad(caseId); plRenderTab(); } };
+      $('pl-archive').onclick = async () => { await plFlush(); if (!plActive(caseId)) return; const g = plGuard(caseId); const r = await plSend(caseId, '/archive', PL.view.case.archived ? { restore: true } : {}); if (r.status === 200 && (await plLoad(caseId, g)).applied) plRenderTab(); };
     }
     if (tab === 'context') {
       const form = $('q-form'), def = { fields: PL.model.context_fields };
-      const caseId = PL.id;
       const queue = () => {
         const context = collect(def);
         plLater('context', caseId, '', { context }, { after: (r, active) => {
@@ -1984,23 +1990,26 @@
     if (tab === 'diagnostic') {
       $('pl-diag-start')?.addEventListener('click', async (e) => {
         e.target.disabled = true;
-        const r = await api(`/v1/planner/cases/${PL.id}/diagnostic`, { method: 'POST', body: {} });
+        const g = plGuard(caseId);
+        const r = await api(`/v1/planner/cases/${caseId}/diagnostic`, { method: 'POST', body: {} });
         if (r.status !== 200) { e.target.disabled = false; notice(r.data.error === 'diagnostic_open_for_other_case' ? 'Another case already has an open diagnostic request.' : r.data.error === 'request_in_review' ? 'You have a diagnostic request under review. It continues on its own; contact us to move it to this case.' : 'The request could not be opened. Try again.', true); return; }
-        await plLoad(PL.id); plRenderTab();
+        if ((await plLoad(caseId, g)).applied) plRenderTab();
       });
       $('pl-diag-submit')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         await plFlush();
         const b = e.target.querySelector('button'); b.disabled = true;
-        const r = await api(`/v1/planner/cases/${PL.id}/diagnostic/submit`, { method: 'POST', body: { revision: plCase(PL.id).revision, acknowledgement: e.target.elements.ack.checked } });
-        if (r.status === 200) { notice('Submitted for review. Check your email for confirmation.'); await plLoad(PL.id); return plRenderTab(); }
+        const g = plGuard(caseId);
+        const r = await api(`/v1/planner/cases/${caseId}/diagnostic/submit`, { method: 'POST', body: { revision: plCase(caseId).revision, acknowledgement: e.target.elements.ack.checked } });
+        if (r.status === 200) { notice('Submitted for review. Check your email for confirmation.'); if ((await plLoad(caseId, g)).applied) plRenderTab(); return; }
         b.disabled = false;
-        if (r.status === 409 && r.data.error === 'revision_conflict') { notice('This case changed since you opened this page. Review what will be sent, then submit again.', true); await plLoad(PL.id); return plRenderTab(); }
+        if (r.status === 409 && r.data.error === 'revision_conflict') { notice('This case changed since you opened this page. Review what will be sent, then submit again.', true); if ((await plLoad(caseId, g)).applied) plRenderTab(); return; }
         notice(r.status === 422 ? 'Not submitted: some information is still needed (listed above).' : 'Not submitted. Try again.', true);
       });
       $('pl-diag-pay')?.addEventListener('click', async (e) => {
         e.target.disabled = true;
-        const pay = await api('/v1/reports/orders', { method: 'POST', body: { service: 'humanoid-adoption-assessment', request_id: PL.diag.request.id } });
+        const requestId = e.target.dataset.request;
+        const pay = await api('/v1/reports/orders', { method: 'POST', body: { service: 'humanoid-adoption-assessment', request_id: requestId } });
         if (pay.status === 200 && pay.data.already_paid) { location.hash = '#reports/' + pay.data.order_id; return; }
         if (pay.status === 200 && pay.data.url) { location.assign(pay.data.url); return; }
         e.target.disabled = false;
@@ -2017,17 +2026,18 @@
     }
     if (tab === 'pilot') {
       const form = $('pl-pilot');
-      if (form) { const p = plItems('pilot')[0], caseId = PL.id; plWireForm(form, () => plLater('item:' + p.id, caseId, `/items/${p.id}`, plCollect(form, 'pilot', p))); }
-      $('pl-pilot-new')?.addEventListener('click', async () => { const it = await plAdd('pilot', {}); if (it) plRenderTab(); });
+      if (form) { const p = plItems('pilot')[0]; plWireForm(form, () => plLater('item:' + p.id, caseId, `/items/${p.id}`, plCollect(form, 'pilot', p))); }
+      $('pl-pilot-new')?.addEventListener('click', async () => { const it = await plAdd(caseId, 'pilot', {}); if (it && plActive(caseId)) plRenderTab(); });
     }
     if (tab === 'history') {
       const out = $('pl-rel-out');
-      panel.querySelectorAll('[data-rel-read]').forEach((b) => b.addEventListener('click', async () => { const r = await api(`/v1/planner/cases/${PL.id}/releases/${b.dataset.relRead}`); out.innerHTML = r.status === 200 ? plReleaseHtml(r.data.release) : '<p class="db-empty">The diagnosis could not be loaded.</p>'; out.querySelector('h3')?.setAttribute('tabindex', '-1'); out.querySelector('h3')?.focus(); }));
-      panel.querySelectorAll('[data-rel-pdf]').forEach((b) => b.addEventListener('click', () => plDownload(`/v1/planner/cases/${PL.id}/releases/${b.dataset.relPdf}/pdf`, 'robot-integration-diagnostic.pdf')));
-      panel.querySelectorAll('[data-rel-cmp]').forEach((b) => b.addEventListener('click', async () => { const r = await api(`/v1/planner/cases/${PL.id}/releases/${b.dataset.relCmp}/compare`); out.innerHTML = r.status === 200 ? plCompareHtml(r.data) : '<p class="db-empty">The comparison could not be loaded.</p>'; out.querySelector('h3')?.setAttribute('tabindex', '-1'); out.querySelector('h3')?.focus(); }));
+      panel.querySelectorAll('[data-rel-read]').forEach((b) => b.addEventListener('click', async () => { const r = await api(`/v1/planner/cases/${caseId}/releases/${b.dataset.relRead}`); out.innerHTML = r.status === 200 ? plReleaseHtml(r.data.release) : '<p class="db-empty">The diagnosis could not be loaded.</p>'; out.querySelector('h3')?.setAttribute('tabindex', '-1'); out.querySelector('h3')?.focus(); }));
+      panel.querySelectorAll('[data-rel-pdf]').forEach((b) => b.addEventListener('click', () => plDownload(`/v1/planner/cases/${caseId}/releases/${b.dataset.relPdf}/pdf`, 'robot-integration-diagnostic.pdf')));
+      panel.querySelectorAll('[data-rel-cmp]').forEach((b) => b.addEventListener('click', async () => { const r = await api(`/v1/planner/cases/${caseId}/releases/${b.dataset.relCmp}/compare`); out.innerHTML = r.status === 200 ? plCompareHtml(r.data) : '<p class="db-empty">The comparison could not be loaded.</p>'; out.querySelector('h3')?.setAttribute('tabindex', '-1'); out.querySelector('h3')?.focus(); }));
     }
     if (tab === 'export') {
-      panel.querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => plDownload(`/v1/planner/cases/${PL.id}/${b.dataset.dl}`, `${PL.view.case.name.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 60)}-${b.dataset.dl.replace('export/', '').replace('export.', 'plan.')}`)));
+      const caseName = PL.view.case.name;
+      panel.querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => plDownload(`/v1/planner/cases/${caseId}/${b.dataset.dl}`, `${caseName.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 60)}-${b.dataset.dl.replace('export/', '').replace('export.', 'plan.')}`)));
       plGrants();
     }
   }

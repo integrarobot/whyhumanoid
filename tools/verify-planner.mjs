@@ -6,7 +6,7 @@
 // persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
 // conflict between two windows is shown and nothing is overwritten; a late refresh keeps what is being typed; a failed
 // save keeps a working Retry; a delayed save of one case never lands in another
-// case after navigating; locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
+// case after navigating; a late read of one case never becomes the active case (tab entry and editor refresh); locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
 // and delivers both outputs; no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -192,6 +192,43 @@ try {
   check(a.case.name === 'Renamed case A' && a.case.objective === 'Objective typed while the rename was pending', 'case A keeps both edits made before leaving it');
   check(b.case.name === 'Second independent project' && b.case.objective === 'Untouched objective', 'case B is untouched by a late save of case A');
   check(!b.history.some((e) => e.kind === 'case_renamed'), 'case B has no rename in its history');
+
+  // A slow read of case A that returns after the user has moved to case B never makes A the active case: a task added in
+  // the visible B form lands in B only. Variants: a tab entry and the refresh after the record editor closes.
+  const taskTitles = async (id) => (await apiCase(id)).items.filter((i) => i.kind === 'task').map((i) => i.data.title).sort();
+  for (const variant of ['tab entry', 'editor refresh']) {
+    const before = { a: await taskTitles(A.caseId), b: await taskTitles(B) };
+    let releaseA;
+    const heldA = new Promise((r) => { releaseA = r; });
+    let armedA = variant === 'tab entry';
+    const pattern = `**/v1/planner/cases/${A.caseId}`;
+    await go(page, '#planner');
+    if (variant === 'editor refresh') {
+      await go(page, `#planner/${A.caseId}/tasks`);
+      await page.click('.pl-list .pl-title >> nth=0');
+      await page.waitForSelector('dialog.pl-dlg[open]');
+    }
+    await page.route(pattern, async (route) => { if (route.request().method() === 'GET' && armedA) { armedA = false; await heldA; } await route.continue(); });
+    if (variant === 'tab entry') await page.evaluate((h) => { location.hash = h; }, `#planner/${A.caseId}/tasks`);
+    else { armedA = true; await page.click('dialog.pl-dlg .db-dlg-foot [data-close]'); }
+    await page.waitForTimeout(300);
+    await page.evaluate((h) => { location.hash = h; }, `#planner/${B}/tasks`);
+    await page.waitForFunction(() => document.getElementById('db-title')?.textContent === 'Second independent project' && document.querySelector('form[data-add="task"]'));
+    releaseA();
+    await page.waitForTimeout(600);
+    await page.unroute(pattern);
+    const title = `Task intended only for the second project (${variant})`;
+    await page.fill('form[data-add="task"] input[name="title"]', title);
+    await page.press('form[data-add="task"] input[name="title"]', 'Enter');
+    await page.waitForSelector('dialog.pl-dlg[open]');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await page.waitForTimeout(400);
+    const after = { a: await taskTitles(A.caseId), b: await taskTitles(B) };
+    check(JSON.stringify(after.a) === JSON.stringify(before.a), `${variant}: a late read of case A leaves case A unchanged`);
+    check(after.b.includes(title) && after.b.length === before.b.length + 1, `${variant}: the task added in the visible form lands in case B`);
+    check((await page.textContent('#db-title')) === 'Second independent project', `${variant}: case B stays on screen`);
+  }
 
   // Two windows on the same case: the second save is refused, shown, and the first value stays.
   const other = await page.context().newPage();
