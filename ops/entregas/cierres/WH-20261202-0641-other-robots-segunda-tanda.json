@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261202-0641-other-robots-segunda-tanda",
+  "tarea": "Enriquecer la siguiente tanda de fichas mínimas de Other Robots con fuentes verificadas, coordinar con Claude y comprobar publicación",
+  "origen": "Javier, encargo en el chat de Codex del 2026-12-02",
+  "fecha": "2026-12-02T06:41:28+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; investigación, maestro y verificación independiente por Codex",
+  "cambios": [
+    "Enriquecidas diez fichas heredadas: Burro, Co.bot, Agilex, The Robot Learning Company, Norma, Naver Labs, evoBOT (Fraunhofer IML), Felis, Flexiv y Keyirobot.",
+    "Diez modelos y diez relaciones revisadas añadidos al maestro. Atlas con 84 modelos y 67 relaciones; ocho nuevas páginas de modelos. Felis y evoBOT conservan sus canónicas existentes sin duplicados.",
+    "Versiones, configuraciones, capacidades atribuidas, requisitos, fuentes primarias y límites visibles. Se distinguen simulaciones, ensayos pequeños, investigación, oferta comercial y resultados de generaciones anteriores.",
+    "Publicación con el generador existente, sin cambios de código, Worker, API, MCP o acceso."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "Felis",
+      "url": "https://whyhumanoid.com/other-robots/felis/"
+    },
+    {
+      "etiqueta": "Burro",
+      "url": "https://whyhumanoid.com/other-robots/burro/"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/393"
+    }
+  ],
+  "despliegue": [
+    "PR393 head df52bab98db485346d5a15f817ee97ef6db4779b; CI requerida 46817826839 correcta, primer intento.",
+    "Fusión ab27cf21e9d86860ddabd98b5fa9bef446036702; Pages 46818313499 y CI de main 46818315209 completadas correctamente, primer intento.",
+    "Producción comprobada independientemente: 563 URLs, 18 comparaciones exactas de contenido/metadatos, 238 controles de navegador y 18 HTTP/MCP correctos; no requirió despliegue del Worker."
+  ],
+  "verificaciones": [
+    "Maestro: relectura exacta de las seis pestañas, 310 celdas añadidas, diez enlaces oficiales propios, tablas ampliadas a filas 85/68 y validaciones conservadas. Sin fórmulas o chips copiados. Vista autenticada nativa no disponible; valores, formatos y metadatos comprobados.",
+    "Los 74 modelos, 57 relaciones y las otras colecciones anteriores se conservan exactamente. Fuente pública content SHA256 7f85416063be8678c388ad6f0f9d9c45eb79e486977e68ae21f014920bfa0871.",
+    "Los 29 archivos del PR coinciden byte a byte con el candidato independiente. Permalinks anteriores preservados, 545 cuerpos de fichas heredadas ajenas al lote y 73 páginas anteriores de modelos idénticos.",
+    "908 controles locales de contenido y enlaces, 238 de Chromium y 33 pruebas de módulo/metadatos/CSP correctos. Guardias sobre la cabeza exacta: 3.145 HTML sin problemas CSP y contenido público correcto.",
+    "563/563 URLs públicas: 555 heredadas y ocho nuevas, con HTTP200, canónica propia, un H1 e indexabilidad; comparación exacta de las 18 páginas cambiadas contra el head aceptado.",
+    "238/238 controles públicos de Chromium en móvil/escritorio y sin JavaScript, con fuentes desplegables y navegación a perfiles. 18/18 controles HTTP y SDK oficial MCP; instantáneas web/API/MCP idénticas."
+  ],
+  "pendientes": [
+    "Quedan otras fichas mínimas por investigar. Cavalla conserva el aplazamiento por falta de detalle técnico primario suficiente.",
+    "El enlace redundante de una ficha canónica a sí misma en Related se deja como ajuste de presentación separado; no duplica el modelo ni bloquea acceso.",
+    "No se ha medido un cambio de posicionamiento SEO ni se presentan las capacidades como ensayadas independientemente."
+  ],
+  "siguiente_accion": "En una siguiente tanda, Codex y Claude continuarán con entradas que tengan fuentes primarias suficientes, sin inferir versiones, disponibilidad o resultados."
+}
