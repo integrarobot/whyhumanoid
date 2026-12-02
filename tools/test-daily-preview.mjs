@@ -142,8 +142,9 @@ test('the built /news/ page: the signup once, above the sample, with its script;
   for (const f of ['news/2026/index.html', 'blog/index.html', 'news/nl-2026-11-25-why-humanoid/01/index.html']) assert.doesNotMatch(read(f), /daily-signup/, `${f}: no signup`);
 });
 
-// The compact home variant (2 Dec 2026): the same fields, consent and honeypot as /news/, placed in the home page hero
-// right after the introduction and before search. The browser behaviour is checked by tools/verify-daily-signup.mjs.
+// The compact home band (2 Dec 2026): the same fields, consent and honeypot as /news/, outside the hero, after its
+// charts and right before the statistics (Javier: across the full width, so the charts keep their place). The browser
+// layout and behaviour are checked by tools/verify-daily-signup.mjs.
 const formFields = (html) => html.slice(html.indexOf('<label class="ds-label"'), html.indexOf('<div class="ds-trap"'));
 // IDs of our own generated markup, without a parser (this step runs before npm ci): every id attribute, skipping the contents
 // of script blocks, whose JSON and code are not markup. tools/verify-daily-signup.mjs checks the live DOM in a browser.
@@ -163,14 +164,14 @@ test('the home variant shares the /news/ fields, consent and honeypot, and links
   for (const html of [home, news]) assert.equal(html.split('<button').length - 1, 1, 'one call to action');
   assert.equal(SAMPLE_HREF, '/news/#daily-briefing');
   assert.match(home, /<a class="ds-sample" href="\/news\/#daily-briefing">See a sample<\/a>/);
-  assert.match(home, /<p class="ds-eyebrow">Why Humanoid\? Daily<\/p>\n<h2 id="ds-h">Robotics, in your inbox\.<\/h2>/);
+  assert.match(home, /^<section class="ds ds-home" id="daily-signup" aria-labelledby="ds-h">\n<div class="ds-copy">\n<p class="ds-eyebrow">Why Humanoid\? Daily<\/p>\n<h2 id="ds-h">Robotics, in your inbox\.<\/h2>\n<p class="ds-about">[^\n]*<\/p>\n<\/div>\n<form class="ds-form"/, 'the copy, then the form');
   assert.match(home, /Free, Monday to Friday at 14:00, Madrid time\. <span class="ds-first">The first issues are being prepared\.<\/span>/);
   assert.doesNotMatch(home, /—|crucial|reading time|minutes? read|subscribers|readers|archive/i, 'no long dash, no readership or archive claim');
   assert.doesNotMatch(news, /ds-home|ds-sample/, '/news/ keeps its own form');
   assert.throws(() => renderDailySignup({ variant: 'popup' }), /unknown variant/);
 });
 
-test('the built home page: one signup form after the introduction and before search, unique IDs, the shared assets', () => {
+test('the built home page: one signup band after the hero and its charts, right before the statistics, unique IDs, the shared assets', () => {
   const home = read('index.html');
   const forms = [...home.matchAll(/<form\b[^>]*>/g)].map((m) => m[0]);
   assert.deepEqual(forms.filter((f) => /newsletter/.test(f)), ['<form class="ds-form" id="ds-form" method="post" action="/v1/newsletter/subscribe">']);
@@ -182,9 +183,16 @@ test('the built home page: one signup form after the introduction and before sea
   assert.ok(home.includes('<input id="ds-consent" name="consent" type="checkbox" value="yes" required>'), 'required and unchecked');
   assert.match(home, /<div class="ds-trap" aria-hidden="true">[\s\S]*?name="website" tabindex="-1"/);
   const at = (s) => { const i = home.indexOf(s); assert.ok(i > 0, s); return i; };
-  assert.ok(at('<p class="lede">') < at('id="daily-signup"'), 'after the introduction');
-  assert.ok(at('id="daily-signup"') < at('<div class="search">') && at('</section>\n      <script src="/assets/daily-signup.js') < at('<input id="q"'), 'before search');
-  assert.ok(at('<input id="q"') < at('id="evo-car"'), 'the carousel stays after search');
+  // The hero is back to its structure before the band (393572f0): introduction, search, actions and paths in .hero-text,
+  // the evolution carousel beside them, and no signup inside.
+  const hero = home.slice(at('<section class="hero">'), at('<!-- evolution:end -->\n    </section>\n'));
+  assert.doesNotMatch(hero, /daily-signup|ds-form|hero-find/, 'nothing of the signup in the hero');
+  assert.doesNotMatch(home, /hero-find|grid-area:(?:intro|signup|find|chart)/, 'no split hero and no grid areas');
+  assert.ok(at('<div class="hero-text">') < at('<p class="lede">') && at('<p class="lede">') < at('<input id="q"') && at('<input id="q"') < at('id="evo-car"'), 'introduction, search, then the carousel');
+  assert.match(home, /<!-- evolution:end -->\n    <\/section>\n\n    <!-- daily-signup:start -->\n/, 'the band starts right after the hero');
+  assert.match(home, /<\/section>\n    <script src="\/assets\/daily-signup\.js\?v=[0-9a-f]{10}" defer><\/script>\n    <!-- daily-signup:end -->\n\n    <!-- statistics:start -->\n    <ul class="eco" id="eco"/, 'and ends right before the statistics');
+  assert.ok(at('id="evo-car"') < at('id="daily-signup"') && at('id="daily-signup"') < at('<ul class="eco" id="eco"'), 'after the hero and its chart, before the statistics');
+  assert.equal(home.split('id="daily-signup"').length - 1, 1, 'one band');
   assert.match(home, /<link rel="stylesheet" href="\/assets\/daily-signup\.css\?v=[0-9a-f]{10}">/);
   assert.match(home, /<script src="\/assets\/daily-signup\.js\?v=[0-9a-f]{10}" defer><\/script>/);
   const ids = allIds(home);
