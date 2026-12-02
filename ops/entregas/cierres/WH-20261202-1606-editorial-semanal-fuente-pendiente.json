@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261202-1606-editorial-semanal-fuente-pendiente",
+  "tarea": "Actualizar Blog y News con la newsletter de Integrarobot del 2 de diciembre de 2026 y sus relaciones de empresas",
+  "origen": "Heartbeat feed-newsletter-and-news, miércoles 16:00 Europe/Madrid",
+  "fecha": "2026-12-02T16:06:04+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Fuente pública nueva archivada y transportada a una rama del repositorio para su traducción por Claude; sin cambios en producción.",
+    "Wiki actualizada con evidencia y checkpoint; no se marca el lote procesado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Artículo fuente",
+      "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta"
+    },
+    {
+      "etiqueta": "Rama de transporte público",
+      "url": "https://github.com/integrarobot/whyhumanoid/tree/codex/editorial-source-2026-12-02"
+    }
+  ],
+  "despliegue": [
+    "No aplica: fuente preparada, sin candidato revisado ni publicación del lote. Producción conserva 121 artículos y 787 noticias en la comprobación inicial."
+  ],
+  "verificaciones": [
+    "Archivo paginado hasta el final:122 ediciones, una nueva con18 noticias.",
+    "Fuente pública completa obtenida; body_html SHA256 c49cf079515f060eca058b1a102720ecd3222bdcf0ec1787863c2a794cf410d4.",
+    "Histórico:51 lecturas y71 respuestas429, sin declarar íntegramente contrastadas las fuentes anteriores.",
+    "Current main810540001: relaciones de empresas ya implementadas y sin evaluaciones pendientes antes de esta edición.",
+    "Conexión de navegador perdida; inventario sin navegadores y control nativo de Chrome con timeout."
+  ],
+  "pendientes": [
+    "Entregar puntero de fuente transportada a la sesión existente de Claude cuando vuelva la conexión.",
+    "Traducción completa, titulares y relaciones de18noticias, PR y CI, Pages y verificación pública.",
+    "Contrastar las71versiones históricas que devolvieron429 en una ejecución posterior, sin ráfagas.",
+    "Integrar el cierre y aviso en main por el flujo de PR; no hay recibo humano."
+  ],
+  "siguiente_accion": "Codex retoma desde la rama codex/editorial-source-2026-12-02 con Claude al volver el navegador; no necesita nueva autorización de publicación."
+}
