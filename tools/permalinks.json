@@ -9003,6 +9003,30 @@
     ],
     "OR-M-ASCENTO-GUARD": [
       "ascento-guard"
+    ],
+    "OR-M-BURRO-GRANDE-15": [
+      "burro-grande-15"
+    ],
+    "OR-M-COBOT-PROXIE-GEN2": [
+      "cobot-proxie-gen2"
+    ],
+    "OR-M-AGILEX-PIPER": [
+      "agilex-piper"
+    ],
+    "OR-M-TRLC-DK1": [
+      "trlc-dk1"
+    ],
+    "OR-M-NORMACORE-ELROBOT": [
+      "normacore-elrobot"
+    ],
+    "OR-M-NAVER-AMBIDEX": [
+      "naver-ambidex"
+    ],
+    "OR-M-FLEXIV-RIZON-4": [
+      "flexiv-rizon-4"
+    ],
+    "OR-M-KEYI-LOONA-PETBOT": [
+      "keyi-loona-petbot"
     ]
   },
   "other_robot_pages": [
@@ -9093,6 +9117,14 @@
     "/other-robots/models/hiopos-hiobot/",
     "/other-robots/models/ultra-op1/",
     "/other-robots/models/roboligent-robin/",
-    "/other-robots/models/ascento-guard/"
+    "/other-robots/models/ascento-guard/",
+    "/other-robots/models/burro-grande-15/",
+    "/other-robots/models/cobot-proxie-gen2/",
+    "/other-robots/models/agilex-piper/",
+    "/other-robots/models/trlc-dk1/",
+    "/other-robots/models/normacore-elrobot/",
+    "/other-robots/models/naver-ambidex/",
+    "/other-robots/models/flexiv-rizon-4/",
+    "/other-robots/models/keyi-loona-petbot/"
   ]
 }

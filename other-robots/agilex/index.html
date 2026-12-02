@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
+<link rel="stylesheet" href="/assets/other-robots.css?v=85f382a6ad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Other Robots","item":"https://whyhumanoid.com/other-robots/"},{"@type":"ListItem","position":3,"name":"Agilex"}]}</script>
 </head>
 <body>
@@ -38,7 +39,17 @@
 <h1>Agilex</h1>
 <p class="lede">AgileX Robotics: maker of mobile robot chassis, robotic arms (PiPER), mobile manipulators and teleoperation/data-collection kits (Cobot Magic, ALOHA) for research and embodied AI; supports ROS and ROS 2.</p>
 <section><h2>Key facts</h2><dl class="kv"><dt>List</dt><dd>Other robot</dd><dt>Website</dt><dd><a href="https://www.agilex.ai/" rel="noopener noreferrer">agilex.ai</a></dd></dl></section>
-<p class="meta">As recorded in the Other Robots list, data as of 2026-11-26. Free.</p>
+<section class="orx-sec" id="researched-models"><h2>Researched models</h2>
+<p>This entry is kept as recorded in the earlier list; it may name a maker, a project or a family rather than one model. One researched model relates to it. Each summary comes from the model's own record, with its sources; capabilities are maker statements or reported results, not verified by Why Humanoid?.</p>
+<article class="orx-legacy-model" data-or-model="OR-M-AGILEX-PIPER">
+<h3><a href="/other-robots/models/agilex-piper/">PiPER</a> <em>by AgileX Robotics</em></h3>
+<dl class="kv"><dt>Version</dt><dd><span class="na">Not stated</span></dd><dt>Tasks</dt><dd>Manipulate, Learn and research</dd><dt>Architecture</dt><dd>Fixed robot arm</dd><dt>Control</dt><dd><span class="na">Not stated in the sources</span></dd><dt>Availability</dt><dd>Research platform <span class="dim">(as the sources state it)</span></dd><dt>Cases and providers in this atlas</dt><dd>No case with this exact model linked yet; no provider linked yet</dd></dl>
+<p><b>Capabilities as the sources state them:</b></p><ul><li>Standard PiPER is a 6-DoF arm rated at 1.5 kg payload, 626 mm reach and 4.2 kg arm mass (maker specifications).</li><li>Drag teaching, trajectory recording and replay, PC control and Python/ROS development are described by the maker.</li><li>The official control SDK is MIT-licensed; that software licence does not establish an open-hardware licence.</li></ul>
+<p><b>Requirements:</b></p><ul><li>Secure mounting, 24 V power and CAN connection; calibrate joint zeros and the installed end effector.</li><li>Clear the workspace and assess the application; match firmware to the official SDK interface.</li></ul>
+<p class="orx-limits"><b>Limits:</b> Scope is standard PiPER, not PiPER-X, OPEN PiPER or a complete mobile robot. The arm has no automatic obstacle avoidance or sensing according to its FAQ. Accuracy and payload are maker ratings; firmware and SDK compatibility must be checked.</p><details class="orx-sources"><summary>Sources (2)</summary><ol><li><a href="https://global.agilex.ai/products/piper-6-dof-robotic-arm" rel="noopener noreferrer">Standard PiPER 6-DoF robotic arm</a> <span class="dim">· AgileX Robotics · Core metrics; FAQ; Technical Specifications, PiPER column · checked 2 December 2026</span><br><span class="orx-scope">Supports: Developer-described identity, specifications and workflow; not independently tested performance.</span></li><li><a href="https://github.com/agilexrobotics/piper_sdk" rel="noopener noreferrer">Official PiPER control SDK</a> <span class="dim">· AgileX Robotics · README: firmware/interface note and CAN setup; MIT licence · checked 2 December 2026</span><br><span class="orx-scope">Supports: Published developer interface and software licensing; no claim of open hardware.</span></li></ol></details>
+<p class="orx-scope">PiPER relates to this entry. <a href="/other-robots/models/agilex-piper/">Full PiPER profile</a>, with its cases, providers and related pages.</p>
+</article>
+</section><p class="meta">As recorded in the Other Robots list, data as of 2026-11-26. Free.</p>
 </article>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
