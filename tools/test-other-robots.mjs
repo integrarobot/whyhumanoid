@@ -382,6 +382,11 @@ test('maker association: only a manufacturer provider with one reviewed company 
   assert.equal(m.makerCompanyOf('OR-M-UNITREE-QMINI'), null, 'Qmini: no maker link from its manufacturer name alone');
   assert.equal(m.makerCompanyOf('OR-M-BD-SPOT'), '/companies/boston-dynamics/');
   assert.equal(m.makerCompanyOf('OR-M-UNITREE-GO2-W'), '/companies/unitree/');
+  // The pre-existing reviewed ANYbotics chain is shown the same way: no exception for or against it.
+  assert.deepEqual(ids(m, '/companies/anybotics/'), ['OR-M-ANYBOTICS-ANYMAL-X']);
+  assert.equal(m.makerCompanyOf('OR-M-ANYBOTICS-ANYMAL-X'), '/companies/anybotics/');
+  // Exactly these three companies have a maker association in the published atlas.
+  assert.deepEqual([...companies].filter((c) => m.makerModelsOf(c).length).sort(), ['/companies/anybotics/', '/companies/boston-dynamics/', '/companies/unitree/']);
   // Without the set of existing company pages nothing is attributed (unresolved company).
   assert.deepEqual(ids(of(clone(), new Set()), '/companies/unitree/'), []);
 
@@ -449,7 +454,11 @@ test('built site: maker sections and reciprocal manufacturer links match the rev
     sections++;
     assert.deepEqual([...sec.matchAll(/<a href="(\/other-robots\/[^"]+)"><b>/g)].map((x) => x[1]), want.map((x) => x.path), `${c.path}: exact models in order`);
   }
-  assert.ok(sections >= 2);
+  assert.equal(sections, 3, 'Boston Dynamics, Unitree and ANYbotics');
+  for (const [c, id] of [['companies/boston-dynamics/', 'bd-spot'], ['companies/unitree/', 'unitree-go2-w'], ['companies/anybotics/', 'anybotics-anymal-x']]) {
+    assert.ok(read(`${c}index.html`).includes(`href="/other-robots/models/${id}/"`), `${c}: lists ${id}`);
+    assert.ok(read(`other-robots/models/${id}/index.html`).includes(`<dt>Manufacturer</dt><dd><a href="/${c}">`), `${id}: links back to /${c}`);
+  }
   for (const x of m.models) {
     const to = m.makerCompanyOf(x.model_id);
     if (x.kind === 'humanoid') continue;
