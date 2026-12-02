@@ -2,7 +2,7 @@
 // confirmation and operator notification through the durable outbox. All synthetic (example.com, Stripe test fixtures).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NOTIFY_EMAIL, OPERATOR_EMAIL, REPORT_PRICES, T0, sendWebhook, setup as setupBase, signIn, subscriptionEvent } from './helpers.js';
+import { NOTIFY_EMAIL, OPERATOR_EMAIL, REPORT_PRICES, T0, operatorSignIn, sendWebhook, setup as setupBase, signIn, subscriptionEvent } from './helpers.js';
 import { QUESTIONNAIRES, validateAnswers } from '../src/orders/questionnaire.js';
 
 const INTEGRATION = 'humanoid-adoption-assessment';
@@ -224,11 +224,14 @@ test('operator queue: operators only (not subscribers); brief, work state, deliv
   await ctx.call('POST', `/v1/reports/orders/${orderId}/submit`, { token: session, body: { answers: completeAnswers(INTEGRATION) } });
   assert.equal((await ctx.call('GET', '/v1/ops/orders')).status, 401);
   assert.equal((await ctx.call('GET', '/v1/ops/orders', { token: session })).status, 403, 'the buyer is not an operator');
-  const op = await signIn(ctx, OPERATOR_EMAIL);
+  const op = await operatorSignIn(ctx);
   const queue = await (await ctx.call('GET', '/v1/ops/orders', { token: op.session })).json();
   assert.equal(queue.orders[0].id, orderId);
   assert.equal(queue.orders[0].status, 'awaiting_report');
-  assert.equal((await ctx.call('GET', '/v1/ops/orders', { headers: { 'x-admin-token': 'admin-fixture-token' } })).status, 200);
+  // Security CY-07: the admin token no longer opens the queue, nor does the operator's session as Bearer.
+  assert.equal((await ctx.call('GET', '/v1/ops/orders', { headers: { 'x-admin-token': 'admin-fixture-token' } })).status, 401);
+  const bearerOp = await signIn(ctx, OPERATOR_EMAIL);
+  assert.equal((await ctx.call('GET', '/v1/ops/orders', { token: bearerOp.session })).status, 403);
   const detail = (await (await ctx.call('GET', `/v1/ops/orders/${orderId}`, { token: op.session })).json()).order;
   assert.equal(detail.answers.acknowledgement, true);
   assert.ok(detail.outbox.every((m) => m.status === 'sent'));
@@ -247,7 +250,7 @@ test('outbox: a failed email stays queued and is retried later; it is sent once'
   const send = ctx.mailer.send.bind(ctx.mailer);
   ctx.mailer.send = async (m) => { if (fail && /Payment received/.test(m.subject)) throw new Error('provider down'); return send(m); };
   const { orderId } = await paidOrder(ctx);
-  const op = await signIn(ctx, OPERATOR_EMAIL);
+  const op = await operatorSignIn(ctx);
   let row = (await (await ctx.call('GET', `/v1/ops/orders/${orderId}`, { token: op.session })).json()).order.outbox.find((m) => m.kind === 'customer_paid');
   assert.equal(row.status, 'failed');
   assert.equal(row.attempts, 1);

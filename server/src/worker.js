@@ -32,6 +32,8 @@ export function configFromEnv(env) {
     stripeLegacyPriceIds: String(env.STRIPE_LEGACY_PRICE_IDS ?? '').split(',').map((s) => s.trim()).filter(Boolean),
     stripePortalConfiguration: env.STRIPE_PORTAL_CONFIGURATION || null,
     adminToken: env.ADMIN_TOKEN || null,
+    // Operator passkeys (security CY-07): SHA-256 of the owner's enrollment code. Absent: the operator queue is closed.
+    operatorEnrollCodeSha256: env.OPERATOR_ENROLL_CODE_SHA256 || null,
     // Custom reports (25 Nov 2026): one-off USD 1,000 prices per service, checked before every Checkout Session; never
     // replaced by the subscription price. Report checkout needs REPORTS_CHECKOUT_ENABLED=true, and live mode also
     // REPORTS_LIVE_OPEN in server/src/orders/services.js.

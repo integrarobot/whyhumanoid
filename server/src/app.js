@@ -2,6 +2,7 @@
 
 import { HttpError, corsHeaders, json, privateJson, readJson, readText, requireJson, requireSiteOrigin, withHeaders } from './http.js';
 import { LOGIN_LIMITS, loginNetworkBudget, loginRecipientBudget } from './abuse.js';
+import { createOperatorMfa } from './operator-mfa.js';
 import {
   authenticate,
   createLoginToken,
@@ -82,14 +83,20 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     if (account.kind !== 'session') throw new HttpError(403, 'session_required');
     return account;
   }
-  // Operators: the existing ADMIN_TOKEN, or a signed-in session whose email is listed in OPERATOR_EMAILS. A
-  // subscription alone never opens the queue.
-  async function requireOperator(request, now) {
-    const given = request.headers.get('x-admin-token') ?? '';
-    if (given && config.adminToken && (await sha256Hex(given)) === (await sha256Hex(config.adminToken))) return { operator: 'admin_token' };
+  // Operators (security CY-07): the browser session cookie of an address in OPERATOR_EMAILS (never Bearer, never
+  // ADMIN_TOKEN), then a passkey assertion of that session (12 h; under 5 min for changes). A subscription alone never
+  // opens the queue. operatorIdentity is the first part only, for the passkey routes themselves.
+  const mfa = createOperatorMfa({ db, config });
+  async function operatorIdentity(request, now) {
     const account = await authed(request, now);
-    if (account?.kind === 'session' && (config.operatorEmails ?? []).includes(account.email)) return { operator: account.email };
-    throw new HttpError(account ? 403 : 401, 'operator_only');
+    if (!account) throw new HttpError(401, 'operator_only');
+    if (account.via !== 'cookie' || account.kind !== 'session' || !(config.operatorEmails ?? []).includes(account.email)) throw new HttpError(403, 'operator_only');
+    return { accountId: account.accountId, email: account.email, sessionHash: account.tokenHash };
+  }
+  async function requireOperator(request, now, { fresh = false } = {}) {
+    const operator = await operatorIdentity(request, now);
+    await mfa.require(operator, now, { fresh });
+    return { operator: operator.email, ...operator };
   }
   // The import control path (POST /v1/admin/import and the schema operation): this workflow's GitHub OIDC token when the
   // Worker names its import environment, else the admin token. Anything else is refused before the body is read.
@@ -687,7 +694,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       return privateJson(200,{request:await getRequest(db,match[1])});
     }],
     ['POST', /^\/v1\/ops\/requests\/(req_[A-Za-z0-9_-]{6,64})\/review$/, async (request,now,match) => {
-      const operator=await requireOperator(request,now),body=await readJson(request);
+      const operator=await requireOperator(request,now,{fresh:true}),body=await readJson(request);
       return privateJson(200,{request:await reviewRequest({db,config,gateway,mailer,id:match[1],action:body.action,note:body.note,revision:body.revision,sufficient:body.sufficient,actor:operator.operator,now,notify:flushOutbox})});
     }],
 
@@ -712,7 +719,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/ops\/orders\/(ord_[A-Za-z0-9_-]{6,64})$/,
       async (request, now, match) => {
-        await requireOperator(request, now);
+        await requireOperator(request, now, { fresh: true });
         const body = await readJson(request);
         return privateJson(200, { order: await operatorUpdate(db, match[1], { status: body.status, note: body.note }, now) });
       },
@@ -721,12 +728,27 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/ops\/outbox\/retry$/,
       async (request, now) => {
-        await requireOperator(request, now);
+        await requireOperator(request, now, { fresh: true });
         const body = await readJson(request);
         const ids = Array.isArray(body.ids) ? body.ids.filter((x) => /^ntf_[A-Za-z0-9_-]{6,64}$/.test(x)).slice(0, 50) : null;
         return privateJson(200, await deliverOutbox({ db, mailer, now, ids: ids?.length ? ids : null, limit: 50 }));
       },
     ],
+
+    // ---- Operator passkeys (security CY-07): status, first enrollment with the owner's code, step-up assertion,
+    // further passkeys and removal. All need the operator's session cookie; adding and removing need a fresh assertion.
+    ['GET', /^\/v1\/ops\/mfa$/, async (request, now) => privateJson(200, await mfa.status(await operatorIdentity(request, now), now))],
+    ['POST', /^\/v1\/ops\/mfa\/bootstrap\/options$/, async (request, now) => {
+      const operator = await operatorIdentity(request, now);
+      return privateJson(200, await mfa.bootstrapOptions(operator, (await readJson(request, 2_048)).code, now));
+    }],
+    ['POST', /^\/v1\/ops\/mfa\/bootstrap\/verify$/, async (request, now) => privateJson(200, await mfa.bootstrapVerify(await operatorIdentity(request, now), await readJson(request, 16_384), now))],
+    ['POST', /^\/v1\/ops\/mfa\/assert\/options$/, async (request, now) => privateJson(200, await mfa.assertOptions(await operatorIdentity(request, now), now))],
+    ['POST', /^\/v1\/ops\/mfa\/assert\/verify$/, async (request, now) => privateJson(200, await mfa.assertVerify(await operatorIdentity(request, now), await readJson(request, 16_384), now))],
+    ['POST', /^\/v1\/ops\/mfa\/passkeys\/options$/, async (request, now) => privateJson(200, await mfa.registerOptions(await operatorIdentity(request, now), now))],
+    ['POST', /^\/v1\/ops\/mfa\/passkeys\/verify$/, async (request, now) => privateJson(200, await mfa.registerVerify(await operatorIdentity(request, now), await readJson(request, 16_384), now))],
+    ['GET', /^\/v1\/ops\/mfa\/passkeys$/, async (request, now) => privateJson(200, { passkeys: await mfa.list(await operatorIdentity(request, now), now) })],
+    ['POST', /^\/v1\/ops\/mfa\/passkeys\/([A-Za-z0-9_-]{16,512})\/remove$/, async (request, now, match) => privateJson(200, await mfa.remove(await operatorIdentity(request, now), match[1], now))],
 
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
     // and fair-use limits as the HTTP API. Read-only tools.

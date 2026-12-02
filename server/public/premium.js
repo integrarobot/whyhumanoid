@@ -1029,18 +1029,18 @@
   async function showRequestOps(id) {
     mark('ops'); const t=claim('Review company information'),panel=$('db-panel');
     const r=await api('/v1/ops/requests/'+encodeURIComponent(id)); if(stale(t))return; loaded();
-    if(r.status!==200){panel.innerHTML='<h2 id="db-title">Operators only</h2><p>Sign in with an operator address.</p>';return;}
+    if(r.status!==200){await showMfaGate(panel,r.data.error);return;}
     const q=r.data.request,form=await formFor(q.service,true);if(stale(t))return;
     panel.innerHTML=`<p><a href="#ops">Operator queue</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p>${esc(q.account_email)} · ${esc(id)} · ${esc(human(q.status))} · revision ${q.revision}</p>`+requestAnswers(form,q.answers||{})+
       (q.status==='submitted'?'<h3>Information sufficiency review</h3><p>Confirm the business question, actual process or transferable capability, baseline and economics, constraints, evidence and uncertainties, responsible team and test criteria. Ask for missing information before accepting payment.</p><label><input id="review-sufficient" type="checkbox"> I have reviewed this revision and the information is sufficient to produce the report.</label><p><label>Review note / missing information <textarea id="review-note" rows="4" maxlength="2000"></textarea></label></p><div class="row"><button class="btn" data-review="approve" type="button">Approve and email payment link</button><button class="btn ghost" data-review="needs_information" type="button">Request more information</button><button class="btn ghost" data-review="reject" type="button">Decline request</button></div>':`<p>${esc(q.review_note||'')} ${q.order_id?`<a href="#ops/${esc(q.order_id)}">Open paid order</a>`:''}</p>`)+
       `<h3>Email delivery</h3><ul class="ord-list">${(q.outbox||[]).map(m=>`<li>${esc(m.kind)} → ${esc(m.to_email)} · ${esc(m.status)}${m.status!=='sent'?` <button class="btn ghost" data-request-retry="${esc(m.id)}" type="button">Retry</button>`:''}</li>`).join('')}</ul>`;
     panel.querySelectorAll('[data-review]').forEach(b=>b.onclick=async()=>{
       panel.querySelectorAll('[data-review]').forEach(x=>x.disabled=true);
-      const out=await api('/v1/ops/requests/'+id+'/review',{method:'POST',body:{action:b.dataset.review,revision:q.revision,sufficient:$('review-sufficient').checked,note:$('review-note').value}});
+      const out=await opsAction('/v1/ops/requests/'+id+'/review',{method:'POST',body:{action:b.dataset.review,revision:q.revision,sufficient:$('review-sufficient').checked,note:$('review-note').value}});
       if(out.status!==200){panel.querySelectorAll('[data-review]').forEach(x=>x.disabled=false);notice('Review not saved: '+(out.data.error||'connection'),true);return;}
       notice('Review saved. Customer notification queued.');showRequestOps(id);
     });
-    panel.querySelectorAll('[data-request-retry]').forEach(b=>b.onclick=async()=>{await api('/v1/ops/outbox/retry',{method:'POST',body:{ids:[b.dataset.requestRetry]}});showRequestOps(id);});
+    panel.querySelectorAll('[data-request-retry]').forEach(b=>b.onclick=async()=>{await opsAction('/v1/ops/outbox/retry',{method:'POST',body:{ids:[b.dataset.requestRetry]}});showRequestOps(id);});
   }
 
   // One field of the questionnaire, with its current value.
@@ -1196,6 +1196,132 @@
     panel.querySelectorAll('.key-revoke').forEach((b) => b.addEventListener('click', async () => { await api(`/v1/api-keys/${b.dataset.id}/revoke`, { method: 'POST' }); showKeys(); }));
   }
 
+  // ---- Operator passkeys (security CY-07). The queue needs a passkey assertion of this browser session (12 h) and a
+  // fresh one (5 min) for every change. WebAuthn runs only after a click on a visible button (a user gesture).
+  const b64uToBuf = (s) => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (String(s).length % 4)) % 4)), (c) => c.charCodeAt(0)).buffer;
+  const bufToB64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  function creationOptions(o) {
+    return { ...o, challenge: b64uToBuf(o.challenge), user: { ...o.user, id: b64uToBuf(o.user.id) }, excludeCredentials: (o.excludeCredentials || []).map((c) => ({ ...c, id: b64uToBuf(c.id) })) };
+  }
+  function requestOptions(o) {
+    return { ...o, challenge: b64uToBuf(o.challenge), allowCredentials: (o.allowCredentials || []).map((c) => ({ ...c, id: b64uToBuf(c.id) })) };
+  }
+  function credentialJson(c) {
+    const r = c.response;
+    const out = { id: c.id, rawId: bufToB64u(c.rawId), type: c.type, clientExtensionResults: c.getClientExtensionResults ? c.getClientExtensionResults() : {}, authenticatorAttachment: c.authenticatorAttachment || undefined, response: { clientDataJSON: bufToB64u(r.clientDataJSON) } };
+    if (r.attestationObject) { out.response.attestationObject = bufToB64u(r.attestationObject); out.response.transports = r.getTransports ? r.getTransports() : []; }
+    if (r.authenticatorData) { out.response.authenticatorData = bufToB64u(r.authenticatorData); out.response.signature = bufToB64u(r.signature); out.response.userHandle = r.userHandle ? bufToB64u(r.userHandle) : null; }
+    return out;
+  }
+  async function passkeyAssert() {
+    const o = await api('/v1/ops/mfa/assert/options', { method: 'POST', body: {} });
+    if (o.status !== 200) return { ok: false, error: o.data.error };
+    let cred;
+    try { cred = await navigator.credentials.get({ publicKey: requestOptions(o.data) }); } catch { return { ok: false, error: 'cancelled' }; }
+    const v = await api('/v1/ops/mfa/assert/verify', { method: 'POST', body: credentialJson(cred) });
+    return { ok: v.status === 200, error: v.data.error };
+  }
+  // A visible prompt with a button, so the browser sees a user gesture; resolves true once the passkey is verified.
+  function askPasskey(text) {
+    return new Promise((resolve) => {
+      document.getElementById('pk-prompt')?.remove();
+      const box = document.createElement('div');
+      box.id = 'pk-prompt'; box.className = 'notice'; box.setAttribute('role', 'alert');
+      box.innerHTML = `<p>${esc(text)}</p><div class="row"><button class="btn" type="button" data-pk="go">Verify with passkey</button><button class="btn ghost" type="button" data-pk="no">Cancel</button></div>`;
+      $('db-panel').prepend(box);
+      box.querySelector('[data-pk="no"]').onclick = () => { box.remove(); resolve(false); };
+      box.querySelector('[data-pk="go"]').onclick = async () => {
+        box.querySelector('[data-pk="go"]').disabled = true;
+        const r = await passkeyAssert();
+        if (r.ok) { box.remove(); resolve(true); return; }
+        box.querySelector('p').textContent = r.error === 'cancelled' ? 'Passkey verification was cancelled. Try again.' : 'The passkey could not be verified. Try again.';
+        box.querySelector('[data-pk="go"]').disabled = false;
+      };
+    });
+  }
+  const MFA_ERRORS = ['operator_mfa_required', 'operator_step_up_required'];
+  // Operator changes: on a passkey requirement, ask for it once and retry the same change.
+  async function opsAction(path, opts) {
+    let r = await api(path, opts);
+    if (r.status === 403 && MFA_ERRORS.includes(r.data.error) && await askPasskey(r.data.error === 'operator_step_up_required' ? 'Confirm this change with your passkey.' : 'Verify with your passkey to continue.')) r = await api(path, opts);
+    return r;
+  }
+  // The queue's gate: what this operator session needs before it can open it.
+  async function showMfaGate(panel, error) {
+    if (error === 'operator_only' || !state.session) { panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Operators only. Sign in with an operator address.</p>'; return; }
+    const st = (await api('/v1/ops/mfa')).data || {};
+    if (!st.available) { panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Operator passkeys are not configured on this server yet, so the queue is closed.</p>'; return; }
+    if (!st.enrolled && st.bootstrap_available) {
+      panel.innerHTML = '<h2 id="db-title">Register your operator passkey</h2><p>The operator queue needs a passkey on this device (for example Touch ID, Windows Hello or a security key). Enter the one-time enrollment code you hold, then follow your device\'s prompt. Register a second passkey as a backup afterwards.</p><form id="pk-enroll"><label>Enrollment code <input id="pk-code" type="password" autocomplete="off" spellcheck="false" required minlength="16" maxlength="200"></label><button class="btn" type="submit">Register passkey</button></form><p id="pk-msg" role="status"></p>';
+      let enrolling = false;
+      $('pk-enroll').onsubmit = async (e) => {
+        e.preventDefault();
+        if (enrolling) return;
+        enrolling = true;
+        const form = e.currentTarget, button = form.querySelector('button'), msg = $('pk-msg'), input = $('pk-code');
+        button.disabled = true;
+        let code = input.value; input.value = '';
+        try {
+          const o = await api('/v1/ops/mfa/bootstrap/options', { method: 'POST', body: { code } });
+          code = '';
+          if (!form.isConnected) return;
+          if (o.status !== 200) { msg.textContent = o.data.error === 'bootstrap_used' ? 'This enrollment code has already been used.' : 'The enrollment code was not accepted.'; return; }
+          let cred;
+          try { cred = await navigator.credentials.create({ publicKey: creationOptions(o.data) }); } catch { msg.textContent = 'Passkey registration was cancelled.'; return; }
+          if (!cred) { msg.textContent = 'Passkey registration was cancelled.'; return; }
+          const v = await api('/v1/ops/mfa/bootstrap/verify', { method: 'POST', body: credentialJson(cred) });
+          msg.textContent = v.status === 200 ? 'Passkey registered. Verify with it to open the queue.' : 'The passkey could not be registered.';
+          if (v.status === 200) showOps();
+        } finally { code = ''; enrolling = false; if (form.isConnected) button.disabled = false; }
+      };
+      return;
+    }
+    if (!st.enrolled) { panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>This operator account has no active passkey and the enrollment grant has been used. Sign in with the enrolled operator account. If its passkeys are lost, the owner must follow the recovery procedure.</p>'; return; }
+    panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Verify with your passkey to open the queue on this device.</p>';
+    if (await askPasskey('Verify with your passkey to open the operator queue.')) showOps();
+  }
+
+  async function showPasskeyManagement() {
+    const host = $('ops-passkeys');
+    if (!host) return;
+    const r = await api('/v1/ops/mfa/passkeys');
+    if (!host.isConnected) return;
+    if (r.status !== 200) { host.textContent = 'Passkeys could not be loaded. Reopen the operator queue to verify your session and try again.'; return; }
+    const keys = r.data.passkeys || [];
+    host.innerHTML = '<h3 id="ops-passkeys-title">Your operator passkeys</h3><p>Keep a second passkey on another device or security key as a backup. Adding or removing one requires recent passkey verification.</p>' +
+      `<ul class="ord-list" id="pk-list">${keys.map((k, i) => `<li><strong>Passkey ${i + 1}</strong> · registered ${when(k.created_at)} · last used ${k.last_used_at ? when(k.last_used_at) : 'not yet'} <button class="btn ghost" type="button" data-pk-remove="${esc(k.id)}">Remove</button></li>`).join('')}</ul>` +
+      '<button class="btn" id="pk-add" type="button">Add backup passkey</button><p id="pk-manage-msg" role="status" aria-live="polite"></p>';
+    let busy = false;
+    const run = async (action) => {
+      if (busy) return;
+      busy = true;
+      host.querySelectorAll('button').forEach((b) => b.disabled = true);
+      try { await action(); }
+      finally { busy = false; if (host.isConnected) host.querySelectorAll('button').forEach((b) => b.disabled = false); }
+    };
+    const message = (text) => { if (host.isConnected) host.querySelector('#pk-manage-msg').textContent = text; };
+    $('pk-add').onclick = () => run(async () => {
+      message('');
+      const o = await opsAction('/v1/ops/mfa/passkeys/options', { method: 'POST', body: {} });
+      if (o.status !== 200) { message('Backup registration could not start. Verify your session and try again.'); return; }
+      let cred;
+      try { cred = await navigator.credentials.create({ publicKey: creationOptions(o.data) }); }
+      catch { message('Backup registration was cancelled. Use another device or security key and try again.'); return; }
+      if (!cred) { message('Backup registration was cancelled. Try again.'); return; }
+      const v = await opsAction('/v1/ops/mfa/passkeys/verify', { method: 'POST', body: credentialJson(cred) });
+      if (v.status !== 200) { message('The backup passkey could not be registered. Try again.'); return; }
+      await showPasskeyManagement();
+      if ($('pk-manage-msg')) $('pk-manage-msg').textContent = 'Backup passkey registered. Keep it available for recovery.';
+    });
+    host.querySelectorAll('[data-pk-remove]').forEach((b) => b.onclick = () => run(async () => {
+      message('');
+      const v = await opsAction(`/v1/ops/mfa/passkeys/${encodeURIComponent(b.dataset.pkRemove)}/remove`, { method: 'POST', body: {} });
+      if (v.status !== 200) { message(v.data.error === 'passkey_not_removed' ? 'Add a backup before removing your last passkey.' : 'The passkey could not be removed. Verify your session and try again.'); return; }
+      notice('Passkey removed. Verify with a remaining passkey to reopen the queue.');
+      await showOps();
+    }));
+  }
+
   // Operator queue: orders operators can see (server-side check), the submitted brief, the work state and the emails.
   async function showOps(orderId) {
     const panel = $('db-panel');
@@ -1205,17 +1331,19 @@
       const r = await api('/v1/ops/orders');
       if (stale(t)) return;
       loaded();
-      if (r.status !== 200) { panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Operators only. Sign in with an operator address.</p>'; return; }
+      if (r.status !== 200) { await showMfaGate(panel, r.data.error); return; }
       const now = Date.now() / 1000;
       const failed = r.data.outbox.filter((m) => m.status !== 'sent');
       panel.innerHTML = `<h2 id="db-title">Operator queue</h2><h3>Information to review before payment</h3><ul class="ord-list">${(r.data.requests || []).map(q => `<li><a href="#ops/requests/${esc(q.id)}">${esc(q.service_name)} · ${esc(q.account_email)}</a> · ${esc(human(q.status))} · revision ${q.revision}</li>`).join('') || '<li>No requests.</li>'}</ul><h3>Paid and pending orders</h3>` +
         (failed.length ? `<div class="notice error">${failed.length} email${failed.length === 1 ? '' : 's'} not sent yet. <button class="btn ghost" id="ops-retry" type="button">Retry now</button></div>` : '') +
-        `<div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Order</th><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Buyer</th><th scope="col">Due</th></tr></thead><tbody>${r.data.orders.map((o) => `<tr><td><a href="#ops/${esc(o.id)}">${esc(o.id)}</a>${o.mode === 'test' ? ' <span class="lbl">test</span>' : ''}</td><td>${esc(o.service_name)}</td><td>${statusBadge(o.status)}</td><td>${esc(o.account_email || '')}</td><td>${o.due_at ? `<span class="${o.due_at < now && !['delivered'].includes(o.status) ? 'state bad' : ''}">${esc(o.due_utc)}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="5">No orders.</td></tr>'}</tbody></table></div>`;
-      $('ops-retry')?.addEventListener('click', async () => { await api('/v1/ops/outbox/retry', { method: 'POST', body: { ids: failed.map((m) => m.id) } }); showOps(); });
+        `<div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Order</th><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Buyer</th><th scope="col">Due</th></tr></thead><tbody>${r.data.orders.map((o) => `<tr><td><a href="#ops/${esc(o.id)}">${esc(o.id)}</a>${o.mode === 'test' ? ' <span class="lbl">test</span>' : ''}</td><td>${esc(o.service_name)}</td><td>${statusBadge(o.status)}</td><td>${esc(o.account_email || '')}</td><td>${o.due_at ? `<span class="${o.due_at < now && !['delivered'].includes(o.status) ? 'state bad' : ''}">${esc(o.due_utc)}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="5">No orders.</td></tr>'}</tbody></table></div><section id="ops-passkeys" aria-labelledby="ops-passkeys-title"></section>`;
+      $('ops-retry')?.addEventListener('click', async () => { await opsAction('/v1/ops/outbox/retry', { method: 'POST', body: { ids: failed.map((m) => m.id) } }); showOps(); });
+      await showPasskeyManagement();
       return;
     }
     const r = await api(`/v1/ops/orders/${encodeURIComponent(orderId)}`);
     if (stale(t)) return;
+    if (r.status === 403 || r.status === 401) { loaded(); await showMfaGate(panel, r.data.error); return; }
     if (r.status !== 200) { loaded(); panel.innerHTML = '<h2 id="db-title">Operator queue</h2><p>Not found or not allowed.</p>'; return; }
     const o = r.data.order;
     const form = await formFor(o.service, Boolean(o.request_id));
@@ -1231,11 +1359,11 @@
       '<button class="btn ghost" data-st="note" type="button">Save note</button></div><p class="lbl">Recording delivery needs a note (when and to which address the PDF was emailed). It does not send anything.</p>' +
       `<h3>Emails</h3><ul class="ord-list">${o.outbox.map((m) => `<li>${esc(m.kind)} → ${esc(m.to_email)} <span class="state ${m.status === 'sent' ? 'ok' : 'bad'}">${esc(m.status)}</span> <span class="lbl">${m.attempts} attempt${m.attempts === 1 ? '' : 's'}${m.last_error ? ' · ' + esc(m.last_error) : ''}</span>${m.status === 'sent' ? '' : ` <button class="btn ghost ops-resend" type="button" data-id="${esc(m.id)}">Retry</button>`}</li>`).join('')}</ul>`;
     panel.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', async () => {
-      const u = await api(`/v1/ops/orders/${o.id}`, { method: 'POST', body: { status: b.dataset.st, note: $('ops-note').value } });
+      const u = await opsAction(`/v1/ops/orders/${o.id}`, { method: 'POST', body: { status: b.dataset.st, note: $('ops-note').value } });
       if (u.status !== 200) notice(u.data.error === 'delivery_note_required' ? 'Write the delivery note first (when and where the PDF was emailed).' : `Not saved (${u.data.error || 'error'}).`, true);
       showOps(o.id);
     }));
-    panel.querySelectorAll('.ops-resend').forEach((b) => b.addEventListener('click', async () => { await api('/v1/ops/outbox/retry', { method: 'POST', body: { ids: [b.dataset.id] } }); showOps(o.id); }));
+    panel.querySelectorAll('.ops-resend').forEach((b) => b.addEventListener('click', async () => { await opsAction('/v1/ops/outbox/retry', { method: 'POST', body: { ids: [b.dataset.id] } }); showOps(o.id); }));
   }
 
   // Signed in is what the server says: /v1/me answers 200 only with a valid session cookie.

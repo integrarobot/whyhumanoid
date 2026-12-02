@@ -129,10 +129,12 @@ test('MCP never reads the browser cookie; CORS never allows credentials', async 
   }
 });
 
-test('operators signed in with the cookie reach the queue; their changes need the site origin', async () => {
+test('operators: the cookie is the identity, but the queue also needs a passkey (security CY-07)', async () => {
   const ctx = await site();
   const { cookie } = await cookieSignIn(ctx, OPERATOR_EMAIL);
-  assert.equal((await ctx.call('GET', '/v1/ops/orders', { headers: withCookie(cookie) })).status, 200);
+  const r = await ctx.call('GET', '/v1/ops/orders', { headers: withCookie(cookie) });
+  assert.equal(r.status, 403);
+  assert.equal((await r.json()).error, 'operator_mfa_unavailable', 'no enrollment secret configured: closed');
   const buyer = await cookieSignIn(ctx, 'someone@example.com');
   assert.equal((await ctx.call('GET', '/v1/ops/orders', { headers: withCookie(buyer.cookie) })).status, 403);
 });
