@@ -72,16 +72,11 @@ export const TERRITORY_BASIS = Object.freeze({
   documented_projects: 'Countries of documented projects (not stated coverage)',
   not_established: 'Not established',
 });
-// Tasks: the task ids of the Other Robots atlas, so offers and robots share one task vocabulary.
-export const TASKS = Object.freeze({
-  transport: 'Transport',
-  manipulate: 'Manipulate',
-  clean: 'Clean',
-  inspect: 'Inspect',
-  deliver: 'Deliver',
-  learn: 'Learn and research',
-  interact: 'Guide and interact',
-});
+// Tasks are reviewed task identities, task_<slug>_v<n> (e.g. task_industrial_inspection_rounds_v1): opaque ids that
+// are never equated with each other (patrol, confined-space mapping, industrial rounds and integrity NDT stay distinct).
+// The reader-facing label is the slug; task_description says what the source describes.
+export const TASK_REF = /^task_([a-z0-9]+(?:_[a-z0-9]+)*)_v([1-9][0-9]*)$/;
+export const taskLabel = (ref) => { const m = TASK_REF.exec(String(ref ?? '')); if (!m) return null; const t = m[1].replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
 export const CHARGE_KINDS = Object.freeze({
   equipment: 'Equipment',
   setup: 'Setup',
@@ -145,6 +140,8 @@ export const COMMITMENT_KINDS = Object.freeze({
   resolution_time: 'Resolution time',
   uptime: 'Uptime',
   availability: 'Availability',
+  // Added 2 Dec 2026 for the first master batch: a guarantee stated in marketing, conditions unknown; never a measurement.
+  availability_marketing_guarantee: 'Availability guarantee (marketing statement)',
   delivery_time: 'Delivery time',
   other: 'Other commitment',
 });
@@ -168,7 +165,7 @@ export const COUNTRY_CODES = Object.freeze(new Set('AD AE AF AG AI AL AM AO AQ A
 // Explicit regions an offer may state instead of countries; matched only by the same region, never expanded.
 export const TERRITORY_REGIONS = Object.freeze({ 'region:eu': 'European Union', 'region:europe': 'Europe', 'region:north_america': 'North America', 'region:worldwide': 'Worldwide as stated' });
 
-export const VOCAB = Object.freeze({ modality: MODALITIES, offer_status: OFFER_STATUS, review_state: REVIEW_STATES, model_scope: MODEL_SCOPES, territory_basis: TERRITORY_BASIS, task_ref: TASKS, charge_kind: CHARGE_KINDS, price_status: PRICE_STATUS, billing_unit: BILLING_UNITS, billing_period: BILLING_PERIODS, tax_basis: TAX_BASIS, activity: ACTIVITIES, party_role: PARTY_ROLES, inclusion_status: INCLUSION, commitment_kind: COMMITMENT_KINDS, subject_type: SUBJECT_TYPES, support_relation: SUPPORT_RELATIONS, source_role: SOURCE_ROLES, evidence_kind: EVIDENCE_KINDS });
+export const VOCAB = Object.freeze({ modality: MODALITIES, offer_status: OFFER_STATUS, review_state: REVIEW_STATES, model_scope: MODEL_SCOPES, territory_basis: TERRITORY_BASIS, charge_kind: CHARGE_KINDS, price_status: PRICE_STATUS, billing_unit: BILLING_UNITS, billing_period: BILLING_PERIODS, tax_basis: TAX_BASIS, activity: ACTIVITIES, party_role: PARTY_ROLES, inclusion_status: INCLUSION, commitment_kind: COMMITMENT_KINDS, subject_type: SUBJECT_TYPES, support_relation: SUPPORT_RELATIONS, source_role: SOURCE_ROLES, evidence_kind: EVIDENCE_KINDS });
 
 // ---- Cell parsing.
 const SLUG = '[a-z0-9]+(?:[-_][a-z0-9]+)*';
@@ -302,7 +299,7 @@ export function offersProblems(tabs, { refs = null, exportedAt = null } = {}) {
     byOffer.get(o.offer_id).push(Number(vm[2]));
     for (const k of ['title', 'provider_ref', 'provider_name', 'provider_url', 'modality_label', 'recorded_at', 'last_checked_at', 'limitations']) if (!nonEmpty(o[k])) p.push(`${at}: ${k} is required`);
     for (const k of ['modality', 'offer_status', 'model_scope', 'territory_basis', 'review_state']) vocab(o, k, at);
-    vocab(o, 'task_ref', at, { required: false });
+    if (o.task_ref !== null && !TASK_REF.test(o.task_ref)) p.push(`${at}: task_ref must be a reviewed task id task_<slug>_v<n>`);
     if (o.task_ref === null && !nonEmpty(o.task_description)) p.push(`${at}: task_ref or task_description is required`);
     if (o.provider_url && !safeUrl(o.provider_url)) p.push(`${at}: provider_url must be a public https URL`);
     if (o.enquiry_url && !safeUrl(o.enquiry_url)) p.push(`${at}: enquiry_url must be a public https URL`);
@@ -360,11 +357,13 @@ export function offersProblems(tabs, { refs = null, exportedAt = null } = {}) {
       else if (refs && !refs.commercialLinks?.has(c)) p.push(`${at}: commercial link ${c} is not published`);
     }
     // Dates.
-    for (const k of ['recorded_at', 'last_checked_at']) if (o[k] !== null && !validDay(o[k])) p.push(`${at}: ${k} must be YYYY-MM-DD`);
+    // recorded_at may carry the time of the recording; last_checked_at is the day of the last check.
+    if (o.recorded_at !== null && !(validDay(o.recorded_at) || validStamp(o.recorded_at))) p.push(`${at}: recorded_at must be YYYY-MM-DD or an ISO time`);
+    if (o.last_checked_at !== null && !validDay(o.last_checked_at)) p.push(`${at}: last_checked_at must be YYYY-MM-DD`);
     for (const k of ['valid_from', 'valid_to', 'review_due_at']) if (o[k] !== null && !validDay(o[k])) p.push(`${at}: ${k} must be YYYY-MM-DD or empty`);
     if (o.first_published_at !== null && !(validDay(o.first_published_at) || validStamp(o.first_published_at))) p.push(`${at}: first_published_at must be a date or an ISO time, or empty until a verified release`);
     if (o.valid_from && o.valid_to && o.valid_to < o.valid_from) p.push(`${at}: valid_to is before valid_from`);
-    if (o.recorded_at && o.last_checked_at && o.last_checked_at < o.recorded_at) p.push(`${at}: last_checked_at is before recorded_at`);
+    if (o.recorded_at && o.last_checked_at && o.last_checked_at < String(o.recorded_at).slice(0, 10)) p.push(`${at}: last_checked_at is before recorded_at`);
     if (o.review_due_at && o.last_checked_at && o.review_due_at < o.last_checked_at) p.push(`${at}: review_due_at is before last_checked_at`);
     if (o.first_published_at && o.review_state === 'draft') p.push(`${at}: a draft is never published`);
     for (const k of ['recorded_at', 'last_checked_at', 'first_published_at']) notFuture(o[k], at, k);
@@ -412,7 +411,8 @@ export function offersProblems(tabs, { refs = null, exportedAt = null } = {}) {
     markup(c, at);
     if (!ID.charge.test(c.charge_id ?? '')) p.push(`${at}: charge_id must be och_<slug>`);
     if (!versions.has(c.offer_version_id)) p.push(`${at}: offer_version_id ${c.offer_version_id} is not an offer version`);
-    for (const k of ['charge_kind', 'price_status', 'billing_unit', 'billing_period', 'tax_basis']) vocab(c, k, at);
+    for (const k of ['charge_kind', 'price_status', 'billing_unit', 'tax_basis']) vocab(c, k, at);
+    vocab(c, 'billing_period', at, { required: false }); // empty: not established
     if (!nonEmpty(c.description)) p.push(`${at}: description is required`);
     const priced = ['fixed', 'from', 'range'].includes(c.price_status);
     if (priced && c.amount === null) p.push(`${at}: price_status ${c.price_status} needs amount`);
@@ -421,9 +421,10 @@ export function offersProblems(tabs, { refs = null, exportedAt = null } = {}) {
     if (c.price_status !== 'range' && c.amount_max !== null) p.push(`${at}: amount_max belongs to a range`);
     for (const k of ['amount', 'amount_max', 'minimum_charge_amount', 'included_quantity', 'minimum_billable_quantity']) if (c[k] !== null && c[k] < 0) p.push(`${at}: ${k} cannot be negative`);
     const money = c.amount !== null || c.minimum_charge_amount !== null;
-    if (money && !/^[A-Z]{3}$/.test(c.currency ?? '')) p.push(`${at}: an amount needs its ISO 4217 currency as the source states it`);
-    if (!money && c.currency !== null) p.push(`${at}: currency without an amount`);
-    if (priced && c.billing_unit === 'not_established' && c.billing_period !== 'one_time') p.push(`${at}: a recurring priced charge needs its billing unit`);
+    if (money && c.currency === null) p.push(`${at}: an amount needs its ISO 4217 currency as the source states it`);
+    // A currency may be stated without an amount (a lease in USD whose rent is order-specific).
+    if (c.currency !== null && !/^[A-Z]{3}$/.test(c.currency)) p.push(`${at}: currency must be an ISO 4217 code`);
+    if (priced && c.billing_unit === 'not_established' && c.billing_period !== 'one_time') p.push(`${at}: a priced charge needs its billing unit unless it is one time`);
     if (c.billing_unit === 'not_established' && nonEmpty(c.unit_definition)) { /* a definition of an unestablished unit is allowed as a note */ }
     if (['accepted_inspection', 'accepted_output'].includes(c.billing_unit) && !nonEmpty(c.unit_definition)) p.push(`${at}: ${c.billing_unit} needs unit_definition (what counts as accepted)`);
     if (c.charge_kind === 'refundable_deposit' && c.refundable !== true) p.push(`${at}: a refundable_deposit has refundable true`);

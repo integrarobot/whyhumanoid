@@ -45,13 +45,13 @@ test('HTTP: find, get, compare and changes over the snapshot, with strict parame
   assert.equal(atlas.status, 200);
   assert.equal(atlas.body.content_sha256, snap.content_sha256);
   assert.ok((await get('/v1/atlases')).body.atlases.some((a) => a.id === 'commercial-offers'));
-  const found = await get('/v1/offers?territory=DE&task=inspect');
+  const found = await get('/v1/offers?territory=DE&task=task_plant_inspection_rounds_v1');
   assert.equal(found.status, 200);
-  assert.deepEqual(found.body, findOffers(offerIndex(snap), { territory: 'DE', task: 'inspect' }));
+  assert.deepEqual(found.body, findOffers(offerIndex(snap), { territory: 'DE', task: 'task_plant_inspection_rounds_v1' }));
   assert.ok(!found.body.offers.some((o) => o.offer_id === 'off_synth_draft'), 'a draft never appears');
   assert.equal((await get('/v1/offers?colour=red')).body.error, 'unsupported_parameter');
   assert.equal((await get('/v1/offers?territory=Germany')).status, 400);
-  assert.equal((await get('/v1/offers?task=inspect&task=clean')).body.error, 'repeated_parameter');
+  assert.equal((await get('/v1/offers?task=task_plant_inspection_rounds_v1&task=task_x_v1')).body.error, 'repeated_parameter');
   assert.equal((await get('/v1/offers?limit=500')).status, 400);
   const one = await get('/v1/offers/off_synth_legacy');
   assert.equal(one.body.offer.offer_version_id, 'ofv_synth_legacy_v2');
@@ -59,9 +59,9 @@ test('HTTP: find, get, compare and changes over the snapshot, with strict parame
   assert.equal((await get('/v1/offers/ofv_synth_legacy_v1')).body.current, false);
   assert.equal((await get('/v1/offers/off_synth_draft')).status, 404);
   assert.equal((await get('/v1/offers/off_synth_raas?x=1')).status, 400);
-  const cmp = await get('/v1/offers/compare?offers=off_synth_purchase,off_synth_raas&task=inspect&territory=DE&period_months=36&robots=2');
+  const cmp = await get('/v1/offers/compare?offers=off_synth_purchase,off_synth_raas&task=task_plant_inspection_rounds_v1&territory=DE&period_months=36&robots=2');
   assert.equal(cmp.status, 200);
-  assert.deepEqual(cmp.body, compareOffers(offerIndex(snap), { offers: ['off_synth_purchase', 'off_synth_raas'], task: 'inspect', territory: 'DE', period_months: 36, robots: 2 }));
+  assert.deepEqual(cmp.body, compareOffers(offerIndex(snap), { offers: ['off_synth_purchase', 'off_synth_raas'], task: 'task_plant_inspection_rounds_v1', territory: 'DE', period_months: 36, robots: 2 }));
   assert.deepEqual(cmp.body.offers.map((o) => o.economics.total), [104000, 110000]);
   assert.equal((await get('/v1/offers/compare?offers=off_synth_purchase')).status, 400);
   const changes = await get('/v1/offers/changes?basis=published');
@@ -81,7 +81,7 @@ test('MCP: four offer tools with the same answers as HTTP; invalid input is an e
     for (const n of ['find_offers', 'get_offer', 'compare_offers', 'offer_changes']) assert.ok(names.includes(n), n);
     const ix = offerIndex(snap);
     assert.deepEqual(parse(await client.callTool({ name: 'find_offers', arguments: { modality: 'raas' } })), findOffers(ix, { modality: 'raas' }));
-    const cmp = parse(await client.callTool({ name: 'compare_offers', arguments: { offers: ['off_synth_purchase', 'off_synth_managed'], task: 'inspect', period_months: 12, robots: 2, output_quantity: 1200, output_unit: 'accepted_inspection' } }));
+    const cmp = parse(await client.callTool({ name: 'compare_offers', arguments: { offers: ['off_synth_purchase', 'off_synth_managed'], task: 'task_plant_inspection_rounds_v1', period_months: 12, robots: 2, output_quantity: 1200, output_unit: 'accepted_inspection' } }));
     assert.equal(cmp.economic_comparability.comparable, false);
     assert.ok(cmp.offers.every((o) => o.economics.total === null), 'no totals when scope differs');
     const bad = await client.callTool({ name: 'get_offer', arguments: { id: 'not-an-id' } });

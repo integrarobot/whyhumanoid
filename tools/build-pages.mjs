@@ -1127,7 +1127,7 @@ function offerPages(model) {
 function offerLinksHtml(model, { company = null, robot = null }) {
   const m = offersFor(model);
   if (!m) return '';
-  const list = m.offers.filter((o) => (company && m.providerPath(o.v.provider_ref) === company.path) || (robot && (o.v.model_refs ?? []).some((r) => r.kind === 'humanoid' && r.id === robot.id)));
+  const list = m.offers.filter((o) => (company && m.providerPath(o.v.provider_ref) === company.path) || (robot && (o.v.model_refs ?? []).some((r) => (robot.kind ?? 'humanoid') === r.kind && r.id === robot.id)));
   if (!list.length) return '';
   return `<section id="offers"><h2>Commercial offers</h2><ul class="links">${list.map((o) => `<li><a href="${o.path}">${esc(o.v.title)}</a> <span class="dim">${esc(o.summary.modality_text)}${o.v.provider_name && robot ? `, ${esc(o.v.provider_name)}` : ''}</span></li>`).join('')}</ul><p class="key">As their sources state them, with charges, responsibilities and gaps on each offer page. Not a quotation or a recommendation.</p></section>`;
 }
@@ -1189,7 +1189,7 @@ function otherRobotsAtlasPages(model) {
   wrap(OR_PATHS.models, [[null, 'Models']], 'Other Robots models: specialised robots and mobile manipulators', `${m.models.length} researched robot models beyond humanoids, by task and family, with their sources.`, renderModelsDirectory(m));
   wrap(OR_PATHS.cases, [[null, 'Cases']], 'Other Robots cases: documented uses of specialised robots', `${m.cases.length} cases of specialised robots from public sources, with status, who reports them and their limits.`, renderCasesPage(m));
   wrap(OR_PATHS.providers, [[null, 'Providers']], 'Other Robots providers: makers, integrators and services', `${m.providers.length} providers of specialised robots by role, platform and territory as their sources state them.`, renderProvidersPage(m));
-  for (const x of m.models.filter((y) => y.kind === 'page')) wrap(x.path, [[OR_PATHS.models, 'Models'], [null, x.name]], `${x.name} by ${x.manufacturer}: tasks, cases and sources`, `${x.name} by ${x.manufacturer}: ${x.tasks.map((t) => t).join(', ')}; architecture, control, availability, cases and providers as the sources state them.`, renderModelPage(m, x), 'article');
+  for (const x of m.models.filter((y) => y.kind === 'page')) wrap(x.path, [[OR_PATHS.models, 'Models'], [null, x.name]], `${x.name} by ${x.manufacturer}: tasks, cases and sources`, `${x.name} by ${x.manufacturer}: ${x.tasks.map((t) => t).join(', ')}; architecture, control, availability, cases and providers as the sources state them.`, `${renderModelPage(m, x)}${offerLinksHtml(model, { robot: { kind: 'other_robot_model', id: x.model_id } })}`, 'article');
   for (const sc of m.scenarios) wrap(sc.path, [[`${OR_PATH}#workflows`, 'Workflows'], [null, sc.title]], `${sc.title}: ${sc.status} workflow`, `${sc.title}: task, robot or person, handoff, exception and oversight, step by step. ${sc.status === 'conceptual' ? 'A conceptual workflow, not a documented deployment.' : 'Documented by a related case.'}`, renderWorkflow(m, sc), 'article');
   return out;
 }

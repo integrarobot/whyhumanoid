@@ -2,7 +2,7 @@
 // It reads only the validated public snapshot (contract.js). Inputs are strictly validated: an unknown parameter or
 // value is an error, never ignored. Nothing here ranks offers or picks a winner: comparisons return technical fit,
 // commercial eligibility and economic comparability separately, and an unknown never becomes an exclusion or a zero.
-import { ACTIVITIES, BILLING_PERIODS, BILLING_UNITS, CHARGE_KINDS, COUNTRY_CODES, INCLUSION, MATERIAL_ACTIVITIES, MODALITIES, MODEL_SCOPES, OFFER_STATUS, PARTY_ROLES, PRICE_STATUS, TASKS, TERRITORY_BASIS, TERRITORY_REGIONS, ID } from './contract.js';
+import { ACTIVITIES, BILLING_PERIODS, BILLING_UNITS, CHARGE_KINDS, COUNTRY_CODES, INCLUSION, MATERIAL_ACTIVITIES, MODALITIES, MODEL_SCOPES, OFFER_STATUS, PARTY_ROLES, PRICE_STATUS, TASK_REF, TERRITORY_BASIS, TERRITORY_REGIONS, ID, taskLabel } from './contract.js';
 
 export const FIND_LIMIT = Object.freeze({ default: 20, max: 50 });
 export const COMPARE_SIZE = Object.freeze({ min: 2, max: 4 });
@@ -58,6 +58,7 @@ export function offerSummary(ix, v) {
     modality_label: v.modality_label,
     offer_status: v.offer_status,
     task_ref: v.task_ref,
+    task_label: taskLabel(v.task_ref),
     task_description: v.task_description,
     sector: v.sector,
     environment: v.environment,
@@ -100,6 +101,7 @@ function onlyKeys(params, kind) {
   const extra = Object.keys(params).filter((k) => !ALLOWED[kind].includes(k));
   if (extra.length) fail('unsupported_parameter', `${extra.join(', ')}; supported: ${ALLOWED[kind].join(', ')}`);
 }
+const taskParam = (v) => { if (v === undefined) return undefined; if (typeof v !== 'string' || !TASK_REF.test(v)) fail('invalid_parameter', 'task is a reviewed task id, task_<slug>_v<n> (find_offers lists them)'); return v; };
 const vocabParam = (v, vocab, name) => { if (v === undefined) return undefined; if (typeof v !== 'string' || !Object.hasOwn(vocab, v)) fail('invalid_parameter', `${name} must be one of ${Object.keys(vocab).join(', ')}`); return v; };
 const intParam = (v, name, min, max) => {
   if (v === undefined) return undefined;
@@ -115,7 +117,7 @@ export function findOffers(ix, params = {}) {
   onlyKeys(params, 'find');
   const q = params.q === undefined ? undefined : String(params.q).trim();
   if (q !== undefined && q.length > 100) fail('invalid_parameter', 'q is at most 100 characters');
-  const task = vocabParam(params.task, TASKS, 'task');
+  const task = taskParam(params.task);
   const modality = vocabParam(params.modality, MODALITIES, 'modality');
   const status = vocabParam(params.status, OFFER_STATUS, 'status');
   const operation = vocabParam(params.operation, PARTY_ROLES, 'operation');
@@ -149,11 +151,13 @@ export function findOffers(ix, params = {}) {
     }
     rows.push({ ...offerSummary(ix, v), ...(territory ? { territory_match: tm } : {}), ...(model ? { model_match: mm } : {}) });
   }
+  const tasks = [...new Set([...ix.offers.keys()].map((id) => currentVersion(ix, id).task_ref).filter(Boolean))].sort().map((t) => ({ task_ref: t, label: taskLabel(t) }));
   return {
     total: rows.length,
     limit,
     offset,
     offers: rows.slice(offset, offset + limit),
+    tasks,
     excluded,
     note: 'Ordered by offer id, not ranked. territory_match: stated, region_stated, project_country_only (a documented project, not coverage) or not_established (kept, not excluded). Offers outside a stated territory and offers whose hardware is not disclosed are counted in excluded, not hidden silently.',
     snapshot: snapshotRef(ix.snap),
@@ -245,8 +249,9 @@ function economics(ix, v, req) {
 // The cost of one fixed charge for the requested volume and period, or the input that is missing.
 function chargeTotal(c, req) {
   const months = req.period_months;
+  if (c.billing_period === null) return { missing: 'billing_period_not_established' };
   const periods = c.billing_period === 'one_time' ? 1 : PERIODS[c.billing_period] ? (months === undefined ? null : months / PERIODS[c.billing_period]) : null;
-  if (c.billing_period === 'not_established') return { missing: 'billing_period_not_established' };
+  if (c.billing_period === null || c.billing_period === 'not_established') return { missing: 'billing_period_not_established' };
   if (c.billing_unit === 'not_established') return { missing: 'billing_unit_not_established' };
   if (periods === null && c.billing_period !== 'per_use') return { missing: 'period_months_required' };
   if (periods !== null && !Number.isInteger(periods)) return { missing: 'period_not_a_whole_number_of_billing_periods' };
@@ -286,7 +291,7 @@ export function compareOffers(ix, params = {}) {
   const ids = params.offers;
   if (!Array.isArray(ids) || ids.length < COMPARE_SIZE.min || ids.length > COMPARE_SIZE.max || new Set(ids).size !== ids.length) fail('invalid_parameter', `offers is a list of ${COMPARE_SIZE.min} to ${COMPARE_SIZE.max} different offer or version ids`);
   const req = {
-    task: vocabParam(params.task, TASKS, 'task'),
+    task: taskParam(params.task),
     territory: territoryParam(params.territory),
     period_months: intParam(params.period_months, 'period_months', 1, 240),
     robots: intParam(params.robots, 'robots', 1, 10000),
@@ -386,4 +391,4 @@ export function offerChanges(ix, params = {}) {
     snapshot: snapshotRef(ix.snap),
   };
 }
-export const LABELS = Object.freeze({ MODALITIES, OFFER_STATUS, MODEL_SCOPES, TERRITORY_BASIS, TASKS, CHARGE_KINDS, PRICE_STATUS, BILLING_UNITS, BILLING_PERIODS, ACTIVITIES, PARTY_ROLES, INCLUSION, TERRITORY_REGIONS });
+export const LABELS = Object.freeze({ MODALITIES, OFFER_STATUS, MODEL_SCOPES, TERRITORY_BASIS, CHARGE_KINDS, PRICE_STATUS, BILLING_UNITS, BILLING_PERIODS, ACTIVITIES, PARTY_ROLES, INCLUSION, TERRITORY_REGIONS });

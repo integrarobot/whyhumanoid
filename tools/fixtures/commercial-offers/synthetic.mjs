@@ -10,7 +10,7 @@ const GAMMA = { provider_ref: `organisation_url:${site('gamma-patrol')}`, provid
 const DELTA = { provider_ref: `organisation_url:${site('delta-rent')}`, provider_name: 'Delta Rentals (synthetic)', provider_url: site('delta-rent') };
 
 const offer = (o) => ({
-  title: null, modality_label: null, offer_status: 'provider_advertised', task_ref: 'inspect', task_description: 'Routine visual and thermal inspection rounds of a plant floor', sector: 'Manufacturing', environment: 'Factory floor', deliverable: null, acceptance_criteria: null,
+  title: null, modality_label: null, offer_status: 'provider_advertised', task_ref: 'task_plant_inspection_rounds_v1', task_description: 'Routine visual and thermal inspection rounds of a plant floor', sector: 'Manufacturing', environment: 'Factory floor', deliverable: null, acceptance_criteria: null,
   model_refs: [], model_scope: 'undisclosed', configuration_notes: 'The source does not name the robot model.', territories: ['DE', 'FR'], territory_basis: 'provider_stated', customer_eligibility: null, site_requirements: [], customer_inputs: [], minimum_term_months: null, exit_terms: null, asset_ownership_terms: null, commercial_link_refs: [], enquiry_url: null,
   valid_from: null, valid_to: null, recorded_at: D, last_checked_at: D, review_due_at: null, first_published_at: null, review_state: 'reviewed', limitations: 'Synthetic test record.', ...o,
 });

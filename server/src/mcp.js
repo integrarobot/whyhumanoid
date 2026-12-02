@@ -21,7 +21,7 @@ import { CHANGE_TYPES } from './deployments/updates.js';
 import { OTHER_ROBOTS_PATH, readPublicOtherRobots } from './other-robots/public.js';
 import { OFFERS_PATH, readPublicOffers } from './offers/public.js';
 import { OfferInputError, COMPARE_SIZE, FIND_LIMIT, CHANGES_LIMIT, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
-import { MODALITIES, OFFER_STATUS, PARTY_ROLES, TASKS } from './offers/contract.js';
+import { MODALITIES, OFFER_STATUS, PARTY_ROLES } from './offers/contract.js';
 
 // Published snapshots of the categories that are not database tables (free, public files of the site).
 export const ATLASES = Object.freeze({
@@ -171,7 +171,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
     description: 'Ways to obtain a robot or a robot-delivered result, as their sources state them: equipment purchase, rental, RaaS and robotized services, each with its provider, task, territory basis and price status. Filters are strict and bounded; results are ordered by offer id, never ranked. territory_match separates stated coverage from documented project countries and not established. Public for everyone.',
     inputSchema: {
       q: z.string().max(100).optional().describe('Words that must all appear in the title, provider, task, sector, environment or deliverable'),
-      task: z.enum(Object.keys(TASKS)).optional().describe(`Task: ${Object.keys(TASKS).join(', ')}`),
+      task: z.string().max(80).optional().describe('Reviewed task id task_<slug>_v<n>; each result lists the task ids present (tasks)'),
       modality: z.enum(Object.keys(MODALITIES)).optional().describe(`Acquisition mode: ${Object.keys(MODALITIES).join(', ')}`),
       territory: z.string().length(2).optional().describe('ISO 3166-1 alpha-2 country code; offers outside a stated territory are counted in excluded'),
       provider: z.string().max(220).optional().describe('provider_ref: other_provider:OR-P-..., integrator:int_... or organisation_url:https://...'),
@@ -193,7 +193,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, f
     description: `Compare ${COMPARE_SIZE.min} to ${COMPARE_SIZE.max} offers for one request. Returns technical fit, commercial eligibility and economics separately: known cost components, typed missing reasons and, only when every offer is complete and currency, tax basis, task, acceptance and material responsibilities agree, totals. Never a ranking or a winner; unknown is never zero or an exclusion.`,
     inputSchema: {
       offers: z.array(z.string().max(170)).min(COMPARE_SIZE.min).max(COMPARE_SIZE.max).describe('Offer or version ids'),
-      task: z.enum(Object.keys(TASKS)).optional(),
+      task: z.string().max(80).optional().describe('Reviewed task id task_<slug>_v<n>'),
       territory: z.string().length(2).optional().describe('ISO 3166-1 alpha-2 country code'),
       period_months: z.number().int().min(1).max(240).optional().describe('Period of the comparison in months'),
       robots: z.number().int().min(1).max(10000).optional().describe('Robots or systems needed'),

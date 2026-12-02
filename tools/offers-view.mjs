@@ -3,7 +3,7 @@
 // filters and the interactive comparison (assets/offers.js, through /v1/offers/compare) only add to what the page
 // already shows. No ranking, no checkout, no contact form: every external link goes to the provider or the source.
 import { existsSync, readFileSync } from 'node:fs';
-import { ACTIVITIES, BILLING_PERIODS, BILLING_UNITS, CHARGE_KINDS, COMMITMENT_KINDS, EVIDENCE_KINDS, INCLUSION, MODALITIES, MODEL_SCOPES, OFFER_STATUS, PARTY_ROLES, PRICE_STATUS, SOURCE_ROLES, SUPPORT_RELATIONS, TASKS, TAX_BASIS, TERRITORY_BASIS, TERRITORY_REGIONS } from '../server/src/offers/contract.js';
+import { ACTIVITIES, BILLING_PERIODS, BILLING_UNITS, CHARGE_KINDS, COMMITMENT_KINDS, EVIDENCE_KINDS, INCLUSION, MODALITIES, MODEL_SCOPES, OFFER_STATUS, PARTY_ROLES, PRICE_STATUS, SOURCE_ROLES, SUPPORT_RELATIONS, TAX_BASIS, taskLabel, TERRITORY_BASIS, TERRITORY_REGIONS } from '../server/src/offers/contract.js';
 import { currentVersion, offerGaps, offerIndex, offerPath, offerSummary, versionNumber } from '../server/src/offers/service.js';
 
 const root = new URL('../', import.meta.url);
@@ -68,7 +68,7 @@ function card(m, o) {
 <h3><a href="${o.path}">${esc(v.title)}</a></h3>
 <p class="ofr-provider">${esc(v.provider_name)}</p>
 <dl class="ofr-mini">
-<div><dt>Task</dt><dd>${esc(v.task_ref ? TASKS[v.task_ref] : v.task_description)}</dd></div>
+<div><dt>Task</dt><dd>${esc(taskLabel(v.task_ref) ?? 'Not classified')}</dd></div>
 <div><dt>Operates it</dt><dd>${esc(partyText(s.day_to_day_operation))}</dd></div>
 <div><dt>Owns the robots</dt><dd>${esc(partyText(s.asset_ownership))}</dd></div>
 <div><dt>Territory</dt><dd>${v.territory_basis === 'not_established' ? na('Not established') : `${esc(territoryText(v))} <span class="dim">(${esc(TERRITORY_BASIS[v.territory_basis].toLowerCase())})</span>`}</dd></div>
@@ -80,7 +80,7 @@ function card(m, o) {
 
 // /offers/
 export function renderOffersIndex(m) {
-  const tasks = Object.keys(TASKS).filter((t) => m.offers.some((o) => o.v.task_ref === t));
+  const tasks = [...new Set(m.offers.map((o) => o.v.task_ref).filter(Boolean))].sort();
   const countries = [...new Set(m.offers.flatMap((o) => (o.v.territories ?? []).filter((t) => !t.startsWith('region:'))))].sort((a, b) => country(a).localeCompare(country(b)));
   const providers = [...new Map(m.offers.map((o) => [o.v.provider_ref, o.v.provider_name])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
   const sel = (name, label, opts) => `<label>${esc(label)}<select name="${name}"><option value="">All</option>${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label>`;
@@ -93,18 +93,18 @@ export function renderOffersIndex(m) {
 <p class="key">Ownership, operation and billing are separate questions: robots as a service does not mean the provider operates them, and an hourly price does not mean a rental. An empty price is unknown, never zero. Territory is what the provider states; a country where a project is documented is not service coverage. Cost comparisons sit next to <a href="/deployments/#economics">deployment economics</a>.</p>
 </section>
 <form class="ofr-filters" hidden aria-label="Filter offers">
-${sel('task', 'Task', tasks.map((t) => [t, TASKS[t]]))}
+${sel('task', 'Task', tasks.map((t) => [t, taskLabel(t)]))}
 ${sel('modality', 'How you get it', Object.keys(MODALITIES).filter((k) => m.offers.some((o) => o.v.modality === k)).map((k) => [k, MODALITIES[k]]))}
 ${sel('territory', 'Country', countries.map((c) => [c, country(c)]))}
 ${sel('provider', 'Provider', providers)}
 <p class="ofr-count" aria-live="polite"></p>
 </form>
-${byTask.map(([t, list]) => `<section class="ofr-group" aria-labelledby="ofr-task-${esc(t ?? 'other')}"><h2 id="ofr-task-${esc(t ?? 'other')}">${esc(t ? TASKS[t] : 'Other tasks')} <span class="dim">${list.length} offer${list.length === 1 ? '' : 's'}</span></h2>
+${byTask.map(([t, list]) => `<section class="ofr-group" aria-labelledby="ofr-task-${esc(t ?? 'other')}"><h2 id="ofr-task-${esc(t ?? 'other')}">${esc(t ? taskLabel(t) : 'Task not classified')} <span class="dim">${list.length} offer${list.length === 1 ? '' : 's'}</span></h2>
 <ul class="ofr-cards">${list.map((o) => card(m, o)).join('\n')}</ul></section>`).join('\n')}
 <section class="ofr-compare" id="compare" aria-labelledby="ofr-compare-h"><h2 id="ofr-compare-h">Compare offers</h2>
 <p class="key">Pick two to four offers above, then state the task, country, period and volume. The comparison keeps three answers apart: whether the hardware fits the task, whether the offer is open to you, and whether the costs can be compared. It shows totals only when every offer is complete for your request and their currency, tax, task, acceptance and responsibilities agree; otherwise it lists what is missing. There is no winner. Without JavaScript, use <a href="/agents/">the API or the MCP tool compare_offers</a>.</p>
 <form class="ofr-compare-form" hidden>
-${sel('task', 'Task', Object.entries(TASKS))}
+${sel('task', 'Task', tasks.map((t) => [t, taskLabel(t)]))}
 <label>Country (ISO code)<input name="territory" maxlength="2" autocomplete="off" pattern="[A-Za-z]{2}"></label>
 <label>Period (months)<input name="period_months" type="number" min="1" max="240" inputmode="numeric"></label>
 <label>Robots or systems<input name="robots" type="number" min="1" max="10000" inputmode="numeric"></label>
@@ -155,13 +155,14 @@ export function renderOfferPage(m, o) {
 <p class="kicker">Commercial offer</p>
 <div class="ofr-card-head">${badge(v)}${statusBadge(v)}</div>
 <h1>${esc(v.title)}</h1>
-<p class="lede">${esc(v.provider_name)}${v.modality_label ? `: ${esc(v.modality_label)}` : ''}. ${esc(v.task_ref ? TASKS[v.task_ref] : '')}${v.task_description ? `${v.task_ref ? ': ' : ''}${esc(v.task_description)}` : ''}</p>
+<p class="lede">${esc(v.provider_name)}${v.modality_label ? `: ${esc(v.modality_label)}` : ''}. ${esc(taskLabel(v.task_ref) ?? '')}${v.task_description ? `${v.task_ref ? ': ' : ''}${esc(v.task_description)}` : ''}</p>
 <p class="ofr-actions">${ext(v.provider_url, `${v.provider_name} website`)}${providerLink ? ` <a href="${providerLink}">Provider on Why Humanoid?</a>` : ''}${v.enquiry_url ? ` ${ext(v.enquiry_url, 'Provider enquiry page')}` : ''}</p>
 <section aria-labelledby="ofr-terms-h"><h2 id="ofr-terms-h">The offer</h2>
 <dl class="kv">
 ${fact('How you get it', `${esc(MODALITIES[v.modality])}${v.modality_label ? ` <span class="dim">(the provider says: ${esc(v.modality_label)})</span>` : ''}`)}
 ${fact('Status', esc(OFFER_STATUS[v.offer_status]))}
-${fact('Task', esc(v.task_ref ? TASKS[v.task_ref] : 'Not classified'))}
+${fact('Task described', esc(v.task_description))}
+${fact('Task', `${esc(taskLabel(v.task_ref) ?? 'Not classified')}${v.task_ref ? ` <span class="dim">(${esc(v.task_ref)}; offers with another task id are a different task)</span>` : ''}`)}
 ${fact('Sector', esc(v.sector))}
 ${fact('Environment', esc(v.environment))}
 ${fact('What is delivered', esc(v.deliverable))}
