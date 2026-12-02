@@ -5,7 +5,8 @@
 // Checks: sign-in, list and case views at 320, 390 and 1280 px without page overflow; status changes in list and board
 // persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
 // conflict between two windows is shown and nothing is overwritten; a delayed save of one case never lands in another
-// case after navigating; locked parts of a free case; no script errors.
+// case after navigating; locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
+// and delivers both outputs; no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -26,7 +27,7 @@ const server = createServer(async (req, res) => {
   const chunks = [];
   for await (const c of req) chunks.push(c);
   if (url.pathname.startsWith('/v1/')) {
-    const r = await ctx.app(new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) }));
+    const r = await browserApp(new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) }));
     res.writeHead(r.status, { ...Object.fromEntries([...r.headers].filter(([k]) => k !== 'set-cookie')), ...(r.headers.getSetCookie().length ? { 'set-cookie': r.headers.getSetCookie() } : {}) });
     res.end(Buffer.from(await r.arrayBuffer()));
     return;
@@ -41,12 +42,21 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://localhost:${server.address().port}`;
 ctx.config.allowedOrigins.push(base);
 ctx.config.appUrl = `${base}/`;
+// The browser talks to a second app on the same database whose operator passkeys belong to this local origin (a
+// virtual authenticator in Chromium), under its own enrollment code; seeding used the first app.
+const { createApp } = await import('../server/src/app.js');
+const { sha256Hex } = await import('../server/src/crypto.js');
+const OPERATOR_CODE = 'local-browser-check-code-0001';
+const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base], operatorEnrollCodeSha256: await sha256Hex(OPERATOR_CODE) }, gateway: ctx.gateway, mailer: ctx.mailer, clock: () => ctx.now(), log: { error() {} } });
 
 // Seed: a delivered case and a second, free case for the same owner; a free-only owner.
 const A = await deliveredCase(ctx, 'owner@example.com', FIXTURES.agriculture, { sendWebhook, T0, operatorSignIn });
 const bMade = await (await ctx.call('POST', '/v1/planner/cases', { token: A.session, body: { name: 'Second independent project', objective: 'Untouched objective' } })).json();
 const B = bMade.case.id;
 const free = await ownerWithCase(ctx, 'free@example.com', FIXTURES.noRobots);
+const { purchaseDiagnostic } = await import('../server/test/planner-fixtures.js');
+const buyer = await ownerWithCase(ctx, 'buyer@example.com', FIXTURES.healthcare);
+const { orderId: paidOrder } = await purchaseDiagnostic(ctx, buyer, (await operatorSignIn(ctx)).session, { sendWebhook, T0 });
 const apiCase = async (id, token = A.session) => (await ctx.call('GET', `/v1/planner/cases/${id}`, { token })).json();
 
 const results = [];
@@ -57,7 +67,7 @@ async function signedIn(email, viewport) {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(`${email}: ${e.message}`));
-  await ctx.app(new Request(`${base}/v1/auth/magic-link`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ email }) }));
+  await browserApp(new Request(`${base}/v1/auth/magic-link`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ email }) }));
   const token = /#login=(\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];
   await page.goto(`${base}/#login=${token}`);
   await page.focus('#confirm-login-btn');
@@ -173,6 +183,50 @@ try {
   await freePage.waitForSelector('#pl-diag-submit, .notice.error');
   check(/What will be sent/.test(await freePage.textContent('#db-panel')), 'the diagnostic shows what will be sent from the case');
   check((await overflow(freePage)) <= 0, 'no overflow on the free diagnostic at 390px');
+
+  // The operator authors and delivers the release in the browser: passkey enrollment and assertion with a virtual
+  // authenticator, the structured release, the PDF upload and the delivery of both outputs.
+  const op = await signedIn('operator@example.com', { width: 1280, height: 900 });
+  const cdp = await op.context().newCDPSession(op);
+  await cdp.send('WebAuthn.enable');
+  await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
+  await go(op, '#ops');
+  await op.fill('#pk-code', OPERATOR_CODE);
+  await op.click('#pk-enroll button[type="submit"]');
+  await op.waitForSelector('[data-pk="go"]');
+  await op.click('[data-pk="go"]');
+  await op.waitForSelector('h3:text("Paid and pending orders")');
+  await go(op, `#ops/${paidOrder}`);
+  await op.click(`a[href="#ops/planner/${paidOrder}"]`);
+  await op.waitForSelector('#opr-rel');
+  await op.click('#opr-rel');
+  await op.waitForSelector('#opr-form');
+  await op.fill('[data-sec="summary"] textarea', 'Supply runs are a candidate after the lift constraint is measured.');
+  await op.selectOption('[data-sec="recommendation"] select', 'prepare');
+  await op.fill('[data-sec="recommendation_rationale"] textarea', 'Shared lifts and door timing must be measured first.');
+  const entry = async (section, values) => {
+    await op.click(`[data-opr-add="${section}"]`);
+    const e = op.locator(`[data-sec="${section}"] .opr-entry`).last();
+    for (const [k, v] of Object.entries(values)) {
+      const el = e.locator(`[data-f="${k}"]`).first();
+      if ((await el.evaluate((x) => x.tagName)) === 'SELECT') await el.selectOption(v); else await el.fill(v);
+    }
+  };
+  await entry('priorities', { task: 'Deliver supply carts to wards', priority: 'high', rationale: 'Most staff hours.' });
+  await entry('alternatives', { title: 'Autonomous delivery cart', approach: 'amr', provider: 'Example Mobile Robots (fictional)' });
+  await entry('actions', { title: 'Measure lift waiting times for two weeks', owner_label: 'General services lead', due_on: '2027-02-20' });
+  await op.fill('[data-sec="provider_scope_note"] textarea', 'Provider options deferred by written agreement until the lift study is done.');
+  await op.waitForFunction(() => /Draft saved/.test(document.getElementById('opr-save')?.textContent || ''), null, { timeout: 10000 });
+  check(/Done: Every required section is complete/.test(await op.textContent('#opr-check')), 'the operator checklist shows a complete release');
+  const pdf = Buffer.from('%PDF-1.4\n% synthetic browser check\n%%EOF\n');
+  await op.setInputFiles('#opr-pdf-file', { name: 'diagnostic-check.pdf', mimeType: 'application/pdf', buffer: pdf });
+  await op.waitForFunction(() => /Attached: diagnostic-check\.pdf/.test(document.body.textContent), null, { timeout: 10000 });
+  await op.fill('#opr-note', 'PDF emailed to the buyer (local check).');
+  await op.click('#opr-deliver');
+  await op.waitForFunction(() => /Issued and delivered/.test(document.getElementById('db-panel').textContent), null, { timeout: 10000 });
+  const delivered = await (await ctx.call('GET', `/v1/planner/cases/${buyer.caseId}`, { token: buyer.session })).json();
+  check(delivered.planner.status === 'active' && delivered.items.some((i) => i.origin === 'professional' && i.data.title === 'Measure lift waiting times for two weeks' && i.due_on === '2027-02-20'), 'the browser delivery opens the buyer\'s Planner with the professional records');
+  check((await (await ctx.call('GET', `/v1/reports/orders/${paidOrder}`, { token: buyer.session })).json()).order.status === 'delivered', 'the order is recorded as delivered');
 } finally {
   await browser.close();
   server.close();

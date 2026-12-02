@@ -330,7 +330,7 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
       requires: { sql: issued, args: issuedArgs },
       // Retry a lost race on the case revision only while the reviewed draft is still the draft.
       retry: async () => Boolean(await db.prepare("SELECT 1 FROM planner_releases WHERE id = ? AND status = 'draft' AND draft_revision = ? AND pdf_sha256 = ?").bind(r.id, r.draft_revision, r.pdf_sha256).first()),
-      events: [{ actor: 'operator', kind: 'release_delivered', summary: `Professional diagnosis delivered: PDF and ${records.length} planning records (release ${r.id})`, itemId: r.id }],
+      events: [{ actor: 'operator', kind: 'release_delivered', summary: `Professional diagnosis delivered: PDF and ${records.length} planning records`, itemId: r.id }],
       statements: ({ guard, args }) => [
         ...records.map((x, i) => db.prepare(`INSERT OR IGNORE INTO planner_items (id, case_id, kind, data_json, status, due_on, position, origin, release_id, source_key, created_at, updated_at)
             SELECT ?, ?, ?, ?, ?, ?, ?, 'professional', ?, ?, ?, ? WHERE ${guard} AND ${issued}`)

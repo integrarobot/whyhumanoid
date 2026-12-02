@@ -1415,7 +1415,8 @@
     await cs.queue; // this case's own writes land before it is read back
     const r = await api(`/v1/planner/cases/${encodeURIComponent(id)}`);
     if (r.status === 200) {
-      if (PL.id !== id) PL.saveText = null;
+      // A stale "unsaved" or "saving" note never outlives the writes it was about.
+      if (PL.id !== id || (!cs.failed && ![...PL.timers.keys()].some((k) => k.startsWith(id + ':')))) PL.saveText = cs.failed ? PL.saveText : null;
       PL.view = r.data; PL.id = id;
       cs.revision = r.data.case.revision; cs.conflict = false;
     }

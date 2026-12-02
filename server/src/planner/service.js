@@ -361,7 +361,8 @@ async function reviewFlags(db, row, items, releases, request) {
     const n = await db.prepare("SELECT COUNT(*) AS n FROM planner_events WHERE case_id = ? AND revision > ? AND actor = 'owner' AND (kind = 'context_changed' OR kind LIKE 'task_%' OR kind LIKE 'requirement_%')").bind(row.id, revision).first();
     return Number(n?.n ?? 0);
   };
-  if (request?.case_revision != null && ['submitted', 'approved', 'paid'].includes(request.status) && row.revision > request.case_revision) {
+  // Until the diagnostic is delivered: afterwards the release boundary below is the one that matters.
+  if (request?.case_revision != null && ['submitted', 'approved', 'paid'].includes(request.status) && !releases.length && row.revision > request.case_revision) {
     const n = await inputsChangedAfter(request.case_revision);
     if (n) flags.push({ kind: 'scope_frozen', message: `${n} change${n === 1 ? '' : 's'} to the context, tasks or requirements after the diagnostic scope was submitted. They are not part of the requested diagnostic; ask us if they should be.` });
   }
