@@ -1,0 +1,63 @@
+{
+  "id": "WH-20261202-0824-noticias-por-empresa",
+  "tarea": "Incorporar el historial de News a las fichas de empresas y mantenerlo con las publicaciones de la newsletter",
+  "origen": "Javier, encargo en el chat de Codex del 2026-12-02 a partir de AlphaSignal Companies",
+  "fecha": "2026-12-02T08:24:21+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude (implementación principal) y Codex (diseño, coordinación, revisión, comprobación pública y ajuste de navegación)",
+  "cambios": [
+    "Revisadas las 787 noticias: 359 relacionadas con 139 empresas mediante 443 relaciones; 318 sin empresa coincidente en el catálogo, 110 sin asunto empresarial y cero pendientes de clasificación.",
+    "Cada ficha muestra cinco noticias recientes y todo el historial anterior por años, con texto completo, titular revisado, fecha, fuentes, correcciones y enlace permanente. Companies añade recuento y última cobertura; la noticia enlaza a sus empresas.",
+    "Una sola fuente editorial y relaciones revisadas por ID, huella y fecha. Guardia ante texto o corrección obsoletos, identidades desconocidas o ambiguas y destinos canónicos cambiados. apply rechaza decisiones inválidas sin modificar el archivo y la repetición exacta no escribe.",
+    "Las tareas editoriales existentes de miércoles a las 16:00 y viernes a las 09:00 Europe/Madrid incorporan la clasificación y comprobación de fichas, conservando identidades, chats y horarios. No se crea otra automatización.",
+    "Resueltas las identidades de Asimov/Menlo, MobED/Hyundai Motor Group, OpenArm/Enactic y Optimus/Tesla con fuentes, sin asignar generaciones no identificadas. La noticia histórica de Neuralink conserva su cuerpo y añade una corrección fechada sobre la visión futura de Musk.",
+    "Integrada la maqueta concurrente de News, que permanece ilustrativa y fuera del archivo y las relaciones. Corregido el salto al historial para que el título quede visible bajo la cabecera fija.",
+    "Sin cambios de maestro, importación D1, Worker, API/MCP, precios, acceso, pagos ni publicaciones sociales."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Directorio de empresas",
+      "url": "https://whyhumanoid.com/companies/"
+    },
+    {
+      "etiqueta": "Historial de Unitree",
+      "url": "https://whyhumanoid.com/companies/unitree/#news"
+    },
+    {
+      "etiqueta": "Historial de Boston Dynamics",
+      "url": "https://whyhumanoid.com/companies/boston-dynamics/#news"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/399"
+    },
+    {
+      "etiqueta": "Ajuste de navegación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/405"
+    },
+    {
+      "etiqueta": "Contrato editorial",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/editorial/README.md"
+    }
+  ],
+  "despliegue": [
+    "PR399 cabeza aceptada 2a255c42f4648967702890f6a1747e40db7bc731, CI 46828463267 correcta; fusión 7a41f9b09004b9ffe16d7aae7c4d6f7e503a0cfb, Pages 46829011735 y CI de main46829013719 correctos.",
+    "PR405 cabeza 2cccba25edad289216604cd43f920ff48b37cc8b, CI 46830183464 correcta; fusión d1548a15b39e1b143f2547a3337fad889a285ccd, Pages 46830810148 y CI de main46830812018 correctos.",
+    "Todas las CI y publicaciones anteriores completadas en su primer intento. Producción contrastada de forma independiente por Codex; no se da por publicada solo por respuesta o commit."
+  ],
+  "verificaciones": [
+    "50 pruebas conjuntas de editorial, relaciones y maqueta correctas. Generación, sitio, aplicación, datos públicos y CSP de 3.154 páginas HTML correctos. La integración conserva ambos módulos y sus controles.",
+    "1.412 URLs públicas correctas: 621 fichas, 787 noticias, directorio, News y dos archivos anuales. Coinciden 443 apariciones en historiales, 359 grupos recíprocos y 1.574 apariciones en los índices. Los 787 cuerpos, titulares, fechas y fuentes se conservan; única modificación editorial: corrección fechada de Neuralink.",
+    "Tras el ajuste de ancla: 139 fichas y CSS públicos correctos, 140 peticiones, 443 apariciones históricas íntegras. Un 503 aislado inicial de NEURA se resuelve en la consulta siguiente; la comprobación completa posterior pasa sin reintentos.",
+    "544 controles públicos de Chromium correctos a 360 y 1440 píxeles, con y sin JavaScript: título visible bajo la cabecera, teclado, años antiguos, recorrido directorio-empresa-noticia-empresa y conservación de la maqueta. Móvil emulado; no prueba en teléfono físico.",
+    "Cinco entradas inválidas de la CLI real salen con error y conservan los bytes anteriores. La repetición exacta conserva bytes y fecha del archivo. Cambio de destino canónico rechazado y no mostrado hasta revisión.",
+    "Relectura de ambas automatizaciones: prompt completo coincide y se conservan nombre, estado, identidad, chat y horario; el radar conserva íntegramente sus condiciones anteriores de entrega.",
+    "Inspección visual pública del historial móvil y comprobación exacta de alcance del ajuste: una regla CSS y solo su versión en 139 fichas; ningún cuerpo cambia."
+  ],
+  "pendientes": [
+    "La primera ejecución periódica posterior a esta entrega todavía no se ha observado; los flujos existentes quedan configurados y su contrato probado.",
+    "Duplicidades previas de X Square, Rainbow y Foxconn/Hon Hai documentadas y no fusionadas en este encargo. No se atribuye al historial una cobertura de API/MCP que no se ha implementado."
+  ],
+  "siguiente_accion": "El flujo editorial existente revisará las noticias nuevas o corregidas y los nombres que ya tengan empresa en el catálogo, registrará las relaciones y publicará y comprobará las fichas en la misma entrega,conservando los horarios actuales."
+}
