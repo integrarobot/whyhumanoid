@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261202-1224-newsletter-franja-horizontal",
+  "tarea": "Reubicar el formulario de Why Humanoid? Daily en una franja horizontal de ancho completo antes de las estadísticas",
+  "origen": "Javier, corrección expresa de la ubicación anterior en este chat el 2026-12-02",
+  "fecha": "2026-12-02T12:24:19+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión y comprobación pública de Codex",
+  "cambios": [
+    "El formulario sale por completo del bloque inicial y ocupa una franja de todo el ancho justo antes de las estadísticas.",
+    "Se restituye la composición inicial: gráfico junto al título en escritorio y buscador temprano en móvil.",
+    "Texto a la izquierda y formulario a la derecha en escritorio; disposición apilada en móvil y consentimiento legible en anchos intermedios.",
+    "Se conservan texto, consentimiento, acción, script y funcionamiento del alta de News; sin cambios de backend, contactos, datos maestros ni automatizaciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Formulario publicado",
+      "url": "https://whyhumanoid.com/#daily-signup"
+    },
+    {
+      "etiqueta": "PR432",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/432"
+    },
+    {
+      "etiqueta": "CI requerida correcta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46869372468"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46870372588"
+    }
+  ],
+  "despliegue": [
+    "PR432 head 3990deedbdcf2df5acad783ad9da10e2d777088f, fusión normal 3bc8073be4c01da9a02cb187dff52cf34fd0a4a0. CI requerida 46869372468 y Pages 46870372588 correctos.",
+    "Codex comprueba en producción el DOM del formulario y los hashes de CSS/JavaScript contra la fuente aceptada, además de posición, distribución y alta simulada."
+  ],
+  "verificaciones": [
+    "En escritorio 1440×900, el gráfico vuelve de y632 a y141. La franja mide 1300×255px y precede inmediatamente a las estadísticas; no añade altura por encima del gráfico.",
+    "En móvil 390×844, el gráfico vuelve de y1583 a y963 y el buscador reaparece en la primera pantalla. La franja se apila antes de las estadísticas.",
+    "Chromium público con y sin JavaScript: formulario único, consentimiento requerido sin marcar, misma versión 2026-12-02.1 y sin desbordamientos. Respuesta JSON202 y POST nativo interceptados: cero correos reales y cero nuevas altas.",
+    "Comprobados también 320, 768, 900, 1024 y 1200px. Consentimiento legible y franja compacta en los anchos intermedios.",
+    "DOM de News idéntico al anterior, ancla de muestra existente y recursos públicos200 con hashes exactos.",
+    "Pasan ambos generadores --check y 12 pruebas focalizadas; el verificador de Claude pasa 169/169. Se actualizan las aserciones de colocación para el nuevo encargo."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede revisar la franja publicada. El alta del diario continúa por el flujo existente.",
+  "corrige": "WH-20261202-1152-formulario-newsletter-en-portada"
+}
