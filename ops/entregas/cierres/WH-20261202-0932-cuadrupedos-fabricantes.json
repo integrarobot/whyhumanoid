@@ -1,0 +1,55 @@
+{
+  "id": "WH-20261202-0932-cuadrupedos-fabricantes",
+  "tarea": "Incorporar cuadrúpedos a Other Robots y enlazar los modelos desde las fichas de sus fabricantes, empezando por Boston Dynamics y Unitree",
+  "origen": "Javier, petición en el chat de Codex del 2026-12-02 tras publicar el historial de noticias de las empresas",
+  "fecha": "2026-12-02T09:32:00+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex (investigación primaria, maestro, coordinación y verificación independiente) y Claude (implementación y publicación)",
+  "cambios": [
+    "Once altas Unitree: A1, AlienGo, Go1, B1, A2, A2-W, As2, As2-W, B2-W, Go2-W y B2-Ex. Spot, Stretch, B2 y Go2 se reutilizan sin duplicarlos. Se conserva Qmini como bípedo fuera de esta selección de cuadrúpedos.",
+    "Cada empresa lista modelos mediante un proveedor con rol manufacturer, un único related_page documentado a su ficha y los ID exactos de platforms. Nunca por nombre, por una lista de un integrador, por vínculo conceptual/announced, por destino sin resolver o por atribución ambigua. El modelo enlaza de vuelta por la misma cadena.",
+    "Boston Dynamics muestra Spot/Stretch y Unitree trece configuraciones; ANYbotics muestra su asociación previa con ANYmal X por aplicación coherente de la misma regla, sin modificar esos datos. Los tres historiales News permanecen idénticos.",
+    "Nueva sección separada de humanoides, acceso textual y recuento en cabecera, navegación por teclado y margen de ancla que deja visible el título. Texto público sin jerga de registros; versiones, ruedas, fuentes, requisitos y límites conservados.",
+    "Maestro: once modelos en A126:V136, proveedor Unitree en A22:N22 y relación en A72:I72; tres tablas ampliadas y 265 celdas escritas. Se conservan 124 modelos previos, incluidas las diez altas concurrentes de la sexta tanda. Lectura completa de seis pestañas idéntica al candidato. Totales: 135 modelos, 21 proveedores, 71 relaciones, 23 casos, siete familias y cuatro escenarios.",
+    "Disponibilidades nuevas nulas: una página accesible no acredita existencias, plazos ni descatalogación. B2-Ex conserva el alcance de declaración del fabricante sin acreditar ATEX/IECEx o idoneidad para cualquier zona; As2-W omite alcance con carga por discrepancia entre cabecera y tabla.",
+    "Sin nueva arquitectura, categoría, importación D1, despliegue Worker, precio, acceso o automatización. La web y las interfaces HTTP/MCP sirven la misma instantánea pública existente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Boston Dynamics: otros robots",
+      "url": "https://whyhumanoid.com/companies/boston-dynamics/#other-robots-from-this-maker"
+    },
+    {
+      "etiqueta": "Unitree: otros robots",
+      "url": "https://whyhumanoid.com/companies/unitree/#other-robots-from-this-maker"
+    },
+    {
+      "etiqueta": "ANYbotics: asociación ya revisada",
+      "url": "https://whyhumanoid.com/companies/anybotics/#other-robots-from-this-maker"
+    },
+    {
+      "etiqueta": "Modelos de Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/models/"
+    },
+    {
+      "etiqueta": "Implementación publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/417"
+    }
+  ],
+  "despliegue": [
+    "PR417 cabeza aceptada 5786173f59a98350d1f40b866ea762c81fe1e3cc y CI46840128992 correcta en su primer intento; fusión normal 8d0ef39dd60ba7aff5eedd65b6382b32ed75d28f.",
+    "Pages46841056678 del primer commit queda sustituido por trabajo concurrente; su descendiente 4c4fdd5f024f4cee033e086dc320fcdada6f08e7 conserva exactamente los 31 archivos aceptados y Pages46841358254 termina correctamente en su primer intento.",
+    "CI de main46841056947 correcta en su primer intento; producción comprobada sobre el despliegue descendiente que conserva los 31 archivos funcionales idénticos."
+  ],
+  "verificaciones": [
+    "Quince páginas oficiales archivadas con URL final, respuesta 200 y SHA-256; fuentes y localizadores por modelo. Exportación pública idéntica a la lectura nativa: content SHA-256 33193e1d977de60ded8c365a202934ccf0e8ff4b70f3bf54a8e1f7e97a9825a2; archivo c336479dc470e214e86a5e879cd6c5f501f5a3e496cb06f8fa947c3f9e404a5a.",
+    "Valores, formatos, enlaces oficiales propios, tablas y desplegables published/unverified/internal revisados. CUA no inicia; copia XLSX importada y renderizada sin reescribir datos, con ajuste exclusivo de alturas nuevas y confirmación de dimensiones nativas. No se afirma inspección autenticada de Google Sheets.",
+    "31 archivos autorizados del PR idénticos al candidato probado. Pasan 1742 controles de contenido/identidad/fuentes/conservación en 138 páginas, 42 pruebas y 203 controles locales de Chromium a 390/1440 con/sin JavaScript. Generadores, guardias pública y CSP correctos.",
+    "Producción: 245 controles correctos en diecinueve páginas y la instantánea del atlas. Tres empresas, dieciséis modelos, once altas, fuentes y límites, enlaces recíprocos y tres historiales News conservados.",
+    "Producción: 203 controles reales de Chromium correctos a 390/1440 con/sin JavaScript, teclado, acceso de cabecera, ancla visible y recorridos de ida/vuelta. Capturas móviles públicas inspeccionadas; móvil emulado, sin ensayo en teléfono físico.",
+    "18 controles HTTP/SDK oficial MCP correctos, incluida igualdad íntegra de web, API y MCP para los 135 modelos y las seis colecciones. Contratos heredados y rechazo de credenciales sintéticas inválidas conservados."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener los modelos y sus asociaciones revisadas en el maestro y regenerar las fichas en el flujo de publicación existente. Nuevos fabricantes requieren evidencia y relación explícita; no se mantiene una segunda lista manual en la página de empresa."
+}
