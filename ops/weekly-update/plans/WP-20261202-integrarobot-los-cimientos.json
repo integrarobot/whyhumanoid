@@ -1,0 +1,659 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261202-integrarobot-los-cimientos",
+  "created_at": "2026-12-02T13:45:00Z",
+  "created_by": "claude/opus-5.5 (weekly run of 2026-12-02)",
+  "note": "Phase 1 of the 2026-12-02 edition (news section only). Seven operations in free tabs (Software, Other Robots, Humanoids), so no private payload. Software rows 5, 13 and 23 are free entry slots of the first block (vacated when the simulators moved to their own tab); Other Robots A77:C79 are free list slots. Deployments rows 232 and 233 (items 16 and 17) were already written to the workbook on 2026-12-02 outside this plan and are not yet published.",
+  "basis": {
+    "workbook_modified_time": "2026-12-02T12:33:51.070Z"
+  },
+  "editions": [
+    {
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+      "title": "Los cimientos sobre los que se está construyendo la robótica humanoide",
+      "published": "2026-12-02",
+      "section": "Más noticias sobre Inteligencia Artificial y robótica",
+      "item_count": 18
+    }
+  ],
+  "items": [
+    {
+      "item_id": "aa-robotics-sim",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 1,
+      "title": "Artificial Analysis: AA-Robotics-Sim",
+      "link": "https://artificialanalysis.ai/articles/aa-robotics-sim",
+      "new_information": "Benchmark in which language models control a simulated Unitree G1 across ten tasks (NVIDIA Isaac Sim); GPT-6.2 Astra leads with 71.0 and 61 of 100 full successes; every model solves navigation and none completes the laundry task. Simulation results, not physical-robot performance.",
+      "outcome": "already_incorporated",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "Benchmarks row 27 (bm-aa-robotics-sim) and its Benchmark Results rows"
+      },
+      "reason": "Benchmarks row 27 and its Benchmark Results rows already hold this research preview, including GPT-6.2 Astra at 71.0/100 with 61/100 full successes; published with the /benchmarks/aa-robotics-sim/ profile (2026-11-30). Nothing new to write."
+    },
+    {
+      "item_id": "proception-pro-0",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 2,
+      "title": "Proception: Pro-0",
+      "link": "https://www.proception.ai/research/pro-0",
+      "new_information": "Pro-0, a dexterous manipulation policy trained on 750 human demonstrations (tactile glove and wrist camera) and no robot demonstrations; 81.7% full success across three tasks, 20 trials each, reported by Proception (CoRL 2026; page dated 2026-11-10).",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Proception (hands and gloves) is Other Robots row 60; Pro-0 absent from Software"
+      }
+    },
+    {
+      "item_id": "xpeng-iron-turing",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 3,
+      "title": "XPENG: Turing Physical AI Architecture and IRON",
+      "link": "https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174",
+      "new_information": "XPENG release of 2026-11-25: Turing Physical AI Architecture (VLA 3.0: System 0 body control, System 1 on VLA 2.0, System 2 vision-language task planning with an Agent Runtime state machine); IRON described with 76 DoF, more than 1,500 tactile sensing points over more than 80% of key body areas and three Turing AI chips; store-assistant training in XPENG stores from Q1 2027 and official public release targeted for Q2 2027 (company targets).",
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 106 (Next-Gen IRON, 2025), still stating the AI Day 2025 production target; the Q1/Q2 2027 targets from this same release are already Deployments row 208 (published)"
+      }
+    },
+    {
+      "item_id": "samsung-humanoid-ces-2027",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 4,
+      "title": "Samsung: first in-house humanoid at CES 2027 (report)",
+      "link": "https://biz.chosun.com/en/en-it/2026/11/24/K5Y3J6CFYFBGHC4X6L4VJ7BNK4",
+      "new_information": "ChosunBiz reports (2026-11-24) that Samsung plans to unveil its first internally developed humanoid at CES 2027, with hands of 20 motors each.",
+      "outcome": "pending_verification",
+      "ops": [],
+      "entity": {
+        "exists": false,
+        "where": "Samsung appears only as an investor (Humanoids rows 2, 72, 119 and 123); no Samsung humanoid row"
+      },
+      "reason": "Secondary report only: no Samsung announcement, model name or specifications. Needs Samsung's own announcement or the CES 2027 unveiling before a Humanoids row."
+    },
+    {
+      "item_id": "ubtech-walker-s3",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 5,
+      "title": "UBTECH: Walker S3 preview",
+      "link": "https://x.com/UBTECHRobotics/status/2127055351891759342",
+      "new_information": "UBTECH previews a new generation of its Walker S3 industrial humanoid (lighter, faster, stronger) without figures; it unveiled Walker S3 on 2026-11-29 with a launch video on X.",
+      "outcome": "pending_verification",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "UBTECH: Humanoids rows 93 (Walker S1), 145 (Walker S2), 222 (Walker X) and 223 (Cruzr 1S); Walker S3 absent"
+      },
+      "reason": "The linked post has no specifications. The launch figures found (174 cm, 59.3 kg, 51 DoF, 2,070 TOPS, dual battery with 30-second hot swap, up to eight hours per session) come from secondary reports compiling company claims (Humanoids Daily, Pandaily, 2026-11-29); no official UBTECH product page, release or specification sheet was found from this run. A Walker S3 row needs one, to the standard of rows 145, 222 and 223."
+    },
+    {
+      "item_id": "verne-ardan",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 6,
+      "title": "Verne Robotics: Ardan",
+      "link": "https://vernerobotics.com/ardan",
+      "new_information": "Verne Robotics launched Ardan (2026-11-30, AWS re:Invent): a two-arm, deliberately non-humanoid work robot trained from demonstrations recorded with its Skill Capture Suit and handheld grippers; customer delivery expected in 2027 under a subscription; Delphon is piloting Verne robots (company release).",
+      "outcome": "planned",
+      "ops": [
+        "op-003"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Verne Robotics and Ardan absent; Verne V0.5 (open-weight model named in the release) is not part of this item"
+      }
+    },
+    {
+      "item_id": "softbank-rai-institute",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 7,
+      "title": "SoftBank: acquisition of the Robotics and AI Institute",
+      "link": "https://www.therobotreport.com/softbank-acquires-marc-raiberts-robotics-and-ai-institute/",
+      "new_information": "SoftBank completed its acquisition of Marc Raibert's Robotics and AI Institute from Hyundai Motor Group (The Robot Report); terms not disclosed.",
+      "outcome": "out_of_scope",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "SoftBank: Investment row 162 and investor mentions in Humanoids; RAI Institute absent"
+      },
+      "reason": "Ownership change of a research institute, with no robot product, deployment or humanoid maker; the catalogue does not record the ownership of research institutes, and the Investment row of a listed company is not updated from deal news. The completion article was not retrieved from this run; The Robot Report of 2026-09-18 described an agreed deal under CFIUS review."
+    },
+    {
+      "item_id": "intelliprove",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 8,
+      "title": "IntelliProve: EUR 2.7M seed",
+      "link": "https://thenextweb.com/news/intelliprove-2-7m-seed-face-scan-humanoid-robots",
+      "new_information": "IntelliProve raised EUR 2.7M in seed funding (led by Miles Ahead) for camera-based vital-sign measurement and is pursuing humanoid integrations with unnamed robotics partners.",
+      "outcome": "out_of_scope",
+      "ops": [],
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      },
+      "reason": "Health-sensing software from face video; no robot product, component, named integration or deployment. Not retrieved from this run (out of scope by subject)."
+    },
+    {
+      "item_id": "qualia-funding",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 9,
+      "title": "Qualia: USD 9M",
+      "link": "https://x.com/Fabian13Kerj/status/2127309938662027460",
+      "new_information": "Qualia announces USD 9M for its robot-data understanding platform (founder post).",
+      "outcome": "already_incorporated",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "Software row 85 and its reviewed profile (Software H:W, row 151), published 2026-11-30 at /software/qualia/"
+      },
+      "reason": "The product is already in Software with a reviewed profile; the funding of a software provider is not a Software field. The post on X was not retrieved from this run."
+    },
+    {
+      "item_id": "tesla-emag",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 10,
+      "title": "Tesla: EMAG asset purchase filing",
+      "link": "https://www.finanznachrichten.de/nachrichten-2026-11/70243411-laufende-fusionskontrollverfahren-tesla-emag-gruppe-vermoegenserwerb-019.htm",
+      "new_information": "Tesla notified Germany's competition authority of a proposed purchase of assets of machine-tool maker EMAG (listed among pending merger-control proceedings).",
+      "outcome": "out_of_scope",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "Tesla: Investment row 2 and Humanoids row 88 (Optimus Gen 2); EMAG absent"
+      },
+      "reason": "A pending merger-control notification for an asset purchase, not a completed acquisition; EMAG makes production machinery, not a robot or a component product of the catalogue. Revisit only if a completed deal changes a catalogue field."
+    },
+    {
+      "item_id": "abstract",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 11,
+      "title": "Abstract: cloud inference for robot models",
+      "link": "https://x.com/quantbagel/status/2125650766438523377",
+      "new_information": "Abstract runs robot action models in the cloud behind one API (founder post: USD 2.5M from HF0, 30 ms round trip, eight robot models including pi0.5 and MolmoAct2).",
+      "outcome": "planned",
+      "ops": [
+        "op-004"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      }
+    },
+    {
+      "item_id": "lute",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 12,
+      "title": "Lute: USD 20M and Lute-0",
+      "link": "https://www.lute.one/news/seed",
+      "new_information": "Lute announced USD 20M across pre-seed and seed (2026-11-25) for Lute-0, a video-action model that uses wrist cameras, an instruction and touch; Lute reports results on par with or better than pi0.5 in an internal retail-task evaluation.",
+      "outcome": "planned",
+      "ops": [
+        "op-005"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      }
+    },
+    {
+      "item_id": "sunrise-robotics",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 13,
+      "title": "Sunrise Robotics: USD 40M Series A",
+      "link": "https://atomico.com/insights/our-investment-in-sunrise-robotics-building-intelligent-robots-for-the-factory-floor",
+      "new_information": "Sunrise Robotics (Ljubljana) announced a USD 40M Series A of equity and debt led by Atomico (2026-12-01) for AI-driven dual-arm robot cells for manufacturing.",
+      "outcome": "planned",
+      "ops": [
+        "op-006"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      }
+    },
+    {
+      "item_id": "terrafirma",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 14,
+      "title": "TerraFirma: USD 290M Series B",
+      "link": "https://x.com/TerraFirma_Inc/status/2127804347408933288",
+      "new_information": "TerraFirma raised a USD 290M Series B led by Felicis at a USD 2.9B valuation (company release, 2026-12-01) for semi-autonomous robotic heavy equipment for construction.",
+      "outcome": "planned",
+      "ops": [
+        "op-007"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      }
+    },
+    {
+      "item_id": "volvo-hexagon-aeon",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 15,
+      "title": "Volvo Cars and Hexagon: AEON",
+      "link": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+      "new_information": "Volvo Cars and Hexagon are training and validating AEON robots at Volvo's Ghent plant; a broader factory pilot is planned for the first half of 2027.",
+      "outcome": "already_incorporated",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "Deployments row 209 (Volvo Cars press release of 2026-11-26, operational_status testing); AEON is Humanoids row 42"
+      },
+      "reason": "Deployments row 209 holds this case from Volvo Cars' own release and was published in the 2026-12-01 snapshot. Nothing new to write."
+    },
+    {
+      "item_id": "neuromeka-saram-h",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 16,
+      "title": "Neuromeka: humanoid platform in a live-animal surgery trial",
+      "link": "https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live",
+      "new_information": "Neuromeka says its humanoid platform assisted a live-animal thyroidectomy trial led by Pusan National University Yangsan Hospital, preparing instruments on the surgeon's voice commands; an animal research trial, not surgery on a patient.",
+      "outcome": "already_incorporated",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "Deployments row 233 (Seoul Economic Daily, 2026-11-25; operational_status testing; verification_status media_reported); Neuromeka is Investment row 117; Aire has no Humanoids row"
+      },
+      "reason": "Deployments row 233 holds this trial. It was written to the workbook on 2026-12-02 outside this plan and is not yet on the site (the 2026-12-01 snapshot lacks it), so it goes out with the next Deployments publication."
+    },
+    {
+      "item_id": "pia-siemens-ibot",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 17,
+      "title": "PIA Automation and Siemens: AGIBOT I-Bot 2.0",
+      "link": "https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/",
+      "new_information": "PIA Automation and Siemens are testing AGIBOT's I-Bot 2.0 at Siemens' Amberg plant, feeding parts into a relay production line (proof of concept).",
+      "outcome": "already_incorporated",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "Deployments row 232 (PIA Automation, 2026-11-26; operational_status pilot; verification_status vendor_reported); PIA Automation is Integrators row 30 with its capability and project rows; AGIBOT is Humanoids row 5"
+      },
+      "reason": "Deployments row 232 holds this proof of concept and the integrator profile is already published (2026-12-01). The Deployments row was written to the workbook on 2026-12-02 outside this plan and is not yet on the site, so it goes out with the next Deployments publication."
+    },
+    {
+      "item_id": "neura-gym-aragon",
+      "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
+      "order": 18,
+      "title": "NEURA Robotics: NEURA Gym Aragon",
+      "link": "https://neura-robotics.com/neura-robotics-aragon-government-costa-group-physical-ai/",
+      "new_information": "NEURA Robotics signed a memorandum with the Government of Aragon and Grupo Costa for a robot-training hub and Physical AI testing zone, targeted to open in mid-2027.",
+      "outcome": "out_of_scope",
+      "ops": [],
+      "entity": {
+        "exists": true,
+        "where": "NEURA is Humanoids row 60; no NEURA Gym in any tab"
+      },
+      "reason": "A memorandum for a future training and testing facility: no robot operating, no customer deployment, no product and no dataset. Under existing criteria a memorandum is not a Deployments record. NEURA's page was not retrieved from this run; the item text was used."
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "proception-pro-0",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 5,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Pro-0 (Proception)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.proception.ai/research/pro-0"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Pro-0 (Proception)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.proception.ai/research/pro-0"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Pro-0 (Proception): dexterous manipulation policy (diffusion transformer on frozen DINOv2 features, wrist-camera RGB input only) trained on 750 human demonstrations collected with a tactile glove and wrist camera, with no robot demonstrations. On a 7-DoF arm with Proception's 22-DoF tendon-driven ProHand it reports 81.7% full success over three tasks (20 trials each, objects placed over a 40 x 40 cm area). Results reported by Proception (CoRL 2026; page dated 2026-11-10); code and weights not stated."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.proception.ai/research/pro-0",
+          "publisher": "Proception",
+          "published": "2026-11-10",
+          "reviewed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "xpeng-iron-turing",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 106,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Next-Gen IRON"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "Lab",
+            "value": "Xpeng"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "Not on sale; large-scale production targeted by end of 2026, first deployments in commercial service scenarios (XPENG AI Day 2025)",
+          "proposed": "Not on sale; XPENG's 2026-11-25 release targets IRON's official public release for Q2 2027, with store-assistant training in XPENG retail stores from Q1 2027 (company targets, not operation). Earlier target (XPENG AI Day 2025): large-scale production by end of 2026, first deployments in commercial service scenarios"
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON height/weight (press citing 178/70 refers to gen 1). Some press quotes 2,250 TOPS vs official 3,000 TOPS effective",
+          "proposed": "First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON height/weight (press citing 178/70 refers to gen 1). Some press quotes 2,250 TOPS vs official 3,000 TOPS effective. XPENG's 2026-11-25 release describes IRON with 76 DoF, more than 1,500 tactile sensing points over more than 80% of key body areas and three Turing AI chips, and introduces its Turing Physical AI Architecture (VLA 3.0); it does not say how this IRON relates to the 82-DoF Next-Gen IRON of AI Day 2025, so this row keeps the 2025 figures"
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://www.pxing.com/en/index\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability | https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7 ; https://www.xpeng.com/technology/ai_robot_iron\n2026-11-19 | Corrected: row converted to Next-Gen IRON (2025): Robot Iron → Next-Gen IRON; Release 2024 → 2025-11-05; Height 178 → Not published; Weight 70 → Not published; Voice Not disclosed → official description; \"Next-Gen IRON (2025):\" prefixes removed; gen-1 data moved to Buyer checks | https://www.xpeng.com/technology/ai_robot_iron ; https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7",
+          "proposed": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://www.pxing.com/en/index\n2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability | https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7 ; https://www.xpeng.com/technology/ai_robot_iron\n2026-11-19 | Corrected: row converted to Next-Gen IRON (2025): Robot Iron → Next-Gen IRON; Release 2024 → 2025-11-05; Height 178 → Not published; Weight 70 → Not published; Voice Not disclosed → official description; \"Next-Gen IRON (2025):\" prefixes removed; gen-1 data moved to Buyer checks | https://www.xpeng.com/technology/ai_robot_iron ; https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7\n2026-12-02 | Updated: Price / availability, Buyer checks (2026-11-25 release: public-release and store-training targets; its 76-DoF and tactile figures noted, not transferred to the 2025 row) | https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174",
+          "publisher": "XPENG",
+          "published": "2026-11-25",
+          "reviewed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "verne-ardan",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 77,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Ardan (Verne Robotics)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://vernerobotics.com/ardan"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Ardan (Verne Robotics)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://vernerobotics.com/ardan"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Ardan (Verne Robotics): general-purpose work robot with two arms and a deliberately non-humanoid design (shown assembling an electrical panel), trained from demonstrations recorded with Verne's Skill Capture Suit and handheld grippers; Verne says the underlying model was trained on more than 2 million physical episodes. Delivery to customer sites expected in 2027 under a subscription bundling hardware, service and software; Delphon is piloting Verne robots. Company claims (launch release, 2026-11-30)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vernerobotics.com/ardan",
+          "publisher": "Verne Robotics",
+          "published": "undated",
+          "reviewed": "2026-12-02"
+        },
+        {
+          "url": "https://www.roboticstomorrow.com/news/2026/11/30/verne-robotics-introduces-ardan-the-robot-youll-want-to-hug-pairing-approachable-design-with-frontier-physical-ai/27450/",
+          "publisher": "Verne Robotics (release via Robotics Tomorrow)",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "abstract",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 13,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Abstract"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://abstract.inc/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Abstract"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://abstract.inc/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Abstract: inference platform with one API key for robot action models and open LLMs, run on its own GPU clusters. It lists eight robot action models, including pi0.5, MolmoAct2, Isaac 0.5 and Verne V0.5, and rents H100 to GB300 GPUs from USD 2.49 an hour (website reviewed 2026-12-02). The site gives no latency figure; the 30 ms round trip in the founder's announcement is a provider claim."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://abstract.inc/",
+          "publisher": "Abstract",
+          "published": "undated",
+          "reviewed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "lute",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 23,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Lute-0 (Lute)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.lute.one/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Lute-0 (Lute)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.lute.one/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Lute-0 (Lute): tactile video-action model that takes wrist-camera views, an instruction and touch from Lute's elastomer-based sensors and predicts eight future frames and the next 32 steps of robot motion. Lute reports results on par with or better than pi0.5 on retail tasks in an internal evaluation (trial counts not given); availability of the model not stated. Lute (San Mateo and Warsaw) announced USD 20M across pre-seed and seed on 2026-11-25 (seed co-led by OTB Ventures and FORWARD.one)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lute.one/news/seed",
+          "publisher": "Lute",
+          "published": "2026-11-25",
+          "reviewed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "sunrise-robotics",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 78,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Sunrise Robotics"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://sunriserobotics.co/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Sunrise Robotics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://sunriserobotics.co/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Sunrise Robotics: Ljubljana (Slovenia) company building AI-driven dual-arm robot cells for manufacturing, on ABB GoFa cobot arms with built-in perception and radar-based safety (ABB customer story). It says its cells have run in customer electronics production for 18 months, one cell handling more than 1,000 parts a day, and that it works with unnamed customers in machine building, automotive and defence. USD 40M Series A of equity and debt led by Atomico (2026-12-01)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe",
+          "publisher": "Heliad (investor release)",
+          "published": "2026-12-01",
+          "reviewed": "2026-12-02"
+        },
+        {
+          "url": "https://www.abb.com/global/en/news/137152/cstmr-sunrise-robotics-accelerates-automation-with-ai-powered-gofa-cobot-cells",
+          "publisher": "ABB",
+          "published": "undated (2026)",
+          "reviewed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "terrafirma",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 79,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "TerraFirma"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.terrafirma.inc/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "TerraFirma"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.terrafirma.inc/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "TerraFirma: Austin (Texas) company operating semi-autonomous robotic heavy equipment for construction (excavators, bulldozers, wheel loaders). Automation handles repetitive digging and compaction while a remote pilot at its Mission Control supervises three to four machines and takes direct control when needed. Company figures: 80 machines and more than 16 projects on three continents. USD 290M Series B led by Felicis at a USD 2.9B valuation (company release, 2026-12-01)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261201217174/en/TerraFirma-Raises-$290-Million-Series-B-Led-by-Felicis-to-Grow-Its-Robotic-Construction-Operations",
+          "publisher": "TerraFirma (Business Wire)",
+          "published": "2026-12-01",
+          "reviewed": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

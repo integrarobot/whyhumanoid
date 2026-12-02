@@ -32,6 +32,26 @@
       "outcome": "incorporated: Humanoids iX (public id 216), published and imported 2026-11-27 (PR 222, import run 46018804182)",
       "needs": "transaction verification not performed: no official funding announcement or filing reviewed. A limitation of the evidence, not a sign that no company source exists (Bloomberg quotes chairman and co-founder Wang Kai)",
       "rechecked": "2026-11-27: official product page names iX (Codex, rendered); official news page has no funding announcement; 2026-11-30: official news page (Codex, Chrome) still lists CNC 2026-11-23, Hangcha 2026-11-06 and i7 Pro 2026-10-23 as latest, no funding announcement; a narrow search of the maker and Ant Group found no new official announcement, which does not prove none exists"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+      "item": "Samsung: first in-house humanoid planned for CES 2027 (ChosunBiz report, 2026-11-24)",
+      "source": "https://biz.chosun.com/en/en-it/2026/11/24/K5Y3J6CFYFBGHC4X6L4VJ7BNK4",
+      "source_date": "2026-11-24",
+      "found": "2026-12-02",
+      "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
+      "outcome": "pending_verification",
+      "needs": "Samsung announcement or the CES 2027 unveiling, with model name and specifications, before a Humanoids row"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+      "item": "UBTECH Walker S3: unveiled 2026-11-29; the newsletter links a preview post without figures",
+      "source": "https://x.com/UBTECHRobotics/status/2127055351891759342",
+      "source_date": "2026-11-29",
+      "found": "2026-12-02",
+      "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
+      "outcome": "pending_verification",
+      "needs": "an official UBTECH product page, release or specification sheet for the launch figures (174 cm, 59.3 kg, 51 DoF, 2,070 TOPS, 30-second hot swap, up to eight hours per session), found so far only in secondary reports"
     }
   ],
   "runs": [
@@ -160,6 +180,17 @@
       "result": "no_news",
       "file": "ops/weekly-update/runs/2026-11-30-control.json",
       "close": "WH-20261130-0625-control-newsletter-30-11"
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "scheduled",
+      "subject": "Edition of 2026-12-02, news section only: plan of 7 operations (Software, Other Robots, Humanoids) for Codex",
+      "editions": [
+        "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta"
+      ],
+      "result": "awaiting_write",
+      "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
+      "file": "ops/weekly-update/runs/2026-12-02.json"
     }
   ],
   "handoffs": [
@@ -510,6 +541,21 @@
         "verified": "MCP catalogue: Humanoids iX (Simplexity Robotics) with the 32 written values including the corrected funding, search finds it (robot 216, tags China, Wheeled); Walker S1 Valuation 23,815,219,952.60; Deployments 207 and Components 51 unchanged",
         "codex_verification": "Codex, 2026-11-27: live public JSON, CSV, manifest and projection byte-identical to the reviewed head; robot, company and investment pages 200 with the Bloomberg and Wang Kai attribution; MCP record 216 exact; 6,815 of 6,816 Humanoids values equal the static JSON, the one difference an allowed live market value (Tesla Optimus Gen 2 Valuation, GOOGLEFINANCE)"
       }
+    },
+    {
+      "plan_id": "WP-20261202-integrarobot-los-cimientos",
+      "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
+      "editions": [
+        "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta"
+      ],
+      "status": "awaiting_write",
+      "operations": 7,
+      "cells": 21,
+      "private_cells": 0,
+      "public_plan_sha256": "06c59ca52fc92569394db5314757456f39c520ca1c2de4b29a827f32769178dd",
+      "private_payload": null,
+      "basis": "workbook modified 2026-12-02T12:33:51.070Z; preflight 21 cells, 0 conflicts",
+      "notes_for_phase_3": "Deployments rows 232 and 233 (items 16 and 17) were written on 2026-12-02 outside this plan and are not yet published; account for their writer before bundling them. Software slots 5, 13 and 23 are in the first block (group null)."
     }
   ]
 }
