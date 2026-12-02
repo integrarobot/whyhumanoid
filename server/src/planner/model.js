@@ -86,7 +86,7 @@ export const KINDS = Object.freeze({
     fields: [T('title', 'Assumption', { required: true }), T('value', 'Value'), T('unit', 'Unit'), S('basis', 'Basis', BASIS), T('source', 'Source'), { id: 'date', label: 'Date', kind: 'date' }, P('notes', 'Notes')],
   },
   scenario: {
-    label: 'Economic scenario', statusOptions: opts([['draft', 'Draft'], ['reviewed', 'Reviewed by us']]), defaultStatus: 'draft',
+    label: 'Economic scenario', statusOptions: opts([['draft', 'Draft'], ['reviewed', 'Reviewed by your team']]), defaultStatus: 'draft',
     fields: [T('title', 'Scenario name', { required: true }), P('notes', 'Notes'), { id: 'economics', label: 'Scenario inputs', kind: 'economics' }],
   },
   pilot: {

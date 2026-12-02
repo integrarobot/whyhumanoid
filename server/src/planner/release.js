@@ -283,7 +283,7 @@ const RECORDS = (content) => [
   ...(content.preparation ?? []).map((d, i) => ({ key: `prep:${i}`, kind: 'action', data: { title: d.title, ...(d.details ? { details: d.details } : {}), priority: 'high' }, status: 'todo' })),
   ...(content.actions ?? []).map(({ due_on: due, ...d }, i) => ({ key: `act:${i}`, kind: 'action', data: d, status: 'todo', due })),
   ...(content.milestones ?? []).map(({ due_on: due, ...d }, i) => ({ key: `ms:${i}`, kind: 'milestone', data: d, status: 'planned', due })),
-  ...(content.economics?.scenario ? [{ key: 'econ', kind: 'scenario', status: 'reviewed', data: { title: 'Scenario from the professional diagnosis', ...(content.economics.notes ? { notes: content.economics.notes } : {}), economics: content.economics.scenario } }] : []),
+  ...(content.economics?.scenario ? [{ key: 'econ', kind: 'scenario', status: 'draft', data: { title: 'Scenario from the professional diagnosis', ...(content.economics.notes ? { notes: content.economics.notes } : {}), economics: content.economics.scenario } }] : []),
   ...(content.pilot ? [{ key: 'pilot', kind: 'pilot', data: content.pilot, status: 'draft', single: true }] : []),
   { key: 'decision', kind: 'decision', status: 'decided', data: { title: `Diagnostic delivered: ${RECOMMENDATIONS.find(([k]) => k === content.recommendation)?.[1] ?? content.recommendation}`, rationale: content.recommendation_rationale, decided_by: 'Why Humanoid? analyst' } },
 ];

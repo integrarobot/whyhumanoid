@@ -1,0 +1,183 @@
+// Real-browser check of the Deployment Planner in the subscriber app (2 Dec 2026), against a local server: the real app
+// (server/public), the real API (server/src/app.js) on Node's SQLite, synthetic data, a memory mailer and a synthetic
+// Stripe test-mode purchase and delivery. Nothing leaves this machine.
+//   node tools/verify-planner.mjs [--shots <dir>]
+// Checks: sign-in, list and case views at 320, 390 and 1280 px without page overflow; status changes in list and board
+// persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
+// conflict between two windows is shown and nothing is overwritten; a delayed save of one case never lands in another
+// case after navigating; locked parts of a free case; no script errors.
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const { setup, sendWebhook, operatorSignIn, T0 } = await import('../server/test/helpers.js');
+const { FIXTURES, deliveredCase, ownerWithCase } = await import('../server/test/planner-fixtures.js');
+const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
+const shots = arg('--shots');
+if (shots) mkdirSync(shots, { recursive: true });
+
+const ctx = await setup();
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url, base);
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  if (url.pathname.startsWith('/v1/')) {
+    const r = await ctx.app(new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) }));
+    res.writeHead(r.status, { ...Object.fromEntries([...r.headers].filter(([k]) => k !== 'set-cookie')), ...(r.headers.getSetCookie().length ? { 'set-cookie': r.headers.getSetCookie() } : {}) });
+    res.end(Buffer.from(await r.arrayBuffer()));
+    return;
+  }
+  const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+  if (!['index.html', 'premium.js'].includes(file)) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type': file.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' });
+  res.end(readFileSync(`${root}server/public/${file}`));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+// localhost (not 127.0.0.1) so the browser keeps the session cookie on plain http.
+const base = `http://localhost:${server.address().port}`;
+ctx.config.allowedOrigins.push(base);
+ctx.config.appUrl = `${base}/`;
+
+// Seed: a delivered case and a second, free case for the same owner; a free-only owner.
+const A = await deliveredCase(ctx, 'owner@example.com', FIXTURES.agriculture, { sendWebhook, T0, operatorSignIn });
+const bMade = await (await ctx.call('POST', '/v1/planner/cases', { token: A.session, body: { name: 'Second independent project', objective: 'Untouched objective' } })).json();
+const B = bMade.case.id;
+const free = await ownerWithCase(ctx, 'free@example.com', FIXTURES.noRobots);
+const apiCase = async (id, token = A.session) => (await ctx.call('GET', `/v1/planner/cases/${id}`, { token })).json();
+
+const results = [];
+const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
+const browser = await chromium.launch();
+const errors = [];
+async function signedIn(email, viewport) {
+  const context = await browser.newContext({ viewport });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(`${email}: ${e.message}`));
+  await ctx.app(new Request(`${base}/v1/auth/magic-link`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ email }) }));
+  const token = /#login=(\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];
+  await page.goto(`${base}/#login=${token}`);
+  await page.focus('#confirm-login-btn');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.getElementById('who') && !document.getElementById('who').hidden);
+  return page;
+}
+const go = async (page, hash) => { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForFunction(() => !document.getElementById('db-panel').hasAttribute('aria-busy')); await page.waitForTimeout(250); };
+const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+try {
+  const page = await signedIn('owner@example.com', { width: 1280, height: 900 });
+  await go(page, '#planner');
+  check((await page.locator('.pl-cases > li').count()) === 2, 'the case list shows both cases');
+  // List and board share one record; a status change persists across a reload.
+  await go(page, `#planner/${A.caseId}/plan`);
+  const first = page.locator('select[data-move]').first();
+  const firstId = await first.getAttribute('data-move');
+  await first.selectOption('blocked');
+  await page.waitForFunction(() => /saved/.test(document.getElementById('pl-save')?.textContent || ''));
+  await page.reload();
+  await page.waitForSelector(`select[data-move="${firstId}"]`);
+  check((await page.locator(`select[data-move="${firstId}"]`).inputValue()) === 'blocked', 'a status change persists across a reload');
+  await page.click('.pl-vw[data-view="board"]');
+  check((await page.locator('#col-blocked + ul .pl-card').count()) === 1, 'the board shows the same record as blocked');
+  await page.click('.pl-vw[data-view="list"]');
+  await page.check('input[name="blocked"]');
+  await page.waitForTimeout(200);
+  check((await page.locator('.pl-table tbody tr').count()) === 1, 'the blocked filter');
+  await page.uncheck('input[name="blocked"]');
+  await page.waitForTimeout(200);
+  // Keyboard only: add an action, edit it in the dialog, Escape returns focus to the record.
+  await page.focus('form[data-add="action"] input[name="title"]');
+  await page.keyboard.type('Keyboard added action');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('dialog.pl-dlg[open]');
+  check(await page.evaluate(() => document.activeElement?.name === 'title'), 'the editor opens with focus on the title');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type(' Details typed with the keyboard.');
+  await page.waitForFunction(() => /saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => document.activeElement?.classList.contains('pl-title') && /Keyboard added action/.test(document.activeElement.textContent)), 'Escape returns focus to the record');
+  const saved = (await apiCase(A.caseId)).items.find((i) => i.data.title === 'Keyboard added action');
+  check(saved?.data.details === 'Details typed with the keyboard.', 'the dialog edit is stored');
+  // The overview and the history include the new action at once, without a reload.
+  const open = (await apiCase(A.caseId)).overview.actions.open;
+  await go(page, `#planner/${A.caseId}`);
+  check(await page.evaluate((n) => [...document.querySelectorAll('.pl-figs-grid > div')].some((d) => d.querySelector('.lbl')?.textContent === 'Open actions' && d.querySelector('b')?.textContent === String(n)), open), `the overview shows ${open} open actions without a reload`);
+  check(/Action added: Keyboard added action/.test(await page.textContent('#db-panel')), 'recent changes include the new action');
+  await go(page, `#planner/${A.caseId}/history`);
+  check(/Action added: Keyboard added action/.test(await page.textContent('.pl-hist')), 'the history includes the new action');
+
+  // A delayed save of case A, then navigation to case B: B is never written; A gets both edits.
+  await go(page, `#planner/${A.caseId}`);
+  let release;
+  const held = new Promise((r) => { release = r; });
+  let heldOnce = false;
+  await page.route(`**/v1/planner/cases/${A.caseId}`, async (route) => {
+    if (route.request().method() === 'POST' && !heldOnce) { heldOnce = true; await held; }
+    await route.continue();
+  });
+  await page.fill('#pl-name', 'Renamed case A');
+  await page.waitForTimeout(1000); // the rename is sent and held
+  await page.fill('#pl-obj', 'Objective typed while the rename was pending');
+  await page.evaluate((h) => { location.hash = h; }, `#planner/${B}`);
+  await page.waitForTimeout(400);
+  release();
+  await page.waitForFunction((id) => location.hash.includes(id) && document.getElementById('db-title')?.textContent === 'Second independent project', B);
+  await page.unroute(`**/v1/planner/cases/${A.caseId}`);
+  const a = await apiCase(A.caseId), b = await apiCase(B);
+  check(a.case.name === 'Renamed case A' && a.case.objective === 'Objective typed while the rename was pending', 'case A keeps both edits made before leaving it');
+  check(b.case.name === 'Second independent project' && b.case.objective === 'Untouched objective', 'case B is untouched by a late save of case A');
+  check(!b.history.some((e) => e.kind === 'case_renamed'), 'case B has no rename in its history');
+
+  // Two windows on the same case: the second save is refused, shown, and the first value stays.
+  const other = await page.context().newPage();
+  other.on('pageerror', (e) => errors.push(`second window: ${e.message}`));
+  await other.goto(`${base}/#planner/${A.caseId}/context`);
+  await other.waitForSelector('#q-city');
+  await go(page, `#planner/${A.caseId}/context`);
+  await other.fill('#q-city', 'Second window town');
+  await other.waitForFunction(() => /saved/.test(document.getElementById('pl-save')?.textContent || ''));
+  await page.fill('#q-site', 'First window edit');
+  await page.waitForSelector('#pl-conflict');
+  check((await apiCase(A.caseId)).case.context.city === 'Second window town', 'a stale window never overwrites a newer change');
+  await page.click('#pl-reload');
+  await page.waitForTimeout(500);
+  check((await page.inputValue('#q-city')) === 'Second window town', 'loading the latest version shows the newer value');
+  await other.close();
+
+  // Every tab at three widths without page overflow; screenshots on request.
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 860 });
+    for (const tab of ['', '/context', '/tasks', '/requirements', '/diagnostic', '/plan', '/options', '/pilot', '/history', '/export']) {
+      await go(page, `#planner/${A.caseId}${tab}`);
+      check((await overflow(page)) <= 0, `no page overflow at ${width}px on ${tab || '/overview'}`);
+      if (shots && ['', '/plan'].includes(tab)) await page.screenshot({ path: `${shots}/planner-${width}${tab.replace('/', '-') || '-overview'}.png`, fullPage: true });
+    }
+    await go(page, `#planner/${A.caseId}/plan`);
+    await page.click('.pl-vw[data-view="board"]');
+    check((await overflow(page)) <= 0, `no page overflow at ${width}px on the board`);
+    await page.click('.pl-vw[data-view="list"]');
+  }
+
+  // A free case: the plan explains how it opens; the context and the diagnostic request work.
+  const freePage = await signedIn('free@example.com', { width: 390, height: 860 });
+  await go(freePage, `#planner/${free.caseId}/plan`);
+  check(/Opens with the Robot integration diagnostic/.test(await freePage.textContent('#db-panel')), 'plan management is explained before the diagnostic');
+  await go(freePage, `#planner/${free.caseId}/diagnostic`);
+  await freePage.click('#pl-diag-start');
+  await freePage.waitForSelector('#pl-diag-submit, .notice.error');
+  check(/What will be sent/.test(await freePage.textContent('#db-panel')), 'the diagnostic shows what will be sent from the case');
+  check((await overflow(freePage)) <= 0, 'no overflow on the free diagnostic at 390px');
+} finally {
+  await browser.close();
+  server.close();
+}
+check(errors.length === 0, `no script errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+const failed = results.filter(([ok]) => !ok);
+console.log(`Planner browser check: ${results.length - failed.length}/${results.length} passed.`);
+process.exit(failed.length ? 1 : 0);

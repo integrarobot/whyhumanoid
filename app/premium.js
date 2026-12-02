@@ -746,8 +746,9 @@
     viewToken += 1;
     // Leaving a questionnaire never loses typing: the unsaved answers captured at the last keystroke are sent now.
     flushDraft();
-    plFlush();
     if (plDlg?.open) plCloseDlg(true);
+    // Every pending Planner change lands in its own case before another view (or case) is drawn.
+    await plFlush();
     const r = parseHash() || { view: 'dataset', id: 'deployments' };
     renderAccess();
     if (r.view === 'robot') await showRobot(r.id);
@@ -1385,7 +1386,13 @@
   // only renders it. Every change is saved as you go with the case revision it was made against; a change made elsewhere
   // first stops the save and asks for a reload (nothing is overwritten silently). Nothing of a case is kept in the
   // browser's storage. #planner, #planner/<case>[/<tab>], #planner/<case>/print; operators: #ops/planner/<order>.
-  const PL = { model: null, view: null, id: null, queue: Promise.resolve(), conflict: false, timers: new Map(), planView: 'list', filters: { status: '', overdue: false, blocked: false, q: '' }, open: null };
+  const PL = { model: null, view: null, id: null, timers: new Map(), planView: 'list', filters: { status: '', overdue: false, blocked: false, q: '' }, open: null };
+  // Save state per case: its own write queue, the revision its last write returned, a conflict flag and a failed write
+  // kept for retry. Every write names its case; a response never touches another case's view.
+  const PLC = new Map();
+  const plCase = (id) => { if (!PLC.has(id)) PLC.set(id, { queue: Promise.resolve(), revision: null, conflict: false, failed: null, pending: 0 }); return PLC.get(id); };
+  const plActive = (id) => PL.id === id && PL.view?.case?.id === id;
+  const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed);
   const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
   const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export']);
   const PL_PHASE = { exploring: 'Exploring', diagnostic_requested: 'Diagnostic requested', diagnostic_in_progress: 'Diagnostic in preparation', planning: 'Planning', pilot: 'Pilot', scaling: 'Scaling', paused: 'Paused' };
@@ -1404,30 +1411,55 @@
     return PL.model;
   }
   async function plLoad(id) {
+    const cs = plCase(id);
+    await cs.queue; // this case's own writes land before it is read back
     const r = await api(`/v1/planner/cases/${encodeURIComponent(id)}`);
-    if (r.status === 200) { if (PL.id !== id) PL.saveText = null; PL.view = r.data; PL.id = id; PL.conflict = false; }
+    if (r.status === 200) {
+      if (PL.id !== id) PL.saveText = null;
+      PL.view = r.data; PL.id = id;
+      cs.revision = r.data.case.revision; cs.conflict = false;
+    }
     return r;
   }
-  // Every write goes through one queue, so the revision each one carries is the one the previous write returned.
-  function plSend(path, body) {
-    const job = PL.queue.then(async () => {
-      if (PL.conflict) return { status: 409, data: { error: 'revision_conflict' } };
-      plSetSave('Saving…');
-      const r = await api(`/v1/planner/cases/${PL.id}${path}`, { method: 'POST', body: { ...body, revision: PL.view.case.revision } });
+  // Every write goes through its case's queue, so the revision each one carries is the one the previous write of the
+  // same case returned. The body is a snapshot taken when the change was made, never read from the page later.
+  function plSend(caseId, path, body, { after = null } = {}) {
+    const cs = plCase(caseId);
+    cs.pending += 1;
+    const job = cs.queue.then(async () => {
+      if (cs.conflict) return { status: 409, data: { error: 'revision_conflict' } };
+      if (plActive(caseId)) plSetSave('Saving…');
+      const r = await api(`/v1/planner/cases/${caseId}${path}`, { method: 'POST', body: { ...body, revision: cs.revision } });
+      const active = plActive(caseId);
       if (r.status === 200 || r.status === 201) {
-        if (Number.isInteger(r.data.revision)) PL.view.case.revision = r.data.revision;
-        if (r.data.item) { const at = PL.view.items.findIndex((i) => i.id === r.data.item.id); if (at >= 0) PL.view.items[at] = r.data.item; else PL.view.items.push(r.data.item); }
-        plSetSave('All changes saved at ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+        if (Number.isInteger(r.data.revision)) cs.revision = r.data.revision;
+        cs.failed = null;
+        if (active) {
+          PL.view.case.revision = cs.revision;
+          if (r.data.item) { const at = PL.view.items.findIndex((i) => i.id === r.data.item.id); if (at >= 0) PL.view.items[at] = r.data.item; else PL.view.items.push(r.data.item); }
+          plSetSave('All changes saved at ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+        }
       } else if (r.status === 409 && r.data.error === 'revision_conflict') {
-        PL.conflict = true; plConflict();
-      } else if (r.status === 422) plSetSave('Not saved: check the fields marked below.', true);
-      else if (r.status === 403 && r.data.error === 'planner_entitlement_required') plSetSave('Not saved: this part opens with the delivered diagnostic.', true);
-      else if (r.status === 409 && r.data.error === 'case_archived') plSetSave('Not saved: this case is archived. Restore it from the overview to edit.', true);
-      else plSetSave(`Not saved (${r.data.error || 'no connection'}). Your text is still on screen; try again.`, true);
+        cs.conflict = true;
+        cs.failed = { path, body };
+        if (active) plConflict(); else notice('A change to another case was not saved because that case changed elsewhere. Open it to review and load the latest version.', true);
+      } else if (r.status === 422) { if (active) plSetSave('Not saved: check the fields marked below.', true); }
+      else {
+        cs.failed = { path, body, error: r.data.error || 'no connection' };
+        const text = r.status === 403 && r.data.error === 'planner_entitlement_required' ? 'Not saved: this part opens with the delivered diagnostic.' : r.status === 409 && r.data.error === 'case_archived' ? 'Not saved: this case is archived. Restore it from the overview to edit.' : `Not saved (${r.data.error || 'no connection'}).`;
+        if (active) plFailed(text); else notice(text + ' Open that case again to retry.', true);
+      }
+      if (after) after(r, active);
       return r;
-    });
-    PL.queue = job.catch(() => {});
+    }).finally(() => { cs.pending -= 1; });
+    cs.queue = job.catch(() => {});
     return job;
+  }
+  // A failed write stays visible in its case with a Retry button; the change is kept until it is saved or discarded.
+  function plFailed(text) {
+    plSetSave(text + ' Your change is kept: retry, or reload to discard it.', true);
+    document.querySelectorAll('.pl-save').forEach((el) => { if (!el.querySelector('button')) el.insertAdjacentHTML('beforeend', ' <button type="button" class="btn ghost" data-retry>Retry</button>'); });
+    document.querySelectorAll('[data-retry]').forEach((b) => (b.onclick = () => { const id = PL.id, cs = plCase(id), f = cs.failed; if (!f) return; cs.failed = null; plSend(id, f.path, f.body); }));
   }
   function plConflict() {
     plSetSave('Not saved: this case changed elsewhere.', true);
@@ -1436,15 +1468,33 @@
     box.id = 'pl-conflict'; box.className = 'notice error'; box.setAttribute('role', 'alert');
     box.innerHTML = '<p><b>This case was changed in another window or by our team.</b> Your last change was not saved, so nothing was overwritten. Copy any text you need from the form, then load the latest version.</p><div class="row"><button class="btn" type="button" id="pl-reload">Load the latest version</button></div>';
     (document.querySelector('.pl-dlg[open] .db-dlg-body') || $('db-panel')).prepend(box);
-    box.querySelector('#pl-reload').onclick = async () => { plCloseDlg(true); await plLoad(PL.id); render(true); };
+    box.querySelector('#pl-reload').onclick = async () => {
+      // Changes made on the outdated version are discarded (the banner asked to copy them first), never sent on top of
+      // the latest version.
+      const id = PL.id, cs = plCase(id);
+      for (const [k, v] of [...PL.timers]) if (k.startsWith(id + ':')) { clearTimeout(v.t); PL.timers.delete(k); }
+      cs.failed = null;
+      plCloseDlg(true);
+      await plLoad(id);
+      render(true);
+    };
   }
-  // Debounced autosave per form; leaving the view sends whatever is waiting.
-  function plLater(key, fn, ms = 800) {
-    clearTimeout(PL.timers.get(key)?.t);
-    plSetSave('Unsaved changes…');
-    PL.timers.set(key, { fn, t: setTimeout(() => { PL.timers.delete(key); fn(); }, ms) });
+  // Debounced autosave: the change (case, path and body) is captured when it is made; leaving the view sends whatever is
+  // waiting, and navigation waits for every case's writes to land.
+  function plLater(key, caseId, path, body, { ms = 800, after = null } = {}) {
+    const k = `${caseId}:${key}`;
+    clearTimeout(PL.timers.get(k)?.t);
+    if (plActive(caseId)) plSetSave('Unsaved changes…');
+    const fire = () => { PL.timers.delete(k); return plSend(caseId, path, body, { after }); };
+    PL.timers.set(k, { fire, t: setTimeout(fire, ms) });
   }
-  function plFlush() { for (const [key, v] of PL.timers) { clearTimeout(v.t); PL.timers.delete(key); v.fn(); } return PL.queue; }
+  // A local, non-saving debounce (the text filter).
+  function plSoon(key, fn, ms) { clearTimeout(PL.timers.get('ui:' + key)?.t); const t = setTimeout(() => { PL.timers.delete('ui:' + key); fn(); }, ms); PL.timers.set('ui:' + key, { fire: () => { PL.timers.delete('ui:' + key); clearTimeout(t); }, t }); }
+  async function plFlush() {
+    for (const [, v] of [...PL.timers]) { clearTimeout(v.t); v.fire(); }
+    await Promise.all([...PLC.values()].map((c) => c.queue));
+  }
+  addEventListener('beforeunload', (e) => { if (plBusy()) { e.preventDefault(); e.returnValue = ''; } });
 
   // ---- Generic record forms, from the server's model ----
   function plFieldHtml(f, v, problem) {
@@ -1565,7 +1615,7 @@
         const was = PL.open;
         PL.open = null;
         await plFlush();
-        if (plDlg.dataset.skip !== '1' && parseHash()?.view === 'planner') await plRenderTab();
+        if (plDlg.dataset.skip !== '1' && parseHash()?.view === 'planner' && PL.id) { await plLoad(PL.id); await plRenderTab(); }
         // Focus returns to the record's own control in the redrawn view (or to what opened the editor).
         (document.querySelector(`[data-edit="${was}"]`) || (plOpener?.isConnected ? plOpener : null) || $('db-title'))?.focus?.();
       });
@@ -1578,9 +1628,9 @@
       `<div class="db-dlg-body">${pro ? `<p class="notice">${item.origin === 'professional' ? 'This record came from the professional diagnosis. You can change it for your working plan; the issued diagnosis stays as it was, and your edits are not a new professional review.' : 'Asked by our analyst. Answer it here; your answer travels with your next submission.'}</p>` : ''}<p id="pl-dlg-save" class="lbl pl-save" role="status" aria-live="polite">Changes are saved as you type.</p><form class="pl-form" novalidate>${plFormHtml(kind, item)}</form></div>` +
       `<div class="db-dlg-foot"><button type="button" data-delete>Remove</button><button type="button" data-close>Done</button></div>`;
     const form = plDlg.querySelector('form');
-    const save = async () => {
-      const body = plCollect(form, kind, item);
-      const r = await plSend(`/items/${item.id}`, body);
+    const caseId = PL.id;
+    const onSaved = (r) => {
+      if (PL.open !== item.id || !plDlg.open) return;
       if (r.status === 422) {
         const problems = Object.fromEntries((r.data.problems || []).map((p) => [String(p.field).split('.')[0], p.problem]));
         form.querySelectorAll('.q-err').forEach((x) => x.remove());
@@ -1595,14 +1645,15 @@
         if (kind === 'scenario') plDlg.querySelector('.pl-econ-out')?.remove(), form.insertAdjacentHTML('afterend', plScenarioResults(r.data.item));
       }
     };
-    plWireForm(form, () => plLater('dlg', save));
+    plWireForm(form, () => plLater('item:' + item.id, caseId, `/items/${item.id}`, plCollect(form, kind, item), { after: onSaved }));
     if (kind === 'scenario') form.insertAdjacentHTML('afterend', plScenarioResults(item));
     plDlg.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => plCloseDlg()));
     plDlg.querySelector('[data-delete]').onclick = async () => {
       if (!confirm(`Remove “${plTitle(item)}” from the plan? It stays in the history.`)) return;
-      PL.timers.delete('dlg');
-      const r = await plSend(`/items/${item.id}/delete`, {});
-      if (r.status === 200) { PL.view.items = PL.view.items.filter((i) => i.id !== item.id); plCloseDlg(); notice('Removed. It stays in the history of this case.'); }
+      const pending = PL.timers.get(`${caseId}:item:${item.id}`);
+      if (pending) { clearTimeout(pending.t); PL.timers.delete(`${caseId}:item:${item.id}`); }
+      const r = await plSend(caseId, `/items/${item.id}/delete`, {});
+      if (r.status === 200 && plActive(caseId)) { PL.view.items = PL.view.items.filter((i) => i.id !== item.id); plCloseDlg(); notice('Removed. It stays in the history of this case.'); }
     };
     document.documentElement.classList.add('dlg-open');
     if (typeof plDlg.showModal === 'function') plDlg.showModal(); else plDlg.setAttribute('open', '');
@@ -1616,7 +1667,7 @@
     return `<div class="pl-econ-out"><h4>Results</h4><p class="rel-note">${esc(res.label)}</p>${res.results.map((r) => `<h5>${esc(r.label)} (${esc(r.kind === 'raas' ? 'RaaS' : 'purchase')})</h5><dl class="db-kv">${['annual_net_cash', 'net_cash_over_horizon', 'scenario_roi', 'recovery', 'total_cost_per_accepted_task', 'net_released_internal_hours'].map((k) => `<dt>${esc(human(k))}</dt><dd>${show(r.outputs[k])}</dd>`).join('')}</dl>`).join('')}</div>`;
   }
   async function plAdd(kind, data, extra = {}) {
-    const r = await plSend('/items', { kind, data, ...extra });
+    const r = await plSend(PL.id, '/items', { kind, data, ...extra });
     if (r.status === 201) return r.data.item;
     if (r.status === 422) notice('Not added: ' + (r.data.problems || []).map((p) => `${p.field} (${PL_PROBLEM[p.problem] || p.problem})`).join(', '), true);
     if (r.status === 409 && r.data.error === 'pilot_exists') notice('This case already has a pilot. Edit it instead.', true);
@@ -1635,9 +1686,10 @@
       const extra = {};
       if (f.elements.due?.value) extra.due_on = f.elements.due.value;
       f.querySelector('button').disabled = true;
+      const caseId = PL.id;
       const item = await plAdd(kind, data, extra);
       f.querySelector('button').disabled = false;
-      if (!item) return;
+      if (!item || !plActive(caseId)) return;
       f.reset();
       await plRenderTab();
       plEdit(kind, item.id, document.querySelector(`[data-edit="${item.id}"]`));
@@ -1645,8 +1697,9 @@
     panel.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => { const it = PL.view.items.find((i) => i.id === b.dataset.edit); if (it) plEdit(it.kind, it.id, b); }));
     // Quick status changes (list and board use the same record; no dragging needed).
     panel.querySelectorAll('select[data-move]').forEach((s) => s.addEventListener('change', async () => {
-      const r = await plSend(`/items/${s.dataset.move}`, { status: s.value });
-      if (r.status === 200) { const keep = s.dataset.move; await plRenderTab(); document.querySelector(`select[data-move="${keep}"]`)?.focus(); }
+      const caseId = PL.id;
+      const r = await plSend(caseId, `/items/${s.dataset.move}`, { status: s.value });
+      if (r.status === 200 && plActive(caseId)) { const keep = s.dataset.move; await plRenderTab(); document.querySelector(`select[data-move="${keep}"]`)?.focus(); }
     }));
   }
   const plBadge = (i) => `${i.origin !== 'owner' ? `<span class="dst pl-pro">${esc(PL_ORIGIN[i.origin])}</span>` : ''}${plOverdue(i) ? '<span class="dst unc">Overdue</span>' : ''}${i.status === 'blocked' ? '<span class="dst pilot">Blocked</span>' : ''}`;
@@ -1666,7 +1719,9 @@
     if (!(await plModel())) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p class="db-empty">The Planner could not be loaded. Reload the page to try again.</p>'; return; }
     if (stale(t)) return;
     if (!r.id) return plShowList(t);
-    if (PL.id !== r.id || !PL.view || r.reload) { const res = await plLoad(r.id); if (stale(t)) return; if (res.status !== 200) { loaded(); panel.innerHTML = '<h2 id="db-title">Case not found</h2><p>This case is not in your account. <a href="#planner">Your cases</a></p>'; return; } }
+    // Every view of a case is drawn from the server's current state (render has already sent and awaited every pending
+    // change), so the overview figures, history and review flags always include saved work.
+    { const res = await plLoad(r.id); if (stale(t)) return; if (res.status !== 200) { loaded(); panel.innerHTML = '<h2 id="db-title">Case not found</h2><p>This case is not in your account. <a href="#planner">Your cases</a></p>'; return; } }
     loaded();
     PL.tab = r.tab || 'overview';
     if (r.tab === 'print') return plPrint();
@@ -1842,21 +1897,27 @@
     plWireAdds(panel);
     if (tab === 'overview' && $('pl-case')) {
       const form = $('pl-case');
-      const save = () => plSend('', { name: form.elements.name.value, objective: form.elements.objective.value, ...(PL.model.owner_phases.includes(form.elements.phase.value) ? { phase: form.elements.phase.value } : {}) }).then((r) => { if (r.status === 200) PL.view.case = { ...PL.view.case, name: form.elements.name.value.trim(), objective: form.elements.objective.value.trim(), phase: form.elements.phase.value }; });
-      form.addEventListener('input', () => plLater('case', save));
-      form.addEventListener('change', () => plLater('case', save, 10));
-      $('pl-archive').onclick = async () => { const r = await plSend('/archive', PL.view.case.archived ? { restore: true } : {}); if (r.status === 200) { await plLoad(PL.id); plRenderTab(); } };
+      const caseId = PL.id;
+      const snap = () => ({ name: form.elements.name.value, objective: form.elements.objective.value, ...(PL.model.owner_phases.includes(form.elements.phase.value) ? { phase: form.elements.phase.value } : {}) });
+      const queue = (ms) => { const body = snap(); plLater('case', caseId, '', body, { ms, after: (r, active) => { if (r.status === 200 && active) PL.view.case = { ...PL.view.case, name: body.name.trim(), objective: body.objective.trim(), ...(body.phase ? { phase: body.phase } : {}) }; } }); };
+      form.addEventListener('input', () => queue(800));
+      form.addEventListener('change', () => queue(10));
+      $('pl-archive').onclick = async () => { await plFlush(); const r = await plSend(caseId, '/archive', PL.view.case.archived ? { restore: true } : {}); if (r.status === 200 && plActive(caseId)) { await plLoad(caseId); plRenderTab(); } };
     }
     if (tab === 'context') {
       const form = $('q-form'), def = { fields: PL.model.context_fields };
-      const save = async () => {
-        const r = await plSend('', { context: collect(def) });
-        if (r.status === 200) { PL.view.case.context = collect(def); form.querySelectorAll('.q-err').forEach((x) => x.remove()); }
-        if (r.status === 422) for (const p of r.data.problems || []) { const el = document.getElementById('q-' + p.field); if (el && !el.parentElement.querySelector('.q-err')) el.insertAdjacentHTML('afterend', `<p class="q-err">${esc(PL_PROBLEM[p.problem] || human(p.problem))}</p>`); }
+      const caseId = PL.id;
+      const queue = () => {
+        const context = collect(def);
+        plLater('context', caseId, '', { context }, { after: (r, active) => {
+          if (!active || parseHash()?.tab !== 'context') return;
+          if (r.status === 200) { PL.view.case.context = context; form.querySelectorAll('.q-err').forEach((x) => x.remove()); }
+          if (r.status === 422) for (const p of r.data.problems || []) { const el = document.getElementById('q-' + p.field); if (el && !el.parentElement.querySelector('.q-err')) el.insertAdjacentHTML('afterend', `<p class="q-err">${esc(PL_PROBLEM[p.problem] || human(p.problem))}</p>`); }
+        } });
       };
-      form.oninput = () => plLater('context', save);
-      form.onchange = () => plLater('context', save);
-      form.onclick = (e) => { const b = e.target.closest('.q-unknown'); if (b) { const el = $(b.dataset.for); if (el && !el.value.trim()) { el.value = 'Unknown'; plLater('context', save); } } };
+      form.oninput = queue;
+      form.onchange = queue;
+      form.onclick = (e) => { const b = e.target.closest('.q-unknown'); if (b) { const el = $(b.dataset.for); if (el && !el.value.trim()) { el.value = 'Unknown'; queue(); } } };
     }
     if (tab === 'diagnostic') {
       $('pl-diag-start')?.addEventListener('click', async (e) => {
@@ -1869,7 +1930,7 @@
         e.preventDefault();
         await plFlush();
         const b = e.target.querySelector('button'); b.disabled = true;
-        const r = await api(`/v1/planner/cases/${PL.id}/diagnostic/submit`, { method: 'POST', body: { revision: PL.view.case.revision, acknowledgement: e.target.elements.ack.checked } });
+        const r = await api(`/v1/planner/cases/${PL.id}/diagnostic/submit`, { method: 'POST', body: { revision: plCase(PL.id).revision, acknowledgement: e.target.elements.ack.checked } });
         if (r.status === 200) { notice('Submitted for review. Check your email for confirmation.'); await plLoad(PL.id); return plRenderTab(); }
         b.disabled = false;
         if (r.status === 409 && r.data.error === 'revision_conflict') { notice('This case changed since you opened this page. Review what will be sent, then submit again.', true); await plLoad(PL.id); return plRenderTab(); }
@@ -1890,11 +1951,11 @@
       if (!f) return;
       f.addEventListener('change', () => { PL.filters = { status: f.elements.status.value, q: f.elements.q.value, overdue: f.elements.overdue.checked, blocked: f.elements.blocked.checked }; if (location.hash.includes('?')) history.replaceState(null, '', location.pathname + location.search + plUrl('plan')); rendered = location.hash; const name = document.activeElement?.name; plRenderTab().then(() => name && $('pl-filters')?.elements[name]?.focus()); });
       f.addEventListener('submit', (e) => e.preventDefault());
-      f.elements.q.addEventListener('input', () => plLater('filter', () => { PL.filters.q = f.elements.q.value; plRenderTab().then(() => { const q = $('pl-filters').elements.q; q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); }, 300));
+      f.elements.q.addEventListener('input', () => plSoon('filter', () => { PL.filters.q = f.elements.q.value; plRenderTab().then(() => { const q = $('pl-filters').elements.q; q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); }, 300));
     }
     if (tab === 'pilot') {
       const form = $('pl-pilot');
-      if (form) { const p = plItems('pilot')[0]; plWireForm(form, () => plLater('pilot', () => plSend(`/items/${p.id}`, plCollect(form, 'pilot', p)))); }
+      if (form) { const p = plItems('pilot')[0], caseId = PL.id; plWireForm(form, () => plLater('item:' + p.id, caseId, `/items/${p.id}`, plCollect(form, 'pilot', p))); }
       $('pl-pilot-new')?.addEventListener('click', async () => { const it = await plAdd('pilot', {}); if (it) plRenderTab(); });
     }
     if (tab === 'history') {
@@ -2078,6 +2139,9 @@
   let signingOut = false;
   async function signOut(message = '') {
     if (signingOut) return;
+    // Planner changes still waiting are sent first; a failed one is not dropped silently.
+    await plFlush();
+    if ([...PLC.values()].some((c) => c.failed) && !confirm('Some Planner changes could not be saved. Sign out anyway and lose them?')) return;
     signingOut = true;
     $('signout').disabled = true;
     try {
