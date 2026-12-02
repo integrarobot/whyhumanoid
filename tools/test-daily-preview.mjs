@@ -159,6 +159,7 @@ test('the privacy page describes the daily email and no longer says no newslette
   const privacy = read('privacy/index.html');
   assert.match(privacy, /<dt>Why Humanoid\? Daily<\/dt><dd>If you sign up for the daily email briefing, our database keeps your email address, the version of the consent you gave/);
   assert.match(privacy, /Every briefing has an unsubscribe link\./);
-  assert.match(privacy, /To delete your signup record, write to javier@integrarobot\.com\./);
+  assert.match(privacy, /To delete your signup record and its consent record, write to javier@integrarobot\.com\./);
+  assert.match(privacy, /If you never confirm, the request expires after 48 hours and is then deleted, together with its record of what was asked and when\. If you confirm, we keep that record of your consent while the subscription exists and as long as needed to show that consent was given\./);
   assert.doesNotMatch(privacy, /We do not send marketing emails from this service/);
 });

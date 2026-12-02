@@ -10,6 +10,7 @@
 #   NEWSLETTER_RESEND_API_KEY  optional, Why Humanoid? Daily: adds confirmed subscribers to the Resend list. With
 #                          NEWSLETTER_SEGMENT_ID and NEWSLETTER_TOPIC_ID, set on the Worker (never in this file). Any
 #                          of the three absent: confirmations are recorded as not_configured (ops/daily-newsletter/README.md).
+#                          Optional variable NEWSLETTER_CONFIRMATION_DAILY_CAP (default 40 signup emails a day).
 #   WORKBOOK_ID            id of the private master workbook
 #   ADMIN_TOKEN            optional, manual import only
 # Public visit totals, optional. Set WEB_ANALYTICS_ACCOUNT_ID and WEB_ANALYTICS_SITE_TAG on the Worker for its
@@ -32,7 +33,9 @@ run_worker_first = ["/v1/*", "/health"]
 # Deployed on 13 Nov 2026 from the dashboard (scripts/build-dashboard.mjs); these values match the dashboard settings.
 name = "whyhumanoid-premium-test"
 workers_dev = true
-triggers = { crons = [] }  # imports run from GitHub Actions
+# imports run from GitHub Actions. The only cron is the Why Humanoid? Daily retry (NEWSLETTER_RETRY_CRON in
+# src/worker.js): it runs only the bounded newsletter retry, never the reports outbox or an import.
+triggers = { crons = ["*/15 * * * *"] }
 d1_databases = [
   { binding = "DB", database_name = "whyhumanoid-premium-test", database_id = "4cadeb6e-56ca-48e9-9adf-e666c4d2befd", migrations_dir = "migrations" },
 ]
@@ -58,7 +61,9 @@ EMAIL_FROM = "Why Humanoid? test <onboarding@resend.dev>"  # Resend test sender:
 # routes = [{ pattern = "premium.whyhumanoid.com", custom_domain = true }], and update the two URLs below.
 name = "whyhumanoid-premium"
 workers_dev = true
-triggers = { crons = [] }  # imports run from GitHub Actions
+# imports run from GitHub Actions. The only cron is the Why Humanoid? Daily retry (NEWSLETTER_RETRY_CRON in
+# src/worker.js): it runs only the bounded newsletter retry, never the reports outbox or an import.
+triggers = { crons = ["*/15 * * * *"] }
 d1_databases = [
   # EU jurisdiction (customer emails).
   { binding = "DB", database_name = "whyhumanoid-premium", database_id = "ba8ed181-22c6-40d4-b77d-f4bcbf238274", migrations_dir = "migrations" },

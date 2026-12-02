@@ -6,7 +6,7 @@
   if (!form) return;
   const button = document.getElementById('ds-submit');
   const status = document.getElementById('ds-status');
-  const fallback = 'We could not confirm your signup. Your address is still here. Please try again in a moment.';
+  const fallback = 'We could not tell whether your signup went through. Your address is still here. If no confirmation email arrives within a few minutes, please try again.';
   let pending = false;
   const say = (state, text) => { status.dataset.state = state; status.textContent = text; };
   form.addEventListener('submit', async (event) => {

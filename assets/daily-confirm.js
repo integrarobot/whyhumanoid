@@ -1,6 +1,8 @@
 // Why Humanoid? Daily confirmation page (/news/confirm/, tools/daily-signup-view.mjs). The token arrives in the link's
 // #fragment, so it never reaches a server log or a referrer. It is kept in memory only and removed from the address
-// bar at once; the reader then confirms with the button (link scanners that open the page confirm nothing).
+// bar at once; the reader then confirms with the button (link scanners that open the page confirm nothing). The server
+// answers right after recording the confirmation; if that answer is lost, pressing the button again is safe: a link
+// that was already used reports "already confirmed" for its original 48 hours.
 (() => {
   const box = document.getElementById('dc');
   if (!box) return;
@@ -27,24 +29,25 @@
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ token }),
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(20_000),
       });
       const result = await response.json().catch(() => ({}));
-      if (response.ok && result.status === 'confirmed') {
+      if (response.ok && (result.status === 'confirmed' || result.status === 'already_confirmed')) {
         button.hidden = true;
-        say('success', typeof result.message === 'string' && result.message ? result.message : 'Your subscription is confirmed.');
+        const fallback = result.status === 'confirmed' ? 'Your subscription is confirmed.' : 'This subscription is already confirmed. No further action is needed.';
+        say('success', typeof result.message === 'string' && result.message ? result.message : fallback);
         return;
       }
       if (response.status === 400) {
         button.hidden = true;
-        say('error', 'This link has expired or has already been used. If you have not confirmed yet, sign up again on the News page to get a new link.');
+        say('error', 'This link has expired or is not valid. If you have not confirmed yet, sign up again on the News page to get a new link.');
         return;
       }
       button.disabled = false;
-      say('error', response.status === 429 ? 'Too many attempts from your network. Please try again later.' : 'We could not confirm your subscription just now. Please try again.');
+      say('error', response.status === 429 ? 'Too many attempts from your network. Please try again later.' : 'We could not confirm your subscription just now. Please press the button again.');
     } catch {
       button.disabled = false;
-      say('error', 'We could not reach the server. Please try again.');
+      say('error', 'We did not get an answer, so we cannot tell whether your subscription was confirmed. Press the button again: if it was, this page will say so.');
     } finally {
       pending = false;
       status.focus();

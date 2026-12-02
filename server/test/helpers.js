@@ -226,6 +226,9 @@ export async function setup({
   // Why Humanoid? Daily: the provider of confirmed subscribers (none by default) and optional budget overrides.
   newsletterProvider = undefined,
   newsletterLimits = undefined,
+  newsletterConfirmationDailyCap = undefined,
+  // Background work (the Worker's ctx.waitUntil); absent, background jobs are awaited inline.
+  waitUntil = null,
 } = {}) {
   const db = createTestDb();
   let now = T0;
@@ -281,10 +284,11 @@ export async function setup({
     operatorNotifyEmail: NOTIFY_EMAIL,
     adminToken,
     ...(newsletterLimits ? { newsletterLimits } : {}),
+    ...(newsletterConfirmationDailyCap !== undefined ? { newsletterConfirmationDailyCap } : {}),
   };
   const publicFiles = new Map();
   const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200, headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));
-  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, newsletterProvider });
+  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, newsletterProvider, waitUntil });
   // token: a Bearer credential, or an operator handle from operatorSignIn (its session cookie and the site Origin).
   const call = (method, path, { token, body, headers = {} } = {}) =>
     app(

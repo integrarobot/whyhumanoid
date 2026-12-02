@@ -52,6 +52,9 @@ export function configFromEnv(env) {
     operatorNotifyEmail: env.OPERATOR_NOTIFY_EMAIL || null,
     // GitHub environment whose import workflow may run imports here: 'test' or 'production'.
     importEnvironment: ['test', 'production'].includes(env.IMPORT_ENVIRONMENT) ? env.IMPORT_ENVIRONMENT : null,
+    // Why Humanoid? Daily: service-wide daily cap of signup emails (default in server/src/newsletter/service.js). The
+    // provider enforces the real sending quota; this cap only keeps margin for sign-in links.
+    newsletterConfirmationDailyCap: /^\d{1,5}$/.test(String(env.NEWSLETTER_CONFIRMATION_DAILY_CAP ?? '')) ? Number(env.NEWSLETTER_CONFIRMATION_DAILY_CAP) : undefined,
     loginTtlSeconds: 900,
     sessionTtlSeconds: 30 * 24 * 3600,
   };
@@ -128,23 +131,39 @@ export async function handleFetch(request, env, ctx, { fetchPublic } = {}) {
   return app(request);
 }
 
+// The dedicated Why Humanoid? Daily retry trigger (2 Dec 2026), listed in wrangler.toml for both environments. It runs
+// ONLY the bounded newsletter retry (server/src/newsletter/service.js): never the reports outbox, never an import, and
+// it never sends email. It is separate from the daily briefing's send time, which the provider schedules.
+export const NEWSLETTER_RETRY_CRON = '*/15 * * * *';
+
+// Scheduled work, dispatched on the trigger. The newsletter cron runs only the newsletter retry. Every other trigger
+// keeps its earlier behaviour exactly: it retries due order emails from the outbox, and the workbook import runs only
+// on the cron named in IMPORT_CRON (none is configured: imports run from GitHub Actions), so adding an outbox cron
+// never starts an import. The tasks are injectable for tests (server/test/scheduled.test.js).
+export function runScheduled(event, env, ctx, tasks = {}) {
+  const {
+    outbox = (now) => deliverOutbox({ db: env.DB, mailer: mailerFor(env), now, limit: 50 }),
+    importNow = () => importFromWorkbook(env),
+    newsletterRetry = (now) => retryNewsletterSync({ db: env.DB, provider: newsletterProviderFor(env), now }),
+    now = Math.floor(Date.now() / 1000),
+  } = tasks;
+  if (event?.cron === NEWSLETTER_RETRY_CRON) {
+    ctx.waitUntil(Promise.resolve().then(() => newsletterRetry(now)).catch((e) => console.error('newsletter sync retry failed', e?.name)));
+    return;
+  }
+  ctx.waitUntil(Promise.resolve().then(() => outbox(now)).catch((e) => console.error('outbox retry failed', e?.message)));
+  if (env.IMPORT_CRON && event?.cron === env.IMPORT_CRON) {
+    ctx.waitUntil(
+      Promise.resolve().then(() => importNow()).then((result) => {
+        if (!result.ok) console.error('premium import failed', result.error);
+      }),
+    );
+  }
+}
+
 export default {
   fetch: (request, env, ctx) => handleFetch(request, env, ctx),
-
-  // Scheduled work. Every trigger retries due order emails from the outbox. The workbook import runs only on the cron
-  // named in IMPORT_CRON (none is configured: imports run from GitHub Actions), so adding an outbox cron never starts an
-  // import.
   async scheduled(event, env, ctx) {
-    const now = Math.floor(Date.now() / 1000);
-    ctx.waitUntil(deliverOutbox({ db: env.DB, mailer: mailerFor(env), now, limit: 50 }).catch((e) => console.error('outbox retry failed', e?.message)));
-    // Why Humanoid? Daily: retries adding confirmed subscribers to the provider's list (bounded, never sends email).
-    ctx.waitUntil(retryNewsletterSync({ db: env.DB, provider: newsletterProviderFor(env), now }).catch((e) => console.error('newsletter sync retry failed', e?.name)));
-    if (env.IMPORT_CRON && event?.cron === env.IMPORT_CRON) {
-      ctx.waitUntil(
-        importFromWorkbook(env).then((result) => {
-          if (!result.ok) console.error('premium import failed', result.error);
-        }),
-      );
-    }
+    runScheduled(event, env, ctx);
   },
 };

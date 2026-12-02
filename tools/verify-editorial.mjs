@@ -88,7 +88,8 @@ const settle = async () => { for (let i = 0; i < 5; i++) await tick(); };
 }
 for (const [hash, answer, expectState, expectText] of [
   ['#t=nl_' + 'A'.repeat(43), { status: 200, body: { ok: true, status: 'confirmed', message: 'Your subscription is confirmed. Synthetic.' } }, 'success', /Synthetic/],
-  ['#t=nl_' + 'B'.repeat(43), { status: 400, body: { error: 'link_invalid_or_expired' } }, 'error', /expired or has already been used/],
+  ['#t=nl_' + 'B'.repeat(43), { status: 400, body: { error: 'link_invalid_or_expired' } }, 'error', /expired or is not valid/],
+  ['#t=nl_' + 'C'.repeat(43), { status: 200, body: { ok: true, status: 'already_confirmed', message: 'This subscription is already confirmed. No further action is needed.' } }, 'success', /already confirmed/],
 ]) {
   const sent = [];
   const w = new JSDOM(page({ body: confirmBody() }), { runScripts: 'outside-only', url: `https://whyhumanoid.com/news/confirm/${hash}` }).window;
@@ -104,6 +105,16 @@ for (const [hash, answer, expectState, expectText] of [
   const status = w.document.getElementById('dc-status');
   ok(status.dataset.state === expectState && expectText.test(status.textContent), `confirm: ${expectState} is reported (${status.textContent})`);
   ok(button.hidden, 'confirm: the button is hidden once the link is used');
+}
+{
+  // A lost answer: the page says it cannot tell, and the button stays usable for a safe second press.
+  const w = new JSDOM(page({ body: confirmBody() }), { runScripts: 'outside-only', url: `https://whyhumanoid.com/news/confirm/#t=nl_${'D'.repeat(43)}` }).window;
+  w.fetch = async () => { throw new w.DOMException('timed out', 'TimeoutError'); };
+  w.eval(read('assets/daily-confirm.js'));
+  const button = w.document.getElementById('dc-confirm');
+  button.click();
+  await settle();
+  ok(!button.hidden && !button.disabled && /cannot tell whether your subscription was confirmed/.test(w.document.getElementById('dc-status').textContent), 'confirm: a lost answer is reported truthfully and the button can be pressed again');
 }
 {
   const w = new JSDOM(page({ body: confirmBody() }), { runScripts: 'outside-only', url: 'https://whyhumanoid.com/news/confirm/' }).window;
