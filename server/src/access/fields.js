@@ -6,6 +6,7 @@
 //
 // Free categories are not listed here: every value of every row is public (server/src/access/matrix.js).
 
+import { publicText } from '../public/text.js';
 const OPEN = /\b(open[- ]source|open design|open hardware|open cad|mit\b|gpl|cc[- ]by|apache|bsd)\b/i;
 
 // Deployments: one claim per row; the public site groups rows into cases by deployment_id (server/src/public/cases.js).
@@ -78,7 +79,7 @@ export function publicValues(datasetId, data) {
     if (COMPONENTS_OPEN_PUBLIC.includes(f) && (datasetId === 'hardware' || datasetId === 'component-software') && !isOpenComponent(data)) continue;
     if (datasetId === 'hardware' && COMPONENT_FACETS.includes(f)) continue; // derived at read time, never from the row
     if (datasetId === 'deployment-updates' && DEPLOYMENT_UPDATES_DERIVED.includes(f)) continue; // joined from the receipt
-    if (f in data) out[f] = data[f] ?? null;
+    if (f in data) out[f] = publicText(data[f] ?? null);
   }
   return out;
 }

@@ -13,7 +13,7 @@ Catalogue snapshot: 2026-12-02. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not disclosed
-- **Platform and mobility**: Bipedal humanoid; ALICE 4/5 have two articulated legs. The master does not specify the generation; ALICE M1 is a separate mobile-base model.
+- **Platform and mobility**: Bipedal humanoid; ALICE 4/5 have two articulated legs. The robot generation is not specified; ALICE M1 is a separate mobile-base model.
 - **Software**: AI-based autonomous soccer robot
 - **Voice**: Not disclosed
 - **Clothed**: Yes
@@ -46,7 +46,7 @@ Catalogue snapshot: 2026-12-02. Catalogue entries report what their sources say.
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

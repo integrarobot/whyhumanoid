@@ -53,7 +53,7 @@ Alpha edition; specifications (height, weight, runtime) not published on officia
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

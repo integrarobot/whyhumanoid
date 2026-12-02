@@ -13,7 +13,7 @@ Catalogue snapshot: 2026-12-02. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not disclosed
-- **Platform and mobility**: Bipedal humanoid; LUS family. Exact LUS generation remains unspecified in the master.
+- **Platform and mobility**: Bipedal humanoid; LUS family. The exact LUS generation remains unspecified.
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: No
@@ -47,7 +47,7 @@ Catalogue snapshot: 2026-12-02. Catalogue entries report what their sources say.
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

@@ -1,3 +1,4 @@
+import { publicRecord } from './public/text.js';
 // Registry of the thirteen workbook tabs served by the paid product. Headers are the exact header rows of the
 // private workbook, validated on 2026-11-13 through an authenticated Google Drive read. Any header drift makes
 // the import fail loudly instead of publishing misaligned data.
@@ -484,7 +485,7 @@ export async function queryPreview(db, spec) {
   const results = page.results ?? [];
   // entries: the canonical entries of a directory tab (server/src/catalogue/directory.js); a topical membership row (the
   // same entity in a second list) is listed but not counted again. Equal to total_rows for every other tab.
-  return { snapshot: results[0]?.snapshot_id ?? null, total_rows: Number(total?.n ?? 0), entries: Number(total?.e ?? total?.n ?? 0), rows: await withMechanicalFacets(db, datasetId, results.map(toRow)) };
+  return { snapshot: results[0]?.snapshot_id ?? null, total_rows: Number(total?.n ?? 0), entries: Number(total?.e ?? total?.n ?? 0), rows: (await withMechanicalFacets(db, datasetId, results.map(toRow))).map(publicRecord) };
 }
 
 // Paged rows of a tab. publicValues: the public values (free tabs read without a subscription); otherwise the full
@@ -499,5 +500,5 @@ export async function queryDatasetRows(db, datasetId, { limit, offset, q, public
     .bind(...params, limit, offset)
     .all();
   const rows = await withMechanicalFacets(db, datasetId, (page.results ?? []).map(toRow));
-  return { total: Number(total?.n ?? 0), entries: Number(total?.e ?? total?.n ?? 0), snapshot: page.results?.[0]?.snapshot_id ?? null, rows };
+  return { total: Number(total?.n ?? 0), entries: Number(total?.e ?? total?.n ?? 0), snapshot: page.results?.[0]?.snapshot_id ?? null, rows: publicValues || DATASETS_BY_ID.get(datasetId)?.access === 'free' ? rows.map(publicRecord) : rows };
 }

@@ -13,8 +13,7 @@
 //   - A case whose sources are all undated has no current status by date: it is reported apart ("date of source
 //     unknown") with the most advanced status its records state.
 //   - Earlier, more advanced statuses are not carried forward: a later source that records a planned expansion or a
-//     paused pilot is what the case currently shows. The evolution chart keeps its own, historical rule (the most
-//     advanced status documented by each date) and says so.
+//     paused pilot is what the case currently shows. The evolution chart applies this same rule at each date.
 
 export const CASE_RANK = Object.freeze({ op: 0, pilot: 1, unc: 2, ann: 3 });
 
@@ -61,7 +60,7 @@ export function currentStatus(records, keyOf) {
   };
 }
 
-// The most advanced status ever recorded (the former home-page rule), kept for the historical chart and for comparison.
+// The most advanced status ever recorded (the former home-page rule), kept for explicitly requested historical-maximum comparisons, never current status.
 export const mostAdvanced = (records, keyOf) => records.map(keyOf).sort((a, b) => CASE_RANK[a] - CASE_RANK[b])[0];
 
 // The deployment countries a Country cell names (Codex review, 25 Nov 2026). Parts are separated by ";" outside

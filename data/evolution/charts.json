@@ -18,7 +18,7 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "Models in the free catalogue by the year of their recorded release or unveiling: 70 of 218 robots are dated.",
+   "subtitle": "Models in the free catalogue by the year of their recorded release or unveiling: 70 of 217 robots are dated.",
    "meaning": "Release or unveiling date as recorded in the free Humanoids catalogue: when a model was introduced, not sales, deliveries or fleet size.",
    "unit": "models",
    "precision": "year",
@@ -214,7 +214,7 @@
    "summary": "70 dated introductions from 2016 to 2026; 2025 has the most (25). 2026 counts to 2026-12-02.",
    "coverage": {
     "included": 70,
-    "total": 218,
+    "total": 217,
     "unit": "robots",
     "excluded": [
      {
@@ -250,18 +250,14 @@
       "count": 1
      },
      {
-      "reason": "PokeBot Home robot (model name not disclosed): No product released; the dates are company and software events.",
-      "count": 1
-     },
-     {
       "reason": "Darwin Darwin-0: A future target, not a release.",
       "count": 1
      }
     ],
-    "note": "Release dates as the records write them: 28 to the day, 6 to the month, 36 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is inside it, undated."
+    "note": "Release dates as the records write them: 28 to the day, 6 to the month, 36 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "Partial: 148 of 218 catalogue robots have no usable release date.",
+   "status_note": "Partial: 147 of 217 catalogue robots have no usable release date.",
    "sources": [
     {
      "label": "Free Humanoids catalogue, snapshot 2026-12-02",
@@ -328,9 +324,9 @@
    "label": "Deployments",
    "path": "/deployments/",
    "type": "stack",
-   "title": "Deployment cases documented, by the most advanced status documented so far",
-   "subtitle": "Follow what public sources had documented by each date. This shows the history of the evidence, rather than when each robot started work: each case counts from its first dated report, at the most advanced status documented by the end of each quarter.",
-   "meaning": "Publication date of each source record, as recorded (evidence chronology, not the date work started). A year-only date counts from 31 December of that year and a month from its last day, or from the snapshot date for the current year or month. The status is the most advanced one documented by that date: a later status is never drawn earlier, and a later source that says less does not erase it, so this series cannot show a regression. Undated records stay outside the series.",
+   "title": "Deployment cases by their latest reported status",
+   "subtitle": "Follow what public sources had documented by each date. This shows the history of the evidence, rather than when each robot started work: each case counts from its first dated report, at the latest reported status by the end of each quarter.",
+   "meaning": "Publication date of each source record, as recorded (evidence chronology, not the date work started). A year-only date counts from 31 December of that year and a month from its last day, or from the snapshot date for the current year or month. The status follows the latest dated source available by that date, using the same rule as the case listing. Later reports can change the status in either direction. Overlapping date periods use the shared tie rule. Undated records stay outside the series.",
    "unit": "cases",
    "precision": "quarter",
    "domain": {
@@ -424,9 +420,9 @@
      "value": 6,
      "segments": {
       "ann": 0,
-      "unc": 1,
+      "unc": 3,
       "pilot": 3,
-      "op": 2
+      "op": 0
      },
      "partial": false
     },
@@ -438,9 +434,9 @@
      "value": 8,
      "segments": {
       "ann": 0,
-      "unc": 1,
+      "unc": 3,
       "pilot": 5,
-      "op": 2
+      "op": 0
      },
      "partial": false
     },
@@ -452,9 +448,9 @@
      "value": 11,
      "segments": {
       "ann": 1,
-      "unc": 2,
+      "unc": 4,
       "pilot": 6,
-      "op": 2
+      "op": 0
      },
      "partial": false
     },
@@ -466,9 +462,9 @@
      "value": 13,
      "segments": {
       "ann": 2,
-      "unc": 2,
+      "unc": 4,
       "pilot": 6,
-      "op": 3
+      "op": 1
      },
      "partial": false
     },
@@ -480,9 +476,9 @@
      "value": 17,
      "segments": {
       "ann": 2,
-      "unc": 2,
+      "unc": 4,
       "pilot": 10,
-      "op": 3
+      "op": 1
      },
      "partial": false
     },
@@ -494,9 +490,9 @@
      "value": 21,
      "segments": {
       "ann": 3,
-      "unc": 2,
+      "unc": 4,
       "pilot": 12,
-      "op": 4
+      "op": 2
      },
      "partial": false
     },
@@ -508,9 +504,9 @@
      "value": 27,
      "segments": {
       "ann": 4,
-      "unc": 3,
+      "unc": 5,
       "pilot": 16,
-      "op": 4
+      "op": 2
      },
      "partial": false
     },
@@ -522,9 +518,9 @@
      "value": 34,
      "segments": {
       "ann": 8,
-      "unc": 4,
+      "unc": 6,
       "pilot": 18,
-      "op": 4
+      "op": 2
      },
      "partial": false
     },
@@ -535,10 +531,10 @@
      "t": "2025-09-30",
      "value": 38,
      "segments": {
-      "ann": 10,
-      "unc": 5,
-      "pilot": 19,
-      "op": 4
+      "ann": 11,
+      "unc": 7,
+      "pilot": 18,
+      "op": 2
      },
      "partial": false
     },
@@ -549,10 +545,10 @@
      "t": "2025-12-31",
      "value": 48,
      "segments": {
-      "ann": 15,
-      "unc": 7,
-      "pilot": 21,
-      "op": 5
+      "ann": 16,
+      "unc": 10,
+      "pilot": 20,
+      "op": 2
      },
      "partial": false
     },
@@ -563,10 +559,10 @@
      "t": "2026-03-31",
      "value": 60,
      "segments": {
-      "ann": 18,
-      "unc": 8,
-      "pilot": 29,
-      "op": 5
+      "ann": 19,
+      "unc": 11,
+      "pilot": 28,
+      "op": 2
      },
      "partial": false
     },
@@ -577,10 +573,10 @@
      "t": "2026-06-30",
      "value": 78,
      "segments": {
-      "ann": 21,
-      "unc": 13,
-      "pilot": 37,
-      "op": 7
+      "ann": 22,
+      "unc": 16,
+      "pilot": 36,
+      "op": 4
      },
      "partial": false
     },
@@ -591,10 +587,10 @@
      "t": "2026-09-30",
      "value": 91,
      "segments": {
-      "ann": 22,
-      "unc": 18,
-      "pilot": 43,
-      "op": 8
+      "ann": 23,
+      "unc": 21,
+      "pilot": 42,
+      "op": 5
      },
      "partial": false
     },
@@ -605,10 +601,10 @@
      "t": "2026-12-02",
      "value": 134,
      "segments": {
-      "ann": 32,
-      "unc": 25,
-      "pilot": 67,
-      "op": 10
+      "ann": 34,
+      "unc": 26,
+      "pilot": 66,
+      "op": 8
      },
      "partial": true
     }
@@ -627,19 +623,19 @@
    "final": {
     "cases": 134,
     "segments": {
-     "ann": 32,
-     "unc": 25,
-     "pilot": 67,
-     "op": 10
+     "ann": 34,
+     "unc": 26,
+     "pilot": 66,
+     "op": 8
     },
     "all_records_now": {
-     "ann": 32,
-     "unc": 28,
-     "pilot": 69,
-     "op": 11
+     "ann": 34,
+     "unc": 29,
+     "pilot": 68,
+     "op": 9
     }
    },
-   "summary": "By 2026-12-02, 134 of 140 cases have a dated source: 10 in operation, 67 pilot or trial, 25 unconfirmed, 32 announced.",
+   "summary": "By 2026-12-02, 134 of 140 cases have a dated source: 8 in operation, 66 pilot or trial, 26 unconfirmed, 34 announced.",
    "coverage": {
     "included": 134,
     "total": 140,
@@ -654,7 +650,7 @@
       "count": 19
      }
     ],
-    "note": "3 records dated only by the current year or month count from the snapshot date. 9 placed cases also have undated records, which are left out of their status. This chart counts the most advanced status documented by each date; the current summaries on the home page and in the Deployments section use each case's latest dated source instead, so their totals differ: currently 8 in operation, 66 pilot or trial, 26 unconfirmed, 34 announced among the 134 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "3 records dated only by the current year or month count from the snapshot date. 9 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 8 in operation, 66 pilot or trial, 26 unconfirmed, 34 announced among the 134 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
    "status_note": "134 of 140 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
@@ -708,114 +704,114 @@
      ],
      [
       "Q3 2023",
-      "2",
+      "0",
       "3",
-      "1",
+      "3",
       "0",
       "6"
      ],
      [
       "Q4 2023",
-      "2",
+      "0",
       "5",
-      "1",
+      "3",
       "0",
       "8"
      ],
      [
       "Q1 2024",
-      "2",
+      "0",
       "6",
-      "2",
+      "4",
       "1",
       "11"
      ],
      [
       "Q2 2024",
-      "3",
+      "1",
       "6",
-      "2",
+      "4",
       "2",
       "13"
      ],
      [
       "Q3 2024",
-      "3",
+      "1",
       "10",
-      "2",
+      "4",
       "2",
       "17"
      ],
      [
       "Q4 2024",
-      "4",
-      "12",
       "2",
+      "12",
+      "4",
       "3",
       "21"
      ],
      [
       "Q1 2025",
-      "4",
+      "2",
       "16",
-      "3",
+      "5",
       "4",
       "27"
      ],
      [
       "Q2 2025",
-      "4",
+      "2",
       "18",
-      "4",
+      "6",
       "8",
       "34"
      ],
      [
       "Q3 2025",
-      "4",
-      "19",
-      "5",
-      "10",
+      "2",
+      "18",
+      "7",
+      "11",
       "38"
      ],
      [
       "Q4 2025",
-      "5",
-      "21",
-      "7",
-      "15",
+      "2",
+      "20",
+      "10",
+      "16",
       "48"
      ],
      [
       "Q1 2026",
-      "5",
-      "29",
-      "8",
-      "18",
+      "2",
+      "28",
+      "11",
+      "19",
       "60"
      ],
      [
       "Q2 2026",
-      "7",
-      "37",
-      "13",
-      "21",
+      "4",
+      "36",
+      "16",
+      "22",
       "78"
      ],
      [
       "Q3 2026",
-      "8",
-      "43",
-      "18",
-      "22",
+      "5",
+      "42",
+      "21",
+      "23",
       "91"
      ],
      [
       "Q4 2026 (to 2026-12-02)",
-      "10",
-      "67",
-      "25",
-      "32",
+      "8",
+      "66",
+      "26",
+      "34",
       "134"
      ]
     ]

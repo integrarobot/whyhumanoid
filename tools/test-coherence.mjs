@@ -68,7 +68,7 @@ test('Humanoids: robots, uncertain scope and software counted apart; reviewed la
   assert.equal(data.models.find((m) => m.id === 132).mob, 'Wheeled', 'PokeBot: its record says wheeled and rejects the bipedal form');
   assert.ok(!JSON.stringify(cat).includes('consider moving'), 'no editor instruction in the public catalogue');
   const chart = json('data/evolution/charts.json').charts[0];
-  assert.equal(chart.coverage.total, cat.length - sw, 'the chart denominator excludes software models');
+  assert.equal(chart.coverage.total, cat.length - sw - unc, 'the chart denominator excludes software and uncertain entries');
 });
 
 test('Humanoids: the full current tab, historical ids kept, moved records keep a labelled page and leave the counts', () => {
@@ -92,7 +92,7 @@ test('Humanoids: the full current tab, historical ids kept, moved records keep a
   // Release dates on the chart: only a model release or unveiling; anything else is excluded with its reason.
   const chart = json('data/evolution/charts.json').charts[0];
   const reasons = chart.coverage.excluded.map((x) => x.reason).join(' | ');
-  for (const [name, why] of [['InMoov', 'a project start'], ['HIRO Industries Origin', 'access or reservations'], ['PokeBot', 'No product released']]) assert.match(reasons, new RegExp(`${name}[^|]*${why}`), name);
+  for (const [name, why] of [['InMoov', 'a project start'], ['HIRO Industries Origin', 'access or reservations']]) assert.match(reasons, new RegExp(`${name}[^|]*${why}`), name);
   assert.equal(chart.coverage.excluded.reduce((n, x) => n + x.count, 0) + chart.coverage.included, chart.coverage.total);
 });
 
@@ -123,9 +123,9 @@ test('old addresses still answer: renamed or merged entries redirect', () => {
 test('freshness: every category card names its own date and kind; no blanket export date', () => {
   const fresh = [...home.matchAll(/<span class="meta fresh">([^<]*)<\/span>/g)].map((m) => m[1]);
   assert.equal(fresh.length, 10);
-  assert.ok(fresh.every((f) => /^(records checked up to|workbook copy of|originals checked) \d{1,2} [A-Z][a-z]{2} \d{4}$/.test(f)), fresh.join(' | '));
+  assert.ok(fresh.every((f) => /^(records checked up to|data snapshot of|originals checked) \d{1,2} [A-Z][a-z]{2} \d{4}$/.test(f)), fresh.join(' | '));
   assert.ok(!/Humanoids free · exported/.test(home));
-  assert.match(home, /<b>13<\/b> external reports \+ 1 Why Humanoid\? analysis/);
+  assert.match(home, /<b>13<\/b> external reports · 1 Why Humanoid\? analysis listed separately/);
 });
 
 // Countries (27 Nov 2026): the Humanoids country filter counts countries, not localities, with the same reading as the

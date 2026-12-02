@@ -42,7 +42,7 @@ Pre-commercial: demos and benchmarks are company-controlled. Team ~20 people (20
 - **Company country**: China (Beijing)
 - **Listing**: Private
 - **Valuation**: Not disclosed
-- **Rounds**: Angel: tens of millions of USD (2026-04). Pre-A: ~USD 100M scale, exact amount undisclosed (2026-08-03); website says USD 100M+, Caixin says hundreds of millions. Do not sum as audited total.
+- **Rounds**: Angel: tens of millions of USD (2026-04). Pre-A: ~USD 100M scale, exact amount undisclosed (2026-08-03); website says USD 100M+, Caixin says hundreds of millions. An audited funding total is not established.
 - **Investors**: Angel (2026-04, closed 2026-04-29): Yunqi Capital (lead); Shunwei Capital; Honghui Fund; Xiaomi Strategic Investment; Galaxea / Xinghaitu (industry investor, founder's former company); BV Baidu Ventures; Inno Angel Fund; Tsinghua Alumni Seed Fund; Orient Fortune Capital. Pre-A (2026-08-03): Shunwei Capital and Matrix Partners China (co-leads); new: Zhongding Capital, Jiukun Ventures, Junshan Capital, SEE Fund, Liepin Investment, Yuanno Capital; existing shareholders followed on. One English outlet names IDG as co-lead: conflicts with Chinese sources (Matrix Partners China = 经纬创投)
 - **Careers**: https://app.mokahr.com/social-recruitment/pokebot/182184?locale=zh-CN#/
 
@@ -67,7 +67,7 @@ Pre-commercial: demos and benchmarks are company-controlled. Team ~20 people (20
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

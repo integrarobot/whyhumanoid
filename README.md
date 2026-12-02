@@ -167,3 +167,5 @@ node server/scripts/dev.mjs                 # local app and catalogue with synth
 ### Structured Other Robots: public HTTP and MCP
 
 The task-led Other Robots atlas is also available at `GET /v1/atlases/other-robots` (discovery: `GET /v1/atlases`) and MCP `get_atlas` with `{"name":"other-robots"}`. CLI: `node agents/whyhumanoid.mjs atlas other-robots`. The complete public snapshot includes all six collections, provenance, limitations, version and content hash, matching the website. It has no search filters or pagination. The mixed legacy dataset remains at `/v1/datasets/other-robots` and MCP `get_rows`. No D1 import is required. Invalid public source content fails closed; see [the contract](ops/other-robots/master-contract.md).
+
+Public release counts, wording and publication checks: [coherence procedure](ops/publication-coherence.md).

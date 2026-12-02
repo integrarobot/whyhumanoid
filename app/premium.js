@@ -324,7 +324,7 @@
     }, 'cw-s'],
   ];
   // Visitors see every record at its public fields (24 Nov 2026): no column pretends a paid field is missing.
-  const REVIEW_LBL = { customer_confirmed: 'Confirmed by the customer or operator', partner_reported: 'Reported by a partner', vendor_reported: 'Reported by the vendor', media_reported: 'Reported by the media', unresolved: 'Unresolved' };
+  const REVIEW_LBL = { customer_confirmed: 'Reported by the customer or operator', partner_reported: 'Reported by a partner', vendor_reported: 'Reported by the vendor', media_reported: 'Reported by the media', unresolved: 'Unresolved' };
   const DEP_PUBLIC_COLS = [
     ['Organization and robot', (r) => {
       const rr = rel.rec.get(r.record_id);

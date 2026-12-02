@@ -3058,7 +3058,7 @@
     "source_dates": "Agility partnership announcement: 2024-05-06; provider service page undated",
     "reviewed_at": "2026-11-24",
     "verification": "Integration relationship corroborated by manufacturer; customer outcomes not independently verified",
-    "limitations": "Putwall, tote recycling and replenishment examples include mockups; no named customer completion or measured ROI established. Do not infer current Digit generation, unrestricted human co-working or universal task capability.",
+    "limitations": "Putwall, tote recycling and replenishment examples include mockups; no named customer completion or measured ROI established. The evidence does not establish the Digit generation, unrestricted work alongside people or capability across tasks.",
     "catalog_status": "Humanoid-specific provider",
     "selection_basis": "Priority selection: manufacturer-confirmed humanoid systems integrator"
    },
@@ -3093,7 +3093,7 @@
       "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
      },
      "checked_at": "2026-11-24",
-     "limitations": "Putwall, tote recycling and replenishment examples include mockups; no named customer completion or measured ROI established. Do not infer current Digit generation, unrestricted human co-working or universal task capability.",
+     "limitations": "Putwall, tote recycling and replenishment examples include mockups; no named customer completion or measured ROI established. The evidence does not establish the Digit generation, unrestricted work alongside people or capability across tasks.",
      "delivery_kind_basis": "Read from the source’s words",
      "project_id": null,
      "task_status": "offered",
@@ -5322,7 +5322,7 @@
     "source_dates": "Not stated on reviewed service pages",
     "reviewed_at": "2026-11-24",
     "verification": "Primary-source claim checked; outcomes not independently replicated",
-    "limitations": "A catalogue and linked engineering department do not establish a completed G1 integration or autonomous production result. Do not infer customer deployments from laboratory articles without supply/integration attribution. GR Lab is kept under the same provider record to avoid double counting.",
+    "limitations": "A catalogue and linked engineering department do not establish a completed G1 integration or autonomous production result. Laboratory articles without supply or integration attribution do not establish customer deployments. GR Lab is kept under the same provider record to avoid double counting.",
     "catalog_status": "Humanoid-specific provider",
     "selection_basis": "Second batch: explicit humanoid work; distinct provider identity and service scope"
    },
@@ -5360,7 +5360,7 @@
       "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
      },
      "checked_at": "2026-11-24",
-     "limitations": "A catalogue and linked engineering department do not establish a completed G1 integration or autonomous production result. Do not infer customer deployments from laboratory articles without supply/integration attribution. GR Lab is kept under the same provider record to avoid double counting.",
+     "limitations": "A catalogue and linked engineering department do not establish a completed G1 integration or autonomous production result. Laboratory articles without supply or integration attribution do not establish customer deployments. GR Lab is kept under the same provider record to avoid double counting.",
      "delivery_kind_basis": null,
      "project_id": null,
      "task_status": "offered",

@@ -4,7 +4,7 @@
 // grouped by server/src/public/cases.js. The paid detail of each case (site, task description, workflow, integration,
 // timeline, metrics, claims, evidence relations, confidence, open questions) is never read here: it is not in the input.
 
-import { CASE_CAVEAT, ROLE_LABELS, robotText } from '../server/src/public/cases.js';
+import { CASE_CAVEAT, ROLE_LABELS, STATUS_DETAIL, REVIEW_LABELS, robotText } from '../server/src/public/cases.js';
 import { CASE_RANK } from '../server/src/public/status.js';
 import { STATUS_KEYS, STATUS_LABELS } from '../server/src/public/projection.js';
 import { renderAgenteFramework } from './agente-view.mjs';
@@ -38,11 +38,17 @@ const robotHtml = (c, links) => {
   return `${esc(robotText(c))}${own.length ? ` · ${own.map((r) => `<a href="${r.path}">${esc(r.name)}${r.family ? ' (model line)' : ''}</a>`).join(', ')}` : ''}`;
 };
 const sourcesHtml = (c) => `<ul class="dc-src">${c.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher || host(s.url))} ↗</a>` : esc(s.publisher || 'Source without a link')}${s.title ? ` <span class="dim">${esc(s.title)}</span>` : ''} <span class="dim">· ${esc(s.date ? dayText(s.date) : 'date not recorded')}</span></li>`).join('')}</ul>`;
+export const recordsHtml = (c) => `<details class="dc-records"><summary>${c.records} evidence record${c.records === 1 ? '' : 's'}</summary><ol>${c.public_records.map((r, i) => `<li><details><summary>Record ${i + 1} · ${esc(dayText(r.publication_date))} · ${esc(STATUS_DETAIL[r.operational_status] ?? 'Status not established')}</summary><dl class="dc-kv">${[
+  ['Organisation', r.organization_name], ['Robot', [r.manufacturer, r.robot_model, r.robot_version].filter(Boolean).join(' ')],
+  ['Sector', r.sector], ['Country', r.country], ['Task category', r.task_category],
+  ['Reported status', STATUS_DETAIL[r.operational_status]], ['Reported by', REVIEW_LABELS[r.verification_status]],
+  ['Source title', r.source_title], ['Publisher', r.source_publisher], ['Publication date', r.publication_date],
+].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || 'Not documented')}</dd></div>`).join('')}<div><dt>Source</dt><dd>${r.source_url && /^https?:\/\//.test(r.source_url) ? `<a href="${esc(r.source_url)}" rel="noopener noreferrer">Open source</a>` : 'Link not available'}</dd></div></dl><p><a href="/subscribe/">Full record with the data subscription</a></p></details></li>`).join('')}</ol></details>`;
 
 // One case as a card: the public summary in full, with its sources and its review state.
 export function caseCard(c, links, { level = 3 } = {}) {
   const text = [c.organisations.map((o) => o.name).join(' '), robotText(c), c.sectors.map(sectorLabel).join(' '), c.countries.join(' '), c.tasks.join(' ')].join(' ').toLowerCase();
-  return `<li class="dc" id="${esc(c.slug)}" data-status="${esc(c.status.key)}" data-sector="${esc(c.sectors.join('|'))}" data-country="${esc([...c.countries, ...(c.country_multiple ? ['Multiple countries (not named)'] : []), ...(c.country_unknown && !c.country_multiple ? ['Not disclosed or not confirmed'] : [])].join('|'))}" data-review="${esc(c.review.key ?? '')}" data-text="${esc(text)}">
+  return `<li class="dc" id="${esc(c.slug)}" data-status="${esc(c.status.dated ? c.status.key : 'undated')}" data-sector="${esc(c.sectors.join('|'))}" data-country="${esc([...c.countries, ...(c.country_multiple ? ['Multiple countries (not named)'] : []), ...(c.country_unknown && !c.country_multiple ? ['Not disclosed or not confirmed'] : [])].join('|'))}" data-review="${esc(c.review.key ?? '')}" data-text="${esc(text)}">
 <h${level} class="dc-h"><a href="${casePath(c)}">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} · ${esc(robotText(c))}</a></h${level}>
 <p class="dc-s">${statusBadge(c)} <span class="dim">${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : 'source date unknown'}</span> · <span class="rv rv-${esc(c.review.key ?? 'none')}">${esc(c.review.label)}</span></p>${tieNote(c) ? `<p class="dim dc-tie">${esc(tieNote(c))}</p>` : ''}
 <dl class="dc-kv">
@@ -54,6 +60,7 @@ export function caseCard(c, links, { level = 3 } = {}) {
 <div><dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)} · ${c.records} record${c.records === 1 ? '' : 's'}</dd></div>
 </dl>
 <details class="dc-more"><summary>${c.sources.length} source${c.sources.length === 1 ? '' : 's'}</summary>${sourcesHtml(c)}</details>
+${recordsHtml(c)}
 </li>`;
 }
 
@@ -85,7 +92,7 @@ ${bars(sectorCounts(cases), 'Sector', sectorLabel, 10)}
 ${bars(countryCounts(cases), 'Deployment country', (value) => value, 10)}
 </div>
 ${undated.length ? `<p class="key">Source date unknown for ${undated.length} ${undated.length === 1 ? 'case' : 'cases'} (${esc(recorded)} as recorded). These cases sit outside the current-status chart.</p>` : ''}
-<p class="key">Status follows the latest dated source for each case. The <a href="${home ? '/deployments/' : ''}#evolution">historical chart</a> counts the most advanced status reported by each date. Cases reflect the available public evidence. See the <a href="/method/#deployments">status definitions</a>.</p>
+<p class="key">Status follows the latest dated source for each case. The <a href="${home ? '/deployments/' : ''}#evolution">historical chart</a> uses the same rule at each date. Cases reflect the available public evidence. See the <a href="/method/#deployments">status definitions</a>.</p>
 ${table}
 ${home ? `<p class="key">Snapshot ${esc(snapshot)} · <a href="/deployments/#cases">Explore the cases and sources</a></p>` : ''}
 </section>`;
@@ -111,14 +118,14 @@ export function renderHomeAdoption(cases, companies, snapshot) {
 }
 
 export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', offersPath = null }) {
-  const byStatus = statusCounts(cases);
+  const byStatus = statusCounts(cases.filter((c) => c.status.dated));
   const sectors = sectorCounts(cases);
   const countries = countryCounts(cases);
   const reviews = tally(cases, (c) => c.review.key ?? 'none');
   const opt = (v, l, n) => `<option value="${esc(v)}">${esc(l)} (${n})</option>`;
   const REVIEW = Object.fromEntries(cases.map((c) => [c.review.key ?? 'none', c.review.label]));
   return `${head}
-<p class="lede-2">We bring together <b>${records} public reports</b> covering <b>${cases.length} deployment cases</b> at ${organisations ?? 'many'} organisations. Several reports may follow the same case, from an announcement to a trial or operational use. Each case shows its current status: the one stated by its most recent dated report.</p>
+<p class="lede-2">We bring together <b>${records} evidence records</b> covering <b>${cases.length} deployment cases</b> at ${organisations ?? 'many'} organisations. Several evidence records may describe the same case, from an announcement to a trial or operational use. Each case shows its current status: the one stated by its most recent dated report.</p>
 <p class="caveat">These cases offer a view of adoption; they do not cover the whole market. Reports are claims as their sources state them, not facts we have verified. Robot numbers are rarely disclosed, so we do not estimate a total fleet. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> to explore the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
 <nav class="views dc-jump" aria-label="On this page">${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
 ${offer}
@@ -128,7 +135,7 @@ ${safety ? `${safety}\n` : ''}${renderEconomics({ offersPath })}
 ${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
 <form class="dc-filters" id="dc-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Agility, BMW, Digit"></label>
-<label class="dcf"><span>Status</span><select name="status"><option value="">Any status</option>${byStatus.filter(([, n]) => n).map(([k, n]) => opt(k, STATUS_LABELS[k], n)).join('')}</select></label>
+<label class="dcf"><span>Status</span><select name="status"><option value="">Any status</option>${byStatus.filter(([, n]) => n).map(([k, n]) => opt(k, STATUS_LABELS[k], n)).join('')}${opt('undated', 'Source date unknown', cases.filter((c) => !c.status.dated).length)}</select></label>
 <label class="dcf"><span>Sector</span><select name="sector"><option value="">Any sector</option>${sectors.map(([k, n]) => opt(k, sectorLabel(k), n)).join('')}</select></label>
 <label class="dcf"><span>Country</span><select name="country"><option value="">Any country</option>${[...countries].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => opt(k, k, n)).join('')}</select></label>
 <label class="dcf"><span>Reported by</span><select name="review"><option value="">Anyone</option>${reviews.map(([k, n]) => opt(k, REVIEW[k], n)).join('')}</select></label>
@@ -161,6 +168,7 @@ export function renderCasePage(c, links, { historyLine = '' } = {}) {
 <dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)}</dd>
 ${historyLine}</dl></section>
 <section><h2>Sources</h2>${sourcesHtml(c)}<p class="key">Each source is a public document as recorded by the research team. Its claims are summarised above as a status, not quoted.</p></section>
+<section><h2>Evidence records</h2>${recordsHtml(c)}</section>
 <section class="dc-paid"><h2>With the data subscription</h2><p>For this case: ${esc(PAID_CASE.join('; '))}. Missing information stays missing.</p></section>`;
 }
 

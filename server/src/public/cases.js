@@ -7,6 +7,8 @@
 
 import { STATUS_LABELS, statusKey } from './projection.js';
 import { currentStatus, deploymentCountries, sourceStart } from './status.js';
+import { publicRecord } from './text.js';
+import { publicValues } from '../access/fields.js';
 
 const NA = /^(not\b|n\/?a$|unknown$|unspecified$|none$|tbd$|not_disclosed$)/i;
 const has = (v) => v !== null && v !== undefined && String(v).trim() !== '' && !NA.test(String(v).trim());
@@ -26,7 +28,7 @@ export const STATUS_DETAIL = Object.freeze({
 });
 // Who reports the claim: the review state a reader needs before relying on it.
 export const REVIEW_LABELS = Object.freeze({
-  customer_confirmed: 'Confirmed by the customer or operator',
+  customer_confirmed: 'Reported by the customer or operator',
   partner_reported: 'Reported by a partner',
   vendor_reported: 'Reported by the vendor',
   media_reported: 'Reported by the media',
@@ -42,6 +44,7 @@ export const caseSlug = (deploymentId) => String(deploymentId).replace(/^dep_/, 
 
 // rows: public Deployments rows in workbook order. Returns cases in workbook order of their first record.
 export function publicCases(rows) {
+  rows = rows.map(publicRecord);
   const groups = new Map();
   for (const r of rows) {
     const key = has(r.deployment_id) ? r.deployment_id : `record:${r.record_id}`;
@@ -77,6 +80,7 @@ export function publicCases(rows) {
       slug: caseSlug(id),
       records: rs.length,
       record_ids: rs.map((r) => r.record_id),
+      public_records: rs.map((r) => publicValues('deployments', r)),
       organisations: orgs,
       robots: robots.map(({ key, ...x }) => x),
       sectors: uniq(rs.map((r) => r.sector)),

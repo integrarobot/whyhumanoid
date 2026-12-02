@@ -39,7 +39,7 @@ import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategor
 import { comparisonPath, profilePath, readSoftwareAtlas, renderSoftwareCategory, renderSoftwareComparison, renderSoftwareProfile, softwareAtlasExists } from './software-view.mjs';
 import { readExplorer, renderModelExplorer, robotModelExplorerHtml } from './robot-model-explorer-view.mjs';
 import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
-import { publicCases } from '../server/src/public/cases.js';
+import { publicCases, REVIEW_LABELS } from '../server/src/public/cases.js';
 import { API_ORIGIN, BROWSER_API } from './build-app.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { CATEGORIES, CATEGORIES_BY_ID, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
@@ -424,7 +424,7 @@ const yearsText = (y) => (y ? (y[0] === y[1] ? String(y[0]) : `${y[0]} to ${y[1]
 // One selected record per robot and company (approved split, phase 2), with the fields the projection allows.
 function evidenceHtml(e) {
   if (!e) return '';
-  const facts = [nz(e.verification_status) ? esc(human(e.verification_status)) : '', `${ext(e.source_url, `${e.source_publisher || 'Source'} ↗`)}${nz(e.publication_date) ? `, published ${esc(e.publication_date)}` : ''}`].filter(Boolean);
+  const facts = [nz(e.verification_status) ? esc(REVIEW_LABELS[e.verification_status] ?? human(e.verification_status)) : '', `${ext(e.source_url, `${e.source_publisher || 'Source'} ↗`)}${nz(e.publication_date) ? `, published ${esc(e.publication_date)}` : ''}`].filter(Boolean);
   return `<section><h2>Selected evidence</h2><article class="dep"><header><p><b>${esc(e.organization_name || 'Organisation not recorded')}</b> <span class="dim">· robot as recorded: ${esc(e.robot_recorded || 'not recorded')}${nz(e.country) ? ` · ${esc(e.country)}` : ''}</span></p></header><ul><li><span class="st ${e.status}">${STATUS_LABEL[e.status]}</span><p class="facts">${facts.join(' · ')}</p></li></ul></article>
 <p class="key">One record chosen by a fixed rule (<a href="/method/">method</a>): the most advanced status as recorded, then a primary source, then customer confirmation, then the latest publication. It is one claim as recorded, not verification.</p></section>`;
 }
@@ -514,7 +514,7 @@ function robotPage(rb, model) {
 <article class="entity robot-profile">
 ${robotHead(rb, m, summary, routes)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
-<section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Legacy payload or carry claim (unclassified)' : f === 'Power (hours)' ? 'Legacy runtime claim (unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
+<section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Payload / carry claim (conditions unclassified)' : f === 'Power (hours)' ? 'Runtime claim (conditions unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
 ${renderVerificationProfile(rb, verificationView(rb), VERIFICATION_ARCHIVES)}
 <section><h2>Market</h2>${kv(MARKET_FIELDS.map(([l, f]) => [l, text(r[f])]))}</section>
 ${renderRobotRoutes(routes)}
@@ -1508,7 +1508,7 @@ ${renderVerificationStandard()}
 <section><h2>Robots</h2><p>The catalogue holds ${model.robots.length} humanoid robots with their specifications, company and market fields, links and the date their sources were last checked. All of it is free. A value the sources do not give is shown as not published or not disclosed, never estimated.</p></section>
 <section id="deployments"><h2>Deployment records and cases</h2><p>A deployment record is one claim from one source about an organisation, a robot and a task. One deployment, a <b>case</b>, can have several records: an announcement, a pilot, a later report. Each record keeps who made the claim and when, its status as recorded, a verification label and its source. Most cases concern humanoid robots; some concern adjacent platforms (for example legged or wheeled robots) where the source names them, and none is reclassified by guesswork.</p>
 <p><b>Current status of a case.</b> The status recorded by its most recent dated source. A source date is a period: a day is itself, a month or a year covers the whole period, and an impossible date is not a date. When the latest sources cannot be ordered (a year and a day inside it) or share the same day and disagree, the most advanced of their statuses is shown and the case says so: a tie-break, not new evidence. The order is in operation, then pilot or trial, then a vendor's unconfirmed claim of operation, then announced. A later source that records less, such as a planned expansion or a paused pilot, is what the case shows now. A case whose sources are all undated is grouped apart, with the most advanced status its records state.</p>
-<p><b>The evolution chart</b> follows a different rule on purpose: by each date, the most advanced status documented so far. It shows the history of the evidence, so its totals differ from today's status.</p>
+<p><b>The evolution chart</b> uses the same latest-dated-source rule at each date. It shows the history of the evidence, rather than when work started. Its final column matches the current summary of dated cases; cases without a dated source stay separate. A later source can change the reported status in either direction.</p>
 ${kv([['In operation', 'The source says the robot is working in operation.'], ['Pilot or trial', 'The source describes a pilot, trial or test.'], ['Announced', 'Planned or agreed, not evidence of work.'], ['Unconfirmed', 'Claimed by a vendor, or unresolved.']])}
 <p><b>Legacy reporting labels.</b> These are not V0–V4 attribute grades and do not assign an HRL level. They say who reported the claim, as recorded: customer confirmed, partner reported, vendor reported, media reported or unresolved. They describe the source, not an independent check: a record is a claim as recorded.</p>
 <p><b>Legacy evidence codes.</b> Some complete subscriber records carry a code from E0 to E5. No definition of these codes exists in the research workbook or in the project's documentation, so they are not a quality scale: Why Humanoid? does not rank, filter, count or summarise records by them, and a code implies no confidence and no independent verification. The complete record keeps the code exactly as recorded, labelled as an undefined legacy code. What tells you how far to rely on a record is what it shows: its source and publication date, who reported it, its status as recorded and the review scope stated with it.</p></section>

@@ -36,6 +36,7 @@ import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { heroOrder, makerHeroLinks } from './robot-routes.mjs';
 import { homeTasks } from './other-robots-view.mjs';
 import { categoryIcon, taskIcon } from './icons.mjs';
+import { publication, humanoidSummary } from './publication.mjs';
 import { renderDailySignup } from './daily-signup-view.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
@@ -284,18 +285,8 @@ const NAV_CSS = `<style>
 export function renderCategories(data) {
   const tabs = new Map((data.database?.tabs ?? []).map((t) => [t.id, t]));
   const reportsAtlas = JSON.parse(readFileSync(new URL('data/reports/atlas.json', root), 'utf8'));
-  // Reports: the external reports of the Research Conclusions Atlas; Why Humanoid?'s own analysis is named apart.
-  const reports = reportsAtlas.reports.length;
-  // Benchmarks: the resources of the Robotics Evaluation Atlas snapshot (data/benchmarks/atlas.json), not a preview tab.
-  const atlas = JSON.parse(readFileSync(new URL('data/benchmarks/atlas.json', root), 'utf8')).counts;
-  // Datasets: the resources of the Robot Learning Data Atlas snapshot (data/datasets/atlas.json), also not a preview tab.
-  const dataAtlas = dataAtlasSummary();
-  // Deployments: its public cases (one per deployment id of the public rows); Components: its physical products.
-  const cases = new Set(JSON.parse(readFileSync(new URL('data/preview/deployments.json', root), 'utf8')).rows.map((r) => r.deployment_id ?? r.record_id)).size;
-  const softwareCount = softwareAtlasExists() ? remainingSoftware(readSoftwareAtlas()).counts.entries : undefined;
-  const simulatorCount = simulatorsAtlas().simulators.length;
-  const count = (c) => (c.id === 'simulators' ? simulatorCount : c.id === 'software' && softwareCount !== undefined ? softwareCount : c.id === 'humanoids' ? data.models.length - (data.not_robots ?? []).length - (data.uncertain ?? []).length : c.id === 'reports' ? reports : c.id === 'benchmarks' ? atlas.resources : c.id === 'datasets' ? dataAtlas.resources : c.id === 'deployments' ? cases : c.datasets.reduce((n, id) => n + (tabs.get(id)?.canonical_entries ?? tabs.get(id)?.entries_total ?? 0), 0));
-  const unit = { humanoids: `humanoid robot models${data.uncertain?.length ? ` · ${data.uncertain.length} of uncertain scope` : ''}${data.not_robots?.length ? ` · ${data.not_robots.length} software models listed apart` : ''}`, deployments: 'cases', components: 'products', integrators: 'providers', software: 'entries', simulators: 'profiles', datasets: 'data resources', benchmarks: 'resources', investment: 'listed companies', 'other-robots': 'entries', reports: 'external reports + 1 Why Humanoid? analysis' };
+  const count = (c) => publication().counts[c.id];
+  const unit = { humanoids: `humanoid robot models${data.uncertain?.length ? ` · ${data.uncertain.length} of uncertain scope` : ''}${data.not_robots?.length ? ` · ${data.not_robots.length} software models listed apart` : ''}`, deployments: 'cases', components: 'products', integrators: 'providers', software: 'entries', simulators: 'profiles', datasets: 'data resources', benchmarks: 'resources', investment: 'listed companies', 'other-robots': 'entries', reports: 'external reports · 1 Why Humanoid? analysis listed separately' };
   // Freshness per module (25 Nov 2026): the date each category's public data says something about, by kind. A source
   // check (Humanoids records, report originals) is not a workbook copy, and neither is the date this page was built.
   const dmy = (iso) => { const d = new Date(String(iso ?? '').length === 10 ? `${iso}T00:00:00Z` : iso); return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
@@ -305,17 +296,17 @@ export function renderCategories(data) {
   const dataAtlasSnap = JSON.parse(readFileSync(new URL('data/datasets/atlas.json', root), 'utf8')).snapshot;
   const fresh = {
     humanoids: checked ? `records checked up to ${dmy(checked)}` : null,
-    deployments: `workbook copy of ${copyOf('deployments')}`,
-    components: `workbook copy of ${copyOf('hardware')}`,
-    integrators: `workbook copy of ${copyOf('integrators')}`,
-    software: `workbook copy of ${copyOf('software')}`,
-    datasets: `workbook copy of ${dmy(dataAtlasSnap?.exported_at)}`,
-    benchmarks: `workbook copy of ${dmy(benchAtlas?.exported_at)}`,
-    investment: `workbook copy of ${copyOf('stocks')}`,
-    'other-robots': `workbook copy of ${copyOf('other-robots')}`,
+    deployments: `data snapshot of ${copyOf('deployments')}`,
+    components: `data snapshot of ${copyOf('hardware')}`,
+    integrators: `data snapshot of ${copyOf('integrators')}`,
+    software: `data snapshot of ${copyOf('software')}`,
+    datasets: `data snapshot of ${dmy(dataAtlasSnap?.exported_at)}`,
+    benchmarks: `data snapshot of ${dmy(benchAtlas?.exported_at)}`,
+    investment: `data snapshot of ${copyOf('stocks')}`,
+    'other-robots': `data snapshot of ${copyOf('other-robots')}`,
     reports: reportsAtlas.snapshot?.checked_on ? `originals checked ${dmy(reportsAtlas.snapshot.checked_on)}` : null,
   };
-  const items = CATEGORIES.map((c) => `<li>${categoryIcon(c.id, { size: 32 })}<div class="nd-b"><a href="${c.path}">${escHtml(c.label)}</a><p>${escHtml(c.summary)}</p><span class="meta"><b>${count(c)}</b> ${unit[c.id]} · ${c.access === 'subscription' ? 'All listed free · <span class="sub">detail with the subscription</span>' : 'Free'}</span>${fresh[c.id] ? `<span class="meta fresh">${escHtml(fresh[c.id])}</span>` : ''}</div></li>`).join('');
+  const items = CATEGORIES.map((c) => `<li data-public-metric="${c.id}">${categoryIcon(c.id, { size: 32 })}<div class="nd-b"><a href="${c.path}">${escHtml(c.label)}</a><p>${escHtml(c.summary)}</p><span class="meta"><b>${count(c)}</b> ${unit[c.id]} · ${c.access === 'subscription' ? 'All listed free · <span class="sub">detail with the subscription</span>' : 'Free'}</span>${fresh[c.id] ? `<span class="meta fresh">${escHtml(fresh[c.id])}</span>` : ''}</div></li>`).join('');
   const reportsList = SERVICES.map((sv) => `<li><b>${escHtml(sv.name)}</b> (${sv.category === 'deployments' ? 'Deployments' : 'Components'}): ${escHtml(sv.summary)}</li>`).join('');
   return `<!-- categories:start -->
     ${PATHS_CSS}
@@ -369,27 +360,24 @@ const throughText = (date) => new Date(`${date}T00:00:00Z`).toLocaleDateString('
 });
 const visitTitle = `Cloudflare Web Analytics · 30 days through ${throughText(visitSnapshot.through)} (UTC)`;
 
-function homeMetrics(data, deployments) {
-  const tabs = new Map((data.database?.tabs ?? []).map((tab) => [tab.id, tab]));
-  const tabCount = (id) => tabs.get(id)?.canonical_entries ?? tabs.get(id)?.entries_total;
-  const benchmarks = JSON.parse(readFileSync(new URL('data/benchmarks/atlas.json', root), 'utf8')).counts.resources;
-  const externalReports = JSON.parse(readFileSync(new URL('data/reports/atlas.json', root), 'utf8')).reports.length;
+function homeMetrics() {
+  const counts = publication().counts;
   return [
-    ['humanoids', 'Humanoid robot models', data.models.length - (data.not_robots?.length ?? 0) - (data.uncertain?.length ?? 0), '#humanoids'],
-    ['deployments', 'Deployment cases', deployments, '/deployments/'],
-    ['other-robots', 'Other robots', tabCount('other-robots'), '/other-robots/'],
-    ['software', 'Software entries', data.softwareDirectory?.entries, '/software/'],
-    ['simulators', 'Simulator profiles', data.simulatorDirectory?.entries, '/simulators/'],
-    ['components', 'Components', tabCount('hardware'), '/components/'],
-    ['datasets', 'Data resources', dataAtlasSummary().resources, '/datasets/'],
-    ['investment', 'Listed companies', tabCount('stocks'), '/investment/'],
-    ['integrators', 'Integrators', tabCount('integrators'), '/integrators/'],
-    ['benchmarks', 'Benchmarks', benchmarks, '/benchmarks/'],
-    ['reports', 'Research reports', externalReports + 1, '/reports/'],
+    ['humanoids', 'Humanoid robot models', counts.humanoids, '#humanoids'],
+    ['deployments', 'Deployment cases', counts.deployments, '/deployments/'],
+    ['other-robots', 'Other robots', counts['other-robots'], '/other-robots/'],
+    ['software', 'Software entries', counts.software, '/software/'],
+    ['simulators', 'Simulator profiles', counts.simulators, '/simulators/'],
+    ['components', 'Components', counts.components, '/components/'],
+    ['datasets', 'Data resources', counts.datasets, '/datasets/'],
+    ['investment', 'Listed companies', counts.investment, '/investment/'],
+    ['integrators', 'Integrators', counts.integrators, '/integrators/'],
+    ['benchmarks', 'Benchmarks', counts.benchmarks, '/benchmarks/'],
+    ['reports', 'External research reports', counts.reports, '/reports/'],
     ['visits', 'Website visits (30 days)', visitSnapshot.visits],
     ['subscribers', 'Paid subscribers', PAID_SUBSCRIBERS],
     ['completed-reports', 'Client reports completed', COMPLETED_REPORTS],
-  ].filter(([, , value]) => value !== undefined);
+  ];
 }
 
 function renderStatistics(metrics, visitsScript) {
@@ -408,7 +396,7 @@ function renderStatistics(metrics, visitsScript) {
 }
 
 function renderFooterStatistics(metrics) {
-  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="Why Humanoid? statistics">${metrics.map(([key, label, value, href]) => `<li><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
+  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="Why Humanoid? statistics">${metrics.map(([key, label, value, href]) => `<li data-public-metric="${key}"><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
 }
 
 // The site's WebSite node with its publisher (tools/structured-data.mjs): on the home page only, replaced on every build.
@@ -420,18 +408,22 @@ export function applyWebsiteLd(html) {
 
 export function renderIndex(html, data) {
   html = applyWebsiteLd(applySocialImage(applyBrand(html)));
+  data.humanoidSummary = humanoidSummary(data);
+  for (const [id, key] of Object.entries({ 'r-n': 'records', 'r-c': 'countries', 'r-hw': 'height_mass', 'r-f': 'funding', 'r-s': 'specs' })) {
+    html = html.replace(new RegExp(`(<span class="v" id="${id}">)[\\s\\S]*?(</span>)`), (_, open, close) => open + data.humanoidSummary[key] + (['r-hw', 'r-f', 'r-s'].includes(id) ? `<small> of ${data.humanoidSummary.records}</small>` : '') + close);
+  }
+  const checkedDate = data.humanoidSummary.checked_up_to;
+  if (checkedDate) html = html.replace(/(<span class="age" id="age">)[^<]*(<\/span>)/, (_, open, close) => open + 'Humanoid records checked up to ' + throughText(checkedDate) + close);
+  data.publication = publication().manifest;
+  data.introductions = publication().introductions;
+  data.categoryNavigation = CATEGORIES.map((c) => ({ id: c.id, label: c.label, path: c.path, count: publication().counts[c.id] }));
+  html = html.replace(/(<nav class="db-index" id="db-index"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) => open + '<div class="grp"><span class="lbl">Categories</span>' + data.categoryNavigation.map((c) => `<a href="${c.path}">${escHtml(c.label)}<span class="n">${c.count}</span></a>`).join('') + '</div>' + close);
   const links = CATEGORIES.map((category) => `<a href="${category.path}">${escHtml(category.label)}${category.access === 'subscription'
     ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
   html = html.replace(/(<nav class="hud-nav cats" id="cat-menu" aria-label="Categories">)[\s\S]*?(<\/nav>)/,
     (_, open, close) => `${open}\n      ${links}\n    ${close}`);
   html = html.replace(/(>Categories<span class="n">)\d+(<\/span>)/,
     (_, open, close) => `${open}${CATEGORIES.length}${close}`);
-  // Preserve the legacy values, but do not present ambiguous load/endurance as normalised metrics.
-  html = html.replace("readout('Payload', F(m, 'Payload/carry (kg)'), 'kg')", "readout('Payload claim', F(m, 'Payload/carry (kg)'), 'kg')")
-    .replace("readout('Runtime', F(m, 'Power (hours)'), 'h')", "readout('Runtime claim', F(m, 'Power (hours)'), 'h')");
-  const claimNote = '<p class="note" id="legacy-metric-caveat">Payload and runtime are legacy claims with conditions as recorded. They are not normalised sustained-load or rated-load measurements. <a href="/humanoids/#verification-comparison">Compare structured evidence</a> and read the <a href="/method/#verification-standard">verification standard</a>.</p>';
-  html = html.replace(/<p class="note" id="legacy-metric-caveat">[\s\S]*?<\/p>\s*/g, '');
-  html = html.replace('<div class="quad">', claimNote + '\n      <div class="quad">');
   const help = /<!-- footer-help:start -->[\s\S]*?<!-- footer-help:end -->/;
   if (!help.test(html)) throw new Error('index.html has no footer-help block');
   html = html.replace(help, () => renderFooterHelp());
@@ -449,6 +441,7 @@ export function renderIndex(html, data) {
   if (!adoption.test(html)) throw new Error('index.html has no evolution block');
   const evolution = JSON.parse(readFileSync(new URL('data/evolution/charts.json', root), 'utf8'));
   const ver = (f) => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 10);
+  html = html.replace(/<script src="\/assets\/(home-catalogue|database-browser)\.js(?:\?[^"]*)?"><\/script>/g, (_, name) => `<script src="/assets/${name}.js?v=${ver(`assets/${name}.js`)}"></script>`);
   const carousel = renderEvolutionCarousel(evolution).replace('<!-- evolution:start -->', `<!-- evolution:start -->\n      <link rel="stylesheet" href="/assets/evolution.css?v=${ver('assets/evolution.css')}">`).replace('<!-- evolution:end -->', `<script src="/assets/evolution.js?v=${ver('assets/evolution.js')}" defer></script>\n      <!-- evolution:end -->`);
   // Why Humanoid? Daily (2 Dec 2026): the compact signup band after the hero and its charts, right before the
   // statistics (Javier, 2 Dec 2026: horizontal, across the full width, so the charts keep their place in the hero), with
@@ -461,7 +454,7 @@ export function renderIndex(html, data) {
   if (!explorer.test(html)) throw new Error('index.html has no adoption explorer block');
   const deploymentData = JSON.parse(readFileSync(new URL('data/preview/deployments.json', root), 'utf8'));
   const cases = publicCases(deploymentData.rows);
-  const metrics = homeMetrics(data, cases.length);
+  const metrics = homeMetrics();
   const counts = /<!-- statistics:start -->[\s\S]*?<!-- statistics:end -->/;
   const footer = /<!-- footer-statistics:start -->[\s\S]*?<!-- footer-statistics:end -->/;
   const adoptionStyles = `<link rel="stylesheet" href="/assets/adoption-summary.css?v=${ver('assets/adoption-summary.css')}">`;
@@ -521,6 +514,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   // rows from data/preview/<tab>.json: free tabs in full, Deployments and Components at their public fields (24 Nov
   // 2026). Full rows of those two never reach the site or Git.
   data.database = JSON.parse(readFileSync(new URL('data/preview/index.json', root), 'utf8'));
+  data.database.tabs = data.database.tabs.filter((t) => t.offer !== false && CATEGORIES.some((c) => c.id === t.category));
   // Datasets left the previews for its own snapshot (Robot Learning Data Atlas, 23 Nov 2026): the panel links to it.
   data.dataAtlas = dataAtlasSummary();
   data.softwareDirectory = { entries: remainingSoftware(readSoftwareAtlas()).counts.entries };

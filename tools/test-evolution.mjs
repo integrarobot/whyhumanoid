@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { buildEvolution, parseDate, stageAt } from './evolution-model.mjs';
 import { evolutionSources } from './export-evolution.mjs';
 import { publicDateOf, publicDateProblems } from '../server/src/public-dates.js';
-import { mostAdvanced } from '../server/src/public/status.js';
+import { currentStatus } from '../server/src/public/status.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -24,7 +24,7 @@ test('seven charts, in the required order, rotating every 10 seconds, up to date
 
 test('Humanoids: introductions per year equal the dated Release values of the catalogue', () => {
   const c = chart('humanoids');
-  const reviewed = new Set([...src.review.humanoids.excluded.map((x) => x.id), ...src.classification.records.filter((x) => x.kind === 'software').map((x) => x.id)]);
+  const reviewed = new Set([...src.review.humanoids.excluded.map((x) => x.id), ...src.classification.records.filter((x) => ['software', 'uncertain'].includes(x.kind)).map((x) => x.id)]);
   const years = {};
   for (const r of src.humanoids.records) {
     if (reviewed.has(r.id)) continue;
@@ -43,7 +43,7 @@ test('Humanoids: introductions per year equal the dated Release values of the ca
   for (const col of c.columns) assert.equal(col.value, years[col.key] ?? 0, col.key);
   assert.equal(c.columns.reduce((a, x) => a + x.value, 0), Object.values(years).reduce((a, b) => a + b, 0));
   // Software or AI models recorded in the Humanoids tab are outside the robot denominator (tools/catalogue-classification.json).
-  const software = src.classification.records.filter((x) => x.kind === 'software').length;
+  const software = src.classification.records.filter((x) => ['software', 'uncertain'].includes(x.kind)).length;
   assert.equal(c.coverage.total, src.humanoids.records.length - software);
   assert.equal(c.coverage.included + c.coverage.excluded.reduce((a, x) => a + x.count, 0), src.humanoids.records.length - software);
   assert.ok(!c.columns.some((x) => x.t > c.domain.end), 'nothing after the snapshot');
@@ -51,14 +51,13 @@ test('Humanoids: introductions per year equal the dated Release values of the ca
 
 test('Deployments: documented status by date, never projected back, undated kept apart, totals reconcile with today', () => {
   const c = chart('deployments');
-  // The chart's historical rule (most advanced documented) on every record, dated or not, reconciles with the rows;
-  // the current summaries use another rule (latest dated source, server/src/public/status.js) and are not compared.
+  // Historical and current summaries share the latest-source policy, with undated cases kept separate.
   const proj = JSON.parse(read('data/public/projection.json'));
   const byCase = new Map();
   for (const r of src.deployments.rows) { const k = r.deployment_id || r.record_id; byCase.set(k, [...(byCase.get(k) ?? []), r]); }
   const sk = (r) => (r.operational_status === 'operational' ? 'op' : ['pilot', 'testing'].includes(r.operational_status) ? 'pilot' : r.operational_status === 'planned' ? 'ann' : 'unc');
   const ever = { op: 0, pilot: 0, unc: 0, ann: 0 };
-  for (const rs of byCase.values()) ever[mostAdvanced(rs, sk)] += 1;
+  for (const rs of byCase.values()) ever[currentStatus(rs, sk).key] += 1;
   const last = c.columns.at(-1);
   for (const s of ['op', 'pilot', 'unc', 'ann']) assert.equal(last.segments[s] + c.undated.segments[s], ever[s], s);
   assert.equal(last.value + c.undated.cases, proj.cases.length);
@@ -69,8 +68,9 @@ test('Deployments: documented status by date, never projected back, undated kept
   const recs = [{ key: 'ann', date: parseDate('2024-03-01') }, { key: 'op', date: parseDate('2026-02-10') }];
   assert.equal(stageAt(recs, '2025-12-31'), 'ann');
   assert.equal(stageAt(recs, '2026-03-31'), 'op');
+  assert.equal(stageAt([...recs, { key: 'ann', date: parseDate('2026-04-01') }], '2026-06-30'), 'ann', 'later reports replace earlier status');
   assert.equal(stageAt([{ key: 'op', date: parseDate('2025') }], '2025-06-30'), null, 'a year-only date counts from 31 Dec');
-  // Monotone by definition (most advanced documented), and cases only enter, never leave.
+  // Case coverage grows as sources appear; individual statuses may change in either direction.
   for (let i = 1; i < c.columns.length; i++) assert.ok(c.columns[i].value >= c.columns[i - 1].value);
   // Independent recount of the final column from the raw rows.
   const groups = new Map();

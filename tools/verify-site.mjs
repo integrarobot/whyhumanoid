@@ -15,18 +15,27 @@ import { remainingSoftware, simulatorsAtlas } from './simulators-view.mjs';
 import { readSoftwareAtlas } from './software-view.mjs';
 import { BEFORE_PAYMENT, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { existsSync, readFileSync } from 'node:fs';
-import { JSDOM, VirtualConsole } from 'jsdom';
+import { JSDOM, VirtualConsole, requestInterceptor } from 'jsdom';
 
 const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('index.html', root), 'utf8');
 const manifest = JSON.parse(readFileSync(new URL('data/manifest.json', root), 'utf8'));
+const identifiedCount = JSON.parse(readFileSync(new URL('data/public/release.json', root), 'utf8')).counts.humanoids;
 const errors = [];
 const fetched = [];
 const virtualConsole = new VirtualConsole();
 virtualConsole.on('jsdomError', (e) => errors.push(e.message));
 virtualConsole.on('error', (e) => errors.push(String(e)));
 
+const localResources = { interceptors: [requestInterceptor((request) => {
+  const url = new URL(request.url);
+  if (url.origin === 'https://whyhumanoid.com' && ['/assets/home-catalogue.js', '/assets/database-browser.js'].includes(url.pathname)) {
+    try { return new Response(readFileSync(new URL(url.pathname.slice(1), root)), { headers: { 'Content-Type': 'text/javascript' } }); } catch { return new Response('', { status: 404 }); }
+  }
+  return new Response('', { headers: { 'Content-Type': url.pathname.endsWith('.css') ? 'text/css' : 'text/javascript' } });
+})] };
 const dom = new JSDOM(html, {
+  resources: localResources,
   runScripts: 'dangerously',
   pretendToBeVisual: true,
   url: 'https://whyhumanoid.com/',
@@ -69,7 +78,7 @@ expect(meta('property', 'og:description') === meta('name', 'twitter:description'
 }
 expect(/^User-agent: \*\nAllow: \//.test(readFileSync(new URL('robots.txt', root), 'utf8')), 'robots.txt does not allow crawlers');
 expect(errors.length === 0, `script errors: ${errors.join(' | ')}`);
-expect(rows() === manifest.record_count, `rendered rows ${rows()} != catalogue ${manifest.record_count}`);
+expect(rows() === identifiedCount, `rendered rows ${rows()} != catalogue ${manifest.record_count}`);
 // The hero counts humanoid robot models: catalogue records minus software and uncertain-scope entries (tools/catalogue-classification.json).
 const classified = JSON.parse(readFileSync(new URL('tools/catalogue-classification.json', root), 'utf8')).records;
 expect(text('#h-n') === String(manifest.record_count - classified.length), `hero total "${text('#h-n')}" is not ${manifest.record_count} records minus ${classified.length} classified apart`);
@@ -83,9 +92,9 @@ expect(text('#h-n') === String(manifest.record_count - classified.length), `hero
     const publicCount = id === 'software' ? String(remainingSoftware(readSoftwareAtlas()).counts.entries) : entries;
     const heroLink = path;
     const hero = document.querySelector(`#eco a[href="${heroLink}"] b`)?.textContent;
-    const nav = document.querySelector(`a[data-id="${id}"] .n`)?.textContent;
-    const card = new RegExp(`<li><svg class="nav-ico"[^>]*>(?:(?!</svg>).)*</svg><div class="nd-b"><a href="${path}">[^<]*</a><p>[^<]*</p><span class="meta"><b>(\\d+)</b>`).exec(html)?.[1];
-    expect(hero === publicCount && nav === entries && card === publicCount, `${id}: hero ${hero}, index ${nav}, card ${card}; canonical entries ${entries}`);
+    const nav = document.querySelector(`#db-index a[href="${path}"] .n`)?.textContent;
+    const card = new RegExp(`<li[^>]*><svg class="nav-ico"[^>]*>(?:(?!</svg>).)*</svg><div class="nd-b"><a href="${path}">[^<]*</a><p>[^<]*</p><span class="meta"><b>(\\d+)</b>`).exec(html)?.[1];
+    expect(hero === publicCount && nav === publicCount && card === publicCount, `${id}: hero ${hero}, index ${nav}, card ${card}; canonical entries ${entries}`);
   }
   expect(document.querySelector('#eco a[href="/simulators/"] b')?.textContent === String(simulatorsAtlas().simulators.length), 'hero simulator count matches the published atlas');
   expect(/software entries/i.test(text('#eco')) && !/software and AI models/.test(text('#eco')), 'hero software label is not "software entries"');
@@ -97,7 +106,7 @@ expect(
   Boolean(buyLink) && buyLink.getAttribute('href') === pageData.access.url && pageData.access.url === pageData.access.app_url && /^https:\/\//.test(pageData.access.url),
   'notice does not link to the full database in the premium app',
 );
-expect(/internal/i.test(text('#a-rows')), 'FAQ does not explain which rows the catalogue leaves out');
+expect(/uncertain|duplicate identities/i.test(text('#a-rows')), 'FAQ does not explain separately classified entries');
 
 const search = document.querySelector('input[type="search"]');
 expect(Boolean(search), 'no search box');
@@ -116,48 +125,37 @@ if (search) {
   search.value = '';
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 400));
-  expect(rows() === manifest.record_count, 'clearing search does not restore every catalogue row');
+  expect(rows() === identifiedCount, 'clearing search does not restore every catalogue row');
 }
 
 // Database section (open access, 16 Nov 2026): 13 categories with their own URLs, every row, detail, search.
 const dbIndex = pageData.database;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const go = async (hash) => { dom.window.location.hash = hash; dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange')); await wait(80); };
-const indexLinks = [...document.querySelectorAll('#db-index a[data-id]')];
-expect(indexLinks.length === 13 && document.querySelectorAll('#db-index .grp').length === 5, `category index: ${indexLinks.length} links in ${document.querySelectorAll('#db-index .grp').length} groups`);
-// Datasets is the Robot Learning Data Atlas (23 Nov 2026): the index links its page with the atlas count, never a preview.
-const atlasLink = document.querySelector('#db-index a[href="/datasets/"]');
-expect(atlasLink && atlasLink.querySelector('.n')?.textContent === String(pageData.dataAtlas?.resources), 'category index: Datasets does not link the atlas with its count');
-expect(indexLinks.find((a) => a.dataset.id === 'humanoids')?.getAttribute('href') === '#humanoids', 'index does not link Humanoids to #humanoids');
+const indexLinks = [...document.querySelectorAll('#db-index a')];
+expect(indexLinks.length === 11, `category index: ${indexLinks.length} links`);
+for (const c of pageData.categoryNavigation) {
+  const link = indexLinks.find((a) => a.getAttribute('href') === c.path);
+  expect(link?.querySelector('.n')?.textContent === String(c.count), `${c.id}: canonical index count or link wrong`);
+}
+expect(!/Data space|Task evaluations|Container handling|Entities/.test(text('#db-index')), 'internal tabs in the public category index');
 expect(pageData.access.open === false, 'page is not in paywall mode');
-expect(/subscription adds complete Deployments and complete Components/i.test(text('#preview-note')) && document.querySelector('#preview-note a')?.getAttribute('href') === pageData.access.app_url, 'catalogue notice does not offer the subscription');
-for (const t of dbIndex?.tabs ?? []) {
-  const a = indexLinks.find((x) => x.dataset.id === t.id);
-  expect(a?.getAttribute('href') === `#db-${t.id}` && a.querySelector('.n')?.textContent === String(t.canonical_entries ?? t.entries_total), `${t.id}: index link or count wrong`);
+const legacyTabs = dbIndex.tabs.filter((t) => t.id !== 'deployments');
+for (const t of legacyTabs) {
   await go(`#db-${t.id}`);
   const shown = document.querySelectorAll('#db-rows tr.r').length;
-  expect(shown === t.preview_entries && (shown > 0 || t.public === 'none'), `${t.id}: ${shown} rows shown, public rows ${t.preview_entries}`);
-  if (t.public === 'summary') expect(t.preview_entries === t.entries_total, `${t.id}: not every entry is listed`);
-  const lock = document.querySelector('#db-more a.db-buy');
-  expect(t.access === 'subscription' ? lock?.getAttribute('href') === '/subscribe/' : !lock, `${t.id}: link to the subscription missing or wrong`);
-  expect(text('#db-title') === t.title, `${t.id}: panel title "${text('#db-title')}"`);
-  expect(a?.getAttribute('aria-current') === 'true', `${t.id}: index does not mark the open category`);
+  expect(shown === t.preview_entries, `${t.id}: ${shown} public records shown, expected ${t.preview_entries}`);
+  expect(text('#db-title') === t.title, `${t.id}: panel title wrong`);
 }
-// Deployment status: counts come only from operational_status.
-await go('#db-deployments');
-const dep = JSON.parse(readFileSync(new URL('data/preview/deployments.json', root), 'utf8')).rows;
-const want = { op: 0, pilot: 0, ann: 0, unc: 0 };
-for (const r of dep) want[{ operational: 'op', pilot: 'pilot', testing: 'pilot', planned: 'ann' }[String(r.operational_status ?? '').toLowerCase()] ?? 'unc']++;
-for (const [k, n] of Object.entries(want)) {
-  document.querySelector(`#db-status [data-st="${k}"]`)?.click();
-  const rowsNow = [...document.querySelectorAll('#db-rows tr.r')];
-  expect(rowsNow.length === n && rowsNow.every((tr) => tr.querySelector(`.dst.${k}`)), `deployments status ${k}: ${rowsNow.length} rows, expected ${n}`);
-}
-document.querySelector('#db-status [data-st="all"]')?.click();
+// Deployments uses the canonical case listing, not the former raw-row panel.
+const depDocument = new JSDOM(readFileSync(new URL('deployments/index.html', root), 'utf8'));
+expect(depDocument.window.document.querySelectorAll('#dcs > .dc').length === pageData.publication.deployments.cases, 'one public card per case');
+expect(depDocument.window.document.querySelectorAll('#dcs .dc-records > ol > li').length === pageData.publication.deployments.records, 'every evidence record accessible under its case');
+depDocument.window.close();
 // Record cards (View all data): for EVERY preview row of EVERY tab, the card lists every declared field once and shows
 // each value in full, exactly as in data/preview; URLs are full links. Full rows are premium (premium app).
 let cardsChecked = 0, valuesChecked = 0, linksChecked = 0;
-for (const t of dbIndex.tabs) {
+for (const t of legacyTabs) {
   await go(`#db-${t.id}`);
   const data = JSON.parse(readFileSync(new URL(`data/preview/${t.id}.json`, root), 'utf8')).rows;
   const trs = [...document.querySelectorAll('#db-rows tr.r')];
@@ -174,7 +172,7 @@ for (const t of dbIndex.tabs) {
       const v = r[dd.dataset.f];
       const has = v !== null && v !== undefined && String(v).trim() !== '';
       // A field the row does not publish (listed companies beyond row 10, approved split phase 3) says where it is.
-      const nil = dd.dataset.f in r ? 'Empty in the sheet' : t.access === 'free' ? 'Free, in the next public export' : 'With the subscription';
+      const nil = dd.dataset.f in r ? 'Not documented' : t.access === 'free' ? 'Free, in the next public export' : 'With the subscription';
       if (has ? dd.textContent !== String(v) : !(dd.classList.contains('nil') && dd.textContent === nil)) failures.push(`${t.id} row ${r._row} ${dd.dataset.f}: card shows "${dd.textContent.slice(0, 60)}"`);
       if (has) valuesChecked++;
       for (const u of String(has ? v : '').match(/https?:\/\/[^\s<]+/g) ?? []) {
@@ -183,27 +181,16 @@ for (const t of dbIndex.tabs) {
         linksChecked++;
       }
     }
-    expect(Boolean(card.querySelector('.trace')) && /Export date: .*not a new check/.test(card.querySelector('.trace')?.textContent ?? ''), `${t.id} row ${r._row}: card lacks the sources and dates block`);
+    expect(Boolean(card.querySelector('.trace')) && /Export date: .*source review dates are separate/.test(card.querySelector('.trace')?.textContent ?? ''), `${t.id} row ${r._row}: card lacks the sources and dates block`);
     card.querySelector('#db-dlg-close').click();
     cardsChecked++;
     if (failures.length > 40) break;
   }
 }
-const totalRows = dbIndex.tabs.reduce((n, t) => n + t.preview_entries, 0);
+const totalRows = legacyTabs.reduce((n, t) => n + t.preview_entries, 0);
 expect(cardsChecked === totalRows, `record cards checked: ${cardsChecked} of ${totalRows}`);
-// Deployments: the summary table shows status, organization, task, site, result and source for business readers.
-await go('#db-deployments');
-const depHead = [...document.querySelectorAll('#db-panel thead th')].map((th) => th.textContent);
-expect(JSON.stringify(depHead) === JSON.stringify(['Row', 'Status', 'Record', 'Organization and robot', 'Task', 'Sector and country', 'Reported by', 'Source']), `deployments table columns: ${depHead.join(', ')}`);
-expect(/View all data/.test(text('#db-panel .db-hint')), 'deployments panel does not explain View all data');
-const lastBtn = [...document.querySelectorAll('#db-rows button.db-open')].pop();
-lastBtn?.click();
-const depPreview = dbIndex.tabs.find((t) => t.id === 'deployments').preview_entries;
-expect(document.getElementById('db-dlg-next')?.disabled === true && text('#db-dlg-pos') === `Record ${depPreview} of ${depPreview}`, 'last deployment card: navigation wrong');
-document.getElementById('db-dlg-prev')?.click();
-expect(text('#db-dlg-pos') === `Record ${depPreview - 1} of ${depPreview}`, 'previous record does not move back');
-// Paywall: the page never asks for full rows.
-expect(fetched.length > 0 && fetched.every((u) => /^data\/preview\/[a-z-]+\.json$/.test(u)), `page fetched something other than the previews: ${fetched.filter((u) => !/^data\/preview\//.test(u)).join(', ')}`);
+// Public legacy cards still fetch only the allowlisted previews.
+expect(fetched.length > 0 && fetched.every((u) => /^data\/preview\/[a-z-]+\.json$/.test(u)), 'page fetched something other than public previews');
 document.getElementById('db-dlg-close')?.click();
 const dbq = document.getElementById('db-q');
 dbq.value = 'zzzz-no-such-entry';
@@ -269,7 +256,7 @@ expect(JSON.stringify(navLinks.map((a) => [a.textContent.trim(), a.getAttribute(
 expect([...document.querySelectorAll('#categories .navdir a')].map((a) => a.getAttribute('href')).join() === CATEGORIES.map((c) => c.path).join(), 'home page categories block is not the confirmed categories in order');
 expect([...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '#database'), 'no link to the database section');
 // Opening a shared category URL restores it.
-const shared = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://whyhumanoid.com/#db-stocks', beforeParse(w) {
+const shared = new JSDOM(html, { resources: localResources, runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://whyhumanoid.com/#db-stocks', beforeParse(w) {
   w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
   w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
@@ -301,5 +288,5 @@ if (failures.length) {
   console.error(`Site verification FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Site verification passed: ${manifest.record_count} catalogue rows rendered, search and filters work on them, ${cardsChecked} preview cards with every field (${valuesChecked} values, ${linksChecked} links) match data/preview, only previews fetched, no script errors.`);
+console.log(`Site verification passed: ${identifiedCount} identified robot models rendered (${manifest.record_count - identifiedCount} uncertain entries listed separately), search and filters work on them, ${cardsChecked} preview cards with every field (${valuesChecked} values, ${linksChecked} links) match data/preview, only previews fetched, no script errors.`);
 process.exit(0);

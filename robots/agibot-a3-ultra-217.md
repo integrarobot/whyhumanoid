@@ -6,7 +6,7 @@ Catalogue snapshot: 2026-12-02. Catalogue entries report what their sources say.
 
 ## Before comparing
 
-Use flat, dry, stable surfaces and trained operators. Manual warns an emergency stop can remove joint support and collapse the robot. Do not equate 24/7 wording with battery endurance or unattended public operation
+Use flat, dry, stable surfaces and trained operators. Manual warns an emergency stop can remove joint support and collapse the robot. The 24/7 claim does not establish battery endurance or unattended public operation
 
 ## Specifications
 
@@ -57,7 +57,7 @@ Use flat, dry, stable surfaces and trained operators. Manual warns an emergency 
 
 ## Per-attribute verification
 
-Standard: 1.0.0. The whole profile is not certified. Legacy payload and runtime strings remain unclassified until evidence establishes the metric and conditions.
+Standard: 1.0.0. The whole profile is not certified. Reported payload and runtime claims remain unclassified until evidence establishes the metric and conditions.
 
 HRL: Pending audit.
 

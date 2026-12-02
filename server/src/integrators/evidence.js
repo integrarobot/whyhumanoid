@@ -1,3 +1,4 @@
+import { publicText } from '../public/text.js';
 // Integrators linked evidence, version 1 (Javier, 1 Dec 2026). Two optional native tabs of the master workbook next to
 // Integrators, both public and free, written by Codex from primary sources:
 //
@@ -297,7 +298,7 @@ export const publicCapability = (c) => ({
   service_territory: orNull(c.service_territory), delivery: orNull(c.delivery), delivery_kind: deliveryKindOf(c.delivery) ?? deliveryKindOf(c.service),
   interfaces: orNull(c.interfaces), support: orNull(c.support),
   evidence_stage: c.evidence_stage, statement: c.statement, source: { url: c.source_url, locator: c.source_locator },
-  checked_at: c.checked_at, limitations: c.limitations,
+  checked_at: c.checked_at, limitations: publicText(c.limitations),
 });
 export function publicProject(p) {
   const out = {
@@ -307,7 +308,7 @@ export function publicProject(p) {
     dates: orNull(p.dates), results: orNull(p.results), conditions: orNull(p.conditions),
     // One locator for every source, or one per source in order.
     sources: p.source_urls.map((url, i) => ({ url, locator: p.source_locators.length === 1 ? p.source_locators[0] : p.source_locators[i] })),
-    checked_at: p.checked_at, limitations: p.limitations,
+    checked_at: p.checked_at, limitations: publicText(p.limitations),
   };
   out.unknown = PROJECT_OPTIONAL.filter((f) => unstated(out[f]));
   return out;
