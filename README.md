@@ -90,6 +90,22 @@ changes while the tab is absent. Release and refresh:
    `tools/check-public.mjs`), `node --no-warnings --test tools/test-deployment-updates.mjs` and the server tests
    `test/deployment-history.test.js` and `test/deployment-schema.test.js`.
 
+Deployment Planner (since 2 Dec 2026, `server/src/planner/`): private planning cases in the subscriber app (`#planner`),
+stored only in D1 (migration `server/migrations/0010_deployment_planner.sql`). The context, tasks and requirements of a
+case are free and are the shared intake of the Robot integration diagnostic; the plan (actions, milestones, options,
+assumptions, scenarios, pilot, decisions, exports and agent grants) opens with a delivered diagnostic. Release:
+1. Schema once per environment, after deploying the Worker that ships it: the import workflow with
+   `operation=schema-0010`, `dry_run=true` first and then `false`, on TEST and then on production. It runs only the
+   hardcoded statements of migration 0010 (`server/src/planner/schema.js`, route `POST /v1/admin/schema/deployment-planner`,
+   the import's OIDC authentication), reads no workbook and alters no existing row.
+2. Operator delivery of a diagnostic order: `#ops/planner/<order>` (operator passkey; a fresh assertion to create the case
+   or the release, attach the PDF and deliver). Delivery issues the release, seeds the buyer's case, opens the Planner and
+   records the order as delivered in one transaction; it is refused, and changes nothing, when the release is incomplete,
+   the PDF is missing, the reviewed draft changed or the approved scope does not match the paid order. An earlier
+   delivered order gets its case from the information the buyer submitted (no new payment, the order unchanged).
+3. Tests: `test/planner*.test.js` in `npm test` (routes, revisions and conflicts, the diagnostic flow, delivery, exports,
+   agent grants with the MCP client, D1 calls per request, the schema operation).
+
 The full rows published between 16 Nov 2026 (open database) and the paywall stay in this repository's history and in
 copies made then; they cannot be made secret again. See DEPLOYMENT.md, "Exposure of the open-database period".
 

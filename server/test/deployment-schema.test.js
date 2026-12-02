@@ -88,11 +88,17 @@ test('the route: import authentication, exactly {operation, dry_run}; mixed, SQL
 
 // The workflow step that builds the request body (as GitHub runs it): the default stays the import; schema-0007 sends
 // only {operation, dry_run} and refuses any import input.
-test('workflow: schema-0007 builds only its own body and refuses mixed inputs; the default import path is unchanged', () => {
+test('workflow: schema-0007 and schema-0010 build only their own body and refuses mixed inputs; the default import path is unchanged', () => {
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007\]\n {8}default: import/);
-  assert.match(wf, /if: \(inputs\.operation \|\| 'import'\) == 'import'\n {8}id: auth/, 'no Google token for the schema operation');
-  assert.ok(wf.indexOf('/v1/admin/schema/deployment-history') < wf.indexOf('test -n "$GOOGLE_ACCESS_TOKEN"'));
+  assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007, schema-0010\]\n {8}default: import/);
+  assert.match(wf, /if: \(inputs\.operation \|\| 'import'\) == 'import'\n {8}id: auth/, 'no Google token for the schema operations');
+  // Each schema operation posts to its own route, and the schema branch ends before the import's Google token check.
+  const google = wf.indexOf('test -n "$GOOGLE_ACCESS_TOKEN"');
+  assert.ok(google > 0);
+  for (const route of ['schema-0007) schema_route=deployment-history ;;', 'schema-0010) schema_route=deployment-planner ;;', '/v1/admin/schema/${schema_route}"', 'exit 0\n          fi']) {
+    const at = wf.indexOf(route);
+    assert.ok(at > 0 && at < google, route);
+  }
   const lines = wf.split('\n');
   const at = lines.indexOf('      - name: Relations config from this commit');
   const runAt = lines.indexOf('        run: |', at);
@@ -111,15 +117,17 @@ test('workflow: schema-0007 builds only its own body and refuses mixed inputs; t
     rmSync(dir, { recursive: true, force: true });
     return out;
   };
-  for (const dry of ['true', 'false']) {
-    const r = run({ OPERATION: 'schema-0007', SCOPE: 'all', DRY_RUN: dry });
-    assert.equal(r.status, 0, r.stdout);
-    assert.deepEqual(r.body, { operation: 'schema-0007', dry_run: dry === 'true' });
-  }
-  for (const env of [{ SCOPE: 'deployment-updates' }, { SCOPE: 'all', COMPONENT_IDS: 'CMP-RED-003' }, { SCOPE: 'all', BENCHMARK_IDS: 'bm-x' }, { SCOPE: 'all', DRY_RUN: 'yes' }]) {
-    const r = run({ OPERATION: 'schema-0007', DRY_RUN: 'false', ...env });
-    assert.equal(r.status, 1, JSON.stringify(env));
-    assert.equal(r.body, null);
+  for (const op of ['schema-0007', 'schema-0010']) {
+    for (const dry of ['true', 'false']) {
+      const r = run({ OPERATION: op, SCOPE: 'all', DRY_RUN: dry });
+      assert.equal(r.status, 0, r.stdout);
+      assert.deepEqual(r.body, { operation: op, dry_run: dry === 'true' });
+    }
+    for (const env of [{ SCOPE: 'deployment-updates' }, { SCOPE: 'all', COMPONENT_IDS: 'CMP-RED-003' }, { SCOPE: 'all', BENCHMARK_IDS: 'bm-x' }, { SCOPE: 'all', DRY_RUN: 'yes' }]) {
+      const r = run({ OPERATION: op, DRY_RUN: 'false', ...env });
+      assert.equal(r.status, 1, JSON.stringify(env));
+      assert.equal(r.body, null);
+    }
   }
   assert.equal(run({ OPERATION: 'schema-0008', SCOPE: 'all', DRY_RUN: 'false' }).status, 1);
   // Default: the import body exactly as before (no operation field).

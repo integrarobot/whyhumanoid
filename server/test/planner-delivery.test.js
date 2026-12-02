@@ -236,3 +236,39 @@ test('a paid request made outside the Planner: the operator creates its case fro
   assert.equal((await orderRow(ctx, pay.order_id)).status, 'delivered');
   assert.equal((await getCase(ctx, o)).body.planner.status, 'active');
 });
+
+test('a draft changed between the checks and the delivery transaction leaves everything unchanged; a paused case stays paused', async () => {
+  const { ctx, o, op, orderId } = await purchased('stale-draft@example.com', FIXTURES.noRobots);
+  let rel = await attachPdf(ctx, op, await draftRelease(ctx, op, orderId));
+  // The owner pauses the case.
+  assert.equal((await write(ctx, o, '', { phase: 'paused' })).status, 200);
+  const before = (await getCase(ctx, o)).body;
+  // Just before the delivery transaction, a second operator save changes the draft.
+  const batch = ctx.db.batch.bind(ctx.db);
+  let armed = true;
+  ctx.db.batch = async (statements) => {
+    if (armed && statements.length > 8) {
+      armed = false;
+      const s = await ops(ctx, op, 'POST', `/v1/ops/planner/releases/${rel.id}`, { draft_revision: rel.draft_revision, content: { ...RELEASE_CONTENT, summary: 'Changed by a second operator.' } });
+      assert.equal(s.status, 200);
+    }
+    return batch(statements);
+  };
+  const r = await deliver(ctx, op, rel);
+  assert.equal(r.status, 409);
+  assert.equal((await r.json()).error, 'release_changed');
+  const after = (await getCase(ctx, o)).body;
+  assert.deepEqual([after.case.phase, after.case.revision, after.history.length, after.planner.status, after.items.length], [before.case.phase, before.case.revision, before.history.length, 'pending', before.items.length]);
+  assert.equal((await ctx.db.prepare('SELECT status FROM planner_releases WHERE id = ?').bind(rel.id).first()).status, 'draft');
+  assert.equal((await orderRow(ctx, orderId)).status, 'awaiting_report');
+  assert.equal(Number((await ctx.db.prepare("SELECT COUNT(*) AS n FROM notification_outbox WHERE kind = 'planner_ready'").first()).n), 0);
+  // A clean retry on the current draft succeeds, and the intentionally paused case stays paused.
+  const view = await (await ops(ctx, op, 'GET', `/v1/ops/planner/orders/${orderId}`)).json();
+  rel = { ...rel, draft_revision: view.release.draft_revision, content_sha256: view.check.content_sha256 };
+  const ok = await deliver(ctx, op, rel);
+  assert.equal(ok.status, 200, await ok.clone().text());
+  const done = (await getCase(ctx, o)).body;
+  assert.deepEqual([done.case.phase, done.planner.status], ['paused', 'active']);
+  assert.equal(done.history.filter((e) => e.kind === 'release_delivered').length, 1);
+  assert.equal((await orderRow(ctx, orderId)).status, 'delivered');
+});

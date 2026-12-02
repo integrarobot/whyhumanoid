@@ -303,32 +303,44 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
   const pilotExists = await db.prepare("SELECT 1 FROM planner_items WHERE case_id = ? AND kind = 'pilot' AND deleted_at IS NULL").bind(r.case_id).first();
   const records = RECORDS(content).filter((x) => !(x.single && pilotExists));
   const token = newId('dlv');
-  const issued = `EXISTS (SELECT 1 FROM planner_releases WHERE id = ? AND status = 'issued' AND delivery_token = ?)`;
+  // The issue of exactly the reviewed draft (its draft revision, content and PDF) is the first statement; the case
+  // revision bump requires it, and every later statement requires both. A draft changed in between, or a lost race on
+  // the case revision, leaves nothing written at all.
+  const issued = 'EXISTS (SELECT 1 FROM planner_releases WHERE id = ? AND status = \'issued\' AND draft_revision = ? AND content_sha256 = ? AND pdf_sha256 = ? AND delivery_token = ?)';
+  const issuedArgs = [r.id, r.draft_revision, contentSha, r.pdf_sha256, token];
   try {
     await commit(db, {
       caseId: r.case_id, expected: null, now, allowArchived: true,
+      pre: ({ base }) => [
+        db.prepare(`UPDATE planner_releases SET status = 'issued', content_sha256 = ?, issued_at = ?, delivered_at = ?, seeded_at = ?, delivery_token = ?, delivery_note = ?, updated_at = ?
+            WHERE id = ? AND status = 'draft' AND draft_revision = ? AND pdf_sha256 = ? AND content_json = ? AND EXISTS (SELECT 1 FROM planner_cases WHERE id = ? AND revision = ?)`)
+          .bind(contentSha, now, now, now, token, note, now, r.id, r.draft_revision, r.pdf_sha256, r.content_json, r.case_id, base),
+      ],
+      requires: { sql: issued, args: issuedArgs },
+      // Retry a lost race on the case revision only while the reviewed draft is still the draft.
+      retry: async () => Boolean(await db.prepare("SELECT 1 FROM planner_releases WHERE id = ? AND status = 'draft' AND draft_revision = ? AND pdf_sha256 = ?").bind(r.id, r.draft_revision, r.pdf_sha256).first()),
       events: [{ actor: 'operator', kind: 'release_delivered', summary: `Professional diagnosis delivered: PDF and ${records.length} planning records (release ${r.id})`, itemId: r.id }],
       statements: ({ guard, args }) => [
-        db.prepare(`UPDATE planner_releases SET status = 'issued', content_sha256 = ?, issued_at = ?, delivered_at = ?, seeded_at = ?, delivery_token = ?, delivery_note = ?, updated_at = ?
-            WHERE id = ? AND status = 'draft' AND draft_revision = ? AND pdf_sha256 = ? AND ${guard}`).bind(contentSha, now, now, now, token, note, now, r.id, r.draft_revision, r.pdf_sha256, ...args),
         ...records.map((x, i) => db.prepare(`INSERT OR IGNORE INTO planner_items (id, case_id, kind, data_json, status, due_on, position, origin, release_id, source_key, created_at, updated_at)
             SELECT ?, ?, ?, ?, ?, ?, ?, 'professional', ?, ?, ?, ? WHERE ${guard} AND ${issued}`)
-          .bind(newId('itm'), r.case_id, x.kind, JSON.stringify(x.data), x.status, x.due ?? null, 1000 + i, r.id, x.key, now, now, ...args, r.id, token)),
-        db.prepare(`UPDATE planner_entitlements SET status = 'active', activated_at = COALESCE(activated_at, ?), release_id = ? WHERE id = ? AND status IN ('pending', 'active') AND ${guard} AND ${issued}`).bind(now, r.id, right.id, ...args, r.id, token),
+          .bind(newId('itm'), r.case_id, x.kind, JSON.stringify(x.data), x.status, x.due ?? null, 1000 + i, r.id, x.key, now, now, ...args, ...issuedArgs)),
+        db.prepare(`UPDATE planner_entitlements SET status = 'active', activated_at = COALESCE(activated_at, ?), release_id = ? WHERE id = ? AND status IN ('pending', 'active') AND ${guard} AND ${issued}`).bind(now, r.id, right.id, ...args, ...issuedArgs),
         ...(r.source === 'diagnostic_order' ? [db.prepare(`UPDATE report_orders SET status = 'delivered', delivered_at = ?, delivery_note = ?, updated_at = ? WHERE id = ? AND status IN ('awaiting_report', 'in_progress') AND ${guard} AND ${issued}`)
-          .bind(now, `${note}\nPlanner release ${r.id} (content ${contentSha.slice(0, 12)}, PDF ${r.pdf_sha256.slice(0, 12)})`.slice(0, 2000), now, order.id, ...args, r.id, token)] : []),
-        db.prepare(`UPDATE planner_cases SET phase = 'planning' WHERE id = ? AND phase IN ('exploring', 'diagnostic_requested', 'diagnostic_in_progress', 'paused') AND ${guard}`).bind(r.case_id, ...args),
+          .bind(now, `${note}\nPlanner release ${r.id} (content ${contentSha.slice(0, 12)}, PDF ${r.pdf_sha256.slice(0, 12)})`.slice(0, 2000), now, order.id, ...args, ...issuedArgs)] : []),
+        // Forward only from the diagnostic phases: a paused, pilot or scaling case keeps its phase.
+        db.prepare(`UPDATE planner_cases SET phase = 'planning' WHERE id = ? AND phase IN ('diagnostic_requested', 'diagnostic_in_progress') AND ${guard} AND ${issued}`).bind(r.case_id, ...args, ...issuedArgs),
         db.prepare(`INSERT OR IGNORE INTO notification_outbox (id, order_id, kind, to_email, subject, body, status, attempts, next_attempt_at, created_at)
             SELECT ?, ?, 'planner_ready', ?, ?, ?, 'pending', 0, ?, ? WHERE ${guard} AND ${issued}`)
           .bind(newId('ntf'), order.id, owner.email, 'Your Robot integration diagnostic and Planner are ready',
-            `Your professional diagnosis is ready in your private Planner, with the PDF and the plan it proposes (actions, options, requirements and the first pilot).\n\nOpen it: ${config.appUrl}#planner/${r.case_id}\nSign in with this email address. No subscription is needed.\n\nEditing the plan does not start a new professional review.\nQuestions: ${SUPPORT_EMAIL}`, now, now, ...args, r.id, token),
+            `Your professional diagnosis is ready in your private Planner, with the PDF and the plan it proposes (actions, options, requirements and the first pilot).\n\nOpen it: ${config.appUrl}#planner/${r.case_id}\nSign in with this email address. No subscription is needed.\n\nEditing the plan does not start a new professional review.\nQuestions: ${SUPPORT_EMAIL}`, now, now, ...args, ...issuedArgs),
       ],
     });
   } catch (e) {
-    // Another delivery of the same release may have won; anything else leaves the order open for a retry.
+    // Another delivery of the same release may have won; anything else leaves everything unchanged for a retry.
     const again = await db.prepare('SELECT * FROM planner_releases WHERE id = ?').bind(r.id).first();
     if (again?.status === 'issued') return { delivered: true, already: true, release: releaseView(again, { content: false }) };
-    throw e instanceof HttpError ? e : new HttpError(409, 'delivery_incomplete_retry');
+    if (again && again.draft_revision !== r.draft_revision) throw Object.assign(new HttpError(409, 'release_changed'), { body: { draft_revision: again.draft_revision } });
+    throw e instanceof HttpError && e.code !== 'revision_conflict' ? e : new HttpError(409, 'delivery_incomplete_retry');
   }
   const after = await db.prepare('SELECT * FROM planner_releases WHERE id = ?').bind(r.id).first();
   if (after.status !== 'issued' || after.delivery_token !== token) {

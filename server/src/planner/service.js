@@ -59,7 +59,10 @@ export async function entitlementOf(db, caseId, now) {
 // it, so the response always names the revision this write produced, never a later one written by someone else. A
 // system write with no expected revision reads the current one and applies the same conditional write, retrying a few
 // times if another write lands in between.
-export async function commit(db, { caseId, accountId = null, expected, now, statements, events = [], allowArchived = false }) {
+// `pre` statements run first in the same transaction, given the base revision (they must require it themselves), and
+// `requires` (SQL and arguments) is an extra condition of the revision bump: when it does not hold, nothing of the write
+// applies. `retry` decides whether a system write retries after a lost race.
+export async function commit(db, { caseId, accountId = null, expected, now, statements, events = [], allowArchived = false, pre = null, requires = null, retry = null }) {
   for (let attempt = 0; ; attempt += 1) {
     let base = expected;
     if (base === null) {
@@ -70,19 +73,21 @@ export async function commit(db, { caseId, accountId = null, expected, now, stat
     const revision = base + 1;
     const token = newId('wtk');
     const guard = 'EXISTS (SELECT 1 FROM planner_cases WHERE id = ? AND write_token = ?)';
-    const bump = db.prepare(`UPDATE planner_cases SET revision = ?, write_token = ?, updated_at = ? WHERE id = ? AND revision = ?${accountId ? ' AND account_id = ?' : ''}${allowArchived ? '' : ' AND archived_at IS NULL'}`)
-      .bind(revision, token, now, caseId, base, ...(accountId ? [accountId] : []));
+    const bump = db.prepare(`UPDATE planner_cases SET revision = ?, write_token = ?, updated_at = ? WHERE id = ? AND revision = ?${accountId ? ' AND account_id = ?' : ''}${allowArchived ? '' : ' AND archived_at IS NULL'}${requires ? ` AND ${requires.sql}` : ''}`)
+      .bind(revision, token, now, caseId, base, ...(accountId ? [accountId] : []), ...(requires ? requires.args : []));
+    const first = pre ? pre({ base }) : [];
     const results = await db.batch([
+      ...first,
       bump,
       ...statements({ guard, args: [caseId, token] }),
       ...events.map((e) => db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary, item_id)
           SELECT ?, id, ?, ?, ?, ?, ?, ? FROM planner_cases WHERE id = ? AND write_token = ?`)
         .bind(newId('evt'), revision, now, e.actor ?? 'owner', e.kind, String(e.summary).slice(0, 500), e.itemId ?? null, caseId, token)),
     ]);
-    if (results[0].meta.changes) return { results, revision };
+    if (results[first.length].meta.changes) return { results: results.slice(first.length), revision };
     const row = await db.prepare('SELECT revision, archived_at FROM planner_cases WHERE id = ?').bind(caseId).first();
     if (row?.archived_at && !allowArchived) throw new HttpError(409, 'case_archived');
-    if (expected === null && attempt < 4) continue;
+    if (expected === null && attempt < 4 && (!retry || await retry())) continue;
     throw conflict(row?.revision ?? null);
   }
 }
