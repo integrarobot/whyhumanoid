@@ -190,7 +190,8 @@
       ],
       "result": "awaiting_write",
       "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
-      "file": "ops/weekly-update/runs/2026-12-02.json"
+      "file": "ops/weekly-update/runs/2026-12-02.json",
+      "close": "WH-20261202-1455-fase1-noticias-02-12"
     }
   ],
   "handoffs": [

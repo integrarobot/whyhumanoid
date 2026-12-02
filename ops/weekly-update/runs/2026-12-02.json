@@ -200,5 +200,6 @@
  },
  "limits_of_this_run": "web fetches limited to pages reached through search results or already linked from reviewed copies; not retrieved: Atomico and NEURA pages, the X posts (UBTECH, Qualia, Abstract founder, TerraFirma), ChosunBiz, TNW and finanznachrichten. Production and the API were not checked from this run.",
  "changes": "plan, this file and state.json only; no workbook write, no data regeneration, no publication, no import",
- "next": "Codex: automation 'Incorporar newsletters a Why Humanoid?' (daily 15:00 Europe/Madrid) runs the preflight on the live sheet, writes the 21 cells and gives the receipt; then Claude reads back and publishes (phase 3)"
+ "next": "Codex: automation 'Incorporar newsletters a Why Humanoid?' (daily 15:00 Europe/Madrid) runs the preflight on the live sheet, writes the 21 cells and gives the receipt; then Claude reads back and publishes (phase 3)",
+ "close": "WH-20261202-1455-fase1-noticias-02-12"
 }
