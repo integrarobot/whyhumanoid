@@ -7997,7 +7997,17 @@
     "/offers/gecko-asset-inspection/",
     "/offers/gresco-anymal-purchase/",
     "/offers/gresco-anymal-raas/",
-    "/offers/invert-turnkey-inspection/"
+    "/offers/invert-turnkey-inspection/",
+    "/offers/first-class-floor-cleaning-lease/",
+    "/offers/first-class-floor-cleaning-purchase/",
+    "/offers/first-class-floor-cleaning-raas/",
+    "/offers/formic-machine-tending-raas/",
+    "/offers/formic-palletizing-raas/",
+    "/offers/invia-fulfillment-raas/",
+    "/offers/monumental-masonry-service/",
+    "/offers/onex-neo-early-access/",
+    "/offers/onex-neo-subscription/",
+    "/offers/zipline-business-delivery/"
   ],
   "news": [
     "/news/nl-2025-01-07-por-que-ahora-asi-entraron-los-llm/01/",
