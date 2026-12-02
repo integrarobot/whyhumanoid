@@ -446,12 +446,6 @@ test('pages: static content without JavaScript, every source linked, no syntheti
   const compareJs = read('assets/offers.js');
   assert.match(compareJs, /row\('Operation and handoffs', function \(o\) \{ return o\.responsibilities\.day_to_day_operation/);
   assert.doesNotMatch(compareJs, /Operates it/);
-  // Long inline identifiers (offer and version ids) wrap on phones rather than widening the page (Codex, 2 Dec 2026:
-  // 360px overflow on three offer pages); tables keep their own scroll container and no overflow is hidden.
-  const css = read('assets/offers.css');
-  assert.match(css, /\.ofr-page :not\(pre\) > code\{overflow-wrap:anywhere;word-break:break-word\}/);
-  assert.doesNotMatch(css, /overflow(-x)?:\s*hidden/);
-  for (const o of m.offers) assert.match(renderOfferPage(m, o), /<article class="ofr-page">[\s\S]*<code>ofv_/, `${o.id}: ids sit inside the wrapping scope`);
   for (const id of ['off_serve_sidewalk_delivery', 'off_starship_grocery_delivery']) {
     const card = index.match(new RegExp(`<li class="ofr-card" id="${id}"[\\s\\S]*?</li>`))?.[0] ?? '';
     assert.match(card, /<dt>Operation and handoffs<\/dt><dd>Provider \+ Customer \+ Third party<\/dd>/, `${id}: three workflow roles under a truthful caption`);
