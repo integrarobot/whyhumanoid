@@ -438,6 +438,12 @@ export function correctionProblems(c, where) {
 // The reviewed correction of a published item, if any (newsletter items only).
 export const itemCorrection = (store, group, item) => (group?.publication ? null : store?.headlines?.headlines?.[item.id]?.correction ?? null);
 export const itemTextSha = (item) => sha256(String(item?.body_markdown ?? ''));
+// The text a published item shows: its body, or its headline when it was recorded without one (allowed by validation).
+export const newsItemText = (item) => (String(item?.body_markdown ?? '').trim() ? item.body_markdown : String(item?.headline ?? ''));
+// The effective content of a published item, as readers see it: its text plus any dated correction. The one hash every
+// reviewed layer about an item's content uses (editorial/news-companies.json), so a changed text or a new correction
+// sends the review back. It is not stored in, and does not change, any editorial source file or its hashes.
+export const newsContentSha = (item, correction = null) => contentHash({ text: newsItemText(item), correction: correction ?? null });
 // An item's text as plain words, without links, emphasis or emoji: what a headline must not simply copy.
 const plainWords = (markdown) => withoutLinks(String(markdown ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' '), true)
   .replace(/[*_`>#]/g, '').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
