@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261202-1940-mcp-ruta-normal",
+  "tarea": "Comprobar el MCP por su ruta normal y corregir el fallo si persiste.",
+  "origen": "Javier, encargo directo.",
+  "fecha": "2026-12-02T19:40:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Diagnóstico documentado con DNS normal, sondas externas y consultas reales del conector; sin cambios de producción."
+  ],
+  "urls": [
+    {
+      "etiqueta": "MCP publicado",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/mcp"
+    },
+    {
+      "etiqueta": "Sondas HTTPS normales",
+      "url": "https://api.globalping.io/v1/measurements/2GqNs0Akt4wg7wy3V00021c3J"
+    },
+    {
+      "etiqueta": "Sondas de la ruta MCP",
+      "url": "https://api.globalping.io/v1/measurements/23ylkpOmCq9RaCYzD00021c3K"
+    }
+  ],
+  "despliegue": [
+    "No aplica: las pruebas no identifican un defecto de aplicación; Worker y configuración se conservan."
+  ],
+  "verificaciones": [
+    "España, Alemania y Estados Unidos: DNS normal, health 200, TLS válido y GET /mcp 405 esperado, sin forzar IP ni nodo.",
+    "Conector: list_categories, get_rows, search_catalogue y get_atlas correctos; 232 registros de Deployments y siete gráficos.",
+    "Cloudflare confirma workers.dev habilitado. DNS local, Google y Cloudflare coinciden; sin hosts, proxy o transporte alternativo.",
+    "Desde este Mac, curl y SDK oficial siguen agotando el tiempo al conectar, antes de TLS. No se identifica el punto exacto del fallo."
+  ],
+  "pendientes": [
+    "Restaurar el trayecto desde este Mac a las IP publicadas; el servicio funciona desde las redes independientes comprobadas."
+  ],
+  "siguiente_accion": "Repetir la petición normal desde este mismo Mac conectado a otra red para separar equipo y trayecto. Ese cambio físico de conexión queda pendiente del propietario; Codex analizará el resultado sin cambiar IP ni endpoint."
+}
