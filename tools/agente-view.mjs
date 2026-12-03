@@ -19,6 +19,13 @@ const steps = [
   ['E', 'Evaluate and evolve', 'chart', 'white', 'Accepted tasks, cost, learning', 'Compare accepted results with the baseline, including supervision and incidents. Decide whether to proceed, change or stop, then review what should update the shared context.', 'What value is proven, and what changes next?', 'Value scorecard and next decision.', 'agente-outcomes'],
 ];
 
+export function renderPlannerAgenteIcons() {
+  const glyphs = steps.map(([, , symbol, colour, , , , , id]) =>
+    `<span class="pl-agente-icon pl-agente-${colour}" data-agente-step="${id}" aria-hidden="true">${icon(symbol)}</span>`,
+  );
+  return `<template id="wh-agente-icons">${glyphs.join('')}</template>`;
+}
+
 export function renderAgenteFramework() {
   return `<section class="agente" id="agente" aria-labelledby="agente-h">
 <header class="agente-head"><p class="agente-kicker">A framework by Integrarobot</p><h2 id="agente-h"><span>AGENTE</span> From business goals to robot integration</h2><p>AGENTE helps companies decide where robots can create value and plan their integration into everyday operations. We combine your process knowledge with deployment evidence, then coordinate people, AI agents and tools to design tests, assess available results and inform the next decision. It guides our <a href="/subscribe/#reports">Robot integration diagnostic</a>.</p></header>
