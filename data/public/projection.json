@@ -1,10 +1,10 @@
 {
  "version": 1,
- "snapshot": "2026-12-03T08:27:07Z",
+ "snapshot": "2026-12-03T10:37:24+01:00",
  "totals": {
-  "records": 233,
-  "deployments": 141,
-  "organisations": 94
+  "records": 234,
+  "deployments": 142,
+  "organisations": 95
  },
  "aggregates": {
   "min_cell": 3,
@@ -12,7 +12,7 @@
    "op": 16,
    "pilot": 109,
    "ann": 46,
-   "unc": 62
+   "unc": 63
   },
   "by_sector": [
    {
@@ -85,13 +85,13 @@
    },
    {
     "key": "other",
-    "records": 18
+    "records": 19
    }
   ],
   "by_country": [
    {
     "key": "China",
-    "records": 85
+    "records": 86
    },
    {
     "key": "United States",
@@ -161,7 +161,7 @@
    },
    {
     "key": "other",
-    "records": 14
+    "records": 15
    }
   ]
  },
@@ -3233,6 +3233,36 @@
     2026,
     2026
    ]
+  },
+  {
+   "stage": "unc",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hilton_foshan",
+    "name": "Hilton Foshan"
+   },
+   "maker": {
+    "company": "mfr_oakdeer_robotics",
+    "name": "OakDeer Robotics"
+   },
+   "robot_recorded": "OakDeer Robotics (XiangLu Robotics) Meishanshi cooking robot",
+   "robot": null,
+   "level": null,
+   "sector": "hospitality_foodservice",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": null
   },
   {
    "stage": "unc",
@@ -11666,6 +11696,63 @@
    }
   },
   {
+   "id": "mfr_oakdeer_robotics",
+   "slug": "oakdeer-robotics",
+   "name": "OakDeer Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "hospitality_foodservice"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "Hilton Foshan",
+      "company": "org_hilton_foshan",
+      "robot_recorded": "OakDeer Robotics (XiangLu Robotics) Meishanshi cooking robot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Hilton Foshan",
+    "robot_recorded": "OakDeer Robotics (XiangLu Robotics) Meishanshi cooking robot",
+    "country": "China",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "OakDeer Robotics (XiangLu Robotics)",
+    "source_url": "https://flygood.top/site/news_detail/72",
+    "publication_date": null
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -18240,6 +18327,67 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Motion1",
     "source_url": "https://be.linkedin.com/company/motion-1-robotics",
+    "publication_date": null
+   }
+  },
+  {
+   "id": "org_hilton_foshan",
+   "slug": "hilton-foshan",
+   "name": "Hilton Foshan",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hilton_foshan"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "hospitality_foodservice"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "OakDeer Robotics",
+      "company": "mfr_oakdeer_robotics",
+      "robot_recorded": "OakDeer Robotics (XiangLu Robotics) Meishanshi cooking robot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hilton Foshan",
+    "robot_recorded": "OakDeer Robotics (XiangLu Robotics) Meishanshi cooking robot",
+    "country": "China",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "OakDeer Robotics (XiangLu Robotics)",
+    "source_url": "https://flygood.top/site/news_detail/72",
     "publication_date": null
    }
   }
