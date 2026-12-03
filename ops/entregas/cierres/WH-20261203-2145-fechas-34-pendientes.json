@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261203-2145-fechas-34-pendientes",
+  "tarea": "Investigar los 34 años de presentación pendientes y actualizar el gráfico con fechas confirmadas",
+  "origen": "Javier, petición directa en el chat",
+  "fecha": "2026-12-03T21:45:42+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Seis fechas adicionales documentadas: GBLN-01 y XiaQi X02 en 2024; Moz/Moz1 y Laborer M1 en 2025; Feather y Darwin-0 en 2026.",
+    "Gráfico y portada: 224 con fecha + 28 pendientes = 252; 253 fichas del catálogo conservadas, sin altas ni bajas.",
+    "12 celdas del maestro actualizadas y releídas, con fuentes y precisión; formatos e identidades conservados.",
+    "Retirada la antigua exclusión de Darwin-0 ligada a un objetivo de 2027, tras confirmar su presentación pública en octubre de 2026."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Gráfico publicado",
+      "url": "https://whyhumanoid.com/humanoids/#evolution"
+    },
+    {
+      "etiqueta": "Actualización",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/564"
+    }
+  ],
+  "despliegue": [
+    "PR564 fusionado en d7d4e0e33d400266db7aea37afe2b6b8bef35866; CI47197158950 y Pages47198810775 correctos.",
+    "Una importación real acotada 47198903394, HTTP200: siete filas actualizadas, incluidas las seis fichas con fechas y una valoración; 277 Stocks intactos, cero altas y bajas.",
+    "Portada, Humanoids y JSON coinciden con la versión revisada; API y MCP sincronizados."
+  ],
+  "verificaciones": [
+    "61 pruebas locales de evolución, coherencia, marco, publicación, CSP y alta en newsletter; vistas de 1280 y 320 píxeles, tabla, reproducción y lectura sin JavaScript correctas.",
+    "12 celdas releídas; cero cambios de formato y validación.",
+    "API y MCP: 253 fichas y 8.096 valores públicos contrastados; fechas y fuentes coincidentes, salvo valoración automática. Navegador real a 1280 y 320 píxeles y sin JavaScript: cifras, tabla y reproducción correctas."
+  ],
+  "pendientes": [
+    "28 entradas del gráfico carecen de fecha confirmada; PokeBot sigue fuera del denominador por clasificación previa."
+  ],
+  "siguiente_accion": "Codex incorporará fechas adicionales cuando encuentre evidencia suficiente del modelo o versión exactos."
+}
