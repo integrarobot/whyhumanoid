@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261203-0836-planner-ejemplos-por-sector",
+  "tarea": "Permitir elegir en el Deployment Planner un ejemplo ficticio por sector, coherente en las diez secciones y en los editores detallados",
+  "origen": "Javier, petición del 2026-12-03 transmitida por Codex",
+  "fecha": "2026-12-03T08:36:04+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "Selector «Example sector» en la columna del ejemplo de cada una de las diez secciones y de cada editor detallado, con IDs y etiquetas distintos, nota de alcance («Remembered for this project in this browser. It does not change your plan.») y anuncio discreto del cambio.",
+    "Ocho historias ficticias como datos con un único renderizador, cada una con su empresa inventada y su despliegue: General / services (valor por defecto), Manufacturing (Aster Components, sin cambios salvo la semana actual), Logistics & warehousing, Retail, Hospitality, Healthcare & care (solo logística no clínica), Agriculture & food y Construction & facilities. Volúmenes, horas liberadas, acciones vencidas, último cambio y preguntas abiertas se derivan de los registros de cada historia, con una semana actual ilustrativa visible.",
+    "La preferencia se guarda por caso en el localStorage de este navegador, con prioridad de la elección hecha en la página aunque la escritura falle; un valor ausente, inválido o corrupto vuelve a General. Cambiarla redibuja solo el ejemplo: no toca el formulario real, el foco, la ruta, las ediciones pendientes ni los derechos, no envía peticiones y no entra en el caso, el diagnóstico, el historial, las exportaciones ni la impresión.",
+    "Solo interfaz publicada por GitHub Pages (server/public y app/ regenerada) y el verificador del Planner: sin backend, Worker, D1, esquema, API, MCP, precios, oferta ni pin de TEST."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR473",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/473"
+    },
+    {
+      "etiqueta": "App",
+      "url": "https://whyhumanoid.com/app/#planner"
+    }
+  ],
+  "despliegue": [
+    "PR473 head 70b839b7f186617d4030d24bbf051fb01eeda4ef, CI requerida 47056900710 correcta; fusión normal 66ea254cf48749ba31b78b9d5714873435c24783; Pages 47058126361 y CI de main 47058127819 correctas. Solo GitHub Pages: sin despliegue de Worker ni migración, y el pin del sitio de TEST no cambia."
+  ],
+  "verificaciones": [
+    "Verificador del Planner 730/730 en el head aceptado: matriz de 8 sectores por 10 secciones, vocabulario no industrial en hotel y sanidad, cambio con ediciones sin guardar, en cola o en reintento, sincronía entre vista principal y editor, persistencia por caso tras navegar y recargar, valores corruptos, almacenamiento bloqueado o con escritura fallida, teclado por escritura anticipada, exportaciones, impresión y envío del diagnóstico sin ejemplos, derechos gratuito, pendiente y entregado sin cambios y 320/390/768/1280/1440 px sin desbordamiento. Con las dos correcciones de la revisión revertidas daba 721/730, con exactamente los 9 fallos esperados.",
+    "Revisión independiente de Codex: 730/730 en macOS con la app y la API reales sobre datos sintéticos; matriz propia de 1.200 vistas (8 sectores x 10 secciones x 5 anchos x 3 estados de acceso) correcta; interacciones correctas (preferencias por caso, valores corruptos, escritura anticipada, cambio durante un guardado real retenido, sincronía, exportaciones e impresión, almacenamiento bloqueado y QuotaExceededError); las ocho historias numéricas coherentes, con 1 acción vencida en General, Logistics, Hospitality, Healthcare y Construction y 0 en Manufacturing, Retail y Agriculture.",
+    "Producción: whyhumanoid.com/app/ sirve premium.js?v=657db011dc2c, SHA-256 657db011dc2cdfb2c204f5b7b173ac4c1ca4d1d2c771d9240823fc5798772739, idéntico a main y al head revisado; las seis reglas CSS del selector y de la semana actual de app/index.html están en el HTML servido; Codex confirmó además la paridad de los bloques de estilo y la presencia del selector, las ocho empresas y las dos correcciones."
+  ],
+  "pendientes": [
+    "Ninguno."
+  ],
+  "siguiente_accion": "Sin acción adicional; usar el Planner con el ejemplo del sector más cercano."
+}
