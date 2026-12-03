@@ -1,7 +1,7 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-03T08:27:07Z",
+ "snapshot": "2026-12-03T14:09:56.000Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
@@ -153,7 +153,7 @@
   "providers": 61,
   "humanoid": 57,
   "projects": 8,
-  "linked_projects": 21,
+  "linked_projects": 22,
   "capabilities": 84,
   "tasks": [
    {
@@ -199,7 +199,7 @@
    {
     "id": "guidance_reception",
     "label": "Guidance and reception",
-    "count": 2
+    "count": 3
    },
    {
     "id": "data_collection",
@@ -231,7 +231,7 @@
    {
     "id": "specialist",
     "label": "Specialist",
-    "count": 8
+    "count": 9
    }
   ],
   "regions": [
@@ -296,7 +296,7 @@
    {
     "id": "trial",
     "label": "Trial",
-    "count": 3
+    "count": 4
    },
    {
     "id": "pilot",
@@ -773,8 +773,8 @@
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 45,
-   "unknown": 16
+   "established": 46,
+   "unknown": 15
   }
  ],
  "vocab": {
@@ -1515,14 +1515,19 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-03T08:27:07.000Z",
+  "exported_at": "2026-12-03T14:09:56.000Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
   "capabilities": 84,
-  "projects": 21,
-  "linked_to_reviewed": []
+  "projects": 22,
+  "linked_to_reviewed": [
+   {
+    "evidence_id": "proj_mine_txistu_polo_iris",
+    "project": "txistu"
+   }
+  ]
  },
  "providers": [
   {
@@ -2371,7 +2376,7 @@
    "url": "https://minetechnology.io/es",
    "status": "humanoid",
    "group": "provider_project",
-   "basis": "Named provider-reported project and tests",
+   "basis": "Named integration project in development and experimental testing",
    "tags": {
     "roles": [
      "integration",
@@ -2393,11 +2398,17 @@
     "territories": [
      "spain"
     ],
-    "tasks": [],
+    "tasks": [
+     "guidance_reception"
+    ],
     "tasks_planned": [],
     "tasks_offered": [],
-    "delivery": [],
-    "delivery_documented": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [
+     "specialist"
+    ],
     "capability_territories": [
      "spain"
     ],
@@ -2413,7 +2424,7 @@
    "fields": {
     "name": "Mine",
     "url": "https://minetechnology.io/es",
-    "description": "MineTechnology develops humanoid intelligence and software integration. Its TXISTU project with NASERTIC for Polo IRIS uses Unitree G1 with perception, navigation and Spanish/Basque conversation; published claims describe integration and tests, not audited production performance.",
+    "description": "MineTechnology develops Physical AI for robots. For TXISTU, it integrated perception, navigation and Spanish/Basque voice interaction on a Unitree G1 for Polo IRIS Navarra, in collaboration with NASERTIC. The published case describes experimental testing.",
     "provider_id": "int_mine",
     "canonical_name": "MineTechnology",
     "roles": "Physical AI and software integrator; HRI developer",
@@ -2423,28 +2434,28 @@
     "services": "Perception; navigation; voice conversation; RAG; model/system interfaces; simulation and physical-robot integration tests",
     "sectors": "Visitor guidance; research; industrial AI",
     "humanoid_claim_status": "Explicit named humanoid integration project",
-    "evidence_stage": "Named provider-reported project and tests",
+    "evidence_stage": "Named integration project in development and experimental testing",
     "humanoid_project": "TXISTU; NASERTIC; Polo IRIS Navarra; visitor guidance",
     "software_stack": "Python; ROS 2/Nav2; Unitree SDK2/DDS; Livox MID-360; RGB-D; STT/TTS; LLM; RAG; SQLite FTS5; MuJoCo; Isaac Sim",
     "teleoperation_and_data": "Human-robot conversation and simulation testing described; teleoperation service not established",
     "support": "Modular software and local fallback when cloud AI is unavailable (project description); contractual support not published",
     "delivery_model": "Custom engineering; public-private R&D collaboration",
     "pricing": "Humanoid integration project price not published in reviewed sources",
-    "source_urls": "https://minetechnology.io/es/casos/txistu\nhttps://minetechnology.io/es",
-    "source_dates": "Not stated on reviewed service pages",
-    "reviewed_at": "2026-11-24",
-    "verification": "Primary-source claim checked; capabilities and outcomes not independently replicated",
-    "limitations": "Company describes autonomous navigation and conversation, but no independent validation, task-success denominator, operating hours or ongoing production status was established. Simulator support is not a guarantee of physical autonomy.",
+    "source_urls": "https://minetechnology.io/es/casos/txistu\nhttps://minetechnology.io/es\nhttps://www.spri.eus/es/blog/inteligencia-artificial/minetechnology-la-start-up-que-ha-desarrollado-un-robot-humanoide-como-guia-turistico/",
+    "source_dates": "SPRI profile dated 2026-10-21; provider case undated",
+    "reviewed_at": "2026-12-03",
+    "verification": "Provider case checked against the SPRI profile; both document the project. Test results are provider-reported.",
+    "limitations": "The provider describes simulation and physical-robot checks. Public sources do not establish routine visitor service, the test location and duration, or measured autonomy, reliability or operating hours.",
     "catalog_status": "Humanoid-specific provider",
     "selection_basis": "Existing record deepened to a named humanoid project with technical stack"
    },
    "unknown": [
-    "pricing",
-    "source_dates"
+    "pricing"
    ],
    "sources": [
     "https://minetechnology.io/es/casos/txistu",
-    "https://minetechnology.io/es"
+    "https://minetechnology.io/es",
+    "https://www.spri.eus/es/blog/inteligencia-artificial/minetechnology-la-start-up-que-ha-desarrollado-un-robot-humanoide-como-guia-turistico/"
    ],
    "projects": [
     "txistu"
@@ -2471,7 +2482,7 @@
      "checked_at": "2026-11-24",
      "limitations": "Company describes autonomous navigation and conversation, but no independent validation, task-success denominator, operating hours or ongoing production status was established. Simulator support is not a guarantee of physical autonomy.",
      "delivery_kind_basis": null,
-     "project_id": null,
+     "project_id": "proj_mine_txistu_polo_iris",
      "task_status": "offered",
      "territories": [
       "spain"
@@ -3569,28 +3580,28 @@
    "fields": {
     "name": "DART Solutions",
     "url": "https://dartsolutions.tech/en/",
-    "description": "DART Solutions advertises custom integration on Unitree G1, R1 and H2 in France, including sensors, applications, commissioning, fleet supervision and maintenance. Its detailed process supports an integration-service classification; reviewed field examples do not establish humanoid production deployments.",
+    "description": "DART Solutions offers custom integration on Unitree G1, R1 and H2, including sensors, applications, commissioning, fleet supervision and maintenance. Its Anima product is advertised for conversational visitor reception.",
     "provider_id": "int_dart",
     "canonical_name": "DART Solutions",
     "roles": "System integrator; distributor; fleet software; maintenance",
     "evidenced_location": "Marseille, France",
     "service_coverage": "France (explicit company scope)",
     "humanoid_platforms": "Unitree G1; R1; H2",
-    "services": "Requirements qualification; platform selection; sensor fitting; application development; PoC; commissioning; team training; fleet management; maintenance",
+    "services": "Requirements qualification; platform selection; sensor fitting; application development; PoC; commissioning; team training; fleet management; maintenance; DART Anima conversational reception",
     "sectors": "Industrial and scientific projects; humanoid research/demonstrations/manipulation; wider inspection offering",
     "humanoid_claim_status": "Explicit humanoid platforms in integration scope",
     "evidence_stage": "Detailed integration offering; no named humanoid customer deployment established",
     "humanoid_project": "Not established in reviewed sources",
-    "software_stack": "Company robot control/fleet platform; sensor access; mission planning",
+    "software_stack": "DART robot control and fleet platform; sensor access; mission planning; DART Anima conversational assistant",
     "teleoperation_and_data": "Teleoperation and fleet supervision advertised; humanoid-specific module validation to confirm",
     "support": "Follow-up; software updates; maintenance; insurance package advertised",
     "delivery_model": "Project integration; optional hardware/software/maintenance/insurance lease",
     "pricing": "Humanoid integration project price not published in reviewed sources",
-    "source_urls": "https://dartsolutions.tech/en/\nhttps://dartsolutions.tech/en/custom-robotics-integration/",
+    "source_urls": "https://dartsolutions.tech/en/\nhttps://dartsolutions.tech/en/custom-robotics-integration/\nhttps://dartsolutions.tech/dart-anima/",
     "source_dates": "Not stated on reviewed service pages",
-    "reviewed_at": "2026-11-24",
-    "verification": "Primary-source claim checked; capabilities and outcomes not independently replicated",
-    "limitations": "Official integrator status is company-declared in reviewed sources. B2/A2 rescue and inspection examples are quadruped examples, not evidence of G1/H2 task deployments. Insurance and availability require contract confirmation.",
+    "reviewed_at": "2026-12-03",
+    "verification": "Company integration and Anima material checked; field outcomes not independently verified.",
+    "limitations": "Anima capabilities are supplier claims. The published product page does not establish a sustained humanoid customer operation or independently measured autonomy. Published quadruped examples do not establish humanoid deployment.",
     "catalog_status": "Humanoid-specific provider",
     "selection_basis": "Technical selection: explicit humanoid platforms and defined commissioning/maintenance process"
    },
@@ -3601,7 +3612,8 @@
    ],
    "sources": [
     "https://dartsolutions.tech/en/",
-    "https://dartsolutions.tech/en/custom-robotics-integration/"
+    "https://dartsolutions.tech/en/custom-robotics-integration/",
+    "https://dartsolutions.tech/dart-anima/"
    ],
    "projects": [],
    "capabilities": [
@@ -10701,7 +10713,47 @@
    "results_note": null,
    "results": [],
    "deployment_case": null,
-   "dossier": null
+   "dossier": {
+    "evidence_id": "proj_mine_txistu_polo_iris",
+    "name": "TXISTU visitor-guidance development and tests",
+    "customer": "Polo IRIS Navarra; NASERTIC is the named project partner",
+    "site": "Polo IRIS Navarra (intended venue; physical test site not specified)",
+    "country": "Spain",
+    "platforms": "Unitree G1",
+    "task": "Develop visitor guidance with Spanish/Basque voice interaction, perception and navigation",
+    "tasks": [
+     "guidance_reception"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_mine",
+      "role": "Physical AI software development and integration",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Project documented in the SPRI profile dated 2026-10-21; exact test dates undisclosed.",
+    "results": "The provider describes physical-robot checks and shows perception test outputs. No measured operating result published.",
+    "conditions": "Public-private development collaboration with NASERTIC. Simulation in MuJoCo and Isaac Sim preceded checks on the physical robot.",
+    "sources": [
+     {
+      "url": "https://minetechnology.io/es/casos/txistu",
+      "locator": "MineTechnology: Qué hicimos, Del entorno de pruebas al robot, La percepción de TXISTU; SPRI: company profile and Polo IRIS project paragraph"
+     },
+     {
+      "url": "https://www.spri.eus/es/blog/inteligencia-artificial/minetechnology-la-start-up-que-ha-desarrollado-un-robot-humanoide-como-guia-turistico/",
+      "locator": "MineTechnology: Qué hicimos, Del entorno de pruebas al robot, La percepción de TXISTU; SPRI: company profile and Polo IRIS project paragraph"
+     }
+    ],
+    "checked_at": "2026-12-03",
+    "limitations": "Provider-reported experimental checks. The public sources do not establish a live visitor-service pilot or day-to-day operation at Polo IRIS.",
+    "unknown": [
+     "site",
+     "dates"
+    ],
+    "reported": []
+   }
   },
   {
    "id": "edward-warchocki",
