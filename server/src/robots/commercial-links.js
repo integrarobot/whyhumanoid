@@ -100,7 +100,11 @@ export const makerKey = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/
 const TRACKING = /[?&](ref|referral|aff|affiliate|utm_[a-z]+|tag|partner|campaign)=/i;
 
 // A reviewed marketplace can link directly to a product listing, never a redirect, store search or checkout URL.
-export const marketplaceName = (url) => /^https:\/\/www\.mediamarkt\.es\/es\/product\/_[a-z0-9-]+-\d+\.html$/.test(url) ? 'MediaMarkt Spain' : null;
+export function marketplaceName(url) {
+  if (/^https:\/\/www\.mediamarkt\.es\/es\/product\/_[a-z0-9-]+-\d+\.html$/.test(url)) return 'MediaMarkt Spain';
+  if (/^https:\/\/www\.bipedal\.de\/(?:(?:https\/)?wwwbipedalde\/)?(?:agibot|booster-robotics|galbot|kepler|limx|pndbotics|adam|unitree)-[a-z0-9_-]+$/i.test(url)) return 'Bipedal';
+  return null;
+}
 
 // Rows of the tab: exact header, then one record per non-empty row. Only this exact title is read: archive copies with
 // another title never are. An absent tab returns rows: null.
@@ -154,8 +158,11 @@ export function commercialProblems(rows, { catalogue, otherModels = new Map(), p
       if (r.scope && r.scope !== 'exact_model') p(`${at}: a maker row is for its exact model`);
     } else if (marketplace) {
       if (r.provider_id) p(`${at}: a marketplace listing has no Integrators PROVIDER ID`);
-      if (r.action !== 'buy' || r.availability !== 'orderable') p(`${at}: a marketplace listing must be offered for order`);
-      if (!marketplaceName(r.target_url) || r.target_redirect || r.source_url !== r.target_url) p(`${at}: a marketplace listing needs a direct, canonical product URL as both source and target`);
+      const seller = marketplaceName(r.target_url);
+      const canOrder = r.action === 'buy' && r.availability === 'orderable';
+      const canRequestQuote = seller === 'Bipedal' && r.action === 'request_quote' && r.availability === 'sales_enquiry' && ['exact_model', 'model_family'].includes(r.scope);
+      if (!canOrder && !canRequestQuote) p(`${at}: a marketplace listing must support the stated order or quotation action`);
+      if (!seller || r.target_redirect || r.source_url !== r.target_url) p(`${at}: a marketplace listing needs a direct, canonical product URL as both source and target`);
     } else if (r.role) {
       if (!PROVIDER_ID.test(r.provider_id)) p(`${at}: a ${r.role} row needs a PROVIDER ID such as int_example`);
       else if (!providers.has(r.provider_id)) p(`${at}: PROVIDER ID ${r.provider_id} is not in the Integrators atlas`);

@@ -9435,6 +9435,15 @@
     ],
     "OR-M-XPENG-ROBOTICS-UNICORN": [
       "xpeng-robotics-unicorn"
+    ],
+    "OR-M-LIMX-TRON-1": [
+      "limx-tron-1"
+    ],
+    "OR-M-LIMX-TRON-2": [
+      "limx-tron-2"
+    ],
+    "OR-M-PNDBOTICS-ADAM-U": [
+      "pndbotics-adam-u"
     ]
   },
   "other_robot_pages": [
@@ -9593,6 +9602,9 @@
     "/other-robots/models/vbot-superdog/",
     "/other-robots/models/ubtech-ugot/",
     "/other-robots/models/phybot-d1/",
-    "/other-robots/models/xpeng-robotics-unicorn/"
+    "/other-robots/models/xpeng-robotics-unicorn/",
+    "/other-robots/models/limx-tron-1/",
+    "/other-robots/models/limx-tron-2/",
+    "/other-robots/models/pndbotics-adam-u/"
   ]
 }

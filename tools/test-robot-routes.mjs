@@ -107,6 +107,21 @@ test('marketplace routes keep the exact model and direct listing, including Othe
   rejects([{ ...listing, target_url: url.replace('www.mediamarkt.es', 'www.mediamarkt.es.example.com') }], /direct, canonical product URL/);
 });
 
+test('Bipedal quotation stays distinct from direct purchase', () => {
+  const url = 'https://www.bipedal.de/https/wwwbipedalde/Unitree-G1';
+  const quote = row({ robot_id: '138', robot: byId.get(138).Robot, role: 'marketplace', scope: 'model_family',
+    availability: 'sales_enquiry', action: 'request_quote', target_url: url, source_url: url, source_locator: 'Unitree G1' });
+  assert.deepEqual(problemsOf([quote]), []);
+  const doc = new JSDOM(renderPurchaseOptions(snapOf([quote]).links)).window.document;
+  const button = doc.querySelector('#where-to-buy a');
+  assert.equal(button.href, url);
+  assert.match(button.textContent, /Request a quote from Bipedal for Unitree G1/);
+  assert.equal(button.classList.contains('rt-btn-strong'), false);
+  rejects([{ ...quote, action: 'buy' }], /ACTION buy is not allowed/);
+  const store = 'https://www.bipedal.de/Humanoid';
+  rejects([{ ...quote, target_url: store, source_url: store }], /direct, canonical product URL/);
+});
+
 test('purchase options render direct labelled links and omit empty sections', () => {
   const url = 'https://www.mediamarkt.es/es/product/_example-go2-pro-999001.html';
   const listing = { target_url: url, source_locator: 'Go2 Pro', limitations: 'Sold and shipped by Example Robotics.', reviewed_at: '2026-12-03' };
