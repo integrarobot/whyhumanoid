@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs';
 import { readManufacturing, manufacturingProblems, fromWorkbook, HEADERS, renderManufacturing, manufacturingSummary, quantity } from './manufacturing.mjs';
 const snap=readManufacturing();
 const clone=()=>structuredClone(snap);
-test('reviewed snapshot keeps the ten scopes, original units and null disclosures',()=>{
+test('reviewed snapshot preserves the initial ten scopes and expands coverage, original units and null disclosures',()=>{
  assert.deepEqual(manufacturingProblems(snap),[]);
- assert.equal(new Set(snap.claims.map(c=>c.company_id)).size,10);
- assert.equal(snap.claims.length,19);
+ assert.ok(new Set(snap.claims.map(c=>c.company_id)).size > 10);
+ assert.ok(snap.claims.length > 19);
  const by=new Map(snap.claims.map(c=>[c.claim_id,c]));
  assert.equal(by.get('mfg_primebot_output').metric,'production_total');
  assert.equal(by.get('mfg_primebot_monthly_unverified').evidence,'third_party_unverified');
@@ -17,7 +17,7 @@ test('reviewed snapshot keeps the ten scopes, original units and null disclosure
  assert.equal(by.get('mfg_agibot_output').value,20000);
 });
 test('unknown is never zero and plans cannot lose their attribution',()=>{
- for(const mutate of [s=>s.claims.find(c=>c.metric==='disclosure').value=0,s=>s.claims[0].value=-1,s=>s.claims[0].unit='robots/month',s=>s.claims.find(c=>c.metric==='unverified_claim').evidence='company_statement',s=>s.claims[1].source_url='javascript:alert(1)',s=>s.claims[1].company_path='/companies/wrong/',s=>s.claims.push(s.claims[0])]){
+ for(const mutate of [s=>s.claims.find(c=>c.metric==='disclosure').value=0,s=>s.claims[0].value=-1,s=>s.claims[0].unit='robots/fortnight',s=>s.claims.find(c=>c.metric==='unverified_claim').evidence='company_statement',s=>s.claims[1].source_url='javascript:alert(1)',s=>s.claims[1].company_path='/companies/wrong/',s=>s.claims.push(s.claims[0])]){
   const s=clone(); mutate(s);assert.ok(manufacturingProblems(s).length);
  }
 });
@@ -47,5 +47,26 @@ test('all published company claims have exact routes, ids, sources and explicit 
   assert.ok(html.includes(c.source_url.replaceAll('&','&amp;')));
   if(c.metric!=='identity')assert.ok(html.includes(`id="${c.claim_id}"`));
  }
- const index=readFileSync(new URL('../companies/index.html',import.meta.url),'utf8');assert.match(index,/10 manufacturers, 18 dated manufacturing claims/);
+ const index=readFileSync(new URL('../companies/index.html',import.meta.url),'utf8');assert.ok(index.includes(`${new Set(snap.claims.map(c=>c.company_id)).size} manufacturers, ${snap.claims.filter(c=>c.metric!=='identity').length} sourced manufacturing claims`));
+});
+test('expanded sources keep plans, original rates, unknown dates and product scopes distinct',()=>{
+ const by=new Map(snap.claims.map(c=>[c.claim_id,c]));
+ assert.equal(by.get('mfg_feather_capacity').unit,'robots/month');
+ assert.equal(by.get('mfg_feather_expansion').metric,'capacity_target');
+ assert.equal(by.get('mfg_robros_output').metric,'production_total');
+ assert.equal(by.get('mfg_robros_output').value,36);
+ assert.equal(by.get('mfg_xpeng_cycle_target').metric,'cycle_time_target');
+ assert.equal(by.get('mfg_xpeng_cycle_target').facility_status,'planned');
+ assert.equal(by.get('mfg_robotis_production_target').metric,'production_target');
+ assert.equal(by.get('mfg_neura_delivery_target').metric,'shipments_target');
+ assert.equal(by.get('mfg_astribot_combined').unit,'robots');
+ assert.match(by.get('mfg_astribot_combined').period,/not specified/);
+ assert.equal(by.get('mfg_kivnon_output').as_of,'');
+ assert.equal(by.get('mfg_addverb_valley').as_of,'2023');
+ assert.match(by.get('mfg_aimoga_dog_capacity').models,/not Mornine/);
+ assert.match(by.get('mfg_genisom_output').models,/quadrupeds/);
+ assert.match(by.get('mfg_holiday_seongsu').limitations,/unfinished/);
+ const k=by.get('mfg_kivnon_rate');assert.equal(quantity(k),'approximately 1,000 robots/year');
+ assert.match(renderManufacturing({id:k.company_id,path:k.company_path},snap),/Not dated in source/);
+ for(const field of ['as_of','source_date']){const s=clone();s.claims[0][field]='2026-99';assert.ok(manufacturingProblems(s).length);}
 });
