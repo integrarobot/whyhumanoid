@@ -5,6 +5,7 @@ import {setup,operatorSignIn,sendWebhook,T0} from './helpers.js';
 import {ownerWithCase,write,getCase,purchaseDiagnostic,RELEASE_CONTENT} from './planner-fixtures.js';
 import {issueCredential} from '../src/auth.js';
 import {renderAgenteReport} from '../src/planner/agente-report.js';
+import {reportChapters} from '../src/planner/report-chapters.js';
 import {PDFDocument} from 'pdf-lib';
 import {caseContext,SECTIONS} from '../src/planner/assistant/context.js';
 import {configFromEnv} from '../src/worker.js';
@@ -76,6 +77,9 @@ test('physical results freeze with the diagnostic and appear in the generated re
  const changed=await write(f.ctx,f.o,'/vision/records',{id:f.observation.id,data:{...f.observation.data,status:'rejected',review_note:'Changed after the submitted scope.'}});assert.equal(changed.status,200);
  const response=await f.ctx.call('POST',`/v1/ops/planner/orders/${orderId}/release`,{token:op,body:{}});assert.equal(response.status,200);const release=(await response.json()).release;
  assert.equal(release.scope.operation_evidence.records.find(r=>isPhysics(r.data)).data.source_snapshot.observations[0].data.status,'reviewed');
+ const chapters=reportChapters(release.scope,RELEASE_CONTENT).chapters;
+ const physical=chapters.find(c=>c.title==='Physical comparisons in the approved evidence');assert.ok(physical);
+ const physicalText=JSON.stringify(physical);assert.ok(physicalText.includes(saved.data.record.data.inputs.title));assert.ok(physicalText.includes('not hardware acceptance'));assert.ok(physicalText.includes('Travel '));assert.ok(!physicalText.includes('Changed after the submitted scope.'));
  const bytes=await renderAgenteReport({scope:release.scope,content:RELEASE_CONTENT,releaseId:release.id,date:'2026-12-03'});const pdf=await PDFDocument.load(bytes);assert.ok(pdf.getPageCount()>1);
  assert.ok(f.ctx.mailer.outbox.every(m=>!m.text.includes('Synthetic physical comparison')),'notification emails contain no private physical comparison');
 });
