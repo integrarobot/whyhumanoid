@@ -179,7 +179,7 @@
       "counterparty": "Apptronik's Series A-X, via Google",
       "stage": "Investment reported",
       "stage_group": "investment",
-      "economic_scope": "The full round is US$520m.",
+      "economic_scope": "Apptronik's full Series A-X round is US$520m; this is not Google's individual investment.",
       "limits": "The individual contribution is undisclosed.",
       "sources": ["M"]
     },
@@ -190,7 +190,7 @@
       "counterparty": "Apptronik's Series A-X, via John Deere",
       "stage": "Investor named by Apptronik and QIA",
       "stage_group": "investment",
-      "economic_scope": "The full round is US$520m.",
+      "economic_scope": "Apptronik's full Series A-X round is US$520m; this is not Deere's individual investment.",
       "limits": "Deere's contribution and holding are undisclosed.",
       "sources": ["M", "N"]
     },

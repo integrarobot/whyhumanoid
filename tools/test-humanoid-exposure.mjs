@@ -55,7 +55,7 @@ test('data: disclosed figures kept with their caveats; operational counts left o
   assert.match(r(3).economic_scope, /US\$10m/);
   assert.match(r(7).economic_scope, /RMB 590\.299m, 46\.5% of group revenue/);
   assert.match(r(7).limits, /portfolio figure including services, not Walker only/);
-  for (const id of [15, 16]) { assert.match(r(id).economic_scope, /US\$520m/); assert.match(r(id).limits, /undisclosed/); }
+  for (const id of [15, 16]) { assert.match(r(id).economic_scope, /^Apptronik's full Series A-X round is US\$520m; this is not \w+'s individual investment\.$/); assert.match(r(id).limits, /undisclosed/); }
   assert.match(r(4).counterparty, /^Digit robots at US plants/);
   assert.match(r(10).stage, /planned rollout through 2032/);
   assert.match(r(11).stage, /further sites planned for 2027/);
@@ -123,8 +123,25 @@ test('comparator: the inline summary is the reviewed reading, with role and stag
     assert.ok(html.includes(`data-key="${key}"`), `${key} is in the directory the comparator reads`);
     assert.equal(s.items.length, x.securities[key].relationships.length);
   }
-  assert.deepEqual(sum.securities['NASDAQ:AGLT'].items, [['Manufacturer', 'commercial operation reported'], ['Manufacturer', 'conditional orders reported']]);
-  assert.deepEqual(sum.securities['NYSE:JBL'].items, [['Manufacturing partner', 'planned/announced'], ['Customer/operator', 'planned/announced']]);
+  assert.deepEqual(sum.securities['NASDAQ:AGLT'].items.map((i) => i.slice(0, 2)), [['Manufacturer', 'commercial operation reported'], ['Manufacturer', 'conditional orders reported']]);
+  assert.deepEqual(sum.securities['NYSE:JBL'].items.map((i) => i.slice(0, 2)), [['Manufacturing partner', 'planned/announced'], ['Customer/operator', 'planned/announced']]);
+  // Each item carries the disclosed economic scope and stated limits of its relationship, unchanged; null stays null.
+  const line = (key, n) => sum.securities[key].items[n].slice(2, 4).filter(Boolean).join(' ');
+  assert.match(line('HKG:9880', 0), /H1 2026 .*full-size embodied intelligent humanoid robot products and services: RMB 590\.299m, 46\.5% of group revenue\..*portfolio figure including services, not Walker only/);
+  assert.match(line('ETR:SHA0', 0), /US\$10m, put in by Schaeffler Invest USA in Nov 2024\. No stake percentage\./);
+  assert.match(line('NASDAQ:AGLT', 1), /US\$300m in multi-year conditional orders.*These are not revenue/);
+  for (const key of ['NASDAQ:GOOGL', 'NYSE:DE']) {
+    const inv = sum.securities[key].items.find((i) => i[0] === 'Investor');
+    assert.match(inv[2], /^Apptronik's full Series A-X round is US\$520m; this is not (Google|Deere)'s individual investment\.$/, key);
+    assert.match(inv[3], /undisclosed/, key);
+  }
+  assert.deepEqual(sum.securities['NYSE:GXO'].items[0].slice(2), [null, 'No contract value or savings.', 11]);
+  for (const [key, sec] of Object.entries(sum.securities)) {
+    assert.deepEqual(sec.items.map((i) => i[4]), x.securities[key].relationships, `${key}: card ids`);
+    for (const i of sec.items) assert.ok(read(`companies/${SLUGS[key]}/index.html`).includes(`id="humanoid-exposure-${i[4]}"`), `${key}: card ${i[4]} exists`);
+  }
+  assert.equal(Object.values(sum.securities).flatMap((s) => s.items).filter((i) => i[2] === null).length, 12);
+  assert.match(read('assets/investment.js'), /'not disclosed in the cited source\.'/);
   assert.match(html, /Documented humanoid exposure: reviewed for 12 of the 277 companies on 2026-12-03/);
   const block = html.match(/<script type="application\/json" id="inv-exposure">[^<]*<\/script>/)[0];
   for (const p of OMITTED) assert.doesNotMatch(block, p);

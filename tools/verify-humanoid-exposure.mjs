@@ -85,20 +85,28 @@ for (const width of [320, 390, 1280]) {
   await choose(1, 'Agility Robotics');
   await choose(2, 'Fanuc');
   await choose(3, 'Jabil');
-  const items1 = await exp(1).locator('li').allInnerTexts();
+  const items1 = await exp(1).locator('li .inv-exp-rs').allInnerTexts();
   check(JSON.stringify(items1) === JSON.stringify(['Manufacturer · commercial operation reported', 'Manufacturer · conditional orders reported']), `${width}: Agility keeps its two stages (${items1.join(' | ')})`);
   check(/^2 relationships/.test(await exp(1).locator('.inv-exp-n').innerText()), `${width}: Agility counts 2 relationships`);
-  check(await exp(1).locator('a').getAttribute('href') === '/companies/agility-robotics/#humanoid-exposure', `${width}: Agility links its profile anchor`);
+  check(await exp(1).locator(':scope > a').getAttribute('href') === '/companies/agility-robotics/#humanoid-exposure', `${width}: Agility links its profile anchor`);
+  check(JSON.stringify(await exp(1).locator('a.inv-exp-rs').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) === JSON.stringify(['/companies/agility-robotics/#humanoid-exposure-1', '/companies/agility-robotics/#humanoid-exposure-2']), `${width}: each relationship links its card and dated source`);
   check((await exp(2).innerText()).includes('Not yet reviewed') && await exp(2).locator('li, a').count() === 0, `${width}: FANUC reads Not yet reviewed, no link`);
-  const items3 = await exp(3).locator('li').allInnerTexts();
+  const items3 = await exp(3).locator('li .inv-exp-rs').allInnerTexts();
   check(JSON.stringify(items3) === JSON.stringify(['Manufacturing partner · planned/announced', 'Customer/operator · planned/announced']), `${width}: Jabil roles with planned/announced (${items3.join(' | ')})`);
   check(await p.locator('#cmp-status').innerText() === 'Comparing 3 companies.', `${width}: three companies compared`);
+  // The economic scope sits beside each role and stage, visible and inside the viewport at every width.
+  const scope = (n, k) => exp(n).locator('li .inv-exp-sc').nth(k);
+  const seen = async (loc) => (await loc.isVisible()) && await loc.evaluate((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= document.documentElement.clientWidth; });
+  check(/US\$300m in multi-year conditional orders/.test(await scope(1, 1).innerText()) && /not revenue/.test(await scope(1, 1).innerText()) && await seen(scope(1, 1)), `${width}: Agility shows US$300m, not revenue`);
+  check(/not disclosed in the cited source/.test(await scope(1, 0).innerText()) && await seen(scope(1, 0)), `${width}: Agility v4 scope not disclosed`);
+  check(/not disclosed in the cited source/.test(await scope(3, 0).innerText()) && /not disclosed in the cited source/.test(await scope(3, 1).innerText()), `${width}: Jabil scopes not disclosed, never zero`);
   check(await slot(1).locator('dl.inv-val').count() === 1 && await slot(1).locator('dl.inv-fields > div').count() === 9, `${width}: revenue and the nine fields stay`);
   if (shots && width !== 320) await p.locator('#comparator').screenshot({ path: `${shots}/comparator-${width}.png` });
   check(await overflow(p) <= 0, `${width} /investment/ with three companies: no horizontal overflow`);
   // Switch slot 1 to Schaeffler with the keyboard: its three relationships replace Agility's two.
   await choose(1, 'Schaeffler');
-  const items1b = await exp(1).locator('li').allInnerTexts();
+  const items1b = await exp(1).locator('li .inv-exp-rs').allInnerTexts();
+  check(/US\$10m, put in by Schaeffler Invest USA in Nov 2024\. No stake percentage\./.test(await scope(1, 0).innerText()) && await seen(scope(1, 0)), `${width}: Schaeffler shows US$10m with its date`);
   check(items1b.length === 3 && items1b[1] === 'Customer/operator · in use reported' && items1b[2] === 'Component supplier · planned/announced', `${width}: switched to Schaeffler (${items1b.join(' | ')})`);
   // Clear slot 3 with the keyboard: Tab from the field reaches its Clear button.
   await p.focus('#cmp-input-3');
@@ -109,9 +117,17 @@ for (const width of [320, 390, 1280]) {
   check(await p.evaluate(() => document.activeElement?.id) === 'cmp-input-3', `${width}: focus returns to the cleared field`);
   check(await p.locator('#cmp-status').innerText() === 'Comparing 2 companies.', `${width}: two companies after clearing`);
   // Search still works for an unreviewed security by ticker, and the summary link reaches the profile anchor.
-  await choose(3, 'XPEV');
-  check((await exp(3).locator('li').allInnerTexts()).join() === 'Manufacturer · production reported', `${width}: XPeng by ticker`);
-  await exp(1).locator('a').focus();
+  await choose(3, '9880');
+  const ub = await scope(3, 0).innerText();
+  check((await exp(3).locator('li .inv-exp-rs').allInnerTexts()).join() === 'Manufacturer · deliveries reported' && /RMB 590\.299m, 46\.5% of group revenue/.test(ub) && /H1 2026/.test(ub) && /not Walker only/.test(ub) && await seen(scope(3, 0)), `${width}: UBTECH by ticker shows RMB 590.299m and 46.5% (${ub})`);
+  await choose(2, 'Deere');
+  const de = await scope(2, 0).innerText();
+  check(/Apptronik's full Series A-X round is US\$520m; this is not Deere's individual investment\./.test(de) && /undisclosed/.test(de) && await seen(scope(2, 0)), `${width}: Deere shows the round as Apptronik's, its contribution undisclosed`);
+  const cmpText = await p.locator('#comparator').innerText();
+  check(![/100,000/, /three Digit/i, /1,000 planned/, /at least 1,000/].some((r) => r.test(cmpText)), `${width}: no omitted operational figure in the comparator`);
+  if (shots && width !== 1280) await p.locator('#comparator').screenshot({ path: `${shots}/comparator-scope-${width}.png` });
+  if (shots && width === 1280) await p.locator('.inv-cmp-slots').screenshot({ path: `${shots}/comparator-scope-1280.png` });
+  await exp(1).locator(':scope > a').focus();
   await Promise.all([p.waitForURL(/\/companies\/schaeffler\/#humanoid-exposure$/), p.keyboard.press('Enter')]);
   await p.waitForTimeout(200);
   const top = await p.evaluate(() => document.getElementById('humanoid-exposure')?.getBoundingClientRect().top);

@@ -93,12 +93,13 @@ export function exposureIndex(x) {
 export const roleLabel = (r) => r.charAt(0).toUpperCase() + r.slice(1);
 
 // The comparator's summary, inline in /investment/ (no request): per security, its profile anchor and, per
-// relationship, its role and stage group. A security not in the file is "Not yet reviewed" in the page.
+// relationship, its role, stage group, disclosed economic scope (null when the source discloses none) and stated
+// limits, as the reviewed reading gives them, and its id (the card anchor #humanoid-exposure-<id> with its dated sources). A security not in the file is "Not yet reviewed" in the page.
 export function exposureSummary(x) {
   const ix = exposureIndex(x);
   const securities = {};
   for (const key of Object.keys(x.securities)) {
-    securities[key] = { href: `${ix.path(key)}#humanoid-exposure`, items: ix.of(key).map((r) => [roleLabel(r.role), STAGE_GROUPS[r.stage_group]]) };
+    securities[key] = { href: `${ix.path(key)}#humanoid-exposure`, items: ix.of(key).map((r) => [roleLabel(r.role), STAGE_GROUPS[r.stage_group], r.economic_scope, r.limits, r.id]) };
   }
   return { reviewed_on: x.reviewed_on, securities };
 }

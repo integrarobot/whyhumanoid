@@ -171,8 +171,9 @@
         });
         card.appendChild(dl);
       }
-      // Documented humanoid exposure: the number of relationships, each as role and stage as reported, and the link to the
-      // dated sources on the company profile; for a security not reviewed, that state and nothing else.
+      // Documented humanoid exposure: the number of relationships, each as role and stage as reported with its disclosed
+      // economic scope, and the link to the dated sources on the company profile; for a security not reviewed, that
+      // state and nothing else.
       function exposure(c) {
         var box = el('div', 'inv-exp');
         box.appendChild(el('p', 'inv-val-k', 'Documented humanoid exposure'));
@@ -180,7 +181,20 @@
         if (!x || !x.items || !x.items.length) { box.appendChild(el('p', 'inv-val-na', 'Not yet reviewed')); return box; }
         box.appendChild(el('p', 'inv-exp-n', x.items.length + (x.items.length === 1 ? ' relationship' : ' relationships') + ', as reported by the cited sources'));
         var ul = el('ul', 'inv-exp-list');
-        x.items.forEach(function (it) { ul.appendChild(el('li', '', it[0] + ' \u00b7 ' + it[1])); });
+        // Each relationship: role and stage, linked to its card and dated sources on the profile, then its economic scope as disclosed (or that the source discloses none,
+        // never zero) with the limits the source states.
+        x.items.forEach(function (it) {
+          var li = el('li');
+          var rs = el('a', 'inv-exp-rs', it[0] + ' \u00b7 ' + it[1]);
+          rs.setAttribute('href', x.href + '-' + it[4]);
+          li.appendChild(rs);
+          var sc = el('span', 'inv-exp-sc');
+          sc.appendChild(document.createTextNode('Economic scope: '));
+          if (it[2]) sc.appendChild(document.createTextNode(it[2])); else sc.appendChild(el('span', 'na', 'not disclosed in the cited source.'));
+          if (it[3]) sc.appendChild(document.createTextNode(' ' + it[3]));
+          li.appendChild(sc);
+          ul.appendChild(li);
+        });
         box.appendChild(ul);
         var a = el('a', '', 'Roles, stages and dated sources');
         a.setAttribute('href', x.href);

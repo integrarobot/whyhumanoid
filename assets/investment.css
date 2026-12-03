@@ -148,6 +148,9 @@ details.mkt summary{cursor:pointer;font-family:var(--f-mono);font-size:14px;colo
 .inv-exp-n{margin:0 0 4px;font-size:15px;color:var(--bone)}
 .inv-exp-list{margin:0 0 6px;padding:0 0 0 18px;font-size:14px;color:var(--bone-2);overflow-wrap:anywhere}
 .inv-exp > a{font-size:14px}
+.inv-exp-list li + li{margin-top:4px}
+.inv-exp-rs{display:block;color:var(--bone)}
+.inv-exp-sc{display:block;font-size:13px;line-height:1.35;color:var(--bone-3)}
 @media (min-width:860px){
   .inv-cmp-slots{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(17,auto);column-gap:20px;row-gap:0}
   .inv-slot{grid-row:span 17;grid-template-rows:subgrid;gap:0}
