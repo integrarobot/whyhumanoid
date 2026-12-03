@@ -4,6 +4,7 @@
 // unchanged: submit, sufficiency review, approval of one revision, payment of that approved revision. The submitted
 // revision is frozen in report_request_revisions; later case edits never change what was approved or paid for.
 
+import { mediaList, intakeEnabled } from './intake/service.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { INTAKE_VERSION, MAX_TASKS, validateIntakeAnswers } from '../orders/questionnaire.js';
@@ -17,6 +18,8 @@ const parse = (s) => { try { return s ? JSON.parse(s) : {}; } catch { return {};
 const label = (kind, id) => KINDS[kind].fields.find((f) => f.id === id)?.label ?? id;
 const optionLabel = (kind, id, v) => KINDS[kind].fields.find((f) => f.id === id)?.options?.find(([k]) => k === v)?.[1] ?? v;
 const PARAGRAPH = 4000;
+// Untrusted display labels must not introduce another attachment line into the frozen manifest.
+const mediaLabel = value => String(value).replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0,60);
 
 // One task record as the paragraph the intake expects (1 to 3 tasks).
 function taskText(t) {
@@ -34,12 +37,16 @@ function requirementText(r) {
 }
 
 // The request answers of a case, with the problems the intake validation finds (final = as if submitted now).
-export async function deriveAnswers(db, row, { acknowledgement = false } = {}) {
+export async function deriveAnswers(db, row, { acknowledgement = false, config = null } = {}) {
   const items = (await db.prepare("SELECT * FROM planner_items WHERE case_id = ? AND deleted_at IS NULL AND kind IN ('task', 'requirement', 'question') ORDER BY position, created_at").bind(row.id).all()).results.map(itemFromRow);
   const tasks = items.filter((i) => i.kind === 'task' && i.status !== 'out_of_scope');
   const inScope = tasks.filter((t) => t.status === 'in_scope');
   const chosen = (inScope.length ? inScope : tasks).slice(0, MAX_TASKS);
   const answers = { ...parse(row.context_json) };
+  if(intakeEnabled(config)){
+    const media=await mediaList(db,row.id);
+    if(media.length) answers.uploaded_media_manifest=['Private attachments; uploading is not proof of performance.',...media.map(m=>`${m.id} | ${mediaLabel(m.filename)} | ${m.mime} | task ${m.task_ref} | SHA-256 ${m.sha256} | ${mediaLabel(m.source_note)}`)].join('\n');
+  }
   answers.report_audience ??= 'mixed';
   if (chosen.length) answers.tasks = chosen.map(taskText);
   const reqs = items.filter((i) => i.kind === 'requirement' && i.status !== 'dropped');
@@ -66,8 +73,8 @@ async function openRequest(db, accountId) {
 
 export async function diagnosticView(db, account, caseId, config = null, now = 0) {
   const row = await findCase(db, caseId, account.accountId);
-  const request = await db.prepare('SELECT * FROM report_requests WHERE case_id = ? ORDER BY created_at DESC LIMIT 1').bind(caseId).first();
-  const derived = await deriveAnswers(db, row, { acknowledgement: true });
+  const request = await db.prepare('SELECT * FROM report_requests WHERE case_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1').bind(caseId).first();
+  const derived = await deriveAnswers(db, row, { acknowledgement: true, config });
   const open = await openRequest(db, account.accountId);
   let operationEvidence = null, evidenceFrozen = false;
   if (config?.plannerVisionEnabled) {
@@ -77,6 +84,7 @@ export async function diagnosticView(db, account, caseId, config = null, now = 0
     } else if ((await entitlementOf(db, caseId, now, config)).active) operationEvidence = await evidenceForScope(db, caseId, derived.tasks_used);
   }
   return {
+    delivered_release: request&&!request.order_id?null:(await db.prepare("SELECT id FROM planner_releases WHERE case_id=? AND status='issued' AND (? IS NULL OR order_id=?) ORDER BY issued_at DESC LIMIT 1").bind(caseId,request?.order_id??null,request?.order_id??null).first())?.id??null,
     case_revision: row.revision,
     request: request ? { ...requestView(request, { answers: true }), case_revision: request.case_revision } : null,
     other_open_request: open && open.case_id !== caseId ? { id: open.id, status: open.status, case_id: open.case_id ?? null } : null,
@@ -124,7 +132,7 @@ export async function startDiagnostic(db, { config, mailer }, account, caseId, n
     open = await openRequest(db, account.accountId);
     if (open?.case_id !== caseId) throw Object.assign(new HttpError(409, 'diagnostic_open_for_other_case'), { body: { case_id: open?.case_id ?? null } });
   }
-  return diagnosticView(db, account, caseId);
+  return diagnosticView(db, account, caseId, config, now);
 }
 
 // Submits the answers derived from the case revision the owner reviewed, in ONE transaction with the case write guard:
@@ -139,7 +147,7 @@ export async function submitDiagnostic(db, { config, notify }, account, caseId, 
   const request = await db.prepare(`SELECT * FROM report_requests WHERE case_id = ? AND status IN (${OPEN.map(() => '?').join(',')})`).bind(caseId, ...OPEN).first();
   if (!request) throw new HttpError(409, 'diagnostic_not_started');
   if (!['draft', 'needs_information'].includes(request.status)) return { submitted: true, already: true, request: await getRequest(db, request.id, account.accountId), case_revision: request.case_revision };
-  const derived = await deriveAnswers(db, row, { acknowledgement: true });
+  const derived = await deriveAnswers(db, row, { acknowledgement: true, config });
   if (derived.problems.length) return { submitted: false, problems: derived.problems };
   const evidence = config?.plannerVisionEnabled && (await entitlementOf(db, caseId, now, config)).active ? await evidenceForScope(db, caseId, derived.tasks_used) : null;
   let plan = null;

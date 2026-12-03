@@ -54,7 +54,7 @@ name = "whyhumanoid-premium-test"
 workers_dev = true
 # imports run from GitHub Actions. The only cron is the Why Humanoid? Daily retry (NEWSLETTER_RETRY_CRON in
 # src/worker.js): it runs only the bounded newsletter retry, never the reports outbox or an import.
-triggers = { crons = ["*/15 * * * *"] }
+triggers = { crons = ["*/15 * * * *", "* * * * *"] }
 d1_databases = [
   { binding = "DB", database_name = "whyhumanoid-premium-test", database_id = "4cadeb6e-56ca-48e9-9adf-e666c4d2befd", migrations_dir = "migrations" },
 ]
@@ -82,7 +82,7 @@ name = "whyhumanoid-premium"
 workers_dev = true
 # imports run from GitHub Actions. The only cron is the Why Humanoid? Daily retry (NEWSLETTER_RETRY_CRON in
 # src/worker.js): it runs only the bounded newsletter retry, never the reports outbox or an import.
-triggers = { crons = ["*/15 * * * *"] }
+triggers = { crons = ["*/15 * * * *", "* * * * *"] }
 d1_databases = [
   # EU jurisdiction (customer emails).
   { binding = "DB", database_name = "whyhumanoid-premium", database_id = "ba8ed181-22c6-40d4-b77d-f4bcbf238274", migrations_dir = "migrations" },

@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { REPORT_AUTOMATION_CRON } from '../src/reports/automation.js';
 import { NEWSLETTER_RETRY_CRON, runScheduled } from '../src/worker.js';
 
 function run(cron, env = {}) {
@@ -11,6 +12,7 @@ function run(cron, env = {}) {
   runScheduled({ cron }, env, { waitUntil: (p) => jobs.push(p) }, {
     now: 1_800_000_000,
     outbox: async (now) => { called.push(['outbox', now]); },
+    reports: async(now)=>{called.push(['reports',now]);},
     importNow: async () => { called.push(['import']); return { ok: true }; },
     newsletterRetry: async (now) => { called.push(['newsletter', now]); },
   });
@@ -30,8 +32,12 @@ test('every other trigger keeps its earlier behaviour: the outbox always, the im
   assert.deepEqual(await run('0 4 * * *', { IMPORT_CRON: '0 3 * * *' }), ['outbox']);
 });
 
-test('wrangler.toml lists exactly the newsletter cron in both environments', () => {
+test('wrangler.toml lists separate newsletter and report crons in both environments', () => {
   const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
   const crons = [...toml.matchAll(/^triggers = \{ crons = (\[.*\]) \}$/gm)].map((m) => JSON.parse(m[1]));
-  assert.deepEqual(crons, [[NEWSLETTER_RETRY_CRON], [NEWSLETTER_RETRY_CRON]]);
+  assert.deepEqual(crons, [[NEWSLETTER_RETRY_CRON,REPORT_AUTOMATION_CRON], [NEWSLETTER_RETRY_CRON,REPORT_AUTOMATION_CRON]]);
 });
+
+test('the diagnostic cron runs only reports and delivery outbox, never newsletter or import',async()=>{assert.deepEqual(await run(REPORT_AUTOMATION_CRON,{IMPORT_CRON:REPORT_AUTOMATION_CRON}),['reports','outbox']);});
+
+test('schema installation cron does not send mail or run an import',async()=>{assert.deepEqual(await run(REPORT_AUTOMATION_CRON,{REPORT_AUTOMATION_INSTALL_SCHEMA:'true'}),['reports']);});

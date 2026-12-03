@@ -1,4 +1,5 @@
 // Company information is private, versioned and reviewed before any new payment is offered.
+import { automaticDiagnostic, enqueueIntake } from '../reports/automation.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { SUPPORT_EMAIL } from '../support.js';
@@ -8,7 +9,7 @@ import { reportCheckoutState } from './orders.js';
 import { recordReview } from '../planner/diagnostic.js';
 
 export const companyReport = service => REPORT_SERVICES.some(s => s.id === service);
-export const intakeReady = ({config, mailer}) => Boolean(mailer?.configured && (config.operatorEmails?.length || config.adminToken));
+export const intakeReady = ({config, mailer}) => Boolean(mailer?.configured && (config.reportAutomation?.enabled || config.operatorEmails?.length || config.adminToken));
 const MAX_BYTES = 160000;
 const editable = row => ['draft','needs_information'].includes(row.status);
 const parse = x => x ? JSON.parse(x) : {};
@@ -77,10 +78,12 @@ export function submissionPlan({db,config,account,row,answers,now,link=null}) {
   if(checked.error) return {problems:checked.problems||[{field:'form',problem:checked.error}]};
   const text=JSON.stringify(checked.answers);
   if(text.length>MAX_BYTES) throw new HttpError(413,'answers_too_large');
+  if(automaticDiagnostic(config,row.service)&&new TextEncoder().encode(text).length>50000)return {problems:[{field:'additional',problem:'shorten_automatic_brief_to_50000_bytes'}]};
   const rev=row.revision+1,service=REPORT_SERVICES_BY_ID.get(row.service),form=intakeQuestionnaireFor(row.service);
   const full=form.fields.flatMap(f=>f.extra?[f,f.extra]:[f]).filter(f=>checked.answers[f.id]!==undefined && f.kind!=='media_links' && !['visual_evidence_notes','evidence_links'].includes(f.id))
     .map(f=>`${f.label}:\n${Array.isArray(checked.answers[f.id])?checked.answers[f.id].join('\n\n'):checked.answers[f.id]===true?'Yes':f.id==='sector'?sectorLabel(checked.answers[f.id]):checked.answers[f.id]}`).join('\n\n');
-  const messages=[
+  const automatic=automaticDiagnostic(config,row.service);
+  const messages=automatic ? [{id,kind:`request_customer_v${rev}`,to:account.email,subject:`Information received: ${service.name}`,body:`Your private form has been received for automated assessment. Any clarification and scope acceptance will be handled through your form before payment. Reports are generated and checked by AI. Nothing has been charged.\n\n${config.appUrl}#${row.case_id?`planner/${row.case_id}/diagnostic`:`requests/${id}`}`}] : [
     {id,kind:`request_operator_v${rev}`,to:SUPPORT_EMAIL,subject:`[Why Humanoid?] Information to review: ${service.name} (${id}, v${rev})`,body:`New company information for review BEFORE payment.\n\nCustomer email: ${account.email}\nRequest: ${id}\nRevision: ${rev}\nService: ${service.name}\n\n${full}\n\nReview the request, ask for missing information, or approve it to send the payment link.\nPrivate operator queue: ${config.appUrl}#ops/requests/${id}\nNo payment or delivery deadline has started.`},
     {id,kind:`request_customer_v${rev}`,to:account.email,subject:`Information received for review: ${service.name}`,body:`Your company information has been stored for our review. We will check that it is sufficient and ask for anything missing before sending a payment link. Submitting information does not charge you or start the report deadline.\n\nReview your information: ${requestUrl(config,id)}\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`},
   ];
@@ -89,6 +92,7 @@ export function submissionPlan({db,config,account,row,answers,now,link=null}) {
     db.prepare(`UPDATE report_requests SET status='submitted',draft_json=?,submitted_json=?,form_version=?,revision=?,submitted_at=?,review_note=NULL,approved_at=NULL,approved_revision=NULL,updated_at=?${link?',case_revision=?':''} WHERE id=? AND status IN ('draft','needs_information') AND revision=?${link?' AND case_id=?':''}${g}`)
       .bind(text,text,INTAKE_VERSION,rev,now,now,...(link?[link.caseRevision]:[]),id,row.revision,...(link?[link.caseId]:[]),...ga),
     db.prepare(`INSERT OR IGNORE INTO report_request_revisions(request_id,revision,answers_json,form_version,submitted_at) SELECT id,revision,submitted_json,form_version,submitted_at FROM report_requests WHERE id=? AND revision=?${g}`).bind(id,rev,...ga),
+    ...(automatic?[enqueueIntake(db,{requestId:id,revision:rev,now,guard:link?.guard,args:ga})]:[]),
     ...messages.map(m=>mailStatement(db,now,m,`status='submitted' AND revision=?${g}`,[rev,...ga])),
   ];
   return {rev,statements};

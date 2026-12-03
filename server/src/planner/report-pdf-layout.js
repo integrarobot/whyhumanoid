@@ -1,5 +1,6 @@
 import { LineCapStyle, PDFDocument, PDFName, PDFString, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
+import { reportLabel } from './report-labels-es.js';
 import fontData from '#agente-report-fonts';
 import { AGENTE_ICONS, AGENTE_LINK, AGENTE_STEPS, AGENTE_URL } from './agente-method.js';
 
@@ -54,7 +55,7 @@ function safeUrl(link) {
   return null;
 }
 
-export async function makeReportLayout({ date, releaseId }) {
+export async function makeReportLayout({ date, releaseId, language }) {
   const document = await PDFDocument.create({ updateMetadata: false });
   document.registerFontkit(fontkit);
   document.setTitle('Why Humanoid? | AGENTE deployment diagnostic');
@@ -93,6 +94,7 @@ export async function makeReportLayout({ date, releaseId }) {
   }
 
   function text(sheet, value, x, baseline, options = {}) {
+    if(!options.raw)value=reportLabel(value,language);
     const { face = 'body', size = 11, color = palette.text } = options;
     if (value) sheet.drawText(clean(value, face), { x, y: baseline, size, font: fonts[face], color });
   }
@@ -134,16 +136,16 @@ export async function makeReportLayout({ date, releaseId }) {
     }
   }
 
-  function listEntry(label, value) {
+  function listEntry(label, value, options = {}) {
     const headings = label ? wrap(label, 'strong', 10.5, BODY - 10) : [];
     const body = wrap(value, 'body', 11, BODY - 10);
     ensure(headings.length * 14 + Math.min(body.length, 2) * 15 + 8);
-    if (headings.length) flow(headings, { leading: 14, face: 'strong', size: 10.5, color: palette.amber });
-    flow(body);
+    if (headings.length) flow(headings, { leading: 14, face: 'strong', size: 10.5, color: palette.amber,raw:options.raw });
+    flow(body,options);
     y -= 9;
   }
 
-  function drawCallout({ label, text: value }) {
+  function drawCallout({ label, text: value, raw = false }) {
     const body = wrap(value, 'body', 11, BODY - 32);
     let offset = 0;
     while (offset < body.length) {
@@ -152,8 +154,8 @@ export async function makeReportLayout({ date, releaseId }) {
       const height = take * 15 + 34;
       page.drawRectangle({ x: MARGIN, y: y - height + 12, width: BODY, height, color: palette.panel });
       page.drawRectangle({ x: MARGIN, y: y - height + 12, width: 3, height, color: palette.green });
-      text(page, offset ? label + ' (continued)' : label, MARGIN + 16, y - 6, { face: 'strong', size: 10.5, color: palette.green });
-      for (let i = 0; i < take; i++) text(page, body[offset + i], MARGIN + 16, y - 25 - i * 15);
+      text(page, offset ? label + ' (continued)' : label, MARGIN + 16, y - 6, { face: 'strong', size: 10.5, color: palette.green, raw });
+      for (let i = 0; i < take; i++) text(page, body[offset + i], MARGIN + 16, y - 25 - i * 15,{raw});
       offset += take;
       y -= height + 7;
     }

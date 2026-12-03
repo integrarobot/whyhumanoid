@@ -1,0 +1,105 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {setup,signIn,sendWebhook,T0} from './helpers.js';
+import {intakeQuestionnaireFor} from '../src/orders/questionnaire.js';
+import {automationConfig,runReportAutomation,checkGenerated,EXECUTION_VERSION} from '../src/reports/automation.js';
+import {createScriptedProvider,mockAnswer} from '../src/planner/assistant/provider.js';
+import {REPORT_SCHEMA,runReportSchema,validReportSchemaRequest} from '../src/reports/schema.js';
+import {researchBrief,sourceUrls,fetchEvidence} from '../src/reports/evidence.js';
+import {readFileSync} from 'node:fs';
+import {releasePdf,releaseRecords} from '../src/planner/release.js';
+import {PDFDocument} from 'pdf-lib';
+import {INTAKE_OUTPUT_SCHEMA,releaseOutputSchema} from '../src/reports/output-schema.js';
+import {deliverOutbox} from '../src/orders/orders.js';
+const service='humanoid-adoption-assessment';
+const full=()=>Object.fromEntries(intakeQuestionnaireFor(service).fields.filter(f=>f.required).map(f=>[f.id,f.kind==='ack'?true:f.kind==='select'?f.options[0][0]:f.kind==='tasks'?['Inspect equipment at a fixed station; human review today.']:f.unknown?'Unknown':'Synthetic private '+f.id]));
+const assessment={sufficient:true,coverage:'A bounded assessment with a PDF and populated Planner. AI generates and checks the report.',limits:'No on-site validation, meeting, guaranteed ROI or supplier commitment. Costs and deployment coverage need verification.',questions:[],country:'ES',sector:'manufacturing',task_tags:['inspection']};
+const body='The Example robot is a programmable research platform. The manufacturer offers direct quotation for the development configuration. Actual deployment requires validation and a separate safety assessment. '.repeat(2);
+const evidence=[{source_id:'S1',url:'https://manufacturer.example.org/platform',title:'Official platform',body,checked_at:T0},{source_id:'S2',url:'https://research.example.org/study',title:'Research study',body,checked_at:T0}];
+const content={summary:'Measure the process before purchasing.',business_summary:'Prepare a bounded inspection test first.',technical_summary:'The platform is described as programmable [S1]. Local support is unverified.',recommendation:'prepare',recommendation_rationale:'Required measurements and evidence are incomplete.',priorities:[{task:'Inspection',priority:'high',rationale:'First measure accepted readings and interventions.'}],alternatives:[{title:'Improve the inspection procedure',approach:'process_change',investment:'no_capex',commercial_mode:'process_improvement',proposal:'Measure errors and improve the checklist.'},{title:'Example research platform',approach:'mobile_manipulator',provider:'Example manufacturer',configuration:'Example robot development configuration',purchase_url:evidence[0].url,purchase_conditions:'Direct manufacturer quotation [S1]. Spain coverage, stock, price, taxes, shipping and SDK terms require written confirmation.',checked_at:'2026-12-03',source_urls:[evidence[0].url]}],provider_scope_note:'No integrator with documented local coverage verified. Obtain written confirmation.',economics:{currency:'EUR',notes:'No ROI: baseline and supplier cost inputs are missing.'},preparation:[{title:'Measure baseline',details:'Record accepted readings and time.'}],actions:[{title:'Check deployment conditions',owner_label:'Operations',priority:'high',initial_status:'blocked',blocked_reason:'Requires baseline first',depends_on_key:'prep:0'}],milestones:[{title:'Baseline recorded',details:'Representative exceptions recorded.'}],report_sections:[{heading:'Evidence and proposed next step',body:'The manufacturer describes a programmable research platform [S1]. No field performance is established.'}],sources:evidence.map(s=>({id:s.source_id,url:s.url,title:s.title,checked_at:'2026-12-03'})),claims:[{statement:'A programmable research platform is described [S1].',source_id:'S1',quote:'The Example robot is a programmable research platform.',evidence_type:'vendor_claim'}]};
+async function start(ctx,email='auto@example.com'){
+ ctx.config.reportAutomation=automationConfig({REPORT_AUTOMATION_ENABLED:'true'});
+ const owner=await signIn(ctx,email);
+ const r=await ctx.call('POST','/v1/reports/requests',{token:owner.session,body:{service}});assert.equal(r.status,200);const q=(await r.json()).request;
+ const sent=await ctx.call('POST',`/v1/reports/requests/${q.id}/submit`,{token:owner.session,body:{answers:full()}});assert.equal(sent.status,200,await sent.clone().text());return {...owner,id:q.id};
+}
+const view=async(ctx,o)=>(await (await ctx.call('GET',`/v1/reports/requests/${o.id}`,{token:o.session})).json());
+const process=(ctx,provider,extra={})=>runReportAutomation({db:ctx.db,config:ctx.config,provider,now:ctx.now(),fetchPublic:async()=>new Response('missing',{status:404}),...extra});
+async function pay(ctx,o){
+ const v=await view(ctx,o);assert.equal(v.request.status,'approved');
+ const checkout=()=>ctx.call('POST','/v1/reports/orders',{token:o.session,body:{service,request_id:o.id}});
+ assert.equal((await checkout()).status,409);
+ assert.equal((await ctx.call('POST',`/v1/reports/requests/${o.id}/accept-scope`,{token:o.session,body:{revision:1,scope_hash:'outdated'}})).status,409);
+ assert.equal((await ctx.call('POST',`/v1/reports/requests/${o.id}/accept-scope`,{token:o.session,body:{revision:1,scope_hash:v.automation.scope_hash}})).status,200);
+ const made=await checkout();assert.equal(made.status,200,await made.clone().text());const order=(await made.json()).order_id;
+ const s=[...ctx.reportSessions.values()][0];
+ assert.equal((await sendWebhook(ctx,{id:'evt_autonomous',object:'event',type:'checkout.session.completed',created:T0,livemode:false,data:{object:{...s,status:'complete',payment_status:'paid',payment_intent:'pi_synthetic_autonomous'}}})).status,200);return order;
+}
+test('additive schema equals migration, is idempotent and refuses caller SQL',async()=>{
+ assert.equal(readFileSync(new URL('../migrations/0014_report_automation.sql',import.meta.url),'utf8'),REPORT_SCHEMA.join(';\n')+';\n');
+ assert.equal(validReportSchemaRequest({operation:'schema-0014',sql:'DELETE FROM accounts'}),false);
+ const ctx=await setup();await runReportSchema(ctx.db,{now:T0});await runReportSchema(ctx.db,{now:T0});
+ assert.equal((await ctx.call('POST','/v1/admin/schema/report-automation',{body:{operation:'schema-0014'}})).status,401);
+});
+test('form → automatic assessment → accepted scope → signed paid event → research → verified PDF and Planner, once',async()=>{
+ const ctx=await setup(),o=await start(ctx);assert.ok(!ctx.mailer.outbox.some(x=>x.subject.includes('Information to review')));
+ await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const orderId=await pay(ctx,o);
+ const research={...mockAnswer('Public research'),output:[{type:'message',content:[{type:'output_text',text:'Research',annotations:evidence.map(s=>({type:'url_citation',url:s.url,title:s.title}))}]}]};
+ const provider=createScriptedProvider((input,call)=>call===1?research:call===2?mockAnswer(content):mockAnswer({pass:true,problems:[]}));
+ const fetchResearch=async(url,init)=>{assert.equal(init.redirect,'manual','Pinned Worker runtime supports manual/follow, not redirect:error; all redirects remain explicit');return url.startsWith('https://cloudflare-dns.com/')?Response.json({Answer:[{type:1,data:'93.184.216.34'}]}):new Response(body,{headers:{'content-type':'text/html'}});};
+ for(let i=0;i<5;i++)await process(ctx,provider,{fetchResearch});
+ const row=await ctx.db.prepare('SELECT * FROM report_orders WHERE id=?').bind(orderId).first();assert.equal(row.status,'delivered');assert.equal(row.due_at,T0+86400);
+ const release=await ctx.db.prepare('SELECT * FROM planner_releases WHERE order_id=?').bind(orderId).first();assert.equal(release.status,'issued');assert.match(release.authored_by,/^service:autonomous/);
+ assert.ok((await PDFDocument.load(await releasePdf(ctx.db,release.id))).getPageCount()>1);
+ const items=(await ctx.db.prepare('SELECT * FROM planner_items WHERE release_id=?').bind(release.id).all()).results;assert.equal(items.filter(x=>x.kind==='action').length,2);
+ const dependent=items.find(x=>x.source_key==='act:0'),prerequisite=items.find(x=>x.source_key==='prep:0');assert.equal(dependent.status,'blocked');assert.equal(JSON.parse(dependent.data_json).depends_on,prerequisite.id);
+ const comparison=await ctx.call('GET',`/v1/planner/cases/${release.case_id}/releases/${release.id}/compare`,{token:o.session});assert.equal(comparison.status,200);assert.equal((await comparison.json()).counts.edited,0);
+ assert.equal((await ctx.db.prepare('SELECT status FROM planner_entitlements WHERE order_id=?').bind(orderId).first()).status,'active');await process(ctx,provider,{fetchResearch});
+ assert.equal((await ctx.db.prepare('SELECT COUNT(*) AS n FROM planner_items WHERE release_id=?').bind(release.id).first()).n,items.length);
+ assert.equal((await ctx.db.prepare("SELECT COUNT(*) AS n FROM notification_outbox WHERE order_id=? AND kind='planner_ready'").bind(orderId).first()).n,1);
+ assert.equal((await view(ctx,o)).automation.stage,'done');
+ await deliverOutbox({db:ctx.db,mailer:ctx.mailer,now:T0});const readyMail=ctx.mailer.outbox.find(m=>m.subject==='Your Robot integration diagnostic and Planner are ready');assert.ok(readyMail.attachments[0].content);assert.deepEqual(new Uint8Array(Buffer.from(readyMail.attachments[0].content,'base64')),await releasePdf(ctx.db,release.id));
+ const next=await ctx.call('POST',`/v1/planner/cases/${release.case_id}/diagnostic`,{token:o.session,body:{}});assert.equal(next.status,200);assert.equal((await next.json()).delivered_release,null,'An older report never fulfils the newly requested diagnostic');
+ const other=await signIn(ctx,'outsider@example.com');assert.equal((await ctx.call('GET',`/v1/reports/requests/${o.id}`,{token:other.session})).status,404);
+ assert.ok(!JSON.stringify(provider.calls[0]).includes('Synthetic private'));
+});
+test('clarifications stay in forms; each resubmission freezes a new scope',async()=>{
+ const ctx=await setup(),o=await start(ctx);await process(ctx,createScriptedProvider(()=>mockAnswer({...assessment,sufficient:false,questions:['Which operation should be assessed?']})));
+ assert.equal((await view(ctx,o)).request.status,'needs_information');
+ assert.equal((await ctx.call('POST',`/v1/reports/requests/${o.id}/submit`,{token:o.session,body:{answers:full()}})).status,200);
+ await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const v=await view(ctx,o);assert.equal(v.request.revision,2);assert.equal(v.automation.accepted_at,null);
+ assert.equal((await ctx.call('POST',`/v1/reports/requests/${o.id}/accept-scope`,{token:o.session,body:{revision:1,scope_hash:v.automation.scope_hash}})).status,409);
+});
+test('ambiguous upstream failure reserves budget; leases and backoff exclude duplicate concurrent work',async()=>{
+ const ctx=await setup(),o=await start(ctx),provider=createScriptedProvider(()=>{throw Error('private upstream body');});await Promise.all([process(ctx,provider),process(ctx,provider)]);assert.equal(provider.calls.length,1);
+ const j=await ctx.db.prepare('SELECT * FROM report_automation_jobs WHERE request_id=?').bind(o.id).first();assert.equal(j.last_error,'automation_retry');assert.equal(j.calls,1);assert.ok(j.reserved_tokens>0);assert.ok(j.next_attempt_at>T0);
+ await process(ctx,provider);assert.equal(provider.calls.length,1);assert.equal((await view(ctx,o)).automation.delayed,true);
+ ctx.setNow(j.next_attempt_at);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));assert.equal((await view(ctx,o)).request.status,'approved');assert.equal((await view(ctx,o)).automation.delayed,false);
+});
+test('unsupported source URLs, quotes and prices cannot reach delivery',()=>{
+ assert.ok(checkGenerated(content,evidence));
+ assert.throws(()=>checkGenerated({...content,claims:[{...content.claims[0],quote:'This fabricated sentence does not appear anywhere.'}]},evidence),/unsupported_claim_quote/);
+ assert.throws(()=>checkGenerated({...content,alternatives:[{title:'Robot',provider:'Invented seller',source_urls:['https://invented.example.org/']}]},evidence),/unsupported_source_url/);
+ assert.throws(()=>checkGenerated({...content,alternatives:[{title:'Robot',provider:'OEM',source_urls:[evidence[0].url],quote_amount:100}]},evidence),/price_basis_required/);
+});
+test('public research drops private fields; unsafe destinations are rejected',async()=>{
+ assert.doesNotMatch(researchBrief({...assessment,company_name:'Private client',sector:'Private client',country:'Internal Office',task_tags:['private budget','harvesting']}),/Private client|Internal Office|private budget/);
+ assert.deepEqual(sourceUrls({output:[{content:[{annotations:[{type:'url_citation',url:'https://127.0.0.1/'}]}]}]}),[]);
+ await assert.rejects(fetchEvidence({url:'https://localhost/a'},{now:T0}),/unsafe_source/);
+ await assert.rejects(fetchEvidence({url:'https://public.example.org/'},{now:T0,fetchImpl:async()=>Response.json({Answer:[{type:1,data:'10.0.0.1'}]})}),/unsafe_source_dns/);
+});
+
+test('historical analyst provenance remains unchanged; automatic releases identify the service',()=>{assert.equal(releaseRecords(content).find(r=>r.key==='decision').data.decided_by,'Why Humanoid? analyst');assert.equal(releaseRecords(content,'rel_synthetic',{automatic:true}).find(r=>r.key==='decision').data.decided_by,'Why Humanoid? automated diagnostic');});
+
+test('all model output objects use strict schemas, including nullable procurement fields',()=>{const schema=releaseOutputSchema();const visit=s=>{if(s.properties){assert.equal(s.additionalProperties,false);assert.deepEqual(s.required,Object.keys(s.properties));Object.values(s.properties).forEach(visit);}if(s.items)visit(s.items);};visit(schema);visit(INTAKE_OUTPUT_SCHEMA);assert.deepEqual(schema.properties.alternatives.items.properties.purchase_url.type,['string','null']);assert.ok(!schema.properties.alternatives.items.properties.task_ref);});
+
+ test('nullable structured-output action metadata uses native defaults without false validation errors',()=>{const c=structuredClone(content);c.actions=[{title:'Measure baseline',initial_status:null,due_on:null,depends_on_key:null}];c.milestones=[{title:'Review baseline',initial_status:null,due_on:null}];const checked=checkGenerated(c,evidence);assert.equal(checked.actions[0].initial_status,undefined);assert.equal(checked.actions[0].depends_on_key,undefined);assert.equal(releaseRecords(checked).find(r=>r.key==='act:0').status,'todo');});
+
+test('robot procurement validation identifies the exact option and missing fields for automatic repair',()=>{const c=structuredClone(content);delete c.alternatives[1].purchase_url;assert.throws(()=>checkGenerated(c,evidence),error=>error.message==='robot_procurement_details_required'&&error.problems[0].field==='alternatives[1].purchase_url'&&error.problems[0].title==='Example research platform');});
+
+test('a class-only research comparison needs no invented model or purchasing route',()=>{const c=structuredClone(content);c.alternatives.push({title:'Investigate mobile manipulation',approach:'mobile_manipulator',selection_scope:'class_only',proof_needed:'No named platform selected; define reach, environment and SDK needs before procurement.'});assert.ok(checkGenerated(c,evidence));c.alternatives.at(-1).provider='Invented OEM';c.alternatives.at(-1).source_urls=[evidence[0].url];assert.throws(()=>checkGenerated(c,evidence),/concept_must_not_claim_named_procurement/);});
+
+test('a corrected execution resumes a failed job once without resetting paid work or deadline',async()=>{const ctx=await setup(),o=await start(ctx);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const order=await pay(ctx,o);await process(ctx,createScriptedProvider(()=>{throw Error('interrupted');}));const j=await ctx.db.prepare("SELECT * FROM report_automation_jobs WHERE kind='report' AND order_id=?").bind(order).first();await ctx.db.prepare("UPDATE report_automation_jobs SET calls=14,reserved_tokens=1000000,next_attempt_at=?,payload_json=? WHERE id=?").bind(T0+10000,JSON.stringify({version:'autonomous-diagnostic-1',execution_version:'old-execution'}),j.id).run();await process(ctx,createScriptedProvider(()=>{throw Error('still unavailable');}));const after=await ctx.db.prepare('SELECT * FROM report_automation_jobs WHERE id=?').bind(j.id).first();assert.equal(after.calls,15);assert.ok(after.reserved_tokens>1000000);assert.equal(JSON.parse(after.payload_json).execution_version,EXECUTION_VERSION);assert.equal((await ctx.db.prepare('SELECT due_at FROM report_orders WHERE id=?').bind(order).first()).due_at,T0+86400);await process(ctx,createScriptedProvider(()=>{throw Error('not due');}));assert.equal((await ctx.db.prepare('SELECT calls FROM report_automation_jobs WHERE id=?').bind(j.id).first()).calls,15);});
+
+// The repair loop needs the precise failing record, especially when discovery URLs are not retrieved evidence.
+test('unsupported catalogue URLs identify the provider field and exact rejected URL for automatic repair',()=>{const c=structuredClone(content);c.providers=[{name:'Discovery lead',role:'integration',confidence:'low',rationale:'Catalogue discovery lead only; country and capability unverified.',source_urls:['https://unretrieved.example.org/lead']}];assert.throws(()=>checkGenerated(c,evidence),error=>error.message==='unsupported_source_url'&&error.problems[0].field==='providers[0].source_urls'&&error.problems[0].unsupported_urls[0]==='https://unretrieved.example.org/lead');});

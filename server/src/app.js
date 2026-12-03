@@ -54,6 +54,10 @@ import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { SOFTWARE_API_PATH, readPublicSoftware } from './catalogue/software-public.js';
 import { MANUFACTURING_API_PATH, readPublicManufacturing } from './manufacturing/public.js';
 import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
+import { oauthConnection, revokeConnectionStatements } from './planner/intake/credentials.js';
+import { oauthRoutes, oauthAccount, oauthUrls } from './planner/intake/oauth.js';
+import { intakeRoutes } from './planner/intake/routes.js';
+import { runIntakeSchema,validIntakeSchemaRequest } from './planner/intake/schema.js';
 import { plannerRoutes } from './planner/routes.js';
 import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
 import { runPlannerSchema, validPlannerSchemaRequest } from './planner/schema.js';
@@ -62,6 +66,8 @@ import { runVisionSchema, validVisionSchemaRequest } from './planner/vision/sche
 import { procurementRoutes } from './planner/procurement/routes.js';
 import { runProcurementSchema, validProcurementSchemaRequest } from './planner/procurement/schema.js';
 import { assistantRoutes } from './planner/assistant/routes.js';
+import { automationView,acceptScope,automaticDiagnostic } from './reports/automation.js';
+import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
 import { runAssistantSchema, validAssistantSchemaRequest } from './planner/assistant/schema.js';
 
 const MAX_API_KEYS = 5;
@@ -71,7 +77,7 @@ const clampInt = (raw, min, max, fallback) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 };
 
-export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider, assistantProvider = null }) {
+export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider, assistantProvider = null, plannerFileFetch = undefined }) {
   // Every credential check goes through here: agent API keys are metered (fair use, server/src/usage.js).
   // Browser sessions may arrive as the HttpOnly cookie (security CY-06); a state-changing request authenticated by the
   // cookie must come from the site itself: the request's own origin, listed in ALLOWED_ORIGINS, and JSON when it has a
@@ -81,7 +87,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     return Boolean(origin) && origin === new URL(request.url).origin && config.allowedOrigins.includes(origin);
   };
   async function authed(request, now, { cookie = true } = {}) {
-    const account = await authenticate(request, db, now, { cookie });
+    const account = await oauthAccount(request, db, config, await authenticate(request, db, now, { cookie }), now);
     if (account?.via === 'cookie' && !['GET', 'HEAD', 'OPTIONS'].includes(request.method)) {
       if (!sameOrigin(request)) throw new HttpError(403, 'origin_not_allowed');
       // A body means JSON. An empty POST (Content-Length: 0, e.g. logout) has none, even where the runtime hands an
@@ -89,7 +95,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       const length = request.headers.get('content-length');
       if (length !== null ? Number(length) > 0 : request.body !== null) requireJson(request);
     }
-    if (account?.kind === 'api_key') await meterCredential(db, account.tokenHash, now);
+    if (account?.kind === 'api_key') await meterCredential(db, account.oauthMeter || account.tokenHash, now);
     return account;
   }
   async function requireAuth(request, now) {
@@ -249,6 +255,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['POST', /^\/v1\/newsletter\/subscribe$/, (request, now) => subscribeNewsletter(request, { db, config, mailer, now })],
     ['POST', /^\/v1\/newsletter\/confirm$/, (request, now) => confirmNewsletter(request, { db, config, provider: newsletterProvider, now, waitUntil, log })],
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
+    ['GET', /^\/v1\/reports\/automation$/, async () => {
+      const schema=await db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('report_automation_jobs','report_automation_evidence')").first();
+      return json(200,{enabled:config.reportAutomation?.enabled===true,ready:config.reportAutomation?.enabled===true&&schema.n===2,schema_ready:schema.n===2,service:'humanoid-adoption-assessment',version:'autonomous-diagnostic-1'});
+    }],
     ['GET', /^\/v1\/site-visits$/, async (request, now) => readSiteVisits
       ? readSiteVisits(request, now)
       : json(503, { error: 'visit_data_unavailable' })],
@@ -707,6 +717,8 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
+    ['POST', /^\/v1\/admin\/schema\/planner-agent-intake$/, async(request,now)=>{await requireImportAuth(request,now);const b=await readJson(request,2000);if(!validIntakeSchemaRequest(b))throw new HttpError(400,'invalid_schema_request');return privateJson(200,await runIntakeSchema(db,{dryRun:b.dry_run===true,now}));}],
+
     // ---- Agent API keys (sessions only): create (above), list, revoke. The key itself is shown once at creation;
     // a key is identified afterwards by the first 12 characters of its hash.
     [
@@ -731,7 +743,9 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           .bind(account.accountId, match[1])
           .first();
         if (!row) throw new HttpError(404, 'api_key_not_found');
-        await db.prepare('UPDATE credentials SET revoked_at = COALESCE(revoked_at, ?) WHERE token_hash = ?').bind(now, row.token_hash).run();
+        const connection = await oauthConnection(db, row.token_hash);
+        if(connection) await db.batch(revokeConnectionStatements(db, connection, now));
+        else await db.prepare('UPDATE credentials SET revoked_at = COALESCE(revoked_at, ?) WHERE token_hash = ?').bind(now, row.token_hash).run();
         return privateJson(200, { revoked: true, id: match[1] });
       },
     ],
@@ -749,7 +763,8 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
             return {
               ...s, price: terms.display, currency: terms.currency.toUpperCase(), unit_amount: terms.unitAmount,
               included_in_subscription: false, subscription_required: false,
-              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : BEFORE_PAYMENT,
+              ...(automaticDiagnostic(config,s.id)?{automated:true}:{}),
+              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : BEFORE_PAYMENT,
               limits: thesis ? INVESTMENT_THESIS_LIMITS : (s.delivery ?? REPORT_LIMITS),
               intake_first: !thesis,
               intake_available: !thesis && intakeReady({config, mailer}),
@@ -837,7 +852,17 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     }],
     ['GET', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})$/, async (request,now,match) => {
       const account=await requireSession(request,now);
-      return privateJson(200,{request:await getRequest(db,match[1],account.accountId)});
+      return privateJson(200,{request:await getRequest(db,match[1],account.accountId),automation:config.reportAutomation?.enabled?await automationView(db,match[1],account.accountId,{diagnostics:config.stripeMode==='test'&&config.importEnvironment==='test'}):null});
+    }],
+    ['POST', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})\/accept-scope$/, async (request,now,match) => {
+      const account=await requireSession(request,now),body=await readJson(request);
+      if(!config.reportAutomation?.enabled)throw new HttpError(503,'automation_unavailable');
+      return privateJson(200,await acceptScope(db,{id:match[1],accountId:account.accountId,revision:body.revision,scopeHash:body.scope_hash,now}));
+    }],
+    ['POST', /^\/v1\/admin\/schema\/report-automation$/, async (request,now) => {
+      await requireImportAuth(request,now);const body=await readJson(request);
+      if(!validReportSchemaRequest(body))throw new HttpError(400,'invalid_schema_request');
+      return privateJson(200,await runReportSchema(db,{dryRun:body.dry_run,now}));
     }],
     ['POST', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})\/draft$/, async (request,now,match) => {
       const account=await requireSession(request,now),body=await readJson(request,200000);
@@ -910,6 +935,8 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['POST', /^\/v1\/ops\/mfa\/passkeys\/([A-Za-z0-9_-]{16,512})\/remove$/, async (request, now, match) => privateJson(200, await mfa.remove(await operatorIdentity(request, now), match[1], now))],
 
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
+    ...oauthRoutes({db,config,requireSession}),
+    ...intakeRoutes({ db, config, mailer, notify: flushOutbox, requireAuth, requireOperator }),
     ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
     ...visionRoutes({ db, config, provider: assistantProvider, requireSession }),
@@ -920,12 +947,12 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // and fair-use limits as the HTTP API. Read-only tools.
     [
       'POST',
-      /^\/mcp$/,
-      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config }),
+      /^\/mcp(?:\/planner)?$/,
+      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox, plannerFileFetch }),
     ],
     [
       'GET',
-      /^\/mcp$/,
+      /^\/mcp(?:\/planner)?$/,
       async () => json(405, { error: 'method_not_allowed', detail: 'POST JSON-RPC messages to /mcp (stateless Streamable HTTP).' }, { allow: 'POST' }),
     ],
 
@@ -968,6 +995,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         response = json(500, { error: 'internal_error' });
       }
     }
+    if (url.pathname.startsWith('/mcp') && response.status === 401 && config.plannerIntakeEnabled) response = withHeaders(response, { 'www-authenticate': `Bearer resource_metadata="${oauthUrls(config).metadata}"` });
     return Object.keys(cors).length ? withHeaders(response, cors) : response;
   };
 }

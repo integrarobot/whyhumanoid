@@ -140,7 +140,8 @@ export function reportChapters(scope, content) {
   const media = recorded.filter(r => r.kind === 'media');
   const observations = recorded.filter(r => r.kind === 'observation');
   chapter(1, 'Photo, video and process evidence', [
-    ['Private links submitted in the case', `${lines(a.site_photos).length} photo link(s) and ${lines(a.site_videos).length} video link(s). Links and original media are held in the private case or by the company.`],
+    ...(a.uploaded_media_manifest ? [['Private uploaded photos and videos', a.uploaded_media_manifest]] : []),
+    ['Private links submitted in the case', a.report_language==='es'?`${lines(a.site_photos).length} enlaces a fotos y ${lines(a.site_videos).length} enlaces a vídeos. Los originales permanecen en el caso privado o en poder de la empresa.`:`${lines(a.site_photos).length} photo link(s) and ${lines(a.site_videos).length} video link(s). Links and original media are held in the private case or by the company.`],
     ...entries(a, [['visual_evidence_notes', 'What the company asks us to look for'], ['process_evidence', 'Material available and gaps'], ['context_sources', 'Where the baseline comes from']]),
     callout('Professional visual findings', content.visual_findings || 'The release contains no separate professional visual assessment.'),
     ['Frozen evidence from the approved case', recorded.length ? `${media.length} recorded source(s) and ${observations.length} observation(s). See the evidence notes at the end of the report.` : 'No media observations are stored in the frozen scope.'],
@@ -171,6 +172,8 @@ export function reportChapters(scope, content) {
   for (const [i, o] of options.entries()) {
     chapter(2, `${i + 1}. ${o.title}`, [
       [edition.detail, join(label('option', 'approach', o.approach), label('option', 'commercial_mode', o.commercial_mode), o.provider)],
+      ['Comparison scope',label('option','selection_scope',o.selection_scope)],
+      ...entries(o,[['configuration','Configuration'],['purchase_conditions','Purchase conditions'],['checked_at','Checked']]),sources(o.purchase_url?[o.purchase_url]:[]),
       ...entries(o, [['proposal', 'What changes'], ['constraints', 'Conditions and limits'], ['setup_scope', 'Setup, training and safety'],
         ['operating_scope', 'Operation, maintenance and exit'], ['responsibility', 'Who is responsible'], ['dependencies', 'Dependencies and overlap'],
         ['proof_needed', 'What needs to be proven'], ['evidence', 'Evidence']]),
@@ -235,5 +238,7 @@ export function reportChapters(scope, content) {
     ...(media.length > 10 || observations.length > 20 ? [['Additional records', 'This appendix lists the first ten sources and twenty observations. The private approved scope preserves the remaining records.']] : []),
   ], true);
 
+  if(content.report_sections?.length)chapters.splice(1,0,{step:0,title:'Detailed assessment',items:content.report_sections.map(section=>[section.heading,section.body]),fresh:true});
+  chapter(1,'Sources and evidence',[...(content.sources??[]).flatMap(source=>[[`${source.id} · ${source.title}`,source.checked_at],sources([source.url])]),...(content.claims??[]).map(claim=>[`${claim.source_id} · ${claim.statement}`,`${scope.answers?.report_language==='es'?({vendor_claim:'Declaración del fabricante',research:'Investigación',observed:'Evidencia observada'}[claim.evidence_type]??claim.evidence_type):claim.evidence_type}\n${claim.quote}`,{raw:true}])],true);
   return { edition, decision: decisions[content.recommendation], chapters };
 }

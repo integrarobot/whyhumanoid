@@ -74,6 +74,7 @@ export const KINDS = Object.freeze({
   option: {
     label: 'Option', statusOptions: opts([['candidate', 'Candidate'], ['shortlisted', 'Shortlisted'], ['rejected', 'Rejected'], ['selected', 'Selected']]), defaultStatus: 'candidate',
     fields: [
+      S('selection_scope','Comparison scope',opts([['class_only','Robot class to investigate; no platform selected'],['named_configuration','Named model and configuration']])), T('configuration', 'Exact model and configuration'), {id:'purchase_url',label:'Purchase or quotation route',kind:'url'}, P('purchase_conditions','Purchase terms, SDK, stock, taxes and freight'), {id:'checked_at',label:'Source checked date',kind:'date'},
       T('title', 'Option', { required: true }), S('approach', 'Approach', APPROACH), T('provider', 'Provider'),
       S('commercial_mode', 'How the work would be provided', opts([['current_process', 'Current process'], ['process_improvement', 'Process improvement'], ['purchase', 'Purchase'], ['raas', 'Robots as a service'], ['managed_service', 'Operated service']])),
       S('investment', 'Investment category', opts([['no_capex', 'No new capital investment'], ['capex', 'Capital investment'], ['recurring', 'Recurring commitment'], ['unknown', 'To establish']])),
@@ -134,6 +135,10 @@ function cleanField(f, v, { economics } = {}) {
       return { value: [...new Set(v)] };
     }
     case 'ref': return typeof v === 'string' && /^itm_[A-Za-z0-9_-]{6,64}$/.test(v) ? { value: v } : { problem: 'not_a_reference' };
+    case 'url': {
+      if(typeof v!=='string'||v.trim().length>LIMITS.url||!httpsUrl(v.trim()))return {problem:'not_a_web_address'};
+      return {value:v.trim()};
+    }
     case 'urls': {
       const list = (Array.isArray(v) ? v : String(v).split('\n')).map((x) => String(x).trim()).filter(Boolean);
       if (list.length > LIMITS.list) return { problem: 'too_many' };

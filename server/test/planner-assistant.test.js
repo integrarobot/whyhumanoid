@@ -592,3 +592,11 @@ test('internal ids stay in the refs arrays: the prose shows readable titles, or 
   assert.ok(b.dropped.ids_in_text >= 8);
   assert.match(provider1.ref, /^int:/);
 });
+
+// Generated base64url identifiers can end with one or more hyphens.
+test('readable references preserve identifiers ending in hyphens before removing punctuation', () => {
+ const view={case:{id:'case_ending-',name:'Client project'},items:[{id:'itm_ending--',kind:'task',data:{title:'Inspect a station'}}],operation_evidence:[{id:'pev_ending-',data:{title:'Authorised scene'}}]};
+ const registry={refs:new Map([['int:provider-',{title:'Example provider'}]])};
+ assert.equal(readableRefs('Use itm_ending-- and pev_ending- in case_ending-. Contact int:provider-.',registry,view), 'Use “Inspect a station” and “Authorised scene” in “Client project”. Contact “Example provider”.');
+ assert.equal(readableRefs('Unknown itm_unknown-- and int:unknown.',registry,view), 'Unknown -- and.');
+});

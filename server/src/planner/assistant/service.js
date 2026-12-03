@@ -157,10 +157,8 @@ export function cleanProposal(p, view, allowedUrls, clean = (t) => t, counter = 
 export const INTERNAL_REF_RE = /\b(?:cat:[a-z][a-z-]*\/[A-Za-z0-9_-]+|(?:int|orm|orc|off):[A-Za-z0-9_.-]+|itm_[A-Za-z0-9_-]{6,64}|pev_[A-Za-z0-9_-]{6,64}|case_[A-Za-z0-9_-]{6,64})/g;
 export function readableRefs(text, registry, view, counter) {
   return String(text).replace(INTERNAL_REF_RE, (ref) => {
-    // Base64url record ids may end in a hyphen. Prefer a known complete reference, then remove prose
-    // punctuation one character at a time; stripping the whole suffix loses valid ids at random.
-    const known = (id) => registry.refs.has(id) || view.items.some((i) => i.id === id)
-      || view.operation_evidence?.some((i) => i.id === id) || view.case.id === id;
+    // A trailing hyphen can belong to a generated id. Resolve the whole id before trimming prose punctuation.
+    const known = id => registry.refs.has(id) || view.items.some(i => i.id === id) || view.operation_evidence?.some(i => i.id === id) || view.case.id === id;
     let clean = ref;
     while (!known(clean) && /[.-]$/.test(clean)) clean = clean.slice(0, -1);
     const tail = ref.slice(clean.length);

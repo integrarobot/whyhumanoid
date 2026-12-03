@@ -8,7 +8,7 @@
 import { HttpError } from '../http.js';
 import { newId, sha256Hex, toHex } from '../crypto.js';
 import { SUPPORT_EMAIL } from '../support.js';
-import { KINDS, LIMITS, validDate, validateItem } from './model.js';
+import { KINDS, LIMITS, validDate, validStatus, validateItem } from './model.js';
 import { CONTEXT_FIELDS, DIAGNOSTIC_SERVICE, commit, economicsCheck, entitlementOf, itemFromRow, validateContext } from './service.js';
 import { renderAgenteReport, agenteReportName } from './agente-report.js';
 
@@ -22,6 +22,9 @@ const parse = (s, fb = {}) => { try { return s ? JSON.parse(s) : fb; } catch { r
 
 // The structured release: each list entry reuses the validation of the matching Planner record kind.
 export const RELEASE_SECTIONS = Object.freeze([
+  { id: 'report_sections', label: 'Detailed assessment', kind: 'list', entry: [{id:'heading',label:'Heading',kind:'text',required:true},{id:'body',label:'Analysis and source citations',kind:'paragraph',required:true}] },
+  { id: 'sources', label: 'Sources', kind: 'list', entry: [{id:'id',label:'Source ID',kind:'text',required:true},{id:'title',label:'Source',kind:'text',required:true},{id:'url',label:'URL',kind:'url',required:true},{id:'checked_at',label:'Checked date',kind:'text',required:true}] },
+  { id: 'claims', label: 'Evidence ledger', kind: 'list', entry: [{id:'statement',label:'Supported claim',kind:'paragraph',required:true},{id:'source_id',label:'Source ID',kind:'text',required:true},{id:'quote',label:'Source excerpt',kind:'paragraph',required:true},{id:'evidence_type',label:'Evidence type',kind:'select',options:[['vendor_claim','Vendor claim'],['research','Research'],['observed','Observed evidence']],required:true}] },
   { id: 'summary', label: 'Summary', kind: 'paragraph', required: true },
   { id: 'business_summary', label: 'Plain-language executive summary (decision, investment and impact)', kind: 'paragraph' },
   { id: 'technical_summary', label: 'Technical summary (conditions, dependencies and validation)', kind: 'paragraph' },
@@ -48,6 +51,7 @@ function cleanScalar(f, v) {
     return s.length > LIMITS[f.kind] ? { problem: 'too_long' } : s ? { value: s } : {};
   }
   if (f.kind === 'select') return f.options.some(([k]) => k === v) ? { value: v } : { problem: 'not_an_option' };
+  if(f.kind==='url'){const r=validateItem('option',{title:'x',purchase_url:v});return r.error?{problem:'not_a_web_address'}:{value:r.data.purchase_url};}
   if (f.kind === 'urls') {
     const r = validateItem('option', { title: 'x', source_urls: v });
     return r.error ? { problem: 'not_a_web_address' } : { value: r.data.source_urls };
@@ -67,7 +71,7 @@ function cleanEntry(fields, raw, at, problems) {
   return out;
 }
 function cleanRecord(section, raw, at, problems) {
-  const { due_on: due, ...data } = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  const { due_on: due, initial_status: initialStatus, depends_on_key: dependency, ...data } = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
   if (section.record === 'pilot') delete data.progress;
   const r = validateItem(section.record, data, { economics: economicsCheck });
   for (const p of r.problems ?? []) problems.push({ field: `${at}.${p.field}`, problem: p.problem });
@@ -75,6 +79,15 @@ function cleanRecord(section, raw, at, problems) {
   const out = r.data ?? {};
   if (section.dated && due !== undefined && due !== null && due !== '') {
     if (!validDate(due)) problems.push({ field: `${at}.due_on`, problem: 'not_a_date' }); else out.due_on = due;
+  }
+  if(initialStatus!==undefined&&initialStatus!==null) {
+    if(!section.dated||!validStatus(section.record,initialStatus))problems.push({field:`${at}.initial_status`,problem:'not_an_option'});
+    else out.initial_status=initialStatus;
+    if(section.record==='action'&&initialStatus==='blocked'&&!out.blocked_reason)problems.push({field:`${at}.blocked_reason`,problem:'required_when_blocked'});
+  }
+  if(dependency!==undefined&&dependency!==null) {
+    if(section.record!=='action'||typeof dependency!=='string'||!/^(prep|act):\d+$/.test(dependency))problems.push({field:`${at}.depends_on_key`,problem:'invalid_dependency'});
+    else out.depends_on_key=dependency;
   }
   return out;
 }
@@ -109,9 +122,15 @@ export function validateRelease(raw, { final = false, audience } = {}) {
     for (const [i, e] of (content.priorities ?? []).entries()) for (const f of RELEASE_SECTIONS.find((x) => x.id === 'priorities').entry) if (f.required && !e[f.id]) problems.push({ field: `priorities[${i}].${f.id}`, problem: 'required' });
     for (const [i, e] of (content.providers ?? []).entries()) for (const f of RELEASE_SECTIONS.find((x) => x.id === 'providers').entry) if (f.required && !e[f.id]) problems.push({ field: `providers[${i}].${f.id}`, problem: 'required' });
     for (const [i, e] of (content.preparation ?? []).entries()) if (!e.title) problems.push({ field: `preparation[${i}].title`, problem: 'required' });
-    // Three provider options, or a written scope agreement for fewer (never invented to reach three).
+    for(const section of RELEASE_SECTIONS.filter(s=>s.kind==='list'&&s.entry))for(const [i,entry]of(content[section.id]??[]).entries())for(const field of section.entry)if(field.required&&!entry[field.id])problems.push({field:`${section.id}[${i}].${field.id}`,problem:'required'});
+    // Fewer documented providers is acceptable when the evidence and coverage limits are stated explicitly.
     if ((content.providers?.length ?? 0) < 3 && !content.provider_scope_note) problems.push({ field: 'provider_scope_note', problem: 'required_with_fewer_than_three_providers' });
     if (content.recommendation === 'pilot') for (const k of ['scope', 'acceptance', 'stop_criteria']) if (!content.pilot?.[k]) problems.push({ field: `pilot.${k}`, problem: 'required_for_a_pilot_recommendation' });
+  }
+  const actionKeys=new Set([...(content.preparation??[]).map((_,i)=>`prep:${i}`),...(content.actions??[]).map((_,i)=>`act:${i}`)]);
+  for(const [i,a] of (content.actions??[]).entries())if(a.depends_on_key){
+    const visited=new Set([`act:${i}`]);let key=a.depends_on_key;
+    while(key){if(!actionKeys.has(key)||visited.has(key)){problems.push({field:`actions[${i}].depends_on_key`,problem:'invalid_or_cyclic_dependency'});break;}visited.add(key);key=key.startsWith('act:')?content.actions[Number(key.split(':')[1])]?.depends_on_key:null;}
   }
   const seen = new Set();
   const unique = problems.filter((p) => { const k = `${p.field}|${p.problem}`; if (seen.has(k)) return false; seen.add(k); return true; });
@@ -208,7 +227,7 @@ export async function createCaseForOrder(db, orderId, operator, now) {
       return db.prepare(`INSERT INTO planner_items (id, case_id, kind, data_json, status, position, origin, created_at, updated_at) SELECT ?, ?, 'task', ?, 'in_scope', ?, 'owner', ?, ? WHERE ${ours}`)
         .bind(newId('itm'), id, JSON.stringify({ title, ...(t.length > title.length ? { process: t.slice(0, 4000) } : {}) }), i + 1, now, now, order.id, id);
     }),
-    db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary) SELECT ?, ?, 1, ?, 'operator', 'case_created', ? WHERE ${ours}`)
+    db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary) SELECT ?, ?, 1, ?, '${operator.system?'system':'operator'}', 'case_created', ? WHERE ${ours}`)
       .bind(newId('evt'), id, now, `Case created from the information submitted for diagnostic order ${order.id}`, order.id, id),
     ...(request ? [db.prepare(`UPDATE report_requests SET case_id = ? WHERE id = ? AND case_id IS NULL AND ${ours}`).bind(id, request.id, order.id, id)] : []),
   ]);
@@ -313,18 +332,19 @@ async function storePdf(db, r, bytes, name, now) {
   return { saved: true, draft_revision: r.draft_revision + 1, pdf: { sha256: sha, name, bytes: bytes.length } };
 }
 
-const RECORDS = (content) => [
+const seededId=(releaseId,key)=>`itm_${releaseId.replace(/^rel_/,'')}_${key.replace(':','_')}`;
+const RECORDS = (content,releaseId=null,{automatic=false}={}) => [
   ...(content.requirements ?? []).map((d, i) => ({ key: `req:${i}`, kind: 'requirement', data: { ...d, provenance: d.provenance ?? 'diagnosis' }, status: 'open' })),
   ...(content.alternatives ?? []).map((d, i) => ({ key: `alt:${i}`, kind: 'option', data: d, status: 'candidate' })),
   ...(content.providers ?? []).map((p, i) => ({ key: `prov:${i}`, kind: 'option', status: 'shortlisted', data: {
     title: p.name, provider: p.name, ...(p.source_urls ? { source_urls: p.source_urls } : {}),
     evidence: [`Confidence: ${p.confidence}.`, p.rationale, p.role ? `Role: ${p.role}.` : '', p.coverage ? `Stated coverage: ${p.coverage}.` : ''].filter(Boolean).join(' ').slice(0, 4000) } })),
   ...(content.preparation ?? []).map((d, i) => ({ key: `prep:${i}`, kind: 'action', data: { title: d.title, ...(d.details ? { details: d.details } : {}), priority: 'high' }, status: 'todo' })),
-  ...(content.actions ?? []).map(({ due_on: due, ...d }, i) => ({ key: `act:${i}`, kind: 'action', data: d, status: 'todo', due })),
-  ...(content.milestones ?? []).map(({ due_on: due, ...d }, i) => ({ key: `ms:${i}`, kind: 'milestone', data: d, status: 'planned', due })),
+  ...(content.actions ?? []).map(({ due_on: due, initial_status: status, depends_on_key: dep, ...d }, i) => ({ key: `act:${i}`, kind: 'action', data: {...d,...(dep&&releaseId?{depends_on:seededId(releaseId,dep)}:{})}, status: status??'todo', due })),
+  ...(content.milestones ?? []).map(({ due_on: due, initial_status: status, ...d }, i) => ({ key: `ms:${i}`, kind: 'milestone', data: d, status: status??'planned', due })),
   ...(content.economics?.scenario ? [{ key: 'econ', kind: 'scenario', status: 'draft', data: { title: 'Scenario from the professional diagnosis', ...(content.economics.notes ? { notes: content.economics.notes } : {}), economics: content.economics.scenario } }] : []),
   ...(content.pilot ? [{ key: 'pilot', kind: 'pilot', data: content.pilot, status: 'draft', single: true }] : []),
-  { key: 'decision', kind: 'decision', status: 'decided', data: { title: `Diagnostic delivered: ${RECOMMENDATIONS.find(([k]) => k === content.recommendation)?.[1] ?? content.recommendation}`, rationale: content.recommendation_rationale, decided_by: 'Why Humanoid? analyst' } },
+  { key: 'decision', kind: 'decision', status: 'decided', data: { title: `Diagnostic delivered: ${RECOMMENDATIONS.find(([k]) => k === content.recommendation)?.[1] ?? content.recommendation}`, rationale: content.recommendation_rationale, decided_by: automatic?'Why Humanoid? automated diagnostic':'Why Humanoid? analyst' } },
 ];
 export const releaseRecords = RECORDS;
 
@@ -356,7 +376,7 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
   if (!note || note.length > 2000) throw new HttpError(400, 'delivery_note_required');
   const owner = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(order.account_id).first();
   const pilotExists = await db.prepare("SELECT 1 FROM planner_items WHERE case_id = ? AND kind = 'pilot' AND deleted_at IS NULL").bind(r.case_id).first();
-  const records = RECORDS(content).filter((x) => !(x.single && pilotExists));
+  const records = RECORDS(content,r.id,{automatic:r.authored_by?.startsWith('service:autonomous-diagnostic-')}).filter((x) => !(x.single && pilotExists));
   const token = newId('dlv');
   // The issue of exactly the reviewed draft (its draft revision, content and PDF) is the first statement; the case
   // revision bump requires it, and every later statement requires both. A draft changed in between, or a lost race on
@@ -374,11 +394,11 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
       requires: { sql: issued, args: issuedArgs },
       // Retry a lost race on the case revision only while the reviewed draft is still the draft.
       retry: async () => Boolean(await db.prepare("SELECT 1 FROM planner_releases WHERE id = ? AND status = 'draft' AND draft_revision = ? AND pdf_sha256 = ?").bind(r.id, r.draft_revision, r.pdf_sha256).first()),
-      events: [{ actor: 'operator', kind: 'release_delivered', summary: `Professional diagnosis delivered: PDF and ${records.length} planning records`, itemId: r.id }],
+      events: [{ actor: operator.system?'system':'operator', kind: 'release_delivered', summary: `Professional diagnosis delivered: PDF and ${records.length} planning records`, itemId: r.id }],
       statements: ({ guard, args }) => [
         ...records.map((x, i) => db.prepare(`INSERT OR IGNORE INTO planner_items (id, case_id, kind, data_json, status, due_on, position, origin, release_id, source_key, created_at, updated_at)
             SELECT ?, ?, ?, ?, ?, ?, ?, 'professional', ?, ?, ?, ? WHERE ${guard} AND ${issued}`)
-          .bind(newId('itm'), r.case_id, x.kind, JSON.stringify(x.data), x.status, x.due ?? null, 1000 + i, r.id, x.key, now, now, ...args, ...issuedArgs)),
+          .bind(seededId(r.id,x.key), r.case_id, x.kind, JSON.stringify(x.data), x.status, x.due ?? null, 1000 + i, r.id, x.key, now, now, ...args, ...issuedArgs)),
         db.prepare(`UPDATE planner_entitlements SET status = 'active', activated_at = COALESCE(activated_at, ?), release_id = ? WHERE id = ? AND status IN ('pending', 'active') AND ${guard} AND ${issued}`).bind(now, r.id, right.id, ...args, ...issuedArgs),
         ...(r.source === 'diagnostic_order' ? [db.prepare(`UPDATE report_orders SET status = 'delivered', delivered_at = ?, delivery_note = ?, updated_at = ? WHERE id = ? AND status IN ('awaiting_report', 'in_progress') AND ${guard} AND ${issued}`)
           .bind(now, `${note}\nPlanner release ${r.id} (content ${contentSha.slice(0, 12)}, PDF ${r.pdf_sha256.slice(0, 12)})`.slice(0, 2000), now, order.id, ...args, ...issuedArgs)] : []),
@@ -410,7 +430,7 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
 export async function compareWithRelease(db, caseId, releaseId) {
   const r = await db.prepare("SELECT * FROM planner_releases WHERE id = ? AND case_id = ? AND status = 'issued'").bind(releaseId, caseId).first();
   if (!r) throw new HttpError(404, 'release_not_found');
-  const original = new Map(RECORDS(parse(r.content_json)).map((x) => [x.key, x]));
+  const original = new Map(RECORDS(parse(r.content_json),r.id,{automatic:r.authored_by?.startsWith('service:autonomous-diagnostic-')}).map((x) => [x.key, x]));
   const items = (await db.prepare('SELECT * FROM planner_items WHERE case_id = ?').bind(caseId).all()).results.map((row) => ({ ...itemFromRow(row), deleted_at: row.deleted_at }));
   const seeded = items.filter((i) => i.release_id === r.id);
   const records = seeded.map((i) => {

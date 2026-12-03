@@ -24,7 +24,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // The Muse challenge is answered by the Worker on TEST too (exact path only), so the route can be checked before production.
-    if (url.pathname === '/health' || url.pathname === '/mcp' || url.pathname.startsWith('/v1/') || url.pathname === MUSE_CHALLENGE_PATH) return handleFetch(request, env, ctx, { fetchPublic: stagingFetchPublic(env) });
+    if (['/.well-known/oauth-authorization-server','/.well-known/oauth-protected-resource','/.well-known/oauth-protected-resource/mcp','/.well-known/oauth-protected-resource/mcp/planner'].includes(url.pathname) || url.pathname === '/health' || (url.pathname === '/mcp' || url.pathname === '/mcp/planner') || url.pathname.startsWith('/v1/') || url.pathname === MUSE_CHALLENGE_PATH) return handleFetch(request, env, ctx, { fetchPublic: stagingFetchPublic(env) });
     if (env.STRIPE_MODE === 'live') return new Response('the staging entry never runs with live Stripe', { status: 503 });
     const sha = String(env.STAGING_SITE_COMMIT ?? '');
     if (!/^[0-9a-f]{40}$/.test(sha)) return new Response('STAGING_SITE_COMMIT is not set to a full commit id', { status: 503 });

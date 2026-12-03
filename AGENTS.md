@@ -1,3 +1,7 @@
+# Diagnóstico autónomo solicitado el 3 de diciembre de 2026
+
+Javier ha autorizado automatizar el Robot integration diagnostic de US$1,000: formularios, aclaraciones, alcance aceptado antes del pago, investigación, generación, comprobación y entrega conjunta del PDF y Planner mediante IA. Sin reuniones ni aprobación humana obligatoria por pedido. Esta instrucción sustituye la revisión manual descrita más abajo para las nuevas solicitudes inscritas en el flujo autónomo cuando se active y verifique en producción. Los pedidos anteriores y los otros servicios conservan su flujo. La implementación y sus límites se documentan en `ops/autonomous-diagnostic.md`; la activación solo se acredita con verificación real, no con pruebas simuladas.
+
 # Decisión de acceso vigente, 3 de diciembre de 2026
 
 Por instrucción expresa de Javier, Components es libre en su totalidad: fichas, especificaciones, fuentes, clasificación, filtros y comparación, sin cuenta. Se aplica a web, búsqueda, API, MCP y exportaciones. Premium queda limitado a Deployments, Deployment Planner y acceso autenticado para agentes. Se conservan los derechos de Planner por informes entregados, contratos existentes y servicios por encargo separados. Esta decisión sustituye las restricciones de Components descritas en el histórico de este documento. Mantener todos los IDs y publicar solo registros ya publicados; nunca importar el maestro completo para cambiar el acceso.
