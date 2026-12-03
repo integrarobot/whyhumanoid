@@ -36,6 +36,14 @@ page.setDefaultTimeout(15000);page.setDefaultNavigationTimeout(15000);
 try{
  await app(new Request(base+'/v1/auth/magic-link',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({email:'integration-browser@example.com'})}));
  const token=/#login=(\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];await page.goto(base+'/#login='+token);await page.locator('#confirm-login-btn').click();await page.waitForFunction(()=>!document.querySelector('#who').hidden);
+ ctx.config.plannerIntakeEnabled=false;
+ await page.goto(base+'/#planner');await page.locator('#pl-new').waitFor();
+ check(await page.locator('#pl-new [name=planning_role]').count()===0,'New client fields wait for the backend capability');
+ const creating=page.waitForRequest(r=>r.method()==='POST'&&r.url()===base+'/v1/planner/cases');
+ await page.locator('#pl-new [name=name]').fill('Compatible project during rollout');await page.locator('#pl-new button').click();
+ const legacyBody=(await creating).postDataJSON();await page.waitForURL('**/#planner/case_*/context');
+ check(legacyBody.context===undefined,'Project creation keeps the legacy contract before activation');
+ ctx.config.plannerIntakeEnabled=true;await page.reload();
  await page.goto(base+'/#planner');await page.locator('#pl-new').waitFor();
  await page.locator('#pl-new [name=name]').fill('Inspection for client Example B');await page.locator('#pl-new [name=client]').fill('Example Client B');await page.locator('#pl-new [name=planning_role]').selectOption('integrator');await page.locator('#pl-new [name=planning_organisation]').fill('Example Integration');await page.locator('#pl-new button').click();await page.locator('#q-planning_role').waitFor();
  check(await page.locator('#q-company_name').inputValue()==='Example Client B','Create project for a client with integrator identity');
