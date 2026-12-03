@@ -183,8 +183,8 @@ export function reportChapters(scope, content) {
     callout('Experimental evidence', 'Team-recorded browser computation, not hardware acceptance. Scene geometry, controller and grasp assumptions must be calibrated before the physical pilot. Simulated elapsed time is not a production cycle measurement.'),
     ...physical.slice(0, 4).flatMap(({data: d, source_changed, runtime_changed}) => [
       [d.inputs.title, join(d.summary, source_changed ? 'Linked evidence had changed: revisit the comparison.' : '', runtime_changed ? 'The runtime had changed: revisit the comparison.' : '')],
-      ['Load and provenance', `${d.inputs.mass.value} kg; bounds ${d.inputs.mass.low} to ${d.inputs.mass.high} kg. ${human(d.inputs.mass.basis)}: ${d.inputs.mass.source_note}`],
-      ['Friction and provenance', `${d.inputs.friction.value}; bounds ${d.inputs.friction.low} to ${d.inputs.friction.high}. ${human(d.inputs.friction.basis)}: ${d.inputs.friction.source_note}`],
+      ['Load and provenance', `${pretty(d.inputs.mass.value)} kg; bounds ${pretty(d.inputs.mass.low)} to ${pretty(d.inputs.mass.high)} kg. ${human(d.inputs.mass.basis)}: ${d.inputs.mass.source_note}`],
+      ['Friction and provenance', `${pretty(d.inputs.friction.value)}; bounds ${pretty(d.inputs.friction.low)} to ${pretty(d.inputs.friction.high)}. ${human(d.inputs.friction.basis)}: ${d.inputs.friction.source_note}`],
       ['Scene differences', d.inputs.scene_note],
       ...d.results.flatMap(run => {
         const alternative = d.inputs.alternatives.find(a => a.id === run.alternative_id);
