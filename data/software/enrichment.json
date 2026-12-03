@@ -1,6 +1,6 @@
 {
  "note": "Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.",
- "snapshot": "2026-12-02T14:42:29.665Z",
+ "snapshot": "2026-12-03T08:45:00.000Z",
  "headers": [
   "ENRICHMENT_ID",
   "CATALOGUE_LIST",
@@ -2467,6 +2467,60 @@
    "",
    "",
    "2026-12-01"
+  ],
+  [
+   "swe_40e63c3917bb1a34",
+   "software",
+   "YK-Platform (YK-Robotics)",
+   "https://www.yk-robotics.com/platform",
+   "[\"simulation\",\"development\",\"motion-control\",\"fleet-operations\"]",
+   "operations-platform",
+   "{\"kind\":\"catalogue-description\",\"excerpt\":\"Brand-agnostic software for designing, simulating, programming, commissioning and monitoring industrial robotic cells. The provider documents digital twins, ROS 2 and MoveIt 2 trajectory planning, machine-vision integration and the YK Portal.\",\"reason\":\"Industrial robotic-cell engineering and operations platform\",\"canonical\":true,\"access_tags\":[\"hosted-service\"],\"profile_resource_type\":\"Industrial robotic-cell engineering and operations platform\",\"profile_filter_type\":\"operations-platform\",\"profile_task_ids\":[\"simulation\",\"development\",\"motion-control\",\"fleet-operations\"],\"profile_classification_source_ids\":[\"yk-platform\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}",
+   "yk-platform",
+   "YK-Platform (YK-Robotics)",
+   "YK-Robotics",
+   "Public platform documentation reviewed on 3 December 2026. A tested build was not identified.",
+   "Brand-agnostic software for designing, simulating, programming, commissioning and monitoring industrial robotic cells. The provider documents digital twins, ROS 2 and MoveIt 2 trajectory planning, machine-vision integration and the YK Portal.",
+   "{\"purpose\":[{\"kind\":\"documented\",\"text\":\"A shared engineering environment for robotic cells, with design, programming, deployment and operational monitoring workflows.\",\"source_ids\":[\"yk-platform\"]}],\"best_for\":[{\"kind\":\"editorial-inference\",\"text\":\"Industrial teams evaluating how to coordinate robots, cameras, grippers and other peripherals across a cell.\",\"source_ids\":[\"yk-platform\"]}],\"requirements\":[{\"kind\":\"provider-claim\",\"text\":\"The provider lists ABB, KUKA, FANUC, Universal Robots and COMAU. Confirm the specific robot controller, drivers and peripherals for each cell.\",\"source_ids\":[\"yk-platform\"]}],\"availability\":[{\"kind\":\"documented\",\"text\":\"The vendor offers licences for system integrators and provides an online portal for licence management and fleet monitoring.\",\"source_ids\":[\"yk-licensing\",\"yk-platform\"]}],\"license\":[{\"kind\":\"not-verified\",\"text\":\"Commercial licence terms and pricing for a specific installation were not reviewed.\",\"source_ids\":[\"yk-licensing\"]}],\"evidence\":[{\"kind\":\"documented\",\"text\":\"Official documentation describes digital twins, hardware-in-the-loop simulation and ROS 2 and MoveIt 2 trajectory planning.\",\"source_ids\":[\"yk-platform\"]}],\"limitations\":[{\"kind\":\"not-verified\",\"text\":\"This review did not install the platform or confirm support for a named humanoid robot.\",\"source_ids\":[\"yk-platform\"]}]}",
+   "[]",
+   "[{\"id\":\"yk-platform\",\"url\":\"https://www.yk-robotics.com/platform\",\"title\":\"YK-Platform overview\",\"accessed\":\"2026-12-03\",\"locator\":\"Design, Program, Deploy, Operate, and YK Portal\"},{\"id\":\"yk-licensing\",\"url\":\"https://www.yk-robotics.com/system-integrators\",\"title\":\"YK-Platform for system integrators\",\"accessed\":\"2026-12-03\",\"locator\":\"Licensing and management of robotic cells\"}]",
+   "2026-12-03"
+  ],
+  [
+   "swe_3f9f56f26b607cd0",
+   "software",
+   "Inrobics Rehab Clinic (Inrobics)",
+   "https://inrobics.com/inrobics-rehab-clinic/",
+   "[\"data-collection\"]",
+   "operations-platform",
+   "{\"kind\":\"catalogue-description\",\"excerpt\":\"Clinician-directed rehabilitation and stimulation platform combining Inrobics’ Alma software with a social robot or virtual avatar. Inrobics identifies Robic as its configuration of the Aldebaran NAO humanoid.\",\"reason\":\"Social robotics and rehabilitation software\",\"canonical\":true,\"access_tags\":[\"application\"],\"profile_resource_type\":\"Social robotics and rehabilitation software\",\"profile_filter_type\":\"operations-platform\",\"profile_task_ids\":[\"data-collection\"],\"profile_classification_source_ids\":[\"inrobics-clinic\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}",
+   "inrobics-rehab-clinic",
+   "Inrobics Rehab Clinic (Inrobics)",
+   "Inrobics",
+   "Inrobics Rehab Clinic and the documented NAO-based Robic configuration; the software build used at Gaudem was not identified.",
+   "Clinician-directed rehabilitation and stimulation platform combining Inrobics’ Alma software with a social robot or virtual avatar. Inrobics identifies Robic as its configuration of the Aldebaran NAO humanoid.",
+   "{\"purpose\":[{\"kind\":\"documented\",\"text\":\"The platform lets professionals design and supervise rehabilitation and stimulation activities delivered through a social robot or virtual avatar.\",\"source_ids\":[\"inrobics-clinic\"]}],\"best_for\":[{\"kind\":\"editorial-inference\",\"text\":\"Professionals who want to evaluate a robot-assisted option for supervised physical or cognitive activities.\",\"source_ids\":[\"inrobics-clinic\"]}],\"requirements\":[{\"kind\":\"documented\",\"text\":\"The clinic product describes a professional app, a 3D camera and a heart-rate accessory. Available hardware and device formats depend on configuration.\",\"source_ids\":[\"inrobics-clinic\"]}],\"availability\":[{\"kind\":\"documented\",\"text\":\"Inrobics offers clinic app downloads and a way to request a demonstration or contact the company.\",\"source_ids\":[\"inrobics-clinic\"]}],\"license\":[{\"kind\":\"not-verified\",\"text\":\"Licensing terms and clinical data policies for a specific installation were not assessed.\",\"source_ids\":[\"inrobics-clinic\"]}],\"evidence\":[{\"kind\":\"documented\",\"text\":\"The Community of Madrid reports an eight-month pilot at Colegio Gaudem and announced expansion to nine additional schools in August 2026.\",\"source_ids\":[\"madrid-robic\"]}],\"limitations\":[{\"kind\":\"not-verified\",\"text\":\"The programme report does not establish a clinical effect size or completed rollout at all ten schools.\",\"source_ids\":[\"madrid-robic\"]}]}",
+   "[{\"robot\":\"NAO (Aldebaran)\",\"relationship\":\"documented-hardware-integration\",\"evidence\":\"Inrobics calls the NAO humanoid configured with its own software Robic.\",\"source_ids\":[\"inrobics-robic\"]}]",
+   "[{\"id\":\"inrobics-clinic\",\"url\":\"https://inrobics.com/inrobics-rehab-clinic/\",\"title\":\"Inrobics Rehab Clinic\",\"accessed\":\"2026-12-03\",\"locator\":\"Robots with Alma; platform; supported device formats\"},{\"id\":\"inrobics-robic\",\"url\":\"https://inrobics.com/robic-robot-terapeuta-facilita-sesiones-rehabilitacion/\",\"title\":\"Robic, the robot therapist\",\"accessed\":\"2026-12-03\",\"locator\":\"Robic as Inrobics’ software configuration of Aldebaran NAO\"},{\"id\":\"madrid-robic\",\"url\":\"https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales\",\"title\":\"Community of Madrid ROBIC pilot and announced expansion\",\"accessed\":\"2026-12-03\",\"locator\":\"Eight-month Gaudem pilot; expansion to nine additional centres\"}]",
+   "2026-12-03"
+  ],
+  [
+   "swe_8d763f987a646a9b",
+   "software",
+   "Insaion",
+   "https://www.insaion.com/platform/",
+   "[\"fleet-operations\",\"data-collection\",\"evaluation-safety\"]",
+   "operations-platform",
+   "{\"kind\":\"catalogue-description\",\"excerpt\":\"ROS 2 observability platform for physical and simulated robot fleets. It collects topic and device metrics, records MCAP data and provides dashboards and configurable alarms for testing and operations.\",\"reason\":\"Robot-fleet observability and monitoring platform\",\"canonical\":true,\"access_tags\":[\"hosted-service\"],\"profile_resource_type\":\"Robot-fleet observability and monitoring platform\",\"profile_filter_type\":\"operations-platform\",\"profile_task_ids\":[\"fleet-operations\",\"data-collection\",\"evaluation-safety\"],\"profile_classification_source_ids\":[\"insaion-platform\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}",
+   "insaion",
+   "Insaion",
+   "INSAION",
+   "Public Insaion product and platform documentation reviewed on 3 December 2026. The deployed service version was not identified.",
+   "ROS 2 observability platform for physical and simulated robot fleets. It collects topic and device metrics, records MCAP data and provides dashboards and configurable alarms for testing and operations.",
+   "{\"purpose\":[{\"kind\":\"documented\",\"text\":\"The platform is designed to monitor robot fleets, record incident data and make it available for investigation.\",\"source_ids\":[\"insaion-platform\"]}],\"best_for\":[{\"kind\":\"editorial-inference\",\"text\":\"Robotics teams that need to review ROS 2 telemetry in field trials or investigate incidents across multiple robots.\",\"source_ids\":[\"insaion-platform\"]}],\"requirements\":[{\"kind\":\"provider-claim\",\"text\":\"Insaion describes an agent installed on the robot host or simulator, automatic ROS 2 topic discovery and a local recording buffer.\",\"source_ids\":[\"insaion-home\"]}],\"availability\":[{\"kind\":\"documented\",\"text\":\"The provider offers a public read-only demo fleet and a sign-up route.\",\"source_ids\":[\"insaion-home\"]}],\"license\":[{\"kind\":\"not-verified\",\"text\":\"Commercial terms and licence scope were not assessed.\",\"source_ids\":[\"insaion-home\"]}],\"evidence\":[{\"kind\":\"documented\",\"text\":\"The platform documentation describes MCAP capture, topic and host metrics, dashboards and configurable alarms.\",\"source_ids\":[\"insaion-platform\"]}],\"limitations\":[{\"kind\":\"not-verified\",\"text\":\"Independent performance, robot-specific compatibility and the effectiveness of diagnostic suggestions were not tested.\",\"source_ids\":[\"insaion-platform\",\"insaion-home\"]}]}",
+   "[]",
+   "[{\"id\":\"insaion-platform\",\"url\":\"https://www.insaion.com/platform/\",\"title\":\"Insaion platform\",\"accessed\":\"2026-12-03\",\"locator\":\"ROS 2 topics and host metrics; MCAP recordings; alarms\"},{\"id\":\"insaion-home\",\"url\":\"https://www.insaion.com/\",\"title\":\"Insaion overview\",\"accessed\":\"2026-12-03\",\"locator\":\"What is Insaion?; demo fleet; customer stories\"}]",
+   "2026-12-03"
   ]
  ]
 }

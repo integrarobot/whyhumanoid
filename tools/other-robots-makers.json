@@ -28,6 +28,15 @@
       "url": "https://www.vbot.cn/",
       "source_url": "https://www.vbot.cn/About",
       "checked_at": "2026-12-02"
+    },
+    {
+      "provider_id": "OR-P-TREBEZIA",
+      "company_id": "orm_trebezia",
+      "slug": "trebezia",
+      "name": "TrebezIA",
+      "url": "https://www.trebezia.com/en/",
+      "source_url": "https://www.trebezia.com/en/noticias/trebezia-presents-its-ros-2-industrial-use-case-at-roscon-es-2025/",
+      "checked_at": "2026-12-03"
     }
   ]
 }
