@@ -319,7 +319,7 @@ try {
           const [exBox, bodyBox] = [await ex.boundingBox(), await pg.locator('#pl-body').boundingBox()];
           if (width >= 1280) check(exBox.x >= bodyBox.x + bodyBox.width && bodyBox.width >= 700, `${name}: the example sits beside room for the controls (${Math.round(bodyBox.width)}px)`);
           else check(exBox.y < bodyBox.y, `${name}: the example comes before the controls`);
-          if (exShots && ['/context', '/plan'].includes(tab) && label !== 'pending') await pg.screenshot({ path: `${exShots}/${label}-${width}${tab.replace('/', '-')}.png`, fullPage: width < 1000 });
+          if (exShots && ['/context', '/plan'].includes(tab) && label !== 'pending') await pg.screenshot({ path: `${exShots}/${label}-${width}${tab.replace('/', '-')}.png`, fullPage: false });
         }
       }
       // Reading and clicking in the example changes nothing in the case.

@@ -1435,12 +1435,12 @@
     get perYear() { return this.perDay * this.days; },
     handlingHours: 1760, // 0.5 of one operator per shift: an invented baseline assumption
     actions: [
-      ['Map the loading and unloading workflow', 'Production lead', 'Week 1', 'Done'],
-      ['Measure the manual baseline', 'Quality engineer', 'Week 1', 'Done'],
-      ['Review the fixture and bench interface', 'Maintenance technician', 'Week 5', 'In progress'],
-      ['Get the bench interface details from its maker', 'Operations manager', 'Week 4', 'Blocked: details not received'],
+      ['Map the loading and unloading workflow', 'Production lead', 'Week\u00a01', 'Done'],
+      ['Measure the manual baseline', 'Quality engineer', 'Week\u00a01', 'Done'],
+      ['Review the fixture and bench interface', 'Maintenance technician', 'Week\u00a05', 'In progress'],
+      ['Get the bench interface details from its maker', 'Operations manager', 'Week\u00a04', 'Blocked: details not received'],
     ],
-    milestone: ['Pilot-readiness review', 'Week 6'],
+    milestone: ['Pilot-readiness review', 'Week\u00a06'],
     requirements: [
       ['Mandatory', 'Works with the bench interlock and keeps each result traceable', 'Unknown: interface details awaited'],
       ['Mandatory', 'Handles 1.8 kg parts (case input)', 'Needs adaptation: gripping across 4 variants'],
@@ -1466,7 +1466,7 @@
       plan: table(['Action', 'Responsible', 'Due', 'Status'], X.actions) + kv([['Milestone', `${X.milestone[0]}, ${X.milestone[1]}`]]) + p('Weeks count from the start of the project: an illustrative schedule.'),
       options: table(['Option', 'First-year budget assumption', 'Status'], [['Improve the manual fixture', 'EUR 12,000', 'Candidate'], ['Fixed cobot with a new fixture', 'EUR 95,000 one-off and EUR 8,000 support', 'Shortlisted'], ['Mobile or humanoid approach', 'Not estimated', 'Pending feasibility']]) + kv([['Basis', 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes'], ['Accepted throughput', 'Unknown until tested'], ['Support time', 'Unknown'], ['Scenario result', 'Not estimable: accepted throughput and support time are unknown'], ['Hours released', `Up to ${plN(X.handlingHours)} a year of handling time: capacity for other work, not a cash saving`]]),
       pilot: kv([['Scope', 'One bench, variants A to D, day shift first, 4 weeks'], ['Measures', 'Accepted parts per hour; interventions per shift; wrong loads; damaged parts; bench results traced'], ['Provisional target', `${X.target} accepted parts per hour`], ['Stop criteria', 'Any unsafe recovery, a damaged part or an untraceable result'], ['Review', 'Weekly, with the Quality engineer'], ['Actual results', 'Not measured yet']]) + `<p class="pl-ex-sub">Decision, week 4</p>` + kv([['Decision', 'Proceed to the pilot-readiness review once the bench interface details arrive'], ['Decided by', 'Operations manager']]),
-      history: table(['When', 'Change'], [['Week 1', 'Workflow mapped and manual baseline recorded'], ['Week 2', 'Diagnostic scope reviewed and approved'], ['Week 3', 'Professional diagnosis delivered: PDF and plan'], ['Week 4', 'Fixture and interface clarification started; one action blocked'], ['Now', '2 working edits by the team since delivery, shown apart from the delivered diagnosis']]),
+      history: table(['When', 'Change'], [['Week\u00a01', 'Workflow mapped and manual baseline recorded'], ['Week\u00a02', 'Diagnostic scope reviewed and approved'], ['Week\u00a03', 'Professional diagnosis delivered: PDF and plan'], ['Week\u00a04', 'Fixture and interface clarification started; one action blocked'], ['Now', '2 working edits by the team since delivery, shown apart from the delivered diagnosis']]),
       export: kv([['For the operations manager', `Print view of the plan; actions and milestones CSV (${X.actions.length} actions, 1 milestone); requirements CSV (${X.requirements.length} requirements)`], ['For an agent', `Week 4: read access to this case given to a “planning assistant” key, which listed the ${open} open actions; access revoked the same day`], ['Not included', 'No key, payment or provider contact; the agent could not change anything']]),
     }[tab];
     if (!body) return '';
