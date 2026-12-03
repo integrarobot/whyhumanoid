@@ -1,17 +1,17 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-03T08:45:00.000Z",
- "directory_snapshot": "2026-12-03T08:45:00.000Z",
+ "snapshot": "2026-12-03T09:50:53.000Z",
+ "directory_snapshot": "2026-12-03T09:50:53.000Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 142,
-  "entries": 139,
-  "classified": 139,
+  "memberships": 144,
+  "entries": 141,
+  "classified": 141,
   "not_classified": 3,
-  "with_task": 105,
+  "with_task": 107,
   "without_task": 34,
   "type_unknown": 53,
-  "profiles": 11
+  "profiles": 13
  },
  "tasks": [
   {
@@ -30,7 +30,7 @@
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 58
+   "count": 59
   },
   {
    "id": "data-collection",
@@ -48,7 +48,7 @@
    "id": "development",
    "label": "Develop robot software",
    "definition": "Frameworks, SDKs, IDEs, authoring tools and development/testing infrastructure.",
-   "count": 20
+   "count": 22
   },
   {
    "id": "evaluation-safety",
@@ -65,7 +65,7 @@
   },
   {
    "id": "framework",
-   "count": 22,
+   "count": 23,
    "label": "Framework or library"
   },
   {
@@ -85,7 +85,7 @@
   },
   {
    "id": "operations-platform",
-   "count": 8,
+   "count": 9,
    "label": "Operations platform"
   },
   {
@@ -123,7 +123,7 @@
   {
    "id": "source-code",
    "label": "Source code",
-   "count": 6
+   "count": 7
   },
   {
    "id": "sdk-source-code",
@@ -143,7 +143,7 @@
   {
    "id": "application",
    "label": "Application download",
-   "count": 2
+   "count": 3
   },
   {
    "id": "hosted-service",
@@ -4898,9 +4898,205 @@
    "robots": [],
    "identity": "e141",
    "no_task": false
+  },
+  {
+   "key": "swe_674f11bce916be21",
+   "list": "software",
+   "name": "Fast DDS (eProsima)",
+   "url": "https://fast-dds.docs.eprosima.com/en/stable/",
+   "description": "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
+    "reason": "DDS communication middleware for robotics"
+   },
+   "classified_at": "2026-12-03",
+   "profile": "eprosima-fast-dds",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e142",
+   "no_task": false
+  },
+  {
+   "key": "swe_103aef84ca625917",
+   "list": "software",
+   "name": "Pick[+] (BitMetrics)",
+   "url": "https://www.bitmetrics.ai/en/pick-plus",
+   "description": "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development",
+    "motion-control"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
+    "reason": "Vision and motion planning for industrial picking"
+   },
+   "classified_at": "2026-12-03",
+   "profile": "bitmetrics-pick-plus",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "development",
+    "motion-control"
+   ],
+   "access_tags": [
+    "application"
+   ],
+   "robots": [],
+   "identity": "e143",
+   "no_task": false
   }
  ],
  "profiles": [
+  {
+   "id": "eprosima-fast-dds",
+   "name": "Fast DDS (eProsima)",
+   "provider": "eProsima",
+   "version_scope": "Public Fast DDS source repository and stable documentation reviewed on 3 December 2026; no runtime build was installed or tested.",
+   "summary": "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
+   "resource_type_label": "DDS communication middleware for robotics",
+   "filter_type": "framework",
+   "task_ids": [
+    "development"
+   ],
+   "classification_source_ids": [
+    "fast-dds-docs"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "A C++ library and wire protocol for typed data exchange between distributed publishers and subscribers.",
+      "kind": "documented",
+      "source_ids": [
+       "fast-dds-docs"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Robotics developers evaluating the middleware layer for ROS 2 or other distributed real-time applications.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "fast-dds-docs"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "For ROS 2 use, select and configure the appropriate middleware implementation and quality-of-service, discovery and transport settings for the deployment.",
+      "kind": "documented",
+      "source_ids": [
+       "fast-dds-docs"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Source and installation instructions are public. eProsima also offers engineering and support services.",
+      "kind": "documented",
+      "source_ids": [
+       "fast-dds-repo",
+       "fast-dds-docs",
+       "eprosima-company"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The Fast DDS source repository states the Apache License 2.0.",
+      "kind": "documented",
+      "source_ids": [
+       "fast-dds-repo"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "eProsima publishes ROS 2 examples. The vendor also describes Fast DDS in Sony’s middleware stack for LOGISTEED’s AutonMate picking and fleet coordination project.",
+      "kind": "documented",
+      "source_ids": [
+       "fast-dds-docs",
+       "eprosima-company"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "This review did not benchmark end-to-end latency or establish compatibility with a specific humanoid or robot networking configuration.",
+      "kind": "not-verified",
+      "source_ids": [
+       "fast-dds-docs"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "fast-dds-docs",
+     "url": "https://fast-dds.docs.eprosima.com/en/stable/",
+     "title": "eProsima Fast DDS official documentation",
+     "accessed": "2026-12-03",
+     "locator": "Overview; installation and ROS 2 use cases"
+    },
+    {
+     "id": "fast-dds-repo",
+     "url": "https://github.com/eProsima/Fast-DDS",
+     "title": "eProsima Fast DDS source repository",
+     "accessed": "2026-12-03",
+     "locator": "README; Apache-2.0 licence"
+    },
+    {
+     "id": "eprosima-company",
+     "url": "https://www.eprosima.com/company",
+     "title": "eProsima company and robotics projects",
+     "accessed": "2026-12-03",
+     "locator": "Robotics and ROS contributions; company address"
+    }
+   ],
+   "enrichment_id": "swe_674f11bce916be21",
+   "reviewed_at": "2026-12-03",
+   "catalogue": {
+    "list": "software",
+    "name": "Fast DDS (eProsima)",
+    "url": "https://fast-dds.docs.eprosima.com/en/stable/",
+    "description": "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "development"
+    ]
+   }
+  },
   {
    "id": "foxglove",
    "name": "Foxglove",
@@ -5809,6 +6005,125 @@
      "development",
      "simulation",
      "robot-learning"
+    ]
+   }
+  },
+  {
+   "id": "bitmetrics-pick-plus",
+   "name": "Pick[+] (BitMetrics)",
+   "provider": "BitMetrics",
+   "version_scope": "Public Pick[+] product documentation and version 1.x installation guides reviewed on 3 December 2026. A tested commercial build was not identified.",
+   "summary": "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
+   "resource_type_label": "Vision and motion planning for industrial picking",
+   "filter_type": "operations-platform",
+   "task_ids": [
+    "development",
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "pickplus-product"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "application"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "The product documentation describes 3D perception, part-pose estimation and collision-aware paths for picking among variable orientations.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "pickplus-product"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Industrial teams evaluating vision-guided picking of unsorted parts with an existing robot and compatible tooling.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "pickplus-product",
+       "pickplus-docs"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "The installation guide describes a camera, server PC and the robot-side module. It lists supported clients on Ubuntu and Windows and requires a product ID for downloads.",
+      "kind": "documented",
+      "source_ids": [
+       "pickplus-docs"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The provider offers commercial licensing and publishes setup instructions for the server, client and supported robot integrations.",
+      "kind": "documented",
+      "source_ids": [
+       "pickplus-product",
+       "pickplus-docs"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The reviewed documentation describes licensed access but does not publish the terms of a specific deployment.",
+      "kind": "not-verified",
+      "source_ids": [
+       "pickplus-docs"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The documentation describes robot-side integration for supported brands, including a URCap installation option for Universal Robots.",
+      "kind": "documented",
+      "source_ids": [
+       "pickplus-docs"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Robot, gripper, object and scene compatibility must be established for the application. This review did not independently test cycle time or performance.",
+      "kind": "not-verified",
+      "source_ids": [
+       "pickplus-product",
+       "pickplus-docs"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "pickplus-product",
+     "url": "https://www.bitmetrics.ai/en/pick-plus",
+     "title": "BitMetrics Pick[+] product page",
+     "accessed": "2026-12-03",
+     "locator": "Product, random bin picking and licensing"
+    },
+    {
+     "id": "pickplus-docs",
+     "url": "https://wiki.bitmetrics.ai/1.x/installation/welcome/",
+     "title": "BitMetrics Pick[+] installation documentation",
+     "accessed": "2026-12-03",
+     "locator": "Robot compatibility, supported client operating systems, installation and product ID"
+    }
+   ],
+   "enrichment_id": "swe_103aef84ca625917",
+   "reviewed_at": "2026-12-03",
+   "catalogue": {
+    "list": "software",
+    "name": "Pick[+] (BitMetrics)",
+    "url": "https://www.bitmetrics.ai/en/pick-plus",
+    "description": "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
+    "group": "Software for Unitree",
+    "resource_type": "operations-platform",
+    "task_ids": [
+     "development",
+     "motion-control"
     ]
    }
   },

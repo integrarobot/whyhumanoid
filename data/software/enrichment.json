@@ -1,6 +1,6 @@
 {
  "note": "Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.",
- "snapshot": "2026-12-03T08:45:00.000Z",
+ "snapshot": "2026-12-03T09:50:53.000Z",
  "headers": [
   "ENRICHMENT_ID",
   "CATALOGUE_LIST",
@@ -2520,6 +2520,42 @@
    "{\"purpose\":[{\"kind\":\"documented\",\"text\":\"The platform is designed to monitor robot fleets, record incident data and make it available for investigation.\",\"source_ids\":[\"insaion-platform\"]}],\"best_for\":[{\"kind\":\"editorial-inference\",\"text\":\"Robotics teams that need to review ROS 2 telemetry in field trials or investigate incidents across multiple robots.\",\"source_ids\":[\"insaion-platform\"]}],\"requirements\":[{\"kind\":\"provider-claim\",\"text\":\"Insaion describes an agent installed on the robot host or simulator, automatic ROS 2 topic discovery and a local recording buffer.\",\"source_ids\":[\"insaion-home\"]}],\"availability\":[{\"kind\":\"documented\",\"text\":\"The provider offers a public read-only demo fleet and a sign-up route.\",\"source_ids\":[\"insaion-home\"]}],\"license\":[{\"kind\":\"not-verified\",\"text\":\"Commercial terms and licence scope were not assessed.\",\"source_ids\":[\"insaion-home\"]}],\"evidence\":[{\"kind\":\"documented\",\"text\":\"The platform documentation describes MCAP capture, topic and host metrics, dashboards and configurable alarms.\",\"source_ids\":[\"insaion-platform\"]}],\"limitations\":[{\"kind\":\"not-verified\",\"text\":\"Independent performance, robot-specific compatibility and the effectiveness of diagnostic suggestions were not tested.\",\"source_ids\":[\"insaion-platform\",\"insaion-home\"]}]}",
    "[]",
    "[{\"id\":\"insaion-platform\",\"url\":\"https://www.insaion.com/platform/\",\"title\":\"Insaion platform\",\"accessed\":\"2026-12-03\",\"locator\":\"ROS 2 topics and host metrics; MCAP recordings; alarms\"},{\"id\":\"insaion-home\",\"url\":\"https://www.insaion.com/\",\"title\":\"Insaion overview\",\"accessed\":\"2026-12-03\",\"locator\":\"What is Insaion?; demo fleet; customer stories\"}]",
+   "2026-12-03"
+  ],
+  [
+   "swe_674f11bce916be21",
+   "software",
+   "Fast DDS (eProsima)",
+   "https://fast-dds.docs.eprosima.com/en/stable/",
+   "[\"development\"]",
+   "framework",
+   "{\"kind\":\"catalogue-description\",\"excerpt\":\"Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.\",\"reason\":\"DDS communication middleware for robotics\",\"canonical\":true,\"access_tags\":[\"source-code\"],\"profile_resource_type\":\"DDS communication middleware for robotics\",\"profile_filter_type\":\"framework\",\"profile_task_ids\":[\"development\"],\"profile_classification_source_ids\":[\"fast-dds-docs\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}",
+   "eprosima-fast-dds",
+   "Fast DDS (eProsima)",
+   "eProsima",
+   "Public Fast DDS source repository and stable documentation reviewed on 3 December 2026; no runtime build was installed or tested.",
+   "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
+   "{\"purpose\":[{\"kind\":\"documented\",\"text\":\"A C++ library and wire protocol for typed data exchange between distributed publishers and subscribers.\",\"source_ids\":[\"fast-dds-docs\"]}],\"best_for\":[{\"kind\":\"editorial-inference\",\"text\":\"Robotics developers evaluating the middleware layer for ROS 2 or other distributed real-time applications.\",\"source_ids\":[\"fast-dds-docs\"]}],\"requirements\":[{\"kind\":\"documented\",\"text\":\"For ROS 2 use, select and configure the appropriate middleware implementation and quality-of-service, discovery and transport settings for the deployment.\",\"source_ids\":[\"fast-dds-docs\"]}],\"availability\":[{\"kind\":\"documented\",\"text\":\"Source and installation instructions are public. eProsima also offers engineering and support services.\",\"source_ids\":[\"fast-dds-repo\",\"fast-dds-docs\",\"eprosima-company\"]}],\"license\":[{\"kind\":\"documented\",\"text\":\"The Fast DDS source repository states the Apache License 2.0.\",\"source_ids\":[\"fast-dds-repo\"]}],\"evidence\":[{\"kind\":\"documented\",\"text\":\"eProsima publishes ROS 2 examples. The vendor also describes Fast DDS in Sony’s middleware stack for LOGISTEED’s AutonMate picking and fleet coordination project.\",\"source_ids\":[\"fast-dds-docs\",\"eprosima-company\"]}],\"limitations\":[{\"kind\":\"not-verified\",\"text\":\"This review did not benchmark end-to-end latency or establish compatibility with a specific humanoid or robot networking configuration.\",\"source_ids\":[\"fast-dds-docs\"]}]}",
+   "[]",
+   "[{\"id\":\"fast-dds-docs\",\"url\":\"https://fast-dds.docs.eprosima.com/en/stable/\",\"title\":\"eProsima Fast DDS official documentation\",\"accessed\":\"2026-12-03\",\"locator\":\"Overview; installation and ROS 2 use cases\"},{\"id\":\"fast-dds-repo\",\"url\":\"https://github.com/eProsima/Fast-DDS\",\"title\":\"eProsima Fast DDS source repository\",\"accessed\":\"2026-12-03\",\"locator\":\"README; Apache-2.0 licence\"},{\"id\":\"eprosima-company\",\"url\":\"https://www.eprosima.com/company\",\"title\":\"eProsima company and robotics projects\",\"accessed\":\"2026-12-03\",\"locator\":\"Robotics and ROS contributions; company address\"}]",
+   "2026-12-03"
+  ],
+  [
+   "swe_103aef84ca625917",
+   "software",
+   "Pick[+] (BitMetrics)",
+   "https://www.bitmetrics.ai/en/pick-plus",
+   "[\"development\",\"motion-control\"]",
+   "operations-platform",
+   "{\"kind\":\"catalogue-description\",\"excerpt\":\"BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.\",\"reason\":\"Vision and motion planning for industrial picking\",\"canonical\":true,\"access_tags\":[\"application\"],\"profile_resource_type\":\"Vision and motion planning for industrial picking\",\"profile_filter_type\":\"operations-platform\",\"profile_task_ids\":[\"development\",\"motion-control\"],\"profile_classification_source_ids\":[\"pickplus-product\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}",
+   "bitmetrics-pick-plus",
+   "Pick[+] (BitMetrics)",
+   "BitMetrics",
+   "Public Pick[+] product documentation and version 1.x installation guides reviewed on 3 December 2026. A tested commercial build was not identified.",
+   "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
+   "{\"purpose\":[{\"kind\":\"provider-claim\",\"text\":\"The product documentation describes 3D perception, part-pose estimation and collision-aware paths for picking among variable orientations.\",\"source_ids\":[\"pickplus-product\"]}],\"best_for\":[{\"kind\":\"editorial-inference\",\"text\":\"Industrial teams evaluating vision-guided picking of unsorted parts with an existing robot and compatible tooling.\",\"source_ids\":[\"pickplus-product\",\"pickplus-docs\"]}],\"requirements\":[{\"kind\":\"documented\",\"text\":\"The installation guide describes a camera, server PC and the robot-side module. It lists supported clients on Ubuntu and Windows and requires a product ID for downloads.\",\"source_ids\":[\"pickplus-docs\"]}],\"availability\":[{\"kind\":\"documented\",\"text\":\"The provider offers commercial licensing and publishes setup instructions for the server, client and supported robot integrations.\",\"source_ids\":[\"pickplus-product\",\"pickplus-docs\"]}],\"license\":[{\"kind\":\"not-verified\",\"text\":\"The reviewed documentation describes licensed access but does not publish the terms of a specific deployment.\",\"source_ids\":[\"pickplus-docs\"]}],\"evidence\":[{\"kind\":\"documented\",\"text\":\"The documentation describes robot-side integration for supported brands, including a URCap installation option for Universal Robots.\",\"source_ids\":[\"pickplus-docs\"]}],\"limitations\":[{\"kind\":\"not-verified\",\"text\":\"Robot, gripper, object and scene compatibility must be established for the application. This review did not independently test cycle time or performance.\",\"source_ids\":[\"pickplus-product\",\"pickplus-docs\"]}]}",
+   "[]",
+   "[{\"id\":\"pickplus-product\",\"url\":\"https://www.bitmetrics.ai/en/pick-plus\",\"title\":\"BitMetrics Pick[+] product page\",\"accessed\":\"2026-12-03\",\"locator\":\"Product, random bin picking and licensing\"},{\"id\":\"pickplus-docs\",\"url\":\"https://wiki.bitmetrics.ai/1.x/installation/welcome/\",\"title\":\"BitMetrics Pick[+] installation documentation\",\"accessed\":\"2026-12-03\",\"locator\":\"Robot compatibility, supported client operating systems, installation and product ID\"}]",
    "2026-12-03"
   ]
  ]
