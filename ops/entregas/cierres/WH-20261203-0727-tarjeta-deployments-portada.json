@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261203-0727-tarjeta-deployments-portada",
+  "tarea": "Implementar en la portada una tarjeta de Deployments con fecha de corte y cifras enlazadas al último estado reportado y al máximo documentado",
+  "origen": "Javier, petición y autorización de publicación del 2026-12-03",
+  "fecha": "2026-12-03T07:27:30+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex/GPT-6",
+  "cambios": [
+    "Tarjeta bajo los recuentos generales de portada y dos enlaces directos a listas públicas de casos y fuentes generadas con la misma instantánea.",
+    "Corte del 2 de diciembre de 2026: 134 de 140 casos fechados, 8 en operación en el último informe y 10 que han alcanzado el estado de operación según alguna fuente fechada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Tarjeta de portada",
+      "url": "https://whyhumanoid.com/#deployment-operation-h"
+    },
+    {
+      "etiqueta": "Último estado reportado",
+      "url": "https://whyhumanoid.com/deployments/#latest-operation-cases"
+    },
+    {
+      "etiqueta": "Máximo documentado",
+      "url": "https://whyhumanoid.com/deployments/#highest-operation-cases"
+    },
+    {
+      "etiqueta": "PR 463",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/463"
+    },
+    {
+      "etiqueta": "CI 1214",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47048659553"
+    },
+    {
+      "etiqueta": "Pages 454",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47049879488"
+    }
+  ],
+  "despliegue": [
+    "PR 463 fusionado en 3735186e5 con autorización de Javier, comprobación de GitHub correcta en b6d0a6722 y GitHub Pages 454 correcto."
+  ],
+  "verificaciones": [
+    "35 pruebas dirigidas, controles de datos públicos y CSP, generación de las páginas y coincidencia de las 18 referencias de fichas y fuentes en el candidato.",
+    "En producción, ambas cifras abren los listados y las fichas correspondientes con el mismo corte, en Chrome a 320, 390 y 1440 píxeles y también a 390 sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El proceso habitual de publicación actualiza el corte y los recuentos cuando cambia la instantánea pública de Deployments."
+}
