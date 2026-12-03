@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "snapshots": [
+    {
+      "as_of": "2026-12-01",
+      "file": "2026-12-01.json",
+      "sha256": "85b49885c5e2dfb16bdb163bb0f593dd74329aacf7d6bb96694fa3997028495d"
+    },
+    {
+      "as_of": "2026-12-02",
+      "file": "2026-12-02.json",
+      "sha256": "459fad1f3de134b02c024e2c67b5f3f171bc8e4528d9490256816d6a93f36812"
+    },
+    {
+      "as_of": "2026-12-09",
+      "file": "2026-12-09.json",
+      "sha256": "7db74160bbfe46cb3f464d531970a0fb7f9a8b84caff12036cd184f893c914b1"
+    }
+  ]
+}

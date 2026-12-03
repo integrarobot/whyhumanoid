@@ -1,0 +1,1009 @@
+{
+  "schema_version": 2,
+  "title": "ETF Holdings & Overlap",
+  "as_of": "2026-12-02",
+  "verified_on": "2026-12-03",
+  "unit": "u",
+  "unit_definition": "0.00001 percentage point of net assets",
+  "method": {
+    "basis": "Percent of net assets as reported by each issuer for the same close, never rescaled: equity weights are not renormalised to 100%.",
+    "matching": "A security is shared only when two funds hold the same listed share class: the same ISIN and instrument type, cross-checked with the FIGI where both funds give one of the same kind. Names, tickers and issuers never match, so an ADR never matches the local share and two share classes of one company stay apart. Weighted overlap is the sum, over shared securities, of the smaller of the two weights.",
+    "excluded": "Cash, currency (FX), futures, swaps, warrants, money market funds, collateral and margins, receivables and payables are never matched; they are shown as Cash & other lines with their reported signs. An equity line for which no ISIN was found is identified by its share-class FIGI and never matched, so it is held by one fund only; an equity line with neither identifier is shown as unresolved.",
+    "classification": "Each classified security has one business role, with one primary source per security keyed by its ISIN, or by its share-class FIGI where no ISIN was found. The source list names the funds that hold each security, without weights. The role is a verified business activity weighted at the full position, not a revenue split or a certification of commercial scale.",
+    "precision": "Weights keep the precision each issuer publishes (two decimals, or five for RBOT) and are converted exactly to units of 0.00001 percentage point before any calculation. Results are rounded to two decimals only for display. Where a fund publishes two decimals, each of its weights may be off by up to 0.005 percentage point from issuer rounding, so a pair overlap carries a stated bound of 0.005 percentage point per shared security."
+  },
+  "categories": [
+    {
+      "id": "humanoids",
+      "label": "Humanoids",
+      "definition": "Companies with a documented humanoid or semi-humanoid robot platform, including diversified companies for which humanoids are one business among others."
+    },
+    {
+      "id": "components",
+      "label": "Components",
+      "definition": "Sensors, vision, motion and actuation: parts and subsystems that robots are built from."
+    },
+    {
+      "id": "compute",
+      "label": "Compute & electronics",
+      "definition": "Chips and electronics, from processors to power and signal electronics."
+    },
+    {
+      "id": "adjacent_automation",
+      "label": "Adjacent automation",
+      "definition": "Other robots and automation, such as industrial and surgical robots, warehouse and factory automation, and autonomous vehicles and machines."
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "definition": "Reviewed and placed outside the four roles above."
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "definition": "The remainder of equity: positions without a reviewed role in this snapshot, including any equity line whose exact security could not be identified. Not a finding that they are unrelated."
+    },
+    {
+      "id": "cash_other",
+      "label": "Cash & other lines",
+      "definition": "Cash, currency (FX), futures, swaps, money market funds, collateral and margins, receivables and payables. This total sums the reported lines with their signs, so it can be negative."
+    }
+  ],
+  "funds": {
+    "KOID": {
+      "name": "Fixture fund KOID (synthetic)",
+      "issuer": "Fixture issuer of KOID",
+      "issuer_url": "https://example.com/fixture/koid/",
+      "holdings_url": "https://example.com/fixture/koid/holdings-2026-12-02.csv",
+      "holdings_retrieved_at": "2026-12-03T09:00:00Z",
+      "holdings_sha256": "2af1e8c24630ccefe9dee90ed091c132173c3b46ce694fb383b816b98b9f4f09",
+      "holdings_format": "csv",
+      "listing": "US-listed",
+      "isin_fund": null,
+      "published_decimals": 2,
+      "stats": {
+        "rows": 9,
+        "equity_rows": 7,
+        "non_equity_rows": 2,
+        "weight_u": 9998000,
+        "equity_u": 9955000,
+        "non_equity_u": 43000,
+        "unresolved_equity_u": 0,
+        "classified_rows": 7,
+        "top_five_u": 9645000
+      },
+      "category_u": {
+        "humanoids": 520000,
+        "components": 9325000,
+        "compute": 110000,
+        "adjacent_automation": 0,
+        "other": 0,
+        "unclassified": 0,
+        "cash_other": 43000
+      },
+      "top_five": [
+        {
+          "name": "FIXTURE KAPPA SYSTEMS",
+          "isin": "ZZ0FX0000114",
+          "figi": "BBGFX0000011",
+          "figi_kind": "share_class",
+          "local_ticker": "FXKAP",
+          "weight_u": 4500000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE LAMBDA DRIVES",
+          "isin": "ZZ0FX0000122",
+          "figi": "BBGFX0000012",
+          "figi_kind": "share_class",
+          "local_ticker": "FXLAM",
+          "weight_u": 4150000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE BETA ACTUATORS CO",
+          "isin": "ZZ0FX0000023",
+          "figi": "BBGFX0000002",
+          "figi_kind": "share_class",
+          "local_ticker": "FXBET",
+          "weight_u": 400000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "local_ticker": "FXALP",
+          "weight_u": 320000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE GAMMA SENSORS LTD",
+          "isin": "ZZ0FX0000031",
+          "figi": "BBGFXC000003",
+          "figi_kind": "composite",
+          "local_ticker": "FXGAM",
+          "weight_u": 275000,
+          "category": "components",
+          "profile_key": "SHA:688836"
+        }
+      ]
+    },
+    "BOTZ": {
+      "name": "Fixture fund BOTZ (synthetic)",
+      "issuer": "Fixture issuer of BOTZ",
+      "issuer_url": "https://example.com/fixture/botz/",
+      "holdings_url": "https://example.com/fixture/botz/holdings-2026-12-02.csv",
+      "holdings_retrieved_at": "2026-12-03T09:00:00Z",
+      "holdings_sha256": "13db5786f983b5bfaf0ff74424f7f1e125b1c35070e2f688560e17449c3237cd",
+      "holdings_format": "csv",
+      "listing": "US-listed",
+      "isin_fund": null,
+      "published_decimals": 2,
+      "stats": {
+        "rows": 10,
+        "equity_rows": 8,
+        "non_equity_rows": 2,
+        "weight_u": 10004000,
+        "equity_u": 9931000,
+        "non_equity_u": 73000,
+        "unresolved_equity_u": 0,
+        "classified_rows": 8,
+        "top_five_u": 9686000
+      },
+      "category_u": {
+        "humanoids": 570000,
+        "components": 245000,
+        "compute": 0,
+        "adjacent_automation": 9026000,
+        "other": 90000,
+        "unclassified": 0,
+        "cash_other": 73000
+      },
+      "top_five": [
+        {
+          "name": "FIXTURE MU AUTOMATION",
+          "isin": "ZZ0FX0000130",
+          "figi": "BBGFX0000013",
+          "figi_kind": "share_class",
+          "local_ticker": "FXMU",
+          "weight_u": 5000000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE NU SURGICAL",
+          "isin": "ZZ0FX0000148",
+          "figi": "BBGFX0000014",
+          "figi_kind": "share_class",
+          "local_ticker": "FXNU",
+          "weight_u": 3876000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "local_ticker": "FXALP",
+          "weight_u": 350000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE BETA ACTUATORS CO",
+          "isin": "ZZ0FX0000023",
+          "figi": "BBGFX0000002",
+          "figi_kind": "share_class",
+          "local_ticker": "FXBET",
+          "weight_u": 240000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE DELTA DYNAMICS CORP",
+          "isin": "ZZ0FX0000056",
+          "figi": "BBGFX0000005",
+          "figi_kind": "share_class",
+          "local_ticker": "9999",
+          "weight_u": 220000,
+          "category": "humanoids",
+          "profile_key": null
+        }
+      ]
+    },
+    "ROBO": {
+      "name": "Fixture fund ROBO (synthetic)",
+      "issuer": "Fixture issuer of ROBO",
+      "issuer_url": "https://example.com/fixture/robo/",
+      "holdings_url": "https://example.com/fixture/robo/holdings-2026-12-02.html",
+      "holdings_retrieved_at": "2026-12-03T09:00:00Z",
+      "holdings_sha256": "b189b30fd3683ddd1d4285ca7ed5b30fda77e0ddc99fd1e0f6c97fd30ece42bb",
+      "holdings_format": "html",
+      "listing": "US-listed",
+      "isin_fund": null,
+      "published_decimals": 2,
+      "stats": {
+        "rows": 12,
+        "equity_rows": 10,
+        "non_equity_rows": 2,
+        "weight_u": 10015000,
+        "equity_u": 9985000,
+        "non_equity_u": 30000,
+        "unresolved_equity_u": 60000,
+        "classified_rows": 8,
+        "top_five_u": 9670000
+      },
+      "category_u": {
+        "humanoids": 330000,
+        "components": 180000,
+        "compute": 4460000,
+        "adjacent_automation": 4915000,
+        "other": 0,
+        "unclassified": 100000,
+        "cash_other": 30000
+      },
+      "top_five": [
+        {
+          "name": "FIXTURE XI MACHINES",
+          "isin": "ZZ0FX0000155",
+          "figi": "BBGFX0000015",
+          "figi_kind": "share_class",
+          "local_ticker": "FXXI",
+          "weight_u": 4700000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE OMICRON CONTROLS",
+          "isin": "ZZ0FX0000163",
+          "figi": "BBGFX0000016",
+          "figi_kind": "share_class",
+          "local_ticker": "FXOMI",
+          "weight_u": 4250000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "local_ticker": "FXALP",
+          "weight_u": 330000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE ZETA COMPUTE INC",
+          "isin": "ZZ0FX0000080",
+          "figi": "BBGFX0000008",
+          "figi_kind": "share_class",
+          "local_ticker": "FXZET",
+          "weight_u": 210000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE GAMMA SENSORS LTD",
+          "isin": "ZZ0FX0000031",
+          "figi": "BBGFXC000003",
+          "figi_kind": "composite",
+          "local_ticker": "FXGAM",
+          "weight_u": 180000,
+          "category": "components",
+          "profile_key": "SHA:688836"
+        }
+      ]
+    },
+    "RBOT": {
+      "name": "Fixture fund RBOT (synthetic)",
+      "issuer": "Fixture issuer of RBOT",
+      "issuer_url": "https://example.com/fixture/rbot/",
+      "holdings_url": "https://example.com/fixture/rbot/holdings-2026-12-02.csv",
+      "holdings_retrieved_at": "2026-12-03T09:00:00Z",
+      "holdings_sha256": "3b089d6d786bb658433b3a2e35b8babd91ab44ee6bd05a7d2befd1ee94063bad",
+      "holdings_format": "csv",
+      "listing": "London Stock Exchange, USD accumulating share class",
+      "isin_fund": "IE00BYZK4552",
+      "published_decimals": 5,
+      "stats": {
+        "rows": 16,
+        "equity_rows": 9,
+        "non_equity_rows": 7,
+        "weight_u": 10005566,
+        "equity_u": 9889000,
+        "non_equity_u": 116566,
+        "unresolved_equity_u": 4321,
+        "classified_rows": 7,
+        "top_five_u": 9723568
+      },
+      "category_u": {
+        "humanoids": 4987766,
+        "components": 4634567,
+        "compute": 200000,
+        "adjacent_automation": 50001,
+        "other": 0,
+        "unclassified": 16666,
+        "cash_other": 116566
+      },
+      "top_five": [
+        {
+          "name": "FIXTURE PI PRECISION",
+          "isin": "ZZ0FX0000171",
+          "figi": "BBGFX0000017",
+          "figi_kind": "share_class",
+          "local_ticker": "FXPI",
+          "weight_u": 4511111,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE RHO MECHATRONICS",
+          "isin": "ZZ0FX0000189",
+          "figi": "BBGFX0000018",
+          "figi_kind": "share_class",
+          "local_ticker": "FXRHO",
+          "weight_u": 4500000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "local_ticker": "FXALP",
+          "weight_u": 389001,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE ZETA COMPUTE INC",
+          "isin": "ZZ0FX0000080",
+          "figi": "BBGFX0000008",
+          "figi_kind": "share_class",
+          "local_ticker": "FXZET",
+          "weight_u": 200000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE BETA ACTUATORS CO",
+          "isin": "ZZ0FX0000023",
+          "figi": "BBGFX0000002",
+          "figi_kind": "share_class",
+          "local_ticker": "FXBET",
+          "weight_u": 123456,
+          "category": "components",
+          "profile_key": null
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "funds": [
+        "KOID",
+        "BOTZ"
+      ],
+      "overlap_u": 560000,
+      "shared_count": 2,
+      "rounding_bound_u": 1000,
+      "shared": [
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "FXALP",
+            "BOTZ": "FXALP"
+          },
+          "weights_u": {
+            "KOID": 320000,
+            "BOTZ": 350000
+          },
+          "min_u": 320000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE BETA ACTUATORS CO",
+          "isin": "ZZ0FX0000023",
+          "figi": "BBGFX0000002",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "FXBET",
+            "BOTZ": "FXBET"
+          },
+          "weights_u": {
+            "KOID": 400000,
+            "BOTZ": 240000
+          },
+          "min_u": 240000,
+          "category": "components",
+          "profile_key": null
+        }
+      ]
+    },
+    {
+      "funds": [
+        "KOID",
+        "ROBO"
+      ],
+      "overlap_u": 610000,
+      "shared_count": 3,
+      "rounding_bound_u": 1500,
+      "shared": [
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "FXALP",
+            "ROBO": "FXALP"
+          },
+          "weights_u": {
+            "KOID": 320000,
+            "ROBO": 330000
+          },
+          "min_u": 320000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE GAMMA SENSORS LTD",
+          "isin": "ZZ0FX0000031",
+          "figi": "BBGFXC000003",
+          "figi_kind": "composite",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "FXGAM",
+            "ROBO": "FXGAM"
+          },
+          "weights_u": {
+            "KOID": 275000,
+            "ROBO": 180000
+          },
+          "min_u": 180000,
+          "category": "components",
+          "profile_key": "SHA:688836"
+        },
+        {
+          "name": "FIXTURE ZETA COMPUTE INC",
+          "isin": "ZZ0FX0000080",
+          "figi": "BBGFX0000008",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "FXZET",
+            "ROBO": "FXZET"
+          },
+          "weights_u": {
+            "KOID": 110000,
+            "ROBO": 210000
+          },
+          "min_u": 110000,
+          "category": "compute",
+          "profile_key": null
+        }
+      ]
+    },
+    {
+      "funds": [
+        "KOID",
+        "RBOT"
+      ],
+      "overlap_u": 553456,
+      "shared_count": 3,
+      "rounding_bound_u": 1500,
+      "shared": [
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "FXALP",
+            "RBOT": "FXALP"
+          },
+          "weights_u": {
+            "KOID": 320000,
+            "RBOT": 389001
+          },
+          "min_u": 320000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE BETA ACTUATORS CO",
+          "isin": "ZZ0FX0000023",
+          "figi": "BBGFX0000002",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "FXBET",
+            "RBOT": "FXBET"
+          },
+          "weights_u": {
+            "KOID": 400000,
+            "RBOT": 123456
+          },
+          "min_u": 123456,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE ZETA COMPUTE INC",
+          "isin": "ZZ0FX0000080",
+          "figi": "BBGFX0000008",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "FXZET",
+            "RBOT": "FXZET"
+          },
+          "weights_u": {
+            "KOID": 110000,
+            "RBOT": 200000
+          },
+          "min_u": 110000,
+          "category": "compute",
+          "profile_key": null
+        }
+      ]
+    },
+    {
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ],
+      "overlap_u": 455000,
+      "shared_count": 2,
+      "rounding_bound_u": 1000,
+      "shared": [
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "FXALP",
+            "ROBO": "FXALP"
+          },
+          "weights_u": {
+            "BOTZ": 350000,
+            "ROBO": 330000
+          },
+          "min_u": 330000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE EPSILON MOTORS CLASS A",
+          "isin": "ZZ0FX0000064",
+          "figi": "BBGFX0000006",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "FXEPA",
+            "ROBO": "FXEPA"
+          },
+          "weights_u": {
+            "BOTZ": 150000,
+            "ROBO": 125000
+          },
+          "min_u": 125000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        }
+      ]
+    },
+    {
+      "funds": [
+        "BOTZ",
+        "RBOT"
+      ],
+      "overlap_u": 572221,
+      "shared_count": 3,
+      "rounding_bound_u": 1500,
+      "shared": [
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "FXALP",
+            "RBOT": "FXALP"
+          },
+          "weights_u": {
+            "BOTZ": 350000,
+            "RBOT": 389001
+          },
+          "min_u": 350000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE BETA ACTUATORS CO",
+          "isin": "ZZ0FX0000023",
+          "figi": "BBGFX0000002",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "FXBET",
+            "RBOT": "FXBET"
+          },
+          "weights_u": {
+            "BOTZ": 240000,
+            "RBOT": 123456
+          },
+          "min_u": 123456,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE DELTA DYNAMICS CORP",
+          "isin": "ZZ0FX0000056",
+          "figi": "BBGFX0000005",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "9999",
+            "RBOT": "9999"
+          },
+          "weights_u": {
+            "BOTZ": 220000,
+            "RBOT": 98765
+          },
+          "min_u": 98765,
+          "category": "humanoids",
+          "profile_key": null
+        }
+      ]
+    },
+    {
+      "funds": [
+        "ROBO",
+        "RBOT"
+      ],
+      "overlap_u": 592346,
+      "shared_count": 4,
+      "rounding_bound_u": 2000,
+      "shared": [
+        {
+          "name": "FIXTURE ALPHA ROBOTICS INC",
+          "isin": "ZZ0FX0000015",
+          "figi": "BBGFX0000001",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "FXALP",
+            "RBOT": "FXALP"
+          },
+          "weights_u": {
+            "ROBO": 330000,
+            "RBOT": 389001
+          },
+          "min_u": 330000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "FIXTURE ZETA COMPUTE INC",
+          "isin": "ZZ0FX0000080",
+          "figi": "BBGFX0000008",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "FXZET",
+            "RBOT": "FXZET"
+          },
+          "weights_u": {
+            "ROBO": 210000,
+            "RBOT": 200000
+          },
+          "min_u": 200000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE EPSILON MOTORS CLASS B",
+          "isin": "ZZ0FX0000072",
+          "figi": "BBGFX0000007",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "FXEPB",
+            "RBOT": "FXEPB"
+          },
+          "weights_u": {
+            "ROBO": 75000,
+            "RBOT": 50001
+          },
+          "min_u": 50001,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "FIXTURE THETA VISION AG",
+          "isin": "ZZ0FX0000106",
+          "figi": "BBGFX0000010",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "FXTHE",
+            "RBOT": "FXTHE"
+          },
+          "weights_u": {
+            "ROBO": 40000,
+            "RBOT": 12345
+          },
+          "min_u": 12345,
+          "category": "unclassified",
+          "profile_key": null
+        }
+      ]
+    }
+  ],
+  "profile_weights": {
+    "NASDAQ:ISRG": {
+      "isin": "ZZ0FX0000098",
+      "KOID": null,
+      "BOTZ": 90000,
+      "ROBO": null,
+      "RBOT": null
+    },
+    "NASDAQ:TSLA": {
+      "isin": "ZZ0FX0000015",
+      "KOID": 320000,
+      "BOTZ": 350000,
+      "ROBO": 330000,
+      "RBOT": 389001
+    },
+    "SHA:688836": {
+      "isin": "ZZ0FX0000031",
+      "KOID": 275000,
+      "BOTZ": null,
+      "ROBO": 180000,
+      "RBOT": null
+    }
+  },
+  "classification_sources": [
+    {
+      "isin": "ZZ0FX0000015",
+      "figi": "BBGFX0000001",
+      "label": "FXALP",
+      "category": "humanoids",
+      "url": "https://example.com/fixture/sources/fxalp",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "RBOT"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000023",
+      "figi": "BBGFX0000002",
+      "label": "FXBET",
+      "category": "components",
+      "url": "https://example.com/fixture/sources/fxbet",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "RBOT"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000031",
+      "figi": "BBGFXC000003",
+      "label": "FXGAM",
+      "category": "components",
+      "url": "https://example.com/fixture/sources/fxgam",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "KOID",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000049",
+      "figi": "BBGFX0000004",
+      "label": "FXDLY",
+      "category": "humanoids",
+      "url": "https://example.com/fixture/sources/fxdly",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000056",
+      "figi": "BBGFX0000005",
+      "label": "9999",
+      "category": "humanoids",
+      "url": "https://example.com/fixture/sources/9999",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "BOTZ",
+        "RBOT"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000064",
+      "figi": "BBGFX0000006",
+      "label": "FXEPA",
+      "category": "adjacent_automation",
+      "url": "https://example.com/fixture/sources/fxepa",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000072",
+      "figi": "BBGFX0000007",
+      "label": "FXEPB",
+      "category": "adjacent_automation",
+      "url": "https://example.com/fixture/sources/fxepb",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "ROBO",
+        "RBOT"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000080",
+      "figi": "BBGFX0000008",
+      "label": "FXZET",
+      "category": "compute",
+      "url": "https://example.com/fixture/sources/fxzet",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "KOID",
+        "ROBO",
+        "RBOT"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000098",
+      "figi": "BBGFX0000009",
+      "label": "FXETP",
+      "category": "other",
+      "url": "https://example.com/fixture/sources/fxetp",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000114",
+      "figi": "BBGFX0000011",
+      "label": "FXKAP",
+      "category": "components",
+      "url": "https://example.com/fixture/sources/fxkap",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000122",
+      "figi": "BBGFX0000012",
+      "label": "FXLAM",
+      "category": "components",
+      "url": "https://example.com/fixture/sources/fxlam",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000130",
+      "figi": "BBGFX0000013",
+      "label": "FXMU",
+      "category": "adjacent_automation",
+      "url": "https://example.com/fixture/sources/fxmu",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000148",
+      "figi": "BBGFX0000014",
+      "label": "FXNU",
+      "category": "adjacent_automation",
+      "url": "https://example.com/fixture/sources/fxnu",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000155",
+      "figi": "BBGFX0000015",
+      "label": "FXXI",
+      "category": "adjacent_automation",
+      "url": "https://example.com/fixture/sources/fxxi",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000163",
+      "figi": "BBGFX0000016",
+      "label": "FXOMI",
+      "category": "compute",
+      "url": "https://example.com/fixture/sources/fxomi",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000171",
+      "figi": "BBGFX0000017",
+      "label": "FXPI",
+      "category": "components",
+      "url": "https://example.com/fixture/sources/fxpi",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "RBOT"
+      ]
+    },
+    {
+      "isin": "ZZ0FX0000189",
+      "figi": "BBGFX0000018",
+      "label": "FXRHO",
+      "category": "humanoids",
+      "url": "https://example.com/fixture/sources/fxrho",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "RBOT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBGFX0000020",
+      "label": "FXTAU",
+      "category": "components",
+      "url": "https://example.com/fixture/sources/fxtau",
+      "locator": "Fixture annual report, page 1",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBGFX0000021",
+      "label": "FXUPS",
+      "category": "adjacent_automation",
+      "url": "https://example.com/fixture/sources/fxups",
+      "locator": null,
+      "funds": [
+        "ROBO"
+      ]
+    }
+  ]
+}

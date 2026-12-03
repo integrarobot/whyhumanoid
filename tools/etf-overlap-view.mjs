@@ -4,6 +4,7 @@
 // without JavaScript; styles in assets/etf-overlap.css on top of the page and Investment styles.
 import { CATEGORY_IDS, FUNDS, formatBp } from './etf-overlap.mjs';
 import { FUNDS4, U_PER_PP, formatExactU, formatU, pairId, sumU } from './etf-overlap-schema2.mjs';
+import { HISTORY_PATH, cutChange, cutDataPath, cutPath, cutSummary } from './etf-overlap-history.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
@@ -244,13 +245,15 @@ ${groups.map((c) => {
 }
 
 // pathOf(key): the company profile of that exact security, or null. archive: { path, x } of the earlier two-fund
-// snapshot (schema 1), linked as a separate dated page and never combined with this cross.
-export function renderEtfOverlap4(x, { pathOf = () => null, archive = null } = {}) {
+// snapshot (schema 1), linked as a separate dated page and never combined with this cross. history: { cuts, previous }
+// from tools/etf-overlap-history.mjs: the list of dated four-fund cuts (links that work without JavaScript) and, when
+// there is an earlier cut, the change from it. dated: the section sits on a dated cut page, not on /investment/.
+export function renderEtfOverlap4(x, { pathOf = () => null, archive = null, history = null, dated = false } = {}) {
   const us = FUNDS4.filter((f) => x.funds[f].listing === 'US-listed');
   const others = FUNDS4.filter((f) => x.funds[f].listing !== 'US-listed');
   return `<section id="etf-comparator" class="etf etf4" aria-labelledby="etf-comparator-h"><h2 id="etf-comparator-h">${esc(x.title)} <span class="dim">(${esc(fundsList(FUNDS4))})</span></h2>
 <p class="etf-scope"><b>Portfolios at the ${esc(longDate(x.as_of))} close.</b> Four funds: ${esc(fundsList(us))}, US-listed; ${others.map((f) => `${esc(f)}, ${esc(x.funds[f].name)} (${esc(x.funds[f].listing)}; fund ISIN ${esc(x.funds[f].isin_fund)})`).join('; ')}. Weights are the issuers' as reported, in percent of net assets: not live, and not a recommendation.</p>
-${archive ? `<p class="key etf-archive-link">Earlier two-fund comparison: <a href="${esc(archive.path)}">${esc(fundsList(archive.x.pairs[0].funds))} at the ${esc(longDate(archive.x.as_of))} close</a>, archived as published and never combined with this one.</p>\n` : ''}<h3 id="etf-funds-h">The four funds</h3>
+${archive ? `<p class="key etf-archive-link">Earlier two-fund comparison: <a href="${esc(archive.path)}">${esc(fundsList(archive.x.pairs[0].funds))} at the ${esc(longDate(archive.x.as_of))} close</a>, archived as published and never combined with this one.</p>\n` : ''}${history ? `${renderEtfDates(history.cuts, { here: x.as_of, archive: history.archive ?? null, onPage: dated })}\n${history.previous ? `${renderEtfChange(cutChange(history.previous, x), x)}\n` : ''}` : ''}<h3 id="etf-funds-h">The four funds</h3>
 <div class="etf-funds etf-funds4">
 ${FUNDS4.map((f) => fundCard4(x, f)).join('\n')}
 </div>
@@ -271,12 +274,14 @@ ${topFive4(x, pathOf)}
 ${sources4(x)}
 <h3 id="etf-method">Method</h3>
 <dl class="etf-defs etf-method">${[['Basis', x.method.basis], ['Precision', x.method.precision], ['Matching', x.method.matching], ['Excluded from matching', x.method.excluded], ['Classification', x.method.classification]].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-<p class="key">Verified ${esc(x.verified_on)} against the four dated issuer portfolios linked above; only these excerpts and our own totals are published here, never the complete files. The “ETF membership” column of the directory above is a separate, older list from our research.</p>
+<p class="key">Verified ${esc(x.verified_on)} against the four dated issuer portfolios linked above; only these excerpts and our own totals are published here, never the complete files.${dated ? ' This dated cut is kept as published; later cuts never change it.' : ' The “ETF membership” column of the directory above is a separate, older list from our research.'}</p>
 </section>`;
 }
 
 // The section on the company profile of an exact security in the four-fund profile weights; '' for any other.
-export function renderEtfHoldings4(x, key, { name = null } = {}) {
+// cuts: the number of published four-fund cuts; with more than one, the section links the dated history, where each
+// earlier cut keeps the weights it published.
+export function renderEtfHoldings4(x, key, { name = null, cuts = 1 } = {}) {
   const w = x.profile_weights[key];
   if (!w) return '';
   const row = (f) => {
@@ -287,6 +292,61 @@ export function renderEtfHoldings4(x, key, { name = null } = {}) {
   return `<section id="etf-holdings" class="etf etf-profile" aria-labelledby="etf-holdings-h"><h2 id="etf-holdings-h">${esc(PROFILE_HEADING(x))}</h2>
 <p class="key">Weight of this exact security${name ? ` (${esc(name)}, ${esc(key)}; ISIN ${esc(w.isin)})` : ` (${esc(key)}; ISIN ${esc(w.isin)})`} in four ETFs at the ${esc(longDate(x.as_of))} close, in percent of each fund's net assets as reported by the issuer, at the precision each publishes. Not live, and not a recommendation.</p>
 ${scroller('etf-hold-cap')}<table class="dir etf-hold"><caption id="etf-hold-cap">Weight in each fund's full portfolio, ${esc(longDate(x.as_of))}</caption><thead><tr><th scope="col">Fund</th><th scope="col" class="num">Weight</th><th scope="col">Dated portfolio</th></tr></thead><tbody>${FUNDS4.map(row).join('')}</tbody></table></div>
-<p class="key">Compare the four funds, their shared securities and their weighted overlap in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>. The “ETF membership” tags in the listing above are a separate, older list from our research, not these weights.</p>
+<p class="key">Compare the four funds, their shared securities and their weighted overlap in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.${cuts > 1 ? ` These are the weights of the newest cut; earlier cuts keep theirs in the <a href="${HISTORY_PATH}">dated history</a>.` : ''} The “ETF membership” tags in the listing above are a separate, older list from our research, not these weights.</p>
+</section>`;
+}
+
+// ---------- dated history of the four-fund cross (tools/etf-overlap-history.mjs) ----------
+const signedPp = (u) => `${u > 0 ? '+' : ''}${esc(formatU(u, 2, { unit: '' }))}`;
+
+// The dated cuts as plain links, newest first, the one shown marked as current; the two-fund archive apart.
+// onPage: the list sits on the dated page of `here` (marked as the current page); otherwise `here` is the cut shown in
+// the section, on another address.
+export function renderEtfDates(cuts, { here = null, archive = null, onPage = false } = {}) {
+  const newest = cuts.at(-1)?.as_of;
+  const item = (c) => {
+    const notes = [c.as_of === newest ? 'newest' : null, c.as_of === here && !onPage ? 'shown here' : null].filter(Boolean);
+    const tag = notes.length ? ` <span class="dim">(${notes.join(', ')})</span>` : '';
+    return `<li><a href="${esc(cutPath(c.as_of))}"${c.as_of === here && onPage ? ' aria-current="page"' : ''}>${esc(longDate(c.as_of))}</a>${tag}</li>`;
+  };
+  return `<nav class="etf-dates" id="etf-dates" aria-labelledby="etf-dates-h"><h3 id="etf-dates-h">Dated cuts of the four funds <span class="dim">(${cuts.length})</span></h3>
+<p class="key">Each cut keeps the portfolios, weights and six overlaps it published. ${here === newest ? 'This is the newest cut.' : `Shown: ${esc(longDate(here))}; the newest is ${esc(longDate(newest))}.`} Compare all dates in the <a href="${HISTORY_PATH}">dated history</a>.</p>
+<ul class="etf-dates-list">${[...cuts].reverse().map(item).join('')}</ul>${archive ? `\n<p class="key">Two-fund archive, a separate comparison: <a href="${esc(archive.path)}">${esc(fundsList(archive.x.pairs[0].funds))}, ${esc(longDate(archive.x.as_of))}</a>.</p>` : ''}
+</nav>`;
+}
+
+// The change from the previous cut to this one: the six overlaps and the weight by role in each fund, exact in u and
+// rounded to two decimals only for display. Each figure keeps the issuer rounding bound stated on its dated page.
+export function renderEtfChange(ch, x) {
+  const id = 'etf-change';
+  const pairRow = (q) => `<tr data-pair="${esc(q.id)}"><th scope="row"><a href="#${esc(`etf-pair-${q.id}`)}">${esc(q.funds.join(' and '))}</a></th><td class="num">${r2(q.from_u)}</td><td class="num">${r2(q.to_u)}</td><td class="num" data-change-u="${q.change_u}">${signedPp(q.change_u)}</td><td class="num">${q.from_count} → ${q.to_count}${q.entered.length || q.left.length ? ` <span class="dim">(${q.entered.length} in, ${q.left.length} out)</span>` : ''}</td></tr>`;
+  const catRow = (k) => `<tr class="etf-cat-${esc(k)}"><th scope="row">${esc(label(x, k))}</th>${ch.funds.map((f) => { const c = f.categories.find((y) => y.id === k); return `<td class="num" data-change-u="${c.change_u}">${r2(c.to_u)} <span class="etf-chg">${signedPp(c.change_u)}</span></td>`; }).join('')}</tr>`;
+  return `<section class="etf-change" id="${id}" aria-labelledby="${id}-h"><h3 id="${id}-h">Change since ${esc(longDate(ch.from))}</h3>
+<p class="key">From the previous cut (<a href="${esc(cutPath(ch.from))}">${esc(longDate(ch.from))}</a>) to this one (${esc(longDate(ch.to))}): each figure is computed exactly from the two published cuts and rounded to two decimals only for display; changes are in percentage points. Weights move with prices as well as with trades, and each figure keeps the issuer rounding bound stated on its dated page.</p>
+${scroller(`${id}-pairs-cap`)}<table class="dir etf-change-pairs"><caption id="${id}-pairs-cap">Weighted overlap of each pair, ${esc(shortDate(ch.from))} and ${esc(shortDate(ch.to))}, percent of net assets</caption><thead><tr><th scope="col">Pair</th><th scope="col" class="num">${esc(shortDate(ch.from))}</th><th scope="col" class="num">${esc(shortDate(ch.to))}</th><th scope="col" class="num">Change, pp</th><th scope="col" class="num">Shared securities</th></tr></thead><tbody>${ch.pairs.map(pairRow).join('')}</tbody></table></div>
+${scroller(`${id}-cats-cap`)}<table class="dir etf-change-cats"><caption id="${id}-cats-cap">Weight by business role at ${esc(shortDate(ch.to))}, with the change since ${esc(shortDate(ch.from))} in percentage points</caption><thead><tr><th scope="col">Category</th>${ch.funds.map((f) => `<th scope="col" class="num">${esc(f.fund)}</th>`).join('')}</tr></thead><tbody>${CATEGORY_IDS.map(catRow).join('')}</tbody></table></div>
+</section>`;
+}
+
+// The history page: every dated cut with its page and its public data, the six overlaps across all cuts and, per fund,
+// the weight by role across all cuts. Built only from the published snapshots.
+export function renderEtfHistory(cuts, { archive = null, dataPathOf = (c) => cutDataPath(c.as_of) } = {}) {
+  const sums = cuts.map((c) => cutSummary(c.x));
+  const newestFirst = [...sums].reverse();
+  const x = cuts.at(-1).x;
+  const pairs = Object.values(sums[0].pairs).map((q) => ({ id: pairId(q.funds), funds: q.funds }));
+  const list = `<ul class="etf-hist-list">${[...cuts].reverse().map((c, i) => `<li><a href="${esc(cutPath(c.as_of))}">${esc(longDate(c.as_of))}</a>${i === 0 ? ' <span class="dim">(newest, also shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>)</span>' : ''} · <a href="${esc(dataPathOf(c))}">data (JSON)</a> <span class="dim">SHA-256 ${esc(c.sha256.slice(0, 12))}…</span></li>`).join('')}</ul>`;
+  const overlapTable = `${scroller('etf-hist-pairs-cap')}<table class="dir etf-hist-pairs"><caption id="etf-hist-pairs-cap">Weighted overlap of each pair at each cut, percent of net assets, rounded to two decimals after calculation (shared securities in brackets)</caption><thead><tr><th scope="col">Close</th>${pairs.map((q) => `<th scope="col" class="num">${esc(q.funds.join('–'))}</th>`).join('')}</tr></thead><tbody>${newestFirst.map((s) => `<tr data-as-of="${esc(s.as_of)}"><th scope="row"><a href="${esc(cutPath(s.as_of))}">${esc(shortDate(s.as_of))}</a></th>${pairs.map((q) => `<td class="num" data-overlap-u="${s.pairs[q.id].overlap_u}">${r2(s.pairs[q.id].overlap_u)} <span class="dim">(${s.pairs[q.id].shared_count})</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const fundTable = (f) => `<details class="etf-hist-fund" id="etf-hist-${esc(f.toLowerCase())}"${cuts.length <= 4 ? ' open' : ''}><summary>${esc(f)}: weight by business role at each cut</summary>
+${scroller(`etf-hist-${esc(f.toLowerCase())}-cap`)}<table class="dir etf-hist-cats"><caption id="etf-hist-${esc(f.toLowerCase())}-cap">${esc(f)}: weight by business role, percent of net assets</caption><thead><tr><th scope="col">Close</th>${CATEGORY_IDS.map((k) => `<th scope="col" class="num">${esc(label(x, k))}</th>`).join('')}<th scope="col" class="num">Total</th></tr></thead><tbody>${newestFirst.map((s) => `<tr data-as-of="${esc(s.as_of)}"><th scope="row"><a href="${esc(cutPath(s.as_of))}#etf-fund-${esc(f.toLowerCase())}">${esc(shortDate(s.as_of))}</a></th>${CATEGORY_IDS.map((k) => `<td class="num">${r2(s.funds[f].category_u[k])}</td>`).join('')}<td class="num">${r2(s.funds[f].weight_u)}</td></tr>`).join('')}</tbody></table></div>
+</details>`;
+  return `<section id="etf-history" class="etf etf4 etf-history" aria-labelledby="etf-history-h"><h2 id="etf-history-h">Dated cuts of ${esc(fundsList(FUNDS4))} <span class="dim">(${cuts.length})</span></h2>
+<p class="etf-scope"><b>One cut per common close of the four funds.</b> A cut is added only when all four issuers publish the same close; each is kept exactly as published, with its fund cards, shared securities, five largest positions and classification sources on its own page. Weights are the issuers' as reported, in percent of net assets: not live, and not a recommendation.</p>
+${list}
+<h3 id="etf-hist-overlap">Weighted overlap of each pair over time</h3>
+${overlapTable}
+<h3 id="etf-hist-roles">Weight by business role over time</h3>
+${FUNDS4.map(fundTable).join('\n')}
+<p class="key">Each figure is computed from the cut's own published snapshot and keeps the issuer rounding bound stated on its page; cuts are never rescaled or merged.${archive ? ` The two-fund comparison of ${esc(fundsList(archive.x.pairs[0].funds))} at the ${esc(longDate(archive.x.as_of))} close is a separate archive: <a href="${esc(archive.path)}">${esc(longDate(archive.x.as_of))}, two funds</a>.` : ''}</p>
 </section>`;
 }

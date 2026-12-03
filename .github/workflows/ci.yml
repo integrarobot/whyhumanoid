@@ -76,6 +76,10 @@ jobs:
         run: node tools/funding-tracker.mjs --check && node --no-warnings --test tools/test-funding-tracker.mjs
       - name: ETF Holdings & Overlap (four funds KOID, BOTZ, ROBO and RBOT at the 1 Dec 2026 close, schema 2 snapshot rebuilt from its validator; the KOID and BOTZ 2 Dec 2026 archive unchanged) on /investment/, the archive page and the profiles
         run: node tools/etf-overlap.mjs --check && node --no-warnings --test tools/test-etf-overlap.mjs && node tools/etf-overlap-build.mjs --check && node tools/etf-overlap-build.mjs --from tools/fixtures/etf-overlap/audit --out tools/fixtures/etf-overlap/site/2026-12-01.json --check && node --no-warnings --test tools/test-etf-overlap-build.mjs
+      - name: ETF weekly history (append-only index, published cuts unchanged against the base, no same-date overwrite, backdating or partial batch; dated four-fund pages and the two-fund archive on separate routes)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+        run: node tools/etf-overlap-history.mjs --check --base "$BASE" && node --no-warnings tools/etf-overlap-history-fixtures.mjs --check && node --no-warnings --test tools/test-etf-overlap-history.mjs
       - name: Catalogue coherence across surfaces (canonical counts, current status, countries, classification, redirects, freshness)
         run: node --no-warnings --test tools/test-coherence.mjs && node --no-warnings --test tools/test-frame.mjs
       - name: Reviewed robot presentation (display name, cutout image, maker order link) matches the catalogue
