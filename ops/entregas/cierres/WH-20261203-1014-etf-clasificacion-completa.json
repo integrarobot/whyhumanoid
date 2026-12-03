@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261203-1014-etf-clasificacion-completa",
+  "tarea": "Completar la clasificación de las posiciones de KOID y BOTZ en ETF Holdings & Overlap de Investment, con una fuente primaria por posición nueva",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex, con las 61 fuentes auditadas por Codex",
+  "fecha": "2026-12-03T10:14:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; auditoría de fuentes, revisión y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "61 posiciones de renta variable que seguían sin clasificar en el cierre común del 2026-12-02 quedan clasificadas, cada una con una fuente primaria de la empresa o regulatoria: KOID 13 posiciones y 2503 pb, BOTZ 48 posiciones y 1923 pb. Quedan clasificadas 50 de 50 posiciones en KOID y 80 de 80 en BOTZ, y Unclassified pasa a 0,00 % en los dos fondos.",
+    "Las 61 fuentes nuevas se añaden en data/investment/etf-overlap.json con la misma forma de etiqueta, categoría y URL, detrás de las 52 anteriores, que se conservan idénticas: 113 etiquetas distintas sostienen 130 posiciones clasificadas, 17 de ellas compartidas. La de BOTZ 2252 es el informe anual de resultados publicado en HKEX.",
+    "Pesos por categoría en pb, KOID y BOTZ: Humanoids 1488 y 1286; Components 5225 y 2584; Compute & electronics 2023 y 758; Adjacent automation 621 y 5219; Other 598 y 79; Unclassified 0 y 0; Cash & other lines 43 y 73. Cada fondo sigue sumando su total publicado.",
+    "La explicación del método añade una cláusula neutra: la categoría describe la actividad verificada de la empresa y pondera la posición completa; no es un reparto de ingresos por segmento ni certifica escala comercial. Se mantiene un único rol documentado por posición y Cash & other lines como grupo aparte.",
+    "El validador (tools/etf-overlap.mjs) exige Unclassified a 0 pb cuando todas las posiciones de renta variable están clasificadas y admite 0 pb o más en una publicación parcial, incluida una posición sin revisar que el emisor redondea a 0,00 %. Las pruebas fijan el SHA-256 de las 52 fuentes anteriores.",
+    "Sin cambios en el corte, los denominadores, los pesos originales, las 17 coincidencias exactas, el solapamiento de 2140 pb (21,40 %) ni las 28 fichas de empresa. Solo GitHub Pages: sin Worker, D1, libro maestro ni archivos completos de los emisores en Git."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR488",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/488"
+    },
+    {
+      "etiqueta": "ETF Holdings & Overlap",
+      "url": "https://whyhumanoid.com/investment/#etf-comparator"
+    },
+    {
+      "etiqueta": "KOID, posiciones oficiales del 2026-12-02",
+      "url": "https://kraneshares.com/csv/12_02_2026_koid_holdings.csv"
+    },
+    {
+      "etiqueta": "BOTZ, posiciones oficiales del 2026-12-02",
+      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261202.csv"
+    }
+  ],
+  "despliegue": [
+    "PR488 head revisado ce92a351c987a5dcb286a8206efd2d10d4a6591a, CI requerida 47071597873 correcta; commit de fusión d545aa0946e264c3d201a488347b583ffce1a59e. Pages 47073296432 de esa fusión quedó sustituido por un push posterior a main; el despliegue correcto en producción es Pages 47073500440 sobre el descendiente 68004a7f203bd0737af8502957c2478795143160, cuatro commits por delante y ninguno por detrás, sin cambios en Investment en ese intervalo. Solo GitHub Pages: sin despliegue de Worker, migración ni importación."
+  ],
+  "verificaciones": [
+    "Pruebas en el head revisado: test-etf-overlap 14/14, etf-overlap --check, regresión de Investment (test-investment 14/14, test-fundamentals 11/11, test-humanoid-exposure 7/7, test-funding-tracker 23/23, test-coherence 10/10), build-pages --check, build-site --check y check-public; en el head anterior con los mismos datos y página, verify-etf-overlap 330/330 con comprobación sin JavaScript de las 113 fuentes y las siete categorías, verify-humanoid-exposure 222/222, verify-funding-tracker 134/134 y check-csp sin problemas.",
+    "Revisión independiente de Codex: las 61 entradas nuevas coinciden con la auditoría independiente y las 52 anteriores se conservan; ambas instantáneas de los emisores y sus hashes, las 17 posiciones compartidas, los 2140 pb y los 28 pares de fichas sin cambios; JSON candidato con SHA-256 2a32b6a6a3d8352c09996d80fe0a7a6e42c3af273a348d32a02242b623de94ab; 24/24 comprobaciones de navegador a 320, 390 y 1440 px, con y sin JavaScript; el validador acepta una cartera incompleta con una posición redondeada a cero y rechaza un peso positivo en Unclassified con todas las posiciones clasificadas.",
+    "Producción (Codex, 2026-12-03 10:12 Europe/Madrid): whyhumanoid.com sirve el JSON (SHA-256 2a32b6a6a3d8352c09996d80fe0a7a6e42c3af273a348d32a02242b623de94ab) y la sección del comparador (SHA-256 58c752ce6a923d7e426d5b12b50a2455c314c6cdd27e700412d44c8a3bb6e23f) idénticos al head aprobado; Chromium público 24/24 a 320, 390 y 1440 px, con y sin JavaScript, con los 113 enlaces a fuentes, 50/50 y 80/80 posiciones clasificadas, todas las categorías, Unclassified al 0,00 % en cada fondo y las 17 posiciones compartidas; solapamiento del 21,40 % con 17 coincidencias exactas y los pesos de las 28 fichas sin cambios."
+  ],
+  "pendientes": [
+    "Ninguno."
+  ],
+  "siguiente_accion": "Renovar la instantánea solo con nuevos archivos oficiales fechados de ambos emisores y una auditoría independiente; mantener Unclassified como categoría válida si en una publicación futura alguna posición queda sin fuente suficiente."
+}
