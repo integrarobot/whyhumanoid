@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261203-2228-fechas-28-pendientes",
+  "tarea": "Buscar presentaciones de los 28 humanoides pendientes y actualizar el gráfico con fuentes fiables",
+  "origen": "Javier, encargo en el chat del proyecto del 3 de diciembre de 2026",
+  "fecha": "2026-12-03T22:28:53+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Siete fechas añadidas: Khameleon (2026), Eden I (2026-05-27), Vibe 01 (2026), Jingchu Elf (2025), Mirsee MH3 (2025), Mornine M1 (2025-03) y Robotera M7 (2025-07); fuentes y precisión conservadas.",
+    "Gráfico actualizado a 231 fechadas + 21 pendientes = 252 entradas; catálogo de 253 fichas, sin altas ni bajas y con PokeBot fuera del gráfico por alcance incierto.",
+    "Khameleon y Eden I identificados en sus filas originales, con los mismos IDs y redirecciones desde sus direcciones anteriores. La fotografía anterior de Eden conserva su alcance de prototipo.",
+    "Maestro, web, API y MCP sincronizados; auditoría individual de 28 casos, lista de 21 pendientes y fuentes incorporadas a la wiki."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Gráfico publicado",
+      "url": "https://whyhumanoid.com/humanoids/#evolution"
+    },
+    {
+      "etiqueta": "PR de publicación 574",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/574"
+    },
+    {
+      "etiqueta": "Importación real acotada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47206658935"
+    }
+  ],
+  "despliegue": [
+    "PR 574 integrado en 6b453baa32ec9dd106aa7aec50347cf75ee7aaf5 tras CI 47204835582 correcto; Pages 47206315257 correcto.",
+    "Una importación real stocks-humanoids 47206658935, HTTP 200: ocho filas cambiadas, cero altas y bajas, 277 Stocks intactos y 253 fichas públicas. Sin importación de otras pestañas ni despliegue del Worker."
+  ],
+  "verificaciones": [
+    "18 celdas escritas y releídas en el maestro; comparación completa confirma únicamente esos cambios y conserva formatos y validación.",
+    "61 pruebas locales y CI completo correctos; guardias de datos públicos, identidad, imágenes y CSP correctas.",
+    "Nueve rutas de producción contrastadas con la compilación revisada; API y SDK oficial MCP: 253 registros y 8.096 valores públicos coincidentes, incluidas fechas, fuentes y nombres.",
+    "Navegador 1280/320, reproducción, tabla y sin JavaScript correctos; sin desbordamientos ni errores. Conector nativo confirma 231 fechadas y 21 pendientes."
+  ],
+  "pendientes": [
+    "21 fichas sin fecha verificable: 13 con identidad o generación todavía sin confirmar y ocho modelos sin presentación fechada confirmada.",
+    "La revisión exacta del prototipo fotografiado de Eden sigue sin confirmar."
+  ],
+  "siguiente_accion": "Conservar los 21 pendientes sin año hasta disponer de una presentación vinculada al modelo; auditoría y fuentes guardadas para continuar la investigación."
+}
