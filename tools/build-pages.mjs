@@ -1447,8 +1447,11 @@ function subscribePage(model) {
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Subscription and reports']])}
 <article class="entity">
 <p class="kicker">Subscription and custom reports</p>
-<h1>Deployments, your Planner and your agents.</h1>
-<p class="lede">Most of Why Humanoid? is free. The data subscription opens complete Deployments, the Deployment Planner and authenticated agent access. Components is free in full. A custom report is something else: our analysis applied to one decision of your company.</p>
+<h1>Plan what it takes to put a robot to work.</h1>
+<p class="lede">Use AGENTE to compare deployment options, estimate the full cost and define what your pilot must prove.</p>
+<section id="agente" aria-labelledby="agente-h"><h2 id="agente-h">One case, from evidence to decision</h2>
+<p>Start a private Deployment Planner case with the process, its requirements and links to photos and short videos. Choose a business or technical report for the readers who will make the decision. Your integration diagnostic delivers the report and the populated Planner from the same case.</p>
+<p class="cta"><a href="/app/#planner">Start a deployment plan →</a> · <a href="/deployments/#agente">Explore the AGENTE method</a></p></section>
 ${offerHtml({ heading: 'Two ways to go further', id: 'offer', showTrialNote: false })}
 <section id="data"><h2>What the subscription includes</h2>${kv([
     ['Price', `${esc(price())}, billed annually. Taxes are not added at checkout: the charge is the price shown.`],
@@ -1467,7 +1470,7 @@ ${offerHtml({ heading: 'Two ways to go further', id: 'offer', showTrialNote: fal
 ${LIVE_SALES_OPEN ? '<p class="cta"><a href="/app/#subscribe">Sign in and subscribe →</a></p>' : '<p class="note"><b>New subscriptions open soon.</b> Existing subscribers keep full access and manage their subscription in the <a href="/app/">app</a>.</p>'}</section>
 <section id="reports"><h2>Custom company reports</h2><p>A report answers one question for one company, with our analysis and judgement, drawing on the research behind Why Humanoid?. It is a one-off payment, separate from the subscription: you do not need a subscription to order one, and a report does not include one.</p>
 <div class="report-options">${SERVICES.map((sv) => serviceHtml(sv.id)).join('')}</div>
-<h3>How it works</h3><ol><li>Choose integration or diversification and complete your private company questionnaire. Save and return at any time; estimates and "Unknown" are fine. No payment is needed to submit.</li><li>We receive your information by email and review whether it is sufficient. We ask for anything missing before accepting payment.</li><li>Once the information is approved, we email a private payment link for your US$1,000 report. No subscription is required.</li><li>After confirmed payment, we email your PDF report within 24 hours and confirm the exact deadline in your account.</li></ol><p><a href="/app/#reports?service=humanoid-adoption-assessment">Start the robot integration questionnaire</a> · <a href="/app/#reports?service=component-manufacturing-study">Start the industrial diversification questionnaire</a></p>
+<h3>How it works</h3><ol><li>For integration, start with the Deployment Planner and submit your case for review. For diversification, complete the private company questionnaire. Estimates and "Unknown" are fine. Submitting is free.</li><li>We review the information and ask for anything missing before accepting payment.</li><li>Once the information is approved, we email a private payment link for your US$1,000 report. No subscription is required.</li><li>Your PDF is due within 24 hours of confirmed payment. The integration report and its populated Planner are available from the same case.</li></ol><p><a href="/app/#planner">Start the AGENTE deployment plan</a> · <a href="/app/#reports?service=component-manufacturing-study">Start the industrial diversification questionnaire</a></p>
 <p>Questions before or after ordering: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>. How we handle your answers: <a href="/privacy/">privacy</a>.</p></section>
 <section><h2>Free for everyone</h2><p>${CATEGORIES.filter((c) => c.access === 'free').map((c) => `<a href="${c.path}">${esc(c.label)}</a>`).join(', ')} in full; every <a href="/deployments/">Deployments case</a> and every <a href="/components/">Components product</a> with its public summary and sources; a page for every robot, company, case and product.</p></section>
 </article>`;

@@ -8,7 +8,7 @@ import { CHARACTERISTICS, KINDS, PHASES } from './model.js';
 import { csvResponse, exportCsv, exportJson, planGaps, requirePlanner } from './export.js';
 import { listGrants, createGrant, revokeGrant } from './grants.js';
 import { diagnosticView, startDiagnostic, submitDiagnostic } from './diagnostic.js';
-import { compareWithRelease, createCaseForOrder, createRelease, deliverRelease, operatorOrderPlanner, ownerRelease, pdfResponse, releasePdf, releaseView, saveRelease, uploadPdf, PDF_MAX_BYTES } from './release.js';
+import { compareWithRelease, createCaseForOrder, createRelease, deliverRelease, generateReleasePdf, operatorOrderPlanner, ownerRelease, pdfResponse, releasePdf, releaseView, saveRelease, uploadPdf, PDF_MAX_BYTES } from './release.js';
 import { CONTEXT_FIELDS, OWNER_PHASES, archiveCase, caseView, createCase, deleteItem, findCase, grantedCaseIds, listCases, readableCase, updateCase, writeItem } from './service.js';
 
 const CASE = '(case_[A-Za-z0-9_-]{6,64})';
@@ -154,6 +154,10 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     ['POST', new RegExp(`^/v1/ops/planner/releases/${REL}/pdf$`), async (request, now, m) => {
       await requireOperator(request, now, { fresh: true });
       return privateJson(200, await uploadPdf(db, m[1], await readJson(request, Math.ceil(PDF_MAX_BYTES * 4 / 3) + 4_096), now));
+    }],
+    ['POST', new RegExp(`^/v1/ops/planner/releases/${REL}/generate-pdf$`), async (request, now, m) => {
+      await requireOperator(request, now, { fresh: true });
+      return result(await generateReleasePdf(db, m[1], await readJson(request), now));
     }],
     ['GET', new RegExp(`^/v1/ops/planner/releases/${REL}/pdf$`), async (request, now, m) => {
       await requireOperator(request, now);

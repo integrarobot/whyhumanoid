@@ -1135,17 +1135,25 @@ try {
   const freePage = await signedIn('free@example.com', { width: 390, height: 860 });
   await go(freePage, `#planner/${free.caseId}/plan`);
   check(/Opens with premium or a diagnostic/.test(await freePage.textContent('#db-panel')), 'plan management is explained before the diagnostic');
+  await go(freePage, `#planner/${free.caseId}/context`);
+  const photoLink = 'https://private-evidence.example.org/station';
+  const videoLink = 'https://private-evidence.example.org/normal-cycle';
+  check(await freePage.locator('#pl-visual-evidence').isVisible(), 'photos and videos have a dedicated intake block');
+  await freePage.fill('#q-site_photos', photoLink);
+  await freePage.fill('#q-site_videos', videoLink);
+  await freePage.selectOption('#q-report_audience', 'technical');
   await go(freePage, `#planner/${free.caseId}/diagnostic`);
   await freePage.selectOption('#pl-ex-sector', 'hospitality');
   await freePage.waitForFunction(() => /Linden Bay Hotel/.test(document.querySelector('#pl-ex .pl-ex-c')?.textContent || ''));
   await freePage.click('#pl-diag-start');
   await freePage.waitForSelector('#pl-diag-submit, .notice.error');
   check(/What will be sent/.test(await freePage.textContent('#db-panel')), 'the diagnostic shows what will be sent from the case');
+  check(/2 private visual references/.test(await freePage.textContent('#pl-body')), 'saved visual evidence feeds the diagnostic review');
   check(!COMPANY_RE.test(await freePage.textContent('#pl-body')) && !/Example sector/.test(await freePage.textContent('#pl-body')), 'what will be sent holds no example and no sector choice (Hospitality chosen)');
   check((await overflow(freePage)) <= 0, 'no overflow on the free diagnostic at 390px');
 
   // The operator authors and delivers the release in the browser: passkey enrollment and assertion with a virtual
-  // authenticator, the structured release, the PDF upload and the delivery of both outputs.
+  // authenticator, the structured release, PDF generation and the delivery of both outputs.
   const op = await signedIn('operator@example.com', { width: 1280, height: 900 });
   const cdp = await op.context().newCDPSession(op);
   await cdp.send('WebAuthn.enable');
@@ -1173,20 +1181,24 @@ try {
     }
   };
   await entry('priorities', { task: 'Deliver supply carts to wards', priority: 'high', rationale: 'Most staff hours.' });
-  await entry('alternatives', { title: 'Autonomous delivery cart', approach: 'amr', provider: 'Example Mobile Robots (fictional)' });
+  await entry('alternatives', { title: 'Autonomous delivery cart', approach: 'amr', provider: 'Example Mobile Robots (fictional)', responsibility: 'Plant operations and supplier', proof_needed: 'Measure lift wait and recovery' });
   await entry('actions', { title: 'Measure lift waiting times for two weeks', owner_label: 'General services lead', due_on: '2027-02-20' });
   await op.fill('[data-sec="provider_scope_note"] textarea', 'Provider options deferred by written agreement until the lift study is done.');
   await op.waitForFunction(() => /Draft saved/.test(document.getElementById('opr-save')?.textContent || ''), null, { timeout: 10000 });
   check(/Done: Every required section is complete/.test(await op.textContent('#opr-check')), 'the operator checklist shows a complete release');
-  const pdf = Buffer.from('%PDF-1.4\n% synthetic browser check\n%%EOF\n');
-  await op.setInputFiles('#opr-pdf-file', { name: 'diagnostic-check.pdf', mimeType: 'application/pdf', buffer: pdf });
-  await op.waitForFunction(() => /Attached: diagnostic-check\.pdf/.test(document.body.textContent), null, { timeout: 10000 });
-  await op.fill('#opr-note', 'PDF emailed to the buyer (local check).');
+  await op.click('#opr-generate');
+  await op.waitForFunction(() => /Attached: agente-release-[a-f0-9]+\.pdf/.test(document.body.textContent), null, { timeout: 10000 });
   await op.click('#opr-deliver');
   await op.waitForFunction(() => /Issued and delivered/.test(document.getElementById('db-panel').textContent), null, { timeout: 10000 });
   const delivered = await (await ctx.call('GET', `/v1/planner/cases/${buyer.caseId}`, { token: buyer.session })).json();
   check(delivered.planner.status === 'active' && delivered.items.some((i) => i.origin === 'professional' && i.data.title === 'Measure lift waiting times for two weeks' && i.due_on === '2027-02-20'), 'the browser delivery opens the buyer\'s Planner with the professional records');
   check((await (await ctx.call('GET', `/v1/reports/orders/${paidOrder}`, { token: buyer.session })).json()).order.status === 'delivered', 'the order is recorded as delivered');
+  const buyerPage = await signedIn('buyer@example.com', { width: 390, height: 860 });
+  await go(buyerPage, `#planner/${buyer.caseId}/options`);
+  check(await buyerPage.locator('#pl-agente-compare').isVisible(), 'AGENTE comparison is present in Options and costs');
+  check(/Plant operations and supplier/.test(await buyerPage.textContent('.pl-compare')) && /Measure lift wait and recovery/.test(await buyerPage.textContent('.pl-compare')), 'the comparator shows the same responsibility and proof written in the release');
+  check((await overflow(buyerPage)) <= 0, 'the comparison scrolls within the page at 390px');
+  await buyerPage.close();
 
   // The owner pays the approved diagnostic from the Diagnostic tab: the checkout request carries the real request id.
   {

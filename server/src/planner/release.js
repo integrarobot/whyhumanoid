@@ -10,6 +10,7 @@ import { newId, sha256Hex, toHex } from '../crypto.js';
 import { SUPPORT_EMAIL } from '../support.js';
 import { KINDS, LIMITS, validDate, validateItem } from './model.js';
 import { CONTEXT_FIELDS, DIAGNOSTIC_SERVICE, commit, economicsCheck, entitlementOf, itemFromRow, validateContext } from './service.js';
+import { renderAgenteReport, agenteReportName } from './agente-report.js';
 
 export const PDF_MAX_BYTES = 10 * 1024 * 1024;
 export const PDF_CHUNK = 512 * 1024;
@@ -22,6 +23,9 @@ const parse = (s, fb = {}) => { try { return s ? JSON.parse(s) : fb; } catch { r
 // The structured release: each list entry reuses the validation of the matching Planner record kind.
 export const RELEASE_SECTIONS = Object.freeze([
   { id: 'summary', label: 'Summary', kind: 'paragraph', required: true },
+  { id: 'business_summary', label: 'Plain-language executive summary (decision, investment and impact)', kind: 'paragraph' },
+  { id: 'technical_summary', label: 'Technical summary (conditions, dependencies and validation)', kind: 'paragraph' },
+  { id: 'visual_findings', label: 'Reviewed visual evidence (photo or video, timestamp, observation and limit)', kind: 'paragraph' },
   { id: 'recommendation', label: 'Recommendation', kind: 'select', options: RECOMMENDATIONS, required: true },
   { id: 'recommendation_rationale', label: 'Rationale', kind: 'paragraph', required: true },
   { id: 'priorities', label: 'Task priorities', kind: 'list', required: true, entry: [{ id: 'task', label: 'Task', kind: 'text', required: true }, { id: 'priority', label: 'Priority', kind: 'select', options: PRIORITY, required: true }, { id: 'rationale', label: 'Rationale', kind: 'paragraph', required: true }] },
@@ -76,7 +80,7 @@ function cleanRecord(section, raw, at, problems) {
 }
 
 // Cleans a release draft to its sections. final = every check needed before delivery.
-export function validateRelease(raw, { final = false } = {}) {
+export function validateRelease(raw, { final = false, audience } = {}) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'invalid_release', problems: [{ field: 'content', problem: 'invalid' }] };
   const problems = [];
   for (const k of Object.keys(raw)) if (!RELEASE_SECTIONS.some((s) => s.id === k)) problems.push({ field: k, problem: 'unknown_field' });
@@ -99,6 +103,8 @@ export function validateRelease(raw, { final = false } = {}) {
     }
   }
   if (final) {
+    if (audience === 'executive' && !content.business_summary) problems.push({ field: 'business_summary', problem: 'required_for_selected_audience' });
+    if (audience === 'technical' && !content.technical_summary) problems.push({ field: 'technical_summary', problem: 'required_for_selected_audience' });
     for (const s of RELEASE_SECTIONS) if (s.required && (content[s.id] === undefined || (Array.isArray(content[s.id]) && !content[s.id].length))) problems.push({ field: s.id, problem: 'required' });
     for (const [i, e] of (content.priorities ?? []).entries()) for (const f of RELEASE_SECTIONS.find((x) => x.id === 'priorities').entry) if (f.required && !e[f.id]) problems.push({ field: `priorities[${i}].${f.id}`, problem: 'required' });
     for (const [i, e] of (content.providers ?? []).entries()) for (const f of RELEASE_SECTIONS.find((x) => x.id === 'providers').entry) if (f.required && !e[f.id]) problems.push({ field: `providers[${i}].${f.id}`, problem: 'required' });
@@ -154,8 +160,10 @@ export async function operatorOrderPlanner(db, orderId, now, caseViewFn) {
   const row = caseId ? await db.prepare('SELECT * FROM planner_cases WHERE id = ?').bind(caseId).first() : null;
   let check = null;
   if (release) {
-    const v = validateRelease(parse(release.content_json), { final: true });
-    check = { complete: !v.error, problems: v.problems ?? [], content_sha256: await sha256Hex(release.content_json), pdf: Boolean(release.pdf_sha256) };
+    const v = validateRelease(parse(release.content_json), { final: true, audience: parse(release.scope_json).answers?.report_audience });
+    const generated = release.pdf_name?.startsWith('agente-release-');
+    const currentPdf = generated ? release.pdf_name === await agenteReportName(release.scope_json, release.content_json) : !parse(release.scope_json).answers?.report_audience;
+    check = { complete: !v.error, problems: v.problems ?? [], content_sha256: await sha256Hex(release.content_json), pdf: Boolean(release.pdf_sha256 && currentPdf) };
   }
   return {
     order: { id: order.id, status: order.status, paid_at: order.paid_at, due_at: order.due_at, delivered_at: order.delivered_at, request_id: order.request_id, approved_revision: request?.approved_revision ?? null },
@@ -246,22 +254,47 @@ export async function saveRelease(db, releaseId, body, now) {
   if (invalid.length) return { saved: false, problems: invalid };
   const json = JSON.stringify(v.content);
   if (json.length > 400_000) throw new HttpError(413, 'release_too_large');
+  const audience = parse(r.scope_json).answers?.report_audience;
+  const check = validateRelease(v.content, { final: true, audience });
+  if (json === r.content_json) {
+    const pdf = r.pdf_name?.startsWith('agente-release-') ? r.pdf_name === await agenteReportName(r.scope_json, json) : !audience;
+    return { saved: true, draft_revision: r.draft_revision, content_sha256: await sha256Hex(json), complete: !check.error, problems: check.problems ?? [], pdf_current: Boolean(r.pdf_sha256 && pdf) };
+  }
   const done = await db.prepare("UPDATE planner_releases SET content_json = ?, draft_revision = draft_revision + 1, updated_at = ? WHERE id = ? AND status = 'draft' AND draft_revision = ?").bind(json, now, releaseId, r.draft_revision).run();
   if (!done.meta.changes) throw Object.assign(new HttpError(409, 'release_draft_changed'), { body: { draft_revision: (await db.prepare('SELECT draft_revision FROM planner_releases WHERE id = ?').bind(releaseId).first())?.draft_revision } });
-  const check = validateRelease(v.content, { final: true });
-  return { saved: true, draft_revision: r.draft_revision + 1, content_sha256: await sha256Hex(json), complete: !check.error, problems: check.problems ?? [] };
+  return { saved: true, draft_revision: r.draft_revision + 1, content_sha256: await sha256Hex(json), complete: !check.error, problems: check.problems ?? [], pdf_current: Boolean(r.pdf_sha256 && !audience && !r.pdf_name?.startsWith('agente-release-')) };
 }
 
 // The professional PDF, uploaded as base64 JSON (the app's state-changing requests are JSON) and stored in chunks.
 export async function uploadPdf(db, releaseId, body, now) {
   const r = await draftRelease(db, releaseId);
   expectDraft(r, body);
+  if (parse(r.scope_json).answers?.report_audience) throw new HttpError(409, 'generate_agente_pdf_from_release');
   const name = String(body.name ?? '').trim();
   if (!name || name.length > 120 || !/\.pdf$/i.test(name)) throw new HttpError(400, 'pdf_name_required');
+  if (name.startsWith('agente-release-')) throw new HttpError(400, 'generated_pdf_name_reserved');
   let bytes;
   try { bytes = Uint8Array.from(atob(String(body.data_base64 ?? '')), (c) => c.charCodeAt(0)); } catch { throw new HttpError(400, 'invalid_pdf'); }
   if (!bytes.length || bytes.length > PDF_MAX_BYTES) throw new HttpError(413, 'pdf_too_large');
   if (String.fromCharCode(...bytes.slice(0, 5)) !== '%PDF-') throw new HttpError(400, 'not_a_pdf');
+  return storePdf(db, r, bytes, name, now);
+}
+
+export async function generateReleasePdf(db, releaseId, body, now) {
+  const r = await draftRelease(db, releaseId);
+  expectDraft(r, body);
+  const content = parse(r.content_json);
+  const scope = parse(r.scope_json);
+  const check = validateRelease(content, { final: true, audience: scope.answers?.report_audience });
+  if (check.error) return { saved: false, problems: check.problems };
+  const name = await agenteReportName(r.scope_json, r.content_json);
+  const bytes = await renderAgenteReport({ scope, content, releaseId, date: new Date(r.created_at * 1000).toISOString().slice(0, 10) });
+  if (bytes.length > PDF_MAX_BYTES) throw new HttpError(413, 'pdf_too_large');
+  return storePdf(db, r, bytes, name, now);
+}
+
+async function storePdf(db, r, bytes, name, now) {
+  const releaseId = r.id;
   const sha = await bytesSha256(bytes);
   const chunks = [];
   for (let i = 0; i < bytes.length; i += PDF_CHUNK) chunks.push(bytes.slice(i, i + PDF_CHUNK));
@@ -295,10 +328,15 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
   if (r.status === 'issued') return { delivered: true, already: true, release: releaseView(r, { content: false }) };
   const { order, request } = await orderContext(db, r.order_id);
   const content = parse(r.content_json);
-  const check = validateRelease(content, { final: true });
+  const audience = parse(r.scope_json).answers?.report_audience;
+  const check = validateRelease(content, { final: true, audience });
   if (check.error) return { delivered: false, problems: check.problems };
   const contentSha = await sha256Hex(r.content_json);
   if (!r.pdf_sha256) throw new HttpError(409, 'release_pdf_missing');
+  const generated = r.pdf_name?.startsWith('agente-release-');
+  if ((audience && !generated) || (generated && r.pdf_name !== await agenteReportName(r.scope_json, r.content_json))) {
+    throw new HttpError(409, 'generated_pdf_stale');
+  }
   const pdf = await releasePdf(db, r.id);
   if (!pdf || pdf.length !== r.pdf_bytes || (await bytesSha256(pdf)) !== r.pdf_sha256) throw new HttpError(409, 'release_pdf_missing');
   if (body?.content_sha256 !== contentSha || body?.pdf_sha256 !== r.pdf_sha256) throw Object.assign(new HttpError(409, 'release_changed'), { body: { content_sha256: contentSha, pdf_sha256: r.pdf_sha256 } });
@@ -308,7 +346,7 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
   if (!right || right.status === 'revoked') throw new HttpError(409, 'planner_right_missing');
   if (r.source === 'diagnostic_order' && !['awaiting_report', 'in_progress'].includes(order.status)) throw new HttpError(409, 'order_not_open');
   if (r.source === 'migration' && order.status !== 'delivered') throw new HttpError(409, 'order_not_delivered');
-  const note = String(body?.delivery_note ?? '').trim();
+  const note = String(body?.delivery_note ?? '').trim() || (generated ? 'PDF and populated Planner made available in the private case.' : '');
   if (!note || note.length > 2000) throw new HttpError(400, 'delivery_note_required');
   const owner = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(order.account_id).first();
   const pilotExists = await db.prepare("SELECT 1 FROM planner_items WHERE case_id = ? AND kind = 'pilot' AND deleted_at IS NULL").bind(r.case_id).first();

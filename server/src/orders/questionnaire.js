@@ -132,6 +132,15 @@ export function validateAnswers(service, raw, { final = false, fields = QUESTION
       if (tasks.some((t) => t.length > LIMITS.paragraph)) problems.push({ field: f.id, problem: 'too_long' });
       else if (tasks.length) answers[f.id] = tasks;
       else if (final && f.required) problems.push({ field: f.id, problem: 'required' });
+    } else if (f.kind === 'media_links') {
+      const links = typeof v === 'string' ? [...new Set(v.split(/\r?\n/).map((line) => line.trim()).filter(Boolean))] : null;
+      if (!links || links.length > 8 || v.length > LIMITS.paragraph || links.some((link) => {
+        try {
+          const url = new URL(link);
+          return url.protocol !== 'https:' || !!url.username || !!url.password || /\s/.test(link);
+        } catch { return true; }
+      })) problems.push({ field: f.id, problem: 'up_to_eight_https_links' });
+      else if (links.length) answers[f.id] = links.join('\n');
     } else {
       const text = String(v).trim();
       const limit = LIMITS[f.kind] ?? LIMITS.paragraph;
@@ -162,6 +171,14 @@ const P = (id, label, section, hint, required = true) => ({ id, label, section, 
 const sharedSections = new Set(SHARED_FIELDS.map(f => f.id));
 const INTAKE_EXTRA = {
   'humanoid-adoption-assessment': [
+    { id: 'report_audience', label: 'Who will use the report?', section: 'Report audience', kind: 'select', required: false,
+      options: [['executive', 'CEO or business decision-maker'], ['technical', 'Engineering or operations specialist'], ['mixed', 'Mixed audience']],
+      hint: 'Business readers get the decision, investment and impact up front. Technical readers get operating conditions, dependencies and tests up front.' },
+    { id: 'site_photos', label: 'Private links to process photos', section: 'Photos and video', kind: 'media_links', required: false,
+      hint: 'One authorised HTTPS link per line. Include a wide view of the workstation, approaches and surrounding equipment, plus close-ups of the item, fixture or bottleneck.' },
+    { id: 'site_videos', label: 'Private links to videos of the work', section: 'Photos and video', kind: 'media_links', required: false,
+      hint: 'Show one complete normal cycle and, when possible, one common exception or recovery. Keep recordings short and share access only with authorised reviewers.' },
+    P('visual_evidence_notes', 'What should we look for in the recordings?', 'Photos and video', 'Name the task, capture date and condition. Include timestamps for important events. Say what cannot be recorded or shared.', false),
     P('rules_and_exceptions', 'Operating rules, quality acceptance and exceptions', 'Context and evidence', 'How do you decide a task is done correctly? What rules and unusual cases must be respected?'),
     P('context_sources', 'Where the process knowledge comes from, who maintains it and when it was checked', 'Context and evidence', 'Describe documents, measurements or experience; role only for the owner. Estimates and gaps are useful.'),
     P('process_evidence', 'Videos, photos, layout or process documents available', 'Context and evidence', 'Describe what exists, what needs permission and what is missing. A recording should show real work and relevant exceptions. You can state that no recording is available.'),

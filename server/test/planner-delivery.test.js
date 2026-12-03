@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, signIn, sendWebhook, operatorSignIn, T0 } from './helpers.js';
 import { FIXTURES, RELEASE_CONTENT, ownerWithCase, getCase, write, purchaseDiagnostic, syntheticPdf, toBase64, sha256 } from './planner-fixtures.js';
+import { PDFDocument } from 'pdf-lib';
+import { caseContext, checkDraft } from '../src/planner/assistant/context.js';
 
 const ops = (ctx, op, method, path, body) => ctx.call(method, path, { token: op, body });
 async function draftRelease(ctx, op, orderId, content = RELEASE_CONTENT) {
@@ -16,7 +18,10 @@ async function draftRelease(ctx, op, orderId, content = RELEASE_CONTENT) {
   return { ...rel, ...(await saved.json()) };
 }
 async function attachPdf(ctx, op, rel, bytes = syntheticPdf()) {
-  const r = await ops(ctx, op, 'POST', `/v1/ops/planner/releases/${rel.id}/pdf`, { draft_revision: rel.draft_revision, name: 'diagnostic-example.pdf', data_base64: toBase64(bytes) });
+  const generated = Boolean(rel.scope?.answers?.report_audience);
+  const r = await ops(ctx, op, 'POST', `/v1/ops/planner/releases/${rel.id}/${generated ? 'generate-pdf' : 'pdf'}`, generated
+    ? { draft_revision: rel.draft_revision }
+    : { draft_revision: rel.draft_revision, name: 'diagnostic-example.pdf', data_base64: toBase64(bytes) });
   assert.equal(r.status, 200, await r.clone().text());
   const b = await r.json();
   return { ...rel, draft_revision: b.draft_revision, pdf: b.pdf, bytes };
@@ -31,6 +36,46 @@ async function purchased(email = 'buyer@example.com', fixture = FIXTURES.agricul
   const { orderId, requestId } = await purchaseDiagnostic(ctx, o, op, { sendWebhook, T0 });
   return { ctx, o, op, orderId, requestId };
 }
+
+test('AGENTE freezes authorised photos, video and audience in scope and generates the report from that release', async () => {
+  const ctx = await setup();
+  const o = await ownerWithCase(ctx, 'agente-buyer@example.com', FIXTURES.agriculture);
+  const op = (await operatorSignIn(ctx)).session;
+  const photo = 'https://files.example.org/private-photo?access=case-review';
+  const video = 'https://files.example.org/private-cycle';
+  assert.equal((await write(ctx, o, '', { context: { site_photos: 'javascript:example' } })).status, 422);
+  const input = { report_audience: 'executive', site_photos: photo, site_videos: video, visual_evidence_notes: 'At 0:30 the operator repositions the empty crate.' };
+  assert.equal((await write(ctx, o, '', { context: input })).status, 200);
+  const current = (await getCase(ctx, o)).body;
+  assert.ok(!JSON.stringify(caseContext(current, { section: 'context' })).includes(photo));
+  assert.equal(checkDraft(current, { target: 'context', fields: { site_photos: photo } }), null);
+  const { orderId } = await purchaseDiagnostic(ctx, o, op, { sendWebhook, T0 });
+  assert.ok(ctx.mailer.outbox.every((m) => !m.text.includes(photo) && !m.text.includes(video)));
+  o.revision = (await getCase(ctx, o)).body.case.revision;
+  assert.equal((await write(ctx, o, '', { context: { report_audience: 'technical', site_photos: null } })).status, 200);
+  let release = await draftRelease(ctx, op, orderId);
+  assert.equal(release.scope.answers.report_audience, 'executive');
+  assert.equal(release.scope.answers.site_photos, photo);
+  assert.ok(release.problems.some((p) => p.field === 'business_summary'));
+  const url = `/v1/ops/planner/releases/${release.id}`;
+  assert.equal((await ops(ctx, op, 'POST', url + '/generate-pdf', { draft_revision: release.draft_revision })).status, 422);
+  assert.equal((await ops(ctx, op, 'POST', url + '/pdf', { draft_revision: release.draft_revision, name: 'other.pdf', data_base64: toBase64(syntheticPdf()) })).status, 409);
+  const content = {
+    ...RELEASE_CONTENT,
+    business_summary: 'First measure the lost time and fix the current handoff.',
+    visual_findings: 'The submitted clip illustrates a handoff. Its duration does not establish a typical cycle time.',
+    alternatives: RELEASE_CONTENT.alternatives.map((option) => ({ ...option, responsibility: 'Plant operations and supplier' })),
+  };
+  const saved = await (await ops(ctx, op, 'POST', url, { draft_revision: release.draft_revision, content })).json();
+  release = await attachPdf(ctx, op, { ...release, ...saved });
+  const pdfResponse = await ops(ctx, op, 'GET', url + '/pdf');
+  const bytes = new Uint8Array(await pdfResponse.arrayBuffer());
+  assert.match(release.pdf.name, /^agente-release-[a-f0-9]{64}\.pdf$/);
+  assert.equal(await sha256(bytes), release.pdf.sha256);
+  assert.ok((await PDFDocument.load(bytes)).getPageCount() >= 1);
+  assert.equal((await deliver(ctx, op, release, { delivery_note: '' })).status, 200);
+  assert.ok((await getCase(ctx, o)).body.items.some((i) => i.kind === 'option' && i.data.responsibility === 'Plant operations and supplier'));
+});
 
 test('an operator delivers the PDF and the populated Planner together; the buyer manages the plan without a subscription', async () => {
   const { ctx, o, op, orderId } = await purchased();
@@ -64,7 +109,7 @@ test('an operator delivers the PDF and the populated Planner together; the buyer
   r = await deliver(ctx, op, rel, { content_sha256: 'f'.repeat(64) });
   assert.equal(r.status, 409);
   assert.equal((await r.json()).error, 'release_changed');
-  assert.equal((await deliver(ctx, op, rel, { delivery_note: '' })).status, 400);
+  assert.equal((await deliver(ctx, op, rel, { delivery_note: 'x'.repeat(2001) })).status, 400);
   r = await deliver(ctx, op, rel);
   assert.equal(r.status, 200, await r.clone().text());
   assert.equal((await r.json()).already, false);
@@ -265,6 +310,10 @@ test('a draft changed between the checks and the delivery transaction leaves eve
   // A clean retry on the current draft succeeds, and the intentionally paused case stays paused.
   const view = await (await ops(ctx, op, 'GET', `/v1/ops/planner/orders/${orderId}`)).json();
   rel = { ...rel, draft_revision: view.release.draft_revision, content_sha256: view.check.content_sha256 };
+  const stalePdf = await deliver(ctx, op, rel);
+  assert.equal(stalePdf.status, 409);
+  assert.equal((await stalePdf.json()).error, 'generated_pdf_stale');
+  rel = await attachPdf(ctx, op, rel);
   const ok = await deliver(ctx, op, rel);
   assert.equal(ok.status, 200, await ok.clone().text());
   const done = (await getCase(ctx, o)).body;
