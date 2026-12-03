@@ -7,6 +7,12 @@
   "engines": {
     "node": ">=22.5"
   },
+  "imports": {
+    "#agente-report-fonts": {
+      "node": "./src/planner/report-fonts.node.js",
+      "default": "./src/planner/report-fonts.worker.js"
+    }
+  },
   "scripts": {
     "test": "node --no-warnings --test --test-reporter=spec test/*.test.js"
   },

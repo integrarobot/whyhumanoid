@@ -1,6 +1,6 @@
 import { LineCapStyle, PDFDocument, PDFName, PDFString, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
-import fontData from './report-fonts.json' with { type: 'json' };
+import fontData from '#agente-report-fonts';
 import { AGENTE_ICONS, AGENTE_LINK, AGENTE_STEPS, AGENTE_URL } from './agente-method.js';
 
 const WIDTH = 595.28;
