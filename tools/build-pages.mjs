@@ -47,7 +47,7 @@ import { CATEGORIES, CATEGORIES_BY_ID, SERVICES, SUBSCRIPTION } from '../server/
 import { hostKey, urlKey } from '../server/src/import/identity.js';
 import { renderEvolutionSection } from './evolution-view.mjs';
 import { OFFERS_PATH, offersModel, offersPaths, readOffersAtlas, renderOfferPage, renderOffersIndex } from './offers-view.mjs';
-import { routeInputs, robotRoutes } from './robot-routes.mjs';
+import { marketplaceListingsByRobot, purchaseShortcutLabel, routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderPurchaseOptions, renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
@@ -500,14 +500,15 @@ const routesOf = (rb, model) => (rb.routes ??= robotRoutes({
 }, routeInputsCache ??= routeInputs(), { providerCompany: (id) => model.providerCompany.get(id) ?? null, companyByName: model.companyByName, known }));
 export const allRobotRoutes = (model = publicModel()) => model.robots.map((rb) => routesOf(rb, model));
 const routesHead = () => `<link rel="stylesheet" href="/assets/robot-routes.css?v=${assetVersion('assets/robot-routes.css')}">\n`;
-const marketplaceListings = (id) => (routeInputsCache ??= routeInputs()).links.links.filter((row) => row.role === 'marketplace' && row.robot_id === id);
-function robotHead(rb, m, summary, routes) {
+let listingsByRobot;
+const marketplaceListings = (id) => (listingsByRobot ??= marketplaceListingsByRobot((routeInputsCache ??= routeInputs()).links)).get(id) ?? [];
+function robotHead(rb, m, summary, routes, listings) {
   const p = rb.present;
   const by = m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab);
   const cls = classificationOf(rb);
   const text = `<p class="kicker">${cls ? `${esc(cls.label)} · listed in the Humanoids catalogue` : 'Humanoid robot'} · catalogue record ${rb.id}</p>${cls ? `\n<p class="note"><b>${esc(cls.label)}.</b> Its own record says so: ${cls.excerpts.map((e) => `${esc(e.field)}: “${esc(e.text)}”`).join('; ')}. It stays in the catalogue and at this address while its place in the workbook is reviewed; ${cls.kind === 'software' ? 'it is not counted as a humanoid robot' : 'it is not counted as a confirmed humanoid robot model'}.</p>` : ''}
 <h1 class="robot-title">${esc(robotDisplayName(rb.name))} <em>by ${by}</em></h1>
-<p class="lede">${esc(summary)}</p>${renderRouteHero(routes)}`;
+${listings.length ? `<p class="order"><a class="rt-btn rt-btn-strong purchase-shortcut" href="#where-to-buy">${purchaseShortcutLabel(listings)} <span aria-hidden="true">↓</span></a></p>\n` : ''}<p class="lede">${esc(summary)}</p>${renderRouteHero(routes)}`;
   if (!p?.image) return text;
   const im = p.image;
   return `<div class="robot-head"><div class="robot-head-text">${text}</div>
@@ -519,12 +520,13 @@ function robotPage(rb, model) {
   const r = rb.record, chk = rb.facet.chk, m = rb.maker;
   const summary = robotSummary(rb);
   const routes = routesOf(rb, model);
-  const purchases = renderPurchaseOptions(marketplaceListings(rb.id));
+  const listings = marketplaceListings(rb.id);
+  const purchases = renderPurchaseOptions(listings);
   const links = LINK_FIELDS.filter(([, f]) => /^https?:\/\//.test(r[f] ?? '')).map(([l, f]) => ext(r[f], `${l} ↗`));
   const sources = chk.urls.map((u) => `<li>${ext(u, u)}</li>`).join('');
   const body = `${crumbs([['/', 'Why Humanoid?'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
-${robotHead(rb, m, summary, routes)}
+${robotHead(rb, m, summary, routes, listings)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
 <section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Payload / carry claim (conditions unclassified)' : f === 'Power (hours)' ? 'Runtime claim (conditions unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
 ${renderVerificationProfile(rb, verificationView(rb), VERIFICATION_ARCHIVES)}

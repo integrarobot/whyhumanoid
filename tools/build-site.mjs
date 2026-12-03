@@ -35,7 +35,7 @@ import { componentsModel, renderComponentReviewSummary } from './components-view
 import { publicCases } from '../server/src/public/cases.js';
 import { renderEvolutionCarousel } from './evolution-view.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
-import { heroOrder, makerHeroLinks } from './robot-routes.mjs';
+import { heroOrder, makerHeroLinks, marketplaceListingsByRobot, purchaseShortcutLabel } from './robot-routes.mjs';
 import { homeTasks } from './other-robots-view.mjs';
 import { categoryIcon, taskIcon } from './icons.mjs';
 import { publication, humanoidSummary } from './publication.mjs';
@@ -533,6 +533,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   data.relations = pageRelations();
   // Addresses of the permanent robot and company pages (tools/build-pages.mjs), for links from the catalogue.
   data.pages = pageLinks();
+  data.purchaseShortcuts = Object.fromEntries([...marketplaceListingsByRobot()]
+    .filter(([id]) => data.pages.robots[id])
+    .map(([id, listings]) => [id, purchaseShortcutLabel(listings)]));
   // Reviewed display names, full-body images and maker order links, by catalogue id (tools/robot-presentation.json).
   data.present = Object.fromEntries(robotPresentation());
   // The dossier's order button comes from a reviewed maker row of Robot Commercial Links (tools/robot-routes.mjs), the

@@ -128,6 +128,16 @@ if (search) {
   expect(rows() === identifiedCount, 'clearing search does not restore every catalogue row');
 }
 
+// The homepage dossier links to the reviewed options on the robot's permanent page.
+for (const [id, label] of [[143, 'Where to buy'], [144, 'Where to buy'], [145, 'Where to buy'], [146, 'Request a quote'], [217, 'Request a quote'], [4, null]]) {
+  const row = document.querySelector(`#rows .row[data-id="${id}"]`);
+  expect(Boolean(row), `AgiBot robot ${id} is available in the catalogue`);
+  row?.click();
+  const shortcut = document.querySelector('#dossier .d-purchase-shortcut');
+  expect((shortcut?.textContent.trim() ?? null) === label, `robot ${id}: expected the appropriate buying shortcut`);
+  if (label) expect(shortcut?.getAttribute('href') === `${pageData.pages.robots[id]}#where-to-buy`, `robot ${id}: dossier opens its exact offers`);
+}
+
 // Database section (open access, 16 Nov 2026): 13 categories with their own URLs, every row, detail, search.
 const dbIndex = pageData.database;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

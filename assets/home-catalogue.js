@@ -299,12 +299,15 @@
       .filter(([, u]) => /^https?:\/\//.test(u)).map(([l, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${l} ↗</a>`).join('');
     const src = m.chk.urls.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span>${esc(host(u))}</span><b>↗</b></a>`).join('');
     const buyer = F(m, 'Buyer checks');
+    const robotPage = PAGES.robots?.[m.id];
+    const purchaseLabel = DATA.purchaseShortcuts?.[m.id];
     const cty = m.c.length ? m.c.join(' / ') : 'No country given';
     d.innerHTML = `
       <div class="d-top">
         <div class="d-bar"><span class="lbl">${esc(m.lab)} · ${esc(cty)}</span><button class="d-close" type="button" id="d-close">Close</button></div>
         <h2 class="d-title">${esc(m.name)} <em>by ${PAGES.makers && PAGES.makers[m.id] ? `<a href="${esc(PAGES.makers[m.id])}">${esc(m.lab)}</a>` : esc(m.lab)}</em></h2>
         ${PAGES.robots && PAGES.robots[m.id] ? `<p class="d-perm"><a href="${esc(PAGES.robots[m.id])}">Permanent page for this robot</a>${PAGES.makers && PAGES.makers[m.id] ? ` · <a href="${esc(PAGES.makers[m.id])}">${esc(m.lab)} company page</a>` : ''}</p>` : ''}
+        ${robotPage && purchaseLabel ? `<p class="d-order"><a class="d-order-btn d-purchase-shortcut" href="${esc(robotPage)}#where-to-buy">${esc(purchaseLabel)}</a></p>` : ''}
         <div class="tags">${tagFor(m)}</div>
         ${presentHtml(m)}
       </div>

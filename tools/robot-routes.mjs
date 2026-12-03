@@ -118,6 +118,18 @@ export function routeCoverage(all) {
   return c;
 }
 
+export function marketplaceListingsByRobot(snapshot = read('data/robots/commercial-links.json')) {
+  const listings = new Map();
+  for (const row of snapshot.links) {
+    if (row.role !== 'marketplace') continue;
+    if (!listings.has(row.robot_id)) listings.set(row.robot_id, []);
+    listings.get(row.robot_id).push(row);
+  }
+  return listings;
+}
+
+export const purchaseShortcutLabel = (listings) => listings.some((row) => row.action === 'buy') ? 'Where to buy' : 'Request a quote';
+
 // The head button of a robot (robot page and homepage dossier): the first reviewed maker row whose action is a
 // purchase, reservation, quote, sales or programme action. Never for a model the record does not identify.
 export function makerHeroLinks(links = read('data/robots/commercial-links.json')) {
