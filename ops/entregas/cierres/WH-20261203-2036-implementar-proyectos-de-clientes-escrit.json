@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261203-2036-implementar-proyectos-de-clientes-escrit",
+  "tarea": "Implementar proyectos de clientes, escritura delegada y fotos/vídeos en el Planner; comprobar hasta solicitar el informe.",
+  "origen": "Javier",
+  "fecha": "2026-12-03T20:36:56+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Candidato local c73843e1f integrado con main f97695c; cliente e integrador separados.",
+    "API y MCP de escritura por caso con permisos explícitos, lotes atómicos y reintentos sin duplicados.",
+    "Originales de foto y vídeo privados, integridad verificada y solicitud del informe con referencias congeladas.",
+    "Guías y explicación de privacidad actualizadas; candidato de visión no incluido."
+  ],
+  "urls": [],
+  "despliegue": [
+    "No hay PR, migración remota o activación. GitHub rechaza subir la rama porque la credencial OAuth no tiene workflow y el cambio incluye .github/workflows/import-workbook.yml."
+  ],
+  "verificaciones": [
+    "509 pruebas de servidor y 917 de regresión del Planner correctas.",
+    "16 comprobaciones del recorrido en navegador con PNG y WebM generados, persistencia, bytes idénticos, móvil, permisos y solicitud del informe.",
+    "Cliente MCP oficial: escritura, adjuntos, solicitud, aislamiento, revocación, conflicto y reintentos. Sin datos reales, correos reales, cargos o llamadas a modelos.",
+    "App, guardia pública, CSP y paquetes de Worker comprobados. No se afirma una sesión real de ChatGPT o Claude."
+  ],
+  "pendientes": [
+    "Autorización para añadir workflow a la credencial de GitHub, solicitada mediante pregunta pendiente.",
+    "Subir rama y PR, CI, despliegue de TEST, migración schema-0013 aditiva, prueba remota y publicación/verificación en producción."
+  ],
+  "siguiente_accion": "Javier responde a la autorización de workflow; Codex continúa sin repetir la publicación ni ampliar permisos antes de esa respuesta."
+}
