@@ -1518,6 +1518,7 @@ function plannerPage() {
 <h1>Deployment Planner</h1>
 <p class="lede">Plan a robot deployment for your company in one private place: the work, the requirements, the options and costs, the actions and the first pilot, kept up to date by your team.</p>
 <section><h2>Start free</h2><p>Sign in and create a case for any project, in any sector, whether or not you already use robots. Describe the operating context, the tasks you are considering (what is done today, what counts as an accepted result, how often and how much it varies) and the requirements, with their source, evidence and what is still unknown. Unknown values are fine: they limit a conclusion, never the use of the tool. You can write in English or Spanish.</p></section>
+<section><h2>With the premium subscription</h2><p>An active <a href="/subscribe/">subscription</a>, ${esc(price())}, opens plan management for your own cases: actions, milestones, options, economic scenarios, pilot, decisions, exports and read-only agent grants. You build and maintain the plan. Professional diagnosis and a report are separate services.</p></section>
 <section><h2>With the Robot integration diagnostic</h2><p>The case is also the information the <a href="/deployments/#report-humanoid-adoption-assessment">Robot integration diagnostic</a> starts from, with no second form. We review whether it is sufficient before any payment, and the approved scope is fixed when you pay. Delivery is a private PDF report together with your private Planner, populated from the same professional release: priorities and rationale, alternatives with their sources, provider options, required preparation, economics based on your inputs, and a first pilot proposal. ${esc(BEFORE_PAYMENT)} No data subscription is needed.</p></section>
 <section><h2>What you manage</h2><ul>
 <li>Actions and milestones, with a responsible role, due dates, status and priority, in list, board and timeline views; filter what is late or blocked.</li>
@@ -1531,7 +1532,7 @@ function plannerPage() {
 <p class="cta"><a href="/app/#planner">Open the Deployment Planner →</a></p>
 <p class="meta">Questions: <a href="/contact/">contact us</a>.</p>
 </article>`;
-  return page({ title: 'Deployment Planner · Why Humanoid?', description: 'A private workspace to plan a robot deployment: tasks, requirements, options and costs, actions and the first pilot. Free to start; populated by the Robot integration diagnostic.', path: '/deployment-planner/', body, section: 'deployments' });
+  return page({ title: 'Deployment Planner · Why Humanoid?', description: 'A private workspace to plan a robot deployment: tasks, requirements, options and costs, actions and the first pilot. Free to start; full planning with a subscription or a delivered Robot integration diagnostic.', path: '/deployment-planner/', body, section: 'deployments' });
 }
 
 function contactPage() {
