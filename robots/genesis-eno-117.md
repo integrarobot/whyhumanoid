@@ -6,6 +6,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 
 ## Specifications
 
+- **Unveiled**: 2026-06-16 (Eno public unveiling)
 - **Platform and mobility**: General-purpose robot; mechanical specifications pending
 - **Degrees of freedom and grippers**: Dexterous hand mapped 1:1:1 to a data-collection glove and the human hand; DoF not disclosed
 - **Autonomy and supervision**: GENE brain; validate capabilities per task and configuration

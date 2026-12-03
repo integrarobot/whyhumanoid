@@ -16,7 +16,7 @@ Alpha edition; specifications (height, weight, runtime) not published on officia
 - **Runtime (hours)**: 1.5
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024
+- **Unveiled**: 2025-02 (Full-body Protoclone public introduction)
 - **Platform and mobility**: Bipedal musculoskeletal android; Myofiber artificial muscles on anatomically accurate skeleton; water-powered (hydraulic) + electricity
 - **Sensors and compute**: Edge GPU on board (company); sensors not published
 - **Software**: Natural-language interaction with LLMs ("walking, talking computer", company)

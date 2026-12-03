@@ -16,7 +16,7 @@ Base G1 does not support secondary development; arm load varies greatly with pos
 - **Runtime (hours)**: ~2
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024-05-13 (G1 introduction)
+- **Unveiled**: 2024-05-13 (G1 public unveiling)
 - **Platform and mobility**: Bipedal humanoid; foldable (690×450×300 mm folded)
 - **Degrees of freedom and grippers**: 23 total (6 per leg, 1 waist, 5 per arm); EDU 23-43 with optional Dex3-1 three-finger hand (7 DoF) and extra waist/wrist DoF
 - **Sensors and compute**: Depth camera + 3D LiDAR; 8-core CPU; EDU optional high-compute module (e.g. Orin)

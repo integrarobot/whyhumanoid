@@ -16,7 +16,7 @@ Confirm specifications, payload, runtime, safety and support; figures not indepe
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Q1 2026 (official platform launch date claimed by company; deliveries unverified)
+- **Unveiled**: 2025 (A.D.A.M. public introduction)
 - **Platform and mobility**: Full-body humanoid for developers
 - **Degrees of freedom and grippers**: &gt;25 DoF; claimed peak torque 360 N·m
 - **Software**: Open SDK; local control; reinforcement learning and sim-to-real

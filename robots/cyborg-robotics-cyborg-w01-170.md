@@ -16,7 +16,7 @@ Product page not reviewed; specifications not verified. Company also sells the C
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-11-14 (CYBORG-W01 unveiling at China Hi-Tech Fair)
 - **Platform and mobility**: Wheeled humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

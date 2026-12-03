@@ -120,3 +120,10 @@
 .evo-timer i{display:block;height:100%;width:0;background:var(--amber)}
 @media (prefers-reduced-motion:reduce){.evo .eb,.evo .ep,.evo .ev{transition:none}}
 @media (forced-colors:active){.evo .eb,.evo .ep,.evo .es{forced-color-adjust:none}}
+
+/* Undated humanoids reconcile the catalogue total without receiving a year or joining replay. */
+.evo-und .eb.unknown{background:var(--bone-3,#92918b)}
+@container (max-width:760px){.evo-type-columns .evo-cl span.sparse{visibility:hidden}}
+
+.evo-recent{display:none}
+@container (max-width:480px){.evo-type-columns .evo-cols .ev{visibility:hidden}.evo-type-columns .evo-cl span:last-child{text-align:right}.evo-recent{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;color:var(--bone-2);margin-top:7px}.evo-recent b{color:var(--bone)}}

@@ -16,7 +16,7 @@ inherited mass/battery need a specification sheet
 - **Runtime (hours)**: 1.5-2 walking / 4 standing
 - **Walking speed (km/h)**: 1.8
 - **Running speed (km/h)**: 4.3
-- **Unveiled**: 2024
+- **Unveiled**: 2024-08 (T1 debut at World Robot Conference 2024)
 - **Platform and mobility**: Bipedal humanoid for development
 - **Degrees of freedom and grippers**: 23 DoF: head 2; arms 4×2; waist 1; legs 6×2
 - **Sensors and compute**: Depth camera, microphone array and speaker in head

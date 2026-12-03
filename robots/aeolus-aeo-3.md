@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2023-01 (aeo dual-arm humanoid debut at CES 2023, per Robotics 24/7 linked on company site)
+- **Unveiled**: 2023-01 (aeo dual-arm introduction at CES 2023)
 - **Platform and mobility**: Wheeled dual-arm service humanoid; rides elevators autonomously
 - **Software**: Not found
 - **Voice**: Not disclosed

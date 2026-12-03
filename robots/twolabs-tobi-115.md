@@ -10,6 +10,7 @@ Official site describes RL environments, evaluations and training datasets for A
 
 ## Specifications
 
+- **Unveiled**: 2026 (Tobi public design announcement)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 
 ## Company

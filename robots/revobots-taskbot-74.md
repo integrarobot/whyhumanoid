@@ -16,7 +16,7 @@ Site lists dimension ranges (100-138 / 50-70 / 168-200 cm) without labels; forwa
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2025-03 (TASKBOT unveiling at MWC 2025)
 - **Platform and mobility**: Task-adaptive, custom 3D-printed TASKBOT platform; TASKBOT SCOUT autonomous mobile robot (patrol, inspection)
 - **Sensors and compute**: 360° orbital vision
 - **Software**: Agentic hierarchical AI; REVO-PILOT; remote human-in-the-loop training

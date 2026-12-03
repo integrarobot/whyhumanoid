@@ -16,7 +16,7 @@ DoF count inconsistent on the page (20/24/26). Research platform, not a finished
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 5.4 (1.5 m/s operating speed, wheeled)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2024-03 (RB-Y1 first public unveiling)
 - **Platform and mobility**: Wheeled mobile dual-arm humanoid with 6-DoF leg/torso; 600×690×1,400 mm
 - **Degrees of freedom and grippers**: 20 (A) / 26 (M): arms 7×2, leg 6, head 2, wheels 1×2 or 1×4; page text elsewhere says 24
 - **Sensors and compute**: Not disclosed

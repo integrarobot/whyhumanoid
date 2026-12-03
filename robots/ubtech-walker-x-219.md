@@ -16,7 +16,7 @@ Compare the 1.5 kg extended-arm specification only with matching conditions. Pro
 - **Runtime (hours)**: 2 under combined working conditions (OEM)
 - **Walking speed (km/h)**: 3 maximum (OEM)
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified in reviewed OEM product page
+- **Unveiled**: 2021-07 (Walker X public introduction)
 - **Platform and mobility**: Bipedal service humanoid; OEM household-appliance manipulation, navigation and interaction demonstrations
 - **Degrees of freedom and grippers**: 41 DoF: legs 6x2; arms 7x2; hands 6x2; neck 3 (OEM)
 - **Sensors and compute**: Four-eye vision and dual RGB-D sensors; Intel i7-8665U x2; NVIDIA GT1030, 384 cores (OEM)

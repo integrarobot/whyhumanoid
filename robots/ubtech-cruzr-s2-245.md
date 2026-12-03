@@ -10,6 +10,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Unveiled**: 2025 (Cruzr S2 unveiling at WRC 2025)
 - **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 

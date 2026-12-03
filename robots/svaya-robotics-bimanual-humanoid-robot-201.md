@@ -16,7 +16,7 @@ Specifications from official product page; not independently tested
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2024 (Dual-arm robotic platform public introduction)
 - **Platform and mobility**: Bimanual humanoid on omnidirectional mobile base
 - **Degrees of freedom and grippers**: 17 actuators; arms 7 DoF each
 - **Sensors and compute**: Not verified

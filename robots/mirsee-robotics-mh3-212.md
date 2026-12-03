@@ -16,7 +16,7 @@ Inherently stable design with power-off brakes (company). Payload not quantified
 - **Runtime (hours)**: 10
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Humanoid upper body on mobile base ("highest payload mobile base", company)
 - **Degrees of freedom and grippers**: 31
 - **Sensors and compute**: Not verified

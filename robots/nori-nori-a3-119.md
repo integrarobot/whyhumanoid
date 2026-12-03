@@ -12,6 +12,7 @@ Price and date are manufacturer offers; delivery and performance unverified
 
 - **Payload or carry (kg)**: 1.5 per arm
 - **Runtime (hours)**: 6–8
+- **Unveiled**: 2026-08 (Nori A3 public launch)
 - **Platform and mobility**: Bimanual platform; base/form unconfirmed
 - **Degrees of freedom and grippers**: 7+1 DoF per arm (including end effector)
 - **Sensors and compute**: 4 RGB cameras, 720p/30 fps; 12 m LiDAR; audio

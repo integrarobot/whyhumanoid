@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2025 (PHYBOT M1 public introduction)
 - **Platform and mobility**: Bipedal humanoid; PHYBOT M1.
 - **Software**: Not found
 - **Voice**: Not disclosed

@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Launched 2026-05-26 (LimX news)
+- **Unveiled**: 2026-05 (Luna launch)
 - **Platform and mobility**: Full-size bipedal interactive humanoid
 - **Degrees of freedom and grippers**: 27
 - **Sensors and compute**: Not disclosed

@@ -16,7 +16,7 @@ confirm cloud connectivity and privacy
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2021
+- **Unveiled**: 2021-12-01 (Ameca public unveiling)
 - **Platform and mobility**: Social humanoid; locomotion not established by the available evidence
 - **Degrees of freedom and grippers**: 61 actuated movements: head/face 27; upper body 34
 - **Sensors and compute**: Two 8 MP cameras; spatial microphones; integrated PC

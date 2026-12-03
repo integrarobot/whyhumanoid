@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 8
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2025-05 (K2 "Bumblebee" debut at ICRA 2025, company release)
+- **Unveiled**: 2024-10 (Forerunner K2 debut at GITEX GLOBAL 2024)
 - **Platform and mobility**: Bipedal or wheeled; Bipedal humanoid (Basic / Bipedal Development versions); Wheeled Development version on intelligent wheeled chassis (135 kg)
 - **Degrees of freedom and grippers**: 52 (Development versions): 6 per leg, 7 per arm, 11-DoF tactile dexterous hand each; Basic version 30 DoF without dexterous hands
 - **Sensors and compute**: Pure vision system, auditory sensor, flexible tactile sensors (25 contact points per finger), 6-axis F/T sensor per wrist, inertial sensors; 100 TOPS GPU (Development versions); &gt;80 integrated sensors (company release)

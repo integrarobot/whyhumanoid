@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: 2025-07-17 (Walker S2 announcement, UBTECH on X)
+- **Unveiled**: 2025-07-17 (Walker S2 unveiling)
 - **Platform and mobility**: Industrial bipedal humanoid; waist rotation ±162°, 125° pitch for stoop lifting
 - **Degrees of freedom and grippers**: Not verified (specification table not in page text)
 - **Sensors and compute**: Pure-RGB binocular stereo vision in the head (in-house deep-learning depth estimation)

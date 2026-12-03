@@ -16,7 +16,7 @@ Training and testing at an ASUS group EMS station, not production. 99.5% within 
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not released; programme started early 2026; customer pilots planned 2027; market availability targeted 2H 2028
+- **Unveiled**: 2026 (Gallop public prototype introduction)
 - **Platform and mobility**: Fixed base with two arms today; wheeled version announced as next
 - **Degrees of freedom and grippers**: Two arms with dexterous hands built in-house, with a sense of touch; DoF not disclosed
 - **Sensors and compute**: Single onboard NVIDIA Jetson AGX Thor; sensors not disclosed

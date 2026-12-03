@@ -16,7 +16,7 @@ Distinguish an application-development tool from household autonomy ready for an
 - **Runtime (hours)**: 3–3.5
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2026-01-27 (unveiling)
+- **Unveiled**: 2026-01-27 (Sprout unveiling)
 - **Platform and mobility**: Compact bipedal humanoid for development
 - **Degrees of freedom and grippers**: 29 DoF; arms 6; legs 5 per side; 1-DoF grippers
 - **Sensors and compute**: ZED 2i; 4 ToF sensors; IMU; Jetson AGX Orin 64 GB; 1 TB SSD

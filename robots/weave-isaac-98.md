@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024 (Isaac family public introduction)
 - **Platform and mobility**: Unknown; the record identifies Isaac without a generation. Isaac 1 uses a wheeled base; Isaac 0 is stationary. Resolve the model before assigning a mobility class.
 - **Software**: Not found
 - **Voice**: Not disclosed

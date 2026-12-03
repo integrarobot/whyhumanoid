@@ -16,7 +16,7 @@ Arm figure is listed by Unitree under arm joint torque but given in kg; confirm 
 - **Runtime (hours)**: ~1
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2025-07-25 (R1 launch, Reuters)
+- **Unveiled**: 2025-07-25 (R1 unveiling)
 - **Platform and mobility**: Lightweight bipedal humanoid
 - **Degrees of freedom and grippers**: 26 (R1): 6 per leg, 5 per arm, 2 waist, 2 head; 20 (R1 AIR); 26-40 (EDU, optional dexterous hand)
 - **Sensors and compute**: Binocular camera (R1, EDU); monocular (AIR); 8-core CPU; EDU optional Orin (40-100 TOPS)

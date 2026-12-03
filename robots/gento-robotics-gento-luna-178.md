@@ -16,7 +16,7 @@ Company also lists Gento Skye (wheeled lifting humanoid dev platform, 23 DoF), n
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2026 (Gento Luna public exhibition at WAIC 2026)
 - **Platform and mobility**: Wheeled foldable humanoid on omnidirectional chassis
 - **Degrees of freedom and grippers**: 26 excluding dexterous hands; 7-DoF force-controlled arms (615/680/750 mm reach)
 - **Sensors and compute**: Not verified

@@ -16,7 +16,7 @@ Current specifications leave payload and reach unconfirmed
 - **Runtime (hours)**: Full shift; hours unspecified
 - **Walking speed (km/h)**: 14.4 (wheeled maximum, corporate claim)
 - **Running speed (km/h)**: Not applicable (wheels)
-- **Unveiled**: 2025
+- **Unveiled**: 2025-07 (KR1 / Kinisi 01 public introduction)
 - **Platform and mobility**: Mobile manipulator with omnidirectional base
 - **Degrees of freedom and grippers**: Reach and payload pending in specification sheet
 - **Battery and charging**: Full-shift duration claimed; capacity and charging unspecified

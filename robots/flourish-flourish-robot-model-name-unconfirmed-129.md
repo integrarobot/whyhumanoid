@@ -14,6 +14,7 @@ Price does not prove delivery; confirm warranty, support, runtime and recurring 
 - **Weight (kg)**: 19.96
 - **Payload or carry (kg)**: 1.5
 - **Runtime (hours)**: 12
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Household robot; configuration unconfirmed
 - **Battery and charging**: 12 h claimed; conditions unpublished
 - **Autonomy and supervision**: AI features: 6 months cloud included, then optional USD 50/month or own GPU

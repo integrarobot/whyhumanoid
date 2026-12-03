@@ -16,7 +16,7 @@ Hyper-realistic expressive robot for interaction, not a manipulation/work robot.
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-08-18 (Elf-Xuan 2.0 public introduction)
 - **Platform and mobility**: Upper-body bionic humanoid (head and torso); no legs or mobile base stated
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

@@ -16,7 +16,7 @@ LG's CES releases call it a home robot; LG lists it among its humanoid robots in
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Unveiled at CES 2026 (Las Vegas, January 2026); no commercial launch date
+- **Unveiled**: 2026-01 (Original wheeled CLOiD public unveiling)
 - **Platform and mobility**: Head, torso with two arms, wheeled base with autonomous navigation; tilting torso adjusts height; no legs
 - **Degrees of freedom and grippers**: 7 DoF per arm (shoulder 3, elbow 1, wrist 3); five individually actuated fingers per hand; arm length about 87 cm
 - **Sensors and compute**: Head chipset; cameras and various sensors, not specified

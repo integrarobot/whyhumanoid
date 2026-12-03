@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024
+- **Unveiled**: 2023 (Forerunner K1 introduction)
 - **Platform and mobility**: Bipedal humanoid; Forerunner K1.
 - **Software**: Not found
 - **Voice**: Not disclosed

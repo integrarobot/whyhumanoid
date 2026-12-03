@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Up to 10 (maximum endurance, manufacturer)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2026-04-17 (A3 unveiling, AGIBOT 2026 Partner Conference)
+- **Unveiled**: 2026-04 (A3 unveiling)
 - **Platform and mobility**: Full-size bipedal humanoid for stage performance, entertainment, research and education
 - **Degrees of freedom and grippers**: Not disclosed
 - **Sensors and compute**: UWB positioning (&lt;±10 cm); dual 5G modules; other sensors not specified

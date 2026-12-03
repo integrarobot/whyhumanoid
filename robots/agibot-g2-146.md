@@ -16,7 +16,7 @@ Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF 
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: 2025-10-16 (G2 unveiling, company release)
+- **Unveiled**: 2025-10-16 (G2 unveiling)
 - **Platform and mobility**: Not verified (specification graphics not transcribed)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Force control for sub-millimetre precision assembly (company)

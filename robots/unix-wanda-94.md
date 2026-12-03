@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024-12 (Wanda family public introduction)
 - **Platform and mobility**: Wheeled dual-arm humanoid; Wanda, not the separate Martian bipedal robot.
 - **Software**: Not found
 - **Voice**: Not disclosed

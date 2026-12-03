@@ -16,7 +16,7 @@ IntBot also sells partner bodies from AgiBot and Unitree with its software: conf
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2025 (Nylo public appearance)
 - **Platform and mobility**: Full-sized social humanoid; stationary or mobile roaming
 - **Degrees of freedom and grippers**: Expressive LED face and hands (DoF not published)
 - **Software**: IntEngine real-time social intelligence platform (fuses sight, sound, spatial awareness)

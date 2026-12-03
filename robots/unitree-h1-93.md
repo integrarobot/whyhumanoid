@@ -16,7 +16,7 @@ Published 3.3 m/s; &gt;5 m/s is potential. H1-2's 21 kg peak / 7 kg rated payloa
 - **Runtime (hours)**: Not published in hours
 - **Walking speed (km/h)**: Not separately identified as walking
 - **Running speed (km/h)**: 11.88 movement; &gt;18 only claimed potential
-- **Unveiled**: 2023
+- **Unveiled**: 2023-08 (H1 introduction)
 - **Platform and mobility**: Bipedal humanoid
 - **Degrees of freedom and grippers**: 5 DoF per leg; 4 per arm; optional hands
 - **Sensors and compute**: 3D LiDAR + depth camera; standard Intel i5/i7

@@ -16,7 +16,7 @@ Knee linear actuators (planetary roller screw); confirm hand option
 - **Runtime (hours)**: ~8 (combined)
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-02-05 (Jingchu 1 public presentation)
 - **Platform and mobility**: Bipedal humanoid; planetary roller-screw linear actuators at knees; education and service
 - **Degrees of freedom and grippers**: 26 without hands
 - **Sensors and compute**: 6-core CPU, 32-core GPU, 67 TOPS

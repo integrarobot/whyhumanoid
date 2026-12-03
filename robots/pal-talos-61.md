@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 1.5 walking / 3 standby
 - **Walking speed (km/h)**: 3.6
 - **Running speed (km/h)**: Not published
-- **Unveiled**: 2017
+- **Unveiled**: 2017 (TALOS introduction)
 - **Platform and mobility**: Bipedal humanoid with torque control
 - **Degrees of freedom and grippers**: Configurable head and grippers
 - **Sensors and compute**: IMU, encoders, wrist/ankle force-torque sensing; joint torque sensors with exceptions

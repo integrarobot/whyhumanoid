@@ -16,7 +16,7 @@ Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer uniden
 - **Runtime (hours)**: 5
 - **Walking speed (km/h)**: 2.88
 - **Running speed (km/h)**: Not published
-- **Unveiled**: Not disclosed
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Mobile manipulation robot; claimed all-terrain locomotion
 - **Battery and charging**: 5 h claimed; load/task conditions pending
 - **Software**: Not found

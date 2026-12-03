@@ -5,7 +5,8 @@ import { JSDOM } from 'jsdom';
 import { publication } from './publication.mjs';
 import { publicCases, REVIEW_LABELS } from '../server/src/public/cases.js';
 import { publicText } from '../server/src/public/text.js';
-import { sourceStart } from '../server/src/public/status.js';
+import { currentStatus, sourceStart } from '../server/src/public/status.js';
+import { statusKey } from '../server/src/public/projection.js';
 import { textProblems } from './check-public-text.mjs';
 import { deploymentOperationCases } from './deployments-view.mjs';
 const root = new URL('../', import.meta.url);
@@ -53,6 +54,10 @@ test('homepage operation figures link to the exact public cases at the same cuto
   const cutoff = snapshot.slice(0, 10);
   const categories = [
     ['latest-operation-cases', cases.filter((c) => c.status.dated && c.status.key === 'op')],
+    ['manufacturer-declared-operation-cases', cases.filter((c) => {
+      const dated = c.public_records.filter((r) => sourceStart(r.publication_date) && sourceStart(r.publication_date) <= cutoff);
+      return dated.length && currentStatus(dated, (r) => statusKey(r.operational_status)).record.operational_status === 'vendor_claimed_operational';
+    })],
     ['highest-operation-cases', cases.filter((c) => c.public_records.some((r) => {
       const start = sourceStart(r.publication_date);
       return r.operational_status === 'operational' && start && start <= cutoff;
@@ -61,16 +66,22 @@ test('homepage operation figures link to the exact public cases at the same cuto
   const front = new JSDOM(home);
   const page = new JSDOM(read('deployments/index.html'));
   const card = front.window.document.querySelector('.deployment-operation');
+  const categoryCard = page.window.document.querySelector('.deployment-operation');
   assert.equal(card.querySelector('time').dateTime, cutoff);
   assert.equal(categories[0][1].length, release.manifest.deployments.status.op);
   for (const [id, members] of categories) {
     const ticket = card.querySelector(`a[href="/deployments/#${id}"]`);
     const section = page.window.document.getElementById(id).parentElement;
     assert.equal(Number(ticket.querySelector('strong').textContent.replaceAll(',', '')), members.length);
+    assert.equal(Number(categoryCard.querySelector(`a[href="/deployments/#${id}"] strong`).textContent.replaceAll(',', '')), members.length);
     assert.equal(section.querySelector('time').dateTime, cutoff);
     assert.deepEqual([...section.querySelectorAll('li > a')].map((a) => a.getAttribute('href')).sort(),
       members.map((c) => `/deployments/${c.slug}/`).sort());
   }
+  const declared = page.window.document.getElementById('manufacturer-declared-operation-cases').parentElement;
+  assert.match(declared.textContent, /not independent confirmation/);
+  assert.ok([...declared.querySelectorAll('li > .dim')].every((el) => el.textContent.startsWith('Manufacturer-declared operation')));
+  assert.ok([...declared.querySelectorAll('li > .dim a')].every((el) => /^https?:/.test(el.href)), 'each declaration keeps its source');
   front.window.close();
   page.window.close();
 });
@@ -88,8 +99,27 @@ test('operation metrics separate earlier operation from later announcements and 
   assert.equal(result.dated, 3);
   assert.deepEqual(result.latest.map((x) => x.deployment.id), ['latest']);
   assert.deepEqual(result.highest.map((x) => x.deployment.id), ['previous', 'latest']);
+  assert.deepEqual(result.vendor.map((x) => x.deployment.id), ['vendor']);
   assert.equal(result.highest[0].latest.key, 'ann');
   assert.equal(result.highest[0].evidence.publication_date, '2026-08');
+});
+
+test('manufacturer declarations follow the latest source, stay separate from operation and exclude undated or future claims', () => {
+  const records = [
+    ['vendor', 'vendor_claimed_operational', '2026-10-10'],
+    ['earlier', 'vendor_claimed_operational', '2026-09-01'], ['earlier', 'planned', '2026-10-10'],
+    ['later', 'operational', '2026-09-01'], ['later', 'vendor_claimed_operational', '2026-10-10'],
+    ['confirmed', 'vendor_claimed_operational', '2026-10-10'], ['confirmed', 'operational', '2026-10-10'],
+    ['unknown', 'vendor_claimed_operational', ''], ['invalid', 'vendor_claimed_operational', '2026-02-30'],
+    ['future', 'vendor_claimed_operational', '2026-10-16'],
+  ].map(([deployment_id, operational_status, publication_date], i) => ({
+    deployment_id, operational_status, publication_date, record_id: `fx_vendor_${i}`,
+  }));
+  const result = deploymentOperationCases(publicCases(records), '2026-10-15T00:00:00Z');
+  assert.deepEqual(result.latest.map((x) => x.deployment.id), ['confirmed']);
+  assert.deepEqual(result.vendor.map((x) => x.deployment.id), ['vendor', 'later']);
+  assert.deepEqual(result.highest.map((x) => x.deployment.id), ['later', 'confirmed']);
+  assert.ok(result.vendor.every((x) => !result.latest.some((y) => y.deployment.id === x.deployment.id)));
 });
 
 test('all evidence records remain under their case, with public fields only and distinct source wording', () => {

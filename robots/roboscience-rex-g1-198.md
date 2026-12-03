@@ -16,7 +16,7 @@ Specifications from official product page; not independently tested
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Launched 17 Aug (company)
+- **Unveiled**: 2026-08-17 (REX G1 public launch)
 - **Platform and mobility**: Wheeled humanoid: omnidirectional chassis, lifting torso; width 540 mm; working height 0.1-2.0 m
 - **Degrees of freedom and grippers**: 22: head/neck 2, arms 7×2, waist 2, lift 1, chassis 3
 - **Sensors and compute**: Not verified

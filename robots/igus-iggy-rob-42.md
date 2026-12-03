@@ -16,7 +16,7 @@ Separate claimed savings/ROI from measured results; request complete-system spec
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2025-04-16 (Iggy Rob public introduction)
 - **Platform and mobility**: Mobile manipulator with torso; ReBeLMove base
 - **Degrees of freedom and grippers**: Arms based on ReBeL cobots; total DoF unconfirmed
 - **Software**: Not found

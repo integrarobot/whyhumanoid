@@ -16,7 +16,7 @@ Weight and runtime listed as TBD by the company
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: 7.2 platform speed (2 m/s)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-09 (Alpha / current DXTR platform public demonstration)
 - **Platform and mobility**: Half-humanoid: dual-arm upper body on autonomous wheeled base; IP66 (torso)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

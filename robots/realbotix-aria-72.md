@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024 (Aria public presentation)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Realbotix Controller; AI vision; facial recognition
 - **Voice**: Not disclosed

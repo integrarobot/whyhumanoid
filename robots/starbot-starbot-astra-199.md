@@ -16,7 +16,7 @@ Page also lists StarBot Spark (compact, ~3 ft, 22 DoF, from $7,999); height valu
 - **Runtime (hours)**: 2-5
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: 10.8 (3 m/s top speed)
-- **Unveiled**: 2026-07 (released)
+- **Unveiled**: 2026 (Astra public product introduction)
 - **Platform and mobility**: Humanoid research platform
 - **Degrees of freedom and grippers**: 23
 - **Sensors and compute**: Not verified

@@ -13,6 +13,7 @@ Confirm reach and duration of 8 kg rating
 - **Height (cm)**: 175
 - **Weight (kg)**: 82
 - **Payload or carry (kg)**: 8
+- **Unveiled**: 2026 (P0 public prototype presentation)
 - **Platform and mobility**: Humanoid; industrial prototype configuration
 - **Degrees of freedom and grippers**: 32 DoF
 

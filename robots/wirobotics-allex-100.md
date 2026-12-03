@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2025-08-18 (ALLEX upper-body unveiling)
 - **Platform and mobility**: Torso or arms; ALLEX upper-body humanoid, currently without lower body. Wheeled expansion is a separate configuration.
 - **Software**: Not found
 - **Voice**: Not disclosed

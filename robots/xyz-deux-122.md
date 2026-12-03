@@ -13,6 +13,7 @@ Specify the system included in each price; 11 kg combined does not mean 11 per a
 - **Height (cm)**: 90–155 (adjustable)
 - **Weight (kg)**: 60
 - **Payload or carry (kg)**: 5.5 per arm / 11 combined
+- **Unveiled**: 2026-07-24 (DEUX public introduction)
 - **Platform and mobility**: Bimanual manipulator with omnidirectional base
 - **Degrees of freedom and grippers**: 32 DoF: arms 7×2; hands 7×2; lift 1; base 3
 - **Sensors and compute**: High-res dual camera + 220° ultra-wide lens (MIPI CSI-2); Meta Quest dual-hand teleoperation tracking

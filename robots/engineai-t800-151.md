@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 3-5
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: ≥7.2 (≥2 m/s, hardware supported)
-- **Unveiled**: 2025-12-02 (T800 unveiling, company)
+- **Unveiled**: 2025-12 (T800 unveiling)
 - **Platform and mobility**: Full-size bipedal humanoid; aviation aluminium + titanium; active leg-joint cooling
 - **Degrees of freedom and grippers**: 25 (Basic); 29 + 14 hand = 43 (Pro); 32 + 14 = 46 (Max); 7-DoF hands with tactile sensing
 - **Sensors and compute**: Wide-FOV binocular head camera; 3D LiDAR (not on Basic); 8-core CPU
