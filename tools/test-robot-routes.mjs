@@ -10,7 +10,7 @@ import { JSDOM } from 'jsdom';
 import { HEADERS, TAB, commercialProblems, readCommercialLinks } from '../server/src/robots/commercial-links.js';
 import { buildLinksSnapshot, linksFromExport, linksSnapshotProblems, readLinksSnapshot, references } from './export-robot-links.mjs';
 import { routeCoverage, routeInputs, robotRoutes } from './robot-routes.mjs';
-import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
+import { renderPurchaseOptions, renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { allRobotRoutes } from './build-pages.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -89,6 +89,33 @@ test('ids, vocabularies, URLs, markup and provenance are strict', () => {
   const x = exportOf([row()]);
   x[TAB][0] = HEADERS.slice(0, -1);
   assert.ok(readCommercialLinks(x).problems.some((m) => /header must be exactly/.test(m)));
+});
+
+test('marketplace routes keep the exact model and direct listing, including Other Robots', () => {
+  const url = 'https://www.mediamarkt.es/es/product/_example-go2-pro-999001.html';
+  const listing = row({ robot_id: 'OR-M-UNITREE-GO2', robot: 'Go2', role: 'marketplace', availability: 'orderable', action: 'buy', target_url: url, source_url: url });
+  const secondUrl = url.replace('999001', '999002');
+  const second = { ...listing, link_id: 'rcl_test_second_listing', target_url: secondUrl, source_url: secondUrl };
+  assert.deepEqual(problemsOf([listing, second]), []);
+  assert.equal(snapOf([listing]).links[0].robot_id, listing.robot_id);
+  rejects([listing, { ...listing, link_id: 'rcl_test_duplicate_listing', robot_id: '1', robot: NEO.Robot }], /duplicate route/);
+  rejects([{ ...listing, robot: 'Go2-W' }], /is not the catalogue Robot cell/);
+  rejects([{ ...listing, role: 'maker' }], /must be a catalogue record number/);
+  rejects([{ ...listing, scope: 'model_family' }], /needs SCOPE exact_model/);
+  rejects([{ ...listing, target_url: `${url}?trk=unreviewed` }], /direct, canonical product URL/);
+  rejects([{ ...listing, target_redirect: 'https://example.com' }], /direct, canonical product URL/);
+  rejects([{ ...listing, target_url: url.replace('www.mediamarkt.es', 'www.mediamarkt.es.example.com') }], /direct, canonical product URL/);
+});
+
+test('purchase options render direct labelled links and omit empty sections', () => {
+  const url = 'https://www.mediamarkt.es/es/product/_example-go2-pro-999001.html';
+  const listing = { target_url: url, source_locator: 'Go2 Pro', limitations: 'Sold and shipped by Example Robotics.', reviewed_at: '2026-12-03' };
+  const doc = new JSDOM(renderPurchaseOptions([listing])).window.document;
+  const link = doc.querySelector('#where-to-buy a');
+  assert.equal(link.href, url);
+  assert.match(link.textContent, /Buy Go2 Pro on MediaMarkt Spain/);
+  assert.match(doc.querySelector('#where-to-buy').textContent, /Sold and shipped by Example Robotics\./);
+  assert.equal(renderPurchaseOptions([]), '');
 });
 
 // The route model over the real catalogue and atlas, with a given snapshot.
