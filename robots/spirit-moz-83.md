@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2025 (Moz / Moz1 robot introduction)
 - **Platform and mobility**: Wheeled dual-arm mobile manipulator; Moz1 platform. The exact generation requires confirmation.
 - **Software**: Not found
 - **Voice**: Not disclosed

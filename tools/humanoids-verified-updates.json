@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-12-03T19:28:12.905975+00:00",
-    "import_run": "workbook export of 2026-12-03T19:28:12.905975+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
+    "snapshot": "2026-12-03T20:18:38.752751+00:00",
+    "import_run": "workbook export of 2026-12-03T20:18:38.752751+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
   },
   "updated": [
     {
@@ -984,7 +984,7 @@
     {
       "id": 37,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2024-08-12 (GBLN-01 public design introduction)"
     },
     {
       "id": 37,
@@ -994,7 +994,7 @@
     {
       "id": 37,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://www.goblinrobotics.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.goblinrobotics.com/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://www.goblinrobotics.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.goblinrobotics.com/\n2026-12-03 | Remaining-34 introduction-date review | 2024-08-12 | Goblin Robotics | GBLN-01 public design introduction | https://x.com/GoblinRobotics/status/1823128721500631234 | Scope: Original maker post names GBLN-01 and introduces its design. X official oEmbed confirms text, author, canonical URL and date; not inferred from relative mirror age."
     },
     {
       "id": 38,
@@ -2159,7 +2159,7 @@
     {
       "id": 83,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2025 (Moz / Moz1 robot introduction)"
     },
     {
       "id": 83,
@@ -2169,7 +2169,7 @@
     {
       "id": 83,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.spirit-ai.com/\n2026-11-19 | Added: Careers, LinkedIn, Investors, Rounds | https://www.spirit-ai.com/ ; LinkedIn company page found via web search (slug and company description match official site) ; https://www.caixinglobal.com/2026-04-08/chinese-robotics-startup-spirit-ai-raises-145-million-102431806.html ; https://www.spirit-ai.com/news/34\n2026-11-23 | Platform / mobility only reviewed: Official mobile-platform component diagram and brake/manual-dragging description. | https://docs.spirit-ai.com/moz1/mechanics.html\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.spirit-ai.com/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.spirit-ai.com/\n2026-11-19 | Added: Careers, LinkedIn, Investors, Rounds | https://www.spirit-ai.com/ ; LinkedIn company page found via web search (slug and company description match official site) ; https://www.caixinglobal.com/2026-04-08/chinese-robotics-startup-spirit-ai-raises-145-million-102431806.html ; https://www.spirit-ai.com/news/34\n2026-11-23 | Platform / mobility only reviewed: Official mobile-platform component diagram and brake/manual-dragging description. | https://docs.spirit-ai.com/moz1/mechanics.html\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.spirit-ai.com/\n2026-12-03 | Remaining-34 introduction-date review | 2025 | Spirit AI manufacturer brochure at World Robot Conference | Moz / Moz1 robot introduction | https://www.worldrobotconference.com/profile/robot/download/2025/07/19/20250719155138000853_20250719155138A100.pdf | Scope: PDF page 4 explicitly links Moz heading to Moz1; page 2 dates formal Moz1 launch to May 2025. Securities Times contemporaneous WAIC coverage instead says June 2025 (https://finance.sina.com.cn/roll/2025-07-27/doc-infhxqvq2460659.shtml). Preserve year precision, distinguish Moz0 September 2024 and Moz2 July 2026."
     },
     {
       "id": 84,
@@ -2224,7 +2224,7 @@
     {
       "id": 86,
       "field": "Valuation",
-      "value": "1,685,456,011,200.00"
+      "value": "1,680,949,867,080.00"
     },
     {
       "id": 86,
@@ -3349,7 +3349,7 @@
     {
       "id": 126,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2026-09-24 (Introducing Feather original maker launch video)"
     },
     {
       "id": 126,
@@ -3359,7 +3359,7 @@
     {
       "id": 126,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://feather.dev/\n2026-11-19 | Added: Careers | https://feather.dev/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://feather.dev/\n2026-12-03 | Pending-introduction follow-up | Date remains unverified. The dated report announces funding and says a bigger product launch is still ahead. It does not establish the first public presentation year of this exact robot; no year assigned from the financing date. | Reviewed source: https://techcrunch.com/2026/09/24/meet-feather-the-startup-building-the-android-of-robotics-for-developers/"
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://feather.dev/\n2026-11-19 | Added: Careers | https://feather.dev/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://feather.dev/\n2026-12-03 | Pending-introduction follow-up | Date remains unverified. The dated report announces funding and says a bigger product launch is still ahead. It does not establish the first public presentation year of this exact robot; no year assigned from the financing date. | Reviewed source: https://techcrunch.com/2026/09/24/meet-feather-the-startup-building-the-android-of-robotics-for-developers/\n2026-12-03 | Remaining-34 introduction-date review | 2026-09-24 | Feather Robotics | Introducing Feather original maker launch video | https://www.youtube.com/watch?v=3TeEwk3wK8w | Scope: Original YouTube player metadata confirms title Introducing Feather, maker channel @Feather_Robotics, www.feather.dev description, and publish/upload 2026-09-24. This replaces the previously rejected financing-only evidence with a dated primary robot presentation."
     },
     {
       "id": 127,
@@ -3495,7 +3495,7 @@
         "Valuation": "Not disclosed",
         "Investors": "Link Ventures (lead); Y Combinator; Liquid 2 Ventures; Rebel Fund; Globivest; Script Capital; angels described as founders of OpenAI, xAI and Y Combinator (not named). NVIDIA Inception is a programme membership, not an investment.",
         "Rounds": "Pre-seed: USD 3.6M (2026-11-05)",
-        "Release": "Not disclosed; initial deployments targeted for early 2027 (YC company page)",
+        "Release": "2026-10-28 (Darwin-0 public robot demonstration and introduction)",
         "Height (cm)": "Not disclosed",
         "Weight (kg)": "Not disclosed",
         "Walk (km/h)": "Not disclosed",
@@ -3513,7 +3513,7 @@
         "Price / availability": "Not disclosed; seeking data-center deployment partners",
         "Autonomy / supervision": "Learns tasks from human demonstrations; deployed onsite under human supervision, with demonstrations collected on failures, toward full autonomy (company, 2026-11-05)",
         "Buyer checks": "No named customer, site or operating metric. Cable work at a server rack is a demonstration, not a deployment. Data centers first: build, commission and maintain.",
-        "Sources / checked": "2026-11-17 | Funding checked (company announcement 2026-11-05); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://darwinrobotics.ai/research/darwin-raises-3-6m-pre-seed\nhttps://www.ycombinator.com/companies/darwin\nhttps://www.ycombinator.com/launches/WnO-darwin-robotics-robot-technicians-for-ai-infrastructure\nhttps://darwinrobotics.ai/team\nhttps://darwinrobotics.ai/\n2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://darwinrobotics.ai/"
+        "Sources / checked": "2026-11-17 | Funding checked (company announcement 2026-11-05); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://darwinrobotics.ai/research/darwin-raises-3-6m-pre-seed\nhttps://www.ycombinator.com/companies/darwin\nhttps://www.ycombinator.com/launches/WnO-darwin-robotics-robot-technicians-for-ai-infrastructure\nhttps://darwinrobotics.ai/team\nhttps://darwinrobotics.ai/\n2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://darwinrobotics.ai/\n2026-12-03 | Remaining-34 introduction-date review | 2026-10-28 | Darwin Robotics | Darwin-0 public robot demonstration and introduction | https://x.com/darwin_robotics/status/2115481426061853042 | Scope: Maker explicitly names Darwin-0 in a public cabling demonstration. Original X oEmbed confirms text, author and 28 October 2026 date. Distinct from the 5 November funding announcement and future 2027 deployment plans."
       }
     },
     {
@@ -4939,7 +4939,7 @@
         "Valuation": "Not verified",
         "Investors": "Not verified",
         "Rounds": "Not verified",
-        "Release": "Not verified (no dated presentation source established for this model)",
+        "Release": "2024 (XiaQi X02 first public introduction year)",
         "Height (cm)": "Not verified",
         "Weight (kg)": "Not verified",
         "Walk (km/h)": "Not verified",
@@ -4957,7 +4957,7 @@
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Product pages are image-only; specifications not verified",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed (product menu; specs image-only) | Website captured\nhttps://www.digit.com.cn/\nhttps://www.digit.com.cn/ProductsDetail/93.html\n2026-11-19 | Added: Careers | https://www.digit.com.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.digit.com.cn/ProductsDetail/93.html"
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed (product menu; specs image-only) | Website captured\nhttps://www.digit.com.cn/\nhttps://www.digit.com.cn/ProductsDetail/93.html\n2026-11-19 | Added: Careers | https://www.digit.com.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.digit.com.cn/ProductsDetail/93.html\n2026-12-03 | Remaining-34 introduction-date review | 2024 | Nanjing Daily / Zijinshan News via Jiangsu Party News | XiaQi X02 first public introduction year | https://www.zgjssw.gov.cn/shixianchuanzhen/nanjing/202503/t20250327_8470688.shtml | Scope: On-site report dated 27 March 2025 names XiaQi X02 and quotes maker staff saying it first debuted last year. This establishes 2024, not the 2025 date copied by several catalogues; retain year precision."
       }
     },
     {
@@ -5243,7 +5243,7 @@
         "Valuation": "Not verified",
         "Investors": "Not verified",
         "Rounds": "Not verified",
-        "Release": "Not verified (no dated presentation source established for this model)",
+        "Release": "2025 (Laborer M1 publicly presented at China International Supply Chain Expo)",
         "Height (cm)": "Not verified",
         "Weight (kg)": "Not verified",
         "Walk (km/h)": "Not verified",
@@ -5261,7 +5261,7 @@
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Homepage also lists an unnamed labour humanoid at 180 cm, 100 kg, 31+2 DoF, >5 km/h, >40 kg payload, 380 N·m max joint torque; not confirmed as M1, so not entered in spec columns",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.glroad.com/\nhttps://www.glroad.com/HumanoidRobots/index.aspx\n2026-11-19 | Added: Careers | https://www.glroad.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.glroad.com/HumanoidRobots/index.aspx"
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.glroad.com/\nhttps://www.glroad.com/HumanoidRobots/index.aspx\n2026-11-19 | Added: Careers | https://www.glroad.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.glroad.com/HumanoidRobots/index.aspx\n2026-12-03 | Remaining-34 introduction-date review | 2025 | Glroad | Laborer M1 publicly presented at China International Supply Chain Expo | https://www.glroad.com/CompanyNews/info.aspx?itemid=409 | Scope: Manufacturer report dated 17 July 2025 explicitly names Laborer M1 and M3 at the 16 July 2025 public exhibition. Preserve year only: this documents a model-specific public presentation, not an independently proven earliest global launch day"
       }
     },
     {

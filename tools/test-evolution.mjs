@@ -38,8 +38,8 @@ test('Humanoids: introductions per year equal the dated Release values of the ca
   // Pinned decisions on the 25 Nov 2026 formats (Codex): dated release events in, everything else out with a reason.
   const byId = new Map(src.humanoids.records.map((r) => [r.id, `${r.Lab} ${r.Robot}`]));
   const at = (id) => c.columns.find((col) => col.items.includes(byId.get(id)))?.key;
-  for (const [id, year] of [[152, '2019'], [154, '2021'], [214, '2026'], [156, '2026'], [3, '2023'], [44, '2013'], [135, '2026'], [136, '2026'], [198, '2026'], [7, '2026'], [35, '2024'], [51, '2025'], [215, '2024'], [137, '2026'], [251, '2025']]) assert.equal(at(id), year, `${id}`);
-  for (const id of [132, 134, 220]) assert.equal(at(id), undefined, `${id} is not dated`);
+  for (const [id, year] of [[152, '2019'], [154, '2021'], [214, '2026'], [156, '2026'], [3, '2023'], [44, '2013'], [135, '2026'], [136, '2026'], [198, '2026'], [7, '2026'], [35, '2024'], [51, '2025'], [215, '2024'], [137, '2026'], [251, '2025'], [37, '2024'], [83, '2025'], [126, '2026'], [134, '2026'], [172, '2024'], [180, '2025']]) assert.equal(at(id), year, `${id}`);
+  for (const id of [132, 220]) assert.equal(at(id), undefined, `${id} is not dated`);
   for (const col of c.columns) assert.equal(col.value, years[col.key] ?? 0, col.key);
   assert.equal(c.columns.reduce((a, x) => a + x.value, 0), Object.values(years).reduce((a, b) => a + b, 0));
   // Software or AI models recorded in the Humanoids tab are outside the robot denominator (tools/catalogue-classification.json).
