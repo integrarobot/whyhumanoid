@@ -716,6 +716,31 @@
 
   // Router. Plain links change the hash (one history entry each); cards update it in place.
   let rendered = null;
+  async function showOAuth(id) {
+    mark('oauth'); const t = claim('Connect a planning agent'), panel = $('db-panel');
+    if (!state.session) { loaded(); panel.innerHTML = '<h2>Connect a planning agent</h2><p>Sign in above to choose one project and review the requested permissions. No project is shared until you approve.</p>'; return; }
+    const result = await api('/v1/mcp-oauth/consent/' + encodeURIComponent(id));
+    if(stale(t)) return;
+    loaded();
+    if (result.status !== 200) { panel.innerHTML = '<h2>Connection expired</h2><p>Start the connection again in ChatGPT or Claude.</p>'; return; }
+    const d = result.data;
+    const labels = { 'catalogue:read': 'Read the catalogue with my current data access', 'planner:read': 'Read the selected private project', 'planner:write': 'Fill and edit the project draft', 'planner:media': 'Upload private photos and videos for this project', 'planner:request': 'Request the report after my instruction (no payment)' };
+    panel.innerHTML = '<h2>Connect ' + esc(d.client_name) + '</h2><p>This client identifies itself as <b>' + esc(d.client_name) + '</b>. The response returns to <b>' + esc(d.redirect_host) + '</b>. Approve only a connection you started.</p>' +
+      '<form id="oauth-consent">' + (d.scopes.some(s => s.startsWith('planner:')) ? '<label>Client project <select name="case_id" required><option value="">Choose a project</option>' + d.cases.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name + (c.client ? ' · ' + c.client : '')) + '</option>').join('') + '</select></label>' + (!d.cases.length ? '<p>You need an active Planner project. <a href="#planner">Open the Planner</a>, then restart the connection.</p>' : '') : '') +
+      '<fieldset><legend>Permissions for this connection</legend>' + d.scopes.map(scope => '<label><input type="checkbox" name="scope" value="' + esc(scope) + '" ' + (scope === 'planner:read' ? 'checked' : '') + '> ' + esc(labels[scope] || scope) + '</label>').join('') + '</fieldset><p>The agent works within the chosen permissions. Review its drafts and attachments. You can revoke this connection under <a href="#keys">API keys</a>.</p><button class="btn" type="submit">Approve connection</button> <button class="btn ghost" type="button" id="oauth-deny">Cancel</button><p id="oauth-message" role="status"></p></form>';
+    const send = async allow => {
+      const form = $('oauth-consent'); const selected = [...form.querySelectorAll('[name=scope]:checked')].map(e => e.value);
+      if (allow && (!selected.length || selected.some(s => s.startsWith('planner:') && s !== 'planner:read') && !selected.includes('planner:read'))) { $('oauth-message').textContent = 'Select read access before granting project changes.'; return; }
+      if (allow && selected.some(s => s.startsWith('planner:')) && !form.elements.case_id?.value) { $('oauth-message').textContent = 'Choose the client project.'; return; }
+      form.querySelectorAll('button').forEach(b => b.disabled = true);
+      const r = await api('/v1/mcp-oauth/consent/' + encodeURIComponent(id), { method: 'POST', body: { allow, case_id: form.elements.case_id?.value || null, scopes: selected } });
+      if (r.status === 200 && r.data.redirect) { location.assign(r.data.redirect); return; }
+      $('oauth-message').textContent = 'The connection could not be approved. Restart it in your agent.'; form.querySelectorAll('button').forEach(b => b.disabled = false);
+    };
+    $('oauth-consent').addEventListener('submit', e => { e.preventDefault(); send(true); });
+    $('oauth-deny').addEventListener('click', () => send(false));
+  }
+
   function parseHash() {
     const raw = location.hash.slice(1);
     if (/^search(\?|$)/.test(raw)) return { view: 'search', ...searchParams(raw) };
@@ -736,6 +761,7 @@
     // Deployment Planner (2 Dec 2026): #planner, #planner/<case>[/<tab>][?f=overdue|blocked], and the operator's release.
     if ((m = /^planner(?:\/(case_[A-Za-z0-9_-]{6,64})(?:\/([a-z]+))?)?(?:\?.*)?$/.exec(h))) return { view: 'planner', id: m[1] ?? null, tab: m[2] ?? null };
     if ((m = /^ops\/planner\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'opsPlanner', id: m[1] };
+    if ((m = /^oauth\/(moa_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'oauth', id: m[1] };
     if (h === 'keys') return { view: 'keys' };
     if (h === 'ops') return { view: 'ops' };
     if ((m = /^ops\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'ops', id: m[1] };
@@ -772,6 +798,7 @@
     else if (r.view === 'case') await showCase(r.id, r.update);
     else if (r.view === 'planner') await showPlanner(r);
     else if (r.view === 'opsPlanner') await showOpsPlanner(r.id);
+    else if (r.view === 'oauth') await showOAuth(r.id);
     else if (r.view === 'keys') await showKeys();
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
@@ -3219,7 +3246,7 @@
   // Only local report routes are accepted, and the hint expires with the sign-in link.
   function rememberReportDestination() {
     try {
-      if (['reports', 'order', 'request', 'planner'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
+      if (['reports', 'order', 'request', 'planner', 'oauth'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
       else localStorage.removeItem('wh_report_login_return');
     } catch { /* sign-in still works when storage is unavailable */ }
   }
@@ -3227,7 +3254,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem('wh_report_login_return') || 'null');
       localStorage.removeItem('wh_report_login_return');
-      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?)$/.test(saved.hash)) return saved.hash;
+      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|oauth\/moa_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?)$/.test(saved.hash)) return saved.hash;
     } catch { /* ignore invalid or unavailable storage */ }
     return '';
   }

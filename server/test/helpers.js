@@ -231,6 +231,7 @@ export async function setup({
   waitUntil = null,
   // Planning assistant: settings (config.plannerAssistant) and the injected provider (a scripted mock; never OpenAI).
   plannerIntakeEnabled = false,
+  mcpOAuthResource = undefined,
   plannerAssistant = undefined,
   plannerVisionEnabled = false,
   assistantProvider = null,
@@ -293,6 +294,7 @@ export async function setup({
     ...(newsletterLimits ? { newsletterLimits } : {}),
     ...(newsletterConfirmationDailyCap !== undefined ? { newsletterConfirmationDailyCap } : {}),
     plannerIntakeEnabled,
+    mcpOAuthResource,
     ...(plannerAssistant ? { plannerAssistant } : {}),
     plannerVisionEnabled,
     ...(internalAccessEmails ? { internalAccessEmails } : {}),

@@ -5,9 +5,12 @@ This connection can help prepare a project you lead for your company or a client
 ## Connect and choose a project
 
 1. Sign in at https://whyhumanoid.com/app/#planner and create the project. Set the deployment client separately from your integration organisation.
-2. In Agent access, create a key. Configure it as the Bearer credential for the remote MCP server at `https://whyhumanoid-premium.javier-198.workers.dev/mcp`, using your AI client's supported connection settings. Do not paste the key into a conversation.
-3. In the project's Export and agent access section, grant that key access to this case. Read is the default. Draft editing, private media transfer and report requests are separate choices. Reconnect your MCP client to refresh its displayed tools after changing permissions. Revocation is enforced on the next request.
-4. Give your agent the project link, the relevant brief and the files or sources you are authorised to share. Ask it to read the project and its schema before writing.
+2. Add a remote MCP connector in ChatGPT or Claude, where your account supports custom connectors. Use `https://whyhumanoid-premium.javier-198.workers.dev/mcp/planner` and OAuth authentication. The server publishes OAuth discovery and dynamically registers public clients; no key belongs in the conversation.
+3. Follow the Why Humanoid? sign-in and consent screen. Choose exactly one client project. Read is preselected; draft editing, private media transfer, report requests and premium catalogue access are separate choices. Approve only a connection you started and recognise the displayed callback host. The client name is supplied by the connecting application, not an endorsement.
+4. Give your agent the project link, the relevant brief and the files or sources you are authorised to share. Ask it to read the project and its schema before writing. Review the saved project in the browser; use “Refresh saved project” when your Planner was already open.
+5. Revoke the connection in Agent access, or revoke its project grant under Export and agent access. Revocation is enforced on the next request, including token refresh. A connection is confined to the selected project; create another connection and consent for another client.
+
+For clients with explicit Bearer-key settings, the existing `/mcp` endpoint and API keys remain supported. Create a key in Agent access, then grant its project permissions under Export and agent access. Existing keys do not gain private write access automatically. Reconnect after permission changes to refresh the visible tool list. ChatGPT's web connector uses OAuth rather than a custom API-key field.
 
 Example instruction:
 

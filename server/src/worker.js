@@ -26,6 +26,7 @@ export function configFromEnv(env) {
       .filter(Boolean),
     premiumUrl: env.PREMIUM_URL ?? 'https://whyhumanoid.com/premium/',
     // The app address used in order emails and Checkout returns (the site's /app/).
+    mcpOAuthResource: env.MCP_OAUTH_RESOURCE || undefined,
     appUrl: env.APP_URL ?? 'https://whyhumanoid.com/app/',
     // Published site files read by the MCP atlas tool (public JSON only).
     siteOrigin: env.SITE_ORIGIN ?? 'https://whyhumanoid.com',

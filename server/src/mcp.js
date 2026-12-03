@@ -66,9 +66,9 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
   // A missing credential is a visitor (public values only); a wrong, revoked or expired one is refused.
   const hasCredential = request.headers.has('authorization');
   const account = hasCredential ? await authed(request, now) : null;
-  if (hasCredential && !account) throw new HttpError(401, 'authentication_required');
+  if ((hasCredential || new URL(request.url).pathname === '/mcp/planner') && !account) throw new HttpError(401, 'authentication_required');
   const access = account ? await accessOfAccount(account) : { active: false, source: 'none' };
-  const entitled = Boolean(access?.active);
+  const entitled = Boolean(access?.active && (!account?.oauthScopes || account.oauthScopes.includes('catalogue:read')));
   const scope = entitled ? 'full' : 'public';
   const fullReason = access?.source === 'internal' ? 'internal access' : 'active data subscription';
 

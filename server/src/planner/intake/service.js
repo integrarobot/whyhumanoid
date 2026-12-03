@@ -14,6 +14,7 @@ const revision = v => Number.isInteger(v) && v >= 0 ? v : fail('revision_require
 const canon = v => Array.isArray(v) ? v.map(canon) : object(v) ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])) : v;
 const hash = v => sha256Hex(JSON.stringify(canon(v)));
 export async function intakeAccess(db,config,account,caseId,scope,now) {
+  if(account.oauthScopes && (account.oauthCase!==caseId || !account.oauthScopes.includes('planner:'+scope))) fail('planner_scope_required',403);
   if (!intakeEnabled(config)) fail('planner_intake_unavailable',503);
   const row=await findCase(db,caseId,account.accountId);
   if(row.archived_at) fail('case_archived',409);

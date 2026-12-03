@@ -404,6 +404,7 @@ async function reviewFlags(db, row, items, releases, request) {
 // The case a credential may read: its owner's browser session, or an agent API key with an active planner:read grant
 // on that case (and still the owner's key). A catalogue key without a grant gets the same 404 as a missing case.
 export async function readableCase(db, account, caseId) {
+  if(account.oauthScopes && (account.oauthCase !== caseId || !account.oauthScopes.includes('planner:read'))) throw new HttpError(404,'case_not_found');
   if (account.kind === 'session') return findCase(db, caseId, account.accountId);
   const grant = await db.prepare("SELECT 1 FROM planner_grants g JOIN planner_cases c ON c.id = g.case_id WHERE g.case_id = ? AND g.credential_id = ? AND g.account_id = ? AND c.account_id = ? AND g.revoked_at IS NULL AND g.scope = 'planner:read'")
     .bind(caseId, account.tokenHash, account.accountId, account.accountId).first();
@@ -412,7 +413,7 @@ export async function readableCase(db, account, caseId) {
 }
 export async function grantedCaseIds(db, account) {
   const { results } = await db.prepare("SELECT case_id FROM planner_grants WHERE credential_id = ? AND account_id = ? AND revoked_at IS NULL AND scope = 'planner:read'").bind(account.tokenHash, account.accountId).all();
-  return results.map((r) => r.case_id);
+  return results.map((r) => r.case_id).filter(id=>!account.oauthScopes || (id===account.oauthCase && account.oauthScopes.includes('planner:read')));
 }
 
 // Whether the account holds an active Planner right on any of its cases (for creating API keys without a subscription;

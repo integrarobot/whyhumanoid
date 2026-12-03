@@ -6,7 +6,7 @@ import { reportReadiness,requestReport } from './routes.js';
 export async function registerIntakeTools(server,{db,config,account,now,cases,model,mailer,notify}){
   if(!intakeEnabled(config)||!account||!cases.length)return;
   const rows=(await db.prepare('SELECT DISTINCT s.scope FROM planner_agent_scopes s JOIN planner_grants g ON g.id=s.grant_id WHERE g.account_id=? AND g.credential_id=? AND g.revoked_at IS NULL').bind(account.accountId,account.tokenHash).all()).results;
-  const scopes=new Set(rows.map(r=>r.scope));
+  const scopes=new Set(rows.map(r=>r.scope).filter(s=>!account.oauthScopes||account.oauthScopes.includes('planner:'+s)));
   const id=z.string().regex(/^case_[A-Za-z0-9_-]{6,64}$/);
   const text=v=>({content:[{type:'text',text:JSON.stringify(v)}]});
   const safe=fn=>async args=>{try{return text(await fn(args));}catch(e){if(e instanceof HttpError)return {...text({error:e.code??e.message,...(e.body??{})}),isError:true};throw e;}};

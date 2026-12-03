@@ -49,6 +49,7 @@ import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/pub
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { MANUFACTURING_API_PATH, readPublicManufacturing } from './manufacturing/public.js';
 import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
+import { oauthRoutes, oauthAccount, oauthUrls } from './planner/intake/oauth.js';
 import { intakeRoutes } from './planner/intake/routes.js';
 import { runIntakeSchema,validIntakeSchemaRequest } from './planner/intake/schema.js';
 import { plannerRoutes } from './planner/routes.js';
@@ -76,7 +77,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     return Boolean(origin) && origin === new URL(request.url).origin && config.allowedOrigins.includes(origin);
   };
   async function authed(request, now, { cookie = true } = {}) {
-    const account = await authenticate(request, db, now, { cookie });
+    const account = await oauthAccount(request, db, config, await authenticate(request, db, now, { cookie }), now);
     if (account?.via === 'cookie' && !['GET', 'HEAD', 'OPTIONS'].includes(request.method)) {
       if (!sameOrigin(request)) throw new HttpError(403, 'origin_not_allowed');
       // A body means JSON. An empty POST (Content-Length: 0, e.g. logout) has none, even where the runtime hands an
@@ -84,7 +85,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       const length = request.headers.get('content-length');
       if (length !== null ? Number(length) > 0 : request.body !== null) requireJson(request);
     }
-    if (account?.kind === 'api_key') await meterCredential(db, account.tokenHash, now);
+    if (account?.kind === 'api_key') await meterCredential(db, account.oauthMeter || account.tokenHash, now);
     return account;
   }
   async function requireAuth(request, now) {
@@ -861,6 +862,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['POST', /^\/v1\/ops\/mfa\/passkeys\/([A-Za-z0-9_-]{16,512})\/remove$/, async (request, now, match) => privateJson(200, await mfa.remove(await operatorIdentity(request, now), match[1], now))],
 
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
+    ...oauthRoutes({db,config,requireSession}),
     ...intakeRoutes({ db, config, mailer, notify: flushOutbox, requireAuth, requireOperator }),
     ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
@@ -871,12 +873,12 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // and fair-use limits as the HTTP API. Read-only tools.
     [
       'POST',
-      /^\/mcp$/,
+      /^\/mcp(?:\/planner)?$/,
       async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox }),
     ],
     [
       'GET',
-      /^\/mcp$/,
+      /^\/mcp(?:\/planner)?$/,
       async () => json(405, { error: 'method_not_allowed', detail: 'POST JSON-RPC messages to /mcp (stateless Streamable HTTP).' }, { allow: 'POST' }),
     ],
 
@@ -919,6 +921,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         response = json(500, { error: 'internal_error' });
       }
     }
+    if (url.pathname.startsWith('/mcp') && response.status === 401 && config.plannerIntakeEnabled) response = withHeaders(response, { 'www-authenticate': `Bearer resource_metadata="${oauthUrls(config).metadata}"` });
     return Object.keys(cors).length ? withHeaders(response, cors) : response;
   };
 }
