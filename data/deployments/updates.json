@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-01T19:44:22.054Z",
+ "exported_at": "2026-12-03T19:19:00.000Z",
  "counts": {
-  "updates": 27,
+  "updates": 29,
   "cases": 10,
   "product_updates": 0,
   "published": 0,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_3UKz7yum4FvnkNiQ",
-  "at": "2026-12-01T19:43:09.000Z",
+  "import_run": "imp_RYQE1bYKSkEH1SOY",
+  "at": "2026-12-03T19:18:52.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -77,6 +77,21 @@
    ],
    "source_publication_dates": [
     "2026-06-29"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_72a9ca5e14b3",
+   "deployment_id": "dep_agibot_longcheer_nanchang_2026",
+   "change_types": [
+    "additional_corroboration"
+   ],
+   "record_ids": [
+    "rec_agibot_longcheer_009"
+   ],
+   "source_publication_dates": [
+    "2026-07-11"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -354,6 +369,21 @@
    ],
    "source_publication_dates": [
     "2023-09-21"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_9d4c822da73e",
+   "deployment_id": "dep_diligent_moxi_chla",
+   "change_types": [
+    "additional_corroboration"
+   ],
+   "record_ids": [
+    "rec_diligent_chla_004"
+   ],
+   "source_publication_dates": [
+    "2025-04-25"
    ],
    "origin": "historical_backfill",
    "first_published_at": null

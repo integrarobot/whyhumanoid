@@ -6065,6 +6065,22 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_sunday_founding_family_beta_households": {
+      "slugs": [
+        "sunday-founding-family-beta-households"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sunday_founding_family_beta_households"
+      ]
+    },
+    "mfr_sunday_robotics": {
+      "slugs": [
+        "sunday-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8256,6 +8272,9 @@
     ],
     "dep_ultra_op1_shipsalot": [
       "ultra-op1-shipsalot"
+    ],
+    "dep_sunday_memo_founding_family_beta_2026": [
+      "sunday-memo-founding-family-beta-2026"
     ]
   },
   "software": [
