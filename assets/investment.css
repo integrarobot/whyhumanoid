@@ -143,16 +143,25 @@ details.mkt summary{cursor:pointer;font-family:var(--f-mono);font-size:14px;colo
 .inv-slot-card dd .mt{display:block;margin-top:2px;font-size:13px;color:var(--bone-3)}
 .inv-slot-card dd .mt.warn{color:var(--warn)}
 .inv-cmp-status{font-size:14px;color:var(--bone-2);margin:12px 0 0!important}
+/* Documented humanoid exposure (3 Dec 2026): a compact block under the company name, before revenue. */
+.inv-exp{min-width:0;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.inv-exp-n{margin:0 0 4px;font-size:15px;color:var(--bone)}
+.inv-exp-list{margin:0 0 6px;padding:0 0 0 18px;font-size:14px;color:var(--bone-2);overflow-wrap:anywhere}
+.inv-exp > a{font-size:14px}
+.inv-exp-list li + li{margin-top:4px}
+.inv-exp-rs{display:block;color:var(--bone)}
+.inv-exp-sc{display:block;font-size:13px;line-height:1.35;color:var(--bone-3)}
 @media (min-width:860px){
-  .inv-cmp-slots{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(16,auto);column-gap:20px;row-gap:0}
-  .inv-slot{grid-row:span 16;grid-template-rows:subgrid;gap:0}
+  .inv-cmp-slots{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(17,auto);column-gap:20px;row-gap:0}
+  .inv-slot{grid-row:span 17;grid-template-rows:subgrid;gap:0}
   .inv-slot > .inv-slot-label{grid-row:1;margin-bottom:6px}
   .inv-slot > .inv-combo{grid-row:2}
   .inv-slot > .inv-slot-clear{grid-row:3;margin-top:6px}
-  .inv-slot > .inv-slot-card{grid-row:4 / span 13;display:grid;grid-template-rows:subgrid;margin-top:8px}
+  .inv-slot > .inv-slot-card{grid-row:4 / span 14;display:grid;grid-template-rows:subgrid;margin-top:8px}
   .inv-slot-card > p{grid-row:1 / -1}
   .inv-slot-card > h4{grid-row:1}
-  .inv-slot-card > dl.inv-val{grid-row:2 / span 2;display:grid;grid-template-rows:subgrid}
-  .inv-slot-card > .inv-val-quote{grid-row:4}
-  .inv-slot-card > dl.inv-fields{grid-row:5 / span 9;display:grid;grid-template-rows:subgrid}
+  .inv-slot-card > .inv-exp{grid-row:2}
+  .inv-slot-card > dl.inv-val{grid-row:3 / span 2;display:grid;grid-template-rows:subgrid}
+  .inv-slot-card > .inv-val-quote{grid-row:5}
+  .inv-slot-card > dl.inv-fields{grid-row:6 / span 9;display:grid;grid-template-rows:subgrid}
 }
