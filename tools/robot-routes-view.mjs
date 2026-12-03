@@ -1,7 +1,7 @@
 // Robot routes section (Javier, 1 Dec 2026): renders the model of tools/robot-routes.mjs on a humanoid robot page, next
 // to Market. Plain HTML, readable without JavaScript, with real links; layout in assets/robot-routes.css.
 
-import { marketplaceName } from '../server/src/robots/commercial-links.js';
+import { marketplaceName, observedPrice } from '../server/src/robots/commercial-links.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -15,11 +15,15 @@ export function renderPurchaseOptions(listings) {
     const product = esc(listing.source_locator);
     const quote = listing.action === 'request_quote';
     const label = quote ? `Request a quote from ${seller} for ${product}` : `Buy ${product} on ${seller}`;
+    const price = observedPrice(listing.observed_price);
+    const checked = `<time datetime="${esc(listing.reviewed_at)}">${fmt(listing.reviewed_at)}</time>`;
+    const observation = price
+      ? `<p class="rt-avail"><b>${esc(new Intl.NumberFormat('en-IE', { style: 'currency', currency: price.currency }).format(price.amount))}</b> <span class="rt-dim">observed ${checked}</span></p>\n`
+      : '';
     return `<li class="rt-card">
 <h3>${product}</h3>
-<p>${esc(listing.limitations)}</p>
-<p class="rt-src">Listing checked ${fmt(listing.reviewed_at)}</p>
-<p>${ext(listing.target_url, label, quote ? 'rt-btn' : 'rt-btn rt-btn-strong')}</p>
+${observation}<p>${esc(listing.limitations)}</p>
+${price ? '' : `<p class="rt-src">Listing checked ${fmt(listing.reviewed_at)}</p>\n`}<p>${ext(listing.target_url, label, quote ? 'rt-btn' : 'rt-btn rt-btn-strong')}</p>
 </li>`;
   });
   return `<section id="where-to-buy" class="rt"><h2>Where to buy</h2>

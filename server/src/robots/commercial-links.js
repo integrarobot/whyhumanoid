@@ -26,6 +26,7 @@ export const HEADERS = Object.freeze([
   'LINK ID', 'ROBOT ID', 'ROBOT', 'PROVIDER ID', 'ROLE', 'SCOPE', 'AVAILABILITY', 'ACTION', 'TARGET URL', 'TARGET REDIRECT',
   'SOURCE URL', 'SOURCE LOCATOR', 'SOURCE DATE', 'REVIEWED AT', 'TERRITORY', 'LIMITATIONS',
 ]);
+export const PRICE_HEADER = 'OBSERVED PRICE';
 const field = (h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 
 export const ROLE = Object.freeze({
@@ -98,13 +99,34 @@ const hostOf = (u) => { try { return bare(new URL(u).hostname); } catch { return
 export const makerKey = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/(robotics|robot|technologies|technology|ai|inc)$/, '');
 // Affiliate or referral tags are never published.
 const TRACKING = /[?&](ref|referral|aff|affiliate|utm_[a-z]+|tag|partner|campaign)=/i;
+const CURRENCIES = new Set(Intl.supportedValuesOf('currency'));
 
-// A reviewed marketplace can link directly to a product listing, never a redirect, store search or checkout URL.
-export function marketplaceName(url) {
-  if (/^https:\/\/www\.mediamarkt\.es\/es\/product\/_[a-z0-9-]+-\d+\.html$/.test(url)) return 'MediaMarkt Spain';
-  if (/^https:\/\/www\.bipedal\.de\/(?:(?:https\/)?wwwbipedalde\/)?(?:agibot|booster-robotics|galbot|kepler|limx|pndbotics|adam|unitree)-[a-z0-9_-]+$/i.test(url)) return 'Bipedal';
-  return null;
+export function observedPrice(value) {
+  const match = /^(?<currency>[A-Z]{3}) (?<amount>(?:0|[1-9]\d{0,8})\.\d{2})$/.exec(value ?? '');
+  if (!match || !CURRENCIES.has(match.groups.currency) || Number(match.groups.amount) <= 0) return null;
+  return { currency: match.groups.currency, amount: Number(match.groups.amount) };
 }
+
+// Retailer product paths. Query strings are allowed only for a documented product-variant selector.
+const STOREFRONTS = [
+  ['MediaMarkt Spain', /^https:\/\/www\.mediamarkt\.es\/es\/product\/_[a-z0-9-]+-\d+\.html$/],
+  ['Bipedal', /^https:\/\/www\.bipedal\.de\/(?:(?:https\/)?wwwbipedalde\/)?(?:agibot|booster-robotics|galbot|kepler|limx|pndbotics|adam|unitree)-[a-z0-9_-]+$/i],
+  ['Robots Nation', /^https:\/\/www\.robotsnation\.com\/robots-(?:humanoides|cuadrupedos)\/[a-z0-9-]+\/\?attribute_pa_modelo=[a-z0-9-]+$/],
+  ['Murciadrones', /^https:\/\/www\.murciadrones\.es\/producto\/unitree-[a-z0-9-]+\/$/],
+  ['Domo Electra', /^https:\/\/www\.domoelectra\.com\/tiendaonline\/\d+-[a-z0-9-]+$/],
+  ['Synergy Tech', /^https:\/\/store\.synergytech\.es\/es\/(?:g1|go2)-series\/\d+-[a-z0-9-]+$/],
+  ['MERA SHOP', /^https:\/\/merarobotics\.com\/es\/shop\/(?:humanoid-robots|robot-dogs)\/unitree-[a-z0-9-]+$/],
+  ['Reichelt', /^https:\/\/www\.reichelt\.com\/es\/es\/shop\/producto\/[a-z0-9_-]+-\d+$/],
+  ['RobotShop', /^https:\/\/eu\.robotshop\.com\/es\/products\/[a-z0-9-]+$/],
+  ['Generation Robots', /^https:\/\/www\.generationrobots\.com\/en\/\d+-[a-z0-9-]+\.html$/],
+  ['Funduino', /^https:\/\/funduino\.com\/es\/products\/[a-z0-9-]+$/],
+  ['RBTX', /^https:\/\/rbtx\.es\/es-ES\/components\/humanoid\/[a-z0-9-]+$/],
+  ['PcComponentes', /^https:\/\/www\.pccomponentes\.com\/perro-robot-inteligente-loona-[a-z0-9-]+$/],
+  ['KEYi Robot', /^https:\/\/keyirobot\.com\/es-es\/products\/petbot\?variant=\d+$/],
+  ['Robotix Market', /^https:\/\/robotixmarket\.es\/products\/(?:agibot|booster|unitree)-[a-z0-9-]+$/],
+];
+
+export const marketplaceName = (url) => STOREFRONTS.find(([, productPath]) => productPath.test(url))?.[0] ?? null;
 
 // Rows of the tab: exact header, then one record per non-empty row. Only this exact title is read: archive copies with
 // another title never are. An absent tab returns rows: null.
@@ -113,15 +135,16 @@ export function readCommercialLinks(workbook) {
   if (!values) return { rows: null, problems: [] };
   const header = (values[0] ?? []).map(text);
   while (header.length > HEADERS.length && header[header.length - 1] === '') header.pop();
-  if (header.length !== HEADERS.length || header.some((h, i) => h !== HEADERS[i])) return { rows: [], problems: [`${TAB}: header must be exactly ${HEADERS.join(' | ')}`] };
+  const headers = header.length === HEADERS.length + 1 ? [...HEADERS, PRICE_HEADER] : HEADERS;
+  if (header.length !== headers.length || header.some((h, i) => h !== headers[i])) return { rows: [], problems: [`${TAB}: header must be exactly ${HEADERS.join(' | ')} with optional ${PRICE_HEADER}`] };
   const rows = [];
   const problems = [];
   values.slice(1).forEach((r, i) => {
-    const cells = HEADERS.map((_, k) => text(r?.[k]));
-    const extra = (r ?? []).slice(HEADERS.length).map(text).filter(Boolean);
+    const cells = headers.map((_, k) => text(r?.[k]));
+    const extra = (r ?? []).slice(headers.length).map(text).filter(Boolean);
     if (cells.every((c) => c === '') && !extra.length) return;
-    if (extra.length) problems.push(`${TAB} row ${i + 2}: values beyond the ${HEADERS.length} contract columns`);
-    rows.push({ sheet_row: i + 2, ...Object.fromEntries(HEADERS.map((h, k) => [field(h), cells[k]])) });
+    if (extra.length) problems.push(`${TAB} row ${i + 2}: values beyond the ${headers.length} contract columns`);
+    rows.push({ sheet_row: i + 2, ...Object.fromEntries(headers.map((h, k) => [field(h), cells[k]])) });
   });
   return { rows, problems };
 }
@@ -141,6 +164,7 @@ export function commercialProblems(rows, { catalogue, otherModels = new Map(), p
     ids.add(r.link_id);
     for (const f of ['robot_id', 'robot', 'role', 'scope', 'availability', 'action', 'target_url', 'source_url', 'source_locator', 'reviewed_at', 'limitations']) if (!r[f]) p(`${at}: ${f.toUpperCase().replace(/_/g, ' ')} is required`);
     const marketplace = r.role === 'marketplace';
+    if (r.observed_price && (!marketplace || r.action !== 'buy' || !observedPrice(r.observed_price))) p(`${at}: OBSERVED PRICE requires an orderable marketplace listing and an ISO currency and amount such as EUR 1234.56`);
     const otherModel = marketplace && /^OR-M-/.test(r.robot_id);
     const robot = (otherModel ? otherModels : catalogue).get(r.robot_id);
     if (r.robot_id && !otherModel && !/^\d+$/.test(r.robot_id)) p(`${at}: ROBOT ID must be a catalogue record number`);
@@ -207,4 +231,8 @@ export function commercialProblems(rows, { catalogue, otherModels = new Map(), p
 }
 
 // The public shape, in the tab's order, without workbook row numbers.
-export const publicLinks = (rows) => rows.map(({ sheet_row, ...rest }) => ({ ...rest, robot_id: /^\d+$/.test(rest.robot_id) ? Number(rest.robot_id) : rest.robot_id }));
+export const publicLinks = (rows) => rows.map(({ sheet_row, observed_price, ...rest }) => ({
+  ...rest,
+  robot_id: /^\d+$/.test(rest.robot_id) ? Number(rest.robot_id) : rest.robot_id,
+  ...(observed_price ? { observed_price } : {}),
+}));
