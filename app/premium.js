@@ -98,11 +98,17 @@
         : sub?.active ? ' This account also has a separate data subscription that renews on ' + subEnd + '; internal access does not depend on it, and you can manage it in the Stripe portal.'
           : ' No subscription, payment or renewal applies.';
       [title, text, cls, st] = ['Full access', 'This account has internal access: complete Deployments, the full API, MCP and agent keys, and every part of your own Deployment Planner cases.' + subText, 'ok', 'Internal access'];
+    } else if (a.source === 'community') {
+      const sub = a.subscription;
+      const subText = sub && sub.status !== 'none' ? ' A separate paid subscription is unchanged; check its status in the Stripe portal.' : '';
+      [title, text, cls, st] = ['Full access until ' + end, 'Your Integrarobot community gift started on ' + day(a.activated_at) + ' and ends on ' + end + '. No card, payment or automatic renewal applies to this gift.' + subText, 'ok', 'Community gift'];
     } else if (a.active && a.cancel_at_period_end) {
       [title, text, cls, st] = ['Full access until ' + end, 'Your subscription is cancelled and will not renew. You keep full access until ' + end + '.', 'warn', 'Cancelled, active until ' + end];
     } else if (a.active) {
       // Renewal at the subscription's own price: a subscription bought in EUR keeps its currency and amount.
       [title, text, cls, st] = ['Full access', 'Your subscription renews on ' + end + ' at the price of your subscription. Manage your card, invoices or cancellation in the Stripe portal.', 'ok', 'Active until ' + end];
+    } else if (a.community && a.status === 'none') {
+      [title, text, cls, st] = ['Community gift ended', 'Your Integrarobot community gift ended on ' + day(a.community.expires_at) + '. It does not renew and you have not been charged for it. The free catalogue remains available; you can choose to subscribe for full access.', '', 'Gift ended'];
     } else if (a.status === 'past_due' || a.status === 'unpaid') {
       [title, text, cls, st] = ['Payment needed', 'The last payment failed, so full access is paused. Update your card in the Stripe portal to restore it.', 'bad', 'Payment failed'];
     } else if (a.status && a.status !== 'none') {
@@ -110,6 +116,7 @@
     } else {
       [title, text, cls, st] = ['No subscription yet', 'You are seeing the free data: every free category in full, and every Deployments case with its public summary; Components is free in full. The data subscription, ' + price + ' billed annually with no free trial, adds the detail of every deployment case, the Deployment Planner and authenticated agent access; cancel any time.', '', 'No subscription'];
     }
+    if (a.community?.activated_at && a.status !== 'none') text += ' Your separate community gift runs until ' + day(a.community.expires_at) + ', with no automatic renewal. Your paid subscription is unchanged.';
     $('acc-title').textContent = title;
     $('acc-text').textContent = text;
     $('acc-state').textContent = st;
@@ -1230,7 +1237,8 @@
     state.plannerKeys = pc.status === 200 && pc.data.cases.some((c) => c.planner === 'active');
     const keys = r.status === 200 ? r.data.keys : [];
     const internal = state.me?.access?.source === 'internal';
-    panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>${internal ? 'Your agents read the catalogue with your account: complete Deployments with its internal access. If internal access is removed, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.' : 'Your agents read the catalogue with your account: complete Deployments while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.'} No extra charge; a revoked key stops working at once.</p>${docs}` +
+    const community = state.me?.access?.source === 'community';
+    panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>${community ? 'Your agents read the catalogue with your community gift until its end date. When it ends, paid rows require a separate active data subscription.' : internal ? 'Your agents read the catalogue with your account: complete Deployments with its internal access. If internal access is removed, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.' : 'Your agents read the catalogue with your account: complete Deployments while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.'} No extra charge; a revoked key stops working at once.</p>${docs}` +
       (created ? `<div class="notice"><p><b>Your new key</b> (shown once; store it like a password):</p><p><code class="key">${esc(created)}</code></p></div>` : '') +
       (full() || state.plannerKeys ? `<form id="key-form" class="row"><label>Label <input id="key-label" maxlength="60" value="agent"></label> <button class="btn" type="submit">Create a key</button></form>` : '<p><b>Keys need an active data subscription or an open Deployment Planner</b> (for read-only access to a case you choose). Without either, the public catalogue needs no key at all.</p>') +
       `<h3>Your keys</h3>${keys.length ? `<ul class="ord-list">${keys.map((k) => `<li><code>${esc(k.id)}…</code> ${esc(k.label || '')} <span class="lbl">created ${when(k.created_at)}${k.last_used_at ? ' · last used ' + when(k.last_used_at) : ''}${k.revoked_at ? ' · revoked ' + when(k.revoked_at) : ''}</span>${k.revoked_at ? '' : ` <button class="btn ghost key-revoke" type="button" data-id="${esc(k.id)}">Revoke</button>`}</li>`).join('')}</ul>` : '<p>No keys yet.</p>'}`;

@@ -1,3 +1,5 @@
+import { activateCommunity, communityState } from './community/access.js';
+import { runCommunitySchema, validCommunitySchemaRequest } from './community/schema.js';
 // HTTP API. Web-standard Request -> Response, so it runs on Cloudflare Workers, Deno and Node.
 
 import { HttpError, corsHeaders, json, privateJson, readJson, readText, requireJson, requireSiteOrigin, withHeaders } from './http.js';
@@ -418,7 +420,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         const email = normaliseEmail(body.email);
         const loginUrl = body.return_to === INVESTMENT_THESIS_ID
           ? `${config.appUrl}?service=${INVESTMENT_THESIS_ID}`
-          : config.premiumUrl;
+          : body.return_to === 'community' ? `${new URL(config.appUrl).origin}/community/` : config.premiumUrl;
         if (!mailer.configured) throw new HttpError(503, 'email_not_configured');
         if (!(await loginRecipientBudget(db, ip, email, now, limits, Math.min(config.loginTtlSeconds ?? 900, 900)))) return json(202, { sent: true });
         const token = await createLoginToken(db, email, now, {
@@ -466,6 +468,28 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         return json(200, { ok: true }, { 'set-cookie': clearSessionCookie() });
       },
     ],
+
+    // One shared invitation URL; eligibility is checked only for this verified session's exact email.
+    ['GET', /^\/v1\/community$/, async (request, now) => {
+      const account = await requireSession(request, now);
+      return privateJson(200, await communityState(db, config, account, now));
+    }],
+    ['POST', /^\/v1\/community\/activate$/, async (request, now) => {
+      requireSiteOrigin(request, config.allowedOrigins);
+      requireJson(request);
+      const account = await requireSession(request, now);
+      const body = await readJson(request, 2048);
+      if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length) throw new HttpError(400, 'invalid_community_request');
+      return privateJson(200, await activateCommunity(db, config, account, now));
+    }],
+    ['POST', /^\/v1\/admin\/schema\/community-access$/, async (request, now) => {
+      await requireImportAuth(request, now);
+      const body = await readJson(request, 2048);
+      if (!validCommunitySchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+      const schema = await runCommunitySchema(db, { dryRun: body.dry_run === true, now });
+      const addresses = [...new Set(config.communityAccessEmails ?? [])].sort();
+      return privateJson(200, { ...schema, eligibility: { count: addresses.length, sha256: await sha256Hex(addresses.join('\n')) } });
+    }],
 
     // Migration of a browser session kept by an earlier app version in localStorage (security CY-06): from the site
     // itself, the old Bearer session is exchanged once for a new session in the HttpOnly cookie, with the same expiry,
@@ -526,6 +550,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         const access = await accessFor(account, now);
         // Internal access already opens everything: no subscription is sold to it.
         if (access.source === 'internal') throw new HttpError(409, 'internal_access');
+        if (access.source === 'community') throw new HttpError(409, 'community_access');
         const entitlement = access.entitlement;
         if (hasAccess(entitlement, now)) throw new HttpError(409, 'already_subscribed');
         // A subscription waiting for payment is fixed in the customer portal, never doubled by a second checkout.
