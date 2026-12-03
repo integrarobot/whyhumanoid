@@ -17,6 +17,7 @@ import { buildReport as verificationReport } from './export-verification-report.
 import { exposureProblems } from './humanoid-exposure.mjs';
 import { FUNDING_FILE, fundingProblems, serializeFunding, sitePathExists } from './funding-tracker.mjs';
 import { ETF_FILE, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
+import { ETF2_DIR, etf2DirectoryProblems, readEtf2Index } from './etf-overlap-schema2.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -89,7 +90,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -144,6 +145,16 @@ if (tracked.includes(ETF_FILE)) {
   for (const problem of etfRepositoryProblems()) fail(ETF_FILE, problem);
   const x = JSON.parse(read(ETF_FILE));
   for (const f of Object.keys(x.funds ?? {})) if ((x.funds[f].top_five ?? []).length > 5) fail(ETF_FILE, `${f}: more than five positions; the complete issuer file is never published`);
+}
+// Four funds (schema 2): the index and every snapshot it lists (derived fields only, never the issuer rows: exact fields,
+// recomputed pair overlaps and category totals, rounding bounds, https sources, canonical form, digests). A snapshot
+// file left out of the index, a field of the private audit or any fixture text fails too (tools/etf-overlap-schema2.mjs).
+{
+  const files = tracked.filter((f) => f.startsWith(`${ETF2_DIR}/`));
+  for (const problem of etf2DirectoryProblems(ETF2_DIR)) fail(`${ETF2_DIR}/`, problem);
+  const listed = new Set((readEtf2Index(ETF2_DIR)?.index.snapshots ?? []).map((e) => `${ETF2_DIR}/${e.file}`));
+  for (const f of files) if (f !== `${ETF2_DIR}/index.json` && !listed.has(f)) fail(f, 'a four-fund snapshot not listed in index.json');
+  for (const f of files) if (/"(row|sedol|cusip|rationale|identity_url|identity_source|weight_pct)"\s*:/.test(read(f))) fail(f, 'holds a field of the private audit; only derived fields are published');
 }
 const exported = JSON.parse(read('data/humanoids-catalogue.json'));
 const manifest = JSON.parse(read('data/manifest.json'));

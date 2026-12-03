@@ -74,8 +74,8 @@ jobs:
         run: node tools/humanoid-exposure.mjs --check && node --no-warnings --test tools/test-humanoid-exposure.mjs
       - name: Humanoid Funding Tracker (strict schema, counting rule, currency-separate quarterly totals, current internal pages, no fixture text; import idempotent)
         run: node tools/funding-tracker.mjs --check && node --no-warnings --test tools/test-funding-tracker.mjs
-      - name: ETF Holdings & Overlap (KOID and BOTZ at the 2 Dec 2026 close; integer bp, recomputed totals and Σ min overlap, identifiers only, desk securities, https sources) on /investment/ and the 28 profiles
-        run: node tools/etf-overlap.mjs --check && node --no-warnings --test tools/test-etf-overlap.mjs
+      - name: ETF Holdings & Overlap (four funds KOID, BOTZ, ROBO and RBOT at the 1 Dec 2026 close, schema 2 snapshot rebuilt from its validator; the KOID and BOTZ 2 Dec 2026 archive unchanged) on /investment/, the archive page and the profiles
+        run: node tools/etf-overlap.mjs --check && node --no-warnings --test tools/test-etf-overlap.mjs && node tools/etf-overlap-build.mjs --check && node tools/etf-overlap-build.mjs --from tools/fixtures/etf-overlap/audit --out tools/fixtures/etf-overlap/site/2026-12-01.json --check && node --no-warnings --test tools/test-etf-overlap-build.mjs
       - name: Catalogue coherence across surfaces (canonical counts, current status, countries, classification, redirects, freshness)
         run: node --no-warnings --test tools/test-coherence.mjs && node --no-warnings --test tools/test-frame.mjs
       - name: Reviewed robot presentation (display name, cutout image, maker order link) matches the catalogue

@@ -66,7 +66,8 @@ import { renderHumanoidExposure } from './humanoid-exposure-view.mjs';
 import { readFunding, fundingProblems } from './funding-tracker.mjs';
 import { renderFundingTracker } from './funding-tracker-view.mjs';
 import { readEtf, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
-import { renderEtfHoldings, renderEtfOverlap } from './etf-overlap-view.mjs';
+import { renderEtfHoldings, renderEtfHoldings4, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
+import { etf2RepositoryProblems, isFixtureDir, readActiveEtf2 } from './etf-overlap-schema2.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { BRAND_HEAD, renderBrandMark } from './brand-view.mjs';
@@ -645,7 +646,7 @@ ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); r
     ...(x?.description ? [['Business description (our research, translated)', esc(x.description)]] : nz(l.description) ? [['Business description', shown(l, 'description')]] : []),
     ...(nz(l.url) ? [['Website', ext(l.url)]] : []),
   ])}<p class="key">From the Investment category (listed companies, snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}). The business description is our research note, translated into English; the theses below are publishers' opinions; deployment records are claims from public sources, with those sources.</p></section>
-${x ? `${renderListingResearch(l, x, DESK_INDEX.thesesOf(l.gf_symbol), { apiOrigin: API_ORIGIN, snapshot: model.previewSnapshot, chartAtTop: l === top, exposure: EXPOSURE_INDEX.of(l.gf_symbol).length, etf: Object.hasOwn(ETF.profile_weights, l.gf_symbol) })}\n${renderTheses(l.name, DESK_INDEX.thesesOf(l.gf_symbol), DESK)}` : ''}`; }).join('\n')}
+${x ? `${renderListingResearch(l, x, DESK_INDEX.thesesOf(l.gf_symbol), { apiOrigin: API_ORIGIN, snapshot: model.previewSnapshot, chartAtTop: l === top, exposure: EXPOSURE_INDEX.of(l.gf_symbol).length, etf: Object.hasOwn(ETF_PROFILES.profile_weights, l.gf_symbol) })}\n${renderTheses(l.name, DESK_INDEX.thesesOf(l.gf_symbol), DESK)}` : ''}`; }).join('\n')}
 ${exposureSection(c)}${etfSection(c)}${c.listings?.some((l) => l.gf_symbol === 'NASDAQ:AGLT') ? renderAgilityThesisSample() + '\n' : ''}${c.listings?.length ? `<p class="cta"><a href="/investment/#investment-thesis">Explore the investment thesis service</a></p>\n` : ''}${c.components?.length ? `<section><h2>Components</h2><ul class="links">${c.components.map((r) => `<li><a href="/components/${esc(r.id.toLowerCase())}/">${esc(r.name)}</a> <span class="dim">${esc(r.role)}${r.software ? ' · related software' : ''}</span></li>`).join('')}</ul><p class="key">Public products of the <a href="/components/">Components</a> category, with the role their record states${c.directoryOnly ? '; the database records this name, not a legal name' : ''}.</p></section>` : ''}
 ${c.integrator ? renderIntegratorProfile(c.integrator, model.integrators, integratorLinks(model)) : ''}${renderNamedBy(model.integrators.providers.filter((p) => p.links.makers.some((m) => model.companyByName(m) === c)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name its robots', intro: `Providers in the Integrators category whose platform cell names ${c.name} robots.` })}
 ${c.robotList.length ? `<section><h2>Robots</h2><ul class="cards">${c.robotList.map((rb) => `<li><a href="${rb.path}"><b>${esc(rb.name)}</b></a><span>${esc(robotSummary(rb))}</span></li>`).join('')}</ul></section>` : ''}${makerModels ? `\n${makerModels}` : ''}
@@ -656,7 +657,7 @@ ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta
 <section><h2>Sources</h2>${sources.length ? `<ul class="sources">${sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 <p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot ${esc(model.snapshot)}), the public summary of every deployment case (snapshot ${esc(model.projSnapshot)}), the public identity register and the free Investment and Integrators categories${c.integrator ? ` (Integrators snapshot ${esc(String(model.integrators.snapshot ?? '').slice(0, 10))})` : ''}. No corporate data is added.</p>
 </article>`;
-  return page({ head: `${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${c.listings?.some((l) => Object.hasOwn(ETF.profile_weights, l.gf_symbol)) ? etfHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
+  return page({ head: `${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${c.listings?.some((l) => Object.hasOwn(ETF_PROFILES.profile_weights, l.gf_symbol)) ? etfHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
 }
 
 // ---------- index pages, redirects, sitemap, 404 ----------
@@ -756,16 +757,31 @@ function fundingPathProblems(files) {
 // without its section or a company page holding two of them.
 const ETF = readEtf();
 { const p = etfRepositoryProblems(ETF); if (p.length) throw new Error(`ETF Holdings & Overlap: ${p.join('; ')}`); }
+// Four funds (schema 2, tools/etf-overlap-schema2.mjs): once data/investment/etf-overlap/index.json lists a snapshot,
+// the comparator and the profiles show the newest one, and the two-fund snapshot above becomes the dated archive page
+// /investment/etf-overlap/<its as_of>/, never mixed into the four-fund cross. Until then nothing changes. The browser
+// check can point ETF_OVERLAP_DIR at a fixture directory for an in-memory build; the site is never written from one.
+const ETF4 = readActiveEtf2();
+if (ETF4) { const p = etf2RepositoryProblems(ETF4); if (p.length) throw new Error(`ETF Holdings & Overlap (four funds): ${p.join('; ')}`); }
+const ETF_PROFILES = ETF4 ? ETF4.x : ETF;
+export const ETF_ARCHIVE_PATH = `/investment/etf-overlap/${ETF.as_of}/`;
+const etfArchivePaths = () => (ETF4 ? [ETF_ARCHIVE_PATH] : []);
 const ETF_RENDERED = new Map();
 function etfSection(c) {
-  const keys = (c.listings || []).map((l) => l.gf_symbol).filter((k) => Object.hasOwn(ETF.profile_weights, k));
+  const keys = (c.listings || []).map((l) => l.gf_symbol).filter((k) => Object.hasOwn(ETF_PROFILES.profile_weights, k));
   if (!keys.length) return '';
   if (keys.length > 1) throw new Error(`ETF Holdings & Overlap: ${c.path} lists ${keys.join(' and ')}; one #etf-holdings section per page`);
   ETF_RENDERED.set(keys[0], c.path);
-  return `${renderEtfHoldings(ETF, keys[0], { name: c.listings.find((l) => l.gf_symbol === keys[0]).name })}\n`;
+  const name = c.listings.find((l) => l.gf_symbol === keys[0]).name;
+  return `${ETF4 ? renderEtfHoldings4(ETF4.x, keys[0], { name }) : renderEtfHoldings(ETF, keys[0], { name })}\n`;
+}
+function etfArchivePage(model) {
+  const path = ETF_ARCHIVE_PATH;
+  return page({ title: `ETF Holdings & Overlap: ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close (archive) · Why Humanoid?`, description: `Archived two-fund comparison of ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close: weights, shared holdings and weighted overlap as published. Not live, and not a recommendation.`, path, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(false)}`, wide: true,
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [null, `ETF overlap, ${longDate(ETF.as_of)}`]])}\n<article class="entity">\n<p class="key">Archived comparison, kept as published. The current comparison of four funds is in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>; the two are never combined.</p>\n${renderEtfOverlap(ETF, { pathOf: etfPathOf(model), archive: true })}\n</article>` });
 }
 const etfPathOf = (model) => { const m = new Map(model.companies.flatMap((co) => (co.listings || []).map((l) => [l.gf_symbol, co.path]))); return (k) => m.get(k) ?? null; };
-const etfHead = () => `<link rel="stylesheet" href="/assets/etf-overlap.css?v=${assetVersion('assets/etf-overlap.css')}">\n`;
+const etfHead = (four = Boolean(ETF4)) => `<link rel="stylesheet" href="/assets/etf-overlap.css?v=${assetVersion('assets/etf-overlap.css')}">\n${four ? `<link rel="stylesheet" href="/assets/etf-overlap-funds.css?v=${assetVersion('assets/etf-overlap-funds.css')}">\n` : ''}`;
 const fundingHead = () => `<link rel="stylesheet" href="/assets/funding-tracker.css?v=${assetVersion('assets/funding-tracker.css')}">\n`;
 const fundingTail = () => `\n<script src="/assets/funding-tracker.js?v=${assetVersion('assets/funding-tracker.js')}" defer></script>`;
 const investmentHead = () => `<link rel="stylesheet" href="/assets/investment.css?v=${assetVersion('assets/investment.css')}">\n`;
@@ -1170,7 +1186,7 @@ function investmentCategory(model) {
   const body = `${categoryHead(c, model)}
 ${renderThesisOffer()}
 ${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length, etf: true })}
-${renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
+${ETF4 ? renderEtfOverlap4(ETF4.x, { pathOf: etfPathOf(model), archive: { path: ETF_ARCHIVE_PATH, x: ETF } }) : renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
 ${renderFundingTracker(FUNDING)}
 <section id="funding"><h2>Funding recorded for humanoid makers <span class="dim">(${funded.length} robots)</span></h2>${dirTable(funded.sort((a, b) => a.lab.localeCompare(b.lab)), [['Robot', (rb) => `<a href="${rb.path}">${esc(rb.name)}</a> <span class="dim">by ${esc(rb.lab)}</span>`], ['Valuation', (rb) => fundingValue(rb.record.Valuation)], ['Rounds', (rb) => text(rb.record.Rounds)], ['Investors', (rb) => text(rb.record.Investors)]])}
 <p class="key">From the free Humanoids catalogue, as recorded with its sources on each robot page.</p></section>
@@ -1612,7 +1628,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model))];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -1657,7 +1673,7 @@ export function buildPages(registry = readRegistry()) {
   model.news = companyNews(newsSidecar, newsItems, model, { live: editorialLive(editorialStore.config) });
   for (const c of model.companies) files.set(`${c.path.slice(1)}index.html`, companyPage(c, model));
   { const missing = Object.keys(EXPOSURE.securities).filter((k) => !EXPOSURE_RENDERED.has(k)); if (missing.length) throw new Error(`Documented Humanoid Exposure: no company page for ${missing.join(', ')}`); }
-  { const missing = Object.keys(ETF.profile_weights).filter((k) => !ETF_RENDERED.has(k)); if (missing.length) throw new Error(`ETF Holdings & Overlap: no company page for ${missing.join(', ')}`); }
+  { const missing = Object.keys(ETF_PROFILES.profile_weights).filter((k) => !ETF_RENDERED.has(k)); if (missing.length) throw new Error(`ETF Holdings & Overlap: no company page for ${missing.join(', ')}`); }
   for (const r of model.otherRobots) files.set(`${r.path.slice(1)}index.html`, otherRobotPage(r, model));
   for (const [f, html] of offerPages(model)) files.set(f, html);
   // Blog and News (editorial/, tools/editorial-view.mjs): noindex and outside the sitemap until live; /newsletter/
@@ -1697,6 +1713,7 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of benchmarkProfilePages()) files.set(f, html);
   for (const [f, html] of benchmarkResultsPages()) files.set(f, html);
   files.set('investment/index.html', investmentCategory(model));
+  for (const path of etfArchivePaths()) files.set(`${path.slice(1)}index.html`, etfArchivePage(model));
   files.set('other-robots/index.html', otherRobotsCategory(model));
   for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
   files.set('reports/index.html', reportsCategory(model));
@@ -1740,6 +1757,8 @@ export function buildPages(registry = readRegistry()) {
   // Benchmark results pages (1 Dec 2026) join the same list: a page that the pagination no longer needs points to the index.
   next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths(), ...benchmarkResultsPaths()])];
   next.safety = [...new Set([...(registry.safety ?? []), ...safetyPaths(safetySnapshot())])];
+  // Investment archive pages (ETF Holdings & Overlap, two funds, once the four-fund snapshot is current): append-only.
+  if (registry.investment || etfArchivePaths().length) next.investment = [...new Set([...(registry.investment ?? []), ...etfArchivePaths()])];
   // Commercial offers (2 Dec 2026): offer ids are stable, so every published offer address keeps answering.
   next.offers = [...new Set([...(registry.offers ?? []), ...offersPaths(offersFor(model))])];
   // News item pages (/news/<edition_id>/<NN>/, 1 Dec 2026): append-only, and every registered address must still be
@@ -1831,6 +1850,8 @@ export function buildPages(registry = readRegistry()) {
   for (const path of next.wiki) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'wiki article'));
   for (const path of next.benchmarks) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, path.startsWith('/benchmarks/results/') ? redirectPage('/benchmarks/results/', 'the benchmark results') : gonePage(path, 'benchmark profile'));
   for (const path of next.safety) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'safety page'));
+  // A registered archive keeps answering with its dated content even if the four-fund snapshot is withdrawn.
+  for (const path of next.investment ?? []) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, path === ETF_ARCHIVE_PATH ? etfArchivePage(model) : gonePage(path, 'investment page'));
   for (const path of next.offers) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'commercial offer'));
   for (const path of next.other_robot_pages) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'other robot'));
   for (const key of Object.keys(moves)) if (otherByKey.has(key)) throw new Error(`other-robots move ${key}: the entry is still listed in Other Robots`);
@@ -1849,6 +1870,7 @@ function listGenerated() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  if (isFixtureDir()) throw new Error(`ETF_OVERLAP_DIR=${process.env.ETF_OVERLAP_DIR} points at a fixture: the site is never built from one (unset it)`);
   const { files, registry, model } = buildPages();
   const regText = `${JSON.stringify(registry, null, 2)}\n`;
   const stale = listGenerated().filter((f) => !files.has(f));

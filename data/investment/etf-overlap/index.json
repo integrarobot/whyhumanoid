@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "snapshots": [
+    {
+      "as_of": "2026-12-01",
+      "file": "2026-12-01.json",
+      "sha256": "9f3e4dbe9342bb33d968731b44953c5945c2008f506f2c57d8defa27f52427a8"
+    }
+  ]
+}

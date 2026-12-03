@@ -2,6 +2,8 @@
 // profiles), locally or in production.
 //   node tools/verify-etf-overlap.mjs                          serves this checkout on 127.0.0.1
 //   node tools/verify-etf-overlap.mjs --base https://whyhumanoid.com [--shots <dir>]
+//   node tools/verify-etf-overlap.mjs --fixtures [--shots <dir>]   the four-fund view, from an in-memory build of the
+//     synthetic snapshot in tools/fixtures/etf-overlap/site (ETF_OVERLAP_DIR); nothing is written to the checkout
 // Checks: the section and its link in the page navigation; the category bars on one 0–100% scale; the totals shown equal the data; all 17 shared rows with
 // their minimums; the same page without JavaScript; keyboard access to every link and to the classification sources;
 // every source and portfolio link is https; and no horizontal overflow at 320, 390 and 1280 px on /investment/ and on
@@ -12,8 +14,9 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FUNDS, formatBp } from './etf-overlap.mjs';
-import { NO_POSITION } from './etf-overlap-view.mjs';
+import { CATEGORY_IDS, FUNDS, formatBp } from './etf-overlap.mjs';
+import { NO_POSITION, precisionText } from './etf-overlap-view.mjs';
+import { FUNDS4, formatExactU, formatU, readActiveEtf2 } from './etf-overlap-schema2.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -27,10 +30,26 @@ const pair = x.pairs[0];
 const PROFILES = [['tesla', 'NASDAQ:TSLA'], ['unitree', 'SHA:688836'], ['intuitive-surgical', 'NASDAQ:ISRG']];
 let base = arg('--base');
 let server = null;
+// --fixtures: build every page in memory with the synthetic four-fund snapshot listed, and serve those pages over the
+// checkout (assets and everything else from disk).
+const fixtures = process.argv.includes('--fixtures');
+if (fixtures && base) throw new Error('--fixtures serves an in-memory build of this checkout; it cannot be combined with --base');
+const ARCHIVE = `/investment/etf-overlap/${x.as_of}/`;
+const PROFILES4 = [['tesla', 'NASDAQ:TSLA'], ['unitree', 'SHA:688836'], ['intuitive-surgical', 'NASDAQ:ISRG']];
+let built = null;
+let four = null;
+if (fixtures) {
+  process.env.ETF_OVERLAP_DIR = 'tools/fixtures/etf-overlap/site';
+  four = readActiveEtf2();
+  built = (await import('./build-pages.mjs')).buildPages().files;
+}
 if (!base) {
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
   server = createServer((req, res) => {
-    let p = join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const mem = built?.get(`${path.slice(1)}${path.endsWith('/') ? 'index.html' : ''}`);
+    if (mem !== undefined) { res.writeHead(200, { 'content-type': types[extname(path.endsWith('/') ? 'index.html' : path)] ?? 'text/html; charset=utf-8' }); res.end(mem); return; }
+    let p = join(root, path);
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
     if (!existsSync(p)) { res.writeHead(404); res.end('not found'); return; }
     res.writeHead(200, { 'content-type': types[extname(p)] ?? 'application/octet-stream' });
@@ -58,6 +77,111 @@ async function open(ctx, path) {
   return { p, errors, status: res.status() };
 }
 const text = (p, sel) => p.locator(sel).innerText();
+
+async function finish(message) {
+  await browser.close();
+  if (server) server.close();
+  const failed = results.filter(([ok]) => !ok);
+  console.log(`${results.length - failed.length}/${results.length} checks passed`);
+  if (failed.length) process.exit(1);
+  console.log(message);
+  process.exit(0);
+}
+
+// 0. Four funds (--fixtures): the in-memory build of the synthetic snapshot, never the committed site.
+if (fixtures) {
+  const y = four.x;
+  const PAIR_IDS = y.pairs.map((q) => `etf-pair-${q.funds.map((f) => f.toLowerCase()).join('-')}`);
+  for (const width of [320, 390, 1280]) {
+    for (const js of [true, false]) {
+      const ctx = await context(width, js);
+      const { p, errors, status } = await open(ctx, '/investment/#etf-comparator');
+      const tag = `${width} four funds${js ? '' : ' no-JS'}`;
+      check(status === 200, `${tag}: 200`);
+      check(await overflow(p) <= 0, `${tag}: no horizontal overflow (${await overflow(p)}px)`);
+      check(errors.length === 0, `${tag}: no JavaScript errors ${errors.join('; ')}`);
+      check((await p.locator('#etf-comparator h2').textContent()) === 'ETF Holdings & Overlap (KOID, BOTZ, ROBO and RBOT)', `${tag}: title names the four funds`);
+      check(await p.locator('nav.jump a[href="#etf-comparator"]').count() === 1, `${tag}: link in the page navigation`);
+      check(await p.locator(`.etf-archive-link a[href="${ARCHIVE}"]`).count() === 1, `${tag}: link to the dated two-fund archive`);
+      for (const f of FUNDS4) {
+        const card = await text(p, `#etf-fund-${f.toLowerCase()}`);
+        const s = y.funds[f].stats;
+        check(card.includes(precisionText(y.funds[f].published_decimals)) && card.includes(`${s.rows} rows · ${s.equity_rows} equity · ${s.non_equity_rows} other lines`) && card.includes(formatU(s.weight_u)), `${tag}: ${f} card, precision and totals`);
+        check(await p.locator(`#etf-fund-${f.toLowerCase()} a[href="${y.funds[f].holdings_url}"]`).count() === 1, `${tag}: ${f} dated portfolio link`);
+        const cats = await p.$$eval(`#etf-fund-${f.toLowerCase()} .etf-cats tbody td.num`, (cs) => cs.map((c) => c.textContent));
+        check(JSON.stringify(cats) === JSON.stringify(CATEGORY_IDS.map((k) => formatU(y.funds[f].category_u[k]))), `${tag}: ${f} seven category totals`);
+      }
+      const mx = await p.$$eval('#etf-matrix a[data-overlap-u]', (as) => as.map((a) => ({ href: a.getAttribute('href'), u: Number(a.dataset.overlapU), t: a.textContent })));
+      check(JSON.stringify(mx) === JSON.stringify(y.pairs.map((q, i) => ({ href: `#${PAIR_IDS[i]}`, u: q.overlap_u, t: formatU(q.overlap_u) }))), `${tag}: the six pair overlaps in the matrix, rounded after calculation`);
+      // The narrow-screen rule of pages.css that hides a table's fourth column must not hide ROBO or the identifiers.
+      check(await p.$$eval('#etf-matrix td, .etf-catcmp td, .etf-pair .etf-ids', (es) => es.every((e) => e.getBoundingClientRect().width > 0)), `${tag}: every fund column and every identifier cell is rendered`);
+      for (const [i, q] of y.pairs.entries()) {
+        const rows = await p.$$eval(`#${PAIR_IDS[i]} tbody tr`, (rs) => rs.map((r) => ({ isin: r.dataset.isin, cells: [...r.querySelectorAll('td.num')].map((c) => c.textContent) })));
+        check(JSON.stringify(rows) === JSON.stringify(q.shared.map((r) => ({ isin: r.isin, cells: [r.weights_u[q.funds[0]], r.weights_u[q.funds[1]], r.min_u].map((u) => formatExactU(u)) }))), `${tag}: ${q.funds.join('–')} shared securities (${rows.length})`);
+        check(await p.locator(`#${PAIR_IDS[i]} h4`).isVisible(), `${tag}: ${q.funds.join('–')} section visible without any selector`);
+      }
+      const hrefs = await p.$$eval('#etf-comparator a[href]', (as) => as.map((a) => a.getAttribute('href')));
+      check(hrefs.every((h) => h.startsWith('https://') || h.startsWith('#etf-') || /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(h) || h === ARCHIVE), `${tag}: ${hrefs.length} links: https sources, in-page anchors, profiles and the archive`);
+      if (shots && js && width !== 320) await p.addStyleTag({ content: '.top{position:static!important}' }).then(async () => { await p.locator('#etf-comparator').screenshot({ path: `${shots}/four-funds-comparator-${width}.png` }); await p.locator('#etf-matrix').screenshot({ path: `${shots}/four-funds-matrix-${width}.png` }); await p.locator(`#${PAIR_IDS[5]}`).screenshot({ path: `${shots}/four-funds-pair-robo-rbot-${width}.png` }); });
+      if (shots && js && width === 320) await p.addStyleTag({ content: '.top{position:static!important}' }).then(() => p.locator('#etf-matrix').screenshot({ path: `${shots}/four-funds-matrix-320.png` }));
+      await ctx.close();
+    }
+  }
+  // Keyboard: Tab order through the section; a matrix link leads to its pair; a pair table scrolls from the keyboard.
+  for (const width of [320, 390, 1280]) {
+    const tag = `${width} four funds keyboard`;
+    const ctx = await context(width);
+    const { p } = await open(ctx, '/investment/');
+    const expected = await p.$$eval('#etf-comparator a[href], #etf-comparator summary, #etf-comparator [tabindex="0"]', (es) => es.filter((e) => !e.closest('details:not([open])') || e.tagName === 'SUMMARY').map((e) => e.outerHTML.slice(0, 160)));
+    await p.focus('#etf-comparator a');
+    const seen = [await p.evaluate(() => document.activeElement.outerHTML.slice(0, 160))];
+    for (let i = 0; i < expected.length - 1; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => document.activeElement.outerHTML.slice(0, 160))); }
+    check(JSON.stringify(seen) === JSON.stringify(expected), `${tag}: Tab reaches the ${expected.length} links, regions and summary in document order`);
+    const regions = await p.$$eval('#etf-comparator .scroll', (ds) => ds.map((d) => ({ tab: d.getAttribute('tabindex'), role: d.getAttribute('role'), name: document.getElementById(d.getAttribute('aria-labelledby') ?? '')?.tagName ?? null })));
+    check(regions.length === 1 + 6 + 1 && regions.every((r) => r.tab === '0' && r.role === 'region' && r.name === 'CAPTION'), `${tag}: ${regions.length} scroll regions (matrix, six pairs, categories) named by their captions`);
+    await p.focus('#etf-matrix a[href="#etf-pair-koid-rbot"]');
+    await p.keyboard.press('Enter');
+    check(new URL(p.url()).hash === '#etf-pair-koid-rbot', `${tag}: Enter on a matrix cell goes to its pair`);
+    const top = await p.$eval('#etf-pair-koid-rbot', (e) => e.getBoundingClientRect().top);
+    check(top >= -1 && top < 900, `${tag}: the pair section is in view (${Math.round(top)}px)`);
+    await p.focus('#etf-pair-koid-rbot .etf-back a');
+    await p.keyboard.press('Enter');
+    check(new URL(p.url()).hash === '#etf-overlap', `${tag}: back to the matrix`);
+    if (width < 1000) {
+      const sel = '#etf-pair-robo-rbot .scroll';
+      await p.focus(sel);
+      const start = await p.$eval(sel, (d) => d.scrollLeft);
+      for (let i = 0; i < 40; i++) await p.keyboard.press('ArrowRight');
+      check(await p.$eval(sel, (d) => d.scrollLeft) > start, `${tag}: ArrowRight scrolls a pair table inside its region`);
+      const outline = await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; });
+      check(outline, `${tag}: the focused region shows its outline`);
+    }
+    await ctx.close();
+  }
+  // The dated two-fund archive and the profiles of the four-fund snapshot.
+  for (const width of [320, 390, 1280]) {
+    for (const js of [true, false]) {
+      const ctx = await context(width, js);
+      const tag = `${width}${js ? '' : ' no-JS'}`;
+      const a = await open(ctx, ARCHIVE);
+      check(a.status === 200 && await overflow(a.p) <= 0 && a.errors.length === 0, `${tag} ${ARCHIVE}: 200, no overflow, no errors`);
+      check((await text(a.p, '.etf-headline')) === `Weighted overlap: ${formatBp(pair.overlap_bp)} of net assets` && await a.p.locator('#etf-shared tbody tr').count() === pair.shared.length, `${tag} archive: ${formatBp(pair.overlap_bp)} and ${pair.shared.length} shared rows as published`);
+      check(await a.p.locator('nav.crumbs a[href="/investment/"]').count() === 1 && await a.p.locator('a[href="/investment/#etf-comparator"]').count() >= 1, `${tag} archive: breadcrumb and link back to the comparator`);
+      if (shots && js && width === 390) await a.p.addStyleTag({ content: '.top{position:static!important}' }).then(() => a.p.locator('#etf-comparator').screenshot({ path: `${shots}/archive-two-funds-${width}.png` }));
+      for (const [slug, key] of PROFILES4) {
+        const w = y.profile_weights[key];
+        const { p, errors, status } = await open(ctx, `/companies/${slug}/#etf-holdings`);
+        check(status === 200 && await overflow(p) <= 0 && errors.length === 0, `${tag} /companies/${slug}/: 200, no overflow, no errors`);
+        check((await p.locator('#etf-holdings h2').textContent()) === 'ETF holdings (1 Dec 2026)', `${tag} ${slug}: heading with the date`);
+        const cells = await p.$$eval('#etf-holdings tbody tr', (rs) => rs.map((r) => r.querySelector('td.num').innerText.replace(/\s+/g, ' ').trim()));
+        check(JSON.stringify(cells) === JSON.stringify(FUNDS4.map((f) => (w[f] === null ? `— ${NO_POSITION(y)}` : formatExactU(w[f])))), `${tag} ${slug}: ${cells.join(' | ')}`);
+        if (shots && js && width === 390 && slug === 'unitree') await p.addStyleTag({ content: '.top{position:static!important}' }).then(() => p.locator('#etf-holdings').screenshot({ path: `${shots}/four-funds-profile-${slug}-${width}.png` }));
+      }
+      await ctx.close();
+    }
+  }
+  await finish('ETF Holdings & Overlap, four funds (fixture) passed: the four cards with precision and dated portfolios, six pair overlaps rounded after calculation with their bounds, every pair\'s shared securities in its own section without JavaScript, keyboard order and anchors, the dated two-fund archive and three profiles, at 320, 390 and 1280 px without overflow.');
+}
 
 // 1. /investment/ with and without JavaScript, at the three widths.
 for (const width of [320, 390, 1280]) {
@@ -217,9 +341,6 @@ for (const [slug, key] of PROFILES) {
   }
 }
 
-await browser.close();
-if (server) server.close();
-const failed = results.filter(([ok]) => !ok);
-console.log(`${results.length - failed.length}/${results.length} checks passed`);
-if (failed.length) process.exit(1);
-console.log('ETF Holdings & Overlap check passed: section and navigation link, totals and 17 shared rows equal the data, no JavaScript, keyboard access to links and sources, https links, 320, 390 and 1280 px without overflow on /investment/ and three profiles.');
+// Without a four-fund snapshot the dated archive page does not exist yet.
+if (!fixtures && !readActiveEtf2()) { const ctx = await context(390); const a = await open(ctx, ARCHIVE); check(a.status === 404, `${ARCHIVE}: not published before the four-fund snapshot (${a.status})`); await ctx.close(); }
+await finish('ETF Holdings & Overlap check passed: section and navigation link, totals and 17 shared rows equal the data, no JavaScript, keyboard access to links and sources, https links, 320, 390 and 1280 px without overflow on /investment/ and three profiles.');

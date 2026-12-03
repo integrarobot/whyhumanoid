@@ -3,6 +3,7 @@
 // sources) and the small #etf-holdings section on the company profile of each exact security. Static HTML, readable
 // without JavaScript; styles in assets/etf-overlap.css on top of the page and Investment styles.
 import { CATEGORY_IDS, FUNDS, formatBp } from './etf-overlap.mjs';
+import { FUNDS4, U_PER_PP, formatExactU, formatU, pairId, sumU } from './etf-overlap-schema2.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
@@ -55,22 +56,22 @@ ${row('Excluded: cash &amp; other lines', 'excluded_bp', '<span class="dim etf-s
 </tbody><tfoot><tr><th scope="row">Total reported weight</th>${FUNDS.map((f) => cell(f, 'weight_bp')).join('')}</tr></tfoot></table></div>`;
 }
 
-function sharedTable(x, pathOf) {
+function sharedTable(x, pathOf, hash = '#etf-holdings') {
   const pair = x.pairs[0];
   const [a, b] = pair.funds;
   const row = (r) => {
     const path = pathOf(r.profile_key);
-    return `<tr data-figi="${esc(r.figi)}"><th scope="row"><span class="etf-nm">${esc(r.name)}</span>${path ? `<a class="etf-co" href="${esc(path)}#etf-holdings">Company page</a>` : ''}</th><td class="etf-tk">${esc(r.tickers[a])}</td><td class="etf-tk">${esc(r.tickers[b])}</td><td class="etf-ids"><span><abbr title="International Securities Identification Number">ISIN</abbr> ${esc(r.isin)}</span><span>SEDOL ${esc(r.sedol)}</span><span>FIGI ${esc(r.figi)}</span></td><td>${esc(label(x, r.category))}</td><td class="num">${pct(r.weights_bp[a])}</td><td class="num">${pct(r.weights_bp[b])}</td><td class="num etf-min">${pct(r.min_bp)}</td></tr>`;
+    return `<tr data-figi="${esc(r.figi)}"><th scope="row"><span class="etf-nm">${esc(r.name)}</span>${path ? `<a class="etf-co" href="${esc(path)}${hash}">Company page</a>` : ''}</th><td class="etf-tk">${esc(r.tickers[a])}</td><td class="etf-tk">${esc(r.tickers[b])}</td><td class="etf-ids"><span><abbr title="International Securities Identification Number">ISIN</abbr> ${esc(r.isin)}</span><span>SEDOL ${esc(r.sedol)}</span><span>FIGI ${esc(r.figi)}</span></td><td>${esc(label(x, r.category))}</td><td class="num">${pct(r.weights_bp[a])}</td><td class="num">${pct(r.weights_bp[b])}</td><td class="num etf-min">${pct(r.min_bp)}</td></tr>`;
   };
   return `${scroller('etf-shared-cap', ' etf-scroll')}<table class="dir etf-shared" id="etf-shared"><caption id="etf-shared-cap">The ${pair.shared.length} securities held by both ${esc(a)} and ${esc(b)}, by the smaller of the two weights (percent of net assets)</caption><thead><tr><th scope="col">Security</th><th scope="col">${esc(a)} ticker</th><th scope="col">${esc(b)} ticker</th><th scope="col">Identifiers</th><th scope="col">Category</th><th scope="col" class="num">${esc(a)} weight</th><th scope="col" class="num">${esc(b)} weight</th><th scope="col" class="num">Minimum</th></tr></thead><tbody>${pair.shared.map(row).join('')}</tbody><tfoot><tr class="etf-total"><th scope="row" colspan="5">Total, ${pair.shared.length} shared securities</th><td class="num" data-total="${esc(a)}">${pct(x.funds[a].stats.shared_bp)}</td><td class="num" data-total="${esc(b)}">${pct(x.funds[b].stats.shared_bp)}</td><td class="num etf-min" data-total="min">${pct(pair.overlap_bp)}</td></tr></tfoot></table></div>`;
 }
 
-function topFive(x, pathOf) {
+function topFive(x, pathOf, hash = '#etf-holdings') {
   return `<div class="etf-tops">${FUNDS.map((f) => {
     const fd = x.funds[f];
     return `<div class="etf-top"><h4 id="etf-top-${esc(f.toLowerCase())}">${esc(f)} <span class="dim">(${pct(fd.stats.top_five_bp)} together)</span></h4><ol aria-labelledby="etf-top-${esc(f.toLowerCase())}">${fd.top_five.map((r) => {
       const path = r.profile_key ? pathOf(r.profile_key) : null;
-      return `<li><span class="etf-nm">${path ? `<a href="${esc(path)}#etf-holdings">${esc(r.name)}</a>` : esc(r.name)}</span> <span class="num">${pct(r.weight_bp)}</span><span class="dim etf-id">${esc(r.local_ticker)} · ${esc(r.identifier_type)} ${esc(r.identifier)}</span></li>`;
+      return `<li><span class="etf-nm">${path ? `<a href="${esc(path)}${hash}">${esc(r.name)}</a>` : esc(r.name)}</span> <span class="num">${pct(r.weight_bp)}</span><span class="dim etf-id">${esc(r.local_ticker)} · ${esc(r.identifier_type)} ${esc(r.identifier)}</span></li>`;
     }).join('')}</ol></div>`;
   }).join('')}</div>`;
 }
@@ -86,8 +87,12 @@ ${groups.map((c) => {
 </details>`;
 }
 
-// pathOf(key): the company profile of that exact security (a /companies/<slug>/ path), or null.
-export function renderEtfOverlap(x, { pathOf = () => null } = {}) {
+// pathOf(key): the company profile of that exact security (a /companies/<slug>/ path), or null. archive: render the
+// snapshot as the dated archive page of /investment/etf-overlap/<as_of>/ once a four-fund snapshot is current; its
+// company links then point at the profile itself (its #etf-holdings section shows the current snapshot), and its last
+// note points back to the comparator. Without archive the output is the comparator section as published since 3 Dec.
+export function renderEtfOverlap(x, { pathOf = () => null, archive = false } = {}) {
+  const hash = archive ? '' : '#etf-holdings';
   const pair = x.pairs[0];
   const [a, b] = pair.funds;
   return `<section id="etf-comparator" class="etf" aria-labelledby="etf-comparator-h"><h2 id="etf-comparator-h">${esc(x.title)} <span class="dim">(${esc(a)} and ${esc(b)})</span></h2>
@@ -102,14 +107,14 @@ ${coverageTable(x)}
 <p class="key">${FUNDS.map((f) => `${esc(f)}: ${pct(x.funds[f].stats.shared_bp)} shared and ${pct(x.funds[f].stats.unshared_equity_bp)} unshared equity, ${pct(x.funds[f].stats.excluded_bp)} in cash &amp; other lines${x.funds[f].stats.derivative_bp ? ` (including ${pct(x.funds[f].stats.derivative_bp)} of futures, as the issuer displays it)` : ''}`).join('; ')}. Unresolved equity: 0 bp in both funds; every equity row resolved to a share-class FIGI. Totals are as reported and may differ from 100% by rounding.</p>
 <h3 id="etf-shared-h">Shared holdings <span class="dim">(${pair.shared.length})</span></h3>
 <p class="key">Matched by identifier only: the exact share-class FIGI that OpenFIGI returns for the ISIN in the ${esc(a)} file and for the SEDOL in the ${esc(b)} file. Each fund's local ticker is shown as the issuer gives it. A company's other share classes, ADRs or local listings are different securities and are never merged.</p>
-${sharedTable(x, pathOf)}
+${sharedTable(x, pathOf, hash)}
 <h3 id="etf-top-five">Five largest positions in each fund</h3>
-${topFive(x, pathOf)}
+${topFive(x, pathOf, hash)}
 <h3 id="etf-categories">Categories</h3>
 <dl class="etf-defs">${x.categories.map((c) => `<div><dt>${esc(c.label)}</dt><dd>${esc(c.definition)}</dd></div>`).join('')}</dl>
 <p class="key">${esc(x.method.classification)}</p>
 ${sources(x)}
-<p class="key"><b>Method.</b> ${esc(x.method.matching)} ${esc(x.method.excluded)} ${ext(x.method.method_url, 'OpenFIGI API documentation')}. Verified ${esc(x.verified_on)} against the two dated issuer files linked above; only these excerpts and our own totals are published here. The “ETF membership” column of the directory above is a separate, older list from our research.</p>
+<p class="key"><b>Method.</b> ${esc(x.method.matching)} ${esc(x.method.excluded)} ${ext(x.method.method_url, 'OpenFIGI API documentation')}. Verified ${esc(x.verified_on)} against the two dated issuer files linked above; only these excerpts and our own totals are published here. ${archive ? 'This dated comparison of two funds is archived as published and is never combined with the four-fund comparison now on <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.' : 'The “ETF membership” column of the directory above is a separate, older list from our research.'}</p>
 </section>`;
 }
 
@@ -126,5 +131,162 @@ export function renderEtfHoldings(x, key, { name = null } = {}) {
 <p class="key">Weight of this exact security${name ? ` (${esc(name)}, ${esc(key)})` : ` (${esc(key)})`} in two US-listed ETFs at the ${esc(longDate(x.as_of))} close, in percent of each fund's net assets as reported by the issuer. Not live, and not a recommendation.</p>
 ${scroller('etf-hold-cap')}<table class="dir etf-hold"><caption id="etf-hold-cap">Weight in each fund's full portfolio, ${esc(longDate(x.as_of))}</caption><thead><tr><th scope="col">Fund</th><th scope="col" class="num">Weight</th><th scope="col">Dated portfolio</th></tr></thead><tbody>${FUNDS.map(row).join('')}</tbody></table></div>
 <p class="key">Compare both funds, their shared holdings and their weighted overlap in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>. The “ETF membership” tags in the listing above are a separate, older list from our research, not these weights.</p>
+</section>`;
+}
+
+// ---------- four funds (schema 2, tools/etf-overlap-schema2.mjs) ----------
+// Weights stay integers of u (0.00001 percentage point) until display. Per-position weights are shown exactly, at the
+// precision the issuer publishes; computed results (overlaps, totals, category sums) are rounded to two decimals only
+// here, after calculation, and each pair states the issuer rounding bound. Every pair's shared securities are a
+// section of their own with an anchor, all present in the HTML: nothing depends on JavaScript.
+export const INSTRUMENT_LABELS = { common: 'Common share', preferred: 'Preferred share', adr: 'ADR', gdr: 'GDR', other_equity: 'Other equity' };
+const DECIMALS_TEXT = ['no decimals', 'one decimal', 'two decimals', 'three decimals', 'four decimals', 'five decimals'];
+export const precisionText = (d) => `${DECIMALS_TEXT[d]} (${d ? `0.${'0'.repeat(d - 1)}1` : '1'} percentage point)`;
+const r2 = (u) => esc(formatU(u, 2));
+const exact = (u) => esc(formatExactU(u));
+const pp = (u) => `${esc(formatExactU(u, { unit: '' }))} percentage point${u === U_PER_PP ? '' : 's'}`;
+export const pairAnchor = (q) => `etf-pair-${pairId(q.funds)}`;
+const fundsList = (fs) => (fs.length <= 1 ? fs.join('') : `${fs.slice(0, -1).join(', ')} and ${fs.at(-1)}`);
+const retrieved = (iso) => `${longDate(iso.slice(0, 10))}, ${iso.slice(11, 16)} UTC`;
+
+function fundCard4(x, f) {
+  const fd = x.funds[f];
+  const s = fd.stats;
+  const id = `etf-fund-${f.toLowerCase()}`;
+  const rows = CATEGORY_IDS.map((k) => {
+    const v = fd.category_u[k];
+    return `<tr class="etf-cat-${esc(k)}"><th scope="row">${esc(label(x, k))}</th><td class="num">${r2(v)}</td><td class="etf-bar-cell" aria-hidden="true"><span class="etf-bar"><span class="etf-bar-fill${v < 0 ? ' etf-neg' : ''}" style="width:${esc(formatExactU(Math.max(0, v)))}" data-u="${v}"></span></span></td></tr>`;
+  }).join('');
+  return `<article class="etf-fund" id="${id}" aria-labelledby="${id}-h">
+<h4 id="${id}-h"><span class="etf-tk">${esc(f)}</span> ${esc(fd.name)}</h4>
+<p class="etf-listing">${esc(fd.listing)}${fd.isin_fund ? ` · fund ISIN ${esc(fd.isin_fund)}` : ''} · ${esc(fd.issuer)}</p>
+<p class="etf-links">${ext(fd.issuer_url, `Issuer page (${host(fd.issuer_url)})`)} ${ext(fd.holdings_url, `Full portfolio, ${longDate(x.as_of)} (${fd.holdings_format.toUpperCase()})`)}</p>
+<dl class="etf-stats">
+<div><dt>Published precision</dt><dd data-decimals="${fd.published_decimals}">${esc(precisionText(fd.published_decimals))}</dd></div>
+<div><dt>Positions</dt><dd>${s.rows} rows · ${s.equity_rows} equity · ${s.non_equity_rows} other lines</dd></div>
+<div><dt>Total reported weight</dt><dd>${r2(s.weight_u)}</dd></div>
+<div><dt>Equity weight</dt><dd>${r2(s.equity_u)}</dd></div>
+<div><dt>Cash &amp; other lines</dt><dd>${r2(s.non_equity_u)}</dd></div>
+<div><dt>Unresolved equity</dt><dd>${r2(s.unresolved_equity_u)}</dd></div>
+<div><dt>Top-five concentration</dt><dd>${r2(s.top_five_u)}</dd></div>
+<div><dt>Classified rows</dt><dd>${s.classified_rows} of ${s.equity_rows} equity rows</dd></div>
+</dl>
+<table class="etf-cats"><caption>${esc(f)}: weight by business role, percent of net assets</caption><thead><tr><th scope="col">Category</th><th scope="col" class="num">Weight</th><th scope="col"><span class="etf-sr">Bar, 0–100% of net assets</span></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th scope="row">Total</th><td class="num">${r2(s.weight_u)}</td><td></td></tr></tfoot></table>
+<p class="etf-scale">Bar scale: 0–100% of the fund's net assets, the same in all four cards. Portfolio retrieved ${esc(retrieved(fd.holdings_retrieved_at))}.</p>
+</article>`;
+}
+
+function pairMatrix(x) {
+  const byKey = new Map(x.pairs.map((q) => [q.funds.join('|'), q]));
+  const cell = (a, b) => {
+    if (a === b) return '<td class="etf-mx-self"><span aria-hidden="true">—</span><span class="etf-sr">same fund</span></td>';
+    const upper = FUNDS4.indexOf(a) < FUNDS4.indexOf(b);
+    const q = byKey.get(upper ? `${a}|${b}` : `${b}|${a}`);
+    const note = `${q.shared_count} shared · ±${esc(formatExactU(q.rounding_bound_u, { unit: '' }))} pp`;
+    return upper
+      ? `<td class="num etf-mx"><a href="#${pairAnchor(q)}" data-overlap-u="${q.overlap_u}">${r2(q.overlap_u)}</a><span class="etf-mx-n">${note}</span></td>`
+      : `<td class="num etf-mx etf-mx-low">${r2(q.overlap_u)}<span class="etf-mx-n">${note}</span></td>`;
+  };
+  return `${scroller('etf-matrix-cap')}<table class="dir etf-matrix" id="etf-matrix"><caption id="etf-matrix-cap">Weighted overlap of each pair of funds, percent of net assets, rounded to two decimals after calculation; ± is the issuer rounding bound in percentage points</caption><thead><tr><th scope="col">Fund</th>${FUNDS4.map((f) => `<th scope="col" class="num">${esc(f)}</th>`).join('')}</tr></thead><tbody>${FUNDS4.map((a) => `<tr><th scope="row">${esc(a)}</th>${FUNDS4.map((b) => cell(a, b)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function pairSection(x, q, pathOf) {
+  const [a, b] = q.funds;
+  const id = pairAnchor(q);
+  const row = (r) => {
+    const path = r.profile_key ? pathOf(r.profile_key) : null;
+    return `<tr data-isin="${esc(r.isin)}"><th scope="row"><span class="etf-nm">${esc(r.name)}</span>${path ? `<a class="etf-co" href="${esc(path)}#etf-holdings">Company page</a>` : ''}</th><td class="etf-tk">${esc(r.tickers[a] ?? '')}</td><td class="etf-tk">${esc(r.tickers[b] ?? '')}</td><td class="etf-ids"><span><abbr title="International Securities Identification Number">ISIN</abbr> ${esc(r.isin)}</span><span>${r.figi ? `FIGI ${esc(r.figi)}` : 'FIGI not resolved'}</span><span>${esc(INSTRUMENT_LABELS[r.instrument])}</span></td><td>${esc(label(x, r.category))}</td><td class="num">${exact(r.weights_u[a])}</td><td class="num">${exact(r.weights_u[b])}</td><td class="num etf-min">${exact(r.min_u)}</td></tr>`;
+  };
+  const sumOf = (f) => sumU(q.shared.map((r) => r.weights_u[f]));
+  const table = q.shared.length
+    ? `${scroller(`${id}-cap`, ' etf-scroll')}<table class="dir etf-shared"><caption id="${id}-cap">The ${q.shared_count} securities held by both ${esc(a)} and ${esc(b)}, by the smaller of the two weights (percent of net assets, as published)</caption><thead><tr><th scope="col">Security</th><th scope="col">${esc(a)} ticker</th><th scope="col">${esc(b)} ticker</th><th scope="col">Identifiers</th><th scope="col">Category</th><th scope="col" class="num">${esc(a)} weight</th><th scope="col" class="num">${esc(b)} weight</th><th scope="col" class="num">Minimum</th></tr></thead><tbody>${q.shared.map(row).join('')}</tbody><tfoot><tr class="etf-total"><th scope="row" colspan="5">Total, ${q.shared_count} shared securities (rounded)</th><td class="num" data-total="${esc(a)}">${r2(sumOf(a))}</td><td class="num" data-total="${esc(b)}">${r2(sumOf(b))}</td><td class="num etf-min" data-total="min">${r2(q.overlap_u)}</td></tr></tfoot></table></div>`
+    : `<p class="key etf-none-shared">No security is held by both ${esc(a)} and ${esc(b)} in the same listed share class.</p>`;
+  return `<section class="etf-pair" id="${id}" aria-labelledby="${id}-h"><h4 id="${id}-h">${esc(a)} and ${esc(b)}</h4>
+<p class="etf-pair-sum">Weighted overlap: <b data-overlap-u="${q.overlap_u}">${r2(q.overlap_u)}</b> of net assets, from ${q.shared_count} shared ${q.shared_count === 1 ? 'security' : 'securities'}. ${q.rounding_bound_u ? `Issuer rounding bound: ±${pp(q.rounding_bound_u)} (up to 0.005 per shared security).` : 'Both funds publish five decimals: no issuer rounding bound is stated.'}</p>
+${table}
+<p class="etf-back"><a href="#etf-overlap">Back to the pair matrix</a></p>
+</section>`;
+}
+
+function categoryCompare(x) {
+  return `${scroller('etf-catcmp-cap')}<table class="dir etf-catcmp"><caption id="etf-catcmp-cap">Weight by business role in each fund, percent of net assets, rounded to two decimals after calculation</caption><thead><tr><th scope="col">Category</th>${FUNDS4.map((f) => `<th scope="col" class="num">${esc(f)}</th>`).join('')}</tr></thead><tbody>${CATEGORY_IDS.map((k) => `<tr class="etf-cat-${esc(k)}"><th scope="row">${esc(label(x, k))}</th>${FUNDS4.map((f) => `<td class="num">${r2(x.funds[f].category_u[k])}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total reported weight</th>${FUNDS4.map((f) => `<td class="num" data-total="${esc(f)}">${r2(x.funds[f].stats.weight_u)}</td>`).join('')}</tr></tfoot></table></div>`;
+}
+
+function topFive4(x, pathOf) {
+  return `<div class="etf-tops etf-tops4">${FUNDS4.map((f) => {
+    const fd = x.funds[f];
+    return `<div class="etf-top"><h4 id="etf-top-${esc(f.toLowerCase())}">${esc(f)} <span class="dim">(${r2(fd.stats.top_five_u)} together)</span></h4><ol aria-labelledby="etf-top-${esc(f.toLowerCase())}">${fd.top_five.map((r) => {
+      const path = r.profile_key ? pathOf(r.profile_key) : null;
+      const tk = r.local_ticker ? `${esc(r.local_ticker)} · ` : '';
+      const id = r.isin ? `${tk}ISIN ${esc(r.isin)}` : r.figi ? `${tk}FIGI ${esc(r.figi)} (no ISIN found; never matched)` : 'unresolved: no identifier found, never matched';
+      return `<li><span class="etf-nm">${path ? `<a href="${esc(path)}#etf-holdings">${esc(r.name)}</a>` : esc(r.name)}</span> <span class="num">${exact(r.weight_u)}</span><span class="dim etf-id">${id}</span></li>`;
+    }).join('')}</ol></div>`;
+  }).join('')}</div>`;
+}
+
+// Every classified security once, under its category: its primary source (address and locator) and the funds that hold
+// it, in the fixed fund order. Membership only: no weight is shown here.
+function sources4(x) {
+  const groups = x.categories.filter((c) => x.classification_sources.some((s) => s.category === c.id));
+  const counts = FUNDS4.map((f) => `${esc(f)} ${x.classification_sources.filter((s) => s.funds.includes(f)).length}`).join(', ');
+  const item = (s) => {
+    const key = s.isin ?? `FIGI ${s.figi}`;
+    const id = s.isin ? `ISIN ${esc(s.isin)}` : `FIGI ${esc(s.figi)}`;
+    return `<li data-key="${esc(key)}" data-funds="${esc(s.funds.join(' '))}"><span class="etf-src-nm">${esc(s.label)}</span> <span class="dim etf-isin">${id}</span> <span class="etf-held">Held by ${esc(s.funds.join(', '))}</span> <span class="etf-cite">${ext(s.url, host(s.url))}${s.locator ? `, ${esc(s.locator)}` : ''}</span></li>`;
+  };
+  return `<details class="etf-sources" id="etf-classification"><summary>Classification sources and fund membership <span class="dim">(${x.classification_sources.length} securities)</span></summary>
+<p class="key">One primary source per classified security, keyed by its ISIN, or by its share-class FIGI where no ISIN was found; the label is only a label and never an identifier. “Held by” names the funds holding that exact security at the ${esc(longDate(x.as_of))} close (classified securities per fund: ${counts}); weights are in the tables above and on the company pages.</p>
+${groups.map((c) => {
+    const list = x.classification_sources.filter((s) => s.category === c.id);
+    return `<h4 id="etf-src-${esc(c.id)}">${esc(c.label)} <span class="dim">(${list.length})</span></h4><ul class="etf-src" aria-labelledby="etf-src-${esc(c.id)}">${list.map(item).join('')}</ul>`;
+  }).join('\n')}
+</details>`;
+}
+
+// pathOf(key): the company profile of that exact security, or null. archive: { path, x } of the earlier two-fund
+// snapshot (schema 1), linked as a separate dated page and never combined with this cross.
+export function renderEtfOverlap4(x, { pathOf = () => null, archive = null } = {}) {
+  const us = FUNDS4.filter((f) => x.funds[f].listing === 'US-listed');
+  const others = FUNDS4.filter((f) => x.funds[f].listing !== 'US-listed');
+  return `<section id="etf-comparator" class="etf etf4" aria-labelledby="etf-comparator-h"><h2 id="etf-comparator-h">${esc(x.title)} <span class="dim">(${esc(fundsList(FUNDS4))})</span></h2>
+<p class="etf-scope"><b>Portfolios at the ${esc(longDate(x.as_of))} close.</b> Four funds: ${esc(fundsList(us))}, US-listed; ${others.map((f) => `${esc(f)}, ${esc(x.funds[f].name)} (${esc(x.funds[f].listing)}; fund ISIN ${esc(x.funds[f].isin_fund)})`).join('; ')}. Weights are the issuers' as reported, in percent of net assets: not live, and not a recommendation.</p>
+${archive ? `<p class="key etf-archive-link">Earlier two-fund comparison: <a href="${esc(archive.path)}">${esc(fundsList(archive.x.pairs[0].funds))} at the ${esc(longDate(archive.x.as_of))} close</a>, archived as published and never combined with this one.</p>\n` : ''}<h3 id="etf-funds-h">The four funds</h3>
+<div class="etf-funds etf-funds4">
+${FUNDS4.map((f) => fundCard4(x, f)).join('\n')}
+</div>
+<h3 id="etf-overlap">Weighted overlap of each pair</h3>
+<p class="key">For every security that two funds hold in the same listed share class, take the smaller of its two weights; a pair's overlap is the sum of those smaller weights. Weights are used exactly as reported, never rescaled to 100% of equity. Results are rounded to two decimals only for display. Where a fund publishes two decimals, each shared security carries up to 0.005 percentage point of issuer rounding, so each pair states that bound.</p>
+${pairMatrix(x)}
+<h3 id="etf-shared-h">Shared securities, pair by pair</h3>
+<nav class="etf-pairs-nav" aria-labelledby="etf-shared-h"><ul>${x.pairs.map((q) => `<li><a href="#${pairAnchor(q)}">${esc(q.funds.join(' and '))}</a> <span class="dim">${r2(q.overlap_u)} · ${q.shared_count} shared</span></li>`).join('')}</ul></nav>
+<p class="key">Matched by identifier only: the ISIN of the exact listed share class and its instrument type, cross-checked with the FIGI where both funds give one of the same kind. Each fund's ticker is shown as the issuer gives it. A company's other share classes, ADRs and local listings are different securities and are never merged.</p>
+${x.pairs.map((q) => pairSection(x, q, pathOf)).join('\n')}
+<h3 id="etf-categories-cmp">Weight by business role</h3>
+${categoryCompare(x)}
+<h3 id="etf-top-five">Five largest positions in each fund</h3>
+${topFive4(x, pathOf)}
+<h3 id="etf-categories">Categories</h3>
+<dl class="etf-defs">${x.categories.map((c) => `<div><dt>${esc(c.label)}</dt><dd>${esc(c.definition)}</dd></div>`).join('')}</dl>
+<p class="key">${esc(x.method.classification)}</p>
+${sources4(x)}
+<h3 id="etf-method">Method</h3>
+<dl class="etf-defs etf-method">${[['Basis', x.method.basis], ['Precision', x.method.precision], ['Matching', x.method.matching], ['Excluded from matching', x.method.excluded], ['Classification', x.method.classification]].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<p class="key">Verified ${esc(x.verified_on)} against the four dated issuer portfolios linked above; only these excerpts and our own totals are published here, never the complete files. The “ETF membership” column of the directory above is a separate, older list from our research.</p>
+</section>`;
+}
+
+// The section on the company profile of an exact security in the four-fund profile weights; '' for any other.
+export function renderEtfHoldings4(x, key, { name = null } = {}) {
+  const w = x.profile_weights[key];
+  if (!w) return '';
+  const row = (f) => {
+    const fd = x.funds[f];
+    const v = w[f];
+    return `<tr><th scope="row"><span class="etf-tk">${esc(f)}</span> <span class="dim">${esc(fd.name)} · ${esc(fd.listing)}</span></th><td class="num">${v === null ? `<span aria-hidden="true">—</span><span class="na etf-none">${esc(NO_POSITION(x))}</span>` : exact(v)}</td><td>${ext(fd.holdings_url, `Portfolio, ${shortDate(x.as_of)}`)}</td></tr>`;
+  };
+  return `<section id="etf-holdings" class="etf etf-profile" aria-labelledby="etf-holdings-h"><h2 id="etf-holdings-h">${esc(PROFILE_HEADING(x))}</h2>
+<p class="key">Weight of this exact security${name ? ` (${esc(name)}, ${esc(key)}; ISIN ${esc(w.isin)})` : ` (${esc(key)}; ISIN ${esc(w.isin)})`} in four ETFs at the ${esc(longDate(x.as_of))} close, in percent of each fund's net assets as reported by the issuer, at the precision each publishes. Not live, and not a recommendation.</p>
+${scroller('etf-hold-cap')}<table class="dir etf-hold"><caption id="etf-hold-cap">Weight in each fund's full portfolio, ${esc(longDate(x.as_of))}</caption><thead><tr><th scope="col">Fund</th><th scope="col" class="num">Weight</th><th scope="col">Dated portfolio</th></tr></thead><tbody>${FUNDS4.map(row).join('')}</tbody></table></div>
+<p class="key">Compare the four funds, their shared securities and their weighted overlap in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>. The “ETF membership” tags in the listing above are a separate, older list from our research, not these weights.</p>
 </section>`;
 }
