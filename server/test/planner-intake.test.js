@@ -121,6 +121,7 @@ test('uploads reject wrong content, lengths, missing chunks, unknown task and ch
 
 test('additive schema is the migration, dry runs do not write and a second application is safe',async()=>{
  const ctx=await setup();
+ const batch=ctx.db.batch.bind(ctx.db);ctx.db.batch=async statements=>{assert.ok(statements.length,'D1 rejects an empty batch');return batch(statements);};
  assert.equal(readFileSync(new URL('../migrations/0015_planner_agent_intake.sql',import.meta.url),'utf8'),INTAKE_SCHEMA.map(x=>x.sql+';').join('\n'));
  const r=await runIntakeSchema(ctx.db,{dryRun:true,now:ctx.now()});assert.ok(r.objects.every(x=>x.status==='existed'));
  const a=await runIntakeSchema(ctx.db,{now:ctx.now()});assert.ok(a.objects.every(x=>x.status==='existed'));

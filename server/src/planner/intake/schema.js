@@ -11,6 +11,7 @@ export const INTAKE_SCHEMA = [
 export const validIntakeSchemaRequest = b => b && typeof b === 'object' && !Array.isArray(b) && b.operation === 'schema-0015' && (!('dry_run' in b) || typeof b.dry_run === 'boolean') && Object.keys(b).every(k => ['operation','dry_run'].includes(k));
 export async function runIntakeSchema(db, { dryRun = false, now }) {
   const names = new Set((await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND (name LIKE 'planner_%' OR name LIKE 'mcp_oauth_%')").all()).results.map(x=>x.name));
-  if (!dryRun) await db.batch(INTAKE_SCHEMA.filter(x=>!names.has(x.name)).map(x=>db.prepare(x.sql)));
+  const missing=INTAKE_SCHEMA.filter(x=>!names.has(x.name));
+  if (!dryRun && missing.length) await db.batch(missing.map(x=>db.prepare(x.sql)));
   return { ok:true, operation:'schema-0015', migration:'0015_planner_agent_intake', dry_run:dryRun, objects:INTAKE_SCHEMA.map(x=>({type:x.type,name:x.name,status:names.has(x.name)?'existed':dryRun?'planned':'created'})), at:new Date(now*1000).toISOString() };
 }
