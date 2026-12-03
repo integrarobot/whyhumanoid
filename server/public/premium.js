@@ -106,6 +106,8 @@
     } else if (a.active) {
       // Renewal at the subscription's own price: a subscription bought in EUR keeps its currency and amount.
       [title, text, cls, st] = ['Full access', 'Your subscription renews on ' + end + ' at the price of your subscription. Manage your card, invoices or cancellation in the Stripe portal.', 'ok', 'Active until ' + end];
+    } else if (a.community && a.status === 'none') {
+      [title, text, cls, st] = ['Community gift ended', 'Your Integrarobot community gift ended on ' + day(a.community.expires_at) + '. It does not renew and you have not been charged for it. The free catalogue remains available; you can choose to subscribe for full access.', '', 'Gift ended'];
     } else if (a.status === 'past_due' || a.status === 'unpaid') {
       [title, text, cls, st] = ['Payment needed', 'The last payment failed, so full access is paused. Update your card in the Stripe portal to restore it.', 'bad', 'Payment failed'];
     } else if (a.status && a.status !== 'none') {
@@ -113,7 +115,7 @@
     } else {
       [title, text, cls, st] = ['No subscription yet', 'You are seeing the free data: every free category in full, and every Deployments case with its public summary; Components is free in full. The data subscription, ' + price + ' billed annually with no free trial, adds the detail of every deployment case, the Deployment Planner and authenticated agent access; cancel any time.', '', 'No subscription'];
     }
-    if (a.community?.activated_at) text += ' Your separate community gift runs until ' + day(a.community.expires_at) + ', with no automatic renewal. Your paid subscription is unchanged.';
+    if (a.community?.activated_at && a.status !== 'none') text += ' Your separate community gift runs until ' + day(a.community.expires_at) + ', with no automatic renewal. Your paid subscription is unchanged.';
     $('acc-title').textContent = title;
     $('acc-text').textContent = text;
     $('acc-state').textContent = st;

@@ -87,9 +87,9 @@ test('existing paid subscription remains separate, active, renewable and unchang
   assert.deepEqual(await ctx.db.prepare('SELECT * FROM entitlements WHERE account_id=?').bind(user.accountId).first(),before);
   ctx.setNow(T0+100001); const fresh=await signIn(ctx,EMAIL); const a=await me(ctx,fresh); assert.equal(a.source,'community'); assert.equal(a.subscription.active,false);
 });
-test('missing schema fails gift closed while ordinary users, paid and internal accounts still work; migration is strict/idempotent', async () => {
+test('missing schema grants no access before activation; optional admin migration is strict/idempotent', async () => {
   const {ctx,user}=await member(); await ctx.db.prepare('DROP TABLE community_grants').run();
-  assert.equal((await gift(ctx,user)).status,'unavailable'); assert.equal((await activate(ctx,user)).status,503); assert.equal((await me(ctx,user)).active,false);
+  assert.equal((await gift(ctx,user)).status,'invited'); assert.equal((await me(ctx,user)).active,false);
   ctx.config.internalAccessEmails=[EMAIL]; assert.equal((await me(ctx,user)).source,'internal'); ctx.config.internalAccessEmails=[];
   const schema=(body,headers={'x-admin-token':ctx.config.adminToken})=>ctx.call('POST','/v1/admin/schema/community-access',{body,headers});
   assert.equal((await schema({operation:'schema-0012'},{})).status,401);
@@ -100,3 +100,12 @@ test('missing schema fails gift closed while ordinary users, paid and internal a
   const sql=readFileSync(new URL('../migrations/0012_community_access.sql',import.meta.url),'utf8').replace(/^--.*$/gm,'').replace(/\s+/g,' ').trim().replace(/;$/,'');
   assert.equal(sql,COMMUNITY_SCHEMA_SQL);
 });
+
+ test('first authenticated invited activation initializes only the fixed table, including concurrent claims', async () => {
+  const {ctx,user}=await member(); await ctx.db.prepare('DROP TABLE community_grants').run();
+  const other=await signIn(ctx,'not-invited@example.com'); assert.equal((await activate(ctx,other)).status,403);
+  assert.equal(await ctx.db.prepare("SELECT name FROM sqlite_master WHERE name='community_grants'").first(),null);
+  for(const r of await Promise.all([activate(ctx,user),activate(ctx,user)]))assert.equal(r.status,200);
+  assert.equal((await gift(ctx,user)).active,true);
+  assert.equal((await ctx.db.prepare('SELECT COUNT(*) AS n FROM community_grants').first()).n,1);
+ });

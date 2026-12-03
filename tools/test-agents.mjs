@@ -4,6 +4,7 @@
 // Each integration has one real command: subscriber, no subscription, revoked key.
 import test from 'node:test';
 import './test-evidence-ui.mjs';
+import './test-community.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';

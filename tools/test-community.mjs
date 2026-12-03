@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { setup, sendWebhook, subscriptionEvent } from '../server/test/helpers.js';
+import { setup, signIn, sendWebhook, subscriptionEvent } from '../server/test/helpers.js';
 import { prepareInvitations } from './community-invitations.mjs';
 const html = readFileSync(new URL('../community/index.html', import.meta.url), 'utf8');
 const script = readFileSync(new URL('../assets/community.js', import.meta.url), 'utf8');
@@ -58,15 +58,15 @@ test('forwarded link does not grant another email; invalid login token can reque
   for(const x of [start,b,bad])x.dom.window.close();
 });
 test('paid subscriber is warned before gift activation that the separate paid renewal stays unchanged',async()=>{
-  const ctx=await setup(); ctx.config.communityAccessEmails=['member@example.com']; const start=await open(ctx),link=await requestLink(start,ctx); const b=await open(ctx,link);
-  el(b,'confirm').click(); await until(()=>!el(b,'activate').hidden);
-  const a=await ctx.db.prepare('SELECT id FROM accounts WHERE email=?').bind('member@example.com').first();
-  await sendWebhook(ctx,subscriptionEvent({accountId:a.id}));
-  const session=(await ctx.db.prepare("SELECT token_hash FROM credentials WHERE account_id=?").bind(a.id).first()); assert.ok(session);
+  const ctx=await setup(); ctx.config.communityAccessEmails=['member@example.com'];
+  const user=await signIn(ctx,'member@example.com'); await sendWebhook(ctx,subscriptionEvent({accountId:user.accountId}));
+  const b=await open(ctx,'https://whyhumanoid.com/community/',user.session);
+  assert.match(el(b,'status').textContent,/does not change or cancel/);
+  assert.equal(el(b,'activate').hidden,false);
   el(b,'activate').click(); await until(()=>!el(b,'open').hidden);
   assert.match(el(b,'status').textContent,/separate paid subscription that renews/);
   assert.match(el(b,'status').textContent,/does not change or cancel/);
-  start.dom.window.close();b.dom.window.close();
+  b.dom.window.close();
 });
 test('private enrolment preparation validates, normalizes, deduplicates and never echoes addresses in its summary',()=>{
   const a=prepareInvitations(' Member@Example.com \nmember@example.com\nsecond@example.com\n');
