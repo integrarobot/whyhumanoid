@@ -1,0 +1,55 @@
+/* Humanoid Funding Tracker on /investment/#funding-history (tools/funding-tracker-view.mjs, assets/funding-tracker.js).
+   Builds on assets/investment.css (filters, pills, table) and the page styles; readable without JavaScript. The events
+   table scrolls inside its own container; the page never overflows at 320 px. */
+.fund{min-width:0}
+.fund .key{font-size:14px;max-width:110ch}
+.fund h4{margin:14px 0 6px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase;color:var(--bone-2)}
+.fund-scope{margin:0 0 12px;padding:10px 12px;border:1px solid var(--amber);background:var(--ink-1);font-size:16px;color:var(--bone)}
+.fund-scope b{color:var(--amber-hi)}
+.fund-empty{margin:6px 0 14px;padding:12px;border:1px dashed var(--line-2);color:var(--bone-2);font-size:15px}
+.fund-chart{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px;margin:0 0 12px}
+@media (min-width:900px){.fund-chart{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fund-series{min-width:0;border:1px solid var(--line);background:var(--ink-1);padding:8px 10px 10px}
+.fund-series h4{margin:2px 0 8px}
+.fund-bars{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fund-bar{display:grid;grid-template-columns:4.6em minmax(40px,1fr);grid-template-areas:"q track" "v v";gap:2px 8px;align-items:center;padding:5px 6px;min-height:40px;color:var(--bone);text-decoration:none;border:1px solid transparent}
+@media (min-width:520px){.fund-bar{grid-template-columns:4.6em minmax(60px,1fr) auto;grid-template-areas:"q track v"}}
+.fund-bar:hover,.fund-bar:focus-visible{border-color:var(--amber);outline:none;background:var(--ink-2)}
+.fund-bar[aria-current=true]{border-color:var(--amber);background:var(--ink-3)}
+.fund-bar-q{grid-area:q;font-family:var(--f-mono);font-size:13px;color:var(--bone-2);white-space:nowrap}
+.fund-bar-track{grid-area:track;display:block;height:14px;background:var(--ink-3);min-width:0}
+.fund-bar-fill{display:block;height:100%;background:var(--amber)}
+.fund-bar-v{grid-area:v;font-family:var(--f-mono);font-size:13px;white-space:nowrap;overflow-wrap:anywhere}
+.fund-bar-n{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fund-totals caption,.fund-caption{caption-side:top;text-align:left;padding:6px 8px;font-size:13px;color:var(--bone-3)}
+.fund-totals th[scope=row]{white-space:nowrap;font-weight:400}
+.fund-ids{list-style:none;margin:0;padding:0;font-family:var(--f-mono);font-size:12.5px;overflow-wrap:anywhere}
+.fund-table{min-width:1480px;table-layout:fixed}
+.fund-table th:nth-child(1){width:150px}.fund-table th:nth-child(2){width:120px}.fund-table th:nth-child(3){width:140px}.fund-table th:nth-child(4){width:125px}
+.fund-table th:nth-child(5){width:210px}.fund-table th:nth-child(6){width:150px}.fund-table th:nth-child(7){width:170px}.fund-table th:nth-child(8){width:225px}.fund-table th:nth-child(9){width:190px}
+.fund-table td{overflow-wrap:anywhere}
+.fund-table td{vertical-align:top}
+.fund-table td > span,.fund-table td > a{display:block}
+.fund-table td > a.fund-cat{font-size:13px;margin-top:2px}
+.fund-table .dim{font-size:13px;white-space:normal}
+.fund-table .pill{font-size:12.5px}
+.fund-table tr:target{outline:2px solid var(--amber);outline-offset:-2px}
+.fund-date{font-family:var(--f-mono);white-space:nowrap}
+.fund-basis,.fund-mile{font-size:13px}
+.fund-mile{color:var(--bone-2)}
+.fund-amt{font-family:var(--f-mono);font-size:15px;color:var(--bone);white-space:nowrap}
+.fund-src-text{font-style:italic}
+.fund-not{font-size:13px;color:var(--warn);margin-top:3px}
+.pill.fund-counted{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent);margin-top:4px;white-space:normal}
+.fund-ctx{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--bone-3)}
+.fund-sources{margin:0;padding:0 0 0 16px;font-size:14px}
+.fund-sources li + li{margin-top:5px}
+.fund-sources a{overflow-wrap:anywhere}
+.fund-sources .dim{display:block}
+.fund-excluded{margin:0 0 8px;padding:0 0 0 18px;font-size:14px;overflow-wrap:anywhere}
+.fund-excluded li + li{margin-top:3px}
+.fund-drill{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--bone)}
+.fund-drill[hidden]{display:none}
+.fund-drill:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.fund-filters[hidden]{display:none}
+.fund-empty-row td{color:var(--bone-2)}

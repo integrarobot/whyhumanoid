@@ -15,6 +15,7 @@ import { validateLedger } from '../server/src/verification/standard.js';
 import { checkPublicEntities, assertAppendOnly } from './verification-ledger.mjs';
 import { buildReport as verificationReport } from './export-verification-report.mjs';
 import { exposureProblems } from './humanoid-exposure.mjs';
+import { FUNDING_FILE, fundingProblems, serializeFunding, sitePathExists } from './funding-tracker.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -87,7 +88,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -126,6 +127,15 @@ if (tracked.includes('data/investment/fundamentals.json')) {
 // Documented Humanoid Exposure (3 Dec 2026): the reviewed reading of 12 securities, 17 relationships and 16 https sources,
 // exact fields only (tools/humanoid-exposure.mjs).
 if (tracked.includes('data/investment/humanoid-exposure.json')) for (const problem of exposureProblems(JSON.parse(read('data/investment/humanoid-exposure.json')))) fail('data/investment/humanoid-exposure.json', problem);
+// Humanoid Funding Tracker (3 Dec 2026): exact fields, closed vocabularies, https sources without credentials, the
+// counting rule, current internal pages and canonical form (tools/funding-tracker.mjs). Never a synthetic fixture.
+if (tracked.includes(FUNDING_FILE)) {
+  const raw = read(FUNDING_FILE);
+  const x = JSON.parse(raw);
+  for (const problem of fundingProblems(x, { pathExists: sitePathExists() })) fail(FUNDING_FILE, problem);
+  if (serializeFunding(x) !== raw) fail(FUNDING_FILE, 'is not in canonical form (tools/funding-import.mjs)');
+  if (/example\.com|example-robotics|Example Robotics|SYNTHETIC|synthetic wording/i.test(raw)) fail(FUNDING_FILE, 'holds synthetic fixture text');
+}
 const exported = JSON.parse(read('data/humanoids-catalogue.json'));
 const manifest = JSON.parse(read('data/manifest.json'));
 const isInternal = DATASETS_BY_ID.get('humanoids').internalRow;

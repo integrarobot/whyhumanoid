@@ -63,6 +63,8 @@ import { companyNews, newsCompanyProblems, newsInventory, readNewsCompanies } fr
 import { companyNewsJump, directoryNewsCells, relatedCompaniesHtml, renderCompanyNews } from './news-companies-view.mjs';
 import { readExposure, exposureIndex, exposureProblems } from './humanoid-exposure.mjs';
 import { renderHumanoidExposure } from './humanoid-exposure-view.mjs';
+import { readFunding, fundingProblems } from './funding-tracker.mjs';
+import { renderFundingTracker } from './funding-tracker-view.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { BRAND_HEAD, renderBrandMark } from './brand-view.mjs';
@@ -736,6 +738,18 @@ function exposureSection(c) {
     return `${renderHumanoidExposure(EXPOSURE, l.gf_symbol)}\n`;
   }).join('');
 }
+// Humanoid Funding Tracker (3 Dec 2026): data/investment/funding-events.json (tools/funding-tracker.mjs), on
+// /investment/#funding-history (tools/funding-tracker-view.mjs). Invalid data stops the build; each issuer's company and
+// catalogue page and every related path must be a current page of this build (checked once every page is built).
+const FUNDING = readFunding();
+{ const p = fundingProblems(FUNDING); if (p.length) throw new Error(`Humanoid Funding Tracker: ${p.join('; ')}`); }
+function fundingPathProblems(files) {
+  const page = (p) => p === '/' || files.has(`${p.slice(1)}index.html`);
+  const paths = [...Object.values(FUNDING.issuers).flatMap((i) => [i.company_path, i.catalogue_path]).filter(Boolean), ...FUNDING.events.flatMap((e) => e.related_paths)];
+  return [...new Set(paths)].filter((p) => !page(p)).map((p) => `${p} is not a current page of this build`);
+}
+const fundingHead = () => `<link rel="stylesheet" href="/assets/funding-tracker.css?v=${assetVersion('assets/funding-tracker.css')}">\n`;
+const fundingTail = () => `\n<script src="/assets/funding-tracker.js?v=${assetVersion('assets/funding-tracker.js')}" defer></script>`;
 const investmentHead = () => `<link rel="stylesheet" href="/assets/investment.css?v=${assetVersion('assets/investment.css')}">\n`;
 const investmentTail = (company) => (company
   ? `\n<script src="/assets/market.js?v=${assetVersion('assets/market.js')}" defer></script>\n<script src="/assets/news.js?v=${assetVersion('assets/news.js')}" defer></script>`
@@ -1136,11 +1150,12 @@ function investmentCategory(model) {
   const funded = model.robots.filter((rb) => known(rb.record.Valuation) || known(rb.record.Rounds) || known(rb.record.Investors));
   const body = `${categoryHead(c, model)}
 ${renderThesisOffer()}
-${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get(r) })}
+${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length })}
+${renderFundingTracker(FUNDING)}
 <section id="funding"><h2>Funding recorded for humanoid makers <span class="dim">(${funded.length} robots)</span></h2>${dirTable(funded.sort((a, b) => a.lab.localeCompare(b.lab)), [['Robot', (rb) => `<a href="${rb.path}">${esc(rb.name)}</a> <span class="dim">by ${esc(rb.lab)}</span>`], ['Valuation', (rb) => fundingValue(rb.record.Valuation)], ['Rounds', (rb) => text(rb.record.Rounds)], ['Investors', (rb) => text(rb.record.Investors)]])}
 <p class="key">From the free Humanoids catalogue, as recorded with its sources on each robot page.</p></section>
 <p class="meta">Snapshots: Stocks ${esc(String(model.previewSnapshot).slice(0, 10))}, Humanoids ${esc(model.snapshot)}.</p>`;
-  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: investmentHead(), tail: investmentTail(false), wide: true });
+  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `${investmentHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}`, wide: true });
 }
 
 // Other Robots (Javier, 1 Dec 2026, phase 1): once the reviewed atlas is published (data/other-robots/atlas.json,
@@ -1683,6 +1698,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('sitemap.xml', sitemap(model));
   files.set('404.html', notFound());
   files.set('data/pages.json', `${JSON.stringify(pageLinks(model))}\n`);
+  { const p = fundingPathProblems(files); if (p.length) throw new Error(`Humanoid Funding Tracker: ${p.join('; ')}`); }
 
   // Registry: every slug ever published stays reachable.
   const nextReports = {};

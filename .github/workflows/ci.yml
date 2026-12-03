@@ -72,6 +72,8 @@ jobs:
         run: node tools/export-investment.mjs --check && node --no-warnings --test tools/test-investment.mjs && node --no-warnings --test tools/test-fundamentals.mjs
       - name: Documented Humanoid Exposure (12 securities, 17 relationships, 16 https sources, exact fields) on the 12 profiles and in the comparator
         run: node tools/humanoid-exposure.mjs --check && node --no-warnings --test tools/test-humanoid-exposure.mjs
+      - name: Humanoid Funding Tracker (strict schema, counting rule, currency-separate quarterly totals, current internal pages, no fixture text; import idempotent)
+        run: node tools/funding-tracker.mjs --check && node --no-warnings --test tools/test-funding-tracker.mjs
       - name: Catalogue coherence across surfaces (canonical counts, current status, countries, classification, redirects, freshness)
         run: node --no-warnings --test tools/test-coherence.mjs && node --no-warnings --test tools/test-frame.mjs
       - name: Reviewed robot presentation (display name, cutout image, maker order link) matches the catalogue

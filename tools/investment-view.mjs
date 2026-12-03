@@ -51,7 +51,7 @@ function options(values, label) {
   return `<option value="">${esc(label)}</option>${values.map(([v, l]) => `<option value="${esc(v)}">${esc(l ?? v)}</option>`).join('')}`;
 }
 
-export function renderInvestmentDesk(desk, { rows, companyOf }) {
+export function renderInvestmentDesk(desk, { rows, companyOf, fundingEvents = null }) {
   const ix = deskIndex(desk);
   const items = rows.map((r) => {
     const x = ix.byKey.get(r.gf_symbol);
@@ -86,7 +86,7 @@ export function renderInvestmentDesk(desk, { rows, companyOf }) {
     const attrs = { key: t.id, company: t.company, publisher: t.publisher, date: t.published ?? '', stance: t.stance_group, type: t.type, search };
     return `<tr ${Object.entries(attrs).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}><td>${item?.path ? `<a href="${esc(item.path)}#theses">${esc(t.company)}</a>` : esc(t.company)}</td><td>${esc(t.publisher)}</td><td>${t.published ? esc(t.published) : `<span class="na">Not stated</span>`}<br><span class="dim">${esc(t.period)}</span></td><td>${pill(t.stance_group, t.stance)}</td><td>${esc(t.type)}</td><td>${ext(t.source_url, t.title)}</td></tr>`;
   };
-  return `<nav class="jump" aria-label="On this page"><a href="#desk">Companies (${items.length})</a><a href="#comparator">Company comparator</a><a href="#theses">Investment theses (${desk.theses.length})</a><a href="#funding">Funding of humanoid makers</a></nav>
+  return `<nav class="jump" aria-label="On this page"><a href="#desk">Companies (${items.length})</a><a href="#comparator">Company comparator</a><a href="#theses">Investment theses (${desk.theses.length})</a>${fundingEvents === null ? '' : `<a href="#funding-history">Funding history (${fundingEvents})</a>`}<a href="#funding">Funding of humanoid makers</a></nav>
 <section id="desk"><h2>Listed companies <span class="dim">(${items.length})</span></h2>
 <p class="inv-counters"><span><b>${items.length}</b> listed companies</span><span><b>${withT}</b> with a thesis in this catalogue</span><a href="#theses"><b>${desk.theses.length}</b> thesis records</a><span><b>${charts}</b> with a chart offered here</span><span><b>${items.length - charts}</b> without a chart here</span></p>
 ${comparatorHtml(items.length, readFundamentals())}
