@@ -66,6 +66,14 @@ test('Humanoids: a future presentation never enters a historical year', () => {
   assert.equal(c.final.dated + c.undated.models, c.final.total);
 });
 
+test('Humanoids: an earlier prosthetic-hand project start does not date the humanoid', () => {
+  const input = structuredClone(src);
+  input.humanoids.records.find((r) => r.id === 44).Release = '2012-01 (project initiated as an open-source prosthetic hand)';
+  const c = buildEvolution(input).charts.find((x) => x.id === 'humanoids');
+  assert.equal(c.final.dated, chart('humanoids').final.dated - 1);
+  assert.ok(c.coverage.excluded.some((x) => /InMoov.*project start/.test(x.reason)));
+});
+
 test('Deployments: documented status by date, never projected back, undated kept apart, totals reconcile with today', () => {
   const c = chart('deployments');
   // Historical and current summaries share the latest-source policy, with undated cases kept separate.

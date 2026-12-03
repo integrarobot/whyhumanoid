@@ -92,7 +92,8 @@ test('Humanoids: the full current tab, historical ids kept, moved records keep a
   // Release dates on the chart: only a model release or unveiling; anything else is excluded with its reason.
   const chart = json('data/evolution/charts.json').charts[0];
   const reasons = chart.coverage.excluded.map((x) => x.reason).join(' | ');
-  for (const [name, why] of [['InMoov', 'a project start'], ['HIRO Industries Origin', 'access or reservations']]) assert.match(reasons, new RegExp(`${name}[^|]*${why}`), name);
+  assert.match(reasons, /HIRO Industries Origin[^|]*access or reservations/);
+  assert.ok(chart.columns.find((c) => c.key === '2013')?.items.includes('InMoov InMoov'), 'InMoov now uses its documented humanoid presentation, not the 2012 hand-project start');
   assert.equal(chart.coverage.excluded.reduce((n, x) => n + x.count, 0) + chart.coverage.included, chart.coverage.total);
 });
 
