@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261203-1740-acceso-interno-propietario",
+  "tarea": "Conceder acceso interno completo al propietario y comprobarlo en producción",
+  "origen": "Javier, petición expresa del 3 de diciembre de 2026",
+  "fecha": "2026-12-03T17:40:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión, despliegue y verificación independiente de Codex",
+  "cambios": [
+    "Concesión interna limitada a la cuenta autorizada, separada de la suscripción y de los permisos de operador.",
+    "Datos completos, búsqueda, relaciones, API, MCP y todas las partes de los Planners propios.",
+    "Cuenta con los textos Full access e Internal access, sin invitar a contratar una suscripción redundante. Una suscripción real preexistente se describe por separado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Aplicación",
+      "url": "https://whyhumanoid.com/app/#keys"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/521"
+    },
+    {
+      "etiqueta": "Fusión publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/1681957b98d9bf3f4620eb111e1c4a46d0679751"
+    },
+    {
+      "etiqueta": "CI del candidato",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47149522466"
+    },
+    {
+      "etiqueta": "Publicación de la web",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47151021498"
+    }
+  ],
+  "despliegue": [
+    "PR521 fusionado con CI correcta en el head revisado; Pages publicado correctamente.",
+    "Servidor final reconstruido desde la fusión, conservando el catálogo concurrente de main. TEST antes de producción, con comprobación de bytes y conservación de los ajustes previos.",
+    "Producción comprobada a las 17:34 del 3 de diciembre de 2026. Sin compra, cambio de Stripe, migración ni importación de datos."
+  ],
+  "verificaciones": [
+    "494 pruebas de servidor; 32 comprobaciones de navegador móvil y escritorio; 27 pruebas específicas tras integrar el catálogo concurrente.",
+    "TEST final:24 comprobaciones reales; su snapshot de relaciones ya estaba ausente y no se modifica con esta corrección.",
+    "Producción:22 comprobaciones autenticadas correctas de datos completos, búsqueda, relaciones, Planner, exportación, clave API y MCP.",
+    "La sesión original del navegador conserva la autenticación, recibe campos de pago y muestra Full access e Internal access. No necesita iniciar sesión otra vez.",
+    "Clave temporal revocada y posteriormente rechazada; caso ficticio archivado y sesión temporal cerrada. Se conservan propiedad de expedientes, validaciones, passkeys, cuotas y consentimiento del asistente.",
+    "MCP comprobado contra el servidor de producción; no se atribuye a este trabajo la reparación de una ruta de red externa."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El propietario puede recargar su pestaña para ver el estado actualizado. No requiere contratar ni volver a iniciar sesión."
+}
