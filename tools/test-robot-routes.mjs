@@ -203,7 +203,7 @@ test('model over the real pages: exact providers need a confirmed platform; refe
   assert.equal(c.maker_website + c.maker_website_missing + c.maker_website_insecure, catalogue.records.length);
   assert.equal(c.availability_recorded + c.availability_missing, catalogue.records.length);
   assert.equal(c.providers_exact + c.providers_family + c.providers_maker_scope + c.no_provider, catalogue.records.length);
-  assert.equal(c.curated_maker_actions, 4);
+  assert.equal(c.curated_maker_actions, 5);
 });
 
 test('every robot page: one routes section near Market, safe links, explicit empty states, no order button without a reviewed row', () => {

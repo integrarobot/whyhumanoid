@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-03T14:09:56.000Z",
+ "snapshot": "2026-12-03T17:15:00Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 61
+  "rows": 63
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 57,
+   "count": 58,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -72,7 +72,8 @@
     "int_dobot",
     "int_isoftstone",
     "int_huawei_cloud",
-    "int_motion1"
+    "int_motion1",
+    "int_pal_robotics"
    ]
   },
   {
@@ -80,9 +81,10 @@
    "label": "Requested specialist exception",
    "short": "Specialist exception",
    "note": "Included at the editor’s request as a specialist exception. Not counted as a humanoid provider.",
-   "count": 1,
+   "count": 2,
    "ids": [
-    "int_ca3"
+    "int_ca3",
+    "int_robotnik"
    ]
   },
   {
@@ -132,13 +134,20 @@
    "status": "humanoid",
    "label": "Commercial offering",
    "explanation": "A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project.",
-   "count": 22
+   "count": 23
   },
   {
    "id": "simulation",
    "status": "exception",
    "label": "Simulated tests only",
    "explanation": "Requested specialist exception: provider-reported simulated tests. No humanoid validation, no completed humanoid integration and no safety or unlearning guarantee.",
+   "count": 1
+  },
+  {
+   "id": "mobile_manipulation_specialist",
+   "status": "exception",
+   "label": "Mobile manipulation specialist",
+   "explanation": "Task-level alternative with manufacturer product and research-project evidence. Not counted as a humanoid-specific integrator and not evidence of a turnkey crop-harvesting solution.",
    "count": 1
   },
   {
@@ -150,8 +159,8 @@
   }
  ],
  "counts": {
-  "providers": 61,
-  "humanoid": 57,
+  "providers": 63,
+  "humanoid": 58,
   "projects": 8,
   "linked_projects": 22,
   "capabilities": 84,
@@ -238,7 +247,7 @@
    {
     "id": "r-europe",
     "label": "Europe (a European country or Europe named)",
-    "count": 25
+    "count": 26
    },
    {
     "id": "r-usa",
@@ -318,7 +327,7 @@
    {
     "id": "integration",
     "label": "System integration",
-    "count": 47
+    "count": 48
    },
    {
     "id": "software",
@@ -328,7 +337,7 @@
    {
     "id": "engineering",
     "label": "Engineering and R&D",
-    "count": 16
+    "count": 17
    },
    {
     "id": "training",
@@ -365,12 +374,12 @@
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 30
+    "count": 31
    },
    {
     "id": "teleoperation",
     "label": "Teleoperation",
-    "count": 10
+    "count": 11
    },
    {
     "id": "pilots",
@@ -385,12 +394,12 @@
    {
     "id": "training",
     "label": "Training of people",
-    "count": 18
+    "count": 19
    },
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 26
+    "count": 27
    },
    {
     "id": "operations",
@@ -507,7 +516,7 @@
    {
     "id": "none",
     "label": "No humanoid platform named",
-    "count": 15
+    "count": 16
    }
   ],
   "sectors": [
@@ -524,7 +533,7 @@
    {
     "id": "research",
     "label": "Research and education",
-    "count": 29
+    "count": 30
    },
    {
     "id": "retail",
@@ -556,7 +565,7 @@
    {
     "id": "spain",
     "label": "Spain",
-    "count": 9
+    "count": 10
    },
    {
     "id": "portugal",
@@ -719,61 +728,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 54,
+   "established": 56,
    "unknown": 7
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 51,
+   "established": 53,
    "unknown": 10
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 57,
+   "established": 59,
    "unknown": 4
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 35,
+   "established": 37,
    "unknown": 26
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 41,
+   "established": 43,
    "unknown": 20
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
-   "established": 21,
+   "established": 23,
    "unknown": 40
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 38,
+   "established": 40,
    "unknown": 23
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 60,
+   "established": 62,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
-   "established": 5,
+   "established": 7,
    "unknown": 56
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 46,
+   "established": 48,
    "unknown": 15
   }
  ],
@@ -1786,7 +1795,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -2288,9 +2303,9 @@
     "support": "Maintenance; spares; continuing development",
     "delivery_model": "Distribution; engineering; training; proof of concept; labs",
     "pricing": "Humanoid integration project price not published in reviewed sources",
-    "source_urls": "https://bravorobots.com/\nhttps://bravorobots.com/marcas/unitree",
+    "source_urls": "https://bravorobots.com/\nhttps://bravorobots.com/marcas/unitree\nhttps://bravorobots.com/marcas/unitree/g1",
     "source_dates": "Not stated on reviewed service pages",
-    "reviewed_at": "2026-11-24",
+    "reviewed_at": "2026-12-03",
     "verification": "Primary-source claim checked; capabilities and outcomes not independently replicated",
     "limitations": "Manufacturer relationships are company claims; catalogue availability and configuration need confirmation. No humanoid throughput, uptime or production-scale evidence established.",
     "catalog_status": "Humanoid-specific provider",
@@ -2304,7 +2319,8 @@
    ],
    "sources": [
     "https://bravorobots.com/",
-    "https://bravorobots.com/marcas/unitree"
+    "https://bravorobots.com/marcas/unitree",
+    "https://bravorobots.com/marcas/unitree/g1"
    ],
    "projects": [],
    "capabilities": [
@@ -2355,6 +2371,11 @@
    ],
    "links": {
     "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     },
      {
       "id": 93,
       "name": "Unitree H1",
@@ -2498,7 +2519,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -3509,7 +3536,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -3660,7 +3693,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -3806,6 +3845,11 @@
    ],
    "links": {
     "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     },
      {
       "id": 93,
       "name": "Unitree H1",
@@ -3961,7 +4005,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree",
@@ -4131,6 +4181,11 @@
    "links": {
     "robots": [
      {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     },
+     {
       "id": 93,
       "name": "Unitree H1",
       "excerpt": null
@@ -4288,6 +4343,11 @@
    ],
    "links": {
     "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     },
      {
       "id": 93,
       "name": "Unitree H1",
@@ -4550,7 +4610,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -4829,7 +4895,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -4971,7 +5043,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -5111,6 +5189,11 @@
    ],
    "links": {
     "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     },
      {
       "id": 93,
       "name": "Unitree H1",
@@ -5253,6 +5336,11 @@
    "links": {
     "robots": [
      {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     },
+     {
       "id": 93,
       "name": "Unitree H1",
       "excerpt": null
@@ -5392,6 +5480,11 @@
    ],
    "links": {
     "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     },
      {
       "id": 93,
       "name": "Unitree H1",
@@ -5781,7 +5874,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree",
@@ -6711,7 +6810,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -7406,7 +7511,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -7548,6 +7659,11 @@
    ],
    "links": {
     "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     },
      {
       "id": 93,
       "name": "Unitree H1",
@@ -7694,7 +7810,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -7871,7 +7993,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree"
@@ -8677,7 +8805,13 @@
     }
    ],
    "links": {
-    "robots": [],
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
     "software": null,
     "makers": [
      "Unitree",
@@ -10596,6 +10730,180 @@
      "AgiBot",
      "Galbot"
     ]
+   }
+  },
+  {
+   "id": "int_robotnik",
+   "sheet_row": 62,
+   "name": "Robotnik",
+   "display_name": "Robotnik",
+   "url": "https://robotnik.eu/",
+   "status": "exception",
+   "group": "mobile_manipulation_specialist",
+   "basis": "Manufacturer platform offering and agricultural R&D project objectives",
+   "tags": {
+    "roles": [
+     "integration",
+     "engineering"
+    ],
+    "services": [
+     "integration",
+     "software",
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing",
+     "research"
+    ],
+    "territories": [
+     "spain"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Robotnik",
+    "url": "https://robotnik.eu/",
+    "description": "Spanish manufacturer and engineering supplier of mobile robots and mobile manipulators. Outdoor manipulation is a task-level alternative to humanoids; no commercial grape harvesting capability is established.",
+    "provider_id": "int_robotnik",
+    "canonical_name": "Robotnik",
+    "roles": "Manufacturer; mobile robotics engineering and integration",
+    "evidenced_location": "Paterna, Valencia, Spain",
+    "service_coverage": "Spain: national PHOTONFOOD R&D project with AINIA and UPV, plus direct project quotation. Site attendance, service area and SLA must be confirmed for each contract.",
+    "humanoid_platforms": "No humanoid platform established; RB-VOGUI+ mobile manipulation alternative.",
+    "services": "Mobile robot and manipulator configuration; ROS 2 integration; application engineering; project quotation.",
+    "sectors": "Research; agriculture; industrial mobile manipulation",
+    "humanoid_claim_status": "Task-level mobile-manipulation alternative; not a humanoid-specific integrator.",
+    "evidence_stage": "Manufacturer platform offering and agricultural R&D project objectives",
+    "humanoid_project": "No humanoid project established. BACCHUS and PHOTONFOOD describe mobile-manipulation research; they do not establish commercial table-grape harvesting.",
+    "software_stack": "ROS 2, as stated on RB-VOGUI product page",
+    "teleoperation_and_data": "Application-specific demonstration capture and training interfaces not established in the sources reviewed.",
+    "support": "Corporate project enquiry; outdoor deployment support, training and maintenance terms require quotation.",
+    "delivery_model": "Robot platform supply and project-specific engineering, on quotation",
+    "pricing": "On quotation; no complete outdoor harvesting system price established.",
+    "source_urls": "https://robotnik.eu/products/mobile-robots/rb-vogui/\nhttps://robotnik.eu/projects/photonfood/\nhttps://robotnik.eu/es/projects/bacchus/\nhttps://robotnik.eu/contact/",
+    "source_dates": "PHOTONFOOD project period 2022-2025; other page publication dates not established",
+    "reviewed_at": "2026-12-03",
+    "verification": "Primary manufacturer pages checked; product specifications and project objectives are attributed to the manufacturer.",
+    "limitations": "RB-VOGUI+ and historical RB-VOGUI-XL are distinct configurations. IP53 must not be extended to every arm, tool or sensor. No proven turnkey table-grape harvesting, stock, price, lead time or nationwide on-site SLA established.",
+    "catalog_status": "Requested specialist exception; exclude from validated humanoid-provider counts",
+    "selection_basis": "Task-level outdoor mobile manipulation alternative supported by manufacturer sources."
+   },
+   "unknown": [],
+   "sources": [
+    "https://robotnik.eu/products/mobile-robots/rb-vogui/",
+    "https://robotnik.eu/projects/photonfood/",
+    "https://robotnik.eu/es/projects/bacchus/",
+    "https://robotnik.eu/contact/"
+   ],
+   "projects": [],
+   "capabilities": [],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_pal_robotics",
+   "sheet_row": 63,
+   "name": "PAL Robotics",
+   "display_name": "PAL Robotics",
+   "url": "https://pal-robotics.com/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Manufacturer offering and partner-documented research-platform delivery",
+   "tags": {
+    "roles": [
+     "integration",
+     "engineering"
+    ],
+    "services": [
+     "software",
+     "teleoperation",
+     "training",
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "research"
+    ],
+    "territories": [
+     "spain"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "PAL Robotics",
+    "url": "https://pal-robotics.com/",
+    "description": "Barcelona-based robotics manufacturer offering bimanual research robots, ROS development, custom engineering, setup, training and support.",
+    "provider_id": "int_pal_robotics",
+    "canonical_name": "PAL Robotics",
+    "roles": "Manufacturer; custom engineering; ROS development and integration",
+    "evidenced_location": "Barcelona, Spain",
+    "service_coverage": "Spain: TIAGo delivery to University of A Coruña documented by PILLAR-Robots in 2024. The delivery concerns TIAGo, not a TIAGo Pro agricultural deployment; site support terms require confirmation.",
+    "humanoid_platforms": "TIAGo Pro bimanual wheeled research platform; TIAGo delivery documented separately.",
+    "services": "ROS software development; mechanical and electronic engineering; customization; setup; training; technical support.",
+    "sectors": "Robotics research; education; bimanual mobile manipulation",
+    "humanoid_claim_status": "Manufacturer of bimanual mobile research robots listed in the humanoid catalogue.",
+    "evidence_stage": "Manufacturer offering and partner-documented research-platform delivery",
+    "humanoid_project": "PILLAR-Robots documents TIAGo supply to University of A Coruña and other project partners in 2024. This is not a TIAGo Pro field-harvesting result.",
+    "software_stack": "ROS; custom development services",
+    "teleoperation_and_data": "TIAGo Pro offers an optional teleoperation station; logging, training rights and complete configuration require confirmation.",
+    "support": "Manufacturer offers setup, training, engineering and technical support; response times and on-site scope require quotation.",
+    "delivery_model": "Direct manufacturer supply and research engineering services, on quotation",
+    "pricing": "On quotation; no complete configured TIAGo Pro pilot price established.",
+    "source_urls": "https://pal-robotics.com/robot/tiago-pro/\nhttps://pal-robotics.com/services/\nhttps://pal-robotics.com/contact/\nhttps://pillar-robots.eu/pal-robotics-delivers-tiago-robots-to-pillar-robots-project-partners/",
+    "source_dates": "PILLAR-Robots delivery publication 2024; other page publication dates not established",
+    "reviewed_at": "2026-12-03",
+    "verification": "Primary manufacturer and research-project pages checked; supply and application claims kept separate.",
+    "limitations": "Outdoor weather protection and table-grape harvesting are not established. TIAGo and TIAGo Pro evidence must not be conflated. No stock, price, lead time or site-support SLA established.",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Bimanual research-platform supply and documented engineering services; Spanish supply documented by a project partner."
+   },
+   "unknown": [],
+   "sources": [
+    "https://pal-robotics.com/robot/tiago-pro/",
+    "https://pal-robotics.com/services/",
+    "https://pal-robotics.com/contact/",
+    "https://pillar-robots.eu/pal-robotics-delivers-tiago-robots-to-pillar-robots-project-partners/"
+   ],
+   "projects": [],
+   "capabilities": [],
+   "links": {
+    "robots": [
+     {
+      "id": 153,
+      "name": "PAL TIAGo Pro",
+      "excerpt": "TIAGo Pro"
+     }
+    ],
+    "software": null,
+    "makers": []
    }
   }
  ],

@@ -2,14 +2,14 @@
  "title": "Robot Commercial Links",
  "version": 1,
  "note": "Reviewed routes to makers, providers and marketplace listings, each with its availability, scope, source and review date. A route is not an endorsement, a ranking or a confirmation of stock, price or delivery; a reservation is not a delivery. Free.",
- "exported_at": "2026-12-03T16:09:26.000Z",
+ "exported_at": "2026-12-03T17:15:00.000Z",
  "source": {
   "tab": "Robot Commercial Links",
   "present": true
  },
  "counts": {
-  "links": 606,
-  "robots": 107,
+  "links": 608,
+  "robots": 108,
   "providers": 2
  },
  "links": [
@@ -11418,6 +11418,42 @@
    "reviewed_at": "2026-12-03",
    "territory": "Most international destinations, subject to seller restrictions",
    "limitations": "The manufacturer lists USD 29,950 for Stretch 4. Request a formal quote for taxes, shipping and exact lead time."
+  },
+  {
+   "link_id": "rcl_tiago_pro_pal_quote",
+   "robot_id": 153,
+   "robot": "TIAGo Pro",
+   "provider_id": "",
+   "role": "maker",
+   "scope": "exact_model",
+   "availability": "research_offering",
+   "action": "request_quote",
+   "target_url": "https://pal-robotics.com/contact/",
+   "target_redirect": "",
+   "source_url": "https://pal-robotics.com/robot/tiago-pro/",
+   "source_locator": "Product configuration and contact route",
+   "source_date": "",
+   "reviewed_at": "2026-12-03",
+   "territory": "Spain; TIAGo supply documented separately by PILLAR-Robots",
+   "limitations": "Configuration, optional teleoperation, price, lead time and destination support require quotation. No outdoor harvesting capability established."
+  },
+  {
+   "link_id": "rcl_unitree_g1_bravo_edu_quote",
+   "robot_id": 138,
+   "robot": "G1",
+   "provider_id": "int_bravo",
+   "role": "integrator",
+   "scope": "model_family",
+   "availability": "research_offering",
+   "action": "request_quote",
+   "target_url": "https://bravorobots.com/marcas/unitree/g1",
+   "target_redirect": "",
+   "source_url": "https://bravorobots.com/marcas/unitree/g1",
+   "source_locator": "G1 EDU specification comparison and information enquiry",
+   "source_date": "",
+   "reviewed_at": "2026-12-03",
+   "territory": "Spain",
+   "limitations": "G1 EDU configuration, hands, SDK rights, integration, price, lead time and site support must be quoted. G1 base price is not the configured EDU price. No agricultural harvesting performance established."
   }
  ]
 }
