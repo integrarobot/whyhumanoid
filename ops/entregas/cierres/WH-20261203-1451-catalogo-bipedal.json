@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261203-1451-catalogo-bipedal",
+  "tarea": "Incorporar las ofertas activas de Bipedal y crear las fichas que faltaban",
+  "origen": "Javier, encargo directo en Codex el 2026-12-03",
+  "fecha": "2026-12-03T14:51:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "21 fichas existentes actualizadas y tres nuevas de Other Robots: LimX TRON 1, LimX TRON 2 y PNDbotics Adam U.",
+    "48 opciones activas en 24 modelos: 26 compras directas y 22 consultas de presupuesto. Ocho referencias agotadas capturadas en el inventario de 56.",
+    "Variantes agrupadas por tipo de robot con enlaces individuales del vendedor; el TRON 1 de demostración y el kit de montaje X2 EDU están identificados en su oferta."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Revisión y publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/500"
+    },
+    {
+      "etiqueta": "LimX TRON 1",
+      "url": "https://whyhumanoid.com/other-robots/models/limx-tron-1/"
+    },
+    {
+      "etiqueta": "LimX TRON 2",
+      "url": "https://whyhumanoid.com/other-robots/models/limx-tron-2/"
+    },
+    {
+      "etiqueta": "PNDbotics Adam U",
+      "url": "https://whyhumanoid.com/other-robots/models/pndbotics-adam-u/"
+    },
+    {
+      "etiqueta": "Catálogo del distribuidor",
+      "url": "https://www.bipedal.de/Humanoid"
+    }
+  ],
+  "despliegue": [
+    "PR 500 fusionada en 95483bf6e7a6630ddeba790a65e6b3933ae543a5. CI 47118522659 y Pages 47119805511 correctas. Comprobados los destinos en producción después del despliegue."
+  ],
+  "verificaciones": [
+    "Relectura nativa exacta de 834 celdas escritas y los 13 registros de enlaces previos, incluida la cabecera.",
+    "42 pruebas locales correctas y revisión de cinco fichas en 390 y 1440 px, con 10 recorridos de navegador.",
+    "24 fichas públicas HTTP 200 y 48 destinos con su texto de compra o presupuesto comprobado. Los tres modelos nuevos figuran en el JSON del catálogo y la API devuelve el mismo contenido."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Entrega disponible."
+}
