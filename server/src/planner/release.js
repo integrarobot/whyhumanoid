@@ -331,7 +331,7 @@ async function storePdf(db, r, bytes, name, now) {
 }
 
 const seededId=(releaseId,key)=>`itm_${releaseId.replace(/^rel_/,'')}_${key.replace(':','_')}`;
-const RECORDS = (content,releaseId=null) => [
+const RECORDS = (content,releaseId=null,{automatic=false}={}) => [
   ...(content.requirements ?? []).map((d, i) => ({ key: `req:${i}`, kind: 'requirement', data: { ...d, provenance: d.provenance ?? 'diagnosis' }, status: 'open' })),
   ...(content.alternatives ?? []).map((d, i) => ({ key: `alt:${i}`, kind: 'option', data: d, status: 'candidate' })),
   ...(content.providers ?? []).map((p, i) => ({ key: `prov:${i}`, kind: 'option', status: 'shortlisted', data: {
@@ -342,7 +342,7 @@ const RECORDS = (content,releaseId=null) => [
   ...(content.milestones ?? []).map(({ due_on: due, initial_status: status, ...d }, i) => ({ key: `ms:${i}`, kind: 'milestone', data: d, status: status??'planned', due })),
   ...(content.economics?.scenario ? [{ key: 'econ', kind: 'scenario', status: 'draft', data: { title: 'Scenario from the professional diagnosis', ...(content.economics.notes ? { notes: content.economics.notes } : {}), economics: content.economics.scenario } }] : []),
   ...(content.pilot ? [{ key: 'pilot', kind: 'pilot', data: content.pilot, status: 'draft', single: true }] : []),
-  { key: 'decision', kind: 'decision', status: 'decided', data: { title: `Diagnostic delivered: ${RECOMMENDATIONS.find(([k]) => k === content.recommendation)?.[1] ?? content.recommendation}`, rationale: content.recommendation_rationale, decided_by: 'Why Humanoid? diagnostic' } },
+  { key: 'decision', kind: 'decision', status: 'decided', data: { title: `Diagnostic delivered: ${RECOMMENDATIONS.find(([k]) => k === content.recommendation)?.[1] ?? content.recommendation}`, rationale: content.recommendation_rationale, decided_by: automatic?'Why Humanoid? automated diagnostic':'Why Humanoid? analyst' } },
 ];
 export const releaseRecords = RECORDS;
 
@@ -374,7 +374,7 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
   if (!note || note.length > 2000) throw new HttpError(400, 'delivery_note_required');
   const owner = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(order.account_id).first();
   const pilotExists = await db.prepare("SELECT 1 FROM planner_items WHERE case_id = ? AND kind = 'pilot' AND deleted_at IS NULL").bind(r.case_id).first();
-  const records = RECORDS(content,r.id).filter((x) => !(x.single && pilotExists));
+  const records = RECORDS(content,r.id,{automatic:r.authored_by?.startsWith('service:autonomous-diagnostic-')}).filter((x) => !(x.single && pilotExists));
   const token = newId('dlv');
   // The issue of exactly the reviewed draft (its draft revision, content and PDF) is the first statement; the case
   // revision bump requires it, and every later statement requires both. A draft changed in between, or a lost race on
@@ -428,7 +428,7 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
 export async function compareWithRelease(db, caseId, releaseId) {
   const r = await db.prepare("SELECT * FROM planner_releases WHERE id = ? AND case_id = ? AND status = 'issued'").bind(releaseId, caseId).first();
   if (!r) throw new HttpError(404, 'release_not_found');
-  const original = new Map(RECORDS(parse(r.content_json),r.id).map((x) => [x.key, x]));
+  const original = new Map(RECORDS(parse(r.content_json),r.id,{automatic:r.authored_by?.startsWith('service:autonomous-diagnostic-')}).map((x) => [x.key, x]));
   const items = (await db.prepare('SELECT * FROM planner_items WHERE case_id = ?').bind(caseId).all()).results.map((row) => ({ ...itemFromRow(row), deleted_at: row.deleted_at }));
   const seeded = items.filter((i) => i.release_id === r.id);
   const records = seeded.map((i) => {

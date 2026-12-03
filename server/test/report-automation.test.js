@@ -7,7 +7,7 @@ import {createScriptedProvider,mockAnswer} from '../src/planner/assistant/provid
 import {REPORT_SCHEMA,runReportSchema,validReportSchemaRequest} from '../src/reports/schema.js';
 import {researchBrief,sourceUrls,fetchEvidence} from '../src/reports/evidence.js';
 import {readFileSync} from 'node:fs';
-import {releasePdf} from '../src/planner/release.js';
+import {releasePdf,releaseRecords} from '../src/planner/release.js';
 import {PDFDocument} from 'pdf-lib';
 import {deliverOutbox} from '../src/orders/orders.js';
 const service='humanoid-adoption-assessment';
@@ -86,3 +86,5 @@ test('public research drops private fields; unsafe destinations are rejected',as
  await assert.rejects(fetchEvidence({url:'https://localhost/a'},{now:T0}),/unsafe_source/);
  await assert.rejects(fetchEvidence({url:'https://public.example.org/'},{now:T0,fetchImpl:async()=>Response.json({Answer:[{type:1,data:'10.0.0.1'}]})}),/unsafe_source_dns/);
 });
+
+test('historical analyst provenance remains unchanged; automatic releases identify the service',()=>{assert.equal(releaseRecords(content).find(r=>r.key==='decision').data.decided_by,'Why Humanoid? analyst');assert.equal(releaseRecords(content,'rel_synthetic',{automatic:true}).find(r=>r.key==='decision').data.decided_by,'Why Humanoid? automated diagnostic');});
