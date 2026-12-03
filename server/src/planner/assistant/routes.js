@@ -10,7 +10,7 @@ import { AssistantError, askAssistant, BASIS_LABELS, CHIPS, DISCLOSURE } from '.
 const CASE = '(case_[A-Za-z0-9_-]{6,64})';
 export const ASSISTANT_BODY_BYTES = 64_000;
 
-export function assistantRoutes({ db, config, provider, requireSession, fetchPublic, isSubscriber, log }) {
+export function assistantRoutes({ db, config, provider, requireSession, fetchPublic, catalogueAccess, log }) {
   const settings = assistantSettings(config);
   const available = Boolean(settings.enabled && provider && typeof provider.respond === 'function');
   const unavailable = () => new AssistantError(503, 'assistant_unavailable', { reason: 'not_configured', retryable: false });
@@ -30,7 +30,7 @@ export function assistantRoutes({ db, config, provider, requireSession, fetchPub
       const body = await readJson(request, ASSISTANT_BODY_BYTES);
       if (!body || typeof body !== 'object' || Array.isArray(body)) throw new HttpError(400, 'invalid_request');
       const out = await askAssistant({
-        db, provider, settings, fetchPublic, log, isSubscriber,
+        db, provider, settings, config, fetchPublic, log, catalogueAccess,
         siteOrigin: config.siteOrigin ?? 'https://whyhumanoid.com', appUrl: config.appUrl ?? 'https://whyhumanoid.com/app/',
       }, { account, row, body, now });
       return privateJson(200, out);

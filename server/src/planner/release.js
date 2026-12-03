@@ -384,8 +384,8 @@ export async function compareWithRelease(db, caseId, releaseId) {
   };
 }
 
-export async function ownerRelease(db, row, releaseId, now) {
-  if (!(await entitlementOf(db, row.id, now)).active) throw new HttpError(403, 'planner_entitlement_required');
+export async function ownerRelease(db, row, releaseId, now, config = null) {
+  if (!(await entitlementOf(db, row.id, now, config)).active) throw new HttpError(403, 'planner_entitlement_required');
   const r = await db.prepare("SELECT * FROM planner_releases WHERE id = ? AND case_id = ? AND status = 'issued'").bind(releaseId, row.id).first();
   if (!r) throw new HttpError(404, 'release_not_found');
   return r;

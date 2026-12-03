@@ -9,13 +9,13 @@ import { caseView, entitlementOf, isOverdue } from './service.js';
 export const EXPORT_SCHEMA = 'whyhumanoid.deployment-plan/1';
 const NOTE = 'Working plan as recorded by its owner, with the professional diagnosis as issued. Records marked "owner" are the team\'s own and are not professionally reviewed. Declared progress is as entered, not telemetry or an acceptance certificate. Economic scenarios are based on the inputs entered, not measured ROI.';
 
-export async function requirePlanner(db, row, now) {
-  if (!(await entitlementOf(db, row.id, now)).active) throw new HttpError(403, 'planner_entitlement_required');
+export async function requirePlanner(db, row, now, config = null) {
+  if (!(await entitlementOf(db, row.id, now, config)).active) throw new HttpError(403, 'planner_entitlement_required');
 }
 
-export async function exportJson(db, row, now) {
-  await requirePlanner(db, row, now);
-  const view = await caseView(db, row, now, { events: 1000 });
+export async function exportJson(db, row, now, config = null) {
+  await requirePlanner(db, row, now, config);
+  const view = await caseView(db, row, now, { events: 1000, config });
   const { results } = await db.prepare("SELECT id, order_id, approved_revision, content_json, content_sha256, pdf_sha256, pdf_name, pdf_bytes, issued_at, source FROM planner_releases WHERE case_id = ? AND status = 'issued' ORDER BY issued_at").bind(row.id).all();
   return {
     schema_version: EXPORT_SCHEMA,
@@ -31,9 +31,9 @@ const opt = (kind, field, v) => KINDS[kind].fields.find((f) => f.id === field)?.
 const statusText = (kind, s) => KINDS[kind].statusOptions.find(([k]) => k === s)?.[1] ?? s ?? '';
 const origin = (i) => (i.origin === 'professional' ? 'Professional diagnosis' : i.origin === 'operator' ? 'Analyst' : 'Owner');
 
-export async function exportCsv(db, row, now, which) {
-  await requirePlanner(db, row, now);
-  const view = await caseView(db, row, now, { events: 1 });
+export async function exportCsv(db, row, now, which, config = null) {
+  await requirePlanner(db, row, now, config);
+  const view = await caseView(db, row, now, { events: 1, config });
   const titles = new Map(view.items.map((i) => [i.id, i.data.title ?? '']));
   if (which === 'requirements') {
     const rows = view.items.filter((i) => i.kind === 'requirement').map((i) => [i.data.title, opt('requirement', 'level', i.data.level), statusText('requirement', i.status), i.data.source, opt('requirement', 'provenance', i.data.provenance), i.data.evidence, i.data.unknowns, opt('requirement', 'fit', i.data.fit), i.data.validation_questions, titles.get(i.data.task_ref) ?? '', origin(i), i.id]);

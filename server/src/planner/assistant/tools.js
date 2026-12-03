@@ -1,7 +1,8 @@
 // Read-only tools of the planning assistant (3 Dec 2026). Each tool reads one existing, already access-checked source of
 // this service and returns a small, bounded summary with references (ref), web addresses and dates:
 //   search_catalogue  the shared global search, in the scope the caller's own entitlement allows (a data subscription
-//                     reads every field; anyone else, including a Planner or a paid diagnostic, the public values only);
+//                     or internal access reads every field; anyone else, including a Planner or a paid diagnostic, the
+//                     public values only);
 //   find_integrators  the free Integrators catalogue (D1 rows), with stated service coverage kept apart from locations;
 //   find_other_robots the validated public Other Robots snapshot (models and documented cases);
 //   find_offers       the validated public commercial offers snapshot, through the shared offers service.
@@ -94,7 +95,7 @@ export async function runTool(name, rawArgs, ctx) {
         const ref = ctx.registry.add(`cat:${x.category}/${x.id}`, { kind: 'catalogue_record', title: str(x.title, 160), url });
         return { ref, category: x.category_title, title: str(x.title, 160), subtitle: str(x.subtitle, 160), snippet: x.snippet ? str(`${x.snippet.label}: ${x.snippet.text}`, 260) : null, url };
       });
-      return bound({ scope: ctx.scope === 'full' ? 'all fields (data subscription)' : 'public values only', total: r.total, results, note: 'Records are claims as recorded from public sources, not verified facts.' });
+      return bound({ scope: ctx.scope === 'full' ? `all fields (${ctx.fullReason ?? 'data subscription'})` : 'public values only', total: r.total, results, note: 'Records are claims as recorded from public sources, not verified facts.' });
     }
     if (name === 'find_integrators') {
       const country = typeof args.service_country === 'string' ? args.service_country.slice(0, 60).trim().toLowerCase() : '';

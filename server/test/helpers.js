@@ -232,6 +232,8 @@ export async function setup({
   // Planning assistant: settings (config.plannerAssistant) and the injected provider (a scripted mock; never OpenAI).
   plannerAssistant = undefined,
   assistantProvider = null,
+  // Internal access (server/src/access/internal.js): exact synthetic addresses, as INTERNAL_ACCESS_EMAILS would give.
+  internalAccessEmails = undefined,
 } = {}) {
   const db = createTestDb();
   let now = T0;
@@ -289,6 +291,7 @@ export async function setup({
     ...(newsletterLimits ? { newsletterLimits } : {}),
     ...(newsletterConfirmationDailyCap !== undefined ? { newsletterConfirmationDailyCap } : {}),
     ...(plannerAssistant ? { plannerAssistant } : {}),
+    ...(internalAccessEmails ? { internalAccessEmails } : {}),
   };
   const publicFiles = new Map();
   const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200, headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));

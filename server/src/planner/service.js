@@ -5,10 +5,13 @@
 //
 // Free for any signed-in account: the case, its context, tasks, requirements and questions (the shared intake of the
 // Robot integration diagnostic). Plan management (actions, milestones, options, assumptions, economic scenarios, the
-// pilot, decisions, release comparison, exports and agent grants) needs an active Planner entitlement on the case.
+// pilot, decisions, release comparison, exports and agent grants) needs an active Planner entitlement on the case, or
+// internal access of the case's owner (INTERNAL_ACCESS_EMAILS, 3 Dec 2026): that opens the owner's own cases only,
+// with no order, payment, release or delivery recorded.
 
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
+import { isInternalAccountId } from '../entitlements.js';
 import { intakeQuestionnaireFor, validateIntakeAnswers } from '../orders/questionnaire.js';
 import E from '../../../assets/economics-core.js';
 import { FREE_KINDS, KINDS, MAX_CASES_PER_ACCOUNT, MAX_ITEMS_PER_CASE, PHASES, LIMITS, validDate, validStatus, validateItem } from './model.js';
@@ -47,11 +50,17 @@ export async function findCase(db, caseId, accountId) {
 }
 
 // The Planner right of a case: active when an active, unexpired entitlement exists; pending between payment and delivery.
-export async function entitlementOf(db, caseId, now) {
+// With config, internal access of the case's owner (server/src/entitlements.js) also makes it active, as source
+// 'internal': the stored rights are listed as they are and nothing is written. Without config there is no internal access.
+export async function entitlementOf(db, caseId, now, config = null) {
   const { results } = await db.prepare('SELECT id, order_id, source, status, release_id, term_ends_at, created_at, activated_at FROM planner_entitlements WHERE case_id = ? ORDER BY created_at').bind(caseId).all();
   const live = results.filter((e) => e.term_ends_at == null || Number(e.term_ends_at) > now);
   const status = live.some((e) => e.status === 'active') ? 'active' : live.some((e) => e.status === 'pending') ? 'pending' : 'none';
-  return { status, active: status === 'active', entitlements: results };
+  if (status !== 'active' && config?.internalAccessEmails?.length) {
+    const owner = await db.prepare('SELECT account_id FROM planner_cases WHERE id = ?').bind(caseId).first();
+    if (owner && await isInternalAccountId(db, config, owner.account_id)) return { status: 'active', active: true, source: 'internal', entitlements: results };
+  }
+  return { status, active: status === 'active', source: status === 'active' ? 'entitlement' : 'none', entitlements: results };
 }
 
 // One transaction: the revision bump and every statement of the write, each conditioned on this write's token. The
@@ -191,7 +200,7 @@ async function checkRefs(db, caseId, kind, data) {
 }
 
 // Creates or updates one record. body: { revision, kind (create), data, status, due_on, position }.
-export async function writeItem(db, account, caseId, itemId, body, now, { actor = 'owner' } = {}) {
+export async function writeItem(db, account, caseId, itemId, body, now, { actor = 'owner', config = null } = {}) {
   const row = await findCase(db, caseId, account.accountId);
   const expected = expectRevision(body);
   const existing = itemId ? await db.prepare('SELECT * FROM planner_items WHERE id = ? AND case_id = ? AND deleted_at IS NULL').bind(itemId, caseId).first() : null;
@@ -199,7 +208,7 @@ export async function writeItem(db, account, caseId, itemId, body, now, { actor 
   const kind = existing?.kind ?? body.kind;
   const spec = KINDS[kind];
   if (!spec) throw new HttpError(400, 'unknown_kind');
-  if (!FREE_KINDS.includes(kind) && !(await entitlementOf(db, caseId, now)).active) throw new HttpError(403, 'planner_entitlement_required');
+  if (!FREE_KINDS.includes(kind) && !(await entitlementOf(db, caseId, now, config)).active) throw new HttpError(403, 'planner_entitlement_required');
   let data = existing ? parse(existing.data_json) : null;
   if (body.data !== undefined || !existing) {
     const checked = validateItem(kind, body.data ?? {}, { economics: economicsCheck });
@@ -248,12 +257,12 @@ export async function writeItem(db, account, caseId, itemId, body, now, { actor 
   return { saved: true, revision, item: await itemView(db, itemId) };
 }
 
-export async function deleteItem(db, account, caseId, itemId, body, now) {
+export async function deleteItem(db, account, caseId, itemId, body, now, { config = null } = {}) {
   const row = await findCase(db, caseId, account.accountId);
   const expected = expectRevision(body);
   const existing = await db.prepare('SELECT * FROM planner_items WHERE id = ? AND case_id = ? AND deleted_at IS NULL').bind(itemId, caseId).first();
   if (!existing) throw new HttpError(404, 'item_not_found');
-  if (!FREE_KINDS.includes(existing.kind) && !(await entitlementOf(db, caseId, now)).active) throw new HttpError(403, 'planner_entitlement_required');
+  if (!FREE_KINDS.includes(existing.kind) && !(await entitlementOf(db, caseId, now, config)).active) throw new HttpError(403, 'planner_entitlement_required');
   if (row.revision !== expected) throw conflict(row.revision);
   const { revision } = await commit(db, {
     caseId, accountId: account.accountId, expected, now,
@@ -295,8 +304,10 @@ export function overview(items, day) {
 // The case list with its overview figures in a constant number of D1 reads, whatever the number of cases (Workers
 // limit queries per invocation): one read each for the cases, their Planner rights, the record counts, the next
 // milestones and the latest history entries.
-export async function listCases(db, accountId, now, { caseIds = null } = {}) {
+export async function listCases(db, accountId, now, { caseIds = null, config = null } = {}) {
   const day = today(now);
+  // Internal access of the account opens every case it owns (entitlementOf above).
+  const internal = await isInternalAccountId(db, config, accountId);
   const { results: cases } = await db.prepare('SELECT id, name, objective, phase, revision, updated_at, archived_at FROM planner_cases WHERE account_id = ? ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100').bind(accountId).all();
   const owned = "case_id IN (SELECT id FROM planner_cases WHERE account_id = ?)";
   const { results: rights } = await db.prepare(`SELECT case_id, status, term_ends_at FROM planner_entitlements WHERE ${owned}`).bind(accountId).all();
@@ -315,7 +326,7 @@ export async function listCases(db, accountId, now, { caseIds = null } = {}) {
   const R = by(rights), C = by(counts), N = by(next), E = by(recent);
   return cases.filter((c) => !caseIds || caseIds.includes(c.id)).map((c) => {
     const live = (R.get(c.id) ?? []).filter((e) => e.term_ends_at == null || Number(e.term_ends_at) > now);
-    const planner = live.some((e) => e.status === 'active') ? 'active' : live.some((e) => e.status === 'pending') ? 'pending' : 'none';
+    const planner = internal || live.some((e) => e.status === 'active') ? 'active' : live.some((e) => e.status === 'pending') ? 'pending' : 'none';
     const k = C.get(c.id)?.[0] ?? {};
     const plan = planner === 'active';
     const n = (v) => Number(v ?? 0);
@@ -334,8 +345,8 @@ export async function listCases(db, accountId, now, { caseIds = null } = {}) {
 }
 
 // The whole case for its owner (or a granted agent): records the entitlement allows, history, releases and review flags.
-export async function caseView(db, row, now, { events = 100 } = {}) {
-  const ent = await entitlementOf(db, row.id, now);
+export async function caseView(db, row, now, { events = 100, config = null } = {}) {
+  const ent = await entitlementOf(db, row.id, now, config);
   const day = today(now);
   const items = (await db.prepare('SELECT * FROM planner_items WHERE case_id = ? AND deleted_at IS NULL ORDER BY kind, position, created_at').bind(row.id).all()).results.map(itemFromRow)
     .filter((i) => ent.active || FREE_KINDS.includes(i.kind));
@@ -346,7 +357,7 @@ export async function caseView(db, row, now, { events = 100 } = {}) {
   return {
     case: { id: row.id, name: row.name, objective: row.objective, phase: row.phase, revision: row.revision, context: parse(row.context_json), context_updated_at: row.context_updated_at, created_at: row.created_at, updated_at: row.updated_at, archived: Boolean(row.archived_at) },
     today: day,
-    planner: { status: ent.status, active: ent.active, term: ent.entitlements.some((e) => e.term_ends_at) ? 'fixed' : 'none' },
+    planner: { status: ent.status, active: ent.active, source: ent.source, term: ent.source === 'internal' ? 'none' : ent.entitlements.some((e) => e.term_ends_at) ? 'fixed' : 'none' },
     items,
     overview: overview(items, day),
     history,
@@ -397,7 +408,8 @@ export async function grantedCaseIds(db, account) {
   return results.map((r) => r.case_id);
 }
 
-// Whether the account holds an active Planner right on any of its cases (for creating API keys without a subscription).
+// Whether the account holds an active Planner right on any of its cases (for creating API keys without a subscription;
+// internal access is decided before this, in app.js).
 export async function hasActivePlanner(db, accountId, now) {
   return Boolean(await db.prepare("SELECT 1 FROM planner_entitlements e JOIN planner_cases c ON c.id = e.case_id WHERE c.account_id = ? AND e.status = 'active' AND (e.term_ends_at IS NULL OR e.term_ends_at > ?) LIMIT 1").bind(accountId, now).first());
 }

@@ -34,16 +34,16 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     ['GET', /^\/v1\/planner\/cases$/, async (request, now) => {
       const account = await requireAuth(request, now);
       const caseIds = account.kind === 'session' ? null : await grantedCaseIds(db, account);
-      return privateJson(200, { cases: await listCases(db, account.accountId, now, { caseIds }) });
+      return privateJson(200, { cases: await listCases(db, account.accountId, now, { caseIds, config }) });
     }],
     ['POST', /^\/v1\/planner\/cases$/, async (request, now) => {
       const account = await requireSession(request, now);
       const id = await createCase(db, account, await readJson(request, 16_384), now);
-      return privateJson(201, await caseView(db, await findCase(db, id, account.accountId), now));
+      return privateJson(201, await caseView(db, await findCase(db, id, account.accountId), now, { config }));
     }],
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}$`), async (request, now, m) => {
       const account = await requireAuth(request, now);
-      return privateJson(200, await caseView(db, await readableCase(db, account, m[1]), now));
+      return privateJson(200, await caseView(db, await readableCase(db, account, m[1]), now, { config }));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}$`), async (request, now, m) => {
       const account = await requireSession(request, now);
@@ -55,16 +55,16 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/items$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      const r = await writeItem(db, account, m[1], null, await readJson(request, PLANNER_ITEM_BYTES), now);
+      const r = await writeItem(db, account, m[1], null, await readJson(request, PLANNER_ITEM_BYTES), now, { config });
       return privateJson(r.saved === false ? 422 : 201, r);
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/items/${ITEM}$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return result(await writeItem(db, account, m[1], m[2], await readJson(request, PLANNER_ITEM_BYTES), now));
+      return result(await writeItem(db, account, m[1], m[2], await readJson(request, PLANNER_ITEM_BYTES), now, { config }));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/items/${ITEM}/delete$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return result(await deleteItem(db, account, m[1], m[2], await readJson(request), now));
+      return result(await deleteItem(db, account, m[1], m[2], await readJson(request), now, { config }));
     }],
     // The diagnostic from this case: what will be sent (derived from the case), start or link the request, submit it.
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
@@ -85,12 +85,12 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     // current working records.
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/releases/${REL}$`), async (request, now, m) => {
       const account = await requireAuth(request, now);
-      const r = await ownerRelease(db, await readableCase(db, account, m[1]), m[2], now);
+      const r = await ownerRelease(db, await readableCase(db, account, m[1]), m[2], now, config);
       return privateJson(200, { release: releaseView(r) });
     }],
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/releases/${REL}/pdf$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      const r = await ownerRelease(db, await findCase(db, m[1], account.accountId), m[2], now);
+      const r = await ownerRelease(db, await findCase(db, m[1], account.accountId), m[2], now, config);
       const bytes = await releasePdf(db, r.id);
       if (!bytes) throw new HttpError(404, 'pdf_not_found');
       return pdfResponse(bytes, r.pdf_name);
@@ -98,23 +98,23 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/releases/${REL}/compare$`), async (request, now, m) => {
       const account = await requireAuth(request, now);
       const row = await readableCase(db, account, m[1]);
-      await ownerRelease(db, row, m[2], now);
+      await ownerRelease(db, row, m[2], now, config);
       return privateJson(200, await compareWithRelease(db, row.id, m[2]));
     }],
 
     // Exports (Planner right required): versioned JSON, and requirements and actions as formula-safe CSV.
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/export\\.json$`), async (request, now, m) => {
       const account = await requireAuth(request, now);
-      const body = await exportJson(db, await readableCase(db, account, m[1]), now);
+      const body = await exportJson(db, await readableCase(db, account, m[1]), now, config);
       return privateJson(200, body, { 'content-disposition': `attachment; filename="deployment-plan-${m[1]}.json"` });
     }],
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/export/(requirements|actions)\\.csv$`), async (request, now, m) => {
       const account = await requireAuth(request, now);
-      return csvResponse(await exportCsv(db, await readableCase(db, account, m[1]), now, m[2]), `${m[2]}-${m[1]}.csv`);
+      return csvResponse(await exportCsv(db, await readableCase(db, account, m[1]), now, m[2], config), `${m[2]}-${m[1]}.csv`);
     }],
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/gaps$`), async (request, now, m) => {
       const account = await requireAuth(request, now);
-      return privateJson(200, planGaps(await caseView(db, await readableCase(db, account, m[1]), now)));
+      return privateJson(200, planGaps(await caseView(db, await readableCase(db, account, m[1]), now, { config })));
     }],
     // Agent access: read-only planner:read grants of this case to the owner's API keys (session only).
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/grants$`), async (request, now, m) => {
@@ -124,7 +124,7 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants$`), async (request, now, m) => {
       const account = await requireSession(request, now);
       const row = await findCase(db, m[1], account.accountId);
-      await requirePlanner(db, row, now);
+      await requirePlanner(db, row, now, config);
       return privateJson(201, await createGrant(db, account, row, await readJson(request), now));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants/(pg_[A-Za-z0-9_-]{6,64})/revoke$`), async (request, now, m) => {
@@ -136,7 +136,7 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     // case or the release, uploading the PDF and delivering need a fresh assertion; saving a draft needs the session's.
     ['GET', new RegExp(`^/v1/ops/planner/orders/${ORDER}$`), async (request, now, m) => {
       await requireOperator(request, now);
-      return privateJson(200, await operatorOrderPlanner(db, m[1], now, (row) => caseView(db, row, now)));
+      return privateJson(200, await operatorOrderPlanner(db, m[1], now, (row) => caseView(db, row, now, { config })));
     }],
     ['POST', new RegExp(`^/v1/ops/planner/orders/${ORDER}/case$`), async (request, now, m) => {
       const operator = await requireOperator(request, now, { fresh: true });

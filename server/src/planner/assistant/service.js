@@ -232,15 +232,19 @@ export function checkQuestion(body) {
   return text;
 }
 
-// Answers one question. deps: { db, provider, settings, fetchPublic, siteOrigin, appUrl, log, clock, isSubscriber }.
+// Answers one question. deps: { db, provider, settings, config, fetchPublic, siteOrigin, appUrl, log, clock,
+// catalogueAccess } (config: the Planner right of the owner's case, entitlementOf; catalogueAccess: the caller's own
+// access decision, entitlements.accessOf, for the catalogue scope of the tools).
 export async function askAssistant(deps, { account, row, body, now }) {
   const { db, provider, settings, log } = deps;
   const question = checkQuestion(body);
-  const view = await caseView(db, row, now, { events: 20 });
+  const view = await caseView(db, row, now, { events: 20, config: deps.config ?? null });
   const recordId = checkRecord(view, body.record_id);
   const draft = checkDraft(view, body.draft);
   const history = checkHistory(body.history);
-  const scope = (await deps.isSubscriber(account.accountId, now)) ? 'full' : 'preview';
+  const access = await deps.catalogueAccess(account.accountId, now);
+  const scope = access?.active ? 'full' : 'preview';
+  const fullReason = access?.source === 'internal' ? 'internal access' : 'data subscription';
   const registry = createRegistry();
   const context = caseContext(view, { section: body.section, recordId });
   const data = `<case_data>\n${JSON.stringify(context)}\n</case_data>${draft ? `\n<unsaved_draft>\n${JSON.stringify(draft)}\n</unsaved_draft>` : ''}`;
@@ -306,7 +310,7 @@ export async function askAssistant(deps, { account, row, body, now }) {
       for (const [i, c] of toolCalls.entries()) {
         const name = TOOL_NAMES.has(c.name) ? c.name : null;
         const output = i >= 4 ? JSON.stringify({ error: 'too_many_calls_in_one_round' })
-          : name ? await runTool(name, typeof c.arguments === 'string' ? c.arguments.slice(0, 2000) : '{}', { db, scope, fetchPublic: deps.fetchPublic, siteOrigin: deps.siteOrigin, appUrl: deps.appUrl, registry })
+          : name ? await runTool(name, typeof c.arguments === 'string' ? c.arguments.slice(0, 2000) : '{}', { db, scope, fullReason, fetchPublic: deps.fetchPublic, siteOrigin: deps.siteOrigin, appUrl: deps.appUrl, registry })
           : JSON.stringify({ error: 'unknown_tool' });
         input.push({ type: 'function_call_output', call_id: c.call_id, output });
       }
@@ -316,7 +320,7 @@ export async function askAssistant(deps, { account, row, body, now }) {
     if (!answer) throw new AssistantError(502, 'assistant_invalid_output', { retryable: true });
     return {
       case_id: row.id, case_revision: view.case.revision, section: body.section, record_id: recordId, question,
-      used_unsaved_draft: Boolean(draft), catalogue_scope: scope === 'full' ? 'subscription' : 'public',
+      used_unsaved_draft: Boolean(draft), catalogue_scope: scope === 'full' ? (access.source === 'internal' ? 'internal' : 'subscription') : 'public',
       ...answer,
       basis_labels: BASIS_LABELS,
       usage: { provider_calls: calls, tokens },

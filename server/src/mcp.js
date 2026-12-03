@@ -57,20 +57,23 @@ export const MAX_REQUEST_BODY_BYTES = 64 * 1024;
 export const READ_ONLY_ANNOTATIONS = Object.freeze({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
 const readOnly = (title) => ({ title, annotations: { title, ...READ_ONLY_ANNOTATIONS } });
 
-export async function handleMcp(request, { db, now, authed, isEntitledAccount, plannerCases = async () => [], fetchPublic, config }) {
+// accessOfAccount: the central access decision (server/src/entitlements.js, accessOf) for the caller's account, or null.
+export async function handleMcp(request, { db, now, authed, accessOfAccount, plannerCases = async () => [], fetchPublic, config }) {
   // A missing credential is a visitor (public values only); a wrong, revoked or expired one is refused.
   const hasCredential = request.headers.has('authorization');
   const account = hasCredential ? await authed(request, now) : null;
   if (hasCredential && !account) throw new HttpError(401, 'authentication_required');
-  const entitled = await isEntitledAccount(account);
+  const access = account ? await accessOfAccount(account) : { active: false, source: 'none' };
+  const entitled = Boolean(access?.active);
   const scope = entitled ? 'full' : 'public';
+  const fullReason = access?.source === 'internal' ? 'internal access' : 'active data subscription';
 
   const server = new McpServer(
     { name: 'whyhumanoid', version: '1.1.0' },
     {
       instructions:
         'Why Humanoid? research catalogue of humanoid robots, deployments, components, integrators, software, datasets, benchmarks, investment, other robots and reports. ' +
-        `This connection reads ${entitled ? 'the full catalogue (active data subscription)' : 'the public catalogue: free categories in full, Deployments and Components at their public fields'}. ` +
+        `This connection reads ${entitled ? `the full catalogue (${fullReason})` : 'the public catalogue: free categories in full, Deployments and Components at their public fields'}. ` +
         'Records are claims as recorded from public sources. Humanoid row responses include attribute-scoped verification metadata and comparison caveats. Pending_Audit is not verified; never infer an entire robot is verified from one attribute. ' +
         `Fair use: ${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay} a day per API key. Support: ${SUPPORT_EMAIL}.`,
       maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,
@@ -237,9 +240,9 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, p
 
   server.registerTool('account_status', {
     ...readOnly('Account status'),
-    description: 'Whether this connection has an active data subscription, and the fair-use limits.',
+    description: 'Whether this connection reads the full catalogue (an active data subscription or internal access), and the fair-use limits.',
     inputSchema: {},
-  }, async () => text({ authenticated: Boolean(account), credential: account?.kind ?? null, subscription_active: entitled, limits: USAGE_LIMITS, manage: `${config.appUrl}#account`, support: SUPPORT_EMAIL }));
+  }, async () => text({ authenticated: Boolean(account), credential: account?.kind ?? null, subscription_active: entitled && access.source === 'subscription', full_access: entitled, access: entitled ? access.source : 'public', limits: USAGE_LIMITS, manage: `${config.appUrl}#account`, support: SUPPORT_EMAIL }));
 
   // Deployment Planner (2 Dec 2026): only for an API key with at least one active planner:read grant. Each call checks
   // the grant again, so a revocation applies to the next call.
@@ -247,7 +250,7 @@ export async function handleMcp(request, { db, now, authed, isEntitledAccount, p
   if (granted.length) {
     const PLAN_ANNOTATIONS = { ...READ_ONLY_ANNOTATIONS, idempotentHint: true };
     const planCase = async (caseId) => {
-      try { return await caseView(db, await readableCase(db, account, caseId), now); } catch (e) { if (e instanceof HttpError && e.status === 404) return null; throw e; }
+      try { return await caseView(db, await readableCase(db, account, caseId), now, { config }); } catch (e) { if (e instanceof HttpError && e.status === 404) return null; throw e; }
     };
     const caseInput = { case_id: z.string().regex(/^case_[A-Za-z0-9_-]{6,64}$/).describe(`Deployment Planner case id granted to this key: ${granted.join(', ')}`) };
     server.registerTool('get_deployment_plan', {
