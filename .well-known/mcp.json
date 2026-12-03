@@ -565,7 +565,7 @@
         {
           "name": "account_status",
           "title": "Account status",
-          "description": "Whether this connection has an active data subscription, and the fair-use limits.",
+          "description": "Whether this connection reads the full catalogue (an active data subscription or internal access), and the fair-use limits.",
           "inputSchema": {
             "type": "object",
             "properties": {},

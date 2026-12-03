@@ -89,7 +89,16 @@
     const end = a.current_period_end ? day(a.current_period_end) : '';
     const price = state.plan?.plan?.price || 'US$100 per year';
     let title, text, cls, st;
-    if (a.active && a.cancel_at_period_end) {
+    if (a.source === 'internal') {
+      // Internal access (server/src/access/internal.js): no subscription, period, price or renewal to show.
+      // A Stripe subscription the account also holds is described apart (access.subscription), never merged into it.
+      const sub = a.subscription;
+      const subEnd = sub?.current_period_end ? day(sub.current_period_end) : '';
+      const subText = sub?.active && sub.cancel_at_period_end ? ' This account also has a separate data subscription, cancelled, that ends on ' + subEnd + '; internal access does not depend on it.'
+        : sub?.active ? ' This account also has a separate data subscription that renews on ' + subEnd + '; internal access does not depend on it, and you can manage it in the Stripe portal.'
+          : ' No subscription, payment or renewal applies.';
+      [title, text, cls, st] = ['Full access', 'This account has internal access: complete Deployments and Components, the full API, MCP and agent keys, and every part of your own Deployment Planner cases.' + subText, 'ok', 'Internal access'];
+    } else if (a.active && a.cancel_at_period_end) {
       [title, text, cls, st] = ['Full access until ' + end, 'Your subscription is cancelled and will not renew. You keep full access until ' + end + '.', 'warn', 'Cancelled, active until ' + end];
     } else if (a.active) {
       // Renewal at the subscription's own price: a subscription bought in EUR keeps its currency and amount.
@@ -106,7 +115,7 @@
     $('acc-state').textContent = st;
     $('acc-state').className = 'state acc-state ' + cls;
     // A failed renewal is fixed in the portal (update the card), not with a second subscription.
-    const canBuy = !a.active && !['past_due', 'unpaid', 'incomplete'].includes(a.status);
+    const canBuy = !a.active && a.source !== 'internal' && !['past_due', 'unpaid', 'incomplete'].includes(a.status);
     $('checkout').hidden = !canBuy;
     $('checkout').textContent = 'Subscribe for ' + price;
     $('checkout').disabled = !me.checkout_available;
@@ -1200,7 +1209,8 @@
     loaded();
     state.plannerKeys = pc.status === 200 && pc.data.cases.some((c) => c.planner === 'active');
     const keys = r.status === 200 ? r.data.keys : [];
-    panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>Your agents read the catalogue with your account: complete Deployments and Components while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available. No extra charge; a revoked key stops working at once.</p>${docs}` +
+    const internal = state.me?.access?.source === 'internal';
+    panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>${internal ? 'Your agents read the catalogue with your account: complete Deployments and Components with its internal access. If internal access is removed, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.' : 'Your agents read the catalogue with your account: complete Deployments and Components while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.'} No extra charge; a revoked key stops working at once.</p>${docs}` +
       (created ? `<div class="notice"><p><b>Your new key</b> (shown once; store it like a password):</p><p><code class="key">${esc(created)}</code></p></div>` : '') +
       (full() || state.plannerKeys ? `<form id="key-form" class="row"><label>Label <input id="key-label" maxlength="60" value="agent"></label> <button class="btn" type="submit">Create a key</button></form>` : '<p><b>Keys need an active data subscription or an open Deployment Planner</b> (for read-only access to a case you choose). Without either, the public catalogue needs no key at all.</p>') +
       `<h3>Your keys</h3>${keys.length ? `<ul class="ord-list">${keys.map((k) => `<li><code>${esc(k.id)}…</code> ${esc(k.label || '')} <span class="lbl">created ${when(k.created_at)}${k.last_used_at ? ' · last used ' + when(k.last_used_at) : ''}${k.revoked_at ? ' · revoked ' + when(k.revoked_at) : ''}</span>${k.revoked_at ? '' : ` <button class="btn ghost key-revoke" type="button" data-id="${esc(k.id)}">Revoke</button>`}</li>`).join('')}</ul>` : '<p>No keys yet.</p>'}`;
@@ -2486,7 +2496,7 @@
     const v = PL.view, c = v.case, tab = PL.tab, id = PL.id, tok = viewToken;
     const open = v.planner.active;
     const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
-    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}`;
+    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? (v.planner.source === 'internal' ? 'Planner open · internal access' : 'Planner open') : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
     const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button></div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;

@@ -4,6 +4,7 @@
 // gives no access. Cancelled-at-period-end keeps access until that date.
 
 import { SUBSCRIPTION } from './access/matrix.js';
+import { isInternalEmail } from './access/internal.js';
 
 // The one subscription product (server/src/access/matrix.js): it unlocks complete Deployments and Components.
 export const PRODUCT = SUBSCRIPTION.product;
@@ -25,11 +26,49 @@ export function hasAccess(entitlement, now) {
   );
 }
 
-export function describeAccess(entitlement, now) {
-  if (!entitlement) return { active: false, status: 'none' };
+// The one access decision for an account (3 Dec 2026), used by every premium path: browser sessions, agent API keys,
+// MCP, search, full rows, relations, task plans, the Planner's own cases and the assistant's catalogue scope.
+//   - 'internal': the signed-in address is named exactly in INTERNAL_ACCESS_EMAILS (server/src/access/internal.js);
+//   - 'subscription': an active, unexpired Stripe subscription (hasAccess above);
+//   - 'none': neither.
+// account: { accountId, email } as authenticate() returns it, or null. Never changes any stored record.
+export async function accessOf(db, config, account, now) {
+  if (!account) return { active: false, source: 'none', entitlement: null };
+  const entitlement = await getEntitlement(db, account.accountId);
+  if (isInternalEmail(config, account.email)) return { active: true, source: 'internal', entitlement };
+  const active = hasAccess(entitlement, now);
+  return { active, source: active ? 'subscription' : 'none', entitlement };
+}
+
+// The same decision from an account id alone (the address is read from the account).
+export async function accessOfAccountId(db, config, accountId, now) {
+  const row = accountId ? await db.prepare('SELECT id, email FROM accounts WHERE id = ?').bind(accountId).first() : null;
+  return accessOf(db, config, row ? { accountId: row.id, email: row.email } : null, now);
+}
+
+// Whether the owner of this account has internal access (for the Planner rights of the account's own cases).
+export async function isInternalAccountId(db, config, accountId) {
+  if (!config?.internalAccessEmails?.length || !accountId) return false;
+  const row = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(accountId).first();
+  return Boolean(row && isInternalEmail(config, row.email));
+}
+
+// What the account screen shows. A Stripe subscription keeps its own status, period end and cancellation; internal
+// access says so and carries no period, renewal or price, with any subscription the account also holds described apart.
+// access: the result of accessOf.
+export function describeAccess(access, now) {
+  if (access?.source === 'internal') {
+    return { active: true, status: 'internal', source: 'internal', ...(access.entitlement ? { subscription: describeSubscription(access.entitlement, now) } : {}) };
+  }
+  return describeSubscription(access?.entitlement ?? null, now);
+}
+function describeSubscription(entitlement, now) {
+  if (!entitlement) return { active: false, status: 'none', source: 'none' };
+  const active = hasAccess(entitlement, now);
   return {
-    active: hasAccess(entitlement, now),
+    active,
     status: entitlement.status,
+    source: active ? 'subscription' : 'none',
     current_period_end: Number(entitlement.current_period_end),
     cancel_at_period_end: Boolean(Number(entitlement.cancel_at_period_end)),
   };

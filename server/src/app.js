@@ -14,7 +14,7 @@ import {
   clearSessionCookie,
   cookieToken,
 } from './auth.js';
-import { describeAccess, getEntitlement, hasAccess } from './entitlements.js';
+import { accessOf, accessOfAccountId, describeAccess, hasAccess } from './entitlements.js';
 import { DATASETS, DATASETS_BY_ID, publicDatasetList, publicRowLimit, queryDatasetRows, queryPreview } from './datasets.js';
 import { checkoutState, handleStripeWebhook, startCheckout, startPortal } from './billing.js';
 import { PLAN } from './pricing.js';
@@ -132,10 +132,15 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   const customerOf = async (accountId) =>
     (await db.prepare('SELECT stripe_customer_id FROM accounts WHERE id = ?').bind(accountId).first())?.stripe_customer_id ?? null;
 
+  // The one access decision (server/src/entitlements.js, accessOf): internal access for an exact address of
+  // INTERNAL_ACCESS_EMAILS, else an active subscription. Every premium path below asks it, for browser sessions, agent
+  // API keys and MCP alike.
+  const accessFor = (account, now) => accessOf(db, config, account, now);
+
   // Checked on every premium request, for browser sessions and agent API keys alike.
   async function requireAccess(request, now) {
     const account = await requireAuth(request, now);
-    if (!hasAccess(await getEntitlement(db, account.accountId), now)) throw new HttpError(403, 'subscription_required');
+    if (!(await accessFor(account, now)).active) throw new HttpError(403, 'subscription_required');
     return account;
   }
 
@@ -150,7 +155,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   async function isEntitled(request, now) {
     if (!request.headers.get('authorization') && !cookieToken(request)) return false;
     const account = await authed(request, now).catch((e) => { if (e instanceof HttpError && e.status === 429) throw e; return null; });
-    return Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now));
+    return Boolean(account && (await accessFor(account, now)).active);
   }
 
   // Query parameters for the offer routes: each at most once.
@@ -373,11 +378,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       /^\/v1\/me$/,
       async (request, now) => {
         const account = await requireAuth(request, now);
-        const entitlement = await getEntitlement(db, account.accountId);
         return privateJson(200, {
           email: account.email,
           credential: account.kind,
-          access: describeAccess(entitlement, now),
+          access: describeAccess(await accessFor(account, now), now),
           checkout_enabled: Boolean(config.checkoutEnabled),
           checkout_available: (await checkoutStatus()) === 'ready',
           billing_portal: Boolean(await customerOf(account.accountId)),
@@ -481,10 +485,11 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/api-keys$/,
       async (request, now) => {
-        // A data subscription, or an active Deployment Planner right (keys for read-only planner:read grants of a case;
-        // such a key reads the catalogue only at its public values, like any credential without a subscription).
+        // Full access (a data subscription or internal access), or an active Deployment Planner right (keys for read-only
+        // planner:read grants of a case; such a key reads the catalogue only at its public values, like any credential
+        // without a subscription).
         const account = await requireAuth(request, now);
-        if (!hasAccess(await getEntitlement(db, account.accountId), now) && !(await hasActivePlanner(db, account.accountId, now))) throw new HttpError(403, 'subscription_required');
+        if (!(await accessFor(account, now)).active && !(await hasActivePlanner(db, account.accountId, now))) throw new HttpError(403, 'subscription_required');
         if (account.kind !== 'session') throw new HttpError(403, 'session_required');
         const active = await db
           .prepare("SELECT COUNT(*) AS n FROM credentials WHERE account_id = ? AND kind = 'api_key' AND revoked_at IS NULL")
@@ -504,7 +509,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       async (request, now) => {
         const account = await requireAuth(request, now);
         if (account.kind !== 'session') throw new HttpError(403, 'session_required');
-        const entitlement = await getEntitlement(db, account.accountId);
+        const access = await accessFor(account, now);
+        // Internal access already opens everything: no subscription is sold to it.
+        if (access.source === 'internal') throw new HttpError(409, 'internal_access');
+        const entitlement = access.entitlement;
         if (hasAccess(entitlement, now)) throw new HttpError(409, 'already_subscribed');
         // A subscription waiting for payment is fixed in the customer portal, never doubled by a second checkout.
         if (entitlement && ['past_due', 'unpaid', 'incomplete'].includes(entitlement.status) && Number(entitlement.current_period_end) > now) {
@@ -835,14 +843,14 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
     ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
-    ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, isSubscriber: async (accountId, now) => hasAccess(await getEntitlement(db, accountId), now) }),
+    ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
 
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
     // and fair-use limits as the HTTP API. Read-only tools.
     [
       'POST',
       /^\/mcp$/,
-      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), isEntitledAccount: async (account) => Boolean(account && hasAccess(await getEntitlement(db, account.accountId), now)), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config }),
+      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config }),
     ],
     [
       'GET',

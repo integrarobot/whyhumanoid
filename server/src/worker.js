@@ -3,6 +3,7 @@
 // wrangler.toml or Git. Test and production are separate environments with separate databases and keys.
 
 import { createApp } from './app.js';
+import { parseInternalAccessEmails } from './access/internal.js';
 import { siteVisitsHandler } from './public/site-visits.js';
 import { createStripeGateway } from './billing.js';
 import { createResendMailer, disabledMailer } from './mailer.js';
@@ -55,6 +56,9 @@ export function configFromEnv(env) {
     // Worker, never in Git.
     operatorEmails: String(env.OPERATOR_EMAILS ?? '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
     operatorNotifyEmail: env.OPERATOR_NOTIFY_EMAIL || null,
+    // Internal access (3 Dec 2026): exact addresses with full access and no subscription (server/src/access/internal.js).
+    // A Worker secret per environment, never in Git; no wildcard or domain, and an empty secret grants nothing.
+    internalAccessEmails: parseInternalAccessEmails(env.INTERNAL_ACCESS_EMAILS),
     // GitHub environment whose import workflow may run imports here: 'test' or 'production'.
     importEnvironment: ['test', 'production'].includes(env.IMPORT_ENVIRONMENT) ? env.IMPORT_ENVIRONMENT : null,
     // Why Humanoid? Daily: service-wide daily cap of signup emails (default in server/src/newsletter/service.js). The
