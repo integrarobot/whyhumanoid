@@ -76,19 +76,20 @@
   display: block;
   font-size: 13px;
 }
-.benchmark-result-links {
+:is(.benchmark-result-links, .component-review-links) {
   margin: 0;
   padding-inline-start: 20px;
 }
-#real-robot-results {
+#real-robot-results,
+.component-review-list {
   scroll-margin-top: 88px;
 }
-.benchmark-result-links li {
+:is(.benchmark-result-links, .component-review-links) li {
   border-top: 1px solid var(--line);
   padding: 8px 0;
   overflow-wrap: anywhere;
 }
-.benchmark-result-links .fine {
+:is(.benchmark-result-links, .component-review-links) .fine {
   margin: 4px 0 0;
 }
 .atlas-counts dd a {

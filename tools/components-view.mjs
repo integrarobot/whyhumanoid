@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { componentsCore } from './export-components.mjs';
 import { anatomyContent, renderAnatomy } from './anatomy-view.mjs';
 import { loadWiki } from './wiki-model.mjs';
+import { renderEvidenceSummary } from './evidence-summary-view.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -96,19 +97,58 @@ const fmtDay = (iso) => {
   return Number.isNaN(d.getTime()) ? 'not recorded' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 };
 
+const REVIEW_GROUPS = [
+  { key: 'checked', label: 'Reviewed', meaning: 'Primary sources checked for the scope stated in the record.' },
+  { key: 'partial', label: 'Partially reviewed', meaning: 'Identity and selected specifications checked against primary sources.' },
+  { key: 'pending', label: 'Pending review', meaning: 'Original-source review is pending or has no recorded status.' },
+];
+
+const componentReviewAnchor = (key) => `component-review-${key}`;
+
+function componentReviewGroups(products) {
+  const grouped = Map.groupBy(products, (r) => {
+    const state = W.reviewState(r);
+    return state === 'unknown' ? 'pending' : state;
+  });
+  return REVIEW_GROUPS.map((group) => ({ ...group, entries: grouped.get(group.key) ?? [] }));
+}
+
+const reviewDate = (date) => `<time datetime="${esc(String(date).slice(0, 10))}">${esc(fmtDay(date))}</time>`;
+const reviewCutoff = (cm) => {
+  const date = cm.coverageSnapshot ?? cm.coverage.snapshot.exported_at ?? cm.snapshot;
+  return date ? `Data as of ${reviewDate(date)}` : 'Snapshot date not recorded';
+};
+
+export function renderComponentReviewSummary(cm, { home = false, groups = componentReviewGroups(cm.products) } = {}) {
+  return renderEvidenceSummary({
+    id: 'component-reviews', title: 'Component reviews', action: 'View components',
+    cutoff: `${reviewCutoff(cm)} · ${cm.products.length} public component records`,
+    metrics: groups.map(({ key, label, meaning, entries }) => ({
+      key, label, meaning, count: entries.length, href: `${home ? '/components/' : ''}#${componentReviewAnchor(key)}`,
+    })),
+  });
+}
+
+function renderComponentReviewLists(cm, groups) {
+  return groups.map(({ key, label, meaning, entries }) => {
+    const id = componentReviewAnchor(key);
+    return `<section class="atlas-sec component-review-list" id="${id}" aria-labelledby="${id}-h">
+<div class="sec-h"><h2 id="${id}-h" tabindex="-1">${label} · ${entries.length} ${entries.length === 1 ? 'component' : 'components'}</h2><p>${reviewCutoff(cm)}. ${meaning}</p></div>
+${entries.length ? `<ol class="component-review-links">${entries.map((r) => {
+      const source = r.main_source_url ? W.linkify(r.main_source_url) : 'Link not recorded';
+      const date = r.checked_at ? `Review date: ${reviewDate(r.checked_at)}` : 'Review date not recorded';
+      return `<li><a href="${esc(W.pathOf(r.component_id))}">${esc(r.name)}</a>
+<p class="fine">${date} · <b>${key === 'pending' ? 'Source listed in the record' : 'Main source'}:</b> ${source}</p></li>`;
+    }).join('')}</ol>` : '<p>No component records in this group at the cutoff.</p>'}
+</section>`;
+  }).join('\n');
+}
+
 // Families: the researched ones from the counts, then the families this release has not researched (coverage gaps,
 // never entries).
 // Since 26 Nov 2026 the families are the controlled COMPONENT_CLASS vocabulary: a family without entries is a gap.
 const famCounts = (cm) => cm.coverage.counts.by_component_class ?? Object.fromEntries(Object.entries(cm.coverage.counts.by_family).map(([f, k]) => [W.familyOf({ family: f }), k]));
 const plural = (k, n) => (n === 1 ? W.FAMILIES[k]?.label ?? W.familyLabel(k) : W.FAMILIES[k]?.plural ?? W.familyLabel(k)).toLowerCase();
-const reviewLine = (cm) => {
-  const r = cm.coverage.counts.by_review ?? { pending: cm.coverage.counts.products };
-  const n = cm.coverage.counts.products;
-  const checked = (r.checked ?? 0) + (r.partial ?? 0);
-  if (!checked) return `<span class="ev ev-pending">Research compilation · original sources still being reviewed</span> Every record comes from one research compilation. Its individual claims have not yet been checked against their original sources.`;
-  const parts = [r.checked ? `${r.checked} checked against their primary sources` : null, r.partial ? `${r.partial} checked for their identity and selected figures only, with the rest of their imported claims still pending` : null, r.pending ? `${r.pending} still imported research awaiting review` : null].filter(Boolean);
-  return `<span class="ev ev-partial">${checked} of ${n} checked against primary sources</span> Of the ${n} records, ${parts.join('; ')}. Each passport states its own review scope and date. A figure checked against the maker's document is the maker's statement, not an independent test.`;
-};
 
 function head(cm, c) {
   const n = cm.coverage.counts;
@@ -128,9 +168,8 @@ function head(cm, c) {
 <div><dt>Families covered</dt><dd>${W.FAMILY_ORDER.filter((k) => famCounts(cm)[k]).length}</dd><small>of ${W.FAMILY_ORDER.length} in the vocabulary</small></div>
 <div><dt>Source references</dt><dd>${n.references}</dd><small>entries, not all independent</small></div>
 </dl>
-<p class="cx-ev">${reviewLine(cm)} Values are shown as the sources state them.</p>
 <p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products</b> are listed with a public summary: family, maker, country, year, status, what the part does, the kind of evidence behind its record and the main source. The full technical passports (every specification with its unit, conditions, source and check date, integration requirements, limitations, prices and the source of each claim) and the side-by-side comparison of figures come with the <a href="/subscribe/">subscription</a>.</p>
-<nav class="views" aria-label="Components views"><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#families">Families</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#method">Coverage and method</a></nav>
+<nav class="views" aria-label="Components views"><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#families">Families</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
 </header>`;
 }
 
@@ -316,9 +355,11 @@ function method(cm) {
 
 // afterExplorer: HTML placed right after the explorer (the page's offer), so the order is evolution chart, explorer, offer.
 export function renderComponentsCategory(cm, c, companyPath, apiOrigin, afterExplorer = '') {
+  const reviews = componentReviewGroups(cm.products);
   const json = JSON.stringify({ products: cm.products, software: cm.software, makers: cm.makers, total: cm.total, classification: Object.fromEntries((cm.classification?.rows ?? []).map((r) => [r.component_id, r])) }).replace(/</g, '\\u003c');
   return `<div class="cx" id="cx" data-api="${esc(apiOrigin)}">
 ${head(cm, c)}
+${renderComponentReviewSummary(cm, { groups: reviews })}
 ${explorer(cm)}
 ${afterExplorer}${families(cm)}
 ${approaches(cm, companyPath)}
@@ -326,6 +367,7 @@ ${catalogue(cm, companyPath)}
 ${compare(cm)}
 ${softwareSection(cm)}
 ${method(cm)}
+${renderComponentReviewLists(cm, reviews)}
 <p class="atlas-error" id="cx-error" role="alert" hidden>The interactive catalogue could not start. Every public product and its passport are still listed on this page.</p>
 <script type="application/json" id="cx-data">${json}</script>
 </div>`;
