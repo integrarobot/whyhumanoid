@@ -50,6 +50,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - [Fangchenggang humanoid robot centre (Guangxi)](https://whyhumanoid.com/deployments/ubtech-walker-s2-fangchenggang/)
 - [Not disclosed (company in Zigong, Sichuan)](https://whyhumanoid.com/deployments/ubtech-walker-s2-zigong/)
 - [Not disclosed (leading domestic enterprise)](https://whyhumanoid.com/deployments/ubtech-walker-s2-250m-order/)
+- [Hitachi](https://whyhumanoid.com/deployments/ubtech-hitachi-elevator-2026/)
 
 ## Sources and checks
 

@@ -56,6 +56,7 @@ export function robotSlug(id, lab, robot) {
 export const ROLE_LABELS = {
   maker: 'Maker',
   customer_operator: 'Operator or customer',
+  manufacturer_operator: 'Manufacturer operating its own robots',
   customer_investor: 'Customer and investor',
   technology_partner: 'Technology partner or integrator',
 };
@@ -205,7 +206,10 @@ export function buildGraph(compiled, { rows, entities = [], scope, snapshot = nu
       return;
     }
     const name = String(row.organization_name ?? '').trim();
-    const asMaker = forms(name).map((f) => compiled.byName.get(f) ?? autoMakers.get(f)).find(Boolean) ?? null;
+    // An explicitly reviewed manufacturer/operator role identifies the maker of this very record,
+    // even when its organisation uses a legal/group name. Other roles still need exact name matching.
+    const asMaker = row.organization_role === 'manufacturer_operator' && rec.maker
+      ? rec.maker : forms(name).map((f) => compiled.byName.get(f) ?? autoMakers.get(f)).find(Boolean) ?? null;
     if (asMaker) merges.set(orgId, asMaker);
     const id = asMaker ?? orgId;
     const c = company(id, 'sheet_organization_id');
