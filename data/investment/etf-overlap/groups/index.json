@@ -2,6 +2,22 @@
   "schema_version": 1,
   "groups": [
     {
+      "as_of": "2026-09-30",
+      "group_id": "koid-botz-rbot-bott-robt-humn-wdrn-ibot",
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "RBOT",
+        "BOTT",
+        "ROBT",
+        "HUMN",
+        "WDRN",
+        "IBOT"
+      ],
+      "file": "2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot.json",
+      "sha256": "277d14ae58f10c63f2eee256a848ec2111bbdfaf39f8bd0ca2952cf7a69abe8b"
+    },
+    {
       "as_of": "2026-12-02",
       "group_id": "koid-botz-robo-robt",
       "funds": [

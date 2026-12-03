@@ -65,8 +65,9 @@ import { readExposure, exposureIndex, exposureProblems } from './humanoid-exposu
 import { renderHumanoidExposure } from './humanoid-exposure-view.mjs';
 import { readFunding, fundingProblems } from './funding-tracker.mjs';
 import { renderFundingTracker } from './funding-tracker-view.mjs';
+import { readManufacturing, manufacturingProblems, renderManufacturing, manufacturingSummary, renderManufacturingCoverage } from './manufacturing.mjs';
 import { readEtf, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
-import { renderEtfGroup, renderEtfHistory, renderEtfHoldings, renderEtfHoldings4, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
+import { etfPairSources, renderEtfGroup, renderEtfHistory, renderEtfHoldings, renderEtfHoldings4, renderEtfLandingSelector, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
 import { groupPath as etfGroupPath, groupsDirOf as etfGroupsDirOf, readGroups as readEtfGroups } from './etf-overlap-groups.mjs';
 import { HISTORY_PATH as ETF_HISTORY_PATH, cutPath as etfCutPath, liveProfileKeys, readHistory as readEtfHistory } from './etf-overlap-history.mjs';
 import { etf2Dir, etf2RepositoryProblems, isFixtureDir, readActiveEtf2 } from './etf-overlap-schema2.mjs';
@@ -170,6 +171,9 @@ function slugFor(key, name, previous, taken) {
 
 // opts.makers / opts.orSnapshot: synthetic inputs for tests only (the build reads the committed files).
 export function publicModel(registry = readRegistry(), opts = {}) {
+  const manufacturing = readManufacturing();
+  const manufacturingErrors = manufacturingProblems(manufacturing);
+  if (manufacturingErrors.length) throw new Error(manufacturingErrors.join('\n'));
   const exported = read('data/humanoids-catalogue.json');
   const overrides = read('tools/humanoids-facet-overrides.json').overrides;
   const { models } = buildData(exported, overrides, null);
@@ -317,6 +321,20 @@ export function publicModel(registry = readRegistry(), opts = {}) {
       companies.push(c);
       remember(c);
     }
+  }
+  // Exact reviewed company IDs and paths; a new company needs an explicit identity source. Never fuzzy-join claims.
+  for (const claim of manufacturing.claims) {
+    let c = companies.find((x) => x.id === claim.company_id);
+    if (!c) {
+      if (!claim.company_id.startsWith('mfg_')) throw new Error(`Unknown manufacturing company ${claim.company_id}`);
+      const identity = manufacturing.claims.find((x) => x.company_id === claim.company_id && x.metric === 'identity');
+      if (!identity) throw new Error(`Missing manufacturing identity for ${claim.company_id}`);
+      const clash = companies.find((x) => x.path === claim.company_path || companyNameKey(x.name) === companyNameKey(claim.company_name) || x.hosts?.includes(companyHost(claim.company_url)));
+      if (clash) throw new Error(`Manufacturing identity collides with ${clash.path}`);
+      c = join(claim.company_name, claim.company_url, () => ({ id: claim.company_id, name: claim.company_name }), { slugName: claim.company_path.split('/')[2] });
+      c.manufacturingIdentity = identity;
+    }
+    if (c.path !== claim.company_path) throw new Error(`Manufacturing path mismatch for ${claim.company_id}`);
   }
   for (const c of companies) c.categories = CATEGORIES.filter((k) => c.categories.has(k.id)).map((k) => k.id);
   companies.sort((a, b) => a.name.localeCompare(b.name));
@@ -580,6 +598,7 @@ function companyFacts(c) {
 }
 function companySummary(c) {
   const parts = [];
+  if (c.manufacturingIdentity) parts.push(`${c.name} presents ${c.manufacturingIdentity.models}. Its manufacturing claims and their source limits are documented below.`);
   if (c.robotList.length) {
     const country = [...new Set(c.robotList.map((rb) => rb.record.Country).filter(known))];
     parts.push(`${c.name} makes ${list(c.robotList.map((rb) => rb.name))}, ${c.robotList.length === 1 ? 'a humanoid robot' : 'humanoid robots'} in the Why Humanoid? catalogue${country.length ? `; company country as recorded: ${country.join(', ')}` : ''}.`);
@@ -604,17 +623,19 @@ function companySummary(c) {
 const keyFacts = (pairs, links, skipEmpty = false) => (pairs.length || links.length || !skipEmpty ? `<section><h2>Key facts</h2>${pairs.length || !skipEmpty ? kv(pairs) : ''}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>` : '');
 function companyPage(c, model) {
   const summary = companySummary(c);
+  const manufacturingHtml = renderManufacturing(c, readManufacturing(), { maker: c.robotList.length > 0 || Boolean(c.orMaker) });
   // Other Robots models of this maker (reviewed provider association, tools/other-robots-view.mjs), apart from humanoids.
   const makerModels = renderMakerModels(orModel(model), c.path, { humanoids: c.robotList.length > 0 });
   const makerModelCount = orModel(model)?.makerModelsOf(c.path).length ?? 0;
   const news = model.news?.byCompany.get(c.path) ?? [];
   const facts = companyFacts(c);
   const link = (f) => [...new Set(c.robotList.map((rb) => rb.record[f]).filter((u) => /^https?:\/\//.test(u ?? '')))];
-  const links = [...LINK_FIELDS.flatMap(([l, f]) => link(f).map((u) => ext(u, `${l} ↗`))), ...(c.orMaker ? [ext(c.orMaker.url, 'Website ↗')] : [])];
+  const links = [...LINK_FIELDS.flatMap(([l, f]) => link(f).map((u) => ext(u, `${l} ↗`))), ...(c.orMaker ? [ext(c.orMaker.url, 'Website ↗')] : []), ...(c.manufacturingIdentity ? [ext(c.manufacturingIdentity.company_url, 'Website ↗')] : [])];
   // Robots in its records, from the projection: each with its statuses as recorded, never as robots "in use".
   const used = (c.as_organisation?.counterparts ?? []).filter((x) => x.robot !== null && x.robot !== undefined && model.robotById.get(x.robot));
   const e = c.entity;
   const sources = [...new Set([
+    ...readManufacturing().claims.filter((f) => f.company_id === c.id && f.company_path === c.path).map((f) => f.source_url),
     ...c.robotList.flatMap((rb) => rb.facet.chk.urls),
     ...[...c.asOrg, ...c.asMaker].map((r) => firstUrl(r.source_url)).filter(Boolean),
     ...(e?.reference_url ? [e.reference_url] : []),
@@ -634,7 +655,7 @@ function companyPage(c, model) {
 <h1>${esc(c.name)}</h1>
 ${c.categories?.length ? `<p class="meta">In ${c.categories.map((id) => { const k = CATEGORIES_BY_ID.get(id); return `<a href="${k.path}">${esc(k.label)}</a>`; }).join(' · ')}</p>` : ''}
 <p class="lede">${esc(summary)}</p>
-${companyNewsJump(news)}${makerModelsJump(makerModelCount)}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}<div class="co-facts">
+${companyNewsJump(news)}${makerModelsJump(makerModelCount)}${c.robotList.length || c.orMaker || c.manufacturingIdentity ? '<p><a href="#manufacturing">Manufacturing capacity ↓</a></p>' : ''}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}<div class="co-facts">
 ${keyFacts([
     ...(c.robotList.length ? [['Robots in the catalogue', c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join('<br>')]] : []),
     ...(used.length ? [['Catalogue robots in its records', used.map((x) => { const rb = model.robotById.get(x.robot); return `<a href="${rb.path}">${esc(rb.name)} by ${esc(rb.lab)}</a> <span class="dim">${esc(statusText(x.status))}${x.level === 'family' ? ' · the records name its model line, not this version' : ''}</span>`; }).join('<br>')]] : []),
@@ -644,7 +665,7 @@ ${keyFacts([
     ...(e ? [['Identity record', `${esc(e.canonical_name || c.name)}${nz(e.entity_type) ? ` · ${esc(human(e.entity_type))}` : ''}${nz(e.reviewed_at) ? ` · reviewed ${esc(e.reviewed_at)}` : ''}`]] : []),
   ], links, Boolean(c.integrator))}
 </div></div>
-${renderCompanyNews(c, news)}
+${manufacturingHtml ? `${manufacturingHtml}\n` : ''}${renderCompanyNews(c, news)}
 ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); return `<section><h2>Listing</h2>${kv([
     ['Ticker', text(l.ticker)], ['Exchange', text(l.exchange)], ['Country as recorded', text(l.country)],
     ...(x?.segment ? [['Segment as recorded', esc(x.segment)]] : []),
@@ -661,18 +682,19 @@ ${evidenceHtml(c.evidence)}
 ${casesHtml(c.cases ?? [], model.caseLinks, { heading: 'Deployment cases that name this company' })}
 ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta"><a href="${APP}#company/${encodeURIComponent(c.id)}">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(price())} →</a></p>` : ''}
 <section><h2>Sources</h2>${sources.length ? `<ul class="sources">${sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>` : '<p class="na">No linked sources.</p>'}</section>
-<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot ${esc(model.snapshot)}), the public summary of every deployment case (snapshot ${esc(model.projSnapshot)}), the public identity register and the free Investment and Integrators categories${c.integrator ? ` (Integrators snapshot ${esc(String(model.integrators.snapshot ?? '').slice(0, 10))})` : ''}. No corporate data is added.</p>
+<p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot ${esc(model.snapshot)}), the public summary of every deployment case (snapshot ${esc(model.projSnapshot)}), the public identity register and the free Investment and Integrators categories${c.integrator ? ` (Integrators snapshot ${esc(String(model.integrators.snapshot ?? '').slice(0, 10))})` : ''}.${readManufacturing().claims.some((f) => f.company_id === c.id && f.company_path === c.path) ? ' Manufacturing evidence is separately sourced and dated above.' : ' No corporate data is added.'}</p>
 </article>`;
-  return page({ head: `${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${c.listings?.some((l) => Object.hasOwn(ETF_PROFILES.profile_weights, l.gf_symbol)) ? etfHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
+  return page({ head: `${manufacturingHtml ? manufacturingHead() : ''}${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${c.listings?.some((l) => Object.hasOwn(ETF_PROFILES.profile_weights, l.gf_symbol)) ? etfHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
 }
 
 // ---------- index pages, redirects, sitemap, 404 ----------
 function companiesIndex(model) {
   const rows = [...model.companies].sort((a, b) => a.name.localeCompare(b.name)).map((c) =>
-    `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', c.orMaker ? 'Maker of robots in Other Robots' : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td>${directoryNewsCells(c, model.news?.byCompany.get(c.path))}</tr>`).join('');
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Companies']])}<h1>Companies</h1><p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records and the makers those records name. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription. The last two columns count the Integrarobot News items reviewed as related to each company and give the latest publication date; the table is alphabetical, not a ranking.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Deployment records</th><th scope="col">Country as recorded</th><th scope="col">Integrarobot news</th><th scope="col">Latest coverage</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  return page({ title: 'Companies: humanoid robot makers and operators · Why Humanoid?', description: `All ${model.companies.length} companies in Why Humanoid?: humanoid robot makers and the organisations in deployment records, with public facts and record summaries.`, path: '/companies/', body });
+    `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', c.orMaker ? 'Maker of robots in Other Robots' : '', c.manufacturingIdentity ? 'Personal robot manufacturer' : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td>${directoryNewsCells(c, model.news?.byCompany.get(c.path))}<td>${manufacturingSummary(c)}</td></tr>`).join('');
+  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Companies']])}<h1>Companies</h1><p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records and the makers those records name. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription. The News columns count reviewed Integrarobot items and give their latest publication date; manufacturing evidence links to dated source claims; the table is alphabetical, not a ranking.</p>
+<p><a href="#manufacturing-coverage">Manufacturing capacity: coverage and definitions ↓</a></p>
+<div class="scroll"><table><thead><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Deployment records</th><th scope="col">Country as recorded</th><th scope="col">Integrarobot news</th><th scope="col">Latest coverage</th><th scope="col">Manufacturing evidence</th></tr></thead><tbody>${rows}</tbody></table></div>${renderManufacturingCoverage()}`;
+  return page({ title: 'Companies: humanoid robot makers and operators · Why Humanoid?', description: `All ${model.companies.length} companies in Why Humanoid?: humanoid robot makers and the organisations in deployment records, with public facts and record summaries.`, path: '/companies/', body, head: manufacturingHead() });
 }
 function redirectPage(to, label) {
   const body = `<h1>This page has moved</h1><p class="lede">The page for ${esc(label)} is now at <a href="${to}">${esc(SITE + to)}</a>.</p>`;
@@ -791,6 +813,10 @@ if (ETF_GROUPS.length && !ETF4) throw new Error('ETF Holdings & Overlap: exact-d
 const etfHistory = (asOf, archive = null) => { const i = ETF_CUTS.findIndex((c) => c.as_of === asOf); return { cuts: ETF_CUTS, previous: i > 0 ? ETF_CUTS[i - 1].x : null, archive, groups: ETF_GROUPS }; };
 const etfArchivePaths = () => (ETF4 ? [ETF_ARCHIVE_PATH, ETF_HISTORY_PATH, ...ETF_CUTS.map((c) => etfCutPath(c.as_of)), ...ETF_GROUPS.map((g) => etfGroupPath(g.as_of, g.group_id))] : []);
 const etfArchive = () => ({ path: ETF_ARCHIVE_PATH, x: ETF });
+// Every verified source of every pair (two-fund archive, weekly cuts, exact-date groups), for the pair selectors: the
+// Investment page shows each pair from its newest verified date, and dated pages link a pair's other dates.
+const ETF_PAIRS = ETF4 ? etfPairSources({ archive: etfArchive(), cuts: ETF_CUTS, groups: ETF_GROUPS }) : null;
+const etfPathOfSource = (model) => (src) => (src.kind === 'archive' ? etfPathOf(model) : etfPathOf(model, src.x));
 const ETF_RENDERED = new Map();
 function etfSection(c) {
   const keys = (c.listings || []).map((l) => l.gf_symbol).filter(etfProfileKey);
@@ -802,28 +828,32 @@ function etfSection(c) {
 }
 function etfArchivePage(model) {
   const path = ETF_ARCHIVE_PATH;
-  return page({ title: `ETF Holdings & Overlap: ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close (archive) · Why Humanoid?`, description: `Archived two-fund comparison of ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close: weights, shared holdings and weighted overlap as published. Not live, and not a recommendation.`, path, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(false)}`, wide: true,
+  return page({ title: `ETF Holdings & Overlap: ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close (archive) · Why Humanoid?`, description: `Archived two-fund comparison of ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close: weights, shared holdings and weighted overlap as published. Not live, and not a recommendation.`, path, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(false)}${etfSelHead()}`, tail: etfTail(), wide: true,
     body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [null, `ETF overlap, ${longDate(ETF.as_of)}`]])}\n<article class="entity">\n<p class="key">Archived comparison, kept as published. The current comparison of four funds is in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>; the two are never combined.</p>\n${renderEtfOverlap(ETF, { pathOf: etfPathOf(model), archive: true })}\n</article>` });
 }
 function etfCutPage(model, cut) {
   const newest = cut.as_of === ETF_CUTS.at(-1).as_of;
-  return page({ title: `ETF Holdings & Overlap: KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close · Why Humanoid?`, description: `Dated four-fund comparison of KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close: fund weights by role, the six pair overlaps and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfCutPath(cut.as_of), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}`, wide: true,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `Four funds, ${longDate(cut.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap at the ${esc(longDate(cut.as_of))} close</h1>\n<p class="key">${newest ? 'The newest dated cut of the four funds, also shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.' : `A dated cut of the four funds, kept as published. The newest cut is shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.`} The data of this cut: <a href="${esc(`/${etf2Dir().replace(/\/+$/, '')}/${cut.as_of}.json`)}">JSON</a>.</p>\n${renderEtfOverlap4(cut.x, { pathOf: etfPathOf(model, cut.x), history: etfHistory(cut.as_of, etfArchive()), dated: true })}\n</article>` });
+  return page({ title: `ETF Holdings & Overlap: KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close · Why Humanoid?`, description: `Dated four-fund comparison of KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close: fund weights by role, the six pair overlaps and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfCutPath(cut.as_of), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `Four funds, ${longDate(cut.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap at the ${esc(longDate(cut.as_of))} close</h1>\n<p class="key">${newest ? 'The newest dated cut of the four funds, also shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.' : `A dated cut of the four funds, kept as published. The newest cut is shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.`} The data of this cut: <a href="${esc(`/${etf2Dir().replace(/\/+$/, '')}/${cut.as_of}.json`)}">JSON</a>.</p>\n${renderEtfOverlap4(cut.x, { pathOf: etfPathOf(model, cut.x), history: etfHistory(cut.as_of, etfArchive()), dated: true, pairs: ETF_PAIRS, dataPath: `/${cut.file}` })}\n</article>` });
 }
 function etfHistoryPage() {
-  return page({ title: `ETF Holdings & Overlap: dated history of KOID, BOTZ, ROBO and RBOT · Why Humanoid?`, description: `Every dated cut of the four-fund comparison of KOID, BOTZ, ROBO and RBOT, from ${longDate(ETF_CUTS[0].as_of)} to ${longDate(ETF_CUTS.at(-1).as_of)}: the six pair overlaps and the weight by role in each fund at each close. Not live, and not a recommendation.`, path: ETF_HISTORY_PATH, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}`, wide: true,
+  return page({ title: `ETF Holdings & Overlap: dated history of KOID, BOTZ, ROBO and RBOT · Why Humanoid?`, description: `Every dated cut of the four-fund comparison of KOID, BOTZ, ROBO and RBOT, from ${longDate(ETF_CUTS[0].as_of)} to ${longDate(ETF_CUTS.at(-1).as_of)}: the six pair overlaps and the weight by role in each fund at each close. Not live, and not a recommendation.`, path: ETF_HISTORY_PATH, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
     body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [null, 'ETF overlap history']])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: dated history</h1>\n${renderEtfHistory(ETF_CUTS, { archive: etfArchive(), dataPathOf: (c) => `/${c.file}`, groups: ETF_GROUPS, groupDataPathOf: (g) => `/${g.file}` })}\n</article>` });
 }
 function etfGroupPage(model, g) {
   const funds = g.funds.join(', ').replace(/, ([^,]+)$/, ' and $1');
-  return page({ title: `ETF Holdings & Overlap: ${funds}, holdings of ${longDate(g.as_of)} · Why Humanoid?`, description: `Exact-date comparison of ${funds} on the issuer-reported holdings date of ${longDate(g.as_of)}, the date every issuer's file states: fund weights by role, pair overlaps of the same listed share classes and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfGroupPath(g.as_of, g.group_id), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}`, wide: true,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `${funds}, ${longDate(g.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: ${esc(funds)}, holdings of ${esc(longDate(g.as_of))}</h1>\n${renderEtfGroup(g.x, { pathOf: etfPathOf(model, g.x), groups: ETF_GROUPS, dataPath: `/${g.file}` })}\n</article>` });
+  return page({ title: `ETF Holdings & Overlap: ${funds}, holdings of ${longDate(g.as_of)} · Why Humanoid?`, description: `Exact-date comparison of ${funds} on the issuer-reported holdings date of ${longDate(g.as_of)}, the date every issuer's file states: fund weights by role, pair overlaps of the same listed share classes and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfGroupPath(g.as_of, g.group_id), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `${funds}, ${longDate(g.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: ${esc(funds)}, holdings of ${esc(longDate(g.as_of))}</h1>\n${renderEtfGroup(g.x, { pathOf: etfPathOf(model, g.x), groups: ETF_GROUPS, dataPath: `/${g.file}`, pairs: ETF_PAIRS })}\n</article>` });
 }
 const etfPagesFor = (model) => new Map([[ETF_ARCHIVE_PATH, () => etfArchivePage(model)], [ETF_HISTORY_PATH, () => etfHistoryPage()], ...ETF_CUTS.map((c) => [etfCutPath(c.as_of), () => etfCutPage(model, c)]), ...ETF_GROUPS.map((g) => [etfGroupPath(g.as_of, g.group_id), () => etfGroupPage(model, g)])]);
 // x: a four-fund cut, whose profile links follow today's catalogue (etfLive); without it, the two-fund snapshot.
 const etfPathOf = (model, x = null) => { const m = new Map(model.companies.flatMap((co) => (co.listings || []).map((l) => [l.gf_symbol, co.path]))); const live = x ? etfLive(x) : null; return (k) => (live && !live.has(k) ? null : m.get(k) ?? null); };
 const etfHead = (four = Boolean(ETF4)) => `<link rel="stylesheet" href="/assets/etf-overlap.css?v=${assetVersion('assets/etf-overlap.css')}">\n${four ? `<link rel="stylesheet" href="/assets/etf-overlap-funds.css?v=${assetVersion('assets/etf-overlap-funds.css')}">\n` : ''}`;
+// The pair selector (assets/etf-selector.js): on every page that shows an ETF comparison.
+const etfSelHead = () => `<link rel="stylesheet" href="/assets/etf-selector.css?v=${assetVersion('assets/etf-selector.css')}">\n`;
+const etfTail = () => `\n<script src="/assets/etf-selector.js?v=${assetVersion('assets/etf-selector.js')}" defer></script>`;
 const fundingHead = () => `<link rel="stylesheet" href="/assets/funding-tracker.css?v=${assetVersion('assets/funding-tracker.css')}">\n`;
+const manufacturingHead = () => `<link rel="stylesheet" href="/assets/manufacturing.css?v=${assetVersion('assets/manufacturing.css')}">\n`;
 const fundingTail = () => `\n<script src="/assets/funding-tracker.js?v=${assetVersion('assets/funding-tracker.js')}" defer></script>`;
 const investmentHead = () => `<link rel="stylesheet" href="/assets/investment.css?v=${assetVersion('assets/investment.css')}">\n`;
 const investmentTail = (company) => (company
@@ -1227,12 +1257,12 @@ function investmentCategory(model) {
   const body = `${categoryHead(c, model)}
 ${renderThesisOffer()}
 ${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length, etf: true })}
-${ETF4 ? renderEtfOverlap4(ETF4.x, { pathOf: etfPathOf(model, ETF4.x), archive: etfArchive(), history: etfHistory(ETF4.x.as_of) }) : renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
+${ETF4 ? renderEtfOverlap4(ETF4.x, { pathOf: etfPathOf(model, ETF4.x), archive: etfArchive(), history: etfHistory(ETF4.x.as_of), selector: renderEtfLandingSelector(ETF_PAIRS, { pathOfSource: etfPathOfSource(model) }) }) : renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
 ${renderFundingTracker(FUNDING)}
 <section id="funding"><h2>Funding recorded for humanoid makers <span class="dim">(${funded.length} robots)</span></h2>${dirTable(funded.sort((a, b) => a.lab.localeCompare(b.lab)), [['Robot', (rb) => `<a href="${rb.path}">${esc(rb.name)}</a> <span class="dim">by ${esc(rb.lab)}</span>`], ['Valuation', (rb) => fundingValue(rb.record.Valuation)], ['Rounds', (rb) => text(rb.record.Rounds)], ['Investors', (rb) => text(rb.record.Investors)]])}
 <p class="key">From the free Humanoids catalogue, as recorded with its sources on each robot page.</p></section>
 <p class="meta">Snapshots: Stocks ${esc(String(model.previewSnapshot).slice(0, 10))}, Humanoids ${esc(model.snapshot)}.</p>`;
-  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `${investmentHead()}${etfHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}`, wide: true });
+  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `${investmentHead()}${etfHead()}${etfSelHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}${etfTail()}`, wide: true });
 }
 
 // Other Robots (Javier, 1 Dec 2026, phase 1): once the reviewed atlas is published (data/other-robots/atlas.json,

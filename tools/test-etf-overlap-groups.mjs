@@ -10,13 +10,13 @@ import { hostname, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { buildEtf2, parseAuditJsonl } from './etf-overlap-build.mjs';
-import { GROUPS, HISTORY_DIR, groupAudit, groupSnapshotRaw } from './etf-overlap-history-fixtures.mjs';
+import { GROUPS, HISTORY_DIR, LATER, groupAudit, groupSnapshotRaw, laterAudit } from './etf-overlap-history-fixtures.mjs';
 import {
   GROUPS_DIR, appendGroup, crossGroupProblems, groupPath, groupsDirOf, groupsDirectoryProblems, groupsImmutabilityProblems, groupsIndexProblems, planGroupAppend, readGroups, writeGroupAppend,
 } from './etf-overlap-groups.mjs';
 import { FROZEN, LOCK_FILE } from './etf-overlap-history.mjs';
 import { renderEtfGroup } from './etf-overlap-view.mjs';
-import { FUND_REGISTRY, GROUP_MAX, METHOD2, METHOD3, REGISTRY_ORDER, etf3Problems, groupFundsProblems, groupIdOf, serializeEtf2, sha256 } from './etf-overlap-schema2.mjs';
+import { FUND_REGISTRY, GROUP_MAX, METHOD2, METHOD3, METHOD3_XML, REGISTRY_ORDER, etf2Problems, etf3Problems, groupFundsProblems, groupIdOf, methodOf3, parseFiledPct, parsePct, serializeEtf2, sha256 } from './etf-overlap-schema2.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -34,11 +34,13 @@ const pct = (u) => (u / 100000).toFixed(2);
 
 // ---------- the published groups ----------
 const PUBLISHED = {
+  // Delivered by Codex as e8807518…; only the method changes, to METHOD3_XML, the reviewed wording for Form N-PORT funds.
+  '2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot': { sha256: '277d14ae58f10c63f2eee256a848ec2111bbdfaf39f8bd0ca2952cf7a69abe8b', delivered: 'e8807518518b909d43f769070d969abd99a9c46becad8373e336294d12c4aa84' },
   '2026-12-02/koid-botz-robo-robt': { sha256: '80dfdb76a31acb3f0c1205bc29330cf61fc0e3ad9aabd6303864facb37cef3fb', delivered: '916392eb2ff95b27b837057d0a86cda14e3a242e52348afc27de4e0730ded3a3' },
   '2026-12-03/bott-arkq': { sha256: 'cc66f5ba2e990dc49d324d8259a9c09c8bafc5719571137b3b486223d003b44d', delivered: '8772548010a05086e83fccea76cfd56b161fcae9511fe0f8794618b8044bd094' },
 };
 
-test('the published groups: two exact-date groups, listed with their digests, schema 3, beside the frozen weekly data', () => {
+test('the published groups: three exact-date groups, listed with their digests, schema 3, beside the frozen weekly data', () => {
   const gs = readGroups();
   assert.deepEqual(gs.map((g) => `${g.as_of}/${g.group_id}`), Object.keys(PUBLISHED));
   for (const g of gs) {
@@ -46,7 +48,8 @@ test('the published groups: two exact-date groups, listed with their digests, sc
     assert.equal(sha256(g.raw), g.sha256);
     assert.deepEqual(etf3Problems(g.x), []);
     assert.equal(serializeEtf2(g.x), g.raw, 'canonical bytes');
-    assert.deepEqual(g.x.method, METHOD3, 'the reviewed method of a group');
+    assert.deepEqual(g.x.method, methodOf3(Object.values(g.x.funds)), 'the reviewed method of a group');
+    assert.deepEqual(g.x.method, Object.values(g.x.funds).some((fd) => fd.holdings_format === 'xml') ? METHOD3_XML : METHOD3);
     assert.match(g.x.method.basis, /the same issuer-reported holdings date/);
     assert.doesNotMatch(JSON.stringify(g.x.method), /same close/);
     for (const [f, fd] of Object.entries(g.x.funds)) {
@@ -80,13 +83,18 @@ test('the published groups: the overlaps checked independently by Codex, in exac
 // ---------- schema 3: the register is the cap ----------
 test('group funds: two up to the whole reviewed register, distinct, in register order, all known', () => {
   assert.equal(GROUP_MAX, REGISTRY_ORDER.length);
-  assert.deepEqual(REGISTRY_ORDER, ['KOID', 'BOTZ', 'ROBO', 'RBOT', 'BOTT', 'ARKQ', 'ROBT']);
-  assert.deepEqual(groupFundsProblems(REGISTRY_ORDER), [], 'all seven');
-  assert.equal(groupIdOf(REGISTRY_ORDER), 'koid-botz-robo-rbot-bott-arkq-robt');
+  assert.deepEqual(REGISTRY_ORDER, ['KOID', 'BOTZ', 'ROBO', 'RBOT', 'BOTT', 'ARKQ', 'ROBT', 'HUMN', 'WDRN', 'IBOT']);
+  assert.deepEqual(groupFundsProblems(REGISTRY_ORDER), [], 'all ten');
+  assert.equal(groupIdOf(REGISTRY_ORDER), 'koid-botz-robo-rbot-bott-arkq-robt-humn-wdrn-ibot');
+  // The three funds added on 3 Dec 2026, with the identity Codex confirmed from their sources.
+  assert.deepEqual(FUND_REGISTRY.HUMN, { name: 'Roundhill Humanoid Robotics ETF', issuer: 'Roundhill Investments', listing: 'Cboe BZX (US)', isin_fund: 'US77926X6500' });
+  assert.deepEqual(FUND_REGISTRY.WDRN, { name: 'WisdomTree Physical AI, Humanoids, and Drones Fund', issuer: 'WisdomTree', listing: 'Cboe BZX (US)', isin_fund: 'US97717Y1881' });
+  assert.deepEqual(FUND_REGISTRY.IBOT, { name: 'VanEck Robotics ETF', issuer: 'VanEck', listing: 'Nasdaq (US)', isin_fund: 'US92189Y4026' });
+  assert.deepEqual(groupFundsProblems(['KOID', 'BOTZ', 'RBOT', 'BOTT', 'ROBT', 'HUMN', 'WDRN', 'IBOT']), [], 'the eight funds of 30 September 2026');
   assert.deepEqual(groupFundsProblems(['BOTT', 'ARKQ']), []);
-  assert.match(groupFundsProblems(['KOID']).join(), /compares 2 to 7 funds, not 1/);
+  assert.match(groupFundsProblems(['KOID']).join(), /compares 2 to 10 funds, not 1/);
   assert.match(groupFundsProblems([...REGISTRY_ORDER, 'XYZ']).join(), /XYZ is not in the reviewed fund register/);
-  assert.match(groupFundsProblems([...REGISTRY_ORDER, 'XYZ']).join(), /not 8/);
+  assert.match(groupFundsProblems([...REGISTRY_ORDER, 'XYZ']).join(), /not 11/);
   assert.match(groupFundsProblems(['ARKQ', 'BOTT']).join(), /register order/);
   assert.match(groupFundsProblems(['BOTZ', 'BOTZ']).join(), /distinct/);
 });
@@ -102,13 +110,13 @@ test('schema 3 refuses: the weekly wording, another date on a fund, an identity 
   assert.match(edit((y) => { y.funds.BOTT.listing = 'US-listed'; }), /BOTT: listing must be Nasdaq \(US\)/);
   assert.match(edit((y) => { y.group_id = 'arkq-bott'; }), /group_id must be bott-arkq/);
   assert.match(edit((y) => { y.schema_version = 2; }), /schema_version/);
-  assert.match(edit((y) => { y.funds = { BOTT: y.funds.BOTT }; }), /compares 2 to 7 funds, not 1/);
+  assert.match(edit((y) => { y.funds = { BOTT: y.funds.BOTT }; }), /compares 2 to 10 funds, not 1/);
 });
 
-test('the builder: a group from its audit, all seven funds with 21 pairs; group fields without a group are refused', () => {
+test('the builder: a group from its audit, seven funds with 21 pairs; group fields without a group are refused', () => {
   const seven = JSON.parse(RAW['2026-12-04/koid-botz-robo-rbot-bott-arkq-robt']);
   assert.equal(seven.schema_version, 3);
-  assert.deepEqual(Object.keys(seven.funds), REGISTRY_ORDER);
+  assert.deepEqual(Object.keys(seven.funds), REGISTRY_ORDER.slice(0, 7));
   assert.equal(seven.pairs.length, 21);
   assert.deepEqual(etf3Problems(seven), []);
   // RBOT keeps five decimals inside a group; the bound of a pair is half a step of its coarser precision.
@@ -124,6 +132,49 @@ test('the builder: a group from its audit, all seven funds with 21 pairs; group 
   assert.throws(() => build(weekly.map((r) => JSON.stringify(r)).join('\n')), /holdings_as_of belongs to a group's fund record \(meta names no group\)/);
   const otherDate = lines.map((r) => (r.t === 'fund' && r.fund === 'ARKQ' ? { ...r, holdings_as_of: '2026-12-02' } : r));
   assert.throws(() => build(otherDate.map((r) => JSON.stringify(r)).join('\n')), /ARKQ.*2026-12-02/);
+});
+
+// ---------- Form N-PORT sources (holdings_format xml), schema 3 only ----------
+test('parseFiledPct: a filed percentage rounded once to 0.00001 percentage point, half away from zero', () => {
+  for (const [s, u] of [['1.234565', 123457], ['1.2345649', 123456], ['1.23456', 123456], ['107.95', 10795000], ['12.3456789012', 1234568], ['0.00000499', 0], ['-0.000005', -1], ['-0.0123449', -1234]]) assert.equal(parseFiledPct(s), u, s);
+  for (const s of ['1e-3', '01.5', '1,5', '', ' 1']) assert.throws(() => parseFiledPct(s), /plain decimal|leading zero/, s);
+});
+
+test('a group with a Form N-PORT fund: rounded once, never renormalised, METHOD3_XML; xml refused in the weekly cross', () => {
+  const g = { as_of: '2026-12-03', from: [['KOID', 'HUMN'], ['BOTZ', 'IBOT']], opts: GROUPS[2].opts };
+  const lines = groupAudit(g).split('\n').map((l) => JSON.parse(l));
+  const build = (rs) => buildEtf2(parseAuditJsonl([{ name: 'synthetic n-port', text: rs.map((r) => JSON.stringify(r)).join('\n') }]));
+  const plain = build(lines);
+  assert.deepEqual(plain.method, METHOD3, 'no xml fund: the method of every published group');
+  // HUMN filed on Form N-PORT: finer percentages; row 1 rounds up by one unit, the others keep their value.
+  const nport = lines.map((r) => {
+    if (r.t === 'fund' && r.fund === 'HUMN') { const c = { ...r, holdings_format: 'xml', published_decimals: 5 }; delete c.reported_weight_pct; return c; }
+    if (r.t === 'row' && r.fund === 'HUMN') return { ...r, weight_pct: `${r.weight_pct}${r.weight_pct.includes('.') ? '' : '.'}${'0'.repeat(5 - (r.weight_pct.split('.')[1] ?? '').length)}${r.row === 1 ? '5' : '49'}` };
+    return r;
+  });
+  const x = build(nport);
+  assert.deepEqual(x.method, METHOD3_XML, 'a group with an xml fund carries METHOD3_XML');
+  assert.deepEqual(methodOf3(x.funds), METHOD3_XML);
+  assert.deepEqual(etf3Problems(x), []);
+  assert.equal(x.funds.HUMN.holdings_format, 'xml');
+  assert.equal(x.funds.HUMN.published_decimals, 5);
+  const row1 = lines.find((r) => r.t === 'row' && r.fund === 'HUMN' && r.row === 1);
+  assert.equal(x.funds.HUMN.stats.weight_u, plain.funds.HUMN.stats.weight_u + Math.sign(parsePct(row1.weight_pct) || 1), 'one unit moved by one rounding, no renormalisation');
+  assert.equal(x.funds.IBOT.stats.weight_u, plain.funds.IBOT.stats.weight_u, 'the other fund keeps its published weights');
+  // The method is chosen by the funds: METHOD3 text on an xml group, or METHOD3_XML without one, is refused.
+  assert.match(etf3Problems({ ...x, method: { ...METHOD3 } }).join('\n'), /method\.precision must be the reviewed text .*METHOD3_XML: a fund has holdings_format xml/);
+  assert.match(etf3Problems({ ...plain, method: { ...METHOD3_XML } }).join('\n'), /METHOD3: no fund has holdings_format xml/);
+  assert.match(etf3Problems({ ...x, funds: { ...x.funds, HUMN: { ...x.funds.HUMN, published_decimals: 2 } } }).join('\n'), /HUMN: a Form N-PORT source \(xml\) is published at 5 decimals/);
+  assert.match(METHOD3_XML.basis, /^Percent of net assets as reported by each issuer for the same issuer-reported holdings date/);
+  assert.match(METHOD3_XML.basis, /without cash and other assets less liabilities, so they can sum to more or less than 100%/);
+  assert.match(METHOD3_XML.excluded, /Debt, derivative and money market lines of a Form N-PORT filing are likewise never matched/);
+  assert.match(METHOD3_XML.precision, /rounded once to five decimals of one percentage point \(half away from zero\) and never renormalised/);
+  for (const k of ['matching', 'classification']) assert.equal(METHOD3_XML[k], METHOD3[k], k);
+  // In the audit: xml needs five decimals; the weekly cross never takes xml.
+  assert.throws(() => build(nport.map((r) => (r.t === 'fund' && r.fund === 'HUMN' ? { ...r, published_decimals: 2 } : r))), /HUMN.*takes published_decimals 5/);
+  const weekly = laterAudit('2026-12-02', LATER['2026-12-02']).split('\n').map((l) => JSON.parse(l)).map((r) => (r.t === 'fund' && r.fund === 'KOID' ? { ...r, holdings_format: 'xml', published_decimals: 5 } : r));
+  assert.throws(() => build(weekly), /holdings_format must be one of csv, html, json \(xml, a Form N-PORT filing, only in an exact-date group\)/);
+  assert.match(etf2Problems({ ...JSON.parse(read('data/investment/etf-overlap/2026-12-01.json')), funds: Object.fromEntries(Object.entries(JSON.parse(read('data/investment/etf-overlap/2026-12-01.json')).funds).map(([f, fd]) => [f, f === 'KOID' ? { ...fd, holdings_format: 'xml' } : fd])) }).join('\n'), /KOID: holdings_format must be one of csv, html, json$/m);
 });
 
 // ---------- the groups directory ----------
@@ -233,7 +284,7 @@ test('immutability against a base: a changed, removed or rewritten group fails; 
   assert.deepEqual(groupsImmutabilityProblems({ base: 'fake', readBase: readBase(base) }).problems, []);
   assert.deepEqual(groupsImmutabilityProblems({ base: 'fake', readBase: readBase(new Map()) }).problems, [], 'groups added since the base');
   const edited = new Map(base);
-  const f = readGroups()[1].file;
+  const f = readGroups().find((g) => g.group_id === 'bott-arkq').file;
   edited.set(f, `${base.get(f)} `);
   assert.match(groupsImmutabilityProblems({ base: 'fake', readBase: readBase(edited) }).problems.join('\n'), /bott-arkq\.json differs from fake/);
   const removed = new Map(base);
@@ -243,6 +294,9 @@ test('immutability against a base: a changed, removed or rewritten group fails; 
 });
 
 // ---------- pages ----------
+const outsideTemplates = (html) => html.replace(/<template[\s>][\s\S]*?<\/template>/g, '');
+const templateOf = (html, key) => { const i = html.indexOf(`<template data-pair="${key}">`); return i < 0 ? '' : html.slice(i, html.indexOf('</template>', i)); };
+const pairId = (fs) => fs.map((f) => f.toLowerCase()).join('-');
 test('pages: one page per group, linked from the comparator and the history, readable and navigable without JavaScript', async () => {
   process.env.ETF_OVERLAP_DIR = HISTORY_DIR;
   try {
@@ -268,13 +322,17 @@ test('pages: one page per group, linked from the comparator and the history, rea
       assert.ok(html.includes('href="/investment/#etf-comparator"') && html.includes('href="/investment/etf-overlap/"'), 'links back to the comparator and the history');
       assert.ok(html.includes(`href="/${g.file}"`), 'links its data');
       for (const f of g.funds) assert.ok(html.includes(`data-holdings-as-of="${g.as_of}"`) && html.includes(`>${f}<`), `${path}: ${f} with its date`);
-      for (const q of g.x.pairs) assert.ok(html.includes(`<b data-overlap-u="${q.overlap_u}">`), `${path}: ${q.funds.join('-')}`);
-      // The matrix is a named, focusable scroll region, so it stays readable on a narrow screen.
-      assert.match(html, /<div class="scroll" tabindex="0" role="region" aria-labelledby="etf-matrix-cap"><table class="dir etf-matrix" id="etf-matrix">/);
+      // Every pair waits in an inert template of the selector: no pair figure in the page until two funds are chosen.
+      for (const q of g.x.pairs) assert.ok(templateOf(html, pairId(q.funds)).includes(`<b data-overlap-u="${q.overlap_u}">`), `${path}: ${q.funds.join('-')} in its template`);
+      assert.doesNotMatch(outsideTemplates(html), /data-overlap-u|etf-matrix|etf-pair-/, `${path}: no pair figure outside the templates`);
+      assert.match(html, /<label for="etf-selector-a">First fund<\/label><select id="etf-selector-a" name="a"><option value="">Choose a fund<\/option>/);
+      assert.match(html, /<label for="etf-selector-b">Second fund<\/label><select id="etf-selector-b" name="b"><option value="">Choose a fund<\/option>/);
+      for (const f of g.funds) assert.ok(html.includes(`<option value="${f.toLowerCase()}">${f}, `), `${path}: ${f} offered`);
+      assert.match(html, /<script src="\/assets\/etf-selector\.js\?v=[^"]+" defer><\/script>/, `${path}: the selector script`);
     }
     const seven = page(groupPath('2026-12-04', 'koid-botz-robo-rbot-bott-arkq-robt'));
     assert.match(seven, /Seven funds: KOID/);
-    assert.equal((seven.match(/<b data-overlap-u="/g) ?? []).length >= 21, true, 'all 21 pairs');
+    assert.equal((seven.match(/<template data-pair="/g) ?? []).length, 21, 'all 21 pairs, each in its template');
   } finally { delete process.env.ETF_OVERLAP_DIR; }
 });
 

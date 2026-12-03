@@ -52,8 +52,8 @@ import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORY_IDS, ROLE_IDS, httpsProblem, isFigi, isIsin, isSedol } from './etf-overlap.mjs';
 import {
-  CATEGORIES2, EQUITY_TYPES, ETF2_DIR, FIGI_KINDS, FUNDS4, FUND_REGISTRY, HOLDINGS_FORMATS, LISTING, METHOD2, METHOD3, NON_EQUITY_TYPES, RBOT_FUND_ISIN, REGISTRY_FIELDS, TITLE, UNIT_DEFINITION,
-  boundPerPosition, cmpSource, decimalsOf, etf2DirectoryProblems, etf2RepositoryProblems, formatU, groupFundsProblems, groupIdOf, isFixtureDir, pairsOf, parsePct, securityKey, serializeEtf2, sha256, sumU,
+  CATEGORIES2, EQUITY_TYPES, ETF2_DIR, FIGI_KINDS, FUNDS4, FUND_REGISTRY, HOLDINGS_FORMATS, HOLDINGS_FORMATS3, LISTING, METHOD2, NON_EQUITY_TYPES, NPORT_DECIMALS, NPORT_FORMAT, RBOT_FUND_ISIN, REGISTRY_FIELDS, TITLE, UNIT_DEFINITION,
+  boundPerPosition, cmpSource, decimalsOf, etf2DirectoryProblems, etf2RepositoryProblems, formatU, groupFundsProblems, groupIdOf, isFixtureDir, methodOf3, pairsOf, parseFiledPct, parsePct, securityKey, serializeEtf2, sha256, sumU,
 } from './etf-overlap-schema2.mjs';
 import { appendCut } from './etf-overlap-history.mjs';
 import { appendGroup, groupFile, groupRepositoryProblems, groupsDirOf, nextGroupsIndex } from './etf-overlap-groups.mjs';
@@ -169,7 +169,9 @@ export function buildEtf2(parsed) {
     if (typeof fd.holdings_retrieved_at !== 'string' || !UTC_TIME.test(fd.holdings_retrieved_at) || Number.isNaN(Date.parse(fd.holdings_retrieved_at))) p.push(`${where}: holdings_retrieved_at must be a UTC date and time (Z or +00:00)`);
     else if (isDate(asOf) && utcTime(fd.holdings_retrieved_at).slice(0, 10) < asOf) p.push(`${where}: holdings retrieved before the ${asOf} close`);
     if (!/^[a-f0-9]{64}$/.test(fd.holdings_sha256 ?? '')) p.push(`${where}: holdings_sha256 must be a SHA-256 in lower-case hex`);
-    if (!HOLDINGS_FORMATS.includes(fd.holdings_format)) p.push(`${where}: holdings_format must be one of ${HOLDINGS_FORMATS.join(', ')}`);
+    const formats = group ? HOLDINGS_FORMATS3 : HOLDINGS_FORMATS;
+    if (!formats.includes(fd.holdings_format)) p.push(`${where}: holdings_format must be one of ${formats.join(', ')}${group ? '' : ' (xml, a Form N-PORT filing, only in an exact-date group)'}`);
+    else if (fd.holdings_format === NPORT_FORMAT && fd.published_decimals !== NPORT_DECIMALS) p.push(`${where}: a Form N-PORT source (xml) takes published_decimals ${NPORT_DECIMALS}: its filed weights are rounded once to 0.00001 percentage point`);
     if (group) {
       for (const k of REGISTRY_FIELDS) if (fd[k] !== FUND_REGISTRY[f][k]) p.push(`${where}: ${k} must be ${FUND_REGISTRY[f][k]} (the reviewed fund register)`);
       for (const k of GROUP_FUND_FIELDS) if (!Object.hasOwn(fd, k)) p.push(`${where}: ${k} is required in a group`);
@@ -203,9 +205,11 @@ export function buildEtf2(parsed) {
     for (const k of ['issuer_ticker', 'issuer_asset_class', 'cusip', 'exchange_mic', 'currency']) if (!optText(r[k])) p.push(`${where}: ${k} must be text or null`);
     if (!INSTRUMENTS.includes(r.instrument)) p.push(`${where}: instrument must be one of ${INSTRUMENTS.join(', ')}`);
     let u = null;
-    try { u = parsePct(r.weight_pct); } catch (e) { p.push(`${where}: ${e.message}`); }
+    // A Form N-PORT source (xml): the filed percentage, rounded once to u (parseFiledPct); otherwise the exact string.
+    const filed = funds[r.fund]?.holdings_format === NPORT_FORMAT;
+    try { u = filed ? parseFiledPct(r.weight_pct) : parsePct(r.weight_pct); } catch (e) { p.push(`${where}: ${e.message}`); }
     const d = funds[r.fund]?.published_decimals;
-    if (u !== null && Number.isInteger(d) && decimalsOf(r.weight_pct) > d) p.push(`${where}: weight "${r.weight_pct}" has more decimals than the ${d} that ${r.fund} publishes`);
+    if (!filed && u !== null && Number.isInteger(d) && decimalsOf(r.weight_pct) > d) p.push(`${where}: weight "${r.weight_pct}" has more decimals than the ${d} that ${r.fund} publishes`);
     const equity = isEquity(r);
     if (equity && u !== null && u < 0) p.push(`${where}: an equity weight cannot be negative`);
     if (r.sedol !== null && !isSedol(r.sedol)) p.push(`${where}: invalid SEDOL ${r.sedol}`);
@@ -324,7 +328,10 @@ export function buildEtf2(parsed) {
       let total = null;
       try { total = parsePct(fd.reported_weight_pct); } catch { /* reported above */ }
       const s = sumU(per.get(f).map((r) => r.u));
-      if (total !== null && s !== total) p.push(`fund ${f}: rows sum to ${formatU(s, 5)}, the reported total is ${formatU(total, 5)}`);
+      // A Form N-PORT source: the reported total is checked against the sum of the rounded weights, within the half
+      // unit each rounding may move a weight (the filing itself states no total).
+      const slack = fd.holdings_format === NPORT_FORMAT ? Math.floor(per.get(f).length / 2) : 0;
+      if (total !== null && Math.abs(s - total) > slack) p.push(`fund ${f}: rows sum to ${formatU(s, 5)}, the reported total is ${formatU(total, 5)}${slack ? ` (allowed difference ${slack} u from rounding each filed weight once)` : ''}`);
     }
   }
   if (p.length) throw new AuditRefused(p);
@@ -388,7 +395,7 @@ export function buildEtf2(parsed) {
   // One source per classified security, under the security's public identity, with the funds that hold it (no weight).
   const sources = [...roleOf].map(([key, c]) => ({ isin: secRows.get(key)[0].isin, figi: figiOf.get(key).figi, label: c.label, category: c.category, url: c.url, locator: c.locator, funds: F.filter((f) => hold.get(f).has(key)) })).sort(cmpSource);
   return {
-    schema_version: group ? 3 : 2, title: TITLE, ...(group ? { group_id: groupIdOf(F) } : {}), as_of: asOf, verified_on: verified, unit: 'u', unit_definition: UNIT_DEFINITION, method: { ...(group ? METHOD3 : METHOD2) }, categories: CATEGORIES2.map((c) => ({ ...c })),
+    schema_version: group ? 3 : 2, title: TITLE, ...(group ? { group_id: groupIdOf(F) } : {}), as_of: asOf, verified_on: verified, unit: 'u', unit_definition: UNIT_DEFINITION, method: { ...(group ? methodOf3(funds) : METHOD2) }, categories: CATEGORIES2.map((c) => ({ ...c })),
     funds: fundsOut, pairs, profile_weights: profileWeights, classification_sources: sources,
   };
 }

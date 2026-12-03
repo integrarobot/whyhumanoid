@@ -268,6 +268,10 @@ test('change between consecutive cuts: exact u per pair and per fund role, with 
 });
 
 // The site built in memory from the synthetic three-cut history (2026-12-01, 2026-12-02, 2026-12-09).
+const outsideTemplates = (html) => html.replace(/<template[\s>][\s\S]*?<\/template>/g, '');
+const templateOf = (html, key) => { const i = html.indexOf(`<template data-pair="${key}">`); return i < 0 ? '' : html.slice(i, html.indexOf('</template>', i)); };
+const pairKey = (fs) => fs.map((f) => f.toLowerCase()).join('-');
+
 test('pages: four-fund cuts under /four-funds/, the two-fund archive of the same date apart, links without JavaScript', async () => {
   process.env.ETF_OVERLAP_DIR = HISTORY_DIR;
   try {
@@ -283,7 +287,8 @@ test('pages: four-fund cuts under /four-funds/, the two-fund archive of the same
     const four = page('/investment/etf-overlap/four-funds/2026-12-02/');
     assert.ok(two && four && two !== four);
     assert.match(two, /<title>ETF Holdings &amp; Overlap: KOID and BOTZ at the 2 December 2026 close \(archive\)/);
-    assert.match(two, /data-overlap-bp="2140"/);
+    assert.match(templateOf(two, 'koid-botz'), /data-overlap-bp="2140"/);
+    assert.doesNotMatch(outsideTemplates(two), /data-overlap-bp|data-overlap-u/, 'the archive shows no pair figure before a choice');
     assert.doesNotMatch(two, /etf-pair-koid-rbot|etf-dates/);
     assert.match(four, /<title>ETF Holdings &amp; Overlap: KOID, BOTZ, ROBO and RBOT at the 2 December 2026 close/);
     assert.doesNotMatch(four, /data-overlap-bp/);
@@ -293,14 +298,16 @@ test('pages: four-fund cuts under /four-funds/, the two-fund archive of the same
     for (const [i, c] of cuts.entries()) {
       const html = page(cutPath(c.as_of));
       assert.ok(html, c.as_of);
-      for (const q of c.x.pairs) assert.ok(html.includes(`<b data-overlap-u="${q.overlap_u}">`), `${c.as_of} ${q.funds.join('-')}`);
+      for (const q of c.x.pairs) assert.ok(templateOf(html, pairKey(q.funds)).includes(`<b data-overlap-u="${q.overlap_u}">`), `${c.as_of} ${q.funds.join('-')}`);
+      assert.doesNotMatch(outsideTemplates(html), /data-overlap-u|etf-matrix/, `${c.as_of}: no pair figure before a choice`);
       assert.ok(html.includes(`<a href="${cutPath(c.as_of)}" aria-current="page">`), `${c.as_of}: marked as the current page`);
       for (const d of cuts) assert.ok(html.includes(`<a href="${cutPath(d.as_of)}"`), `${c.as_of} links ${d.as_of}`);
       if (i === 0) assert.doesNotMatch(html, /id="etf-change"/);
       else {
         const ch = cutChange(cuts[i - 1].x, c.x);
         assert.match(html, new RegExp(`Change since ${['1 December 2026', '2 December 2026'][i - 1]}`));
-        for (const q of ch.pairs) assert.ok(html.includes(`<tr data-pair="${q.id}">`) && html.includes(`data-change-u="${q.change_u}"`), `${c.as_of} ${q.id}`);
+        // The change of each pair's overlap is shown with that pair, once it is chosen.
+        for (const q of ch.pairs) assert.ok(templateOf(html, q.id).includes(`<p class="etf-pair-chg" data-change-u="${q.change_u}">`), `${c.as_of} ${q.id}`);
       }
       assert.ok(html.includes(`href="/${HISTORY_DIR}/${c.as_of}.json"`), 'links its public data');
     }
@@ -319,8 +326,9 @@ test('pages: four-fund cuts under /four-funds/, the two-fund archive of the same
     assert.match(hist, /<h1>ETF Holdings &amp; Overlap: dated history<\/h1>/);
     for (const c of cuts) {
       assert.ok(hist.includes(`<tr data-as-of="${c.as_of}">`));
-      for (const q of c.x.pairs) assert.ok(hist.includes(`data-overlap-u="${q.overlap_u}"`));
+      for (const q of c.x.pairs) assert.ok(templateOf(hist, pairKey(q.funds)).includes(`<tr data-as-of="${c.as_of}" data-kind="weekly">`) && templateOf(hist, pairKey(q.funds)).includes(`data-overlap-u="${q.overlap_u}"`), `history ${c.as_of} ${q.funds.join('-')}`);
     }
+    assert.doesNotMatch(outsideTemplates(hist), /data-overlap-u|data-overlap-bp/, 'the history shows no pair figure before a choice');
     for (const f of FUNDS4) assert.ok(hist.includes(`id="etf-hist-${f.toLowerCase()}"`));
 
     // Profiles show the newest weights and point to the history; earlier cuts keep theirs.
