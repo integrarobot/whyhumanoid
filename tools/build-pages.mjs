@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { communityBody } from './community-view.mjs';
 import { contactBody } from './contact-view.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
@@ -103,7 +104,7 @@ if (!readFileSync(new URL('assets/pages.css', root), 'utf8').includes(FOOTER_CSS
 const assetVersion = (f) => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 10);
 // blog and news: the editorial sections (tools/editorial-view.mjs), outside the ten categories; newsletter holds the
 // redirects of the Blog's former addresses.
-const GENERATED_DIRS = ['robots', 'companies', 'reports', 'method', 'subscribe', 'blog', 'newsletter', 'news', 'wiki', 'offers', ...CATEGORIES.map((c) => c.path.slice(1, -1))];
+const GENERATED_DIRS = ['community', 'robots', 'companies', 'reports', 'method', 'subscribe', 'blog', 'newsletter', 'news', 'wiki', 'offers', ...CATEGORIES.map((c) => c.path.slice(1, -1))];
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -1810,6 +1811,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('privacy/index.html', privacyPage());
   files.set('about/index.html', aboutPage());
   files.set('contact/index.html', contactPage());
+  files.set('community/index.html', page({ title: 'Your Integrarobot community gift · Why Humanoid?', description: 'Activate your invitation to 12 months of full Why Humanoid? data access, without a card or automatic renewal.', path: '/community/', noindex: true, head: `<meta name="referrer" content="no-referrer">\n<link rel="stylesheet" href="/assets/contact.css?v=${assetVersion('assets/contact.css')}">`, body: communityBody(), tail: `<script src="/assets/community.js?v=${assetVersion('assets/community.js')}" defer></script>` }));
   files.set('terms/index.html', termsPage());
   // /robots/ was the index of robot pages until 23 Nov 2026: it now points to the Humanoids category.
   files.set('robots/index.html', redirectPage('/humanoids/', 'the humanoid robots'));

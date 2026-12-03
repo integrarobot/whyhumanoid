@@ -10,7 +10,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2024 (H1-2 introduction, as separately dated by Unitree in its issuer disclosure)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
