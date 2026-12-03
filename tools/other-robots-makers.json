@@ -37,6 +37,24 @@
       "url": "https://www.trebezia.com/en/",
       "source_url": "https://www.trebezia.com/en/noticias/trebezia-presents-its-ros-2-industrial-use-case-at-roscon-es-2025/",
       "checked_at": "2026-12-03"
+    },
+    {
+      "provider_id": "OR-P-KIVNON",
+      "company_id": "orm_kivnon",
+      "slug": "kivnon",
+      "name": "Kivnon",
+      "url": "https://www.kivnon.com/",
+      "source_url": "https://www.kivnon.com/k05-model/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "provider_id": "OR-P-MECALUX",
+      "company_id": "orm_mecalux",
+      "slug": "mecalux",
+      "name": "Mecalux",
+      "url": "https://www.mecalux.es/",
+      "source_url": "https://www.mecalux.es/almacenes-automaticos/amr-robots-moviles-autonomos",
+      "checked_at": "2026-12-03"
     }
   ]
 }
