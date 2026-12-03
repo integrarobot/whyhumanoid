@@ -212,7 +212,9 @@ test('public counters and copy agree with the merged atlas', () => {
   const page = read('integrators/index.html');
   const n = atlas.counts;
   assert.equal(n.named_projects, atlas.projects.length);
-  assert.equal(n.reviewed_projects + n.linked_projects, n.named_projects);
+  const overlap = atlas.projects.filter((p) => p.type !== 'linked' && p.dossier).length;
+  assert.equal(n.reviewed_projects + n.linked_projects - overlap, n.named_projects);
+  if (overlap) assert.match(page, new RegExp(`${overlap} project.*in both sets.*counted once`));
   assert.equal(n.dossier_stages.reduce((a, x) => a + x.count, 0), n.linked_projects);
   assert.equal(atlas.projects.filter((p) => /Novares/.test(p.name)).length, 1, 'a shared project once');
   assert.match(page, new RegExp(`<dt>Named projects and collaborations</dt><dd>${n.named_projects}<`));
@@ -262,10 +264,11 @@ const synthetic = (projs = [proj()], caps = [
   cap({ 'CAPABILITY ID': 'cap_test_tompkins', 'PROVIDER ID': 'int_tompkins', SERVICE: 'integration', TASK: 'tote_handling', DELIVERY: 'oem_led', 'SERVICE TERRITORY': 'United States', PLATFORM: 'Agility Robotics Digit', 'EVIDENCE STAGE': 'partner_documented' }),
   cap({ 'CAPABILITY ID': 'cap_test_gmo', 'PROVIDER ID': 'int_gmo_air', SERVICE: 'integration', TASK: 'inspection', 'SERVICE TERRITORY': 'China not established; Japan', PLATFORM: 'Unitree G1', 'EVIDENCE STAGE': 'offered' }),
 ]) => buildEvidenceSnapshot(readIntegratorEvidence(values(caps, projs), ids), { exportedAt: '2026-12-01T00:00:00.000Z' });
-const review = () => JSON.parse(read('tools/integrators-review.json'));
+// Synthetic evidence has its own project ids; production dossier links belong only to the production snapshot.
+const review = () => ({ ...JSON.parse(read('tools/integrators-review.json')), project_links: {} });
 
 test('merge: capabilities, tasks, delivery kinds and regions, without inference from a headquarters', () => {
-  const { atlas, problems } = buildAtlas({ evidence: synthetic() });
+  const { atlas, problems } = buildAtlas({ evidence: synthetic(), review: review() });
   assert.deepEqual(problems, []);
   const by = new Map(atlas.providers.map((p) => [p.id, p]));
   assert.deepEqual(by.get('int_innov8').tags.tasks, ['part_handling']);
@@ -285,7 +288,7 @@ test('merge: capabilities, tasks, delivery kinds and regions, without inference 
 test('merge: a reviewed project keeps its id; the same project in the tab is linked, never listed twice', () => {
   const novares = proj({ 'PROJECT ID': 'proj_novares_sesena', NAME: 'Novares Lens/Seseña humanoid proof of concept', CUSTOMER: 'Novares' });
   // Not linked: refused as a duplicate of the reviewed project.
-  const unlinked = buildAtlas({ evidence: synthetic([novares]) });
+  const unlinked = buildAtlas({ evidence: synthetic([novares]), review: review() });
   assert.ok(unlinked.problems.some((x) => /link it in project_links instead of listing it twice/.test(x)));
   // Linked: one project, the reviewed id and anchor, with the dossier.
   const r = review();
@@ -306,7 +309,7 @@ test('merge: a reviewed project keeps its id; the same project in the tab is lin
 });
 
 test('pages: task and delivery filters, regions, comparison of up to three, dossiers and capability sources', () => {
-  const { atlas } = buildAtlas({ evidence: synthetic() });
+  const { atlas } = buildAtlas({ evidence: synthetic(), review: review() });
   const companyPath = (id) => `/companies/${id.replace(/^int_/, '').replace(/_/g, '-')}/`;
   const links = { companyPath, casePath: () => null, robotPath: () => null, makerPath: () => null };
   const html = renderIntegratorsCategory(atlas, { ...links, index: 4, total: 11, badgeHtml: '' });

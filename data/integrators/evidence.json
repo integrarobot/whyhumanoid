@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-03T08:27:07.000Z",
+ "exported_at": "2026-12-03T14:09:56.000Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -15,9 +15,9 @@
  },
  "counts": {
   "capabilities": 84,
-  "projects": 21,
+  "projects": 22,
   "providers_with_capabilities": 61,
-  "providers_in_projects": 18
+  "providers_in_projects": 19
  },
  "vocab": {
   "evidence_stages": [
@@ -2401,6 +2401,45 @@
    "checked_at": "2026-12-01",
    "limitations": "No inference of routine production or a specific physical task from a video label alone",
    "unknown": []
+  },
+  {
+   "id": "proj_mine_txistu_polo_iris",
+   "name": "TXISTU visitor-guidance development and tests",
+   "customer": "Polo IRIS Navarra; NASERTIC is the named project partner",
+   "site": "Polo IRIS Navarra (intended venue; physical test site not specified)",
+   "country": "Spain",
+   "platforms": "Unitree G1",
+   "task": "Develop visitor guidance with Spanish/Basque voice interaction, perception and navigation",
+   "tasks": [
+    "guidance_reception"
+   ],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_mine",
+     "role": "Physical AI software development and integration",
+     "kind": "specialist"
+    }
+   ],
+   "dates": "Project documented in the SPRI profile dated 2026-10-21; exact test dates undisclosed.",
+   "results": "The provider describes physical-robot checks and shows perception test outputs. No measured operating result published.",
+   "conditions": "Public-private development collaboration with NASERTIC. Simulation in MuJoCo and Isaac Sim preceded checks on the physical robot.",
+   "sources": [
+    {
+     "url": "https://minetechnology.io/es/casos/txistu",
+     "locator": "MineTechnology: Qué hicimos, Del entorno de pruebas al robot, La percepción de TXISTU; SPRI: company profile and Polo IRIS project paragraph"
+    },
+    {
+     "url": "https://www.spri.eus/es/blog/inteligencia-artificial/minetechnology-la-start-up-que-ha-desarrollado-un-robot-humanoide-como-guia-turistico/",
+     "locator": "MineTechnology: Qué hicimos, Del entorno de pruebas al robot, La percepción de TXISTU; SPRI: company profile and Polo IRIS project paragraph"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "limitations": "Provider-reported experimental checks. The public sources do not establish a live visitor-service pilot or day-to-day operation at Polo IRIS.",
+   "unknown": [
+    "site",
+    "dates"
+   ]
   },
   {
    "id": "proj_motion1_belgian_pilot_cohort",

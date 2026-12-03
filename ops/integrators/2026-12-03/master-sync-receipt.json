@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-03",
+  "kind": "complete-master daily reconciliation; public integrator update",
+  "source_export_at": "2026-12-03T14:09:56.000Z",
+  "source_basis_main": "95483bf6e7a6630ddeba790a65e6b3933ae543a5",
+  "active_visible_tabs": 40,
+  "hidden_archives_excluded": 4,
+  "full_source_exports_in_git": false,
+  "provider_ids": [
+    "int_mine",
+    "int_dart"
+  ],
+  "changed_provider_fields": 14,
+  "capabilities": 84,
+  "linked_project_dossiers": 22,
+  "unique_projects": 30,
+  "new_project_evidence_id": "proj_mine_txistu_polo_iris",
+  "existing_project_anchor": "txistu",
+  "project_stage": "trial; provider-reported checks, live visitor service not established",
+  "editorial_source_corrections": {
+    "cells": [
+      "Integrators!X13",
+      "Integrators!X29",
+      "Humanoids!O2",
+      "Humanoids!P2"
+    ],
+    "written": 4,
+    "value_readback_differences": 0,
+    "neighbor_cells_unchanged": 31,
+    "format_validation_chips_notes_rich_text_unchanged": true,
+    "table_or_schema_change": false,
+    "reason": "Carry already reviewed public wording and original-unit rounded NEO conversions back into the source; no new specification claim or tier/date change."
+  },
+  "verification_ledger_changed": false,
+  "other_independent_backend_catchup": {
+    "dataset": "other-robots",
+    "published_rows": 561,
+    "served_before": 558,
+    "missing_names": [
+      "TrebezIA",
+      "Kivnon",
+      "Mecalux"
+    ]
+  },
+  "planned_imports": [
+    "integrators",
+    "newsletter-catalogue"
+  ],
+  "excluded_from_imports": [
+    "hardware",
+    "component-software",
+    "benchmarks",
+    "benchmark-results"
+  ],
+  "preserved_absent_source_product": "CMP-TAC-005",
+  "volatile_market_values_do_not_trigger_import": true,
+  "sources": [
+    "https://minetechnology.io/es/casos/txistu",
+    "https://www.spri.eus/es/blog/inteligencia-artificial/minetechnology-la-start-up-que-ha-desarrollado-un-robot-humanoide-como-guia-turistico/",
+    "https://dartsolutions.tech/dart-anima/",
+    "https://www.1x.tech/neo"
+  ],
+  "status": "source reconciled and read back; publication and imports require separate production verification"
+}
