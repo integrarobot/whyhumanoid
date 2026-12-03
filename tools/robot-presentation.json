@@ -816,14 +816,14 @@
     "129": {
       "recorded": {
         "Lab": "Flourish",
-        "Robot": "Flourish robot (model name unconfirmed)"
+        "Robot": "Flourish 1"
       },
       "image": {
         "src": "/assets/robots/flourish-robot/flourish-robot-full-body.webp",
         "fallback": "/assets/robots/flourish-robot/flourish-robot-full-body.png",
         "width": 1539,
         "height": 5988,
-        "alt": "Robot shown by Flourish on its website (model name not confirmed), whole wheeled platform, front view",
+        "alt": "Robot shown by Flourish on its website, whole wheeled platform, front view",
         "credit": "Image: Flourish",
         "provenance": "ops/media/robots/flourish-robot/PROVENANCE.md"
       }
