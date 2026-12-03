@@ -129,7 +129,7 @@ export async function startDiagnostic(db, { config, mailer }, account, caseId, n
     open = await openRequest(db, account.accountId);
     if (open?.case_id !== caseId) throw Object.assign(new HttpError(409, 'diagnostic_open_for_other_case'), { body: { case_id: open?.case_id ?? null } });
   }
-  return diagnosticView(db, account, caseId, config);
+  return diagnosticView(db, account, caseId, config, now);
 }
 
 // Submits the answers derived from the case revision the owner reviewed, in ONE transaction with the case write guard:
