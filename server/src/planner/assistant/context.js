@@ -8,7 +8,7 @@ import { HttpError } from '../../http.js';
 import { FREE_KINDS, KINDS } from '../model.js';
 import { CONTEXT_FIELDS } from '../service.js';
 
-export const SECTIONS = Object.freeze(['overview', 'evidence', 'context', 'tasks', 'requirements', 'diagnostic', 'plan', 'options', 'pilot', 'history', 'export']);
+export const SECTIONS = Object.freeze(['overview', 'evidence', 'physics', 'context', 'tasks', 'requirements', 'diagnostic', 'plan', 'options', 'pilot', 'history', 'export']);
 const SECTION_KINDS = { overview: [], context: [], tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'], history: [], export: [] };
 const PRIVATE_MEDIA = new Set(['site_photos', 'site_videos', 'visual_evidence_notes']);
 export const MAX_CONTEXT_CHARS = 24_000;
@@ -38,6 +38,16 @@ function itemSummary(i, full) {
   return out;
 }
 
+function operationSummary(r) {
+  const physical = r.data.schema === 'whyhumanoid.physical-comparison/1';
+  const data = physical ? { title:r.data.title, summary:r.data.summary, provenance:r.data.provenance,
+    inputs:{mass:r.data.inputs.mass,friction:r.data.inputs.friction},
+    results:r.data.results.map(x=>({alternative:r.data.inputs.alternatives.find(a=>a.id===x.alternative_id)?.label.slice(0,64),condition:x.condition,status:x.status,metrics:x.metrics,error:x.error})),
+    comparison_limits:r.data.comparability.note } : r.data;
+  return {id:r.id,kind:r.kind,data:cut(data,physical?1600:600),source_changed:r.source_changed??false,runtime_changed:r.runtime_changed??false,
+    notice:physical?'Partial summary of an owner-submitted browser simulation. Model and controller assumptions remain unvalidated against hardware. Do not rank solutions or infer production cycle times from it. Consult the complete comparison for all runs.':r.kind==='observation'?'Team observation or AI interpretation; reviewed does not mean independently verified.':r.kind==='scenario'?'Hypothetical dated snapshot; recalculate after source or review changes.':'Original local media; metadata declared by the team.'};
+}
+
 // The bounded case context. view: caseView(...) of a case the caller owns.
 export function caseContext(view, { section, recordId }) {
   const visible = view.items;
@@ -51,7 +61,7 @@ export function caseContext(view, { section, recordId }) {
     case: { id: view.case.id, name: view.case.name, objective: view.case.objective, phase: view.case.phase, revision: view.case.revision, archived: view.case.archived },
     planner: { status: view.planner.status, plan_management_open: view.planner.active, locked_record_kinds: locked },
     current_section: section,
-    operation_evidence: (view.operation_evidence ?? []).slice(-20).map(r => ({ id: r.id, kind: r.kind, data: cut(r.data, 600), source_changed: r.source_changed ?? false, notice: r.kind === 'observation' ? 'Team observation or AI interpretation; reviewed does not mean independently verified.' : r.kind === 'scenario' ? 'Hypothetical dated snapshot; recalculate after source or review changes.' : 'Original local media; metadata declared by the team.' })),
+    operation_evidence: (view.operation_evidence ?? []).slice(-20).map(operationSummary),
     selected_record: record ? itemSummary(record, true) : null,
     company_context: filled,
     company_context_empty_fields: empty,

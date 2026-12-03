@@ -125,6 +125,13 @@ function reportBlocks(scope, content) {
       ...(sources.length > 10 || observations.length > 20 ? [['Display limit', 'The complete private scope preserves additional records; this appendix lists the first ten sources and twenty observations.']] : []),
     ]);
   }
+  const physical = (scope.operation_evidence?.records ?? []).filter(r => r.data?.schema === 'whyhumanoid.physical-comparison/1');
+  if (physical.length) block('Physical comparisons in the approved evidence', physical.slice(0, 4).flatMap(r => [
+    [r.data.inputs.title, `${r.data.summary} Runtime ${r.data.runtime_revision}. Recorded by the team; not hardware acceptance.${r.source_changed ? ' Linked evidence had changed: revisit the comparison.' : ''}`],
+    ['Input provenance and scene gaps', `Mass: ${r.data.inputs.mass.basis}, ${r.data.inputs.mass.source_note}. Friction: ${r.data.inputs.friction.basis}, ${r.data.inputs.friction.source_note}. ${r.data.inputs.scene_note}`],
+    ...r.data.results.map(run => { const a = r.data.inputs.alternatives.find(a => a.id === run.alternative_id); return [a.label + ' / ' + run.condition, `${run.status}. ${a.model.name}, ${a.engine}. ${a.mapping_note}. ${run.metrics ? `Simulated travel ${run.metrics.maximumObjectTravelM.toFixed(3)} m; lift ${run.metrics.maximumLiftM.toFixed(3)} m; elapsed ${run.metrics.elapsed_s.toFixed(2)} s.` : run.error}`]; }),
+    ['Comparison limits', r.data.comparability.note],
+  ]));
   block(copy.prepare, (content.preparation ?? []).map((p) => [p.title, p.details || p.title]));
   const alternatives = content.alternatives ?? [];
   for (const group of [

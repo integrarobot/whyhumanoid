@@ -1,0 +1,246 @@
+{
+  "schema": "whyhumanoid.physical-runtime/1",
+  "runtime_revision": "737f64419973dc2f6221dd5ae7bc24a8151aa7e7ac3fe63465420a3fa239366d",
+  "configurations": [
+    {
+      "id": "mujoco:g1_box",
+      "engine": "mujoco",
+      "model_id": "g1_box",
+      "name": "Unitree G1 · LSY rigid-hand research configuration",
+      "source": "https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation/tree/9c0213de26f92fa924fbf69497fc701f750b394c/assets/mujoco/g1_29dof_dummyhands.xml",
+      "source_version": "9c0213de26f92fa924fbf69497fc701f750b394c",
+      "limitations": [
+        "Source physical description and compatible controller configuration; a checked task fixture is required separately for each engine.",
+        "Rigid research hands have no actuated fingers. The transport connector is an explicit ideal handle model.",
+        "No normalized display scale or substitute robot dynamics."
+      ],
+      "tasks": {
+        "transport": {
+          "duration_s": 6,
+          "reference_settings": {
+            "mass": 2,
+            "friction": 0.6,
+            "speed": 0.35,
+            "gripForce": 80,
+            "duration": 6
+          }
+        },
+        "pickup": {
+          "duration_s": 9.9,
+          "reference_settings": {
+            "mass": 0.6,
+            "friction": 0.6,
+            "speed": 0.35,
+            "gripForce": 80,
+            "duration": 9.9
+          }
+        }
+      }
+    },
+    {
+      "id": "bullet:g1_box",
+      "engine": "bullet",
+      "model_id": "g1_box",
+      "name": "Unitree G1 · LSY rigid-hand research configuration",
+      "source": "https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation/tree/9c0213de26f92fa924fbf69497fc701f750b394c/assets/mujoco/g1_29dof_dummyhands.xml",
+      "source_version": "9c0213de26f92fa924fbf69497fc701f750b394c",
+      "limitations": [
+        "Source physical description and compatible controller configuration; a checked task fixture is required separately for each engine.",
+        "Rigid research hands have no actuated fingers. The transport connector is an explicit ideal handle model.",
+        "No normalized display scale or substitute robot dynamics."
+      ],
+      "tasks": {
+        "transport": {
+          "duration_s": 6,
+          "reference_settings": {
+            "mass": 2,
+            "friction": 0.6,
+            "speed": 0.35,
+            "gripForce": 80,
+            "duration": 6
+          }
+        },
+        "pickup": {
+          "duration_s": 9.9,
+          "reference_settings": {
+            "mass": 0.6,
+            "friction": 0.6,
+            "speed": 0.35,
+            "gripForce": 80,
+            "duration": 9.9
+          }
+        }
+      }
+    },
+    {
+      "id": "mujoco:unitree_h2",
+      "engine": "mujoco",
+      "model_id": "unitree_h2",
+      "name": "Unitree H2",
+      "source": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/h2_description/H2.urdf",
+      "source_version": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied.",
+        "H2.urdf is the 31-joint open-chain description; it is not the separate H2_loop closed-linkage model."
+      ],
+      "tasks": {
+        "transport": {
+          "duration_s": 8,
+          "reference_settings": {
+            "mass": 2,
+            "friction": 0.8,
+            "speed": 0.5,
+            "gripForce": 80,
+            "duration": 8
+          }
+        },
+        "pickup": {
+          "duration_s": 20,
+          "reference_settings": {
+            "mass": 0.6,
+            "friction": 0.8,
+            "speed": 0.5,
+            "gripForce": 80,
+            "duration": 20
+          }
+        }
+      }
+    },
+    {
+      "id": "mujoco:unitree_h1_2",
+      "engine": "mujoco",
+      "model_id": "unitree_h1_2",
+      "name": "Unitree H1-2",
+      "source": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/h1_2_description/h1_2.urdf",
+      "source_version": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied."
+      ],
+      "tasks": {
+        "transport": {
+          "duration_s": 8,
+          "reference_settings": {
+            "mass": 2,
+            "friction": 0.8,
+            "speed": 0.5,
+            "gripForce": 80,
+            "duration": 8
+          }
+        },
+        "pickup": {
+          "duration_s": 20,
+          "reference_settings": {
+            "mass": 0.6,
+            "friction": 0.8,
+            "speed": 0.5,
+            "gripForce": 80,
+            "duration": 20
+          }
+        }
+      }
+    },
+    {
+      "id": "mujoco:unitree_r1",
+      "engine": "mujoco",
+      "model_id": "unitree_r1",
+      "name": "Unitree R1",
+      "source": "https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/robots/r1_description/R1.urdf",
+      "source_version": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied.",
+        "Parallel ankle rods are fixed in the selected URDF; this is the manufacturer's serial description, not an independently validated closed-loop transmission model."
+      ],
+      "tasks": {
+        "transport": {
+          "duration_s": 8,
+          "reference_settings": {
+            "mass": 2,
+            "friction": 0.8,
+            "speed": 0.5,
+            "gripForce": 80,
+            "duration": 8
+          }
+        },
+        "pickup": {
+          "duration_s": 20,
+          "reference_settings": {
+            "mass": 0.2,
+            "friction": 0.8,
+            "speed": 0.5,
+            "gripForce": 80,
+            "duration": 20
+          }
+        }
+      }
+    },
+    {
+      "id": "mujoco:limx_luna",
+      "engine": "mujoco",
+      "model_id": "limx_luna",
+      "name": "LimX Luna",
+      "source": "https://github.com/limxdynamics/luna-description/blob/e49a9a800409411a956cee4afbed82346061e7cf/HU_L04_description/urdf/HU_L04_01.urdf",
+      "source_version": "e49a9a800409411a956cee4afbed82346061e7cf",
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied.",
+        "This URDF is a serial 27-joint model. The separate manufacturer MJCF includes ankle and waist parallel linkages; they are not silently added to this URDF model.",
+        "The source base_imu inertia triggers a magnitude warning relative to its primitive collision geometry; its values remain unchanged."
+      ],
+      "tasks": {
+        "transport": {
+          "duration_s": 16,
+          "reference_settings": {
+            "mass": 2,
+            "friction": 0.8,
+            "speed": 0.6,
+            "gripForce": 80,
+            "duration": 16
+          }
+        },
+        "pickup": {
+          "duration_s": 23,
+          "reference_settings": {
+            "mass": 0.6,
+            "friction": 0.8,
+            "speed": 0.6,
+            "gripForce": 80,
+            "duration": 23
+          }
+        }
+      }
+    },
+    {
+      "id": "mujoco:bxi_elf2",
+      "engine": "mujoco",
+      "model_id": "bxi_elf2",
+      "name": "BXI Elf2",
+      "source": "https://github.com/bxirobotics/robot_models/blob/a190d0f428b30ab92fa578f60085003691e3053d/elf2_dof25/urdf/elf2_dof25.urdf",
+      "source_version": "a190d0f428b30ab92fa578f60085003691e3053d",
+      "limitations": [
+        "Source description only; calibrated motor dynamics, contact materials and real-world validation are not supplied."
+      ],
+      "tasks": {
+        "transport": {
+          "duration_s": 12,
+          "reference_settings": {
+            "mass": 2,
+            "friction": 0.8,
+            "speed": 0.4,
+            "gripForce": 80,
+            "duration": 12
+          }
+        },
+        "pickup": {
+          "duration_s": 18,
+          "reference_settings": {
+            "mass": 0.6,
+            "friction": 0.8,
+            "speed": 0.4,
+            "gripForce": 80,
+            "duration": 18
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Experimental source robot models and task fixtures. Shared load and friction do not make different fixture geometry, controllers or grasp approximations equivalent. Video is a referenced observation, not an automatically reconstructed scene."
+}
