@@ -23,7 +23,7 @@ const parse = (s, fb = {}) => { try { return s ? JSON.parse(s) : fb; } catch { r
 // The structured release: each list entry reuses the validation of the matching Planner record kind.
 export const RELEASE_SECTIONS = Object.freeze([
   { id: 'report_sections', label: 'Detailed assessment', kind: 'list', entry: [{id:'heading',label:'Heading',kind:'text',required:true},{id:'body',label:'Analysis and source citations',kind:'paragraph',required:true}] },
-  { id: 'sources', label: 'Sources', kind: 'list', entry: [{id:'id',label:'Source ID',kind:'text',required:true},{id:'title',label:'Source',kind:'text',required:true},{id:'url',label:'URL',kind:'text',required:true},{id:'checked_at',label:'Checked date',kind:'text',required:true}] },
+  { id: 'sources', label: 'Sources', kind: 'list', entry: [{id:'id',label:'Source ID',kind:'text',required:true},{id:'title',label:'Source',kind:'text',required:true},{id:'url',label:'URL',kind:'url',required:true},{id:'checked_at',label:'Checked date',kind:'text',required:true}] },
   { id: 'claims', label: 'Evidence ledger', kind: 'list', entry: [{id:'statement',label:'Supported claim',kind:'paragraph',required:true},{id:'source_id',label:'Source ID',kind:'text',required:true},{id:'quote',label:'Source excerpt',kind:'paragraph',required:true},{id:'evidence_type',label:'Evidence type',kind:'select',options:[['vendor_claim','Vendor claim'],['research','Research'],['observed','Observed evidence']],required:true}] },
   { id: 'summary', label: 'Summary', kind: 'paragraph', required: true },
   { id: 'business_summary', label: 'Plain-language executive summary (decision, investment and impact)', kind: 'paragraph' },
@@ -51,6 +51,7 @@ function cleanScalar(f, v) {
     return s.length > LIMITS[f.kind] ? { problem: 'too_long' } : s ? { value: s } : {};
   }
   if (f.kind === 'select') return f.options.some(([k]) => k === v) ? { value: v } : { problem: 'not_an_option' };
+  if(f.kind==='url'){const r=validateItem('option',{title:'x',purchase_url:v});return r.error?{problem:'not_a_web_address'}:{value:r.data.purchase_url};}
   if (f.kind === 'urls') {
     const r = validateItem('option', { title: 'x', source_urls: v });
     return r.error ? { problem: 'not_a_web_address' } : { value: r.data.source_urls };

@@ -135,6 +135,10 @@ function cleanField(f, v, { economics } = {}) {
       return { value: [...new Set(v)] };
     }
     case 'ref': return typeof v === 'string' && /^itm_[A-Za-z0-9_-]{6,64}$/.test(v) ? { value: v } : { problem: 'not_a_reference' };
+    case 'url': {
+      if(typeof v!=='string'||v.trim().length>LIMITS.url||!httpsUrl(v.trim()))return {problem:'not_a_web_address'};
+      return {value:v.trim()};
+    }
     case 'urls': {
       const list = (Array.isArray(v) ? v : String(v).split('\n')).map((x) => String(x).trim()).filter(Boolean);
       if (list.length > LIMITS.list) return { problem: 'too_many' };
