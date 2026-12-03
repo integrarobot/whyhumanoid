@@ -83,6 +83,7 @@ function reportBlocks(scope, content) {
       ['Setup, training and safety', o.setup_scope], ['Operation, maintenance and exit', o.operating_scope],
       ['Who is responsible', o.responsibility], ['Dependencies and overlap', o.dependencies], ['What to verify', o.proof_needed],
       ['Quote', o.quote_amount != null ? [o.quote_amount, o.quote_currency, o.quote_scope, readable(o.quote_basis), o.quote_date].filter(Boolean).join(' · ') : 'Amount pending'],
+      ['Configuration',o.configuration],['Purchase or quotation route',o.purchase_url],['Purchase conditions',o.purchase_conditions],['Checked',o.checked_at],
       ['Sources', o.source_urls?.join('\n')],
     ]));
   }
@@ -104,6 +105,9 @@ function reportBlocks(scope, content) {
     ...(content.actions ?? []).map((a) => [a.title, [a.owner_label, a.due_on, a.details, a.blocked_reason].filter(Boolean).join(' · ') || 'Details in the private Planner.']),
     ...(content.milestones ?? []).map((m) => [m.title, [m.due_on, m.details].filter(Boolean).join(' · ') || 'See the private Planner.']),
   ]);
+  for (const section of content.report_sections??[]) block(section.heading,[['',section.body]]);
+  block('Sources and evidence', (content.sources??[]).map(s=>[`[${s.id}] ${s.title}`,`${s.url}\nChecked: ${s.checked_at}`]));
+  block('Evidence supporting the assessment',(content.claims??[]).map(c=>[c.statement,`[${c.source_id}] ${c.evidence_type}\n${c.quote}`]));
   return { copy, audience, blocks };
 }
 
@@ -116,6 +120,8 @@ function printable(text, font) {
   }).join('');
 }
 
+const ES_LABELS={"Deployment decision": "Decisión de despliegue", "Deployment engineering diagnostic": "Diagnóstico técnico de despliegue", "Robot integration diagnostic": "Diagnóstico de integración robótica", "Decision and business impact": "Decisión e impacto empresarial", "Decision summary": "Resumen de la decisión", "Engineering assessment": "Evaluación técnica", "Recommendation": "Recomendación", "Why": "Fundamento", "Current operation and evidence": "Operación actual y evidencia", "Decision to support": "Decisión que se debe tomar", "Work described by the company": "Trabajo descrito por la empresa", "Operating and quality conditions": "Condiciones de operación y calidad", "Line baseline and sources": "Situación de partida y fuentes", "Visual evidence submitted": "Evidencia visual aportada", "Reviewed observations": "Observaciones verificadas", "Changes to make first": "Cambios previos", "Prerequisites and dependencies": "Requisitos previos y dependencias", "Preparation and dependencies": "Preparación y dependencias", "Alternatives and investment": "Alternativas e inversión", "Choices and investment": "Opciones e inversión", "Technical alternatives and integration scope": "Alternativas técnicas y alcance de integración", "Changes without new capital investment": "Mejoras sin nueva inversión de capital", "What changes": "Qué cambia", "Evidence": "Evidencia", "Constraints": "Restricciones", "Setup, training and safety": "Preparación, formación y seguridad", "Operation, maintenance and exit": "Operación, mantenimiento y salida", "Who is responsible": "Responsables", "Dependencies and overlap": "Dependencias y solapamientos", "What to verify": "Qué verificar", "Quote": "Precio o presupuesto", "Sources": "Fuentes", "Configuration": "Configuración", "Purchase or quotation route": "Vía de compra o presupuesto", "Purchase conditions": "Condiciones de compra", "Checked": "Fecha de consulta", "Cost per accepted task": "Coste por tarea aceptada", "Unit economics and scenario inputs": "Economía unitaria y supuestos", "What each accepted unit could cost": "Coste por unidad aceptada", "Basis and limits": "Base y límites", "Comparison pending": "Comparación pendiente", "Task priorities and requirements": "Prioridades y requisitos", "Provider options": "Integradores y proveedores", "Coverage of the shortlist": "Cobertura y límites de la selección", "Pilot and acceptance": "Piloto y aceptación", "Pilot protocol and acceptance": "Protocolo del piloto y aceptación", "What must be proven before committing": "Qué demostrar antes de invertir", "Scope": "Alcance", "Measures": "Métricas", "Targets": "Objetivos provisionales", "Acceptance": "Criterios de aceptación", "When to review": "Cuándo evaluar", "Stop criteria": "Criterios de parada", "Next decisions": "Próximas decisiones", "Actions and milestones": "Acciones e hitos", "Sources and evidence": "Fuentes y evidencia", "Evidence supporting the assessment": "Evidencia que respalda el diagnóstico", "Run a first pilot": "Realizar un primer piloto", "Prepare before a pilot": "Prepararse antes del piloto", "Investigate further first": "Investigar antes de decidir", "Use another approach": "Usar otro enfoque", "Postpone the investment": "Posponer la inversión", "Amount pending": "Importe pendiente", "Capital investment": "Inversión de capital", "Investment to establish": "Inversión pendiente de determinar", "No new capital investment": "Sin nueva inversión de capital", "Current process": "Proceso actual", "Process improvement": "Mejora del proceso", "Purchase": "Compra", "Robots as a service": "Robots como servicio", "Operated service": "Servicio operado", "No photo or video links in the approved scope.": "No se aportaron fotos o vídeos en el alcance aceptado.", "The release records no observations verified from photos or videos.": "No se han verificado observaciones a partir de fotos o vídeos.", "Add comparable task, workload and cost inputs to estimate the full cost.": "Faltan datos comparables de tarea, carga y costes para estimar el coste total."};
+
 export async function renderAgenteReport({ scope, content, releaseId, date }) {
   const document = await PDFDocument.create({ updateMetadata: false });
   document.setTitle('Why Humanoid? | AGENTE');
@@ -124,6 +130,8 @@ export async function renderAgenteReport({ scope, content, releaseId, date }) {
   const regular = await document.embedFont(StandardFonts.Helvetica);
   const bold = await document.embedFont(StandardFonts.HelveticaBold);
   const { copy, blocks } = reportBlocks(scope, content);
+  const spanish=scope.answers?.report_language==='es';
+  const tr=x=>spanish?(ES_LABELS[x]??x):x;
   const width = 595, height = 842, margin = 52;
   const ink = rgb(0.1, 0.13, 0.15), muted = rgb(0.34, 0.4, 0.43), accent = rgb(0.37, 0.28, 0.07);
   let page, y;
@@ -161,26 +169,35 @@ export async function renderAgenteReport({ scope, content, releaseId, date }) {
       }
     }
   }
+  page=document.addPage([width,height]);
+  page.drawRectangle({x:0,y:0,width,height,color:rgb(0.043,0.047,0.055)});
+  page.drawText('WHY HUMANOID?',{x:margin,y:775,font:bold,size:16,color:rgb(0.94,0.635,0.23)});
+  y=580;
+  write(tr(copy.title),{font:bold,size:30,color:rgb(0.918,0.902,0.867)});
+  y-=28;
+  if(scope.answers?.company_name)write(scope.answers.company_name,{font:bold,size:19,color:rgb(0.918,0.902,0.867)});
+  y-=24;
+  write(`${spanish?'Informe privado':'Private report'} · ${date}`,{size:12,color:rgb(0.918,0.902,0.867)});
+  y=215;
+  write(spanish?'Decisión, alternativas y plan de validación':'Decision, alternatives and validation plan',{size:13,color:rgb(0.94,0.635,0.23)});
+  write(spanish?'PDF y planificador proceden de una misma versión del diagnóstico.':'The PDF and Planner use the same diagnostic release.',{size:11,color:rgb(0.918,0.902,0.867)});
+  if(content.report_sections?.length)write(spanish?'Diagnóstico generado y verificado por IA. Sus límites figuran en el informe.':'AI-generated and checked diagnostic. Read its evidence and limitations.',{size:10,color:rgb(0.918,0.902,0.867)});
   nextPage();
-  write(copy.title, { font: bold, size: 24 });
-  if (scope.answers?.company_name) write(scope.answers.company_name, { size: 15 });
-  write(`Private report · ${date} · ${releaseId}`, { color: muted });
-  if (scope.case_revision != null) write(`Approved case revision ${scope.case_revision}`, { color: muted });
   for (const { title, entries } of blocks) {
     if (!entries.length) continue;
     if (y < 145) nextPage();
     y -= 18;
-    write(title, { font: bold, size: 15, color: accent });
+    write(tr(title), { font: bold, size: 15, color: accent });
     y -= 5;
     for (const [label, text] of entries) {
       if (label && y < 95) nextPage();
-      if (label) write(label, { font: bold, size: 10.5 });
-      write(text);
+      if (label) write(tr(label), { font: bold, size: 10.5 });
+      write(tr(text));
       y -= 6;
     }
   }
   for (const [index, sheet] of document.getPages().entries()) {
-    sheet.drawText(`Private deployment diagnostic   |   ${index + 1} / ${document.getPageCount()}`, { x: margin, y: 33, font: regular, size: 9, color: muted });
+    sheet.drawText(`${spanish?'Diagnóstico privado de despliegue':'Private deployment diagnostic'}   |   ${index + 1} / ${document.getPageCount()}`, { x: margin, y: 33, font: regular, size: 9, color: index===0?rgb(0.918,0.902,0.867):muted });
   }
   return document.save();
 }

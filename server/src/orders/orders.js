@@ -3,6 +3,8 @@
 // (session id, account, service, mode, amount and currency, paid). The questionnaire is private to the account; the
 // final submit is atomic and fixes submitted_at and due_at once. Every email goes through the durable outbox.
 
+import { releasePdf } from '../planner/release.js';
+import { requireScopeAcceptance } from '../reports/automation.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, reportDeliveryHours, reportPrice } from './services.js';
@@ -93,6 +95,8 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
       approvedRequest = await db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(requestId).first();
       if (!approvedRequest || approvedRequest.account_id !== account.accountId || approvedRequest.service !== service) throw new HttpError(404, 'request_not_found');
       if (approvedRequest.status === 'paid' && approvedRequest.order_id) return { order_id: approvedRequest.order_id, already_paid: true, url: `${appUrl}#reports/${approvedRequest.order_id}` };
+      if(approvedRequest.reviewed_by?.startsWith('service:autonomous-diagnostic-')&&!config.reportAutomation?.enabled)throw new HttpError(503,'automation_unavailable');
+      if(config.reportAutomation?.enabled) await requireScopeAcceptance(db,approvedRequest);
       if (approvedRequest.status !== 'approved' || !approvedRequest.approved_at || approvedRequest.approved_revision !== approvedRequest.revision) throw new HttpError(409, 'information_review_required');
     } else {
       const legacy = await db.prepare("SELECT id FROM report_orders WHERE account_id = ? AND service = ? AND status = 'pending_payment' AND request_id IS NULL").bind(account.accountId, service).first();
@@ -355,12 +359,21 @@ export async function deliverOutbox({ db, mailer, now, limit = 20, ids = null })
   let failed = 0;
   for (const m of results) {
     try {
-      await mailer.send({ to: m.to_email, subject: m.subject, text: m.body });
+      let attachments;
+      if(m.kind==='planner_ready') {
+        const release=await db.prepare("SELECT id,pdf_bytes FROM planner_releases WHERE order_id=? AND status='issued'").bind(m.order_id).first();
+        if(!release)throw new Error('delivery_release_missing');
+        const bytes=await releasePdf(db,release.id);
+        if(!bytes||bytes.length!==release.pdf_bytes)throw new Error('delivery_pdf_missing');
+        let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.slice(i,i+0x8000));
+        attachments=[{filename:'why-humanoid-diagnostic.pdf',content:btoa(binary)}];
+      }
+      await mailer.send({ to: m.to_email, subject: m.subject, text: m.body, idempotencyKey: m.id, ...(attachments?{attachments}:{}) });
       await db.prepare("UPDATE notification_outbox SET status = 'sent', sent_at = ?, attempts = attempts + 1, last_error = NULL WHERE id = ? AND status != 'sent'").bind(now, m.id).run();
       sent += 1;
     } catch (error) {
       const wait = BACKOFF[Math.min(m.attempts, BACKOFF.length - 1)];
-      await db.prepare("UPDATE notification_outbox SET status = 'failed', attempts = attempts + 1, next_attempt_at = ?, last_error = ? WHERE id = ?").bind(now + wait, String(error?.message ?? error).slice(0, 300), m.id).run();
+      await db.prepare("UPDATE notification_outbox SET status = 'failed', attempts = attempts + 1, next_attempt_at = ?, last_error = ? WHERE id = ? AND status != 'sent'").bind(now + wait, String(error?.message ?? error).slice(0, 300), m.id).run();
       failed += 1;
     }
   }

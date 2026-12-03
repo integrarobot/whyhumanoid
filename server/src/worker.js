@@ -16,6 +16,8 @@ import { extraReadTabs, runScopedImport, validScopedDatasets } from './import/sc
 import { deliverOutbox } from './orders/orders.js';
 import { INVESTMENT_THESIS_ID } from './orders/services.js';
 import { assistantConfigFromEnv } from './planner/assistant/budget.js';
+import { runReportSchema } from './reports/schema.js';
+import { automationConfig,runReportAutomation,REPORT_AUTOMATION_CRON } from './reports/automation.js';
 import { createOpenAIProvider } from './planner/assistant/provider.js';
 
 export function configFromEnv(env) {
@@ -32,6 +34,7 @@ export function configFromEnv(env) {
     // Planning assistant (3 Dec 2026): non-secret settings, off unless PLANNER_ASSISTANT_ENABLED=true. The key is the
     // OPENAI_API_KEY secret, read only in handleFetch; without it the assistant is unavailable and nothing is called.
     plannerAssistant: assistantConfigFromEnv(env),
+    reportAutomation: automationConfig(env),
     stripeMode: env.STRIPE_MODE === 'live' ? 'live' : 'test',
     checkoutEnabled: env.CHECKOUT_ENABLED === 'true',
     allowLiveCheckout: env.ALLOW_LIVE_CHECKOUT === 'true',
@@ -155,8 +158,13 @@ export function runScheduled(event, env, ctx, tasks = {}) {
     outbox = (now) => deliverOutbox({ db: env.DB, mailer: mailerFor(env), now, limit: 50 }),
     importNow = () => importFromWorkbook(env),
     newsletterRetry = (now) => retryNewsletterSync({ db: env.DB, provider: newsletterProviderFor(env), now }),
+    reports = async(now) => {if(env.REPORT_AUTOMATION_INSTALL_SCHEMA==='true')return runReportSchema(env.DB,{now});return runReportAutomation({db:env.DB,config:configFromEnv(env),provider:createOpenAIProvider({apiKey:env.OPENAI_API_KEY}),now,fetchPublic:(path,init)=>fetch(new URL(path,env.SITE_ORIGIN||'https://whyhumanoid.com'),init)});},
     now = Math.floor(Date.now() / 1000),
   } = tasks;
+  if (event?.cron === REPORT_AUTOMATION_CRON) {
+    ctx.waitUntil(Promise.resolve().then(()=>reports(now)).then(()=>env.REPORT_AUTOMATION_INSTALL_SCHEMA==='true'?null:outbox(now)).catch(e=>console.error('report automation failed',e?.name)));
+    return;
+  }
   if (event?.cron === NEWSLETTER_RETRY_CRON) {
     ctx.waitUntil(Promise.resolve().then(() => newsletterRetry(now)).catch((e) => console.error('newsletter sync retry failed', e?.name)));
     return;

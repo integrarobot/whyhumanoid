@@ -1,0 +1,85 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {setup,signIn,sendWebhook,T0} from './helpers.js';
+import {intakeQuestionnaireFor} from '../src/orders/questionnaire.js';
+import {automationConfig,runReportAutomation,checkGenerated} from '../src/reports/automation.js';
+import {createScriptedProvider,mockAnswer} from '../src/planner/assistant/provider.js';
+import {REPORT_SCHEMA,runReportSchema,validReportSchemaRequest} from '../src/reports/schema.js';
+import {researchBrief,sourceUrls,fetchEvidence} from '../src/reports/evidence.js';
+import {readFileSync} from 'node:fs';
+import {releasePdf} from '../src/planner/release.js';
+import {PDFDocument} from 'pdf-lib';
+const service='humanoid-adoption-assessment';
+const full=()=>Object.fromEntries(intakeQuestionnaireFor(service).fields.filter(f=>f.required).map(f=>[f.id,f.kind==='ack'?true:f.kind==='select'?f.options[0][0]:f.kind==='tasks'?['Inspect equipment at a fixed station; human review today.']:f.unknown?'Unknown':'Synthetic private '+f.id]));
+const assessment={sufficient:true,coverage:'A bounded assessment with a PDF and populated Planner. AI generates and checks the report.',limits:'No on-site validation, meeting, guaranteed ROI or supplier commitment. Costs and deployment coverage need verification.',questions:[],country:'ES',sector:'manufacturing',task_tags:['inspection']};
+const body='The Example robot is a programmable research platform. The manufacturer offers direct quotation for the development configuration. Actual deployment requires validation and a separate safety assessment. '.repeat(2);
+const evidence=[{source_id:'S1',url:'https://manufacturer.example.org/platform',title:'Official platform',body,checked_at:T0},{source_id:'S2',url:'https://research.example.org/study',title:'Research study',body,checked_at:T0}];
+const content={summary:'Measure the process before purchasing.',business_summary:'Prepare a bounded inspection test first.',technical_summary:'The platform is described as programmable [S1]. Local support is unverified.',recommendation:'prepare',recommendation_rationale:'Required measurements and evidence are incomplete.',priorities:[{task:'Inspection',priority:'high',rationale:'First measure accepted readings and interventions.'}],alternatives:[{title:'Improve the inspection procedure',approach:'process_change',investment:'no_capex',commercial_mode:'process_improvement',proposal:'Measure errors and improve the checklist.'}],provider_scope_note:'No integrator with documented local coverage verified. Obtain written confirmation.',economics:{currency:'EUR',notes:'No ROI: baseline and supplier cost inputs are missing.'},preparation:[{title:'Measure baseline',details:'Record accepted readings and time.'}],actions:[{title:'Check deployment conditions',owner_label:'Operations',priority:'high',initial_status:'blocked',blocked_reason:'Requires baseline first',depends_on_key:'prep:0'}],milestones:[{title:'Baseline recorded',details:'Representative exceptions recorded.'}],report_sections:[{heading:'Evidence and proposed next step',body:'The manufacturer describes a programmable research platform [S1]. No field performance is established.'}],sources:evidence.map(s=>({id:s.source_id,url:s.url,title:s.title,checked_at:'2026-12-03'})),claims:[{statement:'A programmable research platform is described [S1].',source_id:'S1',quote:'The Example robot is a programmable research platform.',evidence_type:'vendor_claim'}]};
+async function start(ctx,email='auto@example.com'){
+ ctx.config.reportAutomation=automationConfig({REPORT_AUTOMATION_ENABLED:'true'});
+ const owner=await signIn(ctx,email);
+ const r=await ctx.call('POST','/v1/reports/requests',{token:owner.session,body:{service}});assert.equal(r.status,200);const q=(await r.json()).request;
+ const sent=await ctx.call('POST',`/v1/reports/requests/${q.id}/submit`,{token:owner.session,body:{answers:full()}});assert.equal(sent.status,200,await sent.clone().text());return {...owner,id:q.id};
+}
+const view=async(ctx,o)=>(await (await ctx.call('GET',`/v1/reports/requests/${o.id}`,{token:o.session})).json());
+const process=(ctx,provider,extra={})=>runReportAutomation({db:ctx.db,config:ctx.config,provider,now:ctx.now(),fetchPublic:async()=>new Response('missing',{status:404}),...extra});
+async function pay(ctx,o){
+ const v=await view(ctx,o);assert.equal(v.request.status,'approved');
+ const checkout=()=>ctx.call('POST','/v1/reports/orders',{token:o.session,body:{service,request_id:o.id}});
+ assert.equal((await checkout()).status,409);
+ assert.equal((await ctx.call('POST',`/v1/reports/requests/${o.id}/accept-scope`,{token:o.session,body:{revision:1,scope_hash:'outdated'}})).status,409);
+ assert.equal((await ctx.call('POST',`/v1/reports/requests/${o.id}/accept-scope`,{token:o.session,body:{revision:1,scope_hash:v.automation.scope_hash}})).status,200);
+ const made=await checkout();assert.equal(made.status,200,await made.clone().text());const order=(await made.json()).order_id;
+ const s=[...ctx.reportSessions.values()][0];
+ assert.equal((await sendWebhook(ctx,{id:'evt_autonomous',object:'event',type:'checkout.session.completed',created:T0,livemode:false,data:{object:{...s,status:'complete',payment_status:'paid',payment_intent:'pi_synthetic_autonomous'}}})).status,200);return order;
+}
+test('additive schema equals migration, is idempotent and refuses caller SQL',async()=>{
+ assert.equal(readFileSync(new URL('../migrations/0012_report_automation.sql',import.meta.url),'utf8'),REPORT_SCHEMA.join(';\n')+';\n');
+ assert.equal(validReportSchemaRequest({operation:'schema-0012',sql:'DELETE FROM accounts'}),false);
+ const ctx=await setup();await runReportSchema(ctx.db,{now:T0});await runReportSchema(ctx.db,{now:T0});
+ assert.equal((await ctx.call('POST','/v1/admin/schema/report-automation',{body:{operation:'schema-0012'}})).status,401);
+});
+test('form → automatic assessment → accepted scope → signed paid event → research → verified PDF and Planner, once',async()=>{
+ const ctx=await setup(),o=await start(ctx);assert.ok(!ctx.mailer.outbox.some(x=>x.subject.includes('Information to review')));
+ await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const orderId=await pay(ctx,o);
+ const research={...mockAnswer('Public research'),output:[{type:'message',content:[{type:'output_text',text:'Research',annotations:evidence.map(s=>({type:'url_citation',url:s.url,title:s.title}))}]}]};
+ const provider=createScriptedProvider((input,call)=>call===1?research:call===2?mockAnswer(content):mockAnswer({pass:true,problems:[]}));
+ const fetchResearch=async(url)=>url.startsWith('https://cloudflare-dns.com/')?Response.json({Answer:[{type:1,data:'93.184.216.34'}]}):new Response(body,{headers:{'content-type':'text/html'}});
+ for(let i=0;i<5;i++)await process(ctx,provider,{fetchResearch});
+ const row=await ctx.db.prepare('SELECT * FROM report_orders WHERE id=?').bind(orderId).first();assert.equal(row.status,'delivered');assert.equal(row.due_at,T0+86400);
+ const release=await ctx.db.prepare('SELECT * FROM planner_releases WHERE order_id=?').bind(orderId).first();assert.equal(release.status,'issued');assert.match(release.authored_by,/^service:autonomous/);
+ assert.ok((await PDFDocument.load(await releasePdf(ctx.db,release.id))).getPageCount()>1);
+ const items=(await ctx.db.prepare('SELECT * FROM planner_items WHERE release_id=?').bind(release.id).all()).results;assert.equal(items.filter(x=>x.kind==='action').length,2);
+ const dependent=items.find(x=>x.source_key==='act:0'),prerequisite=items.find(x=>x.source_key==='prep:0');assert.equal(dependent.status,'blocked');assert.equal(JSON.parse(dependent.data_json).depends_on,prerequisite.id);
+ const comparison=await ctx.call('GET',`/v1/planner/cases/${release.case_id}/releases/${release.id}/compare`,{token:o.session});assert.equal(comparison.status,200);assert.equal((await comparison.json()).counts.edited,0);
+ assert.equal((await ctx.db.prepare('SELECT status FROM planner_entitlements WHERE order_id=?').bind(orderId).first()).status,'active');await process(ctx,provider,{fetchResearch});
+ assert.equal((await ctx.db.prepare('SELECT COUNT(*) AS n FROM planner_items WHERE release_id=?').bind(release.id).first()).n,items.length);
+ assert.equal((await ctx.db.prepare("SELECT COUNT(*) AS n FROM notification_outbox WHERE order_id=? AND kind='planner_ready'").bind(orderId).first()).n,1);
+ assert.equal((await view(ctx,o)).automation.stage,'done');
+ const other=await signIn(ctx,'outsider@example.com');assert.equal((await ctx.call('GET',`/v1/reports/requests/${o.id}`,{token:other.session})).status,404);
+ assert.ok(!JSON.stringify(provider.calls[0]).includes('Synthetic private'));
+});
+test('clarifications stay in forms; each resubmission freezes a new scope',async()=>{
+ const ctx=await setup(),o=await start(ctx);await process(ctx,createScriptedProvider(()=>mockAnswer({...assessment,sufficient:false,questions:['Which operation should be assessed?']})));
+ assert.equal((await view(ctx,o)).request.status,'needs_information');
+ assert.equal((await ctx.call('POST',`/v1/reports/requests/${o.id}/submit`,{token:o.session,body:{answers:full()}})).status,200);
+ await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const v=await view(ctx,o);assert.equal(v.request.revision,2);assert.equal(v.automation.accepted_at,null);
+ assert.equal((await ctx.call('POST',`/v1/reports/requests/${o.id}/accept-scope`,{token:o.session,body:{revision:1,scope_hash:v.automation.scope_hash}})).status,409);
+});
+test('ambiguous upstream failure reserves budget; leases and backoff exclude duplicate concurrent work',async()=>{
+ const ctx=await setup(),o=await start(ctx),provider=createScriptedProvider(()=>{throw Error('private upstream body');});await Promise.all([process(ctx,provider),process(ctx,provider)]);assert.equal(provider.calls.length,1);
+ const j=await ctx.db.prepare('SELECT * FROM report_automation_jobs WHERE request_id=?').bind(o.id).first();assert.equal(j.last_error,'automation_retry');assert.equal(j.calls,1);assert.ok(j.reserved_tokens>0);assert.ok(j.next_attempt_at>T0);
+ await process(ctx,provider);assert.equal(provider.calls.length,1);assert.equal((await view(ctx,o)).automation.delayed,true);
+});
+test('unsupported source URLs, quotes and prices cannot reach delivery',()=>{
+ assert.ok(checkGenerated(content,evidence));
+ assert.throws(()=>checkGenerated({...content,claims:[{...content.claims[0],quote:'This fabricated sentence does not appear anywhere.'}]},evidence),/unsupported_claim_quote/);
+ assert.throws(()=>checkGenerated({...content,alternatives:[{title:'Robot',provider:'Invented seller',source_urls:['https://invented.example.org/']}]},evidence),/unsupported_source_url/);
+ assert.throws(()=>checkGenerated({...content,alternatives:[{title:'Robot',provider:'OEM',source_urls:[evidence[0].url],quote_amount:100}]},evidence),/price_basis_required/);
+});
+test('public research drops private fields; unsafe destinations are rejected',async()=>{
+ assert.doesNotMatch(researchBrief({...assessment,company_name:'Private client',sector:'Private client',country:'Internal Office',task_tags:['private budget','harvesting']}),/Private client|Internal Office|private budget/);
+ assert.deepEqual(sourceUrls({output:[{content:[{annotations:[{type:'url_citation',url:'https://127.0.0.1/'}]}]}]}),[]);
+ await assert.rejects(fetchEvidence({url:'https://localhost/a'},{now:T0}),/unsafe_source/);
+ await assert.rejects(fetchEvidence({url:'https://public.example.org/'},{now:T0,fetchImpl:async()=>Response.json({Answer:[{type:1,data:'10.0.0.1'}]})}),/unsafe_source_dns/);
+});

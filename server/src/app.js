@@ -53,6 +53,8 @@ import { plannerRoutes } from './planner/routes.js';
 import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
 import { runPlannerSchema, validPlannerSchemaRequest } from './planner/schema.js';
 import { assistantRoutes } from './planner/assistant/routes.js';
+import { automationView,acceptScope,automaticDiagnostic } from './reports/automation.js';
+import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
 import { runAssistantSchema, validAssistantSchemaRequest } from './planner/assistant/schema.js';
 
 const MAX_API_KEYS = 5;
@@ -686,7 +688,8 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
             return {
               ...s, price: terms.display, currency: terms.currency.toUpperCase(), unit_amount: terms.unitAmount,
               included_in_subscription: false, subscription_required: false,
-              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : BEFORE_PAYMENT,
+              ...(automaticDiagnostic(config,s.id)?{automated:true}:{}),
+              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : BEFORE_PAYMENT,
               limits: thesis ? INVESTMENT_THESIS_LIMITS : (s.delivery ?? REPORT_LIMITS),
               intake_first: !thesis,
               intake_available: !thesis && intakeReady({config, mailer}),
@@ -774,7 +777,17 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     }],
     ['GET', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})$/, async (request,now,match) => {
       const account=await requireSession(request,now);
-      return privateJson(200,{request:await getRequest(db,match[1],account.accountId)});
+      return privateJson(200,{request:await getRequest(db,match[1],account.accountId),automation:config.reportAutomation?.enabled?await automationView(db,match[1],account.accountId):null});
+    }],
+    ['POST', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})\/accept-scope$/, async (request,now,match) => {
+      const account=await requireSession(request,now),body=await readJson(request);
+      if(!config.reportAutomation?.enabled)throw new HttpError(503,'automation_unavailable');
+      return privateJson(200,await acceptScope(db,{id:match[1],accountId:account.accountId,revision:body.revision,scopeHash:body.scope_hash,now}));
+    }],
+    ['POST', /^\/v1\/admin\/schema\/report-automation$/, async (request,now) => {
+      await requireImportAuth(request,now);const body=await readJson(request);
+      if(!validReportSchemaRequest(body))throw new HttpError(400,'invalid_schema_request');
+      return privateJson(200,await runReportSchema(db,{dryRun:body.dry_run,now}));
     }],
     ['POST', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})\/draft$/, async (request,now,match) => {
       const account=await requireSession(request,now),body=await readJson(request,200000);

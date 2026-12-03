@@ -2,6 +2,7 @@
 // passkey assertion) before reading anything; another account's case answers exactly like a missing one. Responses are
 // private and never cached. Writes need the browser session; agent API keys only read, and only cases granted to them.
 
+import { automationView } from '../reports/automation.js';
 import { HttpError, privateJson, readJson } from '../http.js';
 import E from '../../../assets/economics-core.js';
 import { CHARACTERISTICS, KINDS, PHASES } from './model.js';
@@ -69,7 +70,8 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     // The diagnostic from this case: what will be sent (derived from the case), start or link the request, submit it.
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return privateJson(200, await diagnosticView(db, account, m[1]));
+      const view=await diagnosticView(db, account, m[1]);
+      return privateJson(200,{...view,automation:config.reportAutomation?.enabled&&view.request?await automationView(db,view.request.id,account.accountId):null});
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);

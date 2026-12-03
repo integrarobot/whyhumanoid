@@ -1013,13 +1013,25 @@
   });
   const mediaAnswer = (value) => mediaLinks(value).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open private link ${i + 1}</a>`).join(' · ');
   const requestAnswers = (form, values) => `<dl class="db-kv">${allFields(form).filter(f => answered(f,values[f.id])).map(f => `<dt>${esc(f.label)}</dt><dd>${f.kind === 'media_links' ? mediaAnswer(values[f.id]) : esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : answerText(f, values[f.id]))}</dd>`).join('')}</dl>`;
+  function automaticScopeHtml(a) {
+    if (!a) return '';
+    const labels = {intake:'Assessing your form',clarification:'Waiting for your answers',research:'Researching sources, robots and suppliers',draft:'Preparing the diagnostic and plan',verify:'Checking evidence and consistency',deliver:'Preparing your PDF and Planner',done:'Ready'};
+    return `<section class="notice" id="report-automation-state"><b>${esc(labels[a.stage] || human(a.stage))}</b>${a.delayed?'<p>Processing is delayed. Automatic retries are scheduled; your payment and original deadline remain recorded.</p>':''}${a.scope?`<h3>Scope before payment</h3><p>${esc(a.scope.coverage)}</p><p>${esc(a.scope.limits)}</p>`:''}${a.scope_hash && a.stage==='done' && !a.accepted_at?'<label><input id="automatic-scope-ack" type="checkbox"> I accept this scope and its limits, and understand that AI generates and checks the report and Planner. No meetings or individual human review are included.</label>':''}</section>`;
+  }
+  async function acceptAutomaticScope(q,a) {
+    if(!a || a.accepted_at)return true;
+    if(!$('automatic-scope-ack')?.checked){notice('Read and accept this scope before opening payment.',true);return false;}
+    const accepted=await api(`/v1/reports/requests/${q.id}/accept-scope`,{method:'POST',body:{revision:q.revision,scope_hash:a.scope_hash}});
+    if(accepted.status!==200){notice('The scope could not be accepted. Refresh to check the current version.',true);return false;}
+    a.accepted_at=accepted.data.automation.accepted_at;return true;
+  }
   async function showRequest(id, {problems = {}, review = false} = {}) {
     mark('reports'); const t=claim('Company information before payment'), panel=$('db-panel');
     if(!state.session) { loaded(); panel.innerHTML='<h2 id="db-title">Your company information</h2><p>Sign in with the email address used for this request. No payment or subscription is needed to submit information.</p>'; return; }
     if(ORD.flushing) await ORD.flushing.catch(()=>{});
     const r=await api('/v1/reports/requests/'+encodeURIComponent(id)); if(stale(t)) return;
     if(r.status!==200) {loaded(); panel.innerHTML='<h2 id="db-title">Request not found</h2><p>Sign in with the email address used for this request.</p>'; return;}
-    const q=r.data.request, form=await formFor(q.service,true); if(stale(t)) return; loaded();
+    const q=r.data.request, automation=r.data.automation, form=await formFor(q.service,true); if(stale(t)) return; loaded();
     if(q.case_id) {panel.innerHTML=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>This request is managed in your Deployment Planner case: its information comes from the case, with no second form.</p><p><a class="btn" href="#planner/${esc(q.case_id)}/diagnostic">Open the case</a></p>`; return;}
     if(!form) {panel.innerHTML='<p>The form could not be loaded. Please try again.</p>'; return;}
     const values=ORD.pending?.requestId===id ? ORD.pending.answers : q.answers || {};
@@ -1027,8 +1039,9 @@
     const note=q.review_note ? `<div class="notice"><b>Our review:</b> ${esc(q.review_note)}</div>` : '';
     const help=`<p class="lbl">Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>. Estimates, ranges and “Unknown” are welcome: we check whether the information is sufficient before offering payment.</p>`;
     if(!q.editable) {
-      panel.innerHTML=head+note+(q.status==='approved' ? '<div class="notice">Your information has been reviewed and approved. Pay US$1,000 once, with no subscription. The report deadline starts when payment is confirmed.</div><button class="btn" id="request-pay" type="button">Pay US$1,000 for this report</button>' : q.status==='paid' ? `<p>Payment received. <a href="#reports/${esc(q.order_id)}">Open your order and delivery deadline</a>.</p>` : q.status==='rejected' ? '<p>We cannot proceed with this report at present. Nothing has been charged.</p>' : '<div class="notice">Information submitted for our review. We will email you a payment link once the information is sufficient, or ask for what is missing. No payment or delivery deadline has started.</div>')+requestAnswers(form,values)+help;
+      panel.innerHTML=head+automaticScopeHtml(automation)+note+(q.status==='approved' ? '<div class="notice">Your information has been reviewed and approved. Pay US$1,000 once, with no subscription. The report deadline starts when payment is confirmed.</div><button class="btn" id="request-pay" type="button">Pay US$1,000 for this report</button>' : q.status==='paid' ? `<p>Payment received. <a href="#reports/${esc(q.order_id)}">Open your order and delivery deadline</a>.</p>` : q.status==='rejected' ? '<p>We cannot proceed with this report at present. Nothing has been charged.</p>' : '<div class="notice">Information submitted for our review. We will email you a payment link once the information is sufficient, or ask for what is missing. No payment or delivery deadline has started.</div>')+requestAnswers(form,values)+help;
       $('request-pay')?.addEventListener('click',async()=>{
+        if(!await acceptAutomaticScope(q,automation))return;
         $('request-pay').disabled=true;
         const pay=await api('/v1/reports/orders',{method:'POST',body:{service:q.service,request_id:id}});
         if(pay.status===200 && pay.data.already_paid) {location.hash='#reports/'+pay.data.order_id;return;}
@@ -1038,7 +1051,7 @@
     }
     const missing=allFields(form).filter(f=>f.required && !answered(f,values[f.id]));
     if(review) {
-      panel.innerHTML=head+note+`<h3>Review before submitting</h3>${missing.length ? `<p class="notice error">Missing required answers: ${missing.map(f=>esc(f.label)).join('; ')}.</p>` : '<p>We will receive your answers by email and review whether we can prepare a useful report. Submitting is free and does not start the delivery period.</p>'}`+requestAnswers(form,values)+'<button class="btn ghost" id="request-edit" type="button">Back to editing</button> '+(!missing.length?'<button class="btn" id="request-submit" type="button">Submit information for review · no payment</button>':'')+help;
+      panel.innerHTML=head+note+`<h3>Review before submitting</h3>${missing.length ? `<p class="notice error">Missing required answers: ${missing.map(f=>esc(f.label)).join('; ')}.</p>` : '<p>Your information will be assessed for the selected service before payment. The Robot integration diagnostic is generated and checked by AI, with clarifications and scope acceptance through forms. Submitting is free and does not start the delivery period.</p>'}`+requestAnswers(form,values)+'<button class="btn ghost" id="request-edit" type="button">Back to editing</button> '+(!missing.length?'<button class="btn" id="request-submit" type="button">Submit information for review · no payment</button>':'')+help;
       $('request-edit').onclick=()=>showRequest(id);
       $('request-submit')?.addEventListener('click',async()=>{
         $('request-submit').disabled=true;
@@ -2643,6 +2656,12 @@
     else if (q.status === 'submitted') state_ = '<div class="notice">Submitted for our review. We will email you a payment link once the information is sufficient, or ask for what is missing here. No payment or deadline has started. Later changes to this case are not part of the submitted scope.</div>';
     else if (q.status === 'approved') state_ = `<div class="notice">Your information was reviewed and approved. Pay US$1,000 once, with no subscription; the report deadline starts at confirmed payment. The approved scope is fixed: later edits here do not change it.</div><button class="btn" type="button" id="pl-diag-pay" data-request="${esc(q.id)}">Pay US$1,000 for this diagnostic</button>`;
     else state_ = `<p>${esc(human(q.status))}</p>`;
+    if(d.delivered_release) state_=`<div class="notice">Delivered. Your PDF and populated plan are ready. <a href="${plUrl('history')}">Open the report and original release</a>.</div>`;
+    else if(d.automation) {
+      if(q?.status==='submitted')state_='<p>Your form is being assessed by AI. Clarifications and scope acceptance happen here before payment.</p>';
+      if(q?.status==='approved')state_=`<p>Read and accept the scope below, then pay US$1,000 once. The AI-generated report and populated Planner are delivered together within 24 hours of confirmed payment.</p><button class="btn" type="button" id="pl-diag-pay" data-request="${esc(q.id)}">Pay US$1,000 for this diagnostic</button>`;
+      state_+=automaticScopeHtml(d.automation);
+    }
     const preview = q && ['draft', 'needs_information'].includes(q.status) ? `<details class="pl-preview"><summary>What will be sent (from this case)</summary>${form ? requestAnswers(form, d.derived) : ''}</details>` : q?.answers ? `<details class="pl-preview"><summary>What was submitted (revision ${q.revision})</summary>${form ? requestAnswers(form, q.answers) : ''}</details>` : '';
     const answers = q && !['draft', 'needs_information'].includes(q.status) ? q.answers || {} : d.derived || {};
     const visuals = mediaLinks(answers.site_photos).length + mediaLinks(answers.site_videos).length;
@@ -2787,6 +2806,7 @@
         notice(r.status === 422 ? 'Not submitted: some information is still needed (listed above).' : 'Not submitted. Try again.', true);
       });
       $('pl-diag-pay')?.addEventListener('click', async (e) => {
+        if(!await acceptAutomaticScope(PL.diag.request,PL.diag.automation))return;
         e.target.disabled = true;
         const requestId = e.target.dataset.request;
         const pay = await api('/v1/reports/orders', { method: 'POST', body: { service: 'humanoid-adoption-assessment', request_id: requestId } });
