@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261203-1957-agente-planner-informe",
+  "tarea": "Publicar AGENTE en la sección de pago, el Planner y el informe de integración",
+  "origen": "Javier",
+  "fecha": "2026-12-03T19:57:51+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "La sección de pago introduce AGENTE y dirige al expediente del Planner.",
+    "La comparativa recoge costes, alcance, responsables, dependencias y pruebas con el motor económico existente.",
+    "El expediente recoge enlaces privados a fotos y vídeos y la audiencia del informe. El PDF ejecutivo, técnico o mixto y el plan proceden de una sola versión.",
+    "El flujo conserva los precios publicados y la revisión operativa. Los documentos del cliente se usaron como referencia de estructura."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Sección de pago",
+      "url": "https://whyhumanoid.com/subscribe/#agente"
+    },
+    {
+      "etiqueta": "Deployment Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/544"
+    },
+    {
+      "etiqueta": "CI de la versión revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47177064824"
+    },
+    {
+      "etiqueta": "Publicación del sitio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47178807997"
+    }
+  ],
+  "despliegue": [
+    "PR 544 integrada en fed7d6fdb. Worker de producción 86e2fd8b-e9f5-4425-b63a-224dea3502b5, configuración y 37 vínculos del entorno comprobados. Publicación de páginas 47178807997 verificada en el dominio público."
+  ],
+  "verificaciones": [
+    "503 pruebas de servidor y 917 comprobaciones de navegador con datos y pago simulados. La espera del autoguardado se repitió esperando la respuesta confirmada.",
+    "Variantes ejecutiva y técnica revisadas visualmente. El PDF generado refleja la versión del expediente y una edición posterior obliga a regenerarlo.",
+    "Producción comprobada en página de pago, app, formulario, modelo del Planner y rutas privadas. Respuestas públicas de facturación y servicios iguales a las anteriores."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Usar el expediente para el próximo diagnóstico. La automatización del análisis y de la revisión por pedido es una fase distinta."
+}
