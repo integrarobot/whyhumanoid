@@ -121,6 +121,11 @@
  ],
  "access_tags": [
   {
+   "id": "provider-system",
+   "label": "Provider-controlled system",
+   "count": 0
+  },
+  {
    "id": "source-code",
    "label": "Source code",
    "count": 7
