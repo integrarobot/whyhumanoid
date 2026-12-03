@@ -10,11 +10,56 @@
 import { JSDOM } from 'jsdom';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { BROWSER_API } from './build-app.mjs';
+import { componentsCore } from './export-components.mjs';
 
 const root = new URL('../', import.meta.url);
 const failures = [];
 const fail = (m) => failures.push(m);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Every review figure on the homepage and Components opens only the public products with that review state.
+{
+  const read = (file) => readFileSync(new URL(file, root), 'utf8');
+  const coverage = JSON.parse(read('data/components/coverage.json'));
+  const snapshot = [coverage.snapshot.exported_at, ...(coverage.snapshot.additions ?? []).map((a) => a.exported_at)]
+    .filter((date) => Number.isFinite(Date.parse(date))).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1).slice(0, 10);
+  const products = JSON.parse(read('data/preview/hardware.json')).rows;
+  const W = componentsCore();
+  const home = new JSDOM(read('index.html'));
+  const components = new JSDOM(read('components/index.html'));
+  try {
+    const homeCard = home.window.document.querySelector('.component-reviews');
+    const categoryCard = components.window.document.querySelector('.component-reviews');
+    for (const card of [homeCard, categoryCard]) {
+      if (card?.querySelector('time')?.dateTime !== snapshot) fail('Component review card cutoff differs from the public coverage snapshot');
+    }
+    for (const key of ['checked', 'partial', 'pending']) {
+      const expected = new Map(products.filter((r) => W.reviewState(r) === key || (key === 'pending' && W.reviewState(r) === 'unknown'))
+        .map((r) => [W.pathOf(r.component_id), r]));
+      const id = `component-review-${key}`;
+      const sizes = [homeCard?.querySelector(`a[href="/components/#${id}"] strong`), categoryCard?.querySelector(`a[href="#${id}"] strong`)]
+        .map((el) => Number(el?.textContent.replaceAll(',', '')));
+      const section = components.window.document.getElementById(id);
+      if (section?.querySelector('time')?.dateTime !== snapshot) fail(`${id}: list cutoff differs from the public coverage snapshot`);
+      const items = [...(section?.querySelectorAll('ol > li') ?? [])];
+      if (sizes.some((n) => n !== expected.size) || items.length !== expected.size) fail(`${id}: figures and list should match ${expected.size} records`);
+      for (const item of items) {
+        const path = item.querySelector('a')?.getAttribute('href');
+        const record = expected.get(path);
+        if (!record) { fail(`${id}: unexpected or repeated component ${path}`); continue; }
+        expected.delete(path);
+        const links = [...item.querySelectorAll('p a')].map((a) => a.getAttribute('href'));
+        if (record.main_source_url && !links.includes(record.main_source_url)) fail(`${path}: review list is missing its public main source`);
+        if (key === 'pending' && !item.textContent.includes('Source listed in the record')) fail(`${path}: the pending source is not distinguished from reviewed evidence`);
+        if ((item.querySelector('p time')?.dateTime ?? null) !== (record.checked_at?.slice(0, 10) ?? null)) fail(`${path}: review date differs from the public record`);
+      }
+      if (expected.size) fail(`${id}: ${expected.size} expected records are missing`);
+    }
+  } finally {
+    home.window.close();
+    components.window.close();
+  }
+}
 
 const pages = readdirSync(new URL('components/', root)).filter((d) => /^cmp-[a-z]{3}-\d{3,}$/.test(d)).map((d) => new URL(`components/${d}/index.html`, root)).filter((u) => existsSync(u));
 if (!pages.length) fail('no component pages found');

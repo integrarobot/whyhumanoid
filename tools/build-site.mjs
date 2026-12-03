@@ -31,6 +31,7 @@ import { applySocialImage } from './social-view.mjs';
 import { countryNames } from '../server/src/search/vocabulary.js';
 import { deploymentOperationCases, renderHomeAdoption, renderHomeDeploymentOperation } from './deployments-view.mjs';
 import { renderHomeBenchmarkResults } from './atlas-view.mjs';
+import { componentsModel, renderComponentReviewSummary } from './components-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 import { renderEvolutionCarousel } from './evolution-view.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
@@ -461,6 +462,7 @@ export function renderIndex(html, data) {
     `<link rel="stylesheet" href="/assets/deployment-operation.css?v=${ver('assets/deployment-operation.css')}">`,
     renderHomeDeploymentOperation(deploymentOperationCases(cases, deploymentData.snapshot)),
     renderHomeBenchmarkResults(benchmarks),
+    renderComponentReviewSummary(componentsModel(), { home: true }),
   ].join('\n');
   const metrics = homeMetrics();
   const counts = /<!-- statistics:start -->[\s\S]*?<!-- statistics:end -->/;
