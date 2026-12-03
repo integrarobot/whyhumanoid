@@ -5838,6 +5838,20 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "orm_kivnon": {
+      "slugs": [
+        "kivnon"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_mecalux": {
+      "slugs": [
+        "mecalux"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -7542,6 +7556,12 @@
     ],
     "other_robot|trebezia.com/en": [
       "trebezia"
+    ],
+    "other_robot|kivnon.com/k05-model": [
+      "kivnon"
+    ],
+    "other_robot|mecalux.es/almacenes-automaticos/amr-robots-moviles-autonomos": [
+      "mecalux"
     ]
   },
   "reports": {
@@ -8032,7 +8052,9 @@
     "/simulators/compare/isaac-sim-vs-genesis/",
     "/software/inrobics-rehab-clinic/",
     "/software/insaion/",
-    "/software/yk-platform/"
+    "/software/yk-platform/",
+    "/software/eprosima-fast-dds/",
+    "/software/bitmetrics-pick-plus/"
   ],
   "wiki": [
     "/wiki/",
