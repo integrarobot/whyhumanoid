@@ -86,16 +86,15 @@ test('the route: import authentication, exactly {operation, dry_run}; mixed, SQL
   assert.equal((await mixed.json()).error, 'schema_operation_not_an_import');
 });
 
-// The workflow step that builds the request body (as GitHub runs it): the default stays the import; schema-0007 sends
-// only {operation, dry_run} and refuses any import input.
-test('workflow: schema-0007, schema-0010, schema-0011 and schema-0012 build only their own body and refuses mixed inputs; the default import path is unchanged', () => {
+// The workflow sends only the operation and dry-run flag for schema requests.
+test('workflow: each supported schema builds its own body and rejects workbook inputs; import remains the default', () => {
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007, schema-0010, schema-0011, schema-0012\]\n {8}default: import/);
+  assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007, schema-0010, schema-0011, schema-0012, schema-0016\]\n {8}default: import/);
   assert.match(wf, /if: \(inputs\.operation \|\| 'import'\) == 'import'\n {8}id: auth/, 'no Google token for the schema operations');
   // Each schema operation posts to its own route, and the schema branch ends before the import's Google token check.
   const google = wf.indexOf('test -n "$GOOGLE_ACCESS_TOKEN"');
   assert.ok(google > 0);
-  for (const route of ['schema-0007) schema_route=deployment-history ;;', 'schema-0010) schema_route=deployment-planner ;;', 'schema-0011) schema_route=planner-assistant ;;', 'schema-0012) schema_route=planner-vision ;;', '/v1/admin/schema/${schema_route}"', 'exit 0\n          fi']) {
+  for (const route of ['schema-0007) schema_route=deployment-history ;;', 'schema-0010) schema_route=deployment-planner ;;', 'schema-0011) schema_route=planner-assistant ;;', 'schema-0012) schema_route=planner-vision ;;', 'schema-0016) schema_route=planner-procurement ;;', '/v1/admin/schema/${schema_route}"', 'exit 0\n          fi']) {
     const at = wf.indexOf(route);
     assert.ok(at > 0 && at < google, route);
   }
@@ -111,13 +110,13 @@ test('workflow: schema-0007, schema-0010, schema-0011 and schema-0012 build only
     const dir = mkdtempSync(join(tmpdir(), 'wf-'));
     mkdirSync(join(dir, 'tools'));
     writeFileSync(join(dir, 'tools', 'relations.mjs'), "console.log(JSON.stringify({ aliases: { makers: {}, robots: {} }, catalogue: [] }));\n");
-    const res = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script.join('\n')], { cwd: dir, env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+    const res = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script.join('\n')], { cwd: dir, env: { PATH: process.env.PATH, TARGET: 'production', PLANNER_PREVIEW: 'false', ...env }, encoding: 'utf8' });
     const file = join(dir, 'relations-body.json');
     const out = { status: res.status, stdout: res.stdout, body: existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null };
     rmSync(dir, { recursive: true, force: true });
     return out;
   };
-  for (const op of ['schema-0007', 'schema-0010', 'schema-0011', 'schema-0012']) {
+  for (const op of ['schema-0007', 'schema-0010', 'schema-0011', 'schema-0012', 'schema-0016']) {
     for (const dry of ['true', 'false']) {
       const r = run({ OPERATION: op, SCOPE: 'all', DRY_RUN: dry });
       assert.equal(r.status, 0, r.stdout);
