@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261203-2202-modelos-ia-fisica-web-mcp",
+  "tarea": "Publicar Helix 02, OpenVLA y V-JEPA 2 en Why Humanoid? y MCP",
+  "origen": "Javier",
+  "fecha": "2026-12-03T22:02:54+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Tres fichas con fuentes, versión, requisitos, acceso y límites; maestro y consulta MCP integrados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Helix 02",
+      "url": "https://whyhumanoid.com/software/helix-02/"
+    },
+    {
+      "etiqueta": "OpenVLA",
+      "url": "https://whyhumanoid.com/software/openvla/"
+    },
+    {
+      "etiqueta": "V-JEPA 2",
+      "url": "https://whyhumanoid.com/software/v-jepa-2/"
+    }
+  ],
+  "despliegue": [
+    "PR 555 y 566 fusionados con CI correcto; Pages 47201606091 y producción verificados."
+  ],
+  "verificaciones": [
+    "Web, HTTP y MCP coinciden; 18 vistas de navegador correctas. Conservados 13 perfiles y 147 identificadores. Entorno temporal eliminado."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes del piloto. MCP: get_atlas con name=software y profile=helix-02, openvla o v-jepa-2."
+}
