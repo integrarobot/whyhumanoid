@@ -162,7 +162,9 @@ export async function operatorOrderPlanner(db, orderId, now, caseViewFn) {
   if (release) {
     const v = validateRelease(parse(release.content_json), { final: true, audience: parse(release.scope_json).answers?.report_audience });
     const generated = release.pdf_name?.startsWith('agente-release-');
-    const currentPdf = generated ? release.pdf_name === await agenteReportName(release.scope_json, release.content_json) : !parse(release.scope_json).answers?.report_audience;
+    const currentPdf = release.status === 'issued' || (generated
+      ? release.pdf_name === await agenteReportName(release.scope_json, release.content_json)
+      : !parse(release.scope_json).answers?.report_audience);
     check = { complete: !v.error, problems: v.problems ?? [], content_sha256: await sha256Hex(release.content_json), pdf: Boolean(release.pdf_sha256 && currentPdf) };
   }
   return {

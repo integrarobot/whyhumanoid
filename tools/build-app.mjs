@@ -15,7 +15,7 @@ import { resolve } from 'node:path';
 import { pageLinks } from './build-pages.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { applyBrand } from './brand-view.mjs';
-import { renderPlannerAgenteIcons } from './agente-view.mjs';
+import { renderAgenteTemplate } from './agente-view.mjs';
 
 export const APP_URL = 'https://whyhumanoid.com/app/';
 // Until whyhumanoid.com's DNS moves to Cloudflare (DEPLOYMENT.md, section 0.1), the API keeps its workers.dev address.
@@ -65,7 +65,7 @@ export function buildApp() {
   if (!html.includes(main)) throw new Error('server/public/index.html: </main> not found');
   const footer = `</main>\n<footer class="site-footer"><style>${FOOTER_CSS}.site-footer{border-top:1px solid var(--line);padding:16px clamp(16px,4vw,40px) calc(20px + env(safe-area-inset-bottom,0px))}.site-footer .site-foot{margin:0}</style>${renderSiteFooterNav()}</footer>\n`;
   return {
-    'index.html': html.replace(anchor, head).replace(main, footer).replace(tag, `<script type="application/json" id="wh-pages">${pages}</script>\n${renderPlannerAgenteIcons()}\n<script src="premium.js?v=${version}"></script>`),
+    'index.html': html.replace(anchor, head).replace(main, footer).replace(tag, `<script type="application/json" id="wh-pages">${pages}</script>\n${renderAgenteTemplate()}\n<script src="premium.js?v=${version}"></script>`),
     'premium.js': js,
   };
 }

@@ -971,10 +971,12 @@
     panel.innerHTML =
       `<div class="db-panel-head"><div><h2 id="db-title">${state.me ? 'Request a company report' : 'Choose your report'}</h2><p>Private PDF reports from Integrarobot. A one-off payment, with no subscription required.</p>` +
       `</div></div>` +
-      `<div class="ord-grid">${services.map((s) => `<article class="panel ord-card"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p class="lbl">${esc(s.before_payment ?? svc.before_payment)}</p><p class="db-hint">${esc(s.limits ?? svc.limits)}</p>` +
+      `<div class="ord-grid">${services.map((s) => `<article class="panel ord-card"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>` +
+        (s.id === 'humanoid-adoption-assessment' ? agenteMethod('Your Custom Report uses the same six AGENTE stages as your Deployment Planner. Both come from one case.') : '') +
+        `<p class="lbl">${esc(s.before_payment ?? svc.before_payment)}</p><p class="db-hint">${esc(s.limits ?? svc.limits)}</p>` +
         (!(s.intake_first ? s.intake_available : s.checkout_available) ? '<p><b>Requests are currently closed.</b></p>'
           : !state.session ? '<p>Sign in with your email to save your private information. No subscription required.</p><button class="btn ghost" type="button" data-report-signin>Sign in to start</button>'
-            : s.intake_first ? `<button class="btn intake-start" type="button" data-service="${esc(s.id)}">Start company questionnaire · no payment</button>` : `<button class="btn ord-buy" type="button" data-service="${esc(s.id)}">Pay ${esc(s.price)} and open the questionnaire</button>`) + '</article>').join('')}</div>` +
+            : s.intake_first ? `<button class="btn intake-start" type="button" data-service="${esc(s.id)}">${s.id === 'humanoid-adoption-assessment' ? 'Start from your Planner case' : 'Start company questionnaire'} · no payment</button>` : `<button class="btn ord-buy" type="button" data-service="${esc(s.id)}">Pay ${esc(s.price)} and open the questionnaire</button>`) + '</article>').join('')}</div>` +
       (state.session ? `<h3>Your information requests</h3>${requests.length ? `<ul class="ord-list">${requests.map((q) => `<li><a href="#requests/${esc(q.id)}">${esc(q.service_name)}</a> · ${esc(human(q.status))}</li>`).join('')}</ul>` : '<p>No information requests yet.</p>'}<h3>Your orders</h3>${orders.length ? `<ul class="ord-list">${orders.map((o) => `<li><a href="#reports/${esc(o.id)}">${esc(o.service_name)}</a> ${statusBadge(o.status)} <span class="lbl">ordered ${when(o.created_at)}${o.due_at ? ' · report due by ' + esc(o.due_utc) : ''}</span></li>`).join('')}</ul>` : '<p>No orders yet.</p>'}` : '');
     panel.querySelectorAll('[data-report-signin]').forEach((b) => b.addEventListener('click', () => { scrollToReport(); $('email').focus({ preventScroll: true }); }));
     panel.querySelectorAll('.intake-start').forEach(b => b.addEventListener('click', async () => {
@@ -2483,7 +2485,7 @@
     loaded();
     const cases = r.status === 200 ? r.data.cases : [];
     const pl = { active: 'Planner open', pending: 'Diagnostic paid · Planner opens at delivery', none: 'Free workspace' };
-    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>One private workspace per project: the context, the tasks and requirements, then the plan you manage (actions, milestones, options, costs, the pilot and decisions). The context, tasks and requirements are free and are the information the Robot integration diagnostic starts from. The plan opens with an active subscription. A delivered diagnostic also opens it, populated from its professional release. <a href="https://whyhumanoid.com/deployment-planner/">How it works</a></p></div></div>` +
+    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>Start by describing the task and adding evidence about how it works today. When the plan is open, compare the cost of each option, assign preparation and decide what the pilot must prove. A subscription opens planning for your cases. A delivered Custom Report opens and populates the plan from the same case. <a href="https://whyhumanoid.com/deployment-planner/">How the Planner works and an example</a></p></div></div>` +
       `<form id="pl-new" class="pl-add pl-new"><label><span class="lbl">Project name</span><input name="name" type="text" maxlength="200" required placeholder="For example: packing line, store-to-ward deliveries"></label><label><span class="lbl">Objective (optional)</span><input name="objective" type="text" maxlength="4000"></label><button class="btn" type="submit">Create a case</button></form>` +
       (cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><h3><a href="#planner/${esc(c.id)}">${esc(c.name)}</a></h3>${c.objective ? `<p>${esc(c.objective)}</p>` : ''}<p class="pl-meta"><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${esc(pl[c.planner] || c.planner)}${c.archived ? ' · archived' : ''}</span></p>` +
         `<p class="pl-figs">${c.planner === 'active' ? `<span>${c.overview.actions.open} open actions</span><span class="${c.overview.actions.overdue ? 'bad' : ''}">${c.overview.actions.overdue} overdue</span><span class="${c.overview.actions.blocked ? 'warn' : ''}">${c.overview.actions.blocked} blocked</span><span>${c.overview.next_milestone ? `Next milestone: ${esc(c.overview.next_milestone.title)}, ${esc(plFmtDate(c.overview.next_milestone.due_on))}` : 'No upcoming milestone'}</span>` : ''}<span>${c.overview.open_questions} open questions</span><span>${c.overview.requirement_unknowns} requirements with unknowns</span></p>` +
@@ -2598,7 +2600,9 @@
     }).join('');
     return `<section class="panel" aria-labelledby="pl-agente-compare"><p class="lbl">AGENTE</p><h3 id="pl-agente-compare">Compare deployment options</h3><p>Keep supplier quotes separate from the cost of the whole rollout. Compare the same accepted work against today’s process, and record who owns each part.</p>${optionRows ? `<div class="pl-compare" tabindex="0" role="region" aria-label="Options and responsibilities"><table><thead><tr><th scope="col">Option</th><th scope="col">Quote</th><th scope="col">Setup and operation</th><th scope="col">Responsible</th><th scope="col">Dependencies and proof</th></tr></thead><tbody>${optionRows}</tbody></table></div>` : '<p class="rel-note">Add the relevant options below, including process improvements, purchase, rental or an operated service.</p>'}${tables || '<p class="rel-note">Add an economic scenario below to compare unit costs on a shared basis.</p>'}</section>`;
   }
-  function plAgenteSteps() {
+  function agenteMethod(intro, openCaseTabs = false) {
+    // The built app projects the six labels and glyphs from Deployments. The raw development page still has
+    // working step links and labels when the template from the build is absent.
     const steps = [
       ['agente-goal', 'Align the goal', 'overview'],
       ['agente-context', 'Gather context', 'context'],
@@ -2607,15 +2611,19 @@
       ['agente-coordination', 'Tie agents together', 'plan'],
       ['agente-outcomes', 'Evaluate and evolve', 'pilot'],
     ];
-    const icons = $('wh-agente-icons')?.content;
-    const links = steps.map(([id, name, tab]) => {
-      const icon = icons?.querySelector(`[data-agente-step="${id}"]`)?.outerHTML ?? '';
-      return `<li><a href="${plUrl(tab)}">${icon}<span>${name}</span></a></li>`;
+    const template = $('wh-agente-icons');
+    const items = steps.map(([id, name, tab]) => {
+      const row = template?.content.querySelector(`[data-agente-step="${id}"]`)?.innerHTML ?? `<span>${name}</span>`;
+      return `<li>${openCaseTabs ? `<a href="${plUrl(tab)}">${row}</a>` : `<span class="pl-agente-label">${row}</span>`}</li>`;
     });
+    const url = template?.dataset.methodUrl ?? '/deployments/#agente';
+    const label = template?.dataset.methodLabel ?? 'Learn how AGENTE works';
+    return `<div class="pl-agente-method"><p>${esc(intro)} <a href="${esc(url)}">${esc(label)}</a>.</p><ol class="pl-agente-steps" aria-label="The six steps of AGENTE">${items.join('')}</ol></div>`;
+  }
+  function plAgenteSteps() {
     return `<section class="panel" aria-labelledby="pl-agente-heading">
       <h3 id="pl-agente-heading">AGENTE</h3>
-      <p>Move from the task and evidence to a deployment decision. <a href="/deployments/#agente">Learn how AGENTE works</a>.</p>
-      <ol class="pl-agente-steps">${links.join('')}</ol>
+      ${agenteMethod('Move from the task and evidence to a deployment decision.', true)}
     </section>`;
   }
   function plContextHtml() {
@@ -2646,7 +2654,7 @@
     const answers = q && !['draft', 'needs_information'].includes(q.status) ? q.answers || {} : d.derived || {};
     const visuals = mediaLinks(answers.site_photos).length + mediaLinks(answers.site_videos).length;
     const brief = `<div class="notice"><b>Report audience</b> ${esc(answers.report_audience ? answerText((form?.fields || []).find((f) => f.id === 'report_audience') || {}, answers.report_audience) : 'Mixed audience')}. <b>Process evidence</b> ${visuals ? `${visuals} private visual reference${visuals === 1 ? '' : 's'}` : 'No photos or videos yet'}. <a href="${plUrl('context')}">Review audience, photos and videos</a>.</div>`;
-    return `${steps}${brief}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
+    return `${agenteMethod('Your report applies the same AGENTE method to the evidence in this case.')}${steps}${brief}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
   }
   function plFilterItems(items) {
     const f = PL.filters, q = f.q.trim().toLowerCase();
@@ -2690,7 +2698,7 @@
     const c = rel.content || {};
     const list = (arr, fn) => (arr && arr.length ? `<ul class="ord-list">${arr.map(fn).join('')}</ul>` : '<p class="db-empty">None.</p>');
     const kv = (o, keys) => `<dl class="db-kv">${keys.filter((k) => o && nz(o[k])).map((k) => `<dt>${esc(human(k))}</dt><dd>${esc(Array.isArray(o[k]) ? o[k].join('\n') : o[k])}</dd>`).join('')}</dl>`;
-    return `<article class="panel pl-release"><h3>Professional diagnosis, issued ${when(rel.issued_at)}</h3><p class="lbl">Content ${esc((rel.content_sha256 || '').slice(0, 12))} · PDF ${esc((rel.pdf?.sha256 || '').slice(0, 12))}</p><p>${esc(c.summary || '')}</p><p><b>Recommendation:</b> ${esc(human(c.recommendation || ''))}. ${esc(c.recommendation_rationale || '')}</p>` +
+    return `<article class="panel pl-release"><h3>Professional diagnosis, issued ${when(rel.issued_at)}</h3><p class="lbl">Content ${esc((rel.content_sha256 || '').slice(0, 12))} · PDF ${esc((rel.pdf?.sha256 || '').slice(0, 12))}</p><p>${esc(c.summary || '')}</p><p><b>Recommendation:</b> ${esc(human(c.recommendation || ''))}. ${esc(c.recommendation_rationale || '')}</p>${rel.pdf?.name?.startsWith('agente-release-') ? agenteMethod('This report follows the same AGENTE method as the plan populated from this release.') : ''}` +
       `<h4>Task priorities</h4>${list(c.priorities, (p) => `<li><b>${esc(p.task)}</b> (${esc(human(p.priority))}): ${esc(p.rationale)}</li>`)}<h4>Alternatives</h4>${list(c.alternatives, (a) => `<li><b>${esc(a.title)}</b> ${a.approach ? '· ' + esc(human(a.approach)) : ''}${a.provider ? ' · ' + esc(a.provider) : ''}${a.quote_amount !== undefined ? ` · ${esc(a.quote_amount)} ${esc(a.quote_currency || '')} (${esc(human(a.quote_basis || ''))})` : ''}${a.constraints ? `<br>${esc(a.constraints)}` : ''}${(a.source_urls || []).map((u) => ' ' + link(u, 'source')).join('')}</li>`)}` +
       `<h4>Provider options</h4>${list(c.providers, (p) => `<li><b>${esc(p.name)}</b> · confidence ${esc(p.confidence)}${p.role ? ' · ' + esc(p.role) : ''}: ${esc(p.rationale)}</li>`)}${c.provider_scope_note ? `<p class="rel-note">${esc(c.provider_scope_note)}</p>` : ''}<h4>Economics</h4>${kv(c.economics, ['currency', 'period', 'notes'])}<h4>Preparation</h4>${list(c.preparation, (p) => `<li>${esc(p.title)}${p.details ? ': ' + esc(p.details) : ''}</li>`)}<h4>First pilot proposal</h4>${kv(c.pilot, ['scope', 'measures', 'targets', 'acceptance', 'review_criteria', 'stop_criteria', 'next_decisions'])}</article>`;
   }
