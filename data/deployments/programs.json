@@ -1,0 +1,830 @@
+{
+ "version": 1,
+ "exported_at": "2026-12-03T21:15:00Z",
+ "programs": [
+  {
+   "program_id": "dpg_001",
+   "name": "AgiBot / Fulin Precision",
+   "family": "wheeled_humanoid",
+   "case_ids": [
+    "dep_agibot_a2w_fulin_mianyang"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_agibot_fulin_001"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_agibot_fulin_002"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_002",
+   "name": "AgiBot / Longcheer",
+   "family": "wheeled_humanoid",
+   "case_ids": [
+    "dep_agibot_longcheer_nanchang_2026"
+   ],
+   "context": "customer_partner",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agibot_longcheer_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agibot_longcheer_007"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agibot_longcheer_008"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agibot_longcheer_009"
+     ]
+    },
+    {
+     "phase": "task_expansion_reported",
+     "record_ids": [
+      "rec_agibot_longcheer_008"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_003",
+   "name": "AgiBot / Chimelong",
+   "family": "mixed_fleet",
+   "case_ids": [
+    "dep_agibot_chimelong_spaceship_2026"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agibot_chimelong_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_004",
+   "name": "AgiBot / ASD stores",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_agibot_asd_retail_network_2026"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agibot_asd_001"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_agibot_asd_003"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_005",
+   "name": "Agility / GXO",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_agility_digit_gxo_spanx",
+    "dep_agility_digit_gxo_statesville_2027",
+    "dep_agility_digit_gxo_lebanon_2027"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_agility_gxo_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agility_gxo_002"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agility_gxo_003"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agility_gxo_004"
+     ]
+    },
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_agility_gxo_005"
+     ]
+    },
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_agility_gxo_006"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agility_gxo_007"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agility_gxo_008"
+     ]
+    },
+    {
+     "phase": "regular_use",
+     "record_ids": [
+      "rec_agility_gxo_007"
+     ]
+    },
+    {
+     "phase": "expansion_announced",
+     "record_ids": [
+      "rec_agility_gxo_005",
+      "rec_agility_gxo_006"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_006",
+   "name": "Agility / Schaeffler",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_agility_digit_schaeffler_cheraw"
+   ],
+   "context": "customer_partner",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_agility_schaeffler_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agility_schaeffler_002"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agility_schaeffler_003"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_007",
+   "name": "Agility / AGCO",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_agility_digit_agco_hesston"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_agility_agco_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_008",
+   "name": "Agility / Toyota Canada",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_agility_digit_tmmc"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_agility_tmmc_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_agility_tmmc_002"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_009",
+   "name": "Agility / Mercado Libre",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_agility_digit_mercadolibre_sanantonio"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_agility_mercadolibre_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_010",
+   "name": "Figure / BMW",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_figure_bmw_spartanburg_2024",
+    "dep_figure_bmw_spartanburg_2025",
+    "dep_figure03_bmw_hall52_2026"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_figure_bmw_001"
+     ]
+    },
+    {
+     "phase": "unconfirmed",
+     "record_ids": [
+      "rec_figure_bmw_002"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_figure_bmw03_001"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_figure_bmw2025_001"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_figure_bmw2025_005"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_figure_bmw03_002"
+     ]
+    },
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_figure_bmw03_003"
+     ]
+    },
+    {
+     "phase": "ended",
+     "record_ids": [
+      "rec_figure_bmw2025_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_011",
+   "name": "Figure / Catalyst Brands",
+   "family": "humanoid_unspecified",
+   "case_ids": [
+    "dep_figure_catalyst_reno"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_figure_catalyst_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_012",
+   "name": "Hexagon / BMW Leipzig",
+   "family": "wheeled_humanoid",
+   "case_ids": [
+    "dep_hexagon_aeon_bmw_leipzig_2025"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_hexagon_bmw_leipzig_001"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_hexagon_bmw_leipzig_002"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_hexagon_bmw_leipzig_003"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_013",
+   "name": "Apptronik / Mercedes-Benz",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_apptronik_mercedes_2024",
+    "dep_apptronik_mercedes_berlin_kecskemet",
+    "dep_apptronik_apollo2_mercedes_sindelfingen_2026"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_apptronik_mercedes_001"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_apptronik_mercedes_002"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_apptronik_mercedes_003"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_apptronik_mercedes_004"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_apptronik_mercedes_005"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_apptronik_mercedes_sindelfingen_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_014",
+   "name": "UBTech / Hitachi",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_ubtech_hitachi_elevator_2026"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_ubtech_hitachi_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_015",
+   "name": "Midea / Own plant",
+   "family": "industrial_robot",
+   "case_ids": [
+    "dep_midea_jingzhou_2025",
+    "dep_midea_wuxi_2025"
+   ],
+   "context": "own_operations",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_midea_jingzhou_001"
+     ]
+    },
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_midea_wuxi_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts. Manufacturer uses its own equipment; no independent paying customer is established.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_016",
+   "name": "Galbot / Meituan collaboration and Nepstar pharmacy",
+   "family": "wheeled_humanoid",
+   "case_ids": [
+    "dep_galbot_meituan_ciftis_2024",
+    "dep_galbot_nepstar_danling_2026"
+   ],
+   "context": "platform_and_operator",
+   "milestones": [
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_galbot_meituan_demo_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_galbot_nepstar_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts. Meituan is a platform/collaboration partner. Nepstar is the identified licensed pharmacy operator; common ownership or an executed contract between them is not established.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_017",
+   "name": "Boston Dynamics / Hyundai",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_bd_atlas_hmgma_rmac_2026"
+   ],
+   "context": "related_group",
+   "milestones": [
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_bd_hmgma_001"
+     ]
+    },
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_bd_hmgma_002"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_018",
+   "name": "Robros / 4 Korean companies",
+   "family": "bipedal_humanoid",
+   "case_ids": [
+    "dep_robros_nepes_sandbox_2026",
+    "dep_robros_sungwoo_hitech_sandbox_2026",
+    "dep_robros_hd_hyundai_samho_sandbox_2026",
+    "dep_robros_delivery_lab_sandbox_2026"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_robros_nepes_001"
+     ]
+    },
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_robros_sungwoo_hitech_001"
+     ]
+    },
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_robros_hd_hyundai_samho_001"
+     ]
+    },
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_robros_delivery_lab_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts. Regulatory approval permits trials; it does not prove execution. The 20-robot allowance covers all four operators together.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_019",
+   "name": "Dexterity / FedEx",
+   "family": "mobile_manipulator",
+   "case_ids": [
+    "dep_dexterity_fedex_hagerstown"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_dexterity_fedex_001"
+     ]
+    },
+    {
+     "phase": "expansion_reported",
+     "record_ids": [
+      "rec_dexterity_fedex_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_020",
+   "name": "Robotera / China Post Guangzhou",
+   "family": "humanoid_unspecified",
+   "case_ids": [
+    "dep_robotera_chinapost_guangdong_2026"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_robotera_chinapost_gd_001"
+     ]
+    },
+    {
+     "phase": "expansion_reported",
+     "record_ids": [
+      "rec_robotera_chinapost_gd_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_021",
+   "name": "Spirit AI / CATL Zhongzhou",
+   "family": "wheeled_humanoid",
+   "case_ids": [
+    "dep_spiritai_catl_zhongzhou_2025"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_spiritai_catl_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_spiritai_catl_003"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_022",
+   "name": "AI2 Robotics / HKC",
+   "family": "wheeled_humanoid",
+   "case_ids": [
+    "dep_ai2_hkc_three_year_agreement_2025"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_ai2_hkc_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_023",
+   "name": "Nomagic / Zalando",
+   "family": "robotic_arm",
+   "case_ids": [
+    "dep_nomagic_zalando_lahr",
+    "dep_nomagic_zalando_moenchengladbach",
+    "dep_nomagic_zalando_verona",
+    "dep_nomagic_zalando_europe_rollout"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_nomagic_zalando_lahr_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_nomagic_zalando_moenchengladbach_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_nomagic_zalando_verona_001"
+     ]
+    },
+    {
+     "phase": "agreement_or_plan",
+     "record_ids": [
+      "rec_nomagic_zalando_rollout_001"
+     ]
+    },
+    {
+     "phase": "expansion_announced",
+     "record_ids": [
+      "rec_nomagic_zalando_rollout_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_024",
+   "name": "Bedrock / Sundt, Champion, Zachry",
+   "family": "construction_machinery",
+   "case_ids": [
+    "dep_bedrock_sundt_2026",
+    "dep_bedrock_champion_2026",
+    "dep_bedrock_zachry_2026"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_bedrock_sundt_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_bedrock_champion_001"
+     ]
+    },
+    {
+     "phase": "operation",
+     "record_ids": [
+      "rec_bedrock_zachry_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  },
+  {
+   "program_id": "dpg_025",
+   "name": "Watney / Meta",
+   "family": "mobile_manipulator",
+   "case_ids": [
+    "dep_watney_meta_altoona_2025"
+   ],
+   "context": "named_customer",
+   "milestones": [
+    {
+     "phase": "pilot",
+     "record_ids": [
+      "rec_watney_meta_001"
+     ]
+    }
+   ],
+   "reviewed_on": "2026-12-03",
+   "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts.",
+   "media": [],
+   "review_state": "reviewed"
+  }
+ ]
+}
