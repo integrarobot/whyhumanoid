@@ -1,5 +1,5 @@
 {
- "note": "Public data of the 12 workbook tabs other than Humanoids, with counts and field names. Free categories (Integrators, Software, Datasets, Benchmarks, Investment, Other Robots): every row and field. Deployments, Components (Hardware tab and related software) and the identity register of Deployments: every row at its public fields (public_fields); every field only for subscribers (US$100 per year), served by the backend after a subscription check. Claim-to-evidence links and the tabs outside the offer are counted, not listed (access matrix of 24 Nov 2026).",
+ "note": "Public catalogue: Components and every other free category publish all customer rows and fields. Deployments and its supporting tables publish only their allowlisted public fields; complete deployment detail requires a subscription. Internal and out-of-offer tables remain restricted. Premium includes Deployments, the Deployment Planner and authenticated agent access.",
  "snapshot": "2026-11-26T06:38:00Z",
  "tabs": [
   {
@@ -306,7 +306,6 @@
    ],
    "access": "free",
    "category": "software",
-   "public": "all",
    "lists": {
     "software": 124,
     "world_model": 20
@@ -488,7 +487,8 @@
       "reason": "same name, different addresses: kept as separate entries"
      }
     ]
-   }
+   },
+   "public": "all"
   },
   {
    "id": "hardware",
@@ -498,7 +498,7 @@
    "entries_total": 77,
    "source_rows_total": 77,
    "preview_entries": 77,
-   "preview_source_rows": 77,
+   "preview_source_rows": 76,
    "fields": [
     "name",
     "group",
@@ -544,32 +544,8 @@
     "evidence_scope",
     "checked_at"
    ],
-   "access": "subscription",
+   "access": "free",
    "category": "components",
-   "public": "summary",
-   "public_fields": [
-    "component_id",
-    "name",
-    "group",
-    "family",
-    "manufacturer",
-    "country",
-    "year",
-    "status",
-    "principle",
-    "measured",
-    "main_source_url",
-    "review_status",
-    "component_class",
-    "function",
-    "evidence_scope",
-    "checked_at",
-    "licence",
-    "repository",
-    "product_type",
-    "transmission_mechanism",
-    "output_motion"
-   ],
    "additions": [
     {
      "ids": [
@@ -617,7 +593,8 @@
      ],
      "snapshot": "2026-12-02T13:28:00Z"
     }
-   ]
+   ],
+   "public": "all"
   },
   {
    "id": "component-software",
@@ -673,29 +650,9 @@
     "evidence_scope",
     "checked_at"
    ],
-   "access": "subscription",
+   "access": "free",
    "category": "components",
-   "public": "summary",
-   "public_fields": [
-    "component_id",
-    "name",
-    "group",
-    "family",
-    "manufacturer",
-    "country",
-    "year",
-    "status",
-    "principle",
-    "measured",
-    "main_source_url",
-    "review_status",
-    "component_class",
-    "function",
-    "evidence_scope",
-    "checked_at",
-    "licence",
-    "repository"
-   ]
+   "public": "all"
   },
   {
    "id": "other-robots",
@@ -720,7 +677,6 @@
    ],
    "access": "free",
    "category": "other-robots",
-   "public": "all",
    "lists": {
     "edubot": 488,
     "other_robot": 73
@@ -752,7 +708,8 @@
       "reason": "same name, different addresses: kept as separate entries"
      }
     ]
-   }
+   },
+   "public": "all"
   },
   {
    "id": "data-space",
@@ -777,9 +734,9 @@
    ],
    "access": "subscription",
    "category": null,
+   "offer": false,
    "public": "none",
-   "public_fields": [],
-   "offer": false
+   "public_fields": []
   }
  ]
 }

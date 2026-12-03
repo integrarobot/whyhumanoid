@@ -21,7 +21,7 @@ test('dataset list is public and contains no rows', async () => {
   assert.equal(datasets[0].access.preview_rows, 'all', 'the Humanoids catalogue is free in full');
   // Access matrix of 24 Nov 2026: Deployments and Components (Hardware tab) for subscribers, every row listed at its
   // public fields; claim-to-evidence links and the tabs outside the categories counted only; every other tab free.
-  const LISTED = ['deployments', 'hardware', 'component-software', 'entities', 'component-classification', 'component-robot-relations', 'deployment-updates'];
+  const LISTED = ['deployments', 'entities', 'deployment-updates'];
   const COUNTED = ['evidence-links', 'container-handling', 'data-space'];
   for (const d of datasets) {
     const sub = LISTED.includes(d.id) || COUNTED.includes(d.id);
@@ -44,12 +44,12 @@ test('dataset list is public and contains no rows', async () => {
 
 test('no session: subscription rows are refused with 401; free categories are read with public values', async () => {
   const ctx = await setup();
-  for (const id of ['deployments', 'hardware', 'evidence-links', 'entities']) {
+  for (const id of ['deployments', 'evidence-links', 'entities']) {
     const res = await ctx.call('GET', `/v1/datasets/${id}`);
     assert.equal(res.status, 401, id);
     assert.deepEqual(await res.json(), { error: 'authentication_required' });
   }
-  for (const id of ['humanoids', 'integrators', 'software', 'datasets', 'task-evaluations', 'stocks', 'other-robots']) {
+  for (const id of ['hardware', 'component-software', 'humanoids', 'integrators', 'software', 'datasets', 'task-evaluations', 'stocks', 'other-robots']) {
     const res = await ctx.call('GET', `/v1/datasets/${id}`);
     assert.equal(res.status, 200, id);
     assert.match(res.headers.get('cache-control'), /^public/, `${id}: a visitor answer is cacheable, never personal`);

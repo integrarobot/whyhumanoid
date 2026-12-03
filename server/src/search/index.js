@@ -4,6 +4,7 @@
 // BEFORE it searches, filters, counts or builds a snippet, so visitors never get premium content in any form.
 
 import { DATASETS, DATASETS_BY_ID, publicRowLimit, publicRowSql, publicValuesSql } from '../datasets.js';
+import { OPEN_COMPONENT_DATASETS } from '../access/matrix.js';
 import { norm, normMap, likeEscape } from './normalize.js';
 import { COUNTRY_KEYS, FACETS, FACET_LABELS, SYNONYMS, STOPWORDS, isKnownTag, tagLabel, tagsFor } from './vocabulary.js';
 import { GEO_ALIASES, REGIONS, geoReasons, integratorInRegion, regionTagSql, reportRegions } from './geo.js';
@@ -269,8 +270,11 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   const phrase = norm(q);
   if (!terms.length && !active.length && !cat) return { scope, query: String(q ?? ''), terms: [], total: 0, page: 1, page_size: PAGE_SIZE, results: [], facets: [], categories: [], active: [] };
 
-  const where = ['scope = ?'];
-  const params = [scope];
+  // Use the full Components index in public search immediately, without a workbook re-import.
+  // Exclude its old preview documents so counts, facets and results never double-count it.
+  const open = OPEN_COMPONENT_DATASETS.map(() => '?').join(', ');
+  const where = [scope === 'full' ? 'scope = ?' : `((scope = ? AND dataset NOT IN (${open})) OR (scope = 'full' AND dataset IN (${open})))`];
+  const params = scope === 'full' ? [scope] : [scope, ...OPEN_COMPONENT_DATASETS, ...OPEN_COMPONENT_DATASETS];
   // Access matrix at query time too (24 Nov 2026): outside the full scope, a row of a subscription tab is searchable
   // only while it holds stored public values, whatever an older index holds; a counted-only tab never is.
   if (scope !== 'full') {

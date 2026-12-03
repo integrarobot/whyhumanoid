@@ -13,10 +13,10 @@ import { LIVE_SALES_OPEN, PLAN } from '../src/pricing.js';
 import { PRODUCT } from '../src/entitlements.js';
 
 const DAY = 24 * 3600;
-const SUBSCRIPTION_TABS = ['deployments', 'hardware', 'evidence-links', 'entities', 'container-handling', 'data-space'];
+const SUBSCRIPTION_TABS = ['deployments', 'evidence-links', 'entities', 'container-handling', 'data-space'];
 // Components' related software block (one row in the fixture), with the Components access.
 const COMPONENT_SOFTWARE = 'component-software';
-const FREE_TABS = ['humanoids', 'integrators', 'software', 'datasets', 'task-evaluations', 'stocks', 'other-robots'];
+const FREE_TABS = ['hardware', 'humanoids', 'integrators', 'software', 'datasets', 'task-evaluations', 'stocks', 'other-robots'];
 
 test('the confirmed categories, in order, each at its own address and mapped to real sources', () => {
   assert.deepEqual(CATEGORIES.map((c) => [c.label, c.path]), [
@@ -31,7 +31,7 @@ test('the confirmed categories, in order, each at its own address and mapped to 
   assert.equal(reports.source, 'data/reports/atlas.json');
   const ids = new Set(DATASETS.map((d) => d.id));
   for (const c of CATEGORIES) for (const d of c.datasets) assert.ok(ids.has(d), `${c.id} maps to the real tab ${d}`);
-  assert.deepEqual(CATEGORIES.filter((c) => c.access === 'subscription').map((c) => c.id), ['deployments', 'components']);
+  assert.deepEqual(CATEGORIES.filter((c) => c.access === 'subscription').map((c) => c.id), ['deployments']);
   assert.deepEqual(DATASETS.map((d) => d.id).sort(), Object.keys(DATASET_ACCESS).sort(), 'every tab has exactly one entry');
   // Gaps are stated, not filled: Investment has no dedicated private-investment table; Components says which families
   // have not been researched yet (23 Nov 2026), and its related software block supports the category.
@@ -46,7 +46,7 @@ test('the confirmed categories, in order, each at its own address and mapped to 
 });
 
 test('one subscription unlocks Deployments and Components; the two reports are separate one-off services', () => {
-  assert.deepEqual(SUBSCRIPTION.unlocks, ['deployments', 'components']);
+  assert.deepEqual(SUBSCRIPTION.unlocks, ['deployments', 'planner', 'agents']);
   assert.equal(PRODUCT, SUBSCRIPTION.product);
   assert.equal(PRODUCT, 'premium', 'existing subscribers keep their entitlement');
   assert.equal(PLAN.unitAmount, 10000);
@@ -72,7 +72,7 @@ test('GET /v1/access and /v1/billing/plan describe the rules and the plan, never
   const plan = (await (await ctx.call('GET', '/v1/billing/plan')).json()).plan;
   assert.equal(plan.name, SUBSCRIPTION.name);
   assert.equal(plan.price, 'US$100 per year');
-  assert.match(plan.description, /Deployments and complete Components/);
+  assert.match(plan.description, /Deployments.*Planner.*agent/);
 });
 
 // Who reads what: status of GET /v1/datasets/{id}, rows returned, and whether a PAID value of the 11th row (claim text of
@@ -97,9 +97,9 @@ async function probe(ctx, token) {
 test('anonymous, unpaid, active, cancelled-at-period-end and expired accounts see exactly what the matrix says', async () => {
   const ctx = await setup();
   // Two side-by-side lists per sheet row in Software and Other Robots: 24 entries from 12 rows.
-  const free = Object.fromEntries(FREE_TABS.map((id) => [id, ['software', 'other-robots'].includes(id) ? 24 : 12]));
-  const locked = (status) => Object.fromEntries([...SUBSCRIPTION_TABS, COMPONENT_SOFTWARE].map((id) => [id, status]));
-  const closed = { search_scope: 'preview', deployment_11_found: false, component_11_found: false };
+  const free = { ...Object.fromEntries(FREE_TABS.map((id) => [id, ['software', 'other-robots'].includes(id) ? 24 : 12])), [COMPONENT_SOFTWARE]: 1 };
+  const locked = (status) => Object.fromEntries(SUBSCRIPTION_TABS.map((id) => [id, status]));
+  const closed = { search_scope: 'preview', deployment_11_found: false, component_11_found: true };
 
   // Anonymous: free categories in full, subscription categories 401.
   assert.deepEqual(await probe(ctx), { ...locked(401), ...free, ...closed, relations: 401 });
@@ -142,13 +142,12 @@ test('free categories answer visitors with public, cacheable values; subscriptio
   const pub = await (await ctx.call('GET', '/v1/datasets/hardware/preview')).json();
   assert.equal(pub.rows.length, 12, 'every Components product is listed');
   assert.equal(pub.total_rows, 12);
-  for (const r of pub.rows) for (const k of Object.keys(r)) assert.ok(k === 'id' || PUBLIC_FIELDS.hardware.includes(k), `hardware.${k} is not a public field`);
-  assert.ok(pub.rows.every((r) => !('dimensions' in r) && !('list_price' in r) && !('sources' in r)));
+  assert.ok(pub.rows.every((r) => 'dimensions' in r && 'list_price' in r && 'sources' in r));
 });
 
 test('every subscription tab follows the central field contract in its public rows; counted-only tabs list nothing', async () => {
   const ctx = await setup();
-  for (const id of [...SUBSCRIPTION_TABS, COMPONENT_SOFTWARE]) {
+  for (const id of SUBSCRIPTION_TABS) {
     const body = await (await ctx.call('GET', `/v1/datasets/${id}/preview`)).json();
     const fields = PUBLIC_FIELDS[id];
     if (!fields.length) { assert.equal(body.rows.length, 0, `${id} is counted, not listed`); assert.ok(body.total_rows > 0); continue; }

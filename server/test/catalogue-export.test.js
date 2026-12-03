@@ -40,7 +40,7 @@ test('an inserted row the sheet marks as a duplicate is withheld from the free c
   assert.equal(out.count, EXPECTED_PUBLIC);
 });
 
-const PUBLIC_ALL = ['benchmarks', 'benchmark-results', 'humanoids', 'integrators', 'software', 'datasets', 'dataset-metrics', 'task-evaluations', 'other-robots', 'stocks'];
+const PUBLIC_ALL = ['hardware', 'component-software', 'component-classification', 'component-robot-relations', 'benchmarks', 'benchmark-results', 'humanoids', 'integrators', 'software', 'datasets', 'dataset-metrics', 'task-evaluations', 'other-robots', 'stocks'];
 const COUNTED_ONLY = ['evidence-links', 'container-handling', 'data-space'];
 test('all 17 datasets stay, plus two optional Components link tabs and the optional Deployment Updates tab; every row public (free tabs in full, Deployments and Components at public fields); three counted only', () => {
   assert.equal(DATASETS.length, 20);
@@ -83,7 +83,7 @@ test('the public export: free tabs in full, subscription tabs at their public fi
   const leak = { ...tabs.deployments, rows: tabs.deployments.rows.map((r, i) => (i ? r : { ...r, claim_text: 'x' })) };
   assert.ok(validateDatabase(index, { ...tabs, deployments: leak }).some((p) => /paid field claim_text/.test(p)), 'a paid Deployments field is refused');
   const comp = { ...tabs.hardware, rows: tabs.hardware.rows.map((r, i) => (i ? r : { ...r, list_price: '1 USD' })) };
-  assert.ok(validateDatabase(index, { ...tabs, hardware: comp }).some((p) => /paid field list_price/.test(p)), 'a paid Components field is refused');
+  assert.deepEqual(validateDatabase(index, { ...tabs, hardware: comp }), [], 'Components prices are now public');
   const cut = { ...tabs.deployments, rows: tabs.deployments.rows.slice(1) };
   assert.ok(validateDatabase(index, { ...tabs, deployments: { ...cut } }).length > 0, 'a missing case is refused: every row is listed');
 });

@@ -2,14 +2,10 @@
 // belongs to and who may read it in full. The Worker (API, search, relations), the exporters (tools/export-*.mjs),
 // the page generator (tools/build-pages.mjs) and the catalogue page all read it; nothing else decides access.
 //
-// Commercial decision of 23 Nov 2026, revised by Javier on 24 Nov 2026 (supersedes the first-10-rows preview and the
-// EUR price for new subscriptions):
-//   - Humanoids entirely free; every other content category free except the two below.
-//   - Deployments and Components: every case and product is listed publicly with a useful summary; the detail of each
-//     item is paid. The public and paid fields are one allowlist (server/src/access/fields.js).
-//   - One data subscription, US$100 per year billed annually, no free trial, unlocks complete Deployments and
-//     Components. Existing EUR subscriptions keep their contracts and their access.
-//   - Two custom company reports at US$1,000 each, separate from the subscription and NOT available to order yet.
+// Current commercial decision (Javier, 3 Dec 2026): Components is free in full, without an account.
+// Premium covers complete Deployments, the Deployment Planner and authenticated agent access.
+// Existing EUR subscription contracts and report-based Planner rights remain unchanged.
+// Custom reports remain separate one-off services.
 //
 // The nine category labels and their order are confirmed by Javier; Reports is the tenth (Javier, 23 Nov 2026), free. A category maps only to tabs that exist in the
 // master workbook; where no dedicated tab exists the gap is stated, never filled with invented records.
@@ -22,12 +18,16 @@ import { REPORT_SERVICES, REPORTS_LIVE_OPEN } from '../orders/services.js';
 
 export const PREVIEW_ROWS = 10;
 
+// Javier, 3 Dec 2026: complete published Components are free. Read their full stored
+// customer values even when preview_data and the search index predate that decision.
+export const OPEN_COMPONENT_DATASETS = Object.freeze(['hardware', 'component-software', 'component-classification', 'component-robot-relations']);
+
 // The one paid product. `product` is the entitlements.product value written by the Stripe webhook; existing
 // subscribers (product 'premium') keep their access unchanged.
 export const SUBSCRIPTION = Object.freeze({
   product: 'premium',
-  name: 'Why Humanoid? Deployments and Components',
-  unlocks: ['deployments', 'components'],
+  name: 'Why Humanoid? Deployments, Planner and agent access',
+  unlocks: ['deployments', 'planner', 'agents'],
 });
 
 // Website categories, in the confirmed order. `datasets` are the workbook tabs (server/src/datasets.js ids) shown
@@ -44,7 +44,7 @@ export const CATEGORIES = Object.freeze([
   },
   {
     // Product catalogue since 23 Nov 2026 (server/src/components/catalogue.js); the related software block is supporting.
-    id: 'components', label: 'Components', path: '/components/', access: 'subscription', datasets: ['hardware'],
+    id: 'components', label: 'Components', path: '/components/', access: 'free', datasets: ['hardware'],
     supporting: ['component-software', 'component-classification', 'component-robot-relations'], service: 'component-manufacturing-study',
     summary: 'The building blocks of embodied intelligence: products, how they sense, what they measure, and their constraints.',
     gap: 'Detailed coverage currently focuses on touch: tactile sensors and one tactile research hand. Actuators, reducers, batteries, compute and other families have not been researched for this catalogue yet.',
@@ -98,13 +98,13 @@ export const CATEGORIES = Object.freeze([
 export const DATASET_ACCESS = Object.freeze({
   humanoids: { category: 'humanoids', access: 'free' },
   deployments: { category: 'deployments', access: 'subscription' },
-  hardware: { category: 'components', access: 'subscription' },
+  hardware: { category: 'components', access: 'free' },
   // Related software block of the Components tab (TACTO), with the Components category and its access.
-  'component-software': { category: 'components', access: 'subscription', supporting: true },
+  'component-software': { category: 'components', access: 'free', supporting: true },
   // Optional tabs next to Components (30 Nov 2026, server/src/components/links.js): the mechanical classification of
   // reviewed products and the documented component-robot relations. Public at their allowlisted fields (fields.js).
-  'component-classification': { category: 'components', access: 'subscription', supporting: true },
-  'component-robot-relations': { category: 'components', access: 'subscription', supporting: true },
+  'component-classification': { category: 'components', access: 'free', supporting: true },
+  'component-robot-relations': { category: 'components', access: 'free', supporting: true },
   integrators: { category: 'integrators', access: 'free' },
   software: { category: 'software', access: 'free' },
   datasets: { category: 'datasets', access: 'free' },

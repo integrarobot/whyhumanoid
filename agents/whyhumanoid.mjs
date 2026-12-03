@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Why Humanoid? command-line tool (25 Nov 2026). One file, no dependencies, Node.js 18 or later.
 // Reads the catalogue through the public HTTP API with your agent API key, under the same subscription as the web app:
-// complete Deployments and Components with an active subscription, the public catalogue without one.
+// complete Deployments with an active subscription, the public catalogue without one.
 //
 //   curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs
 //   export WHYHUMANOID_API_KEY=whk_...        # from https://whyhumanoid.com/app/#keys (optional for public data)

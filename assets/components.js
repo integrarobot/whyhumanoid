@@ -1,11 +1,5 @@
-/* Components explorer (23 Nov 2026; every product public at its public fields since 24 Nov 2026). Progressive
-   enhancement over the static pages:
-   - /components/: filters and search over the products (?q, ?class, ?principle, ?q2, ?if, ?ros, ?licence), the
-     comparison of up to three (?cmp=ID,ID,ID), all kept in the address so a view can be shared.
-   - Subscribers: with a session from the subscriber app (same site), the page asks the API for the complete rows;
-     the server checks the subscription. On 200 every product joins the catalogue and the comparison, and a
-     subscriber-only product address renders its passport. Anything else leaves the public view as it is.
-   No score is computed and nothing is sorted by a value: the catalogue keeps the workbook order. */
+/* Free Components explorer: filters and comparison over the complete public static catalogue.
+   No account or API request is needed. Values retain their conditions and source limits. */
 (function () {
   'use strict';
   var root = document.getElementById('cx');
@@ -15,70 +9,14 @@
   var $ = function (s, el) { return (el || root).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
   var esc = W.esc;
-  var API = root.getAttribute('data-api') || '';
-  // The session is an HttpOnly cookie on this site (security CY-06): scripts cannot read it. A separate readable cookie
-  // with no secret says someone is signed in, so visitors never trigger requests for paid rows; the server decides.
-  var session = /(?:^|;\s*)__Host-wh_signed_in=1(?:;|$)/.test(document.cookie || '');
-
-  // Only rows of the product contract (each with its Component ID) are used: an API still serving the former
-  // three-column directory, or anything else, leaves the public view untouched.
-  function fetchRows(id) {
-    return fetch(API + '/v1/datasets/' + id + '?limit=500', { credentials: 'same-origin', cache: 'no-store' })
-      .then(function (r) { return r.status === 200 ? r.json() : null; })
-      .then(function (b) { return b && Array.isArray(b.rows) && b.rows.every(function (x) { return x && /^CMP-[A-Z]{3}-\d{3,}$/.test(x.component_id || '') && x.name; }) ? b.rows : null; })
-      .catch(function () { return null; });
-  }
-
-  // ---------- a subscriber-only product address ----------
-  if (root.classList.contains('cx-locked')) {
-    var want = root.getAttribute('data-id');
-    if (!session) return;
-    Promise.all([fetchRows('hardware'), fetchRows('component-software')]).then(function (res) {
-      if (!res[0]) return;
-      var r = res[0].concat(res[1] || []).filter(function (x) { return x.component_id === want; })[0];
-      if (!r) return;
-      document.title = r.name + ': ' + (r.family || 'component') + ' passport · Why Humanoid?';
-      $('#cx-title').textContent = r.name;
-      $('#cx-lede').textContent = r['function'] || r.principle || 'What it does is not recorded';
-      $('#cx-access').innerHTML = esc(r.manufacturer || '') + '<br>' + W.reviewBadge(r) + ' Subscriber view, from the complete Components category.';
-      $('#cx-pp').innerHTML = W.passportHtml(r, { level: 2 }) + '<p class="pp-acts"><a href="/components/?cmp=' + esc(r.component_id) + '#compare">Compare with other products</a> · <a href="/components/">All components</a></p>';
-    }).catch(fail);
-    return;
-  }
-  // A product page shows the public summary without JavaScript; a subscriber's session upgrades it to the full passport.
-  if (root.classList.contains('cx-prod')) {
-    if (!session) return;
-    var pid = root.getAttribute('data-id');
-    Promise.all([fetchRows('hardware'), fetchRows('component-software')]).then(function (res) {
-      if (!res[0]) return;
-      var r = res[0].concat(res[1] || []).filter(function (x) { return x.component_id === pid; })[0];
-      var pp = $('.pp');
-      if (!r || !pp) return;
-      pp.outerHTML = W.passportHtml(r, { level: 2 }).replace(/<section class="pp-sec" data-sec="([a-z]+)">/g, '<section class="pp-sec" data-sec="$1" id="sec-$1">');
-      var box = $('.pp-lockbox'); if (box) box.hidden = true;
-      // The ordered stages and the source of the mechanical classification, with the subscription.
-      var paid = $('#cx-class-paid');
-      if (paid) {
-        fetch(API + '/v1/datasets/component-classification?limit=500', { credentials: 'same-origin', cache: 'no-store' })
-          .then(function (x) { return x.status === 200 ? x.json() : null; })
-          .then(function (b) {
-            var c = b && Array.isArray(b.rows) ? b.rows.filter(function (x) { return x.component_id === pid; })[0] : null;
-            if (!c) return;
-            var st = c.transmission_stages;
-            var stages = st === 'not_applicable' ? 'Not applicable' : (!st || st === 'unknown') ? 'Not documented' : (function () { try { return JSON.parse(st).map(function (m) { return W.MECH_LABEL[m] || m; }).join(', then '); } catch (e) { return st; } })();
-            paid.innerHTML = '<span class="val">Stages: ' + esc(stages) + '</span><small class="cond"><a href="' + esc(c.source_url) + '" rel="noopener noreferrer">source</a>' + (c.source_locator ? ', ' + esc(c.source_locator) : '') + '; checked ' + esc(c.checked_at) + '</small>';
-          }).catch(function () {});
-      }
-      var acc = $('.pp-access'); if (acc) acc.textContent = 'Subscriber view: the full passport, from the complete Components category.';
-    }).catch(fail);
-    return;
-  }
+  // Full passports are public static HTML; product pages need no account or API request.
+  if (root.classList.contains('cx-prod')) return;
 
   // ---------- the catalogue page ----------
   try {
     var data = JSON.parse(document.getElementById('cx-data').textContent);
     var products = data.products;
-    var full = false;
+    var full = true;
     var params = new URLSearchParams(location.search);
     var save = function () { var q = params.toString(); try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* sandboxed */ } };
     var setParam = function (k, v) { if (!v) params.delete(k); else params.set(k, v); save(); };
@@ -183,23 +121,7 @@
     var cmp = (params.get('cmp') || '').split(',').filter(Boolean);
     apply();
     if (cmp.length) setCompare(cmp, false); else markCompare();
-    if (session) {
-      Promise.all([fetchRows('hardware'), fetchRows('component-software')]).then(function (res) {
-        if (!res[0] || !res[0].length) return;
-        products = withFacets(res[0]);
-        full = true;
-        var keep = currentIds();
-        fillSelects(keep);
-        render();
-        // The comparison the address asked for, including products that only subscribers can see.
-        setCompare(cmp.length ? cmp : keep, false);
-        var lock = $('#pc-lock'); if (lock) lock.hidden = true;
-        $$('.cx-filters .adv').forEach(function (el) { el.hidden = false; });
-        $$('.locked').forEach(function (el) { el.textContent = '+ ' + el.getAttribute('data-more') + ' more in the catalogue below'; });
-        var acc = $('#cx-access');
-        if (acc) acc.innerHTML = '<b>Subscriber view:</b> all ' + products.length + ' product passports, from the complete Components category.';
-      }).catch(fail);
-    }
+
   } catch (e) { fail(e); }
 }());
 
