@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-03T08:45:00.000Z",
+   "snapshot": "2026-12-03T09:50:53.000Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 142,
-   "canonical_entries": 139,
+   "entries_total": 144,
+   "canonical_entries": 141,
    "memberships": 3,
-   "source_rows_total": 122,
-   "preview_entries": 142,
-   "preview_source_rows": 122,
+   "source_rows_total": 124,
+   "preview_entries": 144,
+   "preview_source_rows": 124,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 122,
+    "software": 124,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 147,
-    "rows": 142,
-    "entries": 139,
+    "source_entries": 149,
+    "rows": 144,
+    "entries": 141,
     "excluded": [
      {
       "sheet_row": 87,
@@ -699,12 +699,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-03T08:45:00.000Z",
+   "snapshot": "2026-12-03T09:50:53.000Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 559,
+   "entries_total": 561,
    "source_rows_total": 488,
-   "preview_entries": 559,
+   "preview_entries": 561,
    "preview_source_rows": 488,
    "fields": [
     "list",
@@ -723,12 +723,12 @@
    "public": "all",
    "lists": {
     "edubot": 488,
-    "other_robot": 71
+    "other_robot": 73
    },
    "reconciliation": {
-    "source_entries": 559,
-    "rows": 559,
-    "entries": 559,
+    "source_entries": 561,
+    "rows": 561,
+    "entries": 561,
     "excluded": [],
     "merged": [],
     "memberships": [],

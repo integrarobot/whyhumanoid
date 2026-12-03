@@ -12,12 +12,14 @@
   <url><loc>https://whyhumanoid.com/investment/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/</loc></url>
   <url><loc>https://whyhumanoid.com/reports/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/eprosima-fast-dds/</loc></url>
   <url><loc>https://whyhumanoid.com/software/foxglove/</loc></url>
   <url><loc>https://whyhumanoid.com/software/inrobics-rehab-clinic/</loc></url>
   <url><loc>https://whyhumanoid.com/software/insaion/</loc></url>
   <url><loc>https://whyhumanoid.com/software/lerobot/</loc></url>
   <url><loc>https://whyhumanoid.com/software/groot/</loc></url>
   <url><loc>https://whyhumanoid.com/software/osmo/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/bitmetrics-pick-plus/</loc></url>
   <url><loc>https://whyhumanoid.com/software/protomotions/</loc></url>
   <url><loc>https://whyhumanoid.com/software/qualia/</loc></url>
   <url><loc>https://whyhumanoid.com/software/ros-2/</loc></url>
@@ -620,6 +622,7 @@
   <url><loc>https://whyhumanoid.com/companies/kinisi/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kion-group/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kit-h-t/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/kivnon/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kla/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kodiak-ai/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/koh-young-technology/</loc></url>
@@ -654,6 +657,7 @@
   <url><loc>https://whyhumanoid.com/companies/max-planck-institute-for-intelligent-systems/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/maxlinear/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/maxon/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/mecalux/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/melexis/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/menlo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mentee/</loc></url>
@@ -1111,7 +1115,9 @@
   <url><loc>https://whyhumanoid.com/other-robots/d1-quadruped/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/trebezia/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/par6-collaborative-robot-arm/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/kivnon/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/popi/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/mecalux/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/super-mav/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/el-a3/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/forrc-robot-car/</loc></url>
