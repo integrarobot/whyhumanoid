@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261204-0009-planner-clientes-agentes-publicado",
+  "tarea": "Planner para clientes, agentes externos y fotos/vídeos.",
+  "origen": "Javier",
+  "fecha": "2026-12-04T00:09:45+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Proyectos para clientes, conexión OAuth por proyecto y permisos separados; originales privados y solicitud del informe."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Guía para conectar el agente",
+      "url": "https://whyhumanoid.com/agents/#planner"
+    },
+    {
+      "etiqueta": "PR 561",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/561"
+    }
+  ],
+  "despliegue": [
+    "PR 561 incorporado en 553 con CI verde; producción bb555da3-d62a-49dc-9792-ba1aec5f18ad con intake activo."
+  ],
+  "verificaciones": [
+    "Recorrido sintético completo con SDK MCP y archivos íntegros: 917 comprobaciones de regresión y 30 del nuevo recorrido en navegador.",
+    "Schema 0015 verificado en TEST y producción; 15 comprobaciones remotas por entorno.",
+    "No se probó una sesión dentro de ChatGPT o Claude. Los clientes sin transferencia de archivos utilizan la subida web."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Crear el proyecto del cliente y conectar el agente siguiendo la guía.",
+  "corrige": "WH-20261203-2036-implementar-proyectos-de-clientes-escrit"
+}
