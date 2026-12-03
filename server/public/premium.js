@@ -90,7 +90,13 @@
     let title, text, cls, st;
     if (a.source === 'internal') {
       // Internal access (server/src/access/internal.js): no subscription, period, price or renewal to show.
-      [title, text, cls, st] = ['Full access', 'This account has internal access: complete Deployments and Components, the full API, MCP and agent keys, and every part of your own Deployment Planner cases. No subscription, payment or renewal applies.', 'ok', 'Internal access'];
+      // A Stripe subscription the account also holds is described apart (access.subscription), never merged into it.
+      const sub = a.subscription;
+      const subEnd = sub?.current_period_end ? day(sub.current_period_end) : '';
+      const subText = sub?.active && sub.cancel_at_period_end ? ' This account also has a separate data subscription, cancelled, that ends on ' + subEnd + '; internal access does not depend on it.'
+        : sub?.active ? ' This account also has a separate data subscription that renews on ' + subEnd + '; internal access does not depend on it, and you can manage it in the Stripe portal.'
+          : ' No subscription, payment or renewal applies.';
+      [title, text, cls, st] = ['Full access', 'This account has internal access: complete Deployments and Components, the full API, MCP and agent keys, and every part of your own Deployment Planner cases.' + subText, 'ok', 'Internal access'];
     } else if (a.active && a.cancel_at_period_end) {
       [title, text, cls, st] = ['Full access until ' + end, 'Your subscription is cancelled and will not renew. You keep full access until ' + end + '.', 'warn', 'Cancelled, active until ' + end];
     } else if (a.active) {
