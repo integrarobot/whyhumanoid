@@ -40,6 +40,7 @@ function llms(site, api, mcp) {
   };
   const additional = [
     { label: 'Manufacturing capacity and production', path: '/companies/#manufacturing-coverage', summary: 'Source-linked claims by manufacturer, facility and model: stated capacity, reported production and shipments, cadence and targets kept separate. Public HTTP /v1/atlases/manufacturing and MCP get_atlas with name manufacturing return the same dated claims, original units, qualifiers and limitations.' },
+    { label: 'Reviewed deployment programmes', path: '/data/deployments/programs.json', summary: 'Programme-to-case grouping and reviewed progress markers, shared by the matrix, API and MCP; resolve evidence IDs through Deployments public records.' },
     { label: 'Structured Other Robots atlas', path: '/data/other-robots/atlas.json', summary: 'Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.' },
     { label: 'Commercial offers', path: '/offers/', summary: 'Purchase, rental, RaaS and robot-delivered service offers as their sources state them: charges, who owns, operates and maintains, territory basis, sources and gaps. Free; not quotations or recommendations. HTTP /v1/offers and MCP find_offers, get_offer, compare_offers, offer_changes.' },
     { label: 'Companies', path: '/companies/', summary: 'Public company profiles with links to robots and deployment evidence.' },

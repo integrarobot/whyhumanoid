@@ -548,7 +548,16 @@
    ],
    "reviewed_on": "2026-12-03",
    "scope_note": "Reviewed programme; individual cases retain their own sites, tasks and robot versions. Marker dates are source publication dates, not assumed operating starts. Meituan is a platform/collaboration partner. Nepstar is the identified licensed pharmacy operator; common ownership or an executed contract between them is not established.",
-   "media": [],
+   "media": [
+    {
+     "url": "https://www.youtube.com/watch?v=j6UAswlEksQ",
+     "scope": "CGTN pharmacy reporting in Beijing; exact store identity and recording conditions not independently verified.",
+     "speed": "not established",
+     "continuity": "not established",
+     "supervision": "not established",
+     "interval": "not established"
+    }
+   ],
    "review_state": "reviewed"
   },
   {

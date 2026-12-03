@@ -313,6 +313,9 @@ const { snapshotProblems: reportsProblems } = await import('../server/src/report
 for (const problem of reportsProblems(JSON.parse(read('data/reports/atlas.json')))) fail('data/reports/atlas.json', problem);
 for (const file of tracked) if (/\.(html|json|js|csv|xml|txt)$/.test(file) && isPublished(file) && /docs\.google\.com\/(spreadsheets|document)\/d\/|drive\.google\.com\/(file|drive|open)/.test(read(file))) fail(file, 'links a private Google sheet, document or Drive file');
 
+// Public programme grouping has its own strict allowlist and every marker resolves to a public evidence row.
+if (tracked.includes(PROGRAMS_FILE)) { const errors=programmeProblems(JSON.parse(read(PROGRAMS_FILE)),readDatabase().tabs.deployments.rows); if(errors.length) throw new Error(errors.join('\n')); }
+
 if (failures.length) {
   console.error(`Public data guard FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);
@@ -322,5 +325,3 @@ console.log(
     `${exported.records.length} free Humanoids records (public values only), ${premiumColumns.length} premium column names checked.`,
 );
 
-// Public programme grouping has its own strict allowlist and every marker resolves to a public evidence row.
-if (tracked.includes(PROGRAMS_FILE)) { const errors=programmeProblems(JSON.parse(read(PROGRAMS_FILE)),readDatabase().tabs.deployments.rows); if(errors.length) throw new Error(errors.join('\n')); }
