@@ -24,7 +24,7 @@ Commands
                                    Search across categories
   rows <table> [--query text] [--limit n] [--offset n]
                                    Rows of one table (e.g. deployments, hardware, humanoids, software)
-  atlas <software|datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers|manufacturing>
+  atlas <deployment-programs|software|datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers|manufacturing>
                                    A published atlas (public)
   offers [--task id] [--modality m] [--territory CC] [--provider ref] [--model ref] [--query words] [--limit n]
                                    Commercial offers: purchase, rental, RaaS and robot-delivered services (public)
@@ -44,7 +44,7 @@ Options
 
 Fair use: 60 requests a minute and 5,000 a day per key. Help: javier@integrarobot.com`;
 
-const ATLASES = { software: '/data/software/atlas.json', manufacturing: '/data/companies/manufacturing.json', datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json' };
+const ATLASES = { 'deployment-programs': '/data/deployments/programs.json', software: '/data/software/atlas.json', manufacturing: '/data/companies/manufacturing.json', datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json' };
 
 function parse(argv) {
   const positional = [];

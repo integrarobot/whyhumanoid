@@ -57,6 +57,10 @@ Read the same profiles as the Software pages at `https://whyhumanoid-premium.jav
 
 Each profile keeps version scope, requirements, access, licence scope, attributed facts, robot relationships, source locators and review date. The result includes `snapshot`, `total` (all reviewed profiles) and `profiles`. A model family is not a tested robot configuration; demonstrations are not industrial reliability. V-JEPA 2 robot evidence belongs to its action-conditioned 2-AC variant. The legacy Software rows remain the basic directory. Invalid or unavailable profile data returns `atlas_unavailable`. Refresh tools/list or reconnect a client that cached the older schema.
 
+## Deployment programmes
+
+Read the same reviewed programme grouping as the Deployments matrix with `GET /v1/atlases/deployment-programs`, MCP `get_atlas` with `name=deployment-programs`, or CLI `atlas deployment-programs`. Optional filters: `program`, `family`, `phase`. Progress markers reference public evidence record IDs; resolve them with `get_rows` in Deployments for dates, source links and attribution. Marker dates are source publication dates, not assumed operating starts. Programmes may contain an operating site, planned sites and closed earlier generations together; counts overlap and do not estimate market conversion. Full case details and histories keep their subscription permissions.
+
 ## Manufacturing capacity and production
 
 Read the same public source as the company profiles at `https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/manufacturing`, or MCP `get_atlas` with `{"name":"manufacturing"}`. The snapshot has `version`, `exported_at` and `claims`. It is returned in full without query filters or pagination; use `company_id` and `company_path` for exact company matching. CLI: `node whyhumanoid.mjs atlas manufacturing`.
