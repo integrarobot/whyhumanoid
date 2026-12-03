@@ -109,10 +109,10 @@ jobs:
       - name: Headless render of the page; sitemap lastmod policy and JSON-LD (test-seo-metadata)
         working-directory: tools
         run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-history-mobile.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs test-robot-routes.mjs test-robot-hardware.mjs test-anatomy.mjs test-deployment-updates.mjs test-robot-model-explorer.mjs test-seo-metadata.mjs
-      - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
-        run: node tools/verify-planner-physics.mjs --extended
       - name: API tests
         working-directory: server
         run: npm ci && npm test
+      - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
+        run: node tools/verify-planner-physics.mjs --extended
       - name: Agent access with the real clients over HTTP (CLI process, official MCP client; subscriber, visitor, revoked key)
         run: node --no-warnings --test tools/test-agents.mjs
