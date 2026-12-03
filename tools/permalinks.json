@@ -8296,7 +8296,10 @@
     "/software/insaion/",
     "/software/yk-platform/",
     "/software/eprosima-fast-dds/",
-    "/software/bitmetrics-pick-plus/"
+    "/software/bitmetrics-pick-plus/",
+    "/software/helix-02/",
+    "/software/openvla/",
+    "/software/v-jepa-2/"
   ],
   "wiki": [
     "/wiki/",

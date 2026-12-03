@@ -1,17 +1,17 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-03T09:50:53.000Z",
- "directory_snapshot": "2026-12-03T09:50:53.000Z",
+ "snapshot": "2026-12-03T20:24:24.039Z",
+ "directory_snapshot": "2026-12-03T20:24:24.039Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 144,
-  "entries": 141,
-  "classified": 141,
+  "memberships": 147,
+  "entries": 144,
+  "classified": 144,
   "not_classified": 3,
-  "with_task": 107,
+  "with_task": 110,
   "without_task": 34,
   "type_unknown": 53,
-  "profiles": 13
+  "profiles": 16
  },
  "tasks": [
   {
@@ -24,13 +24,13 @@
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 58
+   "count": 61
   },
   {
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 59
+   "count": 62
   },
   {
    "id": "data-collection",
@@ -60,7 +60,7 @@
  "types": [
   {
    "id": "model",
-   "count": 17,
+   "count": 20,
    "label": "Model"
   },
   {
@@ -123,12 +123,12 @@
   {
    "id": "provider-system",
    "label": "Provider-controlled system",
-   "count": 0
+   "count": 1
   },
   {
    "id": "source-code",
    "label": "Source code",
-   "count": 7
+   "count": 9
   },
   {
    "id": "sdk-source-code",
@@ -163,12 +163,12 @@
   {
    "id": "model-weights",
    "label": "Model weights",
-   "count": 3
+   "count": 5
   },
   {
    "id": "gated-dependency",
    "label": "Gated dependency",
-   "count": 1
+   "count": 2
   }
  ],
  "relation_classes": [
@@ -180,12 +180,12 @@
   {
    "id": "hardware",
    "label": "Documented hardware integration",
-   "count": 3
+   "count": 6
   },
   {
    "id": "demo",
    "label": "Provider demonstration on a physical robot",
-   "count": 2
+   "count": 5
   },
   {
    "id": "checkpoint",
@@ -267,6 +267,22 @@
    "count": 1
   },
   {
+   "robot": "Figure 03",
+   "count": 1
+  },
+  {
+   "robot": "Franka Panda",
+   "count": 1
+  },
+  {
+   "robot": "Franka arm (V-JEPA 2-AC)",
+   "count": 1
+  },
+  {
+   "robot": "Google Robot",
+   "count": 1
+  },
+  {
    "robot": "NAO (Aldebaran)",
    "count": 1
   },
@@ -288,6 +304,10 @@
   },
   {
    "robot": "Unitree H1-2",
+   "count": 1
+  },
+  {
+   "robot": "WidowX",
    "count": 1
   }
  ],
@@ -4975,6 +4995,163 @@
    "robots": [],
    "identity": "e143",
    "no_task": false
+  },
+  {
+   "key": "swe_60a9c450983f541f",
+   "list": "software",
+   "name": "Helix 02",
+   "url": "https://www.figure.ai/news/helix-02",
+   "description": "Figure’s full-body VLA combines hierarchical control, simulation-trained motion and tactile sensing. Its published demonstrations describe Figure hardware.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Figure’s full-body VLA combines hierarchical control, simulation-trained motion and tactile sensing. Its published demonstrations describe Figure hardware.",
+    "reason": "The named release documents robot learning or control; scope and evidence are retained in the reviewed profile."
+   },
+   "classified_at": "2026-12-03",
+   "profile": "helix-02",
+   "profile_type": "model",
+   "profile_task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [
+    {
+     "robot": "Figure 03",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "classes": [
+      "hardware",
+      "demo"
+     ]
+    }
+   ],
+   "identity": "e144",
+   "no_task": false
+  },
+  {
+   "key": "swe_5e65f67b2174f58d",
+   "list": "software",
+   "name": "OpenVLA",
+   "url": "https://openvla.github.io/",
+   "description": "A released vision-language-action model for robot manipulation, predicting tokenized actions from visual observations and language.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A released vision-language-action model for robot manipulation, predicting tokenized actions from visual observations and language.",
+    "reason": "The named release documents robot learning or control; scope and evidence are retained in the reviewed profile."
+   },
+   "classified_at": "2026-12-03",
+   "profile": "openvla",
+   "profile_type": "model",
+   "profile_task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "access_tags": [
+    "source-code",
+    "model-weights",
+    "gated-dependency"
+   ],
+   "robots": [
+    {
+     "robot": "WidowX",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "classes": [
+      "hardware",
+      "demo"
+     ]
+    },
+    {
+     "robot": "Google Robot",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "classes": [
+      "hardware",
+      "demo"
+     ]
+    },
+    {
+     "robot": "Franka Panda",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "classes": [
+      "hardware",
+      "demo"
+     ]
+    }
+   ],
+   "identity": "e145",
+   "no_task": false
+  },
+  {
+   "key": "swe_8a1ff1502c9b9f3e",
+   "list": "software",
+   "name": "V-JEPA 2",
+   "url": "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/",
+   "description": "A video-trained latent world model; its action-conditioned V-JEPA 2-AC variant plans robot manipulation from image goals.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A video-trained latent world model; its action-conditioned V-JEPA 2-AC variant plans robot manipulation from image goals.",
+    "reason": "The named release documents robot learning or control; scope and evidence are retained in the reviewed profile."
+   },
+   "classified_at": "2026-12-03",
+   "profile": "v-jepa-2",
+   "profile_type": "model",
+   "profile_task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "access_tags": [
+    "source-code",
+    "model-weights"
+   ],
+   "robots": [
+    {
+     "robot": "Franka arm (V-JEPA 2-AC)",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "classes": [
+      "hardware",
+      "demo"
+     ]
+    }
+   ],
+   "identity": "e146",
+   "no_task": false
   }
  ],
  "profiles": [
@@ -5252,6 +5429,124 @@
      "data-collection",
      "fleet-operations",
      "development"
+    ]
+   }
+  },
+  {
+   "id": "helix-02",
+   "name": "Helix 02",
+   "provider": "Figure AI",
+   "version_scope": "Helix 02, announced 27 January 2026, on Figure hardware including Figure 03. Excludes later Helix releases.",
+   "summary": "Figure’s full-body VLA combines hierarchical control, simulation-trained motion and tactile sensing. Its published demonstrations describe Figure hardware.",
+   "resource_type_label": "Vision-language-action model",
+   "filter_type": "model",
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "helix02-release"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "System 2 interprets goals, System 1 produces joint targets and System 0 handles whole-body coordination.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "helix02-release"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Studying integrated locomotion and manipulation; access and transfer to another robot require separate confirmation.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "helix02-release"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Figure describes vision, proprioception, palm cameras and tactile sensing. Requirements for third-party hardware are not established here.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "helix02-release"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Provider-controlled system. The reviewed announcement gives no downloadable model or general developer-access instructions.",
+      "kind": "not-verified",
+      "source_ids": [
+       "helix02-release"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "No general-use software or weights licence was identified in the reviewed announcement.",
+      "kind": "not-verified",
+      "source_ids": [
+       "helix02-release"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Figure presents a four-minute dishwasher sequence and small-object manipulation demonstrations on its hardware.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "helix02-release"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The announcement does not establish repeated-trial reliability, shift-long performance or compatibility with other manufacturers.",
+      "kind": "not-verified",
+      "source_ids": [
+       "helix02-release"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [
+    {
+     "robot": "Figure 03",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "evidence": "Figure links palm cameras and tactile dexterity demonstrations to Figure 03; this does not establish compatibility with other robots.",
+     "source_ids": [
+      "helix02-release"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "helix02-release",
+     "url": "https://www.figure.ai/news/helix-02",
+     "title": "Figure: Introducing Helix 02: Full-Body Autonomy",
+     "accessed": "2026-12-03",
+     "locator": "27 January 2026; System 0, System 1 and dexterity demonstrations"
+    }
+   ],
+   "enrichment_id": "swe_60a9c450983f541f",
+   "reviewed_at": "2026-12-03",
+   "catalogue": {
+    "list": "software",
+    "name": "Helix 02",
+    "url": "https://www.figure.ai/news/helix-02",
+    "description": "Figure’s full-body VLA combines hierarchical control, simulation-trained motion and tactile sensing. Its published demonstrations describe Figure hardware.",
+    "group": "Software for Unitree",
+    "resource_type": "model",
+    "task_ids": [
+     "robot-learning",
+     "motion-control"
     ]
    }
   },
@@ -6014,6 +6309,158 @@
    }
   },
   {
+   "id": "openvla",
+   "name": "OpenVLA",
+   "provider": "OpenVLA collaboration",
+   "version_scope": "Original OpenVLA 7B / openvla-7b, paper arXiv:2406.09246v3 (5 September 2024). OpenVLA-OFT and later variants are outside this profile.",
+   "summary": "A released vision-language-action model for robot manipulation, predicting tokenized actions from visual observations and language.",
+   "resource_type_label": "Vision-language-action model",
+   "filter_type": "model",
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "openvla-project"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code",
+    "model-weights",
+    "gated-dependency"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "A 7B VLA trained with 970,000 robot demonstrations predicts discrete action tokens, decoded into robot commands.",
+      "kind": "documented",
+      "source_ids": [
+       "openvla-project",
+       "openvla-paper"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research teams adapting manipulation policies to a defined robot and task, with demonstrations and an evaluation protocol.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "openvla-code"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Requires robot-specific observation and action integration. Fine-tuning instructions cover demonstrations, preprocessing and action normalization.",
+      "kind": "documented",
+      "source_ids": [
+       "openvla-code"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Training and inference code and pretrained checkpoints are published; LoRA and full fine-tuning workflows are documented.",
+      "kind": "documented",
+      "source_ids": [
+       "openvla-code"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Source code is MIT. The repository warns that pretrained models inherit Llama 2 Community License terms; check model and data terms separately.",
+      "kind": "documented",
+      "source_ids": [
+       "openvla-code"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The project evaluates pretrained policies on WidowX and Google Robot; Franka Panda examples use fine-tuned policies.",
+      "kind": "research-demo",
+      "source_ids": [
+       "openvla-project"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Results depend on embodiment and adaptation. These experiments do not establish full-body humanoid control or industrial deployment reliability.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "openvla-project",
+       "openvla-paper"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [
+    {
+     "robot": "WidowX",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "evidence": "The original project reports pretrained-policy rollouts on its Bridge V2 WidowX setup.",
+     "source_ids": [
+      "openvla-project"
+     ]
+    },
+    {
+     "robot": "Google Robot",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "evidence": "The project reports pretrained-policy evaluations on its Google Robot setup.",
+     "source_ids": [
+      "openvla-project"
+     ]
+    },
+    {
+     "robot": "Franka Panda",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "evidence": "The project explicitly labels Franka Panda demonstrations as fine-tuned policies, not the unadapted base checkpoint.",
+     "source_ids": [
+      "openvla-project"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "openvla-project",
+     "url": "https://openvla.github.io/",
+     "title": "OpenVLA project",
+     "accessed": "2026-12-03",
+     "locator": "The OpenVLA Model; Direct Evaluations; Data-Efficient Adaptation"
+    },
+    {
+     "id": "openvla-code",
+     "url": "https://github.com/openvla/openvla",
+     "title": "OpenVLA official repository",
+     "accessed": "2026-12-03",
+     "locator": "Getting Started; Fine-Tuning; Explicit Notes on Model Licensing & Commercial Use"
+    },
+    {
+     "id": "openvla-paper",
+     "url": "https://arxiv.org/abs/2406.09246v3",
+     "title": "OpenVLA paper, version 3",
+     "accessed": "2026-12-03",
+     "locator": "Abstract and experiments; 5 September 2024"
+    }
+   ],
+   "enrichment_id": "swe_5e65f67b2174f58d",
+   "reviewed_at": "2026-12-03",
+   "catalogue": {
+    "list": "software",
+    "name": "OpenVLA",
+    "url": "https://openvla.github.io/",
+    "description": "A released vision-language-action model for robot manipulation, predicting tokenized actions from visual observations and language.",
+    "group": "Software for Unitree",
+    "resource_type": "model",
+    "task_ids": [
+     "robot-learning",
+     "motion-control"
+    ]
+   }
+  },
+  {
    "id": "bitmetrics-pick-plus",
    "name": "Pick[+] (BitMetrics)",
    "provider": "BitMetrics",
@@ -6581,6 +7028,141 @@
     "resource_type": "framework",
     "task_ids": [
      "development"
+    ]
+   }
+  },
+  {
+   "id": "v-jepa-2",
+   "name": "V-JEPA 2",
+   "provider": "Meta FAIR",
+   "version_scope": "V-JEPA 2 and its V-JEPA 2-AC action-conditioned variant, paper arXiv:2506.09985v1 (11 June 2025). Excludes V-JEPA 2.1.",
+   "summary": "A video-trained latent world model; its action-conditioned V-JEPA 2-AC variant plans robot manipulation from image goals.",
+   "resource_type_label": "Latent world model and action-conditioned variant",
+   "filter_type": "model",
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "vjepa2-paper"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code",
+    "model-weights"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Predicts future latent representations rather than video pixels. Robot planning uses the action-conditioned V-JEPA 2-AC variant.",
+      "kind": "documented",
+      "source_ids": [
+       "vjepa2-release",
+       "vjepa2-paper"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research into predictive representations and image-goal planning, with a separately integrated robot controller.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "vjepa2-paper"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "The robot experiment uses RGB observations and image goals. The repository documents Python setup, checkpoints and CUDA-oriented examples.",
+      "kind": "documented",
+      "source_ids": [
+       "vjepa2-code"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Code and model downloads include an action-conditioned checkpoint. A generic video encoder alone is not the robot-planning system.",
+      "kind": "documented",
+      "source_ids": [
+       "vjepa2-code"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The repository states MIT for most code and Apache-2.0 for specified files. Check terms for each downloaded artifact separately.",
+      "kind": "documented",
+      "source_ids": [
+       "vjepa2-code"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The paper reports V-JEPA 2-AC pick-and-place on Franka arms in two labs after post-training with under 62 hours of DROID data.",
+      "kind": "research-demo",
+      "source_ids": [
+       "vjepa2-paper"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "These controlled arm experiments do not establish humanoid compatibility, contact-rich industrial reliability or sustained operation. Longer sequences require visual subgoals.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "vjepa2-paper",
+       "vjepa2-release"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [
+    {
+     "robot": "Franka arm (V-JEPA 2-AC)",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "evidence": "The paper reports image-goal planning on Franka arms in two labs; this relation applies to V-JEPA 2-AC, not every video checkpoint.",
+     "source_ids": [
+      "vjepa2-paper"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "vjepa2-paper",
+     "url": "https://arxiv.org/abs/2506.09985v1",
+     "title": "V-JEPA 2 research paper",
+     "accessed": "2026-12-03",
+     "locator": "Abstract; action-conditioned post-training and Franka experiments"
+    },
+    {
+     "id": "vjepa2-release",
+     "url": "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/",
+     "title": "Meta: Introducing V-JEPA 2",
+     "accessed": "2026-12-03",
+     "locator": "11 June 2025; two-stage training, planning and visual subgoals"
+    },
+    {
+     "id": "vjepa2-code",
+     "url": "https://github.com/facebookresearch/vjepa2",
+     "title": "V-JEPA 2 official repository",
+     "accessed": "2026-12-03",
+     "locator": "V-JEPA 2-AC Post-training; Models; Setup; License"
+    }
+   ],
+   "enrichment_id": "swe_8a1ff1502c9b9f3e",
+   "reviewed_at": "2026-12-03",
+   "catalogue": {
+    "list": "software",
+    "name": "V-JEPA 2",
+    "url": "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/",
+    "description": "A video-trained latent world model; its action-conditioned V-JEPA 2-AC variant plans robot manipulation from image goals.",
+    "group": "Software for Unitree",
+    "resource_type": "model",
+    "task_ids": [
+     "robot-learning",
+     "motion-control"
     ]
    }
   },
