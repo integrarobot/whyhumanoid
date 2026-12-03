@@ -23,8 +23,6 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 [Company profile](https://whyhumanoid.com/companies/astribot/)
 
-- [Website](<https://astribot.com/>)
-
 ## Sources and checks
 
 - **Last checked**: 2026-12-03

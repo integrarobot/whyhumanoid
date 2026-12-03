@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "source_digest": "8a1a9d6cb3f9928c4e202139b6c6f17b174b7aa1e1ca5905443f72f66a79c9e2",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-03",
+    "edition_id": "wh-daily-2026-12-03",
+    "subject": "Motion1 starts a humanoid pilot at deSter, and Stretch passes 50 million boxes",
+    "preheader": "What Motion1's monthly fee covers, how a Unitree G1 did in a laundry test, and why Enchanted Tools is seeking a buyer.",
+    "review": {
+      "reviewed_at": "2026-12-03T13:15:14+01:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Thursday's briefing covers a factory pilot, physical and simulated robotics tests, and company updates. This selection includes announcements and research from earlier days.",
+    "glance": [
+      "Deployments: Motion1 starts training a humanoid at deSter; its RaaS offer bundles leasing, software, insurance and maintenance.",
+      "Research: a physical G1 completes 12 of 25 laundry trials, while SwapBot-Wild tests touch-sensing utensils.",
+      "Deals: Mirokaï maker Enchanted Tools sets December 11 as the deadline for acquisition bids."
+    ],
+    "lead": {
+      "id": "daily-2026-12-03-01",
+      "title": "Motion1 starts training an AGIBOT G2 at deSter",
+      "summary": "In its November 30 post, Belgian integrator Motion1 said it brought an AGIBOT G2 to a fork manufacturing line at deSter to start training it. The public evidence describes a pilot; regular production use remains unconfirmed. Motion1 also advertises a robots-as-a-service offer covering task assessment, robot selection, training, integration and fleet operations. One monthly fee bundles the robot lease, software, insurance and maintenance.",
+      "sources": [
+        "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+        "https://motion.one/en",
+        "https://whyhumanoid.com/deployments/agibot-g2-dester-motion1-2026/"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-03-02",
+        "title": "NVIDIA names three companies exploring GR00T 2",
+        "summary": "NVIDIA says Nexuni is testing the model for laundry handling, Foxconn is applying it to automation in server manufacturing, and Siemens is evaluating it for industrial tasks. Its December 1 announcement names the applications without reporting their operating results.",
+        "sources": [
+          "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-03-03",
+        "title": "A Unitree G1 completes 12 of 25 laundry trials",
+        "summary": "RoboColosseum's December 2 update reports a test of six models on a physical G1. On the fine-tune track, Unitree's UnifoLM-WLA-1.0 completed all five steps of loading a washing machine in 12 of 25 attempts. The other five models recorded zero full completions across 125 attempts on that task.",
+        "sources": [
+          "https://x.com/RoboColosseum/status/2128146964617609725",
+          "https://robocolosseum.ai/leaderboard?robot=g1&track=fine-tuning"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-03-04",
+        "title": "SwapBot-Wild puts touch-sensing utensils to work",
+        "summary": "University of Washington researchers recorded human demonstrations with sensorized utensils, then used the same tools on a robot. Their method succeeded in 100 of 120 attempts across three tasks, including picking up vegetables and flipping meat. A comparison model that also received vision and touch inputs succeeded in 40 of 120 attempts.",
+        "sources": [
+          "https://personalrobotics.cs.washington.edu/SwapBot-Wild/",
+          "https://arxiv.org/html/2612.00125v1"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-03-05",
+        "title": "InSync trains the planner to respond to what the robot did",
+        "summary": "The researchers used reinforcement learning to teach a planner to adjust its instructions based on what the robot had actually done. In the 120-task RoboLab-120 simulation, with three trials per task, success rose from 13.9% to 30.3% with the same π0.5 motion controller. The team also shows demonstrations on a physical two-arm robot.",
+        "sources": [
+          "https://insync-robotics.github.io/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-03-06",
+        "title": "Changhong presents a humanoid concept for the home",
+        "summary": "According to Changhong, Honghu stands 1.74 meters tall and weighs 56 kilograms. The bipedal concept is intended for household and everyday services. The company says it uses a semi-solid battery developed in-house and can run AI models onboard without an internet connection.",
+        "sources": [
+          "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+          "https://x.com/CyberRobooo/status/2128162524965355680"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-03-07",
+        "title": "A closer look at Unsupervized's CoPAEI humanoid",
+        "summary": "A December 2 launch film shows the 1.8-meter modular humanoid Unsupervized announced in October. The company says its joints capture torque, friction and contact data for training. Its early-access program plans to offer two robots per institution to up to ten institutions.",
+        "sources": [
+          "https://unsupervized.com/blog/introducing-copaei",
+          "https://x.com/roboindexio/status/2128208013974794335"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-03-08",
+        "title": "Viscous Robotics develops a two-arm underwater work vehicle",
+        "summary": "Viscous Robotics is developing a two-arm underwater work vehicle. Its site describes a surface pilot operating a leader arm, with each job recorded as training data. The ship-hull and pipe-work examples are labelled concept animations.",
+        "sources": [
+          "https://viscousrobotics.com/",
+          "https://x.com/gavin_phChan/status/2127534538914140297"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-03-09",
+        "title": "McKinsey estimates the value of deployment and field operations",
+        "summary": "In its November 20 analysis, McKinsey puts deployment and field operations together at about 35% of value at the midpoint of its 2035 physical AI scenario. The firm says that, in its experience with large transformations, every dollar spent on a robot requires five more for safety and infrastructure. It gives no sample details for that ratio.",
+        "sources": [
+          "https://www.mckinsey.com/industries/industrials/our-insights/physical-ai-is-breaking-out-of-the-box"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-03-10",
+        "title": "OakDeer's RoboCook concept resurfaces",
+        "summary": "The mobile robotic kitchen concept, introduced at the World Robot Conference in August, combines storage for prepared ingredients, cooking, serving and cleaning. A video circulated this week without identifying a restaurant operating this system.",
+        "sources": [
+          "https://flygood.top/zh/products/robocook/",
+          "https://x.com/ctorobotics/status/2128103627055116507"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-03-11",
+        "title": "Enchanted Tools seeks a buyer in court-supervised liquidation",
+        "summary": "The maker of Mirokaï says it entered court-supervised liquidation after failing to close the funding round it needed. The company expects to continue operating until mid-December and set December 11 as the deadline for acquisition bids.",
+        "sources": [
+          "https://www.linkedin.com/posts/enchantedtools_enchanted-tools-est-plac%C3%A9e-en-liquidation-activity-7533905573927391232-07ls"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-03-12",
+        "title": "Boston Dynamics says Stretch has unloaded more than 50 million boxes",
+        "summary": "In its December 2 announcement, Boston Dynamics said Stretch had unloaded more than 50 million boxes across its commercial fleet, with about 800,000 cases unloaded per week. The company also reports more than 100,000 hours in commercial service and 485,000 metric tons of freight moved across the fleet.",
+        "sources": [
+          "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/",
+          "https://bostondynamics.com/blog/50-million-boxes-unloaded-and-counting/",
+          "https://www.youtube.com/watch?v=N91GvDYCJqo"
+        ],
+        "topic": "deployments"
+      }
+    ]
+  }
+}

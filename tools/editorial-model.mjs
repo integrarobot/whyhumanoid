@@ -12,6 +12,7 @@
 // Only editions whose translation is marked reviewed, and whose original (if archived) has not changed since, are
 // rendered. Originals are never shown on the site; readers get the canonical source URL instead.
 // Contract and procedure: ops/editorial/README.md.
+import { readDailyWeb, dailyNewsGroup } from './daily-web-model.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { SUPPORT_EMAIL } from '../server/src/support.js';
@@ -290,9 +291,11 @@ export function readStore(root, dir = EDITORIAL_DIR) {
   const editions = new Map(listJson(root, `${dir}/editions`).map((f) => [f.replace(/\.json$/, ''), readJson(root, `${dir}/editions/${f}`)]));
   const originals = new Map(listJson(root, `${dir}/originals`).map((f) => [f.replace(/\.json$/, ''), readJson(root, `${dir}/originals/${f}`)]));
   const roundups = new Map(listJson(root, `${dir}/roundups`).map((f) => [f.replace(/\.json$/, ''), readJson(root, `${dir}/roundups/${f}`)]));
+  const daily = readDailyWeb(root, `${dir}/daily`);
+  for (const record of daily) { const g = dailyNewsGroup(record); if (roundups.has(g.id)) throw new Error(`Duplicate daily group ${g.id}`); roundups.set(g.id, g); }
   const state = existsSync(new URL(`${dir}/state.json`, root)) ? readJson(root, `${dir}/state.json`) : null;
   const headlines = existsSync(new URL(`${dir}/${HEADLINES_FILE}`, root)) ? readJson(root, `${dir}/${HEADLINES_FILE}`) : null;
-  return { config, inventory, editions, originals, roundups, state, headlines };
+  return { config, inventory, editions, originals, roundups, state, headlines, daily };
 }
 
 function roundupProblems(id, roundup, years, today) {

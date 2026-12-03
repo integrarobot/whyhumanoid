@@ -8,6 +8,8 @@
 // Raw HTML is refused by validation before it gets here; anything else that slips through is shown as text.
 // Images are never shown (Javier, 27 Nov 2026): no picture, alt text, caption or fallback link. The store keeps them.
 import { BARE_URL, findLinks, isLive, itemCorrection, linkTarget, madridToday, newsItemText, readyEditions, readyNewsGroups, reviewedHeadline, trimUrl, yearsOf } from './editorial-model.mjs';
+import { dailyPath } from './daily-web-model.mjs';
+import { renderDailyWeb } from './daily-web-view.mjs';
 import { SITE_URL, jsonLdScript, organization, organizationRef, websiteRef } from './structured-data.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -128,7 +130,7 @@ function editionCards(editions) {
 function itemGroups(editions) {
   return byMonth(editions.filter((e) => e.items.length), (e) => e.published_on).map(([ym, list]) => `<section class="ed-month" data-ed-group><h3 id="m-${ym}">${esc(monthLabel(ym))}</h3>
 ${list.map((e) => `<div class="ed-edition"${e.publication ? ` id="${esc(e.id)}"` : ''} data-ed-group><p class="meta">${e.publication
-    ? `${esc(e.title)} · ${esc(e.publication)} · ${esc(longDate(e.published_on))}`
+    ? `${/^roundup-\d{4}-\d{2}-\d{2}-why-humanoid-daily$/.test(e.id) ? `<a href="/news/daily/${e.published_on}/">${esc(e.title)}</a>` : esc(e.title)} · ${esc(e.publication)} · ${esc(longDate(e.published_on))}`
     : `From the Blog article <a href="${editionPath(e.id)}">${esc(e.title)}</a>, first published in Spanish on ${esc(longDate(e.published_on))}`}</p>
 ${e.items.map((it) => newsEntry(it, e)).join('\n')}</div>`).join('\n')}</section>`).join('\n');
 }
@@ -210,7 +212,7 @@ export function editorialPages(store, { page, crumbs, assetVersion, redirect = n
     const isNews = section === 'news';
     const groups = isNews ? news : editions;
     const list = year ? groups.filter((e) => e.published_on.startsWith(String(year))) : groups;
-    const shown = isNews ? list.filter((e) => e.items.length) : list;
+    const shown = isNews ? list.filter((e) => e.items.length && (year || e.id !== newsTop?.omitGroupId)) : list;
     const title = isNews ? 'Robotics and physical AI news' : 'Blog';
     const top = isNews && !year ? newsTop : null;
     const body = `${year ? crumbs([[`/${section}/`, isNews ? 'News' : 'Blog'], [null, String(year)]]) : ''}<p class="kicker">${isNews ? 'News' : 'Blog'}</p>
@@ -240,6 +242,14 @@ ${renderMarkdown(e.body_markdown)}
 </div>
 </article>`;
     files.set(`blog/${e.id}/index.html`, page({ title: `${e.title} · Blog · Why Humanoid?`, description: excerpt(e.subtitle || e.body_markdown, 155) || BLOG_LEDE, path: editionPath(e.id), body, type: 'article', noindex, head: `${head()}${jsonLdScript(blogPostingLd(e, headline))}\n` }));
+  }
+
+  for (const record of store.daily ?? []) {
+    const e = record.edition;
+    if (e.date > today) continue;
+    files.set(`${dailyPath(e.date).slice(1)}index.html`, page({ title: `${e.subject} · ${longDate(e.date)} · Why Humanoid? Daily`, description: e.preheader,
+      path: dailyPath(e.date), body: `${crumbs([['/news/', 'News'], [null, longDate(e.date)]])}<h1>Why Humanoid? Daily · ${longDate(e.date)}</h1>${renderDailyWeb(record)}`, noindex,
+      head: `<link rel="stylesheet" href="/assets/daily-preview.css?v=${assetVersion('assets/daily-preview.css')}">\n` }));
   }
 
   for (const it of items) {
@@ -279,5 +289,5 @@ export function editorialUrls(store, { today = madridToday() } = {}) {
   if (!isLive(store.config, today)) return [];
   const years = yearsOf(store.config);
   const editions = readyEditions(store);
-  return ['/blog/', '/news/', ...years.flatMap((y) => [yearPath('blog', y), yearPath('news', y)]), ...editions.map((e) => editionPath(e.id)), ...readyNewsGroups(store, editions, today).flatMap((e) => e.items.map(itemPath))];
+  return ['/blog/', '/news/', ...years.flatMap((y) => [yearPath('blog', y), yearPath('news', y)]), ...editions.map((e) => editionPath(e.id)), ...readyNewsGroups(store, editions, today).flatMap((e) => e.items.map(itemPath)), ...(store.daily ?? []).filter((r) => r.edition.date <= today).map((r) => `/news/daily/${r.edition.date}/`)];
 }

@@ -23,8 +23,6 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 [Company profile](https://whyhumanoid.com/companies/ubtech/)
 
-- [Website](<https://www.ubtrobot.com/>)
-
 ## Public deployment cases
 
 - [Fuao Wei Taike (as supplied) and Fuao Weitaike (富奥威泰克; transliteration)](https://whyhumanoid.com/deployments/ubtech-cruzr-y1-fuao-reported/)

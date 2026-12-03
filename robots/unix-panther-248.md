@@ -23,8 +23,6 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 [Company profile](https://whyhumanoid.com/companies/unix/)
 
-- [Website](<https://www.unix-group.ai/>)
-
 ## Sources and checks
 
 - **Last checked**: 2026-12-03

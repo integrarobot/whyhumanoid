@@ -13,10 +13,12 @@ import { JSDOM } from 'jsdom';
 import { SITE, buildPages, crumbs, pageLastmods, sitemapUrls } from './build-pages.mjs';
 import { readWikiModel, articlePath, WIKI_BASE } from './wiki-model.mjs';
 import { blogPostingLd, longDate, newsArticleLd } from './editorial-view.mjs';
+import { readStore } from './editorial-model.mjs';
 import { FOUNDER_NAME, ORG_ID, ORG_NAME, ORG_URL, TERMS_UPDATED, WEBSITE_ID, breadcrumbList, isW3cDate, jsonLdScript, jsonLdText, visibleCrumbs } from './structured-data.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
+const publishedRoundups = readStore(root).roundups;
 const { files, model } = buildPages();
 // Every HTML page of the site: the generated pages (as built, which build-pages --check proves equal to the files) and
 // the home page (tools/build-site.mjs).
@@ -217,7 +219,10 @@ test('articles: headline is the visible H1, url the canonical, English, publishe
     } else {
       assert.equal(link, undefined, `${p.path}: a roundup page links no original edition`);
       assert.equal(a.author['@id'], ORG_ID, `${p.path}: the publication named on the page`);
-      assert.ok(text(p).includes(` · ${ORG_NAME} · ${longDate(a.datePublished)}`), `${p.path}: the roundup states publication and date`);
+      const group = publishedRoundups.get(p.path.split('/')[2]);
+      assert.ok(group, `${p.path}: a reviewed publication group`);
+      assert.equal(a.datePublished, group.published_on, `${p.path}: recorded publication date`);
+      assert.ok(text(p).includes(`${group.title} · ${group.publication} · ${longDate(a.datePublished)}`), `${p.path}: the roundup states its actual title, publication and date`);
     }
   }
   for (const p of wiki) {

@@ -58,6 +58,8 @@ import { wikiPages } from './wiki-view.mjs';
 import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
 import { isLive as editorialLive, readStore as readEditorialStore } from './editorial-model.mjs';
 import { readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
+import { dailyGroupId } from './daily-web-model.mjs';
+import { renderDailyWeb } from './daily-web-view.mjs';
 import { CHECK_INBOX_PATH, CONFIRM_PATH, checkInboxBody, confirmBody, renderDailySignup } from './daily-signup-view.mjs';
 import { companyNews, newsCompanyProblems, newsInventory, readNewsCompanies } from './news-companies-model.mjs';
 import { companyNewsJump, directoryNewsCells, relatedCompaniesHtml, renderCompanyNews } from './news-companies-view.mjs';
@@ -1759,7 +1761,11 @@ export function buildPages(registry = readRegistry()) {
   // The signup has its own stylesheet (assets/daily-signup.css), shared with the home page hero (tools/build-site.mjs).
   const dailyCss = `<link rel="stylesheet" href="/assets/daily-signup.css?v=${assetVersion('assets/daily-signup.css')}">\n`;
   const previewCss = `<link rel="stylesheet" href="/assets/daily-preview.css?v=${assetVersion('assets/daily-preview.css')}">\n`;
-  const newsTop = { html: `${renderDailySignup()}\n${renderDailyPreview(readDailyPreview(root))}`, head: `${previewCss}${dailyCss}<script src="/assets/daily-signup.js?v=${assetVersion('assets/daily-signup.js')}" defer></script>\n` };
+  const daily = editorialStore.daily ?? [];
+  const latestDaily = daily[0];
+  const newsTop = { omitGroupId: latestDaily ? dailyGroupId(latestDaily.edition.date) : null,
+    html: latestDaily ? `${renderDailyWeb(latestDaily, { latest: true })}\n${renderDailySignup()}\n<h2 class="dp-archive" id="news-archive">News archive</h2>` : `${renderDailySignup()}\n${renderDailyPreview(readDailyPreview(root))}`,
+    head: `${previewCss}${dailyCss}<script src="/assets/daily-signup.js?v=${assetVersion('assets/daily-signup.js')}" defer></script>\n` };
   for (const [f, html] of editorialPages(editorialStore, { page, crumbs, assetVersion, redirect: redirectPage, newsTop, relatedCompanies: (id) => relatedCompaniesHtml(model.news.byItem.get(id)) })) files.set(f, html);
   files.set(`${CHECK_INBOX_PATH.slice(1)}index.html`, page({ title: 'Check your inbox · Why Humanoid? Daily', description: 'Confirm your Why Humanoid? Daily subscription with the link we have emailed you.', path: CHECK_INBOX_PATH, noindex: true, head: dailyCss,
     body: `${crumbs([['/news/', 'News'], [null, 'Check your inbox']])}\n${checkInboxBody()}` }));

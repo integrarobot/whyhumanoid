@@ -72,13 +72,13 @@ test('live sections: Blog and News pages are indexable, in the sitemap and linke
   const pages = [...built.keys()].filter((f) => !f.startsWith('newsletter/')).sort();
   const years = yearsOf(store.config);
   const sectionPaths = ['/blog/', '/news/', ...years.flatMap((y) => [`/blog/${y}/`, `/news/${y}/`])];
-  assert.equal(pages.length, sectionPaths.length + ready.length + items, 'index and year pages, one page per article and per news item');
+  assert.equal(pages.length, sectionPaths.length + ready.length + items + (store.daily ?? []).length, 'index and year pages, one page per article and per news item');
   for (const f of pages) assert.doesNotMatch(built.get(f), /noindex/, `${f} is indexable once live`);
   if (!ready.length) for (const f of pages) assert.match(built.get(f), /are published here yet\. They appear once their English text has been reviewed\./, `${f}: honest while no edition is ready`);
   assert.match(built.get('blog/index.html'), /<h1>Blog<\/h1>/);
   assert.equal([...built.keys()].filter((f) => f.startsWith('newsletter/')).length, 1 + years.length + ready.length, 'one alias per Blog address');
   assert.deepEqual(editorialUrls(store, { today }).slice(0, sectionPaths.length), sectionPaths);
-  assert.equal(editorialUrls(store, { today }).length, sectionPaths.length + ready.length + items);
+  assert.equal(editorialUrls(store, { today }).length, sectionPaths.length + ready.length + items + (store.daily ?? []).length);
   assert.deepEqual(editorialUrls(store, { today: '2026-11-26' }), [], 'nothing before the embargo date');
   const sitemap = read('sitemap.xml');
   for (const u of sectionPaths) assert.ok(sitemap.includes(`<loc>https://whyhumanoid.com${u}</loc>`), `${u} in the sitemap`);
