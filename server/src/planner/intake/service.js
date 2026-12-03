@@ -127,10 +127,17 @@ export async function appendMedia(db,config,account,caseId,body,now){
 }
 const hashBytes=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function mediaBytes(db,m){
-  const chunks=(await db.prepare('SELECT seq,data FROM planner_media_chunks WHERE media_id=? ORDER BY seq').bind(m.id).all()).results;
-  if(chunks.length!==Math.ceil(m.bytes/INTAKE_LIMITS.chunkBytes)||chunks.some((c,i)=>c.seq!==i)) fail('upload_incomplete',409);
+  const count=Math.ceil(m.bytes/INTAKE_LIMITS.chunkBytes);
+  const total=await db.prepare('SELECT COUNT(*) AS n,COALESCE(SUM(length(data)),0) AS bytes FROM planner_media_chunks WHERE media_id=?').bind(m.id).first();
+  if(total.n!==count||total.bytes!==m.bytes)fail('upload_incomplete',409);
   const bytes=new Uint8Array(m.bytes);let offset=0;
-  for(const c of chunks){const b=new Uint8Array(c.data);if(offset+b.length>bytes.length)fail('invalid_media',422);bytes.set(b,offset);offset+=b.length;}
+  // Bound each D1 result to 1 MiB of binary rather than retaining every chunk result beside
+  // a large video's final buffer.
+  for(let start=0;start<count;start+=32){
+    const chunks=(await db.prepare('SELECT seq,data FROM planner_media_chunks WHERE media_id=? AND seq>=? AND seq<? ORDER BY seq').bind(m.id,start,start+32).all()).results;
+    if(chunks.length!==Math.min(32,count-start)||chunks.some((c,i)=>c.seq!==start+i))fail('upload_incomplete',409);
+    for(const c of chunks){const b=new Uint8Array(c.data),expected=Math.min(INTAKE_LIMITS.chunkBytes,m.bytes-offset);if(b.length!==expected)fail('invalid_media',422);bytes.set(b,offset);offset+=b.length;}
+  }
   if(offset!==m.bytes)fail('upload_incomplete',409);
   return bytes;
 }
