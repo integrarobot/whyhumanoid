@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-03",
+  "status": "completed",
+  "scope": "Full active master reconciliation; scoped publication and backend catch-up",
+  "source": {
+    "visible_tabs_inventoried": 40,
+    "hidden_archive_tabs_excluded": 4,
+    "last_modified_utc": "2026-12-03T14:25:25.964Z",
+    "native_cells_corrected": 4,
+    "neighbour_cells_preserved": 31
+  },
+  "integrators": {
+    "pr": 504,
+    "merge_sha": "00c5485cda203d27c769f99355ad98fd05c7dd19",
+    "ci_run": 47125590490,
+    "pages_run": 47127839451,
+    "import_run": 47129770458,
+    "providers": 61,
+    "fields_compared": 1586,
+    "differences": 0,
+    "substantive_provider_fields_updated": 14,
+    "linked_project_dossiers": 22,
+    "unique_projects": 30,
+    "production_browser_checks": 227
+  },
+  "benchmarks": {
+    "import_run": 47131206556,
+    "benchmark_id": "bm-robocolosseum",
+    "added_results": 60,
+    "prior_results_identical": 108,
+    "selected_total": 168,
+    "all_results_total": 2717,
+    "fields_compared": 4368,
+    "differences": 0
+  },
+  "directory": {
+    "import_run": 47134807338,
+    "reviewed_main_sha": "7960b3bd6fb8ab12ed103465d744fabcf71ab123",
+    "scope": "newsletter-catalogue",
+    "explicit_user_approval": true,
+    "new_names": [
+      "TrebezIA",
+      "Kivnon",
+      "Mecalux"
+    ],
+    "total": 561,
+    "prior_rows_including_ids_identical": 558,
+    "fields_compared": 5610,
+    "differences": 0,
+    "search_hits_verified": 3,
+    "rows_reordered": 410,
+    "humanoids_serialized_changes": 20,
+    "humanoids_public_rows": 218,
+    "humanoids_fields_compared": 6976,
+    "remaining_public_difference": "One GOOGLEFINANCE valuation; native formula confirmed",
+    "software_changed": 0,
+    "deployments_changed": 0,
+    "entities_changed": 0,
+    "evidence_links_changed": 0,
+    "removed": 0,
+    "estimated_rows_written": 6832,
+    "snapshot": "2026-12-03T15:08:16.000Z"
+  },
+  "protected": {
+    "components_excluded_from_import": true,
+    "components_after": 77,
+    "prior_component_rows_identical": true,
+    "px6ax_preserved": true,
+    "restricted_values_guard_count": 2323
+  },
+  "limitations": [
+    "Native visual inspection and existing Claude UI contact unavailable after automatic approval review denial; no Claude UI actions executed. Native cell metadata and isolated production browser checks used.",
+    "Twelve pre-existing unresolved-maker warnings retained; no new model association inferred.",
+    "GOOGLEFINANCE valuations may change between source export and import."
+  ],
+  "pending_content": [],
+  "evidence_location": "Canonical private project outputs/master-sync-2026-12-03; private source exports excluded from Git"
+}

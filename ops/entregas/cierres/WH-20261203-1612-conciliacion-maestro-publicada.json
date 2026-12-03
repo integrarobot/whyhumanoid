@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261203-1612-conciliacion-maestro-publicada",
+  "tarea": "Conciliar el maestro completo y publicar sus novedades pendientes",
+  "origen": "Automatización actualizar-novedades-de-why-humanoid; autorización expresa del lote de directorio por Javier.",
+  "fecha": "2026-12-03T16:12:37+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicadas las novedades de MineTechnology/TXISTU y DART Anima; 61 proveedores, 22 dossiers enlazados y 30 proyectos únicos.",
+    "Incorporados al backend 60 resultados pendientes de RoboColosseum: 168 en ese benchmark y 2.717 resultados totales.",
+    "Sincronizadas TrebezIA, Kivnon y Mecalux: directorio de 561 entradas y búsqueda comprobada.",
+    "Corregidas cuatro celdas del maestro para preservar texto revisado y conversiones redondeadas de NEO, con lectura posterior y 31 vecinas intactas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Contenido publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/504"
+    },
+    {
+      "etiqueta": "Directorio",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "Importación de directorio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47134807338"
+    }
+  ],
+  "despliegue": [
+    "PR 504 fusionada en 00c5485cda203d27c769f99355ad98fd05c7dd19; CI 47125590490 y Pages 47127839451 correctas.",
+    "Importaciones reales 47129770458, 47131206556 y 47134807338 correctas, con simulación y cuota/cola comprobadas antes de escribir."
+  ],
+  "verificaciones": [
+    "40 pestañas visibles inventariadas; diez tablas del API recorridas por completo y 25.792 campos comunes comparados en la auditoría inicial.",
+    "Integrators: 1.586 campos iguales y atlas MCP exacto; navegador de producción con 227 comprobaciones correctas.",
+    "RoboColosseum: 4.368 campos iguales tras importar; sus 108 resultados anteriores, incluidos identificadores, idénticos.",
+    "Directorio: 5.610 campos iguales a fuente y web; los 558 registros e identificadores anteriores idénticos. Tres altas encontradas en búsqueda MCP.",
+    "Humanoids: 6.976 campos contrastados de 218 registros; única diferencia restante, valoración de fórmula bursátil dinámica comprobada. Los 77 componentes permanecen idénticos, incluido PX-6AX.",
+    "Sin bajas ni cambios de acceso, precios o planes. Doce advertencias previas de asociaciones sin resolver conservadas.",
+    "La lectura visual nativa y el contacto UI con Claude no estuvieron disponibles por rechazo de revisión automática; no se ejecutaron acciones en Claude."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener la revisión diaria del maestro; la newsletter semanal ya publicada no se reimporta."
+}
