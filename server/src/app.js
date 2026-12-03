@@ -71,7 +71,7 @@ const clampInt = (raw, min, max, fallback) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 };
 
-export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider, assistantProvider = null }) {
+export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider, assistantProvider = null, plannerFileFetch = undefined }) {
   // Every credential check goes through here: agent API keys are metered (fair use, server/src/usage.js).
   // Browser sessions may arrive as the HttpOnly cookie (security CY-06); a state-changing request authenticated by the
   // cookie must come from the site itself: the request's own origin, listed in ALLOWED_ORIGINS, and JSON when it has a
@@ -910,7 +910,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     [
       'POST',
       /^\/mcp(?:\/planner)?$/,
-      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox }),
+      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox, plannerFileFetch }),
     ],
     [
       'GET',

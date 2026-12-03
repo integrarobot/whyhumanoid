@@ -64,7 +64,7 @@ export const READ_ONLY_ANNOTATIONS = Object.freeze({ readOnlyHint: true, destruc
 const readOnly = (title) => ({ title, annotations: { title, ...READ_ONLY_ANNOTATIONS } });
 
 // accessOfAccount: the central access decision (server/src/entitlements.js, accessOf) for the caller's account, or null.
-export async function handleMcp(request, { db, now, authed, accessOfAccount, plannerCases = async () => [], fetchPublic, config, mailer, notify }) {
+export async function handleMcp(request, { db, now, authed, accessOfAccount, plannerCases = async () => [], fetchPublic, config, mailer, notify, plannerFileFetch }) {
   // A missing credential is a visitor (public values only); a wrong, revoked or expired one is refused.
   const hasCredential = request.headers.has('authorization');
   const account = hasCredential ? await authed(request, now) : null;
@@ -280,7 +280,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
     }, async ({ case_id: id }) => { const v = await planCase(id); return v ? text(planGaps(v)) : { ...text({ error: 'case_not_found' }), isError: true }; });
   }
 
-  await registerIntakeTools(server,{db,config,account,now,cases:granted,model:()=>plannerModel(config),mailer,notify});
+  await registerIntakeTools(server,{db,config,account,now,cases:granted,model:()=>plannerModel(config),mailer,notify,plannerFileFetch});
 
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MAX_REQUEST_BODY_BYTES });
   await server.connect(transport);

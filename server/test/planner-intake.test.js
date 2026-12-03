@@ -177,3 +177,52 @@ test('attachment names cannot forge a future file into the frozen reviewer scope
  assert.equal((await f.ctx.call('GET',`/v1/ops/planner/requests/${request.id}/media/${future.media_id}`,{token:op})).status,404,'same bytes and a forged display label never expand the submitted scope');
  await f.client.close();
 });
+
+test('native ChatGPT file inputs persist real photo/video bytes and freeze them in a report request',async()=>{
+ let downloads=0;
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aTioAAAAASUVORK5CYII=','base64');
+ const video=Buffer.concat([Buffer.from([26,69,223,163]),Buffer.alloc(40000,42)]);
+ const f=await fixture(undefined,{plannerFileFetch:async(url,init)=>{downloads++;assert.equal(init.redirect,'manual');assert.equal(init.credentials,'omit');assert.equal(new Headers(init.headers).has('authorization'),false);return new Response(url.includes('/video')?video:png);}});
+ const descriptor=(await f.client.listTools()).tools.find(t=>t.name==='attach_chatgpt_project_file');
+ assert.deepEqual(descriptor._meta['openai/fileParams'],['file']);
+ const schema=descriptor.inputSchema.properties.file;
+ assert.deepEqual(Object.keys(schema.properties).sort(),['download_url','file_id','file_name','mime_type']);
+ assert.deepEqual(schema.required.sort(),['download_url','file_id']);assert.equal(schema.additionalProperties,false);
+ const task=(await getCase(f.ctx,f.o)).body.items.find(i=>i.kind==='task').id;
+ let revision=f.o.revision;
+ for(const [index,bytes] of [png,video].entries()){
+  const args={operation_id:'native_file_'+index,task_ref:task,source_note:'User-authorised synthetic attachment',revision,file:{download_url:'https://files.oaiusercontent.com/'+(index?'video':'photo')+'?sig=private-test',file_id:'file-native-'+index,...(index?{file_name:'scene.webm',mime_type:'video/webm'}:{})}};
+  const saved=await tool(f,'attach_chatgpt_project_file',args);revision=saved.revision;
+  const response=await f.ctx.call('GET',base(f.o.caseId,'media/'+saved.media_id),{token:f.o.session});
+  assert.equal(sha(Buffer.from(await response.arrayBuffer())),sha(bytes));
+  assert.equal((await tool(f,'attach_chatgpt_project_file',{...args,file:{...args.file,download_url:'https://files.oaiusercontent.com/expired'}})).replayed,true);
+  assert.equal(downloads,index+1,'completed retry never refetches an expired URL');
+  const mismatch=await f.client.callTool({name:'attach_chatgpt_project_file',arguments:{case_id:f.o.caseId,...args,file:{...args.file,file_id:'file-other'}}});
+  assert.equal(parse(mismatch).error,'operation_id_reused');
+ }
+ const ready=await tool(f,'prepare_deployment_report',{});assert.match(ready.derived.uploaded_media_manifest,/chat-attachment.png/);assert.match(ready.derived.uploaded_media_manifest,/scene.webm/);
+ await tool(f,'request_deployment_report',{revision,acknowledgement:true});
+ const request=await f.ctx.db.prepare('SELECT submitted_json FROM report_requests WHERE case_id=?').bind(f.o.caseId).first();
+ assert.match(request.submitted_json,/scene.webm/);assert.equal(request.submitted_json.includes('private-test'),false);
+ assert.equal((await f.ctx.db.prepare('SELECT COUNT(*) AS n FROM report_orders').first()).n,0);
+ await f.client.close();
+});
+
+test('native file import rejects unsafe fetches, redirects, oversized streams and non-media without reserving quota',async()=>{
+ let downloads=0,mode='redirect';
+ const f=await fixture(undefined,{plannerFileFetch:async()=>{downloads++;if(mode==='redirect')return new Response(null,{status:302,headers:{location:'https://private.invalid/'}});if(mode==='declared')return new Response('x',{headers:{'content-length':String(20*1024*1024+1)}});if(mode==='stream')return new Response(new ReadableStream({start(c){c.enqueue(new Uint8Array(20*1024*1024));c.enqueue(new Uint8Array(1));c.close();}}));return new Response('<html>not an attachment</html>');}});
+ const task=(await getCase(f.ctx,f.o)).body.items.find(i=>i.kind==='task').id;
+ const args={case_id:f.o.caseId,revision:f.o.revision,operation_id:'unsafe_host_file',task_ref:task,source_note:'Synthetic file',file:{download_url:'https://files.oaiusercontent.com/photo',file_id:'file-native'}};
+ const invoke=async a=>parse(await f.client.callTool({name:'attach_chatgpt_project_file',arguments:a}));
+ for(const url of ['http://files.oaiusercontent.com/a','https://files.oaiusercontent.com.evil.invalid/a','https://127.0.0.1/a','https://files.oaiusercontent.com@private.invalid/a','https://user:pass@files.oaiusercontent.com/a','https://files.oaiusercontent.com:444/a'])assert.equal((await invoke({...args,file:{...args.file,download_url:url}})).error,'unsupported_file_host');
+ assert.equal(downloads,0);
+ assert.equal((await invoke({...args,task_ref:'itm_other'})).error,'unknown_task');assert.equal(downloads,0);
+ assert.equal((await invoke({...args,revision:args.revision+1})).error,'revision_conflict');assert.equal(downloads,0);
+ assert.equal((await invoke(args)).error,'file_download_failed');assert.equal(downloads,1,'redirect is not followed');
+ for(const next of ['declared','stream']){mode=next;assert.equal((await invoke(args)).error,'media_too_large');}
+ mode='html';assert.equal((await invoke(args)).error,'unsupported_media_content');
+ assert.equal((await f.ctx.db.prepare('SELECT COUNT(*) AS n FROM planner_media').first()).n,0);
+ await f.ctx.call('POST',`/v1/planner/cases/${f.o.caseId}/grants/${f.grant.id}/revoke`,{token:f.o.session,body:{}});
+ const before=downloads;const denied=await f.client.callTool({name:'attach_chatgpt_project_file',arguments:args});assert.equal(denied.isError,true);assert.equal(downloads,before);
+ await f.client.close();
+});

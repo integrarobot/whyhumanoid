@@ -235,6 +235,7 @@ export async function setup({
   plannerAssistant = undefined,
   plannerVisionEnabled = false,
   assistantProvider = null,
+  plannerFileFetch = undefined,
   // Internal access (server/src/access/internal.js): exact synthetic addresses, as INTERNAL_ACCESS_EMAILS would give.
   internalAccessEmails = undefined,
 } = {}) {
@@ -301,7 +302,7 @@ export async function setup({
   };
   const publicFiles = new Map();
   const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200, headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));
-  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, newsletterProvider, waitUntil, assistantProvider });
+  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, newsletterProvider, waitUntil, assistantProvider, plannerFileFetch });
   // token: a Bearer credential, or an operator handle from operatorSignIn (its session cookie and the site Origin).
   const call = (method, path, { token, body, headers = {} } = {}) =>
     app(
