@@ -2145,8 +2145,8 @@
   }
 
   // ---- Planning assistant (3 Dec 2026, server/src/planner/assistant/) ---------------------------------------------------
-  // One compact panel right after the guidance of each section, before the fictional example and the real Planner controls
-  // (so help is found at the start of the step), kept as the same element while the sections of a case are redrawn, so a
+  // One compact panel in the guidance of each section, right after its lead and before its checklist, the fictional
+  // example and the real Planner controls (so help is found at the start of the step), kept as the same element while the sections of a case are redrawn, so a
   // question being typed, the focus and the last answer survive every redraw. Nothing is sent until the person presses
   // Ask, and only after the disclosure has been accepted once in this page; opening the page, choosing a section and
   // autosave never call it. Before a question the case's pending changes are sent and awaited; a change that could not be
@@ -2487,7 +2487,7 @@
     const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
     const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
-    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button></div></div>`;
+    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button></div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
@@ -2506,11 +2506,12 @@
     if (viewToken !== tok || PL.id !== id || PL.view !== v) return;
     const typing = plCapture();
     const asstKeep = plAsstKeep();
-    // Two columns on wide screens: the guidance, the planning assistant and the case's own controls on the left, a
-    // read-only fictional example on the right. On narrow screens everything stacks in the same order as the source:
-    // guidance, assistant (compact and closed until opened, so help is found at the start of the step), example,
-    // controls. Reading and keyboard order are that same order; the assistant is the same element across redraws.
-    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div><div id="pl-asst-slot"></div>${plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
+    // Two columns on wide screens: the guidance (with the planning assistant) and the case's own controls on the left, a
+    // read-only fictional example on the right. On narrow screens everything stacks in the same order as the source.
+    // The assistant sits in the guidance, right after the section's lead and before its checklist, the example and the
+    // controls: compact and closed until opened, so help is found on the first screen of the step, even on a phone.
+    // Reading and keyboard order are that same order; the assistant is the same element across redraws.
+    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     plWireTab(tab);
     plAsstMount(id, tab, asstKeep);
     plRestore(typing);

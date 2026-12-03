@@ -15,7 +15,7 @@
 // print, exports and the diagnostic request, gated sections unchanged, 320 to 1440 px; the planning assistant with a
 // scripted provider (no call until asked, disclosure first, checked sources, drafts through the editor, unsaved changes
 // as a labelled draft, case switch, a new conversation during an answer, availability recovery and sign-out, keyboard,
-// live region, placement after the guidance and before the controls, 320 to 1440 px); no script errors.
+// live region, placement after the section lead and before the example and controls, 320 to 1440 px); no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -358,7 +358,7 @@ try {
       check(posts.length === 0 && after === before, `${label}: using the example sends nothing and keeps revision ${before}`);
     }
     // On wide screens the example is a normal keyboard stop: reachable with Tab from the section menu (past the closed
-    // planning assistant, which follows the guidance), scrollable with the keyboard, and left again with Tab or
+    // planning assistant, which follows the section's lead), scrollable with the keyboard, and left again with Tab or
     // Shift+Tab (no trap).
     await page.setViewportSize({ width: 1280, height: 720 });
     await go(page, '#planner');
@@ -1256,9 +1256,9 @@ try {
     const panel = owner.locator('#db-panel #pl-asst');
     check((await panel.count()) === 1 && await panel.isVisible(), 'assistant: the panel is shown in the section');
     check((await owner.getAttribute('#pa-toggle', 'aria-expanded')) === 'false' && await owner.locator('#pa-body').isHidden(), 'assistant: closed until opened');
-    const [g, a, e, b] = [await owner.locator('.pl-guide').boundingBox(), await panel.boundingBox(), await owner.locator('#db-panel .pl-ex').boundingBox(), await owner.locator('#pl-body').boundingBox()];
-    check(a.y >= g.y + g.height && a.y + a.height <= b.y && a.x + a.width <= e.x && b.width >= 700, 'assistant: after the guidance and before the controls, beside the example; the controls keep their room (1440px)');
-    check(await owner.evaluate(() => { const p = document.getElementById('pl-asst'), D = Node.DOCUMENT_POSITION_FOLLOWING; return Boolean(document.querySelector('.pl-guide').compareDocumentPosition(p) & D) && Boolean(p.compareDocumentPosition(document.querySelector('#db-panel .pl-ex')) & D) && Boolean(p.compareDocumentPosition(document.getElementById('pl-body')) & D); }), 'assistant: source order is guidance, assistant, example, controls');
+    const [g, a, e, b] = [await owner.locator('.pl-guide .pl-sec-p').boundingBox(), await panel.boundingBox(), await owner.locator('#db-panel .pl-ex').boundingBox(), await owner.locator('#pl-body').boundingBox()];
+    check(a.y >= g.y + g.height && a.y + a.height <= b.y && a.x + a.width <= e.x && b.width >= 700, 'assistant: after the section lead and before the controls, beside the example; the controls keep their room (1440px)');
+    check(await owner.evaluate(() => { const p = document.getElementById('pl-asst'), D = Node.DOCUMENT_POSITION_FOLLOWING; return Boolean(document.querySelector('.pl-guide .pl-sec-p').compareDocumentPosition(p) & D) && Boolean(p.compareDocumentPosition(document.querySelector('.pl-guide .pl-sec-l') || document.querySelector('#db-panel .pl-ex')) & D) && Boolean(p.compareDocumentPosition(document.querySelector('#db-panel .pl-ex')) & D) && Boolean(p.compareDocumentPosition(document.getElementById('pl-body')) & D); }), 'assistant: source order is section lead, assistant, checklist, example, controls');
     // Keyboard: open, type, Ask shows the disclosure first; nothing is sent until it is accepted.
     check(await owner.evaluate(() => { const all = [...document.querySelectorAll('#db-panel a[href],#db-panel button,#db-panel input,#db-panel select,#db-panel textarea,#db-panel [tabindex="0"]')].filter((el) => el.offsetParent !== null && !el.disabled); const i = all.indexOf(document.getElementById('pa-toggle')); return i > 0 && !document.getElementById('pl-body').contains(all[i - 1]) && !all[i - 1].closest('.pl-ex') && all[i + 1]?.classList.contains('pl-ex'); }), 'assistant: in keyboard order after the guidance, before the example and the section controls');
     await owner.focus('#pa-toggle');
@@ -1412,8 +1412,8 @@ try {
         await go(owner, `#planner/${A.caseId}${tab}`);
         const name = `assistant ${width}px ${tab || '/overview'}`;
         check((await overflow(owner)) <= 0 && await owner.locator('#pl-asst').isVisible() && await owner.locator('#pl-ex .pl-ex-sel').isVisible(), `${name}: no overflow, panel and sector selector visible`);
-        const [gb, ab, eb, bb] = [await owner.locator('.pl-guide').boundingBox(), await owner.locator('#pl-asst').boundingBox(), await owner.locator('#pl-ex').boundingBox(), await owner.locator('#pl-body').boundingBox()];
-        check(ab.y >= gb.y + gb.height && ab.y + ab.height <= bb.y && (width >= 1100 || ab.y + ab.height <= eb.y), `${name}: the panel follows the guidance, before ${width >= 1100 ? 'the controls' : 'the example and the controls'}`);
+        const [gb, ab, eb, bb] = [await owner.locator('.pl-guide .pl-sec-p').boundingBox(), await owner.locator('#pl-asst').boundingBox(), await owner.locator('#pl-ex').boundingBox(), await owner.locator('#pl-body').boundingBox()];
+        check(ab.y >= gb.y + gb.height && ab.y + ab.height <= bb.y && (width >= 1100 || ab.y + ab.height <= eb.y), `${name}: the panel follows the section lead, before ${width >= 1100 ? 'the controls' : 'the example and the controls'}`);
         if (shots && tab === '/tasks') await owner.screenshot({ path: `${shots}/assistant-${width}.png`, fullPage: false });
       }
     }
