@@ -2,14 +2,14 @@
  "title": "Robot Commercial Links",
  "version": 1,
  "note": "Reviewed routes to makers, providers and marketplace listings, each with its availability, scope, source and review date. A route is not an endorsement, a ranking or a confirmation of stock, price or delivery; a reservation is not a delivery. Free.",
- "exported_at": "2026-12-03T13:40:15.298Z",
+ "exported_at": "2026-12-03T14:25:38.000Z",
  "source": {
   "tab": "Robot Commercial Links",
   "present": true
  },
  "counts": {
-  "links": 60,
-  "robots": 27,
+  "links": 63,
+  "robots": 28,
   "providers": 2
  },
  "links": [
@@ -1092,6 +1092,60 @@
    "reviewed_at": "2026-12-03",
    "territory": "Germany listing; confirm delivery to your destination",
    "limitations": "Bipedal listed EUR 12,999.00 including German VAT, excluding shipping. Confirm configuration, shipping, warranty and current availability with the seller. Seller lists a demonstration unit; confirm condition and warranty."
+  },
+  {
+   "link_id": "rcl_mediamarkt_es_181100990",
+   "robot_id": 145,
+   "robot": "X2 (X2 Neo / X2 Ultra)",
+   "provider_id": "",
+   "role": "marketplace",
+   "scope": "exact_model",
+   "availability": "orderable",
+   "action": "buy",
+   "target_url": "https://www.mediamarkt.es/es/product/_robot-humanoide-agibot-x2-181100990.html",
+   "target_redirect": "",
+   "source_url": "https://www.mediamarkt.es/es/product/_robot-humanoide-agibot-x2-181100990.html",
+   "source_locator": "AGIBOT X2 (25 DoF)",
+   "source_date": "",
+   "reviewed_at": "2026-12-03",
+   "territory": "Spain",
+   "limitations": "Sold and shipped by Bipedal GmbH ES. The listed 25-degree-of-freedom configuration is labelled X2. Confirm configuration and warranty with the seller."
+  },
+  {
+   "link_id": "rcl_mediamarkt_es_157269816",
+   "robot_id": "OR-M-KEYI-LOONA-PETBOT",
+   "robot": "Loona Petbot",
+   "provider_id": "",
+   "role": "marketplace",
+   "scope": "exact_model",
+   "availability": "orderable",
+   "action": "buy",
+   "target_url": "https://www.mediamarkt.es/es/product/_perro-robot-inteligente-con-ia-loona-epp30-157269816.html",
+   "target_redirect": "",
+   "source_url": "https://www.mediamarkt.es/es/product/_perro-robot-inteligente-con-ia-loona-epp30-157269816.html",
+   "source_locator": "Loona Petbot (EPP3.0)",
+   "source_date": "",
+   "reviewed_at": "2026-12-03",
+   "territory": "Spain",
+   "limitations": "Sold and shipped by Ansett ES. The listing includes the charging dock and play accessories."
+  },
+  {
+   "link_id": "rcl_mediamarkt_es_180471666",
+   "robot_id": 149,
+   "robot": "K1",
+   "provider_id": "",
+   "role": "marketplace",
+   "scope": "exact_model",
+   "availability": "orderable",
+   "action": "buy",
+   "target_url": "https://www.mediamarkt.es/es/product/_robot-humanoide-booster-robotics-k1-basic-edu-180471666.html",
+   "target_redirect": "",
+   "source_url": "https://www.mediamarkt.es/es/product/_robot-humanoide-booster-robotics-k1-basic-edu-180471666.html",
+   "source_locator": "Booster Robotics K1 Basic EDU",
+   "source_date": "",
+   "reviewed_at": "2026-12-03",
+   "territory": "Spain",
+   "limitations": "Sold and shipped by Bipedal GmbH ES. The listing identifies the Basic EDU configuration."
   }
  ]
 }
