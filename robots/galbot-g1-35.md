@@ -45,6 +45,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 
 - [Not disclosed (Beijing pharmacy/retail warehouse operators)](https://whyhumanoid.com/deployments/galbot-g1-beijing-pharmacies/)
 - [Not disclosed (Galaxy Space Capsule retail stores)](https://whyhumanoid.com/deployments/galbot-g1-space-capsule-retail/)
+- [Beijing Nepstar Pharmacy](https://whyhumanoid.com/deployments/galbot-nepstar-danling-2026/)
 
 ## Sources and checks
 
