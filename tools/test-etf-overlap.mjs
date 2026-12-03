@@ -8,10 +8,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CATEGORY_IDS, FUNDS, etfProblems, formatBp, isFigi, isIsin, isSedol, readEtf, repositoryProblems, weightedOverlap } from './etf-overlap.mjs';
-import { NO_POSITION, barWidth, pairAnchor, renderEtfHoldings, renderEtfHoldings4, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
+import { NO_POSITION, barWidth, etfPairSources, pairAnchor, renderEtfHoldings, renderEtfHoldings4, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
 import { readHistory } from './etf-overlap-history.mjs';
 import { readGroups } from './etf-overlap-groups.mjs';
-import { FUNDS4, PAIRS4, boundPerPosition, etf2DirectoryProblems, etf2Problems, etf2RepositoryProblems, formatExactU, formatU, parsePct, readActiveEtf2, serializeEtf2 } from './etf-overlap-schema2.mjs';
+import { FUNDS4, FUND_REGISTRY, PAIRS4, REGISTRY_ORDER, boundPerPosition, etf2DirectoryProblems, etf2Problems, etf2RepositoryProblems, formatExactU, formatU, parsePct, readActiveEtf2, serializeEtf2 } from './etf-overlap-schema2.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -19,7 +19,17 @@ const x = readEtf();
 const desk = JSON.parse(read('data/investment/desk.json'));
 const deskKeys = new Set(desk.securities.map((s) => s.key));
 const pair = x.pairs[0];
-const between = (html, start) => { const at = html.indexOf(start); return at < 0 ? '' : html.slice(at, html.indexOf('</section>', at) + 10); };
+// A section up to its own closing tag: the pair results inside its selector templates are sections too.
+const between = (html, start) => {
+  const at = html.indexOf(start);
+  if (at < 0) return '';
+  const re = /<section[\s>]|<\/section>/g;
+  re.lastIndex = at + 1;
+  for (let depth = 1, m; (m = re.exec(html));) if ((depth += m[0] === '</section>' ? -1 : 1) === 0) return html.slice(at, m.index + 10);
+  return '';
+};
+const outsideTemplates = (html) => html.replace(/<template[\s>][\s\S]*?<\/template>/g, '');
+const templateOf = (html, key) => { const i = html.indexOf(`<template data-pair="${key}">`); return i < 0 ? '' : html.slice(i, html.indexOf('</template>', i)); };
 // The four-fund section holds a section per pair: everything up to the next section of the page.
 const comparator4 = (html) => html.slice(html.indexOf('<section id="etf-comparator"'), html.indexOf('<section id="funding-history"'));
 // The 28 profiles: exact security → company page, as the directory of /investment/ maps them.
@@ -294,8 +304,11 @@ test('scrollable tables: focusable regions named by their captions', () => {
   }
   assert.equal((sec.match(/class="scroll[^"]*"/g) ?? []).length, (sec.match(/class="scroll[^"]*" tabindex="0" role="region" aria-labelledby="/g) ?? []).length);
   const four = comparator4(read('investment/index.html'));
-  assert.equal((four.match(/class="scroll[^"]*"/g) ?? []).length, 1 + 6 + 1);
-  assert.equal((four.match(/class="scroll[^"]*" tabindex="0" role="region" aria-labelledby="[^"]+"><table[^>]*><caption id="/g) ?? []).length, 1 + 6 + 1);
+  // Shown at once: the weight by role of the four funds and the fund directory; each pair's tables wait in its template.
+  assert.equal((outsideTemplates(four).match(/class="scroll[^"]*"/g) ?? []).length, 2);
+  assert.match(outsideTemplates(four), /aria-labelledby="etf-catcmp-cap"><table/);
+  assert.match(outsideTemplates(four), /aria-labelledby="etf-directory-cap"><table/);
+  assert.equal((four.match(/class="scroll[^"]*"/g) ?? []).length, (four.match(/class="scroll[^"]*" tabindex="0" role="region" aria-labelledby="[^"]+"><table[^>]*><caption id="/g) ?? []).length, 'every table region, in a template or not, is named by its caption');
   const prof = between(read('companies/tesla/index.html'), '<section id="etf-holdings"');
   assert.ok(prof.includes('<div class="scroll" tabindex="0" role="region" aria-labelledby="etf-hold-cap"><table class="dir etf-hold"><caption id="etf-hold-cap">'));
   assert.match(read('assets/etf-overlap.css'), /\.etf \.scroll\[role=region\]:focus-visible\{outline:2px solid var\(--amber\)/);
@@ -339,12 +352,26 @@ test('the published four-fund snapshot: listed, current, rendered on /investment
   assert.equal(readActiveEtf2(`${FX}/blank`), null, 'a blank index');
   assert.deepEqual(etf2DirectoryProblems(`${FX}/empty`), []);
   const html = read('investment/index.html');
-  assert.ok(html.includes(renderEtfOverlap4(x4, { pathOf, archive: { path: '/investment/etf-overlap/2026-12-02/', x }, history: { cuts: readHistory(), previous: null, archive: null, groups: readGroups() } })));
+  // The section as rendered around its selector, which is checked on its own below.
+  const SEL = '\u0000selector\u0000';
+  for (const part of renderEtfOverlap4(x4, { pathOf, archive: { path: '/investment/etf-overlap/2026-12-02/', x }, history: { cuts: readHistory(), previous: null, archive: null, groups: readGroups() }, selector: SEL }).split(SEL)) assert.ok(html.includes(part));
   assert.ok(html.includes('/assets/etf-overlap-funds.css?v='));
-  assert.doesNotMatch(comparator4(html), /data-overlap-bp|21\.40%/);
+  // No pair figure until two funds are chosen: every overlap waits in an inert template of the selector.
+  assert.doesNotMatch(outsideTemplates(comparator4(html)), /data-overlap-bp|data-overlap-u|21\.40%|21\.52%|etf-matrix/);
+  const pairs = etfPairSources({ archive: { path: ARCHIVE, x }, cuts: readHistory(), groups: readGroups() });
+  assert.equal((comparator4(html).match(/<template data-pair="/g) ?? []).length, pairs.size, 'one template per pair with a verified shared date');
+  assert.match(comparator4(html), /<template data-none>/, 'a pair without a verified shared date says so');
+  for (const f of REGISTRY_ORDER) assert.ok(comparator4(html).includes(`<option value="${f.toLowerCase()}">${f}, ${FUND_REGISTRY[f].name.replace(/&/g, '&amp;')}</option>`), `${f} offered`);
+  // Each pair from its newest verified date; at one date a weekly cut, then a group, then the two-fund archive.
+  for (const [key, overlap, date] of [['koid-botz', '21.40%', '2 December 2026'], ['koid-rbot', '7.54%', '1 December 2026'], ['humn-wdrn', '35.67%', '30 September 2026'], ['humn-ibot', '14.70%', '30 September 2026'], ['wdrn-ibot', '19.85%', '30 September 2026'], ['rbot-ibot', '31.89%', '30 September 2026'], ['bott-arkq', '11.49%', '3 December 2026']]) {
+    const t = templateOf(comparator4(html), key);
+    assert.match(t, new RegExp(`<span data-announce>Weighted overlap: <b data-overlap-u="\\d+">${overlap.replace('.', '\\.')}</b>`), `${key} ${overlap}`);
+    assert.ok(t.includes(`holdings of ${date}</h4>`), `${key} on ${date}`);
+  }
+  assert.equal(templateOf(comparator4(html), 'humn-robo'), '', 'HUMN and ROBO: no official shared date');
   assert.ok(existsSync(new URL(ARCHIVE, root)));
   assert.match(read('sitemap.xml'), /<loc>https:\/\/whyhumanoid\.com\/investment\/etf-overlap\/2026-12-02\/<\/loc>/);
-  assert.deepEqual(JSON.parse(read('tools/permalinks.json')).investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/']);
+  assert.deepEqual(JSON.parse(read('tools/permalinks.json')).investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/']);
   assert.match(read('_config.yml'), /^\s+- tools$/m, 'fixtures under tools/ are never served');
   // The six pairs as the reviewer's cross-checks give them, reproduced exactly (Σ min, no renormalisation).
   assert.deepEqual(x4.pairs.map((q) => [q.funds.join('–'), q.shared_count, formatU(q.overlap_u, 5)]), [
@@ -408,14 +435,14 @@ test('schema 1 path (in memory): with no four-fund snapshot listed, the comparat
   delete process.env.ETF_OVERLAP_DIR;
   const inv = files.get('investment/index.html');
   assert.ok(inv.includes(renderEtfOverlap(x, { pathOf })));
-  assert.doesNotMatch(inv, /etf-overlap-funds\.css|etf-pair-/);
+  assert.doesNotMatch(outsideTemplates(inv), /etf-overlap-funds\.css|etf-pair-|data-overlap-bp/);
   for (const [key, slug] of Object.entries(SLUGS)) {
     const html = files.get(`companies/${slug}/index.html`);
     assert.ok(html.includes(renderEtfHoldings(x, key, { name: between(html, '<section id="etf-holdings"').match(/exact security \(([^,]+), /)[1].replace(/&amp;/g, '&') })), slug);
   }
   // An archive address once published keeps answering.
   // The registry is append-only: addresses published by the four-fund build stay registered (and keep answering).
-  assert.deepEqual(registry.investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/']);
+  assert.deepEqual(registry.investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/']);
   assert.ok(files.get('investment/etf-overlap/2026-12-02/index.html').includes(renderEtfOverlap(x, { pathOf, archive: true })));
 });
 
@@ -524,19 +551,18 @@ test('four funds: the view, without JavaScript, every pair present with its own 
     assert.equal((card.match(/<tr class="etf-cat-/g) ?? []).length, 7);
     for (const k of CATEGORY_IDS) assert.ok(card.includes(`<td class="num">${formatU(y4.funds[f].category_u[k])}</td>`), `${f} ${k}`);
   }
-  // The matrix: six links, one per pair, rounded to two decimals, with the shared count and the bound.
-  const mx = html.slice(html.indexOf('<table class="dir etf-matrix"'), html.indexOf('</table>', html.indexOf('<table class="dir etf-matrix"')));
-  const links = [...mx.matchAll(/<a href="#(etf-pair-[a-z]+-[a-z]+)" data-overlap-u="(\d+)">([^<]+)<\/a><span class="etf-mx-n">(\d+) shared · ±([\d.]+) pp<\/span>/g)];
-  assert.deepEqual(links.map((m) => m[1]), PAIRS4.map(([a, b]) => `etf-pair-${a.toLowerCase()}-${b.toLowerCase()}`));
-  for (const [i, m] of links.entries()) {
-    const q = y4.pairs[i];
-    assert.deepEqual([Number(m[2]), m[3], Number(m[4]), m[5]], [q.overlap_u, formatU(q.overlap_u), q.shared_count, formatExactU(q.rounding_bound_u, { unit: '' })]);
-  }
-  assert.ok(mx.includes('6.22%') && mx.includes('±0.015 pp'), 'KOID and RBOT: 6.22457% shown as 6.22% with its bound');
+  // No pair figure until two funds are chosen: two labelled selectors of the four funds and one inert template per pair.
+  assert.doesNotMatch(outsideTemplates(html), /data-overlap-u|etf-matrix|class="etf-pair/);
+  for (const n of ['a', 'b']) assert.match(html, new RegExp(`<select id="etf-selector-${n}" name="${n}"><option value="">Choose a fund</option>${FUNDS4.map((f) => `<option value="${f.toLowerCase()}">${f}, [^<]+</option>`).join('')}</select>`));
+  assert.match(html, /<form class="etf-sel-form" hidden autocomplete="off"/);
+  assert.match(html, /<p class="etf-sel-status" role="status" aria-atomic="true">Choose two different funds to compare them\.<\/p>/);
+  assert.deepEqual([...html.matchAll(/<template data-pair="([a-z]+-[a-z]+)">/g)].map((m) => `etf-pair-${m[1]}`), PAIRS4.map(([a, b]) => `etf-pair-${a.toLowerCase()}-${b.toLowerCase()}`));
+  assert.ok(templateOf(html, 'koid-rbot').includes('<b data-overlap-u="622457">6.22%</b>') && templateOf(html, 'koid-rbot').includes('Issuer rounding bound: ±0.015 percentage points'), 'KOID and RBOT: 6.22457% shown as 6.22% with its bound');
   // Each pair: its own section with an anchor, its summary and every shared security at the published precision.
   for (const q of y4.pairs) {
     const id = pairAnchor(q);
-    const sec = html.slice(html.indexOf(`<section class="etf-pair" id="${id}"`), html.indexOf('</section>', html.indexOf(`<section class="etf-pair" id="${id}"`)));
+    const sec = templateOf(html, id.slice('etf-pair-'.length));
+    assert.ok(sec.includes(`<section class="etf-pair etf-sel-pair" id="${id}"`), `${id}: its own anchor`);
     assert.ok(sec, id);
     assert.ok(sec.includes(`<b data-overlap-u="${q.overlap_u}">${formatU(q.overlap_u)}</b>`), `${id} summary`);
     assert.ok(sec.includes(`aria-labelledby="${id}-cap"`) && sec.includes(`<caption id="${id}-cap">`), `${id} region`);
@@ -560,10 +586,10 @@ test('four funds: the view, without JavaScript, every pair present with its own 
   assert.ok(det.includes('<span class="etf-held">Held by KOID, BOTZ, ROBO, RBOT</span>'));
   assert.ok(det.includes('<span class="etf-cite"><a href="https://example.com/fixture/sources/fxups" rel="noopener noreferrer">example.com ↗</a></span>'), 'a source without a locator is cited by its address');
   assert.match(det, /classified securities per fund: KOID 7, BOTZ 8, ROBO 8, RBOT 7/);
-  assert.equal((html.match(/<section class="etf-pair"/g) ?? []).length, 6);
+  assert.equal((html.match(/<section class="etf-pair etf-sel-pair"/g) ?? []).length, 6);
   // Every scroll wrapper is a focusable region named by its caption.
   assert.equal((html.match(/class="scroll[^"]*"/g) ?? []).length, (html.match(/class="scroll[^"]*" tabindex="0" role="region" aria-labelledby="[^"]+"><table[^>]*><caption id="/g) ?? []).length);
-  for (const u of [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) assert.ok(/^https:\/\//.test(u) || /^#etf-/.test(u) || /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(u) || u === '/investment/etf-overlap/2026-12-02/', u);
+  for (const u of [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) assert.ok(/^https:\/\//.test(u) || /^#etf-/.test(u) || /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(u) || u === '/investment/etf-overlap/2026-12-02/' || /^\/data\/investment\/etf-overlap\/\d{4}-\d{2}-\d{2}\.json$/.test(u), u);
   // Profiles: all four funds, or no position in this exact security, with the date.
   const isrg = renderEtfHoldings4(y4, 'NASDAQ:ISRG', { name: 'Intuitive Surgical' });
   assert.match(isrg, /<h2 id="etf-holdings-h">ETF holdings \(1 Dec 2026\)<\/h2>/);
@@ -580,8 +606,12 @@ test('four funds: the build with a listed snapshot (fixture, in memory) switches
   assert.equal(ETF_ARCHIVE_PATH, '/investment/etf-overlap/2026-12-02/');
   const inv = files.get('investment/index.html');
   const sec = between(inv, '<section id="etf-comparator"');
-  assert.equal(sec.slice(0, sec.indexOf('<section class="etf-pair"')), renderEtfOverlap4(y4, { pathOf, archive: { path: ETF_ARCHIVE_PATH, x }, history: { cuts: readHistory(`${FX}/site`), previous: null, archive: null } }).slice(0, sec.indexOf('<section class="etf-pair"')));
-  assert.ok(inv.includes(renderEtfOverlap4(y4, { pathOf, archive: { path: ETF_ARCHIVE_PATH, x }, history: { cuts: readHistory(`${FX}/site`), previous: null, archive: null } })));
+  // The section around its selector (the Investment page's selector of every registered fund, checked on its own).
+  const SEL = '\u0000selector\u0000';
+  const [head4, tail4] = renderEtfOverlap4(y4, { pathOf, archive: { path: ETF_ARCHIVE_PATH, x }, history: { cuts: readHistory(`${FX}/site`), previous: null, archive: null }, selector: SEL }).split(SEL);
+  assert.ok(sec.startsWith(head4) && inv.includes(tail4));
+  assert.match(sec, /<div class="etf-sel" id="etf-selector" data-etf-selector>/);
+  assert.doesNotMatch(outsideTemplates(sec), /data-overlap-u|data-overlap-bp/);
   assert.ok(inv.includes('/assets/etf-overlap-funds.css?v='));
   assert.ok(inv.indexOf('<section id="theses">') < inv.indexOf('<section id="etf-comparator"') && inv.indexOf('<section id="etf-comparator"') < inv.indexOf('<section id="funding-history"'));
   // The two-fund snapshot: its own dated page, rendered as published, never mixed into the four-fund cross.
@@ -590,8 +620,8 @@ test('four funds: the build with a listed snapshot (fixture, in memory) switches
   assert.match(arch, /<title>ETF Holdings &amp; Overlap: KOID and BOTZ at the 2 December 2026 close \(archive\) · Why Humanoid\?<\/title>/);
   assert.match(arch, /Weighted overlap: <b data-overlap-bp="2140">21\.40%<\/b>/);
   assert.doesNotMatch(arch, /#etf-holdings"/, 'archive links go to the profile, whose section shows the current snapshot');
-  assert.doesNotMatch(sec, /21\.40%|data-overlap-bp/);
-  assert.deepEqual(registry.investment, [ETF_ARCHIVE_PATH, '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/']);
+  assert.doesNotMatch(outsideTemplates(sec), /21\.40%|data-overlap-bp/);
+  assert.deepEqual(registry.investment, [ETF_ARCHIVE_PATH, '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/']);
   assert.ok(files.get('sitemap.xml').includes(`<loc>https://whyhumanoid.com${ETF_ARCHIVE_PATH}</loc>`));
   // Profiles follow the four-fund snapshot: its three securities, all four weights or the dated dash.
   const withSection = [...files.keys()].filter((f) => /^companies\/[^/]+\/index\.html$/.test(f) && files.get(f).includes('id="etf-holdings"')).sort();
