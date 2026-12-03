@@ -73,9 +73,9 @@ const FACTORY = /interlock|fixture|\bbench|production|\bshifts?\b|\bvariants?\b|
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
 const browser = await chromium.launch();
 const errors = [];
-async function signedIn(email, viewport, init) {
+async function signedIn(email, viewport, init, initArg) {
   const context = await browser.newContext({ viewport });
-  if (init) await context.addInitScript(init);
+  if (init) await context.addInitScript(init, initArg);
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(`${email}: ${e.message}`));
   await browserApp(new Request(`${base}/v1/auth/magic-link`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ email }) }));
@@ -464,7 +464,7 @@ try {
       await page.setViewportSize({ width: 1280, height: 900 });
       const rev0 = (await apiCase(A.caseId)).case.revision;
       const w1 = watch(page);
-      const texts = {}, rates = {};
+      const texts = {}, rates = {}, weeks = {}, overviews = {}, plans = {}, histories = {};
       for (const tab of tabs) {
         await go(page, '#planner');
         await go(page, `#planner/${A.caseId}${tab}`);
@@ -474,7 +474,8 @@ try {
           const r = await page.evaluate(() => {
             const ex = document.getElementById('pl-ex');
             return { text: ex.querySelector('.pl-ex-c').textContent, head: ex.querySelector('.pl-ex-h').textContent, tag: ex.querySelector('.pl-ex-tag')?.textContent, value: ex.querySelector('.pl-ex-sel').value,
-              dl: Object.fromEntries([...ex.querySelectorAll('.pl-ex-kv dt')].map((dt) => [dt.textContent, dt.nextElementSibling?.textContent])) };
+              dl: Object.fromEntries([...ex.querySelectorAll('.pl-ex-kv dt')].map((dt) => [dt.textContent, dt.nextElementSibling?.textContent])),
+              week: ex.querySelector('.pl-ex-week')?.textContent, rows: [...ex.querySelectorAll('.pl-ex-t tbody tr')].map((tr) => [...tr.cells].map((c) => c.textContent)) };
           });
           const name = `${key} ${tab || '/overview'}`;
           const bad = others(key, r.text);
@@ -485,6 +486,10 @@ try {
           (texts[key] ||= {})[tab || '/overview'] = r.text;
           if (tab === '/pilot') rates[key] = r.dl['Provisional target'];
           if (tab === '/tasks') (rates[key + ':volume'] = r.dl.Volume);
+          (weeks[key] ||= new Set()).add(r.week);
+          if (tab === '') overviews[key] = r.dl;
+          if (tab === '/plan') plans[key] = r.rows;
+          if (tab === '/history') histories[key] = r.rows;
         }
         check(seen.size === Object.keys(SECTORS).length, `sector matrix ${tab || '/overview'}: the eight examples differ`);
       }
@@ -494,6 +499,20 @@ try {
           `${key}: one target (${rate}) in the task volume, the requirements and the pilot`);
         check(/not a cash saving/.test(texts[key]['/options']) && /Not estimable/.test(texts[key]['/options']) && /Not measured yet/.test(texts[key]['/pilot']) && /certification/.test(texts[key]['/requirements']),
           `${key}: released hours are capacity, the scenario stays not estimable, results unmeasured, no certification claimed`);
+      }
+      // Dates and counts agree within each story: one illustrative current week in every section, the overdue count
+      // computed from the actions (not done and due before that week), and no change or decision after it.
+      const wk = (t) => Number(/Week\s(\d+)/.exec(t || '')?.[1]);
+      for (const key of Object.keys(SECTORS)) {
+        const [w, ...more] = [...weeks[key]], now = wk(w);
+        const o = overviews[key], acts = plans[key];
+        const overdue = acts.filter(([, , due, status]) => status !== 'Done' && wk(due) < now).length;
+        const shown = Number(/(\d+) overdue/.exec(o.Actions)?.[1]);
+        const open = acts.filter((a) => a[3] !== 'Done').length, blocked = acts.filter((a) => /^Blocked/.test(a[3])).length;
+        const histWeeks = histories[key].filter(([when]) => when !== 'Now').map(([when]) => wk(when));
+        check(more.length === 0 && /^Illustrative current week: Week\s\d+$/.test(w) && now > 0, `${key}: one illustrative current week in all ten sections (${w})`);
+        check(shown === overdue && o.Actions === `${acts.length} in total: ${acts.length - open} done, ${open} open, of which ${blocked} blocked, ${overdue} overdue`, `${key}: the overview counts (${o.Actions}) match the ${acts.length} actions and week ${now} (${overdue} overdue)`);
+        check(wk(o['Latest change']) <= now && Math.max(...histWeeks) === wk(o['Latest change']) && wk(texts[key]['/pilot'].match(/Decision, week (\d+)/i)?.[0].replace(/week/i, 'Week')) <= now && wk(o['Next milestone']) > now, `${key}: the latest change (${o['Latest change']}) and the pilot decision are not after week ${now}; the next milestone is after it`);
       }
       check(/non-clinical/i.test(texts.healthcare['/tasks'] + texts.healthcare['/overview']) && /no medicines, samples or patient contact/i.test(texts.healthcare['/requirements']), 'healthcare: non-clinical supplies only');
       await page.waitForTimeout(300);
@@ -516,14 +535,14 @@ try {
       const hash0 = await page.evaluate(() => location.hash);
       const w2 = watch(page);
       await page.focus('#pl-ex-sector');
-      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('m'); // native type-ahead: Manufacturing
       await page.waitForFunction((c) => document.querySelector('#pl-ex .pl-ex-c').textContent.includes(c), SECTORS.manufacturing);
       await pick(page, 'retail');
       await page.waitForTimeout(600);
       w2.stop();
       const kept = await page.evaluate(() => { const f = document.querySelector('form[data-add="task"]'), i = f.elements.title; return { same: f === window.__plForm && document.getElementById('pl-body') === window.__plBody, value: i.value, dirty: i.value !== i.defaultValue, focus: document.activeElement?.id, live: document.getElementById('pl-ex-live').textContent }; });
       check(kept.same && kept.value === 'Unsaved task typed before switching' && kept.dirty, 'switching the sector keeps the same form, the unsaved text and its dirty state');
-      check(kept.focus === 'pl-ex-sector', 'the focus stays on the Example sector select (keyboard ArrowDown and a pick)');
+      check(kept.focus === 'pl-ex-sector', 'the focus stays on the Example sector select (keyboard type-ahead and a pick)');
       check(/Example changed to Retail: Juniper Lane Home/.test(kept.live) && await page.getAttribute('#pl-ex-live', 'aria-live') === 'polite', 'the change is announced politely');
       check(w2.list.length === 0 && await page.evaluate(() => location.hash) === hash0, `switching the sector sends nothing and keeps the address${w2.list.length ? ': ' + w2.list.join(' | ') : ''}`);
       await page.fill('form[data-add="task"] input[name="title"]', '');
@@ -585,16 +604,16 @@ try {
       if (sectorShots) {
         await page.screenshot({ path: `${sectorShots}/editor-healthcare-1280.png` });
       }
-      await page.keyboard.press('ArrowUp');
+      await page.keyboard.press('r'); // native type-ahead: Retail
       await page.waitForFunction(() => document.getElementById('pl-ex-sector').value === document.getElementById('pl-dlg-ex-sector').value && document.getElementById('pl-dlg-ex-sector').value !== 'healthcare');
-      check(await page.evaluate(() => document.getElementById('pl-dlg-ex-sector').value === 'hospitality' && document.querySelector('#pl-ex .pl-ex-c').textContent.includes('Linden Bay Hotel') && document.activeElement?.id === 'pl-dlg-ex-sector'), 'ArrowUp in the editor select changes both examples and keeps the focus');
+      check(await page.evaluate(() => document.getElementById('pl-dlg-ex-sector').value === 'retail' && document.querySelector('#pl-ex .pl-ex-c').textContent.includes('Juniper Lane Home') && document.activeElement?.id === 'pl-dlg-ex-sector'), 'typing "r" in the editor select changes both examples to Retail and keeps the focus');
       await page.waitForTimeout(300);
       w3.stop();
       check(w3.list.length === 0, `sector changes in the editor send nothing${w3.list.length ? ': ' + w3.list.join(' | ') : ''}`);
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
       await page.waitForTimeout(400);
-      check(await page.evaluate(() => document.getElementById('pl-ex-sector').value === 'hospitality' && document.querySelector(`[data-edit]`) && document.activeElement?.matches('[data-edit]')), 'after the editor closes the view keeps the chosen sector and focus returns to the record');
+      check(await page.evaluate(() => document.getElementById('pl-ex-sector').value === 'retail' && document.querySelector(`[data-edit]`) && document.activeElement?.matches('[data-edit]')), 'after the editor closes the view keeps the chosen sector and focus returns to the record');
       if (sectorShots) {
         await pick(page, 'manufacturing');
         await page.click(`[data-edit="${act.id}"]`);
@@ -647,6 +666,28 @@ try {
       await blocked.waitForSelector('#pl-ex-sector');
       check(await blocked.inputValue('#pl-ex-sector') === 'general', 'with storage unavailable a reload starts again on General / services');
       await blocked.close();
+      // Storage that reads but refuses writes (full): the choice made on the page still wins over what is stored, for
+      // this page; a fresh page with an invalid stored value still starts on General.
+      const full = ([key, value]) => { if (value !== null) localStorage.setItem(key, value); Storage.prototype.setItem = function () { throw new DOMException('The quota has been exceeded.', 'QuotaExceededError'); }; };
+      const storeKey = `wh_planner_example_sector:${A.caseId}`;
+      for (const [label, value, start] of [['nothing stored', null, 'general'], ['an older valid value stored', 'retail', 'retail']]) {
+        const pg = await signedIn('owner@example.com', { width: 1280, height: 900 }, full, [storeKey, value]);
+        await go(pg, `#planner/${A.caseId}`);
+        check(await pg.inputValue('#pl-ex-sector') === start && await pg.evaluate((k) => localStorage.getItem(k), storeKey) === value, `storage full, ${label}: the page starts on ${start}`);
+        await pick(pg, 'hospitality');
+        await go(pg, `#planner/${A.caseId}/tasks`);
+        check(await pg.inputValue('#pl-ex-sector') === 'hospitality' && (await exText(pg)).includes('Linden Bay Hotel') && await pg.evaluate((k) => localStorage.getItem(k), storeKey) === value, `storage full, ${label}: the choice made on the page survives navigation (storage still holds ${JSON.stringify(value)})`);
+        await go(pg, `#planner/${A.caseId}/plan`);
+        await pg.click('[data-edit]');
+        await pg.waitForSelector('dialog.pl-dlg[open] #pl-dlg-ex-sector');
+        check(await pg.inputValue('#pl-dlg-ex-sector') === 'hospitality' && (await exText(pg, 'pl-dlg-ex')).includes('Linden Bay Hotel'), `storage full, ${label}: the record editor shows the same choice`);
+        await pg.keyboard.press('Escape');
+        await pg.close();
+      }
+      const fresh = await signedIn('owner@example.com', { width: 1280, height: 900 }, full, [storeKey, '__proto__']);
+      await go(fresh, `#planner/${A.caseId}/tasks`);
+      check(await fresh.inputValue('#pl-ex-sector') === 'general' && (await exText(fresh)).includes(SECTORS.general), 'storage full, a fresh page with an invalid stored value shows General / services');
+      await fresh.close();
 
       // 6. Gated sections stay exactly as they were for a pending and a free case; a delivered case keeps its controls.
       for (const [label, pg, id] of [['pending', pending, buyer.caseId], ['free', freeOwner, free.caseId], ['delivered', page, A.caseId]]) {
