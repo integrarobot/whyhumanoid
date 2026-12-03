@@ -331,7 +331,8 @@
       "peritas-peri-108"
     ],
     "109": [
-      "khameleon-undisclosed-model-109"
+      "khameleon-undisclosed-model-109",
+      "khameleon-khameleon-109"
     ],
     "110": [
       "mind-industrial-platform-model-unconfirmed-110"
@@ -346,7 +347,8 @@
       "orbit-space-platform-model-unpublished-113"
     ],
     "114": [
-      "eden-undisclosed-model-114"
+      "eden-undisclosed-model-114",
+      "eden-eden-i-114"
     ],
     "115": [
       "twolabs-tobi-115"
@@ -8296,7 +8298,10 @@
     "/software/insaion/",
     "/software/yk-platform/",
     "/software/eprosima-fast-dds/",
-    "/software/bitmetrics-pick-plus/"
+    "/software/bitmetrics-pick-plus/",
+    "/software/helix-02/",
+    "/software/openvla/",
+    "/software/v-jepa-2/"
   ],
   "wiki": [
     "/wiki/",

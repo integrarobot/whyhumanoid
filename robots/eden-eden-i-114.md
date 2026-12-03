@@ -1,48 +1,38 @@
-# Undisclosed model by Khameleon
+# Eden I by Eden
 
-[Canonical robot page](https://whyhumanoid.com/humanoids/khameleon-undisclosed-model-109/) · [Method](https://whyhumanoid.com/method/)
+[Canonical robot page](https://whyhumanoid.com/humanoids/eden-eden-i-114/) · [Method](https://whyhumanoid.com/method/)
 
 Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
+## Before comparing
+
+Extraction contains legal notices and design content; no usable technical parameters
+
 ## Specifications
 
-- **Height (cm)**: Not disclosed
-- **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
-- **Walking speed (km/h)**: Not disclosed
-- **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified (no dated presentation source established for this model)
-- **Platform and mobility**: Mobile dual-arm robot; mobile base documented, but wheel/leg mechanism not established from reviewed text.
-- **Software**: Not found
-- **Voice**: Not disclosed
-- **Clothed**: Not disclosed
-
-## Market
-
-- **B2B clients**: Not disclosed
+- **Unveiled**: 2026-05-27 (Eden I original maker launch)
+- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 
 ## Company
 
-- **Company country**: Not disclosed
-- **Listing**: Private
 - **Valuation**: Not verified
 - **Rounds**: Not verified
 - **Investors**: Not verified
-- **Careers**: https://www.khameleonrobotics.com/careers
+- **Careers**: https://edenrobotics.ai/about/careers
 
-[Company profile](https://whyhumanoid.com/companies/khameleon/)
+[Company profile](https://whyhumanoid.com/companies/eden/)
 
-- [Website](<https://www.khameleonrobotics.com/>)
-- [LinkedIn](<https://www.linkedin.com/company/khameleon/>)
-- [YouTube](<https://www.youtube.com/@Khameleonrobotics>)
+- [Website](<https://edenrobotics.ai/>)
+- [X](<https://x.com/thefinalcompany>)
+- [LinkedIn](<https://www.linkedin.com/company/eden-ai-robotics/>)
+- [YouTube](<https://www.youtube.com/@edenrobotics>)
 
 ## Sources and checks
 
 - **Last checked**: 2026-10-29
-- **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
-- **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
-- <https://www.khameleonrobotics.com/>
+- **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
+- **Model identity**: Eden I industrial semi-humanoid; original Eden Robotics launch video explicitly names the robot, checked 2026-12-03
+- <https://edenrobotics.ai/>
 
 ## Per-attribute verification
 

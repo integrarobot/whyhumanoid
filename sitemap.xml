@@ -14,15 +14,18 @@
   <url><loc>https://whyhumanoid.com/reports/</loc></url>
   <url><loc>https://whyhumanoid.com/software/eprosima-fast-dds/</loc></url>
   <url><loc>https://whyhumanoid.com/software/foxglove/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/helix-02/</loc></url>
   <url><loc>https://whyhumanoid.com/software/inrobics-rehab-clinic/</loc></url>
   <url><loc>https://whyhumanoid.com/software/insaion/</loc></url>
   <url><loc>https://whyhumanoid.com/software/lerobot/</loc></url>
   <url><loc>https://whyhumanoid.com/software/groot/</loc></url>
   <url><loc>https://whyhumanoid.com/software/osmo/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/openvla/</loc></url>
   <url><loc>https://whyhumanoid.com/software/bitmetrics-pick-plus/</loc></url>
   <url><loc>https://whyhumanoid.com/software/protomotions/</loc></url>
   <url><loc>https://whyhumanoid.com/software/qualia/</loc></url>
   <url><loc>https://whyhumanoid.com/software/ros-2/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/v-jepa-2/</loc></url>
   <url><loc>https://whyhumanoid.com/software/yk-platform/</loc></url>
   <url><loc>https://whyhumanoid.com/software/openpi/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/compare/isaac-sim-vs-genesis/</loc></url>
@@ -217,11 +220,11 @@
   <url><loc>https://whyhumanoid.com/humanoids/faraday-future-ff-futurist-106/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/noble-machines-undisclosed-model-107/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/peritas-peri-108/</loc></url>
-  <url><loc>https://whyhumanoid.com/humanoids/khameleon-undisclosed-model-109/</loc></url>
+  <url><loc>https://whyhumanoid.com/humanoids/khameleon-khameleon-109/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/mind-industrial-platform-model-unconfirmed-110/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/sudo-sudo-r1-111/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/kinetix-kaibot-112/</loc></url>
-  <url><loc>https://whyhumanoid.com/humanoids/eden-undisclosed-model-114/</loc></url>
+  <url><loc>https://whyhumanoid.com/humanoids/eden-eden-i-114/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/twolabs-tobi-115/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/almond-axol-116/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/genesis-eno-117/</loc></url>
