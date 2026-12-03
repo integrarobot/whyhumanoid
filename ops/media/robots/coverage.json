@@ -1076,10 +1076,10 @@
     "109": {
       "recorded": {
         "Lab": "Khameleon",
-        "Robot": "Not disclosed"
+        "Robot": "Khameleon"
       },
       "status": "published",
-      "reason": "No exact model in the record.",
+      "reason": "Existing maker-sourced platform image retained; named product identity confirmed in original launch video on 2026-12-03. No new image or performance claim.",
       "sources": [
         {
           "file": "https://www.khameleonrobotics.com/media/trash.jpg",
@@ -1104,10 +1104,10 @@
     "114": {
       "recorded": {
         "Lab": "Eden",
-        "Robot": null
+        "Robot": "Eden I"
       },
-      "status": "published",
-      "reason": "No model in the record, and Eden's official website shows no identifiable robot body; nothing is assigned (Codex, 27 Nov 2026).",
+      "status": "quality_debt",
+      "reason": "Original maker launch confirms Eden I identity. Retained photograph is the earlier official Eden prototype; exact hardware revision is not established, so image alt and credit keep prototype scope (2026-12-03).",
       "sources": [
         {
           "file": "https://edenrobotics.ai/assets/videos/plug-and-play.mp4",
