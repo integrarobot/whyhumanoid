@@ -126,4 +126,4 @@
 @container (max-width:760px){.evo-type-columns .evo-cl span.sparse{visibility:hidden}}
 
 .evo-recent{display:none}
-@container (max-width:480px){.evo-type-columns .evo-cols .ev{visibility:hidden}.evo-type-columns .evo-cl span:last-child{text-align:right}.evo-recent{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;color:var(--bone-2);margin-top:7px}.evo-recent b{color:var(--bone)}}
+@container (max-width:480px){.evo-type-columns .evo-cols .ev{visibility:hidden}.evo-type-columns .evo-cl span:last-child{width:max-content;justify-self:end;text-align:right}.evo-recent{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;color:var(--bone-2);margin-top:7px}.evo-recent b{color:var(--bone)}}
