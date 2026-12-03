@@ -61,6 +61,8 @@ import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
 import { runPlannerSchema, validPlannerSchemaRequest } from './planner/schema.js';
 import { visionRoutes } from './planner/vision/routes.js';
 import { runVisionSchema, validVisionSchemaRequest } from './planner/vision/schema.js';
+import { procurementRoutes } from './planner/procurement/routes.js';
+import { runProcurementSchema, validProcurementSchemaRequest } from './planner/procurement/schema.js';
 import { assistantRoutes } from './planner/assistant/routes.js';
 import { automationView,acceptScope,automaticDiagnostic } from './reports/automation.js';
 import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
@@ -674,6 +676,13 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
+    ['POST', /^\/v1\/admin\/schema\/planner-procurement$/, async (request, now) => {
+      await requireImportAuth(request, now);
+      const body = await readJson(request, 2000);
+      if (!validProcurementSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+      const receipt = await runProcurementSchema(db, { dryRun: body.dry_run === true, now });
+      return privateJson(receipt.ok ? 200 : 500, receipt);
+    }],
     ['POST', /^\/v1\/admin\/schema\/planner-vision$/, async (request, now) => {
       await requireImportAuth(request, now);
       const body = await readJson(request, 2000);
@@ -920,6 +929,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
     ...visionRoutes({ db, config, provider: assistantProvider, requireSession }),
+    ...procurementRoutes({ db, config, requireSession }),
     ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
 
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement

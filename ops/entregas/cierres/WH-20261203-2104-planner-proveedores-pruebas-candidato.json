@@ -1,0 +1,29 @@
+{
+  "id": "WH-20261203-2104-planner-proveedores-pruebas-candidato",
+  "tarea": "Implementar solicitud a proveedores, matriz de ofertas y requisitos vinculados a pruebas en el Planner",
+  "origen": "Javier",
+  "fecha": "2026-12-03T21:04:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Solicitudes privadas seleccionadas y versionadas, con vista previa y exportación.",
+    "Matriz de ofertas por partidas, exclusiones, precios desconocidos y fuentes.",
+    "Pruebas vinculadas a requisitos, evidencia, aceptación y cambios pendientes de revisión.",
+    "Caso privado comprobado fuera de GitHub; repositorio con datos ficticios."
+  ],
+  "urls": [],
+  "despliegue": [
+    "No aplica: candidato local verificado. GitHub rechaza la publicación de workflows por falta del permiso workflow; conector sin escritura y navegador no inicializable."
+  ],
+  "verificaciones": [
+    "535 pruebas de servidor, 918 controles de regresión y 17 del nuevo recorrido en navegador correctos.",
+    "Cinco comprobaciones del caso privado correctas, sin ofertas reales ni ensayo físico.",
+    "Siete pruebas CSP, guardia pública, app y dos paquetes Worker correctos."
+  ],
+  "pendientes": [
+    "Autorizar y habilitar el permiso workflow de la credencial de GitHub.",
+    "PR, CI remota, migración aditiva en TEST y producción, activación y verificación pública."
+  ],
+  "siguiente_accion": "Javier autoriza la ampliación del permiso workflow; Codex retoma la publicación desde el candidato verificado."
+}

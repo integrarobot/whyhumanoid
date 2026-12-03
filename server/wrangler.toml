@@ -19,6 +19,8 @@
 #   OPENAI_API_KEY         optional, Deployment Planner "Planning assistant" (server/src/planner/assistant/). Used only
 #                          when PLANNER_ASSISTANT_ENABLED = "true" is also set; either absent: the assistant answers
 #                          unavailable and makes no provider call. Needs migration 0011 (schema-0011) first. Optional
+# PLANNER_PROCUREMENT_ENABLED=true opens private supplier requests, quotation scope and requirement tests only after
+# migration 0016 (schema-0016). Keep false/absent until that environment has been migrated and verified.
 #                          non-secret variables, each bounded (defaults in server/src/planner/assistant/budget.js):
 #                          PLANNER_ASSISTANT_MODEL (gpt-6.2-sol), _REASONING_EFFORT (low; low|medium|high),
 #                          _MAX_OUTPUT_TOKENS (4000), _TIMEOUT_MS (40000), _MAX_TOOL_ROUNDS (3),

@@ -555,6 +555,15 @@ test('token budget: the reservation is an upper bound of the call, also for mult
   assert.equal((await near.ctx.db.prepare("SELECT tokens FROM planner_assistant_usage WHERE scope = 'acct:acc_over'").first()).tokens, 200);
 });
 
+test('readable references preserve base64url hyphen suffixes and adjacent prose punctuation', () => {
+  const view = { case: { id: 'case_example--', name: 'Example case' }, items: [{ id: 'itm_example--', kind: 'task', data: { title: 'Example task' } }], operation_evidence: [{ id: 'pev_example--', data: { title: 'Example source' } }] };
+  const registry = { refs: new Map([['int:example--', { title: 'Example integrator' }]]) };
+  for (const [id, title] of [['case_example--', 'Example case'], ['itm_example--', 'Example task'], ['pev_example--', 'Example source'], ['int:example--', 'Example integrator']]) {
+    assert.equal(readableRefs(`Read ${id}`, registry, view), `Read “${title}”`);
+    assert.equal(readableRefs(`Read ${id}.`, registry, view), `Read “${title}”.`);
+  }
+});
+
 test('internal ids stay in the refs arrays: the prose shows readable titles, or nothing when an id names nothing known', async () => {
   let provider1 = null;
   const { ctx } = await withAssistant((body, n) => {

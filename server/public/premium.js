@@ -1462,8 +1462,8 @@
   const plCase = (id) => { if (!PLC.has(id)) PLC.set(id, { queue: Promise.resolve(), revision: null, conflict: false, failed: new Map(), pending: 0, seq: 0 }); return PLC.get(id); };
   const plActive = (id) => PL.id === id && PL.view?.case?.id === id;
   const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed.size > 0);
-  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['evidence', 'Operation evidence'], ['physics', 'Physical simulation'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
-  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export', 'evidence', 'physics']);
+  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['evidence', 'Operation evidence'], ['physics', 'Physical simulation'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['suppliers', 'Suppliers and tests'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
+  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export', 'evidence', 'physics', 'suppliers']);
   // Section icons (outline, decorative: the text label always shows).
   const plIco = (d) => `<svg class="pl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
   const PL_ICONS = {
@@ -1472,6 +1472,7 @@
     overview: plIco('<path d="M3 14a9 9 0 0 1 18 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.5"/><path d="M5 19h14"/>'),
     context: plIco('<path d="M4 21V7l6-3v17"/><path d="M10 9h10v12"/><path d="M3 21h18"/><path d="M7 10v.01M7 14v.01M14 13h2M14 17h2"/>'),
     tasks: plIco('<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/>'),
+    suppliers: plIco('<path d="M4 3h12l4 4v14H4zM8 11h8M8 15h8M8 7h3"/>'),
     requirements: plIco('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'),
     diagnostic: plIco('<path d="M13 3H6v18h6"/><path d="M13 3l5 5v3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M18.7 18.7L21 21"/>'),
     plan: plIco('<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16"/><path d="M5.5 8h1.5M11 8h2M17 8h1.5M11 12h2"/>'),
@@ -1483,6 +1484,7 @@
   // What each section is for, what to enter or manage there and how it feeds the next step: a short paragraph and two or
   // three concrete prompts. Shown above the section's own controls; the controls carry no second introduction.
   const PL_GUIDE = {
+    suppliers: { lead: 'Prepare a scoped supplier request, compare what each quotation includes, and connect requirements to test evidence.', prompts: ['Select and preview exactly what each supplier may receive.', 'Keep excluded and unknown costs visible.', 'A supplier declaration is not a test result or acceptance.'] },
     physics: { lead: 'Compare physical configurations against reviewed video evidence, then identify what a real pilot must prove. Inputs, source model, controller and numerical outcomes keep their provenance.', prompts: ['Record measurements and assumptions separately.', 'Inspect scene differences, contacts, instability and failed runs.', 'Use the results to prepare a pilot, with hardware acceptance still to agree.'] },
     evidence: { lead: 'Build your plan from the real operation. Connect images and video to a task, review time-linked observations, and compare explicit capacity assumptions before designing a physical pilot.', prompts: ['Record normal work and exceptions across representative conditions.', 'Keep observations, AI interpretations and robot assumptions separate.', 'Video does not establish mass, force, safety compliance or robot feasibility.'] },
     overview: { lead: 'The project at a glance: its name, objective and phase, how the actions are progressing, what is overdue or blocked, and what changed last. Keep the objective to one sentence your team would agree with; every other section serves it.', prompts: ['Name the project after the work, not the technology.', 'Change the phase yourself when the project moves on, for example from planning to pilot.', 'Check the overdue and blocked figures before each team meeting.'] },
@@ -1905,7 +1907,7 @@
     const job = cs.queue.then(async () => {
       if (cs.conflict) return { status: 409, data: { error: 'revision_conflict' } };
       if (plActive(caseId)) plSetSave('Saving…');
-      const r = await api(`/v1/planner/cases/${caseId}${path}`, { method: 'POST', body: { ...body, revision: cs.revision } });
+      const r = await api(`/v1/planner/cases/${caseId}${path}`, { method: 'POST', body: { ...body, revision: path === '/procurement' && Number.isInteger(body.revision) ? body.revision : cs.revision } });
       const active = plActive(caseId);
       if (r.status === 200 || r.status === 201) {
         if (Number.isInteger(r.data.revision)) cs.revision = r.data.revision;
@@ -1970,6 +1972,7 @@
       const id = caseId, cs = plCase(id);
       for (const [k, v] of [...PL.timers]) if (k.startsWith(id + ':')) { clearTimeout(v.t); PL.timers.delete(k); }
       cs.failed.clear();
+      if (PC_EDIT?.caseId === id) PC_EDIT = null;
       plCloseDlg(true);
       await plLoad(id, plGuard(id));
       render(true);
@@ -2215,6 +2218,113 @@
     return `<ul class="pl-list">${items.map((i) => `<li>${plEditBtn(i)} ${plBadge(i)}<span class="lbl">${esc(plStatus(kind, i.status))}${cols ? ' · ' + cols(i) : ''}</span></li>`).join('')}</ul>`;
   }
 
+  // ---- Private supplier requests, quotation scope and requirement tests -------------------------------------------
+  let PC_EDIT = null;
+  const pcWorkspace = () => PL.view.procurement;
+  const pcTitle = r => r.data.title || `${r.data.inclusion || 'Response'} · ${r.data.source || ''}`;
+  const pcMoney = d => d.amount === undefined ? 'Price unknown' : `${d.amount}${d.amount_max === undefined ? '' : '–' + d.amount_max} ${d.currency || ''}`;
+  function pcChoices(field, value) {
+    const w = pcWorkspace(), kind = field.refKind;
+    const found = kind === 'versions' ? w.versions.map(v => [v.id, `${v.snapshot.supplier}: ${v.snapshot.title} v${v.number}${v.stale ? ' (sources changed)' : ''}`]) : Object.hasOwn(PL.model.procurement_model, kind) ? w[kind].map(r => [r.id, pcTitle(r)]) : plItems(kind).map(r => [r.id, plTitle(r)]);
+    for (const id of (Array.isArray(value) ? value : value ? [value] : [])) if (!found.some(([key]) => key === id)) found.push([id, 'Removed record: ' + id]);
+    return found;
+  }
+  function pcField(field, value, problem) {
+    const id = 'pc-' + field.id, required = field.required ? ' required' : '';
+    const err = problem ? `<p id="${id}-error" class="q-err">${esc(human(problem))}</p>` : '';
+    const aria = problem ? ` aria-invalid="true" aria-describedby="${id}-error"` : '';
+    const label = `<label for="${id}">${esc(field.label)}${field.required ? ' *' : ''}</label>`;
+    if (field.kind === 'refs') return `<fieldset class="q-f"><legend>${esc(field.label)}</legend>${pcChoices(field, value).map(([key, text]) => `<label><input type="checkbox" name="${field.id}" value="${esc(key)}"${(value || []).includes(key) ? ' checked' : ''}> ${esc(text)}</label>`).join('') || '<p>Add records first.</p>'}${err}</fieldset>`;
+    let control;
+    if (['paragraph', 'urls'].includes(field.kind)) control = `<textarea id="${id}" name="${field.id}" rows="3" maxlength="${field.kind === 'urls' ? 20000 : 4000}"${required}${aria}>${esc(Array.isArray(value) ? value.join('\n') : value ?? '')}</textarea>`;
+    else if (field.kind === 'select' || field.kind === 'ref') control = `<select id="${id}" name="${field.id}"${required}${aria}><option value="">${field.required ? 'Choose' : 'Not set'}</option>${(field.kind === 'select' ? field.options : pcChoices(field, value)).map(([key, text]) => `<option value="${esc(key)}"${key === value ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select>`;
+    else control = `<input id="${id}" name="${field.id}" type="${field.kind === 'date' ? 'date' : field.kind === 'number' ? 'number' : 'text'}"${field.kind === 'number' ? (field.signed ? ' step="any"' : ' min="0" step="any"') : ' maxlength="200"'} value="${esc(value ?? '')}"${required}${aria}>`;
+    return `<div class="q-f">${label}${control}${err}</div>`;
+  }
+  function pcForm() {
+    if (!PC_EDIT || PC_EDIT.caseId !== PL.id) return '';
+    const spec = PL.model.procurement_model[PC_EDIT.collection];
+    return `<section aria-labelledby="pc-editor-title"><h3 id="pc-editor-title">${PC_EDIT.id ? 'Edit' : 'New'} ${esc(spec.label.toLowerCase())}</h3><form id="pc-editor">${spec.fields.map(f => pcField(f, PC_EDIT.data[f.id], PC_EDIT.problems?.[f.id])).join('')}<p class="q-hint">Save records explicitly. Accepting a test records your team’s decision and does not change the requirement or certify the installation.</p><div class="row"><button class="btn" type="submit">Save ${esc(spec.label.toLowerCase())}</button><button class="btn ghost" id="pc-cancel" type="button">Close editor</button></div><p id="pc-error" role="alert">${esc(PC_EDIT.error || '')}</p></form></section>`;
+  }
+  function pcButton(collection, id, label = 'Edit') { return `<button type="button" class="btn ghost" data-pc-edit="${collection}" data-pc-id="${esc(id || '')}">${esc(label)}</button>`; }
+  function pcList(collection) {
+    const w = pcWorkspace();
+    return w[collection].map(r => `<li>${pcButton(collection, r.id, pcTitle(r))}${collection === 'tests' ? `<p>${esc(human(r.data.status))}${r.stale ? ' · Requirement changed: a new test is needed' : ''} · ${esc(PL.view.items.find(i => i.id === r.data.requirement_ref)?.data.title || 'Requirement removed')}</p><details><summary>Protocol and evidence</summary><p>${esc(r.data.variant)}</p><p>${esc(r.data.protocol)}</p><p>Acceptance criteria: ${esc(r.data.criteria)}</p><p>${esc(r.data.result || 'No result recorded')}</p><p>${esc(r.data.result_source || '')}</p>${r.data.accepted_by ? `<p>Acceptance recorded by: ${esc(r.data.accepted_by)} · ${esc(r.data.accepted_on)}</p>` : ''}</details>` : ''}${collection === 'requests' ? `<div class="row"><button type="button" class="btn ghost" data-pc-preview="${r.id}">Preview supplier content</button></div>` : ''}</li>`).join('') || '<li>None yet.</li>';
+  }
+  function pcHtml() {
+    const w = pcWorkspace();
+    if (!w) return '<p>Supplier planning is unavailable. Reload after activation.</p>';
+    const matrix = w.matrix;
+    const headers = matrix.offers.map(c => `<th scope="col">${pcButton('offers', c.offer.id, c.offer.data.supplier + ' · ' + c.offer.data.version_label)}<p>${esc(pcMoney(c.offer.data))}</p><p>${esc(human(c.offer.data.price_type))} · ${esc(human(c.offer.data.price_unit || 'basis unknown'))} · ${esc(human(c.offer.data.tax_basis || 'tax unknown'))}</p></th>`).join('');
+    const rows = matrix.lines.map(l => `<tr><th scope="row">${pcButton('lines', l.id, l.data.title)}<p>${esc(human(l.data.level))}</p></th>${matrix.offers.map(c => { const r = w.responses.find(r => r.data.offer_ref === c.offer.id && r.data.line_ref === l.id); return `<td>${r?.stale ? '<p class="q-err">Scope or quotation changed; review this response.</p>' : ''}${r ? `<p>${esc(human(r.data.inclusion))} · ${esc(human(r.data.pricing))}</p>${r.data.pricing === 'bundled' ? '<p>Part of the headline price; counted once</p>' : `<p>${esc(pcMoney(r.data))}</p>`}<p>${esc(r.data.responsible || 'Responsibility not stated')}</p>` : '<p>Not answered</p>'}<button type="button" class="btn ghost" data-pc-cell-offer="${c.offer.id}" data-pc-cell-line="${l.id}" data-pc-response="${r?.id || ''}">${r ? 'Edit response' : 'Record response'}</button></td>`; }).join('')}</tr>`).join('');
+    const coverage = plItems('requirement').filter(r => r.status !== 'dropped').map(r => { const ts = w.tests.filter(t => t.data.requirement_ref === r.id); return `<li>${plEditBtn(r)}: ${ts.filter(t => !t.stale && t.data.status === 'accepted').length} current accepted test(s); ${ts.filter(t => t.stale).length} needing review. Requirement status: ${esc(plStatus('requirement', r.status))}.</li>`; }).join('');
+    const versions = w.versions.map(v => `<li>${esc(v.snapshot.supplier)} · ${esc(v.snapshot.title)} · v${v.number} · ${esc(new Date(v.prepared_at * 1000).toISOString())}${v.stale ? ' · Sources changed; prepare a new version' : ''}<div class="row"><button type="button" class="btn ghost" data-pc-download="versions/${v.id}.md">Download request</button><button type="button" class="btn ghost" data-pc-download="versions/${v.id}.json">Download JSON</button></div></li>`).join('');
+    return `<div class="row">${Object.entries(PL.model.procurement_model).filter(([k]) => k !== 'responses').map(([key, spec]) => pcButton(key, '', 'New ' + spec.label.toLowerCase())).join('')}</div>${pcForm()}<h3>Supplier requests</h3><p>Only selected content is shared in an export. Preview it, then prepare a dated version. Nothing is sent to suppliers.</p><ul class="pl-list">${pcList('requests')}</ul><div id="pc-preview" aria-live="polite"></div><h4>Prepared versions</h4><ul class="pl-list">${versions || '<li>None yet.</li>'}</ul><h3>Offer matrix</h3><p>${esc(matrix.note)}</p><div class="row"><button type="button" class="btn ghost" data-pc-download="matrix.csv">Download matrix CSV</button></div><div class="db-scroll"><table class="db-table"><caption>Scope and supplier quotations</caption><thead><tr><th scope="col">Scope line</th>${headers}</tr></thead><tbody>${rows || '<tr><td>Add scope lines and supplier offers to compare.</td></tr>'}<tr><th scope="row">Comparison gaps</th>${matrix.offers.map(c => `<td><ul>${c.gaps.map(g => `<li>${esc(g)}</li>`).join('') || '<li>No scope or price-basis gaps identified; technical proof remains separate.</li>'}</ul></td>`).join('')}</tr></tbody></table></div><details><summary>All offers, including withdrawn versions</summary><ul class="pl-list">${pcList('offers')}</ul></details><h3>Requirements and test evidence</h3><ul>${coverage || '<li>Add requirements in the Requirements section.</li>'}</ul><ul class="pl-list">${pcList('tests')}</ul>`;
+  }
+  function pcCollect(form, collection) {
+    const data = {};
+    for (const f of PL.model.procurement_model[collection].fields) {
+      if (f.kind === 'refs') { const vals = [...form.querySelectorAll(`input[name="${f.id}"]:checked`)].map(e => e.value); if (vals.length) data[f.id] = vals; continue; }
+      const value = form.elements[f.id]?.value.trim() || '';
+      if (value !== '') data[f.id] = f.kind === 'number' ? Number(value) : f.kind === 'urls' ? value.split('\n').map(s => s.trim()).filter(Boolean) : value;
+    }
+    return data;
+  }
+  function pcWire(caseId) {
+    const panel = $('db-panel'), guard = plGuard(caseId);
+    const visible = () => guard() && PL.tab === 'suppliers';
+    const choose = (collection, id, defaults = {}) => {
+      if (PC_EDIT?.dirty && !confirm('Discard the unsaved supplier record?')) return;
+      const record = pcWorkspace()[collection].find(r => r.id === id);
+      PC_EDIT = { caseId, collection, baseRevision: PL.view.case.revision, id: record?.id, data: record ? { ...record.data } : defaults, dirty: false };
+      plRenderTab().then(() => { $('pc-editor-title')?.scrollIntoView({ block: 'center' }); $('pc-editor')?.querySelector('input,textarea,select')?.focus(); });
+    };
+    panel.querySelectorAll('[data-pc-edit]').forEach(b => b.onclick = () => choose(b.dataset.pcEdit, b.dataset.pcId));
+    panel.querySelectorAll('[data-pc-cell-offer]').forEach(b => b.onclick = () => choose('responses', b.dataset.pcResponse, { offer_ref: b.dataset.pcCellOffer, line_ref: b.dataset.pcCellLine, inclusion: 'unknown', pricing: 'unknown' }));
+    panel.querySelectorAll('[data-pc-download]').forEach(b => b.onclick = () => plDownload(`/v1/planner/cases/${caseId}/procurement/${b.dataset.pcDownload}`, b.dataset.pcDownload.split('/').at(-1)));
+    const form = $('pc-editor');
+    if (form && PC_EDIT?.caseId === caseId) {
+      const edit = PC_EDIT;
+      form.oninput = form.onchange = () => { edit.data = pcCollect(form, edit.collection); edit.dirty = true; };
+      $('pc-cancel').onclick = () => { if (!edit.dirty || confirm('Discard the unsaved supplier record?')) { PC_EDIT = null; plRenderTab(); } };
+      if (edit.collection === 'tests' && ['accepted', 'failed'].includes(edit.data.status)) {
+        form.querySelector('button[type="submit"]').disabled = true;
+        $('pc-error').textContent = 'This result is preserved. Create a new test for another run or a revised requirement.';
+      }
+      form.onsubmit = async e => {
+        e.preventDefault();
+        const data = pcCollect(form, edit.collection), button = form.querySelector('button[type="submit"]'); button.disabled = true;
+        await plFlush();
+        if (!guard()) return;
+        const r = await plSend(caseId, '/procurement', { revision: edit.baseRevision, collection: edit.collection, ...(edit.id ? { id: edit.id } : {}), data }, { key: 'procurement:' + (edit.id || edit.collection) });
+        if (r.status === 200) { edit.dirty = false; if (PC_EDIT === edit) PC_EDIT = null; if (visible() && (await plLoad(caseId, visible)).applied) await plRenderTab(); }
+        else if (!visible()) { edit.error = human(r.data.error || 'Not saved'); }
+        else if (r.status === 409 && r.data.error === 'revision_conflict') { button.disabled = false; edit.error = 'This record was not saved. Copy your draft, then load the latest version.'; $('pc-error').textContent = edit.error; }
+        else { button.disabled = false; edit.error = human(r.data.error || 'Not saved'); edit.problems = Object.fromEntries((r.data.problems || []).map(p => [p.field, p.problem])); edit.data = data; await plRenderTab(); }
+      };
+    }
+    panel.querySelectorAll('[data-pc-preview]').forEach(b => b.onclick = async () => {
+      await plFlush(); if (!visible()) return;
+      const r = await api(`/v1/planner/cases/${caseId}/procurement/requests/${b.dataset.pcPreview}/preview`);
+      if (!visible()) return;
+      const box = $('pc-preview');
+      if (r.status !== 200) { box.textContent = human(r.data.error || 'The selected scope could not be prepared'); return; }
+      box.innerHTML = `<h4>Exact supplier content</h4><pre class="pc-preview-text"></pre><form id="pc-prepare"><label><input type="checkbox" name="authorised" required> I reviewed this content and am authorised to share these selected details and links with this supplier.</label><button class="btn" type="submit">Prepare request version</button><p role="alert" id="pc-prepare-error"></p></form>`;
+      box.querySelector('pre').textContent = JSON.stringify(r.data.snapshot, null, 2);
+      box.querySelector('pre').style.whiteSpace = 'pre-wrap'; box.querySelector('pre').style.overflowWrap = 'anywhere';
+      $('pc-prepare').onsubmit = async e => {
+        e.preventDefault(); if (!visible()) return;
+        const button = e.target.querySelector('button'); button.disabled = true;
+        // Use the preview's revision, not a newer queued revision: a changed preview must be reviewed again.
+        const out = await api(`/v1/planner/cases/${caseId}/procurement`, { method: 'POST', body: { revision: r.data.revision, operation: 'freeze', collection: 'requests', id: b.dataset.pcPreview, authorised_to_share: e.target.elements.authorised.checked } });
+        if (!visible()) return;
+        if (out.status === 200) { if ((await plLoad(caseId, visible)).applied) await plRenderTab(); }
+        else { button.disabled = false; $('pc-prepare-error').textContent = out.status === 409 ? 'The case changed. Preview the supplier content again before preparing a version.' : human(out.data.error || 'Not prepared'); }
+      };
+    });
+  }
+  addEventListener('beforeunload', e => { if (PC_EDIT?.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
   // ---- Planning assistant (3 Dec 2026, server/src/planner/assistant/) ---------------------------------------------------
   // One compact panel in the guidance of each section, right after its lead and before its checklist, the fictional
   // example and the real Planner controls (so help is found at the start of the step), kept as the same element while the sections of a case are redrawn, so a
@@ -2226,9 +2336,9 @@
   // arrives after the case, the account or the session changed is discarded. Proposals are drafts: "Add to plan" creates
   // the record through the normal revision path and opens it in the editor for review; nothing is changed automatically.
   const PA = { node: null, caseId: null, who: null, gen: 0, ctrl: null, busy: false, open: false, consented: false, status: null, statusFor: null, statusLoading: null, threads: new Map(), answers: new Map(), tab: null, recordId: '', pending: null };
-  const PA_CHIPS = { overview: ['missing', 'options'], context: ['missing'], tasks: ['describe_task', 'missing', 'options'], requirements: ['missing', 'options'], diagnostic: ['missing'], plan: ['missing', 'options'], options: ['options', 'missing'], pilot: ['pilot_criteria', 'missing'], history: ['missing'], export: ['missing'] };
+  const PA_CHIPS = { overview: ['missing', 'options'], context: ['missing'], tasks: ['describe_task', 'missing', 'options'], requirements: ['missing', 'options'], diagnostic: ['missing'], plan: ['missing', 'options'], suppliers: ['missing'], options: ['options', 'missing'], pilot: ['pilot_criteria', 'missing'], history: ['missing'], export: ['missing'] };
   const PA_CHIP_TEXT = { missing: 'What is missing here?', describe_task: 'Help me describe this task', options: 'Which options should I investigate?', pilot_criteria: 'Help me define pilot acceptance criteria' };
-  const PA_KINDS = { physics: ['assumption','question','pilot'], tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'] };
+  const PA_KINDS = { physics: ['assumption','question','pilot'], tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], suppliers: ['requirement', 'option'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'] };
   const PA_BASIS = { operation_observation: 'Operation observation recorded by your team', ai_interpretation: 'AI interpretation of selected frames', case_fact: 'From your case', catalogue_record: 'Catalogue record (claim as recorded)', provider_claim: 'Provider claim', scenario: 'Scenario', assumption: 'Assumption', general_advice: 'General advice', unknown: 'Unknown basis' };
   const PA_DISCLOSURE = 'Your question, the relevant information of this case (context, records and the section you are in) and any unsaved change you include are sent to OpenAI to prepare the answer. Nothing is sent until you press Ask. Answers are drafts to check, not a professional review, and they change nothing in your plan.';
   const paKey = (caseId) => `${state.me?.email || ''}|${caseId}`;
@@ -2712,10 +2822,10 @@
   async function plRenderTab() {
     const v = PL.view, c = v.case, tab = PL.tab, id = PL.id, tok = viewToken;
     const open = v.planner.active;
-    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.filter(([k]) => (k !== 'evidence' || PL.model.operation_evidence_enabled) && (k !== 'physics' || PL.model.physical_simulation_enabled)).map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
+    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.filter(([k]) => (k !== 'evidence' || PL.model.operation_evidence_enabled) && (k !== 'physics' || PL.model.physical_simulation_enabled) && (k !== 'suppliers' || PL.model.procurement_enabled)).map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
     const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? (v.planner.source === 'internal' ? 'Planner open · internal access' : 'Planner open') : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p>${PL.model.agent_intake_enabled ? '<button class="btn ghost" type="button" id="pl-refresh-agent">Refresh saved project</button>' : ''}</div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
-    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${['evidence','physics'].includes(tab) ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
+    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${['evidence', 'physics', 'suppliers'].includes(tab) ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
@@ -2728,6 +2838,7 @@
     else if (tab === 'diagnostic') body = await plDiagnosticHtml();
     else if (tab === 'plan') body = plPlanHtml();
     else if (tab === 'options') body = `${plAgenteComparison()}<h3>Options</h3>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Results are scenarios based on your inputs, not measured ROI. A supplier charge is not the whole cost to your company.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
+    else if (tab === 'suppliers') body = pcHtml();
     else if (tab === 'pilot') body = plPilotHtml();
     else if (tab === 'history') body = plHistoryHtml();
     else if (tab === 'export') body = plExportHtml();
@@ -2742,7 +2853,7 @@
     // controls: compact and closed until opened, so help is found on the first screen of the step, even on a phone.
     // Reading and keyboard order are that same order; the assistant is the same element across redraws.
     phStop();
-    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${['evidence','physics'].includes(tab) ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
+    $('db-panel').innerHTML = head + `<div class="pl-split${tab === 'suppliers' ? ' pl-wide' : ''}"><div class="pl-guide">${sec}</div>${['evidence', 'physics', 'suppliers'].includes(tab) ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     document.getElementById('pl-refresh-agent')?.addEventListener('click',async()=>{
       const g=plGuard(id);
       if(document.querySelector('#pl-media-form [name=media_file]')?.files.length){notice('Finish the selected upload before refreshing the project.',true);return;}
@@ -3077,6 +3188,7 @@
       f.addEventListener('submit', (e) => e.preventDefault());
       f.elements.q.addEventListener('input', () => plSoon('filter', () => { PL.filters.q = f.elements.q.value; plRenderTab().then(() => { const q = $('pl-filters').elements.q; q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); }, 300));
     }
+    if (tab === 'suppliers') pcWire(caseId);
     if (tab === 'pilot') {
       const form = $('pl-pilot');
       if (form) { const p = plItems('pilot')[0]; plWireForm(form, () => plLater('item:' + p.id, caseId, `/items/${p.id}`, plCollect(form, 'pilot', p))); }
@@ -3290,6 +3402,7 @@
     // Planner changes still waiting are sent first; a failed one is not dropped silently.
     await plFlush();
     if ([...PLC.values()].some((c) => c.failed.size) && !confirm('Some Planner changes could not be saved. Sign out anyway and lose them?')) return;
+    if (PC_EDIT?.dirty && !confirm('This supplier record has not been saved. Sign out and discard it?')) return;
     signingOut = true;
     $('signout').disabled = true;
     try {
@@ -3300,6 +3413,7 @@
       }
       state.session = false; state.me = null;
       plAsstReset(); // no answer, question or conversation of this account survives sign-out
+      PC_EDIT = null; // private supplier drafts do not survive sign-out
       notice(message);
       await refresh();
     } finally {

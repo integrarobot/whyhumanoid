@@ -38,6 +38,7 @@ export function configFromEnv(env) {
     plannerAssistant: assistantConfigFromEnv(env),
     reportAutomation: automationConfig(env),
     plannerVisionEnabled: env.PLANNER_VISION_ENABLED === 'true',
+    plannerProcurementEnabled: env.PLANNER_PROCUREMENT_ENABLED === 'true',
     plannerPhysicsEnabled: env.PLANNER_PHYSICS_ENABLED === 'true',
     stripeMode: env.STRIPE_MODE === 'live' ? 'live' : 'test',
     checkoutEnabled: env.CHECKOUT_ENABLED === 'true',

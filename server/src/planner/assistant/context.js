@@ -8,8 +8,8 @@ import { HttpError } from '../../http.js';
 import { FREE_KINDS, KINDS } from '../model.js';
 import { CONTEXT_FIELDS } from '../service.js';
 
-export const SECTIONS = Object.freeze(['overview', 'evidence', 'physics', 'context', 'tasks', 'requirements', 'diagnostic', 'plan', 'options', 'pilot', 'history', 'export']);
-const SECTION_KINDS = { overview: [], context: [], tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'], history: [], export: [] };
+export const SECTIONS = Object.freeze(['overview', 'evidence', 'physics', 'context', 'tasks', 'requirements', 'diagnostic', 'plan', 'options', 'suppliers', 'pilot', 'history', 'export']);
+const SECTION_KINDS = { overview: [], context: [], tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], suppliers: ['requirement', 'option'], pilot: ['pilot', 'decision'], history: [], export: [] };
 const PRIVATE_MEDIA = new Set(['site_photos', 'site_videos', 'visual_evidence_notes']);
 export const MAX_CONTEXT_CHARS = 24_000;
 const cut = (v, n) => { const s = typeof v === 'string' ? v : JSON.stringify(v); return s.length > n ? `${s.slice(0, n - 1)}…` : s; };
@@ -62,6 +62,12 @@ export function caseContext(view, { section, recordId }) {
     planner: { status: view.planner.status, plan_management_open: view.planner.active, locked_record_kinds: locked },
     current_section: section,
     operation_evidence: (view.operation_evidence ?? []).slice(-20).map(operationSummary),
+    ...(view.procurement ? { procurement: {
+      note: 'Private team records. Supplier claims are not measured results; acceptance is recorded by the team. No source links or supplier export documents are included in this summary.',
+      requests: view.procurement.requests.slice(0, 10).map(r => ({ title: cut(r.data.title, 160), supplier: cut(r.data.supplier, 160), reply_by: r.data.reply_by ?? null })),
+      offer_scope_gaps: view.procurement.matrix.offers.slice(0, 10).map(o => ({ supplier: cut(o.offer.data.supplier, 160), version: cut(o.offer.data.version_label, 160), scope_complete: o.scope_complete, gaps: o.gaps.slice(0, 8).map(g => cut(g, 150)) })),
+      tests: view.procurement.tests.slice(0, 15).map(t => ({ title: cut(t.data.title, 160), requirement_ref: t.data.requirement_ref, status: t.data.status, stale: t.stale, variant: cut(t.data.variant, 180) })),
+    } } : {}),
     selected_record: record ? itemSummary(record, true) : null,
     company_context: filled,
     private_attachments: (view.media??[]).map(m=>({title:m.filename,type:m.mime,task:m.task_ref,source_note:cut(m.source_note,500),interpretation:'Metadata only: file contents have not been supplied to this assistant.'})),
