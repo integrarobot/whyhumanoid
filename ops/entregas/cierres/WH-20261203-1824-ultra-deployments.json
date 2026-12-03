@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261203-1824-ultra-deployments",
+  "tarea": "Añadir casos de Ultra a Deployments y revisar el contador de operación",
+  "origen": "Javier",
+  "fecha": "2026-12-03T18:24:22+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicados Highline Commerce, Manifest.eco y Ships A Lot: siete evidencias nuevas en tres casos. El contador fechado pasa de 8 a 9.",
+    "Manifest y Ships A Lot conservan atribución al fabricante y fuente sin fecha; no se duplican las cuatro ubicaciones anónimas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Casos en operación",
+      "url": "https://whyhumanoid.com/deployments/#latest-operation-cases"
+    },
+    {
+      "etiqueta": "Publicación de Ultra",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/527"
+    }
+  ],
+  "despliegue": [
+    "PR527 fusionado en 6238261890b66bf305f0a45b63baae612e837e41 con CI47158950699 correcto. Pages47161246429 correcto en la cabeza compartida 757fd73ed. Importación acotada de Deployments47161109647 correcta: siete altas, cero cambios y cero bajas."
+  ],
+  "verificaciones": [
+    "Maestro: 234 registros anteriores intactos; tabla y opciones conservadas. Auditoría local: 241 filas y 47 campos, cero diferencias.",
+    "Web y API: 4.338 valores públicos coincidentes. MCP: 126 valores de las siete altas sin diferencias. Tres fichas y lista exacta de nueve casos comprobadas a 390 y 1280 px, sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente para este encargo."
+}
