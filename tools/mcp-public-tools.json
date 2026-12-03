@@ -174,8 +174,9 @@
   {
     "name": "get_atlas",
     "title": "Read a published atlas",
-    "description": "A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.",
+    "description": "A published snapshot: software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.",
     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
       "properties": {
         "name": {
@@ -188,16 +189,22 @@
             "integrators",
             "evolution",
             "other-robots",
+            "software",
             "manufacturing",
             "commercial-offers"
           ],
-          "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots, manufacturing, commercial-offers"
+          "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots, software, manufacturing, commercial-offers"
+        },
+        "profile": {
+          "description": "software only: exact profile id, e.g. helix-02, openvla, v-jepa-2; omit for all reviewed profiles",
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         }
       },
       "required": [
         "name"
-      ],
-      "$schema": "http://json-schema.org/draft-07/schema#"
+      ]
     },
     "annotations": {
       "title": "Read a published atlas",

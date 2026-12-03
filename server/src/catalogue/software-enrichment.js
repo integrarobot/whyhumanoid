@@ -39,6 +39,7 @@ export const RESOURCE_TYPES = {
 };
 // Source code, weights, an application download, a hosted service and a gated dependency are distinct, non-exclusive tags.
 export const ACCESS_TAGS = {
+  'provider-system': 'Provider-controlled system',
   'source-code': 'Source code',
   'sdk-source-code': 'SDK source code',
   package: 'Installable package',
