@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-03T17:02:04Z",
+ "snapshot": "2026-12-03T19:14:00Z",
  "totals": {
-  "records": 241,
-  "deployments": 145,
-  "organisations": 98
+  "records": 251,
+  "deployments": 146,
+  "organisations": 99
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 19,
-   "pilot": 109,
+   "op": 27,
+   "pilot": 111,
    "ann": 46,
    "unc": 67
   },
@@ -29,30 +29,30 @@
    },
    {
     "key": "automotive_components",
-    "records": 15
+    "records": 16
+   },
+   {
+    "key": "semiconductor_manufacturing",
+    "records": 16
    },
    {
     "key": "retail",
     "records": 11
    },
    {
-    "key": "semiconductor_manufacturing",
-    "records": 11
+    "key": "consumer_electronics_manufacturing",
+    "records": 9
    },
    {
     "key": "electronics_manufacturing",
     "records": 9
    },
    {
-    "key": "apparel_manufacturing",
-    "records": 8
-   },
-   {
-    "key": "consumer_electronics_manufacturing",
-    "records": 8
-   },
-   {
     "key": "healthcare",
+    "records": 9
+   },
+   {
+    "key": "apparel_manufacturing",
     "records": 8
    },
    {
@@ -85,17 +85,17 @@
    },
    {
     "key": "other",
-    "records": 19
+    "records": 21
    }
   ],
   "by_country": [
    {
     "key": "China",
-    "records": 86
+    "records": 88
    },
    {
     "key": "United States",
-    "records": 55
+    "records": 57
    },
    {
     "key": "Germany",
@@ -104,6 +104,10 @@
    {
     "key": "Multiple countries (not named)",
     "records": 10
+   },
+   {
+    "key": "Singapore",
+    "records": 6
    },
    {
     "key": "Canada",
@@ -126,22 +130,18 @@
     "records": 3
    },
    {
-    "key": "Singapore",
-    "records": 3
-   },
-   {
     "key": "South Korea",
     "records": 3
    },
    {
     "key": "other",
-    "records": 41
+    "records": 44
    }
   ],
   "by_year": [
    {
     "key": "2022",
-    "records": 4
+    "records": 5
    },
    {
     "key": "2023",
@@ -153,15 +153,15 @@
    },
    {
     "key": "2025",
-    "records": 50
+    "records": 51
    },
    {
     "key": "2026",
-    "records": 138
+    "records": 145
    },
    {
     "key": "other",
-    "records": 19
+    "records": 20
    }
   ]
  },
@@ -230,6 +230,138 @@
    "years": [
     2025,
     2025
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 2,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 2
+   },
+   "records": 4,
+   "organisation": {
+    "company": "org_chla",
+    "name": "Children's Hospital Los Angeles"
+   },
+   "maker": {
+    "company": "mfr_diligent",
+    "name": "Diligent Robotics"
+   },
+   "robot_recorded": "Diligent Robotics Moxi",
+   "robot": 23,
+   "level": "model",
+   "sector": "healthcare",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2022,
+    2025
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": true,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 2
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_globalfoundries",
+    "name": "GlobalFoundries"
+   },
+   "maker": {
+    "company": "mfr_boston_dynamics",
+    "name": "Boston Dynamics"
+   },
+   "robot_recorded": "Boston Dynamics Spot",
+   "robot": null,
+   "level": null,
+   "sector": "semiconductor_manufacturing",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2022,
+    2022
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": true,
+   "status": {
+    "op": 3,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 3
+   },
+   "records": 6,
+   "organisation": {
+    "company": "org_globalfoundries",
+    "name": "GlobalFoundries"
+   },
+   "maker": {
+    "company": "mfr_boston_dynamics",
+    "name": "Boston Dynamics"
+   },
+   "robot_recorded": "Boston Dynamics Spot",
+   "robot": null,
+   "level": null,
+   "sector": "semiconductor_manufacturing",
+   "countries": [
+    "Singapore"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": true,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_globalfoundries",
+    "name": "GlobalFoundries"
+   },
+   "maker": {
+    "company": "mfr_boston_dynamics",
+    "name": "Boston Dynamics"
+   },
+   "robot_recorded": "Boston Dynamics Spot",
+   "robot": null,
+   "level": null,
+   "sector": "semiconductor_manufacturing",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -484,6 +616,39 @@
    "robot": null,
    "level": null,
    "sector": "manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": true,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_zhaofeng",
+    "name": "Zhaofeng Mechanical & Electronic (兆丰机电)"
+   },
+   "maker": {
+    "company": "mfr_leju",
+    "name": "Leju"
+   },
+   "robot_recorded": "Leju Kuavo",
+   "robot": 49,
+   "level": "model",
+   "sector": "automotive_components",
    "countries": [
     "China"
    ],
@@ -1982,6 +2147,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 2,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_sunday_founding_family_beta_households",
+    "name": "Not disclosed (Sunday Founding Family beta households)"
+   },
+   "maker": {
+    "company": "mfr_sunday_robotics",
+    "name": "Sunday Robotics"
+   },
+   "robot_recorded": "Sunday Robotics Memo",
+   "robot": null,
+   "level": null,
+   "sector": "domestic_services",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 1,
     "ann": 0,
     "unc": 0
@@ -2973,39 +3171,6 @@
    "dated": true,
    "tie": false,
    "status": {
-    "op": 1,
-    "pilot": 0,
-    "ann": 0,
-    "unc": 2
-   },
-   "records": 3,
-   "organisation": {
-    "company": "org_chla",
-    "name": "Children's Hospital Los Angeles"
-   },
-   "maker": {
-    "company": "mfr_diligent",
-    "name": "Diligent Robotics"
-   },
-   "robot_recorded": "Diligent Robotics Moxi",
-   "robot": 23,
-   "level": "model",
-   "sector": "healthcare",
-   "countries": [
-    "United States"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2022,
-    2023
-   ]
-  },
-  {
-   "stage": "unc",
-   "dated": true,
-   "tie": false,
-   "status": {
     "op": 0,
     "pilot": 0,
     "ann": 0,
@@ -3170,105 +3335,6 @@
   },
   {
    "stage": "unc",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 0,
-    "ann": 0,
-    "unc": 2
-   },
-   "records": 2,
-   "organisation": {
-    "company": "org_globalfoundries",
-    "name": "GlobalFoundries"
-   },
-   "maker": {
-    "company": "mfr_boston_dynamics",
-    "name": "Boston Dynamics"
-   },
-   "robot_recorded": "Boston Dynamics Spot",
-   "robot": null,
-   "level": null,
-   "sector": "semiconductor_manufacturing",
-   "countries": [
-    "United States"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2022,
-    2022
-   ]
-  },
-  {
-   "stage": "unc",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 0,
-    "ann": 0,
-    "unc": 3
-   },
-   "records": 3,
-   "organisation": {
-    "company": "org_globalfoundries",
-    "name": "GlobalFoundries"
-   },
-   "maker": {
-    "company": "mfr_boston_dynamics",
-    "name": "Boston Dynamics"
-   },
-   "robot_recorded": "Boston Dynamics Spot",
-   "robot": null,
-   "level": null,
-   "sector": "semiconductor_manufacturing",
-   "countries": [
-    "Singapore"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
-   ]
-  },
-  {
-   "stage": "unc",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 0,
-    "ann": 0,
-    "unc": 1
-   },
-   "records": 1,
-   "organisation": {
-    "company": "org_globalfoundries",
-    "name": "GlobalFoundries"
-   },
-   "maker": {
-    "company": "mfr_boston_dynamics",
-    "name": "Boston Dynamics"
-   },
-   "robot_recorded": "Boston Dynamics Spot",
-   "robot": null,
-   "level": null,
-   "sector": "semiconductor_manufacturing",
-   "countries": [],
-   "country_notes": [
-    "Not disclosed"
-   ],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
-   ]
-  },
-  {
-   "stage": "unc",
    "dated": false,
    "tie": false,
    "status": {
@@ -3302,12 +3368,12 @@
    "dated": true,
    "tie": false,
    "status": {
-    "op": 0,
+    "op": 1,
     "pilot": 0,
     "ann": 0,
     "unc": 8
    },
-   "records": 8,
+   "records": 9,
    "organisation": {
     "company": "org_longcheer",
     "name": "Longcheer Technology"
@@ -3771,39 +3837,6 @@
    "country_notes": [
     "Not disclosed"
    ],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
-   ]
-  },
-  {
-   "stage": "unc",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 0,
-    "ann": 0,
-    "unc": 1
-   },
-   "records": 1,
-   "organisation": {
-    "company": "org_zhaofeng",
-    "name": "Zhaofeng Mechanical & Electronic (兆丰机电)"
-   },
-   "maker": {
-    "company": "mfr_leju",
-    "name": "Leju"
-   },
-   "robot_recorded": "Leju Kuavo",
-   "robot": 49,
-   "level": "model",
-   "sector": "automotive_components",
-   "countries": [
-    "China"
-   ],
-   "country_notes": [],
    "country_multiple": false,
    "years": [
     2026,
@@ -5043,7 +5076,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 17
+    "maker": 18
    },
    "countries": [],
    "robots": [
@@ -5058,9 +5091,9 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 17,
+    "records": 18,
     "status": {
-     "op": 0,
+     "op": 1,
      "pilot": 5,
      "ann": 2,
      "unc": 10
@@ -5090,7 +5123,7 @@
       "robot": 146,
       "level": "model",
       "status": {
-       "op": 0,
+       "op": 1,
        "pilot": 0,
        "ann": 0,
        "unc": 8
@@ -5099,7 +5132,7 @@
        2026,
        2026
       ],
-      "records": 8
+      "records": 9
      },
      {
       "name": "ASD",
@@ -5228,14 +5261,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "Siemens",
-    "robot_recorded": "AGIBOT I-Bot",
-    "country": "Germany",
-    "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "PIA Automation",
-    "source_url": "https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/",
-    "publication_date": "2026-11-26"
+    "organization_name": "Longcheer Technology",
+    "robot_recorded": "AgiBot G2",
+    "country": "China",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Longcheer Technology",
+    "source_url": "https://www.longcheer.com/en/col76/281.html",
+    "publication_date": "2026-07-11"
    }
   },
   {
@@ -5732,7 +5765,7 @@
    "name": "Boston Dynamics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 11
+    "maker": 16
    },
    "countries": [],
    "robots": [
@@ -5741,9 +5774,9 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 11,
+    "records": 16,
     "status": {
-     "op": 0,
+     "op": 5,
      "pilot": 1,
      "ann": 4,
      "unc": 6
@@ -5769,7 +5802,7 @@
       "robot": null,
       "level": null,
       "status": {
-       "op": 0,
+       "op": 5,
        "pilot": 0,
        "ann": 2,
        "unc": 6
@@ -5778,7 +5811,7 @@
        2022,
        2026
       ],
-      "records": 8
+      "records": 13
      },
      {
       "name": "Hyundai Motor Group",
@@ -5820,14 +5853,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "Hyundai Motor Group",
-    "robot_recorded": "Boston Dynamics Atlas",
+    "organization_name": "GlobalFoundries",
+    "robot_recorded": "Boston Dynamics Spot",
     "country": "United States",
-    "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "The Robot Report",
-    "source_url": "https://www.therobotreport.com/boston-dynamics-opens-metaplant-application-center-train-atlas-humanoid-robots/",
-    "publication_date": "2026-09-21"
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "GlobalFoundries",
+    "source_url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+    "publication_date": "2026-11-17"
    }
   },
   {
@@ -5933,7 +5966,7 @@
    "name": "Diligent Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 5
+    "maker": 6
    },
    "countries": [],
    "robots": [
@@ -5942,9 +5975,9 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 5,
+    "records": 6,
     "status": {
-     "op": 2,
+     "op": 3,
      "pilot": 0,
      "ann": 0,
      "unc": 3
@@ -5957,7 +5990,7 @@
     ],
     "years": [
      2022,
-     2023
+     2025
     ],
     "counterparts": [
      {
@@ -5967,16 +6000,16 @@
       "robot": 23,
       "level": "model",
       "status": {
-       "op": 1,
+       "op": 2,
        "pilot": 0,
        "ann": 0,
        "unc": 2
       },
       "years": [
        2022,
-       2023
+       2025
       ],
-      "records": 3
+      "records": 4
      },
      {
       "name": "Northwestern Medicine",
@@ -6006,8 +6039,8 @@
     "status": "op",
     "verification_status": "customer_confirmed",
     "source_publisher": "Children's Hospital Los Angeles",
-    "source_url": "https://www.chla.org/blog/hospital-news/moxi-robot-delivering-meds-and-stealing-hearts",
-    "publication_date": "2023-06-07"
+    "source_url": "https://www.chla.org/blog/experts/care-innovation/internal-innovation-challenge-encourages-culture-hospital-ingenuity",
+    "publication_date": "2025-04-25"
    }
   },
   {
@@ -7038,7 +7071,7 @@
    "name": "Leju",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 10
+    "maker": 11
    },
    "countries": [],
    "robots": [
@@ -7047,9 +7080,9 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 10,
+    "records": 11,
     "status": {
-     "op": 1,
+     "op": 2,
      "pilot": 3,
      "ann": 0,
      "unc": 6
@@ -7086,6 +7119,24 @@
        2025
       ],
       "records": 3
+     },
+     {
+      "name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
+      "company": "org_zhaofeng",
+      "robot_recorded": "Leju Kuavo",
+      "robot": 49,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      },
      {
       "name": "BAIC Off-Road Vehicle (北汽越野车)",
@@ -7191,37 +7242,19 @@
        2026
       ],
       "records": 1
-     },
-     {
-      "name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
-      "company": "org_zhaofeng",
-      "robot_recorded": "Leju Kuavo",
-      "robot": 49,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 0,
-       "unc": 1
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
      }
     ]
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": null,
-    "robot_recorded": "Leju Kuavo 5",
+    "organization_name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
+    "robot_recorded": "Leju Kuavo",
     "country": "China",
     "status": "op",
-    "verification_status": "media_reported",
-    "source_publisher": "Shenzhen Daily, via Longhua District Government",
-    "source_url": "https://www.szlhq.gov.cn/english/news/content/post_13079244.html",
-    "publication_date": "2026-11-23"
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Zhejiang Zhaofeng Mechanical & Electronic Co., Ltd.",
+    "source_url": "https://www.hzfb.com/news/newsinfo/379.html",
+    "publication_date": "2026-10-16"
    }
   },
   {
@@ -12020,6 +12053,67 @@
    }
   },
   {
+   "id": "mfr_sunday_robotics",
+   "slug": "sunday-robotics",
+   "name": "Sunday Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 2
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 2,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "domestic_services"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed (Sunday Founding Family beta households)",
+      "company": "org_sunday_founding_family_beta_households",
+      "robot_recorded": "Sunday Robotics Memo",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": null,
+    "robot_recorded": "Sunday Robotics Memo",
+    "country": null,
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Sunday Robotics",
+    "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
+    "publication_date": "2026-12-03"
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -12960,7 +13054,7 @@
    "name": "Longcheer Technology",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 8
+    "customer_operator": 9
    },
    "countries": [
     "China"
@@ -12972,9 +13066,9 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 8,
+    "records": 9,
     "status": {
-     "op": 0,
+     "op": 1,
      "pilot": 0,
      "ann": 0,
      "unc": 8
@@ -12997,7 +13091,7 @@
       "robot": 146,
       "level": "model",
       "status": {
-       "op": 0,
+       "op": 1,
        "pilot": 0,
        "ann": 0,
        "unc": 8
@@ -13006,7 +13100,7 @@
        2026,
        2026
       ],
-      "records": 8
+      "records": 9
      }
     ]
    },
@@ -13014,11 +13108,11 @@
     "organization_name": "Longcheer Technology",
     "robot_recorded": "AgiBot G2",
     "country": "China",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "AgiBot",
-    "source_url": "https://www.agibot.com/article/231/detail/83.html",
-    "publication_date": "2026-06-29"
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Longcheer Technology",
+    "source_url": "https://www.longcheer.com/en/col76/281.html",
+    "publication_date": "2026-07-11"
    }
   },
   {
@@ -13731,7 +13825,7 @@
    "name": "Children's Hospital Los Angeles",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 3
+    "customer_operator": 4
    },
    "countries": [
     "United States"
@@ -13743,9 +13837,9 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 3,
+    "records": 4,
     "status": {
-     "op": 1,
+     "op": 2,
      "pilot": 0,
      "ann": 0,
      "unc": 2
@@ -13758,7 +13852,7 @@
     ],
     "years": [
      2022,
-     2023
+     2025
     ],
     "counterparts": [
      {
@@ -13768,16 +13862,16 @@
       "robot": 23,
       "level": "model",
       "status": {
-       "op": 1,
+       "op": 2,
        "pilot": 0,
        "ann": 0,
        "unc": 2
       },
       "years": [
        2022,
-       2023
+       2025
       ],
-      "records": 3
+      "records": 4
      }
     ]
    },
@@ -13788,8 +13882,8 @@
     "status": "op",
     "verification_status": "customer_confirmed",
     "source_publisher": "Children's Hospital Los Angeles",
-    "source_url": "https://www.chla.org/blog/hospital-news/moxi-robot-delivering-meds-and-stealing-hearts",
-    "publication_date": "2023-06-07"
+    "source_url": "https://www.chla.org/blog/experts/care-innovation/internal-innovation-challenge-encourages-culture-hospital-ingenuity",
+    "publication_date": "2025-04-25"
    }
   },
   {
@@ -14988,7 +15082,7 @@
    "name": "GlobalFoundries",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 9
+    "customer_operator": 14
    },
    "countries": [
     "United States"
@@ -15005,9 +15099,9 @@
    },
    "as_maker": null,
    "as_organisation": {
-    "records": 9,
+    "records": 14,
     "status": {
-     "op": 0,
+     "op": 5,
      "pilot": 0,
      "ann": 3,
      "unc": 6
@@ -15032,7 +15126,7 @@
       "robot": null,
       "level": null,
       "status": {
-       "op": 0,
+       "op": 5,
        "pilot": 0,
        "ann": 2,
        "unc": 6
@@ -15041,7 +15135,7 @@
        2022,
        2026
       ],
-      "records": 8
+      "records": 13
      },
      {
       "name": "Boston Dynamics",
@@ -15067,10 +15161,10 @@
     "organization_name": "GlobalFoundries",
     "robot_recorded": "Boston Dynamics Spot",
     "country": "United States",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Boston Dynamics",
-    "source_url": "https://bostondynamics.com/news/boston-dynamics-globalfoundries-expand-robotics-collaboration/",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "GlobalFoundries",
+    "source_url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
     "publication_date": "2026-11-17"
    }
   },
@@ -16609,7 +16703,7 @@
    "name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "China"
@@ -16621,9 +16715,9 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
-     "op": 0,
+     "op": 1,
      "pilot": 0,
      "ann": 0,
      "unc": 1
@@ -16646,7 +16740,7 @@
       "robot": 49,
       "level": "model",
       "status": {
-       "op": 0,
+       "op": 1,
        "pilot": 0,
        "ann": 0,
        "unc": 1
@@ -16655,7 +16749,7 @@
        2026,
        2026
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -16663,10 +16757,10 @@
     "organization_name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
     "robot_recorded": "Leju Kuavo",
     "country": "China",
-    "status": "unc",
-    "verification_status": "partner_reported",
-    "source_publisher": "Gasgoo (盖世汽车)",
-    "source_url": "https://www.gasgoo.com/robot/news/70475037-15%E5%8F%B0-%E5%A4%B8%E7%88%B6-%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%9B%E9%A9%BB%E6%B1%BD%E8%BD%A6%E4%BA%A7%E7%BA%BF%E5%B8%B8%E6%80%81%E5%8C%96%E4%BD%9C%E4%B8%9A/",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Zhejiang Zhaofeng Mechanical & Electronic Co., Ltd.",
+    "source_url": "https://www.hzfb.com/news/newsinfo/379.html",
     "publication_date": "2026-10-16"
    }
   },
@@ -18846,6 +18940,69 @@
     "source_url": "https://ultra.tech/",
     "publication_date": null
    }
+  },
+  {
+   "id": "org_sunday_founding_family_beta_households",
+   "slug": "sunday-founding-family-beta-households",
+   "name": "Not disclosed (Sunday Founding Family beta households)",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [
+    "org_sunday_founding_family_beta_households"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 2,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "domestic_services"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Sunday Robotics",
+      "company": "mfr_sunday_robotics",
+      "robot_recorded": "Sunday Robotics Memo",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": null,
+    "robot_recorded": "Sunday Robotics Memo",
+    "country": null,
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Sunday Robotics",
+    "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
+    "publication_date": "2026-12-03"
+   }
   }
  ],
  "robots": {
@@ -19219,9 +19376,9 @@
    }
   },
   "23": {
-   "records": 5,
+   "records": 6,
    "status": {
-    "op": 2,
+    "op": 3,
     "pilot": 0,
     "ann": 0,
     "unc": 3
@@ -19234,7 +19391,7 @@
    ],
    "years": [
     2022,
-    2023
+    2025
    ],
    "counterparts": [
     {
@@ -19244,16 +19401,16 @@
      "robot": 23,
      "level": "model",
      "status": {
-      "op": 1,
+      "op": 2,
       "pilot": 0,
       "ann": 0,
       "unc": 2
      },
      "years": [
       2022,
-      2023
+      2025
      ],
-     "records": 3
+     "records": 4
     },
     {
      "name": "Northwestern Medicine",
@@ -19282,8 +19439,8 @@
     "status": "op",
     "verification_status": "customer_confirmed",
     "source_publisher": "Children's Hospital Los Angeles",
-    "source_url": "https://www.chla.org/blog/hospital-news/moxi-robot-delivering-meds-and-stealing-hearts",
-    "publication_date": "2023-06-07"
+    "source_url": "https://www.chla.org/blog/experts/care-innovation/internal-innovation-challenge-encourages-culture-hospital-ingenuity",
+    "publication_date": "2025-04-25"
    }
   },
   "26": {
@@ -19581,9 +19738,9 @@
    }
   },
   "49": {
-   "records": 9,
+   "records": 10,
    "status": {
-    "op": 0,
+    "op": 1,
     "pilot": 3,
     "ann": 0,
     "unc": 6
@@ -19619,6 +19776,24 @@
       2025
      ],
      "records": 3
+    },
+    {
+     "name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
+     "company": "org_zhaofeng",
+     "robot_recorded": "Leju Kuavo",
+     "robot": 49,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 1
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
     },
     {
      "name": "BAIC Off-Road Vehicle (北汽越野车)",
@@ -19706,36 +19881,18 @@
       2026
      ],
      "records": 1
-    },
-    {
-     "name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
-     "company": "org_zhaofeng",
-     "robot_recorded": "Leju Kuavo",
-     "robot": 49,
-     "level": "model",
-     "status": {
-      "op": 0,
-      "pilot": 0,
-      "ann": 0,
-      "unc": 1
-     },
-     "years": [
-      2026,
-      2026
-     ],
-     "records": 1
     }
    ],
    "model_line_only": false,
    "evidence": {
-    "organization_name": "NIO",
+    "organization_name": "Zhaofeng Mechanical & Electronic (兆丰机电)",
     "robot_recorded": "Leju Kuavo",
     "country": "China",
-    "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "IT之家 (IThome)",
-    "source_url": "https://www.ithome.com/0/825/317.htm",
-    "publication_date": "2025-01-17"
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Zhejiang Zhaofeng Mechanical & Electronic Co., Ltd.",
+    "source_url": "https://www.hzfb.com/news/newsinfo/379.html",
+    "publication_date": "2026-10-16"
    }
   },
   "58": {
@@ -20756,9 +20913,9 @@
    }
   },
   "146": {
-   "records": 10,
+   "records": 11,
    "status": {
-    "op": 0,
+    "op": 1,
     "pilot": 2,
     "ann": 0,
     "unc": 8
@@ -20783,7 +20940,7 @@
      "robot": 146,
      "level": "model",
      "status": {
-      "op": 0,
+      "op": 1,
       "pilot": 0,
       "ann": 0,
       "unc": 8
@@ -20792,7 +20949,7 @@
       2026,
       2026
      ],
-     "records": 8
+     "records": 9
     },
     {
      "name": "deSter",
@@ -20830,14 +20987,14 @@
    ],
    "model_line_only": false,
    "evidence": {
-    "organization_name": null,
+    "organization_name": "Longcheer Technology",
     "robot_recorded": "AgiBot G2",
     "country": "China",
-    "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "AgiBot",
-    "source_url": "https://www.agibot.com/news/newsroom/post-134",
-    "publication_date": "2026-11-06"
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Longcheer Technology",
+    "source_url": "https://www.longcheer.com/en/col76/281.html",
+    "publication_date": "2026-07-11"
    }
   },
   "151": {
