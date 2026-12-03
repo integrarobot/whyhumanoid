@@ -67,3 +67,10 @@ test('only the reviewed TradingView scripts and frames are allowed on market rou
     { ...policy.market, policy: policy.market.policy.replace('/embed-widget/timeline/', '/') },
   ]) assert.ok(policyProblems({ ...policy, market }).length);
 });
+
+test('local operation media is allowed only by the app-scoped policy', () => {
+  assert.deepEqual(policyProblems(policy), []);
+  assert.ok(policyProblems({...policy, planner:{...policy.planner,paths:['/']}}).length);
+  assert.ok(policyProblems({...policy, planner:{...policy.planner,policy:policy.planner.policy.replace("script-src ","script-src blob: ")}}).length);
+  assert.ok(policyProblems({...policy, planner:{...policy.planner,policy:policy.planner.policy.replace("media-src 'self' blob:","media-src *")}}).length);
+});

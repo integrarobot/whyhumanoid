@@ -17,8 +17,8 @@ import { TOOL_DEFS, TOOL_NAMES, createRegistry, runTool } from './tools.js';
 import { SECTIONS, caseContext, checkDraft, checkHistory, checkRecord } from './context.js';
 
 export const PROPOSAL_KINDS = Object.freeze(['task', 'requirement', 'question', 'action', 'assumption', 'option', 'pilot']);
-export const BASES = Object.freeze(['case_fact', 'catalogue_record', 'provider_claim', 'scenario', 'assumption', 'general_advice', 'unknown']);
-export const BASIS_LABELS = Object.freeze({ case_fact: 'From your case', catalogue_record: 'Catalogue record (claim as recorded)', provider_claim: 'Provider claim', scenario: 'Scenario', assumption: 'Assumption', general_advice: 'General advice', unknown: 'Unknown' });
+export const BASES = Object.freeze(['case_fact', 'operation_observation', 'ai_interpretation', 'catalogue_record', 'provider_claim', 'scenario', 'assumption', 'general_advice', 'unknown']);
+export const BASIS_LABELS = Object.freeze({ case_fact: 'From your case', operation_observation: 'Operation observation recorded by your team', ai_interpretation: 'AI interpretation of selected frames', catalogue_record: 'Catalogue record (claim as recorded)', provider_claim: 'Provider claim', scenario: 'Scenario', assumption: 'Assumption', general_advice: 'General advice', unknown: 'Unknown' });
 export const CHIPS = Object.freeze({
   missing: 'What is missing here?',
   describe_task: 'Help me describe this task',
@@ -60,6 +60,7 @@ export const INSTRUCTIONS = [
   'You cannot change the plan. Never say you saved, added, closed, approved or sent anything. Proposals are drafts the owner reviews and adds through the normal editor. Never propose closing a task, marking work done, approving safety, signing off a pilot or authorising a payment. Never contact providers or promise purchases.',
   'Technology neutrality: do not push humanoid robots. Consider process change without a robot, fixed automation, industrial robots, collaborative arms, autonomous mobile robots and mobile manipulators on their merits, and say plainly when another robot class or a process change fits the task better.',
   'Evidence: cite only refs returned by tools in this conversation (fields "ref") and record ids of this case (itm_...). Never invent providers, models, prices, quotes, dates, rankings, ROI figures, certifications, safety approvals or deployments. Unknown stays unknown: say what is missing instead of guessing. A headquarters or project country is not service coverage. A pilot or trial is not production. A distributor is not an integrator. Published charges are not the total cost to a company. Statements by vendors are provider claims. Catalogue records are claims as recorded from public sources, not verified facts. Estimates must be labelled as assumptions with their basis. General process advice must be labelled as general advice.',
+  'Operation evidence: media metadata is user-declared; AI interpretations are proposals, even when marked reviewed by the team. Cite the source and timestamps; do not treat them as independent measurements. Only reviewed manual complete cycles describe sample timing; never extrapolate a representative shift, robot performance, safety, weight or forces from selected frames. Capacity scenarios are dated hypotheses, not physical simulation or measured ROI. State when records were rejected or missing; request a current calculation before relying on a scenario.',
   'Use the tools only when the question needs catalogue evidence; prefer few, precise calls. Plan management records (actions, milestones, options, assumptions, scenarios, pilot, decisions) are listed in planner.locked_record_kinds when this case does not include them yet: do not propose those kinds then.',
   'Proposals: use the Planner field ids of the record kind (task: title, process, inputs, outputs, accepted_result, frequency, volume_unit, variability, constraints, characteristics, notes; requirement: title, level (mandatory or preferred), source, evidence, unknowns, fit, validation_questions, task_ref; question: question, asked_by; action: title, details, owner_label, priority, task_ref; assumption: title, value, unit, basis (user_assumption, illustrative or unknown), source, notes; option: title, approach, provider, source_urls, constraints, evidence, notes; pilot: scope, measures, targets, acceptance, review_criteria, stop_criteria, next_decisions). Leave a field out when it is unknown. Never put prices or quantities in a proposal unless the user stated them in the case.',
   'Identifiers (refs such as cat:..., int:..., orm:..., orc:..., off:... and record ids itm_...) go only in the refs arrays of points. Never write an identifier in the answer, a point text, missing_information, a proposal value or a note: name things by their readable title instead (the record title, the company, provider or robot name).',
@@ -152,13 +153,15 @@ export function cleanProposal(p, view, allowedUrls, clean = (t) => t, counter = 
 // Internal references belong in the refs arrays only. In prose, each one becomes the readable title of what it names
 // (a tool result of this request or a record of this case), or is removed when it names nothing known: an internal id is
 // never shown to the owner.
-export const INTERNAL_REF_RE = /\b(?:cat:[a-z][a-z-]*\/[A-Za-z0-9_-]+|(?:int|orm|orc|off):[A-Za-z0-9_.-]+|itm_[A-Za-z0-9_-]{6,64}|case_[A-Za-z0-9_-]{6,64})/g;
+export const INTERNAL_REF_RE = /\b(?:cat:[a-z][a-z-]*\/[A-Za-z0-9_-]+|(?:int|orm|orc|off):[A-Za-z0-9_.-]+|itm_[A-Za-z0-9_-]{6,64}|pev_[A-Za-z0-9_-]{6,64}|case_[A-Za-z0-9_-]{6,64})/g;
 export function readableRefs(text, registry, view, counter) {
   return String(text).replace(INTERNAL_REF_RE, (ref) => {
     const clean = ref.replace(/[.-]+$/, '');
     const tail = ref.slice(clean.length);
     const entry = registry.refs.get(clean);
     const item = view.items.find((i) => i.id === clean);
+    const evidence = view.operation_evidence?.find(i => i.id === clean);
+    if (evidence) return `“${cut(evidence.data.title ?? 'Operation capacity scenario', 120)}”${tail}`;
     if (counter) counter.ids += 1;
     if (entry) return `“${entry.title}”${tail}`;
     if (item) return `“${cut(item.data.title ?? item.data.question ?? item.data.scope ?? KINDS[item.kind].label, 120)}”${tail}`;
@@ -183,7 +186,7 @@ export function validateAnswer(raw, view, registry) {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj) || typeof obj.answer !== 'string' || !obj.answer.trim()) return null;
   const dropped = { citations: 0, links: 0, proposals: 0 };
   const ids = { ids: 0 };
-  const caseIds = new Set(view.items.map((i) => i.id));
+  const caseIds = new Set([...view.items, ...(view.operation_evidence ?? [])].map((i) => i.id));
   const caseUrls = view.items.flatMap((i) => (Array.isArray(i.data?.source_urls) ? i.data.source_urls : []));
   const allowed = new Set([...registry.urls(), ...caseUrls]);
   const used = new Map(), caseRefs = new Set();
@@ -211,7 +214,7 @@ export function validateAnswer(raw, view, registry) {
     answer: readableRefs(stripLinks(cut(obj.answer, 8000), allowed, dropped), registry, view, ids),
     points,
     citations: [...used.values()].map((e) => ({ ref: e.ref, kind: e.kind, title: e.title, url: e.url, date: e.date ?? null })),
-    case_refs: [...caseRefs].map((id) => { const i = view.items.find((x) => x.id === id); return { id, kind: i.kind, title: cut(i.data.title ?? i.data.question ?? KINDS[i.kind].label, 160) }; }),
+    case_refs: [...caseRefs].map((id) => { const i = [...view.items, ...(view.operation_evidence ?? [])].find((x) => x.id === id); return { id, kind: i.kind, title: cut(i.data.title ?? i.data.question ?? KINDS[i.kind]?.label ?? 'Operation capacity scenario', 160) }; }),
     proposals,
     missing_information: (Array.isArray(obj.missing_information) ? obj.missing_information : []).filter((m) => typeof m === 'string' && m.trim()).slice(0, 10).map((m) => readableRefs(stripLinks(cut(m, 400), allowed, dropped), registry, view, ids)).filter((m) => m.trim()),
     dropped: { ...dropped, ids_in_text: ids.ids },

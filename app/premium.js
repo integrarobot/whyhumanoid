@@ -926,7 +926,7 @@
   // visitor has moved on (an order still loading when they click Custom reports) is dropped, never painted over the
   // newer view.
   let viewToken = 0;
-  const claim = (title) => { const t = ++viewToken; $('db-panel').setAttribute('aria-busy', 'true'); $('db-panel').innerHTML = `<h2 id="db-title">${esc(title)}</h2><p class="lbl">Loading…</p>`; return t; };
+  const claim = (title) => { pvStop(); const t = ++viewToken; $('db-panel').setAttribute('aria-busy', 'true'); $('db-panel').innerHTML = `<h2 id="db-title">${esc(title)}</h2><p class="lbl">Loading…</p>`; return t; };
   const stale = (t) => t !== viewToken;
   const loaded = () => $('db-panel').removeAttribute('aria-busy');
   const SUPPORT = 'javier@integrarobot.com';
@@ -1413,11 +1413,12 @@
   const plCase = (id) => { if (!PLC.has(id)) PLC.set(id, { queue: Promise.resolve(), revision: null, conflict: false, failed: new Map(), pending: 0, seq: 0 }); return PLC.get(id); };
   const plActive = (id) => PL.id === id && PL.view?.case?.id === id;
   const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed.size > 0);
-  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
-  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export']);
+  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['evidence', 'Operation evidence'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
+  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export', 'evidence']);
   // Section icons (outline, decorative: the text label always shows).
   const plIco = (d) => `<svg class="pl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
   const PL_ICONS = {
+    evidence: plIco('<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>'),
     overview: plIco('<path d="M3 14a9 9 0 0 1 18 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.5"/><path d="M5 19h14"/>'),
     context: plIco('<path d="M4 21V7l6-3v17"/><path d="M10 9h10v12"/><path d="M3 21h18"/><path d="M7 10v.01M7 14v.01M14 13h2M14 17h2"/>'),
     tasks: plIco('<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/>'),
@@ -1432,6 +1433,7 @@
   // What each section is for, what to enter or manage there and how it feeds the next step: a short paragraph and two or
   // three concrete prompts. Shown above the section's own controls; the controls carry no second introduction.
   const PL_GUIDE = {
+    evidence: { lead: 'Build your plan from the real operation. Connect images and video to a task, review time-linked observations, and compare explicit capacity assumptions before designing a physical pilot.', prompts: ['Record normal work and exceptions across representative conditions.', 'Keep observations, AI interpretations and robot assumptions separate.', 'Video does not establish mass, force, safety compliance or robot feasibility.'] },
     overview: { lead: 'The project at a glance: its name, objective and phase, how the actions are progressing, what is overdue or blocked, and what changed last. Keep the objective to one sentence your team would agree with; every other section serves it.', prompts: ['Name the project after the work, not the technology.', 'Change the phase yourself when the project moves on, for example from planning to pilot.', 'Check the overdue and blocked figures before each team meeting.'] },
     context: { lead: 'How and where the work happens today: the company, the site, the people involved and the machines, software and automation already in use (including none). The Robot integration diagnostic reads this section first, so a clear context saves a round of questions.', prompts: ['Give estimates, ranges or “Unknown” rather than leaving a field empty; English or Spanish are both fine.', 'Use job roles rather than names, and leave out personal data and other companies\' confidential information.', 'Say what must not change, such as a machine, a layout or a working rule.'] },
     tasks: { lead: 'The specific work you are considering for automation, one record per task: what is done today, what goes in and comes out, what counts as an accepted result, how often it happens and how much it varies. These records become the scope of the diagnostic.', prompts: ['Describe where a person hands over to a machine and back.', 'Record volume with its unit and period, for example “40 parts per hour”.', 'Mark up to three tasks as in scope for the diagnostic.'] },
@@ -2176,12 +2178,13 @@
   const PA_CHIPS = { overview: ['missing', 'options'], context: ['missing'], tasks: ['describe_task', 'missing', 'options'], requirements: ['missing', 'options'], diagnostic: ['missing'], plan: ['missing', 'options'], options: ['options', 'missing'], pilot: ['pilot_criteria', 'missing'], history: ['missing'], export: ['missing'] };
   const PA_CHIP_TEXT = { missing: 'What is missing here?', describe_task: 'Help me describe this task', options: 'Which options should I investigate?', pilot_criteria: 'Help me define pilot acceptance criteria' };
   const PA_KINDS = { tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'] };
-  const PA_BASIS = { case_fact: 'From your case', catalogue_record: 'Catalogue record (claim as recorded)', provider_claim: 'Provider claim', scenario: 'Scenario', assumption: 'Assumption', general_advice: 'General advice', unknown: 'Unknown basis' };
+  const PA_BASIS = { operation_observation: 'Operation observation recorded by your team', ai_interpretation: 'AI interpretation of selected frames', case_fact: 'From your case', catalogue_record: 'Catalogue record (claim as recorded)', provider_claim: 'Provider claim', scenario: 'Scenario', assumption: 'Assumption', general_advice: 'General advice', unknown: 'Unknown basis' };
   const PA_DISCLOSURE = 'Your question, the relevant information of this case (context, records and the section you are in) and any unsaved change you include are sent to OpenAI to prepare the answer. Nothing is sent until you press Ask. Answers are drafts to check, not a professional review, and they change nothing in your plan.';
   const paKey = (caseId) => `${state.me?.email || ''}|${caseId}`;
   const paSay = (text) => { const s = PA.node?.querySelector('#pa-live'); if (s) s.textContent = text; };
   // Ends whatever is in flight and forgets the conversations (sign-out, another account).
   function plAsstReset() {
+    pvStop();
     PA.ctrl?.abort();
     PA.gen += 1; PA.ctrl = null; PA.busy = false; PA.consented = false; PA.status = null; PA.statusFor = null; PA.caseId = null; PA.recordId = '';
     PA.threads.clear(); PA.answers.clear();
@@ -2460,6 +2463,136 @@
     plEdit(item.kind || p.kind, item.id, document.querySelector(`[data-edit="${item.id}"]`), caseId);
   }
 
+  // Operation evidence: local media, explicit frame sharing, reviewed observations and capacity scenarios.
+  let PV = null;
+  function pvStop() { if (PV) { PV.ctrl?.abort(); if (PV.url) URL.revokeObjectURL(PV.url); PV = null; } }
+  function pvHtml() {
+    return `<section id="pv" class="panel"><h3>Observe the real operation</h3><p>1. Connect a source to a task. 2. Capture and review evidence. 3. Test capacity assumptions.</p><p class="rel-note">The original stays on your device. Source metadata and observations are saved privately. Only the frames you choose are sent to OpenAI when you explicitly request analysis. Reopen the original file to review it later.</p><div id="pv-live" role="status" aria-live="polite">Loading evidence…</div><div id="pv-work" hidden></div></section>`;
+  }
+  async function pvMount(caseId) {
+    const host = $('pv'); if (!host) return;
+    pvStop(); const s = PV = { caseId, host, records: [], frames: [], media: null, file: null, url: null, busy: false, ctrl: null };
+    const $v = id => host.querySelector('#'+id), alive = () => PV === s && host.isConnected && plActive(caseId);
+    const say = t => { if (alive()) $v('pv-live').textContent = t; };
+    const request = async (path, body) => {
+      const r = await api(`/v1/planner/cases/${caseId}/vision${path}`, body ? {method:'POST',body} : {});
+      if (!alive()) return null;
+      if (r.status !== 200) { say(`Could not complete this step: ${human(r.data.error || 'connection failed')}${r.data.field ? ' ('+human(r.data.field)+')' : ''}. Your local file is unchanged.`); return null; }
+      return r.data;
+    };
+    const write = async (kind,data,id) => {
+      if (!alive()) return null;
+      await plFlush(); if (!alive()) return null;
+      const r = await plSend(caseId,'/vision/records',{kind,data,...(id?{id}: {})},{key:id?`vision:${id}`:null});
+      if (!alive()) return null;
+      if (r.status !== 200) { say('Not saved. '+human(r.data.error || 'connection failed')+(r.data.field?' ('+human(r.data.field)+')':'')+'. Check the form or reload the case.'); return null; }
+      const at=s.records.findIndex(x=>x.id===r.data.record.id); if(at<0)s.records.push(r.data.record);else s.records[at]=r.data.record;
+      const fresh=await request('');if(!alive())return null;if(fresh)s.records=fresh.records;
+      PL.view.operation_evidence=s.records;
+      drawRecords(); say('Saved privately in this case.'); return r.data.record;
+    };
+    const initial=await request(''); if(!initial)return;
+    s.records=initial.records;
+    const tasks=PL.view.items.filter(i=>i.kind==='task');
+    $v('pv-work').hidden=false;
+    $v('pv-work').innerHTML=`<h4>1. Source and context</h4><details id="pv-source-details" open><summary>Source details and local file</summary><form id="pv-source" class="pl-form"><label>Saved source <select id="pv-existing"><option value="">New source</option></select></label><label>Image or video (up to 150 MB, 30 minutes)<input id="pv-file" type="file" accept="video/mp4,video/webm,video/quicktime,image/jpeg,image/png,image/webp" required></label><label>Source title<input name="title" maxlength="200" required></label><label>Task<select name="task_ref" required><option value="">Choose a task</option>${tasks.map(i=>`<option value="${esc(i.id)}">${esc(i.data.title)}</option>`).join('')}</select></label>${!tasks.length?`<p><a href="${plUrl('tasks')}">Add a task first</a>.</p>`:''}<label>Recording context<textarea name="source_context" maxlength="2000" placeholder="Date, shift, station, task conditions and variant; use roles instead of personal names." required></textarea></label><label>Sample coverage and omissions<textarea name="sampling" maxlength="2000" placeholder="Why this sample? How many variants or shifts? What exceptions and work are outside the camera view?" required></textarea></label><button class="btn" type="submit">Register source metadata</button></form></details><div id="pv-player"></div><p id="pv-match" class="rel-note"></p><button id="pv-remove-source" class="btn ghost" type="button">Remove selected source and its evidence</button><h4>2. Evidence from this source</h4><p>Review the whole recording, including exceptions. Selected frames cannot establish continuous cycle times or representative throughput.</p><div class="row"><button id="pv-capture" type="button" class="btn ghost">Capture current frame</button><button id="pv-clear" type="button" class="btn ghost">Clear selected frames</button></div><div id="pv-frames" style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0"></div><form id="pv-analysis" class="pl-form"><label>Analysis language<select name="language"><option value="en">English</option><option value="es">Español</option></select></label><label><input name="consent" type="checkbox" required> I am authorised to share these selected frames and the source context with OpenAI. I have checked them for personal and confidential information. OpenAI’s data controls and retention terms apply.</label><button class="btn" type="submit" ${initial.analysis_available?'':'disabled'}>Analyze selected frames</button>${initial.analysis_available?'':'<p>AI analysis is unavailable. You can still review the source and record manual observations.</p>'}</form><div id="pv-ai"></div><details><summary>Record a manual observation or a complete accepted cycle</summary><form id="pv-manual" class="pl-form"><label>Title<input name="title" maxlength="200" required></label><label>Type<select name="type"><option value="visible_action">Visible action</option><option value="constraint">Constraint</option><option value="exception">Exception</option><option value="cycle">Complete accepted cycle</option></select></label><div class="row"><label>Start (seconds)<input name="start_s" type="number" min="0" step="0.01" required></label><button id="pv-start" type="button" class="btn ghost">Mark start now</button><label>End (seconds)<input name="end_s" type="number" min="0" step="0.01" required></label><button id="pv-end" type="button" class="btn ghost">Mark end now</button></div><label>What you observed<textarea name="statement" maxlength="2000" required></textarea></label><label>Limitations<textarea name="limitations" maxlength="2000" required></textarea></label><label>Review note and accepted-result criterion<textarea name="review_note" maxlength="2000" required></textarea></label><label><input name="complete" type="checkbox"> For a cycle: I saw the complete operation, from the same start event to the next, and confirmed an accepted result.</label><button class="btn" type="submit">Save reviewed observation</button></form></details><div id="pv-records"></div><h4>3. Capacity scenario</h4><p>Uses reviewed human cycles from one source. Enter robot assumptions separately. This calculation does not validate physical feasibility.</p><form id="pv-sim" class="pl-form">${[['robot_cycle_s','Hypothetical robot cycle (seconds)'],['intervention_s_per_cycle','Additional intervention / blocked time per cycle (seconds, excluding downtime already in availability)'],['availability','Availability, 0 to 1'],['accepted_fraction','Accepted fraction, 0 to 1'],['hours','Scheduled hours in the period'],['demand','Demand in accepted task cycles in that period']].map(([k,l])=>`<label>${l}<input name="${k}" type="number" min="0" step="any"${['availability','accepted_fraction'].includes(k)?' max="1"':''}></label>`).join('')}<label>Basis and limits of these assumptions<textarea name="assumptions" maxlength="2000" placeholder="Supplier quote, trial, or a hypothesis to test. No value is inferred from the video."></textarea></label><button class="btn" type="submit">Calculate scenario</button></form><div id="pv-results"></div><div id="pv-snapshots"></div><p><button class="btn ghost" id="pv-export" type="button">Export evidence and simulation handoff (JSON)</button></p>`;
+    $v('pv-remove-source').onclick=async()=>{
+      if(!s.media)return;
+      if(!confirm('Remove this working source, its observations and scenarios? Submitted scopes and issued reports keep their original revision. Your local file is unchanged.'))return;
+      const r=await plSend(caseId,'/vision/remove-source',{id:s.media.id});
+      if(!alive())return;
+      if(r.status!==200){say('Source was not removed. Reload the case and retry.');return;}
+      s.records=s.records.filter(x=>!r.data.removed.includes(x.id));PL.view.operation_evidence=s.records;
+      s.media=null;s.file=null;if(s.url)URL.revokeObjectURL(s.url);s.url=null;$v('pv-player').innerHTML='';$v('pv-match').textContent='';clearFrames();$v('pv-source').reset();$v('pv-source-details').open=true;$v('pv-source').querySelector('button').disabled=false;drawRecords();say('Source and its dependent evidence removed.');
+    };
+    const form=$v('pv-source'), manual=$v('pv-manual');
+    function drawSources(){const el=$v('pv-existing'),v=el.value;el.innerHTML='<option value="">New source</option>'+s.records.filter(r=>r.kind==='media').map(r=>`<option value="${esc(r.id)}">${esc(r.data.title)}</option>`).join('');el.value=v;}
+    function source(){if(!s.media){say('Register or select a source first.');return null;}return s.media;}
+    function drawRecords(){
+      drawSources();
+      $v('pv-snapshots').innerHTML='<h4>Saved capacity scenarios</h4>'+s.records.filter(r=>r.kind==='scenario').map(r=>`<details class="panel"><summary>Scenario snapshot · ${esc(r.data.computed_at || '')} · ${esc(human(r.data.status))}${r.source_changed ? ' · source review changed: recalculate' : ''}</summary><p>${esc(r.data.inputs.assumptions)}</p><p>${r.data.sample?.n || 0} cycle(s) in this dated sample. ${esc(r.data.limitations)}</p></details>`).join('');
+      const list=s.records.filter(r=>r.kind==='observation' && (!s.media || r.data.media_ref===s.media.id));
+      $v('pv-records').innerHTML='<h4>Saved observations</h4>'+(list.length?list.map(r=>`<article class="panel"><h5>${esc(r.data.title)}</h5><p>${esc(r.data.statement)}</p><p class="lbl">${esc(r.data.basis === 'ai_interpretation' ? 'AI interpretation' : 'Manual observation')} · ${esc(human(r.data.status))} · ${r.data.start_s.toFixed(2)}–${r.data.end_s.toFixed(2)} s${r.data.model?' · '+esc(r.data.model):''}</p><p>${esc(r.data.limitations)}</p>${r.data.review_note?`<p>Review: ${esc(r.data.review_note)}</p>`:''}<button type="button" class="btn ghost" data-pv-seek="${r.data.start_s}">Go to source time</button><label>Review note<textarea maxlength="2000" data-pv-note="${esc(r.id)}"></textarea></label><div class="row"><button type="button" class="btn ghost" data-pv-review="${esc(r.id)}" data-status="reviewed">Mark reviewed</button><button type="button" class="btn ghost" data-pv-review="${esc(r.id)}" data-status="rejected">Reject</button></div></article>`).join(''):'<p>No observations saved for this source.</p>');
+    }
+    function clearFrames(){s.frames=[];$v('pv-frames').innerHTML='';$v('pv-ai').innerHTML='';}
+    function drawFrames(){ $v('pv-frames').innerHTML=s.frames.map((f,i)=>`<figure style="margin:0;max-width:180px"><img src="data:image/jpeg;base64,${f.jpeg}" style="max-width:100%" alt="Selected frame ${i+1} at ${f.time_s.toFixed(2)} seconds"><figcaption>Frame ${i+1} · ${f.time_s.toFixed(2)} s</figcaption></figure>`).join(''); }
+    $v('pv-existing').onchange=()=>{
+      s.media=s.records.find(r=>r.id===$v('pv-existing').value)||null;clearFrames();$v('pv-results').innerHTML='';
+      for(const k of ['title','task_ref','source_context','sampling'])form.elements[k].value=s.media?.data[k]||'';
+      if(s.media&&s.file?.sha256!==s.media.data.sha256){s.file=null;if(s.url)URL.revokeObjectURL(s.url);s.url=null;$v('pv-player').innerHTML='';$v('pv-file').value='';}
+      form.querySelector('button').disabled=Boolean(s.media);drawRecords();say(s.media?'Source selected. Reopen its original file to review the recording.':'Choose an image or video to register.');
+    };
+    $v('pv-file').onchange=async()=>{
+      const file=$v('pv-file').files[0];s.file=null;clearFrames();if(s.url)URL.revokeObjectURL(s.url);$v('pv-player').innerHTML='';
+      if(!file)return;
+      if(file.size>150000000 || !['video/mp4','video/webm','video/quicktime','image/jpeg','image/png','image/webp'].includes(file.type)){say('Use a supported image or video under 150 MB.');return;}
+      say('Reading the local file…');
+      try{
+        const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+        if(!alive() || $v('pv-file').files[0]!==file)return;
+        if(s.media&&s.media.data.sha256!==hash){say('This file does not match the saved source. Choose the original file or register a new source.');return;}
+        s.url=URL.createObjectURL(file);
+        const el=document.createElement(file.type.startsWith('video/')?'video':'img');el.style.cssText='max-width:100%;max-height:420px;display:block;margin:16px 0';
+        if(el.tagName==='VIDEO'){el.controls=true;el.preload='metadata';el.muted=true;el.playsInline=true;}else el.alt='Local operation source';
+        const loaded=new Promise((resolve,reject)=>{el.addEventListener(el.tagName==='VIDEO'?'loadedmetadata':'load',resolve,{once:true});el.addEventListener('error',reject,{once:true});setTimeout(()=>reject(new Error('timeout')),10000);});
+        el.src=s.url;$v('pv-player').append(el);await loaded;
+        if(!alive() || $v('pv-file').files[0]!==file)return;
+        let duration=el.tagName==='VIDEO'?el.duration:0;
+        // Browser-recorded WebM may omit duration metadata. Seek locally to discover the end, then reset.
+        if(el.tagName==='VIDEO' && duration===Infinity){
+          await new Promise((resolve,reject)=>{const done=()=>{if(Number.isFinite(el.duration)){el.removeEventListener('durationchange',done);resolve();}};el.addEventListener('durationchange',done);el.currentTime=1e9;setTimeout(()=>{el.removeEventListener('durationchange',done);reject(new Error('duration'));},8000);});
+          duration=el.duration;el.currentTime=0;
+        }
+        if(!Number.isFinite(duration)||duration>1800)throw new Error('duration');
+        s.file={sha256:hash,filename:file.name,mime:file.type,bytes:file.size,duration_s:duration,el};
+        if(!s.media&&!form.elements.title.value)form.elements.title.value=file.name.slice(0,200);
+        $v('pv-match').textContent=`Local source ready · ${duration.toFixed(2)} s. ${s.media?'File matches the saved fingerprint.':'Register its metadata before saving observations.'}`;if(s.media)$v('pv-source-details').open=false;say('File ready. No media has been uploaded.');
+      }catch{say('The file could not be read. Use a supported image or a browser-playable MP4/WebM video, no longer than 30 minutes.');}
+    };
+    form.onsubmit=async e=>{e.preventDefault();if(!s.file){say('Choose a local file first.');return;}const data={...s.file};delete data.el;for(const k of ['title','task_ref','source_context','sampling'])data[k]=form.elements[k].value;const r=await write('media',data);if(r){s.media=r;$v('pv-match').textContent='Source registered. The matching original is open locally.';$v('pv-source-details').open=false;drawSources();$v('pv-existing').value=r.id;form.querySelector('button').disabled=true;drawRecords();}};
+    $v('pv-capture').onclick=()=>{
+      if(!source()||!s.file){say('Open the matching original file first.');return;}if(s.frames.length>=4){say('Select up to four frames per analysis. Clear them to choose a new set.');return;}
+      const el=s.file.el,time=el.tagName==='VIDEO'?el.currentTime:0;
+      if(s.frames.some(f=>Math.abs(f.time_s-time)<.01)){say('This source time is already selected.');return;}
+      try{
+        if(el.tagName==='VIDEO' && el.readyState<2){say('Wait for the video frame to load.');return;}
+        const w=el.videoWidth||el.naturalWidth,h=el.videoHeight||el.naturalHeight,scale=Math.min(1,512/w,512/h),c=document.createElement('canvas');c.width=Math.max(1,Math.floor(w*scale));c.height=Math.max(1,Math.floor(h*scale));c.getContext('2d').drawImage(el,0,0,c.width,c.height);
+        let jpeg='';for(const q of [.7,.5,.3,.15]){jpeg=c.toDataURL('image/jpeg',q).split(',')[1];if(jpeg.length<=30000)break;}if(jpeg.length>30000){say('This frame is too detailed for the analysis limit. Choose a closer view.');return;}
+        s.frames.push({time_s:time,jpeg});drawFrames();say(`${s.frames.length} frame(s) selected locally. Review them before sharing.`);
+      }catch{say('Could not capture this frame. Try another source time.');}
+    };
+    $v('pv-clear').onclick=clearFrames;
+    $v('pv-analysis').onsubmit=async e=>{
+      e.preventDefault();if(!source()||!s.frames.length||s.busy)return;
+      await plFlush();if(!alive())return;
+      const revision=PL.view.case.revision,mediaId=s.media.id,frames=s.frames.map(f=>({...f})),button=e.target.querySelector('button');
+      const data={revision,media_ref:mediaId,frames,consent:e.target.elements.consent.checked,language:e.target.elements.language.value};
+      s.busy=true;button.disabled=true;s.ctrl=new AbortController();say('Analyzing your selected frames…');
+      let out;try{const r=await fetch(`${API}/v1/planner/cases/${caseId}/vision/analyze`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),credentials:'same-origin',cache:'no-store',signal:s.ctrl.signal});out=await r.json();if(!r.ok)throw new Error('response');}catch{if(alive())say('Analysis did not complete. Check your connection, quota or source and try again. Nothing has been added.');}finally{if(alive()){s.busy=false;button.disabled=false;}}
+      if(!alive() || !out?.observations || s.media?.id!==mediaId || PL.view.case.revision!==revision){if(alive()&&out?.observations)say('The case changed during analysis. Ask again using the current case.');return;}
+      $v('pv-ai').innerHTML=`<h4>AI interpretation · draft</h4><p>${esc(out.summary)}</p><ul>${out.missing_measurements.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${out.observations.map((o,i)=>`<article class="panel"><h5>${esc(o.title)}</h5><p>${esc(o.statement)}</p><p>${esc(o.limitations)}</p><p>${o.start_s.toFixed(2)}–${o.end_s.toFixed(2)} s · ${esc(out.model)}</p><button type="button" class="btn ghost" data-pv-proposal="${i}">Save as proposed observation</button></article>`).join('')}<p class="rel-note">${esc(out.notice)}</p>`;
+      $v('pv-ai').querySelectorAll('[data-pv-proposal]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await write('observation',out.observations[Number(b.dataset.pvProposal)]);if(!r&&alive())b.disabled=false;});say('Analysis ready. Check each observation against the original. Nothing has been saved.');
+    };
+    const nowTime=()=>s.file?.el.tagName==='VIDEO'?s.file.el.currentTime.toFixed(2):'0';
+    $v('pv-start').onclick=()=>manual.elements.start_s.value=nowTime();$v('pv-end').onclick=()=>manual.elements.end_s.value=nowTime();
+    manual.onsubmit=async e=>{e.preventDefault();if(!source())return;const d=Object.fromEntries(new FormData(manual));Object.assign(d,{media_ref:s.media.id,basis:'manual_observation',status:'reviewed',start_s:Number(d.start_s),end_s:Number(d.end_s),complete_accepted_cycle:manual.elements.complete.checked});const r=await write('observation',d);if(r)manual.reset();};
+    host.addEventListener('click',async e=>{
+      const seek=e.target.closest('[data-pv-seek]');if(seek){if(!s.file){say('Open the matching original file first.');return;}if(s.file.el.tagName==='VIDEO')s.file.el.currentTime=Number(seek.dataset.pvSeek);s.file.el.scrollIntoView({block:'center'});return;}
+      const b=e.target.closest('[data-pv-review]');if(!b)return;const r=s.records.find(x=>x.id===b.dataset.pvReview);if(!r)return;const note=host.querySelector(`[data-pv-note="${r.id}"]`).value;if(!note.trim()){say('Add a review note before changing this observation.');return;}await write('observation',{...r.data,status:b.dataset.status,review_note:note},r.id);
+    });
+    $v('pv-sim').onsubmit=async e=>{
+      e.preventDefault();if(!source())return;const inputs={media_ref:s.media.id};for(const [k,v]of new FormData(e.target))inputs[k]=k==='assumptions'?v:v===''?null:Number(v);
+      const result=await request('/simulate',inputs);if(!result)return;
+      const box=$v('pv-results');box.innerHTML=`<h4>${result.status==='not_estimable'?'Not estimable':'Hypothetical capacity'}</h4><p>${result.sample?`${result.sample.n} reviewed cycle(s): mean ${result.sample.mean_s.toFixed(2)} s, range ${result.sample.min_s.toFixed(2)}–${result.sample.max_s.toFixed(2)} s. Sample only.`:'No reviewed cycles for this source.'}</p>${result.outputs?`<dl class="db-kv"><dt>Hypothetical accepted capacity</dt><dd>${result.outputs.hypothetical_accepted_capacity.toFixed(1)} accepted cycles</dd><dt>Demand served</dt><dd>${result.outputs.demand_served.toFixed(1)} accepted cycles</dd><dt>Unmet demand</dt><dd>${result.outputs.unmet_demand.toFixed(1)} accepted cycles</dd></dl>`:`<p>Missing: ${result.missing.map(k=>esc(({robot_cycle_s:'hypothetical robot cycle',availability:'availability',accepted_fraction:'accepted fraction',intervention_s_per_cycle:'intervention time per cycle',hours:'scheduled hours',demand:'period demand'})[k]||k)).join('; ')}</p>`}<p class="rel-note">${esc(result.limitations)}</p><p><code style="white-space:normal;overflow-wrap:anywhere">Scheduled seconds × availability ÷ (robot cycle + extra intervention time) × accepted fraction</code></p><button type="button" class="btn ghost" id="pv-save-sim">Save scenario snapshot</button>`;
+      $v('pv-save-sim').onclick=async()=>{const r=await write('scenario',inputs);if(r&&alive()){$v('pv-save-sim').disabled=true;say('Dated scenario saved. Recalculate after any source, review or assumption changes.');}};
+    };
+    $v('pv-export').onclick=()=>{
+      const payload={schema:'whyhumanoid.operation-evidence/1',exported_at:new Date().toISOString(),case_id:caseId,case_revision:PL.view.case.revision,records:s.records,physical_simulation_handoff:{status:'requires_engineering',needed:['Calibrated scene geometry and scale','Exact robot and end-effector model','Object mass, friction and grasp requirements','Collision and motion constraints','Control policy and acceptance protocol'],note:'Video or a capacity calculation alone is not a digital twin or a validated robot policy.'}};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='operation-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+    drawRecords();say('Ready. Choose a source; the original stays on this device.');
+  }
+
   // ---- Views ----
   async function showPlanner(r) {
     const panel = $('db-panel');
@@ -2502,14 +2635,15 @@
   async function plRenderTab() {
     const v = PL.view, c = v.case, tab = PL.tab, id = PL.id, tok = viewToken;
     const open = v.planner.active;
-    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
+    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.filter(([k]) => k !== 'evidence' || PL.model.operation_evidence_enabled).map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
     const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? (v.planner.source === 'internal' ? 'Planner open · internal access' : 'Planner open') : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
-    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button></div></div>`;
+    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${tab === 'evidence' ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
     if (PL_ENTITLED.has(tab) && !open) body = plLocked(tab);
+    else if (tab === 'evidence') body = pvHtml();
     else if (tab === 'context') body = plContextHtml();
     else if (tab === 'tasks') body = `${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
     else if (tab === 'requirements') body = `${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
@@ -2529,8 +2663,9 @@
     // The assistant sits in the guidance, right after the section's lead and before its checklist, the example and the
     // controls: compact and closed until opened, so help is found on the first screen of the step, even on a phone.
     // Reading and keyboard order are that same order; the assistant is the same element across redraws.
-    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
+    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${tab === 'evidence' ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     plWireTab(tab);
+    if (tab === 'evidence' && open) pvMount(id);
     plAsstMount(id, tab, asstKeep);
     plRestore(typing);
     plShowFailed(PL.id);
@@ -2564,7 +2699,7 @@
     if (f) { f.focus({ preventScroll: true }); if (t.caret) try { f.setSelectionRange(t.caret[0], t.caret[1]); } catch { /* not a text field */ } }
   }
   function plLocked(tab) {
-    const what = { plan: 'actions and milestones in list, board and timeline views', options: 'options, quotes, assumptions and economic scenarios', pilot: 'the pilot definition, declared progress and decisions', export: 'print view, CSV and JSON exports, and read-only access for your agents' }[tab];
+    const what = { evidence: 'private operation evidence and capacity scenarios', plan: 'actions and milestones in list, board and timeline views', options: 'options, quotes, assumptions and economic scenarios', pilot: 'the pilot definition, declared progress and decisions', export: 'print view, CSV and JSON exports, and read-only access for your agents' }[tab];
     const st = PL.view.planner.status;
     return `<div class="panel pl-locked"><h3>Opens with premium or a diagnostic</h3><p>This part holds ${esc(what)}. An active subscription opens it for your own projects. A delivered Robot integration diagnostic also opens it, populated from its professional release, without a subscription.</p><p><a class="btn" href="#subscribe">See the premium subscription</a></p><p>${st === 'pending' ? '<b>Your diagnostic is paid and in preparation.</b> This part opens at delivery.' : 'Your context, tasks and requirements are the information the diagnostic starts from. <a href="' + plUrl('diagnostic') + '">Request the diagnostic</a> (US$1,000, one-off, after we confirm the information is sufficient).'}</p></div>`;
   }
@@ -2618,6 +2753,7 @@
     const d = r.data, q = d.request, form = await formFor('humanoid-adoption-assessment', true);
     PL.diag = d;
     const labels = Object.fromEntries((form?.fields || []).flatMap((f) => (f.extra ? [f, f.extra] : [f])).map((f) => [f.id, f.label]));
+    const operationEvidence = d.operation_evidence?.length ? `<details><summary>${d.operation_evidence_frozen ? 'Frozen operation evidence in the submitted scope' : 'Operation evidence to include with this request'}</summary><p>Saved evidence for the tasks in scope is submitted with this revision. Original media and frame bytes are not sent. AI interpretations and team reviews retain their attribution. Later edits do not revise a submitted scope or an issued report.</p><ul>${d.operation_evidence.filter(r => r.kind !== 'scenario').map(r => `<li>${esc(r.data.title)}${r.kind === 'observation' ? ` · ${esc(human(r.data.basis))} · ${esc(r.data.status)} · ${r.data.start_s}–${r.data.end_s} s` : ' · source metadata'}</li>`).join('')}</ul></details>` : '';
     const questions = plItems('question');
     const qs = `<h3>Questions from our review</h3>${questions.length ? `<ul class="pl-list">${questions.map((i) => `<li>${plEditBtn(i)} <span class="lbl">${esc(plStatus('question', i.status))}${i.data.answer ? '' : ' · not answered'}</span></li>`).join('')}</ul>` : '<p class="db-empty">No questions.</p>'}${plAddForm('question', 'Add your own question or note')}`;
     const steps = '<p>1. Your context, tasks and requirements → 2. Our review of whether they are sufficient → 3. Payment link (US$1,000, one-off, no subscription) → 4. The PDF within 24 hours of confirmed payment, with this plan populated from the same professional release.</p>';
@@ -2631,7 +2767,7 @@
     const answers = q && !['draft', 'needs_information'].includes(q.status) ? q.answers || {} : d.derived || {};
     const visuals = mediaLinks(answers.site_photos).length + mediaLinks(answers.site_videos).length;
     const brief = `<div class="notice"><b>Report audience</b> ${esc(answers.report_audience ? answerText((form?.fields || []).find((f) => f.id === 'report_audience') || {}, answers.report_audience) : 'Mixed audience')}. <b>Process evidence</b> ${visuals ? `${visuals} private visual reference${visuals === 1 ? '' : 's'}` : 'No photos or videos yet'}. <a href="${plUrl('context')}">Review audience, photos and videos</a>.</div>`;
-    return `${steps}${brief}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
+    return `${steps}${brief}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${operationEvidence}${qs}`;
   }
   function plFilterItems(items) {
     const f = PL.filters, q = f.q.trim().toLowerCase();

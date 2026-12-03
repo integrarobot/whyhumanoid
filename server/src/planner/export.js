@@ -23,6 +23,7 @@ export async function exportJson(db, row, now, config = null) {
     note: NOTE,
     case: view.case, planner: view.planner, overview: view.overview, review: view.review,
     items: view.items, history: view.history,
+    ...(view.operation_evidence ? { operation_evidence: view.operation_evidence } : {}),
     releases: results.map((r) => ({ id: r.id, order_id: r.order_id, approved_revision: r.approved_revision, source: r.source, issued_at: r.issued_at, content_sha256: r.content_sha256, pdf: { sha256: r.pdf_sha256, name: r.pdf_name, bytes: r.pdf_bytes }, content: JSON.parse(r.content_json) })),
   };
 }

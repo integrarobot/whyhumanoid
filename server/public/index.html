@@ -377,6 +377,15 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
   .pl-dlg-split{grid-template-columns:minmax(0,1fr) minmax(260px,340px);grid-template-areas:"main ex";column-gap:20px}
   .pl-dlg .pl-ex{position:sticky;top:0;align-self:start;max-height:calc(100dvh - 220px)}
 }
+/* Local evidence controls follow the Planner form, including correctly sized consent checkboxes. */
+#pv .pl-form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#pv .pl-form>label{display:block;min-width:0}
+#pv .pl-form>button{justify-self:start}
+#pv input[type=checkbox]{display:inline-block;width:18px!important;height:18px;min-height:18px;max-width:18px;vertical-align:middle;margin:0 6px 0 0;padding:0}
+#pv textarea[data-pv-note]{display:block;width:100%;min-height:64px;box-sizing:border-box;background:var(--ink-0);color:var(--bone);border:1px solid var(--line-2);padding:10px;font:inherit}
+#pv summary{cursor:pointer;padding:8px 0}
+#pv h5{font-size:16px;margin:12px 0}
+#pv .row label{min-width:0;flex:1}
 </style>
 </head>
 <body>
