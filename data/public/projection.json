@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-03T19:14:00Z",
+ "snapshot": "2026-12-03T20:08:00Z",
  "totals": {
-  "records": 251,
+  "records": 253,
   "deployments": 146,
   "organisations": 99
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 27,
-   "pilot": 111,
+   "op": 28,
+   "pilot": 112,
    "ann": 46,
    "unc": 67
   },
@@ -37,7 +37,11 @@
    },
    {
     "key": "retail",
-    "records": 11
+    "records": 12
+   },
+   {
+    "key": "healthcare",
+    "records": 10
    },
    {
     "key": "consumer_electronics_manufacturing",
@@ -45,10 +49,6 @@
    },
    {
     "key": "electronics_manufacturing",
-    "records": 9
-   },
-   {
-    "key": "healthcare",
     "records": 9
    },
    {
@@ -91,11 +91,11 @@
   "by_country": [
    {
     "key": "China",
-    "records": 88
+    "records": 89
    },
    {
     "key": "United States",
-    "records": 57
+    "records": 58
    },
    {
     "key": "Germany",
@@ -149,7 +149,7 @@
    },
    {
     "key": "2024",
-    "records": 21
+    "records": 22
    },
    {
     "key": "2025",
@@ -157,7 +157,7 @@
    },
    {
     "key": "2026",
-    "records": 145
+    "records": 146
    },
    {
     "key": "other",
@@ -501,6 +501,39 @@
    "dated": true,
    "tie": false,
    "status": {
+    "op": 2,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_northwestern_medicine",
+    "name": "Northwestern Medicine"
+   },
+   "maker": {
+    "company": "mfr_diligent",
+    "name": "Diligent Robotics"
+   },
+   "robot_recorded": "Diligent Robotics Moxi",
+   "robot": 23,
+   "level": "model",
+   "sector": "healthcare",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2023,
+    2024
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
     "op": 1,
     "pilot": 0,
     "ann": 0,
@@ -783,6 +816,39 @@
    "sector": "healthcare",
    "countries": [
     "France"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 2
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_asd",
+    "name": "ASD"
+   },
+   "maker": {
+    "company": "mfr_agibot",
+    "name": "AgiBot"
+   },
+   "robot_recorded": "AGIBOT X2",
+   "robot": 145,
+   "level": "model",
+   "sector": "retail",
+   "countries": [
+    "China"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -2974,39 +3040,6 @@
     "op": 0,
     "pilot": 0,
     "ann": 0,
-    "unc": 2
-   },
-   "records": 2,
-   "organisation": {
-    "company": "org_asd",
-    "name": "ASD"
-   },
-   "maker": {
-    "company": "mfr_agibot",
-    "name": "AgiBot"
-   },
-   "robot_recorded": "AGIBOT X2",
-   "robot": 145,
-   "level": "model",
-   "sector": "retail",
-   "countries": [
-    "China"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
-   ]
-  },
-  {
-   "stage": "unc",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 0,
-    "ann": 0,
     "unc": 1
    },
    "records": 1,
@@ -3455,39 +3488,6 @@
    "country_notes": [],
    "country_multiple": false,
    "years": null
-  },
-  {
-   "stage": "unc",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 1,
-    "pilot": 0,
-    "ann": 0,
-    "unc": 1
-   },
-   "records": 2,
-   "organisation": {
-    "company": "org_northwestern_medicine",
-    "name": "Northwestern Medicine"
-   },
-   "maker": {
-    "company": "mfr_diligent",
-    "name": "Diligent Robotics"
-   },
-   "robot_recorded": "Diligent Robotics Moxi",
-   "robot": 23,
-   "level": "model",
-   "sector": "healthcare",
-   "countries": [
-    "United States"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2023,
-    2023
-   ]
   },
   {
    "stage": "unc",
@@ -5076,7 +5076,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 18
+    "maker": 19
    },
    "countries": [],
    "robots": [
@@ -5091,10 +5091,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 18,
+    "records": 19,
     "status": {
      "op": 1,
-     "pilot": 5,
+     "pilot": 6,
      "ann": 2,
      "unc": 10
     },
@@ -5142,7 +5142,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 0,
+       "pilot": 1,
        "ann": 0,
        "unc": 2
       },
@@ -5150,7 +5150,7 @@
        2026,
        2026
       ],
-      "records": 2
+      "records": 3
      },
      {
       "name": "Fulin Precision (富临精工)",
@@ -5966,7 +5966,7 @@
    "name": "Diligent Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 6
+    "maker": 7
    },
    "countries": [],
    "robots": [
@@ -5975,9 +5975,9 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 6,
+    "records": 7,
     "status": {
-     "op": 3,
+     "op": 4,
      "pilot": 0,
      "ann": 0,
      "unc": 3
@@ -6018,16 +6018,16 @@
       "robot": 23,
       "level": "model",
       "status": {
-       "op": 1,
+       "op": 2,
        "pilot": 0,
        "ann": 0,
        "unc": 1
       },
       "years": [
        2023,
-       2023
+       2024
       ],
-      "records": 2
+      "records": 3
      }
     ]
    },
@@ -13892,7 +13892,7 @@
    "name": "Northwestern Medicine",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 3
    },
    "countries": [
     "United States"
@@ -13904,9 +13904,9 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 3,
     "status": {
-     "op": 1,
+     "op": 2,
      "pilot": 0,
      "ann": 0,
      "unc": 1
@@ -13919,7 +13919,7 @@
     ],
     "years": [
      2023,
-     2023
+     2024
     ],
     "counterparts": [
      {
@@ -13929,16 +13929,16 @@
       "robot": 23,
       "level": "model",
       "status": {
-       "op": 1,
+       "op": 2,
        "pilot": 0,
        "ann": 0,
        "unc": 1
       },
       "years": [
        2023,
-       2023
+       2024
       ],
-      "records": 2
+      "records": 3
      }
     ]
    },
@@ -13949,8 +13949,8 @@
     "status": "op",
     "verification_status": "customer_confirmed",
     "source_publisher": "Northwestern Medicine",
-    "source_url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
-    "publication_date": "2023-02-14"
+    "source_url": "https://www.linkedin.com/posts/northwestern-medicine_a-day-in-the-life-of-moxi-activity-7274045768468951040-m7tx",
+    "publication_date": "2024-12-15"
    }
   },
   {
@@ -14089,7 +14089,7 @@
    "name": "ASD",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 3
    },
    "countries": [
     "China"
@@ -14101,10 +14101,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 3,
     "status": {
      "op": 0,
-     "pilot": 0,
+     "pilot": 1,
      "ann": 0,
      "unc": 2
     },
@@ -14127,7 +14127,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 0,
+       "pilot": 1,
        "ann": 0,
        "unc": 2
       },
@@ -14135,7 +14135,7 @@
        2026,
        2026
       ],
-      "records": 2
+      "records": 3
      }
     ]
    },
@@ -14143,11 +14143,11 @@
     "organization_name": "ASD",
     "robot_recorded": "AGIBOT X2",
     "country": "China",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "AGIBOT",
-    "source_url": "https://www.agibot.com/article/231/detail/124.html",
-    "publication_date": "2026-09-28"
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "The Beijing News, company-information section, reprinting Rizhao News",
+    "source_url": "https://www.bjnews.com.cn/detail/1791604431129704.html",
+    "publication_date": "2026-10-10"
    }
   },
   {
@@ -19376,9 +19376,9 @@
    }
   },
   "23": {
-   "records": 6,
+   "records": 7,
    "status": {
-    "op": 3,
+    "op": 4,
     "pilot": 0,
     "ann": 0,
     "unc": 3
@@ -19419,16 +19419,16 @@
      "robot": 23,
      "level": "model",
      "status": {
-      "op": 1,
+      "op": 2,
       "pilot": 0,
       "ann": 0,
       "unc": 1
      },
      "years": [
       2023,
-      2023
+      2024
      ],
-     "records": 2
+     "records": 3
     }
    ],
    "model_line_only": false,
@@ -20863,10 +20863,10 @@
    }
   },
   "145": {
-   "records": 2,
+   "records": 3,
    "status": {
     "op": 0,
-    "pilot": 0,
+    "pilot": 1,
     "ann": 0,
     "unc": 2
    },
@@ -20889,7 +20889,7 @@
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 0,
+      "pilot": 1,
       "ann": 0,
       "unc": 2
      },
@@ -20897,7 +20897,7 @@
       2026,
       2026
      ],
-     "records": 2
+     "records": 3
     }
    ],
    "model_line_only": false,
@@ -20905,11 +20905,11 @@
     "organization_name": "ASD",
     "robot_recorded": "AGIBOT X2",
     "country": "China",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "AGIBOT",
-    "source_url": "https://www.agibot.com/article/231/detail/124.html",
-    "publication_date": "2026-09-28"
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "The Beijing News, company-information section, reprinting Rizhao News",
+    "source_url": "https://www.bjnews.com.cn/detail/1791604431129704.html",
+    "publication_date": "2026-10-10"
    }
   },
   "146": {
