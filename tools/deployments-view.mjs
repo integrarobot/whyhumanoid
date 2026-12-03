@@ -82,13 +82,16 @@ const statusCounts = (cases) => STATUS_KEYS.map((key) => [key, cases.filter((c) 
 const operationGroups = [
   { key: 'latest', id: 'latest-operation-cases', label: 'Latest reported status',
     meaning: 'In operation according to the latest dated source for each case.' },
+  { key: 'vendor', id: 'manufacturer-declared-operation-cases', label: 'Manufacturer-declared operation',
+    countLabel: 'cases',
+    meaning: 'Operation is declared by the manufacturer in the latest dated source. This claim is not independent confirmation of operation. These cases are separate from the latest reported in-operation group.' },
   { key: 'highest', id: 'highest-operation-cases', label: 'Highest documented status',
     meaning: 'In operation according to any dated source, even if a later report lists a different status.' },
 ];
 
 export function deploymentOperationCases(cases, snapshot) {
   const cutoff = String(snapshot).slice(0, 10);
-  const result = { cutoff, dated: 0, total: cases.length, latest: [], highest: [] };
+  const result = { cutoff, dated: 0, total: cases.length, latest: [], vendor: [], highest: [] };
   const keyOf = (record) => statusKey(record.operational_status);
   for (const deployment of cases) {
     const dated = deployment.public_records.filter((record) => {
@@ -98,6 +101,9 @@ export function deploymentOperationCases(cases, snapshot) {
     if (!dated.length) continue;
     result.dated += 1;
     const latest = currentStatus(dated, keyOf);
+    if (latest.record.operational_status === 'vendor_claimed_operational') {
+      result.vendor.push({ deployment, latest, evidence: latest.record });
+    }
     const operation = dated.filter((record) => keyOf(record) === 'op');
     if (!operation.length) continue;
     const item = { deployment, latest, evidence: currentStatus(operation, keyOf).record };
@@ -117,16 +123,16 @@ export function renderHomeDeploymentOperation(summary) {
 }
 
 function renderOperationCaseLists(summary) {
-  return operationGroups.map(({ key, id, label, meaning }) => `<section class="deployment-operation-cases" aria-labelledby="${id}">
-<h3 id="${id}" tabindex="-1">${label} · ${summary[key].length} in operation</h3>
+  return operationGroups.map(({ key, id, label, meaning, countLabel = 'in operation' }) => `<section class="deployment-operation-cases" aria-labelledby="${id}">
+<h3 id="${id}" tabindex="-1">${label} · ${summary[key].length} ${countLabel}</h3>
 <p class="dim">${operationCutoff(summary)}. ${meaning}</p>
 ${summary[key].length ? `<ol>${summary[key].map(({ deployment, latest, evidence }) => {
-    const record = key === 'latest' ? latest.record : evidence;
+    const record = key === 'highest' ? evidence : latest.record;
     const publisher = record.source_publisher || record.source_title || 'Source';
     const url = String(record.source_url ?? '').match(/https?:\/\/[^\s|,;]+/)?.[0];
     const citation = url ? `<a href="${esc(url)}" rel="noopener noreferrer">${esc(publisher)}</a>` : esc(publisher);
     return `<li><a href="${casePath(deployment)}">${esc(caseOrgText(deployment))} · ${esc(robotText(deployment))}</a>
-<span class="dim">${citation} · ${esc(dayText(record.publication_date))}${key === 'highest' && latest.key !== 'op' ? ` · Latest status: ${esc(STATUS_LABELS[latest.key])}` : ''}</span></li>`;
+<span class="dim">${key === 'vendor' ? 'Manufacturer-declared operation · ' : ''}${citation} · ${esc(dayText(record.publication_date))}${key === 'highest' && latest.key !== 'op' ? ` · Latest status: ${esc(STATUS_LABELS[latest.key])}` : ''}</span></li>`;
   }).join('')}</ol>` : '<p>No cases match this definition at the cutoff.</p>'}
 </section>`).join('\n');
 }
@@ -184,6 +190,7 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
 <nav class="views dc-jump" aria-label="On this page">${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
 ${offer}
 ${renderAdoptionSummary(cases)}
+${renderHomeDeploymentOperation(operation)}
 ${renderOperationCaseLists(operation)}
 ${renderAgenteFramework()}
 ${safety ? `${safety}\n` : ''}${renderEconomics({ offersPath })}
