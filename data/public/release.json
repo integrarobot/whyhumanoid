@@ -1,6 +1,6 @@
 {
  "version": 1,
- "release_id": "3bf04516e71c309c277176b82b4a8079e569de94d07c9a2cf430d537539b5e47",
+ "release_id": "d08b1cc3b510c59978108452476d6ca425d4121d0ce193e377c9bd3ec98a9e28",
  "input_hashes": {
   "review": "361fc017aa65b41b890715bfc2f17a368c9fb93371c1e5447825c508f79df7ee",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
@@ -15,7 +15,7 @@
   "simulators": "4af6f92c7191a41369103ce02aa87bed693085133809ba8a0cc7d48d197d71e9",
   "index": "c3d5b9848c75c36e22ee0f5de75628f66c6af52ef756b1781b7013dcbceefcf4",
   "otherRobots": "0d4b6594867871e44988d1982ba788157e31eeb160c348adc3c951d3bcc05734",
-  "offers": "e57b02733cda6a18bf39761d27a59e6a18bb945c2b92fd780bb105a09a631c60"
+  "offers": "12ffb86ac21a949281f9602462fe4e61f0ce90891d45974c1659d25023c0444f"
  },
  "counts": {
   "humanoids": 217,

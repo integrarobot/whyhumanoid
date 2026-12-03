@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-03T08:54:00.033Z",
+  "first_published_at": "2026-12-03T08:52:52.373Z",
+  "first_public_release": "https://github.com/integrarobot/whyhumanoid/pull/482",
+  "first_pages_run": 47069800140,
+  "historical_reviewed_readback": "master-readback.json",
+  "current_native_readback": "publication-readback.json",
+  "values_sha256": "6fa5bdc2fa2e6d7b6047a348e71243490d9e8e03d8b1a03b3306fceb0cb8fd3c"
+}
