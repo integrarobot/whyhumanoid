@@ -323,6 +323,15 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
   .pl-ex{grid-area:ex;align-self:start;position:sticky;top:calc(var(--head-h, 56px) + 12px);max-height:calc(100vh - var(--head-h, 56px) - 24px);overflow-y:auto}
   .pl-ex-jump{display:none}
 }
+/* The record editor keeps the example beside the form: wide dialog, form left, example right; stacked on phones. */
+@media (min-width:761px){.pl-dlg{width:min(1180px,calc(100vw - 48px))}}
+.pl-dlg-split{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.pl-dlg-main{min-width:0}
+.pl-dlg .pl-ex{max-height:40dvh;overflow-y:auto;order:-1}
+@media (min-width:900px){
+  .pl-dlg-split{grid-template-columns:minmax(0,1fr) minmax(260px,340px);column-gap:20px}
+  .pl-dlg .pl-ex{order:0;position:sticky;top:0;align-self:start;max-height:calc(100dvh - 220px)}
+}
 </style>
 </head>
 <body>
