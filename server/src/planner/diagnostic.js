@@ -18,6 +18,8 @@ const parse = (s) => { try { return s ? JSON.parse(s) : {}; } catch { return {};
 const label = (kind, id) => KINDS[kind].fields.find((f) => f.id === id)?.label ?? id;
 const optionLabel = (kind, id, v) => KINDS[kind].fields.find((f) => f.id === id)?.options?.find(([k]) => k === v)?.[1] ?? v;
 const PARAGRAPH = 4000;
+// Untrusted display labels must not introduce another attachment line into the frozen manifest.
+const mediaLabel = value => String(value).replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0,60);
 
 // One task record as the paragraph the intake expects (1 to 3 tasks).
 function taskText(t) {
@@ -43,7 +45,7 @@ export async function deriveAnswers(db, row, { acknowledgement = false, config =
   const answers = { ...parse(row.context_json) };
   if(intakeEnabled(config)){
     const media=await mediaList(db,row.id);
-    if(media.length) answers.uploaded_media_manifest=['Private attachments; uploading is not proof of performance.',...media.map(m=>`${m.id} | ${m.filename.slice(0,60)} | ${m.mime} | task ${m.task_ref} | SHA-256 ${m.sha256} | ${m.source_note.slice(0,60)}`)].join('\n');
+    if(media.length) answers.uploaded_media_manifest=['Private attachments; uploading is not proof of performance.',...media.map(m=>`${m.id} | ${mediaLabel(m.filename)} | ${m.mime} | task ${m.task_ref} | SHA-256 ${m.sha256} | ${mediaLabel(m.source_note)}`)].join('\n');
   }
   answers.report_audience ??= 'mixed';
   if (chosen.length) answers.tasks = chosen.map(taskText);

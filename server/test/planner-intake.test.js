@@ -160,3 +160,20 @@ test('private originals and existing visual evidence coexist and freeze into the
  const req=await ctx.db.prepare('SELECT submitted_json FROM report_requests WHERE case_id=?').bind(o.caseId).first();assert.ok(req.submitted_json.includes(m.media_id));
  await f.client.close();
 });
+
+test('attachment names cannot forge a future file into the frozen reviewer scope',async()=>{
+ const f=await fixture();const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aTioAAAAASUVORK5CYII=','base64');
+ const metadata={mime:'image/png',bytes:bytes.length,sha256:sha(bytes),task_ref:f.o.tasks[0].id,source_note:'Synthetic file-scope boundary test'};
+ const future=await tool(f,'begin_deployment_media',{...metadata,filename:'later.png',operation_id:'scope_future_0001'});
+ const current=await tool(f,'begin_deployment_media',{...metadata,filename:'current.png\n'+future.media_id+' |',operation_id:'scope_current_0001'});
+ await tool(f,'upload_deployment_media_chunk',{media_id:current.media_id,seq:0,data_base64:bytes.toString('base64')});
+ let revision=(await getCase(f.ctx,f.o)).body.case.revision;await tool(f,'complete_deployment_media',{media_id:current.media_id,revision});
+ const ready=await tool(f,'prepare_deployment_report',{});assert.equal(ready.derived.uploaded_media_manifest.split('\n').some(line=>line.startsWith(future.media_id+' |')),false);
+ revision=(await getCase(f.ctx,f.o)).body.case.revision;await tool(f,'request_deployment_report',{revision,acknowledgement:true});
+ await tool(f,'upload_deployment_media_chunk',{media_id:future.media_id,seq:0,data_base64:bytes.toString('base64')});
+ revision=(await getCase(f.ctx,f.o)).body.case.revision;await tool(f,'complete_deployment_media',{media_id:future.media_id,revision});
+ const request=await f.ctx.db.prepare('SELECT id FROM report_requests WHERE case_id=?').bind(f.o.caseId).first(),op=(await operatorSignIn(f.ctx)).session;
+ assert.equal((await f.ctx.call('GET',`/v1/ops/planner/requests/${request.id}/media/${current.media_id}`,{token:op})).status,200);
+ assert.equal((await f.ctx.call('GET',`/v1/ops/planner/requests/${request.id}/media/${future.media_id}`,{token:op})).status,404,'same bytes and a forged display label never expand the submitted scope');
+ await f.client.close();
+});
