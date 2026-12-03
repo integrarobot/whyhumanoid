@@ -4,6 +4,7 @@
 
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
+import { oauthConnection,revokeConnectionStatements } from './intake/credentials.js';
 import { commit } from './service.js';
 
 export async function listGrants(db, account, row, config = null) {
@@ -38,13 +39,15 @@ export async function createGrant(db, account, row, body, now, config = null) {
   return listGrants(db, account, row, config);
 }
 
-export async function revokeGrant(db, account, row, grantId, now) {
-  const g = await db.prepare('SELECT id, credential_id FROM planner_grants WHERE id = ? AND case_id = ? AND account_id = ? AND revoked_at IS NULL').bind(grantId, row.id, account.accountId).first();
+export async function revokeGrant(db, account, row, grantId, now, config = null) {
+  const g = await db.prepare('SELECT id, credential_id, revoked_at FROM planner_grants WHERE id = ? AND case_id = ? AND account_id = ?').bind(grantId, row.id, account.accountId).first();
   if (!g) throw new HttpError(404, 'grant_not_found');
+  const connection=await oauthConnection(db,g.credential_id);
+  if(g.revoked_at&&!connection)throw new HttpError(404,'grant_not_found');
   await commit(db, {
     caseId: row.id, accountId: account.accountId, expected: null, now,
     events: [{ kind: 'agent_access_revoked', summary: `Read access revoked for API key ${g.credential_id.slice(0, 12)}…` }],
-    statements: ({ guard, args }) => [db.prepare(`UPDATE planner_grants SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL AND ${guard}`).bind(now, grantId, ...args)],
+    statements: ({ guard, args }) => connection ? revokeConnectionStatements(db,connection,now,guard,args) : [db.prepare(`UPDATE planner_grants SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL AND ${guard}`).bind(now, grantId, ...args)],
   });
-  return listGrants(db, account, row);
+  return listGrants(db, account, row, config);
 }

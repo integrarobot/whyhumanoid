@@ -90,3 +90,21 @@ test('OAuth refresh preserves draft retry identity and an in-progress media rese
  await call('upload_deployment_media_chunk',{media_id:first.media_id,seq:0,data_base64:bytes.toString('base64')});
  const revision=(await getCase(f.ctx,f.o)).body.case.revision;assert.equal((await call('complete_deployment_media',{media_id:first.media_id,revision})).saved,true);await client.close();
 });
+
+test('owner revocation from a stale key or grant view stops every renewed credential in the connection',async()=>{
+ for(const through of ['key','grant']){
+  const f=await fixture();const t=await(await f.exchange((await f.consent()).searchParams.get('code'))).json(),oldHash=createHash('sha256').update(t.access_token).digest('hex');
+  const original=await f.ctx.db.prepare('SELECT id FROM planner_grants WHERE credential_id=?').bind(oldHash).first();
+  const r=await f.form('/token',{grant_type:'refresh_token',client_id:f.client.client_id,resource,refresh_token:t.refresh_token});assert.equal(r.status,200);const renewed=await r.json();
+  const path=through==='key'?'/v1/api-keys/'+oldHash.slice(0,12)+'/revoke':`/v1/planner/cases/${f.o.caseId}/grants/${original.id}/revoke`;
+  assert.equal((await f.ctx.call('POST',path,{token:f.o.session,body:{}})).status,200,'a stale owner control still revokes the connection');
+  assert.equal((await f.ctx.call('POST','/mcp/planner',{token:renewed.access_token,body:{}})).status,401);
+  assert.equal((await f.form('/token',{grant_type:'refresh_token',client_id:f.client.client_id,resource,refresh_token:renewed.refresh_token})).status,400);
+ }
+});
+test('owner disconnection remains effective while the intake feature is temporarily disabled',async()=>{
+ const f=await fixture();const first=await(await f.exchange((await f.consent()).searchParams.get('code'))).json();const renewed=await(await f.form('/token',{grant_type:'refresh_token',client_id:f.client.client_id,resource,refresh_token:first.refresh_token})).json();
+ f.ctx.config.plannerIntakeEnabled=false;
+ const id=createHash('sha256').update(first.access_token).digest('hex').slice(0,12);assert.equal((await f.ctx.call('POST','/v1/api-keys/'+id+'/revoke',{token:f.o.session,body:{}})).status,200);
+ f.ctx.config.plannerIntakeEnabled=true;assert.equal((await f.ctx.call('POST','/mcp/planner',{token:renewed.access_token,body:{}})).status,401);
+});

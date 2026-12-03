@@ -131,7 +131,7 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants/(pg_[A-Za-z0-9_-]{6,64})/revoke$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return privateJson(200, await revokeGrant(db, account, await findCase(db, m[1], account.accountId), m[2], now));
+      return privateJson(200, await revokeGrant(db, account, await findCase(db, m[1], account.accountId), m[2], now, config));
     }],
 
     // ---- Operator: the Planner side of a diagnostic order. Reading needs the operator passkey session; creating the

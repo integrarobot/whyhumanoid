@@ -52,6 +52,7 @@ import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { SOFTWARE_API_PATH, readPublicSoftware } from './catalogue/software-public.js';
 import { MANUFACTURING_API_PATH, readPublicManufacturing } from './manufacturing/public.js';
 import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
+import { oauthConnection, revokeConnectionStatements } from './planner/intake/credentials.js';
 import { oauthRoutes, oauthAccount, oauthUrls } from './planner/intake/oauth.js';
 import { intakeRoutes } from './planner/intake/routes.js';
 import { runIntakeSchema,validIntakeSchemaRequest } from './planner/intake/schema.js';
@@ -716,7 +717,9 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           .bind(account.accountId, match[1])
           .first();
         if (!row) throw new HttpError(404, 'api_key_not_found');
-        await db.prepare('UPDATE credentials SET revoked_at = COALESCE(revoked_at, ?) WHERE token_hash = ?').bind(now, row.token_hash).run();
+        const connection = await oauthConnection(db, row.token_hash);
+        if(connection) await db.batch(revokeConnectionStatements(db, connection, now));
+        else await db.prepare('UPDATE credentials SET revoked_at = COALESCE(revoked_at, ?) WHERE token_hash = ?').bind(now, row.token_hash).run();
         return privateJson(200, { revoked: true, id: match[1] });
       },
     ],

@@ -3,6 +3,7 @@
 import { HttpError, json, privateJson, readJson, readText } from '../../http.js';
 import { newId, randomToken, sha256Hex, base64url } from '../../crypto.js';
 import { findCase, listCases } from '../service.js';
+import { revokeConnectionStatements } from './credentials.js';
 import { requirePlanner } from '../export.js';
 
 export const OAUTH_SCHEMA = [
@@ -122,7 +123,7 @@ export function oauthRoutes({db,config,requireSession}) {
  }],
  ['POST',path('revoke'),async(r,n)=>{
   enabled(config);await budget(db,r,'token',n,600);const b=await form(r),h=await sha256Hex(b.token||'');const row=await db.prepare('SELECT * FROM mcp_oauth_tokens WHERE client_id=? AND (access_hash=? OR refresh_hash=?)').bind(b.client_id||'',h,h).first();
-  if(row){await db.batch([db.prepare('UPDATE credentials SET revoked_at=? WHERE token_hash=?').bind(n,row.access_hash),db.prepare('UPDATE mcp_oauth_tokens SET spent_at=? WHERE access_hash=?').bind(n,row.access_hash),db.prepare('UPDATE planner_grants SET revoked_at=? WHERE credential_id=?').bind(n,row.access_hash)]);}return json(200,{});
+  if(row&&!row.spent_at)await db.batch(revokeConnectionStatements(db,row.meter_id,n));return json(200,{});
  }],
  ];return routes;
 }
