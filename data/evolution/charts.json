@@ -1224,7 +1224,7 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "14 dated projects, partnerships and test results from 12 of 61 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "14 dated projects, partnerships and test results from 12 of 63 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
    "unit": "events",
    "precision": "day",
@@ -1446,12 +1446,12 @@
    "summary": "14 dated events from 2024 to 2026-11-17: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 2 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
    "coverage": {
     "included": 12,
-    "total": 61,
+    "total": 63,
     "unit": "providers",
     "excluded": [
      {
       "reason": "Providers whose reviewed pages state no dates",
-      "count": 49
+      "count": 51
      },
      {
       "reason": "Named project without a dated source: TXISTU visitor-guidance humanoid (NASERTIC, Polo IRIS Navarra)",
@@ -1561,7 +1561,7 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "12 of 61 providers have dated evidence; 49 have none on their reviewed pages.",
+   "status_note": "12 of 63 providers have dated evidence; 51 have none on their reviewed pages.",
    "sources": [
     {
      "label": "Integrators atlas, snapshot 2026-12-03",
