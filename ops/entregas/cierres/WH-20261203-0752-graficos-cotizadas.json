@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261203-0752-graficos-cotizadas",
+  "tarea": "Restaurar los gráficos de las empresas cotizadas de Why Humanoid?",
+  "origen": "Javier",
+  "fecha": "2026-12-03T07:52:58+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Regla de Cloudflare limitada a las fichas de empresas y al comparador de Investment.",
+    "Permisos limitados a cinco scripts oficiales de TradingView y a los marcos que necesitan esos widgets.",
+    "Contrato y comprobaciones de regresión revisados en el PR 469."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de Tesla",
+      "url": "https://whyhumanoid.com/companies/tesla/"
+    },
+    {
+      "etiqueta": "Ficha de NVIDIA",
+      "url": "https://whyhumanoid.com/companies/nvidia/"
+    },
+    {
+      "etiqueta": "Comparador de Investment",
+      "url": "https://whyhumanoid.com/investment/#comparator"
+    },
+    {
+      "etiqueta": "Contrato y comprobaciones del PR 469",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/469"
+    },
+    {
+      "etiqueta": "Comprobaciones de GitHub",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47052833116"
+    }
+  ],
+  "despliegue": [
+    "Regla de Cloudflare activa y comprobada por las cabeceras públicas el 3 de diciembre de 2026."
+  ],
+  "verificaciones": [
+    "Gráficos de Tesla en escritorio, NVIDIA en móvil y Schaeffler en escritorio, comprobados en producción.",
+    "Fundamentales de FANUC y cotización de Tesla en el comparador comprobados en producción.",
+    "Nueve rutas públicas devolvieron la política y las cabeceras esperadas.",
+    "Las pruebas locales de Investment, el comparador y las comprobaciones CSP de las 3.296 páginas publicadas fueron correctas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Repetir la comprobación de los widgets al actualizar la política de seguridad."
+}
