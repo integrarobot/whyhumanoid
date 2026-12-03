@@ -37,8 +37,9 @@
 //   node --no-warnings tools/etf-overlap-build.mjs --from <file.jsonl|dir> [--from ...] --out data/investment/etf-overlap/<as_of>.json
 //   node --no-warnings tools/etf-overlap-build.mjs --from <file.jsonl|dir> --out <file> --check   the rebuild equals the file and its index entry
 //   node --no-warnings tools/etf-overlap-build.mjs --check [--dir <dir>]                          every listed snapshot validates
-// Writing the snapshot also records it (as_of, file, SHA-256) in index.json beside it.
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+// Writing the snapshot also records it (as_of, file, SHA-256) in index.json beside it, append-only: a published date
+// is never rewritten and a date earlier than the newest cut is refused (tools/etf-overlap-history.mjs).
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORY_IDS, ROLE_IDS, httpsProblem, isFigi, isIsin, isSedol } from './etf-overlap.mjs';
@@ -46,6 +47,7 @@ import {
   CATEGORIES2, EQUITY_TYPES, ETF2_DIR, FIGI_KINDS, FUNDS4, HOLDINGS_FORMATS, LISTING, METHOD2, NON_EQUITY_TYPES, PAIRS4, RBOT_FUND_ISIN, TITLE, UNIT_DEFINITION,
   boundPerPosition, cmpSource, decimalsOf, etf2DirectoryProblems, etf2RepositoryProblems, formatU, isFixtureDir, parsePct, securityKey, serializeEtf2, sha256, sumU,
 } from './etf-overlap-schema2.mjs';
+import { planAppend, writeAppend } from './etf-overlap-history.mjs';
 
 const rootPath = fileURLToPath(new URL('../', import.meta.url));
 export const RECORD_FIELDS = {
@@ -363,12 +365,18 @@ export function buildEtf2(parsed) {
 }
 export const buildFromFiles = (paths) => buildEtf2(parseAuditJsonl(auditFiles(paths).map((f) => ({ name: relative(process.cwd(), f) || f, text: readFileSync(f, 'utf8') }))));
 
-// The index beside a snapshot, with this snapshot's entry added or replaced.
+// The index beside a snapshot with this snapshot's entry: unchanged when the same bytes are already listed, appended as
+// the newest cut otherwise. A listed date with other bytes, or a date not later than the newest listed cut, is refused:
+// published cuts are immutable and the history only grows forward (tools/etf-overlap-history.mjs).
 export function nextIndex(indexRaw, snapshotRaw, asOf) {
   const index = indexRaw && indexRaw.trim() ? JSON.parse(indexRaw) : { schema_version: 1, snapshots: [] };
   const entry = { as_of: asOf, file: `${asOf}.json`, sha256: sha256(snapshotRaw) };
-  const snapshots = [...index.snapshots.filter((s) => s.as_of !== asOf), entry].sort((a, b) => (a.as_of < b.as_of ? -1 : 1));
-  return `${JSON.stringify({ schema_version: 1, snapshots }, null, 2)}\n`;
+  const listed = index.snapshots.find((s) => s.as_of === asOf);
+  if (listed && listed.sha256 !== entry.sha256) throw new Error(`${asOf} is already published with SHA-256 ${listed.sha256}; a published cut is never rewritten`);
+  if (listed) return `${JSON.stringify(index, null, 2)}\n`;
+  const newest = index.snapshots.at(-1);
+  if (newest && !(asOf > newest.as_of)) throw new Error(`${asOf} is not later than the newest published cut ${newest.as_of}; the history only grows forward`);
+  return `${JSON.stringify({ schema_version: 1, snapshots: [...index.snapshots, entry] }, null, 2)}\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -397,7 +405,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (problems.length) fail(`the built snapshot does not validate:\n- ${problems.join('\n- ')}`);
     const indexPath = resolve(dirname(outPath), 'index.json');
     const indexRaw = existsSync(indexPath) ? readFileSync(indexPath, 'utf8') : '';
-    const index = nextIndex(indexRaw, raw, x.as_of);
+    let index;
+    try { index = nextIndex(indexRaw, raw, x.as_of); } catch (e) { fail(e.message); }
     if (check) {
       const diffs = [];
       if (!existsSync(outPath) || readFileSync(outPath, 'utf8') !== raw) diffs.push(`${out} is not the build of ${from.join(', ')}`);
@@ -405,9 +414,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (diffs.length) fail(diffs.join('\n'));
       console.log(`${out} is the build of the audit (${x.pairs.length} pairs)`);
     } else {
+      // Through the append-only path: the same checks as a payload from outside, atomic writes, the index last.
       mkdirSync(dirname(outPath), { recursive: true });
-      writeFileSync(outPath, raw);
-      writeFileSync(indexPath, index);
+      const plan = planAppend({ dir, raw, given: sha256(raw) });
+      if (plan.action === 'refuse') fail(`the snapshot is refused; nothing was written:\n- ${plan.problems.join('\n- ')}`);
+      if (plan.action === 'unchanged') { console.log(`${out} is already published with these bytes; nothing to do`); process.exit(0); }
+      writeAppend(plan, dir);
       console.log(`wrote ${out} and ${dir}/index.json: ${x.pairs.map((q) => `${q.funds.join('–')} ${formatU(q.overlap_u)} (${q.shared_count} shared, bound ${q.rounding_bound_u} u)`).join('; ')}`);
     }
   }

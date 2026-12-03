@@ -19,7 +19,8 @@ import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORY_IDS, FUNDS, formatBp } from './etf-overlap.mjs';
 import { NO_POSITION, precisionText } from './etf-overlap-view.mjs';
-import { FUNDS4, formatExactU, formatU, readActiveEtf2 } from './etf-overlap-schema2.mjs';
+import { FUNDS4, etf2Dir, formatExactU, formatU, readActiveEtf2 } from './etf-overlap-schema2.mjs';
+import { HISTORY_PATH, cutPath, readHistory } from './etf-overlap-history.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -46,6 +47,9 @@ if (fixtures) {
   four = readActiveEtf2();
   built = (await import('./build-pages.mjs')).buildPages().files;
 } else four = readActiveEtf2();
+// The dated four-fund cuts (newest last) and their pages: the comparator links each of them and the history page.
+const CUTS = four ? readHistory(etf2Dir()) : [];
+const CUT_PATHS = new Set(CUTS.map((c) => cutPath(c.as_of)));
 // Where the two-fund snapshot is shown: its dated archive once a four-fund snapshot is current, else /investment/.
 const S1 = four ? ARCHIVE : '/investment/';
 if (!base) {
@@ -127,7 +131,7 @@ if (four) {
         check(await p.locator(`#${PAIR_IDS[i]} h4`).isVisible(), `${tag}: ${q.funds.join('–')} section visible without any selector`);
       }
       const hrefs = await p.$$eval('#etf-comparator a[href]', (as) => as.map((a) => a.getAttribute('href')));
-      check(hrefs.every((h) => h.startsWith('https://') || h.startsWith('#etf-') || /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(h) || h === ARCHIVE), `${tag}: ${hrefs.length} links: https sources, in-page anchors, profiles and the archive`);
+      check(hrefs.every((h) => h.startsWith('https://') || h.startsWith('#etf-') || /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(h) || h === ARCHIVE || h === HISTORY_PATH || CUT_PATHS.has(h)), `${tag}: ${hrefs.length} links: https sources, in-page anchors, profiles, the archive, the dated cuts and their history`);
       if (shots && js && width !== 320) await p.addStyleTag({ content: '.top{position:static!important}' }).then(async () => { await p.locator('#etf-comparator').screenshot({ path: `${shots}/four-funds-comparator-${width}.png` }); await p.locator('#etf-matrix').screenshot({ path: `${shots}/four-funds-matrix-${width}.png` }); await p.locator(`#${PAIR_IDS[5]}`).screenshot({ path: `${shots}/four-funds-pair-robo-rbot-${width}.png` }); });
       if (shots && js && width === 320) await p.addStyleTag({ content: '.top{position:static!important}' }).then(() => p.locator('#etf-matrix').screenshot({ path: `${shots}/four-funds-matrix-320.png` }));
       // Citations with fund membership: in the HTML, under the native disclosure, readable once open (no script needed).

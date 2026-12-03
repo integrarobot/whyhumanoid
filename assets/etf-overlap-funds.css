@@ -37,3 +37,17 @@
 .etf4 .etf-src-nm{color:var(--bone)}
 .etf4 .etf-held{display:block;font-family:var(--f-mono);font-size:12.5px;color:var(--bone)}
 .etf4 .etf-cite{display:block;font-size:13px;color:var(--bone-3)}
+/* Dated cuts (tools/etf-overlap-history.mjs): the list of dates, the change since the previous cut and the history page. */
+.etf-dates{margin:0 0 16px;padding:8px 12px;border:1px solid var(--line);background:var(--ink-1)}
+.etf-dates h3{margin:2px 0 4px}
+.etf-dates-list{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.etf-dates-list a[aria-current=page]{font-weight:600;color:var(--amber-hi)}
+.etf-hist-list{margin:0 0 14px;padding-left:18px;font-size:15px}
+.etf-hist-list li{margin:2px 0;overflow-wrap:anywhere}
+.etf-change{margin:0 0 18px}
+.etf-change-pairs,.etf-change-cats{min-width:480px}
+.etf-hist-pairs,.etf-hist-cats{min-width:640px}
+.etf-change caption,.etf-hist-pairs caption,.etf-hist-cats caption{caption-side:top;text-align:left;padding:6px 8px;font-size:13px;color:var(--bone-3)}
+.etf-chg{display:block;font-size:12px;color:var(--bone-3)}
+.etf-hist-fund{margin:8px 0}
+.etf-hist-fund summary{cursor:pointer;font-size:15px}
