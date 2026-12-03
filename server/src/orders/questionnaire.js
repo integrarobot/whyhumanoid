@@ -197,11 +197,34 @@ const sectionFor = (id, service) => {
   if (['budget','costs','additional'].includes(id)) return 'Value and learning';
   return 'Context and evidence';
 };
+// Company sector (3 Dec 2026): one optional, explicit answer of the Robot integration diagnostic intake only, placed with
+// the company details. It is the nearest broad sector; the main activity still describes a more specific or mixed
+// business. The diversification intake, the thesis form and every paid legacy questionnaire stay as they were. The
+// intake version is unchanged: the field is optional and additive, so every earlier answer set stays valid as it is.
+export const COMPANY_SECTORS = [
+  ['general_services', 'General / services'],
+  ['manufacturing', 'Manufacturing'],
+  ['logistics_warehousing', 'Logistics & warehousing'],
+  ['retail', 'Retail'],
+  ['hospitality', 'Hospitality'],
+  ['healthcare_care', 'Healthcare & care'],
+  ['agriculture_food', 'Agriculture & food'],
+  ['construction_facilities', 'Construction & facilities'],
+  ['other', 'Other / not listed'],
+  ['unknown', 'Unknown / not sure'],
+];
+const COMPANY_SECTOR = { id: 'sector', label: 'Company sector', kind: 'select', required: false, options: COMPANY_SECTORS, section: 'Company and decision',
+  hint: 'The nearest broad sector. Describe a more specific or mixed business under the main activity.' };
+const INTAKE_AFTER = { 'humanoid-adoption-assessment': { activity: [COMPANY_SECTOR] } };
 export function intakeQuestionnaireFor(service) {
   if (!INTAKE_EXTRA[service]) return null;
-  const fields = [...QUESTIONNAIRES[service].filter(f => f.id !== 'acknowledgement').map(f => ({...f, section: sectionFor(f.id, service)})), ...INTAKE_EXTRA[service], {...ACKNOWLEDGEMENT, section: 'Review and authorisation'}];
+  const after = INTAKE_AFTER[service] ?? {};
+  const fields = [...QUESTIONNAIRES[service].filter(f => f.id !== 'acknowledgement').flatMap(f => [{...f, section: sectionFor(f.id, service)}, ...(after[f.id] ?? [])]), ...INTAKE_EXTRA[service], {...ACKNOWLEDGEMENT, section: 'Review and authorisation'}];
   return { version: INTAKE_VERSION, service, limits: LIMITS, max_tasks: MAX_TASKS, fields };
 }
+// The text of an answer for people (emails, review screens): the option label of the company sector, otherwise the
+// answer as given.
+export const sectorLabel = (v) => COMPANY_SECTORS.find(([k]) => k === v)?.[1] ?? v;
 export function validateIntakeAnswers(service, raw, options = {}) {
   const form = intakeQuestionnaireFor(service);
   return form ? validateAnswers(service, raw, {...options, fields: form.fields}) : {error: 'unknown_service'};

@@ -993,7 +993,9 @@
     }));
   }
 
-  const requestAnswers = (form, values) => `<dl class="db-kv">${allFields(form).filter(f => answered(f,values[f.id])).map(f => `<dt>${esc(f.label)}</dt><dd>${esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : values[f.id])}</dd>`).join('')}</dl>`;
+  // The company sector shows its option label; every other answer shows as given.
+  const answerText = (f, v) => (f.id === 'sector' && f.kind === 'select' ? (f.options.find(([k]) => k === v)?.[1] ?? v) : v);
+  const requestAnswers = (form, values) => `<dl class="db-kv">${allFields(form).filter(f => answered(f,values[f.id])).map(f => `<dt>${esc(f.label)}</dt><dd>${esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : answerText(f, values[f.id]))}</dd>`).join('')}</dl>`;
   async function showRequest(id, {problems = {}, review = false} = {}) {
     mark('reports'); const t=claim('Company information before payment'), panel=$('db-panel');
     if(!state.session) { loaded(); panel.innerHTML='<h2 id="db-title">Your company information</h2><p>Sign in with the email address used for this request. No payment or subscription is needed to submit information.</p>'; return; }
@@ -1654,20 +1656,55 @@
   const PL_EX_KEYS = Object.keys(PL_EX), PL_EX_DEFAULT = 'general';
   // The section whose example a record editor shows beside its form.
   const PL_EX_FOR = { task: 'tasks', requirement: 'requirements', action: 'plan', milestone: 'plan', option: 'options', assumption: 'options', scenario: 'options', pilot: 'pilot', decision: 'pilot', question: 'diagnostic' };
-  // The chosen sector: an interface preference per case in this browser only (never the case, its history or a request).
-  // A choice made on this page wins for that case while the page lives, even if storage refuses to keep it (blocked or
-  // full); on a fresh page a missing, unknown or corrupt stored value falls back to General.
+  // Which example a case shows. The default is Automatic: the example follows the company sector declared in the case
+  // context (the optional "Company sector" answer of the diagnostic intake), through an explicit one-to-one map of its
+  // eight families; Other, Unknown, a blank, a missing or an unrecognised answer show General / services. Nothing is
+  // guessed from the activity, the company name, the tasks or any other text.
+  // A manual choice is an interface preference per case in this browser only (never the case, its history, a request
+  // or an export). It wins over the company sector until Automatic is chosen again. A choice made on this page wins for
+  // that case while the page lives, even if storage refuses to keep it (blocked or full); on a fresh page a missing,
+  // corrupt or unknown stored value means Automatic. A stored valid sector key, including "general", stays manual.
+  const PL_EX_AUTO = 'auto';
+  const PL_EX_FROM_SECTOR = { general_services: 'general', manufacturing: 'manufacturing', logistics_warehousing: 'logistics', retail: 'retail', hospitality: 'hospitality', healthcare_care: 'healthcare', agriculture_food: 'agriculture', construction_facilities: 'construction' };
   const plExStore = (caseId) => `wh_planner_example_sector:${caseId}`;
   const plExMemory = new Map();
   const plExValid = (v) => (typeof v === 'string' && PL_EX_KEYS.includes(v) ? v : null);
-  function plExSector(caseId) {
-    const chosen = plExValid(plExMemory.get(caseId));
+  const plExPrefValid = (v) => (v === PL_EX_AUTO ? v : plExValid(v));
+  function plExPref(caseId) {
+    const chosen = plExPrefValid(plExMemory.get(caseId));
     if (chosen) return chosen;
-    try { return plExValid(localStorage.getItem(plExStore(caseId))) || PL_EX_DEFAULT; } catch { return PL_EX_DEFAULT; }
+    try { return plExValid(localStorage.getItem(plExStore(caseId))) || PL_EX_AUTO; } catch { return PL_EX_AUTO; }
   }
-  function plExRemember(caseId, key) {
-    plExMemory.set(caseId, key);
-    try { localStorage.setItem(plExStore(caseId), key); } catch { /* the choice still applies on this page */ }
+  function plExRemember(caseId, pref) {
+    plExMemory.set(caseId, pref);
+    try { localStorage.setItem(plExStore(caseId), pref); } catch { /* the choice still applies on this page */ }
+  }
+  // The company sector of each case as the server last confirmed it: from an applied read of the case or from the answer
+  // of a successful context write (with the revision either one names, so an older answer never replaces a newer one).
+  // A failed, refused or conflicting write never reaches it, and a form value that is not saved yet is never used.
+  const plExDeclared = new Map();
+  function plExDeclare(caseId, context, revision) {
+    const had = plExDeclared.get(caseId);
+    if (had && Number.isInteger(had.revision) && Number.isInteger(revision) && revision < had.revision) return false;
+    const sector = context && typeof context.sector === 'string' ? context.sector : null;
+    plExDeclared.set(caseId, { sector, revision });
+    return !had || had.sector !== sector;
+  }
+  const plExSectorOf = (caseId) => plExDeclared.get(caseId)?.sector ?? null;
+  const plExFromSector = (s) => (typeof s === 'string' && Object.prototype.hasOwnProperty.call(PL_EX_FROM_SECTOR, s) ? PL_EX_FROM_SECTOR[s] : PL_EX_DEFAULT);
+  // The example shown for a case: the manual choice, or the one its declared company sector maps to.
+  function plExSector(caseId) {
+    const pref = plExPref(caseId);
+    return pref === PL_EX_AUTO ? plExFromSector(plExSectorOf(caseId)) : pref;
+  }
+  const plExSectorLabel = (s) => (PL.model?.context_fields || []).find((f) => f.id === 'sector')?.options?.find(([k]) => k === s)?.[1] || null;
+  // Where the example comes from, in words, under the select.
+  function plExNote(caseId) {
+    if (plExPref(caseId) !== PL_EX_AUTO) return 'Chosen by you for this project in this browser. Choose Automatic to follow the company sector. It does not change your plan.';
+    const s = plExSectorOf(caseId), label = plExSectorLabel(s);
+    return Object.prototype.hasOwnProperty.call(PL_EX_FROM_SECTOR, s || '') && label
+      ? `Automatic: matches the company sector you declared (${label}). It does not change your plan.`
+      : 'Automatic: no matching company sector declared, so the General example is shown. It does not change your plan.';
   }
   // The example itself (heading, section content and note), drawn from the sector's data with the same labels everywhere.
   function plExContent(tab, X, id) {
@@ -1696,31 +1733,55 @@
     if (!body) return '';
     return `<h4 class="pl-ex-h" id="${id}-h">${esc(X.company)}: ${esc(X.story)}</h4><p class="pl-ex-week">Illustrative current week: ${esc(plW(X.now))}</p>${body()}<p class="pl-ex-note">${esc(X.company)} and every value here are invented. This is not your plan, a recommendation or a verified deployment.</p>`;
   }
-  // The example column: its label, the sector choice (main view and record editor have their own ids and labels) and the
-  // example. Changing the choice redraws only .pl-ex-c, here and in the other open example of the same case.
+  // The example column: its label, the sector choice (main view and record editor have their own ids and labels), where
+  // the example comes from, and the example. A change redraws only .pl-ex-c, the select's value and the note, here and
+  // in the other open example of the same case.
   function plExampleHtml(tab, { id = 'pl-ex', jump = true, caseId = PL.id } = {}) {
-    const key = plExSector(caseId), content = plExContent(tab, PL_EX[key], id);
+    const key = plExSector(caseId), pref = plExPref(caseId), content = plExContent(tab, PL_EX[key], id);
     if (!content) return '';
     const where = id === 'pl-ex' ? '' : '<span class="pl-vh"> (record editor)</span>';
-    const pick = `<div class="pl-ex-pick"><label for="${id}-sector">Example sector${where}</label><select id="${id}-sector" class="pl-ex-sel" aria-describedby="${id}-sector-note" autocomplete="off">${PL_EX_KEYS.map((k) => `<option value="${k}"${k === key ? ' selected' : ''}>${esc(PL_EX[k].label)}</option>`).join('')}</select><p class="pl-ex-scope" id="${id}-sector-note">Remembered for this project in this browser. It does not change your plan.</p><p class="pl-vh" id="${id}-live" aria-live="polite"></p></div>`;
-    return `<aside class="pl-ex" id="${id}" aria-labelledby="${id}-h" tabindex="0" data-ex-tab="${esc(tab)}"><p class="pl-ex-tag">Fictional example · for illustration</p>${pick}<div class="pl-ex-c">${content}</div>${jump ? '<button type="button" class="pl-ex-jump" data-ex-jump="body">Jump to the form</button>' : ''}</aside>`;
+    const options = [[PL_EX_AUTO, 'Automatic (company sector)'], ...PL_EX_KEYS.map((k) => [k, PL_EX[k].label])];
+    const pick = `<div class="pl-ex-pick"><label for="${id}-sector">Example sector${where}</label><select id="${id}-sector" class="pl-ex-sel" aria-describedby="${id}-sector-note" autocomplete="off">${options.map(([k, t]) => `<option value="${k}"${k === pref ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><p class="pl-ex-scope" id="${id}-sector-note">${esc(plExNote(caseId))}</p><p class="pl-vh" id="${id}-live" aria-live="polite"></p></div>`;
+    return `<aside class="pl-ex" id="${id}" aria-labelledby="${id}-h" tabindex="0" data-ex-tab="${esc(tab)}" data-ex-case="${esc(caseId)}" data-ex-key="${key}"><p class="pl-ex-tag">Fictional example · for illustration</p>${pick}<div class="pl-ex-c">${content}</div>${jump ? '<button type="button" class="pl-ex-jump" data-ex-jump="body">Jump to the form</button>' : ''}</aside>`;
+  }
+  // Brings every open example of a case (main view and record editor) in step with its current choice and declared
+  // sector, in place: the content only when the example changes, the selects and the note always. Real forms, focus,
+  // the dialog and the address are never touched. `from` is the select the person just used (left as it is); `say` is
+  // the polite announcement, made once, in the example the person is looking at.
+  function plExSync(caseId, { from = null, say = null } = {}) {
+    const key = plExSector(caseId), pref = plExPref(caseId), note = plExNote(caseId);
+    const open = [];
+    for (const exId of ['pl-ex', 'pl-dlg-ex']) {
+      const ex = document.getElementById(exId);
+      if (!ex || ex.dataset.exCase !== caseId || (exId === 'pl-dlg-ex' && !plDlg?.open)) continue;
+      if (ex.dataset.exKey !== key) { ex.querySelector('.pl-ex-c').innerHTML = plExContent(ex.dataset.exTab, PL_EX[key], exId); ex.dataset.exKey = key; }
+      const sel = ex.querySelector('.pl-ex-sel');
+      if (sel && sel !== from && sel.value !== pref) sel.value = pref;
+      const n = ex.querySelector(`#${exId}-sector-note`);
+      if (n && n.textContent !== note) n.textContent = note;
+      open.push(ex);
+    }
+    if (!say || !open.length) return;
+    const where = from?.closest('.pl-ex') || open.find((e) => e.id === 'pl-dlg-ex') || open[0];
+    const live = where.querySelector(`#${where.id}-live`);
+    if (live) live.textContent = say(key);
   }
   function plExWire(aside, caseId) {
     const sel = aside?.querySelector('.pl-ex-sel');
     if (!sel) return;
     sel.addEventListener('change', () => {
-      const key = plExValid(sel.value) || PL_EX_DEFAULT;
-      plExRemember(caseId, key);
-      for (const [exId, owner] of [['pl-ex', PL.id], ['pl-dlg-ex', plDlg?.open ? plDlg.dataset.case : null]]) {
-        const ex = document.getElementById(exId);
-        if (!ex || owner !== caseId) continue;
-        ex.querySelector('.pl-ex-c').innerHTML = plExContent(ex.dataset.exTab, PL_EX[key], exId);
-        const other = ex.querySelector('.pl-ex-sel');
-        if (other && other !== sel) other.value = key;
-      }
-      const live = aside.querySelector(`#${aside.id}-live`);
-      if (live) live.textContent = `Example changed to ${PL_EX[key].label}: ${PL_EX[key].company}.`;
+      const pref = plExPrefValid(sel.value) || PL_EX_AUTO;
+      plExRemember(caseId, pref);
+      plExSync(caseId, { from: sel, say: (key) => (pref === PL_EX_AUTO ? `Example changed to Automatic: ${PL_EX[key].label}: ${PL_EX[key].company}.` : `Example changed to ${PL_EX[key].label}: ${PL_EX[key].company}.`) });
     });
+  }
+  // A confirmed company sector (a read or a successful context write of this case): in Automatic mode the open examples
+  // of that case follow it in place. Nothing is saved or sent by this.
+  function plExConfirmed(caseId, context, revision) {
+    const before = plExSector(caseId);
+    if (!plExDeclare(caseId, context, revision)) return;
+    const key = plExSector(caseId), auto = plExPref(caseId) === PL_EX_AUTO;
+    plExSync(caseId, { say: auto && key !== before ? (k) => `Example changed to ${PL_EX[k].label}: ${PL_EX[k].company}, following the company sector you saved.` : null });
   }
   const PL_PHASE = { exploring: 'Exploring', diagnostic_requested: 'Diagnostic requested', diagnostic_in_progress: 'Diagnostic in preparation', planning: 'Planning', pilot: 'Pilot', scaling: 'Scaling', paused: 'Paused' };
   const PL_COLUMNS = [['todo', 'To do'], ['in_progress', 'In progress'], ['blocked', 'Blocked'], ['done', 'Done']];
@@ -1757,6 +1818,7 @@
       if (PL.id !== id || (!cs.failed.size && ![...PL.timers.keys()].some((k) => k.startsWith(id + ':')))) PL.saveText = cs.failed.size ? PL.saveText : null;
       PL.view = r.data; PL.id = id;
       cs.revision = r.data.case.revision; cs.conflict = false;
+      plExDeclare(id, r.data.case.context, r.data.case.revision);
     }
     return r;
   }
@@ -1777,6 +1839,8 @@
       if (r.status === 200 || r.status === 201) {
         if (Number.isInteger(r.data.revision)) cs.revision = r.data.revision;
         cs.failed.delete(op);
+        // The company sector as stored (the server's answer; an older server only confirms the snapshot it accepted).
+        if (path === '' && body.context && typeof body.context === 'object') plExConfirmed(caseId, r.data.context && typeof r.data.context === 'object' ? r.data.context : body.context, r.data.revision);
         if (active) plShowFailed(caseId);
         if (active) {
           PL.view.case.revision = cs.revision;
@@ -2421,7 +2485,7 @@
       return;
     }
     const cv = d.case;
-    const ctxSummary = `<details class="pl-preview"><summary>The buyer's case: context, tasks and requirements (revision ${cv.case.revision})</summary><dl class="db-kv">${PL.model.context_fields.filter((f) => nz(cv.case.context[f.id])).map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(cv.case.context[f.id])}</dd>`).join('')}</dl><h4>Tasks</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'task').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc(i.status)}</span></li>`).join('')}</ul><h4>Requirements</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'requirement').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc([i.data.level, i.data.fit, i.data.unknowns ? 'unknowns: ' + i.data.unknowns : ''].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></details>`;
+    const ctxSummary = `<details class="pl-preview"><summary>The buyer's case: context, tasks and requirements (revision ${cv.case.revision})</summary><dl class="db-kv">${PL.model.context_fields.filter((f) => nz(cv.case.context[f.id])).map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(answerText(f, cv.case.context[f.id]))}</dd>`).join('')}</dl><h4>Tasks</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'task').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc(i.status)}</span></li>`).join('')}</ul><h4>Requirements</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'requirement').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc([i.data.level, i.data.fit, i.data.unknowns ? 'unknowns: ' + i.data.unknowns : ''].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></details>`;
     if (!rel) {
       panel.innerHTML = head + ctxSummary + '<p>No release yet. The release holds the structured diagnosis that populates the buyer\'s Planner, bound to the approved information and to the PDF.</p><button class="btn" type="button" id="opr-rel">Start the professional release</button>';
       $('opr-rel').onclick = async () => { const c = await opsAction(`/v1/ops/planner/orders/${orderId}/release`, { method: 'POST', body: {} }); if (c.status !== 200) notice('Not started: ' + (c.data.error || 'error'), true); showOpsPlanner(orderId); };
