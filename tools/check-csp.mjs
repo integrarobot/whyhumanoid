@@ -58,7 +58,9 @@ export function policyProblems(policy) {
 // The only exempt inline script blocks are non-executable JSON data. All other types are checked conservatively.
 export function htmlProblems(html, policy, file = 'index.html') {
   const path = `/${file}`;
-  const market = policy.market && (path.startsWith(policy.market.company_path_prefix) || policy.market.investment_paths.includes(path));
+  const companyPage = path.startsWith(policy.market?.company_path_prefix) &&
+    /^[^/]+\/index\.html$/.test(path.slice(policy.market.company_path_prefix.length));
+  const market = companyPage || policy.market?.investment_paths?.includes(path);
   const problems = [], tree = parse(html), script = directives(market ? policy.market.policy : policy.general).get('script-src') ?? [];
   const approved = new Set(script.filter((v) => /^'sha256-/.test(v)));
   const origins = new Set(script.filter((v) => /^https:\/\//.test(v)));

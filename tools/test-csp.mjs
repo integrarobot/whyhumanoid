@@ -56,7 +56,7 @@ test('only the reviewed TradingView scripts and frames are allowed on market rou
     assert.deepEqual(htmlProblems(script, policy, file).problems, []);
     assert.ok(htmlProblems(script.replace('advanced-chart', 'other'), policy, file).problems.length);
   }
-  for (const file of ['index.html', 'app/index.html', 'simulators/index.html', 'investment/research/index.html']) {
+  for (const file of ['index.html', 'app/index.html', 'simulators/index.html', 'companies/index.html', 'companies/tesla/research/index.html', 'investment/research/index.html']) {
     assert.ok(htmlProblems(script, policy, file).problems.length);
   }
   for (const market of [
