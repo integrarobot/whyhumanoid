@@ -24,7 +24,7 @@ Commands
                                    Search across categories
   rows <table> [--query text] [--limit n] [--offset n]
                                    Rows of one table (e.g. deployments, hardware, humanoids, software)
-  atlas <datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers|manufacturing>
+  atlas <software|datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers|manufacturing>
                                    A published atlas (public)
   offers [--task id] [--modality m] [--territory CC] [--provider ref] [--model ref] [--query words] [--limit n]
                                    Commercial offers: purchase, rental, RaaS and robot-delivered services (public)
@@ -38,12 +38,13 @@ Commands
 
 Options
   --api <url>     API origin (default https://whyhumanoid-premium.javier-198.workers.dev)
+  --profile <id> Exact software profile, with atlas software
   --site <url>    Site origin for atlases (default https://whyhumanoid.com)
   --key <key>     API key (default: the WHYHUMANOID_API_KEY environment variable)
 
 Fair use: 60 requests a minute and 5,000 a day per key. Help: javier@integrarobot.com`;
 
-const ATLASES = { manufacturing: '/data/companies/manufacturing.json', datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json' };
+const ATLASES = { software: '/data/software/atlas.json', manufacturing: '/data/companies/manufacturing.json', datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json' };
 
 function parse(argv) {
   const positional = [];
@@ -101,9 +102,16 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
   } else if (command === 'atlas') {
     const [name] = args;
     if (!ATLASES[name]) throw new Error(`atlas needs one of: ${Object.keys(ATLASES).join(', ')}`);
-    const response = await fetch(new URL(ATLASES[name], site));
-    if (!response.ok) throw new Error(`The site answered ${response.status}`);
-    result = await response.json();
+    if (name === 'software') {
+      const p = new URLSearchParams();
+      if (opts.profile !== undefined) p.set('profile', opts.profile);
+      result = await call(api, `/v1/atlases/software${p.size ? '?' + p : ''}`, key);
+    } else {
+      if (opts.profile !== undefined) throw new Error('--profile is for atlas software only');
+      const response = await fetch(new URL(ATLASES[name], site));
+      if (!response.ok) throw new Error(`The site answered ${response.status}`);
+      result = await response.json();
+    }
   } else if (command === 'offers' || command === 'offer' || command === 'compare-offers' || command === 'offer-changes') {
     // Commercial offers (2 Dec 2026): the same service as /v1/offers and the MCP tools; options map to its parameters.
     const map = { task: 'task', modality: 'modality', territory: 'territory', provider: 'provider', model: 'model', query: 'q', limit: 'limit', offset: 'offset', operation: 'operation', status: 'status', 'period-months': 'period_months', robots: 'robots', 'output-quantity': 'output_quantity', 'output-unit': 'output_unit', 'operating-hours': 'operating_hours', basis: 'basis', since: 'since' };

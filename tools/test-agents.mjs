@@ -22,7 +22,7 @@ const root = new URL('../', import.meta.url);
 const CLI = fileURLToPath(new URL('agents/whyhumanoid.mjs', root));
 
 const ctx = await setup();
-for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators', 'other-robots', 'commercial-offers']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
+for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators', 'other-robots', 'commercial-offers', 'software']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
 ctx.publicFiles.set('/data/companies/manufacturing.json', await readFile(new URL('data/companies/manufacturing.json', root), 'utf8'));
 const server = createServer(async (req, res) => {
   const chunks = [];
@@ -88,6 +88,18 @@ test('CLI: a subscriber key reads every field of Deployments; without a key, the
   const bad = await cli(['offers', '--territory', 'Germany']);
   assert.notEqual(bad.code, 0);
   assert.match(bad.err, /invalid_parameter/);
+});
+
+test('CLI and MCP: the same reviewed software profile, with exact-id selection and explicit empty results', async () => {
+  const http = await (await ctx.call('GET', '/v1/atlases/software?profile=openpi')).json();
+  const result = await cli(['atlas', 'software', '--profile', 'openpi']);
+  assert.equal(result.code, 0, result.err); assert.deepEqual(JSON.parse(result.out), http);
+  assert.deepEqual(http.profiles.map(p => p.id), ['openpi']);
+  const c = await mcp();
+  try { assert.deepEqual(json(await c.callTool({ name:'get_atlas', arguments:{ name:'software', profile:'openpi' } })), http); }
+  finally { await c.close(); }
+  const empty = await cli(['atlas', 'software', '--profile', 'missing-fixture']);
+  assert.equal(empty.code, 0, empty.err); assert.deepEqual(JSON.parse(empty.out).profiles, []);
 });
 
 // What directories read from tools/list (25 Nov 2026): the seven tools, each with its title and the read-only
