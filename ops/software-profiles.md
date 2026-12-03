@@ -13,3 +13,16 @@ Javier authorised the Helix 02, OpenVLA and V-JEPA 2 pilot on 3 December 2026. P
 - The legacy `get_rows` Software table remains a basic directory. Publish new directory entries with the established dry-run-first `software` import scope. The profile atlas reads the public site and needs no D1 import per profile update.
 
 Checks: `server/test/software-public.test.js` (synthetic profiles, bounds, rejection paths, HTTP and official MCP client), existing Software/agent tests, master readback and `export-software --check --from`, generated-page parity, production web and MCP checks.
+
+
+## Publication receipt, 3 December 2026
+
+The three pilot profiles are live at `/software/helix-02/`, `/software/openvla/` and `/software/v-jepa-2/`. Compatibility PR [555](https://github.com/integrarobot/whyhumanoid/pull/555) preceded the native master write. Content PR [566](https://github.com/integrarobot/whyhumanoid/pull/566), including reconciliation with concurrent catalogue changes, merged as `3dfcdafd5eb338cc13472b92385964f81acb1022` after successful CI [47199542800](https://github.com/integrarobot/whyhumanoid/actions/runs/47199542800). The successful Pages deployment [47201606091](https://github.com/integrarobot/whyhumanoid/actions/runs/47201606091) at `f6cc8a76866e7fa066841d459e4fd6c1b3043803` retained exactly that Software atlas.
+
+Production verification used the official MCP SDK with default headers. All profile fields matched HTTP and the published source; the atlas contains 16 profiles and keeps the previous 13 unchanged. Exact selection, discovery, unknown IDs, parameter rejection and invalid-credential rejection passed. Browser checks passed 18 profile views at 320, 390 and 1366 pixels with JavaScript on and off, retaining every fact/source and without horizontal overflow. The single-file CLI returned the exact OpenVLA profile. The connected directory and search tools found all three entries.
+
+Only Software was imported, after dry runs. The native write/readback preserved values, styles and hyperlinks. The first directory import exposed an inherited Unitree group; the master was corrected before the public pages were released, with the three general entries placed before the Unitree heading. The final import kept all 147 resource identities and every field of the 144 previous memberships. Every existing reviewed profile stayed unchanged.
+
+The shared TEST was occupied by another release. A separate temporary Worker checked the exact compatibility bundle, then production was activated with runtime and bindings preserved. The temporary Worker has been removed; read-only service/script checks returned 404 and the production script remained accessible. Wrangler had already deleted it before its optional legacy KV cleanup failed for a missing scope; the pilot used no KV asset namespace. No additional permission was requested.
+
+MCP clients caching the former tool schema must refresh it to see `software` and `profile`. The live server discovery and standard SDK queries were verified. There is no separate editable profile store or profile D1 import.
