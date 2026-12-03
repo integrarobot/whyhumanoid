@@ -231,21 +231,16 @@ const BATCH3_FINAL_CONTENT = 'b56a5990690de685adc64b66dcd416a1bb1c2d35916e85075e
 const BATCH4_REVIEWED_CONTENT = 'ab79b6d8bfbbd54602e4f62f4d6e64949e2497d8f94fa3061bbc924a8cf6ed1f';
 const BATCH2_PUBLISHED_CONTENT = '812e2b3f0df9ae568cdd7aaab6e5af6bd2d8074f344022d251a83bb976067162';
 const PUBLICATION_CONTENT = 'cb9d45bcb9a1539f5c7ba2d85b4241ea891d883b2c51cc847d8691b5bff48229';
-test('the committed snapshot is the current native readback: counts, references, no draft, no fixture', async () => {
+test('historical offer releases reconcile to their receipted native readbacks', async () => {
   const { createHash } = await import('node:crypto');
-  const s = readOffersSnapshot();
-  assert.ok(s, 'data/commercial-offers/atlas.json is published');
-  assert.deepEqual(checkOffersSnapshot(s), []);
-  // Current source: the fourth batch's publication readback (the six new versions stamped), exactly the bytes its
-  // receipt names. The fourth batch's reviewed readback, the third batch's final publication readback and every earlier
-  // readback stay as history below.
+  // The fourth batch's publication readback and the older snapshots retain their original release times.
   const pub4 = JSON.parse(read(`${BATCH4}/publication-receipt.json`));
   assert.equal(pub4.current_native_readback, 'publication-master-batch.json');
   assert.equal(pub4.historical_reviewed_readback, 'master-batch.json');
   const rawPub4 = read(`${BATCH4}/publication-master-batch.json`);
   assert.equal(createHash('sha256').update(rawPub4).digest('hex'), pub4.values_sha256, 'the readback file is the receipted one');
-  const fresh = offersFromExport(JSON.parse(rawPub4), { exportedAt: s.exported_at, previous: s });
-  assert.equal(JSON.stringify(fresh), JSON.stringify(s), 'regenerated from the current readback, byte for byte');
+  const s = offersFromExport(JSON.parse(rawPub4), { exportedAt: new Date(pub4.checked_at).toISOString(), previous: null });
+  assert.deepEqual(checkOffersSnapshot(s), []);
   assert.equal(s.exported_at, new Date(pub4.checked_at).toISOString(), 'exported at the readback time');
   assert.deepEqual(s.counts, { offers: pub4.counts['Commercial Offers'], charges: pub4.counts['Offer Charges'], responsibilities: pub4.counts['Offer Responsibilities'], evidence: pub4.counts['Offer Evidence'] });
   assert.deepEqual(s.counts, { offers: 39, charges: 54, responsibilities: 343, evidence: 470 });
@@ -449,6 +444,36 @@ test('the committed snapshot is the current native readback: counts, references,
   }
   // Distinct task ids stay distinct.
   assert.ok(new Set(s.offers.map((o) => o.task_ref)).size >= 5);
+});
+
+test('the current snapshot matches the verified Motion1 addition and preserves all earlier offers', async () => {
+  const { createHash } = await import('node:crypto');
+  const dir = 'ops/commercial-offers/2026-12-03-motion1';
+  const first = JSON.parse(read(`${dir}/master-readback-receipt.json`));
+  const initialRaw = read(`${dir}/master-readback.json`);
+  assert.equal(createHash('sha256').update(initialRaw).digest('hex'), first.values_sha256);
+  const initial = JSON.parse(initialRaw);
+  const receipt = JSON.parse(read(`${dir}/publication-receipt.json`));
+  const raw = read(`${dir}/publication-readback.json`);
+  assert.equal(createHash('sha256').update(raw).digest('hex'), receipt.values_sha256);
+  const delta = JSON.parse(raw);
+  const prior = JSON.parse(read(`${BATCH4}/publication-master-batch.json`));
+  assert.deepEqual(Object.keys(delta).sort(), Object.keys(prior).sort());
+  for (const [tab, rows] of Object.entries(delta)) assert.deepEqual(rows[0], prior[tab][0], tab);
+  const values = Object.fromEntries(Object.entries(prior).map(([tab, rows]) => [tab, [...rows, ...delta[tab].slice(1)]]));
+  const previous = offersFromExport(prior, { exportedAt: receipt.checked_at, previous: null });
+  const current = readOffersSnapshot();
+  assert.deepEqual(checkOffersSnapshot(current), []);
+  assert.deepEqual(current, offersFromExport(values, { exportedAt: receipt.checked_at, previous }));
+  assert.deepEqual(current.counts, { offers: 40, charges: 55, responsibilities: 349, evidence: 479 });
+  const match = getOffer(offerIndex(current), 'off_motion1_managed_humanoid_raas');
+  assert.equal(match.offer.modality, 'raas');
+  assert.equal(match.offer.first_published_at, receipt.first_published_at);
+  assert.equal(match.offer.review_state, 'published');
+  const [header, valuesBefore] = initial['Commercial Offers'];
+  const valuesAfter = delta['Commercial Offers'][1];
+  assert.deepEqual(header.filter((_, ix) => valuesBefore[ix] !== valuesAfter[ix]), ['first_published_at', 'review_state']);
+  for (const [tab, rows] of Object.entries(initial)) if (tab !== 'Commercial Offers') assert.deepEqual(delta[tab], rows);
 });
 
 test('pages: static content without JavaScript, every source linked, no synthetic text in the build', () => {

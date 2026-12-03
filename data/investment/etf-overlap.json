@@ -9,7 +9,7 @@
     "matching": "A holding is shared only when both funds hold the same share class, identified by an exact share-class FIGI resolved by OpenFIGI /v3/mapping from the ISIN (KOID) or the SEDOL (BOTZ) in the issuer file. Names and tickers are never used to match. Weighted overlap is the sum, over shared holdings, of the smaller of the two weights, as reported and never rescaled.",
     "method_url": "https://www.openfigi.com/api/documentation",
     "excluded": "Cash, currency (FX), receivables and payables, and futures are outside matching; they are reported as Cash & other lines. Every equity row in both files resolved to a share-class FIGI, so no equity weight is unresolved.",
-    "classification": "Each classified security is mapped to one business role, which applies to its full weight in the fund. A role does not measure revenues. Humanoids includes diversified companies with a documented humanoid or semi-humanoid platform."
+    "classification": "Each classified security is mapped to one business role, which applies to its full weight in the fund. A role is a verified business activity weighted at the full position, never a revenue allocation or a certification of commercial scale. Humanoids includes diversified companies with a documented humanoid or semi-humanoid platform."
   },
   "categories": [
     {
@@ -66,15 +66,15 @@
         "derivative_bp": 0,
         "unresolved_equity_bp": 0,
         "top_five_bp": 1360,
-        "classified_rows": 37
+        "classified_rows": 50
       },
       "category_bp": {
         "humanoids": 1488,
-        "components": 3384,
-        "compute": 1845,
-        "adjacent_automation": 344,
-        "other": 391,
-        "unclassified": 2503,
+        "components": 5225,
+        "compute": 2023,
+        "adjacent_automation": 621,
+        "other": 598,
+        "unclassified": 0,
         "cash_other": 43
       },
       "top_five": [
@@ -137,15 +137,15 @@
         "derivative_bp": 37,
         "unresolved_equity_bp": 0,
         "top_five_bp": 4130,
-        "classified_rows": 32
+        "classified_rows": 80
       },
       "category_bp": {
-        "humanoids": 913,
-        "components": 2390,
+        "humanoids": 1286,
+        "components": 2584,
         "compute": 758,
-        "adjacent_automation": 3942,
-        "other": 0,
-        "unclassified": 1923,
+        "adjacent_automation": 5219,
+        "other": 79,
+        "unclassified": 0,
         "cash_other": 73
       },
       "top_five": [
@@ -866,6 +866,311 @@
       "label": "MP",
       "category": "other",
       "url": "https://mpmaterials.com/"
+    },
+    {
+      "label": "RR",
+      "category": "humanoids",
+      "url": "https://ir.richtechrobotics.com/news-releases/news-release-details/richtech-robotics-debuts-mobile-humanoid-robot-dex-ces-2026"
+    },
+    {
+      "label": "388720",
+      "category": "humanoids",
+      "url": "https://www.yuilrobotics.com/solutions/robot/humanoid/ymh-series"
+    },
+    {
+      "label": "603666",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223323138.PDF#page=27"
+    },
+    {
+      "label": "348340",
+      "category": "humanoids",
+      "url": "https://en.neuromeka.com/post/neuromeka-to-unveil-eir-a-physical-ai-humanoid-platform-at-ces-2026"
+    },
+    {
+      "label": "6506",
+      "category": "humanoids",
+      "url": "https://www.yaskawa-global.com/wp-content/uploads/2026/04/20260410_haifu_en.pdf#page=15"
+    },
+    {
+      "label": "002747",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225458517.PDF#page=8"
+    },
+    {
+      "label": "300024",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-26/1224567596.PDF#page=14"
+    },
+    {
+      "label": "2464",
+      "category": "humanoids",
+      "url": "https://www.mirle.com.tw/en/news-detail/670/"
+    },
+    {
+      "label": "688165",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513884.PDF#page=16"
+    },
+    {
+      "label": "RRX",
+      "category": "components",
+      "url": "https://investors.regalrexnord.com/investors/ir-news/press-release-details/2026/REGAL-REXNORD-REPORTS-SECOND-QUARTER-2026-FINANCIAL-RESULTS/default.aspx"
+    },
+    {
+      "label": "RBC",
+      "category": "components",
+      "url": "https://www.rbcbearings.com/Products"
+    },
+    {
+      "label": "TEL",
+      "category": "components",
+      "url": "https://www.te.com/en/industries/industrial-machinery/applications/robotics.html"
+    },
+    {
+      "label": "APH",
+      "category": "components",
+      "url": "https://www.amphenol-cs.com/applications/industrial-automation.html"
+    },
+    {
+      "label": "300100",
+      "category": "components",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498971.PDF#page=15"
+    },
+    {
+      "label": "002050",
+      "category": "components",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401430.pdf#page=13"
+    },
+    {
+      "label": "002979",
+      "category": "components",
+      "url": "https://www.leadshine.com/newsEvent/details/corporate-profile.html"
+    },
+    {
+      "label": "ST",
+      "category": "components",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477294/000147729426000007/st-20251231.htm"
+    },
+    {
+      "label": "6594",
+      "category": "components",
+      "url": "https://www.nidec.com/en/technology/physical-ai/"
+    },
+    {
+      "label": "1021",
+      "category": "components",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703294.pdf#page=14"
+    },
+    {
+      "label": "058610",
+      "category": "components",
+      "url": "https://www.spg.co.kr/"
+    },
+    {
+      "label": "688686",
+      "category": "components",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-04-03/1225078058.PDF#page=22"
+    },
+    {
+      "label": "002896",
+      "category": "components",
+      "url": "https://en.zd-motor.com/about_more/1.html"
+    },
+    {
+      "label": "2498",
+      "category": "components",
+      "url": "https://www.robosense.ai/en/news-show-1996"
+    },
+    {
+      "label": "688160",
+      "category": "components",
+      "url": "https://www.kincoautomation.com/company-introduction"
+    },
+    {
+      "label": "UMAC",
+      "category": "components",
+      "url": "https://www.sec.gov/Archives/edgar/data/1956955/000168316826001730/umac_i10k-123125.htm"
+    },
+    {
+      "label": "APTV",
+      "category": "compute",
+      "url": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000075/aptv-20260930.htm"
+    },
+    {
+      "label": "JBL",
+      "category": "adjacent_automation",
+      "url": "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx"
+    },
+    {
+      "label": "000150",
+      "category": "adjacent_automation",
+      "url": "https://www.doosan.com/en/intro/business-highlights"
+    },
+    {
+      "label": "7779",
+      "category": "adjacent_automation",
+      "url": "https://www.cyberdyne.jp/en/products/about-hal"
+    },
+    {
+      "label": "EH",
+      "category": "adjacent_automation",
+      "url": "https://ir.ehang.com/corporate-profile/"
+    },
+    {
+      "label": "2252",
+      "category": "adjacent_automation",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032603342.pdf#page=1"
+    },
+    {
+      "label": "2431",
+      "category": "adjacent_automation",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000978.pdf#page=11"
+    },
+    {
+      "label": "3881",
+      "category": "adjacent_automation",
+      "url": "https://www.cidi.ai/en/about/company/index.html"
+    },
+    {
+      "label": "090360",
+      "category": "adjacent_automation",
+      "url": "https://www.robostar.com/en/company/about"
+    },
+    {
+      "label": "688277",
+      "category": "adjacent_automation",
+      "url": "https://en.tinavi.com/index.php?a=type&c=article&tid=1"
+    },
+    {
+      "label": "2729",
+      "category": "adjacent_automation",
+      "url": "https://en.galaxis-tech.com/about-us/"
+    },
+    {
+      "label": "KDK",
+      "category": "adjacent_automation",
+      "url": "https://kodiak.ai/company"
+    },
+    {
+      "label": "455900",
+      "category": "adjacent_automation",
+      "url": "https://www.angel-robotics.com/en/company/overview"
+    },
+    {
+      "label": "SERV",
+      "category": "adjacent_automation",
+      "url": "https://investors.serverobotics.com/news-releases/news-release-details/serve-robotics-opens-its-robot-delivery-network-anyone-build"
+    },
+    {
+      "label": "GOOGL",
+      "category": "adjacent_automation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+    },
+    {
+      "label": "ROK",
+      "category": "adjacent_automation",
+      "url": "https://www.rockwellautomation.com/content/dam/rockwell-automation/documents/pdf/company/about-us/ir/2026/fy26-form-10k.pdf#page=5"
+    },
+    {
+      "label": "300757",
+      "category": "adjacent_automation",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059372.PDF#page=20"
+    },
+    {
+      "label": "TECN",
+      "category": "adjacent_automation",
+      "url": "https://www.tecan.com/automation-solutions"
+    },
+    {
+      "label": "6134",
+      "category": "adjacent_automation",
+      "url": "https://www.fuji.co.jp/en/company/about.html"
+    },
+    {
+      "label": "688169",
+      "category": "adjacent_automation",
+      "url": "https://global.roborock.com/pages/about-us"
+    },
+    {
+      "label": "EXA",
+      "category": "adjacent_automation",
+      "url": "https://www.exail.com/about-us"
+    },
+    {
+      "label": "603486",
+      "category": "adjacent_automation",
+      "url": "https://www.ecovacs.com/global/newsroom/official-news/70"
+    },
+    {
+      "label": "ATS",
+      "category": "adjacent_automation",
+      "url": "https://atsautomation.com/businesses/"
+    },
+    {
+      "label": "BIDU",
+      "category": "adjacent_automation",
+      "url": "https://ir.baidu.com/news-releases/news-release-details/baidu-announces-third-quarter-2026-results"
+    },
+    {
+      "label": "PRCT",
+      "category": "adjacent_automation",
+      "url": "https://ir.procept-biorobotics.com/corporate-profile"
+    },
+    {
+      "label": "OMCL",
+      "category": "adjacent_automation",
+      "url": "https://www.omnicell.com/central-pharmacy/"
+    },
+    {
+      "label": "PONY",
+      "category": "adjacent_automation",
+      "url": "https://pony.ai/business/robotaxi?device=mobile&lang=en"
+    },
+    {
+      "label": "2675",
+      "category": "adjacent_automation",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042804709.pdf#page=21"
+    },
+    {
+      "label": "WRD",
+      "category": "adjacent_automation",
+      "url": "https://www.weride.ai/products"
+    },
+    {
+      "label": "278A",
+      "category": "adjacent_automation",
+      "url": "https://terra-drone.net/global/company/"
+    },
+    {
+      "label": "2590",
+      "category": "adjacent_automation",
+      "url": "https://ir.geekplus.com/hubfs/Annual%20Results%20Announcement%20for%20the%20Year%20Ended%20Dec%2031%2C%202025.pdf?hsLang=en#page=5"
+    },
+    {
+      "label": "6258",
+      "category": "adjacent_automation",
+      "url": "https://www.hirata.co.jp/en/corporate/summary"
+    },
+    {
+      "label": "4585",
+      "category": "adjacent_automation",
+      "url": "https://www.tm-robot.com/en/company/news/Techman-Robot-Bridges-the-Sim-to-Real-Gap"
+    },
+    {
+      "label": "600111",
+      "category": "other",
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-18/600111_20260418_EVT0.pdf#page=8"
+    },
+    {
+      "label": "688297",
+      "category": "other",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-17/1225012993.PDF#page=6"
+    },
+    {
+      "label": "AVEX",
+      "category": "other",
+      "url": "https://www.sec.gov/Archives/edgar/data/2096300/000119312526119150/d22113ds1.htm"
     }
   ]
 }

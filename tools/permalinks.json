@@ -5799,6 +5799,45 @@
       "organization_ids": [
         "org_pusan_national_university_yangsan_hospital"
       ]
+    },
+    "org_dester": {
+      "slugs": [
+        "dester"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_dester"
+      ]
+    },
+    "int_motion.one": {
+      "slugs": [
+        "motion1"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_trebezia": {
+      "slugs": [
+        "trebezia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_hilton_foshan": {
+      "slugs": [
+        "hilton-foshan"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hilton_foshan"
+      ]
+    },
+    "mfr_oakdeer_robotics": {
+      "slugs": [
+        "oakdeer-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -7500,6 +7539,9 @@
     ],
     "other_robot|terrafirma.inc": [
       "terrafirma"
+    ],
+    "other_robot|trebezia.com/en": [
+      "trebezia"
     ]
   },
   "reports": {
@@ -7966,6 +8008,12 @@
     ],
     "dep_neuromeka_saramh_pnuyh_live_animal_2026": [
       "neuromeka-saramh-pnuyh-live-animal-2026"
+    ],
+    "dep_agibot_g2_dester_motion1_2026": [
+      "agibot-g2-dester-motion1-2026"
+    ],
+    "dep_oakdeer_meishanshi_hilton_foshan": [
+      "oakdeer-meishanshi-hilton-foshan"
     ]
   },
   "software": [
@@ -7981,7 +8029,10 @@
     "/software/openpi/",
     "/software/compare/isaac-sim-vs-genesis/",
     "/software/qualia/",
-    "/simulators/compare/isaac-sim-vs-genesis/"
+    "/simulators/compare/isaac-sim-vs-genesis/",
+    "/software/inrobics-rehab-clinic/",
+    "/software/insaion/",
+    "/software/yk-platform/"
   ],
   "wiki": [
     "/wiki/",
@@ -8112,7 +8163,8 @@
     "/offers/machina-robotic-metal-forming-service/",
     "/offers/nimble-robotic-fulfillment-service/",
     "/offers/ocean-aero-environmental-mission-service/",
-    "/offers/square-robot-inservice-tank-inspection/"
+    "/offers/square-robot-inservice-tank-inspection/",
+    "/offers/motion1-managed-humanoid-raas/"
   ],
   "news": [
     "/news/nl-2025-01-07-por-que-ahora-asi-entraron-los-llm/01/",

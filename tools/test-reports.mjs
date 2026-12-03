@@ -94,6 +94,27 @@ test('stocks and flows, revenue and wider measures: each in its own chart and un
   assert.match(problemsOf(m2).join('\n'), /berg-rev-2040: market_revenue must be in usd/);
 });
 
+test('McKinsey figures appear in comparisons with their stated periods, units and sources', () => {
+  assert.ok(ids(fig('cards-opportunity')).includes('mckinsey-economic-value-2035'));
+  assert.ok(ids(fig('cards-physical-ai-revenue')).includes('mckinsey-general-purpose-robot-revenue-2035'));
+  assert.ok(marks('chart-revenue').every((id) => !id.startsWith('mckinsey-')));
+  assert.ok(ids(fig('cards-implementation')).includes('mckinsey-integration-safety-spend'));
+  assert.ok(marks('chart-costs').every((id) => id !== 'mckinsey-integration-safety-spend'));
+  assert.match(fig('cards-flows').textContent, /January through August 2026/);
+  assert.equal(byId.get('mckinsey-funding-enablers').qualifier, 'less than');
+  assert.equal(fig('cards-funding-by-activity').querySelectorAll('li').length, 3);
+  const shares = byId.get('mckinsey-value-share-2035');
+  assert.deepEqual(shares.parts.map(([, value]) => value), [35, 30, 12.5, 22.5]);
+  assert.match(fig('stack-mckinsey-value-share-2035').textContent, /Exhibit 3/);
+  const regional = ids(fig('bars-china-funding-activity')).map((id) => byId.get(id));
+  assert.equal(regional.length, 4);
+  assert.equal(new Set(regional.map((finding) => finding.denominator)).size, 4);
+  for (const id of ['mckinsey-integration-safety-spend', shares.id, ...regional.map((finding) => finding.id)]) {
+    const finding = byId.get(id);
+    assert.ok(finding.locator && finding.scope && finding.source_url.endsWith('/physical-ai-is-breaking-out-of-the-box'), id);
+  }
+});
+
 test('work: every percentage keeps its own denominator; exposure, cost-competitiveness and surveys are apart', () => {
   for (const f of atlas.findings.filter((x) => x.unit === '%')) assert.ok(f.denominator, f.id);
   for (const li of page.querySelectorAll('.sb')) assert.match(li.querySelector('.sb-d').textContent, /^Of \S/);

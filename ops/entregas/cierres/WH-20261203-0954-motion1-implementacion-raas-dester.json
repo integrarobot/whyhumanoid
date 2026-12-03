@@ -1,0 +1,54 @@
+{
+  "id": "WH-20261203-0954-motion1-implementacion-raas-dester",
+  "tarea": "Publicar la ficha de Motion1, su oferta de RaaS y el piloto de deSter",
+  "origen": "Javier",
+  "fecha": "2026-12-03T09:54:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicada Motion1 como integrador y operador de RaaS, con los cinco pilotos declarados por la empresa como una cohorte.",
+    "Publicada la oferta de cuota mensual sin importe público y el caso de deSter con AGIBOT G2 como piloto de entrenamiento comunicado por Motion1.",
+    "Registrada la primera publicación comprobada de la oferta el 3 de diciembre de 2026 a las 09:52:52 de Madrid."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de Motion1",
+      "url": "https://whyhumanoid.com/companies/motion1/"
+    },
+    {
+      "etiqueta": "Oferta de RaaS",
+      "url": "https://whyhumanoid.com/offers/motion1-managed-humanoid-raas/"
+    },
+    {
+      "etiqueta": "Piloto de deSter",
+      "url": "https://whyhumanoid.com/deployments/agibot-g2-dester-motion1-2026/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/482"
+    },
+    {
+      "etiqueta": "Comprobaciones",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47068184011"
+    },
+    {
+      "etiqueta": "Importación del piloto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47070166667"
+    },
+    {
+      "etiqueta": "Importación de la ficha",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47070372677"
+    }
+  ],
+  "despliegue": [
+    "PR 482 fusionada en c52d4f8dfa5468fa654fde40a084ded9c7271095 tras CI 47068184011. Pages 47069800140 correcta. Importaciones acotadas sin bajas: Deployments 47070166667 e Integrators 47070372677."
+  ],
+  "verificaciones": [
+    "Seis páginas y dos atlas respondieron y contienen las entradas esperadas.",
+    "La API y el conector MCP devuelven la ficha, la oferta de RaaS y el piloto con su atribución a Motion1. El registro del maestro conserva nivel E2.",
+    "Los 232 registros anteriores de Deployments conservan los mismos valores públicos. Los 60 integradores anteriores se mantienen y las versiones anteriores de las ofertas permanecen iguales."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente para este encargo. El estado del caso solo cambia si se documenta una nueva fase."
+}

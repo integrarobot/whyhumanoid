@@ -4461,6 +4461,587 @@
     "safety_regulation",
     "data"
    ]
+  },
+  {
+   "id": "mckinsey-funding-2020",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "McKinsey puts external investment in general-purpose robotics at about US$1 billion in the calendar year 2020.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey puts external investment in general-purpose robotics at about US$1 billion in the calendar year 2020."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text",
+   "check": {
+    "status": "verified",
+    "phrase": "2020",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 1000000000,
+   "target_year": 2020,
+   "scope": "External capital for general-purpose robotics, excluding autonomous vehicles",
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-funding-2025",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "McKinsey puts external investment in general-purpose robotics at about US$9 billion in the calendar year 2025.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey puts external investment in general-purpose robotics at about US$9 billion in the calendar year 2025."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text",
+   "check": {
+    "status": "verified",
+    "phrase": "2025",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 9000000000,
+   "target_year": 2025,
+   "scope": "External capital for general-purpose robotics, excluding autonomous vehicles",
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-funding-cumulative",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "McKinsey puts external investment in general-purpose robotics at about US$38 billion over 2020 to August 2026.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey puts external investment in general-purpose robotics at about US$38 billion over 2020 to August 2026."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text",
+   "check": {
+    "status": "verified",
+    "phrase": "$38",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 38000000000,
+   "scope": "External capital for general-purpose robotics, excluding autonomous vehicles",
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-funding-oems",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "McKinsey records about US$21 billion in cumulative external capital for robot manufacturers within general-purpose robotics.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey records about US$21 billion in cumulative external capital for robot manufacturers within general-purpose robotics."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text",
+   "check": {
+    "status": "verified",
+    "phrase": "OEMs",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 21000000000,
+   "scope": "External capital for general-purpose robotics, excluding autonomous vehicles, 2020 to August 2026",
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August. Breakdown values are rounded and the specialist group is reported as an upper bound."
+  },
+  {
+   "id": "mckinsey-funding-models",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "McKinsey records about US$12 billion in cumulative external capital for physical AI foundation-model developers within general-purpose robotics.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey records about US$12 billion in cumulative external capital for physical AI foundation-model developers within general-purpose robotics."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text",
+   "check": {
+    "status": "verified",
+    "phrase": "$12",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 12000000000,
+   "scope": "External capital for general-purpose robotics, excluding autonomous vehicles, 2020 to August 2026",
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August. Breakdown values are rounded and the specialist group is reported as an upper bound."
+  },
+  {
+   "id": "mckinsey-funding-enablers",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "McKinsey records less than US$6 billion in cumulative external capital for deployment partners and specialists in training data, actuators, dexterous hands and force sensing combined within general-purpose robotics.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey records less than US$6 billion in cumulative external capital for deployment partners and specialists in training data, actuators, dexterous hands and force sensing combined within general-purpose robotics."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text",
+   "check": {
+    "status": "verified",
+    "phrase": "under $6",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 6000000000,
+   "scope": "External capital for general-purpose robotics, excluding autonomous vehicles, 2020 to August 2026",
+   "qualifier": "less than",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August. Breakdown values are rounded and the specialist group is reported as an upper bound."
+  },
+  {
+   "id": "mckinsey-china-funding-cumulative",
+   "report": "RPT-014",
+   "theme": "regions",
+   "metric": "china_share",
+   "kind": "estimate",
+   "statement": "China received about US$17 billion, or 46% of global external capital tracked for general-purpose robotics from 2020 to August 2026.",
+   "cell": {
+    "column": "China vs US / regional view",
+    "excerpt": "China received about US$17 billion, or 46% of global external capital tracked for general-purpose robotics from 2020 to August 2026."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text",
+   "check": {
+    "status": "verified",
+    "phrase": "46 percent",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 46,
+   "unit": "%",
+   "geography": "China",
+   "denominator": "Global external capital for general-purpose robotics tracked from 2020 to August 2026",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-europe-funding-cumulative",
+   "report": "RPT-014",
+   "theme": "regions",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "Europe received about US$5 billion in cumulative external capital for general-purpose robotics from 2020 to August 2026.",
+   "cell": {
+    "column": "China vs US / regional view",
+    "excerpt": "Europe received about US$5 billion in cumulative external capital for general-purpose robotics from 2020 to August 2026."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text",
+   "check": {
+    "status": "verified",
+    "phrase": "accrued",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 5000000000,
+   "scope": "External capital for general-purpose robotics, excluding autonomous vehicles, 2020 to August 2026",
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Europe",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-china-share-oems",
+   "report": "RPT-014",
+   "theme": "regions",
+   "metric": "china_share",
+   "kind": "estimate",
+   "statement": "China received 52% of the global external funding McKinsey tracked for robot oems in general-purpose robotics.",
+   "cell": {
+    "column": "China vs US / regional view",
+    "excerpt": "China received 52% of the global external funding McKinsey tracked for robot oems in general-purpose robotics."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text, note 5",
+   "check": {
+    "status": "verified",
+    "phrase": "OEMs, 52",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 52,
+   "unit": "%",
+   "stage": "Robot OEMs",
+   "geography": "China",
+   "denominator": "Global external funding for robot oems in general-purpose robotics",
+   "scope": "McKinsey’s cumulative figures through August 2026",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-china-share-actuators",
+   "report": "RPT-014",
+   "theme": "regions",
+   "metric": "china_share",
+   "kind": "estimate",
+   "statement": "China received 52% of the global external funding McKinsey tracked for integrated actuators in general-purpose robotics.",
+   "cell": {
+    "column": "China vs US / regional view",
+    "excerpt": "China received 52% of the global external funding McKinsey tracked for integrated actuators in general-purpose robotics."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text, note 5",
+   "check": {
+    "status": "verified",
+    "phrase": "actuators, 52",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 52,
+   "unit": "%",
+   "stage": "Integrated actuators",
+   "geography": "China",
+   "denominator": "Global external funding for integrated actuators in general-purpose robotics",
+   "scope": "McKinsey’s cumulative figures through August 2026",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-china-share-sensors",
+   "report": "RPT-014",
+   "theme": "regions",
+   "metric": "china_share",
+   "kind": "estimate",
+   "statement": "China received 74% of the global external funding McKinsey tracked for force and precision sensing in general-purpose robotics.",
+   "cell": {
+    "column": "China vs US / regional view",
+    "excerpt": "China received 74% of the global external funding McKinsey tracked for force and precision sensing in general-purpose robotics."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text, note 5",
+   "check": {
+    "status": "verified",
+    "phrase": "74 percent",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 74,
+   "unit": "%",
+   "stage": "Force and precision sensing",
+   "geography": "China",
+   "denominator": "Global external funding for force and precision sensing in general-purpose robotics",
+   "scope": "McKinsey’s cumulative figures through August 2026",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-china-share-models",
+   "report": "RPT-014",
+   "theme": "regions",
+   "metric": "china_share",
+   "kind": "estimate",
+   "statement": "China received 24% of the global external funding McKinsey tracked for physical ai models in general-purpose robotics.",
+   "cell": {
+    "column": "China vs US / regional view",
+    "excerpt": "China received 24% of the global external funding McKinsey tracked for physical ai models in general-purpose robotics."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1 and accompanying text, note 5",
+   "check": {
+    "status": "verified",
+    "phrase": "24 percent",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 24,
+   "unit": "%",
+   "stage": "Physical AI models",
+   "geography": "China",
+   "denominator": "Global external funding for physical ai models in general-purpose robotics",
+   "scope": "McKinsey’s cumulative figures through August 2026",
+   "limits": "McKinsey’s PitchBook extract was dated 2 September 2026. Data for 2026 stop in August."
+  },
+  {
+   "id": "mckinsey-value-share-2035",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "physical_ai_value_share",
+   "kind": "forecast",
+   "statement": "In McKinsey’s midpoint illustration for 2035, hardware accounts for 35% of physical AI value, software for 30%, deployment for 12.5% and field operations for 22.5%.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "In McKinsey’s midpoint illustration for 2035, hardware accounts for 35% of physical AI value, software for 30%, deployment for 12.5% and field operations for 22.5%."
+   },
+   "locator": "Physical AI’s emerging value pools, Exhibit 3",
+   "check": {
+    "status": "verified",
+    "phrase": "12.5%",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "unit": "%",
+   "target_year": 2035,
+   "geography": "Global",
+   "scope": "Embodied and embedded physical AI across seven domains",
+   "denominator": "Total physical AI value across the seven domains in McKinsey’s 2035 illustration",
+   "parts": [
+    [
+     "Hardware",
+     35
+    ],
+    [
+     "Software",
+     30
+    ],
+    [
+     "Deployment",
+     12.5
+    ],
+    [
+     "Field operations",
+     22.5
+    ]
+   ],
+   "parts_check": "Midpoints of the four stage ranges in Exhibit 3, summing to 100% of value across the physical AI domains in scope. Deployment and field operations together account for 35% at these midpoints.",
+   "limits": "These shares are an illustration of projected economic value. They are separate from funding shares, company revenues and profit margins."
+  },
+  {
+   "id": "mckinsey-integration-safety-spend",
+   "report": "RPT-014",
+   "theme": "costs",
+   "metric": "implementation_cost_ratio",
+   "kind": "qualitative",
+   "statement": "In McKinsey’s experience with large transformations, each US$1 spent on a robot requires another US$5 for safety and infrastructure.",
+   "cell": {
+    "column": "Unit cost / BOM & price trajectory",
+    "excerpt": "In McKinsey’s experience with large transformations, each US$1 spent on a robot requires another US$5 for safety and infrastructure."
+   },
+   "locator": "Systems integration and implementation",
+   "check": {
+    "status": "verified",
+    "phrase": "five additional dollars",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "value": 5,
+   "unit": "additional USD per USD of robot spend",
+   "denominator": "One US dollar spent on a robot in a large transformation",
+   "scope": "Safety and infrastructure spending in large transformations",
+   "limits": "The article gives no sample, distribution or cost breakdown. A site budget or a total cost of ownership calculation needs its own inputs."
+  },
+  {
+   "id": "mckinsey-general-purpose-robotics-2040",
+   "report": "RPT-014",
+   "theme": "market",
+   "metric": "physical_ai_segment_revenue",
+   "kind": "forecast",
+   "statement": "McKinsey cites its June 2025 article’s estimate of about US$370 billion for the general-purpose robotics market in 2040.",
+   "cell": {
+    "column": "Market size / revenue forecast",
+    "excerpt": "McKinsey cites its June 2025 article’s estimate of about US$370 billion for the general-purpose robotics market in 2040."
+   },
+   "locator": "Introduction, reference to Will embodied AI create robotic coworkers?",
+   "check": {
+    "status": "verified",
+    "phrase": "$370",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "value": 370000000000,
+   "target_year": 2040,
+   "scope": "General-purpose robotics market, as defined in the June 2025 analysis",
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "limits": "An earlier estimate cited for context. The 2026 article’s 2035 revenue figures use their own scope and should not be read as a continuous series with this estimate."
+  },
+  {
+   "id": "mckinsey-economic-value-revision",
+   "report": "RPT-014",
+   "theme": "market",
+   "metric": "broad_opportunity",
+   "kind": "qualitative",
+   "statement": "McKinsey moved the date at which it expects physical AI to exceed US$1 trillion of economic value from 2040 in its June 2026 outlook to 2035 in this article.",
+   "cell": {
+    "column": "Market size / revenue forecast",
+    "excerpt": "McKinsey moved the date at which it expects physical AI to exceed US$1 trillion of economic value from 2040 in its June 2026 outlook to 2035 in this article."
+   },
+   "locator": "Introduction, comparison with The age of thinking machines",
+   "check": {
+    "status": "verified",
+    "phrase": "2040",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "scope": "Physical AI economic value across applications",
+   "limits": "A revision of McKinsey’s outlook, not an observed growth rate."
+  },
+  {
+   "id": "mckinsey-adoption-passenger-rides",
+   "report": "RPT-014",
+   "theme": "adoption",
+   "metric": "adoption_case_scale",
+   "kind": "observed",
+   "statement": "McKinsey reports more than 700,000 fully autonomous shared rides per week worldwide. Its example is Waymo, at 500,000 paid rides per week in March 2026, up from 250,000 in less than a year.",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "McKinsey reports more than 700,000 fully autonomous shared rides per week worldwide. Its example is Waymo, at 500,000 paid rides per week in March 2026, up from 250,000 in less than a year."
+   },
+   "locator": "Where physical AI is already scaling",
+   "check": {
+    "status": "verified",
+    "phrase": "700,000",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "value": 700000,
+   "unit": "fully autonomous shared rides per week",
+   "qualifier": "more than",
+   "geography": "Global",
+   "scope": "Autonomous passenger rides; the global figure is presented at publication and the Waymo figure is dated March 2026.",
+   "limits": "Rides measure service usage. They do not measure installed robots or vehicles."
+  },
+  {
+   "id": "mckinsey-adoption-mine-haulage",
+   "report": "RPT-014",
+   "theme": "adoption",
+   "metric": "adoption_case_scale",
+   "kind": "observed",
+   "statement": "McKinsey cites Caterpillar’s autonomous mining fleet of 690 haul trucks at year-end 2024 and more than 11 billion metric tons moved by the fleet, with no injuries reported. Its target is to triple the fleet by 2030. McKinsey also cites EACON’s autonomous driving technology on more than 2,000 haul trucks in China.",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "McKinsey cites Caterpillar’s autonomous mining fleet of 690 haul trucks at year-end 2024 and more than 11 billion metric tons moved by the fleet, with no injuries reported. Its target is to triple the fleet by 2030. McKinsey also cites EACON’s autonomous driving technology on more than 2,000 haul trucks in China."
+   },
+   "locator": "Where physical AI is already scaling; note 2",
+   "check": {
+    "status": "verified",
+    "phrase": "690",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "scope": "Autonomous mining haulage. Caterpillar and EACON are distinct cases with different reporting dates.",
+   "limits": "The fleet target is a company plan. The tonnage and injury reporting are cumulative claims attributed by McKinsey to its sources."
+  },
+  {
+   "id": "mckinsey-adoption-amazon-fleet",
+   "report": "RPT-014",
+   "theme": "adoption",
+   "metric": "adoption_case_scale",
+   "kind": "observed",
+   "statement": "McKinsey reports that Amazon has deployed more than one million mobile robots in over 300 facilities. The cited 10% reduction in fleet travel time is Amazon’s expectation for DeepFleet.",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "McKinsey reports that Amazon has deployed more than one million mobile robots in over 300 facilities. The cited 10% reduction in fleet travel time is Amazon’s expectation for DeepFleet."
+   },
+   "locator": "Where physical AI is already scaling",
+   "check": {
+    "status": "verified",
+    "phrase": "DeepFleet",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "value": 1000000,
+   "unit": "mobile robots deployed",
+   "qualifier": "more than",
+   "scope": "Amazon’s mobile fleet and facilities, as reported by McKinsey",
+   "limits": "The 10% figure is a company expectation. This fleet uses mobile robots."
+  },
+  {
+   "id": "mckinsey-adoption-shipbuilding-pilot",
+   "report": "RPT-014",
+   "theme": "adoption",
+   "metric": "sequence",
+   "kind": "qualitative",
+   "statement": "McKinsey cites HII’s plans for demonstrations in 2026 and a full pilot in 2027 as an example of physical AI entering more variable shipbuilding work.",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "McKinsey cites HII’s plans for demonstrations in 2026 and a full pilot in 2027 as an example of physical AI entering more variable shipbuilding work."
+   },
+   "locator": "Where physical AI is already scaling; note 3",
+   "check": {
+    "status": "verified",
+    "phrase": "full pilot",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "scope": "HII’s announced milestones as cited by McKinsey",
+   "limits": "Planned milestones. The article does not establish that the demonstrations or pilot had happened."
+  },
+  {
+   "id": "mckinsey-models-generalisation",
+   "report": "RPT-014",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "McKinsey identifies uncertain generalisation of vision-language-action models in changing environments. The authors describe world models and more action data as alternative routes, with some developers combining them.",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "McKinsey identifies uncertain generalisation of vision-language-action models in changing environments. The authors describe world models and more action data as alternative routes, with some developers combining them."
+   },
+   "locator": "Model development",
+   "check": {
+    "status": "verified",
+    "phrase": "hybrid",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "constraint": "autonomy_ai",
+   "scope": "Model generalisation in complex physical environments"
+  },
+  {
+   "id": "mckinsey-training-data-in-use",
+   "report": "RPT-014",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "The authors see live operations as a source of training data about real contact behaviour. They describe simulation and human recordings as complementary sources, especially before or during early deployments.",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "The authors see live operations as a source of training data about real contact behaviour. They describe simulation and human recordings as complementary sources, especially before or during early deployments."
+   },
+   "locator": "Where physical AI is already scaling; Building data sets for physical AI",
+   "check": {
+    "status": "verified",
+    "phrase": "friction",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "constraint": "data",
+   "scope": "Data for training and improving physical AI"
+  },
+  {
+   "id": "mckinsey-infrastructure",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "value_chain",
+   "kind": "qualitative",
+   "statement": "McKinsey identifies model development, data management, integration and enabling infrastructure as potential sources of value. It highlights simulation, edge and cloud computing, connectivity, control, actuation and safety systems.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey identifies model development, data management, integration and enabling infrastructure as potential sources of value. It highlights simulation, edge and cloud computing, connectivity, control, actuation and safety systems."
+   },
+   "locator": "Physical AI’s emerging value pools; Enabling technology infrastructure",
+   "check": {
+    "status": "verified",
+    "phrase": "actuation",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "scope": "Capabilities across the physical AI value chain"
   }
  ]
 }

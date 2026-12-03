@@ -331,7 +331,7 @@
    "precision": "quarter",
    "domain": {
     "start": "2022-01-01",
-    "end": "2026-12-02"
+    "end": "2026-12-03"
    },
    "series": [
     {
@@ -597,8 +597,8 @@
     {
      "key": "2026-Q4",
      "label": "",
-     "long": "Q4 2026 (to 2026-12-02)",
-     "t": "2026-12-02",
+     "long": "Q4 2026 (to 2026-12-03)",
+     "t": "2026-12-03",
      "value": 134,
      "segments": {
       "ann": 34,
@@ -611,12 +611,12 @@
    ],
    "undated": {
     "label": "Date unknown",
-    "cases": 6,
-    "records": 19,
+    "cases": 8,
+    "records": 21,
     "segments": {
      "ann": 0,
-     "unc": 3,
-     "pilot": 2,
+     "unc": 4,
+     "pilot": 3,
      "op": 1
     }
    },
@@ -630,33 +630,33 @@
     },
     "all_records_now": {
      "ann": 34,
-     "unc": 29,
-     "pilot": 68,
+     "unc": 30,
+     "pilot": 69,
      "op": 9
     }
    },
-   "summary": "By 2026-12-02, 134 of 140 cases have a dated source: 8 in operation, 66 pilot or trial, 26 unconfirmed, 34 announced.",
+   "summary": "By 2026-12-03, 134 of 142 cases have a dated source: 8 in operation, 66 pilot or trial, 26 unconfirmed, 34 announced.",
    "coverage": {
     "included": 134,
-    "total": 140,
+    "total": 142,
     "unit": "cases",
     "excluded": [
      {
       "reason": "Cases whose records all lack a publication date",
-      "count": 6
+      "count": 8
      },
      {
-      "reason": "Records without a publication date (of 232)",
-      "count": 19
+      "reason": "Records without a publication date (of 234)",
+      "count": 21
      }
     ],
     "note": "3 records dated only by the current year or month count from the snapshot date. 9 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 8 in operation, 66 pilot or trial, 26 unconfirmed, 34 announced among the 134 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "134 of 140 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "134 of 142 cases placed in time; 8 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
-     "label": "Deployments public summaries, snapshot 2026-12-02",
+     "label": "Deployments public summaries, snapshot 2026-12-03",
      "url": "/data/preview/deployments.json"
     }
    ],
@@ -807,7 +807,7 @@
       "91"
      ],
      [
-      "Q4 2026 (to 2026-12-02)",
+      "Q4 2026 (to 2026-12-03)",
       "8",
       "66",
       "26",
@@ -1224,13 +1224,13 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "14 dated projects, partnerships and test results from 12 of 60 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "14 dated projects, partnerships and test results from 12 of 61 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
    "unit": "events",
    "precision": "day",
    "domain": {
     "start": "2024-01-01",
-    "end": "2026-12-01"
+    "end": "2026-12-03"
    },
    "rows": [
     {
@@ -1446,12 +1446,12 @@
    "summary": "14 dated events from 2024 to 2026-11-17: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 2 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
    "coverage": {
     "included": 12,
-    "total": 60,
+    "total": 61,
     "unit": "providers",
     "excluded": [
      {
       "reason": "Providers whose reviewed pages state no dates",
-      "count": 48
+      "count": 49
      },
      {
       "reason": "Named project without a dated source: TXISTU visitor-guidance humanoid (NASERTIC, Polo IRIS Navarra)",
@@ -1510,6 +1510,14 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Motion1 Belgian humanoid pilot programme",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: deSter fork-line AGIBOT G2 training pilot",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Joyson Safety I-Bot pre-operational trial",
       "count": 1
      },
@@ -1553,10 +1561,10 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "12 of 60 providers have dated evidence; 48 have none on their reviewed pages.",
+   "status_note": "12 of 61 providers have dated evidence; 49 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-01",
+     "label": "Integrators atlas, snapshot 2026-12-03",
      "url": "/data/integrators/atlas.json"
     }
    ],

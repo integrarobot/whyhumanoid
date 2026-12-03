@@ -95,9 +95,20 @@ for (const width of [320, 390, 1280]) {
     check(JSON.stringify(cov) === JSON.stringify(['shared_bp', 'unshared_equity_bp', 'unresolved_equity_bp', 'excluded_bp', 'derivative_bp', 'weight_bp'].map((k) => FUNDS.map((f) => formatBp(x.funds[f].stats[k])))), `${tag}: coverage table`);
     check(await p.locator('.etf-top li').count() === 10, `${tag}: five largest per fund`);
     check(!(await p.locator('details.etf-sources').evaluate((d) => d.open)) && await p.locator('details.etf-sources summary').isVisible(), `${tag}: classification sources closed by default`);
+    if (!js) {
+      // Without JavaScript: the seven categories with their weights are in each card, and the native disclosure opens
+      // to every classification source, under its category, with an https link.
+      const cats = await p.$$eval('.etf-fund .etf-cats tbody th', (ts) => ts.map((t) => t.textContent));
+      check(JSON.stringify(cats) === JSON.stringify([...x.categories.map((c) => c.label), ...x.categories.map((c) => c.label)]), `${tag}: the seven categories in both cards without JavaScript`);
+      check(JSON.stringify(await p.$$eval('.etf-defs dt', (ds) => ds.map((d) => d.textContent))) === JSON.stringify(x.categories.map((c) => c.label)), `${tag}: the seven category definitions`);
+      await p.click('details.etf-sources summary');
+      const src = await p.$$eval('details.etf-sources ul.etf-src li', (ls) => ls.map((l) => ({ label: l.querySelector('.etf-tk').textContent, href: l.querySelector('a').getAttribute('href'), seen: l.getBoundingClientRect().height > 0 })));
+      check(src.length === x.classification_sources.length && src.every((r) => r.seen && r.href.startsWith('https://')) && x.classification_sources.every((c) => src.some((r) => r.label === c.label && r.href === c.url)), `${tag}: ${src.length} sources open and linked without JavaScript`);
+      await p.click('details.etf-sources summary');
+    }
     const hrefs = await p.$$eval('#etf-comparator a[href]', (as) => as.map((a) => a.getAttribute('href')));
     const external = hrefs.filter((h) => !h.startsWith('/'));
-    check(external.length === 2 * 2 + 52 + 1 && external.every((h) => h.startsWith('https://')), `${tag}: ${external.length} source and portfolio links, all https`);
+    check(external.length === 2 * 2 + x.classification_sources.length + 1 && external.every((h) => h.startsWith('https://')), `${tag}: ${external.length} source and portfolio links, all https`);
     check(hrefs.filter((h) => h.startsWith('/')).every((h) => /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(h)), `${tag}: internal links go to company profiles`);
     check(await p.locator('section#funding-history').count() === 1 && await p.locator('section#humanoid-exposure, #comparator').count() >= 1 && await p.locator('#inv-companies th', { hasText: 'ETF membership' }).count() === 1, `${tag}: the other Investment sections and the legacy ETF membership column remain`);
     if (shots && js && width !== 320) await p.addStyleTag({ content: '.top{position:static!important}' }).then(() => p.locator('#etf-comparator').screenshot({ path: `${shots}/investment-etf-comparator-${width}.png` }));
@@ -168,7 +179,7 @@ for (const width of [320, 390, 1280]) {
   check(await p.locator('details.etf-sources').evaluate((d) => d.open), `${tag}: Enter opens the classification sources`);
   await p.keyboard.press('Tab');
   check(await p.evaluate(() => document.activeElement.closest('details.etf-sources') !== null && document.activeElement.tagName === 'A'), `${tag}: Tab reaches the first source link`);
-  check(await p.locator('details.etf-sources ul.etf-src li').count() === 52 && await p.locator('details.etf-sources ul.etf-src li').first().isVisible(), `${tag}: 52 labelled sources visible when open`);
+  check(await p.locator('details.etf-sources ul.etf-src li').count() === x.classification_sources.length && await p.locator('details.etf-sources ul.etf-src li').first().isVisible(), `${tag}: ${x.classification_sources.length} labelled sources visible when open`);
   check(await overflow(p) <= 0, `${tag}: no overflow with the sources open`);
   await p.focus('details.etf-sources summary');
   await p.keyboard.press('Space');
