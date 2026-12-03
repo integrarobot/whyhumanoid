@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { HEADERS, TAB, commercialProblems, readCommercialLinks } from '../server/src/robots/commercial-links.js';
+import { HEADERS, PRICE_HEADER, TAB, commercialProblems, readCommercialLinks } from '../server/src/robots/commercial-links.js';
 import { buildLinksSnapshot, linksFromExport, linksSnapshotProblems, readLinksSnapshot, references } from './export-robot-links.mjs';
 import { routeCoverage, routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderPurchaseOptions, renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
@@ -131,6 +131,23 @@ test('purchase options render direct labelled links and omit empty sections', ()
   assert.match(link.textContent, /Buy Go2 Pro on MediaMarkt Spain/);
   assert.match(doc.querySelector('#where-to-buy').textContent, /Sold and shipped by Example Robotics\./);
   assert.equal(renderPurchaseOptions([]), '');
+});
+
+test('observed purchase prices are optional, round-trip and render beside their review date', () => {
+  const url = 'https://www.mediamarkt.es/es/product/_example-go2-pro-999001.html';
+  const listing = row({ robot_id: 'OR-M-UNITREE-GO2', robot: 'Go2', role: 'marketplace', availability: 'orderable', action: 'buy', target_url: url, source_url: url, source_locator: 'Go2 Pro' });
+  const values = exportOf([listing]);
+  values[TAB][0] = [...HEADERS, PRICE_HEADER];
+  values[TAB][1].push('EUR 3781.27');
+  const snapshot = linksFromExport(values, { exportedAt: '2026-12-03T00:00:00.000Z', refs });
+  assert.equal(snapshot.links[0].observed_price, 'EUR 3781.27');
+  assert.deepEqual(linksSnapshotProblems(snapshot, refs), []);
+  assert.ok(!('observed_price' in snapOf([listing]).links[0]));
+  const doc = new JSDOM(renderPurchaseOptions(snapshot.links)).window.document;
+  assert.equal(doc.querySelector('.rt-avail b').textContent, '€3,781.27');
+  assert.equal(doc.querySelector('time').dateTime, listing.reviewed_at);
+  values[TAB][1][HEADERS.length] = 'EUR 0.00';
+  assert.throws(() => linksFromExport(values, { exportedAt: '2026-12-03T00:00:00.000Z', refs }), /OBSERVED PRICE/);
 });
 
 // The route model over the real catalogue and atlas, with a given snapshot.

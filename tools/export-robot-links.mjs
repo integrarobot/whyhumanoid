@@ -11,7 +11,7 @@
 
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { HEADERS, TAB, commercialProblems, publicLinks, readCommercialLinks } from '../server/src/robots/commercial-links.js';
+import { HEADERS, PRICE_HEADER, TAB, commercialProblems, publicLinks, readCommercialLinks } from '../server/src/robots/commercial-links.js';
 import { PLATFORMS } from '../server/src/integrators/catalogue.js';
 
 const root = new URL('../', import.meta.url);
@@ -67,7 +67,7 @@ export function readLinksSnapshot() {
 export function linksSnapshotProblems(snap, refs = references()) {
   if (!snap || snap.version !== 1 || !Array.isArray(snap.links) || !snap.source) return ['snapshot shape is not version 1'];
   if (Number.isNaN(Date.parse(snap.exported_at))) return ['exported_at is not a date'];
-  const rows = snap.links.map((l, i) => ({ sheet_row: i + 2, ...Object.fromEntries(HEADERS.map((h) => { const f = h.toLowerCase().replace(/[^a-z0-9]+/g, '_'); return [f, l[f] === undefined || l[f] === null ? '' : String(l[f])]; })) }));
+  const rows = snap.links.map((l, i) => ({ sheet_row: i + 2, ...Object.fromEntries([...HEADERS, PRICE_HEADER].map((h) => { const f = h.toLowerCase().replace(/[^a-z0-9]+/g, '_'); return [f, l[f] === undefined || l[f] === null ? '' : String(l[f])]; })) }));
   const problems = commercialProblems(rows, refs);
   const again = buildLinksSnapshot(rows, { exportedAt: snap.exported_at, present: snap.source.present });
   if (json(again) !== json(snap)) problems.push('snapshot differs from the one its own rows produce (hand edits or extra fields)');
