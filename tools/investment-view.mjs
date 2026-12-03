@@ -51,7 +51,7 @@ function options(values, label) {
   return `<option value="">${esc(label)}</option>${values.map(([v, l]) => `<option value="${esc(v)}">${esc(l ?? v)}</option>`).join('')}`;
 }
 
-export function renderInvestmentDesk(desk, { rows, companyOf, fundingEvents = null }) {
+export function renderInvestmentDesk(desk, { rows, companyOf, fundingEvents = null, etf = false }) {
   const ix = deskIndex(desk);
   const items = rows.map((r) => {
     const x = ix.byKey.get(r.gf_symbol);
@@ -86,7 +86,7 @@ export function renderInvestmentDesk(desk, { rows, companyOf, fundingEvents = nu
     const attrs = { key: t.id, company: t.company, publisher: t.publisher, date: t.published ?? '', stance: t.stance_group, type: t.type, search };
     return `<tr ${Object.entries(attrs).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}><td>${item?.path ? `<a href="${esc(item.path)}#theses">${esc(t.company)}</a>` : esc(t.company)}</td><td>${esc(t.publisher)}</td><td>${t.published ? esc(t.published) : `<span class="na">Not stated</span>`}<br><span class="dim">${esc(t.period)}</span></td><td>${pill(t.stance_group, t.stance)}</td><td>${esc(t.type)}</td><td>${ext(t.source_url, t.title)}</td></tr>`;
   };
-  return `<nav class="jump" aria-label="On this page"><a href="#desk">Companies (${items.length})</a><a href="#comparator">Company comparator</a><a href="#theses">Investment theses (${desk.theses.length})</a>${fundingEvents === null ? '' : `<a href="#funding-history">Funding history (${fundingEvents})</a>`}<a href="#funding">Funding of humanoid makers</a></nav>
+  return `<nav class="jump" aria-label="On this page"><a href="#desk">Companies (${items.length})</a><a href="#comparator">Company comparator</a><a href="#theses">Investment theses (${desk.theses.length})</a>${etf ? '<a href="#etf-comparator">ETF holdings &amp; overlap</a>' : ''}${fundingEvents === null ? '' : `<a href="#funding-history">Funding history (${fundingEvents})</a>`}<a href="#funding">Funding of humanoid makers</a></nav>
 <section id="desk"><h2>Listed companies <span class="dim">(${items.length})</span></h2>
 <p class="inv-counters"><span><b>${items.length}</b> listed companies</span><span><b>${withT}</b> with a thesis in this catalogue</span><a href="#theses"><b>${desk.theses.length}</b> thesis records</a><span><b>${charts}</b> with a chart offered here</span><span><b>${items.length - charts}</b> without a chart here</span></p>
 ${comparatorHtml(items.length, readFundamentals())}
@@ -180,7 +180,7 @@ export function renderCompanyChart(l, x) {
   return `<section class="co-chart" id="quote" aria-labelledby="quote-h"><h2 id="quote-h">Quote and chart <span class="dim">${esc(x.tradingview.symbol)}</span></h2>${quoteChart(x, '')}</section>`;
 }
 
-export function renderListingResearch(l, x, theses, { apiOrigin, snapshot, chartAtTop = false, exposure = 0 }) {
+export function renderListingResearch(l, x, theses, { apiOrigin, snapshot, chartAtTop = false, exposure = 0, etf = false }) {
   const tv = x.tradingview;
   const sym = tv.symbol;
   const common = { symbol: sym, locale: 'en', colorTheme: 'dark', isTransparent: true };
@@ -199,7 +199,7 @@ export function renderListingResearch(l, x, theses, { apiOrigin, snapshot, chart
   const prof = block('Company profile', tv.profile, `${statusLine(tv.profile, 'The profile')}${widget('symbol-profile', 'profile', { ...common, width: '100%', height: '100%' }, tv.url, 'The profile loads from TradingView when you reach it.')}`);
   const news = !x.links.yahoo_finance ? `<div class="mkt"><h3>Recent headlines</h3><p class="status">No Yahoo Finance symbol is mapped for this company, so no headlines are read here. Use the links below.</p>${linkList}</div>` : `<div class="mkt" data-news-security="${esc(x.key)}" data-news-api="${esc(apiOrigin)}"><h3>Recent headlines</h3><p class="status news-state">Headlines load from Yahoo Finance's public feed when you reach this block.</p><ul class="sources news-list"></ul><p class="key">Headlines, dates and links only, as the feed lists them for this company's Yahoo Finance symbol (${esc(decodeURIComponent(x.links.yahoo_finance.split('/quote/')[1].replace(/\/$/, '')))}). The feed picks them; some may be about the sector rather than the company. No freshness is promised.</p>${linkList}</div>`;
   const stories = tv.news.status === 'unavailable' ? '' : `<details class="mkt"><summary>Top stories on TradingView (optional, may be old or empty)</summary>${widget('timeline', 'news', { ...common, feedMode: 'symbol', displayMode: 'regular', width: '100%', height: '100%' }, tv.url, 'Stories load from TradingView when you open this.')}</details>`;
-  return `<nav class="jump" aria-label="On this page"><a href="#market">Market data</a><a href="#theses">Investment theses (${theses.length})</a>${exposure ? `<a href="#humanoid-exposure">Humanoid exposure (${exposure})</a>` : ''}<a href="#deployment-records">Deployment evidence</a></nav>
+  return `<nav class="jump" aria-label="On this page"><a href="#market">Market data</a><a href="#theses">Investment theses (${theses.length})</a>${exposure ? `<a href="#humanoid-exposure">Humanoid exposure (${exposure})</a>` : ''}${etf ? '<a href="#etf-holdings">ETF holdings</a>' : ''}<a href="#deployment-records">Deployment evidence</a></nav>
 <section id="market"><h2>Market data</h2>
 <dl class="kv">${[
     ['Ticker', esc(l.ticker)], ['Exchange as recorded', esc(l.exchange)], ['TradingView symbol', sym ? esc(sym) : na('Not mapped')],
