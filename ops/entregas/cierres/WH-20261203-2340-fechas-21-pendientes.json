@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261203-2340-fechas-21-pendientes",
+  "tarea": "Buscar las presentaciones de los 21 humanoides pendientes y actualizar el gráfico con fuentes fiables",
+  "origen": "Javier, encargo en este chat del proyecto",
+  "fecha": "2026-12-03T23:40:47+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Tres fechas incorporadas con fuentes: familia QTrobot (2017), prototipo de Model.inc (2026) y presentación de Peri en SRS 2026.",
+    "Gráfico publicado: 234 fechadas + 18 pendientes = 252 entradas. Se conservan las 253 fichas y la exclusión previa de PokeBot por alcance incierto.",
+    "Maestro, web, API y MCP sincronizados; QTrobot conserva su ID y dirección anterior. Fuentes, auditoría de 21 casos y 18 pendientes guardados en la wiki."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Gráfico publicado",
+      "url": "https://whyhumanoid.com/humanoids/#evolution"
+    },
+    {
+      "etiqueta": "PR de publicación 580",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/580"
+    },
+    {
+      "etiqueta": "Importación real",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47219627685"
+    }
+  ],
+  "despliegue": [
+    "PR 580 integrado en f349e7a449749631cccf4cabb374c9e98120c270 tras CI 47217315193 correcto; Pages 47219297524 correcto. Se conservan los programas de Deployments y el cierre de Planner concurrentes.",
+    "Una importación real stocks-humanoids 47219627685, HTTP 200: tres fichas actualizadas, cero altas y bajas y 277 Stocks intactos. Sin despliegue del Worker."
+  ],
+  "verificaciones": [
+    "Nueve celdas escritas y releídas, formatos y validación conservados; lectura completa posterior sin deriva. 69 pruebas locales y CI completo correctos.",
+    "Nueve rutas públicas coinciden con la compilación revisada; navegador 1280/320, reproducción, tabla y sin JavaScript correctos, sin desbordamientos ni errores.",
+    "API y SDK oficial MCP: 253 fichas y 8.096 valores coincidentes, incluidas fechas, nombres y fuentes; conector nativo confirma 234 + 18 = 252."
+  ],
+  "pendientes": [
+    "18 fichas sin fecha confirmada: 11 con identidad o generación incierta y siete modelos sin presentación fechada verificable. QTrobot se fecha como familia; el fabricante del cuerpo de Peri sigue sin establecer."
+  ],
+  "siguiente_accion": "Conservar las 18 lagunas sin año hasta encontrar una fuente vinculada a la ficha y generación concretas; continuar desde la auditoría guardada."
+}
