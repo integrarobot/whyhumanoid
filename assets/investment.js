@@ -117,6 +117,10 @@
     // Annual revenue from SEC filings, inline in the page (tools/export-fundamentals.mjs). Never fetched.
     var FUND = {};
     try { FUND = JSON.parse((document.getElementById('inv-fundamentals') || {}).textContent || '{}'); } catch (e) { FUND = {}; }
+    // Documented humanoid exposure, inline in the page (tools/humanoid-exposure.mjs): per reviewed security, its role and
+    // stage pairs and the anchor of its profile section. Any other security reads "Not yet reviewed". Never fetched.
+    var EXP = {};
+    try { EXP = (JSON.parse((document.getElementById('inv-exposure') || {}).textContent || '{}').securities) || {}; } catch (e) { EXP = {}; }
     function money(v, cur) {
       var a = Math.abs(v);
       var t = a >= 1e9 ? (v / 1e9).toFixed(2) + ' bn' : a >= 1e6 ? (v / 1e6).toFixed(2) + ' m' : Math.round(v).toLocaleString('en-US');
@@ -149,6 +153,7 @@
         var h = el('h4');
         if (c.path) { var a = el('a', '', c.name); a.setAttribute('href', c.path); h.appendChild(a); } else h.textContent = c.name;
         card.appendChild(h);
+        card.appendChild(exposure(c));
         // Annual revenue and growth first (static, readable), then TradingView's market cap and P/E.
         card.appendChild(revenue(c));
         card.appendChild(quote(c));
@@ -165,6 +170,22 @@
           dl.appendChild(row);
         });
         card.appendChild(dl);
+      }
+      // Documented humanoid exposure: the number of relationships, each as role and stage as reported, and the link to the
+      // dated sources on the company profile; for a security not reviewed, that state and nothing else.
+      function exposure(c) {
+        var box = el('div', 'inv-exp');
+        box.appendChild(el('p', 'inv-val-k', 'Documented humanoid exposure'));
+        var x = EXP[c.key];
+        if (!x || !x.items || !x.items.length) { box.appendChild(el('p', 'inv-val-na', 'Not yet reviewed')); return box; }
+        box.appendChild(el('p', 'inv-exp-n', x.items.length + (x.items.length === 1 ? ' relationship' : ' relationships') + ', as reported by the cited sources'));
+        var ul = el('ul', 'inv-exp-list');
+        x.items.forEach(function (it) { ul.appendChild(el('li', '', it[0] + ' \u00b7 ' + it[1])); });
+        box.appendChild(ul);
+        var a = el('a', '', 'Roles, stages and dated sources');
+        a.setAttribute('href', x.href);
+        box.appendChild(a);
+        return box;
       }
       // Market cap and P/E: one official TradingView widget per slot, loaded when the company is chosen and removed with
       // it (replace or clear); a late callback from a replaced widget is ignored. The quote widget (Symbol Info) where

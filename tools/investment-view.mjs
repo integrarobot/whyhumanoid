@@ -5,6 +5,7 @@ import { INVESTMENT_THESIS, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_
 // the public snapshot data/investment/desk.json (tools/export-investment.mjs) and the public stocks snapshot.
 
 import { readFileSync } from 'node:fs';
+import { EXPOSURE_SECURITIES, exposureSummaryJson, readExposure } from './humanoid-exposure.mjs';
 
 const root = new URL('../', import.meta.url);
 export const readDesk = () => JSON.parse(readFileSync(new URL('data/investment/desk.json', root), 'utf8'));
@@ -126,7 +127,7 @@ ${caveatsHtml(desk)}
 // reads the rows, not the filters, order or watchlist). Without JavaScript the note says so and the directory keeps
 // every field.
 export const COMPARATOR_SLOTS = 3;
-function comparatorHtml(total, fundamentals) {
+function comparatorHtml(total, fundamentals, exposure = readExposure()) {
   const pub = Object.values(fundamentals?.securities ?? {}).filter((x) => x.status === 'published');
   const covered = pub.length;
   const bySec = pub.filter((x) => x.source === 'sec').length;
@@ -145,7 +146,9 @@ function comparatorHtml(total, fundamentals) {
 <p class="inv-cmp-nojs">The comparator needs JavaScript. The directory below lists every company.</p>
 <p class="dim" id="cmp-hint" hidden>Choose up to three of the ${total} listed companies. Type a name, ticker, ISIN or exchange, or open the full list; each company can be in one slot only.</p>
 <p class="dim inv-cmp-method">Revenue: latest full fiscal year, not trailing twelve months, for ${covered} of the ${total} companies (${bySec} from SEC filings, ${covered - bySec} from annual reports), in the reporting currency and never converted; checked on ${esc(fundamentals?.as_of ?? '')}, not real time. Market cap and P/E: TradingView, with its own currencies and periods. <a href="/method/#comparator">Method</a>.</p>
+<p class="dim inv-cmp-method">Documented humanoid exposure: reviewed for ${EXPOSURE_SECURITIES.length} of the ${total} companies on ${esc(exposure.reviewed_on)}, with each relationship's role and stage as its cited sources report them: not verified, no score. Other companies read “Not yet reviewed”.</p>
 <script type="application/json" id="inv-fundamentals">${fundamentalsJson(fundamentals)}</script>
+<script type="application/json" id="inv-exposure">${exposureSummaryJson(exposure)}</script>
 <div class="inv-cmp-slots" hidden>${Array.from({ length: COMPARATOR_SLOTS }, (_, k) => slot(k + 1)).join('')}</div>
 <p class="inv-cmp-status" id="cmp-status" aria-live="polite" hidden></p>
 </section>`;
@@ -177,7 +180,7 @@ export function renderCompanyChart(l, x) {
   return `<section class="co-chart" id="quote" aria-labelledby="quote-h"><h2 id="quote-h">Quote and chart <span class="dim">${esc(x.tradingview.symbol)}</span></h2>${quoteChart(x, '')}</section>`;
 }
 
-export function renderListingResearch(l, x, theses, { apiOrigin, snapshot, chartAtTop = false }) {
+export function renderListingResearch(l, x, theses, { apiOrigin, snapshot, chartAtTop = false, exposure = 0 }) {
   const tv = x.tradingview;
   const sym = tv.symbol;
   const common = { symbol: sym, locale: 'en', colorTheme: 'dark', isTransparent: true };
@@ -196,7 +199,7 @@ export function renderListingResearch(l, x, theses, { apiOrigin, snapshot, chart
   const prof = block('Company profile', tv.profile, `${statusLine(tv.profile, 'The profile')}${widget('symbol-profile', 'profile', { ...common, width: '100%', height: '100%' }, tv.url, 'The profile loads from TradingView when you reach it.')}`);
   const news = !x.links.yahoo_finance ? `<div class="mkt"><h3>Recent headlines</h3><p class="status">No Yahoo Finance symbol is mapped for this company, so no headlines are read here. Use the links below.</p>${linkList}</div>` : `<div class="mkt" data-news-security="${esc(x.key)}" data-news-api="${esc(apiOrigin)}"><h3>Recent headlines</h3><p class="status news-state">Headlines load from Yahoo Finance's public feed when you reach this block.</p><ul class="sources news-list"></ul><p class="key">Headlines, dates and links only, as the feed lists them for this company's Yahoo Finance symbol (${esc(decodeURIComponent(x.links.yahoo_finance.split('/quote/')[1].replace(/\/$/, '')))}). The feed picks them; some may be about the sector rather than the company. No freshness is promised.</p>${linkList}</div>`;
   const stories = tv.news.status === 'unavailable' ? '' : `<details class="mkt"><summary>Top stories on TradingView (optional, may be old or empty)</summary>${widget('timeline', 'news', { ...common, feedMode: 'symbol', displayMode: 'regular', width: '100%', height: '100%' }, tv.url, 'Stories load from TradingView when you open this.')}</details>`;
-  return `<nav class="jump" aria-label="On this page"><a href="#market">Market data</a><a href="#theses">Investment theses (${theses.length})</a><a href="#deployment-records">Deployment evidence</a></nav>
+  return `<nav class="jump" aria-label="On this page"><a href="#market">Market data</a><a href="#theses">Investment theses (${theses.length})</a>${exposure ? `<a href="#humanoid-exposure">Humanoid exposure (${exposure})</a>` : ''}<a href="#deployment-records">Deployment evidence</a></nav>
 <section id="market"><h2>Market data</h2>
 <dl class="kv">${[
     ['Ticker', esc(l.ticker)], ['Exchange as recorded', esc(l.exchange)], ['TradingView symbol', sym ? esc(sym) : na('Not mapped')],

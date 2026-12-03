@@ -61,6 +61,8 @@ import { readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
 import { CHECK_INBOX_PATH, CONFIRM_PATH, checkInboxBody, confirmBody, renderDailySignup } from './daily-signup-view.mjs';
 import { companyNews, newsCompanyProblems, newsInventory, readNewsCompanies } from './news-companies-model.mjs';
 import { companyNewsJump, directoryNewsCells, relatedCompaniesHtml, renderCompanyNews } from './news-companies-view.mjs';
+import { readExposure, exposureIndex, exposureProblems } from './humanoid-exposure.mjs';
+import { renderHumanoidExposure } from './humanoid-exposure-view.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { BRAND_HEAD, renderBrandMark } from './brand-view.mjs';
@@ -639,8 +641,8 @@ ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); r
     ...(x?.description ? [['Business description (our research, translated)', esc(x.description)]] : nz(l.description) ? [['Business description', shown(l, 'description')]] : []),
     ...(nz(l.url) ? [['Website', ext(l.url)]] : []),
   ])}<p class="key">From the Investment category (listed companies, snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}). The business description is our research note, translated into English; the theses below are publishers' opinions; deployment records are claims from public sources, with those sources.</p></section>
-${x ? `${renderListingResearch(l, x, DESK_INDEX.thesesOf(l.gf_symbol), { apiOrigin: API_ORIGIN, snapshot: model.previewSnapshot, chartAtTop: l === top })}\n${renderTheses(l.name, DESK_INDEX.thesesOf(l.gf_symbol), DESK)}` : ''}`; }).join('\n')}
-${c.listings?.some((l) => l.gf_symbol === 'NASDAQ:AGLT') ? renderAgilityThesisSample() + '\n' : ''}${c.listings?.length ? `<p class="cta"><a href="/investment/#investment-thesis">Explore the investment thesis service</a></p>\n` : ''}${c.components?.length ? `<section><h2>Components</h2><ul class="links">${c.components.map((r) => `<li><a href="/components/${esc(r.id.toLowerCase())}/">${esc(r.name)}</a> <span class="dim">${esc(r.role)}${r.software ? ' · related software' : ''}</span></li>`).join('')}</ul><p class="key">Public products of the <a href="/components/">Components</a> category, with the role their record states${c.directoryOnly ? '; the database records this name, not a legal name' : ''}.</p></section>` : ''}
+${x ? `${renderListingResearch(l, x, DESK_INDEX.thesesOf(l.gf_symbol), { apiOrigin: API_ORIGIN, snapshot: model.previewSnapshot, chartAtTop: l === top, exposure: EXPOSURE_INDEX.of(l.gf_symbol).length })}\n${renderTheses(l.name, DESK_INDEX.thesesOf(l.gf_symbol), DESK)}` : ''}`; }).join('\n')}
+${exposureSection(c)}${c.listings?.some((l) => l.gf_symbol === 'NASDAQ:AGLT') ? renderAgilityThesisSample() + '\n' : ''}${c.listings?.length ? `<p class="cta"><a href="/investment/#investment-thesis">Explore the investment thesis service</a></p>\n` : ''}${c.components?.length ? `<section><h2>Components</h2><ul class="links">${c.components.map((r) => `<li><a href="/components/${esc(r.id.toLowerCase())}/">${esc(r.name)}</a> <span class="dim">${esc(r.role)}${r.software ? ' · related software' : ''}</span></li>`).join('')}</ul><p class="key">Public products of the <a href="/components/">Components</a> category, with the role their record states${c.directoryOnly ? '; the database records this name, not a legal name' : ''}.</p></section>` : ''}
 ${c.integrator ? renderIntegratorProfile(c.integrator, model.integrators, integratorLinks(model)) : ''}${renderNamedBy(model.integrators.providers.filter((p) => p.links.makers.some((m) => model.companyByName(m) === c)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name its robots', intro: `Providers in the Integrators category whose platform cell names ${c.name} robots.` })}
 ${c.robotList.length ? `<section><h2>Robots</h2><ul class="cards">${c.robotList.map((rb) => `<li><a href="${rb.path}"><b>${esc(rb.name)}</b></a><span>${esc(robotSummary(rb))}</span></li>`).join('')}</ul></section>` : ''}${makerModels ? `\n${makerModels}` : ''}
 <section id="deployment-records"><h2>Deployment records</h2>${c.directoryOnly ? '<p>No deployment record is linked to this company page. Records are linked to a company by the organisation identifier in our research or by the maker\'s name as recorded, so a record that names it differently is not linked here.</p>' : c.as_organisation || c.as_maker ? `${c.as_organisation ? summaryHtml(c.as_organisation, model, { head: `As organisation: ${c.as_organisation.records} record${c.as_organisation.records === 1 ? '' : 's'}.`, otherLabel: 'Maker' }) : ''}${c.as_maker ? summaryHtml(c.as_maker, model, { head: `As maker: ${c.as_maker.records} record${c.as_maker.records === 1 ? '' : 's'}.`, otherLabel: 'Organisation' }) : ''}${RECORDS_NOTE}` : '<p>No deployment record in the database names this company. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that it has none.</p>'}</section>
@@ -718,6 +720,22 @@ ${c.gap ? `<p class="gap"><b>Coverage:</b> ${esc(c.gap)}</p>` : ''}${extra}${EVO
 // Investment research desk (26 Nov 2026): data/investment/desk.json (tools/export-investment.mjs).
 const DESK = readDesk();
 const DESK_INDEX = deskIndex(DESK);
+// Documented Humanoid Exposure (Javier, 3 Dec 2026): the reviewed reading of data/investment/humanoid-exposure.json,
+// one section per profiled security (tools/humanoid-exposure-view.mjs). A security whose company page is not at the
+// slug the reading gives fails the build, and so does a reviewed security left without its section.
+const EXPOSURE = readExposure();
+{ const p = exposureProblems(EXPOSURE); if (p.length) throw new Error(`Documented Humanoid Exposure: ${p.join('; ')}`); }
+const EXPOSURE_INDEX = exposureIndex(EXPOSURE);
+const EXPOSURE_RENDERED = new Set();
+function exposureSection(c) {
+  return (c.listings || []).map((l) => {
+    const path = EXPOSURE_INDEX.path(l.gf_symbol);
+    if (!path) return '';
+    if (path !== c.path) throw new Error(`Documented Humanoid Exposure: ${l.gf_symbol} is reviewed for ${path}, but its company page is ${c.path}`);
+    EXPOSURE_RENDERED.add(l.gf_symbol);
+    return `${renderHumanoidExposure(EXPOSURE, l.gf_symbol)}\n`;
+  }).join('');
+}
 const investmentHead = () => `<link rel="stylesheet" href="/assets/investment.css?v=${assetVersion('assets/investment.css')}">\n`;
 const investmentTail = (company) => (company
   ? `\n<script src="/assets/market.js?v=${assetVersion('assets/market.js')}" defer></script>\n<script src="/assets/news.js?v=${assetVersion('assets/news.js')}" defer></script>`
@@ -1603,6 +1621,7 @@ export function buildPages(registry = readRegistry()) {
   if (newsProblems.errors.length) throw new Error(`editorial/news-companies.json: ${newsProblems.errors.slice(0, 10).join('; ')}${newsProblems.errors.length > 10 ? ` and ${newsProblems.errors.length - 10} more` : ''} (node tools/news-companies.mjs check)`);
   model.news = companyNews(newsSidecar, newsItems, model, { live: editorialLive(editorialStore.config) });
   for (const c of model.companies) files.set(`${c.path.slice(1)}index.html`, companyPage(c, model));
+  { const missing = Object.keys(EXPOSURE.securities).filter((k) => !EXPOSURE_RENDERED.has(k)); if (missing.length) throw new Error(`Documented Humanoid Exposure: no company page for ${missing.join(', ')}`); }
   for (const r of model.otherRobots) files.set(`${r.path.slice(1)}index.html`, otherRobotPage(r, model));
   for (const [f, html] of offerPages(model)) files.set(f, html);
   // Blog and News (editorial/, tools/editorial-view.mjs): noindex and outside the sitemap until live; /newsletter/
