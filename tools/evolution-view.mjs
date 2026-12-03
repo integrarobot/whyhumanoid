@@ -119,9 +119,10 @@ function chartHtml(c, { compactView = false, idp = '' } = {}) {
   const t1 = dayNumber(c.domain.end);
   const final = c.type === 'stack' ? c.columns.at(-1).value : c.type === 'columns' ? c.columns.reduce((a, x) => a + x.value, 0) : c.type === 'panels' ? c.panels.reduce((a, p) => a + p.points.length, 0) : c.points.length;
   const cursor = b.noCursor || b.ownCursor ? '' : '<span class="evo-cur" aria-hidden="true"></span>';
+  const description = c.type === 'columns' && c.undated ? `${c.title}. ${final} dated introductions; ${c.undated.models} date unknown; ${c.final.total} entries in total. ${c.domain.start.slice(0, 4)} to ${c.domain.end.slice(0, 4)}.` : `${c.title}. ${c.summary}`;
   const plot = b.ownCursor ? b.plot : `<div class="evo-plot"${b.plotStyle ? ` style="${b.plotStyle}"` : ''}>${b.plot}${cursor}</div>`;
   return `<div class="evo-chart evo-type-${c.type}" data-chart="${esc(c.id)}" data-t0="${t0}" data-t1="${t1}" data-prec="${esc(c.precision)}"${b.map ? ` data-map="${b.map}"` : ''} data-readout="${b.readout}" data-one="${esc(unitOne(c))}" data-many="${esc(unitMany(c))}">
-<div class="evo-fig" role="img" aria-label="${esc(`${c.title}. ${c.summary}`)}"><div class="evo-main">${plot}${b.after ?? ''}</div>${b.side ?? ''}</div>
+<div class="evo-fig" role="img" aria-label="${esc(description)}"><div class="evo-main">${plot}${b.after ?? ''}</div>${b.side ?? ''}</div>
 ${b.legend}
 <div class="evo-read"><span class="evo-date" aria-hidden="true">${c.type === 'scatter' ? 'Published by ' : 'Through '}<b>${esc(fmtDay(c.domain.end))}</b></span><span class="evo-n" aria-hidden="true"><b>${final}</b> ${esc(final === 1 ? unitOne(c) : unitMany(c))}</span>${c.type === 'columns' && c.undated ? `<span class="evo-unknown-n"><b>${c.undated.models}</b> date unknown · <b>${c.final.total}</b> catalogue total</span>` : ''}${compactView ? '' : `<span class="evo-st">${esc(c.status === 'complete' ? 'Complete coverage' : 'Partial coverage')}</span>`}</div>
 <div class="evo-track" aria-hidden="true"><i class="evo-prog" style="width:100%"></i></div>
