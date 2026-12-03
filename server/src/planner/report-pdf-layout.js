@@ -136,12 +136,12 @@ export async function makeReportLayout({ date, releaseId, language }) {
     }
   }
 
-  function listEntry(label, value) {
+  function listEntry(label, value, options = {}) {
     const headings = label ? wrap(label, 'strong', 10.5, BODY - 10) : [];
     const body = wrap(value, 'body', 11, BODY - 10);
     ensure(headings.length * 14 + Math.min(body.length, 2) * 15 + 8);
-    if (headings.length) flow(headings, { leading: 14, face: 'strong', size: 10.5, color: palette.amber });
-    flow(body);
+    if (headings.length) flow(headings, { leading: 14, face: 'strong', size: 10.5, color: palette.amber,raw:options.raw });
+    flow(body,options);
     y -= 9;
   }
 
