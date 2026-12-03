@@ -1854,6 +1854,9 @@ export function buildPages(registry = readRegistry()) {
     // A listed company that a fuller export now joins to another company (same web address, e.g. Hexagon AB with
     // Hexagon Robotics, 25 Nov 2026) follows it: its old address redirects there.
     c ??= /^lst_/.test(id) ? model.companies.find((x) => (x.listings || []).some((l) => `lst_${slugify(l.name)}` === id)) : undefined;
+    // A component maker may gain its first humanoid profile. Its former host-based identity joins that maker;
+    // keep every earlier company address pointing to the same company rather than retiring it.
+    c ??= /^cmp_/.test(id) ? model.companies.find((x) => (x.hosts || []).includes(id.slice(4))) : undefined;
     for (const s of v.slugs) {
       if (c && c.slug === s) continue;
       // A listed or directory company that the deployment records now name joins that company: its address still

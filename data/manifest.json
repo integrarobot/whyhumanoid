@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-02T14:42:29.665Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-02T14:42:29.665Z",
-  "record_count": 218,
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-03T15:40:00Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-03T15:40:00Z",
+  "record_count": 253,
   "verified_import": {
     "environment": "workbook export",
-    "snapshot": "2026-12-02T14:42:29.665Z",
-    "import_run": "workbook export of 2026-12-02T14:42:29.665Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "snapshot": "2026-12-03T15:40:00Z",
+    "import_run": "workbook export of 2026-12-03T15:40:00Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
     "updated": [
       {
         "id": 1,
@@ -2583,6 +2583,146 @@
       {
         "id": 221,
         "sheet_row": 224
+      },
+      {
+        "id": 222,
+        "sheet_row": 225
+      },
+      {
+        "id": 223,
+        "sheet_row": 226
+      },
+      {
+        "id": 224,
+        "sheet_row": 227
+      },
+      {
+        "id": 225,
+        "sheet_row": 228
+      },
+      {
+        "id": 226,
+        "sheet_row": 229
+      },
+      {
+        "id": 227,
+        "sheet_row": 230
+      },
+      {
+        "id": 228,
+        "sheet_row": 231
+      },
+      {
+        "id": 229,
+        "sheet_row": 232
+      },
+      {
+        "id": 230,
+        "sheet_row": 233
+      },
+      {
+        "id": 231,
+        "sheet_row": 234
+      },
+      {
+        "id": 232,
+        "sheet_row": 235
+      },
+      {
+        "id": 233,
+        "sheet_row": 236
+      },
+      {
+        "id": 234,
+        "sheet_row": 237
+      },
+      {
+        "id": 235,
+        "sheet_row": 238
+      },
+      {
+        "id": 236,
+        "sheet_row": 239
+      },
+      {
+        "id": 237,
+        "sheet_row": 240
+      },
+      {
+        "id": 238,
+        "sheet_row": 241
+      },
+      {
+        "id": 239,
+        "sheet_row": 242
+      },
+      {
+        "id": 240,
+        "sheet_row": 243
+      },
+      {
+        "id": 241,
+        "sheet_row": 244
+      },
+      {
+        "id": 242,
+        "sheet_row": 245
+      },
+      {
+        "id": 243,
+        "sheet_row": 246
+      },
+      {
+        "id": 244,
+        "sheet_row": 247
+      },
+      {
+        "id": 245,
+        "sheet_row": 248
+      },
+      {
+        "id": 246,
+        "sheet_row": 249
+      },
+      {
+        "id": 247,
+        "sheet_row": 250
+      },
+      {
+        "id": 248,
+        "sheet_row": 251
+      },
+      {
+        "id": 249,
+        "sheet_row": 252
+      },
+      {
+        "id": 250,
+        "sheet_row": 253
+      },
+      {
+        "id": 251,
+        "sheet_row": 254
+      },
+      {
+        "id": 252,
+        "sheet_row": 255
+      },
+      {
+        "id": 253,
+        "sheet_row": 256
+      },
+      {
+        "id": 254,
+        "sheet_row": 257
+      },
+      {
+        "id": 255,
+        "sheet_row": 258
+      },
+      {
+        "id": 256,
+        "sheet_row": 259
       }
     ],
     "moved": [
@@ -2601,7 +2741,7 @@
     ]
   },
   "full_database": {
-    "humanoid_records": 218,
+    "humanoid_records": 253,
     "other_datasets": 12,
     "other_datasets_public_rule": "free tabs: every row and field; Deployments and Components: every row at its public fields (server/src/access/fields.js); claim-to-evidence links and tabs outside the offer: counted, not listed",
     "access": "data subscription, US$100 per year, billed annually, no free trial: every field of complete Deployments and complete Components, with search and agent API keys over them; every other category is free"
@@ -2678,10 +2818,6 @@
         "field": "Weight (kg)"
       },
       {
-        "id": 2,
-        "field": "Platform / mobility"
-      },
-      {
         "id": 4,
         "field": "Rounds"
       },
@@ -2698,72 +2834,28 @@
         "field": "Rounds"
       },
       {
-        "id": 52,
-        "field": "Platform / mobility"
-      },
-      {
         "id": 55,
         "field": "Model checked"
-      },
-      {
-        "id": 83,
-        "field": "Rounds"
-      },
-      {
-        "id": 83,
-        "field": "Platform / mobility"
-      },
-      {
-        "id": 90,
-        "field": "Sources / checked"
       },
       {
         "id": 93,
         "field": "Buyer checks"
       },
       {
-        "id": 98,
-        "field": "Platform / mobility"
-      },
-      {
-        "id": 98,
-        "field": "Sources / checked"
-      },
-      {
         "id": 132,
         "field": "Rounds"
-      },
-      {
-        "id": 134,
-        "field": "Platform / mobility"
-      },
-      {
-        "id": 136,
-        "field": "Buyer checks"
-      },
-      {
-        "id": 140,
-        "field": "Buyer checks"
-      },
-      {
-        "id": 197,
-        "field": "Sources / checked"
-      },
-      {
-        "id": 217,
-        "field": "Buyer checks"
       }
     ]
   },
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "e0ab32fe136d9c7f50e821c47f278a629cdd3a76641921e790a203b1635e18af",
-      "bytes": 422727
+      "sha256": "74111e7a01c0565c6512934f6418d1392433f9725f13c6e3600efc8c56adffb7",
+      "bytes": 483554
     },
     "humanoids-catalogue.csv": {
-      "sha256": "3599bebab28081d9882e4208d880ebb3146a488b938859d8a330d60b26410471",
-      "bytes": 266520
+      "sha256": "526b07d0e9d483f0e0d2b7c56ef0d87b51ecff2b7c4cdaffe0ec7e183413f73b",
+      "bytes": 301961
     }
   }
 }

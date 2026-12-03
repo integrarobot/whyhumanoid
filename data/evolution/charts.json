@@ -18,13 +18,13 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "Models in the free catalogue by the year of their recorded release or unveiling: 70 of 217 robots are dated.",
+   "subtitle": "Models in the free catalogue by the year of their recorded release or unveiling: 70 of 252 robots are dated.",
    "meaning": "Release or unveiling date as recorded in the free Humanoids catalogue: when a model was introduced, not sales, deliveries or fleet size.",
    "unit": "models",
    "precision": "year",
    "domain": {
     "start": "2016-01-01",
-    "end": "2026-12-02"
+    "end": "2026-12-03"
    },
    "columns": [
     {
@@ -174,7 +174,7 @@
     {
      "key": "2026",
      "label": "2026",
-     "t": "2026-12-02",
+     "t": "2026-12-03",
      "value": 14,
      "partial": true,
      "items": [
@@ -211,10 +211,10 @@
      "2026": 14
     }
    },
-   "summary": "70 dated introductions from 2016 to 2026; 2025 has the most (25). 2026 counts to 2026-12-02.",
+   "summary": "70 dated introductions from 2016 to 2026; 2025 has the most (25). 2026 counts to 2026-12-03.",
    "coverage": {
     "included": 70,
-    "total": 217,
+    "total": 252,
     "unit": "robots",
     "excluded": [
      {
@@ -223,7 +223,7 @@
      },
      {
       "reason": "Release field empty",
-      "count": 17
+      "count": 52
      },
      {
       "reason": "InMoov InMoov: a project start, not a model release",
@@ -257,10 +257,10 @@
     "note": "Release dates as the records write them: 28 to the day, 6 to the month, 36 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "Partial: 147 of 217 catalogue robots have no usable release date.",
+   "status_note": "Partial: 182 of 252 catalogue robots have no usable release date.",
    "sources": [
     {
-     "label": "Free Humanoids catalogue, snapshot 2026-12-02",
+     "label": "Free Humanoids catalogue, snapshot 2026-12-03",
      "url": "/data/humanoids-catalogue.json"
     }
    ],

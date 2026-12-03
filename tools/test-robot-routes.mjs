@@ -122,6 +122,25 @@ test('Bipedal quotation stays distinct from direct purchase', () => {
   rejects([{ ...quote, target_url: store, source_url: store }], /direct, canonical product URL/);
 });
 
+test('reviewed retailer product routes reject lookalikes, categories, checkout and query redirects', () => {
+  const url = 'https://www.generationrobots.com/en/404544-robot-humanoïde-unitree-g1-plus-2399.html';
+  const offer = row({ robot_id: '138', robot: byId.get(138).Robot, role: 'marketplace', availability: 'sales_enquiry', action: 'request_quote', target_url: url, source_url: url });
+  assert.deepEqual(problemsOf([offer]), []);
+  for (const bad of [url.replace('.com/', '.com.example.org/'), `${url}?next=checkout.html`, 'https://funduino.com/collections/robotik', 'https://robostore.com/cart', 'https://www.robotlab.com/contact/']) {
+    rejects([{ ...offer, target_url: bad, source_url: bad }], /direct, canonical product URL/);
+  }
+});
+
+test('retailer pre-orders remain reservations in the visible purchase section', () => {
+  const url = 'https://funduino.com/products/unitree-r1';
+  const offer = row({ robot_id: '141', robot: byId.get(141).Robot, role: 'marketplace', availability: 'reservation', action: 'reserve', target_url: url, source_url: url, source_locator: 'Unitree R1' });
+  assert.deepEqual(problemsOf([offer]), []);
+  const doc = new JSDOM(renderPurchaseOptions(snapOf([offer]).links)).window.document;
+  assert.match(doc.querySelector('#where-to-buy a').textContent, /Reserve Unitree R1 with Funduino/);
+  assert.doesNotMatch(doc.querySelector('#where-to-buy a').textContent, /Buy/);
+  rejects([{ ...offer, action: 'buy' }], /ACTION buy is not allowed/);
+});
+
 test('purchase options render direct labelled links and omit empty sections', () => {
   const url = 'https://www.mediamarkt.es/es/product/_example-go2-pro-999001.html';
   const listing = { target_url: url, source_locator: 'Go2 Pro', limitations: 'Sold and shipped by Example Robotics.', reviewed_at: '2026-12-03' };
@@ -214,7 +233,7 @@ test('every robot page: one routes section near Market, safe links, explicit emp
 });
 
 test('AgiBot dossiers surface only reviewed purchase and quote shortcuts next to the title', () => {
-  const expected = new Map([[143, 'Where to buy'], [144, 'Where to buy'], [145, 'Where to buy'], [146, 'Request a quote'], [217, 'Request a quote'], [4, null]]);
+  const expected = new Map([[143, 'Where to buy'], [144, 'Where to buy'], [145, 'Where to buy'], [146, 'Where to buy'], [217, 'Request a quote'], [4, null]]);
   for (const [id, label] of expected) {
     const path = pages.robots[id];
     const { window } = new JSDOM(file(`${path.slice(1)}index.html`));

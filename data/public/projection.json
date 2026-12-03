@@ -3120,8 +3120,8 @@
     "name": "UBTech"
    },
    "robot_recorded": "UBTech Cruzr Y1",
-   "robot": null,
-   "level": null,
+   "robot": 256,
+   "level": "model",
    "sector": "not_disclosed",
    "countries": [
     "China"
@@ -5542,7 +5542,8 @@
    "roles": {},
    "countries": [],
    "robots": [
-    10
+    10,
+    223
    ],
    "organization_ids": [],
    "entity": null,
@@ -5924,7 +5925,9 @@
    "roles": {},
    "countries": [],
    "robots": [
-    24
+    24,
+    254,
+    255
    ],
    "organization_ids": [],
    "entity": null,
@@ -6261,7 +6264,9 @@
    "countries": [],
    "robots": [
     32,
-    218
+    218,
+    227,
+    228
    ],
    "organization_ids": [],
    "entity": null,
@@ -7396,7 +7401,11 @@
    "roles": {},
    "countries": [],
    "robots": [
-    59
+    59,
+    229,
+    230,
+    231,
+    232
    ],
    "organization_ids": [],
    "entity": null,
@@ -7861,7 +7870,10 @@
    },
    "countries": [],
    "robots": [
-    76
+    76,
+    236,
+    237,
+    238
    ],
    "organization_ids": [],
    "entity": null,
@@ -7994,7 +8006,9 @@
    "roles": {},
    "countries": [],
    "robots": [
-    78
+    78,
+    251,
+    253
    ],
    "organization_ids": [],
    "entity": null,
@@ -8547,7 +8561,16 @@
     91,
     142,
     219,
-    220
+    220,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    249,
+    256
    ],
    "organization_ids": [],
    "entity": null,
@@ -8687,8 +8710,8 @@
       "name": "Fuao Wei Taike (as supplied)",
       "company": null,
       "robot_recorded": "UBTech Cruzr Y1 (as supplied)",
-      "robot": null,
-      "level": null,
+      "robot": 256,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -8702,8 +8725,8 @@
       "name": "Fuao Weitaike (富奥威泰克; transliteration)",
       "company": null,
       "robot_recorded": "UBTech Cruzr Y1",
-      "robot": null,
-      "level": null,
+      "robot": 256,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -8871,7 +8894,10 @@
     138,
     139,
     140,
-    141
+    141,
+    246,
+    247,
+    252
    ],
    "organization_ids": [
     "org_unitree"
@@ -9072,7 +9098,8 @@
    "roles": {},
    "countries": [],
    "robots": [
-    94
+    94,
+    248
    ],
    "organization_ids": [],
    "entity": null,
@@ -9440,7 +9467,9 @@
    "roles": {},
    "countries": [],
    "robots": [
-    106
+    106,
+    225,
+    226
    ],
    "organization_ids": [],
    "entity": null,
@@ -10078,7 +10107,8 @@
    "countries": [],
    "robots": [
     167,
-    168
+    168,
+    224
    ],
    "organization_ids": [],
    "entity": null,
@@ -10809,6 +10839,122 @@
    "evidence": null
   },
   {
+   "id": "mfr_aimoga",
+   "slug": "aimoga",
+   "name": "AiMOGA",
+   "identity": "catalogue_lab",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [
+    222
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "retail"
+    ],
+    "site_countries": [
+     "Indonesia",
+     "Malaysia",
+     "South Africa"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Chery dealer network (Indonesia, Malaysia, South Africa)",
+      "company": "org_chery_dealers",
+      "robot_recorded": "AiMOGA (Chery) Mornine",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Chery dealer network (Indonesia, Malaysia, South Africa)",
+    "robot_recorded": "AiMOGA (Chery) Mornine",
+    "country": "Indonesia; Malaysia; South Africa",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "CNN Indonesia",
+    "source_url": "https://www.cnnindonesia.com/otomotif/20260907193157-579-1401174/robot-humanoid-sudah-bertugas-di-dealer-chery-indonesia",
+    "publication_date": "2026-09-07"
+   }
+  },
+  {
+   "id": "mfr_paxini_tech",
+   "slug": "paxini-tech",
+   "name": "Paxini Tech",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    233
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_primebot",
+   "slug": "primebot",
+   "name": "PrimeBOT",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    234,
+    235
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_maxtronics",
+   "slug": "maxtronics",
+   "name": "Maxtronics",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    250
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
    "id": "mfr_star_era",
    "slug": "star-era",
    "name": "Star Era",
@@ -11226,71 +11372,6 @@
     "source_publisher": "TARSBOT, via PR Newswire",
     "source_url": "https://www.prnewswire.co.uk/news-releases/tarsbot-and-aptiv-deepen-strategic-collaboration-on-embodied-ai-302939142.html",
     "publication_date": "2026-11-16"
-   }
-  },
-  {
-   "id": "mfr_aimoga",
-   "slug": "aimoga",
-   "name": "AiMOGA",
-   "identity": "name_as_recorded",
-   "roles": {
-    "maker": 1
-   },
-   "countries": [],
-   "robots": [],
-   "organization_ids": [],
-   "entity": null,
-   "as_maker": {
-    "records": 1,
-    "status": {
-     "op": 0,
-     "pilot": 0,
-     "ann": 0,
-     "unc": 1
-    },
-    "sectors": [
-     "retail"
-    ],
-    "site_countries": [
-     "Indonesia",
-     "Malaysia",
-     "South Africa"
-    ],
-    "years": [
-     2026,
-     2026
-    ],
-    "counterparts": [
-     {
-      "name": "Chery dealer network (Indonesia, Malaysia, South Africa)",
-      "company": "org_chery_dealers",
-      "robot_recorded": "AiMOGA (Chery) Mornine",
-      "robot": null,
-      "level": null,
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 0,
-       "unc": 1
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
-     }
-    ]
-   },
-   "as_organisation": null,
-   "evidence": {
-    "organization_name": "Chery dealer network (Indonesia, Malaysia, South Africa)",
-    "robot_recorded": "AiMOGA (Chery) Mornine",
-    "country": "Indonesia; Malaysia; South Africa",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "CNN Indonesia",
-    "source_url": "https://www.cnnindonesia.com/otomotif/20260907193157-579-1401174/robot-humanoid-sudah-bertugas-di-dealer-chery-indonesia",
-    "publication_date": "2026-09-07"
    }
   },
   {
@@ -20482,6 +20563,71 @@
     "source_publisher": "Interesting Engineering",
     "source_url": "https://interestingengineering.com/innovation/china-kepler-humanoid-robot-shanghai-plant",
     "publication_date": "2025-04-28"
+   }
+  },
+  "256": {
+   "records": 2,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 2
+   },
+   "sectors": [
+    "not_disclosed"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "Fuao Wei Taike (as supplied)",
+     "company": null,
+     "robot_recorded": "UBTech Cruzr Y1 (as supplied)",
+     "robot": 256,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 1
+     },
+     "years": null,
+     "records": 1
+    },
+    {
+     "name": "Fuao Weitaike (富奥威泰克; transliteration)",
+     "company": null,
+     "robot_recorded": "UBTech Cruzr Y1",
+     "robot": 256,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 1
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "Fuao Weitaike (富奥威泰克; transliteration)",
+    "robot_recorded": "UBTech Cruzr Y1",
+    "country": null,
+    "status": "unc",
+    "verification_status": "media_reported",
+    "source_publisher": "Yangcheng Evening News, republished by Sina",
+    "source_url": "https://finance.sina.com.cn/wm/2026-08-19/doc-ininvwqs2651500.shtml",
+    "publication_date": "2026-08-19"
    }
   }
  }

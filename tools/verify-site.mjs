@@ -129,7 +129,7 @@ if (search) {
 }
 
 // The homepage dossier links to the reviewed options on the robot's permanent page.
-for (const [id, label] of [[143, 'Where to buy'], [144, 'Where to buy'], [145, 'Where to buy'], [146, 'Request a quote'], [217, 'Request a quote'], [4, null]]) {
+for (const [id, label] of [[143, 'Where to buy'], [144, 'Where to buy'], [145, 'Where to buy'], [146, 'Where to buy'], [217, 'Request a quote'], [4, null]]) {
   const row = document.querySelector(`#rows .row[data-id="${id}"]`);
   expect(Boolean(row), `AgiBot robot ${id} is available in the catalogue`);
   row?.click();

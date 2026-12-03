@@ -1,10 +1,10 @@
 {
  "version": 1,
- "release_id": "362774a87e275fe3afe1c558e60a83d42f5cc43e3fc92289230e797b3ac4bf1c",
+ "release_id": "daa2718d0a32603abfc27f3796d2f7385d8e47765660c9a054090c487201fe46",
  "input_hashes": {
   "review": "361fc017aa65b41b890715bfc2f17a368c9fb93371c1e5447825c508f79df7ee",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
-  "humanoids": "bf8be28212819a8a0a1e6379f660a631e27a0d1b5f568fc715ec943d3f5a27c6",
+  "humanoids": "0a7893067ccb977ab61859ac647f351236c4a0e00c20ed0d2d184c45d987508d",
   "deployments": "657ec58f9dc7e5c4f5342aede4011deae43942de2ca410054495c248fa277aa7",
   "hardware": "2ccfd59fbcc3867a330c1de2e390ee6bff77bd23d0bed651a8d8a2ab70f0e6f8",
   "integrators": "a5e14d25c455bf6bc1f57f4a5f9fed787e0dd50ebc5dba350ce1335d6b01a41b",
@@ -14,11 +14,11 @@
   "software": "a8076a1fa0cf07bfb8222c99676e2557247f2071758bec1bd2c817feb6c8e5c2",
   "simulators": "4af6f92c7191a41369103ce02aa87bed693085133809ba8a0cc7d48d197d71e9",
   "index": "1eccac5ece5149104688fd1dbcd39e1d0634100c9ffc645adb17676d95d6dd25",
-  "otherRobots": "0f5ffcee5d137cbff46e142ab1c06d72317c4b74d04759c5c94fc752f25fd46b",
+  "otherRobots": "7768c07c28fb685ee0585a833ea70f0a7e6d9b928db86a002b8112ae32c47e11",
   "offers": "12ffb86ac21a949281f9602462fe4e61f0ce90891d45974c1659d25023c0444f"
  },
  "counts": {
-  "humanoids": 217,
+  "humanoids": 252,
   "deployments": 142,
   "components": 77,
   "integrators": 61,
