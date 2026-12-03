@@ -58,7 +58,7 @@ const softwareRows = () => Array.from({ length: 141 }, (_, i) => ({ id: `sw_${i}
 
 // Sessions are an HttpOnly cookie on the site's own origin (security CY-06): the stub models the browser's cookie jar.
 // session: signed in already (cookie present); legacy: an old localStorage token from an earlier app version.
-function app({ url, active, session, legacy = null, oldApi = false, loginDestination, logoutDelay = 0, logoutFails = false }) {
+function app({ accessOverride = null, url, active, session, legacy = null, oldApi = false, loginDestination, logoutDelay = 0, logoutFails = false }) {
   const calls = [];
   const jar = { signedIn: Boolean(session) };
   // As built by tools/build-app.mjs: the page embeds the public field contract next to the page links.
@@ -84,7 +84,7 @@ function app({ url, active, session, legacy = null, oldApi = false, loginDestina
     const body = path === '/v1/datasets' ? { datasets }
       : path === '/v1/billing/plan' ? { plan: { price: 'US$100 per year' }, checkout_available: true }
       : path === '/v1/auth/redeem' ? { session: 'cookie', email: 'a@example.com' }
-      : path === '/v1/me' ? { email: 'a@example.com', access: active ? { active: true, status: 'active', current_period_end: 1893456000 } : { active: false, status: 'none' }, checkout_available: true, billing_portal: Boolean(active) }
+      : path === '/v1/me' ? { email: 'a@example.com', access: accessOverride || (active ? { active: true, status: 'active', current_period_end: 1893456000 } : { active: false, status: 'none' }), checkout_available: true, billing_portal: Boolean(active) }
       : path.startsWith('/v1/datasets/deployments/preview') ? (oldApi ? { rows: Array.from({ length: 10 }, (_, i) => row(i + 1)), total_rows: 119, preview_rows: 10, dataset: datasets[0] } : { rows: Array.from({ length: 119 }, (_, i) => publicRow(i + 1)), total_rows: 119, preview_rows: 'all', public_fields: PUBLIC, dataset: datasets[0] })
       : path.startsWith('/v1/datasets/deployments?') ? { rows: Array.from({ length: 119 }, (_, i) => row(i + 1)), total: 119, dataset: datasets[0] }
       // A directory tab: 141 rows, 138 canonical entries (3 world-model rows are memberships of software entries).
@@ -104,6 +104,14 @@ function app({ url, active, session, legacy = null, oldApi = false, loginDestina
   w.Element.prototype.scrollIntoView ??= function () {}; // jsdom has no layout
   w.eval(js);
   return { w, d: w.document, calls, dom, jar };
+}
+
+// Community gift account copy: its dates and lack of renewal are distinct from paid billing.
+{
+  const { d, dom } = app({ url: 'https://test.example/', session: true, active: true, accessOverride: { active: true, source: 'community', status: 'community', activated_at: 1800000000, current_period_end: 1831536000, auto_renews: false } });
+  await wait(250);
+  if (d.getElementById('acc-state').textContent !== 'Community gift' || !d.getElementById('acc-text').textContent.includes('No card, payment or automatic renewal') || !d.getElementById('checkout').hidden) failures.push('community gift account copy or checkout incorrect');
+  dom.window.close();
 }
 
 // 1. Sign-in link redeemed only on click.
