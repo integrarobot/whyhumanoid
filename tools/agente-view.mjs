@@ -29,9 +29,9 @@ export function renderAgenteTemplate() {
   return `<template id="wh-agente-icons" data-method-url="${AGENTE_PATH}" data-method-label="${AGENTE_LINK}">${items.join('')}</template>`;
 }
 
-export function renderAgenteOverview(descriptions) {
+export function renderAgenteOverview(descriptions, { methodUrl = AGENTE_PATH } = {}) {
   const items = AGENTE_STEPS.map((step) => `<li>${stepIcon(step, 'agente-compact-icon')}<div><b>${step.title}</b>${descriptions ? `<p>${descriptions[step.id]}</p>` : ''}</div></li>`);
-  return `<ol class="agente-compact${descriptions ? ' agente-compact-detail' : ''}" aria-label="The six steps of AGENTE">${items.join('')}</ol><p><a href="${AGENTE_PATH}">${AGENTE_LINK}</a></p>`;
+  return `<ol class="agente-compact${descriptions ? ' agente-compact-detail' : ''}" aria-label="The six steps of AGENTE">${items.join('')}</ol><p><a href="${methodUrl}">${AGENTE_LINK}</a></p>`;
 }
 
 export function renderAgenteFramework() {
