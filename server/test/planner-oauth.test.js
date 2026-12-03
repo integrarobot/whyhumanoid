@@ -75,3 +75,18 @@ test('official MCP SDK discovers OAuth, registers, authorizes with PKCE and refr
  const old=tokens.access_token;assert.equal(await auth(provider,{serverUrl:resource,fetchFn}),'AUTHORIZED');assert.notEqual(tokens.access_token,old);
  const client=await connected({ctx},tokens.access_token);assert.ok((await client.listTools()).tools.some(t=>t.name==='edit_deployment_plan'));await client.close();
 });
+
+test('OAuth refresh preserves draft retry identity and an in-progress media reservation',async()=>{
+ const f=await fixture();let tokens=await(await f.exchange((await f.consent()).searchParams.get('code'))).json();let client=await connected(f,tokens.access_token);
+ const call=async(name,args)=>{const r=await client.callTool({name,arguments:{case_id:f.o.caseId,...args}});assert.equal(Boolean(r.isError),false,JSON.stringify(r));return JSON.parse(r.content[0].text);};
+ const current=(await getCase(f.ctx,f.o)).body;
+ const changes_json=JSON.stringify({revision:current.case.revision,operation_id:'oauth_resume_draft',source_note:'Synthetic retry before refresh',context:{project_lead:'Resumable OAuth connection'}});await call('edit_deployment_plan',{changes_json});
+ const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aTioAAAAASUVORK5CYII=','base64');
+ const reserve={operation_id:'oauth_resume_media',filename:'synthetic.png',mime:'image/png',bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),task_ref:current.items.find(i=>i.kind==='task').id,source_note:'Synthetic authorised photo'};
+ const first=await call('begin_deployment_media',reserve);await client.close();
+ const refreshed=await f.form('/token',{grant_type:'refresh_token',client_id:f.client.client_id,resource,refresh_token:tokens.refresh_token});assert.equal(refreshed.status,200);tokens=await refreshed.json();client=await connected(f,tokens.access_token);
+ assert.equal((await call('edit_deployment_plan',{changes_json})).replayed,true,'the same draft retry is still the same actor');
+ const resumed=await call('begin_deployment_media',reserve);assert.equal(resumed.media_id,first.media_id);assert.equal(resumed.replayed,true);
+ await call('upload_deployment_media_chunk',{media_id:first.media_id,seq:0,data_base64:bytes.toString('base64')});
+ const revision=(await getCase(f.ctx,f.o)).body.case.revision;assert.equal((await call('complete_deployment_media',{media_id:first.media_id,revision})).saved,true);await client.close();
+});

@@ -33,7 +33,7 @@ export async function editDraft(db,config,account,caseId,body,now) {
   const row=await intakeAccess(db,config,account,caseId,'write',now);
   if(!object(body)||Object.keys(body).some(k=>!['revision','operation_id','source_note','context','items'].includes(k))) fail('invalid_patch');
   const key=operation(body.operation_id), expected=revision(body.revision), source=clean(body.source_note,1000);
-  const actor=account.tokenHash ?? account.accountId, digest=await hash(body);
+  const actor=account.oauthMeter ?? account.tokenHash ?? account.accountId, digest=await hash(body);
   const replay=async()=>{
     const old=await db.prepare('SELECT * FROM planner_intake_ops WHERE case_id=? AND operation_id=?').bind(caseId,key).first();
     if(!old) return null;
@@ -100,7 +100,7 @@ export async function beginMedia(db,config,account,caseId,body,now){
   const key=operation(body.operation_id),data={filename:clean(body.filename),mime:body.mime,bytes:body.bytes,sha256:body.sha256,task_ref:clean(body.task_ref),source_note:clean(body.source_note,1000)};
   if(!MIMES.includes(data.mime)||!Number.isInteger(data.bytes)||data.bytes<1||data.bytes>INTAKE_LIMITS.fileBytes||!(/^[a-f0-9]{64}$/.test(data.sha256))) fail('invalid_media',422);
   if(!await db.prepare("SELECT 1 FROM planner_items WHERE id=? AND case_id=? AND kind='task' AND deleted_at IS NULL").bind(data.task_ref,caseId).first()) fail('unknown_task',422);
-  const actor=account.tokenHash??account.accountId;
+  const actor=account.oauthMeter??account.tokenHash??account.accountId;
   const old=await db.prepare('SELECT * FROM planner_media WHERE case_id=? AND operation_id=?').bind(caseId,key).first();
   if(old){if(old.credential_id!==actor||Object.entries(data).some(([k,v])=>old[k]!==v)) fail('operation_id_reused',409);return {media_id:old.id,status:old.status,chunk_bytes:INTAKE_LIMITS.chunkBytes,replayed:true};}
   const id=newId('pm');
