@@ -3,14 +3,16 @@
 // from them. Every later cut here is synthetic (tools/etf-overlap-history-fixtures.mjs); nothing is fetched.
 //   node --no-warnings --test tools/test-etf-overlap-history.mjs
 import assert from 'node:assert/strict';
+import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { hostname, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { nextIndex } from './etf-overlap-build.mjs';
-import { FROZEN, HISTORY_PATH, cutChange, cutPath, immutabilityProblems, planAppend, readHistory, writeAppend } from './etf-overlap-history.mjs';
+import { FROZEN, HISTORY_PATH, LOCK_FILE, appendCut, cutChange, cutPath, immutabilityProblems, livePathOf, liveProfileKeys, planAppend, readHistory, writeAppend } from './etf-overlap-history.mjs';
+import { renderEtfOverlap4 } from './etf-overlap-view.mjs';
 import { HISTORY_DIR, LATER, laterSnapshotRaw } from './etf-overlap-history-fixtures.mjs';
-import { FUNDS4, etf2DirectoryProblems, formatExactU, readActiveEtf2, serializeEtf2, sha256 } from './etf-overlap-schema2.mjs';
+import { FUNDS4, etf2DirectoryProblems, etf2RepositoryProblems, formatExactU, liveCatalogue, readActiveEtf2, serializeEtf2, sha256 } from './etf-overlap-schema2.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -95,6 +97,135 @@ test('append: an interrupted append (file written, index not) completes with the
     const p = planAppend({ dir, raw: RAW9, given: sha256(RAW9) });
     assert.equal(p.action, 'refuse');
     assert.match(p.problems.join('\n'), /exists, unlisted and with other bytes/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('append under the lock: the published history is checked first, an interrupted append still completes', () => {
+  const dir = scratch();
+  try {
+    writeFileSync(join(dir, '2026-12-02.json'), RAW2);
+    assert.equal(appendCut({ dir, raw: RAW2, given: sha256(RAW2) }).action, 'append', 'the identical unindexed snapshot completes');
+    assert.deepEqual(readHistory(dir).map((c) => c.as_of), ['2026-12-01', '2026-12-02']);
+    assert.ok(!existsSync(join(dir, LOCK_FILE)), 'the lock is released');
+    // An earlier cut whose bytes no longer match its digest: nothing is planned or written.
+    writeFileSync(join(dir, '2026-12-01.json'), read(`${SITE}/2026-12-01.json`).replace('"as_of"', '"as_of" '));
+    const before = snapshotOf(dir);
+    const p = appendCut({ dir, raw: RAW9, given: sha256(RAW9) });
+    assert.equal(p.action, 'refuse');
+    assert.match(p.problems.join('\n'), /published history does not validate: .*2026-12-01\.json: SHA-256 differs/);
+    assert.deepEqual(snapshotOf(dir), before);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a stale plan is refused: two appends planned on the same index never drop a cut', () => {
+  const dir = scratch();
+  try {
+    const a = planAppend({ dir, raw: RAW2, given: sha256(RAW2) });
+    const b = planAppend({ dir, raw: RAW9, given: sha256(RAW9) });
+    assert.equal(a.action, 'append');
+    assert.equal(b.action, 'append');
+    writeAppend(a, dir);
+    assert.throws(() => writeAppend(b, dir), /index\.json changed since this append of 2026-12-09 was planned/);
+    assert.ok(!existsSync(join(dir, '2026-12-09.json')), 'the stale plan wrote nothing');
+    assert.deepEqual(readHistory(dir).map((c) => c.as_of), ['2026-12-01', '2026-12-02'], 'the first cut is kept');
+    assert.equal(appendCut({ dir, raw: RAW9, given: sha256(RAW9) }).action, 'append', 'planned again, it is appended');
+    assert.deepEqual(readHistory(dir).map((c) => c.as_of), ['2026-12-01', '2026-12-02', '2026-12-09']);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the directory lock: a held lock refuses, a dead holder is removed only on request', () => {
+  const dir = scratch();
+  try {
+    const lock = join(dir, LOCK_FILE);
+    writeFileSync(lock, JSON.stringify({ pid: process.pid, host: hostname(), started: '2026-12-03T10:00:00Z' }));
+    const before = snapshotOf(dir);
+    assert.throws(() => appendCut({ dir, raw: RAW2, given: sha256(RAW2) }), /locked by another append \(pid \d+/);
+    assert.throws(() => appendCut({ dir, raw: RAW2, given: sha256(RAW2), breakStale: true }), /locked by another append/, 'a live holder is never broken');
+    const dead = spawnSync(process.execPath, ['-e', '']).pid;
+    writeFileSync(lock, JSON.stringify({ pid: dead, host: hostname(), started: '2026-12-03T10:00:00Z' }));
+    assert.throws(() => appendCut({ dir, raw: RAW2, given: sha256(RAW2) }), /That process is gone: .*--break-stale-lock/);
+    writeFileSync(lock, JSON.stringify({ pid: dead, host: `${hostname()}-elsewhere`, started: '2026-12-03T10:00:00Z' }));
+    assert.throws(() => appendCut({ dir, raw: RAW2, given: sha256(RAW2), breakStale: true }), /locked by another append/, 'another host is never broken');
+    const files = (o) => Object.fromEntries(Object.entries(o).filter(([f]) => f !== LOCK_FILE));
+    assert.deepEqual(files(snapshotOf(dir)), files(before), 'nothing written while locked');
+    writeFileSync(lock, JSON.stringify({ pid: dead, host: hostname(), started: '2026-12-03T10:00:00Z' }));
+    assert.equal(appendCut({ dir, raw: RAW2, given: sha256(RAW2), breakStale: true }).action, 'append');
+    assert.ok(!existsSync(lock));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('parallel appends through the CLI: every reported cut is listed, none is lost, the directory stays valid', async () => {
+  const cli = new URL('etf-overlap-history.mjs', import.meta.url).pathname;
+  const run = (dir, file, raw) => new Promise((resolve) => {
+    const c = spawn(process.execPath, ['--no-warnings', cli, 'append', '--snapshot', file, '--sha256', sha256(raw), '--dir', dir]);
+    let out = '';
+    c.stdout.on('data', (d) => { out += d; });
+    c.stderr.on('data', (d) => { out += d; });
+    c.on('close', (code) => resolve({ code, out }));
+  });
+  for (let round = 0; round < 6; round++) {
+    const dir = scratch();
+    const work = mkdtempSync(join(tmpdir(), 'etf-history-in-'));
+    try {
+      writeFileSync(join(work, '2.json'), RAW2);
+      writeFileSync(join(work, '9.json'), RAW9);
+      const jobs = round % 2 ? [[join(work, '9.json'), RAW9], [join(work, '2.json'), RAW2], [join(work, '2.json'), RAW2]] : [[join(work, '2.json'), RAW2], [join(work, '9.json'), RAW9], [join(work, '9.json'), RAW9]];
+      const res = await Promise.all(jobs.map(([f, raw]) => run(dir, f, raw)));
+      assert.deepEqual(etf2DirectoryProblems(dir), [], res.map((r) => r.out).join('\n'));
+      const listed = readHistory(dir).map((c) => c.as_of);
+      for (const r of res) {
+        const m = /^appended (\d{4}-\d{2}-\d{2})/m.exec(r.out);
+        if (m) assert.ok(listed.includes(m[1]), `reported ${m[1]} is listed (${listed.join(', ')})`);
+        else assert.match(r.out, /locked by another append|already published|not later than the newest|changed since this append/, r.out);
+      }
+      assert.ok(listed.includes('2026-12-01') && listed.length >= 2, listed.join(', '));
+      assert.ok(!readdirSync(dir).some((f) => f === LOCK_FILE || f.includes('.tmp-')), 'no lock or temporary file left');
+    } finally { rmSync(dir, { recursive: true, force: true }); rmSync(work, { recursive: true, force: true }); }
+  }
+});
+
+test('catalogue edits after publication: listed cuts stay valid, a new candidate is checked live, profile links fall back to the label', () => {
+  const dir = scratch();
+  try {
+    append(dir, RAW2);
+    append(dir, RAW9);
+    const x = readActiveEtf2(dir).x;
+    const shared = x.pairs.flatMap((q) => q.shared).filter((r) => r.profile_key);
+    const removed = shared[0];
+    const moved = shared.find((r) => r.profile_key !== removed.profile_key);
+    const live = liveCatalogue();
+    // Today's catalogue: one profile key removed, another key now recording another ISIN.
+    const edited = { deskKeys: new Set([...live.deskKeys].filter((k) => k !== removed.profile_key)), isinOf: (k) => (k === moved.profile_key ? 'US0000000002' : x.profile_weights[k]?.isin ?? null) };
+    // Every listed cut, the newest included, is checked for bytes, digest, canonical form and schema only.
+    assert.deepEqual(etf2DirectoryProblems(dir), []);
+    assert.deepEqual(readHistory(dir).map((c) => c.as_of), ['2026-12-01', '2026-12-02', '2026-12-09']);
+    const newest = readHistory(dir).at(-1);
+    assert.deepEqual(etf2RepositoryProblems({ x, raw: newest.raw, file: newest.file, dir, fixture: false }, { live: false }).filter((e) => !/synthetic/.test(e)), [], 'not live: the edit does not matter');
+    const strict = etf2RepositoryProblems({ x, raw: newest.raw, file: newest.file, dir, fixture: false }, { live: true, catalogue: edited });
+    assert.ok(strict.some((e) => e.includes(`${removed.profile_key} is not a security of data/investment/desk.json`)), strict.join('\n'));
+    assert.ok(strict.some((e) => /is not the ISIN recorded for/.test(e)), strict.join('\n'));
+    // A new candidate is planned against today's catalogue: a removed key refuses it.
+    const raw16 = laterSnapshotRaw('2026-12-16', { verified_on: '2026-12-17', swaps: [] });
+    const p = planAppend({ dir, raw: raw16, given: sha256(raw16), catalogue: edited });
+    assert.equal(p.action, 'refuse');
+    assert.match(p.problems.join('\n'), new RegExp(`${removed.profile_key.replace(/[.:]/g, '\\$&')} is not a security of data/investment/desk.json`));
+    assert.equal(planAppend({ dir, raw: raw16, given: sha256(raw16) }).action, 'append', 'with the current catalogue it is accepted');
+    // Today's pages: the removed key and the key with another ISIN lose their link and badge; the rest keep theirs.
+    const keys = liveProfileKeys(x, { catalogue: edited });
+    assert.ok(!keys.has(removed.profile_key) && !keys.has(moved.profile_key));
+    assert.equal(keys.size, Object.keys(x.profile_weights).length - 2);
+    assert.equal(liveProfileKeys(x, { catalogue: { ...edited, isinOf: () => null } }).size, Object.keys(x.profile_weights).length - 1, 'no recorded ISIN: kept');
+    // Rendered with each edit alone: the affected security keeps its own label without a link; the other keeps its link.
+    const rowsOf = (html, isin) => [...html.matchAll(new RegExp(`<tr data-isin="${isin}">.*?</tr>`, 'g'))].map((m) => m[0]);
+    const pathByKey = (k) => `/companies/${k.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`;
+    const onlyRemoved = { deskKeys: edited.deskKeys, isinOf: (k) => x.profile_weights[k]?.isin ?? null };
+    const onlyMoved = { deskKeys: live.deskKeys, isinOf: edited.isinOf };
+    for (const [cat, gone, kept] of [[onlyRemoved, removed, moved], [onlyMoved, moved, removed]]) {
+      const html = renderEtfOverlap4(x, { pathOf: livePathOf(x, pathByKey, { catalogue: cat }) });
+      const label = `<span class="etf-nm">${gone.name.replace(/&/g, '&amp;')}</span>`;
+      assert.ok(rowsOf(html, gone.isin).length > 0 && rowsOf(html, gone.isin).every((row) => row.includes(label) && !row.includes('Company page')), `${gone.profile_key}: label only`);
+      assert.ok(rowsOf(html, kept.isin).every((row) => row.includes(`href="${pathByKey(kept.profile_key)}#etf-holdings"`)), `${kept.profile_key}: still linked`);
+    }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

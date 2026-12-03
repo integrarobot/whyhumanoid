@@ -47,7 +47,7 @@ import {
   CATEGORIES2, EQUITY_TYPES, ETF2_DIR, FIGI_KINDS, FUNDS4, HOLDINGS_FORMATS, LISTING, METHOD2, NON_EQUITY_TYPES, PAIRS4, RBOT_FUND_ISIN, TITLE, UNIT_DEFINITION,
   boundPerPosition, cmpSource, decimalsOf, etf2DirectoryProblems, etf2RepositoryProblems, formatU, isFixtureDir, parsePct, securityKey, serializeEtf2, sha256, sumU,
 } from './etf-overlap-schema2.mjs';
-import { planAppend, writeAppend } from './etf-overlap-history.mjs';
+import { appendCut } from './etf-overlap-history.mjs';
 
 const rootPath = fileURLToPath(new URL('../', import.meta.url));
 export const RECORD_FIELDS = {
@@ -416,10 +416,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     } else {
       // Through the append-only path: the same checks as a payload from outside, atomic writes, the index last.
       mkdirSync(dirname(outPath), { recursive: true });
-      const plan = planAppend({ dir, raw, given: sha256(raw) });
+      // Under the directory lock: the existing history is checked first, and a concurrent append cannot drop this cut.
+      let plan;
+      try { plan = appendCut({ dir, raw, given: sha256(raw), breakStale: args.includes('--break-stale-lock') }); } catch (e) { fail(e.message); }
       if (plan.action === 'refuse') fail(`the snapshot is refused; nothing was written:\n- ${plan.problems.join('\n- ')}`);
       if (plan.action === 'unchanged') { console.log(`${out} is already published with these bytes; nothing to do`); process.exit(0); }
-      writeAppend(plan, dir);
       console.log(`wrote ${out} and ${dir}/index.json: ${x.pairs.map((q) => `${q.funds.join('–')} ${formatU(q.overlap_u)} (${q.shared_count} shared, bound ${q.rounding_bound_u} u)`).join('; ')}`);
     }
   }

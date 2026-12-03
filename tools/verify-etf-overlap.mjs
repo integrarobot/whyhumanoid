@@ -4,6 +4,10 @@
 //   node tools/verify-etf-overlap.mjs --base https://whyhumanoid.com [--shots <dir>]
 //   node tools/verify-etf-overlap.mjs --fixtures [--shots <dir>]   the four-fund view, from an in-memory build of the
 //     synthetic snapshot in tools/fixtures/etf-overlap/site (ETF_OVERLAP_DIR); nothing is written to the checkout
+//   node tools/verify-etf-overlap.mjs --history [--shots <dir>]    the same with the synthetic dated cuts of
+//     tools/fixtures/etf-overlap/history: the date list, the change since the previous cut, every dated page under
+//     /investment/etf-overlap/four-funds/<date>/ (the 2026-12-02 one beside the two-fund archive of that date), the
+//     history page, each cut's JSON against its listed SHA-256, and the links followed without JavaScript
 // With a four-fund snapshot listed (data/investment/etf-overlap/index.json, or the fixture): the four cards, the six
 // pairs, the citations with their funds, keyboard order and three profiles on the four-fund weights; the two-fund
 // checks below then run on the dated archive page. Without one, the two-fund checks run on /investment/.
@@ -18,9 +22,10 @@ import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORY_IDS, FUNDS, formatBp } from './etf-overlap.mjs';
-import { NO_POSITION, precisionText } from './etf-overlap-view.mjs';
+import { NO_POSITION, longDate, precisionText, shortDate } from './etf-overlap-view.mjs';
 import { FUNDS4, etf2Dir, formatExactU, formatU, readActiveEtf2 } from './etf-overlap-schema2.mjs';
-import { HISTORY_PATH, cutPath, readHistory } from './etf-overlap-history.mjs';
+import { HISTORY_PATH, cutChange, cutPath, readHistory } from './etf-overlap-history.mjs';
+import { createHash } from 'node:crypto';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -36,14 +41,17 @@ let base = arg('--base');
 let server = null;
 // --fixtures: build every page in memory with the synthetic four-fund snapshot listed, and serve those pages over the
 // checkout (assets and everything else from disk).
-const fixtures = process.argv.includes('--fixtures');
+// --history: the same in-memory build with the synthetic dated cuts of tools/fixtures/etf-overlap/history (2026-12-01,
+// 2026-12-02 and 2026-12-09), for the date list, the change since the previous cut, every dated page and the history.
+const history = process.argv.includes('--history');
+const fixtures = process.argv.includes('--fixtures') || history;
 if (fixtures && base) throw new Error('--fixtures serves an in-memory build of this checkout; it cannot be combined with --base');
 const ARCHIVE = `/investment/etf-overlap/${x.as_of}/`;
 const PROFILES4 = [['tesla', 'NASDAQ:TSLA'], ['unitree', 'SHA:688836'], ['intuitive-surgical', 'NASDAQ:ISRG']];
 let built = null;
 let four = null;
 if (fixtures) {
-  process.env.ETF_OVERLAP_DIR = 'tools/fixtures/etf-overlap/site';
+  process.env.ETF_OVERLAP_DIR = history ? 'tools/fixtures/etf-overlap/history' : 'tools/fixtures/etf-overlap/site';
   four = readActiveEtf2();
   built = (await import('./build-pages.mjs')).buildPages().files;
 } else four = readActiveEtf2();
@@ -161,7 +169,7 @@ if (four) {
     for (let i = 0; i < expected.length - 1; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => document.activeElement.outerHTML.slice(0, 160))); }
     check(JSON.stringify(seen) === JSON.stringify(expected), `${tag}: Tab reaches the ${expected.length} links, regions and summary in document order`);
     const regions = await p.$$eval('#etf-comparator .scroll', (ds) => ds.map((d) => ({ tab: d.getAttribute('tabindex'), role: d.getAttribute('role'), name: document.getElementById(d.getAttribute('aria-labelledby') ?? '')?.tagName ?? null })));
-    check(regions.length === 1 + 6 + 1 && regions.every((r) => r.tab === '0' && r.role === 'region' && r.name === 'CAPTION'), `${tag}: ${regions.length} scroll regions (matrix, six pairs, categories) named by their captions`);
+    check(regions.length === 1 + 6 + 1 + (CUTS.length > 1 ? 2 : 0) && regions.every((r) => r.tab === '0' && r.role === 'region' && r.name === 'CAPTION'), `${tag}: ${regions.length} scroll regions (matrix, six pairs, categories${CUTS.length > 1 ? ', the two change tables' : ''}) named by their captions`);
     await p.focus('#etf-matrix a[href="#etf-pair-koid-rbot"]');
     await p.keyboard.press('Enter');
     check(new URL(p.url()).hash === '#etf-pair-koid-rbot', `${tag}: Enter on a matrix cell goes to its pair`);
@@ -195,7 +203,8 @@ if (four) {
         const w = y.profile_weights[key];
         const { p, errors, status } = await open(ctx, `/companies/${slug}/#etf-holdings`);
         check(status === 200 && await overflow(p) <= 0 && errors.length === 0, `${tag} /companies/${slug}/: 200, no overflow, no errors`);
-        check((await p.locator('#etf-holdings h2').textContent()) === 'ETF holdings (1 Dec 2026)', `${tag} ${slug}: heading with the date`);
+        check((await p.locator('#etf-holdings h2').textContent()) === `ETF holdings (${shortDate(y.as_of)})`, `${tag} ${slug}: heading with the date of the newest cut`);
+        if (CUTS.length > 1) check(await p.locator(`#etf-holdings a[href="${HISTORY_PATH}"]`).count() === 1, `${tag} ${slug}: link to the dated history`);
         const cells = await p.$$eval('#etf-holdings tbody tr', (rs) => rs.map((r) => r.querySelector('td.num').innerText.replace(/\s+/g, ' ').trim()));
         check(JSON.stringify(cells) === JSON.stringify(FUNDS4.map((f) => (w[f] === null ? `— ${NO_POSITION(y)}` : formatExactU(w[f])))), `${tag} ${slug}: ${cells.join(' | ')}`);
         if (shots && js && width === 390 && slug === 'unitree') await p.addStyleTag({ content: '.top{position:static!important}' }).then(() => p.locator('#etf-holdings').screenshot({ path: `${shots}/four-funds-profile-${slug}-${width}.png` }));
@@ -203,6 +212,66 @@ if (four) {
       await ctx.close();
     }
   }
+}
+
+// 0b. The dated cuts: the date list on /investment/, every dated page and the history page, with and without
+// JavaScript, at the three widths; the links work without JavaScript; each cut's JSON has its listed SHA-256.
+if (four) {
+  const newestFirst = [...CUTS].reverse().map((c) => cutPath(c.as_of));
+  const matrix = (p) => p.$$eval('#etf-matrix a[data-overlap-u]', (as) => as.map((a) => Number(a.dataset.overlapU)));
+  for (const width of [320, 390, 1280]) {
+    for (const js of [true, false]) {
+      const ctx = await context(width, js);
+      const tag = `${width} dated cuts${js ? '' : ' no-JS'}`;
+      const inv = await open(ctx, '/investment/');
+      const list = await inv.p.$$eval('#etf-dates ul a', (as) => as.map((a) => ({ href: a.getAttribute('href'), current: a.getAttribute('aria-current') })));
+      check(JSON.stringify(list.map((l) => l.href)) === JSON.stringify(newestFirst) && list.every((l) => l.current === null), `${tag} /investment/: ${list.length} dates, newest first, none marked as the current page`);
+      check((await text(inv.p, '#etf-dates ul li:first-child')).includes('(newest, shown here)') && await inv.p.locator(`#etf-dates a[href="${HISTORY_PATH}"]`).count() === 1, `${tag} /investment/: newest shown here, link to the history`);
+      check(await inv.p.locator('#etf-change').count() === (CUTS.length > 1 ? 1 : 0), `${tag} /investment/: change since the previous cut ${CUTS.length > 1 ? 'shown' : 'absent with a single cut'}`);
+      await inv.p.close();
+      for (const [i, c] of CUTS.entries()) {
+        const path = cutPath(c.as_of);
+        const { p, errors, status } = await open(ctx, path);
+        check(status === 200 && await overflow(p) <= 0 && errors.length === 0, `${tag} ${path}: 200, no overflow (${await overflow(p)}px), no errors`);
+        check((await text(p, 'h1')) === `ETF Holdings & Overlap at the ${longDate(c.as_of)} close` && (await p.locator('#etf-comparator h2').textContent()) === 'ETF Holdings & Overlap (KOID, BOTZ, ROBO and RBOT)', `${tag} ${path}: four-fund title with its close`);
+        check(JSON.stringify(await matrix(p)) === JSON.stringify(c.x.pairs.map((q) => q.overlap_u)), `${tag} ${path}: its own six pair overlaps`);
+        const cats = await p.$$eval('#etf-fund-koid .etf-cats tbody td.num', (cs) => cs.map((e) => e.textContent));
+        check(JSON.stringify(cats) === JSON.stringify(CATEGORY_IDS.map((k) => formatU(c.x.funds.KOID.category_u[k]))), `${tag} ${path}: its own KOID weights by role`);
+        const cur = await p.$$eval('#etf-dates a[aria-current="page"]', (as) => as.map((a) => a.getAttribute('href')));
+        check(JSON.stringify(cur) === JSON.stringify([path]) && JSON.stringify(await p.$$eval('#etf-dates ul a', (as) => as.map((a) => a.getAttribute('href')))) === JSON.stringify(newestFirst), `${tag} ${path}: every date listed, this one marked as the current page`);
+        if (i === 0) check(await p.locator('#etf-change').count() === 0, `${tag} ${path}: no change table on the first cut`);
+        else {
+          const ch = cutChange(CUTS[i - 1].x, c.x);
+          const got = await p.$$eval('#etf-change tr[data-pair] td[data-change-u]', (ts) => ts.map((t) => Number(t.dataset.changeU)));
+          check((await p.locator('#etf-change h3').textContent()) === `Change since ${longDate(CUTS[i - 1].as_of)}` && JSON.stringify(got) === JSON.stringify(ch.pairs.map((q) => q.change_u)), `${tag} ${path}: change since ${CUTS[i - 1].as_of}, six exact pair changes`);
+        }
+        const json = await p.$$eval('article.entity > p.key a', (as) => as.map((a) => a.getAttribute('href')).filter((h) => h.endsWith('.json')));
+        const body = json.length === 1 ? await (await ctx.request.get(`${base}${json[0]}`)).body() : null;
+        check(body !== null && createHash('sha256').update(body).digest('hex') === c.sha256, `${tag} ${path}: its JSON has the listed SHA-256`);
+        if (c.as_of === x.as_of) check((await p.locator('.etf-headline').count()) === 0 && await p.locator('#etf-dates').count() === 1, `${tag} ${path}: a four-fund cut on the date of the two-fund archive keeps its own route`);
+        if (shots && js && width === 390 && i === CUTS.length - 1) await p.addStyleTag({ content: '.top{position:static!important}' }).then(async () => { await p.locator('#etf-dates').screenshot({ path: `${shots}/dated-cut-dates-${width}.png` }); if (i > 0) await p.locator('#etf-change').screenshot({ path: `${shots}/dated-cut-change-${width}.png` }); });
+        await p.close();
+      }
+      const h = await open(ctx, HISTORY_PATH);
+      check(h.status === 200 && await overflow(h.p) <= 0 && h.errors.length === 0, `${tag} ${HISTORY_PATH}: 200, no overflow (${await overflow(h.p)}px), no errors`);
+      const rows = await h.p.$$eval('table.etf-hist-pairs tbody tr', (rs) => rs.map((r) => ({ as_of: r.dataset.asOf, u: [...r.querySelectorAll('td[data-overlap-u]')].map((t) => Number(t.dataset.overlapU)) })));
+      check(JSON.stringify(rows) === JSON.stringify([...CUTS].reverse().map((c) => ({ as_of: c.as_of, u: c.x.pairs.map((q) => q.overlap_u) }))), `${tag} history: ${rows.length} dates with their six overlaps`);
+      check(await h.p.locator('details.etf-hist-fund').count() === 4 && JSON.stringify(await h.p.$$eval('ul.etf-hist-list > li > a:first-child', (as) => as.map((a) => a.getAttribute('href')))) === JSON.stringify(newestFirst), `${tag} history: four fund tables and every dated page`);
+      check(await h.p.locator(`a[href="${ARCHIVE}"]`).count() >= 1, `${tag} history: link to the two-fund archive`);
+      if (shots && js && width === 1280) await h.p.addStyleTag({ content: '.top{position:static!important}' }).then(() => h.p.locator('#etf-history').screenshot({ path: `${shots}/history-${width}.png` }));
+      await ctx.close();
+    }
+  }
+  // Without JavaScript: from the comparator to the oldest cut and from the history to the newest, by following links.
+  const ctx = await context(390, false);
+  const { p } = await open(ctx, '/investment/');
+  await p.click(`#etf-dates ul a[href="${newestFirst.at(-1)}"]`);
+  check(new URL(p.url()).pathname === newestFirst.at(-1) && await p.locator('#etf-matrix').isVisible(), `390 no-JS: the oldest date in the comparator opens ${newestFirst.at(-1)}`);
+  await p.click(`nav.crumbs a[href="${HISTORY_PATH}"]`);
+  check(new URL(p.url()).pathname === HISTORY_PATH, `390 no-JS: the breadcrumb opens the history`);
+  await p.click(`ul.etf-hist-list a[href="${newestFirst[0]}"]`);
+  check(new URL(p.url()).pathname === newestFirst[0] && await p.locator('#etf-matrix').isVisible(), `390 no-JS: the history opens the newest cut`);
+  await ctx.close();
 }
 
 // 1. /investment/ with and without JavaScript, at the three widths.

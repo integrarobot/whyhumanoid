@@ -439,17 +439,29 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
 
 // The checks a published snapshot must pass, against the Investment snapshot of this checkout. Fixture directories are
 // checked without the recorded ISINs (their securities are invented) but against the same desk securities.
-export function etf2RepositoryProblems(active) {
+// Today's crosswalk to the catalogue: the security keys of data/investment/desk.json and the ISIN that the Investment
+// snapshot (data/preview/stocks.json) records for each key, or null.
+export function liveCatalogue() {
   const desk = JSON.parse(readFileSync(new URL('data/investment/desk.json', root), 'utf8'));
   const stocks = JSON.parse(readFileSync(new URL('data/preview/stocks.json', root), 'utf8'));
   const isin = new Map(stocks.rows.map((r) => [r.gf_symbol, r.isin || null]));
-  const p = etf2Problems(active.x, { deskKeys: new Set(desk.securities.map((s) => s.key)), isinOf: active.fixture ? () => null : (k) => isin.get(k) ?? null });
+  return { deskKeys: new Set(desk.securities.map((s) => s.key)), isinOf: (k) => isin.get(k) ?? null };
+}
+// A snapshot in its repository: schema 2, canonical bytes, file named after its date, no fixture text in the real
+// directory. live: also checked against today's catalogue (every profile key a current desk security, with the ISIN it
+// records). Only a new candidate is checked live; a published cut is facts of its date, and a later catalogue edit (a key
+// renamed or removed, an ISIN corrected) never invalidates it (its pages then show the security without the profile
+// link). catalogue: { deskKeys, isinOf } in place of liveCatalogue() (tests).
+export function etf2RepositoryProblems(active, { live = true, catalogue = null } = {}) {
+  const cat = live ? (catalogue ?? liveCatalogue()) : null;
+  const p = etf2Problems(active.x, cat ? { deskKeys: cat.deskKeys, isinOf: active.fixture ? () => null : cat.isinOf } : {});
   if (serializeEtf2(active.x) !== active.raw) p.push('not in canonical form (JSON, two-space indent, final newline)');
   if (`${active.dir.replace(/\/+$/, '')}/${active.x.as_of}.json` !== active.file) p.push(`${active.file}: the file name must be its as_of date`);
   if (!active.fixture && /example\.(com|org)|\bfixture\b|synthetic/i.test(active.raw)) p.push(`${active.file}: holds fixture or synthetic text`);
   return p;
 }
-// Every snapshot listed in a directory's index, each with its digest, canonical form and validation.
+// Every snapshot listed in a directory's index, each with its digest, canonical form and schema validation, independent
+// of later catalogue edits (the newest published cut included: it can predate today's catalogue).
 export function etf2DirectoryProblems(dir = etf2Dir()) {
   const got = readEtf2Index(dir);
   if (!got) return [];
@@ -463,7 +475,7 @@ export function etf2DirectoryProblems(dir = etf2Dir()) {
     if (sha256(raw) !== entry.sha256) { p.push(`${dir}/${entry.file}: SHA-256 differs from its index entry`); continue; }
     const x = JSON.parse(raw);
     if (x.as_of !== entry.as_of) p.push(`${dir}/${entry.file}: as_of ${x.as_of} differs from its index entry`);
-    p.push(...etf2RepositoryProblems({ x, raw, file: `${dir.replace(/\/+$/, '')}/${entry.file}`, dir, fixture: isFixtureDir(dir) }).map((e) => `${entry.file}: ${e}`));
+    p.push(...etf2RepositoryProblems({ x, raw, file: `${dir.replace(/\/+$/, '')}/${entry.file}`, dir, fixture: isFixtureDir(dir) }, { live: false }).map((e) => `${entry.file}: ${e}`));
   }
   return p;
 }

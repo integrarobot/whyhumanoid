@@ -13,20 +13,29 @@
 //   which one issuer still returns its previous close never becomes a cut.
 // - Atomic activation. The snapshot file is written first and the index last (each through a temporary file renamed
 //   into place), and the newest index entry is the active view: the comparator never points at a missing or partial file.
+// - One writer at a time. An append holds an exclusive lock file in the directory (.append.lock, created with O_EXCL)
+//   while it checks the existing history and its digests, plans and writes; a plan made on another state of the index
+//   is refused before anything is renamed into place. A lock left by a process that died is removed only on request
+//   (--break-stale-lock), and only when that process ran on this host and is gone.
+// - Catalogue edits never invalidate history. Every listed cut, the newest included, is checked for its bytes, digest,
+//   canonical form and schema only; today's catalogue (desk keys and the ISIN recorded for each) is checked strongly on a
+//   new candidate. On today's pages a profile link or badge is shown only while its key is still a desk security whose
+//   recorded ISIN, if any, is the cut's; otherwise the cut shows the security by its own label.
 // - Frozen history. Compared with a base commit, every earlier index entry and its file stay byte for byte, and the
 //   two-fund archive (data/investment/etf-overlap.json, schema 1) never changes. The cuts already published when this
 //   rule was introduced are also pinned below, so the check holds without a base too.
 //
 // The input is the derived public snapshot only (built by tools/etf-overlap-build.mjs from the private audit outside
 // Git) and its SHA-256; issuer files are never fetched or stored here.
-//   node tools/etf-overlap-history.mjs append --snapshot <file.json> --sha256 <hex> [--dir <dir>] [--dry-run]
+//   node tools/etf-overlap-history.mjs append --snapshot <file.json> --sha256 <hex> [--dir <dir>] [--dry-run] [--break-stale-lock]
 //   node tools/etf-overlap-history.mjs --check [--base <git ref>] [--dir <dir>]
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
+import { hostname } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { ETF_FILE } from './etf-overlap.mjs';
 import {
-  CATEGORIES2, ETF2_DIR, FUNDS4, PAIRS4, etf2DirectoryProblems, etf2Problems, etf2RepositoryProblems, indexProblems, isFixtureDir, pairId, serializeEtf2, sha256,
+  CATEGORIES2, ETF2_DIR, FUNDS4, PAIRS4, etf2DirectoryProblems, etf2Problems, etf2RepositoryProblems, indexProblems, isFixtureDir, liveCatalogue, pairId, serializeEtf2, sha256,
 } from './etf-overlap-schema2.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -68,7 +77,7 @@ export function readHistory(dir = ETF2_DIR) {
 
 // What appending this payload would do: 'append', 'unchanged' (already published with these bytes), or refused with
 // every reason. `raw` is the exact payload text, `given` the SHA-256 that came with it.
-export function planAppend({ dir = ETF2_DIR, raw, given }) {
+export function planAppend({ dir = ETF2_DIR, raw, given, catalogue = null }) {
   const p = [];
   if (typeof raw !== 'string' || !raw) return { action: 'refuse', problems: ['no payload'] };
   const digest = sha256(raw);
@@ -81,7 +90,7 @@ export function planAppend({ dir = ETF2_DIR, raw, given }) {
   const file = `${clean(dir)}/${asOf}.json`;
   const schema = etf2Problems(x);
   if (schema.length) return { action: 'refuse', problems: [...p, ...schema.map((e) => `schema 2: ${e}`)] };
-  p.push(...etf2RepositoryProblems({ x, raw, file, dir: clean(dir), fixture: isFixtureDir(dir) }));
+  p.push(...etf2RepositoryProblems({ x, raw, file, dir: clean(dir), fixture: isFixtureDir(dir) }, { live: true, catalogue }));
 
   const indexRaw = readIndexRaw(dir);
   const index = parseIndex(indexRaw);
@@ -109,21 +118,85 @@ export function planAppend({ dir = ETF2_DIR, raw, given }) {
   }
   if (p.length) return { action: 'refuse', problems: p };
   const next = serializeIndex({ schema_version: 1, snapshots: [...index.snapshots, { as_of: asOf, file: `${asOf}.json`, sha256: digest }] });
-  return { action: 'append', as_of: asOf, sha256: digest, x, indexRaw: next };
+  return { action: 'append', as_of: asOf, sha256: digest, x, indexRaw: next, baseIndexRaw: indexRaw };
 }
 
-// Write a planned append: the snapshot first, then the index, each atomically.
+// Write a planned append: the snapshot first, then the index, each atomically. A plan made on another state of the index
+// (a stale plan: another append ran in between) is refused, before the snapshot and again just before the index.
 export function writeAppend(plan, dir = ETF2_DIR) {
   if (plan.action !== 'append') throw new Error(`nothing to write (${plan.action})`);
+  const stale = () => {
+    if (readIndexRaw(dir) !== plan.baseIndexRaw) throw new Error(`${clean(dir)}/index.json changed since this append of ${plan.as_of} was planned; plan it again`);
+  };
   const atomic = (name, text) => {
     const target = new URL(name, dirUrl(dir));
     const tmp = new URL(`.${name}.tmp-${process.pid}`, dirUrl(dir));
     writeFileSync(tmp, text);
     renameSync(tmp, target);
   };
+  stale();
   atomic(`${plan.as_of}.json`, serializeEtf2(plan.x));
+  stale();
   atomic('index.json', plan.indexRaw);
 }
+
+// ---------- one writer at a time ----------
+export const LOCK_FILE = '.append.lock';
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+// Run fn while holding the directory's exclusive lock. Refused when another append holds it; breakStale removes a lock
+// whose process ran on this host and no longer exists (and nothing else).
+export function withDirLock(dir, fn, { breakStale = false } = {}) {
+  const lock = new URL(LOCK_FILE, dirUrl(dir));
+  const take = () => openSync(lock, 'wx');
+  let fd;
+  try { fd = take(); } catch (e) {
+    if (e.code !== 'EEXIST') throw e;
+    let holder = null;
+    try { holder = JSON.parse(readFileSync(lock, 'utf8')); } catch { /* being written or unreadable */ }
+    const gone = holder && holder.host === hostname() && Number.isInteger(holder.pid) && !alive(holder.pid);
+    if (!(breakStale && gone)) {
+      throw new Error(`${clean(dir)} is locked by another append (${holder ? `pid ${holder.pid} on ${holder.host}, since ${holder.started}` : 'holder unknown'}); nothing was written.${gone ? ` That process is gone: once no append is running, retry with --break-stale-lock.` : ''}`);
+    }
+    unlinkSync(lock);
+    fd = take();
+  }
+  try {
+    writeSync(fd, JSON.stringify({ pid: process.pid, host: hostname(), started: new Date().toISOString() }));
+    closeSync(fd);
+    return fn();
+  } finally {
+    unlinkSync(lock);
+  }
+}
+
+// The whole append under the lock: the existing history first (every listed file present, with its digest, canonical
+// form and schema), then the plan, then the writes. dryRun plans without writing. Returns the plan.
+export function appendCut({ dir = ETF2_DIR, raw, given, dryRun = false, breakStale = false, catalogue = null }) {
+  return withDirLock(dir, () => {
+    const existing = etf2DirectoryProblems(clean(dir));
+    if (existing.length) return { action: 'refuse', problems: existing.map((e) => `the published history does not validate: ${e}`) };
+    const plan = planAppend({ dir, raw, given, catalogue });
+    if (plan.action === 'append' && !dryRun) writeAppend(plan, dir);
+    return plan;
+  }, { breakStale });
+}
+
+// ---------- profiles on today's pages ----------
+// The profile keys of a cut that today's pages may link or badge: still a desk security, and the ISIN the catalogue
+// records for it (when it records one) is the cut's own. catalogue: liveCatalogue() unless given; fixture: no ISINs.
+export function liveProfileKeys(x, { catalogue = null, fixture = false } = {}) {
+  const cat = catalogue ?? liveCatalogue();
+  const keys = new Set();
+  for (const [k, w] of Object.entries(x.profile_weights ?? {})) {
+    if (!cat.deskKeys.has(k)) continue;
+    const now = fixture ? null : cat.isinOf(k);
+    if (now && now !== w.isin) continue;
+    keys.add(k);
+  }
+  return keys;
+}
+// pathOf for the views: the profile path of a key only while that key is live for this cut.
+export const livePathOf = (x, pathByKey, opts = {}) => { const live = liveProfileKeys(x, opts); return (k) => (live.has(k) ? pathByKey(k) : null); };
 
 // ---------- immutability ----------
 const git = (args) => execFileSync('git', args, { cwd: rootPath, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
@@ -203,12 +276,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const fail = (msg) => { console.error(msg); process.exit(1); };
   if (args[0] === 'append') {
     const file = opt('--snapshot');
-    if (!file) fail('usage: append --snapshot <file.json> --sha256 <hex> [--dir <dir>] [--dry-run]');
-    const plan = planAppend({ dir, raw: readFileSync(file, 'utf8'), given: opt('--sha256') });
+    if (!file) fail('usage: append --snapshot <file.json> --sha256 <hex> [--dir <dir>] [--dry-run] [--break-stale-lock]');
+    const dryRun = args.includes('--dry-run');
+    let plan;
+    try { plan = appendCut({ dir, raw: readFileSync(file, 'utf8'), given: opt('--sha256'), dryRun, breakStale: args.includes('--break-stale-lock') }); } catch (e) { fail(e.message); }
     if (plan.action === 'refuse') fail(`the cut is refused; nothing was written:\n- ${plan.problems.join('\n- ')}`);
     if (plan.action === 'unchanged') { console.log(`${plan.as_of} is already published with SHA-256 ${plan.sha256}; nothing to do`); process.exit(0); }
-    if (args.includes('--dry-run')) { console.log(`would append ${plan.as_of} (SHA-256 ${plan.sha256}) to ${dir}/index.json as the newest cut`); process.exit(0); }
-    writeAppend(plan, dir);
+    if (dryRun) { console.log(`would append ${plan.as_of} (SHA-256 ${plan.sha256}) to ${dir}/index.json as the newest cut`); process.exit(0); }
     const after = etf2DirectoryProblems(dir);
     if (after.length) fail(`appended, but the directory no longer validates (revert the two files):\n- ${after.join('\n- ')}`);
     console.log(`appended ${plan.as_of} (SHA-256 ${plan.sha256}) to ${dir}/index.json; it is now the active cut. Then: node tools/build-pages.mjs and node tools/build-site.mjs`);
