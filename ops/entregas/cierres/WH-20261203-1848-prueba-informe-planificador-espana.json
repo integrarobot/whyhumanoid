@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261203-1848-prueba-informe-planificador-espana",
+  "tarea": "Prueba privada de informe y planificador; integradores y compra en España",
+  "origen": "Encargo de Javier en chat de Codex, 2026-12-03",
+  "fecha": "2026-12-03T18:48:01+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Informe privado de 24 páginas y planificador editable con 14 acciones, 7 hitos, 12 preguntas, tres alternativas y 18 fuentes primarias.",
+    "Opciones de adquisición y proveedores en España; desconocidos, hipótesis y condiciones diferenciados.",
+    "Maestro público enriquecido con Robotnik, PAL Robotics, RB-VOGUI+ y rutas de presupuesto; perfil existente de Bravo actualizado.",
+    "Caso privado comprobado en las rutas del Planner actual en una base aislada con pago y correo simulados; no existe un pedido real ni una cuenta del caso en producción."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Robotnik",
+      "url": "https://whyhumanoid.com/companies/robotnik/"
+    },
+    {
+      "etiqueta": "PAL",
+      "url": "https://whyhumanoid.com/companies/pal/"
+    },
+    {
+      "etiqueta": "RB-VOGUI+",
+      "url": "https://whyhumanoid.com/other-robots/models/robotnik-rb-vogui-plus/"
+    },
+    {
+      "etiqueta": "Publicación de catálogo",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/530"
+    }
+  ],
+  "despliegue": [
+    "Catálogo publicado: PR530, merge 0d52753f605258741b5e2d6a2c01cd858360f003, CI 47163665561 correcto y Pages 47165823783 correcto; cinco fichas y los dos snapshots públicos comprobados después del despliegue. Atlas de Integrators también comprobado por MCP, con 63 proveedores.",
+    "Integrators en API/MCP: snapshot 2026-12-03T17:20:15Z; importación limitada 47161087754, recibo imp_DO0SD7rdRwx1JAZR, dos altas, un cambio y ninguna baja."
+  ],
+  "verificaciones": [
+    "PDF revisado visualmente en sus 24 páginas; 48 enlaces, texto extraíble, cálculo Wilson y huella del PDF adjunto comprobados.",
+    "Planificador: guardado tras recarga, filtros, exportación/restauración, cálculo económico y vistas 320/390 px.",
+    "14 acciones sin duplicados en el Planner nativo; tres tareas de preparación y once siguientes, siete hitos y doce preguntas; lectura del diagnóstico emitido comprobada.",
+    "Maestro releído exactamente, tablas nativas extendidas y metadatos de formato conservados. Vista nativa de Sheets no disponible por fallo de CUA.",
+    "71 pruebas de Integrators/evidencia/Other Robots, 25 de asociaciones finales y 21 de rutas comerciales correctas. CI final y auditoría de dependencias correctas.",
+    "Producción en Chrome: cinco fichas a 1440 y 390 px, diez comprobaciones correctas, enlaces esperados presentes, sin desbordamiento ni errores de JavaScript."
+  ],
+  "pendientes": [
+    "La automatización de suficiencia, investigación, generación y entrega sigue pendiente de implementación; esta prueba no acredita ese recorrido de producción.",
+    "Ajustar el aviso Diagnostic tras entrega y admitir estados/dependencias iniciales en la versión emitida; hallazgos documentados para el desarrollo del producto."
+  ],
+  "siguiente_accion": "Revisar el resultado como prueba de producto e implementar las brechas de automatización identificadas; sin revisión humana obligatoria por pedido."
+}
