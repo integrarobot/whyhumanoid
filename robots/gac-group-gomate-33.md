@@ -16,7 +16,7 @@ Height depends on mode; weight not in GAC release; first deployment on GAC car l
 - **Runtime (hours)**: 6
 - **Walking speed (km/h)**: 15 (max, wheeled)
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024-12-26 (unveiled, China Robotics Network annual conference)
+- **Unveiled**: 2024-12-26 (GoMate public launch)
 - **Platform and mobility**: Full-size wheel-legged humanoid; variable 4-wheel / 2-wheel mobility, climbs stairs
 - **Degrees of freedom and grippers**: 38 (11 per dexterous hand)
 - **Sensors and compute**: LiDAR, cameras, millimeter-wave radar, microphones; 5G/Wi-Fi

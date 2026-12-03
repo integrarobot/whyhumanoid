@@ -16,7 +16,7 @@ Only the product-menu entry was verified; company is mainly a quadruped maker. S
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Humanoid (form details not captured)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

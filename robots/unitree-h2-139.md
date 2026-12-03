@@ -16,7 +16,7 @@ Rated 7 kg vs peak 15 kg arm payload: use rated value for tasks. Base H2 does no
 - **Runtime (hours)**: ~3
 - **Walking speed (km/h)**: Not separately identified as walking
 - **Running speed (km/h)**: ≥7.2 max speed (≥2 m/s, manufacturer)
-- **Unveiled**: 2025-10-20 (H2 unveiling, Unitree launch video)
+- **Unveiled**: 2025-10-20 (H2 public unveiling)
 - **Platform and mobility**: Full-size bipedal humanoid with bionic head with facial features
 - **Degrees of freedom and grippers**: 31 total: 6 per leg, 7 per arm, 3 waist, 2 head; EDU adds optional dexterous hands
 - **Sensors and compute**: Wide-FOV humanoid binocular camera; Intel Core i5 (+ i7 on EDU); optional high-power module (e.g. Thor)

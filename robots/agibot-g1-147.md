@@ -16,7 +16,7 @@ DoF discrepancy on the page (20 vs 26). Obstacle mounting up to 20 mm. Not a bip
 - **Runtime (hours)**: 4+
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Wheeled dual-arm robot with lifting/bending waist; in-place turning chassis; no legs
 - **Degrees of freedom and grippers**: 20 excluding end-effector (spec table); page text also says 26 DoF; 6-DoF end-effector or two-finger gripper
 - **Sensors and compute**: 3 RGB-D + 5 fisheye cameras; six-axis force sensors on both arms; chassis RGB-D and LiDAR; Jetson AGX Orin 64 GB

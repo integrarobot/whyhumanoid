@@ -16,7 +16,7 @@ Compare 8 kg continuous carry; 15 kg is a temporary load
 - **Runtime (hours)**: 4
 - **Walking speed (km/h)**: 8.64 (maximum speed; wheels)
 - **Running speed (km/h)**: Not applicable (wheeled mobility)
-- **Unveiled**: 2025
+- **Unveiled**: 2025-06 (AEON public introduction)
 - **Platform and mobility**: Humanoid with wheeled mobility
 - **Degrees of freedom and grippers**: 34 DoF
 - **Sensors and compute**: Multimodal fusion and 3D spatial perception

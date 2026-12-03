@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 4
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024 (Adam public introduction)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Dual compute; SDK; RL/IL locomotion stack
 - **Voice**: Not disclosed

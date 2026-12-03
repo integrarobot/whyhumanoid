@@ -16,7 +16,7 @@ Identity corrected: website and social accounts belong to Robot.com
 - **Runtime (hours)**: 3
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2026 (R-noid public launch)
 - **Platform and mobility**: Mobile manipulator; vertical workspace 0–1.9 m
 - **Degrees of freedom and grippers**: Two 7-DoF arms; modular end effectors
 - **Battery and charging**: 3 h; tethered power supported

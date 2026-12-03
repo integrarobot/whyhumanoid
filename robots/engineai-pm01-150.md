@@ -16,7 +16,7 @@ Max torque 164 N·m is peak. Speed is "hardware supported"
 - **Runtime (hours)**: 2
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: &gt;7.2 (&gt;2 m/s, hardware supported)
-- **Unveiled**: 2024-12-24 (PM01 launch, company)
+- **Unveiled**: 2024-12 (PM01 launch)
 - **Platform and mobility**: Bipedal humanoid; waist rotation &gt;300°
 - **Degrees of freedom and grippers**: 24: 1 neck, 6 per leg, 1 waist, 5 per arm
 - **Sensors and compute**: Two ultra-wide binocular cameras (head and waist); 3D LiDAR on Navigation edition; 8-core CPU + Orin NX

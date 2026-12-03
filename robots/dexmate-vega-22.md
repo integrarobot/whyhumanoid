@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2025-03-03 (Vega public introduction)
 - **Platform and mobility**: Wheeled dual-arm mobile manipulator; Vega mobile configuration. Vega 1 U is a separate bench-mounted configuration.
 - **Software**: Not found
 - **Voice**: Not disclosed

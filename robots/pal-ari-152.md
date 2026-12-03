@@ -16,7 +16,7 @@ Social/research robot, not for manipulation-heavy tasks
 - **Runtime (hours)**: 8-12
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2019 (PAL timeline)
+- **Unveiled**: 2019 (ARI unveiling)
 - **Platform and mobility**: Wheeled social humanoid (165 × 53 × 73 cm); no legs
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Perception and expressiveness for HRI; details on spec tab not transcribed

@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024-08-22 (Alex public introduction)
 - **Platform and mobility**: Robotic torso; configurable base / lower body
 - **Degrees of freedom and grippers**: 19 DoF; agnostic to end effectors and lower body
 - **Software**: Not found

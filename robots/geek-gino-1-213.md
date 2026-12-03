@@ -16,7 +16,7 @@ Arm/hand specs only seen in secondary press, not entered
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2026 (Gino public product introduction)
 - **Platform and mobility**: Wheeled humanoid for warehousing (picking, packing, box handling, inspection); whole-body parallel control
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: RGB camera, depth and 3D point-cloud fusion (company)

@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2026-04 (K0 public teaser introduction)
 - **Platform and mobility**: Bipedal open-source humanoid; AI Sapiens K0, not the later K1 revision.
 - **Software**: AI Sapiens; Isaac Sim RL / imitation learning
 - **Voice**: Not disclosed

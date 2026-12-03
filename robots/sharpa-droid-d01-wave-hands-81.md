@@ -16,7 +16,7 @@ specify W01/W02
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2026-09-28 (Droid D01 public unveiling)
 - **Platform and mobility**: D01 humanoid and Wave hand family
 - **Degrees of freedom and grippers**: D01: 7-DoF arms; Wave W01/W02 hands with 21/22-DoF variants
 - **Sensors and compute**: Body sensor skin and tactile hands depending on variant

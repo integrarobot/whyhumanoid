@@ -16,7 +16,7 @@ Confirm hand variant, hardware/software revision and supplied compute. Approx. 3
 - **Runtime (hours)**: Approx. 2 (OEM; workload not specified)
 - **Walking speed (km/h)**: 5 (OEM)
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024-09-30 (Fourier-issued launch release)
+- **Unveiled**: 2024-09 (GR-2 public unveiling)
 - **Platform and mobility**: Full-size research bipedal humanoid; OEM reports experimental applications, not independently verified commercial operation
 - **Degrees of freedom and grippers**: Up to 53 actuators with optional 12-DoF hands; 6 per leg, 7 per arm, 1 waist, 2 head; standard hands 6 DoF each
 - **Sensors and compute**: Stereo camera, 6-axis IMU; Intel Core i7 14-core motion-control computer; OEM lists separate ARM perception module with 6 TOPS; verify supplied configuration

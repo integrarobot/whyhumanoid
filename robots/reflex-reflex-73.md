@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024-03 (Reflex public exhibition at MODEX 2024)
 - **Platform and mobility**: Wheeled humanoid; Reflex mobile manipulation platform.
 - **Software**: Not found
 - **Voice**: Not disclosed

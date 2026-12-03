@@ -16,7 +16,7 @@ Specify generation when buying; 24/7 availability is not hours per battery
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 5.4
 - **Running speed (km/h)**: Not published
-- **Unveiled**: 2024
+- **Unveiled**: 2024-04-17 (MenteeBot unveiling)
 - **Platform and mobility**: Bipedal humanoid
 - **Degrees of freedom and grippers**: 40 DoF
 - **Battery and charging**: Acquisition announcement mentions swappable batteries; capacity unconfirmed

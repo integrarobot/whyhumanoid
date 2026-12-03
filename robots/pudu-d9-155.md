@@ -16,7 +16,7 @@ Payload is test-environment figure. Pudu notes some features are not yet availab
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 7.2 (2 m/s max walking)
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified
+- **Unveiled**: 2024-12-19 (D9 unveiling)
 - **Platform and mobility**: Full-size bipedal humanoid
 - **Degrees of freedom and grippers**: 42 total: 6 per leg, 7 per arm; PUDU DH11 dexterous hands (6 active + 5 passive DoF)
 - **Sensors and compute**: RGB, RGB-D, tactile (1,018 pixels, 12 regions per hand), IMU; 275 TOPS

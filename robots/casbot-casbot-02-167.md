@@ -16,7 +16,7 @@ Modular DoF configurations: confirm delivered version
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 3.6 (1 m/s step speed)
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified
+- **Unveiled**: 2025 (CASBOT 02 debut)
 - **Platform and mobility**: Full-size bipedal humanoid; straight-knee walking
 - **Degrees of freedom and grippers**: 25 without hands (head 2, arm 5×2, waist 1, leg 6×2); headline ≥37 with hands; dexterous hand 11 DoF (6 active)
 - **Sensors and compute**: 275 TOPS compute

@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2022-04-25 (pib public introduction)
 - **Platform and mobility**: DIY humanoid; variable configuration
 - **Software**: Open 3D files and assembly; visual programming, Python and ROS 2
 - **Voice**: Not disclosed

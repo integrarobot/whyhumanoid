@@ -16,7 +16,7 @@ First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON 
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2025-11-05 (Next-Gen IRON unveiling, XPENG AI Day)
+- **Unveiled**: 2025-11-05 (Next-Gen IRON public unveiling)
 - **Platform and mobility**: Bipedal humanoid with humanoid spine, bionic muscles and full-body flexible skin; body-shape customization
 - **Degrees of freedom and grippers**: 82 DoF whole body; dexterous hands 22 DoF each; 4-DoF scapular shoulder
 - **Sensors and compute**: 3 in-house Turing AI chips, 3,000 TOPS effective compute; tactile sensors embedded in skin (company)

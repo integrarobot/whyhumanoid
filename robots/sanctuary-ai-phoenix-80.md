@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 4.8
 - **Running speed (km/h)**: 4.8
-- **Unveiled**: 2023
+- **Unveiled**: 2023-05-16 (Phoenix unveiling)
 - **Platform and mobility**: 6th-generation general-purpose humanoid (2023 press release); IEEE Spectrum reported the 2023 unit moved on a small wheeled base, not walking
 - **Degrees of freedom and grippers**: Hands: 20 DoF in total with proprietary haptic technology (press release)
 - **Software**: Carbon cognitive architecture; haptic dexterous hands

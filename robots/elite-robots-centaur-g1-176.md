@@ -16,7 +16,7 @@ Spec table on page is garbled in text capture; full parameter sheet is a downloa
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2026 (Centaur-G1 unveiling)
 - **Platform and mobility**: Wheeled dual-arm humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

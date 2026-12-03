@@ -16,7 +16,7 @@ Weight and payload marked with \* (conditions) by the company. Check which editi
 - **Runtime (hours)**: 2 (continuous walking)
 - **Walking speed (km/h)**: 10.8 (3 m/s, manufacturer)
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2026-07-10 (T2 launch, company)
+- **Unveiled**: 2026-07-10 (T2 unveiling)
 - **Platform and mobility**: Bipedal humanoid development platform
 - **Degrees of freedom and grippers**: 31: 6 per leg, 7 per arm, 3 waist, 2 head; optional gripper or dexterous hand
 - **Sensors and compute**: Binocular head and waist cameras; optional LiDAR; Education: ARM processor 375 TOPS; Professional: Jetson Thor T5000

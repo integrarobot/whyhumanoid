@@ -16,7 +16,7 @@ Travel speed shown as "1.2" (DEX-M) without clear unit
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-10-28 (Dex first public unveiling)
 - **Platform and mobility**: Wheeled humanoid (mobile chassis)
 - **Degrees of freedom and grippers**: 6 per arm
 - **Sensors and compute**: Not verified

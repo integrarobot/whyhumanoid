@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 3.6
 - **Running speed (km/h)**: 3.6
-- **Unveiled**: 2024
+- **Unveiled**: 2024 (Dora public introduction)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Not found
 - **Voice**: Not disclosed

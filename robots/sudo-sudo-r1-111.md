@@ -16,7 +16,7 @@ Successful picking in video does not establish reliability across all tasks or i
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2026-04-20 (sudo R1 public introduction)
 - **Platform and mobility**: Manipulation robot; bipedal form unconfirmed
 - **Software**: Manipulation model; claimed simulation training
 - **Voice**: Not disclosed

@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 24/7 with battery rotation (not single-battery runtime)
 - **Walking speed (km/h)**: 5.4 max (1.5 m/s, subject to operating mode)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Wheeled humanoid platform with force-controlled arms
 - **Degrees of freedom and grippers**: 28 full body; 7 per arm
 - **Sensors and compute**: Integrated sensing and edge computing; tactile feedback (not itemised)

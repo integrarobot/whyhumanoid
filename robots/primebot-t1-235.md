@@ -10,6 +10,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Unveiled**: 2026-07 (T1 public introduction)
 - **Platform and mobility**: Transformable or modular humanoid platform; locomotion depends on the selected configuration.
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 

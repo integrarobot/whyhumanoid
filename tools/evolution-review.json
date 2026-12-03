@@ -2,13 +2,8 @@
   "note": "Reviewed date decisions for the evolution charts (Javier, 24 Nov 2026). Every entry is keyed by an existing public record id and quotes a literal excerpt of the public cell it reads; tools/export-evolution.mjs fails if an id or an excerpt no longer matches. No figure is entered here: dates and their meaning only. Not a catalogue kept apart from the master.",
   "humanoids": {
     "field": "Release",
-    "meaning": "Release or unveiling date as recorded in the free Humanoids catalogue: when a model was introduced, not sales, deliveries or fleet size.",
+    "meaning": "Documented public introduction date of the model, version or family named by the catalogue entry, including prototype and design presentations. A family counts once. Dates do not indicate commercial availability, deliveries or operation. Company founding, funding, internal development, review dates and future targets are not introduction dates.",
     "excluded": [
-      {
-        "id": 7,
-        "excerpt": "Original Apollo: 2023; Apollo 2: date unverified",
-        "reason": "The dated year belongs to the original Apollo; the Apollo 2 date is unverified."
-      },
       {
         "id": 132,
         "excerpt": "no product released",

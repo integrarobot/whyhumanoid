@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not published
 - **Walking speed (km/h)**: 3.6 (wheeled maximum)
 - **Running speed (km/h)**: Not applicable (wheels)
-- **Unveiled**: 2025
+- **Unveiled**: 2025-08 (Quanta X2 public unveiling at WRC 2025)
 - **Platform and mobility**: Wheeled humanoid; vertical workspace 0–1.8 m
 - **Degrees of freedom and grippers**: 62 DoF with hands; torso 6; dexterous hand 20 / gripper 2; arm reach 765 mm
 - **Sensors and compute**: 1 2D LiDAR; 4 ultrasonic; 3 RGB-D; 2 ToF; 3 BEV cameras

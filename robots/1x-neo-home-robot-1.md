@@ -16,7 +16,7 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 - **Runtime (hours)**: 4
 - **Walking speed (km/h)**: 5.04
 - **Running speed (km/h)**: 22.32
-- **Unveiled**: NEO Home Robot: version date to be confirmed
+- **Unveiled**: 2025-10-28 (NEO Home Robot public introduction)
 - **Platform and mobility**: Bipedal humanoid; tendon actuators
 - **Degrees of freedom and grippers**: 75 DoF: hands 22×2; arms 7×2; neck 3; spine 2; legs 6×2
 - **Sensors and compute**: NVIDIA Jetson Thor / NEO Cortex; integrated vision and audio

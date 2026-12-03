@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 2
 - **Walking speed (km/h)**: 7.2
 - **Running speed (km/h)**: 7.2
-- **Unveiled**: 2024
+- **Unveiled**: 2024-10 (SE01 public launch)
 - **Platform and mobility**: Full-size bipedal humanoid; aerospace-grade aluminium body; in-house planetary, harmonic and linear joints (company page)
 - **Degrees of freedom and grippers**: Bionic 5-finger dexterous hand, 6 DoF (company page); total DoF not stated on page
 - **Sensors and compute**: Engine Sense: LiDAR + depth camera + infrared camera; RGBD; motion-control IMU; high-precision force-control sensors; 2 speakers; Gigabit Ethernet / USB 3.0 (company page)

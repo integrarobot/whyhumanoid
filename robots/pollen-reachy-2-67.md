@@ -16,7 +16,7 @@ Distinguish the base's 80 kg payload from 3 kg per arm
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024 (Reachy 2 public product documentation)
 - **Platform and mobility**: Mobile manipulator with omnidirectional base; no legs
 - **Degrees of freedom and grippers**: 7 DoF per arm; Orbita 2D/3D actuators
 - **Sensors and compute**: Stereo vision + RGB-D; base LiDAR

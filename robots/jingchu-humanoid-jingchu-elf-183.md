@@ -16,7 +16,7 @@ Page gives both 70 kg and 80 kg
 - **Runtime (hours)**: ~8 (combined)
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Wheeled humanoid, 2-wheel drive, SLAM navigation
 - **Degrees of freedom and grippers**: 16 without hands
 - **Sensors and compute**: LiDAR, depth cameras; NVIDIA Ampere GPU ~117 TOPS

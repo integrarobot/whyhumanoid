@@ -16,7 +16,7 @@ Security-patrol positioning: check intended use and local rules. Weight varies b
 - **Runtime (hours)**: ~4 continuous walking; ~8 static
 - **Walking speed (km/h)**: Not separately identified as walking
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2026-10-21 (H2-X reveal video, Unitree on X)
+- **Unveiled**: 2026-10-21 (H2-X public introduction)
 - **Platform and mobility**: Full-size bipedal humanoid; positioned for security patrol, industrial, commercial and home services
 - **Degrees of freedom and grippers**: 31 total: 6 per leg, 7 per arm, 3 waist, 2 head; EDU optional dexterous hands
 - **Sensors and compute**: Head wide-FOV binocular camera + chest wide-angle monocular camera (EDU optional chest RGB-D); 8-core CPU

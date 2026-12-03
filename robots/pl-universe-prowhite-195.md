@@ -16,7 +16,7 @@ Walking speed listed as "&gt;2.5" without clear unit; Zeus 1 not verified
 - **Runtime (hours)**: ≥8
 - **Walking speed (km/h)**: 9+ (&gt;2.5 m/s, four-wheel omnidirectional)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2025 (ProWhite public exhibition)
 - **Platform and mobility**: Wheeled humanoid body with modular end effectors; operating height 0.7-1.3 m
 - **Degrees of freedom and grippers**: 6 per arm
 - **Sensors and compute**: Not verified

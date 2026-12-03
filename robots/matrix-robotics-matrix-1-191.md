@@ -16,7 +16,7 @@ Only menu listing verified; specs not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2024-12-26 (MATRIX-1 official public reveal)
 - **Platform and mobility**: Humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

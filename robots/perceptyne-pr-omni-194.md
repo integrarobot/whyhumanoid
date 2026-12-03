@@ -16,7 +16,7 @@ Atlas name PR-34D not on site; company also lists PR-Duo
 - **Runtime (hours)**: 6
 - **Walking speed (km/h)**: 7.2 max (2 m/s, wheeled)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Semi-humanoid upper body on holonomic wheeled base; 800 mm arms
 - **Degrees of freedom and grippers**: Arms 7×2, head 2
 - **Sensors and compute**: Not verified

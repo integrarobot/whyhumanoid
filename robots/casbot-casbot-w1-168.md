@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 5
 - **Walking speed (km/h)**: 4.3 (1.2 m/s, wheeled)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-07 (CASBOT W1 debut at WAIC 2025)
 - **Platform and mobility**: Wheeled dual-arm humanoid: differential base with LiDAR navigation, lifting column, waist pitch, 2-DoF head; working height 0-2.1 m
 - **Degrees of freedom and grippers**: 20: arms 7×2, head 2, waist 1, lift 1, chassis 2; 2-DoF grippers
 - **Sensors and compute**: LiDAR navigation (±10 mm)

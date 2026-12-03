@@ -16,7 +16,7 @@ Verified only through JAKA news items; no spec page captured. JAKA K1 and JAKA K
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-06 (JAKA pi public debut)
 - **Platform and mobility**: Child-sized humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

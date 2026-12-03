@@ -16,7 +16,7 @@ Configuration-dependent: confirm arm and hand option
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2021 (Kangaroo launch, PAL timeline; sale version 2025)
+- **Unveiled**: 2021 (Kangaroo launch)
 - **Platform and mobility**: Bipedal humanoid research platform for dynamic locomotion
 - **Degrees of freedom and grippers**: 14-40 total; arms 4, 5 or 7 DoF; torso 2; legs 6 each; grippers: parallel 2-finger or 5-finger hands (RH8D, RH56)
 - **Sensors and compute**: Not disclosed

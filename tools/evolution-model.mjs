@@ -38,7 +38,7 @@ function humanoids(cat, review, classification = { records: [] }) {
   const snapshot = isoOf(cat.snapshot);
   const excludedById = new Map(r.excluded.map((x) => [x.id, x]));
   const dated = [];
-  const excluded = { reviewed: [], undisclosed: [], empty: [], notRelease: [], other: [] };
+  const excluded = { reviewed: [], undisclosed: [], empty: [], notRelease: [], future: [], other: [] };
   // Software or AI models recorded in the Humanoids tab (tools/catalogue-classification.json) are not robots: outside the
   // denominator. Entries of uncertain scope stay in it, named in the note.
   const kindOf = new Map((classification.records ?? []).map((c) => [c.id, c.kind]));
@@ -50,7 +50,7 @@ function humanoids(cat, review, classification = { records: [] }) {
     const ex = excludedById.get(rec.id);
     if (ex) {
       if (!v.includes(ex.excerpt)) fail(`Humanoids ${rec.id}: excerpt "${ex.excerpt}" not in Release`);
-      excluded.reviewed.push({ id: rec.id, name: `${rec.Lab} ${rec.Robot}`, reason: ex.reason });
+      excluded.reviewed.push({ id: rec.id, name: `${rec.Lab} ${rec.Robot || '(model not disclosed)'}`, reason: ex.reason });
       continue;
     }
     // A release or unveiling date as the record writes it (25 Nov 2026: the current Humanoids tab): a real calendar date
@@ -71,16 +71,17 @@ function humanoids(cat, review, classification = { records: [] }) {
     let m = v.match(/^(\d{4}(?:-\d{2}(?:-\d{2})?)?)(?:\s*\((.+)\))?$/) ?? v.match(/^(?:Launched|Unveiled|Released|Introduced|Announced)\b[^()]*?\b(\d{4}-\d{2}(?:-\d{2})?)\b(?:\s*\((.+)\))?$/i);
     const date = m && parseDate(m[1]);
     const doubtful = /not disclosed|unverified|not verified|to be confirmed|not found|not confirmed|unknown|not stated|not public/i.test(v);
-    if (date && !notRelease && !doubtful) { dated.push({ id: rec.id, name: `${rec.Lab} ${rec.Robot}`, date, kind: m[2] ? `${date.precision === 'year' ? 'year' : date.precision === 'month' ? 'month' : 'day'}: ${m[2]}` : 'release year' }); continue; }
-    if (!v) excluded.empty.push(rec.id);
-    else if (notRelease) excluded.notRelease.push({ id: rec.id, name: `${rec.Lab} ${rec.Robot}`, reason: notRelease[1] });
+    if (date && date.start <= snapshot && !notRelease && !doubtful) { dated.push({ id: rec.id, name: `${rec.Lab} ${rec.Robot || '(model not disclosed)'}`, date, kind: m[2] ? `${date.precision === 'year' ? 'year' : date.precision === 'month' ? 'month' : 'day'}: ${m[2]}` : 'release year' }); continue; }
+    if (date && date.start > snapshot) excluded.future.push({ name: `${rec.Lab} ${rec.Robot || '(model not disclosed)'}` });
+    else if (!v) excluded.empty.push(rec.id);
+    else if (notRelease) excluded.notRelease.push({ id: rec.id, name: `${rec.Lab} ${rec.Robot || '(model not disclosed)'}`, reason: notRelease[1] });
     else if (doubtful) excluded.undisclosed.push(rec.id);
-    else excluded.other.push({ id: rec.id, name: `${rec.Lab} ${rec.Robot}`, value: v });
+    else excluded.other.push({ id: rec.id, name: `${rec.Lab} ${rec.Robot || '(model not disclosed)'}`, value: v });
   }
   for (const id of excludedById.keys()) if (!cat.records.some((x) => x.id === id)) fail(`Humanoids ${id}: reviewed id not in the catalogue`);
 
   const years = dated.map((d) => +d.date.start.slice(0, 4));
-  const y0 = Math.min(...years);
+  const y0 = years.length ? Math.min(...years) : +snapshot.slice(0, 4);
   const y1 = +snapshot.slice(0, 4);
   const columns = [];
   for (let y = y0; y <= y1; y++) {
@@ -88,34 +89,38 @@ function humanoids(cat, review, classification = { records: [] }) {
     columns.push({ key: String(y), label: String(y), t: minIso(`${y}-12-31`, snapshot), value: xs.length, partial: y === y1, items: xs.map((d) => d.name).sort() });
   }
   const total = cat.records.length - software.length - uncertain.length;
+  const datedIds = new Set(dated.map((x) => x.id));
+  const undated = cat.records.filter((x) => !['software', 'uncertain'].includes(kindOf.get(x.id)) && !datedIds.has(x.id));
   return {
     id: 'humanoids', label: 'Humanoids', path: '/humanoids/', type: 'columns',
     title: 'Humanoid models introduced per year',
-    subtitle: `Models in the free catalogue by the year of their recorded release or unveiling: ${dated.length} of ${total} robots are dated.`,
+    subtitle: `${total} catalogue robot entries: ${dated.length} dated + ${undated.length} date unknown. Each entry counts once.`,
     meaning: r.meaning, unit: 'models', precision: 'year',
     domain: { start: `${y0}-01-01`, end: snapshot },
     columns,
-    final: { dated: dated.length, by_year: Object.fromEntries(columns.map((c) => [c.key, c.value])) },
-    summary: `${dated.length} dated introductions from ${y0} to ${y1}; ${columns.filter((c) => c.value).sort((a, b) => b.value - a.value)[0].key} has the most (${Math.max(...columns.map((c) => c.value))}). ${y1} counts to ${snapshot}.`,
+    undated: { label: 'Date unknown', models: undated.length, items: undated.map((x) => `${x.Lab} ${x.Robot || '(model not disclosed)'}`).sort() },
+    final: { dated: dated.length, undated: undated.length, total, by_year: Object.fromEntries(columns.map((c) => [c.key, c.value])) },
+    summary: `${dated.length} dated introductions from ${y0} to ${y1}; ${columns.filter((c) => c.value).sort((a, b) => b.value - a.value)[0].key} has the most (${Math.max(...columns.map((c) => c.value))}). ${dated.length} dated + ${undated.length} date unknown = ${total} catalogue entries. ${y1} counts to ${snapshot}.`,
     coverage: {
-      included: dated.length, total, unit: 'robots',
+      included: dated.length, total, unit: 'catalogue entries',
       excluded: [
         { reason: 'Release not disclosed or not verified', count: excluded.undisclosed.length },
         { reason: 'Release field empty', count: excluded.empty.length },
+        ...excluded.future.map((x) => ({ reason: `${x.name}: the stated introduction date is after this snapshot`, count: 1 })),
         ...excluded.notRelease.map((x) => ({ reason: `${x.name}: ${x.reason}`, count: 1 })),
         ...excluded.other.map((x) => ({ reason: `${x.name}: the release date is written in prose or without a year; it is not read automatically`, count: 1 })),
         ...excluded.reviewed.map((x) => ({ reason: `${x.name}: ${x.reason}`, count: 1 })),
       ],
       note: [
-        `Release dates as the records write them: ${['day', 'month', 'year'].map((p) => `${dated.filter((d) => d.date.precision === p).length} to the ${p}`).join(', ')}; each is placed in its year.`,
-        software.length ? `${plural(software.length, 'software or AI model')} recorded in the Humanoids tab (${software.map((x) => `${x.Lab} ${x.Robot}`).join(', ')}) ${software.length === 1 ? 'is' : 'are'} not a robot and outside this count.` : '',
-        uncertain.length ? `${plural(uncertain.length, 'entry', 'entries')} of uncertain scope (${uncertain.map((x) => `${x.Lab} ${x.Robot}`).join(', ')}) is listed separately and excluded from the robot count.` : '',
+        `The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: ${['day', 'month', 'year'].map((p) => `${dated.filter((d) => d.date.precision === p).length} to the ${p}`).join(', ')}; each is placed in its year.`,
+        software.length ? `${plural(software.length, 'software or AI model')} recorded in the Humanoids tab (${software.map((x) => `${x.Lab} ${x.Robot || '(model not disclosed)'}`).join(', ')}) ${software.length === 1 ? 'is' : 'are'} not a robot and outside this count.` : '',
+        uncertain.length ? `${plural(uncertain.length, 'entry', 'entries')} of uncertain scope (${uncertain.map((x) => `${x.Lab} ${x.Robot || '(model not disclosed)'}`).join(', ')}) is listed separately and excluded from the robot count.` : '',
       ].filter(Boolean).join(' '),
     },
-    status: 'partial',
-    status_note: `Partial: ${total - dated.length} of ${total} catalogue robots have no usable release date.`,
+    status: undated.length ? 'partial' : 'complete',
+    status_note: `${dated.length} of ${total} entries have a documented introduction date (${Math.round(100 * dated.length / total)}%). ${undated.length} remain undated and are shown separately, outside the timeline.`,
     sources: [{ label: `Free Humanoids catalogue, snapshot ${snapshot}`, url: '/data/humanoids-catalogue.json' }],
-    table: { head: ['Year', 'Models introduced', 'Models'], rows: columns.filter((c) => c.value).map((c) => [c.label, String(c.value), c.items.join('; ')]) },
+    table: { head: ['Year', 'Catalogue entries', 'Models or platforms'], rows: [...columns.filter((c) => c.value).map((c) => [c.label, String(c.value), c.items.join('; ')]), ['Date unknown', String(undated.length), undated.map((x) => `${x.Lab} ${x.Robot || '(model not disclosed)'}`).sort().join('; ')], ['Total', String(total), 'Dated entries plus date unknown; each catalogue entry counted once.']] },
   };
 }
 

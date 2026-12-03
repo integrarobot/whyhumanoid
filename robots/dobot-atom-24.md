@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 2
 - **Walking speed (km/h)**: 5.4
 - **Running speed (km/h)**: 5.4
-- **Unveiled**: 2025
+- **Unveiled**: 2025-03 (ATOM public launch)
 - **Platform and mobility**: Bipedal humanoid; original DOBOT ATOM walking configuration, not ATOM-W or ATOM D.
 - **Software**: SDK; VLA manipulation model option; RGB-D + LiDAR sensors
 - **Voice**: Not disclosed

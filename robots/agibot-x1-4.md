@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 2
 - **Walking speed (km/h)**: 3.6
 - **Running speed (km/h)**: Not published
-- **Unveiled**: 2024-08-18 (Lingxi X1 launch, AgiBot launch event)
+- **Unveiled**: 2024-08-18 (Lingxi X1 unveiling)
 - **Platform and mobility**: Research bipedal humanoid
 - **Degrees of freedom and grippers**: 34 active DoF
 - **Sensors and compute**: YIS320 IMU; joint encoders; Intel RealSense D435 camera in open-source BOM

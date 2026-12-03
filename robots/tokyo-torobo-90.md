@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024-06-10 (Current Torobo generation launch)
 - **Platform and mobility**: Wheeled humanoid; Torobo mobile-manipulator configuration in the product brochure. Torobo Humanoid bipedal prototype is a separate configuration.
 - **Software**: Not found
 - **Voice**: Not disclosed

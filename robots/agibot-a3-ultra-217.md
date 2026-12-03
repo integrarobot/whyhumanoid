@@ -16,7 +16,7 @@ Use flat, dry, stable surfaces and trained operators. Manual warns an emergency 
 - **Runtime (hours)**: Battery runtime not established; 24/7 is a manufacturer system-operation claim
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified for A3 Ultra
+- **Unveiled**: 2026-07-18 (A3 Ultra unveiling at WAIC 2026)
 - **Platform and mobility**: Full-size bipedal humanoid for reception, guided tours, shopping assistance, inspection and research (OEM application claims)
 - **Degrees of freedom and grippers**: OEM diagram: 7 DoF per arm, 6 per leg, 3 waist; OmniHand up to 21 DoF; total and hand configuration not independently reconciled
 - **Sensors and compute**: OEM: 700 TOPS embedded compute; LiDAR, fisheye cameras, binocular interaction camera, chest/hip RGB-D and shoulder touch sensors; exact compute module not established

@@ -10,6 +10,7 @@ Separate ROBOTO 01 from Origin; actuator torque is not robot payload
 
 ## Specifications
 
+- **Unveiled**: 2026 (ROBOTO Origin / ROBOTO 01 family public introduction)
 - **Platform and mobility**: Open humanoid platform; configuration unconfirmed
 - **Degrees of freedom and grippers**: ROMOMO joint modules: 160 N·m peak torque; not payload
 - **Software**: Open hardware and software, according to manufacturer

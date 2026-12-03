@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: 12.96
-- **Unveiled**: 2024
+- **Unveiled**: 2024 (STAR1 public introduction)
 - **Platform and mobility**: Full-size bipedal humanoid; 3-DoF waist; outdoor running up to 3.6 m/s; joints up to 400 Nm, 25 rad/s
 - **Degrees of freedom and grippers**: 55 total: legs 6×2, waist 3, neck 2, arms 7×2, XHAND1 hands 12×2 (official brochure)
 - **Sensors and compute**: Fingertip array tactile sensors; 3D cameras; microphone array; facial interaction screen; Intel processor + NVIDIA Orin

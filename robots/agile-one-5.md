@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2026
+- **Unveiled**: 2025 (Agile ONE public introduction)
 - **Platform and mobility**: Bipedal humanoid; Agile ONE walking configuration.
 - **Software**: Not found
 - **Voice**: Not disclosed

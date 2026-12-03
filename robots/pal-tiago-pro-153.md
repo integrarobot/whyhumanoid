@@ -16,7 +16,7 @@ Reach: ~92-96 cm vertical, 236-240 cm horizontal depending on configuration. Bor
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2023-05-19 (TIAGo Pro introduction, PAL blog)
+- **Unveiled**: 2023-05-19 (TIAGo Pro introduction)
 - **Platform and mobility**: Omnidirectional mobile manipulator: 4 mecanum wheels, lifting torso (35 cm range), pan-tilt head; PAL calls it a mobile manipulator, not a humanoid
 - **Degrees of freedom and grippers**: Arms 2×7; head 2 (pan/tilt); torso 1; optional Allegro Hand 16 DoF with Xela tactile fingertips
 - **Sensors and compute**: Integrated perception stack (not itemised here)

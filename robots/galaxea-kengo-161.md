@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 2
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified
+- **Unveiled**: 2026 (Kengo public introduction)
 - **Platform and mobility**: Bipedal humanoid
 - **Degrees of freedom and grippers**: 23+
 - **Sensors and compute**: Not disclosed

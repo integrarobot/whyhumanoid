@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: ~2 (walking at 0.5 m/s)
 - **Walking speed (km/h)**: Typically ≤2.9 (≤0.8 m/s); up to 7.2 (2 m/s) in lab
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2025-05-22 (X2 launch / on sale, Yicai)
+- **Unveiled**: 2025-03 (Lingxi X2 public introduction)
 - **Platform and mobility**: Compact bipedal humanoid for tours, reception and events
 - **Degrees of freedom and grippers**: 30 (Neo) / 31 (Ultra) body: head 1-2, arms 7 each, waist 3, legs 6 each; optional hands +10 active +6 passive = 47
 - **Sensors and compute**: Ultra: RGB, stereo RGB, RGB-D, rear-view cameras, LiDAR; 2× RK3588; optional Jetson Orin NX 16 GB (157 TOPS)

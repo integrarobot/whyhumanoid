@@ -16,7 +16,7 @@ Website states 15 kg / 4 h; inherited height, mass and speed need a version assi
 - **Runtime (hours)**: 4
 - **Walking speed (km/h)**: 5.4
 - **Running speed (km/h)**: 5.4
-- **Unveiled**: 2025
+- **Unveiled**: 2025 (HMND 01 public introduction)
 - **Platform and mobility**: Two platforms: wheeled or bipedal; old specifications lack a resolved version
 - **Degrees of freedom and grippers**: 29 excl. end effectors (HMND 01 Alpha)
 - **Sensors and compute**: KinetIQ AI stack on NVIDIA compute; sensor suite not published on homepage

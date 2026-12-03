@@ -10,6 +10,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Unveiled**: 2014 (DARWIN-MINI public product introduction)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 

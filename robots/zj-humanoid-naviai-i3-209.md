@@ -16,7 +16,7 @@ Specifications from official product page; not independently tested
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: 9 max
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-11 (NAVIAI i3 public launch)
 - **Platform and mobility**: Full-size bipedal humanoid; 360 N·m max joint torque
 - **Degrees of freedom and grippers**: 37 whole body
 - **Sensors and compute**: Not verified

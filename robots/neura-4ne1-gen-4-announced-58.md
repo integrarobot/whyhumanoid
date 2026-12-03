@@ -16,7 +16,7 @@ request signed configuration specifications
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 5
 - **Running speed (km/h)**: Not published
-- **Unveiled**: 2026-10-22 (4NE1 Gen 4 launch, TUM RoboGym Munich)
+- **Unveiled**: 2026-10 (4NE1 Gen 4 reveal at RoboGym opening)
 - **Platform and mobility**: Bipedal or wheeled; Humanoid; bipedal and wheeled variants
 - **Degrees of freedom and grippers**: Interchangeable forearms; version-dependent hands
 - **Sensors and compute**: 360° perception; sensor skin; 3D vision, touch, force and audio

@@ -16,7 +16,7 @@ Product page content is image-only; specs not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-03-30 (XMAN-R1 official introduction)
 - **Platform and mobility**: Humanoid (service)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

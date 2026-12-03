@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024-10-14 (Walker S1 introduction, UBTECH on X)
+- **Unveiled**: 2024-10 (Walker S1 introduction)
 - **Platform and mobility**: Bipedal industrial humanoid; Walker S1.
 - **Sensors and compute**: Spec diagram: RGBD camera ×2 (head, torso); stereo RGB camera ×2; IMU; six-axis force sensors ×4 (wrists and ankles); speakers ×2
 - **Software**: LLM-based general task planning; semantic VSLAM navigation; learning-based whole-body motion control (company page)

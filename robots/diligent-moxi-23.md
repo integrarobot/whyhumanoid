@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2018 (Moxi public beta introduction)
 - **Platform and mobility**: Wheeled hospital mobile manipulator; opens doors and elevators autonomously
 - **Degrees of freedom and grippers**: Single compliant arm and hand (DoF not published)
 - **Software**: Human-guided learning; new workflows added by Diligent implementation team; runs over existing Wi-Fi
