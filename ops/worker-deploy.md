@@ -108,6 +108,56 @@ Expected:
 Observed by Codex on 27 Nov 2026: 200 with that body, on TEST and on PROD. Muse then showed the challenge as Verified.
 The challenge expires on 3 Dec 2026 at 19:32 Europe/Madrid.
 
+## 5. Planning assistant of the Deployment Planner (3 Dec 2026)
+
+The assistant (`server/src/planner/assistant/`) is off until both of these are set on a Worker. Either one missing: the
+app shows "not available" and no provider call is made.
+
+- Secret `OPENAI_API_KEY` (`wrangler secret put OPENAI_API_KEY --env test`, then production). Never in `wrangler.toml`,
+  Git or a log.
+- Variable `PLANNER_ASSISTANT_ENABLED = "true"`.
+
+Order: TEST first.
+
+1. Run the migration with the import workflow, operation `schema-0011`. Do a dry run, then the real run, then check that
+   a rerun reports `existed`. It uses the same OIDC route as `schema-0010`.
+2. Deploy the bundle with Wrangler versions and `--keep-vars` (section 2, `deploy/prebuilt.toml`, esbuild 0.27.7,
+   Wrangler 4.168.0).
+3. Set the variables below and the secret.
+4. Check one question in the TEST app.
+5. Repeat on production.
+
+Codex deploys.
+
+First-rollout limits (operational limits for the first weeks, not a commercial plan or a promise to customers; the code
+defaults in `server/src/planner/assistant/budget.js` stay higher and apply only when a variable is absent):
+
+| Variable | First rollout | Code default |
+|---|---|---|
+| `PLANNER_ASSISTANT_ACCOUNT_DAILY_REQUESTS` | 20 | 40 |
+| `PLANNER_ASSISTANT_SERVICE_DAILY_REQUESTS` | 100 | 400 |
+| `PLANNER_ASSISTANT_ACCOUNT_DAILY_TOKENS` | 200000 | 400000 |
+| `PLANNER_ASSISTANT_SERVICE_DAILY_TOKENS` | 1000000 | 4000000 |
+| `PLANNER_ASSISTANT_REASONING_EFFORT` | low | low |
+| `PLANNER_ASSISTANT_MAX_OUTPUT_TOKENS` | 4000 | 4000 |
+
+Other variables keep their defaults:
+
+| Variable | Default |
+|---|---|
+| `PLANNER_ASSISTANT_MODEL` | `gpt-6.2-sol` |
+| `PLANNER_ASSISTANT_TIMEOUT_MS` | 40000 |
+| `PLANNER_ASSISTANT_MAX_TOOL_ROUNDS` | 3 |
+| `PLANNER_ASSISTANT_ACCOUNT_CONCURRENT` | 2 |
+
+"Requests" are provider calls: one question can use up to four (three tool rounds and the answer).
+
+Each call reserves an upper bound of its tokens before it is made: the UTF-8 bytes of the whole request, plus fixed
+framing, plus `max_output_tokens`. It then settles at the usage the provider reports. The token ceilings therefore bound
+tokens; they are not a guaranteed monetary ceiling.
+
+A test with the scripted provider is not proof of the live API. The first TEST question is the first real call.
+
 ## Recorded bundles
 
 | Commit | Content | PROD `worker.dashboard.js` | TEST `worker.staging.js` |

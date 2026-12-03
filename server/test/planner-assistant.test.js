@@ -517,3 +517,32 @@ test('token budget: the reservation is an upper bound of the call, also for mult
   await settleCall(near.ctx.db, held.id, { charged: 200, outcome: 'completed', now: T0 });
   assert.equal((await near.ctx.db.prepare("SELECT tokens FROM planner_assistant_usage WHERE scope = 'acct:acc_over'").first()).tokens, 200);
 });
+
+test('internal ids stay in the refs arrays: the prose shows readable titles, or nothing when an id names nothing known', async () => {
+  let provider1 = null;
+  const { ctx } = await withAssistant((body, n) => {
+    if (n === 1) return mockToolCall('find_integrators', { query: '', service_country: '' }, 'call_r');
+    provider1 = JSON.parse(body.input.find((i) => i.type === 'function_call_output').output).providers[0];
+    const task = body.input.find((i) => i.role === 'user').content.match(/itm_[A-Za-z0-9_-]+/)[0];
+    return mockAnswer({
+      answer: `Contact ${provider1.ref} about ${task} (cat:humanoids/hum_x). See also itm_unknown12345 and case_unknown123.`,
+      points: [{ text: `Coverage stated by ${provider1.ref}.`, basis: 'provider_claim', refs: [provider1.ref, task] }],
+      proposals: [{ kind: 'question', fields: [{ field: 'question', value: `Ask ${provider1.ref} about ${task}?` }], note: `From ${task}.` }],
+      missing_information: ['Weights of cat:humanoids/hum_x', 'itm_unknown12345'],
+    });
+  });
+  const o = await ownerWithCase(ctx, 'ids@example.com');
+  const r = await ask(ctx, o);
+  const b = await r.json();
+  assert.equal(r.status, 200, JSON.stringify(b));
+  const prose = [b.answer, ...b.points.map((p) => p.text), ...b.missing_information, b.proposals[0].data.question, b.proposals[0].note].join('\n');
+  assert.doesNotMatch(prose, /cat:|int:|itm_|case_/, prose);
+  assert.match(b.answer, new RegExp(`Contact “${provider1.name}” about “Move full crates to pallets”`));
+  assert.match(b.answer, /See also and\./);
+  assert.deepEqual(b.points[0].refs, [provider1.ref, o.tasks[0].id], 'the structured refs keep the ids');
+  assert.equal(b.citations[0].ref, provider1.ref);
+  assert.deepEqual(b.missing_information, ['Weights of']);
+  assert.equal(b.proposals[0].data.question, `Ask “${provider1.name}” about “Move full crates to pallets”?`);
+  assert.ok(b.dropped.ids_in_text >= 8);
+  assert.match(provider1.ref, /^int:/);
+});

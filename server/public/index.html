@@ -322,11 +322,38 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
 .pl-ex .pl-ex-week{margin:0 0 6px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--bone-3)}
 .pl-ex .pl-ex-scope{margin:4px 0 0;font-size:12px;color:var(--bone-3)}
 .pl-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Planning assistant: a quiet panel after the section's controls, closed until the person opens it. */
+.pl-asst{min-width:0;border:1px solid var(--line-2);background:var(--ink-1);padding:10px 14px;font-size:14px;line-height:1.5}
+.pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pa-h{margin:0;font-size:15px;color:var(--bone);font-weight:560}
+.pa-lead{margin:4px 0 0}
+.pa-body{margin-top:10px}
+.pa-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pa-chip{min-height:40px;padding:6px 10px;background:transparent;border:1px solid var(--line-2);color:var(--bone-2);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;max-width:100%}
+.pa-chip:hover,.pa-chip:focus-visible{border-color:var(--amber);color:var(--amber);outline:2px solid var(--amber);outline-offset:2px}
+.pa-chip:disabled{opacity:.45;cursor:default}
+.pl-asst select,.pl-asst textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;background:var(--ink-0);color:var(--bone);border:1px solid var(--line-2);padding:6px 8px;font:inherit;font-size:15px;color-scheme:dark}
+.pl-asst select{min-height:42px}
+.pl-asst select:focus-visible,.pl-asst textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.pl-asst .q-f{margin:0 0 12px}
+.pa-consent{border:1px dashed var(--amber-2);padding:8px 10px;margin:0 0 10px}.pa-consent p{margin:0 0 8px}
+.pa-actions{gap:8px;flex-wrap:wrap}
+.pa-usage{margin:8px 0 0}
+.pa-live:empty{display:none}.pa-live{margin:10px 0 0;color:var(--bone-2)}
+.pa-answer{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}
+.pa-sub{margin:12px 0 4px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--bone-3);font-weight:400}
+.pa-text p{margin:6px 0}
+.pa-points,.pa-cites,.pa-props{margin:6px 0;padding-left:18px}.pa-points li,.pa-cites li{margin:4px 0}
+.pa-props{list-style:none;padding:0}.pa-prop{border:1px solid var(--line);padding:8px 10px;margin:0 0 8px}.pa-prop p{margin:0 0 6px}
+.pa-prop .row{gap:8px;flex-wrap:wrap}
+.pa-review{margin-top:8px}
+.pa-basis{margin-right:4px}
+@media print{.pl-asst{display:none!important}}
 @media print{.pl-ex,.pl-ex-jump{display:none!important}.pl-split{display:block!important}.pl-body{width:100%!important}}
 @media (min-width:1100px){
-  .pl-split{grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-rows:auto 1fr;grid-template-areas:"guide ex" "body ex";column-gap:24px;row-gap:14px}
+  .pl-split{grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-rows:auto auto 1fr;grid-template-areas:"guide ex" "body ex" "asst ex";column-gap:24px;row-gap:14px}
   .pl-body{align-self:start}
-  .pl-guide{grid-area:guide}.pl-body{grid-area:body}
+  .pl-guide{grid-area:guide}.pl-body{grid-area:body}.pl-asst{grid-area:asst}
   .pl-ex{grid-area:ex;align-self:start;position:sticky;top:calc(var(--head-h, 56px) + 12px);max-height:calc(100vh - var(--head-h, 56px) - 24px);overflow-y:auto}
   .pl-ex-jump{display:none}
 }
