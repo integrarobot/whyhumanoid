@@ -2,7 +2,7 @@
   border: 1px solid var(--line);
   background: var(--ink-1);
   padding: clamp(14px, 2.6vw, 26px);
-  margin: 0 0 16px;
+  margin: 16px 0;
 }
 .deployment-operation header {
   display: flex;

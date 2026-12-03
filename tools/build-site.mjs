@@ -390,8 +390,8 @@ function renderStatistics(metrics, visitsScript, deploymentOperation) {
     return `<li data-metric="${key}"${href ? '' : ' class="metric-white"'}>${href ? `<a href="${href}">${content}</a>` : `<div>${content}</div>`}</li>`;
   }).join('');
   return `<!-- statistics:start -->
-    ${deploymentOperation}
     <ul class="eco" id="eco" aria-label="Why Humanoid? statistics">${cells}</ul>
+    ${deploymentOperation}
     ${visitsScript}
     <!-- statistics:end -->`;
 }
