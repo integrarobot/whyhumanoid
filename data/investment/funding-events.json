@@ -1,0 +1,1825 @@
+{
+  "schema_version": 1,
+  "title": "Humanoid Funding Tracker",
+  "scope_note": "Selected verified events for ten manufacturers; not full market or full company fundraising totals.",
+  "reviewed_on": "2026-12-03",
+  "issuers": {
+    "1x": {
+      "name": "1X Technologies",
+      "company_path": null,
+      "catalogue_path": "/humanoids/1x-neo-home-robot-1/"
+    },
+    "agile-robots": {
+      "name": "Agile Robots",
+      "company_path": null,
+      "catalogue_path": "/humanoids/agile-one-5/"
+    },
+    "agility-robotics": {
+      "name": "Agility Robotics",
+      "company_path": "/companies/agility-robotics/",
+      "catalogue_path": "/humanoids/agility-digit-5-in-development-6/"
+    },
+    "apptronik": {
+      "name": "Apptronik",
+      "company_path": null,
+      "catalogue_path": "/humanoids/apptronik-apollo-2-7/"
+    },
+    "figure": {
+      "name": "Figure",
+      "company_path": null,
+      "catalogue_path": "/humanoids/figure-figure-03-30/"
+    },
+    "neura-robotics": {
+      "name": "NEURA Robotics",
+      "company_path": null,
+      "catalogue_path": "/humanoids/neura-4ne1-gen-4-announced-58/"
+    },
+    "sanctuary-ai": {
+      "name": "Sanctuary AI",
+      "company_path": null,
+      "catalogue_path": "/humanoids/sanctuary-ai-phoenix-80/"
+    },
+    "the-humanoid": {
+      "name": "Humanoid",
+      "company_path": null,
+      "catalogue_path": "/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/"
+    },
+    "unitree": {
+      "name": "Unitree Robotics",
+      "company_path": "/companies/unitree/",
+      "catalogue_path": "/humanoids/unitree-h1-93/"
+    },
+    "wandercraft": {
+      "name": "Wandercraft",
+      "company_path": null,
+      "catalogue_path": "/humanoids/wandercraft-calvin-40-97/"
+    }
+  },
+  "events": [
+    {
+      "event_id": "fund-1x-20230323-1",
+      "issuer_id": "1x",
+      "announced_on": null,
+      "closed_on": "2023-03-23",
+      "date_precision": "day",
+      "date_basis": "Press-release dateline",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A2",
+      "status": "closed",
+      "amount": 23500000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "1x-a2",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "OpenAI Startup Fund",
+          "role": "lead"
+        },
+        {
+          "name": "Tiger Global",
+          "role": "participant"
+        },
+        {
+          "name": "Sandwater",
+          "role": "participant"
+        },
+        {
+          "name": "Alliance Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Skagerak Capital",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.1x.tech/discover/1x-rasies-23-5m-in-series-a2-funding-led-by-open-ai",
+          "publisher": "1X Technologies",
+          "published_on": "2023-03-23",
+          "locator": "Series A2, press-release dateline",
+          "title": null
+        }
+      ],
+      "notes": "Use the March press-release dateline; the site header displays May 2023.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-1x-20240113-1",
+      "issuer_id": "1x",
+      "announced_on": "2024-01-13",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Issuer page date",
+      "milestones": [],
+      "event_type": "other",
+      "stage_label": "Series B package",
+      "status": "reported",
+      "amount": 100000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "1x-b",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "EQT Ventures",
+          "role": "lead"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+          "publisher": "1X Technologies",
+          "published_on": "2024-01-13",
+          "locator": "Series B, financing and secondary paragraphs",
+          "title": null
+        },
+        {
+          "url": "https://eqtgroup.com/thinq/early-stage/norwegian-robotics-startup-1x-secures-100m-in-series-b-funding-led-by-eqt-ventures",
+          "publisher": "EQT",
+          "published_on": "2024-06-08",
+          "locator": "Series B, including the Sandwater transaction",
+          "title": null
+        }
+      ],
+      "notes": "Issuer and EQT describe a secondary transaction as part of the round; the sources do not isolate the issuer cash component. Date is the issuer page date.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-1x-20240113-2",
+      "issuer_id": "1x",
+      "announced_on": "2024-01-13",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Issuer page date",
+      "milestones": [],
+      "event_type": "secondary",
+      "stage_label": "Series B secondary",
+      "status": "reported",
+      "amount": null,
+      "currency": null,
+      "amount_qualifier": null,
+      "amount_basis": null,
+      "amount_text": null,
+      "rollup_key": "1x-b",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Sandwater",
+          "role": "participant"
+        },
+        {
+          "name": "Samsung NEXT",
+          "role": "participant"
+        },
+        {
+          "name": "Skagerak Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Nistad group",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+          "publisher": "1X Technologies",
+          "published_on": "2024-01-13",
+          "locator": "Series B, financing and secondary paragraphs",
+          "title": null
+        },
+        {
+          "url": "https://eqtgroup.com/thinq/early-stage/norwegian-robotics-startup-1x-secures-100m-in-series-b-funding-led-by-eqt-ventures",
+          "publisher": "EQT",
+          "published_on": "2024-06-08",
+          "locator": "Series B, including the Sandwater transaction",
+          "title": null
+        }
+      ],
+      "notes": "Secondary transaction within the Series B disclosure. Its amount is undisclosed.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-agile-robots-20210909-1",
+      "issuer_id": "agile-robots",
+      "announced_on": null,
+      "closed_on": "2021-09-09",
+      "date_precision": "day",
+      "date_basis": "Date of the closing announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series C",
+      "status": "closed",
+      "amount": 220000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "agile-c",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "SoftBank Vision Fund 2",
+          "role": "lead"
+        },
+        {
+          "name": "Chimera Investments",
+          "role": "participant"
+        },
+        {
+          "name": "GL Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Sequoia China",
+          "role": "participant"
+        },
+        {
+          "name": "Linear Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Xiaomi Group",
+          "role": "participant"
+        },
+        {
+          "name": "Foxconn Industrial Internet",
+          "role": "participant"
+        },
+        {
+          "name": "Midas",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/agile-robots-announces-the-completion-of-series-c-financing-led-by-softbank-vision-fund-2-301373152.html",
+          "publisher": "Agile Robots",
+          "published_on": "2021-09-09",
+          "locator": "Series C closing announcement",
+          "title": null
+        }
+      ],
+      "notes": "Corporate robotics financing before Agile ONE; no allocation to humanoids disclosed.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-agile-robots-20261112-1",
+      "issuer_id": "agile-robots",
+      "announced_on": null,
+      "closed_on": "2026-11-12",
+      "date_precision": "day",
+      "date_basis": "Press-release dateline",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series F",
+      "status": "closed",
+      "amount": 500000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "agile-f",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "SoftBank Group",
+          "role": "lead"
+        },
+        {
+          "name": "NVIDIA",
+          "role": "participant"
+        },
+        {
+          "name": "Hitachi Group",
+          "role": "participant"
+        },
+        {
+          "name": "T.Capital",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/",
+          "publisher": "Agile Robots",
+          "published_on": "2026-11-12",
+          "locator": "Series F, press-release dateline and investors",
+          "title": null
+        }
+      ],
+      "notes": "Firm-wide round covering multiple robot families. The $2bn lifetime total and the $8.5bn valuation are context only. Date is the press-release dateline.",
+      "related_paths": [
+        "/news/nl-2026-11-18-si-aun-no-usas-agentes-de-ia-mejor/02/"
+      ],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-agility-robotics-20201015-1",
+      "issuer_id": "agility-robotics",
+      "announced_on": null,
+      "closed_on": "2020-10-15",
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement of the close",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Investment round",
+      "status": "closed",
+      "amount": 20000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "agility-2020",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "DCVC",
+          "role": "lead"
+        },
+        {
+          "name": "Playground Global",
+          "role": "lead"
+        },
+        {
+          "name": "MFV Partners",
+          "role": "participant"
+        },
+        {
+          "name": "TDK Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Industrial Technology Investment Corporation",
+          "role": "participant"
+        },
+        {
+          "name": "Sony Innovation Fund",
+          "role": "participant"
+        },
+        {
+          "name": "Safar Partners",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-raises-20-million",
+          "publisher": "Agility Robotics",
+          "published_on": "2020-10-15",
+          "locator": "Close of $20m investment",
+          "title": null
+        }
+      ],
+      "notes": "Use the incremental close of $20m; $29m mentioned was lifetime funding.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-agility-robotics-20220422-1",
+      "issuer_id": "agility-robotics",
+      "announced_on": null,
+      "closed_on": "2022-04-22",
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series B",
+      "status": "closed",
+      "amount": 150000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "agility-b",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "DCVC",
+          "role": "lead"
+        },
+        {
+          "name": "Playground Global",
+          "role": "lead"
+        },
+        {
+          "name": "Amazon Industrial Innovation Fund",
+          "role": "participant"
+        },
+        {
+          "name": "MFV Partners",
+          "role": "participant"
+        },
+        {
+          "name": "ITIC",
+          "role": "participant"
+        },
+        {
+          "name": "Robotics Hub",
+          "role": "participant"
+        },
+        {
+          "name": "Safar Partners",
+          "role": "participant"
+        },
+        {
+          "name": "Sony Innovation Fund",
+          "role": "participant"
+        },
+        {
+          "name": "TDK Ventures",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-raises-150m-series-b-led-by-dcvc-and-playground-global",
+          "publisher": "Agility Robotics",
+          "published_on": "2022-04-22",
+          "locator": "Series B, issuer opening and full investor paragraphs",
+          "title": null
+        }
+      ],
+      "notes": "Issuer announcement republished by an investor.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-agility-robotics-20260330-1",
+      "issuer_id": "agility-robotics",
+      "announced_on": "2026-03-30",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Last closing date stated in the filing",
+      "milestones": [],
+      "event_type": "estimate",
+      "stage_label": "Series C-3 terms and closing sequence",
+      "status": "reported",
+      "amount": 400000000,
+      "currency": "USD",
+      "amount_qualifier": "up_to",
+      "amount_basis": "cumulative",
+      "amount_text": null,
+      "rollup_key": "agility-c3",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "DCVC VI",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm",
+          "publisher": "Agility Robotics, SEC",
+          "published_on": "2026-11-16",
+          "locator": "S-1/A, Series C-3 Financing, Business Combination, and Liquidity and Capital Resources",
+          "title": null
+        }
+      ],
+      "notes": "Maximum contemplated in the term sheet. Closings ran from 2025-06-25 through 2026-03-30. Neither the ceiling nor one participant's contribution is the round's total cash.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-agility-robotics-20260624-1",
+      "issuer_id": "agility-robotics",
+      "announced_on": "2026-06-24",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the issuer merger announcement",
+      "milestones": [],
+      "event_type": "estimate",
+      "stage_label": "Proposed de-SPAC proceeds",
+      "status": "announced",
+      "amount": 620000000,
+      "currency": "USD",
+      "amount_qualifier": "at_least",
+      "amount_basis": "cumulative",
+      "amount_text": null,
+      "rollup_key": "agility-spac",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi",
+          "publisher": "Agility Robotics",
+          "published_on": "2026-06-24",
+          "locator": "Original expected proceeds and pre-money valuation",
+          "title": null
+        }
+      ],
+      "notes": "Original estimate was more than $620m. Later closing figure supersedes it.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-agility-robotics-202607-1",
+      "issuer_id": "agility-robotics",
+      "announced_on": null,
+      "closed_on": "2026-07",
+      "date_precision": "month",
+      "date_basis": "Month received; day undisclosed",
+      "milestones": [],
+      "event_type": "other",
+      "stage_label": "SAFE proceeds received ahead of merger",
+      "status": "closed",
+      "amount": 100000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "agility-spac",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm",
+          "publisher": "Agility Robotics, SEC",
+          "published_on": "2026-11-16",
+          "locator": "S-1/A, Series C-3 Financing, Business Combination, and Liquidity and Capital Resources",
+          "title": null
+        }
+      ],
+      "notes": "The amount was received in July, day undisclosed. The final gross financing package already includes it. A SAFE is a future-equity instrument, not an ordinary loan or a new equity round.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-agility-robotics-20261104-1",
+      "issuer_id": "agility-robotics",
+      "announced_on": null,
+      "closed_on": "2026-11-04",
+      "date_precision": "day",
+      "date_basis": "Date of the business-combination completion exhibit",
+      "milestones": [],
+      "event_type": "de_spac",
+      "stage_label": "Business combination and related financing",
+      "status": "closed",
+      "amount": 465100000,
+      "currency": "USD",
+      "amount_qualifier": "approximately",
+      "amount_basis": "cumulative",
+      "amount_text": null,
+      "rollup_key": "agility-spac",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm",
+          "publisher": "Agility Robotics, SEC",
+          "published_on": "2026-11-16",
+          "locator": "S-1/A, Series C-3 Financing, Business Combination, and Liquidity and Capital Resources",
+          "title": null
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026116898/ea031120401ex99-2.htm",
+          "publisher": "Agility Robotics, SEC",
+          "published_on": "2026-11-04",
+          "locator": "Exhibit 99.2, business-combination completion",
+          "title": null
+        }
+      ],
+      "notes": "Gross package includes $365.1m gross from the combination and PIPE plus $100m received in July under SAFEs. $334.1m is net transaction proceeds excluding the SAFE. AGLT started Nasdaq trading on November 5.",
+      "related_paths": [
+        "/news/nl-2026-11-11-que-tiene-que-hacer-apple-en-robotica/01/"
+      ],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-apptronik-20220623-1",
+      "issuer_id": "apptronik",
+      "announced_on": null,
+      "closed_on": "2022-06-23",
+      "date_precision": "day",
+      "date_basis": "Date of the seed round announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Seed",
+      "status": "closed",
+      "amount": 14600000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "apptronik-seed",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Capital Factory",
+          "role": "participant"
+        },
+        {
+          "name": "Grit Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Perot Jain",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prweb.com/releases/Apptronik_Secures_14_6M_to_Accelerate_Commercialization_of_General_Purpose_Robots/prweb18754478.htm",
+          "publisher": "Apptronik",
+          "published_on": "2022-06-23",
+          "locator": "Seed round announcement",
+          "title": null
+        }
+      ],
+      "notes": "Issuer-reported seed round.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-apptronik-20250213-1",
+      "issuer_id": "apptronik",
+      "announced_on": null,
+      "closed_on": "2025-02-13",
+      "date_precision": "day",
+      "date_basis": "Date of the initial closing announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A initial close",
+      "status": "closed",
+      "amount": 350000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "apptronik-a-initial",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "B Capital",
+          "role": "lead"
+        },
+        {
+          "name": "Capital Factory",
+          "role": "lead"
+        },
+        {
+          "name": "Google",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://apptronik.com/news-collection/apptronik-raises-350-million-in-series-a-funding",
+          "publisher": "Apptronik",
+          "published_on": "2025-02-13",
+          "locator": "Initial Series A closing",
+          "title": null
+        }
+      ],
+      "notes": "The March and February 2026 cumulative updates are display-only.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-apptronik-20250318-1",
+      "issuer_id": "apptronik",
+      "announced_on": null,
+      "closed_on": "2025-03-18",
+      "date_precision": "day",
+      "date_basis": "Date of the additional closing announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A additional close",
+      "status": "closed",
+      "amount": 53000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "apptronik-a-march",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Mercedes-Benz",
+          "role": "participant"
+        },
+        {
+          "name": "Japan Post Capital",
+          "role": "participant"
+        },
+        {
+          "name": "ARK Invest",
+          "role": "participant"
+        },
+        {
+          "name": "Helium-3",
+          "role": "participant"
+        },
+        {
+          "name": "Magnetar",
+          "role": "participant"
+        },
+        {
+          "name": "RyderVentures",
+          "role": "participant"
+        },
+        {
+          "name": "Korea Investment Partners-led syndicate",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding",
+          "publisher": "Apptronik",
+          "published_on": "2025-03-18",
+          "locator": "Additional Series A, increment and cumulative subtotal",
+          "title": null
+        }
+      ],
+      "notes": "Increment the issuer explicitly identifies. The $403m figure includes the $350m initial close.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-apptronik-20250318-2",
+      "issuer_id": "apptronik",
+      "announced_on": "2025-03-18",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the additional closing announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A reported subtotal",
+      "status": "reported",
+      "amount": 403000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "cumulative",
+      "amount_text": null,
+      "rollup_key": "apptronik-a-march",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding",
+          "publisher": "Apptronik",
+          "published_on": "2025-03-18",
+          "locator": "Additional Series A, increment and cumulative subtotal",
+          "title": null
+        }
+      ],
+      "notes": "Running subtotal of $350m plus $53m, included for reconciliation only.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-apptronik-20260211-1",
+      "issuer_id": "apptronik",
+      "announced_on": null,
+      "closed_on": "2026-02-11",
+      "date_precision": "day",
+      "date_basis": "Date of the Series A-X closing announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A-X",
+      "status": "closed",
+      "amount": 520000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "apptronik-a-extension",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "B Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Google",
+          "role": "participant"
+        },
+        {
+          "name": "Mercedes-Benz",
+          "role": "participant"
+        },
+        {
+          "name": "PEAK6",
+          "role": "participant"
+        },
+        {
+          "name": "AT&T Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "John Deere",
+          "role": "participant"
+        },
+        {
+          "name": "Qatar Investment Authority",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a?audit=1",
+          "publisher": "Apptronik",
+          "published_on": "2026-02-11",
+          "locator": "Series A-X, new tranche and revised total",
+          "title": null
+        }
+      ],
+      "notes": "New extension. The issuer later gives $415m for the 2025 tranche, $12m more than the individually dated 2025 closes; no close date for the difference was disclosed in the cited releases.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-apptronik-20260211-2",
+      "issuer_id": "apptronik",
+      "announced_on": "2026-02-11",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the Series A-X closing announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A total reported",
+      "status": "reported",
+      "amount": 935000000,
+      "currency": "USD",
+      "amount_qualifier": "at_least",
+      "amount_basis": "cumulative",
+      "amount_text": null,
+      "rollup_key": "apptronik-a-extension",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a?audit=1",
+          "publisher": "Apptronik",
+          "published_on": "2026-02-11",
+          "locator": "Series A-X, new tranche and revised total",
+          "title": null
+        }
+      ],
+      "notes": "Issuer says more than $935m for the whole Series A: $415m in 2025 plus the $520m extension. Lifetime funding near $1bn is another measure. The total is not an extra financing.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-figure-20230524-1",
+      "issuer_id": "figure",
+      "announced_on": null,
+      "closed_on": "2023-05-24",
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A",
+      "status": "closed",
+      "amount": 70000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "figure-a",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Parkway Venture Capital",
+          "role": "lead"
+        },
+        {
+          "name": "Brett Adcock",
+          "role": "participant"
+        },
+        {
+          "name": "Aliya Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Bold Capital Partners",
+          "role": "participant"
+        },
+        {
+          "name": "Tamarack Global",
+          "role": "participant"
+        },
+        {
+          "name": "FJ Labs",
+          "role": "participant"
+        },
+        {
+          "name": "Till Reuter",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/figure-announces-70m-series-a-to-support-commercialization-of-figure-01-humanoid-robot-301832819.html",
+          "publisher": "Figure",
+          "published_on": "2023-05-24",
+          "locator": "Series A, issuer announcement",
+          "title": null
+        }
+      ],
+      "notes": "This announcement reports a completed round amount.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-figure-20240229-1",
+      "issuer_id": "figure",
+      "announced_on": null,
+      "closed_on": "2024-02-29",
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series B",
+      "status": "closed",
+      "amount": 675000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "figure-b",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Microsoft",
+          "role": "participant"
+        },
+        {
+          "name": "OpenAI Startup Fund",
+          "role": "participant"
+        },
+        {
+          "name": "NVIDIA",
+          "role": "participant"
+        },
+        {
+          "name": "Bezos Expeditions",
+          "role": "participant"
+        },
+        {
+          "name": "Parkway Venture Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Intel Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Align Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "ARK Invest",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/figure-raises-675m-at-2-6b-valuation-and-signs-collaboration-agreement-with-openai-302074897.html",
+          "publisher": "Figure",
+          "published_on": "2024-02-29",
+          "locator": "Series B, issuer announcement",
+          "title": null
+        }
+      ],
+      "notes": "Issuer reports a $2.6bn valuation without specifying the basis in this release.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-figure-20250916-1",
+      "issuer_id": "figure",
+      "announced_on": "2025-09-16",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "commitment",
+      "stage_label": "Series C committed capital",
+      "status": "committed",
+      "amount": 1000000000,
+      "currency": "USD",
+      "amount_qualifier": "at_least",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "figure-c",
+      "counts_in_primary_cash": false,
+      "valuation": {
+        "amount": 39000000000,
+        "currency": "USD",
+        "basis": "post_money",
+        "text": null
+      },
+      "investors": [
+        {
+          "name": "Parkway Venture Capital",
+          "role": "lead"
+        },
+        {
+          "name": "Brookfield Asset Management",
+          "role": "participant"
+        },
+        {
+          "name": "NVIDIA",
+          "role": "participant"
+        },
+        {
+          "name": "Macquarie Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Intel Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Align Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Tamarack Global",
+          "role": "participant"
+        },
+        {
+          "name": "LG Technology Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Salesforce",
+          "role": "participant"
+        },
+        {
+          "name": "T-Mobile Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Qualcomm Ventures",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.figure.ai/news/series-c",
+          "publisher": "Figure",
+          "published_on": "2025-09-16",
+          "locator": "Series C committed capital and post-money valuation",
+          "title": null
+        }
+      ],
+      "notes": "The issuer says more than $1bn in committed capital. The cited issuer release does not reconcile the cash received.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-figure-20260903-1",
+      "issuer_id": "figure",
+      "announced_on": "2026-09-03",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "other",
+      "stage_label": "Nscale strategic investment",
+      "status": "announced",
+      "amount": null,
+      "currency": null,
+      "amount_qualifier": null,
+      "amount_basis": null,
+      "amount_text": null,
+      "rollup_key": "figure-nscale",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Nscale",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership",
+          "publisher": "Figure",
+          "published_on": "2026-09-03",
+          "locator": "Nscale partnership and separate strategic investment, opening paragraph",
+          "title": null
+        }
+      ],
+      "notes": "The investment amount is undisclosed. The separately announced compute commitment is not funding raised by Figure.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-neura-robotics-20230719-1",
+      "issuer_id": "neura-robotics",
+      "announced_on": null,
+      "closed_on": "2023-07-19",
+      "date_precision": "day",
+      "date_basis": "Press-release dateline",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Capital increase",
+      "status": "closed",
+      "amount": 50000000,
+      "currency": "EUR",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "neura-july-2023",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Lingotto",
+          "role": "lead"
+        },
+        {
+          "name": "Vsquared Ventures",
+          "role": "lead"
+        },
+        {
+          "name": "Primepulse",
+          "role": "lead"
+        },
+        {
+          "name": "HV Capital",
+          "role": "lead"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://neura-robotics.com/de/deutschland-macht-weiter-robotik-zukunft-shootingstar-neura-robotics-sichert-sich-e50-millionen-euro-frisches-kapital",
+          "publisher": "NEURA Robotics",
+          "published_on": "2023-07-19",
+          "locator": "Capital increase, euro version and press-release dateline",
+          "title": null
+        }
+      ],
+      "notes": "The German issuer release gives €50m. The parallel $55m announcement concerns the same round.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-neura-robotics-20231010-1",
+      "issuer_id": "neura-robotics",
+      "announced_on": null,
+      "closed_on": "2023-10-10",
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "InterAlpen investment",
+      "status": "closed",
+      "amount": 16000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "neura-oct-2023",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "InterAlpen Partners",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://neura-robotics.com/ai-robotics-startup-neura-robotics-secures-16-million-from-american-firm-interalpen-partners/",
+          "publisher": "NEURA Robotics",
+          "published_on": "2023-10-10",
+          "locator": "InterAlpen investment, opening paragraphs",
+          "title": null
+        }
+      ],
+      "notes": "A separate closing from July according to the issuer.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-neura-robotics-20250115-1",
+      "issuer_id": "neura-robotics",
+      "announced_on": null,
+      "closed_on": "2025-01-15",
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series B",
+      "status": "closed",
+      "amount": 120000000,
+      "currency": "EUR",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "neura-b",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Lingotto Investment Management",
+          "role": "lead"
+        },
+        {
+          "name": "BlueCrest Capital Management",
+          "role": "participant"
+        },
+        {
+          "name": "Volvo Cars Tech Fund",
+          "role": "participant"
+        },
+        {
+          "name": "InterAlpen Partners",
+          "role": "participant"
+        },
+        {
+          "name": "Vsquared Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "HV Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Delta Electronics",
+          "role": "participant"
+        },
+        {
+          "name": "C4 Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "L-Bank",
+          "role": "participant"
+        },
+        {
+          "name": "David Reger",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://neura-robotics.com/neura-robotics-secures-euro-120-million-series-b/",
+          "publisher": "NEURA Robotics",
+          "published_on": "2025-01-15",
+          "locator": "Series B, amount and participants",
+          "title": null
+        }
+      ],
+      "notes": "Issuer-reported round amount.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-neura-robotics-20260610-1",
+      "issuer_id": "neura-robotics",
+      "announced_on": "2026-06-10",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "commitment",
+      "stage_label": "Series C ceiling",
+      "status": "announced",
+      "amount": 1400000000,
+      "currency": "USD",
+      "amount_qualifier": "up_to",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "neura-c",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Tether",
+          "role": "participant"
+        },
+        {
+          "name": "Qualcomm Technologies",
+          "role": "participant"
+        },
+        {
+          "name": "Amazon",
+          "role": "participant"
+        },
+        {
+          "name": "NVIDIA",
+          "role": "participant"
+        },
+        {
+          "name": "imec.xpand",
+          "role": "participant"
+        },
+        {
+          "name": "Bosch",
+          "role": "participant"
+        },
+        {
+          "name": "Schaeffler",
+          "role": "participant"
+        },
+        {
+          "name": "European Investment Bank",
+          "role": "participant"
+        },
+        {
+          "name": "Lingotto Horizon",
+          "role": "participant"
+        },
+        {
+          "name": "InterAlpen Partners",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://neura-robotics.com/record-series-c/?trk=article-ssr-frontend-pulse_little-text-block",
+          "publisher": "NEURA Robotics",
+          "published_on": "2026-06-10",
+          "locator": "Series C ceiling, issuer announcement",
+          "title": null
+        }
+      ],
+      "notes": "Up to $1.4bn is the announced round ceiling. The cited release does not establish that amount as issuer cash received.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-sanctuary-ai-20220302-1",
+      "issuer_id": "sanctuary-ai",
+      "announced_on": null,
+      "closed_on": "2022-03-02",
+      "date_precision": "day",
+      "date_basis": "Date of the issuer release",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A",
+      "status": "closed",
+      "amount": 75500000,
+      "currency": "CAD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "sanctuary-a",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Bell",
+          "role": "participant"
+        },
+        {
+          "name": "Evok Innovations",
+          "role": "participant"
+        },
+        {
+          "name": "Export Development Canada",
+          "role": "participant"
+        },
+        {
+          "name": "Magna",
+          "role": "participant"
+        },
+        {
+          "name": "SE Health",
+          "role": "participant"
+        },
+        {
+          "name": "Verizon Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Workday Ventures",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/sanctuary-cognitive-systems-closes-c75-5-million-us58-5-million-series-a-funding-accelerating-its-mission-to-create-the-worlds-first-human-like-intelligence-in-general-purpose-robots-to-address-labour-shortages-around-the-wo-301493034.html",
+          "publisher": "Sanctuary Cognitive Systems",
+          "published_on": "2022-03-02",
+          "locator": "Series A, dated issuer release in CAD",
+          "title": null
+        }
+      ],
+      "notes": "The issuer also gives a USD equivalent for the same round; only CAD is counted.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-sanctuary-ai-20221130-1",
+      "issuer_id": "sanctuary-ai",
+      "announced_on": "2022-11-30",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the government announcement",
+      "milestones": [],
+      "event_type": "grant",
+      "stage_label": "Strategic Innovation Fund contribution",
+      "status": "announced",
+      "amount": 30000000,
+      "currency": "CAD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "sanctuary-sif",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Government of Canada",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2022/11/government-of-canada-boosts-canadas-leadership-in-global-artificial-intelligence-market.html",
+          "publisher": "Government of Canada",
+          "published_on": "2022-11-30",
+          "locator": "Strategic Innovation Fund announcement",
+          "title": null
+        }
+      ],
+      "notes": "Public programme contribution announced for a CAD 120.8m project. The project budget is not funding received by the company and the cited announcement does not verify disbursements.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-sanctuary-ai-20240703-1",
+      "issuer_id": "sanctuary-ai",
+      "announced_on": "2024-07-03",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the issuer and co-investor releases",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Strategic financing",
+      "status": "reported",
+      "amount": null,
+      "currency": null,
+      "amount_qualifier": null,
+      "amount_basis": null,
+      "amount_text": null,
+      "rollup_key": "sanctuary-strategic",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "BDC Capital Thrive Venture Fund",
+          "role": "lead"
+        },
+        {
+          "name": "InBC Investment Corp.",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://inbcinvestment.com/inbc-invests-robotics-company-sanctuary-ai/",
+          "publisher": "InBC Investment Corp.",
+          "published_on": "2024-07-03",
+          "locator": "Strategic investment announcement; BDC lead",
+          "title": null
+        },
+        {
+          "url": "https://sanctuary.ai/news/sanctuary-ai-announces-strategic-financing-from-bdc-capital-and-inbc/",
+          "publisher": "Sanctuary AI",
+          "published_on": "2024-07-03",
+          "locator": "Strategic financing, amount of individual round not stated",
+          "title": null
+        }
+      ],
+      "notes": "The full round amount is undisclosed in the issuer or co-investor release. The issuer cites total investment to date separately.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-the-humanoid-20250919-1",
+      "issuer_id": "the-humanoid",
+      "announced_on": "2025-09-19",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Date of the HMND 01 launch release",
+      "milestones": [],
+      "event_type": "other",
+      "stage_label": "Founder-led backing disclosed",
+      "status": "reported",
+      "amount": 50000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "cumulative",
+      "amount_text": null,
+      "rollup_key": "humanoid-founder",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://thehumanoid.ai/humanoid-unveils-the-uks-first-humanoid-robot-for-industrial-use/",
+          "publisher": "Humanoid",
+          "published_on": "2025-09-19",
+          "locator": "HMND 01 launch, founder-led capital statement",
+          "title": null
+        }
+      ],
+      "notes": "Founder-led capital disclosed as backing, with no closing dates or tranche schedule.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-the-humanoid-20260721-1",
+      "issuer_id": "the-humanoid",
+      "announced_on": null,
+      "closed_on": "2026-07-21",
+      "date_precision": "day",
+      "date_basis": "Date of the issuer announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A",
+      "status": "closed",
+      "amount": 152000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "humanoid-a",
+      "counts_in_primary_cash": true,
+      "valuation": {
+        "amount": 1350000000,
+        "currency": "USD",
+        "basis": "post_money",
+        "text": null
+      },
+      "investors": [
+        {
+          "name": "Prime Movers Lab",
+          "role": "lead"
+        },
+        {
+          "name": "Schaeffler",
+          "role": "participant"
+        },
+        {
+          "name": "Bosch",
+          "role": "participant"
+        },
+        {
+          "name": "Fubon Financial Holding Venture Capital",
+          "role": "participant"
+        },
+        {
+          "name": "Aglaé Ventures",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://thehumanoid.ai/humanoid-raises-152-million-at-1-35-billion-post-money-valuation-becoming-europes-first-pure-play-humanoid-robotics-unicorn/",
+          "publisher": "Humanoid",
+          "published_on": "2026-07-21",
+          "locator": "Series A amount, valuation and investors",
+          "title": null
+        }
+      ],
+      "notes": "The issuer's $270m raised to date is a cumulative figure, not another round.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-unitree-20260818-1",
+      "issuer_id": "unitree",
+      "announced_on": null,
+      "closed_on": "2026-08-18",
+      "date_precision": "day",
+      "date_basis": "Filing date; proceeds verified 14 August 2026",
+      "milestones": [
+        {
+          "label": "Listing date",
+          "date": "2026-08-19",
+          "date_precision": "day"
+        }
+      ],
+      "event_type": "ipo",
+      "stage_label": "Shanghai STAR Market initial offering",
+      "status": "closed",
+      "amount": 6099322200,
+      "currency": "CNY",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "unitree-ipo",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225478658.PDF#page=33",
+          "publisher": "Unitree Robotics",
+          "published_on": "2026-08-18",
+          "locator": "STAR Market listing announcement, printed pp. 1, 12, 32; audited gross and net proceeds",
+          "title": null
+        }
+      ],
+      "notes": "Listing date. Issuer filing dated August 18 states 40,446,434 new shares at CNY 150.80, CNY 6,099.3222m gross and CNY 5,917.1492m net. The reporting accountant verified receipt on August 14. No existing shares were offered.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-wandercraft-20220121-1",
+      "issuer_id": "wandercraft",
+      "announced_on": null,
+      "closed_on": "2022-01-21",
+      "date_precision": "day",
+      "date_basis": "Date of the lead investor announcement",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series C",
+      "status": "closed",
+      "amount": 40000000,
+      "currency": "EUR",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "wandercraft-c",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Quadrant Management",
+          "role": "lead"
+        },
+        {
+          "name": "PSIM fund (Bpifrance)",
+          "role": "lead"
+        },
+        {
+          "name": "MACSF",
+          "role": "participant"
+        },
+        {
+          "name": "Malakoff Humanis",
+          "role": "participant"
+        },
+        {
+          "name": "AG2R La Mondiale",
+          "role": "participant"
+        },
+        {
+          "name": "Mutuelles Impact",
+          "role": "participant"
+        },
+        {
+          "name": "Sofiouest",
+          "role": "participant"
+        },
+        {
+          "name": "XAnge",
+          "role": "participant"
+        },
+        {
+          "name": "Eurazeo",
+          "role": "participant"
+        },
+        {
+          "name": "Cemag Invest",
+          "role": "participant"
+        },
+        {
+          "name": "LBO France",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://presse.bpifrance.fr/wandercraft-leve-40me-pour-accelerer-le-lancement-du-1er-exosquelette-personnel-auto-equilibre/?lang=fra",
+          "publisher": "Bpifrance",
+          "published_on": "2022-01-21",
+          "locator": "Series C close; amount and lead investors",
+          "title": null
+        }
+      ],
+      "notes": "Issuer and lead announcement in EUR. This corporate financing predated the Calvin humanoid and was aimed at exoskeletons.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-wandercraft-20231228-1",
+      "issuer_id": "wandercraft",
+      "announced_on": null,
+      "closed_on": "2023-12-28",
+      "date_precision": "day",
+      "date_basis": "Signature date; public release 2024-03-13",
+      "milestones": [],
+      "event_type": "debt",
+      "stage_label": "EIB venture loan",
+      "status": "closed",
+      "amount": 25000000,
+      "currency": "EUR",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "wandercraft-eib",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "European Investment Bank",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.eib.org/en/projects/all/20230422",
+          "publisher": "European Investment Bank",
+          "published_on": "2024-03-13",
+          "locator": "Venture debt project 20230422, signature date and amount",
+          "title": null
+        }
+      ],
+      "notes": "Signed on this date; later public release. Signing verifies the facility, not how much was disbursed.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-wandercraft-20250611-1",
+      "issuer_id": "wandercraft",
+      "announced_on": "2025-06-11",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Press-release date",
+      "milestones": [],
+      "event_type": "other",
+      "stage_label": "Series D funding and financing package",
+      "status": "reported",
+      "amount": 75000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": null,
+      "rollup_key": "wandercraft-d",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Renault Group",
+          "role": "participant"
+        },
+        {
+          "name": "PSIM fund (Bpifrance)",
+          "role": "participant"
+        },
+        {
+          "name": "Teampact Ventures",
+          "role": "participant"
+        },
+        {
+          "name": "Quadrant Management",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2025/06/11/3097632/0/en/wandercraft-announces-Series-D-Round-bringing-75M-in-total-funding.html",
+          "publisher": "Wandercraft",
+          "published_on": "2025-06-11",
+          "locator": "Series D funding and financing, amount and contributors",
+          "title": null
+        }
+      ],
+      "notes": "The headline mixes funding and financing without an equity-only cash split. Do not separately add Renault's participation or infer its treatment in the package.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    }
+  ]
+}

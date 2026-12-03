@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "title": "Humanoid Funding Tracker (synthetic test fixture)",
+  "scope_note": "SYNTHETIC TEST FIXTURE: fake makers and fake events for tests only; never published.",
+  "reviewed_on": "2026-12-03",
+  "issuers": {
+    "example-robotics-a": {
+      "name": "Example Robotics A",
+      "company_path": null,
+      "catalogue_path": null
+    },
+    "example-robotics-b": {
+      "name": "Example Robotics B",
+      "company_path": null,
+      "catalogue_path": null
+    },
+    "example-robotics-c": {
+      "name": "Example Robotics C",
+      "company_path": null,
+      "catalogue_path": null
+    },
+    "example-robotics-d": {
+      "name": "Example Robotics D",
+      "company_path": null,
+      "catalogue_path": null
+    }
+  },
+  "events": [
+    {
+      "event_id": "fund-example-robotics-a-20250213-1",
+      "issuer_id": "example-robotics-a",
+      "announced_on": "2025-02-13",
+      "closed_on": "2025-02-13",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A (example)",
+      "status": "closed",
+      "amount": 350000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": "USD 350 million Series A (synthetic wording)",
+      "rollup_key": "example-a-series-a",
+      "counts_in_primary_cash": true,
+      "valuation": {
+        "amount": 2000000000,
+        "currency": "USD",
+        "basis": "post_money",
+        "text": "valued at USD 2 billion post-money (synthetic wording)"
+      },
+      "investors": [
+        {
+          "name": "Example Ventures One",
+          "role": "lead"
+        },
+        {
+          "name": "Example Capital Two",
+          "role": "participant"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/a-series-a",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2025-02-13",
+          "locator": "paragraph 1",
+          "title": "SYNTHETIC: Example Robotics A closes a Series A"
+        }
+      ],
+      "notes": "Synthetic tranche: counted once under its round.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-a-20250327-1",
+      "issuer_id": "example-robotics-a",
+      "announced_on": "2025-03-27",
+      "closed_on": "2025-03-27",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A extension (example)",
+      "status": "closed",
+      "amount": 53000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": "a further USD 53 million (synthetic wording)",
+      "rollup_key": "example-a-series-a-extension",
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Example Strategic Three",
+          "role": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/a-extension",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2025-03-27",
+          "locator": "paragraph 2",
+          "title": "SYNTHETIC: Example Robotics A extends its Series A"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-a-20250327-2",
+      "issuer_id": "example-robotics-a",
+      "announced_on": "2025-03-27",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A (example)",
+      "status": "closed",
+      "amount": 403000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "cumulative",
+      "amount_text": "the Series A now totals USD 403 million (synthetic wording)",
+      "rollup_key": "example-a-series-a-extension",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/a-extension",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2025-03-27",
+          "locator": "headline",
+          "title": "SYNTHETIC: Example Robotics A extends its Series A"
+        }
+      ],
+      "notes": "Synthetic cumulative announcement: kept, never counted.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-b-20260501-1",
+      "issuer_id": "example-robotics-b",
+      "announced_on": "2026-05-01",
+      "closed_on": "2026-05-01",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "debt",
+      "stage_label": "Advance financing (example)",
+      "status": "closed",
+      "amount": 50000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": "USD 50 million in advance financing notes (synthetic wording)",
+      "rollup_key": "example-b-listing",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/b-advance",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-05-01",
+          "locator": "Item 1.01",
+          "title": "SYNTHETIC: Example Robotics B arranges advance financing"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-b-202606-1",
+      "issuer_id": "example-robotics-b",
+      "announced_on": "2026-06",
+      "closed_on": null,
+      "date_precision": "month",
+      "date_basis": "Synthetic month of the commitment; day undisclosed",
+      "milestones": [],
+      "event_type": "commitment",
+      "stage_label": "PIPE commitment (example)",
+      "status": "committed",
+      "amount": 75000000,
+      "currency": "USD",
+      "amount_qualifier": "up_to",
+      "amount_basis": "incremental",
+      "amount_text": "up to USD 75 million in committed financing (synthetic wording)",
+      "rollup_key": "example-b-listing",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [
+        {
+          "name": "Example Holdings Four",
+          "role": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/b-pipe",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-06-15",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics B announces a financing commitment"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-b-20260930-1",
+      "issuer_id": "example-robotics-b",
+      "announced_on": "2026-09-30",
+      "closed_on": "2026-09-30",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "de_spac",
+      "stage_label": "Business combination (example)",
+      "status": "closed",
+      "amount": 400000000,
+      "currency": "USD",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": "gross proceeds of USD 400 million before expenses (synthetic wording)",
+      "rollup_key": "example-b-listing",
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/b-close",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-09-30",
+          "locator": "page 3",
+          "title": "SYNTHETIC: Example Robotics B completes its business combination"
+        },
+        {
+          "url": "https://example.com/synthetic/b-filing",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-10-02",
+          "locator": "Item 2.01",
+          "title": "SYNTHETIC: Example Robotics B filing"
+        }
+      ],
+      "notes": "Synthetic: gross de-SPAC proceeds are not primary equity cash.",
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-b-20261015-1",
+      "issuer_id": "example-robotics-b",
+      "announced_on": "2026-10-15",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series C (example)",
+      "status": "announced",
+      "amount": null,
+      "currency": null,
+      "amount_qualifier": null,
+      "amount_basis": null,
+      "amount_text": null,
+      "rollup_key": null,
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/b-series-c",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-10-15",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics B announces a Series C"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-c-20250120-1",
+      "issuer_id": "example-robotics-c",
+      "announced_on": "2025-01-20",
+      "closed_on": "2025-01-20",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Seed (example)",
+      "status": "closed",
+      "amount": 20000000,
+      "currency": "EUR",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": "EUR 20 million seed round (synthetic wording)",
+      "rollup_key": null,
+      "counts_in_primary_cash": true,
+      "valuation": {
+        "amount": null,
+        "currency": null,
+        "basis": null,
+        "text": "valuation not disclosed (synthetic wording)"
+      },
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/c-seed",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2025-01-20",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics C raises a seed round"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-c-20251103-1",
+      "issuer_id": "example-robotics-c",
+      "announced_on": "2025-11-03",
+      "closed_on": "2025-11-03",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "grant",
+      "stage_label": null,
+      "status": "closed",
+      "amount": 2500000,
+      "currency": "EUR",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": "EUR 2.5 million public grant (synthetic wording)",
+      "rollup_key": null,
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/c-grant",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2025-11-03",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics C receives a grant"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-c-20251201-1",
+      "issuer_id": "example-robotics-c",
+      "announced_on": "2025-12-01",
+      "closed_on": "2025-12-01",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series A (example)",
+      "status": "closed",
+      "amount": 30000000,
+      "currency": "EUR",
+      "amount_qualifier": "approximately",
+      "amount_basis": "incremental",
+      "amount_text": "about EUR 30 million (synthetic wording)",
+      "rollup_key": null,
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/c-series-a",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2025-12-01",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics C raises about EUR 30 million"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-c-2026q1-1",
+      "issuer_id": "example-robotics-c",
+      "announced_on": "2026-Q1",
+      "closed_on": null,
+      "date_precision": "quarter",
+      "date_basis": "Synthetic quarter of the estimate",
+      "milestones": [],
+      "event_type": "estimate",
+      "stage_label": null,
+      "status": "reported",
+      "amount": 100000000,
+      "currency": "EUR",
+      "amount_qualifier": "approximately",
+      "amount_basis": "cumulative",
+      "amount_text": "an analyst estimate of about EUR 100 million raised to date (synthetic wording)",
+      "rollup_key": null,
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/c-estimate",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-01-15",
+          "locator": "table 2",
+          "title": "SYNTHETIC: Synthetic analyst estimate"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-d-20250815-1",
+      "issuer_id": "example-robotics-d",
+      "announced_on": "2025-08-01",
+      "closed_on": "2025-08-15",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "primary_equity",
+      "stage_label": "Series B (example)",
+      "status": "closed",
+      "amount": 1500000000,
+      "currency": "JPY",
+      "amount_qualifier": "at_least",
+      "amount_basis": "incremental",
+      "amount_text": "at least JPY 1.5 billion (synthetic wording)",
+      "rollup_key": null,
+      "counts_in_primary_cash": true,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/d-series-b",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2025-08-15",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics D closes a Series B"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-d-20260320-1",
+      "issuer_id": "example-robotics-d",
+      "announced_on": "2026-03-20",
+      "closed_on": "2026-03-20",
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [
+        {
+          "label": "Synthetic listing date",
+          "date": "2026-03-23",
+          "date_precision": "day"
+        }
+      ],
+      "event_type": "ipo",
+      "stage_label": "Initial public offering (example)",
+      "status": "closed",
+      "amount": 10000000000,
+      "currency": "JPY",
+      "amount_qualifier": "exact",
+      "amount_basis": "incremental",
+      "amount_text": "JPY 10 billion raised in the offering (synthetic wording)",
+      "rollup_key": null,
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/d-ipo",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-03-20",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics D lists its shares"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-d-20260401-1",
+      "issuer_id": "example-robotics-d",
+      "announced_on": "2026-04-01",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "secondary",
+      "stage_label": null,
+      "status": "reported",
+      "amount": null,
+      "currency": null,
+      "amount_qualifier": null,
+      "amount_basis": null,
+      "amount_text": "undisclosed secondary sale (synthetic wording)",
+      "rollup_key": null,
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/d-secondary",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-04-01",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics D shares change hands"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    },
+    {
+      "event_id": "fund-example-robotics-d-20260701-1",
+      "issuer_id": "example-robotics-d",
+      "announced_on": "2026-07-01",
+      "closed_on": null,
+      "date_precision": "day",
+      "date_basis": "Synthetic press-release date",
+      "milestones": [],
+      "event_type": "acquisition",
+      "stage_label": null,
+      "status": "terminated",
+      "amount": null,
+      "currency": null,
+      "amount_qualifier": null,
+      "amount_basis": null,
+      "amount_text": null,
+      "rollup_key": null,
+      "counts_in_primary_cash": false,
+      "valuation": null,
+      "investors": [],
+      "sources": [
+        {
+          "url": "https://example.com/synthetic/d-acquisition",
+          "publisher": "Example Wire (synthetic)",
+          "published_on": "2026-07-01",
+          "locator": null,
+          "title": "SYNTHETIC: Example Robotics D acquisition talks end"
+        }
+      ],
+      "notes": null,
+      "related_paths": [],
+      "reviewed_on": "2026-12-03"
+    }
+  ]
+}
