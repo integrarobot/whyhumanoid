@@ -723,6 +723,31 @@
 
   // Router. Plain links change the hash (one history entry each); cards update it in place.
   let rendered = null;
+  async function showOAuth(id) {
+    mark('oauth'); const t = claim('Connect a planning agent'), panel = $('db-panel');
+    if (!state.session) { loaded(); panel.innerHTML = '<h2>Connect a planning agent</h2><p>Sign in above to choose one project and review the requested permissions. No project is shared until you approve.</p>'; return; }
+    const result = await api('/v1/mcp-oauth/consent/' + encodeURIComponent(id));
+    if(stale(t)) return;
+    loaded();
+    if (result.status !== 200) { panel.innerHTML = '<h2>Connection expired</h2><p>Start the connection again in ChatGPT or Claude.</p>'; return; }
+    const d = result.data;
+    const labels = { 'catalogue:read': 'Read the catalogue with my current data access', 'planner:read': 'Read the selected private project', 'planner:write': 'Fill and edit the project draft', 'planner:media': 'Upload private photos and videos for this project', 'planner:request': 'Request the report after my instruction (no payment)' };
+    panel.innerHTML = '<h2>Connect ' + esc(d.client_name) + '</h2><p>This client identifies itself as <b>' + esc(d.client_name) + '</b>. The response returns to <b>' + esc(d.redirect_host) + '</b>. Approve only a connection you started.</p>' +
+      '<form id="oauth-consent">' + (d.scopes.some(s => s.startsWith('planner:')) ? '<label>Client project <select name="case_id"><option value="">Choose a project</option>' + d.cases.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name + (c.client ? ' · ' + c.client : '')) + '</option>').join('') + '</select></label>' + (!d.cases.length ? '<p>You need an active Planner project. <a href="#planner">Open the Planner</a>, then restart the connection.</p>' : '') : '') +
+      '<fieldset><legend>Permissions for this connection</legend>' + d.scopes.map(scope => '<label><input type="checkbox" name="scope" value="' + esc(scope) + '" ' + (scope === 'planner:read' ? 'checked' : '') + '> ' + esc(labels[scope] || scope) + '</label>').join('') + '</fieldset><p>The agent works within the chosen permissions. Review its drafts and attachments. You can revoke this connection under <a href="#keys">API keys</a>.</p><button class="btn" type="submit">Approve connection</button> <button class="btn ghost" type="button" id="oauth-deny">Cancel</button><p id="oauth-message" role="status"></p></form>';
+    const send = async allow => {
+      const form = $('oauth-consent'); const selected = [...form.querySelectorAll('[name=scope]:checked')].map(e => e.value);
+      if (allow && (!selected.length || selected.some(s => s.startsWith('planner:') && s !== 'planner:read') && !selected.includes('planner:read'))) { $('oauth-message').textContent = 'Select read access before granting project changes.'; return; }
+      if (allow && selected.some(s => s.startsWith('planner:')) && !form.elements.case_id?.value) { $('oauth-message').textContent = 'Choose the client project.'; return; }
+      form.querySelectorAll('button').forEach(b => b.disabled = true);
+      const r = await api('/v1/mcp-oauth/consent/' + encodeURIComponent(id), { method: 'POST', body: { allow, case_id: form.elements.case_id?.value || null, scopes: selected } });
+      if (r.status === 200 && r.data.redirect) { location.assign(r.data.redirect); return; }
+      $('oauth-message').textContent = 'The connection could not be approved. Restart it in your agent.'; form.querySelectorAll('button').forEach(b => b.disabled = false);
+    };
+    $('oauth-consent').addEventListener('submit', e => { e.preventDefault(); send(true); });
+    $('oauth-deny').addEventListener('click', () => send(false));
+  }
+
   function parseHash() {
     const raw = location.hash.slice(1);
     if (/^search(\?|$)/.test(raw)) return { view: 'search', ...searchParams(raw) };
@@ -743,6 +768,7 @@
     // Deployment Planner (2 Dec 2026): #planner, #planner/<case>[/<tab>][?f=overdue|blocked], and the operator's release.
     if ((m = /^planner(?:\/(case_[A-Za-z0-9_-]{6,64})(?:\/([a-z]+))?)?(?:\?.*)?$/.exec(h))) return { view: 'planner', id: m[1] ?? null, tab: m[2] ?? null };
     if ((m = /^ops\/planner\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'opsPlanner', id: m[1] };
+    if ((m = /^oauth\/(moa_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'oauth', id: m[1] };
     if (h === 'keys') return { view: 'keys' };
     if (h === 'ops') return { view: 'ops' };
     if ((m = /^ops\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'ops', id: m[1] };
@@ -779,6 +805,7 @@
     else if (r.view === 'case') await showCase(r.id, r.update);
     else if (r.view === 'planner') await showPlanner(r);
     else if (r.view === 'opsPlanner') await showOpsPlanner(r.id);
+    else if (r.view === 'oauth') await showOAuth(r.id);
     else if (r.view === 'keys') await showKeys();
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
@@ -2648,7 +2675,7 @@
     const panel = $('db-panel');
     mark('planner');
     const t = claim('Deployment Planner');
-    if (!state.session) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p>Plan a robot deployment for your company in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a></p>'; return; }
+    if (!state.session) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p>Lead a robot deployment for your company or a client in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a></p>'; return; }
     if (!(await plModel())) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p class="db-empty">The Planner could not be loaded. Reload the page to try again.</p>'; return; }
     if (stale(t)) return;
     if (!r.id) return plShowList(t);
@@ -2667,16 +2694,17 @@
     loaded();
     const cases = r.status === 200 ? r.data.cases : [];
     const pl = { active: 'Planner open', pending: 'Diagnostic paid · Planner opens at delivery', none: 'Free workspace' };
+    const clientProjects = PL.model.agent_intake_enabled === true;
     $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>Start by describing the task and adding evidence about how it works today. When the plan is open, compare the cost of each option, assign preparation and decide what the pilot must prove. A subscription opens planning for your cases. A delivered Custom Report opens and populates the plan from the same case. <a href="https://whyhumanoid.com/deployment-planner/">How the Planner works and an example</a></p></div></div>` +
-      `<form id="pl-new" class="pl-add pl-new"><label><span class="lbl">Project name</span><input name="name" type="text" maxlength="200" required placeholder="For example: packing line, store-to-ward deliveries"></label><label><span class="lbl">Objective (optional)</span><input name="objective" type="text" maxlength="4000"></label><button class="btn" type="submit">Create a case</button></form>` +
-      (cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><h3><a href="#planner/${esc(c.id)}">${esc(c.name)}</a></h3>${c.objective ? `<p>${esc(c.objective)}</p>` : ''}<p class="pl-meta"><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${esc(pl[c.planner] || c.planner)}${c.archived ? ' · archived' : ''}</span></p>` +
+      `<form id="pl-new" class="pl-add pl-new"><label><span class="lbl">Project name</span><input name="name" type="text" maxlength="200" required placeholder="For example: packing line, store-to-ward deliveries"></label><label><span class="lbl">Objective (optional)</span><input name="objective" type="text" maxlength="4000"></label>${clientProjects ? `<label><span class="lbl">Deployment company or client (optional)</span><input name="client" type="text" maxlength="200"></label><label><span class="lbl">Planning role</span><select name="planning_role"><option value="company">Deployment company</option><option value="integrator">Integrator for a client</option><option value="consultant">Consultant</option><option value="other">Other project lead</option></select></label><label><span class="lbl">Your organisation (optional)</span><input name="planning_organisation" type="text" maxlength="200"></label>` : ''}<button class="btn" type="submit">Create a case</button></form>` +
+      (cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><h3><a href="#planner/${esc(c.id)}">${esc(c.name)}</a></h3>${c.client ? `<p class="lbl">Client: ${esc(c.client)}${c.planning_organisation ? ` · Led by ${esc(c.planning_organisation)}` : ''}</p>` : ''}${c.objective ? `<p>${esc(c.objective)}</p>` : ''}<p class="pl-meta"><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${esc(pl[c.planner] || c.planner)}${c.archived ? ' · archived' : ''}</span></p>` +
         `<p class="pl-figs">${c.planner === 'active' ? `<span>${c.overview.actions.open} open actions</span><span class="${c.overview.actions.overdue ? 'bad' : ''}">${c.overview.actions.overdue} overdue</span><span class="${c.overview.actions.blocked ? 'warn' : ''}">${c.overview.actions.blocked} blocked</span><span>${c.overview.next_milestone ? `Next milestone: ${esc(c.overview.next_milestone.title)}, ${esc(plFmtDate(c.overview.next_milestone.due_on))}` : 'No upcoming milestone'}</span>` : ''}<span>${c.overview.open_questions} open questions</span><span>${c.overview.requirement_unknowns} requirements with unknowns</span></p>` +
         (c.recent_changes.length ? `<p class="lbl">Last change ${when(c.recent_changes[0].at)}: ${esc(c.recent_changes[0].summary)}</p>` : '') + '</li>').join('')}</ul>` : '<p class="db-empty">No cases yet. Create one above: a name is enough to start.</p>');
     $('pl-new').addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = e.target;
       f.querySelector('button').disabled = true;
-      const c = await api('/v1/planner/cases', { method: 'POST', body: { name: f.elements.name.value, objective: f.elements.objective.value } });
+      const c = await api('/v1/planner/cases', { method: 'POST', body: { name: f.elements.name.value, objective: f.elements.objective.value, ...(clientProjects ? {context: { ...(f.elements.client.value.trim()?{company_name:f.elements.client.value.trim()}:{}), planning_role:f.elements.planning_role.value, ...(f.elements.planning_organisation.value.trim()?{planning_organisation:f.elements.planning_organisation.value.trim()}:{}) }} : {}) } });
       f.querySelector('button').disabled = false;
       if (c.status === 201) { location.hash = `#planner/${c.data.case.id}/context`; return; }
       notice(c.data.error === 'case_limit_reached' ? 'You have the maximum number of open cases. Archive one to create another.' : 'The case could not be created. Check the name and try again.', true);
@@ -2686,7 +2714,7 @@
     const v = PL.view, c = v.case, tab = PL.tab, id = PL.id, tok = viewToken;
     const open = v.planner.active;
     const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.filter(([k]) => (k !== 'evidence' || PL.model.operation_evidence_enabled) && (k !== 'physics' || PL.model.physical_simulation_enabled)).map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
-    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? (v.planner.source === 'internal' ? 'Planner open · internal access' : 'Planner open') : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}`;
+    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? (v.planner.source === 'internal' ? 'Planner open · internal access' : 'Planner open') : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p>${PL.model.agent_intake_enabled ? '<button class="btn ghost" type="button" id="pl-refresh-agent">Refresh saved project</button>' : ''}</div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
     const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${['evidence','physics'].includes(tab) ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
@@ -2716,7 +2744,16 @@
     // Reading and keyboard order are that same order; the assistant is the same element across redraws.
     phStop();
     $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${['evidence','physics'].includes(tab) ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
+    document.getElementById('pl-refresh-agent')?.addEventListener('click',async()=>{
+      const g=plGuard(id);
+      if(document.querySelector('#pl-media-form [name=media_file]')?.files.length){notice('Finish the selected upload before refreshing the project.',true);return;}
+      await plFlush();
+      if(!plActive(id))return;
+      if(plCase(id).failed.size){notice('Resolve the unsaved change before loading agent updates.',true);return;}
+      if((await plLoad(id,g)).applied){delete $('db-panel').dataset.where;await plRenderTab();}
+    });
     plWireTab(tab);
+    if(tab === 'context' && PL.model.agent_intake_enabled && PL.view.planner.active) plMediaMount(id);
     if (tab === 'evidence' && open) pvMount(id);
     if (tab === 'physics' && open && PL.model.physical_simulation_enabled) phMount(id);
     plAsstMount(id, tab, asstKeep);
@@ -2846,7 +2883,7 @@
     }
     const preview = q && ['draft', 'needs_information'].includes(q.status) ? `<details class="pl-preview"><summary>What will be sent (from this case)</summary>${form ? requestAnswers(form, d.derived) : ''}</details>` : q?.answers ? `<details class="pl-preview"><summary>What was submitted (revision ${q.revision})</summary>${form ? requestAnswers(form, q.answers) : ''}</details>` : '';
     const answers = q && !['draft', 'needs_information'].includes(q.status) ? q.answers || {} : d.derived || {};
-    const visuals = mediaLinks(answers.site_photos).length + mediaLinks(answers.site_videos).length;
+    const visuals = mediaLinks(answers.site_photos).length + mediaLinks(answers.site_videos).length + (answers.uploaded_media_manifest ? answers.uploaded_media_manifest.split('\n').filter(l=>l.startsWith('pm_')).length : 0);
     const brief = `<div class="notice"><b>Report audience</b> ${esc(answers.report_audience ? answerText((form?.fields || []).find((f) => f.id === 'report_audience') || {}, answers.report_audience) : 'Mixed audience')}. <b>Process evidence</b> ${visuals ? `${visuals} private visual reference${visuals === 1 ? '' : 's'}` : 'No photos or videos yet'}. <a href="${plUrl('context')}">Review audience, photos and videos</a>.</div>`;
     return `${agenteMethod('Your report applies the same AGENTE method to the evidence in this case.')}${steps}${brief}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${operationEvidence}${qs}`;
   }
@@ -2902,7 +2939,7 @@
   }
   function plExportHtml() {
     return `<h3>Export</h3><div class="row"><a class="btn ghost" href="${plUrl('print')}">Print view (save as PDF)</a><button class="btn ghost" type="button" data-dl="export/actions.csv">Actions and milestones (CSV)</button><button class="btn ghost" type="button" data-dl="export/requirements.csv">Requirements (CSV)</button><button class="btn ghost" type="button" data-dl="export.json">Whole plan (JSON)</button></div>` +
-      `<h3>Read access for your agents</h3><p>Choose one of your API keys to read this case through the HTTP API and the MCP tools <code>get_deployment_plan</code> and <code>get_deployment_plan_gaps</code>. A key without access to this case cannot see it; revoking applies at once.</p><div id="pl-grants" aria-live="polite"><p class="lbl">Loading…</p></div>`;
+      `<h3>Access for ChatGPT, Claude and your agents</h3><p>Choose one of your API keys to read this case through the HTTP API and the MCP tools <code>get_deployment_plan</code> and <code>get_deployment_plan_gaps</code>. A key without access to this case cannot see it; revoking applies at once.</p>${PL.model.agent_intake_enabled ? `<p>Optional permissions below let your agent prepare drafts, transfer files or request the report. They never authorise payment. <a href="https://whyhumanoid.com/agents/planner-intake.md" target="_blank" rel="noopener noreferrer">Agent setup and file transfer guide</a></p><p>Project: <a href="${plUrl('context')}">${esc(PL.view.case.name)}</a>. Share this project link with your agent after configuring its connection.</p>` : ''}<div id="pl-grants" aria-live="polite"><p class="lbl">Loading…</p></div>`;
   }
   async function plGrants(caseId) {
     const host = $('pl-grants');
@@ -2912,16 +2949,51 @@
     if (r.status !== 200) { host.innerHTML = '<p class="db-empty">Agent access could not be loaded.</p>'; return; }
     const { grants, keys } = r.data;
     const active = grants.filter((g) => g.active);
-    host.innerHTML = (active.length ? `<ul class="ord-list">${active.map((g) => `<li><code>${esc(g.key_id)}…</code> ${esc(g.label || '')} <span class="lbl">read access since ${when(g.created_at)}</span> <button type="button" class="btn ghost" data-revoke="${esc(g.id)}">Revoke</button></li>`).join('')}</ul>` : '<p>No agent has access to this case.</p>') +
-      (keys.length ? `<form id="pl-grant" class="row"><label>API key <select name="key">${keys.map((k) => `<option value="${esc(k.id)}">${esc(k.id)}… ${esc(k.label || '')}</option>`).join('')}</select></label><button class="btn" type="submit">Give read access to this case</button></form>` : '<p>You have no API keys. <a href="#keys">Create one in Agent access</a>, then come back.</p>');
+    host.innerHTML = (active.length ? `<ul class="ord-list">${active.map((g) => `<li><code>${esc(g.key_id)}…</code> ${esc(g.label || '')} <span class="lbl">${g.scopes?.length ? esc(g.scopes.join(', ')) : 'read access'} since ${when(g.created_at)}</span> <button type="button" class="btn ghost" data-revoke="${esc(g.id)}">Revoke</button></li>`).join('')}</ul>` : '<p>No agent has access to this case.</p>') +
+      (keys.length ? `<form id="pl-grant" class="row"><label>API key <select name="key">${keys.map((k) => `<option value="${esc(k.id)}">${esc(k.id)}… ${esc(k.label || '')}</option>`).join('')}</select></label>${PL.model.agent_intake_enabled ? '<label><input type="checkbox" name="write"> Allow draft edits</label><label><input type="checkbox" name="media"> Allow private photo/video uploads and downloads</label><label><input type="checkbox" name="request"> Allow report requests (no payment)</label>' : ''}<button class="btn" type="submit">${PL.model.agent_intake_enabled ? 'Save project access' : 'Give read access to this case'}</button></form>` : '<p>You have no API keys. <a href="#keys">Create one in Agent access</a>, then come back.</p>');
     host.querySelector('#pl-grant')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const g = await api(`/v1/planner/cases/${caseId}/grants`, { method: 'POST', body: { key_id: e.target.elements.key.value } });
+      const g = await api(`/v1/planner/cases/${caseId}/grants`, { method: 'POST', body: { key_id: e.target.elements.key.value, ...(PL.model.agent_intake_enabled?{write:e.target.elements.write.checked,media:e.target.elements.media.checked,request:e.target.elements.request.checked}:{}) } });
       if (g.status !== 201) notice('Access could not be given. Check that the key is still active.', true);
-      plGrants(caseId);
+      if(plActive(caseId)) plGrants(caseId);
     });
     host.querySelectorAll('[data-revoke]').forEach((b) => b.addEventListener('click', async () => { await api(`/v1/planner/cases/${caseId}/grants/${b.dataset.revoke}/revoke`, { method: 'POST', body: {} }); plGrants(caseId); }));
   }
+  function plMediaMount(caseId) {
+    const host = document.createElement('section'); host.className='panel'; host.id='pl-media-panel';
+    const media=PL.view.media||[],tasks=plItems('task');
+    host.innerHTML='<h3>Private photos and videos</h3><p>Attach original process material to this project. Uploading does not establish performance or physical feasibility. Up to 20 MiB per file, 12 files and 64 MiB per project.</p>'+ (media.length?'<ul class="ord-list">'+media.map(m=>`<li>${esc(m.filename)} · ${esc(m.mime)} · ${Math.ceil(m.bytes/1024)} KB <button type="button" class="btn ghost" data-media-download="${esc(m.id)}">Download</button><p class="lbl">${esc(m.source_note)}</p></li>`).join('')+'</ul>':'<p>No uploaded files.</p>')+
+      (tasks.length?`<form id="pl-media-form"><label>Task <select name="task">${tasks.map(t=>`<option value="${esc(t.id)}">${esc(t.data.title)}</option>`).join('')}</select></label><label>Photo or short video <input name="media_file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" required></label><label>What it shows, date and conditions <textarea name="source_note" maxlength="1000" required></textarea></label><label><input name="consent" type="checkbox" required> I am authorised to share this material for this project.</label><button type="submit" class="btn">Upload to this project</button><p id="pl-media-status" role="status" aria-live="polite"></p></form>`:'<p>Add a task before attaching its photos or videos.</p>')+
+      `<p>Your external agent can prepare this same project after you grant its key draft access in <a href="${plUrl('export')}">Export and agent access</a>. Share this project link and the context the agent needs. File transfers depend on your AI client; you can always upload here.</p>`;
+    document.querySelector('#q-form')?.after(host);
+    host.querySelectorAll('[data-media-download]').forEach(b=>b.onclick=()=>plDownload(`/v1/planner/cases/${caseId}/intake/media/${b.dataset.mediaDownload}`,media.find(m=>m.id===b.dataset.mediaDownload).filename));
+    host.querySelector('form')?.addEventListener('submit',async e=>{
+      e.preventDefault(); const f=e.target,file=f.elements.media_file.files[0],status=host.querySelector('#pl-media-status'),button=f.querySelector('button');
+      if(!f.reportValidity()||!file)return;
+      if(file.size>20*1024*1024){status.textContent='Choose a file up to 20 MiB, or a shorter clip.';return;}
+      button.disabled=true;const alive=()=>plActive(caseId)&&host.isConnected;
+      const call=async(path,body)=>{if(!alive())throw new Error('Upload paused. Reopen this project and choose the same file to retry.');const r=await api(`/v1/planner/cases/${caseId}/intake/media/${path}`,{method:'POST',body});if(r.status!==200){const messages={revision_conflict:'The project changed. Reload it before finishing the upload',media_quota_or_concurrent_upload:'Private upload capacity has been reached. Use an authorised evidence link instead',media_content_mismatch:'The file bytes do not match its format or fingerprint',planner_scope_required:'This connection does not have permission for this project',planner_entitlement_required:'An active Planner access is required'};throw new Error(messages[r.data.error]||'The file could not be uploaded. Check your connection and try again');}return r.data;};
+      try{
+        await plFlush(); const bytes=new Uint8Array(await file.arrayBuffer());
+        const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
+        const sha=hex(await crypto.subtle.digest('SHA-256',bytes));
+        const source=f.elements.source_note.value.trim(),task=f.elements.task.value;
+        const op=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sha+task+source+file.name)));
+        status.textContent='Preparing private upload…';
+        const m=await call('begin',{operation_id:op,filename:file.name,mime:file.type,bytes:bytes.length,sha256:sha,task_ref:task,source_note:source});
+        if(m.status!=='complete'){
+          for(let offset=0,seq=0;offset<bytes.length;offset+=m.chunk_bytes,seq++){
+            const chunk=bytes.subarray(offset,offset+m.chunk_bytes);let binary='';for(const b of chunk)binary+=String.fromCharCode(b);
+            status.textContent=`Uploading ${Math.round(offset/bytes.length*100)}%…`;
+            await call('chunk',{media_id:m.media_id,seq,data_base64:btoa(binary)});
+          }
+          await call('complete',{media_id:m.media_id,revision:PL.view.case.revision});
+        }
+        if(!alive())return; await plLoad(caseId);if(alive())await plRenderTab();
+      }catch(err){if(alive()){status.textContent=`File not attached: ${err.message}. Choosing the same file and task lets you retry safely.`;button.disabled=false;}}
+    });
+  }
+
   // Private downloads: fetched with the session, then saved; the file never has a public address.
   async function plDownload(path, name) {
     try {
@@ -3241,7 +3313,7 @@
   // Only local report routes are accepted, and the hint expires with the sign-in link.
   function rememberReportDestination() {
     try {
-      if (['reports', 'order', 'request', 'planner'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
+      if (['reports', 'order', 'request', 'planner', 'oauth'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
       else localStorage.removeItem('wh_report_login_return');
     } catch { /* sign-in still works when storage is unavailable */ }
   }
@@ -3249,7 +3321,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem('wh_report_login_return') || 'null');
       localStorage.removeItem('wh_report_login_return');
-      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?)$/.test(saved.hash)) return saved.hash;
+      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|oauth\/moa_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?)$/.test(saved.hash)) return saved.hash;
     } catch { /* ignore invalid or unavailable storage */ }
     return '';
   }

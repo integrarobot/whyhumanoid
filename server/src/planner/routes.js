@@ -21,6 +21,7 @@ export const PLANNER_ITEM_BYTES = 200_000;
 // The record model for the app's forms: kinds, fields, statuses and the economics core's field list.
 export function plannerModel(config = null) {
   return {
+    agent_intake_enabled: config?.plannerIntakeEnabled === true,
     operation_evidence_enabled: config?.plannerVisionEnabled === true,
     physical_simulation_enabled: config?.plannerVisionEnabled === true && config?.plannerPhysicsEnabled === true,
     phases: PHASES, owner_phases: OWNER_PHASES, characteristics: CHARACTERISTICS,
@@ -123,17 +124,17 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     // Agent access: read-only planner:read grants of this case to the owner's API keys (session only).
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/grants$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return privateJson(200, await listGrants(db, account, await findCase(db, m[1], account.accountId), now));
+      return privateJson(200, await listGrants(db, account, await findCase(db, m[1], account.accountId), config));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants$`), async (request, now, m) => {
       const account = await requireSession(request, now);
       const row = await findCase(db, m[1], account.accountId);
       await requirePlanner(db, row, now, config);
-      return privateJson(201, await createGrant(db, account, row, await readJson(request), now));
+      return privateJson(201, await createGrant(db, account, row, await readJson(request), now, config));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants/(pg_[A-Za-z0-9_-]{6,64})/revoke$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return privateJson(200, await revokeGrant(db, account, await findCase(db, m[1], account.accountId), m[2], now));
+      return privateJson(200, await revokeGrant(db, account, await findCase(db, m[1], account.accountId), m[2], now, config));
     }],
 
     // ---- Operator: the Planner side of a diagnostic order. Reading needs the operator passkey session; creating the

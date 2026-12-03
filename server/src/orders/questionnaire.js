@@ -171,6 +171,10 @@ const P = (id, label, section, hint, required = true) => ({ id, label, section, 
 const sharedSections = new Set(SHARED_FIELDS.map(f => f.id));
 const INTAKE_EXTRA = {
   'humanoid-adoption-assessment': [
+    P('uploaded_media_manifest', 'Private project attachments', 'Photos and video', 'Frozen references to uploaded project media; interpreted separately from measured evidence.', false),
+    { id: 'planning_role', label: 'Your role in this project', section: 'Project and client', kind: 'select', required: false, options: [['company','Deployment company'],['integrator','Integrator for a client'],['consultant','Consultant'],['other','Other project lead']] },
+    { id: 'planning_organisation', label: 'Your organisation (integrator or project lead)', section: 'Project and client', kind: 'text', required: false, hint: 'Company name above is the client where robots would be deployed. Keep each client in a separate project.' },
+    { id: 'project_lead', label: 'Project lead role or team', section: 'Project and client', kind: 'text', required: false },
     { id: 'report_audience', label: 'Who will use the report?', section: 'Report audience', kind: 'select', required: false,
       options: [['executive', 'CEO or business decision-maker'], ['technical', 'Engineering or operations specialist'], ['mixed', 'Mixed audience']],
       hint: 'Business readers get the decision, investment and impact up front. Technical readers get operating conditions, dependencies and tests up front.' },

@@ -40,7 +40,7 @@ test('the other forms, the services and the plan are byte-identical to main; the
   assert.deepEqual(field.options.map(([k]) => k), SECTORS);
   assert.deepEqual(COMPANY_SECTORS.map(([k]) => k), SECTORS);
   // Without the added intake fields, the served definition matches the original hash.
-  const added = new Set(['sector', 'report_audience', 'site_photos', 'site_videos', 'visual_evidence_notes']);
+  const added = new Set(['sector', 'report_audience', 'site_photos', 'site_videos', 'visual_evidence_notes','uploaded_media_manifest','planning_role','planning_organisation','project_lead']);
   assert.equal(sha(JSON.stringify({ ...served, fields: served.fields.filter((f) => !added.has(f.id)) })), MAIN_INTEGRATION_INTAKE);
   for (const service of ['component-manufacturing-study']) assert.equal(intakeQuestionnaireFor(service).fields.some((f) => f.id === 'sector'), false);
   // The Planner model offers it in the case context (the same definition).

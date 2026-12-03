@@ -27,6 +27,8 @@ import { MANUFACTURING_PATH, readPublicManufacturing } from './manufacturing/pub
 import { OfferInputError, COMPARE_SIZE, FIND_LIMIT, CHANGES_LIMIT, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
 import { MODALITIES, OFFER_STATUS, PARTY_ROLES } from './offers/contract.js';
 import { caseView, readableCase } from './planner/service.js';
+import { registerIntakeTools } from './planner/intake/mcp.js';
+import { plannerModel } from './planner/routes.js';
 import { agentPlan, planGaps } from './planner/export.js';
 
 // Published snapshots of the categories that are not database tables (free, public files of the site).
@@ -54,7 +56,7 @@ const text = (value) => ({ content: [{ type: 'text', text: JSON.stringify(value)
 export const MAX_TOOL_INPUT_ELEMENTS = 1500;
 export const MAX_REQUEST_BODY_BYTES = 64 * 1024;
 
-// Tool annotations (MCP spec; added 25 Nov 2026 for directory listings). Every tool only reads: it never writes, deletes or
+// Catalogue tool annotations (MCP spec; added 25 Nov 2026). Private Planner write tools use separate annotations. Each catalogue tool only reads: it never writes, deletes or
 // charges, and the same call returns the same answer for the same data and access. The world is closed: tools read
 // this catalogue's own database and its own published atlases (fixed paths on whyhumanoid.com), never an arbitrary
 // external source, so openWorldHint is false. The title is repeated in the annotations for clients that read it there.
@@ -62,13 +64,13 @@ export const READ_ONLY_ANNOTATIONS = Object.freeze({ readOnlyHint: true, destruc
 const readOnly = (title) => ({ title, annotations: { title, ...READ_ONLY_ANNOTATIONS } });
 
 // accessOfAccount: the central access decision (server/src/entitlements.js, accessOf) for the caller's account, or null.
-export async function handleMcp(request, { db, now, authed, accessOfAccount, plannerCases = async () => [], fetchPublic, config }) {
+export async function handleMcp(request, { db, now, authed, accessOfAccount, plannerCases = async () => [], fetchPublic, config, mailer, notify, plannerFileFetch }) {
   // A missing credential is a visitor (public values only); a wrong, revoked or expired one is refused.
   const hasCredential = request.headers.has('authorization');
   const account = hasCredential ? await authed(request, now) : null;
-  if (hasCredential && !account) throw new HttpError(401, 'authentication_required');
+  if ((hasCredential || new URL(request.url).pathname === '/mcp/planner') && !account) throw new HttpError(401, 'authentication_required');
   const access = account ? await accessOfAccount(account) : { active: false, source: 'none' };
-  const entitled = Boolean(access?.active);
+  const entitled = Boolean(access?.active && (!account?.oauthScopes || account.oauthScopes.includes('catalogue:read')));
   const scope = entitled ? 'full' : 'public';
   const fullReason = access?.source === 'internal' ? 'internal access' : 'active data subscription';
 
@@ -79,7 +81,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
         'Why Humanoid? research catalogue of humanoid robots, deployments, components, integrators, software, datasets, benchmarks, investment, other robots and reports. ' +
         `This connection reads ${entitled ? `the full catalogue (${fullReason})` : 'the public catalogue: free categories in full, Deployments and Components at their public fields'}. ` +
         'Records are claims as recorded from public sources. Humanoid row responses include attribute-scoped verification metadata and comparison caveats. Pending_Audit is not verified; never infer an entire robot is verified from one attribute. ' +
-        `Fair use: ${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay} a day per API key. Support: ${SUPPORT_EMAIL}.`,
+        `Explicitly granted private Planner tools may prepare drafts, transfer user-authorised project media and request report review within their stated scopes; they never authorise payment. Fair use: ${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay} a day per API key. Support: ${SUPPORT_EMAIL}.`,
       maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,
     },
   );
@@ -277,6 +279,8 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
       inputSchema: caseInput,
     }, async ({ case_id: id }) => { const v = await planCase(id); return v ? text(planGaps(v)) : { ...text({ error: 'case_not_found' }), isError: true }; });
   }
+
+  await registerIntakeTools(server,{db,config,account,now,cases:granted,model:()=>plannerModel(config),mailer,notify,plannerFileFetch});
 
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MAX_REQUEST_BODY_BYTES });
   await server.connect(transport);

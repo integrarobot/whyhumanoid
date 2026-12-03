@@ -22,7 +22,7 @@ function run(script, extra = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'planner-workflow-'));
   try {
     const r = spawnSync('bash', ['-eu', '-c', script], { cwd: dir, encoding: 'utf8', env: { ...process.env,
-      OPERATION: 'schema-0016', TARGET: 'test', SCOPE: 'all', DRY_RUN: 'true', PLANNER_PREVIEW: 'true', COMPONENT_IDS: '', BENCHMARK_IDS: '', ...extra } });
+      OPERATION: 'schema-0016', TARGET: 'test', SCOPE: 'all', DRY_RUN: 'true', PLANNER_PREVIEW: 'true', INTAKE_PREVIEW: 'false', COMPONENT_IDS: '', BENCHMARK_IDS: '', ...extra } });
     if (r.error) throw r.error;
     return { status: r.status, stdout: r.stdout, stderr: r.stderr,
       body: existsSync(join(dir, 'relations-body.json')) ? JSON.parse(readFileSync(join(dir, 'relations-body.json'))) : null };
@@ -57,4 +57,15 @@ test('ordinary production schema and workbook-import routing retain their origin
   assert.equal(run(route, ordinary).stdout, 'whyhumanoid-premium\nplanner-procurement\n');
   assert.equal(run(prepare, { ...ordinary, OPERATION: 'import' }).status, 0);
   assert.equal(run(route, { ...ordinary, OPERATION: 'import' }).stdout, 'whyhumanoid-premium\n\n');
+});
+
+
+test('intake preview permits only schema 0015 on its fixed TEST hostname and never an import or competing preview', () => {
+ const intake={OPERATION:'schema-0015',PLANNER_PREVIEW:'false',INTAKE_PREVIEW:'true'};
+ for(const dry of ['true','false'])assert.deepEqual(run(prepare,{...intake,DRY_RUN:dry}).body,{operation:'schema-0015',dry_run:dry==='true'});
+ assert.equal(run(route,intake).stdout,'planner-intake-561-whyhumanoid-premium-test\nplanner-agent-intake\n');
+ for(const extra of [{TARGET:'production'},{OPERATION:'schema-0016'},{OPERATION:'import'},{PLANNER_PREVIEW:'true'},{SCOPE:'deployments'},{COMPONENT_IDS:'CMP-X-001'}]){
+  const denied=run(prepare,{...intake,...extra});assert.notEqual(denied.status,0,JSON.stringify(extra));assert.equal(denied.body,null);
+ }
+ for(const extra of [{TARGET:'production'},{OPERATION:'schema-0016'},{OPERATION:'import'},{PLANNER_PREVIEW:'true'}])assert.notEqual(run(route,{...intake,...extra}).status,0);
 });

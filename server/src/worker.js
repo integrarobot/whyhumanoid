@@ -29,6 +29,7 @@ export function configFromEnv(env) {
       .filter(Boolean),
     premiumUrl: env.PREMIUM_URL ?? 'https://whyhumanoid.com/premium/',
     // The app address used in order emails and Checkout returns (the site's /app/).
+    mcpOAuthResource: env.MCP_OAUTH_RESOURCE || undefined,
     appUrl: env.APP_URL ?? 'https://whyhumanoid.com/app/',
     // Published site files read by the MCP atlas tool (public JSON only).
     siteOrigin: env.SITE_ORIGIN ?? 'https://whyhumanoid.com',
@@ -71,6 +72,7 @@ export function configFromEnv(env) {
     // Why Humanoid? Daily: service-wide daily cap of signup emails (default in server/src/newsletter/service.js). The
     // provider enforces the real sending quota; this cap only keeps margin for sign-in links.
     newsletterConfirmationDailyCap: /^\d{1,5}$/.test(String(env.NEWSLETTER_CONFIRMATION_DAILY_CAP ?? '')) ? Number(env.NEWSLETTER_CONFIRMATION_DAILY_CAP) : undefined,
+    plannerIntakeEnabled: env.PLANNER_AGENT_INTAKE_ENABLED === 'true',
     loginTtlSeconds: 900,
     sessionTtlSeconds: 30 * 24 * 3600,
   };

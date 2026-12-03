@@ -52,7 +52,7 @@ class Statement {
 
 export function createTestDb() {
   const sqlite = new DatabaseSync(':memory:');
-  for (const m of ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql', '0006_report_requests.sql', '0007_deployment_history.sql', '0008_operator_passkeys.sql', '0009_newsletter.sql', '0010_deployment_planner.sql', '0011_planner_assistant.sql', '0012_planner_vision.sql', '0013_community_access.sql', '0014_report_automation.sql']) sqlite.exec(readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8'));
+  for (const m of ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql', '0006_report_requests.sql', '0007_deployment_history.sql', '0008_operator_passkeys.sql', '0009_newsletter.sql', '0010_deployment_planner.sql', '0011_planner_assistant.sql', '0012_planner_vision.sql', '0013_community_access.sql', '0014_report_automation.sql', '0015_planner_agent_intake.sql']) sqlite.exec(readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8'));
   return {
     prepare: (sql) => new Statement(sqlite, sql),
     async batch(statements) {
@@ -230,10 +230,13 @@ export async function setup({
   // Background work (the Worker's ctx.waitUntil); absent, background jobs are awaited inline.
   waitUntil = null,
   // Planning assistant: settings (config.plannerAssistant) and the injected provider (a scripted mock; never OpenAI).
+  plannerIntakeEnabled = false,
+  mcpOAuthResource = undefined,
   plannerAssistant = undefined,
   plannerVisionEnabled = false,
   plannerPhysicsEnabled = false,
   assistantProvider = null,
+  plannerFileFetch = undefined,
   // Internal access (server/src/access/internal.js): exact synthetic addresses, as INTERNAL_ACCESS_EMAILS would give.
   internalAccessEmails = undefined,
 } = {}) {
@@ -292,6 +295,8 @@ export async function setup({
     adminToken,
     ...(newsletterLimits ? { newsletterLimits } : {}),
     ...(newsletterConfirmationDailyCap !== undefined ? { newsletterConfirmationDailyCap } : {}),
+    plannerIntakeEnabled,
+    mcpOAuthResource,
     ...(plannerAssistant ? { plannerAssistant } : {}),
     plannerVisionEnabled,
     plannerPhysicsEnabled,
@@ -299,7 +304,7 @@ export async function setup({
   };
   const publicFiles = new Map();
   const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200, headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));
-  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, newsletterProvider, waitUntil, assistantProvider });
+  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, newsletterProvider, waitUntil, assistantProvider, plannerFileFetch });
   // token: a Bearer credential, or an operator handle from operatorSignIn (its session cookie and the site Origin).
   const call = (method, path, { token, body, headers = {} } = {}) =>
     app(
