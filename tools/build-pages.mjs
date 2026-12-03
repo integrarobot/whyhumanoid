@@ -66,7 +66,7 @@ import { renderHumanoidExposure } from './humanoid-exposure-view.mjs';
 import { readFunding, fundingProblems } from './funding-tracker.mjs';
 import { renderFundingTracker } from './funding-tracker-view.mjs';
 import { readEtf, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
-import { renderEtfGroup, renderEtfHistory, renderEtfHoldings, renderEtfHoldings4, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
+import { etfPairSources, renderEtfGroup, renderEtfHistory, renderEtfHoldings, renderEtfHoldings4, renderEtfLandingSelector, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
 import { groupPath as etfGroupPath, groupsDirOf as etfGroupsDirOf, readGroups as readEtfGroups } from './etf-overlap-groups.mjs';
 import { HISTORY_PATH as ETF_HISTORY_PATH, cutPath as etfCutPath, liveProfileKeys, readHistory as readEtfHistory } from './etf-overlap-history.mjs';
 import { etf2Dir, etf2RepositoryProblems, isFixtureDir, readActiveEtf2 } from './etf-overlap-schema2.mjs';
@@ -791,6 +791,10 @@ if (ETF_GROUPS.length && !ETF4) throw new Error('ETF Holdings & Overlap: exact-d
 const etfHistory = (asOf, archive = null) => { const i = ETF_CUTS.findIndex((c) => c.as_of === asOf); return { cuts: ETF_CUTS, previous: i > 0 ? ETF_CUTS[i - 1].x : null, archive, groups: ETF_GROUPS }; };
 const etfArchivePaths = () => (ETF4 ? [ETF_ARCHIVE_PATH, ETF_HISTORY_PATH, ...ETF_CUTS.map((c) => etfCutPath(c.as_of)), ...ETF_GROUPS.map((g) => etfGroupPath(g.as_of, g.group_id))] : []);
 const etfArchive = () => ({ path: ETF_ARCHIVE_PATH, x: ETF });
+// Every verified source of every pair (two-fund archive, weekly cuts, exact-date groups), for the pair selectors: the
+// Investment page shows each pair from its newest verified date, and dated pages link a pair's other dates.
+const ETF_PAIRS = ETF4 ? etfPairSources({ archive: etfArchive(), cuts: ETF_CUTS, groups: ETF_GROUPS }) : null;
+const etfPathOfSource = (model) => (src) => (src.kind === 'archive' ? etfPathOf(model) : etfPathOf(model, src.x));
 const ETF_RENDERED = new Map();
 function etfSection(c) {
   const keys = (c.listings || []).map((l) => l.gf_symbol).filter(etfProfileKey);
@@ -802,27 +806,30 @@ function etfSection(c) {
 }
 function etfArchivePage(model) {
   const path = ETF_ARCHIVE_PATH;
-  return page({ title: `ETF Holdings & Overlap: ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close (archive) · Why Humanoid?`, description: `Archived two-fund comparison of ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close: weights, shared holdings and weighted overlap as published. Not live, and not a recommendation.`, path, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(false)}`, wide: true,
+  return page({ title: `ETF Holdings & Overlap: ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close (archive) · Why Humanoid?`, description: `Archived two-fund comparison of ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close: weights, shared holdings and weighted overlap as published. Not live, and not a recommendation.`, path, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(false)}${etfSelHead()}`, tail: etfTail(), wide: true,
     body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [null, `ETF overlap, ${longDate(ETF.as_of)}`]])}\n<article class="entity">\n<p class="key">Archived comparison, kept as published. The current comparison of four funds is in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>; the two are never combined.</p>\n${renderEtfOverlap(ETF, { pathOf: etfPathOf(model), archive: true })}\n</article>` });
 }
 function etfCutPage(model, cut) {
   const newest = cut.as_of === ETF_CUTS.at(-1).as_of;
-  return page({ title: `ETF Holdings & Overlap: KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close · Why Humanoid?`, description: `Dated four-fund comparison of KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close: fund weights by role, the six pair overlaps and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfCutPath(cut.as_of), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}`, wide: true,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `Four funds, ${longDate(cut.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap at the ${esc(longDate(cut.as_of))} close</h1>\n<p class="key">${newest ? 'The newest dated cut of the four funds, also shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.' : `A dated cut of the four funds, kept as published. The newest cut is shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.`} The data of this cut: <a href="${esc(`/${etf2Dir().replace(/\/+$/, '')}/${cut.as_of}.json`)}">JSON</a>.</p>\n${renderEtfOverlap4(cut.x, { pathOf: etfPathOf(model, cut.x), history: etfHistory(cut.as_of, etfArchive()), dated: true })}\n</article>` });
+  return page({ title: `ETF Holdings & Overlap: KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close · Why Humanoid?`, description: `Dated four-fund comparison of KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close: fund weights by role, the six pair overlaps and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfCutPath(cut.as_of), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `Four funds, ${longDate(cut.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap at the ${esc(longDate(cut.as_of))} close</h1>\n<p class="key">${newest ? 'The newest dated cut of the four funds, also shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.' : `A dated cut of the four funds, kept as published. The newest cut is shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.`} The data of this cut: <a href="${esc(`/${etf2Dir().replace(/\/+$/, '')}/${cut.as_of}.json`)}">JSON</a>.</p>\n${renderEtfOverlap4(cut.x, { pathOf: etfPathOf(model, cut.x), history: etfHistory(cut.as_of, etfArchive()), dated: true, pairs: ETF_PAIRS, dataPath: `/${cut.file}` })}\n</article>` });
 }
 function etfHistoryPage() {
-  return page({ title: `ETF Holdings & Overlap: dated history of KOID, BOTZ, ROBO and RBOT · Why Humanoid?`, description: `Every dated cut of the four-fund comparison of KOID, BOTZ, ROBO and RBOT, from ${longDate(ETF_CUTS[0].as_of)} to ${longDate(ETF_CUTS.at(-1).as_of)}: the six pair overlaps and the weight by role in each fund at each close. Not live, and not a recommendation.`, path: ETF_HISTORY_PATH, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}`, wide: true,
+  return page({ title: `ETF Holdings & Overlap: dated history of KOID, BOTZ, ROBO and RBOT · Why Humanoid?`, description: `Every dated cut of the four-fund comparison of KOID, BOTZ, ROBO and RBOT, from ${longDate(ETF_CUTS[0].as_of)} to ${longDate(ETF_CUTS.at(-1).as_of)}: the six pair overlaps and the weight by role in each fund at each close. Not live, and not a recommendation.`, path: ETF_HISTORY_PATH, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
     body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [null, 'ETF overlap history']])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: dated history</h1>\n${renderEtfHistory(ETF_CUTS, { archive: etfArchive(), dataPathOf: (c) => `/${c.file}`, groups: ETF_GROUPS, groupDataPathOf: (g) => `/${g.file}` })}\n</article>` });
 }
 function etfGroupPage(model, g) {
   const funds = g.funds.join(', ').replace(/, ([^,]+)$/, ' and $1');
-  return page({ title: `ETF Holdings & Overlap: ${funds}, holdings of ${longDate(g.as_of)} · Why Humanoid?`, description: `Exact-date comparison of ${funds} on the issuer-reported holdings date of ${longDate(g.as_of)}, the date every issuer's file states: fund weights by role, pair overlaps of the same listed share classes and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfGroupPath(g.as_of, g.group_id), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}`, wide: true,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `${funds}, ${longDate(g.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: ${esc(funds)}, holdings of ${esc(longDate(g.as_of))}</h1>\n${renderEtfGroup(g.x, { pathOf: etfPathOf(model, g.x), groups: ETF_GROUPS, dataPath: `/${g.file}` })}\n</article>` });
+  return page({ title: `ETF Holdings & Overlap: ${funds}, holdings of ${longDate(g.as_of)} · Why Humanoid?`, description: `Exact-date comparison of ${funds} on the issuer-reported holdings date of ${longDate(g.as_of)}, the date every issuer's file states: fund weights by role, pair overlaps of the same listed share classes and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfGroupPath(g.as_of, g.group_id), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `${funds}, ${longDate(g.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: ${esc(funds)}, holdings of ${esc(longDate(g.as_of))}</h1>\n${renderEtfGroup(g.x, { pathOf: etfPathOf(model, g.x), groups: ETF_GROUPS, dataPath: `/${g.file}`, pairs: ETF_PAIRS })}\n</article>` });
 }
 const etfPagesFor = (model) => new Map([[ETF_ARCHIVE_PATH, () => etfArchivePage(model)], [ETF_HISTORY_PATH, () => etfHistoryPage()], ...ETF_CUTS.map((c) => [etfCutPath(c.as_of), () => etfCutPage(model, c)]), ...ETF_GROUPS.map((g) => [etfGroupPath(g.as_of, g.group_id), () => etfGroupPage(model, g)])]);
 // x: a four-fund cut, whose profile links follow today's catalogue (etfLive); without it, the two-fund snapshot.
 const etfPathOf = (model, x = null) => { const m = new Map(model.companies.flatMap((co) => (co.listings || []).map((l) => [l.gf_symbol, co.path]))); const live = x ? etfLive(x) : null; return (k) => (live && !live.has(k) ? null : m.get(k) ?? null); };
 const etfHead = (four = Boolean(ETF4)) => `<link rel="stylesheet" href="/assets/etf-overlap.css?v=${assetVersion('assets/etf-overlap.css')}">\n${four ? `<link rel="stylesheet" href="/assets/etf-overlap-funds.css?v=${assetVersion('assets/etf-overlap-funds.css')}">\n` : ''}`;
+// The pair selector (assets/etf-selector.js): on every page that shows an ETF comparison.
+const etfSelHead = () => `<link rel="stylesheet" href="/assets/etf-selector.css?v=${assetVersion('assets/etf-selector.css')}">\n`;
+const etfTail = () => `\n<script src="/assets/etf-selector.js?v=${assetVersion('assets/etf-selector.js')}" defer></script>`;
 const fundingHead = () => `<link rel="stylesheet" href="/assets/funding-tracker.css?v=${assetVersion('assets/funding-tracker.css')}">\n`;
 const fundingTail = () => `\n<script src="/assets/funding-tracker.js?v=${assetVersion('assets/funding-tracker.js')}" defer></script>`;
 const investmentHead = () => `<link rel="stylesheet" href="/assets/investment.css?v=${assetVersion('assets/investment.css')}">\n`;
@@ -1227,12 +1234,12 @@ function investmentCategory(model) {
   const body = `${categoryHead(c, model)}
 ${renderThesisOffer()}
 ${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length, etf: true })}
-${ETF4 ? renderEtfOverlap4(ETF4.x, { pathOf: etfPathOf(model, ETF4.x), archive: etfArchive(), history: etfHistory(ETF4.x.as_of) }) : renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
+${ETF4 ? renderEtfOverlap4(ETF4.x, { pathOf: etfPathOf(model, ETF4.x), archive: etfArchive(), history: etfHistory(ETF4.x.as_of), selector: renderEtfLandingSelector(ETF_PAIRS, { pathOfSource: etfPathOfSource(model) }) }) : renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
 ${renderFundingTracker(FUNDING)}
 <section id="funding"><h2>Funding recorded for humanoid makers <span class="dim">(${funded.length} robots)</span></h2>${dirTable(funded.sort((a, b) => a.lab.localeCompare(b.lab)), [['Robot', (rb) => `<a href="${rb.path}">${esc(rb.name)}</a> <span class="dim">by ${esc(rb.lab)}</span>`], ['Valuation', (rb) => fundingValue(rb.record.Valuation)], ['Rounds', (rb) => text(rb.record.Rounds)], ['Investors', (rb) => text(rb.record.Investors)]])}
 <p class="key">From the free Humanoids catalogue, as recorded with its sources on each robot page.</p></section>
 <p class="meta">Snapshots: Stocks ${esc(String(model.previewSnapshot).slice(0, 10))}, Humanoids ${esc(model.snapshot)}.</p>`;
-  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `${investmentHead()}${etfHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}`, wide: true });
+  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `${investmentHead()}${etfHead()}${etfSelHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}${etfTail()}`, wide: true });
 }
 
 // Other Robots (Javier, 1 Dec 2026, phase 1): once the reviewed atlas is published (data/other-robots/atlas.json,

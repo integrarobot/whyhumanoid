@@ -48,6 +48,11 @@ export const EQUITY_TYPES = ['common', 'preferred', 'adr', 'gdr', 'other_equity'
 export const NON_EQUITY_TYPES = ['cash', 'fx', 'future', 'swap', 'warrant', 'money_market', 'collateral_margin', 'receivable_payable', 'other_non_equity'];
 export const FIGI_KINDS = ['share_class', 'composite'];
 export const HOLDINGS_FORMATS = ['csv', 'html', 'json'];
+// An exact-date group (schema 3) also takes an official Form N-PORT filing (xml); the weekly cross (schema 2) does not.
+export const HOLDINGS_FORMATS3 = [...HOLDINGS_FORMATS, 'xml'];
+// The precision of a fund whose source is a Form N-PORT filing: its finer filed weights are rounded once to u.
+export const NPORT_FORMAT = 'xml';
+export const NPORT_DECIMALS = 5;
 export const UNIT_DEFINITION = '0.00001 percentage point of net assets';
 export const TITLE = 'ETF Holdings & Overlap';
 // The categories of schema 1 (same ids and labels); the last two definitions name the wider set of non-equity lines.
@@ -92,11 +97,16 @@ export const FUND_REGISTRY = {
   BOTT: { name: 'Themes Humanoid Robotics ETF', issuer: 'Themes ETFs', listing: 'Nasdaq (US)', isin_fund: 'US8829278337' },
   ARKQ: { name: 'ARK Autonomous Technology & Robotics ETF', issuer: 'ARK Invest', listing: 'Cboe BZX (US)', isin_fund: 'US00214Q2030' },
   ROBT: { name: 'First Trust Nasdaq Artificial Intelligence and Robotics ETF', issuer: 'First Trust', listing: 'Nasdaq (US)', isin_fund: 'US33738R7200' },
+  // Added 3 Dec 2026 from the sources Codex reviewed: roundhillinvestments.com/etf/humn/; cboe.com listed products
+  // (WDRN) and wisdomtree.com/us/products/megatrends/wdrn; nasdaqtrader.com IBOT information circular (2023).
+  HUMN: { name: 'Roundhill Humanoid Robotics ETF', issuer: 'Roundhill Investments', listing: 'Cboe BZX (US)', isin_fund: 'US77926X6500' },
+  WDRN: { name: 'WisdomTree Physical AI, Humanoids, and Drones Fund', issuer: 'WisdomTree', listing: 'Cboe BZX (US)', isin_fund: 'US97717Y1881' },
+  IBOT: { name: 'VanEck Robotics ETF', issuer: 'VanEck', listing: 'Nasdaq (US)', isin_fund: 'US92189Y4026' },
 };
 export const REGISTRY_ORDER = Object.keys(FUND_REGISTRY);
 export const REGISTRY_FIELDS = ['name', 'issuer', 'listing', 'isin_fund'];
 export const GROUP_MIN = 2;
-// The upper size is the register itself: every reviewed fund at one close (today seven funds, 21 pairs).
+// The upper size is the register itself: every reviewed fund at one holdings date (today ten funds, 45 pairs).
 export const GROUP_MAX = REGISTRY_ORDER.length;
 // The id of a group: its tickers in register order, lower case, joined by hyphens (KOID, BOTZ, ROBO, ROBT → koid-botz-robo-robt).
 export const groupIdOf = (fs) => fs.map((f) => f.toLowerCase()).join('-');
@@ -122,6 +132,18 @@ export const METHOD3 = {
   basis: 'Percent of net assets as reported by each issuer for the same issuer-reported holdings date, never rescaled: equity weights are not renormalised to 100%.',
   precision: 'Weights keep the precision each issuer publishes, stated on each fund, and are converted exactly to units of 0.00001 percentage point before any calculation. Results are rounded to two decimals only for display. Where a fund publishes fewer than five decimals, each of its weights may be off by up to half of its last published decimal from issuer rounding (0.005 percentage point at two decimals), so a pair overlap carries a stated bound of half a step of the coarser of its two precisions per shared security.',
 };
+// The reviewed method of a group in which at least one fund's source is an official Form N-PORT filing
+// (holdings_format xml). Only basis, excluded and precision differ from METHOD3, each by an added statement; a group
+// without an xml fund keeps METHOD3 exactly, so every published snapshot keeps its bytes. methodOf3 is the only choice.
+export const METHOD3_XML = {
+  ...METHOD3,
+  basis: `${METHOD3.basis} Where a fund's source is a Form N-PORT filing, its totals cover the investment lines the filing reports, relative to net assets, without cash and other assets less liabilities, so they can sum to more or less than 100%.`,
+  excluded: `${METHOD3.excluded} Debt, derivative and money market lines of a Form N-PORT filing are likewise never matched and are shown as Cash & other lines.`,
+  precision: 'Weights keep the precision each issuer publishes, stated on each fund, and are converted exactly to units of 0.00001 percentage point before any calculation. A Form N-PORT filing reports finer percentages; each is rounded once to five decimals of one percentage point (half away from zero) and never renormalised, so it may differ from the filed value by up to 0.000005 percentage point, half of that unit. Results are rounded to two decimals only for display. Where a fund publishes fewer than five decimals, each of its weights may be off by up to half of its last published decimal from issuer rounding (0.005 percentage point at two decimals), so a pair overlap carries a stated bound of half a step of the coarser of its two precisions per shared security; the half-unit rounding of Form N-PORT weights is stated here and not added to that bound.',
+};
+export const hasNport = (funds) => Object.values(funds ?? {}).some((fd) => fd?.holdings_format === NPORT_FORMAT);
+// The method a group must carry: METHOD3_XML when any of its funds has holdings_format xml, else METHOD3.
+export const methodOf3 = (funds) => (hasNport(funds) ? METHOD3_XML : METHOD3);
 export const INDEX_FIELDS = ['schema_version', 'snapshots'];
 export const INDEX_ENTRY = ['as_of', 'file', 'sha256'];
 
@@ -141,6 +163,24 @@ export function parsePct(s) {
   return m[1] && u !== 0 ? -u : u;
 }
 export const decimalsOf = (s) => (DECIMAL.exec(s)?.[3] ?? '').length;
+// A percentage filed on Form N-PORT (an xs:decimal string with any number of decimals, no exponent) as u, rounded once
+// to five decimals of one percentage point, half away from zero ("1.234565" → 123457 u; "-0.000005" → -1 u). A string
+// with five decimals or fewer is converted exactly, as parsePct does.
+export function parseFiledPct(s) {
+  if (typeof s !== 'string') throw new Error(`weight ${JSON.stringify(s)} is not a decimal string`);
+  const m = DECIMAL.exec(s);
+  if (!m) throw new Error(`weight "${s}" is not a plain decimal (digits, an optional minus sign and point)`);
+  const frac = m[3] ?? '';
+  if (frac.length <= 5) return parsePct(s);
+  if (m[2].length > 1 && m[2][0] === '0') throw new Error(`weight "${s}" has a leading zero`);
+  const kept = BigInt(m[2]) * BigInt(U_PER_PP) + BigInt(frac.slice(0, 5));
+  const rest = frac.slice(5);
+  const up = rest[0] >= '5';
+  const u = kept + (up ? 1n : 0n);
+  if (u > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error(`weight "${s}" is out of range`);
+  const n = Number(u);
+  return m[1] && n !== 0 ? -n : n;
+}
 // The u that one step of a fund's published precision represents (2 decimals → 1000 u).
 export const stepU = (decimals) => 10 ** (5 - decimals);
 // The issuer rounding bound per position for a pair: half a step of the coarser of the two precisions; 0 when both
@@ -236,7 +276,7 @@ function crossProblems(x, { deskKeys = null, isinOf = () => null } = {}, S) {
   const known = (key, where) => { if (deskKeys && !deskKeys.has(key)) p.push(`${where}: ${key} is not a security of data/investment/desk.json`); };
 
   p.push(...fieldProblems(x.method, METHOD_FIELDS, 'method'));
-  for (const k of METHOD_FIELDS) if (isObj(x.method) && x.method[k] !== S.method[k]) p.push(`method.${k} must be the reviewed text of tools/etf-overlap-schema2.mjs`);
+  for (const k of METHOD_FIELDS) if (isObj(x.method) && x.method[k] !== S.method[k]) p.push(`method.${k} must be the reviewed text of tools/etf-overlap-schema2.mjs${S.version === 3 ? ` (${S.method === METHOD3_XML ? 'METHOD3_XML: a fund has holdings_format xml' : 'METHOD3: no fund has holdings_format xml'})` : ''}`);
   const cats = Array.isArray(x.categories) ? x.categories : [];
   if (!Array.isArray(x.categories)) p.push('categories must be a list');
   cats.forEach((c, i) => p.push(...fieldProblems(c, ['id', 'label', 'definition'], `category ${i + 1}`)));
@@ -328,7 +368,9 @@ function crossProblems(x, { deskKeys = null, isinOf = () => null } = {}, S) {
     if (!isDateTime(fd.holdings_retrieved_at)) p.push(`${f}: holdings_retrieved_at must be a UTC date and time (YYYY-MM-DDTHH:MM[:SS]Z)`);
     else if (isDate(x.as_of) && fd.holdings_retrieved_at.slice(0, 10) < x.as_of) p.push(`${f}: holdings retrieved before the ${x.as_of} close`);
     if (!/^[a-f0-9]{64}$/.test(fd.holdings_sha256 ?? '')) p.push(`${f}: holdings_sha256 must be a SHA-256 in lower-case hex`);
-    if (!HOLDINGS_FORMATS.includes(fd.holdings_format)) p.push(`${f}: holdings_format must be one of ${HOLDINGS_FORMATS.join(', ')}`);
+    const formats = S.formats ?? HOLDINGS_FORMATS;
+    if (!formats.includes(fd.holdings_format)) p.push(`${f}: holdings_format must be one of ${formats.join(', ')}`);
+    else if (fd.holdings_format === NPORT_FORMAT && fd.published_decimals !== NPORT_DECIMALS) p.push(`${f}: a Form N-PORT source (xml) is published at ${NPORT_DECIMALS} decimals, its weights rounded once to 0.00001 percentage point`);
     p.push(...S.identity(f, fd, x));
     if (!Number.isInteger(fd.published_decimals) || fd.published_decimals < 0 || fd.published_decimals > 5) p.push(`${f}: published_decimals must be an integer from 0 to 5`);
     const s = fd.stats;
@@ -510,7 +552,7 @@ export function etf3Problems(x, opts = {}) {
     if (!text(fd.holdings_date_locator)) q.push(`${f}: holdings_date_locator required (where the issuer's file states its date)`);
     return q;
   };
-  return [...p, ...crossProblems(x, opts, { version: 3, funds: fs, top: TOP3, fund: FUND3, method: METHOD3, identity })];
+  return [...p, ...crossProblems(x, opts, { version: 3, funds: fs, top: TOP3, fund: FUND3, method: methodOf3(x.funds), formats: HOLDINGS_FORMATS3, identity })];
 }
 
 // The checks a published snapshot must pass, against the Investment snapshot of this checkout. Fixture directories are
