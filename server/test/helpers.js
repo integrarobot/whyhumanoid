@@ -233,6 +233,7 @@ export async function setup({
   plannerAssistant = undefined,
   plannerVisionEnabled = false,
   plannerProcurementEnabled = false,
+  plannerPhysicsEnabled = false,
   assistantProvider = null,
   // Internal access (server/src/access/internal.js): exact synthetic addresses, as INTERNAL_ACCESS_EMAILS would give.
   internalAccessEmails = undefined,
@@ -295,6 +296,7 @@ export async function setup({
     ...(plannerAssistant ? { plannerAssistant } : {}),
     plannerVisionEnabled,
     plannerProcurementEnabled,
+    plannerPhysicsEnabled,
     ...(internalAccessEmails ? { internalAccessEmails } : {}),
   };
   const publicFiles = new Map();

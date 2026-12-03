@@ -24,6 +24,7 @@ export function plannerModel(config = null) {
     operation_evidence_enabled: config?.plannerVisionEnabled === true,
     procurement_enabled: config?.plannerProcurementEnabled === true,
     procurement_model: COLLECTIONS,
+    physical_simulation_enabled: config?.plannerVisionEnabled === true && config?.plannerPhysicsEnabled === true,
     phases: PHASES, owner_phases: OWNER_PHASES, characteristics: CHARACTERISTICS,
     kinds: Object.fromEntries(Object.entries(KINDS).map(([id, k]) => [id, { label: k.label, free: Boolean(k.free), single: Boolean(k.single), dated: Boolean(k.dated), statuses: k.statusOptions, default_status: k.defaultStatus, fields: k.fields }])),
     context_fields: CONTEXT_FIELDS,

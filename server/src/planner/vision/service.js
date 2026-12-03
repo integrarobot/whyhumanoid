@@ -2,10 +2,15 @@ import { HttpError } from '../../http.js';
 import { newId } from '../../crypto.js';
 import { commit } from '../service.js';
 import { validateMedia, validateObservation, capacityScenario, VISION_LIMITS as L } from './model.js';
+import { isPhysics, physicsSnapshot, stable } from '../physics/model.js';
+import { PHYSICS_CATALOGUE } from '../physics/catalogue.js';
 
 export async function evidenceRecords(db, caseId) {
   const records = (await db.prepare('SELECT * FROM planner_vision_records WHERE case_id = ? AND deleted_at IS NULL ORDER BY created_at, id').bind(caseId).all()).results.map(r => ({ id: r.id, kind: r.kind, data: JSON.parse(r.data_json), created_at: r.created_at, updated_at: r.updated_at }));
+  const physical = records.some(r=>isPhysics(r.data));
+  const items = physical ? (await db.prepare("SELECT id, kind, status, data_json FROM planner_items WHERE case_id = ? AND kind IN ('task','option') AND deleted_at IS NULL ORDER BY id").bind(caseId).all()).results.map(r=>({id:r.id,kind:r.kind,status:r.status,data:JSON.parse(r.data_json)})) : [];
   for(const record of records.filter(r=>r.kind==='scenario')){
+    if(isPhysics(record.data)){record.source_changed=stable(physicsSnapshot(records,items,record.data.inputs))!==stable(record.data.source_snapshot);record.runtime_changed=record.data.runtime_revision!==PHYSICS_CATALOGUE.runtime_revision;continue;}
     const intervals=records.filter(r=>r.kind==='observation'&&r.data.media_ref===record.data.inputs.media_ref&&r.data.type==='cycle'&&r.data.status==='reviewed'&&r.data.basis==='manual_observation').sort((a,b)=>a.data.start_s-b.data.start_s).map(r=>({id:r.id,start_s:r.data.start_s,end_s:r.data.end_s,review_note:r.data.review_note}));
     record.source_changed=JSON.stringify(intervals)!==JSON.stringify(record.data.sample?.reviewed_intervals??[]);
   }
