@@ -5,7 +5,7 @@ import { makeReportLayout } from './report-pdf-layout.js';
 import { translateReport } from './report-labels-es.js';
 
 // Generated drafts must be regenerated when the layout changes. Issued releases retain their stored file.
-const REPORT_LAYOUT_VERSION = 4;
+const REPORT_LAYOUT_VERSION = 5;
 
 export async function agenteReportName(scopeJson, contentJson) {
   const digest = await sha256Hex(JSON.stringify([REPORT_LAYOUT_VERSION, scopeJson, contentJson]));

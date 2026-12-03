@@ -232,6 +232,7 @@ export async function setup({
   // Planning assistant: settings (config.plannerAssistant) and the injected provider (a scripted mock; never OpenAI).
   plannerAssistant = undefined,
   plannerVisionEnabled = false,
+  plannerPhysicsEnabled = false,
   assistantProvider = null,
   // Internal access (server/src/access/internal.js): exact synthetic addresses, as INTERNAL_ACCESS_EMAILS would give.
   internalAccessEmails = undefined,
@@ -293,6 +294,7 @@ export async function setup({
     ...(newsletterConfirmationDailyCap !== undefined ? { newsletterConfirmationDailyCap } : {}),
     ...(plannerAssistant ? { plannerAssistant } : {}),
     plannerVisionEnabled,
+    plannerPhysicsEnabled,
     ...(internalAccessEmails ? { internalAccessEmails } : {}),
   };
   const publicFiles = new Map();

@@ -1435,11 +1435,12 @@
   const plCase = (id) => { if (!PLC.has(id)) PLC.set(id, { queue: Promise.resolve(), revision: null, conflict: false, failed: new Map(), pending: 0, seq: 0 }); return PLC.get(id); };
   const plActive = (id) => PL.id === id && PL.view?.case?.id === id;
   const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed.size > 0);
-  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['evidence', 'Operation evidence'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
-  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export', 'evidence']);
+  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['evidence', 'Operation evidence'], ['physics', 'Physical simulation'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
+  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export', 'evidence', 'physics']);
   // Section icons (outline, decorative: the text label always shows).
   const plIco = (d) => `<svg class="pl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
   const PL_ICONS = {
+    physics: plIco('<path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>'),
     evidence: plIco('<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>'),
     overview: plIco('<path d="M3 14a9 9 0 0 1 18 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.5"/><path d="M5 19h14"/>'),
     context: plIco('<path d="M4 21V7l6-3v17"/><path d="M10 9h10v12"/><path d="M3 21h18"/><path d="M7 10v.01M7 14v.01M14 13h2M14 17h2"/>'),
@@ -1455,6 +1456,7 @@
   // What each section is for, what to enter or manage there and how it feeds the next step: a short paragraph and two or
   // three concrete prompts. Shown above the section's own controls; the controls carry no second introduction.
   const PL_GUIDE = {
+    physics: { lead: 'Compare physical configurations against reviewed video evidence, then identify what a real pilot must prove. Inputs, source model, controller and numerical outcomes keep their provenance.', prompts: ['Record measurements and assumptions separately.', 'Inspect scene differences, contacts, instability and failed runs.', 'Use the results to prepare a pilot, with hardware acceptance still to agree.'] },
     evidence: { lead: 'Build your plan from the real operation. Connect images and video to a task, review time-linked observations, and compare explicit capacity assumptions before designing a physical pilot.', prompts: ['Record normal work and exceptions across representative conditions.', 'Keep observations, AI interpretations and robot assumptions separate.', 'Video does not establish mass, force, safety compliance or robot feasibility.'] },
     overview: { lead: 'The project at a glance: its name, objective and phase, how the actions are progressing, what is overdue or blocked, and what changed last. Keep the objective to one sentence your team would agree with; every other section serves it.', prompts: ['Name the project after the work, not the technology.', 'Change the phase yourself when the project moves on, for example from planning to pilot.', 'Check the overdue and blocked figures before each team meeting.'] },
     context: { lead: 'How and where the work happens today: the company, the site, the people involved and the machines, software and automation already in use (including none). The Robot integration diagnostic reads this section first, so a clear context saves a round of questions.', prompts: ['Give estimates, ranges or “Unknown” rather than leaving a field empty; English or Spanish are both fine.', 'Use job roles rather than names, and leave out personal data and other companies\' confidential information.', 'Say what must not change, such as a machine, a layout or a working rule.'] },
@@ -2199,7 +2201,7 @@
   const PA = { node: null, caseId: null, who: null, gen: 0, ctrl: null, busy: false, open: false, consented: false, status: null, statusFor: null, statusLoading: null, threads: new Map(), answers: new Map(), tab: null, recordId: '', pending: null };
   const PA_CHIPS = { overview: ['missing', 'options'], context: ['missing'], tasks: ['describe_task', 'missing', 'options'], requirements: ['missing', 'options'], diagnostic: ['missing'], plan: ['missing', 'options'], options: ['options', 'missing'], pilot: ['pilot_criteria', 'missing'], history: ['missing'], export: ['missing'] };
   const PA_CHIP_TEXT = { missing: 'What is missing here?', describe_task: 'Help me describe this task', options: 'Which options should I investigate?', pilot_criteria: 'Help me define pilot acceptance criteria' };
-  const PA_KINDS = { tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'] };
+  const PA_KINDS = { physics: ['assumption','question','pilot'], tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'] };
   const PA_BASIS = { operation_observation: 'Operation observation recorded by your team', ai_interpretation: 'AI interpretation of selected frames', case_fact: 'From your case', catalogue_record: 'Catalogue record (claim as recorded)', provider_claim: 'Provider claim', scenario: 'Scenario', assumption: 'Assumption', general_advice: 'General advice', unknown: 'Unknown basis' };
   const PA_DISCLOSURE = 'Your question, the relevant information of this case (context, records and the section you are in) and any unsaved change you include are sent to OpenAI to prepare the answer. Nothing is sent until you press Ask. Answers are drafts to check, not a professional review, and they change nothing in your plan.';
   const paKey = (caseId) => `${state.me?.email || ''}|${caseId}`;
@@ -2485,9 +2487,34 @@
     plEdit(item.kind || p.kind, item.id, document.querySelector(`[data-edit="${item.id}"]`), caseId);
   }
 
+  // Physical comparison owns one disposable worker at a time; late responses never cross case boundaries.
+  let PH = null;
+  function phStop() { PH?.dispose?.(); PH = null; }
+  async function phMount(caseId) {
+    phStop(); const host = $('ph'), current = PH = { dispose: null };
+    const alive = () => PH === current && host?.isConnected && plActive(caseId);
+    try {
+      const module = await import('/simulators/assets/planner-physics-ui.js?v=1');
+      if (!alive()) return;
+      const handle = await module.mountPlannerPhysics(host, { alive, view: () => PL.view,
+        request: async (path, body, write) => {
+          await plFlush(); if (!alive()) return {status:499,data:{error:'view_changed'}};
+          const response = write ? await plSend(caseId,'/vision/physics'+path,body) : await api(`/v1/planner/cases/${caseId}/vision/physics${path}`,body ? {method:'POST',body:{...body,revision:plCase(caseId).revision}} : {});
+          if (!alive()) return {status:499,data:{error:'view_changed'}};
+          if (write && response.data.record) {
+            const fresh = await api(`/v1/planner/cases/${caseId}/vision`);
+            if (alive() && fresh.status===200) PL.view.operation_evidence=fresh.data.records;
+          }
+          return response;
+        }
+      });
+      if (!alive()) handle.dispose(); else current.dispose=handle.dispose;
+    } catch (error) { if (alive()) host.textContent='Physical comparison could not be loaded. '+error.message; }
+  }
+
   // Operation evidence: local media, explicit frame sharing, reviewed observations and capacity scenarios.
   let PV = null;
-  function pvStop() { if (PV) { PV.ctrl?.abort(); if (PV.url) URL.revokeObjectURL(PV.url); PV = null; } }
+  function pvStop() { phStop(); if (PV) { PV.ctrl?.abort(); if (PV.url) URL.revokeObjectURL(PV.url); PV = null; } }
   function pvHtml() {
     return `<section id="pv" class="panel"><h3>Observe the real operation</h3><p>1. Connect a source to a task. 2. Capture and review evidence. 3. Test capacity assumptions.</p><p class="rel-note">The original stays on your device. Source metadata and observations are saved privately. Only the frames you choose are sent to OpenAI when you explicitly request analysis. Reopen the original file to review it later.</p><div id="pv-live" role="status" aria-live="polite">Loading evidence…</div><div id="pv-work" hidden></div></section>`;
   }
@@ -2532,7 +2559,7 @@
     function source(){if(!s.media){say('Register or select a source first.');return null;}return s.media;}
     function drawRecords(){
       drawSources();
-      $v('pv-snapshots').innerHTML='<h4>Saved capacity scenarios</h4>'+s.records.filter(r=>r.kind==='scenario').map(r=>`<details class="panel"><summary>Scenario snapshot · ${esc(r.data.computed_at || '')} · ${esc(human(r.data.status))}${r.source_changed ? ' · source review changed: recalculate' : ''}</summary><p>${esc(r.data.inputs.assumptions)}</p><p>${r.data.sample?.n || 0} cycle(s) in this dated sample. ${esc(r.data.limitations)}</p></details>`).join('');
+      $v('pv-snapshots').innerHTML='<h4>Saved capacity scenarios</h4>'+s.records.filter(r=>r.kind==='scenario' && r.data.schema!=='whyhumanoid.physical-comparison/1').map(r=>`<details class="panel"><summary>Scenario snapshot · ${esc(r.data.computed_at || '')} · ${esc(human(r.data.status))}${r.source_changed ? ' · source review changed: recalculate' : ''}</summary><p>${esc(r.data.inputs.assumptions)}</p><p>${r.data.sample?.n || 0} cycle(s) in this dated sample. ${esc(r.data.limitations)}</p></details>`).join('');
       const list=s.records.filter(r=>r.kind==='observation' && (!s.media || r.data.media_ref===s.media.id));
       $v('pv-records').innerHTML='<h4>Saved observations</h4>'+(list.length?list.map(r=>`<article class="panel"><h5>${esc(r.data.title)}</h5><p>${esc(r.data.statement)}</p><p class="lbl">${esc(r.data.basis === 'ai_interpretation' ? 'AI interpretation' : 'Manual observation')} · ${esc(human(r.data.status))} · ${r.data.start_s.toFixed(2)}–${r.data.end_s.toFixed(2)} s${r.data.model?' · '+esc(r.data.model):''}</p><p>${esc(r.data.limitations)}</p>${r.data.review_note?`<p>Review: ${esc(r.data.review_note)}</p>`:''}<button type="button" class="btn ghost" data-pv-seek="${r.data.start_s}">Go to source time</button><label>Review note<textarea maxlength="2000" data-pv-note="${esc(r.id)}"></textarea></label><div class="row"><button type="button" class="btn ghost" data-pv-review="${esc(r.id)}" data-status="reviewed">Mark reviewed</button><button type="button" class="btn ghost" data-pv-review="${esc(r.id)}" data-status="rejected">Reject</button></div></article>`).join(''):'<p>No observations saved for this source.</p>');
     }
@@ -2657,15 +2684,16 @@
   async function plRenderTab() {
     const v = PL.view, c = v.case, tab = PL.tab, id = PL.id, tok = viewToken;
     const open = v.planner.active;
-    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.filter(([k]) => k !== 'evidence' || PL.model.operation_evidence_enabled).map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
+    const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.filter(([k]) => (k !== 'evidence' || PL.model.operation_evidence_enabled) && (k !== 'physics' || PL.model.physical_simulation_enabled)).map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
     const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? (v.planner.source === 'internal' ? 'Planner open · internal access' : 'Planner open') : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
-    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${tab === 'evidence' ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
+    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${['evidence','physics'].includes(tab) ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
     if (PL_ENTITLED.has(tab) && !open) body = plLocked(tab);
     else if (tab === 'evidence') body = pvHtml();
+    else if (tab === 'physics') body = '<section id="ph" class="panel"><p>Preparing the physical comparison…</p></section>';
     else if (tab === 'context') body = plContextHtml();
     else if (tab === 'tasks') body = `${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
     else if (tab === 'requirements') body = `${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
@@ -2685,9 +2713,11 @@
     // The assistant sits in the guidance, right after the section's lead and before its checklist, the example and the
     // controls: compact and closed until opened, so help is found on the first screen of the step, even on a phone.
     // Reading and keyboard order are that same order; the assistant is the same element across redraws.
-    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${tab === 'evidence' ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
+    phStop();
+    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${['evidence','physics'].includes(tab) ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     plWireTab(tab);
     if (tab === 'evidence' && open) pvMount(id);
+    if (tab === 'physics' && open && PL.model.physical_simulation_enabled) phMount(id);
     plAsstMount(id, tab, asstKeep);
     plRestore(typing);
     plShowFailed(PL.id);
