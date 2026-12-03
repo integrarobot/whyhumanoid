@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-02T14:42:29.665Z",
+ "snapshot": "2026-12-03T08:27:07Z",
  "totals": {
-  "records": 232,
-  "deployments": 140,
-  "organisations": 93
+  "records": 233,
+  "deployments": 141,
+  "organisations": 94
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 16,
-   "pilot": 108,
+   "pilot": 109,
    "ann": 46,
    "unc": 62
   },
@@ -85,7 +85,7 @@
    },
    {
     "key": "other",
-    "records": 17
+    "records": 18
    }
   ],
   "by_country": [
@@ -135,7 +135,7 @@
    },
    {
     "key": "other",
-    "records": 40
+    "records": 41
    }
   ],
   "by_year": [
@@ -161,7 +161,7 @@
    },
    {
     "key": "other",
-    "records": 13
+    "records": 14
    }
   ]
  },
@@ -1054,6 +1054,36 @@
     2026,
     2026
    ]
+  },
+  {
+   "stage": "pilot",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_dester",
+    "name": "deSter"
+   },
+   "maker": {
+    "company": "mfr_agibot",
+    "name": "AgiBot"
+   },
+   "robot_recorded": "AGIBOT G2",
+   "robot": 146,
+   "level": "model",
+   "sector": "foodservice_packaging_manufacturing",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": null
   },
   {
    "stage": "pilot",
@@ -4890,7 +4920,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 16
+    "maker": 17
    },
    "countries": [],
    "robots": [
@@ -4905,10 +4935,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 16,
+    "records": 17,
     "status": {
      "op": 0,
-     "pilot": 4,
+     "pilot": 5,
      "ann": 2,
      "unc": 10
     },
@@ -4916,6 +4946,7 @@
      "automotive_components",
      "consumer_electronics_manufacturing",
      "electronics_manufacturing",
+     "foodservice_packaging_manufacturing",
      "multiple",
      "retail",
      "semiconductors"
@@ -4999,6 +5030,21 @@
        2025,
        2025
       ],
+      "records": 1
+     },
+     {
+      "name": "deSter",
+      "company": "org_dester",
+      "robot_recorded": "AGIBOT G2",
+      "robot": 146,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": null,
       "records": 1
      },
      {
@@ -18137,6 +18183,65 @@
     "source_url": "https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live",
     "publication_date": "2026-11-25"
    }
+  },
+  {
+   "id": "org_dester",
+   "slug": "dester",
+   "name": "deSter",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Belgium"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_dester"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "foodservice_packaging_manufacturing"
+    ],
+    "site_countries": [],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "AgiBot",
+      "company": "mfr_agibot",
+      "robot_recorded": "AGIBOT G2",
+      "robot": 146,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "deSter",
+    "robot_recorded": "AGIBOT G2",
+    "country": null,
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Motion1",
+    "source_url": "https://be.linkedin.com/company/motion-1-robotics",
+    "publication_date": null
+   }
   }
  ],
  "robots": {
@@ -20047,15 +20152,16 @@
    }
   },
   "146": {
-   "records": 9,
+   "records": 10,
    "status": {
     "op": 0,
-    "pilot": 1,
+    "pilot": 2,
     "ann": 0,
     "unc": 8
    },
    "sectors": [
     "consumer_electronics_manufacturing",
+    "foodservice_packaging_manufacturing",
     "retail"
    ],
    "site_countries": [
@@ -20083,6 +20189,21 @@
       2026
      ],
      "records": 8
+    },
+    {
+     "name": "deSter",
+     "company": "org_dester",
+     "robot_recorded": "AGIBOT G2",
+     "robot": 146,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": null,
+     "records": 1
     },
     {
      "name": "Not disclosed (Xuhui convenience store operator)",

@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261203-0939-planner-sector-automatico",
+  "tarea": "Hacer que el ejemplo ficticio del Deployment Planner siga automáticamente el sector de empresa declarado en el diagnóstico, con anulación manual",
+  "origen": "Javier, petición del 2026-12-03 transmitida por Codex",
+  "fecha": "2026-12-03T09:39:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión, despliegue de Workers y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "Campo opcional «Company sector» solo en el intake del Robot integration diagnostic (humanoid-adoption-assessment), tras la actividad, en «Company and decision», con diez valores: general_services, manufacturing, logistics_warehousing, retail, hospitality, healthcare_care, agriculture_food, construction_facilities, other y unknown; admite vacío. Compartido con el contexto del caso del Planner. INTAKE_VERSION y QUESTIONNAIRE_VERSION no cambian; las respuestas anteriores siguen siendo válidas.",
+    "El correo al operador muestra la etiqueta del sector, y la escritura del contexto del caso devuelve el contexto tal como queda guardado (campo aditivo en la respuesta).",
+    "Selector del ejemplo con «Automatic (company sector)» como valor por defecto y nota de origen. Una elección manual manda hasta que se vuelve a elegir Automatic; las preferencias manuales anteriores se conservan y los valores inválidos o corruptos equivalen a Automatic. La preferencia manual se guarda por proyecto y en este navegador. En Automatic, un sector ausente, Other, Unknown o no reconocido muestra el ejemplo General, y al volver a elegir Automatic el ejemplo vuelve al sector declarado y confirmado. El ejemplo cambia en su sitio solo tras un guardado confirmado del contexto del caso actual; un guardado fallido, rechazado o en conflicto no lo mueve. Resolver o cambiar el ejemplo ficticio no escribe datos reales del caso; el formulario real conserva su guardado automático.",
+    "Sin cambios en los formularios de diversificación y tesis, servicios, precios, derechos, oferta, esquema D1, migraciones ni datos de clientes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR479",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/479"
+    },
+    {
+      "etiqueta": "App",
+      "url": "https://whyhumanoid.com/app/#planner"
+    }
+  ],
+  "despliegue": [
+    "PR479 head de la función 4844465245c2e109056351fc5bc54bee884ae92e (código en b182f195 más una fila de documentación en ops/worker-deploy.md), CI requerida 47065072706 correcta; commit de fusión 02e2ed676a82d456488074798c3f418637482420, CI de main 47066540851 y Pages 47066539514 correctas.",
+    "Paquetes construidos desde el código fusionado 02e2ed676, que conserva la actualización concurrente del atlas público de Reports de la PR480 ya fusionada: data/reports/atlas.json, que empaqueta reports/search.js. La etiqueta de METRICS que la PR480 añade en server/src/reports/atlas.js está en el código fusionado, pero el empaquetador la elimina del Worker y por sí sola no explica la diferencia de 13 KB. Sin cambios de código, dependencias ni configuración del Planner; los hashes del head de la PR no se usan como evidencia de lo desplegado. TEST worker.staging.js 2.584.730 bytes, SHA-256 1ae2c413a8ba55392c86aa315fa9e49500dec50f91224240f0ad899e56404aa4; PROD worker.dashboard.js 2.918.873 bytes, SHA-256 e08b5d3af15d2ff3e4328bb7d48fe80e86520a536342ea0736e4473869c0146d; esbuild 0.27.7, dependencias del lockfile.",
+    "Despliegues de Codex con deploy/prebuilt.toml, subida de versión y --keep-vars: TEST versión 425bf1dd-513d-4357-8c1b-491f35fd44a9, despliegue 147e8167-f155-4da4-9fb1-3bfe8bd5e5d0, con runtime y 25 bindings conservados salvo STAGING_SITE_COMMIT, que avanza a 02e2ed676 para que la app y el modelo de TEST coincidan (único cambio de configuración, justificado y revisado); PROD versión 51e355da-8faa-4407-a086-409b67cfb81d, despliegue 4358d1a3-7d91-4725-bb68-232f15fd9d32, con runtime y los 26 bindings exactos conservados. Sin migración ni escrituras en datos de clientes."
+  ],
+  "verificaciones": [
+    "Pruebas en el head: npm test del servidor 469/469 (463 anteriores y 6 nuevas de planner-sector.test.js, con identidad byte a byte frente a main de services, plan, formularios de diversificación, tesis e integración salvo sector); verify-planner 813/813 (730 anteriores y 83 nuevas del modo Automatic); build-app --check, check-public, check-public-text y check-csp (0 problemas).",
+    "Revisión independiente de Codex: 813/813 en macOS, matriz propia de 360 vistas del modo Automatic (ocho sectores más Other, Unknown y ausente, diez secciones, caso gratuito, pendiente y entregado, escritorio y móvil), interacciones con guardados retenidos y fallidos (503), prioridad manual, vuelta a Automatic, preferencias corruptas y aislamiento entre casos, contrato del campo compartido y PDF congelado sin cambios tras editar el sector; 472 pruebas de servidor descubiertas en la fusión.",
+    "Reproducción propia de los dos paquetes desde 02e2ed676 con los mismos bytes y SHA-256 que los recibos de Codex.",
+    "Sondas públicas propias (sector-live.mjs, sin sesión, correo ni pago): TEST 21/21, PROD 21/21 y whyhumanoid.com 20/20. Services, plan, cuestionario e intake de diversificación, datasets, access y atlases idénticos byte a byte a la línea base previa; intake de integración con «Company sector» opcional y sus diez valores; el modelo del Planner expone el campo en context_fields; el intake de diversificación no lo tiene; lecturas y escrituras anónimas de casos y /v1/me con 401. Codex: 13 peticiones en TEST, 13 en PROD y 12 en el dominio canónico correctas.",
+    "La app servida en whyhumanoid.com/app/ usa premium.js?v=6543eea6364b, SHA-256 6543eea6364b87bcf3c781aa7603ca9de821564a91a02c3d5090bdfbafc23c59, idéntico al head revisado y a la fusión; la app de TEST sirve la misma versión (v=6543eea6364b) con el modo Automatic, con las transformaciones de staging aplicadas, así que no es idéntica byte a byte; Codex comprobó que su HTML y su JS equivalen al código fusionado tras exactamente esas transformaciones."
+  ],
+  "pendientes": [
+    "Límite de la verificación: no se han probado un inicio de sesión ni un guardado de un cliente real, ni correos o pagos en vivo; las interacciones se comprobaron con la app real sobre datos sintéticos."
+  ],
+  "siguiente_accion": "Sin acción adicional; el sector declarado en el diagnóstico elige el ejemplo del Planner."
+}

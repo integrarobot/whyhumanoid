@@ -284,6 +284,10 @@
     "int_pia_automation": {
       "group": "provider_project",
       "basis": "Proof of concept under actual production conditions"
+    },
+    "int_motion1": {
+      "group": "provider_project",
+      "basis": "Provider-reported customer-site pilot and training"
     }
   },
   "project_types": {
@@ -462,6 +466,13 @@
       "excerpt": "D7 and FlashBot Arm (semi-humanoid)",
       "lab": "Pudu",
       "robot": "D7"
+    },
+    {
+      "provider": "int_motion1",
+      "field": "humanoid_platforms",
+      "excerpt": "AGIBOT G2 documented by Motion at deSter",
+      "lab": "Agibot",
+      "robot": "G2"
     }
   ],
   "software_links": [
