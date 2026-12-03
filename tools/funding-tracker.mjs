@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Humanoid Funding Tracker (3 Dec 2026): selected, verified funding events of humanoid makers, as their dated sources
 // state them (data/investment/funding-events.json). Each event keeps its own currency, qualifier and basis; only closed,
-// incremental primary equity with an exact or minimum amount may count towards the quarterly primary-cash totals, at
-// most once per round (rollup_key). Commitments, estimates, secondary sales, debt, grants, IPOs, de-SPACs and
+// incremental primary equity with an exact or minimum amount may count towards the quarterly primary-cash totals: each
+// verified cash tranche counts once (at most one counted event per rollup_key), and cumulative updates are excluded. Commitments, estimates, secondary sales, debt, grants, IPOs, de-SPACs and
 // acquisitions are listed, never summed. Valuations are context and never enter a total. Nothing is converted between
 // currencies. Rendered on /investment/#funding-history (tools/funding-tracker-view.mjs); rows enter through
 // tools/funding-import.mjs. Contract: ops/investment/funding-tracker.md.

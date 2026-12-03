@@ -53,7 +53,7 @@ The `issuer_id` is a lowercase slug, and every issuer is used by at least one ev
 | `amount_qualifier` | `exact`, `at_least`, `up_to` or `approximately`. It is required with an amount and `null` without one. |
 | `amount_basis` | `incremental`, `cumulative` or `null`. It is `null` without an amount. |
 | `amount_text` | The source's wording of the amount, or `null`. |
-| `rollup_key` | A slug that groups the stages and updates of one round, or `null`. All events with the same key belong to one maker. |
+| `rollup_key` | A slug that groups one verified cash tranche with the cumulative updates that restate it, or `null`. At most one event per key counts, so each verified tranche counts once. All events with the same key belong to one maker. |
 | `counts_in_primary_cash` | `true` or `false`. See the counting rule below. |
 | `valuation` | `{amount, currency, basis, text}` or `null`. `basis` is `pre_money`, `post_money`, `implied` or `null`. Give an amount, a text or both. The valuation is context only and never enters a total. |
 | `investors` | `[{name, role}]`, where `role` is `lead`, `participant` or `null`. Only names the sources give. May be empty. |

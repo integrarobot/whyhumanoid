@@ -153,8 +153,9 @@ for (const width of [320, 390, 1280]) {
   check(await p.evaluate(() => document.activeElement?.id) === 'fund-drill-clear', `${tag}: Tab reaches Show all events`);
   await p.keyboard.press('Enter');
   check((await visibleIds(p)).length === all.length, `${tag}: keyboard clears the drill-down`);
+  // Native type-ahead ("p" selects Primary equity) commits a change on every platform; ArrowDown alone does not on macOS.
   await p.focus('#funding-history select[name="type"]');
-  await p.keyboard.press('ArrowDown');
+  await p.keyboard.press('p');
   await p.waitForTimeout(50);
   const firstType = await p.$eval('#funding-history select[name="type"]', (s) => s.value);
   check(firstType === 'primary_equity' && (await visibleIds(p)).every((id) => fixture.events.find((e) => e.event_id === id).event_type === 'primary_equity'), `${tag}: keyboard select filter (${firstType})`);

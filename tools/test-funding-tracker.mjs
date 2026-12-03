@@ -419,3 +419,10 @@ test('reviewed data: the Sanctuary SIF row reads "Public contribution", never "G
   assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\bGrant\b/);
   assert.doesNotMatch(page, />Grants?</);
 });
+
+test('the public method states tranche accounting: each verified cash tranche counts once, cumulative updates excluded', () => {
+  const page = section(read('investment/index.html'));
+  const text = page.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(text, /each verified cash tranche counts once, and cumulative updates that restate a round are excluded/);
+  assert.doesNotMatch(text, /once per round/);
+});

@@ -105,7 +105,7 @@ export function renderFundingTracker(x) {
 <li>Valuations are context only and never enter a total. Commitments, estimates, secondary sales, debt, grants and public contributions, IPOs, de-SPAC transactions and acquisitions are listed apart, never summed into primary cash.</li>
 </ul>
 <h3 id="funding-quarterly">Counted primary cash by quarter</h3>
-<p class="key">One series per currency, each on its own scale; currencies are never converted or added together. A quarter is taken from the closing date when the sources give one, otherwise from the announcement date. Only closed, incremental primary equity with an exact or minimum amount counts, once per round; a total that includes a minimum reads “at least”. A quarter without a bar has no counted event in this selection, which does not mean no funding. Select a bar to see the events behind it.</p>
+<p class="key">One series per currency, each on its own scale; currencies are never converted or added together. A quarter is taken from the closing date when the sources give one, otherwise from the announcement date. Only closed, incremental primary equity with an exact or minimum amount counts: each verified cash tranche counts once, and cumulative updates that restate a round are excluded. A total that includes a minimum reads “at least”. A quarter without a bar has no counted event in this selection, which does not mean no funding. Select a bar to see the events behind it.</p>
 ${chartHtml(x, totals)}
 ${totalsTable(x, totals)}
 <h3 id="funding-events">Events <span class="dim">(newest first)</span></h3>
