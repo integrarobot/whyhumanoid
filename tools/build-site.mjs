@@ -306,7 +306,7 @@ export function renderCategories(data) {
     benchmarks: `data snapshot of ${dmy(benchAtlas?.exported_at)}`,
     investment: `data snapshot of ${copyOf('stocks')}`,
     'other-robots': `data snapshot of ${copyOf('other-robots')}`,
-    reports: reportsAtlas.snapshot?.checked_on ? `originals checked ${dmy(reportsAtlas.snapshot.checked_on)}` : null,
+    reports: reportsAtlas.snapshot?.exported_at ? `data snapshot of ${dmy(reportsAtlas.snapshot.exported_at)}` : null,
   };
   const items = CATEGORIES.map((c) => `<li data-public-metric="${c.id}">${categoryIcon(c.id, { size: 32 })}<div class="nd-b"><a href="${c.path}">${escHtml(c.label)}</a><p>${escHtml(c.summary)}</p><span class="meta"><b>${count(c)}</b> ${unit[c.id]} · ${c.access === 'subscription' ? 'All listed free · <span class="sub">detail with the subscription</span>' : 'Free'}</span>${fresh[c.id] ? `<span class="meta fresh">${escHtml(fresh[c.id])}</span>` : ''}</div></li>`).join('');
   const reportsList = SERVICES.map((sv) => `<li><b>${escHtml(sv.name)}</b> (${sv.category === 'deployments' ? 'Deployments' : 'Components'}): ${escHtml(sv.summary)}</li>`).join('');
