@@ -32,6 +32,7 @@ export function configFromEnv(env) {
     // Planning assistant (3 Dec 2026): non-secret settings, off unless PLANNER_ASSISTANT_ENABLED=true. The key is the
     // OPENAI_API_KEY secret, read only in handleFetch; without it the assistant is unavailable and nothing is called.
     plannerAssistant: assistantConfigFromEnv(env),
+    plannerVisionEnabled: env.PLANNER_VISION_ENABLED === 'true',
     stripeMode: env.STRIPE_MODE === 'live' ? 'live' : 'test',
     checkoutEnabled: env.CHECKOUT_ENABLED === 'true',
     allowLiveCheckout: env.ALLOW_LIVE_CHECKOUT === 'true',

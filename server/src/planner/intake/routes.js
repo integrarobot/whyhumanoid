@@ -3,12 +3,12 @@ import { diagnosticView, startDiagnostic, submitDiagnostic } from '../diagnostic
 import { intakeAccess, mediaList, editDraft, beginMedia, appendMedia, finishMedia, readMedia,reportMedia } from './service.js';
 export async function reportReadiness(db,config,account,caseId,now){
   await intakeAccess(db,config,account,caseId,'write',now);
-  return diagnosticView(db,account,caseId,config);
+  return diagnosticView(db,account,caseId,config,now);
 }
 export async function requestReport(db,{config,mailer,notify},account,caseId,body,now){
   const row=await intakeAccess(db,config,account,caseId,'request',now);
   if(body?.acknowledgement!==true)throw new HttpError(422,'acknowledgement_required');
-  const view=await diagnosticView(db,account,caseId,config);
+  const view=await diagnosticView(db,account,caseId,config,now);
   if(view.request?.status==='submitted'&&view.request.case_revision===body.revision)return {submitted:true,already:true,request:view.request};
   if(body.revision!==row.revision)throw Object.assign(new HttpError(409,'revision_conflict'),{body:{revision:row.revision}});
   if(view.problems.length)return {submitted:false,problems:view.problems};

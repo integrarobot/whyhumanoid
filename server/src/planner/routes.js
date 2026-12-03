@@ -21,6 +21,7 @@ export const PLANNER_ITEM_BYTES = 200_000;
 export function plannerModel(config = null) {
   return {
     agent_intake_enabled: config?.plannerIntakeEnabled === true,
+    operation_evidence_enabled: config?.plannerVisionEnabled === true,
     phases: PHASES, owner_phases: OWNER_PHASES, characteristics: CHARACTERISTICS,
     kinds: Object.fromEntries(Object.entries(KINDS).map(([id, k]) => [id, { label: k.label, free: Boolean(k.free), single: Boolean(k.single), dated: Boolean(k.dated), statuses: k.statusOptions, default_status: k.defaultStatus, fields: k.fields }])),
     context_fields: CONTEXT_FIELDS,
@@ -70,7 +71,7 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     // The diagnostic from this case: what will be sent (derived from the case), start or link the request, submit it.
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return privateJson(200, await diagnosticView(db, account, m[1], config));
+      return privateJson(200, await diagnosticView(db, account, m[1], config, now));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);
