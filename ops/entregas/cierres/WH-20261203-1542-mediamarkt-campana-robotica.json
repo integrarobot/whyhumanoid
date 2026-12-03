@@ -1,0 +1,54 @@
+{
+  "id": "WH-20261203-1542-mediamarkt-campana-robotica",
+  "tarea": "Revisar la campaña general de robótica de MediaMarkt España y publicar las ofertas nuevas de modelos ya catalogados",
+  "origen": "Javier, ampliación del encargo del 2026-12-03",
+  "fecha": "2026-12-03T15:42:47+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Tres ofertas nuevas publicadas para AGIBOT X2 de 25 grados de libertad, Loona Petbot EPP3.0 con base de carga y Booster Robotics K1 Basic EDU.",
+    "Tres filas nuevas en la tabla Robot Commercial Links. Las 60 rutas anteriores coinciden con la lectura previa, incluidas las seis de MediaMarkt ya publicadas.",
+    "Revisión de 60 números de artículo distintos en la campaña y sus escaparates directos. El K1 figuraba en la segunda página de la búsqueda educativa de la campaña."
+  ],
+  "urls": [
+    {
+      "etiqueta": "AGIBOT X2",
+      "url": "https://whyhumanoid.com/humanoids/agibot-x2-x2-neo-x2-ultra-145/#where-to-buy"
+    },
+    {
+      "etiqueta": "Loona Petbot",
+      "url": "https://whyhumanoid.com/other-robots/models/keyi-loona-petbot/#where-to-buy"
+    },
+    {
+      "etiqueta": "Booster Robotics K1",
+      "url": "https://whyhumanoid.com/humanoids/booster-k1-149/#where-to-buy"
+    },
+    {
+      "etiqueta": "Campaña MediaMarkt España",
+      "url": "https://www.mediamarkt.es/es/campaign/mp-robotica"
+    },
+    {
+      "etiqueta": "Cambio de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/506"
+    },
+    {
+      "etiqueta": "Pruebas del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47126625465"
+    },
+    {
+      "etiqueta": "Despliegue público verificado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47129136649"
+    }
+  ],
+  "despliegue": [
+    "PR 506 fusionada en eeaa31c499f1783c762f49ec1a56fca9122d9001 tras CI correcta. GitHub Pages canceló el primer despliegue y publicó la versión descendiente 6d05264bb79cf978158b58ae10b9b363e0991130, con las tres fichas y la instantánea del cambio."
+  ],
+  "verificaciones": [
+    "Relectura nativa completa de la cabecera y 63 filas, con coincidencia del lote de 48 celdas y las 60 rutas previas. Pruebas de enlaces comerciales y CSP, 23 correctas.",
+    "Comprobación de producción con nueve URLs distintas de MediaMarkt en seis fichas, tres nuevas y seis del lote previo. Los productos nuevos devolvieron HTTP 200 en sus URLs canónicas.",
+    "En las tres fichas nuevas se verificaron los botones a 320, 390 y 1440 píxeles, incluida la lectura con JavaScript desactivado."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para este encargo."
+}
