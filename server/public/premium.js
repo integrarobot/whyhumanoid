@@ -1395,7 +1395,7 @@
   const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed.size > 0);
   const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
   const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export']);
-  // Section icons (outline, decorative: the text label always shows) and the one-line purpose of each section.
+  // Section icons (outline, decorative: the text label always shows).
   const plIco = (d) => `<svg class="pl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
   const PL_ICONS = {
     overview: plIco('<path d="M3 14a9 9 0 0 1 18 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.5"/><path d="M5 19h14"/>'),
@@ -1409,18 +1409,69 @@
     history: plIco('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/>'),
     export: plIco('<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>'),
   };
-  const PL_INTRO = {
-    overview: 'Where the project stands: its objective and phase, progress on the actions, what is overdue or blocked, and the latest changes.',
-    context: 'Your operating environment: how and where the work happens and the systems and automation already in use, including none. The diagnostic starts from this information.',
-    tasks: 'The work you are considering for robots: what is done today and what counts as an accepted result.',
-    requirements: 'The conditions any solution must meet, mandatory or preferred, with their source, the evidence and what is still unknown.',
-    diagnostic: 'The Robot integration diagnostic: we first review whether your information is sufficient, then deliver a professional PDF together with this plan, populated from the same release.',
-    plan: 'The actions and milestones that move the project forward, each with an owner, a due date and a status, in list, board or timeline view.',
-    options: 'The alternatives and providers under consideration, their quotes and the assumptions behind your cost scenarios.',
-    pilot: 'The first pilot: its scope, measures and acceptance criteria, the results your team declares, and the decisions taken.',
-    history: 'The professional diagnosis exactly as it was issued, kept apart from the working changes your team has made since.',
-    export: 'Downloads of this case, and read-only access for your agents that you grant explicitly and can revoke at any time.',
+  // What each section is for, what to enter or manage there and how it feeds the next step: a short paragraph and two or
+  // three concrete prompts. Shown above the section's own controls; the controls carry no second introduction.
+  const PL_GUIDE = {
+    overview: { lead: 'The project at a glance: its name, objective and phase, how the actions are progressing, what is overdue or blocked, and what changed last. Keep the objective to one sentence your team would agree with; every other section serves it.', prompts: ['Name the project after the work, not the technology.', 'Change the phase yourself when the project moves on, for example from planning to pilot.', 'Check the overdue and blocked figures before each team meeting.'] },
+    context: { lead: 'How and where the work happens today: the company, the site, the people involved and the machines, software and automation already in use (including none). The Robot integration diagnostic reads this section first, so a clear context saves a round of questions.', prompts: ['Give estimates, ranges or “Unknown” rather than leaving a field empty; English or Spanish are both fine.', 'Use job roles rather than names, and leave out personal data and other companies\' confidential information.', 'Say what must not change, such as a machine, a layout or a working rule.'] },
+    tasks: { lead: 'The specific work you are considering for automation, one record per task: what is done today, what goes in and comes out, what counts as an accepted result, how often it happens and how much it varies. These records become the scope of the diagnostic.', prompts: ['Describe where a person hands over to a machine and back.', 'Record volume with its unit and period, for example “40 parts per hour”.', 'Mark up to three tasks as in scope for the diagnostic.'] },
+    requirements: { lead: 'The conditions any solution must meet. Mark each one mandatory or preferred, say where it comes from and what evidence supports it, and write down what is still unknown. Unknowns are checked before an approach is chosen, so they are worth recording early.', prompts: ['Separate a target you want to test from a fact you have measured.', 'Note whether a candidate approach looks compatible, needs adaptation or conflicts.', 'Turn each unknown into a question someone can answer.'] },
+    diagnostic: { lead: 'Request the Robot integration diagnostic from this case: it is built from your context, tasks and requirements, with no second form. We first check that the information is sufficient and may ask questions here. Once approved and paid, the scope is fixed, and you receive a private PDF together with this plan, populated from the same professional analysis.', prompts: ['Review “What will be sent” before submitting.', 'Answer our questions in this section, then submit again.'] },
+    plan: { lead: 'The work that moves the project forward: actions with an owner, a due date, a status and a priority, and dated milestones. Use the list for detail, the board to move work between states and the timeline to see what is coming.', prompts: ['Give every action a responsible role and a date.', 'When an action is blocked, say what it is waiting for.', 'Filter overdue or blocked work before each review.'] },
+    options: { lead: 'The approaches you are weighing, the assumptions behind them and simple cost scenarios. Options are not ranked or scored; each cost value states what it covers, its basis and its date. Scenarios use the shared economics calculator and show a result only when its inputs are known.', prompts: ['Keep internal budget assumptions apart from supplier quotes.', 'Leave unknown throughput or support time unknown: a result that needs them stays not estimable.', 'Hours released are capacity, not cash, unless you say how they become cash.'] },
+    pilot: { lead: 'The first pilot, defined before it starts: its scope, what you will measure, provisional targets, acceptance, review and stop criteria, and the next decisions. During the pilot, record progress as your team reports it, and log each decision with its date and rationale.', prompts: ['Agree the stop criteria before the pilot starts.', 'Record measured results only once they are measured.'] },
+    history: { lead: 'Every dated change to this case and who made it. The professional diagnosis stays exactly as it was delivered: compare it with your current plan at any time. Your edits are working changes; they are not reviewed by us and do not start a new review.', prompts: ['Read the delivered diagnosis, or download its PDF.', 'Compare it with the current plan before a steering meeting.'] },
+    export: { lead: 'Take the plan out of the app: a print view, spreadsheets of the actions and requirements, and the whole plan as JSON. You can also let an agent read this one case through an API key you choose, and revoke that access at any time.', prompts: ['Spreadsheet cells that could run as formulas are prefixed, so the files are safe to open.', 'Agents can only read: they cannot change the plan, pay or contact anyone.'] },
   };
+
+  // ---- Fictional example (one invented project followed through every section) ------------------------------------------
+  // Read-only illustration, separate from the case model, its state and its queries: no inputs, no names the redraw
+  // captures, no attributes the wiring selects (only data-ex-*), nothing saved, sent or exported, never printed.
+  const PL_EX = {
+    company: 'Aster Components',
+    target: 40, shiftHours: 8, shifts: 2, days: 220,
+    get perDay() { return this.target * this.shiftHours * this.shifts; },
+    get hours() { return this.shiftHours * this.shifts * this.days; },
+    get perYear() { return this.perDay * this.days; },
+    handlingHours: 1760, // 0.5 of one operator per shift: an invented baseline assumption
+    actions: [
+      ['Map the loading and unloading workflow', 'Production lead', 'Week 1', 'Done'],
+      ['Measure the manual baseline', 'Quality engineer', 'Week 1', 'Done'],
+      ['Review the fixture and bench interface', 'Maintenance technician', 'Week 5', 'In progress'],
+      ['Get the bench interface details from its maker', 'Operations manager', 'Week 4', 'Blocked: details not received'],
+    ],
+    milestone: ['Pilot-readiness review', 'Week 6'],
+    requirements: [
+      ['Mandatory', 'Works with the bench interlock and keeps each result traceable', 'Unknown: interface details awaited'],
+      ['Mandatory', 'Handles 1.8 kg parts (case input)', 'Needs adaptation: gripping across 4 variants'],
+      ['Mandatory', '40 accepted parts per hour (target to test)', 'Unknown until tested'],
+      ['Mandatory', 'Safe access and recovery assessment', 'Pending: not done yet'],
+      ['Preferred', 'Quick changeover across the 4 variants', 'Unknown'],
+    ],
+  };
+  const plN = (n) => n.toLocaleString('en-GB');
+  function plExampleHtml(tab) {
+    const X = PL_EX;
+    const kv = (rows) => `<dl class="pl-ex-kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+    const table = (head, rows) => `<div class="pl-ex-scroll"><table class="pl-ex-t"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const list = (items) => `<ul class="pl-ex-l">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+    const p = (t) => `<p>${esc(t)}</p>`;
+    const open = X.actions.filter((a) => a[3] !== 'Done').length, done = X.actions.length - open, blocked = X.actions.filter((a) => /^Blocked/.test(a[3])).length;
+    const body = {
+      overview: kv([['Project', 'Test bench loading and unloading'], ['Objective', 'Free operators from repetitive loading of the functional test bench so they can do other work.'], ['Phase', 'Planning: preparing a pilot'], ['Actions', `${X.actions.length} in total: ${done} done, ${open} open, of which ${blocked} blocked, 0 overdue`], ['Next milestone', `${X.milestone[0]}, ${X.milestone[1]}`], ['Requirements with unknowns', '4 of 5'], ['Open questions', '1: the bench interface details'], ['Latest change', 'Week 4: fixture and interface clarification started']]),
+      context: kv([['Company', `${X.company}, an invented maker of small industrial metal components`], ['Size and site', '85 people, one plant'], ['Existing automation', 'Two cobot stations (deburring and packing) and one autonomous mobile robot for material moves'], ['The process', 'A functional test bench checks each part and reports pass or fail; an operator loads and unloads it by hand.'], ['Shifts', `${X.shifts} shifts of ${X.shiftHours} hours, ${X.days} days a year`], ['Unknown', 'How the bench interface works; the free space around the bench'], ['Goal', `Free about ${plN(X.handlingHours)} hours a year of handling time (an assumption: half of one operator per shift) for other work, without replacing jobs`]]),
+      tasks: kv([['Task name', 'Load and unload the functional test bench'], ['Today', 'An operator takes a part from the tray, places it in the bench fixture, starts the test, then unloads it to the pass or fail tray.'], ['Inputs', '1.8 kg metal part, 4 variants, on a tray'], ['Outputs', 'Tested part on the pass or fail tray; bench result record'], ['Accepted result', 'Right part in the right fixture, a traceable bench result, no damaged part, a safe recovery after any stop'], ['Volume', `${X.target} accepted parts per hour as a target (${plN(X.perDay)} a day; ${plN(X.perYear)} a year if all ${plN(X.hours)} scheduled hours are used)`], ['Variability', '4 variants; changeover several times a shift'], ['Handoffs', 'Operator → bench (load and start); bench → operator (pass or fail signal); operator → tray'], ['Characteristics', 'Handling, precision, variability, continuity'], ['Unknown', 'Bench interface; clearance around the fixture']]),
+      requirements: table(['Level', 'Requirement', 'Fit and unknowns'], X.requirements) + p('None of these is a certification; the safety assessment has not been done.'),
+      diagnostic: kv([['Reviewed scope', 'One task: loading and unloading the test bench, 4 variants, two shifts'], ['Finding 1', 'The task is repetitive and well bounded: a fixed station is the first approach to test.'], ['Finding 2', 'The bench interlock interface is the main unknown and blocks any choice of approach.'], ['Finding 3', 'A mobile or humanoid approach is not needed for one fixed station today; it stays an option pending feasibility.'], ['Proposed validation', 'A 4-week pilot after the pilot-readiness review'], ['Delivered as', 'A private PDF and this plan, populated from the same analysis; the scope was fixed at payment']]),
+      plan: table(['Action', 'Responsible', 'Due', 'Status'], X.actions) + kv([['Milestone', `${X.milestone[0]}, ${X.milestone[1]}`]]) + p('Weeks count from the start of the project: an illustrative schedule.'),
+      options: table(['Option', 'First-year budget assumption', 'Status'], [['Improve the manual fixture', 'EUR 12,000', 'Candidate'], ['Fixed cobot with a new fixture', 'EUR 95,000 one-off and EUR 8,000 support', 'Shortlisted'], ['Mobile or humanoid approach', 'Not estimated', 'Pending feasibility']]) + kv([['Basis', 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes'], ['Accepted throughput', 'Unknown until tested'], ['Support time', 'Unknown'], ['Scenario result', 'Not estimable: accepted throughput and support time are unknown'], ['Hours released', `Up to ${plN(X.handlingHours)} a year of handling time: capacity for other work, not a cash saving`]]),
+      pilot: kv([['Scope', 'One bench, variants A to D, day shift first, 4 weeks'], ['Measures', 'Accepted parts per hour; interventions per shift; wrong loads; damaged parts; bench results traced'], ['Provisional target', `${X.target} accepted parts per hour`], ['Stop criteria', 'Any unsafe recovery, a damaged part or an untraceable result'], ['Review', 'Weekly, with the Quality engineer'], ['Actual results', 'Not measured yet']]) + `<p class="pl-ex-sub">Decision, week 4</p>` + kv([['Decision', 'Proceed to the pilot-readiness review once the bench interface details arrive'], ['Decided by', 'Operations manager']]),
+      history: table(['When', 'Change'], [['Week 1', 'Workflow mapped and manual baseline recorded'], ['Week 2', 'Diagnostic scope reviewed and approved'], ['Week 3', 'Professional diagnosis delivered: PDF and plan'], ['Week 4', 'Fixture and interface clarification started; one action blocked'], ['Now', '2 working edits by the team since delivery, shown apart from the delivered diagnosis']]),
+      export: kv([['For the operations manager', `Print view of the plan; actions and milestones CSV (${X.actions.length} actions, 1 milestone); requirements CSV (${X.requirements.length} requirements)`], ['For an agent', `Week 4: read access to this case given to a “planning assistant” key, which listed the ${open} open actions; access revoked the same day`], ['Not included', 'No key, payment or provider contact; the agent could not change anything']]),
+    }[tab];
+    if (!body) return '';
+    return `<aside class="pl-ex" id="pl-ex" aria-labelledby="pl-ex-h" tabindex="-1" data-ex-tab="${esc(tab)}"><p class="pl-ex-tag">Fictional example · for illustration</p><h4 class="pl-ex-h" id="pl-ex-h">${esc(X.company)}: test bench loading</h4>${body}<p class="pl-ex-note">${esc(X.company)} and every value here are invented. This is not your plan, a recommendation or a verified deployment.</p><button type="button" class="pl-ex-jump" data-ex-jump="body">Jump to the form</button></aside>`;
+  }
   const PL_PHASE = { exploring: 'Exploring', diagnostic_requested: 'Diagnostic requested', diagnostic_in_progress: 'Diagnostic in preparation', planning: 'Planning', pilot: 'Pilot', scaling: 'Scaling', paused: 'Paused' };
   const PL_COLUMNS = [['todo', 'To do'], ['in_progress', 'In progress'], ['blocked', 'Blocked'], ['done', 'Done']];
   const PL_ORIGIN = { professional: 'From the diagnosis', operator: 'From our analyst', owner: 'Added by your team' };
@@ -1821,16 +1872,19 @@
     const v = PL.view, c = v.case, tab = PL.tab, id = PL.id, tok = viewToken;
     const open = v.planner.active;
     const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
-    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(PL_INTRO[tab] || PL_INTRO.overview)}</p></div></div><p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
+    const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}`;
+    const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
+    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button></div></div>`;
+    const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
     if (PL_ENTITLED.has(tab) && !open) body = plLocked(tab);
     else if (tab === 'context') body = plContextHtml();
-    else if (tab === 'tasks') body = `<p>Record how often the work happens and how much it varies. Estimates and unknown values are fine. Mark up to three tasks as in scope for the diagnostic.</p>${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
-    else if (tab === 'requirements') body = `<p>Record missing information as unknown so it can be checked before choosing a solution.</p>${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
+    else if (tab === 'tasks') body = `${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
+    else if (tab === 'requirements') body = `${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
     else if (tab === 'diagnostic') body = await plDiagnosticHtml();
     else if (tab === 'plan') body = plPlanHtml();
-    else if (tab === 'options') body = `<h3>Options</h3><p>Approaches and providers from the diagnosis and any you add. They are not ranked and carry no fit score; a cost value is shown with what it covers, its basis and date.</p>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Scenarios based on your inputs with the shared economics calculator. Not measured ROI. A supplier charge is not the whole cost to your company, and released hours are not cash savings by themselves.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
+    else if (tab === 'options') body = `<h3>Options</h3>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Results are scenarios based on your inputs, not measured ROI. A supplier charge is not the whole cost to your company.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
     else if (tab === 'pilot') body = plPilotHtml();
     else if (tab === 'history') body = plHistoryHtml();
     else if (tab === 'export') body = plExportHtml();
@@ -1838,7 +1892,9 @@
     // A tab body that needed its own read (the diagnostic) is drawn only if this case is still the one on screen.
     if (viewToken !== tok || PL.id !== id || PL.view !== v) return;
     const typing = plCapture();
-    $('db-panel').innerHTML = head + (tab === 'overview' || tab === 'history' ? flags : '') + body;
+    // Two columns on wide screens: the case's own controls on the left, a read-only fictional example on the right. On
+    // narrow screens the example follows the guidance, before the controls.
+    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${plExampleHtml(tab)}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     plWireTab(tab);
     plRestore(typing);
     plShowFailed(PL.id);
@@ -1890,7 +1946,7 @@
     const ctx = PL.view.case.context || {};
     const groups = new Map();
     for (const f of PL.model.context_fields) { const k = f.section || 'Company'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
-    return `<p>Add estimates, ranges or Unknown where needed, in English or Spanish. Use roles rather than names, and leave out personal data and third parties' confidential information.</p><form id="q-form" class="pl-ctx" novalidate>${[...groups].map(([name, fields]) => `<section class="panel"><h4>${esc(name)}</h4>${fields.map((f) => fieldHtml(f, ctx[f.id], {}) + (f.extra ? fieldHtml(f.extra, ctx[f.extra.id], {}) : '')).join('')}</section>`).join('')}</form>`;
+    return `<form id="q-form" class="pl-ctx" novalidate>${[...groups].map(([name, fields]) => `<section class="panel"><h4>${esc(name)}</h4>${fields.map((f) => fieldHtml(f, ctx[f.id], {}) + (f.extra ? fieldHtml(f.extra, ctx[f.extra.id], {}) : '')).join('')}</section>`).join('')}</form>`;
   }
   async function plDiagnosticHtml() {
     const r = await api(`/v1/planner/cases/${PL.id}/diagnostic`);
@@ -1941,12 +1997,12 @@
   function plPilotHtml() {
     const p = plItems('pilot')[0];
     const pilot = p ? `<form id="pl-pilot" class="pl-form panel" novalidate><p class="lbl">${esc(PL_ORIGIN[p.origin])}</p>${plFormHtml('pilot', p)}</form>` : '<p>No pilot yet.</p><button type="button" class="btn" id="pl-pilot-new">Define a pilot</button>';
-    return `<h3>Pilot</h3><p>Set provisional targets, review and stop criteria, and the next decisions. Record progress as your team reports it.</p>${pilot}<h3>Decisions</h3>${plAddForm('decision', 'New decision')}${plRecordList('decision', (i) => esc(i.data.decided_on ? plFmtDate(i.data.decided_on) : 'no date'))}`;
+    return `<h3>Pilot</h3>${pilot}<h3>Decisions</h3>${plAddForm('decision', 'New decision')}${plRecordList('decision', (i) => esc(i.data.decided_on ? plFmtDate(i.data.decided_on) : 'no date'))}`;
   }
   function plHistoryHtml() {
     const v = PL.view, open = v.planner.active;
     const rel = v.releases.length ? (open ? `<ul class="pl-list">${v.releases.map((r) => `<li><b>Professional diagnosis</b> <span class="lbl">issued ${when(r.issued_at)}${r.approved_revision ? ' · approved information revision ' + r.approved_revision : ''}</span> <button type="button" class="btn ghost" data-rel-read="${esc(r.id)}">Read</button> <button type="button" class="btn ghost" data-rel-pdf="${esc(r.id)}">Download PDF</button> <button type="button" class="btn ghost" data-rel-cmp="${esc(r.id)}">Compare with the current plan</button></li>`).join('')}</ul><div id="pl-rel-out" aria-live="polite"></div>` : '<p>The professional diagnosis is available with the Planner.</p>') : '<p class="db-empty">No professional diagnosis yet.</p>';
-    return `<h3>Professional diagnosis</h3><p>Your edits are working changes. They are not professionally reviewed and do not start a new review.</p>${rel}<h3>Changes and decisions</h3>${v.history.length ? `<ol class="pl-hist">${v.history.map((e) => `<li><span class="lbl">${when(e.at)} · revision ${e.revision} · ${esc(e.actor === 'operator' ? 'our analyst' : e.actor === 'system' ? 'system' : 'your team')}</span> ${esc(e.summary)}</li>`).join('')}</ol>` : '<p class="db-empty">No changes yet.</p>'}`;
+    return `<h3>Professional diagnosis</h3>${rel}<h3>Changes and decisions</h3>${v.history.length ? `<ol class="pl-hist">${v.history.map((e) => `<li><span class="lbl">${when(e.at)} · revision ${e.revision} · ${esc(e.actor === 'operator' ? 'our analyst' : e.actor === 'system' ? 'system' : 'your team')}</span> ${esc(e.summary)}</li>`).join('')}</ol>` : '<p class="db-empty">No changes yet.</p>'}`;
   }
   function plReleaseHtml(rel) {
     const c = rel.content || {};
@@ -1961,8 +2017,8 @@
     return `<section class="panel"><h3>Current plan compared with the diagnosis</h3><p class="rel-note">${esc(cmp.note)}</p><p class="pl-figs">${Object.entries(cmp.counts).map(([k, n]) => `<span>${n} ${esc(k === 'added' ? 'added by your team' : (label[k] || k).toLowerCase())}</span>`).join('')}</p><div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">Record</th><th scope="col">Type</th><th scope="col">State</th><th scope="col">As issued</th><th scope="col">Now</th></tr></thead><tbody>${cmp.records.map((x) => `<tr><td>${esc(x.original?.data?.title || x.current?.data?.title || x.source_key)}</td><td>${esc(PL.model.kinds[x.kind].label)}</td><td>${esc(label[x.state])}</td><td>${esc(x.original ? plStatus(x.kind, x.original.status) + (x.original.due_on ? ' · ' + x.original.due_on : '') : '')}</td><td>${esc(x.current ? plStatus(x.kind, x.current.status) + (x.current.due_on ? ' · ' + x.current.due_on : '') : 'removed')}</td></tr>`).join('')}</tbody></table></div>${cmp.added.length ? `<h4>Added by your team</h4><ul class="ord-list">${cmp.added.map((a) => `<li>${esc(PL.model.kinds[a.kind].label)}: ${esc(a.title)}</li>`).join('')}</ul>` : ''}</section>`;
   }
   function plExportHtml() {
-    return `<h3>Export</h3><p>Private downloads of this case. The CSV files are safe to open in a spreadsheet (cells that could run as formulas are prefixed).</p><div class="row"><a class="btn ghost" href="${plUrl('print')}">Print view (save as PDF)</a><button class="btn ghost" type="button" data-dl="export/actions.csv">Actions and milestones (CSV)</button><button class="btn ghost" type="button" data-dl="export/requirements.csv">Requirements (CSV)</button><button class="btn ghost" type="button" data-dl="export.json">Whole plan (JSON)</button></div>` +
-      `<h3>Read access for your agents</h3><p>Give one of your API keys read-only access to this case, for the HTTP API and the MCP tools <code>get_deployment_plan</code> and <code>get_deployment_plan_gaps</code>. Agents cannot change the plan, pay or contact anyone. A key without access to this case cannot see it; revoking applies at once.</p><div id="pl-grants" aria-live="polite"><p class="lbl">Loading…</p></div>`;
+    return `<h3>Export</h3><div class="row"><a class="btn ghost" href="${plUrl('print')}">Print view (save as PDF)</a><button class="btn ghost" type="button" data-dl="export/actions.csv">Actions and milestones (CSV)</button><button class="btn ghost" type="button" data-dl="export/requirements.csv">Requirements (CSV)</button><button class="btn ghost" type="button" data-dl="export.json">Whole plan (JSON)</button></div>` +
+      `<h3>Read access for your agents</h3><p>Choose one of your API keys to read this case through the HTTP API and the MCP tools <code>get_deployment_plan</code> and <code>get_deployment_plan_gaps</code>. A key without access to this case cannot see it; revoking applies at once.</p><div id="pl-grants" aria-live="polite"><p class="lbl">Loading…</p></div>`;
   }
   async function plGrants(caseId) {
     const host = $('pl-grants');
@@ -1998,6 +2054,13 @@
     const panel = $('db-panel');
     const caseId = PL.id; // every control of this drawing writes to this case only
     plWireAdds(panel, caseId);
+    // Narrow screens: move between the guidance, the example and the section's own controls (no address change).
+    panel.querySelectorAll('[data-ex-jump]').forEach((b) => b.addEventListener('click', () => {
+      const target = b.dataset.exJump === 'ex' ? $('pl-ex') : $('pl-body');
+      if (!target) return;
+      revealTop(target);
+      target.focus({ preventScroll: true });
+    }));
     if (tab === 'overview' && $('pl-case')) {
       const form = $('pl-case');
       const snap = () => ({ name: form.elements.name.value, objective: form.elements.objective.value, ...(PL.model.owner_phases.includes(form.elements.phase.value) ? { phase: form.elements.phase.value } : {}) });

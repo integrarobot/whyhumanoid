@@ -1,13 +1,14 @@
 // Real-browser check of the Deployment Planner in the subscriber app (2 Dec 2026), against a local server: the real app
 // (server/public), the real API (server/src/app.js) on Node's SQLite, synthetic data, a memory mailer and a synthetic
 // Stripe test-mode purchase and delivery. Nothing leaves this machine.
-//   node tools/verify-planner.mjs [--shots <dir>]
+//   node tools/verify-planner.mjs [--shots <dir>] [--example-shots <dir>]
 // Checks: sign-in, list and case views at 320, 390 and 1280 px without page overflow; status changes in list and board
 // persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
 // conflict between two windows is shown and nothing is overwritten; a late refresh keeps what is being typed; a failed
 // save keeps a working Retry; a delayed save of one case never lands in another
 // case after navigating; a late same-case read never rolls the case back; a late read of one case never becomes the active case (tab entry and editor refresh); locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
-// and delivers both outputs; the owner pays an approved diagnostic from the case; agent read access is granted and
+// and delivers both outputs; a read-only fictional example in every section (delivered, pending and free cases, 320 to
+// 1440 px), absent from the print view and exports; the owner pays an approved diagnostic from the case; agent read access is granted and
 // revoked in the Export tab and MCP follows; no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -293,6 +294,68 @@ try {
     await page.click('.pl-vw[data-view="board"]');
     check((await overflow(page)) <= 0, `no page overflow at ${width}px on the board`);
     await page.click('.pl-vw[data-view="list"]');
+  }
+
+  // The fictional example: in every section, for delivered, pending and free cases; read-only; beside the controls on wide
+  // screens and before them on narrow ones; never in the print view or the exports.
+  {
+    const tabs = ['', '/context', '/tasks', '/requirements', '/diagnostic', '/plan', '/options', '/pilot', '/history', '/export'];
+    const exShots = arg('--example-shots');
+    if (exShots) mkdirSync(exShots, { recursive: true });
+    const pending = await signedIn('buyer@example.com', { width: 1280, height: 900 });
+    const freeOwner = await signedIn('free@example.com', { width: 1280, height: 900 });
+    for (const [label, pg, id] of [['delivered', page, A.caseId], ['pending', pending, buyer.caseId], ['free', freeOwner, free.caseId]]) {
+      const posts = [];
+      const onRequest = (r) => { if (r.method() === 'POST') posts.push(r.url()); };
+      for (const width of [1440, 1280, 390, 320]) {
+        await pg.setViewportSize({ width, height: 900 });
+        for (const tab of tabs) {
+          await go(pg, '#planner');
+          await go(pg, `#planner/${id}${tab}`);
+          const ex = pg.locator('#db-panel .pl-ex');
+          const name = `${label} ${width}px ${tab || '/overview'}`;
+          check((await ex.count()) === 1 && await ex.isVisible() && /Fictional example · for illustration/.test(await ex.textContent()), `${name}: the fictional example is visible and marked`);
+          check((await overflow(pg)) <= 0, `${name}: no page overflow`);
+          const [exBox, bodyBox] = [await ex.boundingBox(), await pg.locator('#pl-body').boundingBox()];
+          if (width >= 1280) check(exBox.x >= bodyBox.x + bodyBox.width && bodyBox.width >= 700, `${name}: the example sits beside room for the controls (${Math.round(bodyBox.width)}px)`);
+          else check(exBox.y < bodyBox.y, `${name}: the example comes before the controls`);
+          if (exShots && ['/context', '/plan'].includes(tab) && label !== 'pending') await pg.screenshot({ path: `${exShots}/${label}-${width}${tab.replace('/', '-')}.png`, fullPage: width < 1000 });
+        }
+      }
+      // Reading and clicking in the example changes nothing in the case.
+      await pg.setViewportSize({ width: 390, height: 900 });
+      await go(pg, `#planner/${id}/tasks`);
+      const before = (await apiCase(id, label === 'delivered' ? A.session : label === 'pending' ? buyer.session : free.session)).case.revision;
+      pg.on('request', onRequest);
+      const route = await pg.evaluate(() => location.hash);
+      await pg.click('#db-panel [data-ex-jump="ex"]');
+      check(await pg.evaluate(() => location.hash) === route, `${label}: "See the example" keeps the address`);
+      check(await pg.evaluate(() => document.activeElement?.id === 'pl-ex'), `${label}: "See the example" moves to the example`);
+      await pg.click('#db-panel .pl-ex .pl-ex-h');
+      await pg.click('#db-panel .pl-ex dd >> nth=0');
+      await pg.click('#db-panel [data-ex-jump="body"]');
+      check(await pg.evaluate(() => document.activeElement?.id === 'pl-body'), `${label}: "Jump to the form" moves to the controls`);
+      check(await pg.evaluate(() => location.hash) === route, `${label}: "Jump to the form" keeps the address`);
+      await pg.waitForTimeout(400);
+      pg.off('request', onRequest);
+      const after = (await apiCase(id, label === 'delivered' ? A.session : label === 'pending' ? buyer.session : free.session)).case.revision;
+      check(posts.length === 0 && after === before, `${label}: using the example sends nothing and keeps revision ${before}`);
+    }
+    await pending.close();
+    await freeOwner.close();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    // Printing a section shows only the real workspace, at full width.
+    await go(page, `#planner/${A.caseId}/plan`);
+    await page.emulateMedia({ media: 'print' });
+    const printed = await page.evaluate(() => ({ ex: getComputedStyle(document.querySelector('.pl-ex')).display, body: document.getElementById('pl-body').getBoundingClientRect().width, split: document.querySelector('.pl-split').getBoundingClientRect().width }));
+    check(printed.ex === 'none' && printed.body >= printed.split - 1, 'printing a section hides the example and gives the controls the full width');
+    await page.emulateMedia({ media: 'screen' });
+    await go(page, `#planner/${A.caseId}/print`);
+    check(!/Aster Components|Fictional example/.test(await page.textContent('#db-panel')), 'the print view has no example text');
+    for (const path of ['export.json', 'export/actions.csv', 'export/requirements.csv']) {
+      const text = await (await ctx.call('GET', `/v1/planner/cases/${A.caseId}/${path}`, { token: A.session })).text();
+      check(!/Aster Components|Fictional example/.test(text), `the ${path} export has no example text`);
+    }
   }
 
   // A free case: the plan explains how it opens; the context and the diagnostic request work.
