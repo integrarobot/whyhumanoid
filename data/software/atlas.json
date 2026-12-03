@@ -1,7 +1,7 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-03T20:24:24.039Z",
- "directory_snapshot": "2026-12-03T20:24:24.039Z",
+ "snapshot": "2026-12-03T20:34:09.270Z",
+ "directory_snapshot": "2026-12-03T20:34:09.270Z",
  "reviewed_at": "2026-11-30",
  "counts": {
   "memberships": 147,
@@ -3681,1328 +3681,12 @@
    "no_task": false
   },
   {
-   "key": "swe_10e4731a8f7ade27",
-   "list": "software",
-   "name": "AHEADance",
-   "url": "https://ihcr.github.io/AHEADance/",
-   "description": "Anticipatory Humanoid Dance from Streaming Audio (UCL Humanoid Robotics Lab): generates targets for a Unitree G1's 29 joints 30 times a second from live audio, shown on the real robot with eight songs in seven styles (arXiv 2611.13370; code announced, not yet released).",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "research-project",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Anticipatory Humanoid Dance from Streaming Audio (UCL Humanoid Robotics Lab): generates targets for a Unitree G1's 29 joints 30 times a second from live audio, shown on the real robot",
-    "reason": "The described research system generates real-robot joint targets from streaming audio."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e104",
-   "no_task": false
-  },
-  {
-   "key": "swe_5dd78009f9352e93",
-   "list": "software",
-   "name": "UnifoLM-WLA-1.0 (Unitree)",
-   "url": "https://unigen-x.github.io/unifolm-wla.github.io/",
-   "description": "One Model Driven, Whole-Body Coordination",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "One Model Driven, Whole-Body Coordination",
-    "reason": "Whole-body coordination indicates a control-related purpose; the short description does not establish the resource type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e105",
-   "no_task": false
-  },
-  {
-   "key": "swe_4456fd3112c08c68",
-   "list": "software",
-   "name": "DreamDojo (NVIDIA)",
-   "url": "https://dreamdojo-world.github.io/",
-   "description": "A Generalist Robot World Model from Large-Scale Human Videos",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning"
-   ],
-   "resource_type": "model",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "A Generalist Robot World Model from Large-Scale Human Videos",
-    "reason": "The short description explicitly identifies a robot world model, without a separately documented simulator or control workflow."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e106",
-   "no_task": false
-  },
-  {
-   "key": "swe_fe93dae285bee259",
-   "list": "software",
-   "name": "Sonic (NVIDIA)",
-   "url": "https://nvlabs.github.io/SONIC/",
-   "description": "Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
-    "reason": "The title states motion tracking and whole-body control; the type of released artifact is not described."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e107",
-   "no_task": false
-  },
-  {
-   "key": "swe_5daf0d50175d95aa",
-   "list": "software",
-   "name": "GR00T (NVIDIA)",
-   "url": "https://research.nvidia.com/labs/gear/gr00t-n1_6/",
-   "description": "An Improved Open Foundation Model for Generalist Humanoid Robots",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning"
-   ],
-   "resource_type": "model",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "An Improved Open Foundation Model for Generalist Humanoid Robots",
-    "reason": "The short description explicitly identifies a humanoid foundation model, without documenting other task workflows."
-   },
-   "classified_at": "2026-11-30",
-   "profile": "groot",
-   "profile_type": "model",
-   "profile_task_ids": [
-    "robot-learning"
-   ],
-   "access_tags": [
-    "source-code",
-    "model-weights",
-    "gated-dependency"
-   ],
-   "robots": [
-    {
-     "robot": "Unitree G1",
-     "relationship": "documented-embodiment-and-provider-demo",
-     "classes": [
-      "hardware",
-      "demo"
-     ]
-    },
-    {
-     "robot": "DROID platform",
-     "relationship": "published-adapted-checkpoint",
-     "classes": [
-      "checkpoint"
-     ]
-    }
-   ],
-   "identity": "e108",
-   "no_task": false
-  },
-  {
-   "key": "swe_90f5b1e04effe8d6",
-   "list": "software",
-   "name": "Mjlab (NVIDIA)",
-   "url": "https://mujocolab.github.io/mjlab/",
-   "description": "We took Isaac Lab’s proven manager-based architecture and RL abstractions, then built them directly on MuJoCo Warp. No translation layers, no Omniverse overhead. Just fast, transparent physics.",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "robot-learning"
-   ],
-   "resource_type": "framework",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "We took Isaac Lab’s proven manager-based architecture and RL abstractions, then built them directly on MuJoCo Warp. No translation layers, no Omniverse overhead. Just fast, transparent physics.",
-    "reason": "The description identifies RL abstractions and architecture implemented on MuJoCo Warp physics."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e109",
-   "no_task": false
-  },
-  {
-   "key": "swe_1249d373bc925c05",
-   "list": "software",
-   "name": "GEAR-SONIC (NVIDIA)",
-   "url": "https://nvlabs.github.io/GEAR-SONIC/",
-   "description": "Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
-    "reason": "The title states motion tracking and whole-body control; the type of released artifact is not described."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e110",
-   "no_task": false
-  },
-  {
-   "key": "swe_bb896a4eff2c5166",
-   "list": "software",
-   "name": "CHIP (NVIDIA)",
-   "url": "https://nvlabs.github.io/CHIP/",
-   "description": "Learning Adaptive Compliance for Humanoid Control through Hindsight Perturbation",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Learning Adaptive Compliance for Humanoid Control through Hindsight Perturbation",
-    "reason": "The title states learning humanoid compliance through perturbations, without identifying the artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e111",
-   "no_task": false
-  },
-  {
-   "key": "swe_dc6dc14e80557b78",
-   "list": "software",
-   "name": "ResMimic (Amazon)",
-   "url": "https://resmimic.github.io/",
-   "description": "A two-stage residual framework that unleashes the power of pre-trained general motion tracking policy",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "A two-stage residual framework that unleashes the power of pre-trained general motion tracking policy",
-    "reason": "The description concerns a residual method for motion-tracking policies, without enough detail to identify the artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e112",
-   "no_task": false
-  },
-  {
-   "key": "swe_c25127a8e4d93430",
-   "list": "software",
-   "name": "VLK (Amazon)",
-   "url": "https://vision-language-kinematics.github.io/",
-   "description": "Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes",
-    "reason": "The title states learning humanoid loco-manipulation; it does not identify an available product or artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e113",
-   "no_task": false
-  },
-  {
-   "key": "swe_3c3818763e76372b",
-   "list": "software",
-   "name": "RynnBrain (Alibaba)",
-   "url": "https://alibaba-damo-academy.github.io/RynnBrain.github.io/",
-   "description": "An embodied foundation model grounded in physical reality. Moving beyond passive observation, RynnBrain anchors its understanding in the physical world through comprehensive egocentric cognition, precise spatiotemporal grounding, and real task planning",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning"
-   ],
-   "resource_type": "model",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "An embodied foundation model grounded in physical reality. Moving beyond passive observation, RynnBrain anchors its understanding in the physical world through comprehensive egocentric cognition, precise spatiotemporal grounding, and real task",
-    "reason": "The description explicitly identifies an embodied foundation model for cognition and task planning."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e114",
-   "no_task": false
-  },
-  {
-   "key": "swe_23be4005428e418d",
-   "list": "software",
-   "name": "VisualMimic",
-   "url": "https://visualmimic.github.io/",
-   "description": "Visual Humanoid Loco-Manipulation via Motion Tracking and Generation",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Visual Humanoid Loco-Manipulation via Motion Tracking and Generation",
-    "reason": "The title states humanoid loco-manipulation via motion tracking and generation; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e115",
-   "no_task": false
-  },
-  {
-   "key": "swe_91d7ba8aa9bda7f4",
-   "list": "software",
-   "name": "HDMI",
-   "url": "https://hdmi-humanoid.github.io/",
-   "description": "Learning Interactive Humanoid Whole-Body Control from Human Videos",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Learning Interactive Humanoid Whole-Body Control from Human Videos",
-    "reason": "The title states learning whole-body control from human videos, without identifying the artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e116",
-   "no_task": false
-  },
-  {
-   "key": "swe_618bc289ccb3ff49",
-   "list": "software",
-   "name": "HITTER",
-   "url": "https://humanoid-table-tennis.github.io/",
-   "description": "A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning",
-    "reason": "The title concerns a humanoid table-tennis control system; it does not establish a released hardware or software artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e117",
-   "no_task": false
-  },
-  {
-   "key": "swe_40547cdee8527cfa",
-   "list": "software",
-   "name": "DreamControl",
-   "url": "https://genrobo.github.io/DreamControl/",
-   "description": "Human-Inspired Whole-Body Humanoid Control for Scene Interaction via Guided Diffusion",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Human-Inspired Whole-Body Humanoid Control for Scene Interaction via Guided Diffusion",
-    "reason": "The title states whole-body humanoid control through guided diffusion; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e118",
-   "no_task": false
-  },
-  {
-   "key": "swe_a67803866edf479b",
-   "list": "software",
-   "name": "PhysHSI",
-   "url": "https://why618188.github.io/physhsi/",
-   "description": "Towards a Real-World Generalizable and Natural Humanoid-Scene Interaction System",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "unclassified",
-    "excerpt": "Towards a Real-World Generalizable and Natural Humanoid-Scene Interaction System",
-    "reason": "The title describes humanoid-scene interaction but is too broad to establish a precise task workflow or artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e119",
-   "no_task": true
-  },
-  {
-   "key": "swe_b84489a516ad3502",
-   "list": "software",
-   "name": "SoftMimic",
-   "url": "https://gmargo11.github.io/softmimic/",
-   "description": "Learning Compliant Whole-body Control from Examples",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Learning Compliant Whole-body Control from Examples",
-    "reason": "The title states learning compliant whole-body control; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e120",
-   "no_task": false
-  },
-  {
-   "key": "swe_62a35eaec15f2ad3",
-   "list": "software",
-   "name": "Goalkeeper",
-   "url": "https://humanoid-goalkeeper.github.io/Goalkeeper/",
-   "description": "Learning from Position Conditioned Task-Motion Constraints",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Learning from Position Conditioned Task-Motion Constraints",
-    "reason": "The title states learning from task-motion constraints; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e121",
-   "no_task": false
-  },
-  {
-   "key": "swe_cfb2c32b1e17ca08",
-   "list": "software",
-   "name": "BFM-Zero",
-   "url": "https://lecar-lab.github.io/BFM-Zero/",
-   "description": "A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "model",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning",
-    "reason": "The description explicitly names a behavioral foundation model for humanoid control using reinforcement learning."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e122",
-   "no_task": false
-  },
-  {
-   "key": "swe_9a490b8973046d57",
-   "list": "software",
-   "name": "GentleHumanoid",
-   "url": "https://gentle-humanoid.axell.top/",
-   "description": "Learning Upper-body Compliance for Contact-rich Human and Object Interaction",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Learning Upper-body Compliance for Contact-rich Human and Object Interaction",
-    "reason": "The title states learning upper-body compliance; the row is preserved separately from the other GentleHumanoid entry."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e123",
-   "no_task": false
-  },
-  {
-   "key": "swe_34b967dff86a8056",
-   "list": "software",
-   "name": "Amo",
-   "url": "https://amo-humanoid.github.io/",
-   "description": "Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control",
-    "reason": "The title states motion optimization and whole-body control, without identifying the artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e124",
-   "no_task": false
-  },
-  {
-   "key": "swe_dd47ae757841bf22",
-   "list": "software",
-   "name": "Viral",
-   "url": "https://viral-humanoid.github.io/",
-   "description": "Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation",
-    "reason": "The title describes sim-to-real humanoid loco-manipulation; it does not identify a standalone simulator or artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e125",
-   "no_task": false
-  },
-  {
-   "key": "swe_b3e2a7d4309721e5",
-   "list": "software",
-   "name": "Gallant",
-   "url": "https://gallantloco.github.io/",
-   "description": "Voxel Grid-based Humanoid Locomotion and Local-navigation across 3D Constrained Terrains",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Voxel Grid-based Humanoid Locomotion and Local-navigation across 3D Constrained Terrains",
-    "reason": "The title explicitly concerns humanoid locomotion and local navigation; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e126",
-   "no_task": false
-  },
-  {
-   "key": "swe_efdbd15f0d43d938",
-   "list": "software",
-   "name": "OmniRetarget",
-   "url": "https://omniretarget.github.io/",
-   "description": "Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "data-collection"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction",
-    "reason": "The title explicitly identifies interaction-preserving data generation for humanoid tasks; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e127",
-   "no_task": false
-  },
-  {
-   "key": "swe_cd711431c7a85cc1",
-   "list": "software",
-   "name": "BeyondMimic",
-   "url": "https://beyondmimic.github.io/",
-   "description": "From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
-    "reason": "The title concerns motion tracking and humanoid control; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e128",
-   "no_task": false
-  },
-  {
-   "key": "swe_ef86ecbca6b8a309",
-   "list": "software",
-   "name": "Holosoma",
-   "url": "https://github.com/amazon-far/holosoma",
-   "description": "A comprehensive humanoid robotics framework for training and deploying reinforcement learning policies on humanoid robots, as well as motion retargeting",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "framework",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "A comprehensive humanoid robotics framework for training and deploying reinforcement learning policies on humanoid robots, as well as motion retargeting",
-    "reason": "The framework explicitly trains and deploys reinforcement-learning policies and retargets motion."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e129",
-   "no_task": false
-  },
-  {
-   "key": "swe_bdc488b43ae6ad4e",
-   "list": "software",
-   "name": "DoorMan",
-   "url": "https://doorman-humanoid.github.io/",
-   "description": "Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer",
-    "reason": "The title concerns humanoid pixel-to-action policy transfer; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e130",
-   "no_task": false
-  },
-  {
-   "key": "swe_7fef558b15bd2da2",
-   "list": "software",
-   "name": "Genmimic",
-   "url": "https://genmimic.github.io/",
-   "description": "From Generated Human Videos to Physically Plausible Robot Trajectories",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "data-collection",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "From Generated Human Videos to Physically Plausible Robot Trajectories",
-    "reason": "The title describes generating physically plausible robot trajectories from human video; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e131",
-   "no_task": false
-  },
-  {
-   "key": "swe_f1f5fff3b03c3459",
-   "list": "software",
-   "name": "Everyday",
-   "url": "https://humanoideveryday.github.io/",
-   "description": "A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "data-collection"
-   ],
-   "resource_type": "data-tool",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation",
-    "reason": "The description explicitly identifies a robotic dataset; the task filter groups dataset resources with robot-data tools."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e132",
-   "no_task": false
-  },
-  {
-   "key": "swe_5783b528eba8b08d",
-   "list": "software",
-   "name": "Extreme control",
-   "url": "https://owenowl.github.io/extremcontrol/",
-   "description": "Low-Latency Humanoid Teleoperation with Direct Extremity Control",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "data-collection",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Low-Latency Humanoid Teleoperation with Direct Extremity Control",
-    "reason": "The title explicitly concerns humanoid teleoperation, grouped with data/teleoperation workflows; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e133",
-   "no_task": false
-  },
-  {
-   "key": "swe_d3723e020fca52a2",
-   "list": "software",
-   "name": "Humi",
-   "url": "https://humanoid-manipulation-interface.github.io/#/",
-   "description": "Humanoid Manipulation Interface: Humanoid Whole-Body Manipulation from Robot-Free Demonstrations",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "data-collection",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Humanoid Manipulation Interface: Humanoid Whole-Body Manipulation from Robot-Free Demonstrations",
-    "reason": "The description identifies a humanoid manipulation interface based on robot-free demonstrations; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e134",
-   "no_task": false
-  },
-  {
-   "key": "swe_410b62d24579a294",
-   "list": "software",
-   "name": "Halo",
-   "url": "https://haozhang-thu.github.io/HALyPO/",
-   "description": "Learning Human-Robot Collaboration via Heterogeneous-Agent Lyapunov Policy Optimization",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Learning Human-Robot Collaboration via Heterogeneous-Agent Lyapunov Policy Optimization",
-    "reason": "The title states learning human-robot collaboration through policy optimization; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e135",
-   "no_task": false
-  },
-  {
-   "key": "swe_5254f99bffd2d0c2",
-   "list": "software",
-   "name": "Ladderman",
-   "url": "https://ladderman-robot.github.io/",
-   "description": "Learning Humanoid Perceptive Ladder Climbing",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "robot-learning",
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Learning Humanoid Perceptive Ladder Climbing",
-    "reason": "The title states learning humanoid ladder climbing; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e136",
-   "no_task": false
-  },
-  {
-   "key": "swe_7b39d0952bfe66ca",
-   "list": "software",
-   "name": "Halo (Apple)",
-   "url": "https://apple-aiml-research.github.io/ml-halo/#top",
-   "description": "Perceptive Humanoid Motion from Simulation",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Perceptive Humanoid Motion from Simulation",
-    "reason": "The title describes humanoid motion from simulation, without establishing a simulator or an artifact type."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e137",
-   "no_task": false
-  },
-  {
-   "key": "swe_7b80b0b8d1f78f7f",
-   "list": "software",
-   "name": "Reflex",
-   "url": "https://toberj.github.io/reflex/",
-   "description": "Visually Grounded Reactive Humanoid Control",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "motion-control"
-   ],
-   "resource_type": "unknown",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Visually Grounded Reactive Humanoid Control",
-    "reason": "The title explicitly describes reactive humanoid control; the artifact type remains unspecified."
-   },
-   "classified_at": "2026-11-30",
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e138",
-   "no_task": false
-  },
-  {
-   "key": "swe_40e63c3917bb1a34",
-   "list": "software",
-   "name": "YK-Platform (YK-Robotics)",
-   "url": "https://www.yk-robotics.com/platform",
-   "description": "Brand-agnostic software for designing, simulating, programming, commissioning and monitoring industrial robotic cells. The provider documents digital twins, ROS 2 and MoveIt 2 trajectory planning, machine-vision integration and the YK Portal.",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "simulation",
-    "development",
-    "motion-control",
-    "fleet-operations"
-   ],
-   "resource_type": "operations-platform",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Brand-agnostic software for designing, simulating, programming, commissioning and monitoring industrial robotic cells. The provider documents digital twins, ROS 2 and MoveIt 2 trajectory planning, machine-vision integration and the YK Portal.",
-    "reason": "Industrial robotic-cell engineering and operations platform"
-   },
-   "classified_at": "2026-12-03",
-   "profile": "yk-platform",
-   "profile_type": "operations-platform",
-   "profile_task_ids": [
-    "simulation",
-    "development",
-    "motion-control",
-    "fleet-operations"
-   ],
-   "access_tags": [
-    "hosted-service"
-   ],
-   "robots": [],
-   "identity": "e139",
-   "no_task": false
-  },
-  {
-   "key": "swe_3f9f56f26b607cd0",
-   "list": "software",
-   "name": "Inrobics Rehab Clinic (Inrobics)",
-   "url": "https://inrobics.com/inrobics-rehab-clinic/",
-   "description": "Clinician-directed rehabilitation and stimulation platform combining Inrobics’ Alma software with a social robot or virtual avatar. Inrobics identifies Robic as its configuration of the Aldebaran NAO humanoid.",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "data-collection"
-   ],
-   "resource_type": "operations-platform",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Clinician-directed rehabilitation and stimulation platform combining Inrobics’ Alma software with a social robot or virtual avatar. Inrobics identifies Robic as its configuration of the Aldebaran NAO humanoid.",
-    "reason": "Social robotics and rehabilitation software"
-   },
-   "classified_at": "2026-12-03",
-   "profile": "inrobics-rehab-clinic",
-   "profile_type": "operations-platform",
-   "profile_task_ids": [
-    "data-collection"
-   ],
-   "access_tags": [
-    "application"
-   ],
-   "robots": [
-    {
-     "robot": "NAO (Aldebaran)",
-     "relationship": "documented-hardware-integration",
-     "classes": [
-      "hardware"
-     ]
-    }
-   ],
-   "identity": "e140",
-   "no_task": false
-  },
-  {
-   "key": "swe_8d763f987a646a9b",
-   "list": "software",
-   "name": "Insaion",
-   "url": "https://www.insaion.com/platform/",
-   "description": "ROS 2 observability platform for physical and simulated robot fleets. It collects topic and device metrics, records MCAP data and provides dashboards and configurable alarms for testing and operations.",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "fleet-operations",
-    "data-collection",
-    "evaluation-safety"
-   ],
-   "resource_type": "operations-platform",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "ROS 2 observability platform for physical and simulated robot fleets. It collects topic and device metrics, records MCAP data and provides dashboards and configurable alarms for testing and operations.",
-    "reason": "Robot-fleet observability and monitoring platform"
-   },
-   "classified_at": "2026-12-03",
-   "profile": "insaion",
-   "profile_type": "operations-platform",
-   "profile_task_ids": [
-    "fleet-operations",
-    "data-collection",
-    "evaluation-safety"
-   ],
-   "access_tags": [
-    "hosted-service"
-   ],
-   "robots": [],
-   "identity": "e141",
-   "no_task": false
-  },
-  {
-   "key": "swe_674f11bce916be21",
-   "list": "software",
-   "name": "Fast DDS (eProsima)",
-   "url": "https://fast-dds.docs.eprosima.com/en/stable/",
-   "description": "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "development"
-   ],
-   "resource_type": "framework",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
-    "reason": "DDS communication middleware for robotics"
-   },
-   "classified_at": "2026-12-03",
-   "profile": "eprosima-fast-dds",
-   "profile_type": "framework",
-   "profile_task_ids": [
-    "development"
-   ],
-   "access_tags": [
-    "source-code"
-   ],
-   "robots": [],
-   "identity": "e142",
-   "no_task": false
-  },
-  {
-   "key": "swe_103aef84ca625917",
-   "list": "software",
-   "name": "Pick[+] (BitMetrics)",
-   "url": "https://www.bitmetrics.ai/en/pick-plus",
-   "description": "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": true,
-   "task_ids": [
-    "development",
-    "motion-control"
-   ],
-   "resource_type": "operations-platform",
-   "basis": {
-    "kind": "catalogue-description",
-    "excerpt": "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
-    "reason": "Vision and motion planning for industrial picking"
-   },
-   "classified_at": "2026-12-03",
-   "profile": "bitmetrics-pick-plus",
-   "profile_type": "operations-platform",
-   "profile_task_ids": [
-    "development",
-    "motion-control"
-   ],
-   "access_tags": [
-    "application"
-   ],
-   "robots": [],
-   "identity": "e143",
-   "no_task": false
-  },
-  {
    "key": "swe_60a9c450983f541f",
    "list": "software",
    "name": "Helix 02",
    "url": "https://www.figure.ai/news/helix-02",
    "description": "Figure’s full-body VLA combines hierarchical control, simulation-trained motion and tactile sensing. Its published demonstrations describe Figure hardware.",
-   "group": "Software for Unitree",
+   "group": null,
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5039,7 +3723,7 @@
      ]
     }
    ],
-   "identity": "e144",
+   "identity": "e104",
    "no_task": false
   },
   {
@@ -5048,7 +3732,7 @@
    "name": "OpenVLA",
    "url": "https://openvla.github.io/",
    "description": "A released vision-language-action model for robot manipulation, predicting tokenized actions from visual observations and language.",
-   "group": "Software for Unitree",
+   "group": null,
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5103,7 +3787,7 @@
      ]
     }
    ],
-   "identity": "e145",
+   "identity": "e105",
    "no_task": false
   },
   {
@@ -5112,7 +3796,7 @@
    "name": "V-JEPA 2",
    "url": "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/",
    "description": "A video-trained latent world model; its action-conditioned V-JEPA 2-AC variant plans robot manipulation from image goals.",
-   "group": "Software for Unitree",
+   "group": null,
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5150,6 +3834,1322 @@
      ]
     }
    ],
+   "identity": "e106",
+   "no_task": false
+  },
+  {
+   "key": "swe_10e4731a8f7ade27",
+   "list": "software",
+   "name": "AHEADance",
+   "url": "https://ihcr.github.io/AHEADance/",
+   "description": "Anticipatory Humanoid Dance from Streaming Audio (UCL Humanoid Robotics Lab): generates targets for a Unitree G1's 29 joints 30 times a second from live audio, shown on the real robot with eight songs in seven styles (arXiv 2611.13370; code announced, not yet released).",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Anticipatory Humanoid Dance from Streaming Audio (UCL Humanoid Robotics Lab): generates targets for a Unitree G1's 29 joints 30 times a second from live audio, shown on the real robot",
+    "reason": "The described research system generates real-robot joint targets from streaming audio."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e107",
+   "no_task": false
+  },
+  {
+   "key": "swe_5dd78009f9352e93",
+   "list": "software",
+   "name": "UnifoLM-WLA-1.0 (Unitree)",
+   "url": "https://unigen-x.github.io/unifolm-wla.github.io/",
+   "description": "One Model Driven, Whole-Body Coordination",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "One Model Driven, Whole-Body Coordination",
+    "reason": "Whole-body coordination indicates a control-related purpose; the short description does not establish the resource type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e108",
+   "no_task": false
+  },
+  {
+   "key": "swe_4456fd3112c08c68",
+   "list": "software",
+   "name": "DreamDojo (NVIDIA)",
+   "url": "https://dreamdojo-world.github.io/",
+   "description": "A Generalist Robot World Model from Large-Scale Human Videos",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A Generalist Robot World Model from Large-Scale Human Videos",
+    "reason": "The short description explicitly identifies a robot world model, without a separately documented simulator or control workflow."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e109",
+   "no_task": false
+  },
+  {
+   "key": "swe_fe93dae285bee259",
+   "list": "software",
+   "name": "Sonic (NVIDIA)",
+   "url": "https://nvlabs.github.io/SONIC/",
+   "description": "Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
+    "reason": "The title states motion tracking and whole-body control; the type of released artifact is not described."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e110",
+   "no_task": false
+  },
+  {
+   "key": "swe_5daf0d50175d95aa",
+   "list": "software",
+   "name": "GR00T (NVIDIA)",
+   "url": "https://research.nvidia.com/labs/gear/gr00t-n1_6/",
+   "description": "An Improved Open Foundation Model for Generalist Humanoid Robots",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "An Improved Open Foundation Model for Generalist Humanoid Robots",
+    "reason": "The short description explicitly identifies a humanoid foundation model, without documenting other task workflows."
+   },
+   "classified_at": "2026-11-30",
+   "profile": "groot",
+   "profile_type": "model",
+   "profile_task_ids": [
+    "robot-learning"
+   ],
+   "access_tags": [
+    "source-code",
+    "model-weights",
+    "gated-dependency"
+   ],
+   "robots": [
+    {
+     "robot": "Unitree G1",
+     "relationship": "documented-embodiment-and-provider-demo",
+     "classes": [
+      "hardware",
+      "demo"
+     ]
+    },
+    {
+     "robot": "DROID platform",
+     "relationship": "published-adapted-checkpoint",
+     "classes": [
+      "checkpoint"
+     ]
+    }
+   ],
+   "identity": "e111",
+   "no_task": false
+  },
+  {
+   "key": "swe_90f5b1e04effe8d6",
+   "list": "software",
+   "name": "Mjlab (NVIDIA)",
+   "url": "https://mujocolab.github.io/mjlab/",
+   "description": "We took Isaac Lab’s proven manager-based architecture and RL abstractions, then built them directly on MuJoCo Warp. No translation layers, no Omniverse overhead. Just fast, transparent physics.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation",
+    "robot-learning"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "We took Isaac Lab’s proven manager-based architecture and RL abstractions, then built them directly on MuJoCo Warp. No translation layers, no Omniverse overhead. Just fast, transparent physics.",
+    "reason": "The description identifies RL abstractions and architecture implemented on MuJoCo Warp physics."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e112",
+   "no_task": false
+  },
+  {
+   "key": "swe_1249d373bc925c05",
+   "list": "software",
+   "name": "GEAR-SONIC (NVIDIA)",
+   "url": "https://nvlabs.github.io/GEAR-SONIC/",
+   "description": "Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Supersizing Motion Tracking for Natural Humanoid Whole-Body Control",
+    "reason": "The title states motion tracking and whole-body control; the type of released artifact is not described."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e113",
+   "no_task": false
+  },
+  {
+   "key": "swe_bb896a4eff2c5166",
+   "list": "software",
+   "name": "CHIP (NVIDIA)",
+   "url": "https://nvlabs.github.io/CHIP/",
+   "description": "Learning Adaptive Compliance for Humanoid Control through Hindsight Perturbation",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Learning Adaptive Compliance for Humanoid Control through Hindsight Perturbation",
+    "reason": "The title states learning humanoid compliance through perturbations, without identifying the artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e114",
+   "no_task": false
+  },
+  {
+   "key": "swe_dc6dc14e80557b78",
+   "list": "software",
+   "name": "ResMimic (Amazon)",
+   "url": "https://resmimic.github.io/",
+   "description": "A two-stage residual framework that unleashes the power of pre-trained general motion tracking policy",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A two-stage residual framework that unleashes the power of pre-trained general motion tracking policy",
+    "reason": "The description concerns a residual method for motion-tracking policies, without enough detail to identify the artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e115",
+   "no_task": false
+  },
+  {
+   "key": "swe_c25127a8e4d93430",
+   "list": "software",
+   "name": "VLK (Amazon)",
+   "url": "https://vision-language-kinematics.github.io/",
+   "description": "Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes",
+    "reason": "The title states learning humanoid loco-manipulation; it does not identify an available product or artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e116",
+   "no_task": false
+  },
+  {
+   "key": "swe_3c3818763e76372b",
+   "list": "software",
+   "name": "RynnBrain (Alibaba)",
+   "url": "https://alibaba-damo-academy.github.io/RynnBrain.github.io/",
+   "description": "An embodied foundation model grounded in physical reality. Moving beyond passive observation, RynnBrain anchors its understanding in the physical world through comprehensive egocentric cognition, precise spatiotemporal grounding, and real task planning",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "An embodied foundation model grounded in physical reality. Moving beyond passive observation, RynnBrain anchors its understanding in the physical world through comprehensive egocentric cognition, precise spatiotemporal grounding, and real task",
+    "reason": "The description explicitly identifies an embodied foundation model for cognition and task planning."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e117",
+   "no_task": false
+  },
+  {
+   "key": "swe_23be4005428e418d",
+   "list": "software",
+   "name": "VisualMimic",
+   "url": "https://visualmimic.github.io/",
+   "description": "Visual Humanoid Loco-Manipulation via Motion Tracking and Generation",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Visual Humanoid Loco-Manipulation via Motion Tracking and Generation",
+    "reason": "The title states humanoid loco-manipulation via motion tracking and generation; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e118",
+   "no_task": false
+  },
+  {
+   "key": "swe_91d7ba8aa9bda7f4",
+   "list": "software",
+   "name": "HDMI",
+   "url": "https://hdmi-humanoid.github.io/",
+   "description": "Learning Interactive Humanoid Whole-Body Control from Human Videos",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Learning Interactive Humanoid Whole-Body Control from Human Videos",
+    "reason": "The title states learning whole-body control from human videos, without identifying the artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e119",
+   "no_task": false
+  },
+  {
+   "key": "swe_618bc289ccb3ff49",
+   "list": "software",
+   "name": "HITTER",
+   "url": "https://humanoid-table-tennis.github.io/",
+   "description": "A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning",
+    "reason": "The title concerns a humanoid table-tennis control system; it does not establish a released hardware or software artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e120",
+   "no_task": false
+  },
+  {
+   "key": "swe_40547cdee8527cfa",
+   "list": "software",
+   "name": "DreamControl",
+   "url": "https://genrobo.github.io/DreamControl/",
+   "description": "Human-Inspired Whole-Body Humanoid Control for Scene Interaction via Guided Diffusion",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Human-Inspired Whole-Body Humanoid Control for Scene Interaction via Guided Diffusion",
+    "reason": "The title states whole-body humanoid control through guided diffusion; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e121",
+   "no_task": false
+  },
+  {
+   "key": "swe_a67803866edf479b",
+   "list": "software",
+   "name": "PhysHSI",
+   "url": "https://why618188.github.io/physhsi/",
+   "description": "Towards a Real-World Generalizable and Natural Humanoid-Scene Interaction System",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "unclassified",
+    "excerpt": "Towards a Real-World Generalizable and Natural Humanoid-Scene Interaction System",
+    "reason": "The title describes humanoid-scene interaction but is too broad to establish a precise task workflow or artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e122",
+   "no_task": true
+  },
+  {
+   "key": "swe_b84489a516ad3502",
+   "list": "software",
+   "name": "SoftMimic",
+   "url": "https://gmargo11.github.io/softmimic/",
+   "description": "Learning Compliant Whole-body Control from Examples",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Learning Compliant Whole-body Control from Examples",
+    "reason": "The title states learning compliant whole-body control; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e123",
+   "no_task": false
+  },
+  {
+   "key": "swe_62a35eaec15f2ad3",
+   "list": "software",
+   "name": "Goalkeeper",
+   "url": "https://humanoid-goalkeeper.github.io/Goalkeeper/",
+   "description": "Learning from Position Conditioned Task-Motion Constraints",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Learning from Position Conditioned Task-Motion Constraints",
+    "reason": "The title states learning from task-motion constraints; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e124",
+   "no_task": false
+  },
+  {
+   "key": "swe_cfb2c32b1e17ca08",
+   "list": "software",
+   "name": "BFM-Zero",
+   "url": "https://lecar-lab.github.io/BFM-Zero/",
+   "description": "A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A Promptable Behavioral Foundation Model for Humanoid Control Using Unsupervised Reinforcement Learning",
+    "reason": "The description explicitly names a behavioral foundation model for humanoid control using reinforcement learning."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e125",
+   "no_task": false
+  },
+  {
+   "key": "swe_9a490b8973046d57",
+   "list": "software",
+   "name": "GentleHumanoid",
+   "url": "https://gentle-humanoid.axell.top/",
+   "description": "Learning Upper-body Compliance for Contact-rich Human and Object Interaction",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Learning Upper-body Compliance for Contact-rich Human and Object Interaction",
+    "reason": "The title states learning upper-body compliance; the row is preserved separately from the other GentleHumanoid entry."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e126",
+   "no_task": false
+  },
+  {
+   "key": "swe_34b967dff86a8056",
+   "list": "software",
+   "name": "Amo",
+   "url": "https://amo-humanoid.github.io/",
+   "description": "Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control",
+    "reason": "The title states motion optimization and whole-body control, without identifying the artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e127",
+   "no_task": false
+  },
+  {
+   "key": "swe_dd47ae757841bf22",
+   "list": "software",
+   "name": "Viral",
+   "url": "https://viral-humanoid.github.io/",
+   "description": "Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation",
+    "reason": "The title describes sim-to-real humanoid loco-manipulation; it does not identify a standalone simulator or artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e128",
+   "no_task": false
+  },
+  {
+   "key": "swe_b3e2a7d4309721e5",
+   "list": "software",
+   "name": "Gallant",
+   "url": "https://gallantloco.github.io/",
+   "description": "Voxel Grid-based Humanoid Locomotion and Local-navigation across 3D Constrained Terrains",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Voxel Grid-based Humanoid Locomotion and Local-navigation across 3D Constrained Terrains",
+    "reason": "The title explicitly concerns humanoid locomotion and local navigation; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e129",
+   "no_task": false
+  },
+  {
+   "key": "swe_efdbd15f0d43d938",
+   "list": "software",
+   "name": "OmniRetarget",
+   "url": "https://omniretarget.github.io/",
+   "description": "Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction",
+    "reason": "The title explicitly identifies interaction-preserving data generation for humanoid tasks; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e130",
+   "no_task": false
+  },
+  {
+   "key": "swe_cd711431c7a85cc1",
+   "list": "software",
+   "name": "BeyondMimic",
+   "url": "https://beyondmimic.github.io/",
+   "description": "From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+    "reason": "The title concerns motion tracking and humanoid control; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e131",
+   "no_task": false
+  },
+  {
+   "key": "swe_ef86ecbca6b8a309",
+   "list": "software",
+   "name": "Holosoma",
+   "url": "https://github.com/amazon-far/holosoma",
+   "description": "A comprehensive humanoid robotics framework for training and deploying reinforcement learning policies on humanoid robots, as well as motion retargeting",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A comprehensive humanoid robotics framework for training and deploying reinforcement learning policies on humanoid robots, as well as motion retargeting",
+    "reason": "The framework explicitly trains and deploys reinforcement-learning policies and retargets motion."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e132",
+   "no_task": false
+  },
+  {
+   "key": "swe_bdc488b43ae6ad4e",
+   "list": "software",
+   "name": "DoorMan",
+   "url": "https://doorman-humanoid.github.io/",
+   "description": "Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer",
+    "reason": "The title concerns humanoid pixel-to-action policy transfer; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e133",
+   "no_task": false
+  },
+  {
+   "key": "swe_7fef558b15bd2da2",
+   "list": "software",
+   "name": "Genmimic",
+   "url": "https://genmimic.github.io/",
+   "description": "From Generated Human Videos to Physically Plausible Robot Trajectories",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "From Generated Human Videos to Physically Plausible Robot Trajectories",
+    "reason": "The title describes generating physically plausible robot trajectories from human video; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e134",
+   "no_task": false
+  },
+  {
+   "key": "swe_f1f5fff3b03c3459",
+   "list": "software",
+   "name": "Everyday",
+   "url": "https://humanoideveryday.github.io/",
+   "description": "A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection"
+   ],
+   "resource_type": "data-tool",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation",
+    "reason": "The description explicitly identifies a robotic dataset; the task filter groups dataset resources with robot-data tools."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e135",
+   "no_task": false
+  },
+  {
+   "key": "swe_5783b528eba8b08d",
+   "list": "software",
+   "name": "Extreme control",
+   "url": "https://owenowl.github.io/extremcontrol/",
+   "description": "Low-Latency Humanoid Teleoperation with Direct Extremity Control",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Low-Latency Humanoid Teleoperation with Direct Extremity Control",
+    "reason": "The title explicitly concerns humanoid teleoperation, grouped with data/teleoperation workflows; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e136",
+   "no_task": false
+  },
+  {
+   "key": "swe_d3723e020fca52a2",
+   "list": "software",
+   "name": "Humi",
+   "url": "https://humanoid-manipulation-interface.github.io/#/",
+   "description": "Humanoid Manipulation Interface: Humanoid Whole-Body Manipulation from Robot-Free Demonstrations",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Humanoid Manipulation Interface: Humanoid Whole-Body Manipulation from Robot-Free Demonstrations",
+    "reason": "The description identifies a humanoid manipulation interface based on robot-free demonstrations; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e137",
+   "no_task": false
+  },
+  {
+   "key": "swe_410b62d24579a294",
+   "list": "software",
+   "name": "Halo",
+   "url": "https://haozhang-thu.github.io/HALyPO/",
+   "description": "Learning Human-Robot Collaboration via Heterogeneous-Agent Lyapunov Policy Optimization",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Learning Human-Robot Collaboration via Heterogeneous-Agent Lyapunov Policy Optimization",
+    "reason": "The title states learning human-robot collaboration through policy optimization; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e138",
+   "no_task": false
+  },
+  {
+   "key": "swe_5254f99bffd2d0c2",
+   "list": "software",
+   "name": "Ladderman",
+   "url": "https://ladderman-robot.github.io/",
+   "description": "Learning Humanoid Perceptive Ladder Climbing",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Learning Humanoid Perceptive Ladder Climbing",
+    "reason": "The title states learning humanoid ladder climbing; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e139",
+   "no_task": false
+  },
+  {
+   "key": "swe_7b39d0952bfe66ca",
+   "list": "software",
+   "name": "Halo (Apple)",
+   "url": "https://apple-aiml-research.github.io/ml-halo/#top",
+   "description": "Perceptive Humanoid Motion from Simulation",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Perceptive Humanoid Motion from Simulation",
+    "reason": "The title describes humanoid motion from simulation, without establishing a simulator or an artifact type."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e140",
+   "no_task": false
+  },
+  {
+   "key": "swe_7b80b0b8d1f78f7f",
+   "list": "software",
+   "name": "Reflex",
+   "url": "https://toberj.github.io/reflex/",
+   "description": "Visually Grounded Reactive Humanoid Control",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "unknown",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Visually Grounded Reactive Humanoid Control",
+    "reason": "The title explicitly describes reactive humanoid control; the artifact type remains unspecified."
+   },
+   "classified_at": "2026-11-30",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e141",
+   "no_task": false
+  },
+  {
+   "key": "swe_40e63c3917bb1a34",
+   "list": "software",
+   "name": "YK-Platform (YK-Robotics)",
+   "url": "https://www.yk-robotics.com/platform",
+   "description": "Brand-agnostic software for designing, simulating, programming, commissioning and monitoring industrial robotic cells. The provider documents digital twins, ROS 2 and MoveIt 2 trajectory planning, machine-vision integration and the YK Portal.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation",
+    "development",
+    "motion-control",
+    "fleet-operations"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Brand-agnostic software for designing, simulating, programming, commissioning and monitoring industrial robotic cells. The provider documents digital twins, ROS 2 and MoveIt 2 trajectory planning, machine-vision integration and the YK Portal.",
+    "reason": "Industrial robotic-cell engineering and operations platform"
+   },
+   "classified_at": "2026-12-03",
+   "profile": "yk-platform",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "simulation",
+    "development",
+    "motion-control",
+    "fleet-operations"
+   ],
+   "access_tags": [
+    "hosted-service"
+   ],
+   "robots": [],
+   "identity": "e142",
+   "no_task": false
+  },
+  {
+   "key": "swe_3f9f56f26b607cd0",
+   "list": "software",
+   "name": "Inrobics Rehab Clinic (Inrobics)",
+   "url": "https://inrobics.com/inrobics-rehab-clinic/",
+   "description": "Clinician-directed rehabilitation and stimulation platform combining Inrobics’ Alma software with a social robot or virtual avatar. Inrobics identifies Robic as its configuration of the Aldebaran NAO humanoid.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Clinician-directed rehabilitation and stimulation platform combining Inrobics’ Alma software with a social robot or virtual avatar. Inrobics identifies Robic as its configuration of the Aldebaran NAO humanoid.",
+    "reason": "Social robotics and rehabilitation software"
+   },
+   "classified_at": "2026-12-03",
+   "profile": "inrobics-rehab-clinic",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "data-collection"
+   ],
+   "access_tags": [
+    "application"
+   ],
+   "robots": [
+    {
+     "robot": "NAO (Aldebaran)",
+     "relationship": "documented-hardware-integration",
+     "classes": [
+      "hardware"
+     ]
+    }
+   ],
+   "identity": "e143",
+   "no_task": false
+  },
+  {
+   "key": "swe_8d763f987a646a9b",
+   "list": "software",
+   "name": "Insaion",
+   "url": "https://www.insaion.com/platform/",
+   "description": "ROS 2 observability platform for physical and simulated robot fleets. It collects topic and device metrics, records MCAP data and provides dashboards and configurable alarms for testing and operations.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "fleet-operations",
+    "data-collection",
+    "evaluation-safety"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "ROS 2 observability platform for physical and simulated robot fleets. It collects topic and device metrics, records MCAP data and provides dashboards and configurable alarms for testing and operations.",
+    "reason": "Robot-fleet observability and monitoring platform"
+   },
+   "classified_at": "2026-12-03",
+   "profile": "insaion",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "fleet-operations",
+    "data-collection",
+    "evaluation-safety"
+   ],
+   "access_tags": [
+    "hosted-service"
+   ],
+   "robots": [],
+   "identity": "e144",
+   "no_task": false
+  },
+  {
+   "key": "swe_674f11bce916be21",
+   "list": "software",
+   "name": "Fast DDS (eProsima)",
+   "url": "https://fast-dds.docs.eprosima.com/en/stable/",
+   "description": "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Open-source C++ implementation of the DDS publish-subscribe standard and RTPS wire protocol. eProsima documents a ROS 2 integration for distributed communication between robot software components.",
+    "reason": "DDS communication middleware for robotics"
+   },
+   "classified_at": "2026-12-03",
+   "profile": "eprosima-fast-dds",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e145",
+   "no_task": false
+  },
+  {
+   "key": "swe_103aef84ca625917",
+   "list": "software",
+   "name": "Pick[+] (BitMetrics)",
+   "url": "https://www.bitmetrics.ai/en/pick-plus",
+   "description": "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development",
+    "motion-control"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "BitMetrics combines 3D vision with robot integration and collision-aware motion planning for industrial pick-and-place and random bin picking.",
+    "reason": "Vision and motion planning for industrial picking"
+   },
+   "classified_at": "2026-12-03",
+   "profile": "bitmetrics-pick-plus",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "development",
+    "motion-control"
+   ],
+   "access_tags": [
+    "application"
+   ],
+   "robots": [],
    "identity": "e146",
    "no_task": false
   }
@@ -5542,7 +5542,7 @@
     "name": "Helix 02",
     "url": "https://www.figure.ai/news/helix-02",
     "description": "Figure’s full-body VLA combines hierarchical control, simulation-trained motion and tactile sensing. Its published demonstrations describe Figure hardware.",
-    "group": "Software for Unitree",
+    "group": null,
     "resource_type": "model",
     "task_ids": [
      "robot-learning",
@@ -6452,7 +6452,7 @@
     "name": "OpenVLA",
     "url": "https://openvla.github.io/",
     "description": "A released vision-language-action model for robot manipulation, predicting tokenized actions from visual observations and language.",
-    "group": "Software for Unitree",
+    "group": null,
     "resource_type": "model",
     "task_ids": [
      "robot-learning",
@@ -7158,7 +7158,7 @@
     "name": "V-JEPA 2",
     "url": "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/",
     "description": "A video-trained latent world model; its action-conditioned V-JEPA 2-AC variant plans robot manipulation from image goals.",
-    "group": "Software for Unitree",
+    "group": null,
     "resource_type": "model",
     "task_ids": [
      "robot-learning",
