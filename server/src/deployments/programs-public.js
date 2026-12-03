@@ -1,6 +1,6 @@
-// Read only the fixed, bounded public manufacturing snapshot. Return every claim unchanged or fail closed.
+// Read only the fixed, bounded public programme snapshot. Return every claim unchanged or fail closed.
 import { HttpError } from '../http.js';
-import { PROGRAMS_FILE as FILE, programmeProblems, filterProgrammes } from './programs.js';
+import { PROGRAMS_FILE as FILE, programmeProblems } from './programs.js';
 
 export const PROGRAMS_PATH = '/' + FILE;
 export const PROGRAMS_API_PATH = '/v1/atlases/deployment-programs';

@@ -324,4 +324,3 @@ console.log(
   `Public data guard passed: ${tracked.length} tracked files, ${tracked.filter(isPublished).length} published, ` +
     `${exported.records.length} free Humanoids records (public values only), ${premiumColumns.length} premium column names checked.`,
 );
-
