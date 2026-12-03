@@ -1425,55 +1425,303 @@
     export: { lead: 'Take the plan out of the app: a print view, spreadsheets of the actions and requirements, and the whole plan as JSON. You can also let an agent read this one case through an API key you choose, and revoke that access at any time.', prompts: ['Spreadsheet cells that could run as formulas are prefixed, so the files are safe to open.', 'Agents can only read: they cannot change the plan, pay or contact anyone.'] },
   };
 
-  // ---- Fictional example (one invented project followed through every section) ------------------------------------------
-  // Read-only illustration, separate from the case model, its state and its queries: no inputs, no names the redraw
-  // captures, no attributes the wiring selects (only data-ex-*), nothing saved, sent or exported, never printed.
-  const PL_EX = {
-    company: 'Aster Components',
-    target: 40, shiftHours: 8, shifts: 2, days: 220,
-    get perDay() { return this.target * this.shiftHours * this.shifts; },
-    get hours() { return this.shiftHours * this.shifts * this.days; },
-    get perYear() { return this.perDay * this.days; },
-    handlingHours: 1760, // 0.5 of one operator per shift: an invented baseline assumption
-    actions: [
-      ['Map the loading and unloading workflow', 'Production lead', 'Week\u00a01', 'Done'],
-      ['Measure the manual baseline', 'Quality engineer', 'Week\u00a01', 'Done'],
-      ['Review the fixture and bench interface', 'Maintenance technician', 'Week\u00a05', 'In progress'],
-      ['Get the bench interface details from its maker', 'Operations manager', 'Week\u00a04', 'Blocked: details not received'],
-    ],
-    milestone: ['Pilot-readiness review', 'Week\u00a06'],
-    requirements: [
-      ['Mandatory', 'Works with the bench interlock and keeps each result traceable', 'Unknown: interface details awaited'],
-      ['Mandatory', 'Handles 1.8 kg parts (case input)', 'Needs adaptation: gripping across 4 variants'],
-      ['Mandatory', '40 accepted parts per hour (target to test)', 'Unknown until tested'],
-      ['Mandatory', 'Safe access and recovery assessment', 'Pending: not done yet'],
-      ['Preferred', 'Quick changeover across the 4 variants', 'Unknown'],
-    ],
-  };
+  // ---- Fictional examples (one invented project per sector, followed through every section) ------------------------------
+  // Read-only illustrations, separate from the case model, its state and its queries. The only control is the "Example
+  // sector" select, which lives inside .pl-ex: the redraw skips it, the wiring selects nothing by data-ex-* except the
+  // jumps, and nothing of it is saved, sent, exported or printed. The choice is a per-case preference of this browser.
   const plN = (n) => n.toLocaleString('en-GB');
+  // Shared derived figures: per day = per hour × hours a day; a year = per day × days; released = share × scheduled hours.
+  function plExStory(n, build) {
+    const perDay = n.target * n.hoursPerDay, hours = n.hoursPerDay * n.days;
+    const X = { scheduleLabel: 'Hours', internalLabel: 'Internal staff and support hours', ...n, perDay, hours, perYear: perDay * n.days, released: Math.round(n.share * hours) };
+    X.rate = `${X.target} accepted ${X.unit} per hour`;
+    X.volume = `${X.rate} as a target (${plN(perDay)} a day; ${plN(X.perYear)} a year if all ${plN(hours)} scheduled hours are used)`;
+    return Object.assign(X, build(X));
+  }
+  const plW = (n) => `Week ${n}`;
+  const PL_EX = {
+    general: plExStory({ label: 'General / services', company: 'Northgate Workplace Services', story: 'internal mail deliveries', now: 5, unit: 'deliveries', target: 6, hoursPerDay: 8, days: 250, share: 0.5 }, (X) => ({
+      project: 'Internal mail and parcel rounds', objective: 'Take routine mailroom deliveries to the floors off the front-desk team so they can look after visitors.', phase: 'Planning: preparing a pilot', questions: ['can a robot call the passenger lifts?'],
+      about: `${X.company}, an invented facilities-services company running one client's office building`, size: '40 people on this contract; one 6-floor building with about 600 desks', automation: 'None for deliveries; a parcel locker bank in the lobby and badge-controlled doors', process: 'The mailroom sorts post and parcels into totes by floor; a front-desk assistant pushes a trolley to each floor\'s drop shelf twice a day and on request.', schedule: `Mailroom open ${X.hoursPerDay} hours a day, ${X.days} days a year`, contextUnknown: 'Whether a robot can call the passenger lifts and pass the badge doors; how busy the corridors are at lunch time', goal: `Free about ${plN(X.released)} hours a year of front-desk time (an assumption: half of one assistant's day) for visitors, without replacing jobs`,
+      task: { name: 'Deliver sorted totes from the mailroom to the floor drop shelves', today: 'An assistant loads totes on a trolley, takes the lift, leaves each tote on its floor\'s drop shelf and collects outgoing post.', inputs: 'Totes up to 8 kg, sorted by floor; outgoing post waiting at each drop shelf', outputs: 'Tote on the right floor\'s shelf; delivery logged in the mailroom sheet', accepted: 'Right tote on the right floor, logged, nothing left in a corridor, nobody blocked on the way', variability: 'Parcel sizes vary; requests on demand between rounds; crowded corridors at lunch time', handoffs: 'Mailroom → trolley (load); lift → floor; drop shelf → floor reception (signed items)', characteristics: 'Transport, moving among people, lifts and doors', unknown: 'Lift and badge-door integration; peak corridor traffic' },
+      requirements: [
+        ['Mandatory', 'Calls the passenger lifts and passes badge doors without propping them open', 'Unknown: the building manager\'s reply is awaited'],
+        ['Mandatory', 'Carries totes up to 8 kg (case input)', 'Needs adaptation: a tote holder at drop-shelf height'],
+        ['Mandatory', `${X.rate} (target to test)`, 'Unknown until tested'],
+        ['Mandatory', 'Safe movement among staff and visitors, assessed for this building', 'Pending: not done yet'],
+        ['Preferred', 'Signed-for items stay with a person; the robot never takes a signature', 'Compatible: signed items stay on the staffed round'],
+      ],
+      reqNote: 'None of these is a certification; the safety assessment for this building has not been done.',
+      diagnostic: { scope: 'One task: tote deliveries to 6 floors during mailroom hours', findings: ['The rounds are regular and the routes are short: a small indoor delivery robot is the first approach to test.', 'Lift and badge-door integration is the main unknown: without it a robot cannot reach the floors.', 'A humanoid approach is not needed to leave totes on shelves today; it stays an option if the work grows.'], validation: 'A 4-week pilot on two floors after the building systems review' },
+      actions: [
+        ['Map the delivery rounds and drop shelves', 'Mailroom supervisor', 1, 'Done'],
+        ['Count totes per round for two weeks', 'Front-desk lead', 2, 'Done'],
+        ['Ask the building manager about lift and door integration', 'Contract manager', 4, 'Blocked: reply not received'],
+        ['Survey drop-shelf heights on each floor', 'Workplace coordinator', 6, 'In progress'],
+      ],
+      milestone: ['Building systems review', 7],
+      options: [['Lockers on each floor', 'EUR 18,000 one-off', 'Candidate'], ['Indoor delivery robot, rented', 'EUR 14,000 a year rental, plus EUR 3,000 one-off for lift integration', 'Shortlisted'], ['Humanoid approach', 'Not estimated', 'Pending feasibility']],
+      basis: 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. The rental and lift-integration figures are assumptions, not offers.', internal: 'Unknown: the time staff would still spend loading totes, freeing stuck deliveries and handling signed items', releasedWhat: 'front-desk time',
+      pilot: { scope: 'Two floors, mailroom hours, 4 weeks; signed items stay with staff', measures: 'Accepted deliveries per hour; deliveries needing help; wrong-floor drops; lift waits; comments from floor staff', acceptance: `${X.rate} on both floors; every tote on the right shelf and logged; no blocked exit; safe movement confirmed (the building safety assessment is still pending)`, stop: 'Any blocked fire door or exit, a tote left in a corridor, or a lift used against the building rules', review: 'Weekly, with the contract manager and the building manager', next: 'After the evidence: extend to all floors, change the drop shelves or stop. Never an automatic rental.', week: 5, decision: 'Hold the pilot until the building manager confirms lift access; finish the drop-shelf survey meanwhile', by: 'Contract manager' },
+      history: [[1, 'Delivery rounds and drop shelves mapped'], [2, 'Tote counts recorded; diagnostic scope approved'], [3, 'Professional diagnosis delivered: PDF and plan'], [4, 'Lift and door question sent; one action blocked'], [5, 'Drop-shelf survey started while the lift question waits'], [null, '1 working edit by the team since delivery, shown apart from the delivered diagnosis']],
+      exportRole: 'contract manager', agent: 'Week 5: a “weekly summary” key read this case, including its {open} open actions, to draft the client update; access revoked after the meeting',
+    })),
+    manufacturing: plExStory({ label: 'Manufacturing', company: 'Aster Components', story: 'test bench loading', now: 4, unit: 'parts', target: 40, hoursPerDay: 16, days: 220, share: 0.5, scheduleLabel: 'Shifts', internalLabel: 'Internal operator and support hours' }, (X) => ({
+      project: 'Test bench loading and unloading', objective: 'Free operators from repetitive loading of the functional test bench so they can do other work.', phase: 'Planning: preparing a pilot', questions: ['the bench interface details'],
+      about: `${X.company}, an invented maker of small industrial metal components`, size: '85 people, one plant', automation: 'Two cobot stations (deburring and packing) and one autonomous mobile robot for material moves', process: 'A functional test bench checks each part and reports pass or fail; an operator loads and unloads it by hand.', schedule: `2 shifts of 8 hours, ${X.days} days a year`, contextUnknown: 'How the bench interface works; the free space around the bench', goal: `Free about ${plN(X.released)} hours a year of handling time (an assumption: half of one operator per shift) for other work, without replacing jobs`,
+      task: { name: 'Load and unload the functional test bench', today: 'An operator takes a part from the tray, places it in the bench fixture, starts the test, then unloads it to the pass or fail tray.', inputs: '1.8 kg metal part, 4 variants, on a tray', outputs: 'Tested part on the pass or fail tray; bench result record', accepted: 'Right part in the right fixture, a traceable bench result, no damaged part, a safe recovery after any stop', variability: '4 variants; changeover several times a shift', handoffs: 'Operator → bench (load and start); bench → operator (pass or fail signal); operator → tray', characteristics: 'Handling, precision, variability, continuity', unknown: 'Bench interface; clearance around the fixture' },
+      requirements: [
+        ['Mandatory', 'Works with the bench interlock and keeps each result traceable', 'Unknown: interface details awaited'],
+        ['Mandatory', 'Handles 1.8 kg parts (case input)', 'Needs adaptation: gripping across 4 variants'],
+        ['Mandatory', `${X.rate} (target to test)`, 'Unknown until tested'],
+        ['Mandatory', 'Safe access and recovery assessment', 'Pending: not done yet'],
+        ['Preferred', 'Quick changeover across the 4 variants', 'Unknown'],
+      ],
+      reqNote: 'None of these is a certification; the safety assessment has not been done.',
+      diagnostic: { scope: 'One task: loading and unloading the test bench, 4 variants, two shifts', findings: ['The task is repetitive and well bounded: a fixed station is the first approach to test.', 'The bench interlock interface is the main unknown and blocks any choice of approach.', 'A mobile or humanoid approach is not needed for one fixed station today; it stays an option pending feasibility.'], validation: 'A 4-week pilot after the pilot-readiness review' },
+      actions: [
+        ['Map the loading and unloading workflow', 'Production lead', 1, 'Done'],
+        ['Measure the manual baseline', 'Quality engineer', 1, 'Done'],
+        ['Review the fixture and bench interface', 'Maintenance technician', 5, 'In progress'],
+        ['Get the bench interface details from its maker', 'Operations manager', 4, 'Blocked: details not received'],
+      ],
+      milestone: ['Pilot-readiness review', 6],
+      options: [['Improve the manual fixture', 'EUR 12,000', 'Candidate'], ['Fixed cobot with a new fixture', 'EUR 95,000 one-off, plus EUR 8,000 for a hypothetical support contract', 'Shortlisted'], ['Mobile or humanoid approach', 'Not estimated', 'Pending feasibility']],
+      basis: 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. The EUR 8,000 support contract budget is one of these assumptions.', internal: 'Unknown: the time your own team would still spend on the station (refills, checks, recoveries), apart from any support contract', releasedWhat: 'handling time',
+      pilot: { scope: 'One bench, variants A to D, day shift first, 4 weeks', measures: 'Accepted parts per hour; interventions per shift; wrong loads; damaged parts; bench results traced', acceptance: `${X.rate} across all 4 variants; every bench result traceable to its part; no damaged parts; safe recovery confirmed (the safety assessment is still pending)`, stop: 'Any unsafe recovery, a damaged part or an untraceable result', review: 'Weekly, with the Quality engineer', next: 'After the evidence: continue, redesign or stop. Never an automatic purchase.', week: 4, decision: 'Proceed to the pilot-readiness review once the bench interface details arrive', by: 'Operations manager' },
+      history: [[1, 'Workflow mapped and manual baseline recorded'], [2, 'Diagnostic scope reviewed and approved'], [3, 'Professional diagnosis delivered: PDF and plan'], [4, 'Fixture and interface clarification started; one action blocked'], [null, '2 working edits by the team since delivery, shown apart from the delivered diagnosis']],
+      exportRole: 'operations manager', agent: 'Week 4: read access to this case given to a “planning assistant” key, which listed the {open} open actions; access revoked the same day',
+    })),
+    logistics: plExStory({ label: 'Logistics & warehousing', company: 'Kestrel Freight Hub', story: 'replenishment moves', now: 5, unit: 'tote moves', target: 30, hoursPerDay: 16, days: 300, share: 0.5, scheduleLabel: 'Shifts' }, (X) => ({
+      project: 'Reserve-to-pick replenishment', objective: 'Keep the pick faces stocked without pickers leaving their zones to fetch replenishment totes.', phase: 'Planning: preparing a pilot in one zone', questions: ['the WMS task interface', 'floor joints at the dock crossing'],
+      about: `${X.company}, an invented third-party logistics warehouse for consumer goods`, size: '140 people, one 18,000 m² warehouse', automation: 'A warehouse management system (WMS), handheld scanners and a conveyor from packing to dispatch; no mobile robots', process: 'Replenishers pull totes from reserve racking, scan them and push carts across the main aisle to the buffer lanes behind the pick faces; pickers flag empty locations on their scanners.', schedule: `2 shifts of 8 hours, ${X.days} days a year`, contextUnknown: 'Whether the WMS can send replenishment tasks to a robot; the floor joints at the dock crossing', goal: `Free about ${plN(X.released)} hours a year of replenishment walking (an assumption: half of one replenisher per shift) for slotting and cycle counts, without replacing jobs`,
+      task: { name: 'Move replenishment totes from reserve to the pick-face buffer lanes', today: 'A replenisher takes a scanned tote from the reserve rack, carts it across the main aisle and sets it in the right buffer lane.', inputs: 'Plastic totes up to 15 kg, 3 sizes, each with a barcode label; a WMS replenishment task', outputs: 'Tote in the right buffer lane; move confirmed in the WMS', accepted: 'Right tote in the right lane within 20 minutes of the request, confirmed in the WMS, no dropped tote, aisles clear', variability: '3 tote sizes; request peaks before each picking wave; forklifts crossing the main aisle', handoffs: 'WMS → replenisher (task); reserve rack → cart; cart → buffer lane; lane → picker', characteristics: 'Transport, scanning, mixed traffic with forklifts', unknown: 'WMS task interface; floor joints at the dock crossing' },
+      requirements: [
+        ['Mandatory', 'Receives and confirms moves through the WMS', 'Unknown: the WMS vendor\'s reply is awaited'],
+        ['Mandatory', 'Carries totes up to 15 kg in 3 sizes (case input)', 'Needs adaptation: a tote handler for the largest size'],
+        ['Mandatory', `${X.rate} (target to test)`, 'Unknown until tested'],
+        ['Mandatory', 'Separation from forklift traffic, assessed for this site', 'Pending: traffic plan not reviewed yet'],
+        ['Preferred', 'Works both shifts, charging between waves', 'Unknown'],
+      ],
+      reqNote: 'None of these is a certification; the site traffic plan has not been reviewed for robots.',
+      diagnostic: { scope: 'One task: reserve-to-pick tote moves, both shifts', findings: ['Moves are frequent and follow few routes: an autonomous mobile robot with a tote handler is the first approach to test.', 'The WMS task interface is the main unknown: entering tasks by hand would remove most of the benefit.', 'Forklift crossings need a traffic plan before any trial on the main aisle; a humanoid approach adds nothing for tote moves today.'], validation: 'A 6-week pilot in zone B once the WMS interface is confirmed' },
+      actions: [
+        ['Map reserve locations and buffer lanes', 'Shift supervisor', 1, 'Done'],
+        ['Log replenishment requests per wave for two weeks', 'Inventory controller', 2, 'Done'],
+        ['Confirm the WMS task interface with its vendor', 'IT lead', 4, 'Blocked: vendor reply not received'],
+        ['Draft the forklift and robot traffic plan', 'Health and safety lead', 6, 'In progress'],
+        ['Mark the zone B buffer lanes', 'Shift supervisor', 6, 'To do'],
+      ],
+      milestone: ['Zone B pilot start review', 7],
+      options: [['Fixed conveyor from reserve to buffer', 'EUR 160,000 one-off', 'Candidate'], ['Two mobile robots with tote handlers, rented', 'EUR 70,000 a year rental, plus EUR 15,000 one-off for WMS integration', 'Shortlisted'], ['Third replenisher at wave peaks', 'EUR 30,000 a year', 'Candidate']],
+      basis: 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. Rental, integration and staffing figures are assumptions, not offers.', internal: 'Unknown: the time your team would still spend on exceptions, charging and stuck totes', releasedWhat: 'replenishment walking',
+      pilot: { scope: 'Zone B only, both shifts, 6 weeks', measures: 'Accepted tote moves per hour; moves later than 20 minutes; WMS mismatches; manual interventions; near misses with forklifts', acceptance: `${X.rate} at wave peaks; every move confirmed in the WMS; no near miss with a forklift; traffic plan approved (still pending)`, stop: 'Any near miss with a forklift, a dropped tote in an aisle, or WMS stock that no longer matches the shelf', review: 'Twice a week, with the shift supervisors', next: 'After the evidence: extend to zone C, change the lanes or stop. Never an automatic rental.', week: 5, decision: 'Pilot in zone B only, after the traffic plan; zone C waits for the results', by: 'Operations director' },
+      history: [[1, 'Reserve locations and buffer lanes mapped'], [2, 'Replenishment requests logged; diagnostic scope approved'], [3, 'Professional diagnosis delivered: PDF and plan'], [4, 'WMS interface question sent to its vendor; one action blocked'], [5, 'Zone B chosen for the pilot'], [null, '3 working edits by the team since delivery, shown apart from the delivered diagnosis']],
+      exportRole: 'operations director', agent: 'Week 5: a “wave planner” key read the {open} open actions and the pilot definition to prepare the shift brief; access revoked the same day',
+    })),
+    retail: plExStory({ label: 'Retail', company: 'Juniper Lane Home', story: 'backroom-to-stockroom replenishment', now: 4, unit: 'cartons', target: 20, hoursPerDay: 4, days: 360, share: 0.5 }, (X) => ({
+      project: 'Morning stock moves to the stockroom', objective: 'Get delivered stock to the first-floor stockroom before opening, so staff spend mornings with customers.', phase: 'Planning: preparing a pre-opening pilot', questions: ['booking the shared goods lift', 'the service corridor after 9:00'],
+      about: `${X.company}, an invented home-goods retailer; this is its city-centre flagship store`, size: '55 staff, one store on two sales floors with a ground-floor backroom', automation: 'A point-of-sale and stock system with handheld scanners; a goods lift shared with the café upstairs; no robots', process: 'Deliveries arrive at the backroom at 6:00. Staff check cartons in, stack them on roll cages and take them up the goods lift to the first-floor stockroom, from where the shelves are filled.', schedule: `${X.hoursPerDay} hours each morning (6:00 to 10:00; the store opens at 9:00), ${X.days} days a year`, contextUnknown: 'Whether the shared goods lift can be booked for a robot; whether the route may cross customer areas once the store is open', goal: `Free about ${plN(X.released)} hours a year of morning stock moving (an assumption: half of one colleague's morning) for customer service, without replacing jobs`,
+      task: { name: 'Move checked-in cartons from the backroom to the first-floor stockroom', today: 'A colleague loads checked-in cartons on a roll cage, waits for the goods lift, unloads at the stockroom and returns the empty cage.', inputs: 'Cartons up to 12 kg, mixed sizes, on roll cages; the day\'s delivery note', outputs: 'Cartons in the stockroom bay of their department; empty cage back in the backroom', accepted: 'Every carton in its department bay by 10:00, none damaged, no cage left in a customer area or a fire route', variability: 'Deliveries double before holidays; the café uses the lift until 8:00; some cartons are fragile', handoffs: 'Driver → backroom (check-in); backroom → lift; lift → stockroom; stockroom → shelf fillers', characteristics: 'Transport, a shared lift, public opening hours, early mornings', unknown: 'Lift booking; customer access to the route after 9:00' },
+      requirements: [
+        ['Mandatory', 'Uses the shared goods lift without blocking the café', 'Unknown: the landlord\'s agreement is awaited'],
+        ['Mandatory', 'Stays out of customer areas while the store is open', 'Unknown: whether the service corridor is free after 9:00'],
+        ['Mandatory', `${X.rate} (target to test)`, 'Unknown until tested'],
+        ['Mandatory', 'Fire routes always clear; assessed for this store', 'Pending: the store\'s fire-risk review is not updated'],
+        ['Preferred', 'Keeps fragile cartons flagged on the delivery note apart', 'Needs adaptation: a separate tray for fragile cartons'],
+      ],
+      reqNote: 'None of these is a certification; the store\'s fire-risk review has not been updated.',
+      diagnostic: { scope: 'One task: morning backroom-to-stockroom moves, 6:00 to 10:00', findings: ['Before 9:00 the route is empty and repetitive: a cage-towing mobile robot is the first approach to test.', 'After opening the route meets customers; whether the service corridor alone is enough is the main unknown.', 'Filling shelves stays with staff; a humanoid approach is not needed for cage moves today.'], validation: 'A 4-week pilot before opening only, then a review of the hour after opening' },
+      actions: [
+        ['Walk and measure the backroom-to-stockroom route', 'Store operations manager', 1, 'Done'],
+        ['Count cartons per delivery for three weeks', 'Backroom lead', 3, 'Done'],
+        ['Ask the landlord about booking the goods lift', 'Store manager', 4, 'Blocked: landlord reply not received'],
+        ['Update the fire-risk review for the route', 'Health and safety adviser', 6, 'To do'],
+      ],
+      milestone: ['Pre-opening pilot go or no-go', 7],
+      options: [['A second morning colleague in peak weeks', 'EUR 9,000 a year', 'Candidate'], ['Cage-towing mobile robot, rented', 'EUR 24,000 a year rental, plus EUR 4,000 one-off for lift access', 'Shortlisted'], ['Move the stockroom to the ground floor', 'Not estimated', 'Pending a layout study']],
+      basis: 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. Staffing and rental figures are assumptions, not offers.', internal: 'Unknown: the time staff would still spend loading cages, handling fragile cartons and clearing jams at the lift', releasedWhat: 'morning stock moving',
+      pilot: { scope: 'Before opening only (6:00 to 9:00), weekdays, 4 weeks; fragile cartons stay manual', measures: 'Accepted cartons per hour; cartons in their bay by 10:00; lift waits; damaged cartons; times staff stepped in', acceptance: `${X.rate} before opening; every carton in its bay by 10:00; no damaged cartons; fire routes always clear (the fire-risk review is still to be updated)`, stop: 'Any cage left in a fire route, a customer in the robot\'s path, or the café blocked from the lift', review: 'Weekly, with the store manager', next: 'After the evidence: add the hour after opening, keep pre-opening only, or stop. Never an automatic rental.', week: 4, decision: 'Limit the pilot to pre-opening hours until the corridor question is answered', by: 'Store manager' },
+      history: [[1, 'Route walked and measured'], [2, 'Diagnostic scope reviewed and approved'], [3, 'Professional diagnosis delivered: PDF and plan; carton counts completed'], [4, 'Pilot limited to pre-opening hours; the lift question waits for the landlord'], [null, '2 working edits by the team since delivery, shown apart from the delivered diagnosis']],
+      exportRole: 'store manager', agent: 'Week 4: a “store planning” key read the {open} open actions to prepare the landlord meeting; access revoked the same day',
+    })),
+    hospitality: plExStory({ label: 'Hospitality', company: 'Linden Bay Hotel', story: 'linen deliveries to floor pantries', now: 5, unit: 'trolley runs', target: 4, hoursPerDay: 6, days: 365, share: 0.5 }, (X) => ({
+      project: 'Linen runs to floor pantries', objective: 'Get clean linen to every floor pantry before room cleaning starts, so room attendants stop fetching it themselves.', phase: 'Planning: preparing a two-floor pilot', questions: ['can a robot call the service lifts and open the pantry doors?'],
+      about: `${X.company}, an invented 180-room city hotel`, size: '120 staff; one building with 8 guest floors and a basement laundry', automation: 'A property management system for room status, a key-card door system and two service lifts; no robots', process: 'The basement laundry fills a linen trolley for each floor. A linen porter takes it up a service lift to the floor pantry, where room attendants collect what they need; soiled linen comes down in bags.', schedule: `Linen runs from 6:00 to 12:00 (${X.hoursPerDay} hours), ${X.days} days a year`, contextUnknown: 'Whether a robot can call the service lifts and open the pantry doors; how often guests use the service corridors', goal: `Free about ${plN(X.released)} hours a year of porter time (an assumption: half of one porter's morning) for guest requests and room set-ups, without replacing jobs`,
+      task: { name: 'Take linen trolleys from the laundry to the floor pantries', today: 'A porter pushes a filled trolley to the service lift, rides it to the floor, parks the trolley in the pantry and brings the empty one back.', inputs: 'Linen trolley, about 60 kg loaded, one per floor run; the housekeeping run list', outputs: 'Full trolley in the right pantry; empty trolley back in the laundry; run ticked on the housekeeping list', accepted: 'Right trolley in the right pantry before attendants start the floor, pantry door closed, no guest corridor blocked', variability: 'Check-out days double the linen; group arrivals change the order of floors; lift waits at breakfast time', handoffs: 'Laundry → porter; service lift → floor; pantry → room attendants; soiled bags back down', characteristics: 'Transport, lifts and doors, guest areas, quiet operation', unknown: 'Service-lift calls and pantry door access; guest use of the service corridors' },
+      requirements: [
+        ['Mandatory', 'Calls the service lifts and opens pantry doors through the key-card system', 'Unknown: details from the door-system supplier are awaited'],
+        ['Mandatory', 'Moves trolleys of about 60 kg (case input)', 'Needs adaptation: today\'s trolleys have no towing point'],
+        ['Mandatory', `${X.rate} (target to test)`, 'Unknown until tested'],
+        ['Mandatory', 'Quiet operation with room to pass in guest corridors, assessed for this hotel', 'Pending: not done yet'],
+        ['Preferred', 'Shows housekeeping which runs are done', 'Unknown'],
+      ],
+      reqNote: 'None of these is a certification; the hotel\'s risk assessment for guest areas has not been done.',
+      diagnostic: { scope: 'One task: morning linen runs to 8 floors, 6:00 to 12:00', findings: ['Runs follow a fixed order through the service lifts: a trolley-towing delivery robot is the first approach to test.', 'Service-lift calls and pantry door access are the main unknown: without them a porter would still ride every run.', 'Making beds and stocking rooms stay with room attendants; a humanoid approach is not needed for trolley runs today.'], validation: 'A 4-week pilot on two floors after the door and lift check' },
+      actions: [
+        ['Map the linen runs and pantry doors', 'Executive housekeeper', 1, 'Done'],
+        ['Count trolley runs per morning for two weeks', 'Laundry supervisor', 2, 'Done'],
+        ['Get the lift and door details from the door-system supplier', 'Chief engineer', 4, 'Blocked: supplier details not received'],
+        ['Agree quiet times in guest corridors with the front office', 'Front office manager', 6, 'In progress'],
+      ],
+      milestone: ['Two-floor pilot readiness check', 7],
+      options: [['Extra porter on check-out peaks', 'EUR 11,000 a year', 'Candidate'], ['Trolley-towing delivery robot, rented', 'EUR 18,000 a year rental, plus EUR 5,000 one-off for lift and door access', 'Shortlisted'], ['Redesign the linen chute and laundry route', 'Not estimated', 'Pending a building survey']],
+      basis: 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. Staffing, rental and access figures are assumptions, not offers.', internal: 'Unknown: the time porters would still spend loading trolleys, handling soiled linen and helping at the lifts', releasedWhat: 'porter time',
+      pilot: { scope: 'Floors 3 and 4, mornings, 4 weeks; soiled linen stays with porters', measures: 'Accepted trolley runs per hour; pantries ready before attendants start; lift waits; times a porter stepped in; guest comments', acceptance: `${X.rate} on both floors; every pantry ready before cleaning starts; no guest corridor blocked; risk assessment for guest areas completed (still pending)`, stop: 'Any guest corridor or fire exit blocked, a pantry door left open, or a guest raising a safety concern', review: 'Weekly, with the executive housekeeper', next: 'After the evidence: extend to all floors, change the order of runs or stop. Never an automatic rental.', week: 5, decision: 'Run the pilot on floors 3 and 4 once the door details arrive; group-arrival days stay manual', by: 'Hotel manager' },
+      history: [[1, 'Linen runs and pantry doors mapped'], [2, 'Run counts recorded; diagnostic scope approved'], [3, 'Professional diagnosis delivered: PDF and plan'], [4, 'Lift and door question sent to the supplier; one action blocked'], [5, 'Floors 3 and 4 chosen for the pilot'], [null, '2 working edits by the team since delivery, shown apart from the delivered diagnosis']],
+      exportRole: 'executive housekeeper', agent: 'Week 5: a “housekeeping planner” key read the {open} open actions for the weekly meeting; access revoked the same day',
+    })),
+    healthcare: plExStory({ label: 'Healthcare & care', company: 'Elmfield Community Hospital', story: 'ward supply deliveries (non-clinical)', now: 5, unit: 'cart deliveries', target: 4, hoursPerDay: 5, days: 365, share: 0.4 }, (X) => ({
+      project: 'Ward supply-cart deliveries (non-clinical)', objective: 'Bring the daily supply carts from central stores to the ward storerooms so ward staff stop fetching supplies themselves.', phase: 'Planning: preparing a two-ward pilot', questions: ['lift rules with estates', 'cleaning with infection prevention'],
+      about: `${X.company}, an invented 140-bed community hospital`, size: '420 staff; one site with 6 wards on 3 floors and a central stores department', automation: 'A stores ordering system and badge-controlled ward doors; no robots', process: 'Stores staff pack each ward\'s daily order into a supply cart. A porter takes the carts along the main corridor and up the bed lifts to each ward storeroom; ward staff often fetch urgent items themselves.', schedule: `Supply rounds from 8:00 to 13:00 (${X.hoursPerDay} hours), ${X.days} days a year`, contextUnknown: 'Whether a robot may use the bed lifts, which also carry patients; how busy the main corridor is at visiting time', goal: `Free about ${plN(X.released)} hours a year of porter and ward staff time (an assumption: 0.4 of one porter during the rounds) for other work, without replacing jobs`,
+      task: { name: 'Deliver daily supply carts from central stores to ward storerooms', today: 'A porter collects a packed cart from stores, takes it to the ward storeroom and brings back the empty one.', inputs: 'Packed supply carts (gloves, dressings, linen packs, stationery), about 80 kg, one per ward; the stores order list. No medicines or samples.', outputs: 'Cart in the right ward storeroom; delivery signed off by the ward storekeeper; empty cart back in stores', accepted: 'Right cart in the right storeroom by 13:00, sealed packs intact, signed off, no corridor or lift held up for patients', variability: 'Order size varies by ward; urgent top-ups between rounds; visiting hours and patient transfers crowd the lifts', handoffs: 'Stores → porter; corridor and lift → ward; storeroom → ward storekeeper (sign-off)', characteristics: 'Non-clinical transport; lifts and doors; corridors shared with patients and visitors', unknown: 'Lift rules; badge-door access; corridor traffic at visiting time' },
+      requirements: [
+        ['Mandatory', 'Always gives way to patients; uses the bed lifts only as hospital rules allow', 'Unknown: estates rules for robots are awaited'],
+        ['Mandatory', 'Supplies only: no medicines, samples or patient contact (scope limit)', 'Compatible: the rounds carry supplies only'],
+        ['Mandatory', `${X.rate} (target to test)`, 'Unknown until tested'],
+        ['Mandatory', 'Cleanable surfaces and a cleaning routine agreed with infection prevention', 'Pending: review not done yet'],
+        ['Preferred', 'Delivery sign-off recorded in the stores system', 'Needs adaptation: the stores system has no robot input'],
+      ],
+      reqNote: 'None of these is a certification or a clinical claim; the estates safety and infection-prevention reviews have not been done.',
+      diagnostic: { scope: 'One task: daily supply carts to 6 wards, 8:00 to 13:00; non-clinical only', findings: ['The rounds are regular and the carts are standard: a cart-towing logistics robot is the first approach to test.', 'Shared bed lifts are the main unknown: patient transfers must always come first.', 'Restocking shelves inside the storeroom stays with ward staff; a humanoid approach is not needed for cart moves today.'], validation: 'A 4-week pilot on two wards after the estates and infection-prevention reviews' },
+      actions: [
+        ['Map the supply rounds, lifts and ward doors', 'Stores manager', 1, 'Done'],
+        ['Record cart deliveries and urgent top-ups for two weeks', 'Portering supervisor', 2, 'Done'],
+        ['Agree lift rules for robots with estates', 'Estates manager', 4, 'Blocked: waiting for the estates committee'],
+        ['Review cleaning of the carts and the robot with infection prevention', 'Infection prevention lead', 6, 'In progress'],
+      ],
+      milestone: ['Two-ward pilot approval', 7],
+      options: [['Fixed timetable for urgent top-ups', 'EUR 2,000 of staff time to redesign the rounds', 'Candidate'], ['Cart-towing logistics robot, rented', 'EUR 26,000 a year rental, plus EUR 6,000 one-off for lift and door access', 'Shortlisted'], ['An extra porter at peak hours', 'EUR 28,000 a year', 'Candidate']],
+      basis: 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. Rental, access and staffing figures are assumptions, not offers.', internal: 'Unknown: the time porters and ward staff would still spend on top-ups, sign-offs and lift conflicts', releasedWhat: 'porter and ward staff time',
+      pilot: { scope: 'Two ground-floor wards, weekdays, 4 weeks; supplies only, no medicines or samples', measures: 'Accepted cart deliveries per hour; carts signed off by 13:00; times the robot gave way; staff interventions; incident reports', acceptance: `${X.rate}; every cart signed off by 13:00; patients always given way in corridors; estates and infection-prevention reviews completed (still pending)`, stop: 'Any delay to a patient or a patient transfer, a blocked corridor or fire door, or an infection-prevention concern', review: 'Weekly, with the stores manager and a ward manager', next: 'After the evidence: extend to the upper wards, change the rounds or stop. Never an automatic rental.', week: 5, decision: 'Start on the two ground-floor wards, which need no lift, while the lift rules are agreed', by: 'Facilities director' },
+      history: [[1, 'Supply rounds, lifts and ward doors mapped'], [2, 'Deliveries and top-ups recorded; diagnostic scope approved'], [3, 'Professional diagnosis delivered: PDF and plan'], [4, 'Lift rules referred to the estates committee; one action blocked'], [5, 'The two ground-floor wards chosen for the pilot'], [null, '1 working edit by the team since delivery, shown apart from the delivered diagnosis']],
+      exportRole: 'facilities director', agent: 'Week 5: a “stores planning” key read the {open} open actions for the estates committee papers; access revoked the same day',
+    })),
+    agriculture: plExStory({ label: 'Agriculture & food', company: 'Fernhill Nurseries', story: 'nursery tray transport', now: 4, unit: 'trays', target: 60, hoursPerDay: 7, days: 150, share: 0.5, scheduleLabel: 'Season' }, (X) => ({
+      project: 'Tray transport from sowing to glasshouse', objective: 'Move sown trays to the glasshouses without growers pushing trolleys, so they can spend the season on plant care.', phase: 'Planning: preparing a trial on one path', questions: ['path grip after rain', 'lifting trays without touching seedlings'],
+      about: `${X.company}, an invented grower of bedding plants for garden centres`, size: '35 permanent staff plus seasonal workers; 4 glasshouses on one site', automation: 'A sowing line (tray filler, seeder and watering tunnel) and a climate computer for the glasshouses; electric carts only', process: 'Trays leave the watering tunnel onto plant trolleys. Growers push the trolleys along concrete and gravel paths to a glasshouse and spread the trays on the growing tables by hand.', schedule: `${X.days} sowing days a year, about ${X.hoursPerDay} hours a day`, contextUnknown: 'How a robot copes with the gravel path, the slope to glasshouse 4 and the humidity inside; whether trays can be lifted without touching seedlings', goal: `Free about ${plN(X.released)} hours a year of trolley pushing (an assumption: half of one grower on sowing days) for plant care, without replacing jobs`,
+      task: { name: 'Move sown trays from the sowing line to the glasshouse growing tables', today: 'A grower loads sown trays onto a trolley of 40, pushes it to the glasshouse and places the trays row by row on the growing tables.', inputs: 'Plastic trays in 2 sizes, 2 to 4 kg when watered; trolleys of 40 trays', outputs: 'Trays spaced on the right growing table; table and sowing batch noted on the crop plan', accepted: 'Right batch on the right table, trays level and spaced, no tipped tray or broken seedlings', variability: '2 tray sizes; wet or dusty paths; heat and about 80% humidity inside; daily volume follows the sowing plan', handoffs: 'Sowing line → trolley; trolley → glasshouse; growing table → growers (watering and spacing checks)', characteristics: 'Transport on outdoor paths, delicate handling, seasonal peaks', unknown: 'Path grip in wet weather; lifting trays without touching the seedlings' },
+      requirements: [
+        ['Mandatory', 'Travels the gravel path and the slope to glasshouse 4 in wet weather', 'Unknown: not tried yet'],
+        ['Mandatory', 'Places trays level without touching the seedlings', 'Needs adaptation: a tray gripper for 2 sizes'],
+        ['Mandatory', `${X.rate} (target to test)`, 'Unknown until tested'],
+        ['Mandatory', 'Works in heat and about 80% humidity inside the glasshouses', 'Unknown: conditions to be logged over the season'],
+        ['Mandatory', 'Safe working near growers and seasonal workers on shared paths', 'Pending: not assessed yet'],
+      ],
+      reqNote: 'None of these is a certification; the risk assessment for shared paths has not been done.',
+      diagnostic: { scope: 'One task: sown trays to glasshouses 1 to 4, sowing season', findings: ['Moving the trolleys is the first candidate: a mobile robot that tows the existing trolleys along the paths.', 'Placing trays on the tables is delicate, with 2 tray sizes; it stays manual in the first approach.', 'Path grip and glasshouse conditions are the main unknowns; a humanoid approach is not justified this season.'], validation: 'A 3-week trial of trolley towing to glasshouse 1, then a wet-weather test on the slope' },
+      actions: [
+        ['Map paths, gates and slopes to each glasshouse', 'Nursery manager', 1, 'Done'],
+        ['Count trays per sowing day from last season', 'Head grower', 1, 'Done'],
+        ['Measure path grip after rain', 'Site technician', 5, 'In progress'],
+        ['Arrange a demonstration day on the slope', 'Nursery manager', 4, 'Blocked: no wet-weather date yet'],
+        ['Log heat and humidity in glasshouse 4', 'Head grower', 6, 'To do'],
+      ],
+      milestone: ['Trolley-towing trial start', 6],
+      options: [['Powered trolley steered by growers', 'EUR 7,500 one-off', 'Candidate'], ['Mobile robot that tows the trolleys', 'EUR 45,000 one-off, plus EUR 4,000 a year for a hypothetical service plan', 'Shortlisted'], ['Robot that also places the trays', 'Not estimated', 'Pending feasibility']],
+      basis: 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. The service plan is one of these assumptions.', internal: 'Unknown: the time growers would still spend loading trolleys, placing trays and recovering the robot on the paths', releasedWhat: 'trolley pushing',
+      pilot: { scope: 'Glasshouse 1, concrete path only, 3 weeks of sowing; trays still placed by hand', measures: 'Accepted trays per hour (moved in trolleys of 40); tipped or damaged trays; times a grower had to steer or recover; path conditions on each run', acceptance: `${X.rate} reach glasshouse 1; no tipped trays; growers never need to steer or push; path risk assessment completed (still pending)`, stop: 'Any tipped trolley, a near miss with a person on the path, or damaged seedlings on arrival', review: 'Weekly, with the head grower', next: 'After the evidence: try the slope and glasshouse 4, add tray placing later, or stop. Never an automatic purchase.', week: 3, decision: 'Start on the concrete path to glasshouse 1; the slope waits for a wet-weather test', by: 'Nursery manager' },
+      history: [[1, 'Paths mapped and last season\'s tray counts recorded'], [2, 'Diagnostic scope reviewed and approved'], [3, 'Professional diagnosis delivered: PDF and plan; trial limited to glasshouse 1'], [4, 'Slope demonstration blocked: no wet-weather date'], [null, '2 working edits by the team since delivery, shown apart from the delivered diagnosis']],
+      exportRole: 'nursery manager', agent: 'Week 4: a “season planner” key read the {open} open actions to check them against the sowing plan; access revoked the same day',
+    })),
+    construction: plExStory({ label: 'Construction & facilities', company: 'Corbel Property Services', story: 'plant-room inspection rounds', now: 5, unit: 'checkpoints', target: 30, hoursPerDay: 3, days: 260, share: 0.75, scheduleLabel: 'Rounds' }, (X) => ({
+      project: 'Plant-room inspection rounds', objective: 'Capture gauge readings and photos on the daily rounds so technicians spend their time on repairs, not walking.', phase: 'Planning: preparing a basement pilot', questions: ['can the maintenance system import readings?'],
+      about: `${X.company}, an invented facilities manager of one 9-storey office and laboratory building`, size: '60 people on site; 9 floors, 2 basement plant rooms and a roof plant area', automation: 'A building management system (BMS) for heating and ventilation and a computerised maintenance system for work orders; the roof plant is reached by stairs only', process: 'Twice a day a technician walks a fixed route of 45 checkpoints: reads analogue gauges, checks for leaks and noises, photographs anything unusual and logs it in the maintenance system.', schedule: `2 rounds a day, ${X.hoursPerDay} hours in total, ${X.days} working days a year`, contextUnknown: 'Whether a robot can reach the roof plant; whether the maintenance system accepts readings from another source; lighting and Wi-Fi in the basements', goal: `Free about ${plN(X.released)} hours a year of technician walking time (an assumption: three quarters of the round time) for repairs, without replacing jobs`,
+      task: { name: 'Capture readings and photos on the daily plant-room round', today: 'A technician walks the route, reads each gauge, listens for unusual noise, photographs leaks or damage and types readings into the maintenance system.', inputs: 'A route of 45 checkpoints: 30 analogue gauges, 10 visual checks and 5 thermal checks', outputs: 'A reading or photo for each checkpoint, logged with its time; a work order for anything out of range', accepted: 'Every checkpoint captured with a readable value or photo, logged against the right checkpoint, out-of-range readings flagged during the round', variability: 'Lighting differs by room; glare on gauge glass; doors and temporary works change the route; weather on the roof', handoffs: 'Route plan → round; round → maintenance system; flagged item → technician (check on site)', characteristics: 'Navigation, stairs and doors, reading gauges, data capture', unknown: 'Roof access; maintenance system input; basement Wi-Fi' },
+      requirements: [
+        ['Mandatory', 'Reads analogue gauges reliably under glare and low light', 'Unknown until tested'],
+        ['Mandatory', 'Logs each reading in the maintenance system against the right checkpoint', 'Unknown: the system vendor\'s reply is awaited'],
+        ['Mandatory', `${X.rate} (target to test)`, 'Unknown until tested'],
+        ['Mandatory', 'Safe access to plant rooms with rotating equipment, assessed for this building', 'Pending: not done yet'],
+        ['Preferred', 'Also covers the roof plant (stairs only today)', 'Conflicts: the shortlisted approach does not climb stairs; the roof stays manual'],
+      ],
+      reqNote: 'None of these is a certification; the plant-room access assessment has not been done.',
+      diagnostic: { scope: 'One task: twice-daily rounds in the basement and floor plant rooms; the roof excluded for now', findings: ['The route is fixed and the checks repeat: a wheeled inspection robot with cameras is the first approach to test.', 'Reading analogue gauges under glare and logging into the maintenance system are the main unknowns.', 'Diagnosing faults stays with technicians; a humanoid approach is not needed to capture readings today.'], validation: 'A 4-week pilot on the basement route after the maintenance-system check' },
+      actions: [
+        ['Map the route, doors and 45 checkpoints', 'Site maintenance lead', 1, 'Done'],
+        ['Photograph every gauge in its normal lighting', 'Building technician', 2, 'Done'],
+        ['Ask the maintenance-system vendor about importing readings', 'Facilities manager', 4, 'Blocked: vendor reply not received'],
+        ['Write plant-room access rules for a robot', 'Health and safety adviser', 6, 'In progress'],
+        ['Tag the basement checkpoints', 'Building technician', 6, 'To do'],
+      ],
+      milestone: ['Basement pilot readiness review', 7],
+      options: [['Digital gauges at the 30 reading points', 'EUR 21,000 one-off', 'Candidate'], ['Wheeled inspection robot for the basement route, rented', 'EUR 38,000 a year rental, plus EUR 5,000 one-off for maintenance-system integration', 'Shortlisted'], ['Legged robot that also covers the stairs', 'Not estimated', 'Pending feasibility']],
+      basis: 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. Rental and integration figures are assumptions, not offers.', internal: 'Unknown: the time technicians would still spend on roof checks, checking flagged readings and handling robot faults', releasedWhat: 'technician walking time',
+      pilot: { scope: 'Basement plant rooms, 30 checkpoints, both daily rounds, 4 weeks; a technician repeats one round a day for comparison', measures: 'Accepted checkpoints per hour; unreadable gauges; readings that differ from the technician\'s; missed out-of-range readings; times the robot needed help', acceptance: `${X.rate}; readings match the technician's comparison round; no missed out-of-range reading; plant-room access assessment completed (still pending)`, stop: 'Any missed out-of-range reading, entry into a restricted area, or an obstruction left on an escape route', review: 'Weekly, with the site maintenance lead', next: 'After the evidence: add the floor plant rooms, fit digital gauges instead, or stop. Never an automatic rental.', week: 5, decision: 'Keep the roof out of scope; pilot the basement route once the vendor confirms the import', by: 'Facilities manager' },
+      history: [[1, 'Route and checkpoints mapped'], [2, 'Gauge photos taken; diagnostic scope approved'], [3, 'Professional diagnosis delivered: PDF and plan'], [4, 'Import question sent to the maintenance-system vendor; one action blocked'], [5, 'Roof kept out of scope'], [null, '2 working edits by the team since delivery, shown apart from the delivered diagnosis']],
+      exportRole: 'facilities manager', agent: 'Week 5: a “maintenance planner” key read the {open} open actions and the pilot measures to draft the monthly report; access revoked the same day',
+    })),
+  };
+  const PL_EX_KEYS = Object.keys(PL_EX), PL_EX_DEFAULT = 'general';
   // The section whose example a record editor shows beside its form.
   const PL_EX_FOR = { task: 'tasks', requirement: 'requirements', action: 'plan', milestone: 'plan', option: 'options', assumption: 'options', scenario: 'options', pilot: 'pilot', decision: 'pilot', question: 'diagnostic' };
-  function plExampleHtml(tab, { id = 'pl-ex', jump = true } = {}) {
-    const X = PL_EX;
+  // The chosen sector: an interface preference per case in this browser only (never the case, its history or a request).
+  // A choice made on this page wins for that case while the page lives, even if storage refuses to keep it (blocked or
+  // full); on a fresh page a missing, unknown or corrupt stored value falls back to General.
+  const plExStore = (caseId) => `wh_planner_example_sector:${caseId}`;
+  const plExMemory = new Map();
+  const plExValid = (v) => (typeof v === 'string' && PL_EX_KEYS.includes(v) ? v : null);
+  function plExSector(caseId) {
+    const chosen = plExValid(plExMemory.get(caseId));
+    if (chosen) return chosen;
+    try { return plExValid(localStorage.getItem(plExStore(caseId))) || PL_EX_DEFAULT; } catch { return PL_EX_DEFAULT; }
+  }
+  function plExRemember(caseId, key) {
+    plExMemory.set(caseId, key);
+    try { localStorage.setItem(plExStore(caseId), key); } catch { /* the choice still applies on this page */ }
+  }
+  // The example itself (heading, section content and note), drawn from the sector's data with the same labels everywhere.
+  function plExContent(tab, X, id) {
     const kv = (rows) => `<dl class="pl-ex-kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
     const table = (head, rows) => `<div class="pl-ex-scroll"><table class="pl-ex-t"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    const list = (items) => `<ul class="pl-ex-l">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
     const p = (t) => `<p>${esc(t)}</p>`;
+    // Counts and dates come from the story's own records and its illustrative current week, never typed separately.
     const open = X.actions.filter((a) => a[3] !== 'Done').length, done = X.actions.length - open, blocked = X.actions.filter((a) => /^Blocked/.test(a[3])).length;
+    const overdue = X.actions.filter((a) => a[3] !== 'Done' && a[2] < X.now).length;
+    const dated = X.history.filter(([w]) => w !== null), last = dated[dated.length - 1];
+    const latest = `${plW(last[0])}: ${last[1][0].toLowerCase()}${last[1].slice(1)}`;
+    const unknowns = X.requirements.filter((r) => /^(Unknown|Pending)/.test(r[2])).length;
+    const T = X.task, D = X.diagnostic, P = X.pilot;
     const body = {
-      overview: kv([['Project', 'Test bench loading and unloading'], ['Objective', 'Free operators from repetitive loading of the functional test bench so they can do other work.'], ['Phase', 'Planning: preparing a pilot'], ['Actions', `${X.actions.length} in total: ${done} done, ${open} open, of which ${blocked} blocked, 0 overdue`], ['Next milestone', `${X.milestone[0]}, ${X.milestone[1]}`], ['Requirements with unknowns', '4 of 5'], ['Open questions', '1: the bench interface details'], ['Latest change', 'Week 4: fixture and interface clarification started']]),
-      context: kv([['Company', `${X.company}, an invented maker of small industrial metal components`], ['Size and site', '85 people, one plant'], ['Existing automation', 'Two cobot stations (deburring and packing) and one autonomous mobile robot for material moves'], ['The process', 'A functional test bench checks each part and reports pass or fail; an operator loads and unloads it by hand.'], ['Shifts', `${X.shifts} shifts of ${X.shiftHours} hours, ${X.days} days a year`], ['Unknown', 'How the bench interface works; the free space around the bench'], ['Goal', `Free about ${plN(X.handlingHours)} hours a year of handling time (an assumption: half of one operator per shift) for other work, without replacing jobs`]]),
-      tasks: kv([['Task name', 'Load and unload the functional test bench'], ['Today', 'An operator takes a part from the tray, places it in the bench fixture, starts the test, then unloads it to the pass or fail tray.'], ['Inputs', '1.8 kg metal part, 4 variants, on a tray'], ['Outputs', 'Tested part on the pass or fail tray; bench result record'], ['Accepted result', 'Right part in the right fixture, a traceable bench result, no damaged part, a safe recovery after any stop'], ['Volume', `${X.target} accepted parts per hour as a target (${plN(X.perDay)} a day; ${plN(X.perYear)} a year if all ${plN(X.hours)} scheduled hours are used)`], ['Variability', '4 variants; changeover several times a shift'], ['Handoffs', 'Operator → bench (load and start); bench → operator (pass or fail signal); operator → tray'], ['Characteristics', 'Handling, precision, variability, continuity'], ['Unknown', 'Bench interface; clearance around the fixture']]),
-      requirements: table(['Level', 'Requirement', 'Fit and unknowns'], X.requirements) + p('None of these is a certification; the safety assessment has not been done.'),
-      diagnostic: kv([['Reviewed scope', 'One task: loading and unloading the test bench, 4 variants, two shifts'], ['Finding 1', 'The task is repetitive and well bounded: a fixed station is the first approach to test.'], ['Finding 2', 'The bench interlock interface is the main unknown and blocks any choice of approach.'], ['Finding 3', 'A mobile or humanoid approach is not needed for one fixed station today; it stays an option pending feasibility.'], ['Proposed validation', 'A 4-week pilot after the pilot-readiness review'], ['Delivered as', 'A private PDF and this plan, populated from the same analysis; the scope was fixed at payment']]),
-      plan: table(['Action', 'Responsible', 'Due', 'Status'], X.actions) + kv([['Milestone', `${X.milestone[0]}, ${X.milestone[1]}`]]) + p('Weeks count from the start of the project: an illustrative schedule.'),
-      options: table(['Option', 'First-year budget assumption', 'Status'], [['Improve the manual fixture', 'EUR 12,000', 'Candidate'], ['Fixed cobot with a new fixture', 'EUR 95,000 one-off, plus EUR 8,000 for a hypothetical support contract', 'Shortlisted'], ['Mobile or humanoid approach', 'Not estimated', 'Pending feasibility']]) + kv([['Basis', 'Invented internal budget assumptions, in EUR, over one year; no supplier quotes. The EUR 8,000 support contract budget is one of these assumptions.'], ['Accepted throughput', 'Unknown until tested'], ['Internal operator and support hours', 'Unknown: the time your own team would still spend on the station (refills, checks, recoveries), apart from any support contract'], ['Scenario result', 'Not estimable: accepted throughput and internal support hours are unknown'], ['Hours released', `Up to ${plN(X.handlingHours)} a year of handling time: capacity for other work, not a cash saving`]]),
-      pilot: kv([['Scope', 'One bench, variants A to D, day shift first, 4 weeks'], ['Measures', 'Accepted parts per hour; interventions per shift; wrong loads; damaged parts; bench results traced'], ['Provisional target', `${X.target} accepted parts per hour`], ['Acceptance criteria (provisional)', `${X.target} accepted parts per hour across all 4 variants; every bench result traceable to its part; no damaged parts; safe recovery confirmed (the safety assessment is still pending)`], ['Stop criteria', 'Any unsafe recovery, a damaged part or an untraceable result'], ['Review', 'Weekly, with the Quality engineer'], ['Next decisions', 'After the evidence: continue, redesign or stop. Never an automatic purchase.'], ['Actual results', 'Not measured yet']]) + `<p class="pl-ex-sub">Decision, week 4</p>` + kv([['Decision', 'Proceed to the pilot-readiness review once the bench interface details arrive'], ['Decided by', 'Operations manager']]),
-      history: table(['When', 'Change'], [['Week\u00a01', 'Workflow mapped and manual baseline recorded'], ['Week\u00a02', 'Diagnostic scope reviewed and approved'], ['Week\u00a03', 'Professional diagnosis delivered: PDF and plan'], ['Week\u00a04', 'Fixture and interface clarification started; one action blocked'], ['Now', '2 working edits by the team since delivery, shown apart from the delivered diagnosis']]),
-      export: kv([['For the operations manager', `Print view of the plan; actions and milestones CSV (${X.actions.length} actions, 1 milestone); requirements CSV (${X.requirements.length} requirements)`], ['For an agent', `Week 4: read access to this case given to a “planning assistant” key, which listed the ${open} open actions; access revoked the same day`], ['Not included', 'No key, payment or provider contact; the agent could not change anything']]),
+      overview: () => kv([['Project', X.project], ['Objective', X.objective], ['Phase', X.phase], ['Actions', `${X.actions.length} in total: ${done} done, ${open} open, of which ${blocked} blocked, ${overdue} overdue`], ['Next milestone', `${X.milestone[0]}, ${plW(X.milestone[1])}`], ['Requirements with unknowns', `${unknowns} of ${X.requirements.length}`], ['Open questions', `${X.questions.length}: ${X.questions.join('; ')}`], ['Latest change', latest]]),
+      context: () => kv([['Company', X.about], ['Size and site', X.size], ['Existing automation', X.automation], ['The process', X.process], [X.scheduleLabel, X.schedule], ['Unknown', X.contextUnknown], ['Goal', X.goal]]),
+      tasks: () => kv([['Task name', T.name], ['Today', T.today], ['Inputs', T.inputs], ['Outputs', T.outputs], ['Accepted result', T.accepted], ['Volume', X.volume], ['Variability', T.variability], ['Handoffs', T.handoffs], ['Characteristics', T.characteristics], ['Unknown', T.unknown]]),
+      requirements: () => table(['Level', 'Requirement', 'Fit and unknowns'], X.requirements) + p(X.reqNote),
+      diagnostic: () => kv([['Reviewed scope', D.scope], ...D.findings.map((f, i) => [`Finding ${i + 1}`, f]), ['Proposed validation', D.validation], ['Delivered as', 'A private PDF and this plan, populated from the same analysis; the scope was fixed at payment']]),
+      plan: () => table(['Action', 'Responsible', 'Due', 'Status'], X.actions.map(([t, r, due, st]) => [t, r, plW(due), st])) + kv([['Milestone', `${X.milestone[0]}, ${plW(X.milestone[1])}`]]) + p('Weeks count from the start of the project: an illustrative schedule.'),
+      options: () => table(['Option', 'First-year budget assumption', 'Status'], X.options) + kv([['Basis', X.basis], ['Accepted throughput', 'Unknown until tested'], [X.internalLabel, X.internal], ['Scenario result', 'Not estimable: accepted throughput and internal support hours are unknown'], ['Hours released', `Up to ${plN(X.released)} a year of ${X.releasedWhat}: capacity for other work, not a cash saving`]]),
+      pilot: () => kv([['Scope', P.scope], ['Measures', P.measures], ['Provisional target', X.rate], ['Acceptance criteria (provisional)', P.acceptance], ['Stop criteria', P.stop], ['Review', P.review], ['Next decisions', P.next], ['Actual results', 'Not measured yet']]) + `<p class="pl-ex-sub">Decision, week ${esc(P.week)}</p>` + kv([['Decision', P.decision], ['Decided by', P.by]]),
+      history: () => table(['When', 'Change'], X.history.map(([w, t]) => [w === null ? 'Now' : plW(w), t])),
+      export: () => kv([[`For the ${X.exportRole}`, `Print view of the plan; actions and milestones CSV (${X.actions.length} actions, 1 milestone); requirements CSV (${X.requirements.length} requirements)`], ['For an agent', X.agent.replace('{open}', String(open))], ['Not included', 'No key, payment or provider contact; the agent could not change anything']]),
     }[tab];
     if (!body) return '';
-    return `<aside class="pl-ex" id="${id}" aria-labelledby="${id}-h" tabindex="0" data-ex-tab="${esc(tab)}"><p class="pl-ex-tag">Fictional example · for illustration</p><h4 class="pl-ex-h" id="${id}-h">${esc(X.company)}: test bench loading</h4>${body}<p class="pl-ex-note">${esc(X.company)} and every value here are invented. This is not your plan, a recommendation or a verified deployment.</p>${jump ? '<button type="button" class="pl-ex-jump" data-ex-jump="body">Jump to the form</button>' : ''}</aside>`;
+    return `<h4 class="pl-ex-h" id="${id}-h">${esc(X.company)}: ${esc(X.story)}</h4><p class="pl-ex-week">Illustrative current week: ${esc(plW(X.now))}</p>${body()}<p class="pl-ex-note">${esc(X.company)} and every value here are invented. This is not your plan, a recommendation or a verified deployment.</p>`;
+  }
+  // The example column: its label, the sector choice (main view and record editor have their own ids and labels) and the
+  // example. Changing the choice redraws only .pl-ex-c, here and in the other open example of the same case.
+  function plExampleHtml(tab, { id = 'pl-ex', jump = true, caseId = PL.id } = {}) {
+    const key = plExSector(caseId), content = plExContent(tab, PL_EX[key], id);
+    if (!content) return '';
+    const where = id === 'pl-ex' ? '' : '<span class="pl-vh"> (record editor)</span>';
+    const pick = `<div class="pl-ex-pick"><label for="${id}-sector">Example sector${where}</label><select id="${id}-sector" class="pl-ex-sel" aria-describedby="${id}-sector-note" autocomplete="off">${PL_EX_KEYS.map((k) => `<option value="${k}"${k === key ? ' selected' : ''}>${esc(PL_EX[k].label)}</option>`).join('')}</select><p class="pl-ex-scope" id="${id}-sector-note">Remembered for this project in this browser. It does not change your plan.</p><p class="pl-vh" id="${id}-live" aria-live="polite"></p></div>`;
+    return `<aside class="pl-ex" id="${id}" aria-labelledby="${id}-h" tabindex="0" data-ex-tab="${esc(tab)}"><p class="pl-ex-tag">Fictional example · for illustration</p>${pick}<div class="pl-ex-c">${content}</div>${jump ? '<button type="button" class="pl-ex-jump" data-ex-jump="body">Jump to the form</button>' : ''}</aside>`;
+  }
+  function plExWire(aside, caseId) {
+    const sel = aside?.querySelector('.pl-ex-sel');
+    if (!sel) return;
+    sel.addEventListener('change', () => {
+      const key = plExValid(sel.value) || PL_EX_DEFAULT;
+      plExRemember(caseId, key);
+      for (const [exId, owner] of [['pl-ex', PL.id], ['pl-dlg-ex', plDlg?.open ? plDlg.dataset.case : null]]) {
+        const ex = document.getElementById(exId);
+        if (!ex || owner !== caseId) continue;
+        ex.querySelector('.pl-ex-c').innerHTML = plExContent(ex.dataset.exTab, PL_EX[key], exId);
+        const other = ex.querySelector('.pl-ex-sel');
+        if (other && other !== sel) other.value = key;
+      }
+      const live = aside.querySelector(`#${aside.id}-live`);
+      if (live) live.textContent = `Example changed to ${PL_EX[key].label}: ${PL_EX[key].company}.`;
+    });
   }
   const PL_PHASE = { exploring: 'Exploring', diagnostic_requested: 'Diagnostic requested', diagnostic_in_progress: 'Diagnostic in preparation', planning: 'Planning', pilot: 'Pilot', scaling: 'Scaling', paused: 'Paused' };
   const PL_COLUMNS = [['todo', 'To do'], ['in_progress', 'In progress'], ['blocked', 'Blocked'], ['done', 'Done']];
@@ -1748,9 +1996,10 @@
     plDlg.dataset.case = caseId;
     const pro = item.origin !== 'owner';
     plDlg.innerHTML = `<div class="db-dlg-head"><div class="db-dlg-id"><span class="lbl">${esc(PL.model.kinds[kind].label)} · ${esc(PL_ORIGIN[item.origin] || '')}</span><h3 id="pl-dlg-title">${esc(plTitle(item))}</h3></div><button type="button" data-close>Close</button></div>` +
-      `<div class="db-dlg-body">${pro ? `<p class="notice">${item.origin === 'professional' ? 'This record came from the professional diagnosis. You can change it for your working plan; the issued diagnosis stays as it was, and your edits are not a new professional review.' : 'Asked by our analyst. Answer it here; your answer travels with your next submission.'}</p>` : ''}<div class="pl-dlg-split"><div class="pl-dlg-main"><p id="pl-dlg-save" class="lbl pl-save" role="status" aria-live="polite">Changes are saved as you type.</p><form class="pl-form" novalidate>${plFormHtml(kind, item)}</form></div>${plExampleHtml(PL_EX_FOR[kind], { id: 'pl-dlg-ex', jump: false })}</div></div>` +
+      `<div class="db-dlg-body">${pro ? `<p class="notice">${item.origin === 'professional' ? 'This record came from the professional diagnosis. You can change it for your working plan; the issued diagnosis stays as it was, and your edits are not a new professional review.' : 'Asked by our analyst. Answer it here; your answer travels with your next submission.'}</p>` : ''}<div class="pl-dlg-split"><div class="pl-dlg-main"><p id="pl-dlg-save" class="lbl pl-save" role="status" aria-live="polite">Changes are saved as you type.</p><form class="pl-form" novalidate>${plFormHtml(kind, item)}</form></div>${plExampleHtml(PL_EX_FOR[kind], { id: 'pl-dlg-ex', jump: false, caseId })}</div></div>` +
       `<div class="db-dlg-foot"><button type="button" data-delete>Remove</button><button type="button" data-close>Done</button></div>`;
     const form = plDlg.querySelector('form');
+    plExWire(plDlg.querySelector('#pl-dlg-ex'), caseId);
     const onSaved = (r) => {
       if (PL.open !== item.id || !plDlg.open) return;
       if (r.status === 422) {
@@ -1897,7 +2146,7 @@
     const typing = plCapture();
     // Two columns on wide screens: the case's own controls on the left, a read-only fictional example on the right. On
     // narrow screens the example follows the guidance, before the controls.
-    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${plExampleHtml(tab)}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
+    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     plWireTab(tab);
     plRestore(typing);
     plShowFailed(PL.id);
@@ -1917,7 +2166,7 @@
     const where = `${PL.id}|${PL.tab}`;
     if (panel.dataset.where !== where) { panel.dataset.where = where; return null; }
     const values = [];
-    panel.querySelectorAll('input,textarea,select').forEach((el) => { const k = plKey(el); if (k && plDirty(el)) values.push([k, el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value]); });
+    panel.querySelectorAll('input,textarea,select').forEach((el) => { if (el.closest('.pl-ex')) return; const k = plKey(el); if (k && plDirty(el)) values.push([k, el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value]); });
     const a = document.activeElement;
     const focus = a && panel.contains(a) ? plKey(a) : null;
     return { values, focus, caret: focus && typeof a.selectionStart === 'number' ? [a.selectionStart, a.selectionEnd] : null };
@@ -2057,6 +2306,7 @@
     const panel = $('db-panel');
     const caseId = PL.id; // every control of this drawing writes to this case only
     plWireAdds(panel, caseId);
+    plExWire($('pl-ex'), caseId);
     // Narrow screens: move between the guidance, the example and the section's own controls (no address change).
     panel.querySelectorAll('[data-ex-jump]').forEach((b) => b.addEventListener('click', () => {
       const target = b.dataset.exJump === 'ex' ? $('pl-ex') : $('pl-body');

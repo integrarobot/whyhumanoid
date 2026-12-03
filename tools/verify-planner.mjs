@@ -1,7 +1,7 @@
 // Real-browser check of the Deployment Planner in the subscriber app (2 Dec 2026), against a local server: the real app
 // (server/public), the real API (server/src/app.js) on Node's SQLite, synthetic data, a memory mailer and a synthetic
 // Stripe test-mode purchase and delivery. Nothing leaves this machine.
-//   node tools/verify-planner.mjs [--shots <dir>] [--example-shots <dir>]
+//   node tools/verify-planner.mjs [--shots <dir>] [--example-shots <dir>] [--sector-shots <dir>]
 // Checks: sign-in, list and case views at 320, 390 and 1280 px without page overflow; status changes in list and board
 // persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
 // conflict between two windows is shown and nothing is overwritten; a late refresh keeps what is being typed; a failed
@@ -9,7 +9,10 @@
 // case after navigating; a late same-case read never rolls the case back; a late read of one case never becomes the active case (tab entry and editor refresh); locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
 // and delivers both outputs; a read-only fictional example in every section (delivered, pending and free cases, 320 to
 // 1440 px), absent from the print view and exports; the owner pays an approved diagnostic from the case; agent read access is granted and
-// revoked in the Export tab and MCP follows; no script errors.
+// revoked in the Export tab and MCP follows; sector examples (8 sectors × 10 sections, each its own invented company,
+// no factory vocabulary for hotel and healthcare), switched without touching typed, queued or failed edits, focus or the
+// address, the editor and its background in step, remembered per case in this browser with a safe fallback, absent from
+// print, exports and the diagnostic request, gated sections unchanged, 320 to 1440 px; no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -63,11 +66,16 @@ const { orderId: paidOrder } = await purchaseDiagnostic(ctx, buyer, (await opera
 const apiCase = async (id, token = A.session) => (await ctx.call('GET', `/v1/planner/cases/${id}`, { token })).json();
 
 const results = [];
+// The eight invented example companies, and words that belong to the factory story only.
+const SECTORS = { general: 'Northgate Workplace Services', manufacturing: 'Aster Components', logistics: 'Kestrel Freight Hub', retail: 'Juniper Lane Home', hospitality: 'Linden Bay Hotel', healthcare: 'Elmfield Community Hospital', agriculture: 'Fernhill Nurseries', construction: 'Corbel Property Services' };
+const COMPANY_RE = new RegExp(Object.values(SECTORS).join('|'));
+const FACTORY = /interlock|fixture|\bbench|production|\bshifts?\b|\bvariants?\b|deburr|cobot|\bparts?\b|\boperators?\b/i;
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
 const browser = await chromium.launch();
 const errors = [];
-async function signedIn(email, viewport) {
+async function signedIn(email, viewport, init, initArg) {
   const context = await browser.newContext({ viewport });
+  if (init) await context.addInitScript(init, initArg);
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(`${email}: ${e.message}`));
   await browserApp(new Request(`${base}/v1/auth/magic-link`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ email }) }));
@@ -363,8 +371,13 @@ try {
       check(top1 > top0, `ArrowDown scrolls the example (${top0} → ${top1})`);
       check(top2 > 0, `PageDown scrolls the example (0 → ${top2})`);
     } else check(true, 'the example fits without scrolling at this size');
+    // The example's only control, the "Example sector" select, is the next stop inside it.
+    await page.keyboard.press('Tab');
+    check(await page.evaluate(() => document.activeElement?.id === 'pl-ex-sector'), 'Tab from the example reaches its Example sector select');
     await page.keyboard.press('Tab');
     check(await page.evaluate(() => !document.activeElement?.closest('.pl-ex') && document.getElementById('pl-body').contains(document.activeElement)), 'Tab leaves the example for the section\'s controls');
+    await page.keyboard.press('Shift+Tab');
+    check(await page.evaluate(() => document.activeElement?.id === 'pl-ex-sector'), 'Shift+Tab returns to the Example sector select');
     await page.keyboard.press('Shift+Tab');
     check(await page.evaluate(() => document.activeElement?.classList.contains('pl-ex')), 'Shift+Tab returns to the example');
     await page.keyboard.press('Shift+Tab');
@@ -410,6 +423,11 @@ try {
       // A real detailed task edit with the example open beside it: saved, reloaded, the example unchanged.
       const r = await editor('tasks', task.id, 1280);
       check(r.tag && r.beside && r.main.w >= 500 && r.main.input >= 400 && r.ex.w >= 260 && Math.abs(r.ex.top - r.main.top) <= 40 && r.main.h <= r.main.content + 120 && r.ex.h <= r.bodyH && !r.clipped, `task editor at 1280px: example beside a ${Math.round(r.main.w)}px form, level with it`);
+      // This check reads the Manufacturing story: choose it explicitly (the default is General / services).
+      await page.focus('#pl-dlg-ex-sector');
+      await page.selectOption('#pl-dlg-ex-sector', 'manufacturing');
+      await page.waitForFunction(() => /Aster Components/.test(document.querySelector('#pl-dlg-ex .pl-ex-c')?.textContent || ''));
+      check(await page.evaluate(() => document.activeElement?.id === 'pl-dlg-ex-sector' && /Aster Components/.test(document.querySelector('#pl-ex .pl-ex-c').textContent)), 'choosing Manufacturing in the task editor shows Aster Components there and behind it');
       const exBefore = await page.textContent('dialog.pl-dlg[open] .pl-ex');
       await page.fill('dialog.pl-dlg [name="accepted_result"]', 'Accepted result edited with the example in view');
       await page.waitForFunction(() => /saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
@@ -423,22 +441,333 @@ try {
       check((await page.inputValue('dialog.pl-dlg [name="accepted_result"]')) === 'Accepted result edited with the example in view', 'the task edit persists across a reload');
       await page.keyboard.press('Escape');
       const stored = (await apiCase(A.caseId)).items.find((i) => i.id === task.id).data;
-      check(stored.accepted_result === 'Accepted result edited with the example in view' && !/Aster|Fictional example/.test(JSON.stringify(stored)), 'the stored task holds only what was typed');
+      check(stored.accepted_result === 'Accepted result edited with the example in view' && !COMPANY_RE.test(JSON.stringify(stored)) && !/Fictional example|Example sector/.test(JSON.stringify(stored)), 'the stored task holds only what was typed');
+    }
+    // Sector examples: eight invented companies, chosen per case in this browser. Choosing one redraws only the example
+    // content, here and in an open editor of the same case, and never touches the real forms, the route or the server.
+    {
+      const sectorShots = arg('--sector-shots');
+      if (sectorShots) mkdirSync(sectorShots, { recursive: true });
+      const tabs = ['', '/context', '/tasks', '/requirements', '/diagnostic', '/plan', '/options', '/pilot', '/history', '/export'];
+      const watch = (pg) => { const list = []; const on = (r) => { if (r.method() !== 'GET') list.push(`${r.method()} ${r.url()}`); }; pg.on('request', on); return { list, stop: () => pg.off('request', on) }; };
+      const exText = (pg, id = 'pl-ex') => pg.evaluate((i) => document.querySelector(`#${i} .pl-ex-c`)?.textContent || '', id);
+      // Picks a sector with the real select and waits until the example shows that sector's company.
+      const pick = async (pg, key, id = 'pl-ex') => {
+        await pg.focus(`#${id}-sector`); // as a person does: the select has the focus when it changes
+        await pg.selectOption(`#${id}-sector`, key);
+        await pg.waitForFunction(([i, c]) => document.querySelector(`#${i} .pl-ex-c`)?.textContent.includes(c), [id, SECTORS[key]]);
+      };
+      const others = (key, text) => Object.entries(SECTORS).filter(([k, c]) => k !== key && text.includes(c)).map(([, c]) => c);
+
+      // 1. The matrix: every sector in every section, each its own company, no other company, and no factory vocabulary
+      // in the hotel and healthcare stories. Reading and switching sends nothing and keeps the revision.
+      await page.setViewportSize({ width: 1280, height: 900 });
+      const rev0 = (await apiCase(A.caseId)).case.revision;
+      const w1 = watch(page);
+      const texts = {}, rates = {}, weeks = {}, overviews = {}, plans = {}, histories = {};
+      for (const tab of tabs) {
+        await go(page, '#planner');
+        await go(page, `#planner/${A.caseId}${tab}`);
+        const seen = new Set();
+        for (const key of Object.keys(SECTORS)) {
+          await pick(page, key);
+          const r = await page.evaluate(() => {
+            const ex = document.getElementById('pl-ex');
+            return { text: ex.querySelector('.pl-ex-c').textContent, head: ex.querySelector('.pl-ex-h').textContent, tag: ex.querySelector('.pl-ex-tag')?.textContent, value: ex.querySelector('.pl-ex-sel').value,
+              dl: Object.fromEntries([...ex.querySelectorAll('.pl-ex-kv dt')].map((dt) => [dt.textContent, dt.nextElementSibling?.textContent])),
+              week: ex.querySelector('.pl-ex-week')?.textContent, rows: [...ex.querySelectorAll('.pl-ex-t tbody tr')].map((tr) => [...tr.cells].map((c) => c.textContent)) };
+          });
+          const name = `${key} ${tab || '/overview'}`;
+          const bad = others(key, r.text);
+          const factory = ['hospitality', 'healthcare'].includes(key) ? (r.text.match(FACTORY) || []) : [];
+          check(r.value === key && r.tag === 'Fictional example · for illustration' && r.head.startsWith(SECTORS[key] + ':') && r.text.length > 200 && bad.length === 0 && factory.length === 0 && /are invented/.test(r.text),
+            `sector matrix ${name}: ${SECTORS[key]} only${bad.length ? ` (also ${bad.join(', ')})` : ''}${factory.length ? ` (factory term "${factory[0]}")` : ''}`);
+          seen.add(r.text);
+          (texts[key] ||= {})[tab || '/overview'] = r.text;
+          if (tab === '/pilot') rates[key] = r.dl['Provisional target'];
+          if (tab === '/tasks') (rates[key + ':volume'] = r.dl.Volume);
+          (weeks[key] ||= new Set()).add(r.week);
+          if (tab === '') overviews[key] = r.dl;
+          if (tab === '/plan') plans[key] = r.rows;
+          if (tab === '/history') histories[key] = r.rows;
+        }
+        check(seen.size === Object.keys(SECTORS).length, `sector matrix ${tab || '/overview'}: the eight examples differ`);
+      }
+      for (const key of Object.keys(SECTORS)) {
+        const rate = rates[key];
+        check(!!rate && rates[key + ':volume'].startsWith(rate + ' as a target') && texts[key]['/requirements'].includes(`${rate} (target to test)`) && texts[key]['/pilot'].includes(rate),
+          `${key}: one target (${rate}) in the task volume, the requirements and the pilot`);
+        check(/not a cash saving/.test(texts[key]['/options']) && /Not estimable/.test(texts[key]['/options']) && /Not measured yet/.test(texts[key]['/pilot']) && /certification/.test(texts[key]['/requirements']),
+          `${key}: released hours are capacity, the scenario stays not estimable, results unmeasured, no certification claimed`);
+      }
+      // Dates and counts agree within each story: one illustrative current week in every section, the overdue count
+      // computed from the actions (not done and due before that week), and no change or decision after it.
+      const wk = (t) => Number(/Week\s(\d+)/.exec(t || '')?.[1]);
+      for (const key of Object.keys(SECTORS)) {
+        const [w, ...more] = [...weeks[key]], now = wk(w);
+        const o = overviews[key], acts = plans[key];
+        const overdue = acts.filter(([, , due, status]) => status !== 'Done' && wk(due) < now).length;
+        const shown = Number(/(\d+) overdue/.exec(o.Actions)?.[1]);
+        const open = acts.filter((a) => a[3] !== 'Done').length, blocked = acts.filter((a) => /^Blocked/.test(a[3])).length;
+        const histWeeks = histories[key].filter(([when]) => when !== 'Now').map(([when]) => wk(when));
+        check(more.length === 0 && /^Illustrative current week: Week\s\d+$/.test(w) && now > 0, `${key}: one illustrative current week in all ten sections (${w})`);
+        check(shown === overdue && o.Actions === `${acts.length} in total: ${acts.length - open} done, ${open} open, of which ${blocked} blocked, ${overdue} overdue`, `${key}: the overview counts (${o.Actions}) match the ${acts.length} actions and week ${now} (${overdue} overdue)`);
+        check(wk(o['Latest change']) <= now && Math.max(...histWeeks) === wk(o['Latest change']) && wk(texts[key]['/pilot'].match(/Decision, week (\d+)/i)?.[0].replace(/week/i, 'Week')) <= now && wk(o['Next milestone']) > now, `${key}: the latest change (${o['Latest change']}) and the pilot decision are not after week ${now}; the next milestone is after it`);
+      }
+      check(/non-clinical/i.test(texts.healthcare['/tasks'] + texts.healthcare['/overview']) && /no medicines, samples or patient contact/i.test(texts.healthcare['/requirements']), 'healthcare: non-clinical supplies only');
+      await page.waitForTimeout(300);
+      w1.stop();
+      check(w1.list.length === 0 && (await apiCase(A.caseId)).case.revision === rev0, `the sector matrix sends nothing and keeps revision ${rev0}${w1.list.length ? ': ' + w1.list.join(' | ') : ''}`);
+      if (sectorShots) {
+        await go(page, `#planner/${A.caseId}/tasks`);
+        await pick(page, 'hospitality');
+        await page.screenshot({ path: `${sectorShots}/main-hospitality-1280.png` });
+        await pick(page, 'manufacturing');
+        await page.screenshot({ path: `${sectorShots}/main-manufacturing-1280.png` });
+      }
+
+      // 2. Switching while unsaved text sits in a real form: the same form nodes, the text, its dirty state and the focus
+      // on the select all survive; nothing is sent and the address stays.
+      await go(page, `#planner/${A.caseId}/tasks`);
+      await pick(page, 'general');
+      await page.fill('form[data-add="task"] input[name="title"]', 'Unsaved task typed before switching');
+      await page.evaluate(() => { window.__plForm = document.querySelector('form[data-add="task"]'); window.__plBody = document.getElementById('pl-body'); });
+      const hash0 = await page.evaluate(() => location.hash);
+      const w2 = watch(page);
+      await page.focus('#pl-ex-sector');
+      await page.keyboard.press('m'); // native type-ahead: Manufacturing
+      await page.waitForFunction((c) => document.querySelector('#pl-ex .pl-ex-c').textContent.includes(c), SECTORS.manufacturing);
+      await pick(page, 'retail');
+      await page.waitForTimeout(600);
+      w2.stop();
+      const kept = await page.evaluate(() => { const f = document.querySelector('form[data-add="task"]'), i = f.elements.title; return { same: f === window.__plForm && document.getElementById('pl-body') === window.__plBody, value: i.value, dirty: i.value !== i.defaultValue, focus: document.activeElement?.id, live: document.getElementById('pl-ex-live').textContent }; });
+      check(kept.same && kept.value === 'Unsaved task typed before switching' && kept.dirty, 'switching the sector keeps the same form, the unsaved text and its dirty state');
+      check(kept.focus === 'pl-ex-sector', 'the focus stays on the Example sector select (keyboard type-ahead and a pick)');
+      check(/Example changed to Retail: Juniper Lane Home/.test(kept.live) && await page.getAttribute('#pl-ex-live', 'aria-live') === 'polite', 'the change is announced politely');
+      check(w2.list.length === 0 && await page.evaluate(() => location.hash) === hash0, `switching the sector sends nothing and keeps the address${w2.list.length ? ': ' + w2.list.join(' | ') : ''}`);
+      await page.fill('form[data-add="task"] input[name="title"]', '');
+
+      // A queued save goes out unchanged when the sector changes before it is sent.
+      await go(page, `#planner/${A.caseId}`);
+      const objective0 = await page.inputValue('#pl-obj');
+      const bodies = [];
+      const onBody = (r) => { if (r.method() === 'POST') bodies.push(r.postData() || ''); };
+      page.on('request', onBody);
+      const caseSave = () => page.waitForResponse((r) => r.request().method() === 'POST' && new URL(r.url()).pathname === `/v1/planner/cases/${A.caseId}`, { timeout: 10000 });
+      const sent = caseSave();
+      await page.fill('#pl-obj', 'Objective typed just before switching the example');
+      await pick(page, 'construction');
+      await sent;
+      await page.waitForTimeout(300);
+      page.off('request', onBody);
+      const saved = (await apiCase(A.caseId)).case;
+      check(saved.objective === 'Objective typed just before switching the example' && bodies.length === 1 && !COMPANY_RE.test(bodies.join('')) && !/sector/i.test(bodies.join('')), `a save queued before the switch is sent once, with only the typed objective (${bodies.length} request)`);
+      const restored = caseSave();
+      await page.fill('#pl-obj', objective0);
+      await restored;
+      await page.waitForTimeout(300);
+
+      // A failed save keeps its Retry through sector changes, in the editor and on the page.
+      await go(page, `#planner/${A.caseId}/plan`);
+      const act = (await apiCase(A.caseId)).items.find((i) => i.kind === 'action' && !i.archived);
+      await page.route(`**/v1/planner/cases/${A.caseId}/items/${act.id}`, (route) => (route.request().method() === 'POST' ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'temporary_failure' }) }) : route.continue()));
+      await page.click(`[data-edit="${act.id}"]`);
+      await page.waitForSelector('dialog.pl-dlg[open]');
+      await page.fill('dialog.pl-dlg [name="details"]', 'Details kept through a sector switch');
+      await page.waitForSelector('dialog.pl-dlg .pl-failed [data-retry]');
+      await pick(page, 'agriculture', 'pl-dlg-ex');
+      check(await page.evaluate(() => !!document.querySelector('dialog.pl-dlg[open] .pl-failed [data-retry]') && document.querySelector('dialog.pl-dlg [name="details"]').value === 'Details kept through a sector switch' && document.activeElement?.id === 'pl-dlg-ex-sector'), 'in the editor, a failed save keeps its Retry and text when the sector changes');
+      await page.click('dialog.pl-dlg .db-dlg-foot [data-close]');
+      await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+      await page.waitForTimeout(600);
+      await pick(page, 'logistics');
+      check((await page.locator('#db-panel .pl-failed [data-retry]').count()) === 1, 'on the page, the failed change keeps its Retry when the sector changes');
+      await page.unroute(`**/v1/planner/cases/${A.caseId}/items/${act.id}`);
+      await page.click('#db-panel .pl-failed [data-retry]');
+      await page.waitForFunction(() => !document.querySelector('.pl-failed'));
+      check((await apiCase(A.caseId)).items.find((i) => i.id === act.id).data.details === 'Details kept through a sector switch', 'Retry still stores exactly the failed change after sector changes');
+
+      // 3. The editor and its background agree: one choice for the case, two selects with their own ids and labels.
+      await go(page, `#planner/${A.caseId}/plan`);
+      await pick(page, 'manufacturing');
+      await page.click(`[data-edit="${act.id}"]`);
+      await page.waitForSelector('dialog.pl-dlg[open] #pl-dlg-ex-sector');
+      const d0 = await page.evaluate(() => ({ value: document.getElementById('pl-dlg-ex-sector').value, labels: [...document.querySelectorAll('label[for="pl-ex-sector"],label[for="pl-dlg-ex-sector"]')].map((l) => l.textContent), ids: ['pl-ex-sector', 'pl-dlg-ex-sector', 'pl-ex-live', 'pl-dlg-ex-live', 'pl-ex-h', 'pl-dlg-ex-h'].map((i) => document.querySelectorAll('#' + i).length) }));
+      check(d0.value === 'manufacturing' && /Aster Components/.test(await exText(page, 'pl-dlg-ex')), 'the editor opens with the case\'s sector (Manufacturing)');
+      check(d0.labels.length === 2 && d0.labels[0] !== d0.labels[1] && d0.labels.every((l) => /^Example sector/.test(l)) && d0.ids.every((n) => n === 1), `main and editor selects have their own ids and labels (${d0.labels.join(' / ')})`);
+      await page.evaluate(() => { window.__plDlgForm = document.querySelector('dialog.pl-dlg form'); });
+      const w3 = watch(page);
+      await pick(page, 'healthcare', 'pl-dlg-ex');
+      const d1 = await page.evaluate(() => ({ open: !!document.querySelector('dialog.pl-dlg[open]'), same: document.querySelector('dialog.pl-dlg form') === window.__plDlgForm, focus: document.activeElement?.id, main: document.getElementById('pl-ex-sector').value, dlg: document.querySelector('#pl-dlg-ex .pl-ex-c').textContent, bg: document.querySelector('#pl-ex .pl-ex-c').textContent, tabs: [document.getElementById('pl-ex').dataset.exTab, document.getElementById('pl-dlg-ex').dataset.exTab] }));
+      check(d1.open && d1.same && d1.focus === 'pl-dlg-ex-sector', 'changing the sector in the editor keeps it open, its form and the focus');
+      check(d1.main === 'healthcare' && d1.dlg.includes(SECTORS.healthcare) && d1.bg.includes(SECTORS.healthcare) && !/Aster/.test(d1.bg + d1.dlg) && d1.tabs.join() === 'plan,plan', 'the editor and the background example agree (Healthcare & care)');
+      if (sectorShots) {
+        await page.screenshot({ path: `${sectorShots}/editor-healthcare-1280.png` });
+      }
+      await page.keyboard.press('r'); // native type-ahead: Retail
+      await page.waitForFunction(() => document.getElementById('pl-ex-sector').value === document.getElementById('pl-dlg-ex-sector').value && document.getElementById('pl-dlg-ex-sector').value !== 'healthcare');
+      check(await page.evaluate(() => document.getElementById('pl-dlg-ex-sector').value === 'retail' && document.querySelector('#pl-ex .pl-ex-c').textContent.includes('Juniper Lane Home') && document.activeElement?.id === 'pl-dlg-ex-sector'), 'typing "r" in the editor select changes both examples to Retail and keeps the focus');
+      await page.waitForTimeout(300);
+      w3.stop();
+      check(w3.list.length === 0, `sector changes in the editor send nothing${w3.list.length ? ': ' + w3.list.join(' | ') : ''}`);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+      await page.waitForTimeout(400);
+      check(await page.evaluate(() => document.getElementById('pl-ex-sector').value === 'retail' && document.querySelector(`[data-edit]`) && document.activeElement?.matches('[data-edit]')), 'after the editor closes the view keeps the chosen sector and focus returns to the record');
+      if (sectorShots) {
+        await pick(page, 'manufacturing');
+        await page.click(`[data-edit="${act.id}"]`);
+        await page.waitForSelector('dialog.pl-dlg[open] #pl-dlg-ex-sector');
+        await page.screenshot({ path: `${sectorShots}/editor-manufacturing-1280.png` });
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+      }
+
+      // 4. Remembered per case in this browser, across sections and reloads; another case keeps its own choice. Only the
+      // two per-case keys are stored, and neither case's data changes.
+      const before = await page.evaluate(() => Object.keys(localStorage).filter((k) => !k.startsWith('wh_planner_example_sector:')));
+      const revA = (await apiCase(A.caseId)).case.revision, revB = (await apiCase(B)).case.revision;
+      await go(page, `#planner/${A.caseId}/tasks`);
+      await pick(page, 'retail');
+      await go(page, `#planner/${A.caseId}/plan`);
+      check(await page.inputValue('#pl-ex-sector') === 'retail' && (await exText(page)).includes('Juniper Lane Home'), 'the choice follows the case to another section');
+      await page.reload();
+      await page.waitForSelector('#pl-ex-sector');
+      check(await page.inputValue('#pl-ex-sector') === 'retail' && (await exText(page)).includes('Juniper Lane Home'), 'the choice survives a reload');
+      await go(page, `#planner/${B}/tasks`);
+      check(await page.inputValue('#pl-ex-sector') === 'general' && (await exText(page)).includes(SECTORS.general), 'another case starts on General / services');
+      await pick(page, 'agriculture');
+      await go(page, `#planner/${A.caseId}/tasks`);
+      check(await page.inputValue('#pl-ex-sector') === 'retail', 'returning to the first case shows its own choice');
+      await page.reload();
+      await go(page, `#planner/${B}/context`);
+      check(await page.inputValue('#pl-ex-sector') === 'agriculture' && (await exText(page)).includes('Fernhill Nurseries'), 'the second case keeps its own choice after a reload');
+      const stored = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith('wh_planner_example_sector:')).map((k) => [k, localStorage.getItem(k)])));
+      const after = await page.evaluate(() => Object.keys(localStorage).filter((k) => !k.startsWith('wh_planner_example_sector:')));
+      check(JSON.stringify(stored) === JSON.stringify({ [`wh_planner_example_sector:${A.caseId}`]: 'retail', [`wh_planner_example_sector:${B}`]: 'agriculture' }) || (stored[`wh_planner_example_sector:${A.caseId}`] === 'retail' && stored[`wh_planner_example_sector:${B}`] === 'agriculture' && Object.keys(stored).length === 2), `only the two per-case choices are stored (${JSON.stringify(stored)})`);
+      check(JSON.stringify(after) === JSON.stringify(before), 'nothing else is added to this browser\'s storage');
+      const [cA, cB] = [await apiCase(A.caseId), await apiCase(B)];
+      check(cA.case.revision === revA && cB.case.revision === revB && !COMPANY_RE.test(JSON.stringify(cA) + JSON.stringify(cB)) && !/wh_planner_example|Example sector/.test(JSON.stringify(cA) + JSON.stringify(cB)), 'neither case, its items nor its history record the example or the choice');
+
+      // 5. A corrupt or unknown value falls back to General; unavailable storage still lets the reader switch on the page.
+      for (const bad of ['not-a-sector', '__proto__', 'constructor', '{"sector":"retail"}', '']) {
+        await page.evaluate(([k, v]) => localStorage.setItem(k, v), [`wh_planner_example_sector:${A.caseId}`, bad]);
+        await page.reload();
+        await go(page, `#planner/${A.caseId}/tasks`);
+        check(await page.inputValue('#pl-ex-sector') === 'general' && (await exText(page)).includes(SECTORS.general), `a stored value ${JSON.stringify(bad)} falls back to General / services`);
+      }
+      const blocked = await signedIn('owner@example.com', { width: 390, height: 860 }, () => { Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('storage blocked'); } }); });
+      await go(blocked, `#planner/${A.caseId}/tasks`);
+      check(await blocked.inputValue('#pl-ex-sector') === 'general' && (await exText(blocked)).includes(SECTORS.general), 'with storage unavailable the example shows General / services');
+      await pick(blocked, 'hospitality');
+      await go(blocked, `#planner/${A.caseId}/plan`);
+      check(await blocked.inputValue('#pl-ex-sector') === 'hospitality' && (await exText(blocked)).includes('Linden Bay Hotel'), 'with storage unavailable the choice still applies on this page');
+      await blocked.reload();
+      await blocked.waitForSelector('#pl-ex-sector');
+      check(await blocked.inputValue('#pl-ex-sector') === 'general', 'with storage unavailable a reload starts again on General / services');
+      await blocked.close();
+      // Storage that reads but refuses writes (full): the choice made on the page still wins over what is stored, for
+      // this page; a fresh page with an invalid stored value still starts on General.
+      const full = ([key, value]) => { if (value !== null) localStorage.setItem(key, value); Storage.prototype.setItem = function () { throw new DOMException('The quota has been exceeded.', 'QuotaExceededError'); }; };
+      const storeKey = `wh_planner_example_sector:${A.caseId}`;
+      for (const [label, value, start] of [['nothing stored', null, 'general'], ['an older valid value stored', 'retail', 'retail']]) {
+        const pg = await signedIn('owner@example.com', { width: 1280, height: 900 }, full, [storeKey, value]);
+        await go(pg, `#planner/${A.caseId}`);
+        check(await pg.inputValue('#pl-ex-sector') === start && await pg.evaluate((k) => localStorage.getItem(k), storeKey) === value, `storage full, ${label}: the page starts on ${start}`);
+        await pick(pg, 'hospitality');
+        await go(pg, `#planner/${A.caseId}/tasks`);
+        check(await pg.inputValue('#pl-ex-sector') === 'hospitality' && (await exText(pg)).includes('Linden Bay Hotel') && await pg.evaluate((k) => localStorage.getItem(k), storeKey) === value, `storage full, ${label}: the choice made on the page survives navigation (storage still holds ${JSON.stringify(value)})`);
+        await go(pg, `#planner/${A.caseId}/plan`);
+        await pg.click('[data-edit]');
+        await pg.waitForSelector('dialog.pl-dlg[open] #pl-dlg-ex-sector');
+        check(await pg.inputValue('#pl-dlg-ex-sector') === 'hospitality' && (await exText(pg, 'pl-dlg-ex')).includes('Linden Bay Hotel'), `storage full, ${label}: the record editor shows the same choice`);
+        await pg.keyboard.press('Escape');
+        await pg.close();
+      }
+      const fresh = await signedIn('owner@example.com', { width: 1280, height: 900 }, full, [storeKey, '__proto__']);
+      await go(fresh, `#planner/${A.caseId}/tasks`);
+      check(await fresh.inputValue('#pl-ex-sector') === 'general' && (await exText(fresh)).includes(SECTORS.general), 'storage full, a fresh page with an invalid stored value shows General / services');
+      await fresh.close();
+
+      // 6. Gated sections stay exactly as they were for a pending and a free case; a delivered case keeps its controls.
+      for (const [label, pg, id] of [['pending', pending, buyer.caseId], ['free', freeOwner, free.caseId], ['delivered', page, A.caseId]]) {
+        await pg.setViewportSize({ width: 1280, height: 900 });
+        await go(pg, `#planner/${id}/plan`);
+        const b0 = await pg.evaluate(() => ({ body: document.getElementById('pl-body').innerHTML, head: document.querySelector('.db-panel-head').textContent }));
+        const ww = watch(pg);
+        await pick(pg, 'logistics');
+        await pick(pg, 'healthcare');
+        ww.stop();
+        const b1 = await pg.evaluate(() => ({ body: document.getElementById('pl-body').innerHTML, head: document.querySelector('.db-panel-head').textContent, locked: !!document.querySelector('#pl-body .pl-locked'), add: !!document.querySelector('form[data-add="action"]') }));
+        check(b1.body === b0.body && b1.head === b0.head && ww.list.length === 0, `${label}: switching the sector leaves the plan section and its access unchanged`);
+        check(label === 'delivered' ? (!b1.locked && b1.add) : (b1.locked && !b1.add), `${label}: the plan section is ${label === 'delivered' ? 'open' : 'still locked'}`);
+      }
+
+      // 7. Print and exports: the select and every example stay out.
+      await go(page, `#planner/${A.caseId}/plan`);
+      await pick(page, 'retail');
+      await page.emulateMedia({ media: 'print' });
+      check(await page.evaluate(() => getComputedStyle(document.querySelector('.pl-ex')).display === 'none' && !document.getElementById('pl-ex-sector').checkVisibility()), 'printing a section hides the Example sector select with the example');
+      await page.emulateMedia({ media: 'screen' });
+      await go(page, `#planner/${A.caseId}/print`);
+      const printText = await page.textContent('#db-panel');
+      check(!COMPANY_RE.test(printText) && !/Example sector|Fictional example/.test(printText) && (await page.locator('#db-panel select.pl-ex-sel, #db-panel .pl-ex').count()) === 0, 'the print view has no example, company or select');
+      for (const path of ['export.json', 'export/actions.csv', 'export/requirements.csv']) {
+        const text = await (await ctx.call('GET', `/v1/planner/cases/${A.caseId}/${path}`, { token: A.session })).text();
+        check(!COMPANY_RE.test(text) && !/Example sector|wh_planner_example|Fictional example/.test(text), `the ${path} export has no sector example or choice`);
+      }
+
+      // 8. Every width from 320 to 1440 px, every section and every sector: no page overflow, the select inside the screen,
+      // the example beside the controls on wide screens and before them on narrow ones.
+      for (const width of [320, 390, 768, 1280, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const tab of tabs) {
+          await go(page, '#planner');
+          await go(page, `#planner/${A.caseId}${tab}`);
+          const fails = [];
+          for (const key of Object.keys(SECTORS)) {
+            await pick(page, key);
+            const r = await page.evaluate(() => { const s = document.getElementById('pl-ex-sector').getBoundingClientRect(), e = document.getElementById('pl-ex').getBoundingClientRect(), b = document.getElementById('pl-body').getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, sel: s.left >= 0 && s.right <= innerWidth + 0.5 && s.width >= 150, beside: e.left >= b.right, before: e.top < b.top }; });
+            if (r.over > 0 || !r.sel || (width >= 1280 ? !r.beside : !r.before)) fails.push(`${key} ${JSON.stringify(r)}`);
+          }
+          check(fails.length === 0, `${width}px ${tab || '/overview'}: all eight sectors fit without overflow${fails.length ? ': ' + fails.join(' | ') : ''}`);
+          if (sectorShots && width === 390 && tab === '/tasks') { await pick(page, 'hospitality'); await page.screenshot({ path: `${sectorShots}/main-hospitality-390.png` }); }
+        }
+      }
+      // The editor on phones: stacked, its select usable, no overflow.
+      const req = (await apiCase(A.caseId)).items.find((i) => i.kind === 'requirement');
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 800 });
+        await go(page, '#planner');
+        await go(page, `#planner/${A.caseId}/requirements`);
+        await page.click(`[data-edit="${req.id}"]`);
+        await page.waitForSelector('dialog.pl-dlg[open] #pl-dlg-ex-sector');
+        await pick(page, 'healthcare', 'pl-dlg-ex');
+        const r = await page.evaluate(() => { const d = document.querySelector('dialog.pl-dlg[open]'), body = d.querySelector('.db-dlg-body'), s = document.getElementById('pl-dlg-ex-sector').getBoundingClientRect(); return { over: body.scrollWidth - body.clientWidth, page: document.documentElement.scrollWidth - innerWidth, sel: s.left >= 0 && s.right <= innerWidth + 0.5, bg: document.querySelector('#pl-ex .pl-ex-c').textContent.includes('Elmfield Community Hospital') }; });
+        check(r.over <= 0 && r.page <= 0 && r.sel && r.bg, `the editor at ${width}px: Healthcare & care chosen, select on screen, no overflow, background in step`);
+        if (sectorShots && width === 390) await page.screenshot({ path: `${sectorShots}/editor-healthcare-390.png` });
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+      }
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await go(page, `#planner/${A.caseId}/plan`);
     }
     await pending.close();
     await freeOwner.close();
     await page.setViewportSize({ width: 1280, height: 900 });
     // Printing a section shows only the real workspace, at full width.
     await go(page, `#planner/${A.caseId}/plan`);
+    await page.selectOption('#pl-ex-sector', 'manufacturing');
+    await page.waitForFunction(() => /Aster Components/.test(document.querySelector('#pl-ex .pl-ex-c')?.textContent || ''));
     await page.emulateMedia({ media: 'print' });
     const printed = await page.evaluate(() => ({ ex: getComputedStyle(document.querySelector('.pl-ex')).display, body: document.getElementById('pl-body').getBoundingClientRect().width, split: document.querySelector('.pl-split').getBoundingClientRect().width }));
     check(printed.ex === 'none' && printed.body >= printed.split - 1, 'printing a section hides the example and gives the controls the full width');
     await page.emulateMedia({ media: 'screen' });
     await go(page, `#planner/${A.caseId}/print`);
-    check(!/Aster Components|Fictional example/.test(await page.textContent('#db-panel')), 'the print view has no example text');
+    check(!COMPANY_RE.test(await page.textContent('#db-panel')) && !/Fictional example|Example sector/.test(await page.textContent('#db-panel')), 'the print view has no example text');
     for (const path of ['export.json', 'export/actions.csv', 'export/requirements.csv']) {
       const text = await (await ctx.call('GET', `/v1/planner/cases/${A.caseId}/${path}`, { token: A.session })).text();
-      check(!/Aster Components|Fictional example/.test(text), `the ${path} export has no example text`);
+      check(!COMPANY_RE.test(text) && !/Fictional example|Example sector/.test(text), `the ${path} export has no example text`);
     }
   }
 
@@ -447,9 +776,12 @@ try {
   await go(freePage, `#planner/${free.caseId}/plan`);
   check(/Opens with the Robot integration diagnostic/.test(await freePage.textContent('#db-panel')), 'plan management is explained before the diagnostic');
   await go(freePage, `#planner/${free.caseId}/diagnostic`);
+  await freePage.selectOption('#pl-ex-sector', 'hospitality');
+  await freePage.waitForFunction(() => /Linden Bay Hotel/.test(document.querySelector('#pl-ex .pl-ex-c')?.textContent || ''));
   await freePage.click('#pl-diag-start');
   await freePage.waitForSelector('#pl-diag-submit, .notice.error');
   check(/What will be sent/.test(await freePage.textContent('#db-panel')), 'the diagnostic shows what will be sent from the case');
+  check(!COMPANY_RE.test(await freePage.textContent('#pl-body')) && !/Example sector/.test(await freePage.textContent('#pl-body')), 'what will be sent holds no example and no sector choice (Hospitality chosen)');
   check((await overflow(freePage)) <= 0, 'no overflow on the free diagnostic at 390px');
 
   // The operator authors and delivers the release in the browser: passkey enrollment and assertion with a virtual
@@ -504,6 +836,8 @@ try {
     if (await ack.count()) { await ack.check(); await freePage.click('#pl-diag-submit button[type="submit"]'); await freePage.waitForFunction(() => /Submitted for our review/.test(document.getElementById('db-panel').textContent)); }
     const request = await ctx.db.prepare("SELECT id, revision, status FROM report_requests WHERE account_id = ? AND case_id = ?").bind(freeOwner, free.caseId).first();
     check(request?.status === 'submitted', 'the diagnostic is submitted from the case');
+    const fullRequest = await ctx.db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(request.id).first();
+    check(!COMPANY_RE.test(JSON.stringify(fullRequest)) && !/Example sector|wh_planner_example|hospitality/i.test(JSON.stringify(fullRequest)), 'the submitted diagnostic request holds no example or sector choice');
     // The analyst approves in the operator queue of the browser (passkey session from the operator check above).
     await go(op, `#ops/requests/${request.id}`);
     await op.check('#review-sufficient');
