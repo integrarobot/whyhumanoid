@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261203-1721-catalogos-vendedores-humanoides",
+  "tarea": "Revisar diez catálogos y añadir humanoides y enlaces de compra sin duplicados.",
+  "origen": "Javier",
+  "fecha": "2026-12-03T17:21:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "35 fichas nuevas en Humanoids, 10 plataformas en Other Robots y 477 enlaces: 271 compras, 205 presupuestos y una reserva.",
+    "Conservadas las 218 fichas y 94 ofertas anteriores; excluidos cuatro duplicados por idioma. PrimeBOT y Paxini mantienen una sola empresa."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Catálogo",
+      "url": "https://whyhumanoid.com/humanoids/"
+    },
+    {
+      "etiqueta": "Altas y ofertas",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/514"
+    },
+    {
+      "etiqueta": "Identidades conservadas",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/519"
+    }
+  ],
+  "despliegue": [
+    "PR 514 y 519 fusionados con CI correcto. Pages 47148441590 correcto; commit 2d2c1862460f4cd9076b4a3c72af60c16238d4ef.",
+    "Una importación real, 47149233900: HTTP 200, 35 altas, ninguna baja y 277 entradas de Investment idénticas."
+  ],
+  "verificaciones": [
+    "Relectura nativa exacta; 477 enlaces comprobados en sus páginas públicas y prueba visual en móvil y escritorio.",
+    "API/MCP: 35 altas con sus 1.120 campos y 218 fichas anteriores conservadas, salvo una valoración bursátil dinámica; atlas de 197 modelos idéntico."
+  ],
+  "pendientes": [
+    "Límite de cobertura: algunas fichas y categorías inaccesibles de RobotShop quedan sin incorporar."
+  ],
+  "siguiente_accion": "Ninguna para este lote."
+}
