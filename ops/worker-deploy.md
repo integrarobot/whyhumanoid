@@ -177,3 +177,14 @@ provider: mocked responses alone are not a live check, so step 5 is still needed
 
 On 27 Nov 2026 both rows were rebuilt, with the corrected script, from a folder named `Why Humanoid? Ñandú`. Every
 hash matched the table. Later reviewed heads add their own row.
+
+## Manufacturing HTTP/MCP release, 3 December 2026
+
+Reviewed and deployed source: main `757fd73edb1210b483510dbd50fde2118500a424` (PR 529). PR and main CI succeeded; 499 server tests and 17 agent/web/CSP checks passed. The source includes the approved concurrent public-route metadata update; no other backend source feature is added by that integration.
+
+| Bundle | Bytes | SHA-256 |
+|---|---|---|
+| PROD `worker.dashboard.js` | 3,088,787 | `28d8d1447ff3fc5492375cc03bdf4a0fd865e319e64729e551bde15a30eb3fc1` |
+| TEST `worker.staging.js` | 2,723,079 | `48ac46a6d2f5eb10727de417e0d4365cde3040b24b230c5c35ebeebd926e93fe` |
+
+TEST version `1b4d827b-0e1c-4372-8a43-99e20ad832b6` passed 15 live HTTP/MCP checks before production version `be7cab7d-bc9c-4962-bf31-b605b56c24d9` was activated. Production passed the same 15 checks. Runtime, all existing secrets/variables, other settings and schedules were preserved; only TEST's `STAGING_SITE_COMMIT` advanced. Both prebuilt dry-run files matched the reviewed bytes. No schema or data import. The live manufacturing source is the website's validated public snapshot. See `ops/manufacturing/2026-12-03-api-mcp.md`.

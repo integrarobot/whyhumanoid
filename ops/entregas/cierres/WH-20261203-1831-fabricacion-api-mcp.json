@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261203-1831-fabricacion-api-mcp",
+  "tarea": "Publicar y verificar los datos de fabricación en API y MCP manteniendo producción comunicada y objetivos separados",
+  "origen": "Encargo directo de Javier del 2026-12-03",
+  "fecha": "2026-12-03T18:31:51+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "API GET /v1/atlases/manufacturing y MCP get_atlas con name=manufacturing sirven los mismos 58 registros públicos de 37 empresas que la web.",
+    "Contrato compartido y fuente única; capacidad, producción, entregas, ritmos, objetivos y evidencia conservan sus tipos, unidades, fechas y límites.",
+    "Descubrimiento, documentación y CLI publicados; sin cambios de D1, precios, cuotas o acceso."
+  ],
+  "urls": [
+    {
+      "etiqueta": "API de fabricación",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/manufacturing"
+    },
+    {
+      "etiqueta": "Guía de API y MCP",
+      "url": "https://whyhumanoid.com/agents/#manufacturing"
+    },
+    {
+      "etiqueta": "Publicación: PR 529",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/529"
+    }
+  ],
+  "despliegue": [
+    "PR 529 fusionado en 757fd73edb1210b483510dbd50fde2118500a424; CI del PR 47159497004, main 47161247096 y Pages 47161246429 correctos.",
+    "TEST verificado antes de producción. Producción: versión be7cab7d-bc9c-4962-bf31-b605b56c24d9, despliegue f41b1fa5-5635-4c4b-9455-5abe456ae9dd, activo desde 2026-12-03T17:30:17.635Z.",
+    "Bytes de dry run idénticos a los revisados; runtime, secretos, variables, ajustes y cron conservados. Solo avanza el pin del sitio de TEST."
+  ],
+  "verificaciones": [
+    "499 pruebas de servidor y 17 de agentes/web/CSP correctas; guardia pública y CSP sin incidencias.",
+    "15 comprobaciones reales por entorno con SDK oficial MCP y HTTP; paridad íntegra de 58 registros, objetivos separados, desconocidos, evidencia y permisos.",
+    "Cinco recursos públicos de documentación/manifiestos y CLI comprobados; el conector existente descubre manufacturing."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Disponible para agentes. Si un cliente conserva el esquema anterior, refrescar tools/list o reconectar el MCP."
+}
