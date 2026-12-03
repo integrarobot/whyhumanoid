@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261203-1648-capacidad-fabricacion-empresas",
+  "tarea": "Publicar capacidad de fabricación en las fichas de empresas",
+  "origen": "Javier",
+  "fecha": "2026-12-03T16:48:29+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Diez fabricantes con 18 registros de fabricación atribuidos y fechados; capacidades, objetivos, producción y entregas separados.",
+    "Maestro actualizado con 19 registros y ficha propia de PrimeBOT; afirmación mensual no corroborada y corrección del intervalo a 49 días."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Empresas y cobertura",
+      "url": "https://whyhumanoid.com/companies/#manufacturing-coverage"
+    },
+    {
+      "etiqueta": "PrimeBOT",
+      "url": "https://whyhumanoid.com/companies/primebot/#manufacturing"
+    },
+    {
+      "etiqueta": "PR 512",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/512"
+    }
+  ],
+  "despliegue": [
+    "PR 512 fusionado en e17ed6142368f25c3ffde03dfc9e6348f850662b; CI 47140060765 correcta; Pages 47142280520 correcta; 13 secciones o archivos públicos coinciden con el candidato y 60 comprobaciones públicas de navegador pasan."
+  ],
+  "verificaciones": [
+    "440 celdas del maestro releídas sin diferencias.",
+    "17 pruebas de empresas/noticias y seis de CSP; guardia pública, construcciones y catálogo correctos.",
+    "60 comprobaciones de diez perfiles a 320, 390 y 1440 píxeles, con y sin JavaScript.",
+    "Producción: 13 secciones o archivos idénticos y 60 comprobaciones de navegador correctas, con carga completa de estilos."
+  ],
+  "pendientes": [
+    "Cobertura inicial selectiva; cada cifra conserva la fecha y los límites de su fuente."
+  ],
+  "siguiente_accion": "Mantener las cifras desde el maestro cuando haya fuentes nuevas; sin cambio de automatizaciones."
+}

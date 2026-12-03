@@ -11,6 +11,7 @@ node tools/manufacturing.mjs --from /private/export.json --exported-at <ISO>
 node tools/manufacturing.mjs --check --from /private/export.json
 node tools/build-pages.mjs
 node tools/build-site.mjs
+node tools/build-app.mjs
 node --test tools/test-manufacturing.mjs tools/test-news-companies.mjs tools/test-csp.mjs
 node tools/check-csp.mjs
 ```
