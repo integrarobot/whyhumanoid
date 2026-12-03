@@ -1,0 +1,62 @@
+{
+  "id": "WH-20261203-1528-comparaciones-de-etf-holdings-overlap-co",
+  "tarea": "Comparaciones de ETF Holdings & Overlap con fecha exacta (esquema 3): grupos de dos fondos o más del registro revisado, índice inmutable, páginas de grupo y los dos primeros grupos reales, KOID, BOTZ, ROBO y ROBT el 2 de diciembre de 2026, y BOTT y ARKQ el 3 de diciembre de 2026",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex",
+  "fecha": "2026-12-03T15:28:20+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión, auditoría independiente de los datos y verificación en producción por codex/gpt-6",
+  "cambios": [
+    "Esquema 3 (tools/etf-overlap-schema2.mjs) para un grupo con fecha exacta: group_id y, en cada fondo, holdings_as_of (siempre el as_of del grupo) y holdings_date_locator (dónde declara la fecha el archivo del emisor). La identidad de cada fondo (nombre, emisor, cotización e ISIN del fondo) se comprueba contra el registro revisado KOID, BOTZ, ROBO, RBOT, BOTT, ARKQ y ROBT. El tamaño de un grupo va de dos fondos al registro completo (hoy siete), sin un tope fijo. El método dice «the same issuer-reported holdings date», no «the same close».",
+    "Generador tools/etf-overlap-build.mjs: un registro meta con group produce el esquema 3, y --out data/investment/etf-overlap/groups/<fecha>/<group_id>.json lo añade por el índice de grupos; sin group, los campos de fecha del fondo se rechazan y el corte semanal de cuatro fondos no cambia.",
+    "Índice de grupos (tools/etf-overlap-groups.mjs, append y --check [--base]): solo de añadido e inmutable, ordenado por fecha e identificador; usa el bloqueo, el rechazo de planes desfasados y la escritura atómica del historial (la instantánea primero y el índice al final). Varios grupos pueden compartir fecha y un grupo puede llevar una fecha anterior a otros. Un hecho por fondo, par y valor clasificado en cada fecha, entre grupos y cortes semanales; un archivo de emisor reutilizado con otra fecha se rechaza.",
+    "Páginas sin JavaScript en /investment/etf-overlap/groups/<fecha>/<group_id>/, enlazadas desde la lista de fechas del comparador y desde el historial fechado, con enlaces de vuelta a ambos y a su JSON; la matriz de pares es una región con nombre, desplazable y enfocable en pantallas estrechas.",
+    "Datos: dos grupos derivados públicos, verificados contra el SHA-256 entregado y llevados a la forma canónica del esquema 3 (solo cambian el texto del método y el orden de claves de cada fondo; ningún valor). SHA-256 publicados: 2026-12-02 koid-botz-robo-robt 80dfdb76a31acb3f0c1205bc29330cf61fc0e3ad9aabd6303864facb37cef3fb y 2026-12-03 bott-arkq cc66f5ba2e990dc49d324d8259a9c09c8bafc5719571137b3b486223d003b44d. Los archivos de los emisores, la auditoría privada y las posiciones completas siguen fuera de Git.",
+    "Guardia de datos públicos (tools/check-public.mjs): el índice de grupos y los grupos que lista se aceptan solo en sus rutas y validados por su propio comprobador; un archivo de grupo fuera del índice, otra forma de ruta o un campo de la auditoría privada se rechazan. La guardia de cuatro fondos sigue aparte.",
+    "Sin cambios en los datos congelados: el corte de cuatro fondos de 2026-12-01 y el archivo de dos fondos de 2026-12-02 conservan sus bytes y sus rutas, y el comparador semanal sigue siendo la vista activa."
+  ],
+  "urls": [
+    {
+      "etiqueta": "ETF Holdings & Overlap",
+      "url": "https://whyhumanoid.com/investment/#etf-comparator"
+    },
+    {
+      "etiqueta": "Grupo KOID, BOTZ, ROBO y ROBT, 2 de diciembre de 2026",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/"
+    },
+    {
+      "etiqueta": "Grupo BOTT y ARKQ, 3 de diciembre de 2026",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/groups/2026-12-03/bott-arkq/"
+    },
+    {
+      "etiqueta": "Historial fechado",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/"
+    },
+    {
+      "etiqueta": "PR503",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/503"
+    },
+    {
+      "etiqueta": "CI requerida 47124013350",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47124013350"
+    },
+    {
+      "etiqueta": "Pages 47125384949",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47125384949"
+    }
+  ],
+  "despliegue": [
+    "PR503 head aprobado 2e796aaccd2f085d8ce73fb04ea3298b4594a857, CI requerida 47124013350 correcta (test y dependency-audit). El head anterior e113453f falló en la guardia de datos públicos, que no conocía el directorio de grupos; se corrigió en 2e796aac de forma acotada.",
+    "Fusionado con merge normal fijado a ese head en 81ce3d8b8de6ab52e989b49f0b2632d7210a2ab7; Pages 47125384949 correcto. Sitio estático: sin Worker, D1 ni importación de datos."
+  ],
+  "verificaciones": [
+    "Pruebas de Claude en la rama: test-etf-overlap-groups 13/13 (grupos publicados y sus SHA-256, solapamientos exactos, tope del registro, rechazos del esquema 3, generador con siete fondos y 21 pares, varios grupos en una fecha y fechas anteriores, añadido idempotente, rechazos del añadido, un hecho por fecha y archivos desfasados, bloqueo y plan desfasado, inmutabilidad frente a una base y páginas sin JavaScript) y el resto de pruebas ETF, 55 en total con 1 omitida previa. Navegador: verify-etf-overlap.mjs 754/754 con las dos páginas de grupo reales y --history 1048/1048 con cuatro grupos sintéticos de hasta siete fondos, a 320, 390 y 1280 px con y sin JavaScript. check-public (con rechazo comprobado de JSON ajenos y rutas no admitidas), build-pages --check, build-site --check, export-public --check, etf-overlap-history --check y etf-overlap-groups --check --base origin/main sin problemas.",
+    "Revisión independiente de Codex en 2e796aac: ambos JSON de grupo se reproducen byte a byte con el generador; coinciden los siete pares y cada peso compartido; frente a las auditorías oficiales de la misma fecha, 424 líneas, 386 de renta variable, 227 y 63 registros de fuentes de grupo y ningún peso de renta variable sin clasificar.",
+    "Producción (Codex, terminada el 2026-12-03 a las 15:26, hora de Madrid): grupo 2026-12-02, KOID/BOTZ 17 y 21,40 %, KOID/ROBO 16 y 19,81 %, KOID/ROBT 14 y 13,92 %, BOTZ/ROBO 28 y 28,87 %, BOTZ/ROBT 23 y 20,84 % y ROBO/ROBT 32 y 27,10 %; grupo 2026-12-03, BOTT/ARKQ 3 y 11,49 %. 257 clases documentadas distintas, 84 investigadas de nuevo. Coinciden los hashes servidos y todos los pesos por posición con la auditoría independiente. Escritorio y móvil con y sin JavaScript correctos; el corte de cuatro fondos y el archivo de dos fondos, comprobados byte a byte y en navegador.",
+    "Alcance: lo verificado es el cambio del sitio estático. Los archivos de los emisores y la auditoría privada los mantiene Codex fuera del repositorio y no forman parte de esta entrega."
+  ],
+  "pendientes": [
+    "Ninguno en el repositorio. Cada grupo nuevo llegará como carga pública derivada con su SHA-256, en un PR aparte."
+  ],
+  "siguiente_accion": "Cuando los emisores publiquen un mismo día de posiciones para otro conjunto de fondos del registro, Codex entrega la carga pública derivada y su SHA-256; Claude la añade con tools/etf-overlap-groups.mjs en un PR aparte, con revisión del head exacto antes de publicar."
+}
