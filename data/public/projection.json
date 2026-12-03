@@ -1,18 +1,18 @@
 {
  "version": 1,
- "snapshot": "2026-12-03T20:08:00Z",
+ "snapshot": "2026-12-03T21:15:00Z",
  "totals": {
-  "records": 253,
-  "deployments": 146,
-  "organisations": 99
+  "records": 275,
+  "deployments": 166,
+  "organisations": 114
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 28,
-   "pilot": 112,
-   "ann": 46,
-   "unc": 67
+   "op": 31,
+   "pilot": 116,
+   "ann": 53,
+   "unc": 75
   },
   "by_sector": [
    {
@@ -21,11 +21,11 @@
    },
    {
     "key": "logistics",
-    "records": 36
+    "records": 38
    },
    {
     "key": "manufacturing",
-    "records": 30
+    "records": 37
    },
    {
     "key": "automotive_components",
@@ -72,8 +72,16 @@
     "records": 5
    },
    {
+    "key": "retail logistics",
+    "records": 5
+   },
+   {
     "key": "retail_logistics",
     "records": 4
+   },
+   {
+    "key": "construction",
+    "records": 3
    },
    {
     "key": "ecommerce_logistics",
@@ -85,25 +93,29 @@
    },
    {
     "key": "other",
-    "records": 21
+    "records": 26
    }
   ],
   "by_country": [
    {
     "key": "China",
-    "records": 89
+    "records": 96
    },
    {
     "key": "United States",
-    "records": 58
+    "records": 63
    },
    {
     "key": "Germany",
-    "records": 32
+    "records": 34
    },
    {
     "key": "Multiple countries (not named)",
-    "records": 10
+    "records": 12
+   },
+   {
+    "key": "South Korea",
+    "records": 7
    },
    {
     "key": "Singapore",
@@ -130,12 +142,8 @@
     "records": 3
    },
    {
-    "key": "South Korea",
-    "records": 3
-   },
-   {
     "key": "other",
-    "records": 44
+    "records": 46
    }
   ],
   "by_year": [
@@ -149,15 +157,15 @@
    },
    {
     "key": "2024",
-    "records": 22
+    "records": 23
    },
    {
     "key": "2025",
-    "records": 51
+    "records": 54
    },
    {
     "key": "2026",
-    "records": 146
+    "records": 164
    },
    {
     "key": "other",
@@ -166,6 +174,39 @@
   ]
  },
  "cases": [
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_nepstar",
+    "name": "Beijing Nepstar Pharmacy"
+   },
+   "maker": {
+    "company": "mfr_galbot",
+    "name": "Galbot"
+   },
+   "robot_recorded": "Galbot G1",
+   "robot": 35,
+   "level": "model",
+   "sector": "pharmacy retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
   {
    "stage": "op",
    "dated": true,
@@ -207,39 +248,6 @@
     "op": 2,
     "pilot": 0,
     "ann": 0,
-    "unc": 0
-   },
-   "records": 2,
-   "organisation": {
-    "company": "org_catl",
-    "name": "CATL"
-   },
-   "maker": {
-    "company": "mfr_spirit",
-    "name": "Spirit AI"
-   },
-   "robot_recorded": "Spirit AI Moz (deployed as 'Xiaomo')",
-   "robot": 83,
-   "level": "model",
-   "sector": "battery_manufacturing",
-   "countries": [
-    "China"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2025,
-    2025
-   ]
-  },
-  {
-   "stage": "op",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 2,
-    "pilot": 0,
-    "ann": 0,
     "unc": 2
    },
    "records": 4,
@@ -263,6 +271,39 @@
    "years": [
     2022,
     2025
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_fedex",
+    "name": "FedEx"
+   },
+   "maker": {
+    "company": "mfr_dexterity",
+    "name": "Dexterity"
+   },
+   "robot_recorded": "Dexterity Mech",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -651,6 +692,105 @@
    "sector": "manufacturing",
    "countries": [
     "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_zalando",
+    "name": "Zalando"
+   },
+   "maker": {
+    "company": "mfr_nomagic",
+    "name": "Nomagic"
+   },
+   "robot_recorded": "Nomagic Robotic picking system (Richard)",
+   "robot": null,
+   "level": null,
+   "sector": "retail logistics",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_zalando",
+    "name": "Zalando"
+   },
+   "maker": {
+    "company": "mfr_nomagic",
+    "name": "Nomagic"
+   },
+   "robot_recorded": "Nomagic Robotic picking system (Richard)",
+   "robot": null,
+   "level": null,
+   "sector": "retail logistics",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_zalando",
+    "name": "Zalando"
+   },
+   "maker": {
+    "company": "mfr_nomagic",
+    "name": "Nomagic"
+   },
+   "robot_recorded": "Nomagic Robotic picking system (Richard)",
+   "robot": null,
+   "level": null,
+   "sector": "retail logistics",
+   "countries": [
+    "Italy"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -1625,6 +1765,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_hitachi",
+    "name": "Hitachi"
+   },
+   "maker": {
+    "company": "mfr_ubtech",
+    "name": "UBTech"
+   },
+   "robot_recorded": "UBTech Walker S2",
+   "robot": 142,
+   "level": "model",
+   "sector": "manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "mfr_honda",
     "name": "Honda"
    },
@@ -1913,6 +2086,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_meituan",
+    "name": "Meituan"
+   },
+   "maker": {
+    "company": "mfr_galbot",
+    "name": "Galbot"
+   },
+   "robot_recorded": "Galbot Galbot (generation not identified)",
+   "robot": null,
+   "level": null,
+   "sector": "pharmacy retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2024
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 4,
     "ann": 0,
     "unc": 0
@@ -1966,6 +2172,72 @@
    "sector": "automotive_manufacturing",
    "countries": [
     "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_meta",
+    "name": "Meta"
+   },
+   "maker": {
+    "company": "mfr_watney_robotics",
+    "name": "Watney Robotics"
+   },
+   "robot_recorded": "Watney Robotics Dual-arm robot (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "data centres",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "mfr_midea",
+    "name": "Midea"
+   },
+   "maker": {
+    "company": "mfr_midea",
+    "name": "Midea"
+   },
+   "robot_recorded": "Midea MIRO U",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "China"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -3172,6 +3444,72 @@
     "op": 0,
     "pilot": 0,
     "ann": 0,
+    "unc": 3
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_catl",
+    "name": "CATL"
+   },
+   "maker": {
+    "company": "mfr_spirit",
+    "name": "Spirit AI"
+   },
+   "robot_recorded": "Spirit AI Moz (deployed as 'Xiaomo')",
+   "robot": 83,
+   "level": "model",
+   "sector": "battery_manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_champion",
+    "name": "Champion Site Prep"
+   },
+   "maker": {
+    "company": "mfr_bedrock_robotics",
+    "name": "Bedrock Robotics"
+   },
+   "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+   "robot": null,
+   "level": null,
+   "sector": "construction",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
     "unc": 1
    },
    "records": 1,
@@ -3191,6 +3529,39 @@
     "Indonesia",
     "Malaysia",
     "South Africa"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_chimelong",
+    "name": "Chimelong Group"
+   },
+   "maker": {
+    "company": "mfr_agibot",
+    "name": "AgiBot"
+   },
+   "robot_recorded": "AgiBot Mixed robot fleet (model-specific scope not established)",
+   "robot": null,
+   "level": null,
+   "sector": "hospitality and entertainment",
+   "countries": [
+    "China"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -3501,6 +3872,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "mfr_midea",
+    "name": "Midea"
+   },
+   "maker": {
+    "company": "mfr_midea",
+    "name": "Midea"
+   },
+   "robot_recorded": "Midea MIRO",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_gac_gomate_customers",
     "name": "Not disclosed (7 GoMate Mini projects)"
    },
@@ -3756,6 +4160,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_sundt",
+    "name": "Sundt Construction"
+   },
+   "maker": {
+    "company": "mfr_bedrock_robotics",
+    "name": "Bedrock Robotics"
+   },
+   "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+   "robot": null,
+   "level": null,
+   "sector": "construction",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
     "company": "mfr_toyota",
     "name": "Toyota"
    },
@@ -3837,6 +4274,39 @@
    "country_notes": [
     "Not disclosed"
    ],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_zachry",
+    "name": "Zachry Construction Corporation"
+   },
+   "maker": {
+    "company": "mfr_bedrock_robotics",
+    "name": "Bedrock Robotics"
+   },
+   "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+   "robot": null,
+   "level": null,
+   "sector": "construction",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
    "country_multiple": false,
    "years": [
     2026,
@@ -4070,6 +4540,39 @@
    "years": [
     2025,
     2025
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_delivery_lab",
+    "name": "Delivery Lab"
+   },
+   "maker": {
+    "company": "mfr_robros",
+    "name": "Robros"
+   },
+   "robot_recorded": "ROBROS IGRIS-C",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "South Korea"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -4445,6 +4948,72 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_hd_hyundai_samho",
+    "name": "HD Hyundai Samho"
+   },
+   "maker": {
+    "company": "mfr_robros",
+    "name": "Robros"
+   },
+   "robot_recorded": "ROBROS IGRIS-C",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "South Korea"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hkc",
+    "name": "HKC Corporation"
+   },
+   "maker": {
+    "company": "mfr_ai2_robotics",
+    "name": "AI2 Robotics"
+   },
+   "robot_recorded": "AI2 Robotics AlphaBot2",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_jabil",
     "name": "Jabil"
    },
@@ -4563,6 +5132,39 @@
    "years": [
     2024,
     2024
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_nepes",
+    "name": "Nepes"
+   },
+   "maker": {
+    "company": "mfr_robros",
+    "name": "Robros"
+   },
+   "robot_recorded": "ROBROS IGRIS-C",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "South Korea"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -4837,6 +5439,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_sungwoo_hitech",
+    "name": "Sungwoo Hitech"
+   },
+   "maker": {
+    "company": "mfr_robros",
+    "name": "Robros"
+   },
+   "robot_recorded": "ROBROS IGRIS-C",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "South Korea"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "mfr_toyota",
     "name": "Toyota"
    },
@@ -4948,6 +5583,37 @@
    ],
    "country_notes": [],
    "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 2,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_zalando",
+    "name": "Zalando"
+   },
+   "maker": {
+    "company": "mfr_nomagic",
+    "name": "Nomagic"
+   },
+   "robot_recorded": "Nomagic Robotic picking systems",
+   "robot": null,
+   "level": null,
+   "sector": "retail logistics",
+   "countries": [],
+   "country_notes": [],
+   "country_multiple": true,
    "years": [
     2026,
     2026
@@ -5076,7 +5742,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 19
+    "maker": 20
    },
    "countries": [],
    "robots": [
@@ -5091,18 +5757,19 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 19,
+    "records": 20,
     "status": {
      "op": 1,
      "pilot": 6,
      "ann": 2,
-     "unc": 10
+     "unc": 11
     },
     "sectors": [
      "automotive_components",
      "consumer_electronics_manufacturing",
      "electronics_manufacturing",
      "foodservice_packaging_manufacturing",
+     "hospitality and entertainment",
      "multiple",
      "retail",
      "semiconductors"
@@ -5169,6 +5836,24 @@
        2025
       ],
       "records": 2
+     },
+     {
+      "name": "Chimelong Group",
+      "company": "org_chimelong",
+      "robot_recorded": "AgiBot Mixed robot fleet (model-specific scope not established)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      },
      {
       "name": "China Mobile (Hangzhou) Information Technology",
@@ -6535,7 +7220,7 @@
    "name": "Galbot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 8
+    "maker": 10
    },
    "countries": [],
    "robots": [
@@ -6546,16 +7231,17 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 8,
+    "records": 10,
     "status": {
-     "op": 1,
-     "pilot": 0,
+     "op": 2,
+     "pilot": 1,
      "ann": 0,
      "unc": 7
     },
     "sectors": [
      "battery_manufacturing",
      "manufacturing",
+     "pharmacy retail",
      "pharmacy_retail",
      "retail"
     ],
@@ -6563,7 +7249,7 @@
      "China"
     ],
     "years": [
-     2025,
+     2024,
      2026
     ],
     "counterparts": [
@@ -6601,6 +7287,24 @@
       "records": 2
      },
      {
+      "name": "Beijing Nepstar Pharmacy",
+      "company": "org_nepstar",
+      "robot_recorded": "Galbot G1",
+      "robot": 35,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
       "name": "Bosch; Toyota",
       "company": "org_bosch_toyota",
       "robot_recorded": "Galbot",
@@ -6615,6 +7319,24 @@
       "years": [
        2026,
        2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Meituan",
+      "company": "org_meituan",
+      "robot_recorded": "Galbot Galbot (generation not identified)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
       ],
       "records": 1
      },
@@ -8147,16 +8869,120 @@
    "slug": "robros",
    "name": "Robros",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 4
+   },
    "countries": [],
    "robots": [
     79
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 4,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 4,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics",
+     "manufacturing"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Delivery Lab",
+      "company": "org_delivery_lab",
+      "robot_recorded": "ROBROS IGRIS-C",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "HD Hyundai Samho",
+      "company": "org_hd_hyundai_samho",
+      "robot_recorded": "ROBROS IGRIS-C",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Nepes",
+      "company": "org_nepes",
+      "robot_recorded": "ROBROS IGRIS-C",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Sungwoo Hitech",
+      "company": "org_sungwoo_hitech",
+      "robot_recorded": "ROBROS IGRIS-C",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": "Nepes",
+    "robot_recorded": "ROBROS IGRIS-C",
+    "country": "South Korea",
+    "status": "ann",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
+    "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+    "publication_date": "2026-11-02"
+   }
   },
   {
    "id": "mfr_sanctuary_ai",
@@ -8264,7 +9090,7 @@
    "name": "Spirit AI",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 2
+    "maker": 3
    },
    "countries": [],
    "robots": [
@@ -8273,14 +9099,15 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 2,
+    "records": 3,
     "status": {
-     "op": 2,
+     "op": 0,
      "pilot": 0,
      "ann": 0,
-     "unc": 0
+     "unc": 3
     },
     "sectors": [
+     "battery manufacturing",
      "battery_manufacturing"
     ],
     "site_countries": [
@@ -8298,16 +9125,16 @@
       "robot": 83,
       "level": "model",
       "status": {
-       "op": 2,
+       "op": 0,
        "pilot": 0,
        "ann": 0,
-       "unc": 0
+       "unc": 3
       },
       "years": [
        2025,
        2025
       ],
-      "records": 2
+      "records": 3
      }
     ]
    },
@@ -8316,11 +9143,11 @@
     "organization_name": "CATL",
     "robot_recorded": "Spirit AI Moz (deployed as 'Xiaomo')",
     "country": "China",
-    "status": "op",
-    "verification_status": "media_reported",
-    "source_publisher": "Gasgoo",
-    "source_url": "https://autonews.gasgoo.com/articles/news/galbots-galbot-s1-begins-operations-at-catls-factory-2070399392245612544",
-    "publication_date": "2026-06"
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Spirit AI",
+    "source_url": "https://www.spirit-ai.com/en/news/23",
+    "publication_date": null
    }
   },
   {
@@ -8680,7 +9507,7 @@
    "name": "UBTech",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 14
+    "maker": 15
    },
    "countries": [],
    "robots": [
@@ -8701,10 +9528,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 14,
+    "records": 15,
     "status": {
      "op": 0,
-     "pilot": 6,
+     "pilot": 7,
      "ann": 5,
      "unc": 3
     },
@@ -8712,6 +9539,7 @@
      "aerospace_manufacturing",
      "automotive_manufacturing",
      "electronics_manufacturing",
+     "manufacturing",
      "multiple",
      "not_disclosed",
      "retail"
@@ -8866,6 +9694,24 @@
       "records": 1
      },
      {
+      "name": "Hitachi",
+      "company": "org_hitachi",
+      "robot_recorded": "UBTech Walker S2",
+      "robot": 142,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
       "name": "NIO",
       "company": "org_nio",
       "robot_recorded": "Ubtech Walker S",
@@ -8977,14 +9823,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "Foxconn",
-    "robot_recorded": "UBTECH Robotics Walker S1",
+    "organization_name": "Hitachi",
+    "robot_recorded": "UBTech Walker S2",
     "country": "China",
     "status": "pilot",
     "verification_status": "vendor_reported",
-    "source_publisher": "UBTECH Robotics",
-    "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0430/2025043002530.pdf",
-    "publication_date": "2025-04-30"
+    "source_publisher": "UBTECH",
+    "source_url": "https://www.ubtrobot.com/en/about/news/826577556529221",
+    "publication_date": "2026-07-13"
    }
   },
   {
@@ -12114,6 +12960,460 @@
    }
   },
   {
+   "id": "mfr_dexterity",
+   "slug": "dexterity",
+   "name": "Dexterity",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "FedEx",
+      "company": "org_fedex",
+      "robot_recorded": "Dexterity Mech",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "FedEx",
+    "robot_recorded": "Dexterity Mech",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "FedEx",
+    "source_url": "https://newsroom.fedex.com/newsroom/global-english/fedex-and-dexterity-expand-physical-ai-deployment-for-autonomous-trailer-loading-at-hagerstown-hub",
+    "publication_date": "2026-07-30"
+   }
+  },
+  {
+   "id": "mfr_nomagic",
+   "slug": "nomagic",
+   "name": "Nomagic",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 5
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 5,
+    "status": {
+     "op": 3,
+     "pilot": 0,
+     "ann": 2,
+     "unc": 0
+    },
+    "sectors": [
+     "retail logistics"
+    ],
+    "site_countries": [
+     "Germany",
+     "Italy"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Zalando",
+      "company": "org_zalando",
+      "robot_recorded": "Nomagic Robotic picking system (Richard)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 3,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
+      "name": "Zalando",
+      "company": "org_zalando",
+      "robot_recorded": "Nomagic Robotic picking systems",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Zalando",
+    "robot_recorded": "Nomagic Robotic picking system (Richard)",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Zalando",
+    "source_url": "https://corporate.zalando.com/de/technologie/effizienz-der-logistik-zalando-rollt-ki-roboter-von-nomagic-europaweit-aus",
+    "publication_date": "2026-03-19"
+   }
+  },
+  {
+   "id": "mfr_midea",
+   "slug": "midea",
+   "name": "Midea",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 2,
+    "manufacturer_operator": 2
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_midea"
+   ],
+   "entity": null,
+   "as_maker": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Midea",
+      "company": "mfr_midea",
+      "robot_recorded": "Midea MIRO",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Midea",
+      "company": "mfr_midea",
+      "robot_recorded": "Midea MIRO U",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Midea Group",
+    "robot_recorded": "Midea MIRO U",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Midea Group",
+    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001928.pdf#page=78",
+    "publication_date": "2026-03-30"
+   }
+  },
+  {
+   "id": "mfr_ai2_robotics",
+   "slug": "ai2-robotics",
+   "name": "AI2 Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "HKC Corporation",
+      "company": "org_hkc",
+      "robot_recorded": "AI2 Robotics AlphaBot2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "HKC Corporation",
+    "robot_recorded": "AI2 Robotics AlphaBot2",
+    "country": null,
+    "status": "ann",
+    "verification_status": "media_reported",
+    "source_publisher": "Reuters",
+    "source_url": "https://economictimes.indiatimes.com/tech/technology/chinas-ai2-robotics-hopes-to-go-public-within-two-years/articleshow/123832596.cms",
+    "publication_date": "2025-09-11"
+   }
+  },
+  {
+   "id": "mfr_bedrock_robotics",
+   "slug": "bedrock-robotics",
+   "name": "Bedrock Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 3
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 3,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 3
+    },
+    "sectors": [
+     "construction"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Champion Site Prep",
+      "company": "org_champion",
+      "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Sundt Construction",
+      "company": "org_sundt",
+      "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Zachry Construction Corporation",
+      "company": "org_zachry",
+      "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Sundt Construction",
+    "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+    "country": "United States",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Bedrock Robotics",
+    "source_url": "https://www.globenewswire.com/news-release/2026/08/17/3346247/0/en/bedrock-robotics-launches-first-fully-autonomous-excavator-deployments-on-critical-u-s-infrastructure-projects.html",
+    "publication_date": "2026-08-17"
+   }
+  },
+  {
+   "id": "mfr_watney_robotics",
+   "slug": "watney-robotics",
+   "name": "Watney Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "data centres"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Meta",
+      "company": "org_meta",
+      "robot_recorded": "Watney Robotics Dual-arm robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Meta",
+    "robot_recorded": "Watney Robotics Dual-arm robot (model not disclosed)",
+    "country": "United States",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "WIRED",
+    "source_url": "https://www.wired.com/story/inside-metas-experiments-with-data-center-robots/",
+    "publication_date": "2026-08-28"
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -13270,7 +14570,7 @@
    "name": "CATL",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 4
+    "customer_operator": 5
    },
    "countries": [
     "China"
@@ -13282,14 +14582,15 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 4,
+    "records": 5,
     "status": {
-     "op": 3,
+     "op": 1,
      "pilot": 0,
      "ann": 0,
-     "unc": 1
+     "unc": 4
     },
     "sectors": [
+     "battery manufacturing",
      "battery_manufacturing"
     ],
     "site_countries": [
@@ -13300,6 +14601,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "Spirit AI",
+      "company": "mfr_spirit",
+      "robot_recorded": "Spirit AI Moz (deployed as 'Xiaomo')",
+      "robot": 83,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 3
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 3
+     },
      {
       "name": "Galbot",
       "company": "mfr_galbot",
@@ -13315,24 +14634,6 @@
       "years": [
        2026,
        2026
-      ],
-      "records": 2
-     },
-     {
-      "name": "Spirit AI",
-      "company": "mfr_spirit",
-      "robot_recorded": "Spirit AI Moz (deployed as 'Xiaomo')",
-      "robot": 83,
-      "level": "model",
-      "status": {
-       "op": 2,
-       "pilot": 0,
-       "ann": 0,
-       "unc": 0
-      },
-      "years": [
-       2025,
-       2025
       ],
       "records": 2
      }
@@ -19003,6 +20304,1028 @@
     "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
     "publication_date": "2026-12-03"
    }
+  },
+  {
+   "id": "org_fedex",
+   "slug": "fedex",
+   "name": "FedEx",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_fedex"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Dexterity",
+      "company": "mfr_dexterity",
+      "robot_recorded": "Dexterity Mech",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "FedEx",
+    "robot_recorded": "Dexterity Mech",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "FedEx",
+    "source_url": "https://newsroom.fedex.com/newsroom/global-english/fedex-and-dexterity-expand-physical-ai-deployment-for-autonomous-trailer-loading-at-hagerstown-hub",
+    "publication_date": "2026-07-30"
+   }
+  },
+  {
+   "id": "org_zalando",
+   "slug": "zalando",
+   "name": "Zalando",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 5
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_zalando"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 5,
+    "status": {
+     "op": 3,
+     "pilot": 0,
+     "ann": 2,
+     "unc": 0
+    },
+    "sectors": [
+     "retail logistics"
+    ],
+    "site_countries": [
+     "Germany",
+     "Italy"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Nomagic",
+      "company": "mfr_nomagic",
+      "robot_recorded": "Nomagic Robotic picking system (Richard)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 3,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
+      "name": "Nomagic",
+      "company": "mfr_nomagic",
+      "robot_recorded": "Nomagic Robotic picking systems",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Zalando",
+    "robot_recorded": "Nomagic Robotic picking system (Richard)",
+    "country": "Germany",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Zalando",
+    "source_url": "https://corporate.zalando.com/de/technologie/effizienz-der-logistik-zalando-rollt-ki-roboter-von-nomagic-europaweit-aus",
+    "publication_date": "2026-03-19"
+   }
+  },
+  {
+   "id": "org_chimelong",
+   "slug": "chimelong",
+   "name": "Chimelong Group",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_chimelong"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "hospitality and entertainment"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "AgiBot",
+      "company": "mfr_agibot",
+      "robot_recorded": "AgiBot Mixed robot fleet (model-specific scope not established)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Chimelong Group",
+    "robot_recorded": "AgiBot Mixed robot fleet (model-specific scope not established)",
+    "country": "China",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "AGIBOT",
+    "source_url": "https://www.prnewswire.com/apac/news-releases/agibot-and-chimelong-launch-large-scale-embodied-ai-theme-park-with-more-than-300-robots-302888863.html",
+    "publication_date": "2026-09-24"
+   }
+  },
+  {
+   "id": "org_hitachi",
+   "slug": "hitachi",
+   "name": "Hitachi",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Japan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hitachi"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "UBTech",
+      "company": "mfr_ubtech",
+      "robot_recorded": "UBTech Walker S2",
+      "robot": 142,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hitachi",
+    "robot_recorded": "UBTech Walker S2",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "UBTECH",
+    "source_url": "https://www.ubtrobot.com/en/about/news/826577556529221",
+    "publication_date": "2026-07-13"
+   }
+  },
+  {
+   "id": "org_nepes",
+   "slug": "nepes",
+   "name": "Nepes",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "South Korea"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_nepes"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Robros",
+      "company": "mfr_robros",
+      "robot_recorded": "ROBROS IGRIS-C",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Nepes",
+    "robot_recorded": "ROBROS IGRIS-C",
+    "country": "South Korea",
+    "status": "ann",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
+    "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+    "publication_date": "2026-11-02"
+   }
+  },
+  {
+   "id": "org_sungwoo_hitech",
+   "slug": "sungwoo-hitech",
+   "name": "Sungwoo Hitech",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "South Korea"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_sungwoo_hitech"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Robros",
+      "company": "mfr_robros",
+      "robot_recorded": "ROBROS IGRIS-C",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Sungwoo Hitech",
+    "robot_recorded": "ROBROS IGRIS-C",
+    "country": "South Korea",
+    "status": "ann",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
+    "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+    "publication_date": "2026-11-02"
+   }
+  },
+  {
+   "id": "org_hd_hyundai_samho",
+   "slug": "hd-hyundai-samho",
+   "name": "HD Hyundai Samho",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "South Korea"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hd_hyundai_samho"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Robros",
+      "company": "mfr_robros",
+      "robot_recorded": "ROBROS IGRIS-C",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "HD Hyundai Samho",
+    "robot_recorded": "ROBROS IGRIS-C",
+    "country": "South Korea",
+    "status": "ann",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
+    "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+    "publication_date": "2026-11-02"
+   }
+  },
+  {
+   "id": "org_delivery_lab",
+   "slug": "delivery-lab",
+   "name": "Delivery Lab",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "South Korea"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_delivery_lab"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Robros",
+      "company": "mfr_robros",
+      "robot_recorded": "ROBROS IGRIS-C",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Delivery Lab",
+    "robot_recorded": "ROBROS IGRIS-C",
+    "country": "South Korea",
+    "status": "ann",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
+    "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+    "publication_date": "2026-11-02"
+   }
+  },
+  {
+   "id": "org_hkc",
+   "slug": "hkc",
+   "name": "HKC Corporation",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hkc"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "AI2 Robotics",
+      "company": "mfr_ai2_robotics",
+      "robot_recorded": "AI2 Robotics AlphaBot2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "HKC Corporation",
+    "robot_recorded": "AI2 Robotics AlphaBot2",
+    "country": null,
+    "status": "ann",
+    "verification_status": "media_reported",
+    "source_publisher": "Reuters",
+    "source_url": "https://economictimes.indiatimes.com/tech/technology/chinas-ai2-robotics-hopes-to-go-public-within-two-years/articleshow/123832596.cms",
+    "publication_date": "2025-09-11"
+   }
+  },
+  {
+   "id": "org_sundt",
+   "slug": "sundt",
+   "name": "Sundt Construction",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_sundt"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "construction"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Bedrock Robotics",
+      "company": "mfr_bedrock_robotics",
+      "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Sundt Construction",
+    "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+    "country": "United States",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Bedrock Robotics",
+    "source_url": "https://www.globenewswire.com/news-release/2026/08/17/3346247/0/en/bedrock-robotics-launches-first-fully-autonomous-excavator-deployments-on-critical-u-s-infrastructure-projects.html",
+    "publication_date": "2026-08-17"
+   }
+  },
+  {
+   "id": "org_champion",
+   "slug": "champion",
+   "name": "Champion Site Prep",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_champion"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "construction"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Bedrock Robotics",
+      "company": "mfr_bedrock_robotics",
+      "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Champion Site Prep",
+    "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+    "country": "United States",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Bedrock Robotics",
+    "source_url": "https://www.globenewswire.com/news-release/2026/08/17/3346247/0/en/bedrock-robotics-launches-first-fully-autonomous-excavator-deployments-on-critical-u-s-infrastructure-projects.html",
+    "publication_date": "2026-08-17"
+   }
+  },
+  {
+   "id": "org_zachry",
+   "slug": "zachry",
+   "name": "Zachry Construction Corporation",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_zachry"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "construction"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Bedrock Robotics",
+      "company": "mfr_bedrock_robotics",
+      "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Zachry Construction Corporation",
+    "robot_recorded": "Bedrock Robotics Bedrock Operator-equipped excavator",
+    "country": "United States",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Bedrock Robotics",
+    "source_url": "https://www.globenewswire.com/news-release/2026/08/17/3346247/0/en/bedrock-robotics-launches-first-fully-autonomous-excavator-deployments-on-critical-u-s-infrastructure-projects.html",
+    "publication_date": "2026-08-17"
+   }
+  },
+  {
+   "id": "org_meta",
+   "slug": "meta",
+   "name": "Meta",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_meta"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "data centres"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Watney Robotics",
+      "company": "mfr_watney_robotics",
+      "robot_recorded": "Watney Robotics Dual-arm robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Meta",
+    "robot_recorded": "Watney Robotics Dual-arm robot (model not disclosed)",
+    "country": "United States",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "WIRED",
+    "source_url": "https://www.wired.com/story/inside-metas-experiments-with-data-center-robots/",
+    "publication_date": "2026-08-28"
+   }
+  },
+  {
+   "id": "org_meituan",
+   "slug": "meituan",
+   "name": "Meituan",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "technology_partner": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_meituan"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "pharmacy retail"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "Galbot",
+      "company": "mfr_galbot",
+      "robot_recorded": "Galbot Galbot (generation not identified)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Meituan",
+    "robot_recorded": "Galbot Galbot (generation not identified)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "IT Home",
+    "source_url": "https://www.ithome.com/0/795/720.htm",
+    "publication_date": "2024-09-13"
+   }
+  },
+  {
+   "id": "org_nepstar",
+   "slug": "nepstar",
+   "name": "Beijing Nepstar Pharmacy",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_nepstar"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "pharmacy retail"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Galbot",
+      "company": "mfr_galbot",
+      "robot_recorded": "Galbot G1",
+      "robot": 35,
+      "level": "model",
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Beijing Nepstar Pharmacy",
+    "robot_recorded": "Galbot G1",
+    "country": "China",
+    "status": "op",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Haidian District Bureau of Commerce",
+    "source_url": "https://open.beijing.gov.cn/html/haidian/gzdt/2026/3/1773632589808.html",
+    "publication_date": "2026-03-16"
+   }
   }
  ],
  "robots": {
@@ -19544,14 +21867,15 @@
    }
   },
   "35": {
-   "records": 2,
+   "records": 3,
    "status": {
-    "op": 0,
+    "op": 1,
     "pilot": 0,
     "ann": 0,
     "unc": 2
    },
    "sectors": [
+    "pharmacy retail",
     "pharmacy_retail",
     "retail"
    ],
@@ -19563,6 +21887,24 @@
     2026
    ],
    "counterparts": [
+    {
+     "name": "Beijing Nepstar Pharmacy",
+     "company": "org_nepstar",
+     "robot_recorded": "Galbot G1",
+     "robot": 35,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    },
     {
      "name": "Not disclosed (Beijing pharmacy/retail warehouse operators)",
      "company": "org_galbot_pharmacy_operators",
@@ -19602,14 +21944,14 @@
    ],
    "model_line_only": false,
    "evidence": {
-    "organization_name": null,
+    "organization_name": "Beijing Nepstar Pharmacy",
     "robot_recorded": "Galbot G1",
     "country": "China",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Galbot (PR Newswire)",
-    "source_url": "https://www.prnewswire.com/news-releases/galbot-clinches-gold-medal-at-world-humanoid-robot-games--redefining-autonomous-robotics-in-real-world-applications-302534958.html",
-    "publication_date": "2025-08-20"
+    "status": "op",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Haidian District Bureau of Commerce",
+    "source_url": "https://open.beijing.gov.cn/html/haidian/gzdt/2026/3/1773632589808.html",
+    "publication_date": "2026-03-16"
    }
   },
   "40": {
@@ -20113,14 +22455,15 @@
    }
   },
   "83": {
-   "records": 2,
+   "records": 3,
    "status": {
-    "op": 2,
+    "op": 0,
     "pilot": 0,
     "ann": 0,
-    "unc": 0
+    "unc": 3
    },
    "sectors": [
+    "battery manufacturing",
     "battery_manufacturing"
    ],
    "site_countries": [
@@ -20138,16 +22481,16 @@
      "robot": 83,
      "level": "model",
      "status": {
-      "op": 2,
+      "op": 0,
       "pilot": 0,
       "ann": 0,
-      "unc": 0
+      "unc": 3
      },
      "years": [
       2025,
       2025
      ],
-     "records": 2
+     "records": 3
     }
    ],
    "model_line_only": false,
@@ -20155,11 +22498,11 @@
     "organization_name": "CATL",
     "robot_recorded": "Spirit AI Moz (deployed as 'Xiaomo')",
     "country": "China",
-    "status": "op",
-    "verification_status": "media_reported",
-    "source_publisher": "Gasgoo",
-    "source_url": "https://autonews.gasgoo.com/articles/news/galbots-galbot-s1-begins-operations-at-catls-factory-2070399392245612544",
-    "publication_date": "2026-06"
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Spirit AI",
+    "source_url": "https://www.spirit-ai.com/en/news/23",
+    "publication_date": null
    }
   },
   "86": {
@@ -20738,16 +23081,17 @@
    }
   },
   "142": {
-   "records": 5,
+   "records": 6,
    "status": {
     "op": 0,
-    "pilot": 1,
+    "pilot": 2,
     "ann": 3,
     "unc": 1
    },
    "sectors": [
     "aerospace_manufacturing",
     "automotive_manufacturing",
+    "manufacturing",
     "multiple",
     "not_disclosed"
    ],
@@ -20814,6 +23158,24 @@
      "records": 1
     },
     {
+     "name": "Hitachi",
+     "company": "org_hitachi",
+     "robot_recorded": "UBTech Walker S2",
+     "robot": 142,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    },
+    {
      "name": "Not disclosed (company in Zigong, Sichuan)",
      "company": "org_ubtech_zigong_customer",
      "robot_recorded": "Ubtech Walker S2",
@@ -20852,14 +23214,14 @@
    ],
    "model_line_only": false,
    "evidence": {
-    "organization_name": "Airbus",
+    "organization_name": "Hitachi",
     "robot_recorded": "UBTech Walker S2",
-    "country": null,
+    "country": "China",
     "status": "pilot",
-    "verification_status": "customer_confirmed",
-    "source_publisher": "Reuters (syndicated by MarketScreener)",
-    "source_url": "https://www.marketscreener.com/news/ubtech-agrees-airbus-deal-to-expand-robot-use-in-aviation-manufacturing-ce7e58ddde8bfe2c",
-    "publication_date": "2026-01-21"
+    "verification_status": "vendor_reported",
+    "source_publisher": "UBTECH",
+    "source_url": "https://www.ubtrobot.com/en/about/news/826577556529221",
+    "publication_date": "2026-07-13"
    }
   },
   "145": {

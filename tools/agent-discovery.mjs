@@ -40,6 +40,7 @@ function llms(site, api, mcp) {
   };
   const additional = [
     { label: 'Manufacturing capacity and production', path: '/companies/#manufacturing-coverage', summary: 'Source-linked claims by manufacturer, facility and model: stated capacity, reported production and shipments, cadence and targets kept separate. Public HTTP /v1/atlases/manufacturing and MCP get_atlas with name manufacturing return the same dated claims, original units, qualifiers and limitations.' },
+    { label: 'Reviewed deployment programmes', path: '/data/deployments/programs.json', summary: 'Programme-to-case grouping and reviewed progress markers, shared by the matrix, API and MCP; resolve evidence IDs through Deployments public records.' },
     { label: 'Structured Other Robots atlas', path: '/data/other-robots/atlas.json', summary: 'Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.' },
     { label: 'Commercial offers', path: '/offers/', summary: 'Purchase, rental, RaaS and robot-delivered service offers as their sources state them: charges, who owns, operates and maintains, territory basis, sources and gaps. Free; not quotations or recommendations. HTTP /v1/offers and MCP find_offers, get_offer, compare_offers, offer_changes.' },
     { label: 'Companies', path: '/companies/', summary: 'Public company profiles with links to robots and deployment evidence.' },
@@ -144,6 +145,10 @@ The full atlas is returned without pagination or search filters. Check model ver
 Read the same profiles as the Software pages at \`${api}/v1/atlases/software\`, or MCP \`get_atlas\` with \`{"name":"software","profile":"helix-02"}\`. Omit \`profile\` for all reviewed profiles. Other pilot IDs: \`openvla\` and \`v-jepa-2\`. HTTP accepts the optional exact \`?profile=\` parameter; an unknown valid ID returns an empty profiles list. CLI: \`node whyhumanoid.mjs atlas software --profile openvla\`.
 
 Each profile keeps version scope, requirements, access, licence scope, attributed facts, robot relationships, source locators and review date. The result includes \`snapshot\`, \`total\` (all reviewed profiles) and \`profiles\`. A model family is not a tested robot configuration; demonstrations are not industrial reliability. V-JEPA 2 robot evidence belongs to its action-conditioned 2-AC variant. The legacy Software rows remain the basic directory. Invalid or unavailable profile data returns \`atlas_unavailable\`. Refresh tools/list or reconnect a client that cached the older schema.
+
+## Deployment programmes
+
+Read the same reviewed programme grouping as the Deployments matrix with \`GET /v1/atlases/deployment-programs\`, MCP \`get_atlas\` with \`name=deployment-programs\`, or CLI \`atlas deployment-programs\`. Optional filters: \`program\`, \`family\`, \`phase\`. Progress markers reference public evidence record IDs; resolve them with \`get_rows\` in Deployments for dates, source links and attribution. Marker dates are source publication dates, not assumed operating starts. Programmes may contain an operating site, planned sites and closed earlier generations together; counts overlap and do not estimate market conversion. Full case details and histories keep their subscription permissions.
 
 ## Manufacturing capacity and production
 
