@@ -11,6 +11,9 @@ const root = new URL('../', import.meta.url);
 export const readPolicy = () => JSON.parse(readFileSync(new URL('ops/security/csp-policy.json', root), 'utf8'));
 export const cspHash = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 const directives = (text) => new Map(text.split(';').map((s) => s.trim().split(/\s+/)).filter(([k]) => k).map(([k, ...v]) => [k, v]));
+const marketWidgets = ['advanced-chart', 'symbol-info', 'financials', 'symbol-profile', 'timeline'];
+const marketScriptSources = marketWidgets.map((widget) => `https://s3.tradingview.com/external-embedding/embed-widget-${widget}.js`);
+const marketFrameSources = marketWidgets.map((widget) => `https://www.tradingview-widget.com/embed-widget/${widget}/`);
 
 export function policyProblems(policy) {
   const problems = [];
@@ -18,7 +21,7 @@ export function policyProblems(policy) {
   if (JSON.stringify(policy.hosts) !== JSON.stringify(['whyhumanoid.com', 'www.whyhumanoid.com'])) problems.push('unexpected host scope');
   const general = directives(policy.general ?? ''), simulator = directives(policy.simulators?.policy ?? '');
   const script = general.get('script-src') ?? [];
-  for (const text of [policy.general ?? '', policy.simulators?.policy ?? '']) {
+  for (const text of [policy.general ?? '', policy.simulators?.policy ?? '', policy.market?.policy ?? '']) {
     const names = text.split(';').map((s) => s.trim().split(/\s+/)[0]).filter(Boolean);
     if (new Set(names).size !== names.length) problems.push('duplicate CSP directive');
   }
@@ -38,13 +41,25 @@ export function policyProblems(policy) {
   if (!simulator.get('script-src')?.includes("'unsafe-eval'")) problems.push('simulators need the reviewed Emscripten eval exception');
   const withoutEval = new Map([...simulator].map(([k, v]) => [k, k === 'script-src' ? v.filter((x) => x !== "'unsafe-eval'") : v]));
   if (JSON.stringify([...general]) !== JSON.stringify([...withoutEval])) problems.push('simulator policy may differ only by unsafe-eval');
+  if (policy.market?.company_path_prefix !== '/companies/' ||
+      JSON.stringify(policy.market?.investment_paths) !== JSON.stringify(['/investment/', '/investment/index.html'])) {
+    problems.push('market policy must be limited to company pages and the investment comparator');
+  }
+  const expectedMarket = new Map(general);
+  expectedMarket.set('script-src', [...script, ...marketScriptSources]);
+  expectedMarket.set('frame-src', [...(general.get('frame-src') ?? []), ...marketFrameSources]);
+  if (JSON.stringify([...directives(policy.market?.policy ?? '')]) !== JSON.stringify([...expectedMarket])) {
+    problems.push('market policy may add only the reviewed TradingView scripts and frames');
+  }
   return problems;
 }
 
 // HTML parsing, rather than a tag regex, handles quoted >, entity-decoded attributes, CRLF and template contents.
 // The only exempt inline script blocks are non-executable JSON data. All other types are checked conservatively.
 export function htmlProblems(html, policy, file = 'index.html') {
-  const problems = [], tree = parse(html), script = directives(policy.general).get('script-src') ?? [];
+  const path = `/${file}`;
+  const market = policy.market && (path.startsWith(policy.market.company_path_prefix) || policy.market.investment_paths.includes(path));
+  const problems = [], tree = parse(html), script = directives(market ? policy.market.policy : policy.general).get('script-src') ?? [];
   const approved = new Set(script.filter((v) => /^'sha256-/.test(v)));
   const origins = new Set(script.filter((v) => /^https:\/\//.test(v)));
   const queue = [tree];
@@ -67,7 +82,8 @@ export function htmlProblems(html, policy, file = 'index.html') {
     if (src !== undefined) {
       let url;
       try { url = new URL(src, `https://whyhumanoid.com/${file}`); } catch { problems.push('invalid external script URL'); continue; }
-      if (url.protocol !== 'https:' || url.username || url.password || url.origin !== 'https://whyhumanoid.com' && !origins.has(url.origin)) problems.push(`script source outside CSP (${url.origin})`);
+      const allowed = url.origin === 'https://whyhumanoid.com' || origins.has(url.origin) || origins.has(url.origin + url.pathname);
+      if (url.protocol !== 'https:' || url.username || url.password || !allowed) problems.push(`script source outside CSP (${url.origin})`);
       continue;
     }
     const type = (attrs.get('type') ?? '').trim().toLowerCase();
