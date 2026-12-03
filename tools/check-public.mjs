@@ -16,6 +16,7 @@ import { checkPublicEntities, assertAppendOnly } from './verification-ledger.mjs
 import { buildReport as verificationReport } from './export-verification-report.mjs';
 import { exposureProblems } from './humanoid-exposure.mjs';
 import { FUNDING_FILE, fundingProblems, serializeFunding, sitePathExists } from './funding-tracker.mjs';
+import { ETF_FILE, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -88,7 +89,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -135,6 +136,14 @@ if (tracked.includes(FUNDING_FILE)) {
   for (const problem of fundingProblems(x, { pathExists: sitePathExists() })) fail(FUNDING_FILE, problem);
   if (serializeFunding(x) !== raw) fail(FUNDING_FILE, 'is not in canonical form (tools/funding-import.mjs)');
   if (/example\.com|example-robotics|Example Robotics|SYNTHETIC|synthetic wording/i.test(raw)) fail(FUNDING_FILE, 'holds synthetic fixture text');
+}
+// ETF Holdings & Overlap (3 Dec 2026): analytical excerpts of two dated issuer portfolios only (never the complete
+// files), integer basis points, exact fields, recomputed totals and overlap, identifiers matched to the desk securities,
+// https sources and canonical form (tools/etf-overlap.mjs).
+if (tracked.includes(ETF_FILE)) {
+  for (const problem of etfRepositoryProblems()) fail(ETF_FILE, problem);
+  const x = JSON.parse(read(ETF_FILE));
+  for (const f of Object.keys(x.funds ?? {})) if ((x.funds[f].top_five ?? []).length > 5) fail(ETF_FILE, `${f}: more than five positions; the complete issuer file is never published`);
 }
 const exported = JSON.parse(read('data/humanoids-catalogue.json'));
 const manifest = JSON.parse(read('data/manifest.json'));

@@ -1,0 +1,871 @@
+{
+  "schema_version": 1,
+  "title": "ETF Holdings & Overlap",
+  "as_of": "2026-12-02",
+  "verified_on": "2026-12-03",
+  "method": {
+    "unit": "bp",
+    "basis": "percent of net assets as reported by the issuer",
+    "matching": "A holding is shared only when both funds hold the same share class, identified by an exact share-class FIGI resolved by OpenFIGI /v3/mapping from the ISIN (KOID) or the SEDOL (BOTZ) in the issuer file. Names and tickers are never used to match. Weighted overlap is the sum, over shared holdings, of the smaller of the two weights, as reported and never rescaled.",
+    "method_url": "https://www.openfigi.com/api/documentation",
+    "excluded": "Cash, currency (FX), receivables and payables, and futures are outside matching; they are reported as Cash & other lines. Every equity row in both files resolved to a share-class FIGI, so no equity weight is unresolved.",
+    "classification": "Each classified security is mapped to one business role, which applies to its full weight in the fund. A role does not measure revenues. Humanoids includes diversified companies with a documented humanoid or semi-humanoid platform."
+  },
+  "categories": [
+    {
+      "id": "humanoids",
+      "label": "Humanoids",
+      "definition": "Companies with a documented humanoid or semi-humanoid robot platform, including diversified companies for which humanoids are one business among others."
+    },
+    {
+      "id": "components",
+      "label": "Components",
+      "definition": "Sensors, vision, motion and actuation: parts and subsystems that robots are built from."
+    },
+    {
+      "id": "compute",
+      "label": "Compute & electronics",
+      "definition": "Chips and electronics, from processors to power and signal electronics."
+    },
+    {
+      "id": "adjacent_automation",
+      "label": "Adjacent automation",
+      "definition": "Other robots and automation, such as industrial and surgical robots, warehouse and factory automation, and autonomous vehicles and machines."
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "definition": "Reviewed and placed outside the four roles above."
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "definition": "The remainder of equity: positions without a reviewed role in this snapshot. Not a finding that they are unrelated."
+    },
+    {
+      "id": "cash_other",
+      "label": "Cash & other lines",
+      "definition": "Cash, currency (FX), receivables and payables, and futures. This total simply sums the reported rows, including the futures figure."
+    }
+  ],
+  "funds": {
+    "KOID": {
+      "name": "KraneShares Global Humanoid Robotics and Physical AI Index ETF",
+      "issuer_url": "https://kraneshares.com/etf/koid/",
+      "holdings_url": "https://kraneshares.com/csv/12_02_2026_koid_holdings.csv",
+      "holdings_sha256": "cbd6a8baa12e15ae6f4f96bb923325851d0dc372835c746eb72c1bac0abea416",
+      "share_class": "US-listed",
+      "stats": {
+        "rows": 60,
+        "equity_rows": 50,
+        "weight_bp": 9998,
+        "equity_bp": 9955,
+        "shared_bp": 3319,
+        "unshared_equity_bp": 6636,
+        "excluded_bp": 43,
+        "derivative_bp": 0,
+        "unresolved_equity_bp": 0,
+        "top_five_bp": 1360,
+        "classified_rows": 37
+      },
+      "category_bp": {
+        "humanoids": 1488,
+        "components": 3384,
+        "compute": 1845,
+        "adjacent_automation": 344,
+        "other": 391,
+        "unclassified": 2503,
+        "cash_other": 43
+      },
+      "top_five": [
+        {
+          "name": "UNITREE ROBOTICS (YUSHU TECHNOLOGY CO LTD-A)",
+          "local_ticker": "688836",
+          "identifier": "CNE100007WT4",
+          "identifier_type": "ISIN",
+          "weight_bp": 341,
+          "profile_key": "SHA:688836"
+        },
+        {
+          "name": "RAINBOW ROBOTICS",
+          "local_ticker": "277810",
+          "identifier": "KR7277810008",
+          "identifier_type": "ISIN",
+          "weight_bp": 289,
+          "profile_key": "KOSDAQ:277810"
+        },
+        {
+          "name": "KELI SENSING TECHNOLOGY NI-A",
+          "local_ticker": "603662",
+          "identifier": "CNE100003M02",
+          "identifier_type": "ISIN",
+          "weight_bp": 246,
+          "profile_key": "SHA:603662"
+        },
+        {
+          "name": "TESLA INC",
+          "local_ticker": "TSLA",
+          "identifier": "US88160R1014",
+          "identifier_type": "ISIN",
+          "weight_bp": 243,
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "NINGBO TUOPU GROUP CO LTD-A",
+          "local_ticker": "601689",
+          "identifier": "CNE1000023J3",
+          "identifier_type": "ISIN",
+          "weight_bp": 241,
+          "profile_key": "SHA:601689"
+        }
+      ]
+    },
+    "BOTZ": {
+      "name": "Global X Robotics & Artificial Intelligence ETF",
+      "issuer_url": "https://www.globalxetfs.com/funds/botz",
+      "holdings_url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261202.csv",
+      "holdings_sha256": "d16621c4e5bd27fd205ecec01e79c14538d2aa2b5748ec4fdcae2f6e6268bd3e",
+      "share_class": "US-listed",
+      "stats": {
+        "rows": 87,
+        "equity_rows": 80,
+        "weight_bp": 9999,
+        "equity_bp": 9926,
+        "shared_bp": 3427,
+        "unshared_equity_bp": 6499,
+        "excluded_bp": 73,
+        "derivative_bp": 37,
+        "unresolved_equity_bp": 0,
+        "top_five_bp": 4130,
+        "classified_rows": 32
+      },
+      "category_bp": {
+        "humanoids": 913,
+        "components": 2390,
+        "compute": 758,
+        "adjacent_automation": 3942,
+        "other": 0,
+        "unclassified": 1923,
+        "cash_other": 73
+      },
+      "top_five": [
+        {
+          "name": "INTUITIVE SURGICAL INC",
+          "local_ticker": "ISRG",
+          "identifier": "2871301",
+          "identifier_type": "SEDOL",
+          "weight_bp": 1009,
+          "profile_key": "NASDAQ:ISRG"
+        },
+        {
+          "name": "KEYENCE CORP",
+          "local_ticker": "6861 JP",
+          "identifier": "6490995",
+          "identifier_type": "SEDOL",
+          "weight_bp": 880,
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "FANUC CORP",
+          "local_ticker": "6954 JP",
+          "identifier": "6356934",
+          "identifier_type": "SEDOL",
+          "weight_bp": 861,
+          "profile_key": "TYO:6954"
+        },
+        {
+          "name": "ABB LTD-REG",
+          "local_ticker": "ABBN SW",
+          "identifier": "7108899",
+          "identifier_type": "SEDOL",
+          "weight_bp": 776,
+          "profile_key": "SWX:ABBN"
+        },
+        {
+          "name": "NVIDIA CORP",
+          "local_ticker": "NVDA",
+          "identifier": "2379504",
+          "identifier_type": "SEDOL",
+          "weight_bp": 604,
+          "profile_key": "NASDAQ:NVDA"
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "funds": [
+        "KOID",
+        "BOTZ"
+      ],
+      "overlap_bp": 2140,
+      "shared": [
+        {
+          "name": "TESLA INC",
+          "tickers": {
+            "KOID": "TSLA",
+            "BOTZ": "TSLA"
+          },
+          "isin": "US88160R1014",
+          "sedol": "B616C79",
+          "figi": "BBG001SQKGD7",
+          "weights_bp": {
+            "KOID": 243,
+            "BOTZ": 266
+          },
+          "min_bp": 243,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "RAINBOW ROBOTICS",
+          "tickers": {
+            "KOID": "277810",
+            "BOTZ": "277810 KS"
+          },
+          "isin": "KR7277810008",
+          "sedol": "BM9Q3J2",
+          "figi": "BBG00CGP9WD6",
+          "weights_bp": {
+            "KOID": 289,
+            "BOTZ": 240
+          },
+          "min_bp": 240,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:277810"
+        },
+        {
+          "name": "SHENZHEN INOVANCE TECHNOLO-A",
+          "tickers": {
+            "KOID": "300124",
+            "BOTZ": "300124 C2"
+          },
+          "isin": "CNE100000V46",
+          "sedol": "BD5CMN8",
+          "figi": "BBG001T8LB28",
+          "weights_bp": {
+            "KOID": 222,
+            "BOTZ": 300
+          },
+          "min_bp": 222,
+          "category": "components",
+          "profile_key": "SHE:300124"
+        },
+        {
+          "name": "KEYENCE CORP",
+          "tickers": {
+            "KOID": "6861",
+            "BOTZ": "6861 JP"
+          },
+          "isin": "JP3236200006",
+          "sedol": "6490995",
+          "figi": "BBG001S6JLS6",
+          "weights_bp": {
+            "KOID": 213,
+            "BOTZ": 880
+          },
+          "min_bp": 213,
+          "category": "components",
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "COGNEX CORP",
+          "tickers": {
+            "KOID": "CGNX",
+            "BOTZ": "CGNX"
+          },
+          "isin": "US1924221039",
+          "sedol": "2208288",
+          "figi": "BBG001S5TC16",
+          "weights_bp": {
+            "KOID": 186,
+            "BOTZ": 247
+          },
+          "min_bp": 186,
+          "category": "components",
+          "profile_key": "NASDAQ:CGNX"
+        },
+        {
+          "name": "SYMBOTIC INC",
+          "tickers": {
+            "KOID": "SYM",
+            "BOTZ": "SYM"
+          },
+          "isin": "US87151X1019",
+          "sedol": "BPG82M8",
+          "figi": "BBG00Z72HCX9",
+          "weights_bp": {
+            "KOID": 212,
+            "BOTZ": 158
+          },
+          "min_bp": 158,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:SYM"
+        },
+        {
+          "name": "HORIZON ROBOTICS INC",
+          "tickers": {
+            "KOID": "9660",
+            "BOTZ": "9660 HK"
+          },
+          "isin": "KYG4602S1057",
+          "sedol": "BS5YNY7",
+          "figi": "BBG01Q9Y1CB7",
+          "weights_bp": {
+            "KOID": 161,
+            "BOTZ": 154
+          },
+          "min_bp": 154,
+          "category": "compute",
+          "profile_key": "HKG:9660"
+        },
+        {
+          "name": "NVIDIA CORP",
+          "tickers": {
+            "KOID": "NVDA",
+            "BOTZ": "NVDA"
+          },
+          "isin": "US67066G1040",
+          "sedol": "2379504",
+          "figi": "BBG001S5TZJ6",
+          "weights_bp": {
+            "KOID": 146,
+            "BOTZ": 604
+          },
+          "min_bp": 146,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        },
+        {
+          "name": "LEADER HARMONIOUS DRIVE SY-A",
+          "tickers": {
+            "KOID": "688017",
+            "BOTZ": "688017 C1"
+          },
+          "isin": "CNE1000043F9",
+          "sedol": "BMGJQ17",
+          "figi": "BBG00PXCZSX5",
+          "weights_bp": {
+            "KOID": 222,
+            "BOTZ": 125
+          },
+          "min_bp": 125,
+          "category": "components",
+          "profile_key": "SHA:688017"
+        },
+        {
+          "name": "UBTECH ROBOTICS CORP LTD-H",
+          "tickers": {
+            "KOID": "9880",
+            "BOTZ": "9880 HK"
+          },
+          "isin": "CNE100006CQ4",
+          "sedol": "BR4VSK3",
+          "figi": "BBG00J7PGM81",
+          "weights_bp": {
+            "KOID": 178,
+            "BOTZ": 104
+          },
+          "min_bp": 104,
+          "category": "humanoids",
+          "profile_key": "HKG:9880"
+        },
+        {
+          "name": "ROBOTIS CO LTD",
+          "tickers": {
+            "KOID": "108490",
+            "BOTZ": "108490 KS"
+          },
+          "isin": "KR7108490004",
+          "sedol": "BGR7CR6",
+          "figi": "BBG00JR8F3P1",
+          "weights_bp": {
+            "KOID": 211,
+            "BOTZ": 94
+          },
+          "min_bp": 94,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:108490"
+        },
+        {
+          "name": "HIWIN TECHNOLOGIES CORP",
+          "tickers": {
+            "KOID": "2049",
+            "BOTZ": "2049 TT"
+          },
+          "isin": "TW0002049004",
+          "sedol": "B1YMYT5",
+          "figi": "BBG001STLCP6",
+          "weights_bp": {
+            "KOID": 184,
+            "BOTZ": 92
+          },
+          "min_bp": 92,
+          "category": "components",
+          "profile_key": "TPE:2049"
+        },
+        {
+          "name": "HARMONIC DRIVE SYSTEMS INC",
+          "tickers": {
+            "KOID": "6324",
+            "BOTZ": "6324 JP"
+          },
+          "isin": "JP3765150002",
+          "sedol": "6108179",
+          "figi": "BBG001S6RPL5",
+          "weights_bp": {
+            "KOID": 151,
+            "BOTZ": 77
+          },
+          "min_bp": 77,
+          "category": "components",
+          "profile_key": "TYO:6324"
+        },
+        {
+          "name": "ALLIENT INC",
+          "tickers": {
+            "KOID": "ALNT",
+            "BOTZ": "ALNT"
+          },
+          "isin": "US0193301092",
+          "sedol": "2414717",
+          "figi": "BBG001S5RST3",
+          "weights_bp": {
+            "KOID": 159,
+            "BOTZ": 40
+          },
+          "min_bp": 40,
+          "category": "components",
+          "profile_key": "NASDAQ:ALNT"
+        },
+        {
+          "name": "MOOG INC-CLASS A",
+          "tickers": {
+            "KOID": "MOG/A",
+            "BOTZ": "MOG/A"
+          },
+          "isin": "US6153942023",
+          "sedol": "2601218",
+          "figi": "BBG001S5T922",
+          "weights_bp": {
+            "KOID": 200,
+            "BOTZ": 25
+          },
+          "min_bp": 25,
+          "category": "components",
+          "profile_key": "NYSE:MOG.A"
+        },
+        {
+          "name": "NOVANTA INC",
+          "tickers": {
+            "KOID": "NOVT",
+            "BOTZ": "NOVT"
+          },
+          "isin": "CA67000B1040",
+          "sedol": "BD8S5H8",
+          "figi": "BBG001S6MRJ9",
+          "weights_bp": {
+            "KOID": 187,
+            "BOTZ": 12
+          },
+          "min_bp": 12,
+          "category": "components",
+          "profile_key": "NASDAQ:NOVT"
+        },
+        {
+          "name": "THK CO LTD",
+          "tickers": {
+            "KOID": "6481",
+            "BOTZ": "6481 JP"
+          },
+          "isin": "JP3539250005",
+          "sedol": "6869131",
+          "figi": "BBG001S6J6T8",
+          "weights_bp": {
+            "KOID": 155,
+            "BOTZ": 9
+          },
+          "min_bp": 9,
+          "category": "components",
+          "profile_key": "TYO:6481"
+        }
+      ]
+    }
+  ],
+  "profile_weights": {
+    "HKG:1810": {
+      "KOID": null,
+      "BOTZ": 169
+    },
+    "HKG:2432": {
+      "KOID": null,
+      "BOTZ": 24
+    },
+    "HKG:9660": {
+      "KOID": 161,
+      "BOTZ": 154
+    },
+    "HKG:9880": {
+      "KOID": 178,
+      "BOTZ": 104
+    },
+    "KOSDAQ:108490": {
+      "KOID": 211,
+      "BOTZ": 94
+    },
+    "KOSDAQ:277810": {
+      "KOID": 289,
+      "BOTZ": 240
+    },
+    "KRX:000150": {
+      "KOID": 99,
+      "BOTZ": null
+    },
+    "KRX:454910": {
+      "KOID": null,
+      "BOTZ": 83
+    },
+    "NASDAQ:ALNT": {
+      "KOID": 159,
+      "BOTZ": 40
+    },
+    "NASDAQ:CGNX": {
+      "KOID": 186,
+      "BOTZ": 247
+    },
+    "NASDAQ:ISRG": {
+      "KOID": null,
+      "BOTZ": 1009
+    },
+    "NASDAQ:NOVT": {
+      "KOID": 187,
+      "BOTZ": 12
+    },
+    "NASDAQ:NVDA": {
+      "KOID": 146,
+      "BOTZ": 604
+    },
+    "NASDAQ:SYM": {
+      "KOID": 212,
+      "BOTZ": 158
+    },
+    "NASDAQ:TSLA": {
+      "KOID": 243,
+      "BOTZ": 266
+    },
+    "NYSE:MOG.A": {
+      "KOID": 200,
+      "BOTZ": 25
+    },
+    "NYSE:XPEV": {
+      "KOID": null,
+      "BOTZ": 16
+    },
+    "SHA:601689": {
+      "KOID": 241,
+      "BOTZ": null
+    },
+    "SHA:603662": {
+      "KOID": 246,
+      "BOTZ": null
+    },
+    "SHA:688017": {
+      "KOID": 222,
+      "BOTZ": 125
+    },
+    "SHA:688836": {
+      "KOID": 341,
+      "BOTZ": null
+    },
+    "SHE:300124": {
+      "KOID": 222,
+      "BOTZ": 300
+    },
+    "SWX:ABBN": {
+      "KOID": null,
+      "BOTZ": 776
+    },
+    "TPE:2049": {
+      "KOID": 184,
+      "BOTZ": 92
+    },
+    "TYO:6324": {
+      "KOID": 151,
+      "BOTZ": 77
+    },
+    "TYO:6481": {
+      "KOID": 155,
+      "BOTZ": 9
+    },
+    "TYO:6861": {
+      "KOID": 213,
+      "BOTZ": 880
+    },
+    "TYO:6954": {
+      "KOID": null,
+      "BOTZ": 861
+    }
+  },
+  "classification_sources": [
+    {
+      "label": "688836",
+      "category": "humanoids",
+      "url": "https://www.unitree.com/g1/"
+    },
+    {
+      "label": "277810",
+      "category": "humanoids",
+      "url": "https://rainbowrobotics.com/en_pr/250320"
+    },
+    {
+      "label": "TSLA",
+      "category": "humanoids",
+      "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf#page=19"
+    },
+    {
+      "label": "9880",
+      "category": "humanoids",
+      "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2"
+    },
+    {
+      "label": "108490",
+      "category": "humanoids",
+      "url": "https://robotis.com/en/product/ecosystem-aiworker.php"
+    },
+    {
+      "label": "HEXAB",
+      "category": "humanoids",
+      "url": "https://robotics.hexagon.com/hexagon-launches-aeon-a-humanoid-built-for-industry/"
+    },
+    {
+      "label": "XPEV",
+      "category": "humanoids",
+      "url": "https://www.xpeng.com/pressroom/news/01a080371029a057bc8e8a02a2c6012b"
+    },
+    {
+      "label": "1810",
+      "category": "humanoids",
+      "url": "https://new.c.mi.com/global/post/103648"
+    },
+    {
+      "label": "2432",
+      "category": "humanoids",
+      "url": "https://www.dobot-robots.com/about/about-dobot?lang=en"
+    },
+    {
+      "label": "601689",
+      "category": "components",
+      "url": "https://www.tuopu.com/en/about/aboutus/?language=en"
+    },
+    {
+      "label": "300124",
+      "category": "components",
+      "url": "https://www.inovance.eu/fr/india/products/servo-drives-motors"
+    },
+    {
+      "label": "688017",
+      "category": "components",
+      "url": "https://www.leaderdrive.com/"
+    },
+    {
+      "label": "6861",
+      "category": "components",
+      "url": "https://www.keyence.com/products/vision/"
+    },
+    {
+      "label": "CGNX",
+      "category": "components",
+      "url": "https://www.cognex.com/en/products/machine-vision-solutions"
+    },
+    {
+      "label": "6324",
+      "category": "components",
+      "url": "https://www.hds.co.jp/english/"
+    },
+    {
+      "label": "6268",
+      "category": "components",
+      "url": "https://precision.nabtesco.com/en/products/introduction/"
+    },
+    {
+      "label": "6481",
+      "category": "components",
+      "url": "https://www.thk.com/us/en/products/lm_guide/"
+    },
+    {
+      "label": "2049",
+      "category": "components",
+      "url": "https://hiwin.com/about/"
+    },
+    {
+      "label": "ALNT",
+      "category": "components",
+      "url": "https://allient.com/press-releases/allient-inc-launches-pyxmos-servo-drive-flexible-high-speed-motion-control-for-oem-innovation/"
+    },
+    {
+      "label": "MOG/A",
+      "category": "components",
+      "url": "https://www.moog.com/markets/industrial-automation/robotics.html"
+    },
+    {
+      "label": "NOVT",
+      "category": "components",
+      "url": "https://novanta.com/capabilities/"
+    },
+    {
+      "label": "6273",
+      "category": "components",
+      "url": "https://www.smcworld.com/"
+    },
+    {
+      "label": "603662",
+      "category": "components",
+      "url": "https://www.kelichina.com/news/keli_news/2757.html"
+    },
+    {
+      "label": "002472",
+      "category": "components",
+      "url": "https://fundrive.gearsnet.com/EN/"
+    },
+    {
+      "label": "TDY",
+      "category": "components",
+      "url": "https://www.teledyne.com/en-us/digital-imaging"
+    },
+    {
+      "label": "601100",
+      "category": "components",
+      "url": "https://www.henglihydraulics.com/en/col630/106510"
+    },
+    {
+      "label": "SHA",
+      "category": "components",
+      "url": "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/"
+    },
+    {
+      "label": "OUST",
+      "category": "components",
+      "url": "https://investors.ouster.com/news-releases/news-release-details/ouster-and-fieldai-collaborate-scale-autonomous-perception"
+    },
+    {
+      "label": "HSAI",
+      "category": "components",
+      "url": "https://www.hesaitech.com/hesai-unveils-mini-hyper-hemispherical-3d-lidar-series-for-robotics-at-ces-hesai/"
+    },
+    {
+      "label": "NVDA",
+      "category": "compute",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world"
+    },
+    {
+      "label": "NXPI",
+      "category": "compute",
+      "url": "https://www.nxp.com/company/about-nxp/newsroom/NW-NXP-DELIVERS-NEW-INNOVATIONS-AI-NVIDIA"
+    },
+    {
+      "label": "TXN",
+      "category": "compute",
+      "url": "https://www.ti.com/en-us/applications/industrial/robotics/humanoid-robot"
+    },
+    {
+      "label": "MPWR",
+      "category": "compute",
+      "url": "https://www.monolithicpower.com/media/investor-relations/events/MPS_Investor_Overview_-_Q2_2025.pdf#page=29"
+    },
+    {
+      "label": "ADI",
+      "category": "compute",
+      "url": "https://www.analog.com/en/solutions/industrial-automation/industrial-robotics/humanoid-robotics.html"
+    },
+    {
+      "label": "6723",
+      "category": "compute",
+      "url": "https://www.renesas.com/en/applications/industrial/robotics"
+    },
+    {
+      "label": "STMMI",
+      "category": "compute",
+      "url": "https://www.st.com/en/applications/robotics.html"
+    },
+    {
+      "label": "IFX",
+      "category": "compute",
+      "url": "https://www.infineon.com/applications/industrial/robotics/humanoid-robots"
+    },
+    {
+      "label": "MELE",
+      "category": "compute",
+      "url": "https://www.melexis.com/en"
+    },
+    {
+      "label": "9660",
+      "category": "compute",
+      "url": "https://www.horizon.auto/en/solutions/horizon-journey?tp=2"
+    },
+    {
+      "label": "ISRG",
+      "category": "adjacent_automation",
+      "url": "https://www.intuitive.com/en-us/products-and-services/da-vinci"
+    },
+    {
+      "label": "6954",
+      "category": "adjacent_automation",
+      "url": "https://www.fanucamerica.com/products/robot"
+    },
+    {
+      "label": "ABBN",
+      "category": "adjacent_automation",
+      "url": "https://www.abb.com/gb/en/areas/robotics/products/equipment/vision-systems/integrated-vision"
+    },
+    {
+      "label": "6383",
+      "category": "adjacent_automation",
+      "url": "https://www.daifuku.com/"
+    },
+    {
+      "label": "SYM",
+      "category": "adjacent_automation",
+      "url": "https://ir.symbotic.com/"
+    },
+    {
+      "label": "TER",
+      "category": "adjacent_automation",
+      "url": "https://www.teradyne.com/robotics/"
+    },
+    {
+      "label": "6645",
+      "category": "adjacent_automation",
+      "url": "https://www.ia.omron.com/products/category/robotics/industrial-robots/index.html"
+    },
+    {
+      "label": "AUTO",
+      "category": "adjacent_automation",
+      "url": "https://www.autostoresystem.com/faq/general"
+    },
+    {
+      "label": "454910",
+      "category": "adjacent_automation",
+      "url": "https://www.doosanrobotics.com/en/about/promotion/blog/collaborative-robot-applications-by-industry"
+    },
+    {
+      "label": "DE",
+      "category": "adjacent_automation",
+      "url": "https://www.deere.com/en-us/products-solutions/tractors/autonomous-tractor/"
+    },
+    {
+      "label": "AUR",
+      "category": "adjacent_automation",
+      "url": "https://aurora.tech/newsroom/your-questions-about-our-latest-driverless-launch-answered"
+    },
+    {
+      "label": "LYC",
+      "category": "other",
+      "url": "https://lynasrareearths.com/"
+    },
+    {
+      "label": "MP",
+      "category": "other",
+      "url": "https://mpmaterials.com/"
+    }
+  ]
+}
