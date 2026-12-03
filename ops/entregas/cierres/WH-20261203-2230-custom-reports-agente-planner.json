@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261203-2230-custom-reports-agente-planner",
+  "tarea": "Aplicar el diseño de Why Humanoid? y la profundidad de la muestra a los diagnósticos de integración de pago",
+  "origen": "Javier",
+  "fecha": "2026-12-03T22:30:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Generador PDF privado con el diseño de Why Humanoid?, índice navegable, iconos AGENTE, tablas y comparativa del coste por unidad aceptada.",
+    "El informe y el Planner usan la misma versión aprobada del expediente. El PDF desarrolla evidencias de fotos y vídeos, alternativas, costes, responsables, piloto y próximos pasos.",
+    "Dirección recibe primero la decisión y el coste. Ingeniería recibe primero las condiciones de operación y validación. La versión mixta combina ambos enfoques."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Custom Report de integración",
+      "url": "https://whyhumanoid.com/subscribe/#report-humanoid-adoption-assessment"
+    },
+    {
+      "etiqueta": "Deployment Planner",
+      "url": "https://whyhumanoid.com/deployment-planner/"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/573"
+    },
+    {
+      "etiqueta": "CI de la PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47204875020"
+    }
+  ],
+  "despliegue": [
+    "PR 573 y CI correctos. Main 478d75555. Producción sirve al 100 % el Worker 85b9aa33-42d9-4f6e-aec2-afcb9eacad1d, despliegue 95f40842-121a-4c15-84f0-a292b03bd02a. SHA-256 del archivo preparado para subir 016662df86952f53bd26ae8c50834a91569cd7d8d60efb08746427d92bf3bd56. Runtime y 39 vínculos comprobados."
+  ],
+  "verificaciones": [
+    "534 pruebas del servidor sobre la integración final. 917 comprobaciones del Planner en navegador con espera de la respuesta nueva en la prueba del asistente. Generación adicional en workerd y entrega conjunta con un pedido simulado.",
+    "Revisión visual y de texto de las tres versiones de 20 páginas del mismo caso ficticio de paletizado, incluida la navegación del índice y la privacidad de los enlaces.",
+    "Producción confirma US$1,000 por diagnóstico, pago único. La comparación de tarifas públicas coincide con la anterior. Acceso anónimo al expediente y al PDF bloqueado con 401. Planner, PDF de muestra, API y catálogo para agentes verificados."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El generador queda disponible para el próximo diagnóstico de integración elaborado desde un expediente aprobado del Planner."
+}
