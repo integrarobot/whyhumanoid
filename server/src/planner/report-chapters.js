@@ -140,7 +140,7 @@ export function reportChapters(scope, content) {
   const media = recorded.filter(r => r.kind === 'media');
   const observations = recorded.filter(r => r.kind === 'observation');
   chapter(1, 'Photo, video and process evidence', [
-    ['Private links submitted in the case', `${lines(a.site_photos).length} photo link(s) and ${lines(a.site_videos).length} video link(s). Links and original media are held in the private case or by the company.`],
+    ['Private links submitted in the case', a.report_language==='es'?`${lines(a.site_photos).length} enlaces a fotos y ${lines(a.site_videos).length} enlaces a vídeos. Los originales permanecen en el caso privado o en poder de la empresa.`:`${lines(a.site_photos).length} photo link(s) and ${lines(a.site_videos).length} video link(s). Links and original media are held in the private case or by the company.`],
     ...entries(a, [['visual_evidence_notes', 'What the company asks us to look for'], ['process_evidence', 'Material available and gaps'], ['context_sources', 'Where the baseline comes from']]),
     callout('Professional visual findings', content.visual_findings || 'The release contains no separate professional visual assessment.'),
     ['Frozen evidence from the approved case', recorded.length ? `${media.length} recorded source(s) and ${observations.length} observation(s). See the evidence notes at the end of the report.` : 'No media observations are stored in the frozen scope.'],
