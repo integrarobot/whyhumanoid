@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261203-1825-titulo-compare-robotics-etfs",
+  "tarea": "Título visible «Compare Robotics ETFs» para el comparador de ETF en /investment/",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex",
+  "fecha": "2026-12-03T18:25:27+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión del head exacto y verificación en producción por Codex",
+  "cambios": [
+    "En /investment/, el encabezado H3 #etf-overlap, justo encima del selector de pares, pasa de «Weighted overlap of two funds» a «Compare Robotics ETFs». Se conservan el id, el selector, los datos y el comportamiento.",
+    "Fuente: crossBody en tools/etf-overlap-view.mjs recibe el título; renderEtfOverlap4 lo aplica solo fuera de las páginas fechadas. El corte fechado de cuatro fondos y las páginas de grupo conservan «Weighted overlap of two funds», y el historial «Weighted overlap of two funds over time».",
+    "investment/index.html regenerado con la construcción normal (build-pages y build-site): el único cambio generado es esa línea. Sin cambios de metadatos, datos, Worker, D1 ni importación.",
+    "Prueba nueva en tools/test-etf-overlap.mjs: un único encabezado del comparador con el título nuevo, el selector debajo antes del siguiente encabezado, los dos desplegables con la opción en blanco «Choose a fund» y nada preseleccionado, y las páginas fechadas con su encabezado anterior."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Compare Robotics ETFs",
+      "url": "https://whyhumanoid.com/investment/#etf-overlap"
+    },
+    {
+      "etiqueta": "PR528",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/528"
+    },
+    {
+      "etiqueta": "CI requerida 47158756551",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47158756551"
+    },
+    {
+      "etiqueta": "Fusión 36cd848d",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/36cd848da0320848df1f52cd834beee85aa7298f"
+    },
+    {
+      "etiqueta": "Pages 47160195752",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47160195752"
+    }
+  ],
+  "despliegue": [
+    "PR528 fusionado con fusión normal fijada al head revisado 31a68a11c954f2f502de0aeecf9c00a1e863a036, con la CI requerida 47158756551 en verde; commit de fusión 36cd848da0320848df1f52cd834beee85aa7298f.",
+    "Pages 47160195752 publicó el cambio. Cambio estático: sin Worker, D1 ni importación."
+  ],
+  "verificaciones": [
+    "Local en el head: pruebas de ETF 58 correctas y 1 omitida (la de auditoría, que exige ETF_OVERLAP_AUDIT); verify-etf-overlap.mjs 1858/1858; test-csp 6/6 y check-csp sin problemas.",
+    "Codex, en el head exacto a 320 y 1440 px: el encabezado visible justo encima de la zona de selección, los dos desplegables en blanco con diez opciones y la página fechada con su encabezado actual.",
+    "Producción, verificada por Codex el 2026-12-03 a las 18:18:40 (Europe/Madrid): encabezado visible en móvil y escritorio, los dos selectores en blanco al cargar con los diez fondos, la página fechada con su encabezado y 37 comprobaciones de navegador independientes a 320, 390 y 1440 px, con y sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para este cambio; Codex y Javier confirman el aviso y la entrega."
+}
