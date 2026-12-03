@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261203-2339-muestras-custom-report",
+  "tarea": "Publicar las dos muestras de paletizado del Custom Report de integración antes del pedido",
+  "origen": "Javier",
+  "fecha": "2026-12-03T23:39:17+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "La ficha de Robot integration diagnostic enlaza dos PDF de 20 páginas del mismo caso ficticio antes del botón de pedido.",
+    "La descripción presenta el enfoque de cada versión. Dirección prioriza decisión, inversión e impacto. La técnica desarrolla condiciones de planta, integración y aceptación del piloto."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha del informe",
+      "url": "https://whyhumanoid.com/subscribe/#report-humanoid-adoption-assessment"
+    },
+    {
+      "etiqueta": "Muestra de dirección",
+      "url": "https://whyhumanoid.com/assets/palletising-report-executive.pdf"
+    },
+    {
+      "etiqueta": "Muestra técnica",
+      "url": "https://whyhumanoid.com/assets/palletising-report-technical.pdf"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/579"
+    }
+  ],
+  "despliegue": [
+    "PR 579 con CI en verde, ejecución 47216999754. Main c5b25bd35. GitHub Pages 47219297524 completado y producción verificada."
+  ],
+  "verificaciones": [
+    "Dos PDF de 20 páginas, accesibles sin cuenta. Sus bytes coinciden con las muestras revisadas. Ambos corresponden al caso ficticio de paletizado.",
+    "Probada en producción la posición de los enlaces dentro de la ficha, antes de las condiciones de pago, a 320 y 1280 píxeles. La tarifa publicada es US$1,000.",
+    "Build de las páginas, guardia de contenidos públicos y política CSP correctos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Las muestras quedan disponibles para comparar ambas versiones antes de solicitar el diagnóstico de integración."
+}
