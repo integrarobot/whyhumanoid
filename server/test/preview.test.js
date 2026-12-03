@@ -57,7 +57,7 @@ test('the empty sheet row does not count: public rows are every data row in work
 
 test('Deployments and Components beyond the preview, and their search, need a subscription; free categories do not', async () => {
   const ctx = await setup();
-  for (const id of ['deployments', 'hardware']) {
+  for (const id of ['deployments']) {
     assert.equal((await ctx.call('GET', `/v1/datasets/${id}`)).status, 401, id);
     assert.equal((await ctx.call('GET', `/v1/datasets/${id}?q=11`)).status, 401, id);
   }
@@ -69,7 +69,7 @@ test('Deployments and Components beyond the preview, and their search, need a su
   assert.deepEqual(open.rows.map((r) => r.Robot), ['Example Robot 11']);
   const { session, accountId } = await signIn(ctx);
   assert.equal((await ctx.call('GET', '/v1/datasets/deployments?q=fx_record_id_11', { token: session })).status, 403);
-  assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 200);
   await sendWebhook(ctx, subscriptionEvent({ accountId }));
   const found = await (await ctx.call('GET', '/v1/datasets/deployments?q=fx_record_id_11', { token: session })).json();
   assert.deepEqual(found.rows.map((r) => r.record_id), ['fx_record_id_11']);

@@ -141,7 +141,8 @@ test('a new USD subscription: duplicate and late events change nothing; a failed
   assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 200);
   // A failed renewal (unpaid) closes access.
   await sendWebhook(ctx, ev({ id: 'evt_u2', created: T0 + 20, status: 'unpaid', periodEnd: T0 + 365 * DAY }));
-  assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 200);
 });
 
 // The deployed configuration keeps EUR subscribers entitled: every environment lists its former EUR price as legacy,

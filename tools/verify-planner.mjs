@@ -1134,7 +1134,7 @@ try {
   // A free case: the plan explains how it opens; the context and the diagnostic request work.
   const freePage = await signedIn('free@example.com', { width: 390, height: 860 });
   await go(freePage, `#planner/${free.caseId}/plan`);
-  check(/Opens with the Robot integration diagnostic/.test(await freePage.textContent('#db-panel')), 'plan management is explained before the diagnostic');
+  check(/Opens with premium or a diagnostic/.test(await freePage.textContent('#db-panel')), 'plan management is explained before the diagnostic');
   await go(freePage, `#planner/${free.caseId}/diagnostic`);
   await freePage.selectOption('#pl-ex-sector', 'hospitality');
   await freePage.waitForFunction(() => /Linden Bay Hotel/.test(document.querySelector('#pl-ex .pl-ex-c')?.textContent || ''));

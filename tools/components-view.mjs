@@ -1,12 +1,5 @@
-// Components explorer (23 Nov 2026; complete public listing since 24 Nov 2026): the static HTML of /components/ and of
-// every product address, built from the public summary of every product (data/preview/hardware.json and
-// component-software.json: the fields of server/src/access/fields.js), the coverage counts
-// (data/components/coverage.json) and the reviewed public makers (tools/components-makers.json). The product view
-// comes from assets/components-core.js, the same code the browser runs for subscribers: public rows carry
-// _summary: true, so every paid field says "With the subscription" instead of pretending the source lacks it.
-//
-// Nothing beyond the public fields reaches these pages: the full passports render only after sign-in
-// (assets/components.js asks the API with the visitor's own session, and the server checks the subscription).
+// Components is free in full (Javier, 3 Dec 2026). Static passports, filters and
+// comparisons use the full published customer records and retain their original provenance.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { componentsCore } from './export-components.mjs';
@@ -26,9 +19,9 @@ export function componentsModel() {
   const index = read('data/preview/index.json').tabs;
   const coverage = read('data/components/coverage.json');
   const cfg = read('tools/components-makers.json');
-  // Public summaries: flagged so the shared renderer marks every absent paid field as such.
-  const products = hw.rows.map((r) => ({ ...r, _summary: true }));
-  const software = sw.rows.map((r) => ({ ...r, _summary: true }));
+  // Every published passport is public, including technical fields and sources.
+  const products = hw.rows.map((r) => ({ ...r }));
+  const software = sw.rows.map((r) => ({ ...r }));
   const publicIds = new Set([...products, ...software].map((r) => r.component_id));
   for (const id of Object.keys(cfg.makers)) if (!publicIds.has(id)) throw new Error(`tools/components-makers.json names ${id}, which is not a public Components row`);
   for (const r of [...products, ...software]) if (!cfg.makers[r.component_id]?.length) throw new Error(`tools/components-makers.json has no reviewed maker for public product ${r.component_id} (${r.name})`);
@@ -84,7 +77,8 @@ export function robotComponentsList(cm, robotId) {
 }
 export function classificationHtml(cm, r) {
   if (!r.product_type) return '';
-  return `<dl class="pp-kv cx-class"><dt>Product type</dt><dd>${esc(labelOf(cm, 'product_type', r.product_type))}</dd><dt>Transmission mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd><dt>Output motion</dt><dd>${esc(labelOf(cm, 'output_motion', r.output_motion))}</dd><dt>Stages and source</dt><dd id="cx-class-paid"><span class="na">The ordered transmission stages, the source of this classification and its check date come with the data subscription.</span></dd></dl>`;
+  const detail = cm.classification?.rows.find(c => c.component_id === r.component_id) ?? {};
+  return `<dl class="pp-kv cx-class"><dt>Product type</dt><dd>${esc(labelOf(cm, 'product_type', r.product_type))}</dd><dt>Transmission mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd><dt>Output motion</dt><dd>${esc(labelOf(cm, 'output_motion', r.output_motion))}</dd><dt>Stages and source</dt><dd><span class="val">${esc(detail.transmission_stages === 'not_applicable' ? 'Not applicable' : detail.transmission_stages || 'Not documented')}</span>${detail.source_url ? `<small class="cond"><a href="${esc(detail.source_url)}" rel="noopener noreferrer">Source</a>${detail.source_locator ? `, ${esc(detail.source_locator)}` : ''}; checked ${esc(detail.checked_at)}</small>` : ''}</dd></dl>`;
 }
 
 const makersHtml = (cm, id, companyPath) => (cm.makers[id] ?? []).map((m) => {
@@ -168,7 +162,7 @@ function head(cm, c) {
 <div><dt>Families covered</dt><dd>${W.FAMILY_ORDER.filter((k) => famCounts(cm)[k]).length}</dd><small>of ${W.FAMILY_ORDER.length} in the vocabulary</small></div>
 <div><dt>Source references</dt><dd>${n.references}</dd><small>entries, not all independent</small></div>
 </dl>
-<p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products</b> are listed with a public summary: family, maker, country, year, status, what the part does, the kind of evidence behind its record and the main source. The full technical passports (every specification with its unit, conditions, source and check date, integration requirements, limitations, prices and the source of each claim) and the side-by-side comparison of figures come with the <a href="/subscribe/">subscription</a>.</p>
+<p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products are free.</b> Explore full technical passports, specifications with their conditions and sources, integration requirements, limitations, prices, technical filters and side-by-side comparison. No account is needed.</p>
 <nav class="views" aria-label="Components views"><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#families">Families</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
 </header>`;
 }
@@ -276,8 +270,8 @@ ${sel('f-mech', 'Transmission mechanism', 'Any mechanism', opts('transmission_me
 function catalogue(cm, companyPath) {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
   const sel = (id, label, all, opts) => `<label class="fsel"><span class="fl">${label}</span><select id="${id}" data-f="${id.slice(2)}"><option value="">${all}</option>${opts}</select></label>`;
-  // Technical filters read paid fields: they appear for subscribers, once the full rows have loaded.
-  const adv = (html) => html.replace('<label class="fsel">', '<label class="fsel adv" hidden>');
+  // Technical filters use the complete public records.
+  const adv = (html) => html;
   const cards = cm.products.map((r) => W.cardHtml(r, makersHtml(cm, r.component_id, companyPath))).join('');
   const locked = cm.total - cm.products.length;
   return `<section class="atlas-sec" id="catalogue" aria-labelledby="cat-h">
@@ -392,29 +386,15 @@ export function renderProductPage(cm, r, companyPath, apiOrigin) {
 <p class="lede">${esc(r.function ?? r.principle ?? 'What it does is not recorded')}</p>
 <p class="pc-m">${makersHtml(cm, r.component_id, companyPath)}</p>
 ${sw ? '<p class="cx-ev">Software, not a physical component: it is not counted in the Components products.</p>' : ''}
-<p class="cx-ev pp-access">${W.reviewBadge(r)} Public summary: values as the sources state them; the full passport is with the subscription.</p>
+<p class="cx-ev pp-access">${W.reviewBadge(r)} Full public passport: values as the sources state them. No account is needed.</p>
 <nav class="views" aria-label="On this page">${W.sectionsFor(r).map((s) => `<a href="#sec-${s.key}">${esc(s.title)}</a>`).join('')}<a href="#sec-sources">Sources</a></nav>
 </header>
 ${classificationHtml(cm, r) ? `<section class="pp-sec" id="sec-mechanics"><h2>Mechanical classification</h2>${classificationHtml(cm, r)}</section>` : ''}
 ${W.passportHtml(r, { level: 2 }).replace(/<section class="pp-sec" data-sec="([a-z]+)">/g, '<section class="pp-sec" data-sec="$1" id="sec-$1">')}
 ${sw ? '' : componentRobotsSection(cm, r.component_id)}
-<aside class="pp-lockbox" aria-label="Full passport"><p><b>Public summary.</b> The full technical passport of ${esc(r.name)} (every specification with its conditions and units, interfaces and software, prices and BOM estimates with currency and date, papers, users, advantages and drawbacks, uncertainties and the source of every field) comes with the data subscription. Subscribers see it on this page after signing in.</p><p><a class="btn" href="/subscribe/">See the subscription</a> <a href="/app/">Sign in</a></p></aside>
+
 ${related.length ? `<section class="pp-sec"><h2>Related</h2><ul class="rel">${related.join('')}</ul></section>` : ''}
 <p class="pp-acts">${sw ? '' : `<a href="/components/?cmp=${esc(r.component_id)}#compare">Compare with other products</a> · `}<a href="/components/">All components</a></p>
 <p class="meta">Component ID ${esc(r.component_id)} · snapshot ${esc(fmtDay(cm.productSnapshots?.[r.component_id] ?? cm.snapshot))}.</p>
-</div>`;
-}
-
-// The address of a subscriber-only product: its id only. The passport renders after sign-in, from the API.
-export function renderLockedPage(id, apiOrigin) {
-  return `<div class="cx cx-prod cx-locked" id="cx" data-id="${esc(id)}" data-api="${esc(apiOrigin)}">
-<header class="cx-head">
-<p class="kicker">Component · subscription</p>
-<h1 id="cx-title">Component ${esc(id)}</h1>
-<p class="lede" id="cx-lede">This product passport is part of the complete Components category.</p>
-<p class="cx-access" id="cx-access">Subscribers see it here after signing in: identity, specifications with their conditions, interfaces, availability, price and sources. <a href="/subscribe/">See the subscription</a> · <a href="/app/">Sign in</a> · <a href="/components/">Public products</a></p>
-</header>
-<div id="cx-pp"></div>
-<p class="atlas-error" id="cx-error" role="alert" hidden>The passport could not be loaded. Reload the page, or sign in again in the subscriber app.</p>
 </div>`;
 }

@@ -60,7 +60,7 @@ export function buildLinks({ classification, relations, snapshot }, cat = publis
   const vocab = (o) => Object.entries(o).map(([id, label]) => ({ id, label }));
   return {
     classification: {
-      note: 'Mechanical classification of reviewed Components products: product type, dominant transmission mechanism and output motion, three independent facets. "unknown" means the source does not say; "not_applicable" that the facet does not apply. Ordered stages, sources and check dates are part of the passport with the data subscription. A product without a row is not classified, not unknown.',
+      note: 'Mechanical classification of reviewed Components products: product type, dominant transmission mechanism and output motion, three independent facets. "unknown" means the source does not say; "not_applicable" that the facet does not apply. Ordered stages, sources and check dates are public passport detail. A product without a row is not classified, not unknown.',
       snapshot,
       vocabulary: { product_type: vocab(PRODUCT_TYPES), transmission_mechanism: vocab(MECHANISMS), output_motion: vocab(OUTPUT_MOTIONS) },
       rows,

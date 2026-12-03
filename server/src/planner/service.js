@@ -6,12 +6,12 @@
 // Free for any signed-in account: the case, its context, tasks, requirements and questions (the shared intake of the
 // Robot integration diagnostic). Plan management (actions, milestones, options, assumptions, economic scenarios, the
 // pilot, decisions, release comparison, exports and agent grants) needs an active Planner entitlement on the case, or
-// internal access of the case's owner (INTERNAL_ACCESS_EMAILS, 3 Dec 2026): that opens the owner's own cases only,
+// an active subscription or internal access of the case's owner (INTERNAL_ACCESS_EMAILS, 3 Dec 2026): that opens the owner's own cases only,
 // with no order, payment, release or delivery recorded.
 
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
-import { isInternalAccountId } from '../entitlements.js';
+import { accessOfAccountId } from '../entitlements.js';
 import { intakeQuestionnaireFor, validateIntakeAnswers } from '../orders/questionnaire.js';
 import E from '../../../assets/economics-core.js';
 import { FREE_KINDS, KINDS, MAX_CASES_PER_ACCOUNT, MAX_ITEMS_PER_CASE, PHASES, LIMITS, validDate, validStatus, validateItem } from './model.js';
@@ -56,9 +56,10 @@ export async function entitlementOf(db, caseId, now, config = null) {
   const { results } = await db.prepare('SELECT id, order_id, source, status, release_id, term_ends_at, created_at, activated_at FROM planner_entitlements WHERE case_id = ? ORDER BY created_at').bind(caseId).all();
   const live = results.filter((e) => e.term_ends_at == null || Number(e.term_ends_at) > now);
   const status = live.some((e) => e.status === 'active') ? 'active' : live.some((e) => e.status === 'pending') ? 'pending' : 'none';
-  if (status !== 'active' && config?.internalAccessEmails?.length) {
+  if (status !== 'active') {
     const owner = await db.prepare('SELECT account_id FROM planner_cases WHERE id = ?').bind(caseId).first();
-    if (owner && await isInternalAccountId(db, config, owner.account_id)) return { status: 'active', active: true, source: 'internal', entitlements: results };
+    const access = owner ? await accessOfAccountId(db, config, owner.account_id, now) : null;
+    if (access?.active) return { status: 'active', active: true, source: access.source, entitlements: results };
   }
   return { status, active: status === 'active', source: status === 'active' ? 'entitlement' : 'none', entitlements: results };
 }
@@ -307,7 +308,7 @@ export function overview(items, day) {
 export async function listCases(db, accountId, now, { caseIds = null, config = null } = {}) {
   const day = today(now);
   // Internal access of the account opens every case it owns (entitlementOf above).
-  const internal = await isInternalAccountId(db, config, accountId);
+  const accountAccess = await accessOfAccountId(db, config, accountId, now);
   const { results: cases } = await db.prepare('SELECT id, name, objective, phase, revision, updated_at, archived_at FROM planner_cases WHERE account_id = ? ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100').bind(accountId).all();
   const owned = "case_id IN (SELECT id FROM planner_cases WHERE account_id = ?)";
   const { results: rights } = await db.prepare(`SELECT case_id, status, term_ends_at FROM planner_entitlements WHERE ${owned}`).bind(accountId).all();
@@ -326,7 +327,7 @@ export async function listCases(db, accountId, now, { caseIds = null, config = n
   const R = by(rights), C = by(counts), N = by(next), E = by(recent);
   return cases.filter((c) => !caseIds || caseIds.includes(c.id)).map((c) => {
     const live = (R.get(c.id) ?? []).filter((e) => e.term_ends_at == null || Number(e.term_ends_at) > now);
-    const planner = internal || live.some((e) => e.status === 'active') ? 'active' : live.some((e) => e.status === 'pending') ? 'pending' : 'none';
+    const planner = accountAccess.active || live.some((e) => e.status === 'active') ? 'active' : live.some((e) => e.status === 'pending') ? 'pending' : 'none';
     const k = C.get(c.id)?.[0] ?? {};
     const plan = planner === 'active';
     const n = (v) => Number(v ?? 0);
@@ -357,7 +358,7 @@ export async function caseView(db, row, now, { events = 100, config = null } = {
   return {
     case: { id: row.id, name: row.name, objective: row.objective, phase: row.phase, revision: row.revision, context: parse(row.context_json), context_updated_at: row.context_updated_at, created_at: row.created_at, updated_at: row.updated_at, archived: Boolean(row.archived_at) },
     today: day,
-    planner: { status: ent.status, active: ent.active, source: ent.source, term: ent.source === 'internal' ? 'none' : ent.entitlements.some((e) => e.term_ends_at) ? 'fixed' : 'none' },
+    planner: { status: ent.status, active: ent.active, source: ent.source, term: ent.source === 'internal' ? 'none' : ent.source === 'subscription' || ent.entitlements.some((e) => e.term_ends_at) ? 'fixed' : 'none' },
     items,
     overview: overview(items, day),
     history,

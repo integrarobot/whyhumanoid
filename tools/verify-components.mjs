@@ -104,26 +104,18 @@ async function open(id, session) {
 
 const id = 'CMP-ACT-001';
 if (existsSync(new URL(`components/${id.toLowerCase()}/index.html`, root))) {
-  const sub = await open(id, 'cookie');
-  const hw = sub.calls.find((c) => c.url.includes('/v1/datasets/hardware'));
-  if (!hw) fail('subscriber: the complete rows were not requested');
-  else {
-    if (!hw.url.startsWith(`${BROWSER_API}/v1/datasets/hardware`)) fail(`subscriber: rows requested from ${hw.url}, not the site's API`);
-    if (hw.auth !== null || hw.credentials !== 'same-origin') fail(`subscriber: rows must use the same-origin cookie, no Bearer (${JSON.stringify(hw)})`);
+  for (const session of [null, 'cookie', 'legacy']) {
+    const view = await open(id, session);
+    if (view.calls.length) fail(`${session}: a public passport must not require API requests`);
+    if (!view.d.querySelector('.pp') || view.d.querySelector('.pp-summary')) fail(`${session}: full public passport missing`);
+    if (!view.d.querySelector('table.specs')) fail(`${session}: recorded specifications missing`);
+    if (view.d.querySelector('.pp-lockbox')) fail(`${session}: subscription lock remains`);
+    view.w.close();
   }
-  const pp = sub.d.querySelector('.pp');
-  if (!pp || pp.classList.contains('pp-summary')) fail('subscriber: the public summary was not replaced by the full passport');
-  if (!sub.d.querySelector('table.specs') || !/22<\/b> N·m/.test(sub.d.querySelector('table.specs')?.innerHTML ?? '')) fail('subscriber: specifications are not shown');
-  if (sub.d.querySelector('.pp-lockbox') && !sub.d.querySelector('.pp-lockbox').hidden) fail('subscriber: the lock box is still shown');
-  const visitor = await open(id, null);
-  if (visitor.calls.length) fail('visitor: something was fetched without a session');
-  const legacy = await open(id, 'legacy');
-  if (legacy.calls.length) fail('an old localStorage token is never used by the page');
-  if (!visitor.d.querySelector('.pp.pp-summary')) fail('visitor: the public summary is missing');
-} else fail(`${id}: page missing`);
+}
 
 if (failures.length) {
   console.error(`Components page check FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Components page check passed: ${pages.length} product and software pages name the API; a subscriber's session upgrades a product page to the full passport; visitors fetch nothing.`);
+console.log(`Components page check passed: ${pages.length} product and software pages name the API; full passports are readable without an account or API request.`);

@@ -51,7 +51,7 @@ export function coverageFromExport(values, { exportedAt }) {
   const tally = (list, key) => list.reduce((m, r) => ({ ...m, [key(r)]: (m[key(r)] ?? 0) + 1 }), {});
   const coverage = {
     title: 'Components coverage',
-    note: 'Counts only, from every row of the Components tab; product details are for subscribers except the public first rows. Classes and sensing approaches come from explicit rules over the recorded text (assets/components-core.js).',
+    note: 'Counts of the public Components catalogue. All published product passports, technical fields and comparisons are free. Classes and sensing approaches come from explicit rules over the recorded text (assets/components-core.js).',
     snapshot: { exported_at: exportedAt },
     counts: {
       products: products.length,

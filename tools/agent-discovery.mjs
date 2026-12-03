@@ -82,7 +82,7 @@ ${entries(wikiLlmsEntries(loadWiki()))}
 - [Method](${site}/method/): Sources, evidence, and interpretation.
 - [Verification coverage baseline](${site}/reports/verification/): Initial 25-model source review and open evidence gaps, not independent robot audits.
 - [Terms of use](${site}/terms/): Terms for the catalogue and MCP connection.
-- [Subscriptions](${site}/subscribe/): Access to complete Deployments and Components.
+- [Subscriptions](${site}/subscribe/): Complete Deployments, Deployment Planner and authenticated agent access. Components is free.
 `;
 }
 

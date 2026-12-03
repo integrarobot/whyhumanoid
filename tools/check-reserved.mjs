@@ -35,7 +35,7 @@ const { DATASETS_BY_ID, tabValues } = await import('../server/src/datasets.js');
 const { normalizeTab } = await import('../server/src/import/normalize.js');
 const values = JSON.parse(readFileSync(process.argv[at + 1], 'utf8'));
 const rowsOf = (id) => { const spec = DATASETS_BY_ID.get(id); return normalizeTab(spec, tabValues(values, spec)).rows.filter((r) => r.visibility === 'customer').map((r) => r.data); };
-const SETS = ['deployments', 'hardware', 'component-software'].map((id) => ({ id, rows: rowsOf(id) }));
+const SETS = ['deployments'].map((id) => ({ id, rows: rowsOf(id) }));
 
 const publicText = [
   'data/humanoids-catalogue.json', ...files('data/preview/'), 'data/public/projection.json', 'data/components/coverage.json',
