@@ -1,0 +1,77 @@
+.deployment-operation {
+  border: 1px solid var(--line);
+  background: var(--ink-1);
+  padding: clamp(14px, 2.6vw, 26px);
+  margin: 16px 0;
+}
+.deployment-operation header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+.deployment-operation h2 {
+  margin: 0;
+  font: 400 clamp(22px, 3vw, 30px)/1.15 var(--f-serif);
+  color: var(--bone);
+}
+.deployment-operation p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--bone-2);
+}
+.deployment-operation-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deployment-operation-metrics li {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  min-width: 0;
+}
+.deployment-operation-metrics a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bone);
+  text-decoration: none;
+}
+.deployment-operation-metrics a:hover small,
+.deployment-operation-metrics a:focus-visible small {
+  text-decoration-thickness: 2px;
+}
+.deployment-operation-metrics a:focus-visible {
+  outline: 2px solid var(--amber-hi);
+  outline-offset: 3px;
+}
+.deployment-operation-metrics strong {
+  color: var(--amber-hi);
+  font: 400 34px/1 var(--f-serif);
+}
+.deployment-operation-metrics small {
+  display: block;
+  color: var(--amber-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.deployment-operation-cases h3 {
+  scroll-margin-top: 88px;
+}
+.deployment-operation-cases h3:target {
+  color: var(--amber-hi);
+}
+.deployment-operation-cases li {
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+.deployment-operation-cases li .dim {
+  display: block;
+  font-size: 13px;
+}
