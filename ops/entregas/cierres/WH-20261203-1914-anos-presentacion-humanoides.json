@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261203-1914-anos-presentacion-humanoides",
+  "tarea": "Revisar los años de presentación y actualizar el gráfico de humanoides",
+  "origen": "Javier, petición directa en el chat",
+  "fecha": "2026-12-03T19:14:54+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Revisadas 253 fichas: 130 fechas incorporadas y nueve años corregidos.",
+    "Gráfico y portada: 200 fechadas + 52 sin fecha = 252; una plataforma incierta fuera del recuento.",
+    "Fechas y fuentes actualizadas en maestro, web, API y MCP."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Gráfico publicado",
+      "url": "https://whyhumanoid.com/humanoids/#evolution"
+    },
+    {
+      "etiqueta": "Actualización",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/534"
+    }
+  ],
+  "despliegue": [
+    "PR 534 fusionado; CI 47167697356 y Pages 47169889950 correctos.",
+    "Una importación acotada, ejecución 47170024885, HTTP 200; sin altas ni bajas."
+  ],
+  "verificaciones": [
+    "502 celdas releídas y formatos conservados; API/MCP coincidentes en las 253 fichas.",
+    "Web real comprobada en escritorio, móvil y sin JavaScript; reproducción y totales correctos."
+  ],
+  "pendientes": [
+    "52 entradas del gráfico carecen de fecha confirmada; PokeBot también sigue sin fecha y está excluido por clasificación."
+  ],
+  "siguiente_accion": "Codex incorporará las fechas pendientes cuando encuentre evidencia suficiente para cada modelo o versión."
+}
