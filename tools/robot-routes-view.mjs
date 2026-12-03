@@ -10,14 +10,20 @@ const ext = (url, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="$
 
 export function renderPurchaseOptions(listings) {
   if (!listings.length) return '';
-  const cards = listings.map((listing) => `<li class="rt-card">
-<h3>${esc(listing.source_locator)}</h3>
+  const cards = listings.map((listing) => {
+    const seller = esc(marketplaceName(listing.target_url));
+    const product = esc(listing.source_locator);
+    const quote = listing.action === 'request_quote';
+    const label = quote ? `Request a quote from ${seller} for ${product}` : `Buy ${product} on ${seller}`;
+    return `<li class="rt-card">
+<h3>${product}</h3>
 <p>${esc(listing.limitations)}</p>
 <p class="rt-src">Listing checked ${fmt(listing.reviewed_at)}</p>
-<p>${ext(listing.target_url, `Buy ${esc(listing.source_locator)} on ${esc(marketplaceName(listing.target_url))}`, 'rt-btn rt-btn-strong')}</p>
-</li>`);
+<p>${ext(listing.target_url, label, quote ? 'rt-btn' : 'rt-btn rt-btn-strong')}</p>
+</li>`;
+  });
   return `<section id="where-to-buy" class="rt"><h2>Where to buy</h2>
-<p class="rt-intro">Check the marketplace listing for the current price, shipping and delivery to your postcode.</p>
+<p class="rt-intro">Check the seller’s page for current pricing and delivery options.</p>
 <ul class="rt-grid rt-providers">${cards.join('\n')}</ul></section>`;
 }
 
