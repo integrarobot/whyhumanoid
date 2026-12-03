@@ -3,7 +3,7 @@ import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { SUPPORT_EMAIL } from '../support.js';
 import { REPORT_SERVICES, REPORT_SERVICES_BY_ID } from './services.js';
-import { INTAKE_VERSION, intakeQuestionnaireFor, validateIntakeAnswers } from './questionnaire.js';
+import { INTAKE_VERSION, intakeQuestionnaireFor, sectorLabel, validateIntakeAnswers } from './questionnaire.js';
 import { reportCheckoutState } from './orders.js';
 import { recordReview } from '../planner/diagnostic.js';
 
@@ -79,7 +79,7 @@ export function submissionPlan({db,config,account,row,answers,now,link=null}) {
   if(text.length>MAX_BYTES) throw new HttpError(413,'answers_too_large');
   const rev=row.revision+1,service=REPORT_SERVICES_BY_ID.get(row.service),form=intakeQuestionnaireFor(row.service);
   const full=form.fields.flatMap(f=>f.extra?[f,f.extra]:[f]).filter(f=>checked.answers[f.id]!==undefined)
-    .map(f=>`${f.label}:\n${Array.isArray(checked.answers[f.id])?checked.answers[f.id].join('\n\n'):checked.answers[f.id]===true?'Yes':checked.answers[f.id]}`).join('\n\n');
+    .map(f=>`${f.label}:\n${Array.isArray(checked.answers[f.id])?checked.answers[f.id].join('\n\n'):checked.answers[f.id]===true?'Yes':f.id==='sector'?sectorLabel(checked.answers[f.id]):checked.answers[f.id]}`).join('\n\n');
   const messages=[
     {id,kind:`request_operator_v${rev}`,to:SUPPORT_EMAIL,subject:`[Why Humanoid?] Information to review: ${service.name} (${id}, v${rev})`,body:`New company information for review BEFORE payment.\n\nCustomer email: ${account.email}\nRequest: ${id}\nRevision: ${rev}\nService: ${service.name}\n\n${full}\n\nReview the request, ask for missing information, or approve it to send the payment link.\nPrivate operator queue: ${config.appUrl}#ops/requests/${id}\nNo payment or delivery deadline has started.`},
     {id,kind:`request_customer_v${rev}`,to:account.email,subject:`Information received for review: ${service.name}`,body:`Your company information has been stored for our review. We will check that it is sufficient and ask for anything missing before sending a payment link. Submitting information does not charge you or start the report deadline.\n\nReview your information: ${requestUrl(config,id)}\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`},

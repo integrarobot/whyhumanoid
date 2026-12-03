@@ -458,6 +458,9 @@ try {
         await pg.waitForFunction(([i, c]) => document.querySelector(`#${i} .pl-ex-c`)?.textContent.includes(c), [id, SECTORS[key]]);
       };
       const others = (key, text) => Object.entries(SECTORS).filter(([k, c]) => k !== key && text.includes(c)).map(([, c]) => c);
+      // Since 3 Dec 2026 the default is Automatic (company sector): a case with no declared sector shows General / services
+      // with the select on Automatic and a note that says why.
+      const autoGeneral = (pg, id = 'pl-ex') => pg.evaluate(([i, c]) => document.getElementById(`${i}-sector`)?.value === 'auto' && document.querySelector(`#${i} .pl-ex-c`)?.textContent.includes(c) && /^Automatic: no matching company sector declared, so the General example is shown\./.test(document.getElementById(`${i}-sector-note`)?.textContent || ''), [id, SECTORS.general]);
 
       // 1. The matrix: every sector in every section, each its own company, no other company, and no factory vocabulary
       // in the hotel and healthcare stories. Reading and switching sends nothing and keeps the revision.
@@ -635,7 +638,7 @@ try {
       await page.waitForSelector('#pl-ex-sector');
       check(await page.inputValue('#pl-ex-sector') === 'retail' && (await exText(page)).includes('Juniper Lane Home'), 'the choice survives a reload');
       await go(page, `#planner/${B}/tasks`);
-      check(await page.inputValue('#pl-ex-sector') === 'general' && (await exText(page)).includes(SECTORS.general), 'another case starts on General / services');
+      check(await autoGeneral(page), 'another case starts on General / services (Automatic, no company sector declared)');
       await pick(page, 'agriculture');
       await go(page, `#planner/${A.caseId}/tasks`);
       check(await page.inputValue('#pl-ex-sector') === 'retail', 'returning to the first case shows its own choice');
@@ -654,26 +657,26 @@ try {
         await page.evaluate(([k, v]) => localStorage.setItem(k, v), [`wh_planner_example_sector:${A.caseId}`, bad]);
         await page.reload();
         await go(page, `#planner/${A.caseId}/tasks`);
-        check(await page.inputValue('#pl-ex-sector') === 'general' && (await exText(page)).includes(SECTORS.general), `a stored value ${JSON.stringify(bad)} falls back to General / services`);
+        check(await autoGeneral(page), `a stored value ${JSON.stringify(bad)} falls back to General / services (Automatic, no company sector declared)`);
       }
       const blocked = await signedIn('owner@example.com', { width: 390, height: 860 }, () => { Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('storage blocked'); } }); });
       await go(blocked, `#planner/${A.caseId}/tasks`);
-      check(await blocked.inputValue('#pl-ex-sector') === 'general' && (await exText(blocked)).includes(SECTORS.general), 'with storage unavailable the example shows General / services');
+      check(await autoGeneral(blocked), 'with storage unavailable the example shows General / services (Automatic, no company sector declared)');
       await pick(blocked, 'hospitality');
       await go(blocked, `#planner/${A.caseId}/plan`);
       check(await blocked.inputValue('#pl-ex-sector') === 'hospitality' && (await exText(blocked)).includes('Linden Bay Hotel'), 'with storage unavailable the choice still applies on this page');
       await blocked.reload();
       await blocked.waitForSelector('#pl-ex-sector');
-      check(await blocked.inputValue('#pl-ex-sector') === 'general', 'with storage unavailable a reload starts again on General / services');
+      check(await autoGeneral(blocked), 'with storage unavailable a reload starts again on General / services (Automatic)');
       await blocked.close();
       // Storage that reads but refuses writes (full): the choice made on the page still wins over what is stored, for
       // this page; a fresh page with an invalid stored value still starts on General.
       const full = ([key, value]) => { if (value !== null) localStorage.setItem(key, value); Storage.prototype.setItem = function () { throw new DOMException('The quota has been exceeded.', 'QuotaExceededError'); }; };
       const storeKey = `wh_planner_example_sector:${A.caseId}`;
-      for (const [label, value, start] of [['nothing stored', null, 'general'], ['an older valid value stored', 'retail', 'retail']]) {
+      for (const [label, value, start] of [['nothing stored', null, 'auto'], ['an older valid value stored', 'retail', 'retail']]) {
         const pg = await signedIn('owner@example.com', { width: 1280, height: 900 }, full, [storeKey, value]);
         await go(pg, `#planner/${A.caseId}`);
-        check(await pg.inputValue('#pl-ex-sector') === start && await pg.evaluate((k) => localStorage.getItem(k), storeKey) === value, `storage full, ${label}: the page starts on ${start}`);
+        check(await pg.inputValue('#pl-ex-sector') === start && (start !== 'auto' || await autoGeneral(pg)) && await pg.evaluate((k) => localStorage.getItem(k), storeKey) === value, `storage full, ${label}: the page starts on ${start === 'auto' ? 'Automatic (General / services)' : start}`);
         await pick(pg, 'hospitality');
         await go(pg, `#planner/${A.caseId}/tasks`);
         check(await pg.inputValue('#pl-ex-sector') === 'hospitality' && (await exText(pg)).includes('Linden Bay Hotel') && await pg.evaluate((k) => localStorage.getItem(k), storeKey) === value, `storage full, ${label}: the choice made on the page survives navigation (storage still holds ${JSON.stringify(value)})`);
@@ -686,7 +689,7 @@ try {
       }
       const fresh = await signedIn('owner@example.com', { width: 1280, height: 900 }, full, [storeKey, '__proto__']);
       await go(fresh, `#planner/${A.caseId}/tasks`);
-      check(await fresh.inputValue('#pl-ex-sector') === 'general' && (await exText(fresh)).includes(SECTORS.general), 'storage full, a fresh page with an invalid stored value shows General / services');
+      check(await autoGeneral(fresh), 'storage full, a fresh page with an invalid stored value shows General / services (Automatic)');
       await fresh.close();
 
       // 6. Gated sections stay exactly as they were for a pending and a free case; a delivered case keeps its controls.
@@ -748,6 +751,350 @@ try {
         if (sectorShots && width === 390) await page.screenshot({ path: `${sectorShots}/editor-healthcare-390.png` });
         await page.keyboard.press('Escape');
         await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+      }
+
+      // 9. Automatic example from the declared company sector (3 Dec 2026). "Company sector" is an optional answer of the
+      // case context (the diagnostic intake); the example follows it through an explicit map unless the person chose an
+      // example by hand for this case in this browser. Only a confirmed save moves the example; nothing is sent for it.
+      {
+        const MAP = { general_services: 'general', manufacturing: 'manufacturing', logistics_warehousing: 'logistics', retail: 'retail', hospitality: 'hospitality', healthcare_care: 'healthcare', agriculture_food: 'agriculture', construction_facilities: 'construction' };
+        const LABEL = { general_services: 'General / services', manufacturing: 'Manufacturing', logistics_warehousing: 'Logistics & warehousing', retail: 'Retail', hospitality: 'Hospitality', healthcare_care: 'Healthcare & care', agriculture_food: 'Agriculture & food', construction_facilities: 'Construction & facilities' };
+        const MANUAL_NOTE = 'Chosen by you for this project in this browser. Choose Automatic to follow the company sector. It does not change your plan.';
+        const autoNote = (s) => `Automatic: matches the company sector you declared (${LABEL[s]}). It does not change your plan.`;
+        const NO_MATCH = /^Automatic: no matching company sector declared, so the General example is shown\./;
+        const exState = (pg, id = 'pl-ex') => pg.evaluate((i) => {
+          const ex = document.getElementById(i), sel = document.getElementById(`${i}-sector`);
+          return ex && sel ? { value: sel.value, text: ex.querySelector('.pl-ex-c').textContent, note: document.getElementById(`${i}-sector-note`).textContent, live: document.getElementById(`${i}-live`).textContent,
+            options: [...sel.options].map((o) => [o.value, o.textContent]), describedBy: sel.getAttribute('aria-describedby') } : null;
+        }, id);
+        const shows = (st, key) => Boolean(st) && st.text.includes(SECTORS[key]) && others(key, st.text).length === 0;
+        const waitShows = (pg, key, id = 'pl-ex') => pg.waitForFunction(([i, c]) => document.querySelector(`#${i} .pl-ex-c`)?.textContent.includes(c), [id, SECTORS[key]], { timeout: 10000 });
+        const choose = async (pg, value, id = 'pl-ex') => { await pg.focus(`#${id}-sector`); await pg.selectOption(`#${id}-sector`, value); await pg.waitForTimeout(150); };
+        const au = await ownerWithCase(ctx, 'auto@example.com', FIXTURES.noRobots);
+        const X = au.caseId;
+        const X2 = (await (await ctx.call('POST', '/v1/planner/cases', { token: au.session, body: { name: 'Second site, warehouse moves', objective: 'Second case for the automatic example' } })).json()).case.id;
+        const setSector = async (owner, caseId, sector, token = owner.session) => {
+          const c = await apiCase(caseId, token);
+          const r = await ctx.call('POST', `/v1/planner/cases/${caseId}`, { token, body: { revision: c.case.revision, context: { sector: sector ?? '' } } });
+          return r.status;
+        };
+        const sectorOf = async (caseId, token = au.session) => (await apiCase(caseId, token)).case.context.sector;
+        const storeOf = (id) => `wh_planner_example_sector:${id}`;
+        const ap = await signedIn('auto@example.com', { width: 1280, height: 900 });
+
+        // 9a. The select offers Automatic first, then the eight examples; Automatic is the default.
+        await go(ap, `#planner/${X}/tasks`);
+        let st = await exState(ap);
+        check(JSON.stringify(st.options) === JSON.stringify([['auto', 'Automatic (company sector)'], ...Object.keys(SECTORS).map((k) => [k, { general: 'General / services', manufacturing: 'Manufacturing', logistics: 'Logistics & warehousing', retail: 'Retail', hospitality: 'Hospitality', healthcare: 'Healthcare & care', agriculture: 'Agriculture & food', construction: 'Construction & facilities' }[k]])]) && st.describedBy === 'pl-ex-sector-note', `the Example sector select offers "Automatic (company sector)" first, then the eight examples (${st.options.length} options)`);
+        // 9b. Automatic defaults: each of the eight declared sectors, Other, Unknown and no answer. Reading sends nothing.
+        const wDefaults = watch(ap);
+        for (const [sector, key] of [...Object.entries(MAP), ['other', 'general'], ['unknown', 'general'], [null, 'general']]) {
+          check(await setSector(au, X, sector) === 200, `company sector ${sector ?? '(blank)'} is saved through the case context`);
+          await go(ap, '#planner');
+          await go(ap, `#planner/${X}/tasks`);
+          st = await exState(ap);
+          const matched = sector && MAP[sector];
+          check(st.value === 'auto' && shows(st, key) && (matched ? st.note === autoNote(sector) : NO_MATCH.test(st.note)), `Automatic with company sector ${sector ?? 'missing'}: ${SECTORS[key]}${matched ? '' : ' (no matching sector)'}`);
+        }
+        // Unrecognised stored values (never accepted by the server today, written here directly as old or foreign data).
+        const ctxX = (await apiCase(X, au.session)).case.context;
+        for (const bad of ['hotel', 'Hospitality', '__proto__', 'constructor', 'general']) {
+          await ctx.db.prepare('UPDATE planner_cases SET context_json = ? WHERE id = ?').bind(JSON.stringify({ ...ctxX, sector: bad }), X).run();
+          await go(ap, '#planner');
+          await go(ap, `#planner/${X}/tasks`);
+          st = await exState(ap);
+          check(st.value === 'auto' && shows(st, 'general') && NO_MATCH.test(st.note), `Automatic with an unrecognised company sector ${JSON.stringify(bad)}: General / services`);
+        }
+        await ctx.db.prepare('UPDATE planner_cases SET context_json = ? WHERE id = ?').bind(JSON.stringify(ctxX), X).run();
+        await ap.waitForTimeout(200);
+        wDefaults.stop();
+        check(wDefaults.list.length === 0 && await ap.evaluate((k) => localStorage.getItem(k), storeOf(X)) === null, `resolving the automatic example sends nothing and stores nothing${wDefaults.list.length ? ': ' + wDefaults.list.join(' | ') : ''}`);
+
+        // 9c. A manual choice wins, including a manual General kept from before this change, across navigation and reload.
+        await setSector(au, X, 'hospitality');
+        await ap.evaluate((k) => localStorage.setItem(k, 'general'), storeOf(X));
+        await ap.reload();
+        await go(ap, `#planner/${X}/tasks`);
+        st = await exState(ap);
+        check(st.value === 'general' && shows(st, 'general') && st.note === MANUAL_NOTE, 'a stored manual General stays manual although Hospitality is declared');
+        await go(ap, `#planner/${X}/plan`);
+        st = await exState(ap);
+        check(st.value === 'general' && shows(st, 'general'), 'the manual General follows the case to another section');
+        await ap.reload();
+        await ap.waitForSelector('#pl-ex-sector');
+        st = await exState(ap);
+        check(st.value === 'general' && shows(st, 'general') && st.note === MANUAL_NOTE, 'the manual General survives a reload');
+        // 9d. Changing the company sector while manual: the answer is saved, the example stays the person's choice.
+        await go(ap, `#planner/${X}/context`);
+        const saveOf = (pg, id) => pg.waitForResponse((r) => r.request().method() === 'POST' && new URL(r.url()).pathname === `/v1/planner/cases/${id}`, { timeout: 10000 });
+        let saved = saveOf(ap, X);
+        await ap.selectOption('#q-sector', 'retail');
+        await saved;
+        await ap.waitForTimeout(300);
+        st = await exState(ap);
+        check(await sectorOf(X) === 'retail' && st.value === 'general' && shows(st, 'general') && st.note === MANUAL_NOTE, 'in manual mode a saved company sector (Retail) leaves the chosen example (General)');
+        // 9e. Back to Automatic with the keyboard (native type-ahead on the focused select, no arrow keys): the example
+        // follows the confirmed sector, focus and address stay, nothing is sent, "auto" is remembered.
+        const wBack = watch(ap);
+        const hashX = await ap.evaluate(() => location.hash);
+        await ap.evaluate(() => { window.__ctxForm = document.getElementById('q-form'); });
+        await ap.focus('#pl-ex-sector');
+        await ap.keyboard.type('au');
+        await waitShows(ap, 'retail');
+        await ap.waitForTimeout(200);
+        wBack.stop();
+        st = await exState(ap);
+        check(st.value === 'auto' && shows(st, 'retail') && st.note === autoNote('retail'), 'typing "au" on the select returns to Automatic and shows the Retail example of the declared sector');
+        check(await ap.evaluate(() => document.activeElement?.id === 'pl-ex-sector' && document.getElementById('q-form') === window.__ctxForm) && await ap.evaluate(() => location.hash) === hashX, 'returning to Automatic keeps the focus, the context form and the address');
+        check(/Example changed to Automatic: Retail: Juniper Lane Home/.test(st.live) && await ap.getAttribute('#pl-ex-live', 'aria-live') === 'polite', 'returning to Automatic is announced politely');
+        check(wBack.list.length === 0 && await ap.evaluate((k) => localStorage.getItem(k), storeOf(X)) === 'auto', `choosing Automatic sends nothing and remembers "auto" for this case${wBack.list.length ? ': ' + wBack.list.join(' | ') : ''}`);
+
+        // 9f. Two cases with different sectors keep their own examples, across navigation and a reload.
+        await setSector(au, X2, 'logistics_warehousing');
+        await go(ap, `#planner/${X2}/tasks`);
+        st = await exState(ap);
+        check(st.value === 'auto' && shows(st, 'logistics') && st.note === autoNote('logistics_warehousing'), 'a second case follows its own company sector (Logistics & warehousing)');
+        await go(ap, `#planner/${X}/tasks`);
+        check(shows(await exState(ap), 'retail'), 'the first case still shows its own sector (Retail)');
+        await ap.reload();
+        await go(ap, `#planner/${X2}/requirements`);
+        check(shows(await exState(ap), 'logistics'), 'after a reload the second case still shows Logistics & warehousing');
+
+        // 9g. A saved company sector moves an automatic example in place; held, failed, conflicting and late saves do not
+        // pretend it was stored.
+        await go(ap, `#planner/${X}/context`);
+        const pattern = `**/v1/planner/cases/${X}`;
+        // Held: until the server answers, the example keeps the confirmed sector.
+        {
+          let release; const held = new Promise((r) => { release = r; }); let armed = true;
+          await ap.route(pattern, async (route) => { if (route.request().method() === 'POST' && armed) { armed = false; await held; } await route.continue(); });
+          await ap.evaluate(() => { window.__ctxForm = document.getElementById('q-form'); });
+          const hash1 = await ap.evaluate(() => location.hash);
+          saved = saveOf(ap, X);
+          await ap.focus('#q-sector');
+          await ap.keyboard.type('m'); // native type-ahead: Manufacturing
+          await ap.waitForTimeout(1200); // the debounced save has gone out and is held
+          st = await exState(ap);
+          check(await ap.inputValue('#q-sector') === 'manufacturing' && shows(st, 'retail') && st.note === autoNote('retail'), 'while the save is held the example keeps the confirmed sector (Retail), not the form value');
+          release();
+          await saved;
+          await waitShows(ap, 'manufacturing');
+          st = await exState(ap);
+          check(shows(st, 'manufacturing') && st.note === autoNote('manufacturing') && st.value === 'auto', 'once the save is confirmed the example follows (Manufacturing), in place');
+          check(await ap.evaluate(() => document.activeElement?.id === 'q-sector' && document.getElementById('q-form') === window.__ctxForm) && await ap.evaluate(() => location.hash) === hash1, 'the confirmed save keeps the focus on the company sector, the same form and the address');
+          check(/following the company sector you saved/.test(st.live), 'the automatic change is announced politely');
+          await ap.unroute(pattern);
+        }
+        // Failed: the example stays; Retry stores the answer and only then moves the example.
+        {
+          await ap.route(pattern, (route) => (route.request().method() === 'POST' ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'temporary_failure' }) }) : route.continue()));
+          await ap.selectOption('#q-sector', 'hospitality');
+          await ap.waitForSelector('#db-panel .pl-failed [data-retry]');
+          st = await exState(ap);
+          check(shows(st, 'manufacturing') && st.note === autoNote('manufacturing') && await sectorOf(X) === 'manufacturing', 'a failed save leaves the example on the confirmed sector (Manufacturing)');
+          await ap.unroute(pattern);
+          await ap.click('#db-panel .pl-failed [data-retry]');
+          await waitShows(ap, 'hospitality');
+          check(await sectorOf(X) === 'hospitality' && (await exState(ap)).note === autoNote('hospitality') && await ap.inputValue('#q-sector') === 'hospitality', 'Retry stores the sector and the example follows it (Hospitality)');
+        }
+        // Refused: an invalid value (forced into the form) is refused by the server; the example does not move.
+        {
+          await ap.evaluate(() => { const o = document.createElement('option'); o.value = 'hotel'; o.textContent = 'Hotel'; document.getElementById('q-sector').append(o); });
+          saved = saveOf(ap, X);
+          await ap.selectOption('#q-sector', 'hotel');
+          check((await saved).status() === 422, 'the server refuses an unknown company sector (422)');
+          await ap.waitForTimeout(300);
+          check(shows(await exState(ap), 'hospitality') && await sectorOf(X) === 'hospitality', 'a refused save leaves the example and the stored sector unchanged (Hospitality)');
+          saved = saveOf(ap, X);
+          await ap.selectOption('#q-sector', 'hospitality');
+          await saved;
+          await ap.evaluate(() => document.querySelector('#q-sector option[value="hotel"]').remove());
+        }
+        // Conflict: the case changed elsewhere first; nothing is overwritten and the example does not move.
+        {
+          const cur = await apiCase(X, au.session);
+          await ctx.call('POST', `/v1/planner/cases/${X}`, { token: au.session, body: { revision: cur.case.revision, name: 'Renamed in another window' } });
+          saved = saveOf(ap, X);
+          await ap.selectOption('#q-sector', 'retail');
+          check((await saved).status() === 409, 'a save made against an older revision answers 409');
+          await ap.waitForSelector('#pl-conflict');
+          st = await exState(ap);
+          check(shows(st, 'hospitality') && st.note === autoNote('hospitality') && await sectorOf(X) === 'hospitality', 'a conflicting save leaves the example and the stored sector unchanged (Hospitality)');
+          await ap.click('#pl-reload');
+          await ap.waitForSelector('#pl-ex-sector');
+          await ap.waitForTimeout(300);
+          check(shows(await exState(ap), 'hospitality') && await ap.inputValue('#q-sector') === 'hospitality', 'after loading the latest version the example and the form show the stored sector');
+        }
+        // Late: a save of this case answers after the person asked for another case; that case is never touched.
+        {
+          let release; const held = new Promise((r) => { release = r; }); let armed = true;
+          await go(ap, `#planner/${X}/context`);
+          await ap.route(pattern, async (route) => { if (route.request().method() === 'POST' && armed) { armed = false; await held; } await route.continue(); });
+          saved = saveOf(ap, X);
+          await ap.selectOption('#q-sector', 'agriculture_food');
+          await ap.waitForTimeout(1100);
+          await ap.evaluate((h) => { location.hash = h; }, `#planner/${X2}/tasks`);
+          await ap.waitForTimeout(300);
+          release();
+          await saved;
+          await ap.waitForFunction((id) => location.hash.includes(id) && document.getElementById('pl-ex')?.dataset.exCase === id, X2);
+          await ap.waitForTimeout(400);
+          st = await exState(ap);
+          check(shows(st, 'logistics') && st.note === autoNote('logistics_warehousing') && await sectorOf(X2, au.session) === 'logistics_warehousing', 'a late save of another case never changes this case\'s example (Logistics & warehousing kept)');
+          await ap.unroute(pattern);
+          await go(ap, `#planner/${X}/tasks`);
+          check(shows(await exState(ap), 'agriculture') && await sectorOf(X) === 'agriculture_food', 'the late save landed in its own case, whose example follows it (Agriculture & food)');
+        }
+        // A sector change made together with other typed edits: one snapshot, the same nodes, the text and the focus kept.
+        {
+          await go(ap, `#planner/${X}/context`);
+          await ap.evaluate(() => { window.__ctxForm = document.getElementById('q-form'); window.__city = document.getElementById('q-city'); });
+          const hash2 = await ap.evaluate(() => location.hash);
+          const posts = [];
+          const onPost = (r) => { if (r.method() === 'POST') posts.push(r.postData() || ''); };
+          ap.on('request', onPost);
+          await ap.fill('#q-city', 'City typed with the sector change');
+          await ap.focus('#q-sector');
+          await ap.keyboard.type('c'); // native type-ahead: Construction & facilities
+          await waitShows(ap, 'construction');
+          await ap.waitForTimeout(300);
+          ap.off('request', onPost);
+          const kept = await ap.evaluate(() => ({ same: document.getElementById('q-form') === window.__ctxForm && document.getElementById('q-city') === window.__city, city: document.getElementById('q-city').value, focus: document.activeElement?.id, hash: location.hash }));
+          const stored = (await apiCase(X, au.session)).case.context;
+          check(kept.same && kept.city === 'City typed with the sector change' && kept.focus === 'q-sector' && kept.hash === hash2, 'a sector change with other typed edits keeps the form nodes, the text, the focus and the address');
+          check(stored.city === 'City typed with the sector change' && stored.sector === 'construction_facilities' && posts.length >= 1 && posts.every((b) => !COMPANY_RE.test(b) && !/wh_planner_example|Automatic \(company sector\)|"auto"/.test(b)), `the queued edits and the sector are stored by the normal context write only, with no example data (${posts.length} request${posts.length === 1 ? '' : 's'})`);
+          // Text typed around a sector change is kept and stored with it.
+          await ap.fill('#q-additional', 'Typed while the sector was saving');
+          saved = saveOf(ap, X);
+          await ap.selectOption('#q-sector', 'hospitality');
+          await ap.fill('#q-additional', 'Typed while the sector was saving, and after');
+          await waitShows(ap, 'hospitality');
+          await ap.waitForTimeout(1200);
+          check(await ap.inputValue('#q-additional') === 'Typed while the sector was saving, and after' && (await apiCase(X, au.session)).case.context.additional === 'Typed while the sector was saving, and after', 'text typed just before and after a sector change is kept on the page and stored');
+        }
+
+        // 9h. Blocked storage: Automatic works; a manual choice applies on the page; a reload returns to Automatic.
+        const blk = await signedIn('auto@example.com', { width: 390, height: 860 }, () => { Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('storage blocked'); } }); });
+        await go(blk, `#planner/${X}/tasks`);
+        st = await exState(blk);
+        check(st.value === 'auto' && shows(st, 'hospitality') && st.note === autoNote('hospitality'), 'with storage unavailable, Automatic follows the company sector (Hospitality)');
+        await choose(blk, 'retail');
+        await go(blk, `#planner/${X}/context`);
+        check((await exState(blk)).value === 'retail' && shows(await exState(blk), 'retail'), 'with storage unavailable, a manual choice still applies on the page');
+        await choose(blk, 'auto');
+        await waitShows(blk, 'hospitality');
+        check((await exState(blk)).value === 'auto', 'with storage unavailable, Automatic can be chosen again on the page');
+        await blk.reload();
+        await blk.waitForSelector('#pl-ex-sector');
+        check((await exState(blk)).value === 'auto' && shows(await exState(blk), 'hospitality'), 'with storage unavailable, a reload starts on Automatic');
+        await blk.close();
+        // Storage that refuses writes, with an older manual choice stored: what is chosen on the page wins for the page.
+        const fullStore = ([key, value]) => { if (value !== null) localStorage.setItem(key, value); Storage.prototype.setItem = function () { throw new DOMException('The quota has been exceeded.', 'QuotaExceededError'); }; };
+        const fw = await signedIn('auto@example.com', { width: 1280, height: 900 }, fullStore, [storeOf(X), 'construction']);
+        await go(fw, `#planner/${X}/tasks`);
+        st = await exState(fw);
+        check(st.value === 'construction' && shows(st, 'construction') && st.note === MANUAL_NOTE, 'storage full with an older manual choice stored: the page starts on it (Construction & facilities)');
+        await choose(fw, 'auto');
+        await waitShows(fw, 'hospitality');
+        await go(fw, `#planner/${X}/requirements`);
+        st = await exState(fw);
+        check(st.value === 'auto' && shows(st, 'hospitality') && await fw.evaluate((k) => localStorage.getItem(k), storeOf(X)) === 'construction', 'storage full: Automatic chosen on the page wins over the older stored choice across navigation');
+        await go(fw, `#planner/${X}/tasks`);
+        await fw.click('[data-edit]');
+        await fw.waitForSelector('dialog.pl-dlg[open] #pl-dlg-ex-sector');
+        st = await exState(fw, 'pl-dlg-ex');
+        check(st.value === 'auto' && shows(st, 'hospitality') && st.note === autoNote('hospitality'), 'storage full: the record editor shows the same automatic example');
+        await fw.keyboard.press('Escape');
+        await fw.close();
+
+        // 9i. Every section and the record editors: delivered, pending and free cases follow their declared sectors.
+        check(await setSector(A, A.caseId, 'hospitality', A.session) === 200 && await setSector(buyer, buyer.caseId, 'healthcare_care', buyer.session) === 200, 'company sectors declared on the delivered and the pending case');
+        await page.evaluate((k) => localStorage.setItem(k, 'auto'), storeOf(A.caseId));
+        await page.reload();
+        await pending.evaluate((k) => localStorage.removeItem(k), storeOf(buyer.caseId));
+        await pending.reload();
+        for (const [label, pg, id, key, sector] of [['delivered', page, A.caseId, 'hospitality', 'hospitality'], ['pending', pending, buyer.caseId, 'healthcare', 'healthcare_care'], ['free', ap, X, 'hospitality', 'hospitality']]) {
+          await pg.setViewportSize({ width: 1280, height: 900 });
+          const fails = [];
+          let editors = 0;
+          for (const tab of tabs) {
+            await go(pg, '#planner');
+            await go(pg, `#planner/${id}${tab}`);
+            st = await exState(pg);
+            if (!(st?.value === 'auto' && shows(st, key) && st.note === autoNote(sector))) fails.push(`${tab || '/overview'} ${JSON.stringify(st && { value: st.value, note: st.note })}`);
+            if (await pg.locator('#pl-body [data-edit]').count()) {
+              await pg.click('#pl-body [data-edit] >> nth=0');
+              await pg.waitForSelector('dialog.pl-dlg[open] #pl-dlg-ex-sector');
+              const d = await exState(pg, 'pl-dlg-ex');
+              if (!(d.value === 'auto' && shows(d, key) && d.note === autoNote(sector))) fails.push(`editor in ${tab} ${JSON.stringify({ value: d.value, note: d.note })}`);
+              editors += 1;
+              await pg.keyboard.press('Escape');
+              await pg.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+            }
+          }
+          check(fails.length === 0 && editors > 0, `${label} case: all ten sections and ${editors} record editors show the automatic ${SECTORS[key]} example${fails.length ? ': ' + fails.join(' | ') : ''}`);
+        }
+        // In an open editor, Automatic and a manual choice keep the editor, its background and both notes in step.
+        await go(page, `#planner/${A.caseId}/plan`);
+        await page.click('#pl-body [data-edit] >> nth=0');
+        await page.waitForSelector('dialog.pl-dlg[open] #pl-dlg-ex-sector');
+        await page.evaluate(() => { window.__dlgForm = document.querySelector('dialog.pl-dlg form'); });
+        await choose(page, 'retail', 'pl-dlg-ex');
+        await waitShows(page, 'retail', 'pl-dlg-ex');
+        let main = await exState(page), dlg = await exState(page, 'pl-dlg-ex');
+        check(main.value === 'retail' && dlg.value === 'retail' && shows(main, 'retail') && main.note === MANUAL_NOTE && dlg.note === MANUAL_NOTE, 'a manual choice in the editor sets the editor and the background, with the manual note in both');
+        await page.focus('#pl-dlg-ex-sector');
+        await page.keyboard.type('au');
+        await waitShows(page, 'hospitality', 'pl-dlg-ex');
+        main = await exState(page); dlg = await exState(page, 'pl-dlg-ex');
+        check(main.value === 'auto' && dlg.value === 'auto' && shows(main, 'hospitality') && dlg.note === autoNote('hospitality') && main.note === autoNote('hospitality') && await page.evaluate(() => !!document.querySelector('dialog.pl-dlg[open]') && document.querySelector('dialog.pl-dlg form') === window.__dlgForm && document.activeElement?.id === 'pl-dlg-ex-sector'), 'Automatic chosen in the editor by type-ahead: both examples and notes follow the sector; the editor, its form and the focus stay');
+        check(/Example changed to Automatic: Hospitality: Linden Bay Hotel/.test(dlg.live) && !main.live.includes('Automatic: Hospitality'), 'the editor announces the change once, in its own live region');
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+
+        // 9j. Widths: the select, its Automatic value and the note fit at every width in every section.
+        for (const width of [320, 390, 768, 1280, 1440]) {
+          await ap.setViewportSize({ width, height: 900 });
+          const fails = [];
+          for (const tab of tabs) {
+            await go(ap, '#planner');
+            await go(ap, `#planner/${X}${tab}`);
+            const r = await ap.evaluate(() => { const s = document.getElementById('pl-ex-sector'), n = document.getElementById('pl-ex-sector-note'), sr = s.getBoundingClientRect(), nr = n.getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, value: s.value, sel: sr.left >= 0 && sr.right <= innerWidth + 0.5 && sr.width >= 150, note: n.checkVisibility() && nr.left >= 0 && nr.right <= innerWidth + 0.5 }; });
+            if (r.over > 0 || r.value !== 'auto' || !r.sel || !r.note) fails.push(`${tab || '/overview'} ${JSON.stringify(r)}`);
+          }
+          check(fails.length === 0, `${width}px: Automatic, its note and the select fit in all ten sections${fails.length ? ': ' + fails.join(' | ') : ''}`);
+          if (sectorShots && [390, 1280].includes(width)) { await go(ap, `#planner/${X}/context`); await ap.screenshot({ path: `${sectorShots}/auto-context-${width}.png` }); }
+        }
+        await ap.setViewportSize({ width: 1280, height: 900 });
+
+        // 9k. Exports, print and the diagnostic request: the real sector answer only, no example or preference.
+        const exportJson = await (await ctx.call('GET', `/v1/planner/cases/${A.caseId}/export.json`, { token: A.session })).text();
+        check(JSON.parse(exportJson).case.context.sector === 'hospitality' && !COMPANY_RE.test(exportJson) && !/wh_planner_example|Automatic \(company sector\)|Example sector|Fictional example|"auto"/.test(exportJson), 'the JSON export holds the real company sector (hospitality) and no example, company or preference');
+        for (const path of ['export/actions.csv', 'export/requirements.csv']) {
+          const text = await (await ctx.call('GET', `/v1/planner/cases/${A.caseId}/${path}`, { token: A.session })).text();
+          check(!COMPANY_RE.test(text) && !/wh_planner_example|Automatic \(company sector\)|Example sector/.test(text), `the ${path} export has no example or preference with Automatic on`);
+        }
+        await go(page, `#planner/${A.caseId}/print`);
+        const printed = await page.textContent('#db-panel');
+        check(!COMPANY_RE.test(printed) && !/Automatic \(company sector\)|Example sector|Fictional example/.test(printed), 'the print view has no example or preference with Automatic on');
+        await go(ap, `#planner/${X}/diagnostic`);
+        await ap.click('#pl-diag-start');
+        await ap.waitForSelector('#pl-diag-submit, .notice.error');
+        const sent = await ap.evaluate(() => document.querySelector('.pl-preview')?.textContent || '');
+        check(/Company sector\s*Hospitality/.test(sent) && !COMPANY_RE.test(sent) && !/Automatic \(company sector\)|Example sector/.test(sent), 'what will be sent shows the Company sector answer (Hospitality) and no example');
+        const wSubmit = watch(ap);
+        await ap.check('#pl-diag-submit input[name="ack"]');
+        await ap.click('#pl-diag-submit button[type="submit"]');
+        await ap.waitForFunction(() => !document.getElementById('pl-diag-submit'));
+        await ap.waitForTimeout(300);
+        wSubmit.stop();
+        const req = await ctx.db.prepare('SELECT * FROM report_requests WHERE case_id = ?').bind(X).first();
+        const answers = (await ctx.db.prepare('SELECT answers_json FROM report_request_revisions WHERE request_id = ?').bind(req.id).first())?.answers_json || '';
+        check(req.status === 'submitted' && JSON.parse(answers).sector === 'hospitality' && !COMPANY_RE.test(answers) && !/wh_planner_example|Automatic \(company sector\)|"auto"/.test(answers), 'the submitted diagnostic holds the real company sector and no example or preference');
+        const opMail = ctx.mailer.outbox.find((m) => m.subject.includes(req.id) && /Information to review/.test(m.subject));
+        check(/Company sector:\nHospitality\n/.test(opMail?.text || '') && !COMPANY_RE.test(opMail?.text || ''), 'the operator email names the company sector by its label');
+        check(wSubmit.list.every((u) => /\/diagnostic\/submit$/.test(u)), `submitting posts only the diagnostic submission${wSubmit.list.length ? ' (' + wSubmit.list.join(' | ') + ')' : ''}`);
+        await ap.close();
       }
       await page.setViewportSize({ width: 1280, height: 900 });
       await go(page, `#planner/${A.caseId}/plan`);

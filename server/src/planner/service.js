@@ -141,12 +141,15 @@ export async function updateCase(db, account, caseId, body, now) {
     if (!OWNER_PHASES.includes(body.phase)) throw new HttpError(400, 'invalid_phase');
     sets.push('phase = ?'); args.push(body.phase); events.push({ kind: 'phase_changed', summary: `Phase: ${row.phase.replace(/_/g, ' ')} → ${body.phase.replace(/_/g, ' ')}` });
   }
+  // A context write answers with the context as stored, so the app acts on what the server kept (never on the form).
+  let stored;
   if (body.context !== undefined) {
     const merged = { ...parse(row.context_json), ...(body.context && typeof body.context === 'object' && !Array.isArray(body.context) ? body.context : { invalid: true }) };
     for (const [k, v] of Object.entries(merged)) if (v === '' || v === null || (Array.isArray(v) && !v.length)) delete merged[k];
     const checked = validateContext(merged);
     if (checked.error) return { saved: false, problems: checked.problems };
     const next = JSON.stringify(checked.context);
+    stored = { context: checked.context };
     if (next !== row.context_json) {
       sets.push('context_json = ?', 'context_updated_at = ?'); args.push(next, now);
       const changed = [...new Set([...Object.keys(parse(row.context_json)), ...Object.keys(checked.context)])].filter((k) => JSON.stringify(parse(row.context_json)[k]) !== JSON.stringify(checked.context[k]));
@@ -154,13 +157,13 @@ export async function updateCase(db, account, caseId, body, now) {
       events.push({ kind: 'context_changed', summary: `Context changed: ${labels.slice(0, 4).join('; ')}${labels.length > 4 ? ` and ${labels.length - 4} more` : ''}` });
     }
   }
-  if (!sets.length) return { saved: true, revision: row.revision, unchanged: true };
+  if (!sets.length) return { saved: true, revision: row.revision, unchanged: true, ...stored };
   if (row.revision !== expected) throw conflict(row.revision);
   const { revision } = await commit(db, {
     caseId, accountId: account.accountId, expected, now, events,
     statements: ({ guard, args: g }) => [db.prepare(`UPDATE planner_cases SET ${sets.join(', ')} WHERE id = ? AND ${guard}`).bind(...args, caseId, ...g)],
   });
-  return { saved: true, revision };
+  return { saved: true, revision, ...stored };
 }
 
 export async function archiveCase(db, account, caseId, body, now) {
