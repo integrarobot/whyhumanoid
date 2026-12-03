@@ -7,6 +7,7 @@ import { setup, signIn, sendWebhook, subscriptionEvent, operatorSignIn } from '.
 import { FIXTURES, ownerWithCase, getCase } from './planner-fixtures.js';
 import { INTAKE_SCHEMA,runIntakeSchema } from '../src/planner/intake/schema.js';
 import { readFileSync } from 'node:fs';
+import { reportChapters } from '../src/planner/report-chapters.js';
 const base=(id,suffix)=>`/v1/planner/cases/${id}/intake/${suffix}`;
 const parse=r=>JSON.parse(r.content[0].text);
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -204,6 +205,7 @@ test('native ChatGPT file inputs persist real photo/video bytes and freeze them 
  await tool(f,'request_deployment_report',{revision,acknowledgement:true});
  const request=await f.ctx.db.prepare('SELECT submitted_json FROM report_requests WHERE case_id=?').bind(f.o.caseId).first();
  assert.match(request.submitted_json,/scene.webm/);assert.equal(request.submitted_json.includes('private-test'),false);
+ const report=reportChapters({answers:JSON.parse(request.submitted_json)},{});assert.match(JSON.stringify(report.chapters),/scene.webm/);assert.match(JSON.stringify(report.chapters),/chat-attachment.png/);
  assert.equal((await f.ctx.db.prepare('SELECT COUNT(*) AS n FROM report_orders').first()).n,0);
  await f.client.close();
 });
