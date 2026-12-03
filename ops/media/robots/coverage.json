@@ -4515,6 +4515,391 @@
       "notes": "Fourier GR-2: new catalogue record (Humanoids row added 1 Dec 2026, distinct from earlier models of the maker).",
       "research": [],
       "result": "Queued 1 Dec 2026: new catalogue record, not yet in an image batch. Nothing concluded about its sources."
+    },
+    "222": {
+      "recorded": {
+        "Lab": "AiMOGA",
+        "Robot": "Mornine M1"
+      },
+      "status": "queued",
+      "page": "",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "223": {
+      "recorded": {
+        "Lab": "Astribot",
+        "Robot": "T1"
+      },
+      "status": "queued",
+      "page": "https://astribot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "224": {
+      "recorded": {
+        "Lab": "CASBOT",
+        "Robot": "CASBOT Mini"
+      },
+      "status": "queued",
+      "page": "https://casbot.tech/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "225": {
+      "recorded": {
+        "Lab": "Faraday Future",
+        "Robot": "Master"
+      },
+      "status": "queued",
+      "page": "https://robotics.ff.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "226": {
+      "recorded": {
+        "Lab": "Faraday Future",
+        "Robot": "Master Mini"
+      },
+      "status": "queued",
+      "page": "https://robotics.ff.com/us/ff-master-mini/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "227": {
+      "recorded": {
+        "Lab": "Fourier",
+        "Robot": "GR-3"
+      },
+      "status": "queued",
+      "page": "https://fftai.com/pdf/en/Fourier_GR-3_Product_Brochure_202610.pdf",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "228": {
+      "recorded": {
+        "Lab": "Fourier",
+        "Robot": "GRW"
+      },
+      "status": "queued",
+      "page": "https://www.fftai.com/grw",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "229": {
+      "recorded": {
+        "Lab": "Noetix",
+        "Robot": "N2"
+      },
+      "status": "queued",
+      "page": "https://www.noetixrobotics.com/en/about/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "230": {
+      "recorded": {
+        "Lab": "Noetix",
+        "Robot": "Bumi"
+      },
+      "status": "queued",
+      "page": "https://www.noetixrobotics.com/en/about/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "231": {
+      "recorded": {
+        "Lab": "Noetix",
+        "Robot": "E1"
+      },
+      "status": "queued",
+      "page": "https://www.noetixrobotics.com/en/about/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "232": {
+      "recorded": {
+        "Lab": "Noetix",
+        "Robot": "W1 (Hobbs)"
+      },
+      "status": "queued",
+      "page": "https://www.noetixrobotics.com/en/about/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "233": {
+      "recorded": {
+        "Lab": "Paxini Tech",
+        "Robot": "TORA DOUBLE ONE"
+      },
+      "status": "queued",
+      "page": "https://paxini.com/cn/robot/doubleOne",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "234": {
+      "recorded": {
+        "Lab": "PrimeBOT",
+        "Robot": "Q1"
+      },
+      "status": "queued",
+      "page": "https://www.primebot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "235": {
+      "recorded": {
+        "Lab": "PrimeBOT",
+        "Robot": "T1"
+      },
+      "status": "queued",
+      "page": "https://www.primebot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "236": {
+      "recorded": {
+        "Lab": "Robotera",
+        "Robot": "L7"
+      },
+      "status": "queued",
+      "page": "https://www.robotera.com/en/robotics/L7.html",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "237": {
+      "recorded": {
+        "Lab": "Robotera",
+        "Robot": "M7"
+      },
+      "status": "queued",
+      "page": "https://www.robotera.com/en/robotics/M7.html",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "238": {
+      "recorded": {
+        "Lab": "Robotera",
+        "Robot": "Q5"
+      },
+      "status": "queued",
+      "page": "https://www.robotera.com/en/robotics/Q5.html",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "239": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Panda"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/en/humanoid/products/panda-robot",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "240": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "UWORLD U1 Pro"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "241": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "UWORLD U1 Ultra"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "242": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Walker C"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "243": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Walker C1"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "244": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Walker Tienkung"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "245": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Cruzr S2"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "246": {
+      "recorded": {
+        "Lab": "Unitree",
+        "Robot": "H1-2"
+      },
+      "status": "queued",
+      "page": "https://www.unitree.com/h1/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "247": {
+      "recorded": {
+        "Lab": "Unitree",
+        "Robot": "H2 Plus"
+      },
+      "status": "queued",
+      "page": "https://www.unitree.com/H2plus/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "248": {
+      "recorded": {
+        "Lab": "UniX",
+        "Robot": "Panther"
+      },
+      "status": "queued",
+      "page": "https://www.unix-group.ai",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "249": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Yanshee"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "250": {
+      "recorded": {
+        "Lab": "Maxtronics",
+        "Robot": "NAO6"
+      },
+      "status": "queued",
+      "page": "https://maxtronics.com/en/nao6/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "251": {
+      "recorded": {
+        "Lab": "Robotis",
+        "Robot": "AI Worker FFW-BG2"
+      },
+      "status": "queued",
+      "page": "https://ai.robotis.com/ai_worker/hardware_ai_worker.html",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "252": {
+      "recorded": {
+        "Lab": "Unitree",
+        "Robot": "G1+"
+      },
+      "status": "queued",
+      "page": "https://www.unitree.com/G1pl/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "253": {
+      "recorded": {
+        "Lab": "Robotis",
+        "Robot": "DARWIN-MINI"
+      },
+      "status": "queued",
+      "page": "https://en.robotis.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "254": {
+      "recorded": {
+        "Lab": "Dobot",
+        "Robot": "Atom-W"
+      },
+      "status": "queued",
+      "page": "https://www.dobot-robots.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "255": {
+      "recorded": {
+        "Lab": "Dobot",
+        "Robot": "LUMO L1"
+      },
+      "status": "queued",
+      "page": "https://www.dobot-robots.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "256": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Cruzr Y1"
+      },
+      "status": "queued",
+      "page": "https://www.ubtrobot.com/",
+      "notes": "New retailer-catalogue entry, 3 Dec 2026.",
+      "research": [],
+      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
     }
   },
   "scopes": [
