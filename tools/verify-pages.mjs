@@ -273,9 +273,7 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
   if (/class="[^"]*\b(err|whisker)\b/.test(html)) fail(`${p}: draws error bars the data does not have`);
   if (!d.querySelector('script[src^="/assets/atlas-core.js?v="]') || !d.querySelector('script[src^="/assets/atlas.js?v="]') || !d.querySelector('link[href^="/assets/atlas.css?v="]')) fail(`${p}: atlas assets missing`);
 }
-// Components (23 Nov 2026; complete public listing since 24 Nov 2026): /components/ shows every product at its public
-// fields and the coverage counts; every component id has its address with the public summary; every paid field of a
-// public summary says "With the subscription", never that the source lacks it; no paid value is in the HTML.
+// Components is free in full: every published passport, source and comparison is static and indexable.
 {
   const cov = JSON.parse(read('data/components/coverage.json'));
   const hw = JSON.parse(read('data/preview/hardware.json')).rows;
@@ -293,10 +291,10 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
     const pub = [...hw, ...sw].find((r) => r.component_id === id);
     if (!pub) { fail(`${path}: ${id} is not public at its public fields`); continue; }
     if (pd.querySelector('h1')?.textContent !== pub.name) fail(`${path}: h1 is not ${pub.name}`);
-    if (!pd.querySelector('.pp.pp-summary') || !pd.querySelector('.pp-lockbox a[href="/subscribe/"]')) fail(`${path}: no public summary with the subscription offer`);
+    if (!pd.querySelector('.pp') || pd.querySelector('.pp-summary, .pp-lockbox')) fail(`${path}: full public passport missing or locked`);
     for (const dd of pd.querySelectorAll('.pp-kv dd[data-f]')) {
       const f = dd.dataset.f;
-      if (!(f in pub) && dd.textContent !== 'With the subscription') fail(`${path}: paid field ${f} shows "${dd.textContent.slice(0, 40)}"`);
+      if (/With the subscription/.test(dd.textContent)) fail(`${path}: public field ${f} remains locked`);
     }
     if (pub.main_source_url && !pd.querySelector(`a[href="${pub.main_source_url}"]`)) fail(`${path}: the main source is not linked`);
     if (pd.querySelector('meta[name="robots"][content="noindex"]')) fail(`${path}: a public product page is not indexable`);
