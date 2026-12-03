@@ -69,6 +69,9 @@ published only by regenerating both from the same export, before the pages:
 
 D1 does not store H:W and CI only checks the committed snapshot. So `--check --from` is what detects an H:W change that
 leaves `data/preview/software.json` unchanged; run it on every workbook export.
+Reviewed profiles also use the same public Software atlas through `GET /v1/atlases/software` and MCP `get_atlas`
+with `name=software` and optional exact `profile` (for example `openvla`). The basic D1 directory remains separate.
+See `ops/software-profiles.md` for the public contract and publication sequence.
 The API and MCP serve the Software directory from D1: publish it with the import workflow's `software` scope, or
 `software-benchmarks` when the Benchmarks tabs change in the same batch (dry run first), never a full import while
 Components is published by id.
