@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261203-2347-deployment-programmes-core-matter",
+  "tarea": "Completar Deployments y publicar la matriz de programas en web, API y MCP",
+  "origen": "Javier",
+  "fecha": "2026-12-03T23:47:30+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex / GPT-6",
+  "cambios": [
+    "Nueve programas incorporados; Galbot/Meituan completado con Nepstar y fuentes de CATL corregidas.",
+    "Matriz de 25 programas y 41 casos con filtros, fuentes, familias, relaciones, ampliaciones, cierres y condiciones de evidencia visual.",
+    "Maestro con 275 evidencias y 166 casos; 72 hitos revisados en 45 casos. Identidad de Midea unificada en sus dos operaciones propias."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Matriz y casos",
+      "url": "https://whyhumanoid.com/deployments/#programmes"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/575"
+    },
+    {
+      "etiqueta": "API de programas",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/deployment-programs"
+    }
+  ],
+  "despliegue": [
+    "PR 575 fusionada en d6adf01a974fb03b1ca0de6b370cf0fa1b1a1eeb. CI de rama 47214061445 y de main 47216898865 correctas; Pages 47216895467 correcto.",
+    "TEST comprobado por URL de versión; ensayo activo conservado. Despliegue de esta entrega: versión cdf18fff-da1c-449a-9b2b-b137b062eba9, a las 2026-12-03T22:37:14.447Z; configuración y horarios conservados.",
+    "Refresco de relaciones 47220373899, imp_1O4GMFki34d9ENBz: cero altas, modificaciones o bajas de filas; Midea unificada en sus dos operaciones propias."
+  ],
+  "verificaciones": [
+    "Web: ocho pruebas de navegador a 320/390/768/1440 px, con y sin JavaScript; filtros, enlaces y ausencia de errores y desbordamientos.",
+    "API: 275 evidencias y 72 hitos idénticos a la publicación; 25 programas y filtros comprobados.",
+    "MCP: cliente oficial, igualdad completa de evidencias, hitos y programas con HTTP y web; relaciones de Midea comprobadas.",
+    "Maestro nativo: lectura exacta de las 47 columnas y las tablas de hitos y programas; 549 pruebas de servidor y controles de CI correctos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción de implementación pendiente de esta entrega."
+}
