@@ -2735,8 +2735,24 @@
     return `<section class="panel" aria-labelledby="pl-agente-compare"><p class="lbl">AGENTE</p><h3 id="pl-agente-compare">Compare deployment options</h3><p>Keep supplier quotes separate from the cost of the whole rollout. Compare the same accepted work against today’s process, and record who owns each part.</p>${optionRows ? `<div class="pl-compare" tabindex="0" role="region" aria-label="Options and responsibilities"><table><thead><tr><th scope="col">Option</th><th scope="col">Quote</th><th scope="col">Setup and operation</th><th scope="col">Responsible</th><th scope="col">Dependencies and proof</th></tr></thead><tbody>${optionRows}</tbody></table></div>` : '<p class="rel-note">Add the relevant options below, including process improvements, purchase, rental or an operated service.</p>'}${tables || '<p class="rel-note">Add an economic scenario below to compare unit costs on a shared basis.</p>'}</section>`;
   }
   function plAgenteSteps() {
-    const steps = [['A','Align the goal','overview'],['G','Gather context','context'],['E','Equip the agent','options'],['N','Navigate in loops','pilot'],['T','Tie agents together','plan'],['E','Evaluate and evolve','pilot']];
-    return `<section class="panel"><h3>AGENTE</h3><p>Move from the task and evidence to a deployment decision.</p><ol class="pl-agente-steps">${steps.map(([letter, name, tab]) => `<li><a href="${plUrl(tab)}"><b aria-hidden="true">${letter}</b> ${name}</a></li>`).join('')}</ol></section>`;
+    const steps = [
+      ['agente-goal', 'Align the goal', 'overview'],
+      ['agente-context', 'Gather context', 'context'],
+      ['agente-tools', 'Equip the agent', 'options'],
+      ['agente-tests', 'Navigate in loops', 'pilot'],
+      ['agente-coordination', 'Tie agents together', 'plan'],
+      ['agente-outcomes', 'Evaluate and evolve', 'pilot'],
+    ];
+    const icons = $('wh-agente-icons')?.content;
+    const links = steps.map(([id, name, tab]) => {
+      const icon = icons?.querySelector(`[data-agente-step="${id}"]`)?.outerHTML ?? '';
+      return `<li><a href="${plUrl(tab)}">${icon}<span>${name}</span></a></li>`;
+    });
+    return `<section class="panel" aria-labelledby="pl-agente-heading">
+      <h3 id="pl-agente-heading">AGENTE</h3>
+      <p>Move from the task and evidence to a deployment decision. <a href="/deployments/#agente">Learn how AGENTE works</a>.</p>
+      <ol class="pl-agente-steps">${links.join('')}</ol>
+    </section>`;
   }
   function plContextHtml() {
     const ctx = PL.view.case.context || {};

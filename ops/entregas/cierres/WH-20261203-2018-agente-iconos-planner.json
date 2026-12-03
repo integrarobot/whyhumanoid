@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261203-2018-agente-iconos-planner",
+  "tarea": "Reutilizar los iconos de AGENTE de Deployments en el Planner y enlazar su explicación",
+  "origen": "Javier",
+  "fecha": "2026-12-03T20:18:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "El resumen de cada expediente muestra los mismos seis iconos y colores que la explicación de AGENTE en Deployments.",
+    "El enlace Learn how AGENTE works abre la explicación pública y las etapas conservan su navegación dentro del expediente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Explicación de AGENTE",
+      "url": "https://whyhumanoid.com/deployments/#agente"
+    },
+    {
+      "etiqueta": "PR 546",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/546"
+    }
+  ],
+  "despliegue": [
+    "PR 546 fusionada en el commit 336c8f4ec74fc2dfe6e1f7ef6e228654115fbb45.",
+    "Pruebas de GitHub Actions 47181365659 y publicación de Pages 47183143549 correctas."
+  ],
+  "verificaciones": [
+    "En producción, la plantilla contiene los seis SVG del código validado. La app sirve premium.js?v=83971a2ed687, con su SHA-256 comprobado, y la explicación de AGENTE y sus seis anclas son accesibles.",
+    "En navegador con expediente de prueba se verificaron los iconos, colores, enlaces, navegación entre etapas y diseño a 320, 390 y 1280 píxeles. La prueba general de la app de pago y los controles CSP pasaron."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Cierre de la entrega."
+}
