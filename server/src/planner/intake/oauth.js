@@ -53,7 +53,7 @@ export async function oauthAccount(request,db,config,account,now) {
 export function oauthRoutes({db,config,requireSession}) {
  const path=p=>new RegExp('^/v1/mcp-oauth/'+p+'$');
  const routes=[
- ['GET',/^\/\.well-known\/oauth-protected-resource(?:\/mcp(?:\/planner)?)?$/,async()=>{enabled(config);const u=oauthUrls(config);return json(200,{resource:u.resource,authorization_servers:[u.issuer],scopes_supported:SCOPES,bearer_methods_supported:['header'],resource_documentation:'https://whyhumanoid.com/agents/planner-intake.md'});}],
+ ['GET',/^\/\.well-known\/oauth-protected-resource(?:\/mcp(?:\/planner)?)?$/,async()=>{enabled(config);const u=oauthUrls(config);return json(200,{resource:u.resource,authorization_servers:[u.issuer],scopes_supported:SCOPES,bearer_methods_supported:['header'],resource_documentation:'https://whyhumanoid.com/agents/#planner'});}],
  ['GET',/^\/\.well-known\/oauth-authorization-server$/,async()=>{enabled(config);const u=oauthUrls(config);return json(200,{issuer:u.issuer,authorization_endpoint:new URL('/v1/mcp-oauth/authorize',u.app).href,token_endpoint:u.base+'/token',registration_endpoint:u.base+'/register',revocation_endpoint:u.base+'/revoke',response_types_supported:['code'],grant_types_supported:['authorization_code','refresh_token'],token_endpoint_auth_methods_supported:['none'],code_challenge_methods_supported:['S256'],scopes_supported:SCOPES,authorization_response_iss_parameter_supported:true});}],
  ['POST',path('register'),async(r,n)=>{
   enabled(config);await budget(db,r,'register',n,30);const b=await readJson(r,12000);
