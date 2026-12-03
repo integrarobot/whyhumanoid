@@ -127,7 +127,8 @@ async function research(ctx,j,p,assessment) {
   if(sources.length<2)throw Object.assign(new Error('research_insufficient_sources'),{problems:[{field:'research',problem:'insufficient_sources',web_candidates:sourceUrls(result).length,total_candidates:unique.length,retrieved:sources.length,failures}]});
   await alive(ctx.db,j,ctx.now);
   await ctx.db.batch(sources.map(s=>ctx.db.prepare(`INSERT OR REPLACE INTO report_automation_evidence(job_id,source_id,url,title,body,checked_at) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM report_automation_jobs WHERE ${leaseGuard})`).bind(j.id,s.source_id,s.url,s.title,s.body,s.checked_at,j.id,j.lease_token,ctx.now)));
-  return {...p,catalogue:outputs,research_note:responseText(result).slice(0,6000),sources:sources.map(({body,...s})=>s)};
+  const {validation_errors:resolvedResearchErrors,...cleanPayload}=p;
+  return {...cleanPayload,catalogue:outputs,research_note:responseText(result).slice(0,6000),sources:sources.map(({body,...s})=>s)};
 }
 export function checkGenerated(content,evidence) {
   if(new TextEncoder().encode(JSON.stringify(content)).length>65000)throw new Error('release_too_large');

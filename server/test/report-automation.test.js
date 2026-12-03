@@ -46,7 +46,7 @@ test('form → automatic assessment → accepted scope → signed paid event →
  await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const orderId=await pay(ctx,o);
  const research={...mockAnswer('Public research'),output:[{type:'message',content:[{type:'output_text',text:'Research',annotations:evidence.map(s=>({type:'url_citation',url:s.url,title:s.title}))}]}]};
  const provider=createScriptedProvider((input,call)=>call===1?research:call===2?mockAnswer(content):mockAnswer({pass:true,problems:[]}));
- const fetchResearch=async(url)=>url.startsWith('https://cloudflare-dns.com/')?Response.json({Answer:[{type:1,data:'93.184.216.34'}]}):new Response(body,{headers:{'content-type':'text/html'}});
+ const fetchResearch=async(url,init)=>{assert.equal(init.redirect,'manual','Pinned Worker runtime supports manual/follow, not redirect:error; all redirects remain explicit');return url.startsWith('https://cloudflare-dns.com/')?Response.json({Answer:[{type:1,data:'93.184.216.34'}]}):new Response(body,{headers:{'content-type':'text/html'}});};
  for(let i=0;i<5;i++)await process(ctx,provider,{fetchResearch});
  const row=await ctx.db.prepare('SELECT * FROM report_orders WHERE id=?').bind(orderId).first();assert.equal(row.status,'delivered');assert.equal(row.due_at,T0+86400);
  const release=await ctx.db.prepare('SELECT * FROM planner_releases WHERE order_id=?').bind(orderId).first();assert.equal(release.status,'issued');assert.match(release.authored_by,/^service:autonomous/);

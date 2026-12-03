@@ -35,7 +35,7 @@ export async function fetchEvidence(source,{fetchImpl=fetch,now}) {
   for(let hop=0;hop<3;hop++) {
     // Resolve only the public hostname. Fetch never follows redirects automatically, including DNS rebinding attempts
     // to literal/private targets. Workers' outbound networking additionally excludes private network destinations.
-    const dns=await fetchImpl(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(target.hostname)}&type=A`,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(6000),redirect:'error'});
+    const dns=await fetchImpl(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(target.hostname)}&type=A`,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(6000),redirect:'manual'});
     if(!dns.ok)throw new Error(`source_dns_${dns.status}`);
     const answers=(await dns.json()).Answer?.filter(a=>a.type===1)??[];
     if(!answers.length||answers.some(a=>!publicIp(a.data)))throw new Error('unsafe_source_dns');
