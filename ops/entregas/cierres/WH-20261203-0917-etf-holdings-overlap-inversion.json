@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261203-0917-etf-holdings-overlap-inversion",
+  "tarea": "Publicar ETF Holdings & Overlap en Investment: posiciones y solapamiento de KOID y BOTZ con el cierre común del 2026-12-02",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex, con los datos auditados por Codex",
+  "fecha": "2026-12-03T09:17:50+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; auditoría de datos, revisión y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "Sección pública /investment/#etf-comparator, «ETF Holdings & Overlap», con enlace en la navegación de la página, entre Investment theses y el Funding Tracker. Compara los dos ETF cotizados en EE. UU., KOID y BOTZ (sin clases UCITS), con el cierre común del 2026-12-02, verificado el 2026-12-03.",
+    "Datos data/investment/etf-overlap.json (esquema 1, puntos básicos enteros). Una posición es compartida solo si los dos fondos tienen la misma clase de acción, identificada por el FIGI exacto que OpenFIGI devuelve a partir del ISIN (KOID) o del SEDOL (BOTZ) del archivo oficial; nunca por nombre ni ticker. 130 posiciones de renta variable resueltas; 17 coincidencias exactas; solapamiento ponderado de 2140 pb (21,40 %), suma de los mínimos tal como se publican, sin reescalar. Las cinco mayores posiciones suman 13,60 % en KOID y 41,30 % en BOTZ.",
+    "Efectivo, divisas, cobros y pagos pendientes y futuros (37 pb en BOTZ) quedan fuera de la comparación; el total de efectivo y otros suma las filas publicadas tal como constan. Solo se publican extractos analíticos, nunca los archivos completos de los emisores.",
+    "Categorías en una única escala de 0 a 100 % del patrimonio, tablas desplazables accesibles con teclado y desglose de clasificación. Sección «ETF holdings» (#etf-holdings) en las 28 fichas de empresa existentes con peso en algún fondo, y un guion explicado donde el fondo no tenía posición.",
+    "Validador tools/etf-overlap.mjs --check en check-public y CI, vista tools/etf-overlap-view.mjs, estilos assets/etf-overlap.css, pruebas tools/test-etf-overlap.mjs y verificador de navegador tools/verify-etf-overlap.mjs.",
+    "Alcance: instantánea fechada, sin datos en vivo, sin recomendación ni comentarios de rentabilidad. Se conservan los lanzamientos, el comparador, el directorio de tesis y el filtro de ETF anterior. Solo GitHub Pages: sin Worker, suscripción, D1, libro maestro ni fuente de precios."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR478",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/478"
+    },
+    {
+      "etiqueta": "ETF Holdings & Overlap",
+      "url": "https://whyhumanoid.com/investment/#etf-comparator"
+    },
+    {
+      "etiqueta": "KOID, posiciones oficiales del 2026-12-02",
+      "url": "https://kraneshares.com/csv/12_02_2026_koid_holdings.csv"
+    },
+    {
+      "etiqueta": "BOTZ, posiciones oficiales del 2026-12-02",
+      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261202.csv"
+    }
+  ],
+  "despliegue": [
+    "PR478 head 90aa020d4ff4cc1f426b9ffcb6dfc64bfce78fcd, CI requerida 47063266711 correcta al primer intento; commit de fusión ebf4ce3bd39a20444a605d98350a0b392cb2786a; Pages 47064820435 correcto. Solo GitHub Pages: sin despliegue de Worker, migración ni importación."
+  ],
+  "verificaciones": [
+    "Pruebas locales en el head aceptado: test-etf-overlap 13/13 (anchos de barra iguales a pb/10.000 en los dos fondos y regiones accesibles), verify-etf-overlap 321/321 a 320, 390 y 1280 px, regresión de Investment (test-investment 14/14, test-fundamentals 11/11, test-humanoid-exposure 7/7, test-funding-tracker 23/23), test-coherence 10/10, test-seo-metadata 14/14, verify-humanoid-exposure 222/222, verify-funding-tracker 134/134, verify-site, verify-comparator, verify-pages, build-pages --check, build-site --check, check-public y check-csp (0 problemas).",
+    "Revisión independiente de Codex: JSON de publicación idéntico byte a byte al primer árbol revisado y cotejado campo a campo con la auditoría independiente; frente a los archivos oficiales completos del 2026-12-02 y el mapeo FIGI exacto coinciden las 17 posiciones compartidas, los dos pesos originales y cada mínimo, el solapamiento de 2140 pb, los 28 pares de fichas, las estadísticas, fuentes, pesos por categoría y las cinco mayores de cada fondo; 82/82 comprobaciones de navegador a 320, 390 y 1440 px, con y sin JavaScript; 13/13 pruebas del ETF y 55/55 de Investment.",
+    "Producción (Codex, 2026-12-03 09:16 Europe/Madrid): whyhumanoid.com sirve el JSON (SHA-256 cbe5b43cae8e7d7404d4919fa37350412d6327c97fc882a41f84046e55929a2a), el CSS (ff5c6e1bedc649ac6ce09c0743f07239abf23777fdbe8724cae049aebe9be7cc), la sección del comparador (ecd7ae489d20c1461d67ad477ec3e84197758c967b4ef6f120e501685449e057) y cuatro secciones de ficha muestreadas idénticos al árbol aprobado; Chromium público 82/82 con las 28 fichas, las 17 filas compartidas, todos los enlaces a fuentes, la escala común, el desplazamiento con teclado y el desglose de clasificación."
+  ],
+  "pendientes": [
+    "Ninguno."
+  ],
+  "siguiente_accion": "Renovar la instantánea solo con nuevos archivos oficiales fechados de ambos emisores y una nueva auditoría independiente; no hay actualización automática."
+}
