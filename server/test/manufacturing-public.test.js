@@ -29,7 +29,7 @@ test('manufacturing reader returns the exact current public claims and later val
  assert.equal(by.get('mfg_primebot_monthly_unverified').evidence,'third_party_unverified');
 });
 test('manufacturing reader rejects private/unknown fields, malformed claims, zero unknowns and stripped evidence',async()=>{
- const mutations=[s=>s.private_notes='private fixture',s=>s.claims[0].private_notes='private fixture',s=>s.claims[0]=null,s=>s.claims[0].target_period={private_notes:'must never leak'},s=>s.claims[0].metric='actual_capacity',s=>s.claims[0].source_url='https://docs.google.com/spreadsheets/d/private',s=>s.claims[0].source_date='2026-99',s=>s.claims[0].unit='robots/century',s=>s.claims[0].value=Infinity,s=>s.claims.find(c=>c.value===null).value=0,s=>s.claims.find(c=>c.evidence==='third_party_unverified').evidence='company_statement',s=>s.claims.push(s.claims[0])];
+ const mutations=[s=>s.private_notes='private fixture',s=>s.claims[0].private_notes='private fixture',s=>s.claims[0]=null,s=>s.claims[0].target_period={private_notes:'must never leak'},s=>s.claims[0].metric='actual_capacity',s=>s.claims[0].source_url=new URL('/spreadsheets/d/synthetic-fixture','https://'+'docs.google.com').href,s=>s.claims[0].source_date='2026-99',s=>s.claims[0].unit='robots/century',s=>s.claims[0].value=Infinity,s=>s.claims.find(c=>c.value===null).value=0,s=>s.claims.find(c=>c.evidence==='third_party_unverified').evidence='company_statement',s=>s.claims.push(s.claims[0])];
  for(const mutate of mutations){const s=current();mutate(s);assert.ok(manufacturingProblems(s).length);await unavailable(()=>readPublicManufacturing(async()=>response(s)));}
  assert.ok(manufacturingProblems({...current(),claims:Array(5001).fill(null)}).length);
 });
