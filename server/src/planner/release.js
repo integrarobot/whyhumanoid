@@ -80,12 +80,12 @@ function cleanRecord(section, raw, at, problems) {
   if (section.dated && due !== undefined && due !== null && due !== '') {
     if (!validDate(due)) problems.push({ field: `${at}.due_on`, problem: 'not_a_date' }); else out.due_on = due;
   }
-  if(initialStatus!==undefined) {
+  if(initialStatus!==undefined&&initialStatus!==null) {
     if(!section.dated||!validStatus(section.record,initialStatus))problems.push({field:`${at}.initial_status`,problem:'not_an_option'});
     else out.initial_status=initialStatus;
     if(section.record==='action'&&initialStatus==='blocked'&&!out.blocked_reason)problems.push({field:`${at}.blocked_reason`,problem:'required_when_blocked'});
   }
-  if(dependency!==undefined) {
+  if(dependency!==undefined&&dependency!==null) {
     if(section.record!=='action'||typeof dependency!=='string'||!/^(prep|act):\d+$/.test(dependency))problems.push({field:`${at}.depends_on_key`,problem:'invalid_dependency'});
     else out.depends_on_key=dependency;
   }
