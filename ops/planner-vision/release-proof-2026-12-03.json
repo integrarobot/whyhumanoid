@@ -1,0 +1,57 @@
+{
+  "source": "56c6bc8bffcb98758bb31b791de0c8c18f949949",
+  "main": "8fe22358bd395adb4c1f37bfea0b192d64cb1482",
+  "feature_pr": "https://github.com/integrarobot/whyhumanoid/pull/547",
+  "combined_ci": {
+    "id": 47187454085,
+    "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47187454085",
+    "head": "56c6bc8bffcb98758bb31b791de0c8c18f949949",
+    "conclusion": "success"
+  },
+  "server_tests": 527,
+  "planner_browser_checks": 917,
+  "vision_browser_checks": 23,
+  "environments": {
+    "test": {
+      "tested_version": "7ed64040-fea4-4222-aef9-210e86007894",
+      "final_observed_version": "06a67072-409d-41bd-b586-f3eaa2675cab",
+      "deployment": "9e514658-734e-4a03-8420-043a05cf5794",
+      "checks": 21,
+      "openai_tokens": 803,
+      "verified_at": "2026-12-03T19:52:24.452Z",
+      "schema_dry_apply_repeat": true,
+      "sources_removed_and_session_revoked": true,
+      "app_bytes_match": true,
+      "prices_unchanged": true
+    },
+    "production": {
+      "tested_version": "de69a3cf-229a-4dbf-aaa1-63dbc4d7616f",
+      "final_observed_version": "de69a3cf-229a-4dbf-aaa1-63dbc4d7616f",
+      "deployment": "8202e7f5-760a-49a2-b4ba-5d9d16477f60",
+      "checks": 21,
+      "openai_tokens": 830,
+      "verified_at": "2026-12-03T19:57:37.882Z",
+      "schema_dry_apply_repeat": true,
+      "sources_removed_and_session_revoked": true,
+      "app_bytes_match": true,
+      "prices_unchanged": true
+    }
+  },
+  "synthetic_only": true,
+  "industrial_accuracy_validated": false,
+  "physical_simulation_implemented": false,
+  "test_concurrent_release": {
+    "version": "06a67072-409d-41bd-b586-f3eaa2675cab",
+    "site_commit": "0f9c259868b608d93361cc4841dd4fe26cd0df70",
+    "reverified_at": "2026-12-03T20:00:54.666Z",
+    "checks": 21,
+    "openai_tokens": 721,
+    "preserved": true
+  },
+  "success": true,
+  "openai_model": "gpt-6.2-sol",
+  "openai_calls": 3,
+  "openai_tokens": 2354,
+  "csp_checks": 6,
+  "service_smoke_checks": 12
+}

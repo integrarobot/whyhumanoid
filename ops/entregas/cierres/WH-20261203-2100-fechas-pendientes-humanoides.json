@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261203-2100-fechas-pendientes-humanoides",
+  "tarea": "Investigar las 52 fechas de presentación pendientes y actualizar el gráfico con fuentes fiables",
+  "origen": "Javier, petición directa en el chat",
+  "fecha": "2026-12-03T21:00:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "18 fechas adicionales documentadas; 218 fechadas + 34 pendientes = 252 entradas del gráfico.",
+    "Maestro actualizado: 40 cambios netos de contenido; identidad Flourish 1 confirmada en la ficha 129, sin duplicados.",
+    "Fuentes y precisión conservadas; dos candidatas de Feather y Jingchu Elf retiradas por evidencia insuficiente.",
+    "Web, portada, API y MCP sincronizados tras una única importación real acotada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Gráfico publicado",
+      "url": "https://whyhumanoid.com/humanoids/#evolution"
+    },
+    {
+      "etiqueta": "Actualización",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/552"
+    }
+  ],
+  "despliegue": [
+    "PR552 fusionado en 779c0346473eeca9adb115b92e5143d29250b8ba; CI47188680817 y Pages47190679032 correctos.",
+    "Una importación real acotada47190756820, HTTP200: 21 fichas actualizadas; 277 Stocks intactos, cero altas y bajas.",
+    "Portada, Humanoids y JSON coinciden con la versión revisada; API y MCP sincronizados."
+  ],
+  "verificaciones": [
+    "42 celdas objetivo releídas: 40 cambios netos; cero cambios de formato y validación.",
+    "43 pruebas de evolución, coherencia, marco, publicación y CSP; 68 editoriales; compilaciones y guardias públicas correctas.",
+    "API y MCP: 253 fichas y 8.096 valores públicos contrastados; fechas y fuentes coincidentes, salvo variación automática de valoración. Navegador real a1280 y320 píxeles y sin JavaScript: reproducción, tabla y cifras correctas."
+  ],
+  "pendientes": [
+    "34 entradas carecen de fecha confirmada; PokeBot sigue excluido por clasificación previa."
+  ],
+  "siguiente_accion": "Codex incorporará años adicionales únicamente con evidencia suficiente del modelo o versión exactos."
+}

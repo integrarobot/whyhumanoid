@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261203-2103-agente-informe-guia-planner",
+  "tarea": "Mostrar AGENTE en el informe de integración y explicar el funcionamiento y el valor del Deployment Planner",
+  "origen": "Javier",
+  "fecha": "2026-12-03T21:03:17+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "La ficha de integración, la app y los PDF nuevos muestran los seis iconos de AGENTE de Deployments y el enlace directo a la explicación del método.",
+    "La guía pública del Planner explica su utilidad para responsables de despliegue e integradores, el trabajo por etapas, el coste por tarea aceptada, el piloto, el uso de fotos y vídeos y las formas de acceso. Incluye un ejemplo de paletizado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Guía del Deployment Planner",
+      "url": "https://whyhumanoid.com/deployment-planner/"
+    },
+    {
+      "etiqueta": "Custom Report de integración",
+      "url": "https://whyhumanoid.com/subscribe/#report-humanoid-adoption-assessment"
+    },
+    {
+      "etiqueta": "Explicación de AGENTE",
+      "url": "https://whyhumanoid.com/deployments/#agente"
+    },
+    {
+      "etiqueta": "Revisión de la implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/551"
+    }
+  ],
+  "despliegue": [
+    "CI 47189135488 y Pages 47191219057 correctos. Commit de producción 648e50fd41a651058d4158481f4fdcdf3ede01ad.",
+    "Worker TEST 06a67072-409d-41bd-b586-f3eaa2675cab. Worker producción 4d4bf467-9070-41a9-809d-22730ef892da activo al 100%, despliegue 1b7642c0-4621-421e-a4b2-e00957469c2c. Se conservaron los 38 parámetros y accesos de producción."
+  ],
+  "verificaciones": [
+    "La guía, la ficha, los iconos y los archivos versionados se cotejaron en whyhumanoid.com. Las respuestas de precios y servicios coinciden con las anteriores y las evidencias visuales siguen activas.",
+    "527 pruebas de servidor y 76 comprobaciones de navegador a tres anchos. Se verificaron el enlace clicable y la maquetación de los PDF de muestra para dirección, personal técnico y audiencia mixta."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Cierre de la entrega."
+}

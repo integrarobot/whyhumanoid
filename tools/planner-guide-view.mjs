@@ -1,4 +1,6 @@
 import { renderAgenteOverview } from './agente-view.mjs';
+import { renderPalletisingDemo } from './planner-demo-view.mjs';
+import { DEMO_PDF_PATH } from './planner-demo.mjs';
 
 const plannerSteps = {
   'agente-goal': 'Record how the task is done today, how much work is needed and what counts as an accepted result.',
@@ -9,13 +11,13 @@ const plannerSteps = {
   'agente-outcomes': 'Compare accepted output and full cost with the current process. Record whether to proceed, revise the plan or stop, and what the next test needs to establish.',
 };
 
-export function renderPlannerGuide({ price, beforePayment }) {
+export function renderPlannerGuide({ price, beforePayment, pdfVersion }) {
   return `<article class="entity planner-guide">
 <header class="planner-hero">
 <h1>Deployment Planner</h1>
 <p class="lede">Decide what to automate, what it will take to deploy and what the first pilot must prove.</p>
 <p>A private workspace for anyone leading a robot deployment, from the operator or site team to an integrator running a client project. Start with one task and take it through to a plan with costs, owners and acceptance criteria.</p>
-<p class="planner-actions"><a class="planner-primary" href="/app/#planner">Start a case for free</a><a href="#planner-example">See a worked example</a></p>
+<p class="planner-actions"><a class="planner-primary" href="/app/#planner">Start a case for free</a><a href="#planner-example">Try the palletising demo</a><a href="${DEMO_PDF_PATH}?v=${pdfVersion}">Sample Custom Report (PDF)</a></p>
 </header>
 <section id="planner-value">
 <h2>What you can decide with the Planner</h2>
@@ -25,20 +27,11 @@ export function renderPlannerGuide({ price, beforePayment }) {
 <div><h3>Who needs to do what?</h3><p>Turn preparation into actions with owners and dates. Agree on the results and stop conditions before the pilot, then record what it actually showed.</p></div>
 </div>
 </section>
+${renderPalletisingDemo(pdfVersion)}
 <section id="planner-method">
 <h2>How AGENTE guides your project</h2>
 <p>Start with context, tasks and requirements. The same case holds the options and costs you compare, the work you assign and the results you review.</p>
 ${renderAgenteOverview(plannerSteps)}
-</section>
-<section id="planner-example">
-<h2>Worked example: moving cartons to a pallet</h2>
-<p>A packing team wants to keep up when carton sizes change. Its case records the current rate of correctly stacked cartons, the variation in size and weight, and who clears jams. A short video of a typical cycle and a changeover helps the team spot where the process breaks down.</p>
-<div class="scroll"><table class="planner-example"><thead><tr><th scope="col">Option</th><th scope="col">What you would compare</th></tr></thead><tbody>
-<tr><th scope="row">Improve the current workflow</th><td>Can a change in carton staging or layout improve throughput? Record the cost of the change and use it as an alternative to automation.</td></tr>
-<tr><th scope="row">Buy a palletising cell</th><td>Include tooling, guarding, installation, changeover time, operator training and ongoing maintenance in the cost.</td></tr>
-<tr><th scope="row">Use a managed service</th><td>Check the monthly fee, the included hours and support, and who pays for site changes, downtime or work outside the agreement.</td></tr>
-</tbody></table></div>
-<p class="planner-example-result"><b>What the case gives you.</b> A pilot plan that measures accepted cartons across the normal size range. It names who checks site readiness, who records interventions and when the team reviews results against the current process. The comparison uses your figures and shows where evidence is still missing.</p>
 </section>
 <section id="planner-access">
 <h2>Start free and open the plan when you need it</h2>

@@ -139,6 +139,12 @@ Read the complete public snapshot at \`${api}/v1/atlases/other-robots\`, or call
 
 The full atlas is returned without pagination or search filters. Check model versions, dated case status, control modes, sources and limitations. A case without a linked reviewed model stays family-only; its description can still name an unprofiled model. conceptual workflows are not deployments. Invalid or unavailable source content returns \`atlas_unavailable\` (HTTP 503 or MCP tool error). These data need no key; an invalid, expired or revoked credential is refused. Reconnect MCP clients to refresh the tool schema when adding this atlas.
 
+## Reviewed software and model profiles
+
+Read the same profiles as the Software pages at \`${api}/v1/atlases/software\`, or MCP \`get_atlas\` with \`{"name":"software","profile":"helix-02"}\`. Omit \`profile\` for all reviewed profiles. Other pilot IDs: \`openvla\` and \`v-jepa-2\`. HTTP accepts the optional exact \`?profile=\` parameter; an unknown valid ID returns an empty profiles list. CLI: \`node whyhumanoid.mjs atlas software --profile openvla\`.
+
+Each profile keeps version scope, requirements, access, licence scope, attributed facts, robot relationships, source locators and review date. The result includes \`snapshot\`, \`total\` (all reviewed profiles) and \`profiles\`. A model family is not a tested robot configuration; demonstrations are not industrial reliability. V-JEPA 2 robot evidence belongs to its action-conditioned 2-AC variant. The legacy Software rows remain the basic directory. Invalid or unavailable profile data returns \`atlas_unavailable\`. Refresh tools/list or reconnect a client that cached the older schema.
+
 ## Manufacturing capacity and production
 
 Read the same public source as the company profiles at \`${api}/v1/atlases/manufacturing\`, or MCP \`get_atlas\` with \`{"name":"manufacturing"}\`. The snapshot has \`version\`, \`exported_at\` and \`claims\`. It is returned in full without query filters or pagination; use \`company_id\` and \`company_path\` for exact company matching. CLI: \`node whyhumanoid.mjs atlas manufacturing\`.
