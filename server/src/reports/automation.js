@@ -121,10 +121,10 @@ async function research(ctx,j,p,assessment) {
   const result=await modelCall(ctx,j,'Research public robotics evidence. '+researchBrief(assessment),{country:assessment.country,sector:assessment.sector,task_tags:assessment.task_tags},{web:true,json:false,max:8000});
   const candidates=[...sourceUrls(result),...[...registry.refs.values()].flatMap(r=>(r.sources??[r.url]).map(url=>({url,title:r.title})))];
   const unique=[...new Map(candidates.map(s=>[s.url,s])).values()].slice(0,24);
-  const sources=[];
+  const sources=[],failures=[];
   // Bounded parallel network reads; failed/blocked pages never count as verified evidence.
-  for(let i=0;i<unique.length&&sources.length<12;i+=4){const batch=await Promise.allSettled(unique.slice(i,i+4).map(s=>fetchEvidence(s,{fetchImpl:ctx.fetchResearch??fetch,now:ctx.now})));for(const r of batch)if(r.status==='fulfilled')sources.push({...r.value,source_id:`S${sources.length+1}`});}
-  if(sources.length<2)throw new Error('research_insufficient_sources');
+  for(let i=0;i<unique.length&&sources.length<12;i+=4){const batch=await Promise.allSettled(unique.slice(i,i+4).map(s=>fetchEvidence(s,{fetchImpl:ctx.fetchResearch??fetch,now:ctx.now})));for(const r of batch)if(r.status==='fulfilled')sources.push({...r.value,source_id:`S${sources.length+1}`});else failures.push(String(r.reason?.message??'source_failed').slice(0,100));}
+  if(sources.length<2)throw Object.assign(new Error('research_insufficient_sources'),{problems:[{field:'research',problem:'insufficient_sources',web_candidates:sourceUrls(result).length,total_candidates:unique.length,retrieved:sources.length,failures}]});
   await alive(ctx.db,j,ctx.now);
   await ctx.db.batch(sources.map(s=>ctx.db.prepare(`INSERT OR REPLACE INTO report_automation_evidence(job_id,source_id,url,title,body,checked_at) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM report_automation_jobs WHERE ${leaseGuard})`).bind(j.id,s.source_id,s.url,s.title,s.body,s.checked_at,j.id,j.lease_token,ctx.now)));
   return {...p,catalogue:outputs,research_note:responseText(result).slice(0,6000),sources:sources.map(({body,...s})=>s)};
@@ -234,7 +234,7 @@ export async function runReportAutomation(ctx) {
       (ctx.log??console).warn('report_automation_retry',{job_id:j.id,kind:j.kind,stage:row.stage,error:code});
       // A paid job is never silently discarded or relabelled human review. Persistent failure remains visible;
       // bounded backoff retries outages without resetting paid model work or moving the delivery deadline.
-      await checkpoint(db,j,row.stage,parse(row.payload_json),now,{error:code,delay:Math.min(21600,60*2**Math.min(row.attempts,8))});
+      await checkpoint(db,j,row.stage,{...parse(row.payload_json),...(e.problems?{validation_errors:e.problems}:{})},now,{error:code,delay:Math.min(21600,60*2**Math.min(row.attempts,8))});
     }
   }
   return {enabled:true,processed:advanced,considered:due.length};

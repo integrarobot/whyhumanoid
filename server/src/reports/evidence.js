@@ -36,12 +36,12 @@ export async function fetchEvidence(source,{fetchImpl=fetch,now}) {
     // Resolve only the public hostname. Fetch never follows redirects automatically, including DNS rebinding attempts
     // to literal/private targets. Workers' outbound networking additionally excludes private network destinations.
     const dns=await fetchImpl(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(target.hostname)}&type=A`,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(6000),redirect:'error'});
-    if(!dns.ok)throw new Error('source_dns');
+    if(!dns.ok)throw new Error(`source_dns_${dns.status}`);
     const answers=(await dns.json()).Answer?.filter(a=>a.type===1)??[];
     if(!answers.length||answers.some(a=>!publicIp(a.data)))throw new Error('unsafe_source_dns');
     const response=await fetchImpl(target.href,{headers:{accept:'text/html,text/plain','user-agent':'WhyHumanoidResearch/1.0'},redirect:'manual',signal:AbortSignal.timeout(10000)});
     if(response.status>=300&&response.status<400){const next=new URL(response.headers.get('location')??'',target);if(!safePublicUrl(next.href)||next.hostname.replace(/^www\./,'')!==initial.hostname.replace(/^www\./,''))throw new Error('source_redirect');target=next;continue;}
-    if(!response.ok||!/text\/(html|plain)/i.test(response.headers.get('content-type')??''))throw new Error('source_unavailable');
+    if(!response.ok||!/text\/(html|plain)/i.test(response.headers.get('content-type')??''))throw new Error(`source_unavailable_${response.status}`);
     const html=await bounded(response,250000);
     const body=html.replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim().slice(0,10000);
     if(body.length<100)throw new Error('source_empty');
