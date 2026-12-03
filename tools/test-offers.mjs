@@ -449,8 +449,12 @@ test('historical offer releases reconcile to their receipted native readbacks', 
 test('the current snapshot matches the verified Motion1 addition and preserves all earlier offers', async () => {
   const { createHash } = await import('node:crypto');
   const dir = 'ops/commercial-offers/2026-12-03-motion1';
-  const receipt = JSON.parse(read(`${dir}/master-readback-receipt.json`));
-  const raw = read(`${dir}/master-readback.json`);
+  const first = JSON.parse(read(`${dir}/master-readback-receipt.json`));
+  const initialRaw = read(`${dir}/master-readback.json`);
+  assert.equal(createHash('sha256').update(initialRaw).digest('hex'), first.values_sha256);
+  const initial = JSON.parse(initialRaw);
+  const receipt = JSON.parse(read(`${dir}/publication-receipt.json`));
+  const raw = read(`${dir}/publication-readback.json`);
   assert.equal(createHash('sha256').update(raw).digest('hex'), receipt.values_sha256);
   const delta = JSON.parse(raw);
   const prior = JSON.parse(read(`${BATCH4}/publication-master-batch.json`));
@@ -464,6 +468,12 @@ test('the current snapshot matches the verified Motion1 addition and preserves a
   assert.deepEqual(current.counts, { offers: 40, charges: 55, responsibilities: 349, evidence: 479 });
   const match = getOffer(offerIndex(current), 'off_motion1_managed_humanoid_raas');
   assert.equal(match.offer.modality, 'raas');
+  assert.equal(match.offer.first_published_at, receipt.first_published_at);
+  assert.equal(match.offer.review_state, 'published');
+  const [header, valuesBefore] = initial['Commercial Offers'];
+  const valuesAfter = delta['Commercial Offers'][1];
+  assert.deepEqual(header.filter((_, ix) => valuesBefore[ix] !== valuesAfter[ix]), ['first_published_at', 'review_state']);
+  for (const [tab, rows] of Object.entries(initial)) if (tab !== 'Commercial Offers') assert.deepEqual(delta[tab], rows);
 });
 
 test('pages: static content without JavaScript, every source linked, no synthetic text in the build', () => {
