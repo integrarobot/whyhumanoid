@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { importInMemory } from './export-database.mjs';
 import { queryDatasetRows } from '../server/src/datasets.js';
 import { PUBLIC_FIELDS } from '../server/src/access/fields.js';
+import { publicText } from '../server/src/public/text.js';
 
 const root = new URL('../', import.meta.url);
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
@@ -91,7 +92,8 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(fileURLToPath
   if (JSON.stringify(meta.public_fields) !== JSON.stringify(pub)) pre.problems.push('index public_fields differ from server/src/access/fields.js');
   const header = values[SHEET][0].map(norm);
   const cols = header.map((h, j) => [h, j]).filter(([h]) => pub.includes(h));
-  const publicSheet = { [SHEET]: values[SHEET].map((r) => cols.map(([, j]) => r[j])) };
+  // Compare the public projection after its reviewed text rules, while the full audit above uses the original cells.
+  const publicSheet = { [SHEET]: [cols.map(([h]) => h), ...values[SHEET].slice(1).map((r) => cols.map(([, j]) => publicText(r[j])))] };
   const publicServed = preview.map((r) => Object.fromEntries([['_row', r._row], ...pub.map((f) => [f, r[f]])]));
   const audit = auditDeployments(publicSheet, publicServed, { tabs: [{ ...meta, fields: cols.map(([h]) => h), entries_total: preview.length, source_rows_total: preview.length }] });
   pre.problems.push(...audit.problems);

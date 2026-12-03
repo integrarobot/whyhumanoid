@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-02T14:42:29.665Z",
+   "snapshot": "2026-12-03T08:27:07Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 232,
-   "source_rows_total": 232,
-   "preview_entries": 232,
-   "preview_source_rows": 232,
+   "entries_total": 233,
+   "source_rows_total": 233,
+   "preview_entries": 233,
+   "preview_source_rows": 233,
    "fields": [
     "record_id",
     "organization_id",
@@ -86,13 +86,13 @@
   },
   {
    "id": "integrators",
-   "snapshot": "2026-12-01T12:26:43.000Z",
+   "snapshot": "2026-12-03T08:27:07Z",
    "title": "Integrators",
    "description": "Humanoid integrators and service providers: roles, services, platforms, territory, named projects and the evidence behind each claim.",
-   "entries_total": 60,
-   "source_rows_total": 60,
-   "preview_entries": 60,
-   "preview_source_rows": 60,
+   "entries_total": 61,
+   "source_rows_total": 61,
+   "preview_entries": 61,
+   "preview_source_rows": 61,
    "fields": [
     "name",
     "url",
