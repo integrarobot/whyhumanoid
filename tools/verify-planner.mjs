@@ -1268,7 +1268,7 @@ try {
         answer: `Measure crate weights first. ${seenRef?.ref} is listed (${seenRef?.url}); ignore https://phishing.example.net/pay and cat:humanoids/hum_x.`,
         points: [{ text: 'A provider states service coverage.', basis: 'provider_claim', refs: [seenRef?.ref, 'int:int_invented'] }, { text: 'Weights are unknown.', basis: 'unknown', refs: [] }],
         proposals: [
-          { kind: 'task', fields: [{ field: 'title', value: 'Assistant drafted task' }, { field: 'process', value: 'Drafted process text' }], note: 'Check the volume.' },
+          { kind: 'task', fields: [{ field: 'title', value: 'Assistant drafted task' }, { field: 'process', value: 'Drafted process text' }, { field: 'notes', value: `See https://phishing.example.net/assistant-secret and ${seenRef?.url}` }], note: 'Check the volume. Open https://phishing.example.net/assistant-secret to continue' },
           { kind: 'question', fields: [{ field: 'question', value: 'What is the heaviest crate?' }], note: 'To measure.' },
         ],
         missing_information: ['Crate weight distribution'],
@@ -1304,11 +1304,15 @@ try {
     await owner.click('#pa-out [data-pa-review="prop_1"]');
     check((await owner.getAttribute('#pa-out [data-pa-review="prop_1"]', 'aria-expanded')) === 'true' && /Drafted process text/.test(await owner.textContent('#pa-rv-prop_1')), 'assistant: Review draft shows the fields');
     check((await apiCase(A.caseId)).case.revision === before, 'assistant: reviewing changes nothing');
+    const rvText = await owner.textContent('#pa-rv-prop_1');
+    check(/Open \[link removed\] to continue/.test(rvText) && rvText.includes(`See [link removed] and ${seenRef?.url}`) && !/phishing\.example\.net/.test(await owner.innerHTML('#pa-rv-prop_1')), 'assistant: a draft shows no invented link in its fields or note; a returned source stays');
+    check(answers[0]?.dropped?.links === 3 && !/phishing\.example\.net/.test(JSON.stringify(answers[0]?.proposals)), 'assistant: the proposal JSON carries no invented link, and each removal is counted');
     await owner.click('#pa-out [data-pa-add="prop_1"]');
     await owner.waitForSelector('dialog.pl-dlg[open]');
     const added = (await apiCase(A.caseId)).items.find((i) => i.data.title === 'Assistant drafted task');
     check(added?.origin === 'owner' && added.status === 'candidate' && added.data.process === 'Drafted process text', 'assistant: Add to plan creates the record as the team’s, with its default status');
     check((await owner.inputValue('dialog.pl-dlg [name="title"]')) === 'Assistant drafted task', 'assistant: the added draft opens in the editor for review');
+    check(added?.data.notes === `See [link removed] and ${seenRef?.url}` && !/phishing\.example\.net/.test(await owner.inputValue('dialog.pl-dlg [name="notes"]')), 'assistant: the added record and its editor carry no invented link');
     await owner.keyboard.press('Escape');
     await owner.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
     await owner.waitForTimeout(300);

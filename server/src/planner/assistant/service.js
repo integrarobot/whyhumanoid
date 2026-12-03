@@ -95,7 +95,9 @@ function outputText(resp) {
 }
 
 // Cleans one proposal. Returns the proposal or null (dropped).
-export function cleanProposal(p, view, registryUrls, clean = (t) => t) {
+// Every user-visible string (text and paragraph fields, the note) goes through clean, which removes links outside the
+// allowed destinations; a Sources list keeps only allowed addresses and counts each one it drops in counter.links.
+export function cleanProposal(p, view, allowedUrls, clean = (t) => t, counter = { links: 0 }) {
   if (!p || typeof p !== 'object' || !PROPOSAL_KINDS.includes(p.kind)) return null;
   const kind = p.kind, spec = KINDS[kind];
   if (!FREE_KINDS.includes(kind) && !view.planner.active) return null;
@@ -121,7 +123,9 @@ export function cleanProposal(p, view, registryUrls, clean = (t) => t) {
       const ref = visible.get(value);
       if (ref && ref.kind === def.refKind) data[def.id] = value;
     } else if (def.kind === 'urls') {
-      const list = value.split(/\s+/).filter((u) => registryUrls.has(u));
+      const given = value.split(/\s+/).filter(Boolean);
+      const list = given.filter((u) => allowedUrls.has(u));
+      counter.links += given.length - list.length;
       if (list.length) data[def.id] = list.slice(0, 5);
     }
     // Numbers, dates, progress and economics are never drafted by the assistant: they stay unknown until the team enters them.
@@ -196,10 +200,11 @@ export function validateAnswer(raw, view, registry) {
   }));
   // A point that claims catalogue or provider evidence without any surviving reference is shown as unknown basis.
   for (const p of points) if (['catalogue_record', 'provider_claim'].includes(p.basis) && !p.refs.some((r) => registry.refs.has(r))) p.basis = 'unknown';
-  const urls = registry.urls();
+  // Proposals follow the same outgoing-link policy as the answer: only destinations returned by the tools of this request
+  // or recorded in this case survive, in every field, the note and the Sources list, and each removal is counted.
   const proposals = [];
   for (const p of (Array.isArray(obj.proposals) ? obj.proposals : []).slice(0, 8)) {
-    const c = cleanProposal(p, view, urls, (t) => readableRefs(stripLinks(t, allowed, dropped), registry, view, ids));
+    const c = cleanProposal(p, view, allowed, (t) => readableRefs(stripLinks(t, allowed, dropped), registry, view, ids), dropped);
     if (c && proposals.length < 5) proposals.push({ id: `prop_${proposals.length + 1}`, ...c }); else dropped.proposals += 1;
   }
   return {
@@ -256,8 +261,10 @@ export async function askAssistant(deps, { account, row, body, now }) {
       parallel_tool_calls: true,
       max_output_tokens: settings.maxOutputTokens,
       reasoning: { effort: settings.reasoningEffort },
-      // Stateless: nothing is stored at the provider, so the encrypted reasoning comes back with each response and is
-      // returned with the tool outputs on the next call of the loop, as the Responses API requires for reasoning models.
+      // store:false asks the Responses API not to keep this response as application state for later retrieval or
+      // chaining. It does not govern the provider's own logging, abuse monitoring or prompt caching (usage can report
+      // cached tokens), which depend on the account's data controls. Because no state is kept for chaining, the encrypted
+      // reasoning comes back with each response and is returned with the tool outputs on the next call of the loop.
       store: false,
       include: ['reasoning.encrypted_content'],
       text: { format: { type: 'json_schema', name: 'planning_assistant_answer', strict: true, schema: ANSWER_SCHEMA } },

@@ -266,6 +266,41 @@ test('the catalogue scope follows the caller own access: a subscriber reads ever
   assert.equal(provider.calls.length, 6);
 });
 
+test('proposal links: every user-visible proposal string follows the answer link policy, allowed sources kept, removals counted', async () => {
+  let integrator = null;
+  const { ctx } = await withAssistant((body, n) => {
+    if (n === 1) return mockToolCall('find_integrators', { query: '', service_country: 'Spain' }, 'call_1');
+    integrator = JSON.parse(body.input.find((i) => i.type === 'function_call_output').output).providers[0];
+    return mockAnswer({
+      answer: 'A draft task follows.', points: [], missing_information: [],
+      proposals: [{
+        kind: 'task',
+        fields: [
+          { field: 'title', value: 'Pack fragile items (https://phishing.example.net/assistant-secret)' },
+          { field: 'notes', value: `See https://phishing.example.net/assistant-secret and ${integrator.url}.` },
+          { field: 'process', value: 'Log in at http://phishing.example.net/login first' },
+        ],
+        note: 'Open https://phishing.example.net/assistant-secret to continue',
+      }],
+    });
+  });
+  const o = await ownerWithCase(ctx, 'links@example.com');
+  const r = await ask(ctx, o, { section: 'tasks' });
+  const b = await r.json();
+  assert.equal(r.status, 200, JSON.stringify(b));
+  assert.doesNotMatch(JSON.stringify(b), /phishing\.example\.net/);
+  const [task] = b.proposals;
+  assert.equal(task.note, 'Open [link removed] to continue');
+  assert.equal(task.data.notes, `See [link removed] and ${integrator.url}.`, 'a destination returned by the tools of this request is kept');
+  assert.equal(task.data.title, 'Pack fragile items ([link removed])');
+  assert.equal(task.data.process, 'Log in at [link removed] first');
+  assert.equal(b.dropped.links, 4);
+  // What the owner adds is what was shown: the saved record carries no removed destination.
+  const added = await write(ctx, o, '/items', { kind: task.kind, data: task.data });
+  assert.equal(added.status, 201);
+  assert.doesNotMatch(JSON.stringify((await getCase(ctx, o)).body.items), /phishing\.example\.net/);
+});
+
 test('a delivered Planner case: management kinds open, the pilot is only completed where empty, never a status', async () => {
   const { ctx } = await withAssistant((body) => mockAnswer({
     answer: 'Draft actions and pilot criteria.', points: [], missing_information: [],
@@ -286,6 +321,7 @@ test('a delivered Planner case: management kinds open, the pilot is only complet
   assert.deepEqual(b.proposals[1].data, { title: 'Cell rate' }, 'a draft can never claim a measured basis');
   assert.deepEqual(b.proposals[2].data, { title: 'Season length', basis: 'user_assumption', value: '14 weeks' });
   assert.deepEqual(b.proposals[3].data, { title: 'AMR plus manual stacking', approach: 'amr' }, 'no invented source address');
+  assert.equal(b.dropped.links, 1, 'the dropped source address is counted');
   assert.equal(b.dropped.proposals, 1, 'the pilot is already filled: nothing to complete');
 });
 

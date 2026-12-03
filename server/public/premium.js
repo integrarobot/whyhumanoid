@@ -2333,7 +2333,7 @@
       thread.push({ role: 'user', text: (body.question || PA_CHIP_TEXT[chip]).slice(0, 4000) }, { role: 'assistant', text: String(data.answer).slice(0, 4000) });
       while (thread.length > 6 || thread.reduce((s, t) => s + t.text.length, 0) > 16000) thread.shift();
       PA.threads.set(paKey(caseId), thread);
-      PA.answers.set(paKey(caseId), { ...data, base: data.case_revision, added: new Set() });
+      PA.answers.set(paKey(caseId), paSafeLinks({ ...data, base: data.case_revision, added: new Set() }));
       if (PA.status?.usage) PA.status.usage.requests.used += data.usage?.provider_calls || 1;
       if (q.value.trim() === question) q.value = '';
       paSync(); paState(); paDraw();
@@ -2360,6 +2360,18 @@
     const t = (a.citations || []).find((c) => c.ref === id)?.title || (a.case_refs || []).find((c) => c.id === id)?.title || ((it) => (it ? plTitle(it) : ''))((PL.view?.items || []).find((i) => i.id === id));
     return t ? `“${t}”${tail}` : tail;
   }).replace(/\(\s*\)|\[\s*\]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/ +([.,;:])/g, '$1').trim();
+  // Safety net (the server already does this): outside the answer's own sources and the sources recorded in this case,
+  // a link in the answer or in a proposal (any field, the note, a Sources list) is removed before it is shown or added.
+  const PA_URL_RE = /\bhttps?:\/\/[^\s<>"'`)\]]+/gi;
+  function paSafeLinks(a) {
+    const ok = new Set([...(a.citations || []).map((c) => c.url), ...(PL.view?.items || []).flatMap((i) => (Array.isArray(i.data?.source_urls) ? i.data.source_urls : []))].filter(Boolean));
+    const strip = (t) => String(t).replace(PA_URL_RE, (u) => (ok.has(u.replace(/[.,;:!?]+$/, '')) ? u : '[link removed]'));
+    a.answer = strip(a.answer ?? '');
+    a.points = (a.points || []).map((p) => ({ ...p, text: strip(p.text ?? '') }));
+    a.missing_information = (a.missing_information || []).map(strip);
+    a.proposals = (a.proposals || []).map((p) => ({ ...p, note: p.note ? strip(p.note) : p.note, data: Object.fromEntries(Object.entries(p.data || {}).map(([k, v]) => [k, typeof v === 'string' ? strip(v) : Array.isArray(v) && k === 'source_urls' ? v.filter((u) => ok.has(u)) : v]).filter(([k, v]) => !(k === 'source_urls' && Array.isArray(v) && !v.length))) }));
+    return a;
+  }
   function paDraw() {
     const out = PA.node?.querySelector('#pa-out');
     if (!out) return;
