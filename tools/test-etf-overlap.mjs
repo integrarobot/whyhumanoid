@@ -639,10 +639,10 @@ test('four funds: the build with a listed snapshot (fixture, in memory) switches
 // and both choices blank; dated cuts and exact-date groups keep their published heading.
 test('the main Investment comparator: titled "Compare Robotics ETFs", selector blank; dated pages keep their heading', () => {
   const inv = read('investment/index.html');
-  const heads = [...inv.matchAll(/<h3 id="etf-overlap">([^<]*)<\/h3>/g)].map((m) => m[1]);
+  const heads = [...inv.matchAll(/<h3 id="etf-overlap" class="etf-title">([^<]*)<\/h3>/g)].map((m) => m[1]);
   assert.deepEqual(heads, ['Compare Robotics ETFs'], 'one comparator heading, renamed');
   assert.doesNotMatch(inv, /Weighted overlap of two funds/);
-  const after = inv.slice(inv.indexOf('<h3 id="etf-overlap">'));
+  const after = inv.slice(inv.indexOf('<h3 id="etf-overlap" class="etf-title">'));
   const sel = after.indexOf('<div class="etf-sel" id="etf-selector" data-etf-selector>');
   assert.ok(sel > 0 && !after.slice(0, sel).includes('<h3', 4), 'the selector sits under the new heading, before the next heading');
   for (const n of ['a', 'b']) {
@@ -654,5 +654,25 @@ test('the main Investment comparator: titled "Compare Robotics ETFs", selector b
   assert.match(inv, /<p class="etf-sel-status" role="status" aria-atomic="true">Choose two different funds to compare them\.<\/p>/);
   const dated = ['investment/etf-overlap/four-funds/', 'investment/etf-overlap/groups/'].flatMap((d) => readdirSync(new URL(d, root), { recursive: true }).filter((f) => String(f).endsWith('index.html')).map((f) => `${d}${f}`));
   assert.ok(dated.length >= 2, 'dated cut and group pages exist');
-  for (const p of dated) assert.match(read(p), /<h3 id="etf-overlap">Weighted overlap of two funds<\/h3>/, p);
+  for (const p of dated) {
+    assert.match(read(p), /<h3 id="etf-overlap">Weighted overlap of two funds<\/h3>/, p);
+    assert.doesNotMatch(read(p), /etf-title/, `${p}: no prominent title class`);
+  }
+});
+
+// Javier, 3 Dec 2026: the main title is a prominent golden yellow, scoped to its class; the amber tokens stay as they are.
+test('the prominent Investment title: one scoped golden-yellow rule in the site serif, amber tokens unchanged', () => {
+  const css = read('assets/etf-selector.css');
+  const rules = [...css.matchAll(/([^{}]*etf-title[^{}]*)\{([^}]*)\}/g)];
+  assert.equal(rules.length, 1, 'one rule');
+  assert.equal(rules[0][1].trim().split('\n').pop().trim(), '.etf h3.etf-title');
+  const d = rules[0][2];
+  assert.match(d, /--etf-title-yellow:#FFD45C;/);
+  assert.match(d, /color:var\(--etf-title-yellow\)/);
+  assert.match(d, /font-family:var\(--f-serif\)/);
+  assert.match(d, /font-size:clamp\(28px,4\.2vw,38px\)/);
+  assert.match(d, /text-transform:none/);
+  assert.match(d, /letter-spacing:0;/);
+  assert.match(d, /scroll-margin-top:100px/);
+  assert.match(read('assets/pages.css'), /--amber:#F0A23B;/, 'the amber token is unchanged');
 });
