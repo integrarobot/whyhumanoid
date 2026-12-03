@@ -29,7 +29,7 @@ import { applyBrand } from './brand-view.mjs';
 import { jsonLdScript, websiteNode } from './structured-data.mjs';
 import { applySocialImage } from './social-view.mjs';
 import { countryNames } from '../server/src/search/vocabulary.js';
-import { renderHomeAdoption } from './deployments-view.mjs';
+import { deploymentOperationCases, renderHomeAdoption, renderHomeDeploymentOperation } from './deployments-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 import { renderEvolutionCarousel } from './evolution-view.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
@@ -380,7 +380,7 @@ function homeMetrics() {
   ];
 }
 
-function renderStatistics(metrics, visitsScript) {
+function renderStatistics(metrics, visitsScript, deploymentOperation) {
   const cells = metrics.map(([key, label, value, href]) => {
     const number = `<b${key === 'humanoids' ? ' id="h-n"' : ''}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b>`;
     const asOf = key === 'visits'
@@ -390,6 +390,7 @@ function renderStatistics(metrics, visitsScript) {
     return `<li data-metric="${key}"${href ? '' : ' class="metric-white"'}>${href ? `<a href="${href}">${content}</a>` : `<div>${content}</div>`}</li>`;
   }).join('');
   return `<!-- statistics:start -->
+    ${deploymentOperation}
     <ul class="eco" id="eco" aria-label="Why Humanoid? statistics">${cells}</ul>
     ${visitsScript}
     <!-- statistics:end -->`;
@@ -454,6 +455,7 @@ export function renderIndex(html, data) {
   if (!explorer.test(html)) throw new Error('index.html has no adoption explorer block');
   const deploymentData = JSON.parse(readFileSync(new URL('data/preview/deployments.json', root), 'utf8'));
   const cases = publicCases(deploymentData.rows);
+  const deploymentOperation = `<link rel="stylesheet" href="/assets/deployment-operation.css?v=${ver('assets/deployment-operation.css')}">\n${renderHomeDeploymentOperation(deploymentOperationCases(cases, deploymentData.snapshot))}`;
   const metrics = homeMetrics();
   const counts = /<!-- statistics:start -->[\s\S]*?<!-- statistics:end -->/;
   const footer = /<!-- footer-statistics:start -->[\s\S]*?<!-- footer-statistics:end -->/;
@@ -463,7 +465,7 @@ export function renderIndex(html, data) {
     .replace(adoption, () => carousel)
     .replace(signup, () => signupBlock)
     .replace(explorer, () => `<!-- adoption-explorer:start -->\n${adoptionStyles}\n${renderHomeAdoption(cases, projection.companies, String(deploymentData.snapshot).slice(0, 10))}\n<!-- adoption-explorer:end -->`)
-    .replace(counts, () => renderStatistics(metrics, visitsScript))
+    .replace(counts, () => renderStatistics(metrics, visitsScript, deploymentOperation))
     .replace(footer, () => renderFooterStatistics(metrics))
     .replace(block, (_, open, close) => `${open}${json}${close}`);
 }

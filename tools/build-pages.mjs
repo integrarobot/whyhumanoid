@@ -807,7 +807,7 @@ function deploymentsCategory(model) {
     offersPath: offersFor(model) ? OFFERS_PATH : null,
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
+    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `${deploymentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
   });
 }
 function casePages(model) {

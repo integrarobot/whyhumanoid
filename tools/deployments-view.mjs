@@ -5,8 +5,8 @@
 // timeline, metrics, claims, evidence relations, confidence, open questions) is never read here: it is not in the input.
 
 import { CASE_CAVEAT, ROLE_LABELS, STATUS_DETAIL, REVIEW_LABELS, robotText } from '../server/src/public/cases.js';
-import { CASE_RANK } from '../server/src/public/status.js';
-import { STATUS_KEYS, STATUS_LABELS } from '../server/src/public/projection.js';
+import { CASE_RANK, currentStatus, sourceStart } from '../server/src/public/status.js';
+import { STATUS_KEYS, STATUS_LABELS, statusKey } from '../server/src/public/projection.js';
 import { renderAgenteFramework } from './agente-view.mjs';
 import { renderEconomics } from './economics-view.mjs';
 
@@ -78,6 +78,61 @@ const sectorCounts = (cases) => tally(cases, (c) => c.sectors);
 const countryCounts = (cases) => tally(cases, (c) => [...c.countries, ...(c.country_multiple ? ['Multiple countries (not named)'] : []), ...(c.country_unknown && !c.country_multiple ? ['Not disclosed or not confirmed'] : [])]);
 const statusCounts = (cases) => STATUS_KEYS.map((key) => [key, cases.filter((c) => c.status.key === key).length]);
 
+const operationGroups = [
+  { key: 'latest', id: 'latest-operation-cases', label: 'Latest reported status',
+    meaning: 'In operation according to the latest dated source for each case.' },
+  { key: 'highest', id: 'highest-operation-cases', label: 'Highest documented status',
+    meaning: 'In operation according to any dated source, even if a later report lists a different status.' },
+];
+
+export function deploymentOperationCases(cases, snapshot) {
+  const cutoff = String(snapshot).slice(0, 10);
+  const result = { cutoff, dated: 0, total: cases.length, latest: [], highest: [] };
+  const keyOf = (record) => statusKey(record.operational_status);
+  for (const deployment of cases) {
+    const dated = deployment.public_records.filter((record) => {
+      const start = sourceStart(record.publication_date);
+      return start && start <= cutoff;
+    });
+    if (!dated.length) continue;
+    result.dated += 1;
+    const latest = currentStatus(dated, keyOf);
+    const operation = dated.filter((record) => keyOf(record) === 'op');
+    if (!operation.length) continue;
+    const item = { deployment, latest, evidence: currentStatus(operation, keyOf).record };
+    result.highest.push(item);
+    if (latest.key === 'op') result.latest.push(item);
+  }
+  return result;
+}
+
+const operationCutoff = ({ cutoff, dated, total }) => `Evidence through <time datetime="${esc(cutoff)}">${esc(dayText(cutoff))}</time> · ${dated} of ${total} cases with dated sources`;
+
+export function renderHomeDeploymentOperation(summary) {
+  return `<section class="deployment-operation" aria-labelledby="deployment-operation-h">
+<header><h2 id="deployment-operation-h">Deployments in operation</h2><p>${operationCutoff(summary)}</p></header>
+<ul class="deployment-operation-metrics">${operationGroups.map(({ key, id, label, meaning }) => `<li>
+<a href="/deployments/#${id}" aria-describedby="deployment-operation-${key}-meaning"><strong>${summary[key].length}</strong><span>${label}<small>View cases <span aria-hidden="true">→</span></small></span></a>
+<p id="deployment-operation-${key}-meaning">${meaning}</p>
+</li>`).join('')}</ul>
+</section>`;
+}
+
+function renderOperationCaseLists(summary) {
+  return operationGroups.map(({ key, id, label, meaning }) => `<section class="deployment-operation-cases" aria-labelledby="${id}">
+<h3 id="${id}" tabindex="-1">${label} · ${summary[key].length} in operation</h3>
+<p class="dim">${operationCutoff(summary)}. ${meaning}</p>
+${summary[key].length ? `<ol>${summary[key].map(({ deployment, latest, evidence }) => {
+    const record = key === 'latest' ? latest.record : evidence;
+    const publisher = record.source_publisher || record.source_title || 'Source';
+    const url = String(record.source_url ?? '').match(/https?:\/\/[^\s|,;]+/)?.[0];
+    const citation = url ? `<a href="${esc(url)}" rel="noopener noreferrer">${esc(publisher)}</a>` : esc(publisher);
+    return `<li><a href="${casePath(deployment)}">${esc(caseOrgText(deployment))} · ${esc(robotText(deployment))}</a>
+<span class="dim">${citation} · ${esc(dayText(record.publication_date))}${key === 'highest' && latest.key !== 'op' ? ` · Latest status: ${esc(STATUS_LABELS[latest.key])}` : ''}</span></li>`;
+  }).join('')}</ol>` : '<p>No cases match this definition at the cutoff.</p>'}
+</section>`).join('\n');
+}
+
 export function renderAdoptionSummary(cases, { home = false, snapshot, table = '' } = {}) {
   const dated = cases.filter((c) => c.status.dated);
   const undated = cases.filter((c) => !c.status.dated);
@@ -119,6 +174,7 @@ export function renderHomeAdoption(cases, companies, snapshot) {
 
 export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', offersPath = null }) {
   const byStatus = statusCounts(cases.filter((c) => c.status.dated));
+  const operation = deploymentOperationCases(cases, snapshot);
   const sectors = sectorCounts(cases);
   const countries = countryCounts(cases);
   const reviews = tally(cases, (c) => c.review.key ?? 'none');
@@ -130,6 +186,7 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
 <nav class="views dc-jump" aria-label="On this page">${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
 ${offer}
 ${renderAdoptionSummary(cases)}
+${renderOperationCaseLists(operation)}
 ${renderAgenteFramework()}
 ${safety ? `${safety}\n` : ''}${renderEconomics({ offersPath })}
 ${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>

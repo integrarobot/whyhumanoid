@@ -5,7 +5,9 @@ import { JSDOM } from 'jsdom';
 import { publication } from './publication.mjs';
 import { publicCases, REVIEW_LABELS } from '../server/src/public/cases.js';
 import { publicText } from '../server/src/public/text.js';
+import { sourceStart } from '../server/src/public/status.js';
 import { textProblems } from './check-public-text.mjs';
+import { deploymentOperationCases } from './deployments-view.mjs';
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const release = publication();
@@ -45,6 +47,51 @@ test('historical chart ends at the identical latest-source status; no dated case
   assert.doesNotMatch(read('method/index.html'), /follows a different rule on purpose/);
   assert.equal(final.value + release.manifest.deployments.undated_cases, release.counts.deployments);
 });
+test('homepage operation figures link to the exact public cases at the same cutoff', () => {
+  const { rows, snapshot } = JSON.parse(read('data/preview/deployments.json'));
+  const cases = publicCases(rows);
+  const cutoff = snapshot.slice(0, 10);
+  const categories = [
+    ['latest-operation-cases', cases.filter((c) => c.status.dated && c.status.key === 'op')],
+    ['highest-operation-cases', cases.filter((c) => c.public_records.some((r) => {
+      const start = sourceStart(r.publication_date);
+      return r.operational_status === 'operational' && start && start <= cutoff;
+    }))],
+  ];
+  const front = new JSDOM(home);
+  const page = new JSDOM(read('deployments/index.html'));
+  const card = front.window.document.querySelector('.deployment-operation');
+  assert.equal(card.querySelector('time').dateTime, cutoff);
+  assert.equal(categories[0][1].length, release.manifest.deployments.status.op);
+  for (const [id, members] of categories) {
+    const ticket = card.querySelector(`a[href="/deployments/#${id}"]`);
+    const section = page.window.document.getElementById(id).parentElement;
+    assert.equal(Number(ticket.querySelector('strong').textContent), members.length);
+    assert.equal(section.querySelector('time').dateTime, cutoff);
+    assert.deepEqual([...section.querySelectorAll('li > a')].map((a) => a.getAttribute('href')).sort(),
+      members.map((c) => `/deployments/${c.slug}/`).sort());
+  }
+  front.window.close();
+  page.window.close();
+});
+
+test('operation metrics separate earlier operation from later announcements and ignore undated or future reports', () => {
+  const records = [
+    ['previous', 'operational', '2026-08'], ['previous', 'planned', '2026-09-10'],
+    ['latest', 'operational', '2026-10'], ['latest', 'operational', '2026-10-10'],
+    ['unknown', 'operational', ''], ['invalid', 'operational', '2026-02-30'],
+    ['future', 'operational', '2026-10-16'], ['vendor', 'vendor_claimed_operational', '2026-10-10'],
+  ].map(([deployment_id, operational_status, publication_date], i) => ({
+    deployment_id, operational_status, publication_date, record_id: `fixture_${i}`,
+  }));
+  const result = deploymentOperationCases(publicCases(records), '2026-10-15T00:00:00Z');
+  assert.equal(result.dated, 3);
+  assert.deepEqual(result.latest.map((x) => x.deployment.id), ['latest']);
+  assert.deepEqual(result.highest.map((x) => x.deployment.id), ['previous', 'latest']);
+  assert.equal(result.highest[0].latest.key, 'ann');
+  assert.equal(result.highest[0].evidence.publication_date, '2026-08');
+});
+
 test('all evidence records remain under their case, with public fields only and distinct source wording', () => {
   const original = JSON.parse(read('data/preview/deployments.json')).rows;
   const cases = publicCases(original);
