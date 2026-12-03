@@ -11,6 +11,7 @@
 // - nothing is ranked across comparability groups or across benchmarks; no global score.
 
 import { createRequire } from 'node:module';
+import { renderEvidenceSummary } from './evidence-summary-view.mjs';
 
 const core = createRequire(import.meta.url)('../assets/atlas-core.js');
 const { esc, ext, axis, axisRow, groupLabel, compareGroup: coreCompare, obsRow, OBS_HEAD, paginate, locate } = core;
@@ -24,6 +25,28 @@ const fmtDate = (d) => {
 };
 export const fmtValue = core.fmtValue;
 const pct = core.pct;
+const REAL_ROBOT_ANCHOR = 'real-robot-results';
+const REAL_ROBOT_PATH = `${core.RESULTS_PATH}#${REAL_ROBOT_ANCHOR}`;
+
+const resultsCutoff = (atlas) => {
+  const date = String(atlas.snapshot.exported_at ?? '').slice(0, 10);
+  return date ? `Data as of <time datetime="${esc(date)}">${esc(fmtDate(date))}</time>` : 'Snapshot date not recorded';
+};
+// Select by the result's environment. A benchmark can contain both robot and simulated trials.
+const realRobotRows = (atlas) => atlas.results.filter((r) => r.environment?.trim().toLowerCase() === 'real robot');
+
+export function renderHomeBenchmarkResults(atlas) {
+  return renderEvidenceSummary({
+    id: 'benchmark-results-summary', title: 'Benchmark results', action: 'View results',
+    cutoff: `${resultsCutoff(atlas)} · ${atlas.counts.resources_with_results} of ${atlas.counts.resources} benchmarks with results`,
+    metrics: [
+      { key: 'all', href: core.RESULTS_PATH, count: atlas.results.length, label: 'Source-reported observations',
+        meaning: 'Every recorded result, grouped by benchmark and protocol.' },
+      { key: 'real', href: REAL_ROBOT_PATH, count: realRobotRows(atlas).length, label: 'Observations on real robots',
+        meaning: 'Results whose recorded evaluation environment is Real robot.' },
+    ],
+  });
+}
 
 // Panel structure for the two extracted benchmarks: exact track and version values of the Benchmark Results tab.
 const PAW = { id: 'bm-paw', conditions: [['Nominal', 'nom'], ['Interpolation', 'int'], ['Extrapolation', 'ext']], overall: 'Overall' };
@@ -38,6 +61,7 @@ const settingGlyph = (atlas, key, withLabel = false) => {
 // ---------- header: title, coverage strip, counts ----------
 function head(atlas, c) {
   const n = atlas.counts;
+  const real = realRobotRows(atlas).length;
   const tiles = atlas.benchmarks.map((b) => `<li><a class="tile${b.observations ? ' has' : ''}" href="#${esc(b.id)}" data-bm="${esc(b.id)}" title="${esc(b.name)}: ${b.observations ? `${b.observations} observations` : 'awaiting extraction'}">${settingGlyph(atlas, b.setting)}<span class="tl">${esc(b.name)}</span></a></li>`).join('');
   return `<header class="atlas-head">
 <p class="kicker">Category ${c.index} of ${c.total} · Benchmarks${c.badge ?? ''}</p>
@@ -45,14 +69,14 @@ function head(atlas, c) {
 <p class="lede">Explore what robotics benchmarks test, what models achieve, and where evidence is still missing.</p>
 ${(c.featuredProfiles ?? []).map((p) => `<p><a class="bp-featured-link" href="${esc(c.profiles[p.benchmark_id])}">${esc(p.entry_label)}</a></p>`).join('')}
 <dl class="atlas-counts">
-<div><dt>Benchmark resources</dt><dd>${n.resources}</dd></div>
-<div><dt>With numerical results</dt><dd>${n.resources_with_results}</dd></div>
-<div><dt>Source-reported observations</dt><dd>${n.observations}</dd></div>
+<div><dt>Benchmarks with numerical results</dt><dd>${n.resources_with_results} / ${n.resources}</dd></div>
+<div><dt>Source-reported observations</dt><dd><a href="${core.RESULTS_PATH}" aria-label="View all ${n.observations} source-reported observations">${n.observations}</a></dd></div>
+<div><dt>Observations on real robots</dt><dd><a href="${REAL_ROBOT_PATH}" aria-label="View ${real} observations on real robots">${real}</a></dd></div>
 <div><dt>Awaiting extraction</dt><dd>${n.resources_awaiting_results}</dd></div>
 </dl>
 <div class="cov" aria-labelledby="cov-h"><p class="cov-h" id="cov-h">Every resource in the catalogue. <span class="cov-key"><span class="tile-key has" aria-hidden="true"></span> numerical results extracted · <span class="tile-key" aria-hidden="true"></span> awaiting extraction</span></p>
 <ol class="tiles">${tiles}</ol></div>
-<p class="prov">Data as of ${esc(fmtDate(String(atlas.snapshot.exported_at ?? '').slice(0, 10)))}. Results are transcribed from public sources and not independently replicated. Selected results are not complete leaderboards, nor the current state of the art.</p>
+<p class="prov">${resultsCutoff(atlas)}. Results are transcribed from public sources and not independently replicated. Selected results are not complete leaderboards, nor the current state of the art.</p>
 <nav class="views" aria-label="Atlas views">${c.gapMap ? '<a href="#industrial-gaps">Industrial evidence gaps</a>' : ''}<a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">Observations</a><a href="${core.RESULTS_PATH}">All ${n.observations} observations</a><a href="#resources">All ${n.resources} resources</a></nav>
 </header>`;
 }
@@ -265,7 +289,29 @@ ${method(atlas)}
 // ---------- results pages: every observation exactly once ----------
 const pager = (res, p) => (res.pages.length < 2 ? '' : `<nav class="pager" aria-label="${esc(res.name)} result pages">${p.n > 1 ? `<a href="${esc(res.pages[p.n - 2].path)}" rel="prev">Previous</a>` : '<span class="off">Previous</span>'}<ol>${res.pages.map((q) => `<li>${q.n === p.n ? `<a href="${esc(q.path)}" aria-current="page">${q.n}</a>` : `<a href="${esc(q.path)}">${q.n}</a>`}</li>`).join('')}</ol>${p.n < res.pages.length ? `<a href="${esc(res.pages[p.n].path)}" rel="next">Next</a>` : '<span class="off">Next</span>'}</nav>`);
 
-// The index /benchmarks/results/: every resource with its pages, and every comparability group with the page that holds it.
+function renderRealRobotIndex(atlas) {
+  const rows = realRobotRows(atlas);
+  const groups = Map.groupBy(rows, (r) => r.benchmark_id);
+  const locations = locate(atlas);
+  const benchmarks = atlas.benchmarks.filter((b) => groups.has(b.id));
+  return `<section class="atlas-sec" id="${REAL_ROBOT_ANCHOR}" aria-labelledby="real-robot-results-h">
+<div class="sec-h"><h2 id="real-robot-results-h" tabindex="-1">${rows.length} observations on real robots</h2>
+<p>${resultsCutoff(atlas)} · ${benchmarks.length} benchmarks. Includes each result whose recorded evaluation environment is Real robot. A model or protocol can contribute several observations.</p></div>
+${rows.length ? `<div class="res-list">${benchmarks.map((b, i) => {
+    const observations = groups.get(b.id);
+    return `<details class="res-card"${i === 0 ? ' open' : ''}><summary><span class="rn">${esc(b.name)}</span><span class="rc">${observations.length} observations</span></summary>
+<div class="res-body"><ol class="benchmark-result-links">${observations.map((r) => {
+      const protocol = [r.benchmark_version, r.track, r.task_scope].filter(Boolean).join(' · ') || 'Not recorded';
+      const source = r.source_url ? ext(r.source_url) : 'Link not recorded';
+      return `<li><a href="${esc(`${locations[r.id]}#${r.id}`)}">${esc(r.model)} · ${esc(r.metric)} ${esc(fmtValue(r))}</a>
+<p class="fine"><b>Protocol:</b> ${esc(protocol)} · <b>Environment:</b> ${esc(r.environment)}</p>
+<p class="fine"><b>Source:</b> ${source}${r.source_locator ? ` · ${esc(r.source_locator)}` : ''}${r.result_date ? ` · ${esc(core.fmtDate(r.result_date))}${r.date_meaning ? ` (${esc(r.date_meaning)})` : ''}` : ''}</p></li>`;
+    }).join('')}</ol></div></details>`;
+  }).join('')}</div>` : '<p>No observations have this environment in the snapshot.</p>'}
+</section>`;
+}
+
+// The index /benchmarks/results/: resources and their pages, the real-robot evidence and every comparability group.
 export function renderResultsIndex(atlas) {
   const pages = paginate(atlas);
   const n = atlas.counts;
@@ -273,10 +319,12 @@ export function renderResultsIndex(atlas) {
   return `<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
 <h1>Benchmark results <em>every source-reported observation</em></h1>
 <p class="lede">All ${n.observations} observations of the <a href="/benchmarks/">Robotics Evaluation Atlas</a>, one resource at a time: ${n.resources_with_results} resources, ${n.comparability_groups} comparability groups and ${n.models} model names. Each value is shown on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="prov">${resultsCutoff(atlas)}. <a href="#${REAL_ROBOT_ANCHOR}">Observations on real robots</a></p>
 <p class="note">Values are transcribed from public sources and not independently replicated. Within a page, observations are grouped by comparability group in the order of the source, not ranked; values from different groups or benchmarks are never compared. A missing value reads “Not reported”, never zero.</p>
 <section class="atlas-sec" id="by-resource" aria-labelledby="rr-h"><div class="sec-h"><h2 id="rr-h">By resource</h2></div>
 <div class="scroll"><table class="rr"><caption class="sr">Results pages of each benchmark resource</caption><thead><tr><th scope="col">Resource</th><th scope="col">Observations</th><th scope="col">Comparability groups</th><th scope="col">Pages</th></tr></thead>
 <tbody>${pages.map((res) => `<tr><th scope="row"><a href="${esc(res.path)}">${esc(res.name)}</a></th><td class="num">${res.total}</td><td class="num">${groupsOf(res).length}</td><td>${res.pages.map((p) => `<a href="${esc(p.path)}" aria-label="${esc(`${res.name}, page ${p.n}`)}">${p.n}</a>`).join(' ')}</td></tr>`).join('')}</tbody></table></div></section>
+${renderRealRobotIndex(atlas)}
 <section class="atlas-sec" id="groups" aria-labelledby="rg-h"><div class="sec-h"><h2 id="rg-h">Every comparability group</h2><p>A group holds observations with the same benchmark, version, track and metric. Groups are an editorial aid, not proof of equal compute, data or statistical significance.</p></div>
 ${pages.map((res) => `<h3 id="g-${esc(res.slug)}">${esc(res.name)}</h3><ul class="rg">${groupsOf(res).map(({ run, p }) => `<li><a href="${esc(p.path)}#grp-${esc(run.group)}">${esc(groupLabel(atlas, run.group))}</a> <span class="cn">${run.size}</span></li>`).join('')}</ul>`).join('\n')}
 </section>`;
@@ -294,6 +342,7 @@ ${run.rows.map((r) => obsRow(r, b.name, `#${r.id}`)).join('\n')}</tbody>`;
   return `<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
 <h1>${esc(b.name)} <em>source-reported results${res.pages.length > 1 ? `, page ${p.n} of ${res.pages.length}` : ''}</em></h1>
 <p class="lede">${res.total} observation${res.total === 1 ? '' : 's'} of ${esc(b.name)} as reported by their sources${res.pages.length > 1 ? `; this page lists ${p.first} to ${p.last}` : ''}. Each value stays on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="prov">${resultsCutoff(atlas)}.</p>
 <p class="note">Grouped by comparability group in the order of the source, not ranked. Values from different groups are never compared, and none is replicated by Why Humanoid?. A missing value reads “Not reported”, never zero. About this resource: <a href="/benchmarks/#${esc(b.id)}">${esc(b.name)} in the Atlas</a>${profiles[b.id] ? ` · <a href="${esc(profiles[b.id])}">benchmark profile</a>` : ''} · <a href="${core.RESULTS_PATH}">all resources</a>.</p>
 ${pager(res, p)}
 <nav class="grp-toc" aria-label="Comparability groups on this page"><p class="fl">${p.runs.length} comparability group${p.runs.length === 1 ? '' : 's'} on this page</p><ul>${p.runs.map((run) => `<li><a href="#grp-${esc(run.group)}">${esc(groupLabel(atlas, run.group).replace(`${b.name} · `, ''))}</a> <span class="cn">${run.rows.length}</span></li>`).join('')}</ul></nav>

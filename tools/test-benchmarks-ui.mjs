@@ -38,6 +38,56 @@ function enhanced(url = 'https://whyhumanoid.com/benchmarks/', width = 1440, { f
 }
 const visible = (d) => [...d.querySelectorAll('#obs tbody tr')].filter((r) => !r.hidden);
 
+test('homepage and Atlas figures link to complete results and the exact real-robot observations at the same cutoff', () => {
+  const home = new JSDOM(read('index.html'));
+  const category = new JSDOM(read('benchmarks/index.html'));
+  const index = new JSDOM(read('benchmarks/results/index.html'), { url: 'https://whyhumanoid.com/benchmarks/results/' });
+  try {
+    const root = core.RESULTS_PATH;
+    const cutoff = atlas.snapshot.exported_at.slice(0, 10);
+    const physical = new Map(atlas.results.filter((r) => r.environment?.trim().toLowerCase() === 'real robot').map((r) => [r.id, r]));
+    const card = home.window.document.querySelector('.benchmark-results-summary');
+    const atlasHeader = category.window.document.querySelector('.atlas-head');
+    const directory = index.window.document;
+    const filtered = directory.getElementById('real-robot-results');
+    const path = `${root}#${filtered.id}`;
+    const number = (el) => Number(el.textContent.replaceAll(',', ''));
+    for (const [href, count] of [[root, atlas.results.length], [path, physical.size]]) {
+      assert.equal(number(card.querySelector(`a[href="${href}"] strong`)), count);
+      assert.equal(number(atlasHeader.querySelector(`.atlas-counts a[href="${href}"]`)), count);
+    }
+    for (const node of [card, atlasHeader, directory.querySelector('.results-page'), filtered]) {
+      assert.equal(node.querySelector('time').dateTime, cutoff);
+    }
+    const total = [...directory.querySelectorAll('#by-resource tbody tr td.num:first-of-type')].reduce((sum, cell) => sum + number(cell), 0);
+    assert.equal(total, atlas.results.length);
+    const canonical = core.locate(atlas);
+    const resultLinks = [...filtered.querySelectorAll('.benchmark-result-links li > a')];
+    assert.equal(resultLinks.length, physical.size);
+    assert.deepEqual(new Set(resultLinks.map((a) => a.hash.slice(1))), new Set(physical.keys()));
+    const checkedPages = new Map();
+    for (const link of resultLinks) {
+      const id = link.hash.slice(1);
+      const row = physical.get(id);
+      assert.equal(link.getAttribute('href'), `${canonical[id]}#${id}`);
+      assert.match(link.parentElement.textContent, /Protocol:.*Environment: Real robot/i);
+      if (row.track) assert.ok(link.parentElement.textContent.includes(row.track));
+      if (row.source_url) assert.equal(link.parentElement.querySelector('p:last-child a').getAttribute('href'), row.source_url);
+      if (!checkedPages.has(canonical[id])) {
+        const doc = new JSDOM(read(`${canonical[id].slice(1)}index.html`));
+        assert.equal(doc.window.document.querySelector('.results-page time').dateTime, cutoff);
+        checkedPages.set(canonical[id], new Set([...doc.window.document.querySelectorAll('tr[data-res]')].map((tr) => tr.id)));
+        doc.window.close();
+      }
+      assert.ok(checkedPages.get(canonical[id]).has(id), `${id} links to its canonical result row`);
+    }
+  } finally {
+    home.window.close();
+    category.window.close();
+    index.window.close();
+  }
+});
+
 test('the industrial map has static gaps and links only to documented public evidence', () => {
   const d = new JSDOM(read('benchmarks/index.html')).window.document;
   assert.ok(d.querySelector('.views a[href="#industrial-gaps"]'));

@@ -9,6 +9,7 @@ import { CASE_RANK, currentStatus, sourceStart } from '../server/src/public/stat
 import { STATUS_KEYS, STATUS_LABELS, statusKey } from '../server/src/public/projection.js';
 import { renderAgenteFramework } from './agente-view.mjs';
 import { renderEconomics } from './economics-view.mjs';
+import { renderEvidenceSummary } from './evidence-summary-view.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const human = (v) => String(v ?? '').replace(/_/g, ' ');
@@ -109,13 +110,10 @@ export function deploymentOperationCases(cases, snapshot) {
 const operationCutoff = ({ cutoff, dated, total }) => `Evidence through <time datetime="${esc(cutoff)}">${esc(dayText(cutoff))}</time> · ${dated} of ${total} cases with dated sources`;
 
 export function renderHomeDeploymentOperation(summary) {
-  return `<section class="deployment-operation" aria-labelledby="deployment-operation-h">
-<header><h2 id="deployment-operation-h">Deployments in operation</h2><p>${operationCutoff(summary)}</p></header>
-<ul class="deployment-operation-metrics">${operationGroups.map(({ key, id, label, meaning }) => `<li>
-<a href="/deployments/#${id}" aria-describedby="deployment-operation-${key}-meaning"><strong>${summary[key].length}</strong><span>${label}<small>View cases <span aria-hidden="true">→</span></small></span></a>
-<p id="deployment-operation-${key}-meaning">${meaning}</p>
-</li>`).join('')}</ul>
-</section>`;
+  return renderEvidenceSummary({
+    id: 'deployment-operation', title: 'Deployments in operation', cutoff: operationCutoff(summary), action: 'View cases',
+    metrics: operationGroups.map(({ key, id, label, meaning }) => ({ key, href: `/deployments/#${id}`, count: summary[key].length, label, meaning })),
+  });
 }
 
 function renderOperationCaseLists(summary) {
