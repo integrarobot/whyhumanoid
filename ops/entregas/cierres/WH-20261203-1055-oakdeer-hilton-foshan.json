@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261203-1055-oakdeer-hilton-foshan",
+  "tarea": "Añadir RoboCook a la newsletter y comprobar su evidencia en Deployments",
+  "origen": "Javier",
+  "fecha": "2026-12-03T10:55:55+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "RoboCook añadido a la cola editorial tras comprobar publicación previa. Caso separado de Meishanshi en Hilton Foshan añadido y publicado con atribución histórica al proveedor."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Caso publicado",
+      "url": "https://whyhumanoid.com/deployments/oakdeer-meishanshi-hilton-foshan/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/491"
+    }
+  ],
+  "despliegue": [
+    "PR 491; main 960f991fde068787c45daa1f3646ecf9cd75fa63; CI 47078880671 y Pages 47080602485 correctos. Importación de producción 47080631590 correcta: una alta, cero cambios y cero bajas."
+  ],
+  "verificaciones": [
+    "234 filas públicas de API coinciden con la revisión; las 233 evidencias anteriores se conservan. MCP devuelve el registro y lo encuentra por Hilton Foshan. Caso y empresas comprobados en móvil y escritorio sin JavaScript. No se acredita una instalación comercial de RoboCook."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente de este encargo; la newsletter permanece en preparación."
+}
