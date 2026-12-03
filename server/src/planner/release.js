@@ -230,6 +230,10 @@ export async function createRelease(db, orderId, operator, now) {
   const scope = request
     ? { request_id: request.id, approved_revision: request.approved_revision, case_revision: request.case_revision ?? null, answers: parse((await db.prepare('SELECT answers_json FROM report_request_revisions WHERE request_id = ? AND revision = ?').bind(request.id, request.approved_revision).first())?.answers_json) }
     : { request_id: null, approved_revision: null, answers: parse(order.submitted_json) };
+  if (request && await db.prepare("SELECT name FROM sqlite_master WHERE name = 'planner_vision_scopes'").first()) {
+    const frozen = await db.prepare('SELECT case_revision, evidence_json FROM planner_vision_scopes WHERE request_id = ? AND request_revision = ? AND case_id = ?').bind(request.id, request.approved_revision, caseId).first();
+    if (frozen) scope.operation_evidence = { case_revision: frozen.case_revision, records: JSON.parse(frozen.evidence_json), note: 'Evidence as submitted and approved for this diagnostic. Later working-plan edits do not revise it. AI interpretations and team reviews are attributed, not independently verified measurements.' };
+  }
   const id = newId('rel');
   await db.prepare(`INSERT OR IGNORE INTO planner_releases (id, case_id, request_id, order_id, approved_revision, scope_json, content_json, status, source, authored_by, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, '{}', 'draft', ?, ?, ?, ?)`).bind(id, caseId, request?.id ?? null, orderId, request?.approved_revision ?? null, JSON.stringify(scope), right.source, operator.operator, now, now).run();

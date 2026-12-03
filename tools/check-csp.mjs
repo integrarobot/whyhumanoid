@@ -51,6 +51,13 @@ export function policyProblems(policy) {
   if (JSON.stringify([...directives(policy.market?.policy ?? '')]) !== JSON.stringify([...expectedMarket])) {
     problems.push('market policy may add only the reviewed TradingView scripts and frames');
   }
+  const expectedPlanner = new Map(general);
+  expectedPlanner.set('img-src', [...(general.get('img-src') ?? []), 'blob:']);
+  expectedPlanner.set('media-src', ["'self'", 'blob:']);
+  if (JSON.stringify(policy.planner?.paths) !== JSON.stringify(['/app/', '/app/index.html']) ||
+      JSON.stringify([...directives(policy.planner?.policy ?? '')]) !== JSON.stringify([...expectedPlanner])) {
+    problems.push('planner policy may add only local blob images and media on the app paths');
+  }
   return problems;
 }
 

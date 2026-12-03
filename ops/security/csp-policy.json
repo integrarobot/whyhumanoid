@@ -25,5 +25,12 @@
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
     "Strict-Transport-Security": "max-age=2592000",
     "X-Content-Type-Options": "nosniff"
+  },
+  "planner": {
+    "paths": [
+      "/app/",
+      "/app/index.html"
+    ],
+    "policy": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-hashes' https://static.cloudflareinsights.com 'sha256-ecJK/Jy9o4fv+dgiWohGUg24WeKms2d5Pz8PqK5hRzs=' 'sha256-ZHH+G8W92hGxz4YlB5IJ1T5BsOmODAnFhrGZGVB//N8=' 'sha256-PoTMBUTHOFSWl/Lz6ymXC1J8SgRjuiEpClkuZ/19bIw=' 'sha256-27NYseilzXoTJI4D+GZtl1KP6FF5MvkvFuBYSw+OqSw=' 'sha256-wkRjIiPkyvl4wb3V+5y7dnF0Ets4MnAkxSKFJPU1+Zg=' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://whyhumanoid-premium.javier-198.workers.dev https://cloudflareinsights.com https://*.cloudflareinsights.com https://codepawl-open-robots-glb-viewer.static.hf.space; worker-src 'self' blob:; frame-src https://codepawl-open-robots-glb-viewer.static.hf.space; upgrade-insecure-requests; media-src 'self' blob:"
   }
 }
