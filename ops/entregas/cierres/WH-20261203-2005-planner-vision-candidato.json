@@ -1,0 +1,27 @@
+{
+  "id": "WH-20261203-2005-planner-vision-candidato",
+  "tarea": "Incorporar evidencias de imagen y vídeo al Planner y preparar escenarios de despliegue.",
+  "origen": "Javier",
+  "fecha": "2026-12-03T20:05:28+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Primera versión local de Operation evidence: fuentes privadas, fotogramas, observaciones atribuidas y escenarios de capacidad.",
+    "Evidencias congeladas en la revisión del diagnóstico y en su PDF; integración con el asistente y permisos por caso.",
+    "Diseño, tecnologías y límites guardados en la wiki."
+  ],
+  "urls": [],
+  "despliegue": [
+    "No aplica: la revisión automática rechazó git push por considerar que falta autorización explícita para publicar en integrarobot/whyhumanoid. Sin PR ni activación."
+  ],
+  "verificaciones": [
+    "517 pruebas de servidor, 917 de regresión del Planner y 23 del flujo visual en navegador correctas.",
+    "Contrato CSP, guardia pública, app y bundles TEST/producción correctos. PDF sintético inspeccionado.",
+    "Medios sintéticos y proveedor simulado; no se ha probado reconocimiento industrial ni una llamada visual real de OpenAI."
+  ],
+  "pendientes": [
+    "Autorizar publicación del candidato en integrarobot/whyhumanoid, PR y CI, prueba real con material sintético, instalación y verificación en TEST antes de producción."
+  ],
+  "siguiente_accion": "Javier confirma el destino y el despliegue; Codex continúa con el candidato ya comprobado. No se repite el envío ni se usa otra vía sin autorización."
+}
