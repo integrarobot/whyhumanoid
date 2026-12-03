@@ -794,9 +794,9 @@
      "value": 21,
      "segments": {
       "ann": 3,
-      "unc": 4,
+      "unc": 3,
       "pilot": 12,
-      "op": 2
+      "op": 3
      },
      "partial": false
     },
@@ -808,9 +808,9 @@
      "value": 27,
      "segments": {
       "ann": 4,
-      "unc": 5,
+      "unc": 4,
       "pilot": 16,
-      "op": 2
+      "op": 3
      },
      "partial": false
     },
@@ -822,9 +822,9 @@
      "value": 34,
      "segments": {
       "ann": 8,
-      "unc": 5,
+      "unc": 4,
       "pilot": 18,
-      "op": 3
+      "op": 4
      },
      "partial": false
     },
@@ -836,9 +836,9 @@
      "value": 38,
      "segments": {
       "ann": 11,
-      "unc": 6,
+      "unc": 5,
       "pilot": 18,
-      "op": 3
+      "op": 4
      },
      "partial": false
     },
@@ -850,9 +850,9 @@
      "value": 48,
      "segments": {
       "ann": 16,
-      "unc": 9,
+      "unc": 8,
       "pilot": 20,
-      "op": 3
+      "op": 4
      },
      "partial": false
     },
@@ -864,9 +864,9 @@
      "value": 60,
      "segments": {
       "ann": 19,
-      "unc": 10,
+      "unc": 9,
       "pilot": 28,
-      "op": 3
+      "op": 4
      },
      "partial": false
     },
@@ -878,9 +878,9 @@
      "value": 78,
      "segments": {
       "ann": 22,
-      "unc": 15,
+      "unc": 14,
       "pilot": 36,
-      "op": 5
+      "op": 6
      },
      "partial": false
     },
@@ -892,9 +892,9 @@
      "value": 92,
      "segments": {
       "ann": 23,
-      "unc": 19,
+      "unc": 18,
       "pilot": 42,
-      "op": 8
+      "op": 9
      },
      "partial": false
     },
@@ -906,9 +906,9 @@
      "value": 136,
      "segments": {
       "ann": 34,
-      "unc": 21,
-      "pilot": 67,
-      "op": 14
+      "unc": 19,
+      "pilot": 68,
+      "op": 15
      },
      "partial": true
     }
@@ -928,18 +928,18 @@
     "cases": 136,
     "segments": {
      "ann": 34,
-     "unc": 21,
-     "pilot": 67,
-     "op": 14
+     "unc": 19,
+     "pilot": 68,
+     "op": 15
     },
     "all_records_now": {
      "ann": 34,
-     "unc": 27,
-     "pilot": 70,
-     "op": 15
+     "unc": 25,
+     "pilot": 71,
+     "op": 16
     }
    },
-   "summary": "By 2026-12-03, 136 of 146 cases have a dated source: 14 in operation, 67 pilot or trial, 21 unconfirmed, 34 announced.",
+   "summary": "By 2026-12-03, 136 of 146 cases have a dated source: 15 in operation, 68 pilot or trial, 19 unconfirmed, 34 announced.",
    "coverage": {
     "included": 136,
     "total": 146,
@@ -950,11 +950,11 @@
       "count": 10
      },
      {
-      "reason": "Records without a publication date (of 251)",
+      "reason": "Records without a publication date (of 253)",
       "count": 26
      }
     ],
-    "note": "3 records dated only by the current year or month count from the snapshot date. 11 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 14 in operation, 67 pilot or trial, 21 unconfirmed, 34 announced among the 136 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "3 records dated only by the current year or month count from the snapshot date. 11 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 15 in operation, 68 pilot or trial, 19 unconfirmed, 34 announced among the 136 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
    "status_note": "136 of 146 cases placed in time; 10 cases with no dated record stay in the date-unknown bar, outside the time series.",
@@ -1048,73 +1048,73 @@
      ],
      [
       "Q4 2024",
-      "2",
+      "3",
       "12",
-      "4",
+      "3",
       "3",
       "21"
      ],
      [
       "Q1 2025",
-      "2",
+      "3",
       "16",
-      "5",
+      "4",
       "4",
       "27"
      ],
      [
       "Q2 2025",
-      "3",
+      "4",
       "18",
-      "5",
+      "4",
       "8",
       "34"
      ],
      [
       "Q3 2025",
-      "3",
+      "4",
       "18",
-      "6",
+      "5",
       "11",
       "38"
      ],
      [
       "Q4 2025",
-      "3",
+      "4",
       "20",
-      "9",
+      "8",
       "16",
       "48"
      ],
      [
       "Q1 2026",
-      "3",
+      "4",
       "28",
-      "10",
+      "9",
       "19",
       "60"
      ],
      [
       "Q2 2026",
-      "5",
+      "6",
       "36",
-      "15",
+      "14",
       "22",
       "78"
      ],
      [
       "Q3 2026",
-      "8",
+      "9",
       "42",
-      "19",
+      "18",
       "23",
       "92"
      ],
      [
       "Q4 2026 (to 2026-12-03)",
-      "14",
-      "67",
-      "21",
+      "15",
+      "68",
+      "19",
       "34",
       "136"
      ]

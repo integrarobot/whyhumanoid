@@ -10,10 +10,33 @@
 .planner-guide .planner-value h3,.planner-guide .planner-access h3,.planner-guide .planner-report h3{margin:0 0 8px;color:var(--bone);font:400 25px/1.15 var(--f-serif);text-transform:none;letter-spacing:0}
 .planner-guide .planner-value p,.planner-guide .planner-access p,.planner-guide .planner-report p:last-child{margin:0}
 .planner-guide .planner-report{margin-top:16px;border-inline-start:3px solid var(--amber)}
-.planner-guide .planner-example{min-width:0;width:100%;table-layout:fixed}
-.planner-guide .planner-example th:first-child{width:30%;overflow-wrap:anywhere;white-space:normal}
-.planner-guide .planner-example td{white-space:normal;overflow-wrap:break-word}
-.planner-guide .planner-example-result{border-inline-start:3px solid var(--neon);background:var(--ink-1);padding:14px 18px;margin-top:18px}
 .planner-guide section[id]{scroll-margin-top:100px}
 .planner-guide section>h2{border:0;padding:0;margin:0 0 16px;color:var(--bone);font:400 clamp(27px,3vw,39px)/1.12 var(--f-serif);text-transform:none;letter-spacing:0}
 @media(min-width:950px){.planner-guide .agente-compact-detail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.planner-demo-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
+.planner-demo-case{min-width:0;border:1px solid var(--line-2);background:var(--ink-1)}
+.planner-demo-case>header{padding:18px 20px}
+.planner-demo-case>header h3{margin:0 0 4px;color:var(--bone);font:400 28px/1.15 var(--f-serif);text-transform:none;letter-spacing:0}
+.planner-demo-case>header span{font:400 12px var(--f-mono);color:var(--bone-2)}
+.planner-demo-case details{border-top:1px solid var(--line-2);margin:0}
+.planner-demo-case summary{cursor:pointer;padding:12px 20px;min-height:44px;font-weight:600;line-height:1.4;color:var(--bone)}
+.planner-demo-case summary:hover,.planner-demo-case details[open]>summary{color:var(--amber-hi)}
+.planner-demo-case summary:focus-visible{outline:2px solid var(--amber-hi);outline-offset:-3px}
+.planner-demo-panel{padding:4px 20px 20px}
+.planner-demo-panel p:first-child{margin-top:0}
+.planner-demo-fields{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px 16px}
+.planner-demo-fields dt{font-weight:600;color:var(--bone)}
+.planner-demo-fields dd{margin:0 0 9px;color:var(--bone-2);overflow-wrap:break-word}
+.planner-demo-costs{width:100%;min-width:0;table-layout:fixed;margin:14px 0}
+.planner-demo-costs td,.planner-demo-costs th{white-space:normal;overflow-wrap:break-word}
+.planner-demo-costs :is(td,th):last-child{width:39%;text-align:right}
+.planner-demo-costs td{font-variant-numeric:tabular-nums}
+.planner-demo-options{display:grid;gap:12px;margin-top:18px}
+.planner-demo-options article{border-top:1px solid var(--line-2);padding-top:12px}
+.planner-demo-options h4{margin:0 0 5px}
+.planner-demo-options p{margin:0 0 8px}
+.planner-guide .planner-demo-report{margin:0}
+.planner-guide .planner-demo-report p.planner-demo-note{margin:12px 0 0;font-size:14px;color:var(--bone-2)}
+@media(min-width:660px){.planner-demo-fields{grid-template-columns:minmax(110px,.3fr) minmax(0,1fr)}}
+@media(min-width:950px){.planner-demo-layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.planner-demo-report{position:sticky;top:100px}}
