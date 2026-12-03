@@ -134,6 +134,13 @@ const STOREFRONTS = [
   ['Synergy Tech', /^https:\/\/store\.synergytech\.es\/en\/[a-z0-9-]+\/\d+-[a-z0-9-]+$/],
   ['RoboStore', /^https:\/\/robostore\.com\/products\/[a-z0-9-]+$/],
   ['RobotLAB', /^https:\/\/www\.robotlab\.com\/store\/[a-z0-9-]+\/$/],
+  ['Unitree Store', /^https:\/\/shop\.unitree\.com\/products\/unitree-(?:g1|r1|go2|as2|r1-d)\?variant=\d+$/],
+  ['RobotShop', /^https:\/\/eu\.robotshop\.com\/fr\/products\/agibot-d1-edu-robot-quadrupede-edition-developpement-1$/],
+  ['Aditech', /^https:\/\/www\.aditech-uw\.com\/es\/tienda\/\d+-chasing-robot-submarino-m2[a-z0-9-]+\.html$/],
+  ['Esomos', /^https:\/\/tienda\.esomos\.com\/producto\/(?:bellabot|kettybot|pudu-holabot|flashbot)\/$/],
+  ['Cybersur', /^https:\/\/cybersur\.es\/robot-camarero-gato-bellabot\/$/],
+  ['TPV Center', /^https:\/\/www\.tpvcenter\.com\/robot-camarero\/(?:bellabot|kettybot)\/$/],
+  ['Hello Robot', /^https:\/\/hello-robot\.com\/purchase\/$/],
 ];
 
 export const marketplaceName = (url) => STOREFRONTS.find(([, productPath]) => productPath.test(url))?.[0] ?? null;
