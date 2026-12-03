@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261203-2034-confirmacion-clientes-deployments",
+  "tarea": "Revisar fuentes de clientes de los 24 casos con operación declarada por fabricante.",
+  "origen": "Javier",
+  "fecha": "2026-12-03T20:34:39+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Revisados 24 casos: cinco pasan al último estado reportado en funcionamiento; grupos publicados de 14 y 19.",
+    "Añadidas ocho filas de evidencia de cuatro publicaciones de clientes; Longcheer conserva su confirmación histórica y la ampliación posterior sigue atribuida al proveedor.",
+    "Conservadas las dos filas previas del piloto Sunday; dos hitos históricos nuevos, sin alterar registros existentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Casos publicados",
+      "url": "https://whyhumanoid.com/deployments/#latest-operation-cases"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/549"
+    }
+  ],
+  "despliegue": [
+    "PR549, commit 7ebdc5a9143a79b1d67675700aba7a4c6fbf98b5; CI47183871787 y Pages47185876403 correctos.",
+    "Importaciones acotadas 47183101995 y 47183525587 correctas, sin registros cambiados ni eliminados."
+  ],
+  "verificaciones": [
+    "Maestro: 243 filas anteriores intactas y ocho nuevas exactas; auditoría de 251 filas y 47 columnas con cero diferencias.",
+    "Web y API: 251 filas coincidentes; MCP: 144 valores nuevos sin diferencias. Listas de 14 y 19 verificadas en móvil y escritorio sin JavaScript."
+  ],
+  "pendientes": [
+    "Los 19 restantes conservan sus límites de evidencia; no queda publicación pendiente."
+  ],
+  "siguiente_accion": "Reclasificar más casos cuando aparezcan fuentes de clientes con fecha y alcance suficientes."
+}

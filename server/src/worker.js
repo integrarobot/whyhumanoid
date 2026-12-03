@@ -35,6 +35,7 @@ export function configFromEnv(env) {
     // OPENAI_API_KEY secret, read only in handleFetch; without it the assistant is unavailable and nothing is called.
     plannerAssistant: assistantConfigFromEnv(env),
     reportAutomation: automationConfig(env),
+    plannerVisionEnabled: env.PLANNER_VISION_ENABLED === 'true',
     stripeMode: env.STRIPE_MODE === 'live' ? 'live' : 'test',
     checkoutEnabled: env.CHECKOUT_ENABLED === 'true',
     allowLiveCheckout: env.ALLOW_LIVE_CHECKOUT === 'true',

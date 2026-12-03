@@ -69,8 +69,20 @@ function reportBlocks(scope, content) {
     ['Decision to support', answers.decision], ['Work described by the company', answers.tasks?.join('\n\n')],
     ['Operating and quality conditions', answers.rules_and_exceptions], ['Line baseline and sources', answers.context_sources],
     ['Visual evidence submitted', answers.site_photos || answers.site_videos ? `${(answers.site_photos || '').split('\n').filter(Boolean).length} photo link(s) and ${(answers.site_videos || '').split('\n').filter(Boolean).length} video link(s). References are in the private case.` : 'No photo or video links in the approved scope.'],
-    ['Reviewed observations', content.visual_findings || 'The release records no observations verified from photos or videos.'],
+    ['Professional visual findings', content.visual_findings || 'No separate professional visual assessment is recorded in this release.'],
   ]);
+  if (scope.operation_evidence?.records?.length) {
+    const evidence = scope.operation_evidence.records;
+    const sources = evidence.filter(r => r.kind === 'media');
+    const observations = evidence.filter(r => r.kind === 'observation');
+    block('Recorded operation evidence in the approved scope', [
+      ['Scope', scope.operation_evidence.note],
+      ['Coverage', `${sources.length} source(s), ${observations.length} observation(s). Original media stays with the company. Complete records are in the private scope.`],
+      ...sources.slice(0, 10).map(r => [r.data.title, `${r.data.source_context}\nSample coverage: ${r.data.sampling}`]),
+      ...observations.slice(0, 20).map(r => [r.data.title, `${r.data.basis === 'ai_interpretation' ? 'AI interpretation' : 'Manual observation'}; ${r.data.status}; ${r.data.start_s}-${r.data.end_s} s. ${r.data.statement}\nLimits: ${r.data.limitations}\nReview: ${r.data.review_note || 'Not reviewed'}`]),
+      ...(sources.length > 10 || observations.length > 20 ? [['Display limit', 'The complete private scope preserves additional records; this appendix lists the first ten sources and twenty observations.']] : []),
+    ]);
+  }
   block(copy.prepare, (content.preparation ?? []).map((p) => [p.title, p.details || p.title]));
   const alternatives = content.alternatives ?? [];
   for (const group of [

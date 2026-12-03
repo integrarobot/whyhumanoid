@@ -360,6 +360,7 @@ export async function caseView(db, row, now, { events = 100, config = null } = {
     today: day,
     planner: { status: ent.status, active: ent.active, source: ent.source, term: ent.source === 'internal' ? 'none' : ent.source === 'subscription' || ent.entitlements.some((e) => e.term_ends_at) ? 'fixed' : 'none' },
     items,
+    ...(ent.active && config?.plannerVisionEnabled ? { operation_evidence: await (await import('./vision/service.js')).evidenceRecords(db, row.id) } : {}),
     overview: overview(items, day),
     history,
     releases: ent.active ? releases : releases.map((r) => ({ id: r.id, issued_at: r.issued_at })),

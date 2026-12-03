@@ -35,10 +35,10 @@ async function pay(ctx,o){
  assert.equal((await sendWebhook(ctx,{id:'evt_autonomous',object:'event',type:'checkout.session.completed',created:T0,livemode:false,data:{object:{...s,status:'complete',payment_status:'paid',payment_intent:'pi_synthetic_autonomous'}}})).status,200);return order;
 }
 test('additive schema equals migration, is idempotent and refuses caller SQL',async()=>{
- assert.equal(readFileSync(new URL('../migrations/0012_report_automation.sql',import.meta.url),'utf8'),REPORT_SCHEMA.join(';\n')+';\n');
- assert.equal(validReportSchemaRequest({operation:'schema-0012',sql:'DELETE FROM accounts'}),false);
+ assert.equal(readFileSync(new URL('../migrations/0014_report_automation.sql',import.meta.url),'utf8'),REPORT_SCHEMA.join(';\n')+';\n');
+ assert.equal(validReportSchemaRequest({operation:'schema-0014',sql:'DELETE FROM accounts'}),false);
  const ctx=await setup();await runReportSchema(ctx.db,{now:T0});await runReportSchema(ctx.db,{now:T0});
- assert.equal((await ctx.call('POST','/v1/admin/schema/report-automation',{body:{operation:'schema-0012'}})).status,401);
+ assert.equal((await ctx.call('POST','/v1/admin/schema/report-automation',{body:{operation:'schema-0014'}})).status,401);
 });
 test('form → automatic assessment → accepted scope → signed paid event → research → verified PDF and Planner, once',async()=>{
  const ctx=await setup(),o=await start(ctx);assert.ok(!ctx.mailer.outbox.some(x=>x.subject.includes('Information to review')));

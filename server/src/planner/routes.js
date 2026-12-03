@@ -19,8 +19,9 @@ const REL = '(rel_[A-Za-z0-9_-]{6,64})';
 export const PLANNER_ITEM_BYTES = 200_000;
 
 // The record model for the app's forms: kinds, fields, statuses and the economics core's field list.
-export function plannerModel() {
+export function plannerModel(config = null) {
   return {
+    operation_evidence_enabled: config?.plannerVisionEnabled === true,
     phases: PHASES, owner_phases: OWNER_PHASES, characteristics: CHARACTERISTICS,
     kinds: Object.fromEntries(Object.entries(KINDS).map(([id, k]) => [id, { label: k.label, free: Boolean(k.free), single: Boolean(k.single), dated: Boolean(k.dated), statuses: k.statusOptions, default_status: k.defaultStatus, fields: k.fields }])),
     context_fields: CONTEXT_FIELDS,
@@ -31,7 +32,7 @@ export function plannerModel() {
 export function plannerRoutes({ db, config, mailer, notify, requireSession, requireAuth, requireOperator }) {
   const result = (r) => privateJson(r.saved === false ? 422 : 200, r);
   return [
-    ['GET', /^\/v1\/planner\/model$/, async () => privateJson(200, plannerModel())],
+    ['GET', /^\/v1\/planner\/model$/, async () => privateJson(200, plannerModel(config))],
     ['GET', /^\/v1\/planner\/cases$/, async (request, now) => {
       const account = await requireAuth(request, now);
       const caseIds = account.kind === 'session' ? null : await grantedCaseIds(db, account);
@@ -70,7 +71,7 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     // The diagnostic from this case: what will be sent (derived from the case), start or link the request, submit it.
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      const view=await diagnosticView(db, account, m[1]);
+      const view=await diagnosticView(db, account, m[1], config, now);
       return privateJson(200,{...view,automation:config.reportAutomation?.enabled&&view.request?await automationView(db,view.request.id,account.accountId):null});
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
