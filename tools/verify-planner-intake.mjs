@@ -52,7 +52,12 @@ try{
  const authParams={client_id:registered.client_id,redirect_uri:base+'/oauth-callback',response_type:'code',resource:ctx.config.mcpOAuthResource,scope:'planner:read planner:write planner:media planner:request',state:'browser-test',code_challenge:challenge,code_challenge_method:'S256'};
  const auth=await app(new Request(base+'/v1/mcp-oauth/authorize?'+new URLSearchParams(authParams)));
  await page.route(base+'/oauth-callback?**',route=>route.fulfill({status:200,contentType:'text/html',body:'<p>Agent connected</p>'}));
- await page.goto(auth.headers.get('location'));await page.locator('#oauth-consent').waitFor();
+ await page.locator('#signout').click();await page.waitForFunction(()=>document.querySelector('#who').hidden);
+ await page.goto(auth.headers.get('location'));await page.waitForFunction(()=>document.querySelector('#db-panel')?.textContent.includes('Sign in above'));check(true,'OAuth consent requires the owner to sign in');
+ await page.locator('#email').fill('integration-browser@example.com');await page.locator('#signin-form button').click();
+ await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('Check your email'));
+ const oauthLogin=/#login=(\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];await page.goto(base+'/?oauth-signin=1#login='+oauthLogin);await page.locator('#confirm-login-btn').click();await page.locator('#oauth-consent').waitFor();
+ check(page.url().includes('#oauth/'),'Magic-link sign-in returns to the pending OAuth consent');
  check(await page.locator('#oauth-consent [name=scope]:checked').count()===1,'OAuth defaults to project read access; write, media and request need selection');
  await page.locator('#oauth-consent [name=case_id]').selectOption(o.caseId);
  for(const scope of ['planner:write','planner:media','planner:request']) await page.locator(`#oauth-consent [value="${scope}"]`).check();
