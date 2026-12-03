@@ -5815,6 +5815,13 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "orm_trebezia": {
+      "slugs": [
+        "trebezia"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -7516,6 +7523,9 @@
     ],
     "other_robot|terrafirma.inc": [
       "terrafirma"
+    ],
+    "other_robot|trebezia.com/en": [
+      "trebezia"
     ]
   },
   "reports": {
@@ -8000,7 +8010,10 @@
     "/software/openpi/",
     "/software/compare/isaac-sim-vs-genesis/",
     "/software/qualia/",
-    "/simulators/compare/isaac-sim-vs-genesis/"
+    "/simulators/compare/isaac-sim-vs-genesis/",
+    "/software/inrobics-rehab-clinic/",
+    "/software/insaion/",
+    "/software/yk-platform/"
   ],
   "wiki": [
     "/wiki/",
