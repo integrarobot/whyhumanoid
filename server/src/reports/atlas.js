@@ -48,6 +48,7 @@ export const METRICS = Object.freeze({
   shipments_annual: { label: 'Annual shipments (a flow: units per year)', chart: 'units' },
   installed_base: { label: 'Installed base or units in operation (a stock)', chart: 'units' },
   market_revenue: { label: 'Annual humanoid robot market (revenue)', chart: 'usd' },
+  physical_ai_segment_revenue: { label: 'Revenue from a physical AI segment' },
   broad_opportunity: { label: 'Size of an addressable opportunity (not robot sales)' },
   company_target: { label: 'Company production target' },
   context_industrial_robots: { label: 'Context: industrial robots (not humanoids)' },
