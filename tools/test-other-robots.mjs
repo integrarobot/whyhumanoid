@@ -542,13 +542,16 @@ test('maker companies: the reviewed file is strict and its declared routes are t
 test('maker companies: a declared entry builds one page; a collision with an existing company stops the build', async () => {
   const { readFileSync } = await import('node:fs');
   const { publicModel } = await import('./build-pages.mjs');
+  const { readMakersConfig } = await import('./other-robots-makers.mjs');
   const real = JSON.parse(readFileSync(new URL('../data/other-robots/atlas.json', import.meta.url), 'utf8'));
   const orSnapshot = JSON.parse(JSON.stringify(real));
   orSnapshot.models.push({ ...real.models.find((x) => x.model_id === 'OR-M-BD-SPOT'), model_id: 'OR-M-SYNTH-QUAD', name: 'SQ-1', manufacturer: 'Synth Quad' });
   orSnapshot.providers.push({ ...real.providers.find((p) => p.provider_id === 'OR-P-UNITREE'), provider_id: 'OR-P-SYNTH-QUAD', name: 'Synth Quad', platforms: ['OR-M-SYNTH-QUAD'] });
   orSnapshot.links.push({ ...real.links.find((l) => l.link_id === 'OR-L-UNITREE-MANUFACTURER-PAGE'), link_id: 'OR-L-SYNTH-QUAD', from_id: 'OR-P-SYNTH-QUAD', to_id_or_url: '/companies/synth-quad/' });
   const entry = { provider_id: 'OR-P-SYNTH-QUAD', company_id: 'orm_synth_quad', slug: 'synth-quad', name: 'Synth Quad', url: 'https://synth-quad.example.org/', source_url: 'https://synth-quad.example.org/about', checked_at: '2026-12-02' };
-  const makers = (e = entry) => ({ version: 1, note: 'synthetic', makers: [e] });
+  // Extend the real maker set: manufacturing evidence may reference an existing Other Robots maker.
+  const realMakers = readMakersConfig().makers;
+  const makers = (e = entry) => ({ version: 1, note: 'synthetic', makers: [...realMakers, e] });
   const pm = publicModel(undefined, { makers: makers(), orSnapshot });
   const c = pm.companies.find((x) => x.id === 'orm_synth_quad');
   assert.ok(c && c.path === '/companies/synth-quad/' && c.categories.includes('other-robots') && c.directoryOnly && !c.integrator && !c.robotList.length);
