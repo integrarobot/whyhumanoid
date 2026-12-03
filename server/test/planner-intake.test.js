@@ -10,8 +10,8 @@ import { readFileSync } from 'node:fs';
 const base=(id,suffix)=>`/v1/planner/cases/${id}/intake/${suffix}`;
 const parse=r=>JSON.parse(r.content[0].text);
 const sha=b=>createHash('sha256').update(b).digest('hex');
-async function fixture(scopes={write:true,media:true,request:true}){
- const ctx=await setup({plannerIntakeEnabled:true});
+async function fixture(scopes={write:true,media:true,request:true},options={}){
+ const ctx=await setup({plannerIntakeEnabled:true,...options});
  const o=await ownerWithCase(ctx,'integrator@example.com',FIXTURES.healthcare);
  await sendWebhook(ctx,subscriptionEvent({accountId:o.accountId}));
  const k=await (await ctx.call('POST','/v1/api-keys',{token:o.session,body:{label:'External planning agent'}})).json();
@@ -137,5 +137,26 @@ test('feature off, expired access and separate media/request scopes never inheri
  f.ctx.config.plannerIntakeEnabled=true;
  await f.ctx.db.prepare('DELETE FROM entitlements WHERE account_id=?').bind(f.o.accountId).run();
  assert.equal((await f.ctx.call('POST',base(f.o.caseId,'draft'),{token:f.key,body:{}})).status,403);
+ await f.client.close();
+});
+
+
+test('private originals and existing visual evidence coexist and freeze into the same report request',async()=>{
+ const f=await fixture({write:true,media:true,request:true},{plannerVisionEnabled:true});
+ const {ctx,o}=f;
+ const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aTioAAAAASUVORK5CYII=','base64');
+ const v=(await getCase(ctx,o)).body;
+ const source=await ctx.call('POST',`/v1/planner/cases/${o.caseId}/vision/records`,{token:o.session,body:{revision:v.case.revision,kind:'media',data:{title:'Synthetic station',filename:'station.png',sha256:sha(bytes),mime:'image/png',bytes:bytes.length,duration_s:0,task_ref:o.tasks[0].id,source_context:'Synthetic source for software verification',sampling:'Single generated image, no performance claim'}}});
+ assert.equal(source.status,200,await source.clone().text());
+ const m=await tool(f,'begin_deployment_media',{operation_id:'combined_image_001',filename:'station.png',mime:'image/png',bytes:bytes.length,sha256:sha(bytes),task_ref:o.tasks[0].id,source_note:'Same synthetic original as the visual evidence record'});
+ await tool(f,'upload_deployment_media_chunk',{media_id:m.media_id,seq:0,data_base64:bytes.toString('base64')});
+ await tool(f,'complete_deployment_media',{media_id:m.media_id,revision:(await getCase(ctx,o)).body.case.revision});
+ const ready=await tool(f,'prepare_deployment_report',{});
+ assert.ok(ready.operation_evidence.some(x=>x.kind==='media'&&x.data.sha256===sha(bytes)));
+ assert.match(ready.derived.uploaded_media_manifest,new RegExp(sha(bytes)));
+ const result=await tool(f,'request_deployment_report',{revision:ready.case_revision,acknowledgement:true});assert.equal(result.submitted,true);
+ const frozen=await ctx.db.prepare('SELECT * FROM planner_vision_scopes WHERE case_id=?').bind(o.caseId).first();
+ assert.ok(frozen.evidence_json.includes(sha(bytes)));
+ const req=await ctx.db.prepare('SELECT submitted_json FROM report_requests WHERE case_id=?').bind(o.caseId).first();assert.ok(req.submitted_json.includes(m.media_id));
  await f.client.close();
 });
