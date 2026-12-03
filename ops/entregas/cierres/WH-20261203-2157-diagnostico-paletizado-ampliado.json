@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261203-2157-diagnostico-paletizado-ampliado",
+  "tarea": "Ampliar a 20 páginas y rediseñar el diagnóstico de paletizado de muestra del Planner",
+  "origen": "Javier",
+  "fecha": "2026-12-03T21:57:45+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "El PDF público mantiene el caso ficticio de la demo e incorpora 18 capítulos, portada oscura y ámbar con los iconos de AGENTE, tipografía editorial e índice navegable.",
+    "Desarrolla la recomendación, el proceso y las evidencias, las alternativas, los costes y su sensibilidad, la preparación de la planta, las responsabilidades y los criterios del piloto."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PDF de muestra de 20 páginas",
+      "url": "https://whyhumanoid.com/assets/palletising-custom-report-sample.pdf?v=3faca106c0"
+    },
+    {
+      "etiqueta": "Expediente de paletizado en el Planner",
+      "url": "https://whyhumanoid.com/deployment-planner/#planner-example"
+    },
+    {
+      "etiqueta": "PR 568",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/568"
+    }
+  ],
+  "despliegue": [
+    "CI 47198893045 correcto. PR 568 fusionada en db402e0bfd5ff61e9d795dffde7573356a559541.",
+    "Pages 47201109768 correcto sobre e0a6a9e15fcb38e293c8bf21ca73eb25dd5e817f con el mismo informe y enlace."
+  ],
+  "verificaciones": [
+    "Revisadas visualmente las 20 páginas, comprobados los 18 destinos del índice, los dos enlaces de portada, las tipografías incrustadas y las cifras derivadas del expediente público.",
+    "Verificado en móvil y sin iniciar sesión que el Planner entrega el PDF revisado. SHA-256 3faca106c008ccd073d15bfe10ca7d3bac35170defbb87aeb6ff94bb2106c544.",
+    "532 pruebas de servidor y controles de generación, datos públicos y CSP correctos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Cierre de la entrega."
+}

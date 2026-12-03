@@ -46,7 +46,7 @@ ${panel('Decision and next actions', decision)}
 </div>
 <aside class="planner-report planner-demo-report" aria-label="Custom Report sample">
 <h3>Sample Custom Report</h3>
-<p>See the decision summary, comparison and proposed pilot for this same case, in the format used for a Robot integration diagnostic.</p>
+<p>Read the full 20-page diagnostic for this same case, with cost sensitivities, site-readiness checks and a plan for the pilot.</p>
 <a class="planner-primary" href="${DEMO_PDF_PATH}?v=${esc(pdfVersion)}">Open sample PDF</a>
 <p class="planner-demo-note">Fictional example with illustrative numbers.</p>
 </aside>

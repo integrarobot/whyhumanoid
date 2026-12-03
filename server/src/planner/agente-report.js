@@ -33,7 +33,7 @@ function drawMethodIcon(page, step, x, y) {
   }
 }
 
-function addTextLink(page, text, url, { x, y, font, size, color }) {
+function addMethodLink(page, text, { x, y, font, size, color }) {
   page.drawText(text, { x, y, font, size, color });
   const right = x + font.widthOfTextAtSize(text, size);
   page.drawLine({ start: { x, y: y - 1.5 }, end: { x: right, y: y - 1.5 }, color, thickness: 0.45 });
@@ -41,7 +41,7 @@ function addTextLink(page, text, url, { x, y, font, size, color }) {
   page.node.addAnnot(context.register(context.obj({
     Type: 'Annot', Subtype: 'Link',
     Rect: [x, y - 3, right, y + size + 2], Border: [0, 0, 0],
-    A: { S: 'URI', URI: PDFString.of(url) },
+    A: { S: 'URI', URI: PDFString.of(AGENTE_URL) },
   })));
 }
 
@@ -177,9 +177,9 @@ function printable(text, font) {
   }).join('');
 }
 
-export async function renderAgenteReport({ scope, content, releaseId, date, publicSampleUrl }) {
+export async function renderAgenteReport({ scope, content, releaseId, date }) {
   const document = await PDFDocument.create({ updateMetadata: false });
-  document.setTitle(publicSampleUrl ? 'Why Humanoid? | AGENTE sample report' : 'Why Humanoid? | AGENTE');
+  document.setTitle('Why Humanoid? | AGENTE');
   document.setAuthor('Why Humanoid?');
   document.setCreationDate(new Date(`${date}T00:00:00Z`));
   const regular = await document.embedFont(StandardFonts.Helvetica);
@@ -225,12 +225,8 @@ export async function renderAgenteReport({ scope, content, releaseId, date, publ
   nextPage();
   write(copy.title, { font: bold, size: 24 });
   if (scope.answers?.company_name) write(scope.answers.company_name, { size: 15 });
-  write(`${publicSampleUrl ? 'Public sample · fictional case' : 'Private report'} · ${date} · ${releaseId}`, { color: muted });
-  if (scope.case_revision != null) write(`${publicSampleUrl ? 'Sample case revision' : 'Approved case revision'} ${scope.case_revision}`, { color: muted });
-  if (publicSampleUrl) {
-    addTextLink(page, 'Open this case in the Planner demo', publicSampleUrl, { x: margin, y, font: bold, size: 10, color: accent });
-    y -= 13;
-  }
+  write(`Private report · ${date} · ${releaseId}`, { color: muted });
+  if (scope.case_revision != null) write(`Approved case revision ${scope.case_revision}`, { color: muted });
   y -= 10;
   write('Same AGENTE method as the Deployment Planner', { font: bold, size: 11, color: accent });
   let top = y - 2;
@@ -242,7 +238,7 @@ export async function renderAgenteReport({ scope, content, releaseId, date, publ
     page.drawText(step.title, { x: x + 26, y: top - 13, font: regular, size: 10, color: ink });
   }
   y = top - 35;
-  addTextLink(page, AGENTE_LINK, AGENTE_URL, { x: margin, y, font: bold, size: 10, color: accent });
+  addMethodLink(page, AGENTE_LINK, { x: margin, y, font: bold, size: 10, color: accent });
   y -= 8;
   for (const { title, entries } of blocks) {
     if (!entries.length) continue;
@@ -258,7 +254,7 @@ export async function renderAgenteReport({ scope, content, releaseId, date, publ
     }
   }
   for (const [index, sheet] of document.getPages().entries()) {
-    sheet.drawText(`${publicSampleUrl ? 'Fictional example · public sample' : 'Private deployment diagnostic'}   |   ${index + 1} / ${document.getPageCount()}`, { x: margin, y: 33, font: regular, size: 9, color: muted });
+    sheet.drawText(`Private deployment diagnostic   |   ${index + 1} / ${document.getPageCount()}`, { x: margin, y: 33, font: regular, size: 9, color: muted });
   }
   return document.save();
 }
