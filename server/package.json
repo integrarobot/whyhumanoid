@@ -7,11 +7,18 @@
   "engines": {
     "node": ">=22.5"
   },
+  "imports": {
+    "#agente-report-fonts": {
+      "node": "./src/planner/report-fonts.node.js",
+      "default": "./src/planner/report-fonts.worker.js"
+    }
+  },
   "scripts": {
     "test": "node --no-warnings --test --test-reporter=spec test/*.test.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
+    "@pdf-lib/fontkit": "1.1.1",
     "@simplewebauthn/server": "14.1.0",
     "pdf-lib": "1.17.1",
     "stripe": "23.1.0",
