@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261203-2102-planner-vision-publicado",
+  "tarea": "Publicar y comprobar la visión de operaciones del Deployment Planner en TEST y producción.",
+  "origen": "Javier: autorización expresa para GitHub, PR, despliegues y prueba facturable de OpenAI con material sintético.",
+  "fecha": "2026-12-03T21:02:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Operation evidence publicado: medios locales, interpretación visual consentida, revisión de observaciones, ciclos y escenarios de capacidad.",
+    "Esquema 0012 aplicado e idempotente en TEST y producción; CSP limitada a la app. Precios, contratos, runtime y secretos conservados.",
+    "Tres recorridos reales con medios sintéticos, limpieza de fuentes y cierre de sesiones; repetición de TEST tras despliegue concurrente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner publicado",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/547"
+    },
+    {
+      "etiqueta": "CI del código combinado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47187454085"
+    }
+  ],
+  "despliegue": [
+    "Código combinado 56c6bc8bffcb98758bb31b791de0c8c18f949949, integrado en main 8fe22358bd395adb4c1f37bfea0b192d64cb1482; Pages correcto.",
+    "Producción activada en de69a3cf-229a-4dbf-aaa1-63dbc4d7616f. TEST validado y vuelto a comprobar tras avanzar a 06a67072-409d-41bd-b586-f3eaa2675cab por otro trabajo."
+  ],
+  "verificaciones": [
+    "527 pruebas de servidor, 917 comprobaciones del Planner y 23 de visión en navegador correctas.",
+    "Tres recorridos desplegados de 21 comprobaciones; tres llamadas reales a OpenAI, 2354 tokens, exclusivamente medios sintéticos.",
+    "Esquema: dry run, creación y repetición correctos en ambos entornos. Seis comprobaciones CSP y doce de servicios públicos correctas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Entrega operativa completada. La exactitud industrial y la simulación física requieren validación posterior por tarea.",
+  "corrige": "WH-20261203-2005-planner-vision-candidato"
+}
