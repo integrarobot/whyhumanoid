@@ -384,7 +384,7 @@ try {
           const d = document.querySelector('dialog.pl-dlg[open]'), ex = d.querySelector('.pl-ex'), form = d.querySelector('form'), body = d.querySelector('.db-dlg-body');
           const [eb, fb, db] = [ex.getBoundingClientRect(), form.getBoundingClientRect(), d.getBoundingClientRect()];
           const main = d.querySelector('.pl-dlg-main'), mb = main.getBoundingClientRect(), input = form.querySelector('input[type=text],textarea');
-          return { main: { w: mb.width, h: mb.height, top: mb.top, input: input ? input.getBoundingClientRect().width : 0 }, ex: { w: eb.width, h: eb.height, top: eb.top, left: eb.left }, clipped: d.scrollWidth > d.clientWidth + 1,
+          return { main: { w: mb.width, h: mb.height, top: mb.top, content: fb.height, input: input ? input.getBoundingClientRect().width : 0 }, bodyH: body.clientHeight, ex: { w: eb.width, h: eb.height, top: eb.top, left: eb.left }, clipped: d.scrollWidth > d.clientWidth + 1,
             tag: /Fictional example · for illustration/.test(ex.textContent), ids: ['pl-ex', 'pl-ex-h', 'pl-body', 'pl-dlg-ex'].map((id) => document.querySelectorAll('#' + id).length),
             exVisible: eb.width > 0 && eb.height > 0 && eb.top < innerHeight && eb.bottom > 0, beside: eb.left >= fb.right, inside: db.left >= 0 && db.right <= innerWidth + 0.5,
             dlgOverflow: body.scrollWidth - body.clientWidth, pageOverflow: document.documentElement.scrollWidth - innerWidth, formWidth: fb.width };
@@ -399,7 +399,8 @@ try {
           if (width >= 1280) {
             check(r.main.w >= 500 && r.main.input >= 400, `${label} editor at ${width}px: the form column is ${Math.round(r.main.w)}px with ${Math.round(r.main.input)}px fields`);
             check(r.ex.w >= 260 && r.ex.left >= r.main.w && Math.abs(r.ex.top - r.main.top) <= 40, `${label} editor at ${width}px: the example (${Math.round(r.ex.w)}px) sits to the right, level with the form`);
-            check(r.main.h < 2500 && r.ex.h < 1200 && !r.clipped, `${label} editor at ${width}px: no empty tracks or clipping (form ${Math.round(r.main.h)}px, example ${Math.round(r.ex.h)}px high)`);
+            // The form column is as tall as its own fields (a long scenario form is long), and the example fits the editor.
+            check(r.main.h <= r.main.content + 120 && r.ex.h <= r.bodyH && !r.clipped, `${label} editor at ${width}px: no empty tracks or clipping (form column ${Math.round(r.main.h)}px for ${Math.round(r.main.content)}px of fields, example ${Math.round(r.ex.h)}px in a ${Math.round(r.bodyH)}px editor)`);
           } else check(r.main.w >= 250 && r.ex.top < r.main.top, `${label} editor at ${width}px: stacked, example first, form ${Math.round(r.main.w)}px wide`);
           if (exShots) await page.screenshot({ path: `${exShots}/editor-${label}-${width}.png` });
           await page.keyboard.press('Escape');
@@ -408,7 +409,7 @@ try {
       }
       // A real detailed task edit with the example open beside it: saved, reloaded, the example unchanged.
       const r = await editor('tasks', task.id, 1280);
-      check(r.tag && r.beside && r.main.w >= 500 && r.main.input >= 400 && r.ex.w >= 260 && Math.abs(r.ex.top - r.main.top) <= 40 && r.main.h < 2500 && !r.clipped, `task editor at 1280px: example beside a ${Math.round(r.main.w)}px form, level with it`);
+      check(r.tag && r.beside && r.main.w >= 500 && r.main.input >= 400 && r.ex.w >= 260 && Math.abs(r.ex.top - r.main.top) <= 40 && r.main.h <= r.main.content + 120 && r.ex.h <= r.bodyH && !r.clipped, `task editor at 1280px: example beside a ${Math.round(r.main.w)}px form, level with it`);
       const exBefore = await page.textContent('dialog.pl-dlg[open] .pl-ex');
       await page.fill('dialog.pl-dlg [name="accepted_result"]', 'Accepted result edited with the example in view');
       await page.waitForFunction(() => /saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
