@@ -1,0 +1,19 @@
+/* Deployment Planner guide. Reuses the catalogue palette and typography. */
+.planner-guide .planner-hero{padding:clamp(22px,5vw,56px);border:1px solid var(--line-2);border-top:3px solid var(--amber);background:var(--ink-1)}
+.planner-guide .planner-hero h1{margin-top:0}
+.planner-guide .planner-hero>p{max-width:70ch}
+.planner-guide .planner-actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:0}
+.planner-guide .planner-primary{display:inline-flex;align-items:center;min-height:44px;background:var(--amber);color:var(--ink-0);padding:10px 18px;font-weight:600;text-decoration:none}
+.planner-guide .planner-primary:hover{background:var(--amber-hi);color:var(--ink-0)}
+.planner-guide .planner-value,.planner-guide .planner-access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.planner-guide .planner-value>div,.planner-guide .planner-access>div,.planner-guide .planner-report{min-width:0;background:var(--ink-1);border:1px solid var(--line-2);padding:clamp(16px,2.4vw,25px)}
+.planner-guide .planner-value h3,.planner-guide .planner-access h3,.planner-guide .planner-report h3{margin:0 0 8px;color:var(--bone);font:400 25px/1.15 var(--f-serif);text-transform:none;letter-spacing:0}
+.planner-guide .planner-value p,.planner-guide .planner-access p,.planner-guide .planner-report p:last-child{margin:0}
+.planner-guide .planner-report{margin-top:16px;border-inline-start:3px solid var(--amber)}
+.planner-guide .planner-example{min-width:0;width:100%;table-layout:fixed}
+.planner-guide .planner-example th:first-child{width:30%;overflow-wrap:anywhere;white-space:normal}
+.planner-guide .planner-example td{white-space:normal;overflow-wrap:break-word}
+.planner-guide .planner-example-result{border-inline-start:3px solid var(--neon);background:var(--ink-1);padding:14px 18px;margin-top:18px}
+.planner-guide section[id]{scroll-margin-top:100px}
+.planner-guide section>h2{border:0;padding:0;margin:0 0 16px;color:var(--bone);font:400 clamp(27px,3vw,39px)/1.12 var(--f-serif);text-transform:none;letter-spacing:0}
+@media(min-width:950px){.planner-guide .agente-compact-detail{grid-template-columns:repeat(3,minmax(0,1fr))}}

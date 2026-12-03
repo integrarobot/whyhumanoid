@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, signIn, sendWebhook, operatorSignIn, T0 } from './helpers.js';
 import { FIXTURES, RELEASE_CONTENT, ownerWithCase, getCase, write, purchaseDiagnostic, syntheticPdf, toBase64, sha256 } from './planner-fixtures.js';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDict, PDFDocument, PDFName, PDFString } from 'pdf-lib';
 import { caseContext, checkDraft } from '../src/planner/assistant/context.js';
 
 const ops = (ctx, op, method, path, body) => ctx.call(method, path, { token: op, body });
@@ -72,7 +72,12 @@ test('AGENTE freezes authorised photos, video and audience in scope and generate
   const bytes = new Uint8Array(await pdfResponse.arrayBuffer());
   assert.match(release.pdf.name, /^agente-release-[a-f0-9]{64}\.pdf$/);
   assert.equal(await sha256(bytes), release.pdf.sha256);
-  assert.ok((await PDFDocument.load(bytes)).getPageCount() >= 1);
+  const pdf = await PDFDocument.load(bytes);
+  const links = pdf.getPage(0).node.Annots().asArray().map((ref) => pdf.context.lookup(ref, PDFDict));
+  assert.equal(links.length, 1);
+  assert.equal(links[0].lookup(PDFName.of('Subtype'), PDFName).decodeText(), 'Link');
+  const action = links[0].lookup(PDFName.of('A'), PDFDict);
+  assert.equal(action.lookup(PDFName.of('URI'), PDFString).decodeText(), 'https://whyhumanoid.com/deployments/#agente');
   assert.equal((await deliver(ctx, op, release, { delivery_note: '' })).status, 200);
   assert.ok((await getCase(ctx, o)).body.items.some((i) => i.kind === 'option' && i.data.responsibility === 'Plant operations and supplier'));
 });

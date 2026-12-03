@@ -44,3 +44,20 @@
 @media(max-width:760px){.agente-notes{grid-template-columns:1fr;gap:0}.agente-report{grid-template-columns:1fr}.agente-flow{gap:14px}.agente-flow li:not(:last-child)::after{padding:0 0 0 6px}}
 @media(max-width:600px){.agente-steps{grid-template-columns:1fr}.agente-step{padding:20px}.agente-top{margin-bottom:14px}.agente-step h3{flex-direction:row;align-items:center;min-height:0;gap:16px;font-size:28px}.agente-letter{font-size:36px}.agente-description{margin-bottom:16px}.agente-keywords{margin-bottom:10px}.agente-head h2 span{font-size:44px}}
 @media print{.agente-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.agente-step,.agente-note{break-inside:avoid}}
+
+/* The same stages in the report offer and the Planner guide. */
+.agente-compact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:7px;list-style:none;padding:0;margin:0}
+.agente-compact>li{display:flex;align-items:center;gap:9px;min-width:0;padding:8px;border:1px solid var(--line-2);background:var(--ink-1)}
+.agente-compact b{font-size:14px;line-height:1.35;color:var(--bone)}
+.agente-compact-icon{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid currentColor;border-radius:50%}
+.agente-compact-icon svg{width:17px;height:17px}
+.agente-compact-icon-yellow{color:var(--amber-hi)}
+.agente-compact-icon-green{color:var(--neon)}
+.agente-compact-icon-white{color:var(--bone)}
+.agente-compact-detail{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.agente-compact-detail>li{align-items:flex-start;padding:16px}
+.agente-compact-detail b{font-size:16px}
+.agente-compact-detail p{margin:5px 0 0;color:var(--bone-2)}
+.entity .report-method{display:grid;gap:10px;margin:6px 0}
+.entity .report-method p{margin:0}
+#report-humanoid-adoption-assessment{scroll-margin-top:100px}
