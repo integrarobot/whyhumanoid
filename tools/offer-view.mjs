@@ -28,11 +28,11 @@ export function offerHtml({ focus = null, heading = 'Two ways to go further', le
 <div class="op-grid">
 <article class="op op-data" aria-labelledby="${esc(id)}-a">
 <p class="op-k">Full data access</p>
-<h3 class="op-t" id="${esc(id)}-a">One subscription. The full catalogue, for you and your agents.</h3>
+<h3 class="op-t" id="${esc(id)}-a">Deployments, your Planner and your agents.</h3>
 <p class="op-price"><b>US$100</b> per year <span>billed annually${showTrialNote ? ' · no free trial' : ''}</span></p>
 <ul class="op-list">
 <li>Complete <a href="/deployments/">Deployments</a>: every case with its sites, tasks, timeline, metrics, claims and evidence.</li>
-<li>Complete <a href="/components/">Components</a>: full technical passports, side-by-side comparison and technical filters.</li>
+<li>The <a href="/deployment-planner/">Deployment Planner</a>: plan tasks, compare options and follow your deployment.</li>
 <li>The same access for your agents, at no extra cost: the <a href="/agents/">API, an MCP server and a command-line tool</a>, within fair-use limits.</li>
 </ul>
 <p class="op-note">Access to research and data. It does not include a personalised recommendation.</p>

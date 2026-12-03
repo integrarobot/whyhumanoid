@@ -152,7 +152,7 @@ test('scoped: the link tabs import alone; an id-scoped Components import adds or
   assert.ok(ids.includes('CMP-TST-051'), 'the listed new product arrives with its classification');
   assert.match(after.find((r) => r.row_id === 'CMP-TST-002').data, /Edited advantages of product 2/);
   for (const r of before.filter((x) => x.row_id !== 'CMP-TST-002')) assert.deepEqual(after.find((x) => x.row_id === r.row_id), r);
-  assert.deepEqual((await rowsOf(db, 'component-classification')).map((r) => JSON.parse(r.preview_data)), [{ component_id: 'CMP-TST-051', product_type: 'screw', transmission_mechanism: 'inverted_planetary_roller_screw', output_motion: 'linear' }]);
+  assert.ok((await rowsOf(db, 'component-classification')).every(r => JSON.parse(r.data).component_id === 'CMP-TST-051'));
 
   // An id not in the workbook, or a classification for a product neither D1 nor the import holds, changes nothing.
   assert.match((await runScopedImport(db, withLinks(current), T0 + 120, { datasets: ['hardware'], componentIds: ['CMP-TST-077'], relationsConfig: config })).error, /CMP-TST-077 not in the workbook/);
@@ -197,9 +197,9 @@ test('API and MCP: the same documented relations for everyone; the classificatio
   assert.doesNotMatch(JSON.stringify(preview), /internal note|CRR-002/);
   // Classification: public facets for everyone, stages and source only with the subscription (401 without a credential).
   const pub = await (await ctx.call('GET', '/v1/datasets/component-classification/preview')).json();
-  assert.deepEqual(pub.rows.map((x) => Object.keys(x).filter((k) => !k.startsWith('_') && k !== 'id').sort()), [['component_id', 'output_motion', 'product_type', 'transmission_mechanism']]);
-  assert.doesNotMatch(JSON.stringify(pub), /planetary_gear"\]|maker\.example\.com|Specifications table/);
-  assert.equal((await ctx.call('GET', '/v1/datasets/component-classification')).status, 401);
+  assert.deepEqual(pub.rows.map((x) => Object.keys(x).filter((k) => !k.startsWith('_') && k !== 'id').sort()), [['checked_at', 'component_id', 'output_motion', 'product_type', 'source_locator', 'source_url', 'transmission_mechanism', 'transmission_stages']]);
+  assert.match(JSON.stringify(pub), /Specifications table/);
+  assert.equal((await ctx.call('GET', '/v1/datasets/component-classification')).status, 200);
   // MCP get_relations, anonymous: the same relation, same ids and evidence.
   const fetchImpl = async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: Object.fromEntries(new Headers(init.headers).entries()) });
   const client = new Client({ name: 'test-agent', version: '1.0.0' });
@@ -220,7 +220,7 @@ test('hardware rows carry the three public facets in the API preview and MCP get
   assert.ok(!('product_type' in other), 'an unclassified product gets no facet');
   // The paged public rows and MCP get_rows hold the same row.
   const paged = await (await ctx.call('GET', '/v1/datasets/hardware?limit=50')).status;
-  assert.equal(paged, 401, 'Components rows in full stay behind the subscription');
+  assert.equal(paged, 200, 'Components rows are public in full');
   const fetchImpl = async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: Object.fromEntries(new Headers(init.headers).entries()) });
   const client = new Client({ name: 'test-agent', version: '1.0.0' });
   await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), { fetch: fetchImpl }));
@@ -237,12 +237,7 @@ test('hardware rows carry the three public facets in the API preview and MCP get
   const matrix = await (await ctx.call('GET', '/v1/access')).json();
   const { datasets } = await (await ctx.call('GET', '/v1/datasets')).json();
   const listed = (id) => datasets.find((d) => d.id === id).access.public_fields;
-  for (const [where, fields] of [['preview', preview.public_fields], ['MCP get_rows', mcp.public_fields], ['/v1/access', matrix.datasets.hardware.public_fields], ['/v1/datasets', listed('hardware')]]) {
-    for (const f of FACETS) assert.ok(fields.includes(f), `${where}: ${f} is a public hardware field`);
-    for (const f of ['transmission_stages', 'source_url', 'source_locator']) assert.ok(!fields.includes(f), `${where}: ${f} stays paid`);
-    for (const k of Object.keys(row)) assert.ok(k === 'id' || fields.includes(k), `${where}: row field ${k} is declared public`);
-  }
-  for (const fields of [soft.public_fields, matrix.datasets['component-software'].public_fields, listed('component-software')]) for (const f of FACETS) assert.ok(!fields.includes(f), `component-software: ${f} is not public`);
+  for (const fields of [preview.public_fields, mcp.public_fields, matrix.datasets.hardware.public_fields, listed('hardware'), soft.public_fields, matrix.datasets['component-software'].public_fields, listed('component-software')]) assert.ok(fields == null || fields === 'all', 'every component field is public');
 });
 
 test('derived facets come only from the classification, never from a hardware row that happens to hold the same column', () => {

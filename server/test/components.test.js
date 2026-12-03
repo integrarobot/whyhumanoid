@@ -162,10 +162,8 @@ test('the committed public data: 77 product ids (19 touch, 58 other families, in
   const sw = read('data/preview/component-software.json').rows;
   for (const r of [...hw, ...sw]) {
     for (const f of COMPONENT_WITHHELD) assert.ok(!(f in r), `${r.component_id}: ${f} is withheld`);
-    for (const k of Object.keys(r)) assert.ok(k === '_row' || PUBLIC_FIELDS.hardware.includes(k), `${r.component_id}: ${k} is a paid field`);
-    assert.ok(r.main_source_url && r.review_status && r.principle && r.measured, `${r.component_id}: public summary incomplete`);
-    // Open hardware keeps its licence and its reference; a proprietary product does not publish them.
-    assert.equal('licence' in r, isOpenComponent(r), `${r.component_id}: licence published only for open hardware`);
+    for (const k of ['sources', 'list_price', 'technical_specifications', 'limitations']) assert.ok(k in r, `${r.component_id}: full public ${k}`);
+    assert.ok(!('source_workbook' in r) && !('no' in r));
   }
   const text = JSON.stringify([hw, sw, c]);
   assert.doesNotMatch(text, /docs\.google|drive\.google|spreadsheets\/d\//, 'no workbook link');
@@ -261,23 +259,23 @@ test('a public summary names every paid field as with the subscription, never as
 
 test('anonymous visitors get every product at its public fields; subscribers every product, field and search result', async () => {
   const ctx = await setup();
-  assert.equal((await ctx.call('GET', '/v1/datasets/hardware')).status, 401);
-  assert.equal((await ctx.call('GET', '/v1/datasets/component-software')).status, 401);
+  assert.equal((await ctx.call('GET', '/v1/datasets/hardware')).status, 200);
+  assert.equal((await ctx.call('GET', '/v1/datasets/component-software')).status, 200);
   const preview = await (await ctx.call('GET', '/v1/datasets/hardware/preview')).json();
   assert.equal(preview.rows.length, 12);
   assert.equal(preview.total_rows, 12);
-  for (const r of preview.rows) for (const f of [...COMPONENT_WITHHELD, 'dimensions', 'weight', 'list_price', 'bom_cost', 'sources', 'notes', 'advantages', 'drawbacks', 'comparison_summary']) assert.ok(!(f in r), f);
+  for (const r of preview.rows) for (const f of [...COMPONENT_WITHHELD]) assert.ok(!(f in r), f);
   // Open hardware keeps its licence and repository as the reference of its openness; a commercial product does not.
   const open = preview.rows.find((r) => r.group === 'Research / open hardware');
   const closed = preview.rows.find((r) => r.group === 'Commercial');
   assert.ok('licence' in open && 'repository' in open);
-  assert.ok(!('licence' in closed) && !('repository' in closed));
+  assert.ok('licence' in closed && 'repository' in closed);
   const anon = await (await ctx.call('GET', '/v1/search?q=Example+sensor+12')).json();
   assert.ok(anon.results.some((r) => /Example sensor 12/.test(r.title)), 'every product is findable by its public name');
   const paid = await (await ctx.call('GET', '/v1/search?q=Synthetic+force+range+12')).json();
-  assert.equal(paid.total, 0, 'a paid value of a product is not searchable by visitors');
+  assert.ok(paid.results.some(r => /Example sensor 12/.test(r.title)), 'all component specifications are searchable by visitors');
   const { session, accountId } = await signIn(ctx, 'components@example.com');
-  assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 200);
   await sendWebhook(ctx, subscriptionEvent({ accountId }));
   const full = await (await ctx.call('GET', '/v1/datasets/hardware?limit=500', { token: session })).json();
   assert.equal(full.rows.length, 12);
@@ -311,10 +309,10 @@ test('public pages: a public summary at every product address, the full passport
     assert.ok(existsSync(file), `${id} has its address`);
     const html = readFileSync(file, 'utf8');
     assert.ok(pub.has(id), `${id} is public at its public fields`);
-    assert.match(html, /class="pp pp-summary"/);
+    assert.match(html, /class="pp"/);
     assert.match(html, /class="ev ev-(pending|partial|checked)"/, `${id}: its review state is shown`);
     assert.doesNotMatch(html, /<meta name="robots" content="noindex">/);
-    assert.match(html, /class="pp-lockbox"/);
+    assert.doesNotMatch(html, /class="pp-lockbox"/);
   }
   const digit = readFileSync(new URL('components/cmp-tac-001/index.html', root), 'utf8');
   assert.match(digit, /Component ID CMP-TAC-001 · snapshot 26 Nov 2026/, 'a preserved product keeps its earlier snapshot');

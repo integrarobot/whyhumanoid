@@ -17,7 +17,7 @@ export const LIVE_SALES_OPEN = true;
 export const PLAN = Object.freeze({
   id: 'deployments-components-annual',
   name: SUBSCRIPTION.name,
-  description: 'Complete Deployments and complete Components, with search and agent API keys over them. Every other category is free.',
+  description: 'Complete Deployments, the Deployment Planner and authenticated agent access. Components and all other catalogue categories are free.',
   currency: 'usd',
   unitAmount: 10000,
   interval: 'year',

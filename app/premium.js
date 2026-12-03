@@ -97,7 +97,7 @@
       const subText = sub?.active && sub.cancel_at_period_end ? ' This account also has a separate data subscription, cancelled, that ends on ' + subEnd + '; internal access does not depend on it.'
         : sub?.active ? ' This account also has a separate data subscription that renews on ' + subEnd + '; internal access does not depend on it, and you can manage it in the Stripe portal.'
           : ' No subscription, payment or renewal applies.';
-      [title, text, cls, st] = ['Full access', 'This account has internal access: complete Deployments and Components, the full API, MCP and agent keys, and every part of your own Deployment Planner cases.' + subText, 'ok', 'Internal access'];
+      [title, text, cls, st] = ['Full access', 'This account has internal access: complete Deployments, the full API, MCP and agent keys, and every part of your own Deployment Planner cases.' + subText, 'ok', 'Internal access'];
     } else if (a.active && a.cancel_at_period_end) {
       [title, text, cls, st] = ['Full access until ' + end, 'Your subscription is cancelled and will not renew. You keep full access until ' + end + '.', 'warn', 'Cancelled, active until ' + end];
     } else if (a.active) {
@@ -106,9 +106,9 @@
     } else if (a.status === 'past_due' || a.status === 'unpaid') {
       [title, text, cls, st] = ['Payment needed', 'The last payment failed, so full access is paused. Update your card in the Stripe portal to restore it.', 'bad', 'Payment failed'];
     } else if (a.status && a.status !== 'none') {
-      [title, text, cls, st] = ['Subscription ended', 'Your subscription is no longer active' + (end ? ' (paid period ended ' + end + ')' : '') + '. Subscribe again to reopen complete Deployments and Components.', 'bad', 'Expired'];
+      [title, text, cls, st] = ['Subscription ended', 'Your subscription is no longer active' + (end ? ' (paid period ended ' + end + ')' : '') + '. Subscribe again to reopen complete Deployments.', 'bad', 'Expired'];
     } else {
-      [title, text, cls, st] = ['No subscription yet', 'You are seeing the free data: every free category in full, and every Deployments case and Components product with its public summary. The data subscription, ' + price + ' billed annually with no free trial, adds the detail of every case and the full technical passport of every product; cancel any time.', '', 'No subscription'];
+      [title, text, cls, st] = ['No subscription yet', 'You are seeing the free data: every free category in full, and every Deployments case with its public summary; Components is free in full. The data subscription, ' + price + ' billed annually with no free trial, adds the detail of every deployment case, the Deployment Planner and authenticated agent access; cancel any time.', '', 'No subscription'];
     }
     $('acc-title').textContent = title;
     $('acc-text').textContent = text;
@@ -563,7 +563,7 @@
     if (!data || state.current !== datasetId) return;
     const i = data.rows.findIndex((r) => String(r.id) === rowId);
     if (i < 0) {
-      notice(data.mode === 'full' ? 'That record is not in the current copy of the database.' : 'That record is not public. Subscribers can open every record of Deployments and Components.');
+      notice(data.mode === 'full' ? 'That record is not in the current copy of the database.' : 'That record is not public. Subscribers can open every record of Deployments.');
       setHash(datasetId, false);
       return;
     }
@@ -610,7 +610,7 @@
     const input = $('gs-q');
     if (document.activeElement !== input) input.value = s.q;
     const panel = $('db-panel');
-    const freeNote = 'Free search covers every free category in full and the public fields of every Deployments case and Components product. Subscribers search every field.';
+    const freeNote = 'Free search covers every free category in full and the public fields of every Deployments case. Subscribers search every field.';
     if (!s.q.trim() && !s.tags.length && !s.category) {
       panel.innerHTML = `<div class="db-panel-head"><div><h2>Search the database</h2><p>Robots, companies, deployments, tasks, places and sectors across every category, with names, aliases and every field. Spanish words such as almacén, logística or EE. UU. work too.</p>` +
         `<p class="db-hint">${full() ? 'You search every row of every category.' : `${freeNote} <b>Subscribers search every row.</b>`}</p></div></div>` +
@@ -654,7 +654,7 @@
       : '';
     panel.innerHTML =
       `<div class="db-panel-head"><div><span class="lbl">Search · ${visitor ? 'free data' : 'every row'}</span><h2 id="gs-head" tabindex="-1">${data.total} result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}</h2>` +
-      `<p class="db-hint">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments and Components.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'Every row and field of every category.'}</p></div></div>` +
+      `<p class="db-hint">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'Every row and field of every category.'}</p></div></div>` +
       activeChips + filters +
       (data.total ? `<ol class="gs-res" start="${from}">${results}</ol>${pager}` : none);
     const memo = scrollMemo.get(key);
@@ -1210,7 +1210,7 @@
     state.plannerKeys = pc.status === 200 && pc.data.cases.some((c) => c.planner === 'active');
     const keys = r.status === 200 ? r.data.keys : [];
     const internal = state.me?.access?.source === 'internal';
-    panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>${internal ? 'Your agents read the catalogue with your account: complete Deployments and Components with its internal access. If internal access is removed, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.' : 'Your agents read the catalogue with your account: complete Deployments and Components while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.'} No extra charge; a revoked key stops working at once.</p>${docs}` +
+    panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>${internal ? 'Your agents read the catalogue with your account: complete Deployments with its internal access. If internal access is removed, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.' : 'Your agents read the catalogue with your account: complete Deployments while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.'} No extra charge; a revoked key stops working at once.</p>${docs}` +
       (created ? `<div class="notice"><p><b>Your new key</b> (shown once; store it like a password):</p><p><code class="key">${esc(created)}</code></p></div>` : '') +
       (full() || state.plannerKeys ? `<form id="key-form" class="row"><label>Label <input id="key-label" maxlength="60" value="agent"></label> <button class="btn" type="submit">Create a key</button></form>` : '<p><b>Keys need an active data subscription or an open Deployment Planner</b> (for read-only access to a case you choose). Without either, the public catalogue needs no key at all.</p>') +
       `<h3>Your keys</h3>${keys.length ? `<ul class="ord-list">${keys.map((k) => `<li><code>${esc(k.id)}…</code> ${esc(k.label || '')} <span class="lbl">created ${when(k.created_at)}${k.last_used_at ? ' · last used ' + when(k.last_used_at) : ''}${k.revoked_at ? ' · revoked ' + when(k.revoked_at) : ''}</span>${k.revoked_at ? '' : ` <button class="btn ghost key-revoke" type="button" data-id="${esc(k.id)}">Revoke</button>`}</li>`).join('')}</ul>` : '<p>No keys yet.</p>'}`;
@@ -1864,7 +1864,7 @@
       } else if (r.status === 422) { if (active) plSetSave('Not saved: check the fields marked below.', true); }
       else {
         cs.failed.set(op, { path, body, label: plOpLabel(path, body), error: r.data.error || 'no connection' });
-        const text = r.status === 403 && r.data.error === 'planner_entitlement_required' ? 'Not saved: this part opens with the delivered diagnostic.' : r.status === 409 && r.data.error === 'case_archived' ? 'Not saved: this case is archived. Restore it from the overview to edit.' : `Not saved (${r.data.error || 'no connection'}).`;
+        const text = r.status === 403 && r.data.error === 'planner_entitlement_required' ? 'Not saved: this part needs an active subscription or a delivered diagnostic.' : r.status === 409 && r.data.error === 'case_archived' ? 'Not saved: this case is archived. Restore it from the overview to edit.' : `Not saved (${r.data.error || 'no connection'}).`;
         if (active) plFailed(text, caseId); else notice(text + ' Open that case again to retry.', true);
       }
       if (after) after(r, active);
@@ -2477,7 +2477,7 @@
     loaded();
     const cases = r.status === 200 ? r.data.cases : [];
     const pl = { active: 'Planner open', pending: 'Diagnostic paid · Planner opens at delivery', none: 'Free workspace' };
-    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>One private workspace per project: the context, the tasks and requirements, then the plan you manage (actions, milestones, options, costs, the pilot and decisions). The context, tasks and requirements are free and are the information the Robot integration diagnostic starts from. The plan opens with the delivered diagnostic, populated from its professional release. <a href="https://whyhumanoid.com/deployment-planner/">How it works</a></p></div></div>` +
+    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>One private workspace per project: the context, the tasks and requirements, then the plan you manage (actions, milestones, options, costs, the pilot and decisions). The context, tasks and requirements are free and are the information the Robot integration diagnostic starts from. The plan opens with an active subscription. A delivered diagnostic also opens it, populated from its professional release. <a href="https://whyhumanoid.com/deployment-planner/">How it works</a></p></div></div>` +
       `<form id="pl-new" class="pl-add pl-new"><label><span class="lbl">Project name</span><input name="name" type="text" maxlength="200" required placeholder="For example: packing line, store-to-ward deliveries"></label><label><span class="lbl">Objective (optional)</span><input name="objective" type="text" maxlength="4000"></label><button class="btn" type="submit">Create a case</button></form>` +
       (cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><h3><a href="#planner/${esc(c.id)}">${esc(c.name)}</a></h3>${c.objective ? `<p>${esc(c.objective)}</p>` : ''}<p class="pl-meta"><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${esc(pl[c.planner] || c.planner)}${c.archived ? ' · archived' : ''}</span></p>` +
         `<p class="pl-figs">${c.planner === 'active' ? `<span>${c.overview.actions.open} open actions</span><span class="${c.overview.actions.overdue ? 'bad' : ''}">${c.overview.actions.overdue} overdue</span><span class="${c.overview.actions.blocked ? 'warn' : ''}">${c.overview.actions.blocked} blocked</span><span>${c.overview.next_milestone ? `Next milestone: ${esc(c.overview.next_milestone.title)}, ${esc(plFmtDate(c.overview.next_milestone.due_on))}` : 'No upcoming milestone'}</span>` : ''}<span>${c.overview.open_questions} open questions</span><span>${c.overview.requirement_unknowns} requirements with unknowns</span></p>` +
@@ -2559,7 +2559,7 @@
   function plLocked(tab) {
     const what = { plan: 'actions and milestones in list, board and timeline views', options: 'options, quotes, assumptions and economic scenarios', pilot: 'the pilot definition, declared progress and decisions', export: 'print view, CSV and JSON exports, and read-only access for your agents' }[tab];
     const st = PL.view.planner.status;
-    return `<div class="panel pl-locked"><h3>Opens with the Robot integration diagnostic</h3><p>This part holds ${esc(what)}. It opens when the diagnostic is delivered, already populated from the professional release: the PDF and the same plan, ready to manage. No subscription is needed.</p><p>${st === 'pending' ? '<b>Your diagnostic is paid and in preparation.</b> This part opens at delivery.' : 'Your context, tasks and requirements are the information the diagnostic starts from. <a href="' + plUrl('diagnostic') + '">Request the diagnostic</a> (US$1,000, one-off, after we confirm the information is sufficient).'}</p></div>`;
+    return `<div class="panel pl-locked"><h3>Opens with premium or a diagnostic</h3><p>This part holds ${esc(what)}. An active subscription opens it for your own projects. A delivered Robot integration diagnostic also opens it, populated from its professional release, without a subscription.</p><p><a class="btn" href="#subscribe">See the premium subscription</a></p><p>${st === 'pending' ? '<b>Your diagnostic is paid and in preparation.</b> This part opens at delivery.' : 'Your context, tasks and requirements are the information the diagnostic starts from. <a href="' + plUrl('diagnostic') + '">Request the diagnostic</a> (US$1,000, one-off, after we confirm the information is sufficient).'}</p></div>`;
   }
   function plOverviewHtml() {
     const v = PL.view, o = v.overview, c = v.case, open = v.planner.active;
@@ -3029,7 +3029,7 @@
     if (params.get('checkout') === 'success') {
       notice('Payment received. Full access opens as soon as Stripe confirms the subscription.');
       for (let i = 0; i < 20 && !full(); i++) { await new Promise((r) => setTimeout(r, 3000)); await refresh(); }
-      notice(full() ? 'Your subscription is active: complete Deployments and Components are open, for you and your agents.' : `Stripe has not confirmed the subscription yet. Reload this page in a minute, or write to ${SUPPORT}.`);
+      notice(full() ? 'Your subscription is active: complete Deployments are open, for you and your agents.' : `Stripe has not confirmed the subscription yet. Reload this page in a minute, or write to ${SUPPORT}.`);
     }
     // Return from a report Checkout: the order is confirmed by Stripe's signed event or by the server asking Stripe,
     // never by this redirect.

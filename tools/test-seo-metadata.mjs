@@ -81,7 +81,7 @@ test('sitemap lastmod: only pages with a documented content date, each a valid W
   // The terms text this date covers. Changing the terms means a new TERMS_UPDATED (tools/structured-data.mjs) and a new
   // hash here, so the stated date and the sitemap keep telling the truth.
   const terms = /<article class="entity">[\s\S]*?<\/article>/.exec(pages.get('/terms/'))[0];
-  assert.equal(createHash('sha256').update(terms).digest('hex'), '7581c07849d0f5cac318b2f3470b7d03197fe9aa77c2464c1b3ae84b746908e5', 'the terms changed: update TERMS_UPDATED and this hash together');
+  assert.equal(createHash('sha256').update(terms).digest('hex'), 'f0bce44b5aa9bde2e1e9734bc1240f5203020bbcbc5e89262452a66a1430d9d6', 'the terms changed: update TERMS_UPDATED and this hash together');
   // No other page carries the global snapshot or build date as lastmod.
   assert.equal(entries.filter((e) => !e.lastmod).length, entries.length - policy.size);
 });

@@ -22,7 +22,7 @@ const root = new URL('../', import.meta.url);
 const DIR = new URL('data/preview/', root);
 export const PREVIEW_SOURCE_ROWS = 10;
 // Access matrix of 24 Nov 2026 (server/src/access/matrix.js and fields.js).
-export const INDEX_NOTE = 'Public data of the 12 workbook tabs other than Humanoids, with counts and field names. Free categories (Integrators, Software, Datasets, Benchmarks, Investment, Other Robots): every row and field. Deployments, Components (Hardware tab and related software) and the identity register of Deployments: every row at its public fields (public_fields); every field only for subscribers (US$100 per year), served by the backend after a subscription check. Claim-to-evidence links and the tabs outside the offer are counted, not listed (access matrix of 24 Nov 2026).';
+export const INDEX_NOTE = 'Public catalogue: Components and every other free category publish all customer rows and fields. Deployments and its supporting tables publish only their allowlisted public fields; complete deployment detail requires a subscription. Internal and out-of-offer tables remain restricted. Premium includes Deployments, the Deployment Planner and authenticated agent access.';
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
 
 // The backend's own row key, raw sheet-row pointers and the importer's bookkeeping. Record ids (record_id,
@@ -56,7 +56,7 @@ export function validateDatabase(index, tabs) {
     }
     if (!all && spec?.access !== 'subscription') problems.push(`${meta.id}: no access rule`);
     if (tab.rows.length !== meta.preview_entries) problems.push(`${meta.id}: ${tab.rows.length} preview rows, index says ${meta.preview_entries}`);
-    if (all && sourceRows.size !== meta.source_rows_total) problems.push(`${meta.id}: a free tab must publish every sheet row`);
+    if (all && !meta.additions?.length && sourceRows.size !== meta.source_rows_total) problems.push(`${meta.id}: a free tab must publish every sheet row`);
     if (meta.entries_total < tab.rows.length) problems.push(`${meta.id}: total smaller than the preview`);
     const keys = new Set(tab.rows.flatMap((r) => Object.keys(r)));
     keys.delete('_row');

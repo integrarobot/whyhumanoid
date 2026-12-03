@@ -1,3 +1,7 @@
+## Current access decision (3 December 2026)
+
+Components is free in full, without an account: every published passport, technical specification, source, classification, filter and comparison. Premium covers complete Deployments, the Deployment Planner and authenticated agent access. Existing report-based Planner rights and subscription contracts remain valid; custom reports remain separate services. This supersedes historical Components paywall descriptions below. The access matrix, public search and read-time SQL also handle snapshots imported before this decision, without a workbook re-import.
+
 # Why Humanoid?
 
 Source of [whyhumanoid.com](https://whyhumanoid.com): a sourced database of humanoid robotics for people and

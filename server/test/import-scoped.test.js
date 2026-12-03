@@ -460,8 +460,8 @@ test('a scoped Components import ends where a full import ends for that tab, kee
   // The paid value is in the subscriber's data and search, never in the public preview or the public search.
   const marker = '%Rechecked paid value ZQX%';
   assert.equal((await table(scoped, "SELECT row_id FROM premium_rows WHERE dataset = 'hardware' AND data LIKE ?", marker)).length, 1);
-  assert.equal((await table(scoped, "SELECT row_id FROM premium_rows WHERE dataset = 'hardware' AND preview_data LIKE ?", marker)).length, 0);
-  assert.equal((await table(scoped, "SELECT row_id FROM search_docs WHERE dataset = 'hardware' AND scope = 'preview' AND haystack LIKE ?", marker)).length, 0);
+  assert.equal((await table(scoped, "SELECT row_id FROM premium_rows WHERE dataset = 'hardware' AND COALESCE(preview_data, data) LIKE ?", marker)).length, 1);
+  assert.equal((await table(scoped, "SELECT row_id FROM search_docs WHERE dataset = 'hardware' AND scope = 'preview' AND haystack LIKE ?", marker)).length, 1);
   assert.equal((await table(scoped, "SELECT row_id FROM search_docs WHERE dataset = 'hardware' AND scope = 'preview' AND title = 'Example sensor added'")).length, 1, 'the new product is public at its public fields');
 });
 

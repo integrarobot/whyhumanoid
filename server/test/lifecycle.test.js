@@ -14,7 +14,7 @@ test('test-mode purchase and access lifecycle', async () => {
   const full = async () => {
     const dep = await ctx.call('GET', '/v1/datasets/deployments?limit=500', { token: session });
     const comp = await ctx.call('GET', '/v1/datasets/hardware?limit=500', { token: session });
-    assert.equal(dep.status, comp.status, 'Deployments and Components share one entitlement');
+    assert.equal(comp.status, 200, 'Components remains public throughout the subscription lifecycle');
     return dep;
   };
   const step = async (overrides) => (await (await sendWebhook(ctx, subscriptionEvent({ accountId, customer: 'cus_life', subscriptionId: 'sub_life', ...overrides }))).json()).outcome;

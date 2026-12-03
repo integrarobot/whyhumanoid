@@ -22,15 +22,15 @@ const rel = (o) => ({ relation_id: 'CRR-001', component_id: 'CMP-TST-001', robot
 
 test('snapshots: classification at its public facets only; only published relations, with their sources and limits', () => {
   const out = buildLinks({ classification: [cls()], relations: [rel(), rel({ relation_id: 'CRR-002', evidence_status: 'unverified', limitations: 'unchecked lead' }), rel({ relation_id: 'CRR-003', evidence_status: 'internal', limitations: 'internal note' })], snapshot: '2026-11-30T12:00:00Z' }, cat);
-  assert.deepEqual(out.classification.rows, [{ component_id: 'CMP-TST-002', product_type: 'reducer', transmission_mechanism: 'cycloidal', output_motion: 'rotary' }]);
+  assert.deepEqual(out.classification.rows, [cls()]);
   const text = JSON.stringify(out);
-  assert.doesNotMatch(text, /spur_gear","cycloidal|guide\.pdf|Operating principle/, 'stages and the classification source are paid');
+  assert.match(text, /guide\.pdf/, 'classification sources are public');
   assert.doesNotMatch(text, /unchecked lead|internal note|CRR-002|CRR-003/, 'unverified and internal never leave the workbook');
   const r = out.relations.relations[0];
   assert.deepEqual([r.relation_id, r.component_id, r.robot_model_id, r.robot_version, r.joint_or_subsystem, r.robot_name, r.robot_path, r.component_path], ['CRR-001', 'CMP-TST-001', '7', null, 'custom head', 'Example Labs Walker', '/humanoids/example-labs-walker-7/', '/components/cmp-tst-001/']);
   assert.deepEqual(committedProblems(out.classification, out.relations, cat), []);
   // A paid field or an unpublished status in a committed file is caught.
-  assert.match(committedProblems({ ...out.classification, rows: [{ ...out.classification.rows[0], transmission_stages: '["spur_gear"]' }] }, out.relations, cat).join(), /transmission_stages is not public/);
+  assert.match(committedProblems({ ...out.classification, rows: [{ ...out.classification.rows[0], private_note: 'internal' }] }, out.relations, cat).join(), /private_note is not public/);
   assert.match(committedProblems(out.classification, { ...out.relations, relations: [{ ...r, evidence_status: 'unverified' }] }, cat).join(), /status unverified/);
   // A classification of a product that is not published, or a relation to an unknown robot, stops the export.
   assert.throws(() => buildLinks({ classification: [cls({ component_id: 'CMP-TST-099' })], relations: [], snapshot: null }, cat), /no such product/);
@@ -41,12 +41,12 @@ test('snapshots: classification at its public facets only; only published relati
 test('views: facets with labels, paid detail held back; the limits a source leaves open stay visible', () => {
   const out = buildLinks({ classification: [cls()], relations: [rel()], snapshot: '2026-11-30T12:00:00Z' }, cat);
   const cm = { classification: out.classification, relations: out.relations.relations, linkVocab: { ...out.classification.vocabulary, ...out.relations.vocabulary } };
-  const html = classificationHtml(cm, { product_type: 'reducer', transmission_mechanism: 'cycloidal', output_motion: 'rotary' });
+  const html = classificationHtml(cm, { component_id: 'CMP-TST-002', product_type: 'reducer', transmission_mechanism: 'cycloidal', output_motion: 'rotary' });
   assert.match(html, /Reducer/);
   assert.match(html, /Cycloidal/);
   assert.match(html, /Rotary/);
-  assert.match(html, /ordered transmission stages, the source of this classification and its check date come with the data subscription/);
-  assert.doesNotMatch(html, /Spur gear|guide\.pdf/);
+  assert.doesNotMatch(html, /data subscription/);
+  assert.match(html, /guide\.pdf/);
   assert.equal(classificationHtml(cm, {}), '', 'an unclassified product shows no classification, not an unknown one');
   const comp = componentRobotsSection(cm, 'CMP-TST-001');
   assert.match(comp, /Documented use in robots/);

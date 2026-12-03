@@ -69,7 +69,7 @@ export function visibleCrumbs(html) {
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 export const isW3cDate = (d) => ISO_DATE.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 // The Terms of use state their own "Last updated" date; tools/build-pages.mjs prints this constant.
-export const TERMS_UPDATED = '2026-11-26';
+export const TERMS_UPDATED = '2026-12-03';
 // The Wiki is not dated: "Content checked" (reviewedOn) records a review, not the last substantial change, and the
 // main page can gain or reorder articles while the latest review date stays the same. It gets a date only once the
 // Wiki source records when content was modified.

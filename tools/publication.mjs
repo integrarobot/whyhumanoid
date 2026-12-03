@@ -1,4 +1,5 @@
 // One immutable set of public inputs per build, shared by every catalogue counter and chart.
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { publicCases } from '../server/src/public/cases.js';
@@ -43,7 +44,7 @@ export function publication() {
   frozen = { manifest, counts, cases, evolution, introductions: chart.final };
   return frozen;
 }
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const path = new URL('data/public/release.json', root);
   const content = JSON.stringify(publication().manifest, null, 1) + '\n';
   if (process.argv.includes('--check')) {

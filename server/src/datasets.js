@@ -15,7 +15,7 @@ import { CLASSIFICATION_HEADERS, CLASSIFICATION_TAB, RELATION_HEADERS, RELATIONS
 import { LIST_HEADERS as SOFTWARE_LIST_HEADERS, SOFTWARE_HEADERS, enrichmentRowsFromValues, readSoftwareEnrichment } from './catalogue/software-enrichment.js';
 import { INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators } from './integrators/catalogue.js';
 import { COMPONENT_BASE_HEADERS, COMPONENT_FIELDS, COMPONENT_HEADERS, COMPONENT_WITHHELD, scrubComponentText, selectProducts, selectSoftware } from './components/catalogue.js';
-import { DATASET_ACCESS, PREVIEW_ROWS, categoryOfDataset, isFreeDataset, publicFieldsFor } from './access/matrix.js';
+import { DATASET_ACCESS, OPEN_COMPONENT_DATASETS, PREVIEW_ROWS, categoryOfDataset, isFreeDataset, publicFieldsFor } from './access/matrix.js';
 import { COMPONENT_FACETS } from './access/fields.js';
 import { DEPLOYMENT_HEADERS } from './deployments/records.js';
 import { UPDATES_TAB, UPDATE_HEADERS } from './deployments/updates.js';
@@ -432,7 +432,7 @@ export const DATASETS_BY_ID = new Map(DATASETS.map((d) => [d.id, d]));
 export const publicRowLimit = (spec) => (spec.publicRows === 'none' ? 0 : null);
 // The SQL expression of a row's public values. A subscription row is public only through its stored public values,
 // never through its full values: a row without them (an import older than 24 Nov 2026) is not public at all.
-export const publicValuesSql = (spec) => (spec.access === 'free' ? 'COALESCE(preview_data, data)' : 'preview_data');
+export const publicValuesSql = (spec) => (OPEN_COMPONENT_DATASETS.includes(spec.id) ? 'data' : spec.access === 'free' ? 'COALESCE(preview_data, data)' : 'preview_data');
 export const publicRowSql = (spec) => (spec.access === 'free' ? '1 = 1' : 'preview_data IS NOT NULL');
 
 export function publicDatasetList() {
@@ -457,7 +457,7 @@ const toRow = (r) => ({ id: r.row_id, ...Object.fromEntries(Object.entries(JSON.
 // rows of the product table, for every reader alike. An unclassified product gets none; related software is untouched.
 async function withMechanicalFacets(db, datasetId, rows) {
   if (datasetId !== 'hardware' || !rows.length) return rows;
-  const res = await db.prepare("SELECT preview_data FROM premium_rows WHERE dataset = 'component-classification' AND visibility = 'customer' AND preview_data IS NOT NULL").all();
+  const res = await db.prepare("SELECT data AS preview_data FROM premium_rows WHERE dataset = 'component-classification' AND visibility = 'customer'").all();
   const byId = new Map((res.results ?? []).map((r) => JSON.parse(r.preview_data)).map((c) => [c.component_id, c]));
   return rows.map((r) => {
     const c = byId.get(r.component_id);
@@ -491,7 +491,7 @@ export async function queryPreview(db, spec) {
 // Paged rows of a tab. publicValues: the public values (free tabs read without a subscription); otherwise the full
 // values, which the caller serves only after the entitlement check.
 export async function queryDatasetRows(db, datasetId, { limit, offset, q, publicValues = false }) {
-  const col = publicValues ? 'COALESCE(preview_data, data)' : 'data';
+  const col = publicValues ? publicValuesSql(DATASETS_BY_ID.get(datasetId)) : 'data';
   const where = q ? `dataset = ? AND visibility = 'customer' AND ${col} LIKE ?` : "dataset = ? AND visibility = 'customer'";
   const params = q ? [datasetId, `%${q}%`] : [datasetId];
   const total = await db.prepare(`SELECT COUNT(*) AS n, SUM(${CANONICAL_SQL}) AS e FROM premium_rows WHERE ${where}`).bind(...params).first();
