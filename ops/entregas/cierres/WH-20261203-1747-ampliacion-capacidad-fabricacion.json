@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261203-1747-ampliacion-capacidad-fabricacion",
+  "tarea": "Ampliar la búsqueda de capacidad de fabricación y publicar los datos separando objetivos y producción comunicada",
+  "origen": "Encargo directo de Javier del 2026-12-03",
+  "fecha": "2026-12-03T17:47:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Cribados 176 fabricantes adicionales; añadidos 39 registros de 27 empresas. Cobertura total: 37 empresas y 57 afirmaciones de fabricación, más una identidad.",
+    "Separadas capacidad declarada, producción, entregas, ritmos y objetivos, con fuente, fecha, unidad original, modelo e instalación. Sin anualizaciones ni sumas de capacidades.",
+    "Maestro actualizado y releído sin diferencias; datos publicados en las fichas y en el directorio de empresas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Capacidad de fabricación en empresas",
+      "url": "https://whyhumanoid.com/companies/#manufacturing-coverage"
+    },
+    {
+      "etiqueta": "Publicación: PR 523",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/523"
+    }
+  ],
+  "despliegue": [
+    "PR 523 fusionado en f74ba4cb3f89caf1cd773469b9e37b89ecd81fc8 tras CI 47151708770 correcto en 8f77f4e5aadff46c132025b20c978b8b5d958840.",
+    "Pages 47153553530 correcto en fce5bac99edff69dcb6341b9a6702c258fc8422f, descendiente que incluye la ampliación; sustituye al despliegue cancelado del commit anterior.",
+    "Producción: 40 secciones/archivos idénticos al candidato y 222 comprobaciones en navegador correctas."
+  ],
+  "verificaciones": [
+    "1.298 celdas del maestro releídas y comparadas; 19 registros anteriores intactos; tabla y desplegables conservados y ampliados.",
+    "56 pruebas locales correctas, guardia de datos públicos, CSP sin incidencias y compilaciones verificadas.",
+    "37 fichas a 320, 390 y 1440 píxeles, con y sin JavaScript: fuentes y anclas exactas, cabeceras visibles y sin desbordamiento."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin tareas obligatorias pendientes de esta publicación. Las cifras se revisarán cuando aparezcan fuentes nuevas."
+}
