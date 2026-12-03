@@ -6,7 +6,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 
 ## Specifications
 
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2026 (Vibe 01 concept and public hotel presentation)
 - **Platform and mobility**: Wheeled manipulator with lifting column
 - **Degrees of freedom and grippers**: Two 7-joint arms; grippers
 - **Sensors and compute**: Head stereo camera; battery low in base
