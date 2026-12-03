@@ -14,7 +14,8 @@
 // address, the editor and its background in step, remembered per case in this browser with a safe fallback, absent from
 // print, exports and the diagnostic request, gated sections unchanged, 320 to 1440 px; the planning assistant with a
 // scripted provider (no call until asked, disclosure first, checked sources, drafts through the editor, unsaved changes
-// as a labelled draft, case switch and sign-out, keyboard, live region, 320 to 1440 px); no script errors.
+// as a labelled draft, case switch, a new conversation during an answer, availability recovery and sign-out, keyboard,
+// live region, placement after the guidance and before the controls, 320 to 1440 px); no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -356,12 +357,15 @@ try {
       const after = (await apiCase(id, label === 'delivered' ? A.session : label === 'pending' ? buyer.session : free.session)).case.revision;
       check(posts.length === 0 && after === before, `${label}: using the example sends nothing and keeps revision ${before}`);
     }
-    // On wide screens the example is a normal keyboard stop: reachable with Tab from the section menu, scrollable with
-    // the keyboard, and left again with Tab or Shift+Tab (no trap).
+    // On wide screens the example is a normal keyboard stop: reachable with Tab from the section menu (past the closed
+    // planning assistant, which follows the guidance), scrollable with the keyboard, and left again with Tab or
+    // Shift+Tab (no trap).
     await page.setViewportSize({ width: 1280, height: 720 });
     await go(page, '#planner');
     await go(page, `#planner/${A.caseId}/tasks`);
     await page.focus('.pl-tabs a:last-child');
+    await page.keyboard.press('Tab');
+    check(await page.evaluate(() => document.activeElement?.id === 'pa-toggle' && document.getElementById('pa-body').hidden), 'Tab from the last section link reaches the closed planning assistant (one stop)');
     await page.keyboard.press('Tab');
     check(await page.evaluate(() => document.activeElement?.classList.contains('pl-ex')), 'Tab from the last section link reaches the example');
     const scrollable = await page.evaluate(() => { const e = document.querySelector('.pl-ex'); return e.scrollHeight > e.clientHeight; });
@@ -387,6 +391,8 @@ try {
     check(await page.evaluate(() => document.activeElement?.id === 'pl-ex-sector'), 'Shift+Tab returns to the Example sector select');
     await page.keyboard.press('Shift+Tab');
     check(await page.evaluate(() => document.activeElement?.classList.contains('pl-ex')), 'Shift+Tab returns to the example');
+    await page.keyboard.press('Shift+Tab');
+    check(await page.evaluate(() => document.activeElement?.id === 'pa-toggle'), 'Shift+Tab returns to the planning assistant');
     await page.keyboard.press('Shift+Tab');
     check(await page.evaluate(() => document.activeElement?.matches('.pl-tabs a:last-child')), 'Shift+Tab again returns to the section menu');
     // The record editor shows the section's example beside the form (stacked on phones) and saves as before.
@@ -1251,9 +1257,10 @@ try {
     check((await panel.count()) === 1 && await panel.isVisible(), 'assistant: the panel is shown in the section');
     check((await owner.getAttribute('#pa-toggle', 'aria-expanded')) === 'false' && await owner.locator('#pa-body').isHidden(), 'assistant: closed until opened');
     const [g, a, e, b] = [await owner.locator('.pl-guide').boundingBox(), await panel.boundingBox(), await owner.locator('#db-panel .pl-ex').boundingBox(), await owner.locator('#pl-body').boundingBox()];
-    check(a.y > g.y && a.y >= b.y + b.height && a.x + a.width <= e.x && b.width >= 700, 'assistant: after the controls, beside the example, controls keep their room (1440px)');
+    check(a.y >= g.y + g.height && a.y + a.height <= b.y && a.x + a.width <= e.x && b.width >= 700, 'assistant: after the guidance and before the controls, beside the example; the controls keep their room (1440px)');
+    check(await owner.evaluate(() => { const p = document.getElementById('pl-asst'), D = Node.DOCUMENT_POSITION_FOLLOWING; return Boolean(document.querySelector('.pl-guide').compareDocumentPosition(p) & D) && Boolean(p.compareDocumentPosition(document.querySelector('#db-panel .pl-ex')) & D) && Boolean(p.compareDocumentPosition(document.getElementById('pl-body')) & D); }), 'assistant: source order is guidance, assistant, example, controls');
     // Keyboard: open, type, Ask shows the disclosure first; nothing is sent until it is accepted.
-    check(await owner.evaluate(() => { const all = [...document.querySelectorAll('#db-panel a[href],#db-panel button,#db-panel input,#db-panel select,#db-panel textarea,#db-panel [tabindex="0"]')].filter((el) => el.offsetParent !== null && !el.disabled); const i = all.indexOf(document.getElementById('pa-toggle')); return i > 0 && document.getElementById('pl-body').contains(all[i - 1]); }), 'assistant: in keyboard order right after the section controls');
+    check(await owner.evaluate(() => { const all = [...document.querySelectorAll('#db-panel a[href],#db-panel button,#db-panel input,#db-panel select,#db-panel textarea,#db-panel [tabindex="0"]')].filter((el) => el.offsetParent !== null && !el.disabled); const i = all.indexOf(document.getElementById('pa-toggle')); return i > 0 && !document.getElementById('pl-body').contains(all[i - 1]) && !all[i - 1].closest('.pl-ex') && all[i + 1]?.classList.contains('pl-ex'); }), 'assistant: in keyboard order after the guidance, before the example and the section controls');
     await owner.focus('#pa-toggle');
     await owner.keyboard.press('Enter');
     check((await owner.getAttribute('#pa-toggle', 'aria-expanded')) === 'true' && await owner.evaluate(() => document.activeElement?.id === 'pa-toggle'), 'assistant: opens with the keyboard, focus stays on the toggle');
@@ -1355,6 +1362,27 @@ try {
     await owner.evaluate(() => { const b = document.getElementById('pa-ask'); b.click(); b.click(); document.getElementById('pa-form').requestSubmit(); });
     await owner.waitForFunction(() => !document.getElementById('pa-ask').disabled);
     check(asks.length === n0 + 1, 'assistant: a double submit sends one request');
+    // New conversation while an answer is still on its way: the question is cancelled and its late answer never
+    // repopulates the new conversation (nor its history).
+    {
+      let releaseOld;
+      const heldOld = new Promise((r) => { releaseOld = r; });
+      assistantScript = async () => { await heldOld; return mockAnswer({ answer: 'LATE ANSWER OF THE OLD CONVERSATION', points: [], proposals: [], missing_information: [] }); };
+      await owner.fill('#pa-q', 'Held question of the old conversation');
+      await owner.click('#pa-ask');
+      await owner.waitForFunction(() => /Asking/.test(document.getElementById('pa-live')?.textContent || ''));
+      check(await owner.locator('#pa-new').isVisible() && !(await owner.isDisabled('#pa-new')) && await owner.isDisabled('#pa-ask'), 'assistant: New conversation is available while a question is being answered');
+      await owner.click('#pa-new');
+      check((await owner.textContent('#pa-out')) === '' && /cancelled/.test(await owner.textContent('#pa-live')) && !(await owner.isDisabled('#pa-ask')) && await owner.locator('#pa-new').isHidden(), 'assistant: New conversation clears the answer and cancels the question in flight');
+      releaseOld();
+      await owner.waitForTimeout(600);
+      check(!/LATE ANSWER OF THE OLD/.test(await owner.textContent('#db-panel')) && await owner.locator('#pa-new').isHidden(), 'assistant: the late answer of the old conversation never repopulates the new one');
+      assistantScript = () => mockAnswer({ answer: 'First answer of the new conversation.', points: [], proposals: [], missing_information: [] });
+      await owner.fill('#pa-q', 'First question of the new conversation');
+      await owner.click('#pa-ask');
+      await owner.waitForFunction(() => /First answer of the new conversation/.test(document.getElementById('pa-out')?.textContent || ''));
+      check(Array.isArray(JSON.parse(asks.at(-1)).history) && JSON.parse(asks.at(-1)).history.length === 0 && !/LATE ANSWER OF THE OLD/.test(await owner.textContent('#db-panel')), 'assistant: the new conversation carries no earlier history and no late answer');
+    }
     // Case switch while a question is in flight: the other case never shows it.
     let releaseAns;
     const held = new Promise((r) => { releaseAns = r; });
@@ -1384,10 +1412,21 @@ try {
         await go(owner, `#planner/${A.caseId}${tab}`);
         const name = `assistant ${width}px ${tab || '/overview'}`;
         check((await overflow(owner)) <= 0 && await owner.locator('#pl-asst').isVisible() && await owner.locator('#pl-ex .pl-ex-sel').isVisible(), `${name}: no overflow, panel and sector selector visible`);
-        const [ab, bb] = [await owner.locator('#pl-asst').boundingBox(), await owner.locator('#pl-body').boundingBox()];
-        check(ab.y >= bb.y + bb.height, `${name}: the panel follows the controls`);
+        const [gb, ab, eb, bb] = [await owner.locator('.pl-guide').boundingBox(), await owner.locator('#pl-asst').boundingBox(), await owner.locator('#pl-ex').boundingBox(), await owner.locator('#pl-body').boundingBox()];
+        check(ab.y >= gb.y + gb.height && ab.y + ab.height <= bb.y && (width >= 1100 || ab.y + ab.height <= eb.y), `${name}: the panel follows the guidance, before ${width >= 1100 ? 'the controls' : 'the example and the controls'}`);
         if (shots && tab === '/tasks') await owner.screenshot({ path: `${shots}/assistant-${width}.png`, fullPage: false });
       }
+    }
+    // Entering Context (a long form): the closed panel starts within the first screen, at 1440x1000 and on a phone.
+    for (const [width, height] of [[1440, 1000], [390, 844]]) {
+      const vp = await signedIn('owner@example.com', { width, height });
+      await go(vp, `#planner/${A.caseId}/tasks`);
+      await go(vp, `#planner/${A.caseId}/context`);
+      // Measured as the section is reached (the app scrolls the Planner into view), without scrolling further: the
+      // panel's top and its Open button are on the first screen.
+      const m = await vp.evaluate(() => { const r = document.getElementById('pl-asst').getBoundingClientRect(), t = document.getElementById('pa-toggle').getBoundingClientRect(); return { top: Math.round(r.top), toggle: Math.round(t.bottom), abs: Math.round(r.top + window.scrollY), vh: window.innerHeight, doc: document.documentElement.scrollHeight, open: document.getElementById('pa-toggle').getAttribute('aria-expanded') }; });
+      check(m.top >= 0 && m.toggle <= m.vh && m.open === 'false', `assistant ${width}x${height} Context: the closed panel and its Open button are within the first viewport on entering (top ${m.top}, button bottom ${m.toggle} of ${m.vh}; ${m.abs} of a ${m.doc}px document)`);
+      await vp.context().close();
     }
     await owner.setViewportSize({ width: 1280, height: 900 });
     // Print hides it.
@@ -1414,6 +1453,49 @@ try {
     await offPage.click('#pa-toggle');
     check(/not available right now/.test(await offPage.textContent('#pl-asst')) && await offPage.locator('#pa-form').isHidden(), 'assistant: unavailable is shown plainly, without a form');
     await offPage.context().close();
+    // Availability recovers: a one-off failed check is checked again when the panel is reopened and with Retry; the
+    // question in the box and the plan stay as they were, and no question is sent.
+    {
+      const rp = await signedIn('free@example.com', { width: 390, height: 860 });
+      let gets = 0;
+      const posts = [];
+      rp.on('request', (r) => { if (r.method() === 'POST') posts.push(r.url()); });
+      await rp.route('**/v1/planner/assistant', (route) => { gets += 1; return gets <= 2 ? route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"temporary_failure"}' }) : route.continue(); });
+      const rev0 = (await apiCase(free.caseId, free.session)).case.revision;
+      await go(rp, `#planner/${free.caseId}/tasks`);
+      await rp.waitForFunction(() => /could not be reached/.test(document.querySelector('#pl-asst .pa-state')?.textContent || ''));
+      await rp.click('#pa-toggle');
+      await rp.waitForFunction(() => document.getElementById('pa-retry')?.textContent === 'Retry');
+      await rp.waitForTimeout(200);
+      check(gets === 2 && /Check your connection and try again/.test(await rp.textContent('#pl-asst')) && await rp.locator('#pa-retry').isVisible() && await rp.locator('#pa-form').isHidden(), 'assistant: opening an unavailable panel checks again, then offers Retry without a form');
+      await rp.evaluate(() => { document.getElementById('pa-q').value = 'Question kept while the assistant was unreachable'; });
+      await rp.focus('#pa-retry');
+      await rp.keyboard.press('Enter');
+      await rp.waitForSelector('#pa-form:not([hidden])');
+      check(gets === 3 && (await rp.inputValue('#pa-q')) === 'Question kept while the assistant was unreachable' && await rp.locator('#pa-retry').count() === 0 && await rp.evaluate(() => document.activeElement?.id === 'pa-q'), 'assistant: Retry recovers, keeps the typed question and moves the focus to it');
+      await rp.click('#pa-toggle');
+      await rp.click('#pa-toggle');
+      await rp.waitForTimeout(200);
+      check(gets === 3, 'assistant: once available, closing and reopening does not check again');
+      check(!posts.some((u) => u.includes('/assistant')) && (await apiCase(free.caseId, free.session)).case.revision === rev0, 'assistant: recovering sends no question and changes nothing in the plan');
+      await rp.context().close();
+    }
+    // A server with the assistant switched off stays unavailable, with a clear message, however often it is checked.
+    {
+      const dp = await signedIn('free@example.com', { width: 390, height: 860 });
+      let gets = 0;
+      const posts = [];
+      dp.on('request', (r) => { if (r.method() === 'POST' && r.url().includes('/assistant')) posts.push(r.url()); });
+      await dp.route('**/v1/planner/assistant', (route) => { gets += 1; return route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"assistant_unavailable","reason":"not_configured","retryable":false}' }); });
+      await go(dp, `#planner/${free.caseId}/tasks`);
+      await dp.waitForFunction(() => /not available right now/.test(document.querySelector('#pl-asst .pa-state')?.textContent || ''));
+      await dp.click('#pa-toggle');
+      await dp.waitForFunction(() => document.getElementById('pa-retry')?.textContent === 'Retry');
+      await dp.click('#pa-retry');
+      await dp.waitForFunction(() => /still not available/.test(document.getElementById('pa-live')?.textContent || ''));
+      check(gets === 3 && /not available right now\. Your Planner works as usual/.test(await dp.textContent('#pl-asst')) && await dp.locator('#pa-form').isHidden() && !/Check your connection/.test(await dp.textContent('#pl-asst')) && posts.length === 0, 'assistant: a switched-off assistant stays unavailable with a plain message, and nothing is sent');
+      await dp.context().close();
+    }
     // Sign-out: nothing of the conversation survives.
     await go(owner, `#planner/${A.caseId}/tasks`);
     check(/Example integrator 3/.test(await owner.textContent('#pa-out')), 'assistant: the last answer of the case is there before sign-out');

@@ -2145,7 +2145,8 @@
   }
 
   // ---- Planning assistant (3 Dec 2026, server/src/planner/assistant/) ---------------------------------------------------
-  // One panel after the real Planner controls of each section, kept as the same element while the sections of a case are redrawn, so a
+  // One compact panel right after the guidance of each section, before the fictional example and the real Planner controls
+  // (so help is found at the start of the step), kept as the same element while the sections of a case are redrawn, so a
   // question being typed, the focus and the last answer survive every redraw. Nothing is sent until the person presses
   // Ask, and only after the disclosure has been accepted once in this page; opening the page, choosing a section and
   // autosave never call it. Before a question the case's pending changes are sent and awaited; a change that could not be
@@ -2153,7 +2154,7 @@
   // conversation is held in memory per account and case only (never in storage), dropped on sign-out, and an answer that
   // arrives after the case, the account or the session changed is discarded. Proposals are drafts: "Add to plan" creates
   // the record through the normal revision path and opens it in the editor for review; nothing is changed automatically.
-  const PA = { node: null, caseId: null, who: null, gen: 0, ctrl: null, busy: false, open: false, consented: false, status: null, statusFor: null, threads: new Map(), answers: new Map(), tab: null, recordId: '', pending: null };
+  const PA = { node: null, caseId: null, who: null, gen: 0, ctrl: null, busy: false, open: false, consented: false, status: null, statusFor: null, statusLoading: null, threads: new Map(), answers: new Map(), tab: null, recordId: '', pending: null };
   const PA_CHIPS = { overview: ['missing', 'options'], context: ['missing'], tasks: ['describe_task', 'missing', 'options'], requirements: ['missing', 'options'], diagnostic: ['missing'], plan: ['missing', 'options'], options: ['options', 'missing'], pilot: ['pilot_criteria', 'missing'], history: ['missing'], export: ['missing'] };
   const PA_CHIP_TEXT = { missing: 'What is missing here?', describe_task: 'Help me describe this task', options: 'Which options should I investigate?', pilot_criteria: 'Help me define pilot acceptance criteria' };
   const PA_KINDS = { tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'] };
@@ -2183,13 +2184,26 @@
       '<div class="row pa-actions"><button type="submit" class="btn" id="pa-ask">Ask</button><button type="button" class="btn ghost" id="pa-new" hidden>New conversation</button></div>' +
       '<p class="lbl pa-usage" id="pa-usage"></p></form>' +
       '<p class="pa-live" id="pa-live" role="status" aria-live="polite"></p><div class="pa-out" id="pa-out"></div></div>';
-    n.querySelector('#pa-toggle').addEventListener('click', () => { PA.open = !PA.open; paSync(); paState(); });
+    n.querySelector('#pa-toggle').addEventListener('click', () => {
+      PA.open = !PA.open; paSync(); paState();
+      if (PA.open && PA.status?.available === false) paStatus({ refresh: true }); // reopening an unavailable panel checks again
+    });
+    n.querySelector('.pa-state').addEventListener('click', (e) => { if (e.target.closest('#pa-retry')) paStatus({ refresh: true, retry: true }); });
     n.querySelector('#pa-form').addEventListener('submit', (e) => { e.preventDefault(); paAsk(null); });
     n.querySelector('.pa-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-pa-chip]'); if (b) paAsk(b.dataset.paChip); });
     n.querySelector('#pa-about').addEventListener('change', (e) => { PA.recordId = e.target.value; });
     n.querySelector('#pa-agree').addEventListener('click', () => { PA.consented = true; n.querySelector('#pa-consent').hidden = true; n.querySelector('#pa-q').focus(); const pend = PA.pending; PA.pending = null; paAsk(pend ?? null, { confirmed: true }); });
     n.querySelector('#pa-cancel').addEventListener('click', () => { PA.pending = null; n.querySelector('#pa-consent').hidden = true; n.querySelector('#pa-q').focus(); });
-    n.querySelector('#pa-new').addEventListener('click', () => { PA.threads.delete(paKey(PA.caseId)); PA.answers.delete(paKey(PA.caseId)); paDraw(); paSay('New conversation started.'); n.querySelector('#pa-q').focus(); });
+    n.querySelector('#pa-new').addEventListener('click', () => {
+      // A question still being answered belongs to the old conversation: it is cancelled here, and the generation moves on
+      // so a late answer is discarded before it can be drawn or added to the new conversation's history.
+      const wasBusy = PA.busy;
+      PA.ctrl?.abort(); PA.gen += 1; PA.ctrl = null; PA.busy = false; PA.pending = null;
+      PA.threads.delete(paKey(PA.caseId)); PA.answers.delete(paKey(PA.caseId));
+      paSync(); paDraw();
+      paSay(wasBusy ? 'New conversation started. The question that was being answered was cancelled.' : 'New conversation started.');
+      n.querySelector('#pa-q').focus();
+    });
     n.querySelector('#pa-out').addEventListener('click', paOutClick);
     return n;
   }
@@ -2240,27 +2254,37 @@
     n.querySelector('.pa-about-f').hidden = !items.length;
     if (hadFocus) sel.focus({ preventScroll: true });
     n.querySelector('#pa-ask').disabled = PA.busy || PA.status?.available === false;
-    n.querySelector('#pa-new').hidden = !(PA.threads.get(paKey(PA.caseId)) || []).length;
+    n.querySelector('#pa-new').hidden = !(PA.threads.get(paKey(PA.caseId)) || []).length && !PA.busy;
   }
-  async function paStatus() {
+  // Availability: a read of this service, never a call to the model. It is kept for the page while available; an
+  // unavailable answer is checked again when the panel is reopened or Retry is pressed (the question typed and the plan
+  // stay as they are).
+  async function paStatus({ refresh = false, retry = false } = {}) {
     const who = state.me?.email || '';
-    if (PA.status && PA.statusFor === who) return paState();
+    if (PA.status && PA.statusFor === who && !refresh) return paState();
     if (PA.statusLoading === who) return;
     PA.statusLoading = who;
+    const n0 = PA.node, hadFocus = Boolean(retry && n0?.contains(document.activeElement));
+    if (n0 && retry) { const b = n0.querySelector('#pa-retry'); if (b) { b.textContent = 'Checking…'; b.setAttribute('aria-disabled', 'true'); } paSay('Checking whether the assistant is available…'); }
     const r = await api('/v1/planner/assistant');
     PA.statusLoading = null;
-    if (!PA.node || (state.me?.email || '') !== who) return;
-    PA.status = r.status === 200 ? r.data : { available: false, reason: 'unreachable' };
+    if (!PA.node || PA.node !== n0 || (state.me?.email || '') !== who) return;
+    PA.status = r.status === 200 && r.data && typeof r.data.available === 'boolean' ? r.data
+      : { available: false, reason: r.data?.error === 'assistant_unavailable' ? (r.data.reason || 'not_configured') : 'unreachable' };
     PA.statusFor = who;
     paState();
     paSync();
+    if (!retry) return;
+    if (PA.status.available !== false) { paSay('The assistant is available again.'); if (hadFocus) PA.node.querySelector('#pa-q').focus(); }
+    else { paSay(PA.status.reason === 'unreachable' ? 'The assistant still could not be reached.' : 'The assistant is still not available.'); if (hadFocus) PA.node.querySelector('#pa-retry')?.focus(); }
   }
   function paState() {
     const n = PA.node;
     if (!n) return;
     const s = PA.status;
     const off = s && s.available === false;
-    n.querySelector('.pa-state').innerHTML = off ? `<p class="notice">${s.reason === 'unreachable' ? 'The planning assistant could not be reached. Check your connection and open it again.' : 'The planning assistant is not available right now. Your Planner works as usual.'}</p>` : '';
+    const checking = Boolean(PA.statusLoading);
+    n.querySelector('.pa-state').innerHTML = off ? `<div class="notice"><p>${s.reason === 'unreachable' ? 'The planning assistant could not be reached. Check your connection and try again.' : 'The planning assistant is not available right now. Your Planner works as usual.'}</p><button type="button" class="btn ghost" id="pa-retry"${checking ? ' aria-disabled="true"' : ''}>${checking ? 'Checking…' : 'Retry'}</button></div>` : '';
     n.querySelector('#pa-form').hidden = off;
     n.querySelector('.pa-lead').textContent = off ? 'Not available right now. Your Planner works as usual.' : 'Ask about this section of your case. Answers are drafts to check; nothing changes in your plan unless you add it.';
     const u = s?.usage;
@@ -2482,11 +2506,11 @@
     if (viewToken !== tok || PL.id !== id || PL.view !== v) return;
     const typing = plCapture();
     const asstKeep = plAsstKeep();
-    // Two columns on wide screens: the case's own controls on the left, a read-only fictional example on the right. On
-    // narrow screens the example follows the guidance, before the controls. The planning assistant follows the section's
-    // controls (left of the example on wide screens), so reading and keyboard order stay guidance, example, controls,
-    // assistant; it is the same element across redraws.
-    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div><div id="pl-asst-slot"></div></div>`;
+    // Two columns on wide screens: the guidance, the planning assistant and the case's own controls on the left, a
+    // read-only fictional example on the right. On narrow screens everything stacks in the same order as the source:
+    // guidance, assistant (compact and closed until opened, so help is found at the start of the step), example,
+    // controls. Reading and keyboard order are that same order; the assistant is the same element across redraws.
+    $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div><div id="pl-asst-slot"></div>${plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     plWireTab(tab);
     plAsstMount(id, tab, asstKeep);
     plRestore(typing);
