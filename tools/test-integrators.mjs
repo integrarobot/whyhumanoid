@@ -38,12 +38,13 @@ test('every provider id of the sheet survives with all 26 fields, as the preview
   }
 });
 
-test('the counting rule: CA3 is the exception, Bumerania, Amerevo and RH Bots are unconfirmed, the rest humanoid-specific', () => {
+test('the counting rule: CA3 and Robotnik are specialist exceptions; unconfirmed records stay outside humanoid counts', () => {
   const st = Object.fromEntries(atlas.statuses.map((s) => [s.id, s]));
-  assert.deepEqual(st.exception.ids, ['int_ca3']);
+  assert.deepEqual(st.exception.ids, ['int_ca3', 'int_robotnik']);
   assert.deepEqual([...st.unconfirmed.ids].sort(), ['int_amerevo', 'int_bumerania', 'int_rh_bots']);
-  assert.equal(atlas.counts.humanoid, atlas.providers.length - 4);
+  assert.equal(atlas.counts.humanoid, atlas.providers.length - st.exception.ids.length - st.unconfirmed.ids.length);
   assert.equal(byId.get('int_ca3').group, 'simulation');
+  assert.equal(byId.get('int_robotnik').group, 'mobile_manipulation_specialist');
   for (const id of st.unconfirmed.ids) assert.equal(byId.get(id).group, 'unconfirmed');
   for (const key of ['roles', 'services', 'platforms', 'sectors', 'territories']) {
     for (const v of atlas.counts[key]) assert.ok(v.count <= atlas.counts.humanoid, `${key}: counts only humanoid-specific providers`);
