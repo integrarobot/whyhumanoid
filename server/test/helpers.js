@@ -52,7 +52,7 @@ class Statement {
 
 export function createTestDb() {
   const sqlite = new DatabaseSync(':memory:');
-for (const m of ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql', '0006_report_requests.sql', '0007_deployment_history.sql', '0008_operator_passkeys.sql', '0009_newsletter.sql', '0010_deployment_planner.sql', '0011_planner_assistant.sql', '0012_planner_vision.sql', '0013_community_access.sql']) sqlite.exec(readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8'));
+  for (const m of ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql', '0006_report_requests.sql', '0007_deployment_history.sql', '0008_operator_passkeys.sql', '0009_newsletter.sql', '0010_deployment_planner.sql', '0011_planner_assistant.sql', '0012_planner_vision.sql', '0013_community_access.sql', '0016_planner_procurement.sql']) sqlite.exec(readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8'));
   return {
     prepare: (sql) => new Statement(sqlite, sql),
     async batch(statements) {
@@ -232,6 +232,7 @@ export async function setup({
   // Planning assistant: settings (config.plannerAssistant) and the injected provider (a scripted mock; never OpenAI).
   plannerAssistant = undefined,
   plannerVisionEnabled = false,
+  plannerProcurementEnabled = false,
   assistantProvider = null,
   // Internal access (server/src/access/internal.js): exact synthetic addresses, as INTERNAL_ACCESS_EMAILS would give.
   internalAccessEmails = undefined,
@@ -293,6 +294,7 @@ export async function setup({
     ...(newsletterConfirmationDailyCap !== undefined ? { newsletterConfirmationDailyCap } : {}),
     ...(plannerAssistant ? { plannerAssistant } : {}),
     plannerVisionEnabled,
+    plannerProcurementEnabled,
     ...(internalAccessEmails ? { internalAccessEmails } : {}),
   };
   const publicFiles = new Map();
