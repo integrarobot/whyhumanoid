@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261203-1904-operacion-declarada-fabricantes",
+  "tarea": "Mostrar 24 casos de operación declarada por fabricantes junto a los nueve del último estado reportado",
+  "origen": "Javier",
+  "fecha": "2026-12-03T19:04:50+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicados en portada y Deployments dos grupos separados: nueve casos según el último estado reportado y 24 con operación declarada por el fabricante.",
+    "Cada declaración enlaza a su ficha y fuente, con fecha y atribución explícita; la declaración no se presenta como confirmación independiente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Operación declarada por fabricantes",
+      "url": "https://whyhumanoid.com/deployments/#manufacturer-declared-operation-cases"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/536"
+    }
+  ],
+  "despliegue": [
+    "PR536 fusionado en 5c968b0b14378f3985adf40ad30ba6e9b20c5ef6 con CI47166796206 correcto. Pages47169123175 correcto sobre la cabeza compartida 1c5b19705. Verificación pública completada."
+  ],
+  "verificaciones": [
+    "Pruebas de publicación y CSP, guardias públicas, construcción de páginas y aplicación y verificación del sitio correctas.",
+    "Seis vistas públicas a 320, 390 y 1440 píxeles sin JavaScript: grupos exactos de 9, 24 y 11 casos históricos, 24 fuentes, enlaces a fichas, navegación y ausencia de desbordamiento. Los dos grupos de último estado no se solapan."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente para este encargo."
+}

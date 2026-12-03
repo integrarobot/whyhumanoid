@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261203-1912-titulo-etf-amarillo",
+  "tarea": "Título «Compare Robotics ETFs» destacado en amarillo dorado en /investment/",
+  "origen": "Javier, petición del 2026-12-03 («un titulo más destacado en amarillo») transmitida por Codex",
+  "fecha": "2026-12-03T19:12:22+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión del head exacto y verificación en producción por Codex",
+  "cambios": [
+    "En /investment/, el H3 #etf-overlap «Compare Robotics ETFs» conserva texto, nivel, ancla y posición y recibe la clase etf-title, solo en la página principal (crossBody en tools/etf-overlap-view.mjs acepta titleClass).",
+    "Una única regla acotada, .etf h3.etf-title, en assets/etf-selector.css: serif del sitio, clamp(28px, 4.2vw, 38px), interlineado 1,12, mayúsculas de título sin el espaciado de etiqueta, overflow-wrap:anywhere y scroll-margin-top de 100 px para que el ancla quede bajo la cabecera fija.",
+    "Color amarillo dorado #FFD45C como tono local (--etf-title-yellow), porque --amber (#F0A23B) se lee naranja sobre el fondo oscuro; los tokens ámbar no cambian en el resto del sitio.",
+    "Los cortes fechados y las páginas de grupo conservan su encabezado pequeño «Weighted overlap of two funds» sin clase; su HTML solo cambia por el hash de versión de etf-selector.css, según el versionado de recursos establecido.",
+    "Pruebas nuevas en tools/test-etf-overlap.mjs: la clase solo en la página principal, ninguna en las archivadas, una sola regla con color, serif, tamaño, espaciado y margen de desplazamiento, y --amber sin cambios."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Compare Robotics ETFs",
+      "url": "https://whyhumanoid.com/investment/#etf-overlap"
+    },
+    {
+      "etiqueta": "PR537",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/537"
+    },
+    {
+      "etiqueta": "CI requerida 47167377535",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47167377535"
+    },
+    {
+      "etiqueta": "Fusión 1c5b1970",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/1c5b1970538fe36a06ee9c6b0379037f29749557"
+    },
+    {
+      "etiqueta": "Pages 47169123175",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47169123175"
+    }
+  ],
+  "despliegue": [
+    "PR537 fusionado con fusión normal fijada al head revisado a1318877b6a95b277aa68f05e527d1036cd94649, con la CI requerida 47167377535 en verde; commit de fusión 1c5b1970538fe36a06ee9c6b0379037f29749557.",
+    "Pages 47169123175 publicó el cambio. Cambio estático de presentación: sin Worker, D1 ni importación."
+  ],
+  "verificaciones": [
+    "Local en el head: pruebas de ETF 23 correctas y 1 omitida (la de auditoría, que exige ETF_OVERLAP_AUDIT); verify-etf-overlap.mjs 1858/1858; verify-site.mjs correcto; test-csp 6/6 y check-csp sin problemas.",
+    "Navegador local, 60/60 a 320, 390, 768, 1280 y 1440 px: color rgb(255, 212, 92), 28 px en móvil y 38 px en escritorio en Instrument Serif, ancla a 100 px bajo la cabecera fija, sin desbordamiento horizontal, selectores en blanco y dos páginas fechadas con su encabezado de 12 px.",
+    "Codex, en el head exacto a 320, 390 y 1440 px: #FFD45C, 28 y 38 px, contraste 13,81:1, ancla despejada, título archivado intacto y los dos selectores en blanco con diez fondos.",
+    "Producción, verificada por Codex el 2026-12-03 a las 19:03:52 (Europe/Madrid): encabezado destacado con esos tamaños y color, legible en móvil y escritorio sin desbordamiento, encabezado histórico sin cambios, selectores en blanco con los diez fondos y 37 casos independientes del comparador correctos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para este cambio; Codex y Javier confirman el aviso y la entrega."
+}
