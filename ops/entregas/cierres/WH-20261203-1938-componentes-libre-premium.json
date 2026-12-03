@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261203-1938-componentes-libre-premium",
+  "tarea": "Abrir Componentes y dejar premium en Despliegues, Planificador y agentes.",
+  "origen": "Javier, instrucción del 3 de diciembre de 2026.",
+  "fecha": "2026-12-03T19:38:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Componentes íntegramente libre: 77 productos y un software, fichas, fuentes, filtros y comparación sin cuenta.",
+    "Premium limitado a Deployments, Deployment Planner y acceso autenticado para agentes; la suscripción abre los casos propios del Planner y se conservan los derechos obtenidos con informes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Componentes",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/538"
+    }
+  ],
+  "despliegue": [
+    "PR538 fusionada; CI 47173319693 en verde y Pages 47175135006 completado. Worker d662276c-3859-434b-ba6d-75ca2619199a activo, con runtime y bindings conservados."
+  ],
+  "verificaciones": [
+    "78 fichas comprobadas sin cuenta ni JavaScript; datos completos coincidentes con API y MCP.",
+    "18 controles de servidor y cinco de interfaz correctos en producción.",
+    "502 pruebas de servidor y cinco de clientes API/MCP correctas; suscripción, caducidad y aislamiento del Planner comprobados en pruebas.",
+    "El detalle de Deployments y el grafo completo siguen rechazando el acceso anónimo con HTTP 401."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones técnicas pendientes."
+}
