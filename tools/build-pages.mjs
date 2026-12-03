@@ -3,6 +3,7 @@ import { communityBody } from './community-view.mjs';
 import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
 import { renderPlannerGuide } from './planner-guide-view.mjs';
+import { DEMO_PDF_PATH } from './planner-demo.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
 //
@@ -1521,11 +1522,11 @@ function evidencePage() {
 // The public product guide for the private planning workspace.
 function plannerPage() {
   const body = `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, 'Deployment Planner']])}
-${renderPlannerGuide({ price: esc(price()), beforePayment: esc(BEFORE_PAYMENT) })}`;
+${renderPlannerGuide({ price: esc(price()), beforePayment: esc(BEFORE_PAYMENT), pdfVersion: assetVersion(DEMO_PDF_PATH.slice(1)) })}`;
   const head = `<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">
 <link rel="stylesheet" href="/assets/deployment-planner.css?v=${assetVersion('assets/deployment-planner.css')}">
 `;
-  return page({ title: 'Deployment Planner · Why Humanoid?', description: 'Plan a robot deployment with AGENTE. Compare the full cost, define safety and integration requirements, assign responsibilities and decide what your pilot must prove. Start free.', path: '/deployment-planner/', body, section: 'deployments', head });
+  return page({ title: 'Deployment Planner · Why Humanoid?', description: 'Plan a robot deployment with AGENTE. Compare the full cost, define safety and integration requirements, assign responsibilities and decide what your pilot must prove. Try the free palletising demo and sample report.', path: '/deployment-planner/', body, section: 'deployments', head });
 }
 
 function contactPage() {

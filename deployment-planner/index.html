@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deployment Planner · Why Humanoid?</title>
-<meta name="description" content="Plan a robot deployment with AGENTE. Compare the full cost, define safety and integration requirements, assign responsibilities and decide what your pilot must prove. Start free.">
+<meta name="description" content="Plan a robot deployment with AGENTE. Compare the full cost, define safety and integration requirements, assign responsibilities and decide what your pilot must prove. Try the free palletising demo and sample report.">
 <link rel="canonical" href="https://whyhumanoid.com/deployment-planner/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Why Humanoid?">
 <meta property="og:url" content="https://whyhumanoid.com/deployment-planner/">
 <meta property="og:title" content="Deployment Planner · Why Humanoid?">
-<meta property="og:description" content="Plan a robot deployment with AGENTE. Compare the full cost, define safety and integration requirements, assign responsibilities and decide what your pilot must prove. Start free.">
+<meta property="og:description" content="Plan a robot deployment with AGENTE. Compare the full cost, define safety and integration requirements, assign responsibilities and decide what your pilot must prove. Try the free palletising demo and sample report.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=d35f4a1e17">
 <link rel="stylesheet" href="/assets/agente.css?v=e9fc5ea554">
-<link rel="stylesheet" href="/assets/deployment-planner.css?v=13375d2cdc">
+<link rel="stylesheet" href="/assets/deployment-planner.css?v=8e7f061a4b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"Deployment Planner"}]}</script>
 </head>
 <body>
@@ -40,7 +40,7 @@
 <h1>Deployment Planner</h1>
 <p class="lede">Decide what to automate, what it will take to deploy and what the first pilot must prove.</p>
 <p>A private workspace for anyone leading a robot deployment, from the operator or site team to an integrator running a client project. Start with one task and take it through to a plan with costs, owners and acceptance criteria.</p>
-<p class="planner-actions"><a class="planner-primary" href="/app/#planner">Start a case for free</a><a href="#planner-example">See a worked example</a></p>
+<p class="planner-actions"><a class="planner-primary" href="/app/#planner">Start a case for free</a><a href="#planner-example">Try the palletising demo</a><a href="/assets/palletising-custom-report-sample.pdf?v=ab4bad5b56">Sample Custom Report (PDF)</a></p>
 </header>
 <section id="planner-value">
 <h2>What you can decide with the Planner</h2>
@@ -50,20 +50,33 @@
 <div><h3>Who needs to do what?</h3><p>Turn preparation into actions with owners and dates. Agree on the results and stop conditions before the pilot, then record what it actually showed.</p></div>
 </div>
 </section>
+<section id="planner-example" aria-labelledby="planner-demo-title">
+<h2 id="planner-demo-title">Try the palletising demo</h2>
+<p>Explore a fictional packing line case and open the Custom Report generated from it. Both use the same inputs, options and pilot criteria. No account or payment is needed.</p>
+<div class="planner-demo-layout">
+<div class="planner-demo-case">
+<header><h3>Example Packing Line</h3><span>DEMO-PALLETISING · sample case</span></header>
+<details name="palletising-demo" open><summary>Task and evidence</summary><div class="planner-demo-panel"><dl class="planner-demo-fields"><dt>Task</dt><dd>Stack mixed-size cartons on pallets</dd><dt>Decision</dt><dd>Keep manual palletising with a workflow change, buy a cell, or contract a managed service.</dd><dt>Work today</dt><dd>Move incoming cartons from the end of one packing line and stack them on a pallet. Check count, alignment and damage before handoff.</dd><dt>Site conditions</dt><dd>Two carton sizes, 5 to 18 kg. Changeovers can interrupt flow. People need access to clear jams and exchange pallets.</dd><dt>Accepted result</dt><dd>Correct cartons and count, stable stack within the pallet footprint, labels visible and no damage.</dd><dt>Evidence to collect</dt><dd>The sample intake describes a side view of the handoff and a short changeover clip. Collect both in a real project to check reach, operator access and where flow stops.</dd><dt>Baseline inputs</dt><dd>Illustrative baseline: 12,000 accepted pallets per year, 0.24 labour hours per pallet and USD 28 per loaded labour hour.</dd></dl></div></details>
+<details name="palletising-demo"><summary>Options and cost</summary><div class="planner-demo-panel"><p>All figures and rates are fictional. Compare 12,000 accepted pallets per year at the same quality. Include internal labour, setup and annual operation. Payroll savings are not assumed.</p>
+<table class="planner-demo-costs"><thead><tr><th scope="col">Option</th><th scope="col">Cost per accepted pallet</th></tr></thead><tbody><tr><th scope="row">Current process</th><td>$6.72</td></tr><tr><th scope="row">Improve the current workflow</th><td>$5.42</td></tr><tr><th scope="row">Buy a palletising cell</th><td>$5.93</td></tr><tr><th scope="row">Use a managed service</th><td>$5.30</td></tr></tbody></table>
+<div class="planner-demo-options"><article><h4>Improve the current workflow</h4><p>Set marked staging positions for each carton size and standardise the changeover.</p><dl class="planner-demo-fields"><dt>Setup</dt><dd>Use existing benches and equipment. Brief the shift team before the trial.</dd><dt>Operation</dt><dd>Keep manual handling. Allow for periodic refreshers and replacements for staging markers.</dd><dt>Owner</dt><dd>The site shift lead owns the trial and the revised work instructions.</dd><dt>To verify</dt><dd>Measure handling time and check stack quality across both carton sizes.</dd></dl></article><article><h4>Buy a palletising cell</h4><p>Install a palletising arm, adjustable gripper and guarded cell on one packing line.</p><dl class="planner-demo-fields"><dt>Quote assumption</dt><dd>$78,000 · Illustrative equipment price only</dd><dt>Setup</dt><dd>Allow USD 32,000 for tooling, guarding and commissioning and USD 10,000 for site changes and training.</dd><dt>Operation</dt><dd>Budget for software, energy, planned maintenance and staff interventions.</dd><dt>Owner</dt><dd>The integrator commissions the cell. The site owns safety sign-off and ongoing operation.</dd><dt>To verify</dt><dd>Validate the full weight range, recovery from jams and acceptance at changeover.</dd></dl></article><article><h4>Use a managed service</h4><p>Use a provider to operate and support the palletising cell for a monthly fee.</p><dl class="planner-demo-fields"><dt>Quote assumption</dt><dd>$2,600 · Illustrative monthly fee before onboarding and site costs</dd><dt>Setup</dt><dd>Allow USD 12,000 for onboarding. Agree guarding responsibilities and site acceptance with the provider.</dd><dt>Operation</dt><dd>Define covered hours, service response, on-site labour, energy and exit terms.</dd><dt>Owner</dt><dd>The provider supports the cell. The site owns access, safety acceptance and shift handoffs.</dd><dt>To verify</dt><dd>Ask for a service scope that covers changeovers, intervention and downtime.</dd></dl></article></div></div></details>
+<details name="palletising-demo"><summary>Pilot and acceptance</summary><div class="planner-demo-panel"><dl class="planner-demo-fields"><dt>Scope</dt><dd>Two weeks on one line. Trial the new staging layout first and record both carton sizes and routine changeovers.</dd><dt>Measures</dt><dd>Accepted pallets per scheduled hour, labour minutes per accepted pallet, rework and interventions.</dd><dt>Target</dt><dd>At least eight accepted pallets per scheduled hour and no increase in rework from the measured baseline.</dd><dt>Acceptance</dt><dd>Correct cartons and count, stable stack within the pallet footprint, labels visible and no damage. Meet the throughput target on both carton sizes before extending the trial.</dd><dt>Review</dt><dd>Operations and quality review measurements at the end of each week.</dd><dt>Stop conditions</dt><dd>Stop the trial if a stack becomes unstable, access is blocked or a safety incident occurs.</dd></dl></div></details>
+<details name="palletising-demo"><summary>Decision and next actions</summary><div class="planner-demo-panel"><p><b>Trial the staging and changeover improvements first. Use the same mix and quality checks to test whether a robot cell or managed service adds value.</b></p><p>The three options have similar estimated unit costs. The workflow trial uses existing equipment and can replace assumptions on handling time and quality with observations.</p>
+<ul><li><b>Operations lead</b> · Record baseline and changeover evidence. Log five shifts and gather authorised photos and brief clips.</li><li><b>Site safety lead</b> · Confirm site and safety requirements. Review access, handoffs, guarding and the procedure for clearing jams.</li><li><b>Operations and quality</b> · Review the trial and decide next steps. Compare throughput, labour minutes and rework with the baseline.</li></ul>
+<p>Keep the workflow change if the evidence supports it. Otherwise test the cell and managed service under the same acceptance rules.</p></div></details>
+</div>
+<aside class="planner-report planner-demo-report" aria-label="Custom Report sample">
+<h3>Sample Custom Report</h3>
+<p>See the decision summary, comparison and proposed pilot for this same case, in the format used for a Robot integration diagnostic.</p>
+<a class="planner-primary" href="/assets/palletising-custom-report-sample.pdf?v=ab4bad5b56">Open sample PDF</a>
+<p class="planner-demo-note">Fictional example with illustrative numbers.</p>
+</aside>
+</div>
+</section>
 <section id="planner-method">
 <h2>How AGENTE guides your project</h2>
 <p>Start with context, tasks and requirements. The same case holds the options and costs you compare, the work you assign and the results you review.</p>
 <ol class="agente-compact agente-compact-detail" aria-label="The six steps of AGENTE"><li><span class="agente-compact-icon agente-compact-icon-yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6v18h12V7zM14 3v5h5M9 12h6M9 16h6"/></svg></span><div><b>Align the goal</b><p>Record how the task is done today, how much work is needed and what counts as an accepted result.</p></div></li><li><span class="agente-compact-icon agente-compact-icon-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span><div><b>Gather context</b><p>Map the work area, handoffs, exceptions and constraints. Add private links to photos and short videos of a typical cycle and the exceptions.</p></div></li><li><span class="agente-compact-icon agente-compact-icon-white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 6 4-4a6 6 0 0 1-7 8L4 17a2.1 2.1 0 0 0 3 3l7-7a6 6 0 0 0 8-7l-4 4z"/></svg></span><div><b>Equip the agent</b><p>Compare process changes, equipment, a robot purchase, rental or a managed service. Record requirements for tools, software and site integration.</p></div></li><li><span class="agente-compact-icon agente-compact-icon-yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 7a9 9 0 0 0-15-2L2 8m0-6v6h6M4 17a9 9 0 0 0 15 2l3-3m0 6v-6h-6"/></svg></span><div><b>Navigate in loops</b><p>Define where the pilot runs, what it measures and when to review or stop it. Record observations as your team reports them.</p></div></li><li><span class="agente-compact-icon agente-compact-icon-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 5h8M5 8v8M19 8v8M8 19h8M7 7l10 10"/></svg></span><div><b>Tie agents together</b><p>Assign who owns safety review, site changes, training, maintenance and the handoffs among operations, suppliers and integrators.</p></div></li><li><span class="agente-compact-icon agente-compact-icon-white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 16v2M12 12v6M17 8v10M6 10l5-5 4 2 6-5m-5 0h5v5"/></svg></span><div><b>Evaluate and evolve</b><p>Compare accepted output and full cost with the current process. Record whether to proceed, revise the plan or stop, and what the next test needs to establish.</p></div></li></ol><p><a href="/deployments/#agente">Learn how AGENTE works</a></p>
-</section>
-<section id="planner-example">
-<h2>Worked example: moving cartons to a pallet</h2>
-<p>A packing team wants to keep up when carton sizes change. Its case records the current rate of correctly stacked cartons, the variation in size and weight, and who clears jams. A short video of a typical cycle and a changeover helps the team spot where the process breaks down.</p>
-<div class="scroll"><table class="planner-example"><thead><tr><th scope="col">Option</th><th scope="col">What you would compare</th></tr></thead><tbody>
-<tr><th scope="row">Improve the current workflow</th><td>Can a change in carton staging or layout improve throughput? Record the cost of the change and use it as an alternative to automation.</td></tr>
-<tr><th scope="row">Buy a palletising cell</th><td>Include tooling, guarding, installation, changeover time, operator training and ongoing maintenance in the cost.</td></tr>
-<tr><th scope="row">Use a managed service</th><td>Check the monthly fee, the included hours and support, and who pays for site changes, downtime or work outside the agreement.</td></tr>
-</tbody></table></div>
-<p class="planner-example-result"><b>What the case gives you.</b> A pilot plan that measures accepted cartons across the normal size range. It names who checks site readiness, who records interventions and when the team reviews results against the current process. The comparison uses your figures and shows where evidence is still missing.</p>
 </section>
 <section id="planner-access">
 <h2>Start free and open the plan when you need it</h2>
