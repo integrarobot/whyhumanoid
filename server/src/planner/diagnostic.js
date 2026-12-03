@@ -4,6 +4,7 @@
 // unchanged: submit, sufficiency review, approval of one revision, payment of that approved revision. The submitted
 // revision is frozen in report_request_revisions; later case edits never change what was approved or paid for.
 
+import { mediaList, intakeEnabled } from './intake/service.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { INTAKE_VERSION, MAX_TASKS, validateIntakeAnswers } from '../orders/questionnaire.js';
@@ -33,12 +34,16 @@ function requirementText(r) {
 }
 
 // The request answers of a case, with the problems the intake validation finds (final = as if submitted now).
-export async function deriveAnswers(db, row, { acknowledgement = false } = {}) {
+export async function deriveAnswers(db, row, { acknowledgement = false, config = null } = {}) {
   const items = (await db.prepare("SELECT * FROM planner_items WHERE case_id = ? AND deleted_at IS NULL AND kind IN ('task', 'requirement', 'question') ORDER BY position, created_at").bind(row.id).all()).results.map(itemFromRow);
   const tasks = items.filter((i) => i.kind === 'task' && i.status !== 'out_of_scope');
   const inScope = tasks.filter((t) => t.status === 'in_scope');
   const chosen = (inScope.length ? inScope : tasks).slice(0, MAX_TASKS);
   const answers = { ...parse(row.context_json) };
+  if(intakeEnabled(config)){
+    const media=await mediaList(db,row.id);
+    if(media.length) answers.uploaded_media_manifest=['Private attachments; uploading is not proof of performance.',...media.map(m=>`${m.id} | ${m.filename.slice(0,60)} | ${m.mime} | task ${m.task_ref} | SHA-256 ${m.sha256} | ${m.source_note.slice(0,60)}`)].join('\n');
+  }
   answers.report_audience ??= 'mixed';
   if (chosen.length) answers.tasks = chosen.map(taskText);
   const reqs = items.filter((i) => i.kind === 'requirement' && i.status !== 'dropped');
@@ -63,10 +68,10 @@ async function openRequest(db, accountId) {
   return db.prepare(`SELECT * FROM report_requests WHERE account_id = ? AND service = ? AND status IN (${OPEN.map(() => '?').join(',')})`).bind(accountId, DIAGNOSTIC_SERVICE, ...OPEN).first();
 }
 
-export async function diagnosticView(db, account, caseId) {
+export async function diagnosticView(db, account, caseId, config = null) {
   const row = await findCase(db, caseId, account.accountId);
   const request = await db.prepare('SELECT * FROM report_requests WHERE case_id = ? ORDER BY created_at DESC LIMIT 1').bind(caseId).first();
-  const derived = await deriveAnswers(db, row, { acknowledgement: true });
+  const derived = await deriveAnswers(db, row, { acknowledgement: true, config });
   const open = await openRequest(db, account.accountId);
   return {
     case_revision: row.revision,
@@ -115,7 +120,7 @@ export async function startDiagnostic(db, { config, mailer }, account, caseId, n
     open = await openRequest(db, account.accountId);
     if (open?.case_id !== caseId) throw Object.assign(new HttpError(409, 'diagnostic_open_for_other_case'), { body: { case_id: open?.case_id ?? null } });
   }
-  return diagnosticView(db, account, caseId);
+  return diagnosticView(db, account, caseId, config);
 }
 
 // Submits the answers derived from the case revision the owner reviewed, in ONE transaction with the case write guard:
@@ -130,7 +135,7 @@ export async function submitDiagnostic(db, { config, notify }, account, caseId, 
   const request = await db.prepare(`SELECT * FROM report_requests WHERE case_id = ? AND status IN (${OPEN.map(() => '?').join(',')})`).bind(caseId, ...OPEN).first();
   if (!request) throw new HttpError(409, 'diagnostic_not_started');
   if (!['draft', 'needs_information'].includes(request.status)) return { submitted: true, already: true, request: await getRequest(db, request.id, account.accountId), case_revision: request.case_revision };
-  const derived = await deriveAnswers(db, row, { acknowledgement: true });
+  const derived = await deriveAnswers(db, row, { acknowledgement: true, config });
   if (derived.problems.length) return { submitted: false, problems: derived.problems };
   let plan = null;
   const revision = row.revision + 1;

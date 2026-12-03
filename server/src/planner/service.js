@@ -9,6 +9,7 @@
 // an active subscription or internal access of the case's owner (INTERNAL_ACCESS_EMAILS, 3 Dec 2026): that opens the owner's own cases only,
 // with no order, payment, release or delivery recorded.
 
+import { mediaList, intakeEnabled } from './intake/service.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { accessOfAccountId } from '../entitlements.js';
@@ -22,7 +23,7 @@ const MAX_CONTEXT_BYTES = 160_000;
 
 // The context of a case is the company and operating part of the diagnostic intake (same fields, same validation):
 // the candidate tasks come from the task records, and the authorisation is given when the diagnostic is requested.
-export const CONTEXT_FIELDS = intakeQuestionnaireFor(DIAGNOSTIC_SERVICE).fields.filter((f) => !['tasks', 'acknowledgement'].includes(f.id));
+export const CONTEXT_FIELDS = intakeQuestionnaireFor(DIAGNOSTIC_SERVICE).fields.filter((f) => !['tasks', 'acknowledgement','uploaded_media_manifest'].includes(f.id));
 const CONTEXT_IDS = new Set(CONTEXT_FIELDS.flatMap((f) => (f.extra ? [f.id, f.extra.id] : [f.id])));
 
 export const today = (now) => new Date(now * 1000).toISOString().slice(0, 10);
@@ -132,8 +133,10 @@ export async function createCase(db, account, body, now) {
   const n = await db.prepare('SELECT COUNT(*) AS n FROM planner_cases WHERE account_id = ? AND archived_at IS NULL').bind(account.accountId).first();
   if (Number(n?.n ?? 0) >= MAX_CASES_PER_ACCOUNT) throw new HttpError(409, 'case_limit_reached');
   const id = newId('case');
+  const context = body.context === undefined ? {context:{}} : validateContext(body.context);
+  if(context.error) throw Object.assign(new HttpError(422,'invalid_context'),{body:{problems:context.problems}});
   await db.batch([
-    db.prepare("INSERT INTO planner_cases (id, account_id, name, objective, phase, revision, context_json, created_at, updated_at) VALUES (?, ?, ?, ?, 'exploring', 1, '{}', ?, ?)").bind(id, account.accountId, name, objective, now, now),
+    db.prepare("INSERT INTO planner_cases (id, account_id, name, objective, phase, revision, context_json, created_at, updated_at) VALUES (?, ?, ?, ?, 'exploring', 1, ?, ?, ?)").bind(id, account.accountId, name, objective, JSON.stringify(context.context), now, now),
     db.prepare("INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary) VALUES (?, ?, 1, ?, 'owner', 'case_created', ?)").bind(newId('evt'), id, now, `Case created: ${name}`),
   ]);
   return id;
@@ -309,7 +312,7 @@ export async function listCases(db, accountId, now, { caseIds = null, config = n
   const day = today(now);
   // Internal access of the account opens every case it owns (entitlementOf above).
   const accountAccess = await accessOfAccountId(db, config, accountId, now);
-  const { results: cases } = await db.prepare('SELECT id, name, objective, phase, revision, updated_at, archived_at FROM planner_cases WHERE account_id = ? ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100').bind(accountId).all();
+  const { results: cases } = await db.prepare('SELECT id, name, objective, phase, revision, context_json, updated_at, archived_at FROM planner_cases WHERE account_id = ? ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100').bind(accountId).all();
   const owned = "case_id IN (SELECT id FROM planner_cases WHERE account_id = ?)";
   const { results: rights } = await db.prepare(`SELECT case_id, status, term_ends_at FROM planner_entitlements WHERE ${owned}`).bind(accountId).all();
   const { results: counts } = await db.prepare(`SELECT case_id,
@@ -333,6 +336,7 @@ export async function listCases(db, accountId, now, { caseIds = null, config = n
     const n = (v) => Number(v ?? 0);
     const m = N.get(c.id)?.[0];
     return {
+      client: parse(c.context_json).company_name ?? '', planning_organisation: parse(c.context_json).planning_organisation ?? '',
       id: c.id, name: c.name, objective: c.objective, phase: c.phase, revision: c.revision, updated_at: c.updated_at, archived: Boolean(c.archived_at), planner,
       overview: {
         actions: plan ? { total: n(k.actions), done: n(k.done), open: n(k.actions) - n(k.done), blocked: n(k.blocked), overdue: n(k.overdue) } : { total: 0, done: 0, open: 0, blocked: 0, overdue: 0 },
@@ -357,6 +361,7 @@ export async function caseView(db, row, now, { events = 100, config = null } = {
   const order = request?.order_id ? await db.prepare('SELECT id, status, paid_at, due_at, delivered_at FROM report_orders WHERE id = ?').bind(request.order_id).first() : null;
   return {
     case: { id: row.id, name: row.name, objective: row.objective, phase: row.phase, revision: row.revision, context: parse(row.context_json), context_updated_at: row.context_updated_at, created_at: row.created_at, updated_at: row.updated_at, archived: Boolean(row.archived_at) },
+    ...(intakeEnabled(config)?{media:await mediaList(db,row.id)}:{}),
     today: day,
     planner: { status: ent.status, active: ent.active, source: ent.source, term: ent.source === 'internal' ? 'none' : ent.source === 'subscription' || ent.entitlements.some((e) => e.term_ends_at) ? 'fixed' : 'none' },
     items,

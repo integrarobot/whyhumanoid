@@ -18,8 +18,9 @@ const REL = '(rel_[A-Za-z0-9_-]{6,64})';
 export const PLANNER_ITEM_BYTES = 200_000;
 
 // The record model for the app's forms: kinds, fields, statuses and the economics core's field list.
-export function plannerModel() {
+export function plannerModel(config = null) {
   return {
+    agent_intake_enabled: config?.plannerIntakeEnabled === true,
     phases: PHASES, owner_phases: OWNER_PHASES, characteristics: CHARACTERISTICS,
     kinds: Object.fromEntries(Object.entries(KINDS).map(([id, k]) => [id, { label: k.label, free: Boolean(k.free), single: Boolean(k.single), dated: Boolean(k.dated), statuses: k.statusOptions, default_status: k.defaultStatus, fields: k.fields }])),
     context_fields: CONTEXT_FIELDS,
@@ -30,7 +31,7 @@ export function plannerModel() {
 export function plannerRoutes({ db, config, mailer, notify, requireSession, requireAuth, requireOperator }) {
   const result = (r) => privateJson(r.saved === false ? 422 : 200, r);
   return [
-    ['GET', /^\/v1\/planner\/model$/, async () => privateJson(200, plannerModel())],
+    ['GET', /^\/v1\/planner\/model$/, async () => privateJson(200, plannerModel(config))],
     ['GET', /^\/v1\/planner\/cases$/, async (request, now) => {
       const account = await requireAuth(request, now);
       const caseIds = account.kind === 'session' ? null : await grantedCaseIds(db, account);
@@ -69,7 +70,7 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     // The diagnostic from this case: what will be sent (derived from the case), start or link the request, submit it.
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return privateJson(200, await diagnosticView(db, account, m[1]));
+      return privateJson(200, await diagnosticView(db, account, m[1], config));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);
@@ -119,13 +120,13 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     // Agent access: read-only planner:read grants of this case to the owner's API keys (session only).
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/grants$`), async (request, now, m) => {
       const account = await requireSession(request, now);
-      return privateJson(200, await listGrants(db, account, await findCase(db, m[1], account.accountId), now));
+      return privateJson(200, await listGrants(db, account, await findCase(db, m[1], account.accountId), config));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants$`), async (request, now, m) => {
       const account = await requireSession(request, now);
       const row = await findCase(db, m[1], account.accountId);
       await requirePlanner(db, row, now, config);
-      return privateJson(201, await createGrant(db, account, row, await readJson(request), now));
+      return privateJson(201, await createGrant(db, account, row, await readJson(request), now, config));
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/grants/(pg_[A-Za-z0-9_-]{6,64})/revoke$`), async (request, now, m) => {
       const account = await requireSession(request, now);

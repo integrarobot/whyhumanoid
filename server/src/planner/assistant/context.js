@@ -53,6 +53,7 @@ export function caseContext(view, { section, recordId }) {
     current_section: section,
     selected_record: record ? itemSummary(record, true) : null,
     company_context: filled,
+    private_attachments: (view.media??[]).map(m=>({title:m.filename,type:m.mime,task:m.task_ref,source_note:cut(m.source_note,500),interpretation:'Metadata only: file contents have not been supplied to this assistant.'})),
     company_context_empty_fields: empty,
     records: Object.keys(KINDS).filter((k) => !locked.includes(k)).map((k) => {
       const list = visible.filter((i) => i.kind === k);

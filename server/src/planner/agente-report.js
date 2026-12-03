@@ -68,6 +68,7 @@ function reportBlocks(scope, content) {
   block('Current operation and evidence', [
     ['Decision to support', answers.decision], ['Work described by the company', answers.tasks?.join('\n\n')],
     ['Operating and quality conditions', answers.rules_and_exceptions], ['Line baseline and sources', answers.context_sources],
+    ['Private uploaded media', answers.uploaded_media_manifest || 'No uploaded media in the approved scope.'],
     ['Visual evidence submitted', answers.site_photos || answers.site_videos ? `${(answers.site_photos || '').split('\n').filter(Boolean).length} photo link(s) and ${(answers.site_videos || '').split('\n').filter(Boolean).length} video link(s). References are in the private case.` : 'No photo or video links in the approved scope.'],
     ['Reviewed observations', content.visual_findings || 'The release records no observations verified from photos or videos.'],
   ]);

@@ -1,0 +1,40 @@
+# Client projects and delegated Planner intake
+
+User-directed first delivery, 3 December 2026. A project identifies the deployment client separately from the integrator/lead organisation. Existing subscription and delivered-case entitlements continue to apply. No pricing, payment or client collaboration changes.
+
+## Changes
+
+The owner selects optional `write`, `media` and `request` scopes alongside the existing revocable read grant, separately per project and API key. Existing read grants gain no write permissions. Scope changes and revocation use the existing case write guard. HTTP and MCP invoke the same intake service and enforce current access and entitlement on each request.
+
+`edit_deployment_plan` writes a context patch and up to 20 draft records in one transaction at an expected case revision, including a retry record bound to credential and canonical payload. Omitted values remain; invalid batches change nothing; duplicate retries replay; changed payloads cannot reuse a retry key. Local aliases connect records created in the same batch. Existing record edits reset review status to their initial draft status. Client decisions and declared pilot progress remain outside delegated draft editing. The source note and credential identity are retained privately.
+
+Original photos and videos are stored in the existing private D1 database, in 32 KiB chunks. No new cloud bucket or credentials. Start/chunk/complete operations are resumable under the same credential and operation key. Duplicate chunks must match. Completion validates length, SHA-256, basic format signature and case revision. This is file integrity checking, not visual analysis, media decoding validation or engineering evidence. The browser uploads directly; compatible agents can supply bytes through MCP. Clients without file transfer use the web form.
+
+Limits: 20 MiB/file, 12 files and 64 MiB per project, 128 MiB per account, 512 MiB service-wide in this first store. Quotas include reserved uploads. Unfinished reservations retain their quota until resumed or administratively removed; there is no automatic garbage collection or permanent-file deletion UI in this delivery. Do not silently remove files referenced by submitted scopes. For larger sources, existing authorised evidence links remain available. Agent calls retain normal key rate limits. A server capacity error means no successful attachment; never report it as uploaded.
+
+The report readiness view and submission use the same case and include a server-derived attachment manifest (stable id, name, task, hash and source note) in the immutable submitted answers. The report renderer includes that manifest. Operator access to original media requires the existing authenticated passkey reviewer session and a request whose submitted manifest includes that exact id and hash. Later uploaded files are not implicitly available to that request. The existing report review and pre-payment workflow remains, including its one-open-diagnostic-per-account rule. Requesting creates no charge or order. Multi-client simultaneous report intake, shared accounts, invitations and autonomous report production are separate changes.
+
+## Routes and client setup
+
+Public client guide: `/agents/planner-intake.md`. Project routes live under `/v1/planner/cases/<id>/intake/`: `draft`, `media`, `media/begin`, `media/chunk`, `media/complete`, `media/<id>`, `readiness`, `request-report`. The request-scoped reviewer download is `/v1/ops/planner/requests/<request-id>/media/<media-id>`.
+
+The canonical model reports `agent_intake_enabled`. The internal assistant receives attachment metadata explicitly labelled as metadata, not media contents. No external conversation is imported without the user or agent supplying its relevant context. A browser tab does not implicitly grant an MCP client access.
+
+## Release procedure
+
+1. Review the branch and pass server tests, the real-browser intake verifier, existing Planner regression, app build, public guard, CSP checks and both Worker bundle builds.
+2. Use a reviewed PR against main and the existing release process. The local vision candidate (0012) is independent; do not silently merge or activate it as part of this delivery.
+3. Install reviewed TEST Worker bytes with `PLANNER_AGENT_INTAKE_ENABLED=false` or absent. Preserve runtime, secrets, all unrelated variables and bindings. Apply only schema-0013 using the import workflow: target test, operation schema-0013, scope all, no ids, dry_run=true then false. Repeat to prove idempotency. This reads no workbook.
+4. Enable `PLANNER_AGENT_INTAKE_ENABLED=true` only once the four tables exist. Verify with a strictly fictional account and source material: UI, real MCP client, separate scopes, completed/replayed batch, image/video round trip, frozen report request, cross-project denial and revocation. No actual charge, real customer file or client message.
+5. Publish the compatible frontend and repeat the reviewed migration, activation and checks in production. Read back deployed settings and compare the app and reviewed bytes. Feature activation is not proven by a Git merge.
+6. Roll back by disabling only the intake flag. Existing projects and read grants remain. Preserve stored media and request history.
+
+## Checks
+
+- `node --no-warnings --test server/test/*.test.js`
+- `NODE_PATH=<tooling>/node_modules node tools/verify-planner-intake.mjs --shots <private-directory>`: real browser PNG and WebM, private byte comparison, reload, mobile and report request; no external model/mail/payment.
+- `node tools/verify-planner.mjs`: existing regression.
+- `node tools/build-app.mjs --check`, public guard, CSP tests and checker.
+- Schema SQL is matched against `server/migrations/0013_planner_agent_intake.sql`. The import workflow tests exercise all existing schema operations plus 0013 without the workbook path.
+
+These checks establish software behaviour on synthetic data. They do not establish that every ChatGPT/Claude host can transfer a chat attachment, that the internal assistant sees original image bytes, or that a robot can perform a task.

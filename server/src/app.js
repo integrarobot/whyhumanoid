@@ -49,6 +49,8 @@ import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/pub
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { MANUFACTURING_API_PATH, readPublicManufacturing } from './manufacturing/public.js';
 import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
+import { intakeRoutes } from './planner/intake/routes.js';
+import { runIntakeSchema,validIntakeSchemaRequest } from './planner/intake/schema.js';
 import { plannerRoutes } from './planner/routes.js';
 import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
 import { runPlannerSchema, validPlannerSchemaRequest } from './planner/schema.js';
@@ -644,6 +646,8 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
+    ['POST', /^\/v1\/admin\/schema\/planner-agent-intake$/, async(request,now)=>{await requireImportAuth(request,now);const b=await readJson(request,2000);if(!validIntakeSchemaRequest(b))throw new HttpError(400,'invalid_schema_request');return privateJson(200,await runIntakeSchema(db,{dryRun:b.dry_run===true,now}));}],
+
     // ---- Agent API keys (sessions only): create (above), list, revoke. The key itself is shown once at creation;
     // a key is identified afterwards by the first 12 characters of its hash.
     [
@@ -847,6 +851,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['POST', /^\/v1\/ops\/mfa\/passkeys\/([A-Za-z0-9_-]{16,512})\/remove$/, async (request, now, match) => privateJson(200, await mfa.remove(await operatorIdentity(request, now), match[1], now))],
 
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
+    ...intakeRoutes({ db, config, mailer, notify: flushOutbox, requireAuth, requireOperator }),
     ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
     ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
@@ -856,7 +861,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     [
       'POST',
       /^\/mcp$/,
-      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config }),
+      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox }),
     ],
     [
       'GET',

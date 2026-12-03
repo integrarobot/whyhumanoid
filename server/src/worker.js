@@ -64,6 +64,7 @@ export function configFromEnv(env) {
     // Why Humanoid? Daily: service-wide daily cap of signup emails (default in server/src/newsletter/service.js). The
     // provider enforces the real sending quota; this cap only keeps margin for sign-in links.
     newsletterConfirmationDailyCap: /^\d{1,5}$/.test(String(env.NEWSLETTER_CONFIRMATION_DAILY_CAP ?? '')) ? Number(env.NEWSLETTER_CONFIRMATION_DAILY_CAP) : undefined,
+    plannerIntakeEnabled: env.PLANNER_AGENT_INTAKE_ENABLED === 'true',
     loginTtlSeconds: 900,
     sessionTtlSeconds: 30 * 24 * 3600,
   };
