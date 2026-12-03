@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261204-0007-planner-proveedores-publicado",
+  "tarea": "Publicar solicitudes a proveedores, matriz de ofertas y requisitos vinculados a pruebas en el Planner",
+  "origen": "Javier",
+  "fecha": "2026-12-04T00:07:51+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Solicitudes privadas con selección, vista previa y versiones descargables.",
+    "Ofertas comparables por partidas, exclusiones y precios desconocidos.",
+    "Pruebas vinculadas a requisitos, evidencia y revisión de cambios."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/560"
+    }
+  ],
+  "despliegue": [
+    "PR 560 y publicación integrada 553 fusionados. CI final 47219339211 correcta. Migración 0016 aplicada tras dry-run en ambos entornos; producción 47222888914. Versión de producción bb555da3-d62a-49dc-9792-ba1aec5f18ad, mismo código 90a6f336 probado en TEST."
+  ],
+  "verificaciones": [
+    "19 controles reales en TEST y 19 en producción, sin errores; casos ficticios archivados y sesiones revocadas.",
+    "558 pruebas de servidor del módulo integrado, 17 de navegador y cinco comprobaciones privadas locales correctas. Datos reales fuera de Git y de los ensayos remotos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Disponible en Suppliers and tests de cada caso con acceso al Planner.",
+  "corrige": "WH-20261203-2104-planner-proveedores-pruebas-candidato"
+}
