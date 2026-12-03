@@ -283,4 +283,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (problems.length) { console.error(`ETF Holdings & Overlap is invalid:\n- ${problems.join('\n- ')}`); process.exit(1); }
   const pair = x.pairs[0];
   console.log(`etf overlap ok: ${FUNDS.join(' and ')} as of ${x.as_of}; ${pair.shared.length} shared securities, weighted overlap ${pair.overlap_bp} bp (${formatBp(pair.overlap_bp)}); shared ${FUNDS.map((f) => `${f} ${x.funds[f].stats.shared_bp} bp`).join(', ')}; ${Object.keys(x.profile_weights).length} profile weights; ${x.classification_sources.length} classification sources`);
+  // The four-fund snapshots (schema 2) beside this archive are checked too, once this module has finished loading (the
+  // schema-2 module imports from this one).
+  import('./etf-overlap-schema2.mjs').then(({ ETF2_DIR, etf2DirectoryProblems, readActiveEtf2 }) => {
+    const four = etf2DirectoryProblems(ETF2_DIR);
+    if (four.length) { console.error(`ETF Holdings & Overlap (four funds) is invalid:\n- ${four.join('\n- ')}`); process.exit(1); }
+    const active = readActiveEtf2(ETF2_DIR);
+    console.log(active ? `etf overlap (four funds) ok: ${active.file} is current; the two-fund snapshot above is its dated archive` : `etf overlap (four funds): no snapshot listed in ${ETF2_DIR}/index.json; the comparator shows the two-fund snapshot above`);
+  });
 }

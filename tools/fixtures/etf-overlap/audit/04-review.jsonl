@@ -1,0 +1,32 @@
+# Classifications, profiles and the reviewer cross-checks (synthetic).
+
+{"t":"class","isin":"ZZ0FX0000015","figi":"BBGFX0000001","category":"humanoids","label":"FXALP","url":"https://example.com/fixture/sources/fxalp","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000023","figi":"BBGFX0000002","category":"components","label":"FXBET","url":"https://example.com/fixture/sources/fxbet","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000031","figi":"BBGFXC000003","category":"components","label":"FXGAM","url":"https://example.com/fixture/sources/fxgam","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000049","figi":"BBGFX0000004","category":"humanoids","label":"FXDLY","url":"https://example.com/fixture/sources/fxdly","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000056","figi":"BBGFX0000005","category":"humanoids","label":"9999","url":"https://example.com/fixture/sources/9999","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000064","figi":"BBGFX0000006","category":"adjacent_automation","label":"FXEPA","url":"https://example.com/fixture/sources/fxepa","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000072","figi":"BBGFX0000007","category":"adjacent_automation","label":"FXEPB","url":"https://example.com/fixture/sources/fxepb","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000080","figi":"BBGFX0000008","category":"compute","label":"FXZET","url":"https://example.com/fixture/sources/fxzet","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000098","figi":null,"category":"other","label":"FXETP","url":"https://example.com/fixture/sources/fxetp","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000114","figi":"BBGFX0000011","category":"components","label":"FXKAP","url":"https://example.com/fixture/sources/fxkap","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000122","figi":"BBGFX0000012","category":"components","label":"FXLAM","url":"https://example.com/fixture/sources/fxlam","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000130","figi":"BBGFX0000013","category":"adjacent_automation","label":"FXMU","url":"https://example.com/fixture/sources/fxmu","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000148","figi":"BBGFX0000014","category":"adjacent_automation","label":"FXNU","url":"https://example.com/fixture/sources/fxnu","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000155","figi":"BBGFX0000015","category":"adjacent_automation","label":"FXXI","url":"https://example.com/fixture/sources/fxxi","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000163","figi":"BBGFX0000016","category":"compute","label":"FXOMI","url":"https://example.com/fixture/sources/fxomi","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000171","figi":"BBGFX0000017","category":"components","label":"FXPI","url":"https://example.com/fixture/sources/fxpi","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":"ZZ0FX0000189","figi":"BBGFX0000018","category":"humanoids","label":"FXRHO","url":"https://example.com/fixture/sources/fxrho","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":null,"figi":"BBGFX0000020","category":"components","label":"FXTAU","url":"https://example.com/fixture/sources/fxtau","locator":"Fixture annual report, page 1","rationale":"Synthetic rationale for the fixture."}
+{"t":"class","isin":null,"figi":"BBGFX0000021","category":"adjacent_automation","label":"FXUPS","url":"https://example.com/fixture/sources/fxups","locator":null,"rationale":null}
+{"t":"profile","isin":"ZZ0FX0000015","profile_key":"NASDAQ:TSLA"}
+{"t":"profile","isin":"ZZ0FX0000031","profile_key":"SHA:688836"}
+{"t":"profile","isin":"ZZ0FX0000098","profile_key":"NASDAQ:ISRG"}
+{"t":"chunk","id":"c06","lines":22}
+{"t":"expect","pair":["KOID","BOTZ"],"shared_count":2,"overlap_pct":"5.90000"}
+{"t":"expect","pair":["KOID","ROBO"],"shared_count":3,"overlap_pct":"5.00000"}
+{"t":"expect","pair":["KOID","RBOT"],"shared_count":3,"overlap_pct":"6.22457"}
+{"t":"expect","pair":["BOTZ","ROBO"],"shared_count":2,"overlap_pct":"3.35000"}
+{"t":"expect","pair":["RBOT","BOTZ"],"shared_count":3,"overlap_pct":"5.72221"}
+{"t":"expect","pair":["ROBO","RBOT"],"shared_count":4,"overlap_pct":"4.72346"}
+{"t":"chunk","id":"c07","lines":6}

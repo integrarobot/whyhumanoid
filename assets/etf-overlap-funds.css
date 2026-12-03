@@ -1,0 +1,39 @@
+/* ETF Holdings & Overlap, four funds (tools/etf-overlap-view.mjs, renderEtfOverlap4 and renderEtfHoldings4), on top of
+   assets/etf-overlap.css. Loaded only once a four-fund snapshot is current, so the two-fund pages keep their bytes.
+   Wide tables scroll inside their own focusable region; the page never overflows at 320 px. */
+@media (min-width:900px){.etf-funds4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.etf-listing{margin:0 0 6px;font-family:var(--f-mono);font-size:12.5px;color:var(--bone-3);overflow-wrap:anywhere}
+.etf-archive-link{margin:0 0 14px}
+.etf-bar-fill.etf-neg{background:var(--line-2)}
+.etf-matrix{min-width:480px}
+.etf-matrix th[scope=row]{font-family:var(--f-mono);font-weight:400}
+.etf-matrix thead th{font-family:var(--f-mono)}
+.etf-mx{vertical-align:top}
+.etf-mx a{font-weight:600}
+.etf-mx-n{display:block;font-size:12px;color:var(--bone-3);white-space:nowrap}
+.etf-mx-low{color:var(--bone-3)}
+.etf-mx-self{text-align:center;color:var(--bone-3)}
+.etf-pairs-nav ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px;font-size:15px}
+.etf-pairs-nav li{min-width:0}
+.etf-pair{margin:18px 0 0;padding-top:6px;border-top:1px solid var(--line)}
+.etf-pair h4{margin:6px 0 4px;font-family:var(--f-serif);font-weight:400;font-size:var(--fs-card-sub);letter-spacing:0;text-transform:none;color:var(--bone)}
+.etf-pair-sum{margin:0 0 8px;font-size:15px;max-width:110ch}
+.etf-pair-sum b{font-family:var(--f-mono);color:var(--amber-hi)}
+.etf-back{margin:6px 0 0;font-size:14px}
+.etf-catcmp{min-width:480px}
+.etf-catcmp th[scope=row]{font-weight:400}
+.etf-catcmp tfoot th,.etf-catcmp tfoot td{border-top:1px solid var(--line-2);color:var(--bone);font-weight:600}
+.etf-catcmp caption,.etf-matrix caption{caption-side:top;text-align:left;padding:6px 8px;font-size:13px;color:var(--bone-3)}
+@media (min-width:1100px){.etf-tops4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.etf-isin{font-family:var(--f-mono);font-size:12px}
+.etf-method dt{white-space:normal}
+.etf a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.etf4 .scroll{position:relative}
+/* pages.css hides the fourth column of tables on narrow screens; here it is a fund (ROBO) or the identifiers, so it stays. */
+.etf4 th:nth-child(4),.etf4 td:nth-child(4){display:table-cell}
+/* Classification sources with fund membership: one block per security, wrapping inside the column at 320 px. */
+.etf4 .etf-src{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:6px 18px;margin:0 0 10px}
+.etf4 .etf-src li{padding:5px 0;border-top:1px solid var(--line)}
+.etf4 .etf-src-nm{color:var(--bone)}
+.etf4 .etf-held{display:block;font-family:var(--f-mono);font-size:12.5px;color:var(--bone)}
+.etf4 .etf-cite{display:block;font-size:13px;color:var(--bone-3)}
