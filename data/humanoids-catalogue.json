@@ -1,7 +1,7 @@
 {
  "dataset": "humanoids",
  "access": "free",
- "snapshot": "2026-12-03T17:34:54.706Z",
+ "snapshot": "2026-12-03T19:28:12.905975+00:00",
  "fields": [
   "Lab",
   "Robot",
@@ -3041,7 +3041,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2025-11 (Eggie public introduction by Tangible)",
    "Height (cm)": "150",
    "Weight (kg)": "45",
    "Walk (km/h)": "Not disclosed",
@@ -3059,7 +3059,7 @@
    "Price / availability": null,
    "Autonomy / supervision": null,
    "Buyer checks": null,
-   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://tangiblerobots.ai/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tangiblerobots.ai/"
+   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://tangiblerobots.ai/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tangiblerobots.ai/\n2026-12-03 | Pending-introduction follow-up | 2025-11 | Tangible | Eggie public introduction by Tangible | https://www.linkedin.com/posts/tangiblerobots_hello-eggie-the-world-was-built-around-activity-7396595297604497408-Ccg2 | Scope: Official introduction post datePublished 2025-11-18T17:09:01.019Z was read from its original LinkedIn JSON-LD. Archived maker X introduction is dated 17 November; retain month precision rather than assume the LinkedIn day was the first unveiling."
   },
   {
    "id": 86,
@@ -3074,7 +3074,7 @@
    "Careers": "https://www.tesla.com/careers",
    "B2B Client": "Not disclosed",
    "Stock": "NASDAQ:TSLA",
-   "Valuation": "1,687,353,335,040.00",
+   "Valuation": "1,685,456,011,200.00",
    "Investors": "Not verified",
    "Rounds": "Not verified",
    "Release": "2023-12-13 (Optimus Gen 2 public introduction)",
@@ -3185,7 +3185,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2024 (T230A introduced in the manufacturer 2024 product chronology)",
    "Height (cm)": "Not disclosed",
    "Weight (kg)": "Not disclosed",
    "Walk (km/h)": "Not disclosed",
@@ -3203,7 +3203,7 @@
    "Price / availability": null,
    "Autonomy / supervision": null,
    "Buyer checks": null,
-   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://www.ti5robot.com/en/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.ti5robot.com/en/"
+   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://www.ti5robot.com/en/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.ti5robot.com/en/\n2026-12-03 | Pending-introduction follow-up | 2024 | Ti5robot | T230A introduced in the manufacturer 2024 product chronology | https://www.ti5robot.com/en/h-nd-49.html | Scope: The 31 December 2024 year-end review says T230A was introduced among that year’s new products after T170A. Do not copy the T170A WAIC debut day to T230A."
   },
   {
    "id": 90,
@@ -4499,7 +4499,7 @@
    "Price / availability": "USD 29,990 promotional; USD 32,990 reference; website claims shipping",
    "Autonomy / supervision": "Built-in teleoperation; autonomy depends on policies and application",
    "Buyer checks": "1.3 m/s is base speed; measure consumption with specific payload and tasks",
-   "Sources / checked": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://feather.dev/\n2026-11-19 | Added: Careers | https://feather.dev/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://feather.dev/"
+   "Sources / checked": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://feather.dev/\n2026-11-19 | Added: Careers | https://feather.dev/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://feather.dev/\n2026-12-03 | Pending-introduction follow-up | Date remains unverified. The dated report announces funding and says a bigger product launch is still ahead. It does not establish the first public presentation year of this exact robot; no year assigned from the financing date. | Reviewed source: https://techcrunch.com/2026/09/24/meet-feather-the-startup-building-the-android-of-robotics-for-developers/"
   },
   {
    "id": 127,
@@ -4577,7 +4577,7 @@
    "id": 129,
    "sheet_row": 131,
    "Lab": "Flourish",
-   "Robot": "Flourish robot (model name unconfirmed)",
+   "Robot": "Flourish 1",
    "Web": "https://flourish-robots.com/",
    "X": "https://x.com/flourish_robots",
    "Linkedin": "https://www.linkedin.com/company/flourish-robots/",
@@ -4589,7 +4589,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026-09-29 (Flourish 1 first public introduction)",
    "Height (cm)": "109.22",
    "Weight (kg)": "19.96",
    "Walk (km/h)": null,
@@ -4599,7 +4599,7 @@
    "Software": null,
    "Voice": null,
    "Clothed?": null,
-   "Model checked": "First-batch offer; announced specifications",
+   "Model checked": "Flourish 1; name confirmed in manufacturer announcement dated 2026-09-29; technical specifications not re-audited.",
    "Platform / mobility": "Household robot; configuration unconfirmed",
    "DoF / grippers": null,
    "Sensors / compute": null,
@@ -4607,7 +4607,7 @@
    "Price / availability": "USD 3,555; USD 200 deposit; 50 units; shipping planned December 2026",
    "Autonomy / supervision": "AI features: 6 months cloud included, then optional USD 50/month or own GPU",
    "Buyer checks": "Price does not prove delivery; confirm warranty, support, runtime and recurring cost",
-   "Sources / checked": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://flourish-robots.com/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://flourish-robots.com/"
+   "Sources / checked": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://flourish-robots.com/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://flourish-robots.com/\n2026-12-03 | Pending-introduction follow-up | 2026-09-29 | Flourish Robots via PR Newswire | Flourish 1 first public introduction | https://www.prnewswire.com/news-releases/flourish-robots-launches-flourish-1--a-3-555-home-robot-built-to-give-people-their-potential-back-302891638.html | Scope: The manufacturer explicitly introduces its first home robot and confirms the previously unspecified model name as Flourish 1. Reservation offer and future shipment targets are separate from this presentation."
   },
   {
    "id": 131,
@@ -4625,7 +4625,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026-10-20 (Voxel public introduction by the Tuesday Labs founder)",
    "Height (cm)": null,
    "Weight (kg)": null,
    "Walk (km/h)": null,
@@ -4643,7 +4643,7 @@
    "Price / availability": "Website presentation / reservation; delivery and price unverified",
    "Autonomy / supervision": null,
    "Buyer checks": "Website describes company as venture-backed; investor names and amount not identified in text",
-   "Sources / checked": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://tuesdaylabs.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tuesdaylabs.com/"
+   "Sources / checked": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://tuesdaylabs.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tuesdaylabs.com/\n2026-12-03 | Pending-introduction follow-up | 2026-10-20 | Tuesday Labs founder; dated launch record by its campaign operator Doomers AI | Voxel public introduction by the Tuesday Labs founder | https://x.com/make_robot_go/status/2112565146354860151 | Scope: The operator that ran the launch records the date and links the original founder post: https://doomers.ai/launches/tuesday-labs. Exact Series-1 product identity: https://tuesdaylabs.com/robot. Public product presentation, not a delivery; the 2028 shipping target remains separate."
   },
   {
    "id": 132,
@@ -4841,7 +4841,7 @@
    "Valuation": "Not disclosed",
    "Investors": "Y Combinator (Winter 2027 batch, per YC company page); deal terms not disclosed",
    "Rounds": "Not disclosed; YC W27 participation only, amount not verified",
-   "Release": "Reservations open (deposit page live, accessed 2026-11-19). Estimated delivery Spring 2027, US addresses only: manufacturer estimate, not a confirmed date",
+   "Release": "2026-09-22 (Origin first public robot announcement by HIRO Industries)",
    "Height (cm)": "Not disclosed",
    "Weight (kg)": "Not disclosed",
    "Walk (km/h)": "Not disclosed",
@@ -4859,7 +4859,7 @@
    "Price / availability": "Manufacturer-stated total price USD 9,950 for the complete dual-arm robot. Reservation = USD 1,450 deposit, fully refundable any time before shipping (request by email); USD 8,500 balance due only when HIRO confirms the build is ready to ship. Estimated delivery Spring 2027, US addresses only; if it moves, buyer may cancel for a full refund (hiroindustries.com/reserve, accessed 2026-11-19). Taxes, shipping and warranty not stated",
    "Autonomy / supervision": "Runs trained models under supervision and records new data; teleoperation plus AI; autonomy level not quantified (company)",
    "Buyer checks": "Pre-delivery: the deposit buys a queue place, not a delivered unit. Kitting and light-assembly examples are labelled \"Illustrative\" by the company. Team of 2 (YC page). Location discrepancy: reserve page says Corvallis, Oregon; YC page says San Francisco. CEO Lex Roller was a founding engineer at Nori Robotics (row: Nori)",
-   "Sources / checked": "2026-11-19 | Funding verification pending (YC W27 listed; terms not disclosed); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://hiroindustries.com/reserve/\nhttps://hiroindustries.com/\nhttps://www.ycombinator.com/companies/hiro-industries\n2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://hiroindustries.com/"
+   "Sources / checked": "2026-11-19 | Funding verification pending (YC W27 listed; terms not disclosed); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://hiroindustries.com/reserve/\nhttps://hiroindustries.com/\nhttps://www.ycombinator.com/companies/hiro-industries\n2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://hiroindustries.com/\n2026-12-03 | Pending-introduction follow-up | 2026-09-22 | HIRO Industries | Origin first public robot announcement by HIRO Industries | https://www.linkedin.com/posts/hiroindustries_meet-origin-our-first-robot-a-new-beginning-activity-7507996384026062853-SonW | Scope: Official first-robot introduction; datePublished 2026-09-22T02:57:09.778Z read from the original LinkedIn JSON-LD. Development-stage stationary dual-arm platform; Spring 2027 delivery target is separate."
   },
   {
    "id": 138,
@@ -5201,7 +5201,7 @@
    "Valuation": null,
    "Investors": null,
    "Rounds": null,
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2023-11 (Original Genie G1 presentation, stated in manufacturer launch coverage for its successor)",
    "Height (cm)": "130-180 (adjustable)",
    "Weight (kg)": "150",
    "Walk (km/h)": "Not disclosed",
@@ -5219,7 +5219,7 @@
    "Price / availability": "Price not disclosed (contact sales)",
    "Autonomy / supervision": "Teleoperated data collection and model inference; emergency stop and collision protection",
    "Buyer checks": "DoF discrepancy on the page (20 vs 26). Obstacle mounting up to 20 mm. Not a bipedal humanoid",
-   "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.agibot.com/products/G1\n2026-11-19 | Added: YouTube | https://www.agibot.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.agibot.com/products/G1"
+   "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.agibot.com/products/G1\n2026-11-19 | Added: YouTube | https://www.agibot.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.agibot.com/products/G1\n2026-12-03 | Pending-introduction follow-up | 2023-11 | Securities Times, contemporaneous AGIBOT G2 launch reporting | Original Genie G1 presentation, stated in manufacturer launch coverage for its successor | https://www.stcn.com/article/detail/3384386.html | Scope: 16 October 2025 report explicitly dates predecessor Genie G1 to November 2023. Applies to G1 model, not G1 Max, later commercial store opening in August 2025, or the distinct G1–G5 intelligence-level roadmap."
   },
   {
    "id": 148,
@@ -6065,7 +6065,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026-07 (Xialan R03 public unveiling at WAIC 2026)",
    "Height (cm)": "Not verified",
    "Weight (kg)": "Not verified",
    "Walk (km/h)": "Not verified",
@@ -6083,7 +6083,7 @@
    "Price / availability": "Price not disclosed",
    "Autonomy / supervision": "Not verified",
    "Buyer checks": "Product pages are image-only; specifications not verified. Not related to Agility Digit",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed (product menu; specs image-only) | Website captured\nhttps://www.digit.com.cn/\nhttps://www.digit.com.cn/ProductsDetail/250.html\n2026-11-19 | Added: Careers | https://www.digit.com.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.digit.com.cn/ProductsDetail/250.html"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed (product menu; specs image-only) | Website captured\nhttps://www.digit.com.cn/\nhttps://www.digit.com.cn/ProductsDetail/250.html\n2026-11-19 | Added: Careers | https://www.digit.com.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.digit.com.cn/ProductsDetail/250.html\n2026-12-03 | Pending-introduction follow-up | 2026-07 | Xinhua Daily / Jiaohuidian, on-site interview at WAIC | Xialan R03 public unveiling at WAIC 2026 | https://www.xhby.net/content/s6a5cac88e4b03d9ce7970dcb.html | Scope: 19 July 2026 conference interview identifies the new R03 among product releases; independently corroborated in Gasgoo company launch reporting on 18 August 2026: https://autonews.gasgoo.com/articles/news/seeds-digit-robotics-completes-100-million-yuan-pre-a-round-of-financing-2089710411564998656. Not the older Xialan S01/S02."
   },
   {
    "id": 172,
@@ -6281,7 +6281,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026-07 (NE01 first public presentation at WAIC 2026)",
    "Height (cm)": "Not verified",
    "Weight (kg)": "Not verified",
    "Walk (km/h)": "Not verified",
@@ -6299,7 +6299,7 @@
    "Price / availability": "Price not disclosed",
    "Autonomy / supervision": "Not verified",
    "Buyer checks": "Only the product-menu entry was verified; company is mainly a quadruped maker. Specs not verified",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed (product menu only) | Website captured\nhttps://www.genisomai.com/\n2026-11-19 | Added: Careers | https://www.genisomai.com/\n2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.genisomai.com/"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed (product menu only) | Website captured\nhttps://www.genisomai.com/\n2026-11-19 | Added: Careers | https://www.genisomai.com/\n2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.genisomai.com/\n2026-12-03 | Pending-introduction follow-up | 2026-07 | Xinhua / manufacturer product-launch report | NE01 first public presentation at WAIC 2026 | https://app.xinhuanet.com/news/article.html?articleId=2026072065f4d736c060402bbc919a03ed259446 | Scope: Dated 20 July report explicitly describes the brand-new NE01 first appearance during WAIC on 17–20 July. Not the earlier Pofengzhe RX or an unspecified later Pro/Ultra version."
   },
   {
    "id": 178,
@@ -6353,7 +6353,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026-08 (Laborer C1 first public presentation at World Robot Conference 2026)",
    "Height (cm)": "Not verified",
    "Weight (kg)": "Not verified",
    "Walk (km/h)": "Not verified",
@@ -6371,7 +6371,7 @@
    "Price / availability": "Price not disclosed",
    "Autonomy / supervision": "Not verified",
    "Buyer checks": "Specs not verified for C1",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.glroad.com/\nhttps://www.glroad.com/HumanoidRobots/index.aspx\n2026-11-19 | Added: Careers | https://www.glroad.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.glroad.com/HumanoidRobots/index.aspx"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.glroad.com/\nhttps://www.glroad.com/HumanoidRobots/index.aspx\n2026-11-19 | Added: Careers | https://www.glroad.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.glroad.com/HumanoidRobots/index.aspx\n2026-12-03 | Pending-introduction follow-up | 2026-08 | Hubei Daily, on-site reporting | Laborer C1 first public presentation at World Robot Conference 2026 | https://news.hubeidaily.net/mobile/c_5887654.html | Scope: Reporter describes the exact C1 first public appearance on 20 August, while the Hubei economic authority places its release in the conference opening coverage from 19 August. Keep month precision to avoid imposing a single day. Government corroboration: https://jxt.hubei.gov.cn/bmdt/rdjj/202608/t20260821_5998821.shtml"
   },
   {
    "id": 180,
@@ -6425,7 +6425,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2025 (Lumen H1 first public launch at the third China International Supply Chain Expo)",
    "Height (cm)": "169",
    "Weight (kg)": "~69 (net)",
    "Walk (km/h)": "Not verified",
@@ -6443,7 +6443,7 @@
    "Price / availability": "Price not disclosed",
    "Autonomy / supervision": "Not verified",
    "Buyer checks": "Lumen S1 not reviewed",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.hecbot.cn/product.html?type=22\n2026-11-19 | Added: Careers | https://www.hecbot.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.hecbot.cn/product.html?type=22"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.hecbot.cn/product.html?type=22\n2026-11-19 | Added: Careers | https://www.hecbot.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.hecbot.cn/product.html?type=22\n2026-12-03 | Pending-introduction follow-up | 2025 | Hubei Daily; direct retrospective statement by the manufacturer deputy general manager | Lumen H1 first public launch at the third China International Supply Chain Expo | https://news.hubeidaily.net/pc/c_5545463.html | Scope: 23 May 2026 report explicitly identifies the third expo as 2025 and quotes the maker that it launched its first Lumen H1 there. Keep year precision and do not substitute the 2026 Lumen S1 launch."
   },
   {
    "id": 182,
@@ -6515,7 +6515,7 @@
    "Price / availability": "Price not disclosed",
    "Autonomy / supervision": "Not verified",
    "Buyer checks": "Page gives both 70 kg and 80 kg",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.jingchurobot.cn/product_detail/3.html\n2026-11-19 | Added: Careers | https://www.jingchurobot.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.jingchurobot.cn/product_detail/3.html"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.jingchurobot.cn/product_detail/3.html\n2026-11-19 | Added: Careers | https://www.jingchurobot.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.jingchurobot.cn/product_detail/3.html\n2026-12-03 | Pending-introduction follow-up | Date remains unverified. The 2025 first-year family chronology names Jingchu Elf but does not expressly date this model introduction. It is not sufficient to transfer the biped prototype or family year to the wheeled Elf model. | Reviewed source: https://news.hubeidaily.net/pc/c_4739928.html"
   },
   {
    "id": 184,
@@ -7181,7 +7181,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2024 (T1 first public presentations in 2024)",
    "Height (cm)": "Not verified",
    "Weight (kg)": "Not verified",
    "Walk (km/h)": "Not verified",
@@ -7199,7 +7199,7 @@
    "Price / availability": "Price not disclosed",
    "Autonomy / supervision": "Not verified",
    "Buyer checks": "Other Atlas models (Tianzhen Z1, Y1, Y2-B, Y2-P, Y4) not verified",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.tlibot.com/cpzx/6.html\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.tlibot.com/cpzx/6.html"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.tlibot.com/cpzx/6.html\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.tlibot.com/cpzx/6.html\n2026-12-03 | Pending-introduction follow-up | 2024 | Tlibot; corroborated by contemporaneous Sichuan reporting | T1 first public presentations in 2024 | https://www.tlibot.com/news_d/127.html | Scope: Exact T1 publicly presented in 2024; maker report dated 31 May, earlier Hannover appearance described in https://www.jrtzb.com.cn/346yw/202412/82872474.html as first exhibition in April. Retain year only; 2023 development completion is not public presentation, and T1 Pro is distinct."
   },
   {
    "id": 203,
@@ -7397,7 +7397,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026-01 (Jupiter global public debut at CES 2026)",
    "Height (cm)": "Not verified",
    "Weight (kg)": "Not verified",
    "Walk (km/h)": "Not verified",
@@ -7415,7 +7415,7 @@
    "Price / availability": "$89,999 sale price (listed $131,999), reservation",
    "Autonomy / supervision": "Teleoperation and autonomous modes (company)",
    "Buyer checks": "Sean not verified",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.zeroth0.com/products/jupiter\n2026-11-19 | https://www.zeroth0.com/products/jupiter\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.zeroth0.com/products/jupiter"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.zeroth0.com/products/jupiter\n2026-11-19 | https://www.zeroth0.com/products/jupiter\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.zeroth0.com/products/jupiter\n2026-12-03 | Pending-introduction follow-up | 2026-01 | Zeroth Robotics via PR Newswire | Jupiter global public debut at CES 2026 | https://www.prnewswire.com/news-releases/zeroth-robotics-launches-into-the-us-with-debut-lineup-of-interactive-ai-robots-for-consumer-and-commercial-buyers-302652162.html | Scope: Manufacturer announcement of 4 January 2026 explicitly reveals Jupiter in its debut CES lineup and describes its concept capabilities. Keep month precision; distinguish the Jupiter presentation from M1/W1 availability and from delivery. Contemporaneous global-debut coverage: https://pandaily.com/zeroth-intelligence-unveils-full-size-humanoid-robot-jupiter-in-global-ces-debut/."
   },
   {
    "id": 209,
@@ -7469,7 +7469,7 @@
    "Valuation": "Not verified",
    "Investors": "Not verified",
    "Rounds": "Not verified",
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026 (New NAVIAI WA2 announced in the manufacturer hardware-system launch)",
    "Height (cm)": "Not verified",
    "Weight (kg)": "Not verified",
    "Walk (km/h)": "Not verified",
@@ -7487,7 +7487,7 @@
    "Price / availability": "Price not disclosed",
    "Autonomy / supervision": "Not verified",
    "Buyer checks": "Locomotion type not confirmed in text capture; Navigator 2 not verified",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.zj-humanoid.com/zujian/10\n2026-11-19 | Added: Careers | https://www.zj-humanoid.com/\n2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.zj-humanoid.com/zujian/10"
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.zj-humanoid.com/zujian/10\n2026-11-19 | Added: Careers | https://www.zj-humanoid.com/\n2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.zj-humanoid.com/zujian/10\n2026-12-03 | Pending-introduction follow-up | 2026 | Zhejiang Humanoid Robot Innovation Center, brand release via ZOL | New NAVIAI WA2 announced in the manufacturer hardware-system launch | https://news.zol.com.cn/1157/11571813.html | Scope: The dated 31 March 2026 manufacturer release explicitly calls WA2 new, distinct from WA1. Retain year precision"
   },
   {
    "id": 211,
@@ -7973,7 +7973,7 @@
    "Valuation": null,
    "Investors": null,
    "Rounds": null,
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026 (CASBOT Mini public product introduction in 2026)",
    "Height (cm)": null,
    "Weight (kg)": null,
    "Walk (km/h)": null,
@@ -7991,7 +7991,7 @@
    "Price / availability": "Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.",
    "Autonomy / supervision": "Autonomy and required human assistance were not assessed for this configuration.",
    "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
-   "Sources / checked": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://www.robotseuropa.com/eu-es/Casbot-Mini-Bipedal-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://casbot.tech/"
+   "Sources / checked": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://www.robotseuropa.com/eu-es/Casbot-Mini-Bipedal-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://casbot.tech/\n2026-12-03 | Pending-introduction follow-up | 2026 | Xinhua | CASBOT Mini public product introduction in 2026 | https://www.xinhuanet.com.cn/finance/20260411/001b10b4e486438b831c4b1eb9dd7e13/c.html | Scope: Exact half-size CASBOT Mini presented at the 10 April 2026 ecosystem conference; Lenovo Capital also records an earlier appearance at the 2026 Zhongguancun Forum (https://capital.lenovo.com/news/detail/id/1199/s/1.html). Preserve year precision rather than claiming 10 April was its first appearance; announcement and presale are not deliveries."
   },
   {
    "id": 225,
@@ -8477,7 +8477,7 @@
    "Valuation": null,
    "Investors": null,
    "Rounds": null,
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2025 (Q5 public launch, announced in ROBOTERA maker release of 30 June 2025)",
    "Height (cm)": null,
    "Weight (kg)": null,
    "Walk (km/h)": null,
@@ -8495,7 +8495,7 @@
    "Price / availability": "Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.",
    "Autonomy / supervision": "Autonomy and required human assistance were not assessed for this configuration.",
    "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
-   "Sources / checked": "2026-12-03 | Manufacturer identity and commercial listing reviewed. Technical performance not graded.\nhttps://www.robotera.com/en/robotics/Q5.html\nhttps://www.robotseuropa.com/eu-es/Robotera-Q5-Service-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.robotera.com/en/robotics/Q5.html"
+   "Sources / checked": "2026-12-03 | Manufacturer identity and commercial listing reviewed. Technical performance not graded.\nhttps://www.robotera.com/en/robotics/Q5.html\nhttps://www.robotseuropa.com/eu-es/Robotera-Q5-Service-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.robotera.com/en/robotics/Q5.html\n2026-12-03 | Pending-introduction follow-up | 2025 | ROBOTERA via Newsfile | Q5 public launch, announced in ROBOTERA maker release of 30 June 2025 | https://www.tmxnewsfile.com/release/257238/ROBOTERA-Unveils-Its-UltraHumanoid-Service-Robot-TinyWaisted-Pro-Q5 | Scope: Exact Q5 model; release says recently launched, so preserve year precision rather than treating publication day as exact first unveiling."
   },
   {
    "id": 239,
@@ -8765,7 +8765,7 @@
    "Valuation": null,
    "Investors": null,
    "Rounds": null,
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2024 (H1-2 introduction, as separately dated by Unitree in its issuer disclosure)",
    "Height (cm)": null,
    "Weight (kg)": null,
    "Walk (km/h)": null,
@@ -8783,7 +8783,7 @@
    "Price / availability": "Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.",
    "Autonomy / supervision": "Autonomy and required human assistance were not assessed for this configuration.",
    "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
-   "Sources / checked": "2026-12-03 | Manufacturer identity and commercial listing reviewed. Technical performance not graded.\nhttps://www.unitree.com/h1/\nhttps://www.robotseuropa.com/eu-es/Unitree-H1-2-Universal-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.unitree.com/h1/"
+   "Sources / checked": "2026-12-03 | Manufacturer identity and commercial listing reviewed. Technical performance not graded.\nhttps://www.unitree.com/h1/\nhttps://www.robotseuropa.com/eu-es/Unitree-H1-2-Universal-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.unitree.com/h1/\n2026-12-03 | Pending-introduction follow-up | 2024 | Unitree, issuer disclosure hosted by Shanghai Stock Exchange | H1-2 introduction, as separately dated by Unitree in its issuer disclosure | https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_OE27.pdf#page=177 | Scope: Product chronology table on printed p.8-1-1-176 (PDF p.177) separately dates H1 to 2023 and H1-2 to 2024. The year belongs to H1-2, not the original H1; some broker comparisons incorrectly inherit 2023."
   },
   {
    "id": 247,
@@ -8945,7 +8945,7 @@
    "Valuation": null,
    "Investors": null,
    "Rounds": null,
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2025-06 (AI Worker FFW-BG2 public product announcement and specifications)",
    "Height (cm)": null,
    "Weight (kg)": null,
    "Walk (km/h)": null,
@@ -8963,7 +8963,7 @@
    "Price / availability": "Listed by Génération Robots, RoboSavvy. Current price, country eligibility, stock and lead time require confirmation on the exact listing.",
    "Autonomy / supervision": "Autonomy and required human assistance were not assessed for this configuration.",
    "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
-   "Sources / checked": "2026-12-03 | Manufacturer identity and commercial listing reviewed. Technical performance not graded.\nhttps://ai.robotis.com/ai_worker/hardware_ai_worker.html\nhttps://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html\nhttps://robosavvy.co.uk/robotis-ai-worker-ffw-bg2-humanoid.html\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://ai.robotis.com/ai_worker/hardware_ai_worker.html"
+   "Sources / checked": "2026-12-03 | Manufacturer identity and commercial listing reviewed. Technical performance not graded.\nhttps://ai.robotis.com/ai_worker/hardware_ai_worker.html\nhttps://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html\nhttps://robosavvy.co.uk/robotis-ai-worker-ffw-bg2-humanoid.html\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://ai.robotis.com/ai_worker/hardware_ai_worker.html\n2026-12-03 | Pending-introduction follow-up | 2025-06 | ZDNet Korea, contemporaneous reporting | AI Worker FFW-BG2 public product announcement and specifications | https://zdnet.co.kr/view/?no=20250607141344 | Scope: 7 June 2025 report records manufacturer disclosure of the exact fixed-base FFW-BG2 and its specifications. Planned July commercial release is separate"
   },
   {
    "id": 252,
@@ -9089,7 +9089,7 @@
    "Valuation": null,
    "Investors": null,
    "Rounds": null,
-   "Release": "Not verified (no dated presentation source established for this model)",
+   "Release": "2026 (LUMO L1 product introduction; manufacturer launch coverage and exact L1 product page)",
    "Height (cm)": null,
    "Weight (kg)": null,
    "Walk (km/h)": null,
@@ -9107,7 +9107,7 @@
    "Price / availability": "Listed by Terra Robotics. Current price, country eligibility, stock and lead time require confirmation on the exact listing.",
    "Autonomy / supervision": "Autonomy and required human assistance were not assessed for this configuration.",
    "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
-   "Sources / checked": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://terra-robotics.de/products/dobot-lumo-l1-humanoider-roboter\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None"
+   "Sources / checked": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://terra-robotics.de/products/dobot-lumo-l1-humanoider-roboter\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None\n2026-12-03 | Pending-introduction follow-up | 2026 | DOBOT Robotics | LUMO L1 product introduction; manufacturer launch coverage and exact L1 product page | https://www.dobot-robots.com/insights/news/dobot-unveils-three-new-products-at-its-2026-european-ecosystem-conference.html | Scope: 2026 manufacturer launch coverage; exact Standard/Flagship L1 identity confirmed on maker product page https://www.dobot-robots.com/products/humanoid-robots/lumo.html?lang=en. Keep year precision: October European launch is not necessarily the first worldwide unveiling."
   },
   {
    "id": 256,

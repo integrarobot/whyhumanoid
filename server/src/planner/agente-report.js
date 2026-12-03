@@ -1,10 +1,52 @@
 // The report is a projection of the approved intake and the same release used to populate the Planner.
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { LineCapStyle, PDFDocument, PDFString, StandardFonts, rgb } from 'pdf-lib';
 import E from '../../../assets/economics-core.js';
 import { sha256Hex } from '../crypto.js';
+import { AGENTE_ICONS, AGENTE_LINK, AGENTE_STEPS, AGENTE_URL } from './agente-method.js';
+
+// Regenerate generated drafts when the layout changes. Issued releases retain their stored file.
+const REPORT_LAYOUT_VERSION = 3;
+const iconInk = rgb(11 / 255, 12 / 255, 14 / 255);
+const iconColours = {
+  yellow: rgb(1, 186 / 255, 94 / 255),
+  green: rgb(185 / 255, 250 / 255, 105 / 255),
+  white: rgb(234 / 255, 230 / 255, 221 / 255),
+};
+
+function drawMethodIcon(page, step, x, y) {
+  const scale = 0.62;
+  const borderColor = iconColours[step.colour];
+  const stroke = { borderColor, borderWidth: 1.5 * scale };
+  page.drawCircle({ x: x + 10, y: y - 10, size: 10, color: iconInk, borderColor, borderWidth: 0.7 });
+  const left = x + 10 - 12 * scale;
+  const top = y - 10 + 12 * scale;
+  for (const [type, shape] of AGENTE_ICONS[step.symbol]) {
+    if (type === 'path') {
+      page.drawSvgPath(shape.d, { x: left, y: top, scale, ...stroke, borderLineCap: LineCapStyle.Round });
+    } else {
+      page.drawEllipse({
+        x: left + shape.cx * scale, y: top - shape.cy * scale,
+        xScale: (shape.rx ?? shape.r) * scale, yScale: (shape.ry ?? shape.r) * scale,
+        ...stroke,
+      });
+    }
+  }
+}
+
+function addMethodLink(page, text, { x, y, font, size, color }) {
+  page.drawText(text, { x, y, font, size, color });
+  const right = x + font.widthOfTextAtSize(text, size);
+  page.drawLine({ start: { x, y: y - 1.5 }, end: { x: right, y: y - 1.5 }, color, thickness: 0.45 });
+  const context = page.doc.context;
+  page.node.addAnnot(context.register(context.obj({
+    Type: 'Annot', Subtype: 'Link',
+    Rect: [x, y - 3, right, y + size + 2], Border: [0, 0, 0],
+    A: { S: 'URI', URI: PDFString.of(AGENTE_URL) },
+  })));
+}
 
 export async function agenteReportName(scopeJson, contentJson) {
-  const digest = await sha256Hex(JSON.stringify([scopeJson, contentJson]));
+  const digest = await sha256Hex(JSON.stringify([REPORT_LAYOUT_VERSION, scopeJson, contentJson]));
   return `agente-release-${digest}.pdf`;
 }
 
@@ -194,7 +236,21 @@ export async function renderAgenteReport({ scope, content, releaseId, date }) {
   write(spanish?'Decisión, alternativas y plan de validación':'Decision, alternatives and validation plan',{size:13,color:rgb(0.94,0.635,0.23)});
   write(spanish?'PDF y planificador proceden de una misma versión del diagnóstico.':'The PDF and Planner use the same diagnostic release.',{size:11,color:rgb(0.918,0.902,0.867)});
   if(content.report_sections?.length)write(spanish?'Diagnóstico generado y verificado por IA. Sus límites figuran en el informe.':'AI-generated and checked diagnostic. Read its evidence and limitations.',{size:10,color:rgb(0.918,0.902,0.867)});
+  addMethodLink(page,spanish?'Conoce el método AGENTE':AGENTE_LINK,{x:margin,y:95,font:bold,size:11,color:rgb(0.94,0.635,0.23)});
   nextPage();
+  y -= 10;
+  write('Same AGENTE method as the Deployment Planner', { font: bold, size: 11, color: accent });
+  let top = y - 2;
+  const column = (width - 2 * margin) / 3;
+  for (const [i, step] of AGENTE_STEPS.entries()) {
+    const x = margin + (i % 3) * column;
+    if (i === 3) top -= 25;
+    drawMethodIcon(page, step, x, top);
+    page.drawText(step.title, { x: x + 26, y: top - 13, font: regular, size: 10, color: ink });
+  }
+  y = top - 35;
+  addMethodLink(page, AGENTE_LINK, { x: margin, y, font: bold, size: 10, color: accent });
+  y -= 8;
   for (const { title, entries } of blocks) {
     if (!entries.length) continue;
     if (y < 145) nextPage();

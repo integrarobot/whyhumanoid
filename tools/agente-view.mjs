@@ -1,29 +1,37 @@
 // Integrarobot's AGENTE framework, adapted to company integration decisions (Javier, 1 Dec 2026).
 // Text and decorative inline icons remain readable without JavaScript or remote assets.
-const icons = {
-  brief: '<path d="M14 3H6v18h12V7zM14 3v5h5M9 12h6M9 16h6"/>',
-  context: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
-  tools: '<path d="m14 6 4-4a6 6 0 0 1-7 8L4 17a2.1 2.1 0 0 0 3 3l7-7a6 6 0 0 0 8-7l-4 4z"/>',
-  loop: '<path d="M20 7a9 9 0 0 0-15-2L2 8m0-6v6h6M4 17a9 9 0 0 0 15 2l3-3m0 6v-6h-6"/>',
-  graph: '<circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 5h8M5 8v8M19 8v8M8 19h8M7 7l10 10"/>',
-  chart: '<path d="M3 3v18h18M7 16v2M12 12v6M17 8v10M6 10l5-5 4 2 6-5m-5 0h5v5"/>',
-  robot: '<path d="M5 21h14M8 21v-4l5-5-4-4m0 0L6 5l3-3 5 5m-5 1 5-1 4 4m-5 1 5-1 3 3-3 3M5 21v-4h6"/><circle cx="9" cy="7" r="2"/><circle cx="14" cy="11" r="2"/>',
-};
-const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]}</svg>`;
-const steps = [
-  ['A', 'Align the goal', 'brief', 'yellow', 'Decision, baseline, value', 'Define the business decision, the process it affects and the result worth pursuing. Compare options with today’s workflow, including changes elsewhere in the process.', 'Which business outcome justifies the change?', 'Decision brief and success criteria.', 'agente-goal'],
-  ['G', 'Gather context', 'context', 'green', 'Processes, rules, evidence', 'Build shared context from process knowledge, rules, exceptions and deployment evidence. Record sources, owners, validity and gaps so the next decision starts with what is known.', 'What must we know and keep up to date?', 'Process map and reviewed context.', 'agente-context'],
-  ['E', 'Equip the agent', 'tools', 'white', 'Tools, connections, permissions', 'Connect useful tools and existing systems. Keep company knowledge portable, choose replaceable models and set access and approval limits for each action.', 'What can act, with which permissions?', 'Tool, connection and access plan.', 'agente-tools'],
-  ['N', 'Navigate in loops', 'loop', 'yellow', 'Signals, tests, stop conditions', 'Act, observe and revise within agreed limits. Define signals that trigger review, record what changed and stop when progress, evidence or authority runs out.', 'What tells us to review or stop?', 'Test plan with review triggers.', 'agente-tests'],
-  ['T', 'Tie agents together', 'graph', 'green', 'People, systems, AI agents', 'Coordinate research, calculations, review and execution. Make clear who proposes, approves, acts, stops and answers for each decision across people, systems and agents.', 'Who owns each decision and action?', 'Responsibilities and handoff map.', 'agente-coordination'],
-  ['E', 'Evaluate and evolve', 'chart', 'white', 'Accepted tasks, cost, learning', 'Compare accepted results with the baseline, including supervision and incidents. Decide whether to proceed, change or stop, then review what should update the shared context.', 'What value is proven, and what changes next?', 'Value scorecard and next decision.', 'agente-outcomes'],
-];
+import { AGENTE_ICONS, AGENTE_LINK, AGENTE_PATH, AGENTE_STEPS } from '../server/src/planner/agente-method.js';
 
-export function renderPlannerAgenteIcons() {
-  const glyphs = steps.map(([, , symbol, colour, , , , , id]) =>
-    `<span class="pl-agente-icon pl-agente-${colour}" data-agente-step="${id}" aria-hidden="true">${icon(symbol)}</span>`,
+function icon(name) {
+  const elements = AGENTE_ICONS[name].map(([tag, attrs]) =>
+    `<${tag} ${Object.entries(attrs).map(([key, value]) => `${key}="${value}"`).join(' ')}/>`,
   );
-  return `<template id="wh-agente-icons">${glyphs.join('')}</template>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${elements.join('')}</svg>`;
+}
+const details = {
+  'agente-goal': ['Decision, baseline, value', 'Define the business decision, the process it affects and the result worth pursuing. Compare options with today’s workflow, including changes elsewhere in the process.', 'Which business outcome justifies the change?', 'Decision brief and success criteria.'],
+  'agente-context': ['Processes, rules, evidence', 'Build shared context from process knowledge, rules, exceptions and deployment evidence. Record sources, owners, validity and gaps so the next decision starts with what is known.', 'What must we know and keep up to date?', 'Process map and reviewed context.'],
+  'agente-tools': ['Tools, connections, permissions', 'Connect useful tools and existing systems. Keep company knowledge portable, choose replaceable models and set access and approval limits for each action.', 'What can act, with which permissions?', 'Tool, connection and access plan.'],
+  'agente-tests': ['Signals, tests, stop conditions', 'Act, observe and revise within agreed limits. Define signals that trigger review, record what changed and stop when progress, evidence or authority runs out.', 'What tells us to review or stop?', 'Test plan with review triggers.'],
+  'agente-coordination': ['People, systems, AI agents', 'Coordinate research, calculations, review and execution. Make clear who proposes, approves, acts, stops and answers for each decision across people, systems and agents.', 'Who owns each decision and action?', 'Responsibilities and handoff map.'],
+  'agente-outcomes': ['Accepted tasks, cost, learning', 'Compare accepted results with the baseline, including supervision and incidents. Decide whether to proceed, change or stop, then review what should update the shared context.', 'What value is proven, and what changes next?', 'Value scorecard and next decision.'],
+};
+const steps = AGENTE_STEPS.map(({ id, letter, title, symbol, colour }) => [letter, title, symbol, colour, ...details[id], id]);
+
+function stepIcon(step, className) {
+  return `<span class="${className} ${className}-${step.colour}" aria-hidden="true">${icon(step.symbol)}</span>`;
+}
+
+export function renderAgenteTemplate() {
+  const items = AGENTE_STEPS.map((step) =>
+    `<li data-agente-step="${step.id}">${stepIcon(step, 'pl-agente-icon')}<span>${step.title}</span></li>`,
+  );
+  return `<template id="wh-agente-icons" data-method-url="${AGENTE_PATH}" data-method-label="${AGENTE_LINK}">${items.join('')}</template>`;
+}
+
+export function renderAgenteOverview(descriptions) {
+  const items = AGENTE_STEPS.map((step) => `<li>${stepIcon(step, 'agente-compact-icon')}<div><b>${step.title}</b>${descriptions ? `<p>${descriptions[step.id]}</p>` : ''}</div></li>`);
+  return `<ol class="agente-compact${descriptions ? ' agente-compact-detail' : ''}" aria-label="The six steps of AGENTE">${items.join('')}</ol><p><a href="${AGENTE_PATH}">${AGENTE_LINK}</a></p>`;
 }
 
 export function renderAgenteFramework() {

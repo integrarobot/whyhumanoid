@@ -1,6 +1,6 @@
-# Flourish robot (model name unconfirmed) by Flourish
+# Flourish 1 by Flourish
 
-[Canonical robot page](https://whyhumanoid.com/humanoids/flourish-flourish-robot-model-name-unconfirmed-129/) · [Method](https://whyhumanoid.com/method/)
+[Canonical robot page](https://whyhumanoid.com/humanoids/flourish-flourish-1-129/) · [Method](https://whyhumanoid.com/method/)
 
 Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
@@ -14,7 +14,7 @@ Price does not prove delivery; confirm warranty, support, runtime and recurring 
 - **Weight (kg)**: 19.96
 - **Payload or carry (kg)**: 1.5
 - **Runtime (hours)**: 12
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2026-09-29 (Flourish 1 first public introduction)
 - **Platform and mobility**: Household robot; configuration unconfirmed
 - **Battery and charging**: 12 h claimed; conditions unpublished
 - **Autonomy and supervision**: AI features: 6 months cloud included, then optional USD 50/month or own GPU
@@ -39,7 +39,7 @@ Price does not prove delivery; confirm warranty, support, runtime and recurring 
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
-- **Model identity**: First-batch offer; announced specifications
+- **Model identity**: Flourish 1; name confirmed in manufacturer announcement dated 2026-09-29; technical specifications not re-audited.
 - <https://flourish-robots.com/>
 
 ## Per-attribute verification

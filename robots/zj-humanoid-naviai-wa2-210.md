@@ -16,7 +16,7 @@ Locomotion type not confirmed in text capture; Navigator 2 not verified
 - **Runtime (hours)**: 6 (charge ~2 h)
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2026 (New NAVIAI WA2 announced in the manufacturer hardware-system launch)
 - **Platform and mobility**: Humanoid with 8-DoF humanlike arms; 20° slope
 - **Degrees of freedom and grippers**: 8 per arm
 - **Sensors and compute**: Not verified

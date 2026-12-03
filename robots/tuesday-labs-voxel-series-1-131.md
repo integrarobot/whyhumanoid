@@ -10,7 +10,7 @@ Website describes company as venture-backed; investor names and amount not ident
 
 ## Specifications
 
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2026-10-20 (Voxel public introduction by the Tuesday Labs founder)
 - **Platform and mobility**: Home-tidying robot; mechanical specifications pending
 
 ## Market
