@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed; initial deployments targeted for early 2027 (YC company page)
+- **Unveiled**: 2026-10-28 (Darwin-0 public robot demonstration and introduction)
 - **Platform and mobility**: Not stated by the company. Its GitHub organisation says "Humanoid Robots"; the website image shows two arms on a stand at a server rack. Humanoid form and mobility are not established.
 - **Degrees of freedom and grippers**: Not disclosed
 - **Sensors and compute**: Not disclosed

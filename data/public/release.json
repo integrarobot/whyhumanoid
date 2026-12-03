@@ -1,10 +1,10 @@
 {
  "version": 1,
- "release_id": "541e2ddd4b31b256b5d56aeb72e0bc95eedb451df0c4eacc4dbbbbf19eb0b1d9",
+ "release_id": "e4d5fa34447ec9a976fe0321aa3943eff6c573f1627dc57adaa754fcbf061eaa",
  "input_hashes": {
-  "review": "0d41e37476eb814b240e26fbf8e1bcd2a746487e8dd614efd78f8a27a1a28273",
+  "review": "bc3a8a14bf85adb38dac042a551970d7e8554ee51610c77f4a4dd6f570a1f97e",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
-  "humanoids": "5b5b9c41835a8928e61eb282ac7c9268ab2283b77780273954ab41a8aa84dd13",
+  "humanoids": "66c7b2bafa933f73a7b38d29882ced38048627c7fa983e29548c5c56cc77fb61",
   "deployments": "22ea3b65bdeb8e66d82300f7e8d0cd7912a8b2f50dfcd8aa5327142b3e35ffa7",
   "hardware": "185743247438a610375cfcb46f5055579db23bc38e7934f2f75386d9d9471cd2",
   "integrators": "847d8d38a668afd397f9985080ad7cfb00d758f7aaf05034e54cec727d9c9241",
@@ -43,8 +43,8 @@
   }
  },
  "introductions": {
-  "dated": 218,
-  "undated": 34,
+  "dated": 224,
+  "undated": 28,
   "total": 252,
   "by_year": {
    "2004": 1,
@@ -67,9 +67,9 @@
    "2021": 4,
    "2022": 5,
    "2023": 10,
-   "2024": 44,
-   "2025": 69,
-   "2026": 77
+   "2024": 46,
+   "2025": 71,
+   "2026": 79
   }
  }
 }

@@ -13,7 +13,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 10
 - **Walking speed (km/h)**: 4.68 (wheeled maximum)
 - **Running speed (km/h)**: Not applicable (wheels)
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2026-09-24 (Introducing Feather original maker launch video)
 - **Platform and mobility**: Wheeled; Holonomic base; lift travel 600 mm
 - **Degrees of freedom and grippers**: Interchangeable end effectors and computing; claimed reach 1 m
 - **Battery and charging**: Two swappable batteries; up to 10 h claimed
