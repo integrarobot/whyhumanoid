@@ -414,3 +414,38 @@ Never part of this stream:
 - workbook or Sheets schema changes;
 - subscription, payments or the catalogue;
 - synthetic or sample records in `editorial/`. A test fails if fixture text reaches the store or the pages.
+
+## Daily editions on News (3 December 2026)
+
+The latest real Why Humanoid? Daily edition replaces the pilot at the top of `/news/`.
+Every published edition keeps `/news/daily/YYYY-MM-DD/`; its stories keep their own News
+permalinks, reviewed company histories, source order and search coverage. The latest
+Daily group is omitted from the root archive so it is shown once. Publishing the next
+edition makes the previous group's stories appear below `News archive`. Year archives
+include all published stories. The existing Blog, historical News and source dates remain.
+
+The sole public editorial source is `editorial/daily/YYYY-MM-DD.json`, an allowlisted
+projection of the frozen reviewed English edition. Never copy a provider ledger, campaign
+ID, audience, private intake ID, credential, recipient list or unsubscribe merge URL into
+Git or the public page. This folder is excluded from static publication like the other
+editorial sources. The old illustrative fixture remains as history, never a real edition.
+
+After `status` has established a real `sent` receipt, run in a current isolated checkout:
+
+```
+node tools/publish-daily-web.mjs --edition-dir /private/editions/YYYY-MM-DD --receipt /private/status.json --dry-run
+node tools/publish-daily-web.mjs --edition-dir /private/editions/YYYY-MM-DD --receipt /private/status.json
+node tools/news-companies.mjs incremental
+node tools/news-companies.mjs candidates --out /private/candidates.json
+```
+
+The publisher checks all frozen file hashes and the exact content digest against the
+receipt. Scheduled, ambiguous or mismatched editions are refused. Exact replay is a no-op;
+an existing publication cannot be replaced. Review company associations for every new
+story and use `news-companies.mjs apply --from /private/decisions.json --reviewer NAME`.
+Unmatched names stay explicit. Build with `build-site.mjs` and `build-pages.mjs`, run
+editorial, Daily web, company, CSP and public-data checks, then PR, green CI, merge and
+verify Pages, root placement, full text, source links, archive and stable edition URL.
+This publishes editorial HTML only: no Worker, D1 or catalogue import and no second email.
+The existing 14:15 Daily status task performs this publication after confirming sent,
+and resumes unverified prior editions without resending or overwriting them.
