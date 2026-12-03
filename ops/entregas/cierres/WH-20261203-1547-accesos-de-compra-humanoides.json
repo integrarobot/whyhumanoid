@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261203-1547-accesos-de-compra-humanoides",
+  "tarea": "Hacer visible el acceso de compra o presupuesto en las fichas de AgiBot",
+  "origen": "Javier señaló en Codex que no veía el botón tras la incorporación de Bipedal.",
+  "fecha": "2026-12-03T15:47:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Acceso debajo del nombre en las 17 fichas de humanoides con ofertas verificadas y en la vista rápida del catálogo.",
+    "AgiBot A2, A3 y X2 presentan Where to buy. A3 Ultra y G2 presentan Request a quote.",
+    "Cada acceso lleva a la sección de ofertas de la ficha exacta."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Cambio publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/505"
+    },
+    {
+      "etiqueta": "Ejemplo de compra",
+      "url": "https://whyhumanoid.com/humanoids/agibot-x2-x2-neo-x2-ultra-145/"
+    },
+    {
+      "etiqueta": "Ejemplo de presupuesto",
+      "url": "https://whyhumanoid.com/humanoids/agibot-g2-146/"
+    }
+  ],
+  "despliegue": [
+    "PR 505 fusionada en 094b3913974138bdafca24a313f00c3b5fdb416a. CI 47128422464 y Pages 47130164251 correctas."
+  ],
+  "verificaciones": [
+    "18 pruebas comerciales y verificación del catálogo completas con la portada actualizada.",
+    "20 recorridos en Chrome de producción sobre las cinco fichas de AgiBot y su vista rápida, a 390 y 1440 px. Accesos visibles y enlaces comprobados, incluida ausencia de acceso en X1.",
+    "Las 11 referencias activas de Bipedal se comprobaron en las cinco fichas. El acceso abre la sección de ofertas con los destinos verificados del modelo."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Entrega disponible.",
+  "corrige": "WH-20261203-1451-catalogo-bipedal"
+}
