@@ -6024,6 +6024,13 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_robotnik.eu": {
+      "slugs": [
+        "robotnik"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -9661,6 +9668,9 @@
     ],
     "OR-M-DOBOT-ATOM-D": [
       "dobot-atom-d"
+    ],
+    "OR-M-ROBOTNIK-RB-VOGUI-PLUS": [
+      "robotnik-rb-vogui-plus"
     ]
   },
   "other_robot_pages": [
@@ -9832,6 +9842,7 @@
     "/other-robots/models/unitree-r1-a7-d/",
     "/other-robots/models/unitree-r1-a7/",
     "/other-robots/models/robotis-ai-worker-ffw-sg2/",
-    "/other-robots/models/dobot-atom-d/"
+    "/other-robots/models/dobot-atom-d/",
+    "/other-robots/models/robotnik-rb-vogui-plus/"
   ]
 }

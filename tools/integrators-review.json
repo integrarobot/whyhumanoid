@@ -38,6 +38,12 @@
       "explanation": "Requested specialist exception: provider-reported simulated tests. No humanoid validation, no completed humanoid integration and no safety or unlearning guarantee."
     },
     {
+      "id": "mobile_manipulation_specialist",
+      "status": "exception",
+      "label": "Mobile manipulation specialist",
+      "explanation": "Task-level alternative with manufacturer product and research-project evidence. Not counted as a humanoid-specific integrator and not evidence of a turnkey crop-harvesting solution."
+    },
+    {
       "id": "unconfirmed",
       "status": "unconfirmed",
       "label": "Humanoid scope unconfirmed",
@@ -288,6 +294,14 @@
     "int_motion1": {
       "group": "provider_project",
       "basis": "Provider-reported customer-site pilot and training"
+    },
+    "int_robotnik": {
+      "group": "mobile_manipulation_specialist",
+      "basis": "Manufacturer platform offering and agricultural R&D project objectives"
+    },
+    "int_pal_robotics": {
+      "group": "offering",
+      "basis": "Manufacturer offering and partner-documented research-platform delivery"
     }
   },
   "project_types": {
@@ -475,6 +489,18 @@
       "excerpt": "AGIBOT G2 documented by Motion at deSter",
       "lab": "Agibot",
       "robot": "G2"
+    },
+    {
+      "lab": "PAL",
+      "robot": "TIAGo Pro",
+      "provider": "int_pal_robotics",
+      "field": "humanoid_platforms",
+      "excerpt": "TIAGo Pro"
+    },
+    {
+      "lab": "Unitree",
+      "robot": "G1",
+      "platform": "unitree-g1"
     }
   ],
   "software_links": [
