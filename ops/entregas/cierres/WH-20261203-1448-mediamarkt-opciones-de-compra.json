@@ -1,0 +1,54 @@
+{
+  "id": "WH-20261203-1448-mediamarkt-opciones-de-compra",
+  "tarea": "Revisar la categoría de Robótica de MediaMarkt España y publicar opciones de compra en las fichas coincidentes de Why Humanoid?",
+  "origen": "Javier, encargo del 2026-12-03",
+  "fecha": "2026-12-03T14:48:55+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Seis enlaces directos publicados en tres fichas, con vendedor, variante y fecha de revisión. Unitree G1 Base y AGIBOT A3 tienen un enlace cada uno. Unitree Go2 tiene dos Air y dos Pro.",
+    "Seis nuevas filas en la pestaña Robot Commercial Links del maestro. El exportador exige una ficha canónica, disponibilidad para pedido y URL directa del producto.",
+    "Se documentaron las dos páginas de la categoría, 18 referencias en la captura directa, vendedores, precios observados y los 12 productos sin ficha correspondiente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Unitree G1 Base",
+      "url": "https://whyhumanoid.com/humanoids/unitree-g1-138/#where-to-buy"
+    },
+    {
+      "etiqueta": "AGIBOT A3",
+      "url": "https://whyhumanoid.com/humanoids/agibot-a3-144/#where-to-buy"
+    },
+    {
+      "etiqueta": "Unitree Go2 Air y Pro",
+      "url": "https://whyhumanoid.com/other-robots/models/unitree-go2/#where-to-buy"
+    },
+    {
+      "etiqueta": "Categoría MediaMarkt España",
+      "url": "https://www.mediamarkt.es/es/category/rob%C3%B3tica-10864.html"
+    },
+    {
+      "etiqueta": "Cambio de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/499"
+    },
+    {
+      "etiqueta": "Pruebas del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47117681163"
+    },
+    {
+      "etiqueta": "Despliegue público",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47119233839"
+    }
+  ],
+  "despliegue": [
+    "GitHub Pages correcto para la fusión 034a8a4a5998146f4b354d1ca00252c72c020552 tras aprobar las pruebas del cambio. La instantánea pública coincide byte a byte con la exportación de las filas verificadas."
+  ],
+  "verificaciones": [
+    "Relectura nativa de seis filas nuevas y seis anteriores. Las 96 celdas del lote nuevo coinciden con el plan.",
+    "Los seis enlaces directos de MediaMarkt devolvieron HTTP 200. Se comprobó el GTIN del A3 con Bipedal, y se comprobó que A3 Ultra y Go2-W carecen de las ofertas de estos modelos.",
+    "Producción comprobada a 320, 390 y 1440 píxeles. Los seis enlaces son legibles y utilizables, también a 320 píxeles con JavaScript desactivado."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para este encargo."
+}
