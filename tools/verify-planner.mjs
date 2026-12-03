@@ -442,8 +442,9 @@ try {
       await page.waitForFunction(() => /Aster Components/.test(document.querySelector('#pl-dlg-ex .pl-ex-c')?.textContent || ''));
       check(await page.evaluate(() => document.activeElement?.id === 'pl-dlg-ex-sector' && /Aster Components/.test(document.querySelector('#pl-ex .pl-ex-c').textContent)), 'choosing Manufacturing in the task editor shows Aster Components there and behind it');
       const exBefore = await page.textContent('dialog.pl-dlg[open] .pl-ex');
+      const acceptedTaskSaved = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname === `/v1/planner/cases/${A.caseId}/items/${task.id}` && response.request().postDataJSON()?.data?.accepted_result === 'Accepted result edited with the example in view');
       await page.fill('dialog.pl-dlg [name="accepted_result"]', 'Accepted result edited with the example in view');
-      await page.waitForFunction(() => /saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
+      check((await acceptedTaskSaved).status() === 200, 'the detailed task edit receives a successful save response');
       check((await page.textContent('dialog.pl-dlg[open] .pl-ex')) === exBefore, 'editing does not change the example');
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
