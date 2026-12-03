@@ -6085,6 +6085,194 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "mfr_ai2_robotics": {
+      "slugs": [
+        "ai2-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_bedrock_robotics": {
+      "slugs": [
+        "bedrock-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_nepstar": {
+      "slugs": [
+        "nepstar"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_nepstar"
+      ]
+    },
+    "org_champion": {
+      "slugs": [
+        "champion"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_champion"
+      ]
+    },
+    "org_chimelong": {
+      "slugs": [
+        "chimelong"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_chimelong"
+      ]
+    },
+    "org_delivery_lab": {
+      "slugs": [
+        "delivery-lab"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_delivery_lab"
+      ]
+    },
+    "mfr_dexterity": {
+      "slugs": [
+        "dexterity"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_fedex": {
+      "slugs": [
+        "fedex"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_fedex"
+      ]
+    },
+    "org_hd_hyundai_samho": {
+      "slugs": [
+        "hd-hyundai-samho"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hd_hyundai_samho"
+      ]
+    },
+    "org_hitachi": {
+      "slugs": [
+        "hitachi"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hitachi"
+      ]
+    },
+    "org_hkc": {
+      "slugs": [
+        "hkc"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hkc"
+      ]
+    },
+    "org_meituan": {
+      "slugs": [
+        "meituan"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_meituan"
+      ]
+    },
+    "org_meta": {
+      "slugs": [
+        "meta"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_meta"
+      ]
+    },
+    "mfr_midea": {
+      "slugs": [
+        "midea"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_midea"
+      ]
+    },
+    "org_midea": {
+      "slugs": [
+        "org-midea"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_midea"
+      ]
+    },
+    "org_nepes": {
+      "slugs": [
+        "nepes"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_nepes"
+      ]
+    },
+    "mfr_nomagic": {
+      "slugs": [
+        "nomagic"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_sundt": {
+      "slugs": [
+        "sundt"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sundt"
+      ]
+    },
+    "org_sungwoo_hitech": {
+      "slugs": [
+        "sungwoo-hitech"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sungwoo_hitech"
+      ]
+    },
+    "mfr_watney_robotics": {
+      "slugs": [
+        "watney-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_zachry": {
+      "slugs": [
+        "zachry"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_zachry"
+      ]
+    },
+    "org_zalando": {
+      "slugs": [
+        "zalando"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_zalando"
+      ]
     }
   },
   "other_robots": {
@@ -8279,6 +8467,66 @@
     ],
     "dep_sunday_memo_founding_family_beta_2026": [
       "sunday-memo-founding-family-beta-2026"
+    ],
+    "dep_dexterity_fedex_hagerstown": [
+      "dexterity-fedex-hagerstown"
+    ],
+    "dep_nomagic_zalando_lahr": [
+      "nomagic-zalando-lahr"
+    ],
+    "dep_nomagic_zalando_moenchengladbach": [
+      "nomagic-zalando-moenchengladbach"
+    ],
+    "dep_nomagic_zalando_verona": [
+      "nomagic-zalando-verona"
+    ],
+    "dep_nomagic_zalando_europe_rollout": [
+      "nomagic-zalando-europe-rollout"
+    ],
+    "dep_midea_jingzhou_2025": [
+      "midea-jingzhou-2025"
+    ],
+    "dep_midea_wuxi_2025": [
+      "midea-wuxi-2025"
+    ],
+    "dep_agibot_chimelong_spaceship_2026": [
+      "agibot-chimelong-spaceship-2026"
+    ],
+    "dep_ubtech_hitachi_elevator_2026": [
+      "ubtech-hitachi-elevator-2026"
+    ],
+    "dep_robros_nepes_sandbox_2026": [
+      "robros-nepes-sandbox-2026"
+    ],
+    "dep_robros_sungwoo_hitech_sandbox_2026": [
+      "robros-sungwoo-hitech-sandbox-2026"
+    ],
+    "dep_robros_hd_hyundai_samho_sandbox_2026": [
+      "robros-hd-hyundai-samho-sandbox-2026"
+    ],
+    "dep_robros_delivery_lab_sandbox_2026": [
+      "robros-delivery-lab-sandbox-2026"
+    ],
+    "dep_ai2_hkc_three_year_agreement_2025": [
+      "ai2-hkc-three-year-agreement-2025"
+    ],
+    "dep_bedrock_sundt_2026": [
+      "bedrock-sundt-2026"
+    ],
+    "dep_bedrock_champion_2026": [
+      "bedrock-champion-2026"
+    ],
+    "dep_bedrock_zachry_2026": [
+      "bedrock-zachry-2026"
+    ],
+    "dep_watney_meta_altoona_2025": [
+      "watney-meta-altoona-2025"
+    ],
+    "dep_galbot_meituan_ciftis_2024": [
+      "galbot-meituan-ciftis-2024"
+    ],
+    "dep_galbot_nepstar_danling_2026": [
+      "galbot-nepstar-danling-2026"
     ]
   },
   "software": [
