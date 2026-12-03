@@ -4,6 +4,7 @@
 // gives no access. Cancelled-at-period-end keeps access until that date.
 
 import { SUBSCRIPTION } from './access/matrix.js';
+import { communityState } from './community/access.js';
 import { isInternalEmail } from './access/internal.js';
 
 // The one subscription product (server/src/access/matrix.js): it unlocks complete Deployments and Components.
@@ -37,7 +38,8 @@ export async function accessOf(db, config, account, now) {
   const entitlement = await getEntitlement(db, account.accountId);
   if (isInternalEmail(config, account.email)) return { active: true, source: 'internal', entitlement };
   const active = hasAccess(entitlement, now);
-  return { active, source: active ? 'subscription' : 'none', entitlement };
+  const community = await communityState(db, config, account, now);
+  return { active: active || community.active, source: active ? 'subscription' : community.active ? 'community' : 'none', entitlement, community };
 }
 
 // The same decision from an account id alone (the address is read from the account).
@@ -60,7 +62,9 @@ export function describeAccess(access, now) {
   if (access?.source === 'internal') {
     return { active: true, status: 'internal', source: 'internal', ...(access.entitlement ? { subscription: describeSubscription(access.entitlement, now) } : {}) };
   }
-  return describeSubscription(access?.entitlement ?? null, now);
+  if (access?.source === 'community') return { active: true, status: 'community', source: 'community', activated_at: access.community.activated_at, current_period_end: access.community.expires_at, auto_renews: false, ...(access.entitlement ? { subscription: describeSubscription(access.entitlement, now) } : {}) };
+  const subscription = describeSubscription(access?.entitlement ?? null, now);
+  return access?.community?.activated_at ? { ...subscription, community: access.community } : subscription;
 }
 function describeSubscription(entitlement, now) {
   if (!entitlement) return { active: false, status: 'none', source: 'none' };
