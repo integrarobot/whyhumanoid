@@ -44,6 +44,8 @@ jobs:
         run: node --test tools/test-entregas.mjs && node tools/entregas.mjs --check --base "$BASE"
       - name: Workbook write plans follow the contract and hold no private value in clear (ops/weekly-update/plans)
         run: node --no-warnings --test tools/test-workbook-plan.mjs && node tools/workbook-plan.mjs check
+      - name: Isolated Planner schema preview is TEST-only and never imports workbook data
+        run: node --no-warnings --test tools/test-planner-preview-workflow.mjs
       - name: Preview export is current
         run: node tools/export-humanoids.mjs --check
       - name: Page is the verified build of the preview, with parity
@@ -112,5 +114,10 @@ jobs:
       - name: API tests
         working-directory: server
         run: npm ci && npm test
+      - name: Chromium for the physical Planner browser check
+        working-directory: tools
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
+        run: node tools/verify-planner-physics.mjs --extended
       - name: Agent access with the real clients over HTTP (CLI process, official MCP client; subscriber, visitor, revoked key)
         run: node --no-warnings --test tools/test-agents.mjs
