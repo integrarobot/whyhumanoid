@@ -64,8 +64,9 @@ export async function attachHostFile(db,config,account,caseId,body,now,fetchFile
     for(let i=0;i<n;i++){const seq=start+i;args.push(seq,bytes.slice(seq*INTAKE_LIMITS.chunkBytes,(seq+1)*INTAKE_LIMITS.chunkBytes));}
     args.push(media.media_id,media.media_id);
     statements.push(db.prepare(`WITH c(seq,data) AS (VALUES ${Array.from({length:n},()=> '(?,?)').join(',')}) INSERT OR IGNORE INTO planner_media_chunks(media_id,seq,data) SELECT ?,c.seq,c.data FROM c WHERE EXISTS(SELECT 1 FROM planner_media WHERE id=? AND status='uploading')`).bind(...args));
+    // D1 expands BLOB bindings into number arrays. Never retain all of a large video's expanded writes.
+    if(statements.length===2||start+32>=chunks){await db.batch(statements);statements.length=0;}
   }
-  await db.batch(statements);
-  statements.length=0;bytes=null;
+  bytes=null;
   return {...result({...metadata,id:media.media_id}),...await finishMedia(db,config,account,caseId,{media_id:media.media_id,revision},now)};
 }
