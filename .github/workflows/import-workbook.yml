@@ -16,13 +16,13 @@ on:
         default: all
         required: true
       operation:
-        description: 'import = the workbook import chosen by scope (default, unchanged); schema-0007 = only create the missing deployment history tables of migration 0007; schema-0010 = only create the missing Deployment Planner tables, indexes, triggers and report_requests columns of migration 0010; schema-0011 = only create the missing planning assistant usage tables and index of migration 0011 (all three: hardcoded statements, no workbook read; scope must stay all, no ids; dry_run reports existed or planned and writes nothing)'
+        description: 'import = the workbook import chosen by scope (default, unchanged); schema-0007 = only create the missing deployment history tables of migration 0007; schema-0010 = only create the missing Deployment Planner tables, indexes, triggers and report_requests columns of migration 0010; schema-0011 = only create the missing planning assistant usage tables and index of migration 0011 ; schema-0012 = only create the private operation evidence table and index of migration 0012 (all four: hardcoded statements, no workbook read; scope must stay all, no ids; dry_run reports existed or planned and writes nothing)'
         type: choice
-        options: [import, schema-0007, schema-0010, schema-0011]
+        options: [import, schema-0007, schema-0010, schema-0011, schema-0012]
         default: import
         required: true
       dry_run:
-        description: 'Scoped import only: compare and estimate D1 rows written, write nothing. With schema-0007, schema-0010 or schema-0011: report which objects exist or would be created, write nothing'
+        description: 'Scoped import only: compare and estimate D1 rows written, write nothing. With schema-0007, schema-0010, schema-0011 or schema-0012: report which objects exist or would be created, write nothing'
         type: boolean
         default: false
       component_ids:
@@ -73,7 +73,7 @@ jobs:
           # refuses any import input. Without OPERATION (or with import) the import below runs exactly as before.
           case "${OPERATION:-import}" in
             import) ;;
-            schema-0007|schema-0010|schema-0011)
+            schema-0007|schema-0010|schema-0011|schema-0012)
               if [ "$SCOPE" != all ] || [ -n "$COMPONENT_IDS" ] || [ -n "$BENCHMARK_IDS" ]; then
                 echo "$OPERATION takes only dry_run (scope all, no component_ids or benchmark_ids); nothing was run"; exit 1
               fi
@@ -176,6 +176,7 @@ jobs:
             schema-0007) schema_route=deployment-history ;;
             schema-0010) schema_route=deployment-planner ;;
             schema-0011) schema_route=planner-assistant ;;
+            schema-0012) schema_route=planner-vision ;;
             *) schema_route= ;;
           esac
           if [ -n "$schema_route" ]; then
