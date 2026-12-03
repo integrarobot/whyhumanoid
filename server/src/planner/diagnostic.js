@@ -65,7 +65,7 @@ async function openRequest(db, accountId) {
 
 export async function diagnosticView(db, account, caseId) {
   const row = await findCase(db, caseId, account.accountId);
-  const request = await db.prepare('SELECT * FROM report_requests WHERE case_id = ? ORDER BY created_at DESC LIMIT 1').bind(caseId).first();
+  const request = await db.prepare('SELECT * FROM report_requests WHERE case_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1').bind(caseId).first();
   const derived = await deriveAnswers(db, row, { acknowledgement: true });
   const open = await openRequest(db, account.accountId);
   return {
