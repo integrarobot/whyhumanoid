@@ -8,19 +8,23 @@
 //   - certainly not processed (401/403/429/4xx, refused before sending): released, no tokens charged;
 //   - uncertain (timeout, network failure, 5xx, unreadable body): charged the full reserved amount, never twice.
 // "Requests" count provider calls; a released call still counts as a request, so failures cannot be retried endlessly.
+// The reservation is an upper bound of the call's tokens (estimateTokens), so settling at the reported usage never takes
+// a counter past the ceiling the reservation was checked against. Reported usage is recorded as reported, never clipped.
 
 import { newId } from '../../crypto.js';
 
 export const ASSISTANT_DEFAULTS = Object.freeze({
   model: 'gpt-6.2-sol',
-  maxOutputTokens: 1200,
+  reasoningEffort: 'low',
+  // max_output_tokens covers reasoning and the visible answer together, so it leaves room for both.
+  maxOutputTokens: 4000,
   timeoutMs: 40_000,
   deadlineMs: 90_000,
   maxToolRounds: 3,
   accountDailyRequests: 40,
-  accountDailyTokens: 200_000,
+  accountDailyTokens: 400_000,
   serviceDailyRequests: 400,
-  serviceDailyTokens: 2_000_000,
+  serviceDailyTokens: 4_000_000,
   accountConcurrent: 2,
 });
 
@@ -36,7 +40,8 @@ export function assistantConfigFromEnv(env = {}) {
   return {
     enabled: env.PLANNER_ASSISTANT_ENABLED === 'true',
     model: /^[A-Za-z0-9._:-]{1,80}$/.test(model) ? model : ASSISTANT_DEFAULTS.model,
-    maxOutputTokens: int('PLANNER_ASSISTANT_MAX_OUTPUT_TOKENS', ASSISTANT_DEFAULTS.maxOutputTokens, 200, 8000),
+    reasoningEffort: REASONING_EFFORTS.includes(env.PLANNER_ASSISTANT_REASONING_EFFORT) ? env.PLANNER_ASSISTANT_REASONING_EFFORT : ASSISTANT_DEFAULTS.reasoningEffort,
+    maxOutputTokens: int('PLANNER_ASSISTANT_MAX_OUTPUT_TOKENS', ASSISTANT_DEFAULTS.maxOutputTokens, 1000, 16000),
     timeoutMs: int('PLANNER_ASSISTANT_TIMEOUT_MS', ASSISTANT_DEFAULTS.timeoutMs, 5_000, 120_000),
     deadlineMs: ASSISTANT_DEFAULTS.deadlineMs,
     maxToolRounds: int('PLANNER_ASSISTANT_MAX_TOOL_ROUNDS', ASSISTANT_DEFAULTS.maxToolRounds, 0, 5),
@@ -51,8 +56,20 @@ export const assistantSettings = (config) => ({ ...ASSISTANT_DEFAULTS, enabled: 
 
 export const dayOf = (now) => Math.floor(now / 86400);
 const accountScope = (accountId) => `acct:${accountId}`;
-// A conservative token estimate for a request body: one token per three bytes of JSON, plus the output ceiling.
-export const estimateTokens = (body, maxOutputTokens) => Math.ceil(new TextEncoder().encode(JSON.stringify(body)).byteLength / 3) + maxOutputTokens;
+export const REASONING_EFFORTS = Object.freeze(['low', 'medium', 'high']);
+// A conservative upper bound of the tokens one call can use, reserved before the call. A model token always stands for
+// at least one byte of text, so the input never has more tokens than the UTF-8 bytes of the whole request as sent
+// (instructions, tool definitions, the answer schema and every input item, replayed reasoning included: the request's
+// JSON is larger than the text it carries). Fixed framing per input item and per tool, plus a request overhead, cover the
+// tokens the provider adds around them; max_output_tokens caps reasoning and answer together. This bounds the token
+// budget; it is not a guaranteed monetary ceiling (prices are the provider's).
+export const FRAMING = Object.freeze({ request: 512, perItem: 32, perTool: 64 });
+export function estimateTokens(body, maxOutputTokens) {
+  const bytes = new TextEncoder().encode(JSON.stringify(body)).byteLength;
+  const items = Array.isArray(body?.input) ? body.input.length : 1;
+  const tools = Array.isArray(body?.tools) ? body.tools.length : 0;
+  return bytes + FRAMING.request + FRAMING.perItem * items + FRAMING.perTool * tools + maxOutputTokens;
+}
 
 // Reserves one provider call. Returns { ok: true, id, reserved } or { ok: false, reason: 'account' | 'service' | 'busy' }.
 export async function reserveCall(db, { accountId, caseId, tokens, now, settings }) {

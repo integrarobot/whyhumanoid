@@ -11,7 +11,7 @@
 import { HttpError } from '../../http.js';
 import { FREE_KINDS, KINDS, validateItem } from '../model.js';
 import { caseView } from '../service.js';
-import { ProviderError } from './provider.js';
+import { MAX_REQUEST_BYTES, ProviderError } from './provider.js';
 import { estimateTokens, reserveCall, settleCall } from './budget.js';
 import { TOOL_DEFS, TOOL_NAMES, createRegistry, runTool } from './tools.js';
 import { SECTIONS, caseContext, checkDraft, checkHistory, checkRecord } from './context.js';
@@ -30,6 +30,7 @@ export const DISCLOSURE = 'Your question, the relevant information of this case 
 // Fields a draft may never carry: prices and their basis come only from the user's own quotes; progress only from the team.
 const BLOCKED = { option: new Set(['quote_amount', 'quote_currency', 'quote_scope', 'quote_basis', 'quote_date']), pilot: new Set(['progress']), requirement: new Set(['provenance']) };
 const ASSUMPTION_BASES = new Set(['user_assumption', 'illustrative', 'unknown']);
+const REPLAYED = new Set(['reasoning', 'message', 'function_call']);
 const URL_RE = /\bhttps?:\/\/[^\s<>"')\]]+/gi;
 
 export const ANSWER_SCHEMA = Object.freeze({
@@ -234,9 +235,15 @@ export async function askAssistant(deps, { account, row, body, now }) {
       tool_choice: last ? 'none' : 'auto',
       parallel_tool_calls: true,
       max_output_tokens: settings.maxOutputTokens,
+      reasoning: { effort: settings.reasoningEffort },
+      // Stateless: nothing is stored at the provider, so the encrypted reasoning comes back with each response and is
+      // returned with the tool outputs on the next call of the loop, as the Responses API requires for reasoning models.
       store: false,
+      include: ['reasoning.encrypted_content'],
       text: { format: { type: 'json_schema', name: 'planning_assistant_answer', strict: true, schema: ANSWER_SCHEMA } },
     };
+    // A request over the adapter's size limit is refused here, before any reservation or paid call.
+    if (new TextEncoder().encode(JSON.stringify(request)).byteLength > MAX_REQUEST_BYTES) throw new AssistantError(413, 'assistant_context_too_large', { retryable: false });
     const estimate = estimateTokens(request, settings.maxOutputTokens);
     const held = await reserveCall(db, { accountId: account.accountId, caseId: row.id, tokens: estimate, now, settings });
     if (!held.ok) {
@@ -257,20 +264,24 @@ export async function askAssistant(deps, { account, row, body, now }) {
     }
     const reported = Number(resp?.usage?.total_tokens);
     const charged = Number.isFinite(reported) && reported >= 0 ? reported : held.reserved;
+    // Real usage is always recorded as reported, never clipped; above the bound would mean the bound is wrong.
+    if (charged > held.reserved) log?.warn?.('planner assistant usage above its reserved bound', `${charged} > ${held.reserved}`);
     await settleCall(db, held.id, { charged, outcome: String(resp?.status ?? 'unknown'), now });
     tokens += charged;
     if (resp?.status !== 'completed') throw new AssistantError(502, resp?.status === 'incomplete' ? 'assistant_incomplete' : 'assistant_failed', { reason: 'provider_status', retryable: true });
     const toolCalls = (resp.output ?? []).filter((o) => o?.type === 'function_call');
+    if (toolCalls.some((c) => typeof c.call_id !== 'string' || !c.call_id || typeof c.name !== 'string')) throw new AssistantError(502, 'assistant_invalid_output', { retryable: true });
     if (toolCalls.length && !last) {
-      for (const c of toolCalls.slice(0, 4)) {
+      // The response's own output items go back unchanged, with their ids and in their order (reasoning with its
+      // encrypted content, assistant messages, the function calls with their original arguments), then one output per
+      // call. Only these item types are replayed; anything else the provider adds is not sent back.
+      for (const item of resp.output) if (REPLAYED.has(item?.type)) input.push(JSON.parse(JSON.stringify(item)));
+      for (const [i, c] of toolCalls.entries()) {
         const name = TOOL_NAMES.has(c.name) ? c.name : null;
-        const output = name ? await runTool(name, typeof c.arguments === 'string' ? c.arguments.slice(0, 2000) : '{}', { db, scope, fetchPublic: deps.fetchPublic, siteOrigin: deps.siteOrigin, appUrl: deps.appUrl, registry }) : JSON.stringify({ error: 'unknown_tool' });
-        input.push({ type: 'function_call', call_id: String(c.call_id).slice(0, 100), name: String(c.name).slice(0, 64), arguments: typeof c.arguments === 'string' ? c.arguments.slice(0, 2000) : '{}' });
-        input.push({ type: 'function_call_output', call_id: String(c.call_id).slice(0, 100), output });
-      }
-      for (const c of toolCalls.slice(4)) {
-        input.push({ type: 'function_call', call_id: String(c.call_id).slice(0, 100), name: String(c.name).slice(0, 64), arguments: '{}' });
-        input.push({ type: 'function_call_output', call_id: String(c.call_id).slice(0, 100), output: JSON.stringify({ error: 'too_many_calls_in_one_round' }) });
+        const output = i >= 4 ? JSON.stringify({ error: 'too_many_calls_in_one_round' })
+          : name ? await runTool(name, typeof c.arguments === 'string' ? c.arguments.slice(0, 2000) : '{}', { db, scope, fetchPublic: deps.fetchPublic, siteOrigin: deps.siteOrigin, appUrl: deps.appUrl, registry })
+          : JSON.stringify({ error: 'unknown_tool' });
+        input.push({ type: 'function_call_output', call_id: c.call_id, output });
       }
       continue;
     }

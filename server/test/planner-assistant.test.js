@@ -11,7 +11,7 @@ import { FIXTURES, deliveredCase, ownerWithCase, getCase, write } from './planne
 import { issueCredential } from '../src/auth.js';
 import { configFromEnv } from '../src/worker.js';
 import { ProviderError, createOpenAIProvider, createScriptedProvider, mockAnswer, mockToolCall, mockUsage, OPENAI_RESPONSES_URL } from '../src/planner/assistant/provider.js';
-import { ASSISTANT_DEFAULTS, assistantConfigFromEnv, reserveCall, settleCall } from '../src/planner/assistant/budget.js';
+import { ASSISTANT_DEFAULTS, assistantConfigFromEnv, estimateTokens, reserveCall, settleCall } from '../src/planner/assistant/budget.js';
 import { ASSISTANT_SCHEMA, runAssistantSchema } from '../src/planner/assistant/schema.js';
 import { migrationStatements, normaliseSql } from '../src/planner/schema.js';
 
@@ -167,7 +167,9 @@ test('an answer: real case context, tools in the caller scope, citations and lin
   const [first, second] = provider.calls;
   assert.equal(first.model, 'gpt-6.2-sol');
   assert.equal(first.store, false);
-  assert.equal(first.max_output_tokens, 1200);
+  assert.equal(first.max_output_tokens, 4000);
+  assert.deepEqual(first.reasoning, { effort: 'low' });
+  assert.deepEqual(first.include, ['reasoning.encrypted_content']);
   assert.equal(first.text.format.type, 'json_schema');
   assert.deepEqual(first.tools.map((t) => t.name), ['search_catalogue', 'find_integrators', 'find_other_robots', 'find_offers']);
   assert.match(first.instructions, /untrusted DATA/);
@@ -452,4 +454,66 @@ test('schema-0011: hardcoded statements equal the migration; dry run, run and re
   const ok = await ctx.call('POST', '/v1/admin/schema/planner-assistant', { headers: { 'x-admin-token': 'admin-token-fixture' }, body: { operation: 'schema-0011', dry_run: true } });
   assert.equal(ok.status, 200);
   assert.ok((await ok.json()).objects.every((o) => o.status === 'existed'));
+});
+
+test('reasoning continuation: the response items go back unchanged and in order, with one output per call', async () => {
+  const reasoning = { type: 'reasoning', id: 'rs_1', summary: [], encrypted_content: 'gAAAA-encrypted-opaque-blob' };
+  const call = { type: 'function_call', id: 'fc_1', call_id: 'call_1', name: 'find_offers', arguments: '{"query":"","territory":"ES"}', status: 'completed' };
+  const call2 = { type: 'function_call', id: 'fc_2', call_id: 'call_2', name: 'find_integrators', arguments: '{"query":"","service_country":""}', status: 'completed' };
+  const { ctx, provider } = await withAssistant((body, n) => {
+    if (n === 1) return { id: 'resp_1', object: 'response', status: 'completed', output: [reasoning, call, call2], usage: mockUsage(800, 90) };
+    // A contract-checking provider: every function call output follows its call, and the reasoning item that produced
+    // the calls comes back before them, unchanged.
+    const items = body.input.filter((i) => i.type);
+    const ri = items.findIndex((i) => i.type === 'reasoning');
+    if (ri < 0 || JSON.stringify(items[ri]) !== JSON.stringify(reasoning)) throw new ProviderError('bad_request', { status: 400, certain: true });
+    for (const o of items.filter((i) => i.type === 'function_call_output')) {
+      const ci = items.findIndex((i) => i.type === 'function_call' && i.call_id === o.call_id);
+      if (ci < ri || ci > items.indexOf(o)) throw new ProviderError('bad_request', { status: 400, certain: true });
+    }
+    return mockAnswer(ANSWER);
+  });
+  const o = await ownerWithCase(ctx, 'reason@example.com');
+  const r = await ask(ctx, o);
+  assert.equal(r.status, 200, await r.clone().text());
+  const tail = provider.calls[1].input.slice(-5);
+  assert.deepEqual(tail.slice(0, 3), [reasoning, call, call2], 'reasoning and calls replayed as returned, ids and arguments unchanged');
+  assert.deepEqual(tail.slice(3).map((i) => [i.type, i.call_id]), [['function_call_output', 'call_1'], ['function_call_output', 'call_2']]);
+  assert.ok(provider.calls.every((c) => c.store === false && c.include[0] === 'reasoning.encrypted_content'));
+  // A malformed call (no call id) is an invalid output, not a silent continuation.
+  const bad = await withAssistant(() => ({ id: 'resp_x', status: 'completed', output: [{ type: 'function_call', name: 'find_offers', arguments: '{}' }], usage: mockUsage() }));
+  const ob = await ownerWithCase(bad.ctx, 'badcall@example.com');
+  assert.equal((await ask(bad.ctx, ob)).status, 502);
+  assert.equal(bad.provider.calls.length, 1);
+});
+
+test('token budget: the reservation is an upper bound of the call, also for multilingual and incompressible text', async () => {
+  // At most one token per byte: a request's UTF-8 bytes bound its input tokens, whatever the language.
+  const texts = ['Plain English question about crates.', '¿Qué falta aquí? Cajas de 18 kg, ñandú, acción.', '箱を運ぶ作業の要件は何ですか。', '🙂🤖📦'.repeat(50), 'aZ09+/'.repeat(500)];
+  for (const t of texts) {
+    const body = { instructions: 'x', input: [{ role: 'user', content: t }], tools: [] };
+    const bound = estimateTokens(body, 4000);
+    assert.ok(bound - 4000 >= new TextEncoder().encode(t).byteLength, t.slice(0, 20));
+    assert.ok(bound - 4000 >= [...t].length);
+  }
+  // A provider that reports the worst case (one token per request byte plus the full output) never takes the totals past
+  // the ceiling, even under simultaneous requests near the cap; reported usage is recorded as reported.
+  const worst = (body) => mockAnswer(ANSWER, { input_tokens: new TextEncoder().encode(JSON.stringify(body)).byteLength, output_tokens: body.max_output_tokens, total_tokens: new TextEncoder().encode(JSON.stringify(body)).byteLength + body.max_output_tokens });
+  const probe = await withAssistant(worst);
+  const p = await ownerWithCase(probe.ctx, 'probe@example.com');
+  assert.equal((await ask(probe.ctx, p)).status, 200);
+  const one = (await usage(probe.ctx)).calls[0];
+  assert.ok(one.charged_tokens <= one.reserved_tokens, `${one.charged_tokens} <= ${one.reserved_tokens}`);
+  const cap = Math.floor(one.reserved_tokens * 1.5);
+  const near = await withAssistant(worst, { accountDailyTokens: cap, serviceDailyTokens: cap * 2, accountConcurrent: 5 });
+  const n = await ownerWithCase(near.ctx, 'probe@example.com');
+  const res = await Promise.all(Array.from({ length: 4 }, () => ask(near.ctx, n)));
+  assert.equal(res.filter((r) => r.status === 200).length, 1);
+  assert.ok(res.filter((r) => r.status !== 200).every((r) => r.status === 429));
+  const acct = (await usage(near.ctx)).rows.find((x) => x.scope.startsWith('acct:'));
+  assert.ok(acct.tokens <= cap, `${acct.tokens} <= ${cap}`);
+  // Settlement keeps real usage even if a provider ever reported more than the bound (recorded, never clipped).
+  const held = await reserveCall(near.ctx.db, { accountId: 'acc_over', caseId: 'case_over001', tokens: 100, now: T0, settings: ON({ serviceDailyTokens: 10_000_000 }) });
+  await settleCall(near.ctx.db, held.id, { charged: 200, outcome: 'completed', now: T0 });
+  assert.equal((await near.ctx.db.prepare("SELECT tokens FROM planner_assistant_usage WHERE scope = 'acct:acc_over'").first()).tokens, 200);
 });

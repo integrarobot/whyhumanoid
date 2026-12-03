@@ -10,7 +10,7 @@ import { CONTEXT_FIELDS } from '../service.js';
 
 export const SECTIONS = Object.freeze(['overview', 'context', 'tasks', 'requirements', 'diagnostic', 'plan', 'options', 'pilot', 'history', 'export']);
 const SECTION_KINDS = { overview: [], context: [], tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'], history: [], export: [] };
-export const MAX_CONTEXT_CHARS = 40_000;
+export const MAX_CONTEXT_CHARS = 24_000;
 const cut = (v, n) => { const s = typeof v === 'string' ? v : JSON.stringify(v); return s.length > n ? `${s.slice(0, n - 1)}…` : s; };
 const CONTEXT_LABELS = Object.fromEntries(CONTEXT_FIELDS.flatMap((f) => (f.extra ? [[f.id, f.label], [f.extra.id, f.extra.label]] : [[f.id, f.label]])));
 const contextOptionLabel = (id, v) => {

@@ -17,9 +17,11 @@
 #                          when PLANNER_ASSISTANT_ENABLED = "true" is also set; either absent: the assistant answers
 #                          unavailable and makes no provider call. Needs migration 0011 (schema-0011) first. Optional
 #                          non-secret variables, each bounded (defaults in server/src/planner/assistant/budget.js):
-#                          PLANNER_ASSISTANT_MODEL (gpt-6.2-sol), _MAX_OUTPUT_TOKENS (1200), _TIMEOUT_MS (40000),
-#                          _MAX_TOOL_ROUNDS (3), _ACCOUNT_DAILY_REQUESTS (40), _ACCOUNT_DAILY_TOKENS (200000),
-#                          _SERVICE_DAILY_REQUESTS (400), _SERVICE_DAILY_TOKENS (2000000), _ACCOUNT_CONCURRENT (2).
+#                          PLANNER_ASSISTANT_MODEL (gpt-6.2-sol), _REASONING_EFFORT (low; low|medium|high),
+#                          _MAX_OUTPUT_TOKENS (4000), _TIMEOUT_MS (40000), _MAX_TOOL_ROUNDS (3),
+#                          _ACCOUNT_DAILY_REQUESTS (40), _ACCOUNT_DAILY_TOKENS (400000), _SERVICE_DAILY_REQUESTS (400),
+#                          _SERVICE_DAILY_TOKENS (4000000), _ACCOUNT_CONCURRENT (2). Token ceilings bound tokens (each
+#                          call reserves an upper bound first); they are not a guaranteed monetary ceiling.
 # Public visit totals, optional. Set WEB_ANALYTICS_ACCOUNT_ID and WEB_ANALYTICS_SITE_TAG on the Worker for its
 # existing Cloudflare Web Analytics site. Set WEB_ANALYTICS_READ_TOKEN as a secret with Account Analytics Read.
 # GET /v1/site-visits returns only the previous 30 complete UTC days' aggregate, cached for one hour per location.
