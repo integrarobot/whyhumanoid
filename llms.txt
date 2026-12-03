@@ -31,6 +31,7 @@ Public access needs no account or key. The free catalogue is available in full. 
 
 ## Additional public collections
 
+- [Manufacturing capacity and production](https://whyhumanoid.com/companies/#manufacturing-coverage): Source-linked claims by manufacturer, facility and model: stated capacity, reported production and shipments, cadence and targets kept separate. Public HTTP /v1/atlases/manufacturing and MCP get_atlas with name manufacturing return the same dated claims, original units, qualifiers and limitations.
 - [Structured Other Robots atlas](https://whyhumanoid.com/data/other-robots/atlas.json): Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.
 - [Commercial offers](https://whyhumanoid.com/offers/): Purchase, rental, RaaS and robot-delivered service offers as their sources state them: charges, who owns, operates and maintains, territory basis, sources and gaps. Free; not quotations or recommendations. HTTP /v1/offers and MCP find_offers, get_offer, compare_offers, offer_changes.
 - [Companies](https://whyhumanoid.com/companies/): Public company profiles with links to robots and deployment evidence.
