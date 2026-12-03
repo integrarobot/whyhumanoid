@@ -196,6 +196,23 @@ test('every robot page: one routes section near Market, safe links, explicit emp
   assert.match(new JSDOM(file(`${pages.robots[String(unidentified.id)].slice(1)}index.html`)).window.document.getElementById('routes').textContent, /Company website[\s\S]*not a route to this robot/);
 });
 
+test('AgiBot dossiers surface only reviewed purchase and quote shortcuts next to the title', () => {
+  const expected = new Map([[143, 'Where to buy'], [144, 'Where to buy'], [145, 'Where to buy'], [146, 'Request a quote'], [217, 'Request a quote'], [4, null]]);
+  for (const [id, label] of expected) {
+    const path = pages.robots[id];
+    const { window } = new JSDOM(file(`${path.slice(1)}index.html`));
+    const heading = window.document.querySelector('h1');
+    const link = window.document.querySelector('a.purchase-shortcut');
+    assert.equal(link?.textContent.trim().replace(/ ↓$/, '') ?? null, label, path);
+    if (label) {
+      assert.equal(heading.nextElementSibling?.querySelector('a'), link, path);
+      assert.equal(link.getAttribute('href'), '#where-to-buy', path);
+      assert.ok(window.document.querySelector('#where-to-buy a[href^="https://"]'), path);
+    }
+    window.close();
+  }
+});
+
 test('rendering escapes text and never invents an action', () => {
   const evil = { ...NEO, Robot: '<img src=x onerror=alert(1)>', 'Price / availability': '<b>free</b>' };
   const m = robotRoutes({ id: 1, displayName: '<i>NEO</i>', lab: '1X', record: evil, maker: { name: '<1X>', path: null }, makerCompany: null, checked: '2026-10-29', uncertain: false }, inputsWith(buildLinksSnapshot([], { exportedAt: '2026-12-01T00:00:00.000Z', present: false })), ctx);
