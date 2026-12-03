@@ -12,18 +12,27 @@ import { editorialPages, editorialUrls } from './editorial-view.mjs';
 
 const root = new URL('../', import.meta.url);
 const real = () => readDailyWeb(root)[0];
-function packet(date = '2026-12-04') {
+function packet(date = '2026-12-04', transform = () => {}) {
   const e = structuredClone(real().edition);
   e.date = date; e.edition_id = `wh-daily-${date}`; e.review.reviewed_at = `${date}T10:00:00Z`;
   e.lead.id = 'news_' + '1'.repeat(20); e.lead.intake_id = e.lead.id;
   e.stories = [e.stories[0]]; e.stories[0].id = 'news_' + '2'.repeat(20); e.stories[0].intake_id = e.stories[0].id;
+  transform(e);
   const r = renderEdition(e);
   const frozen = { 'edition.json': r.json, 'email.html': r.html, 'email.txt': r.text };
-  const manifest = { date, edition_id: e.edition_id, digest: r.digest, broadcast_name: 'synthetic-only', files: Object.fromEntries(Object.entries(frozen).map(([name, text]) => [name, { bytes: Buffer.byteLength(text), sha256: createHash('sha256').update(text).digest('hex') }])) };
+  const manifest = { format: 'wh-daily-frozen', version: 1, date, edition_id: e.edition_id, digest: r.digest, broadcast_name: 'synthetic-only', files: Object.fromEntries(Object.entries(frozen).map(([name, text]) => [name, { bytes: Buffer.byteLength(text), sha256: createHash('sha256').update(text).digest('hex') }])) };
   const receipt = { ok: true, command: 'status', stage: 'sent', frozen_integrity: 'ok', date, digest: r.digest, broadcast_name: manifest.broadcast_name, broadcast_id: 'synthetic-only', provider: { status: 'sent', sent_at: `${date}T13:00:00Z` } };
   return { e, frozen, manifest, receipt };
 }
 const publish = (p) => publicationRecord(p.e, p.manifest, p.receipt, p.frozen);
+
+test('public order follows the sent email topic order even when private input interleaves topics', () => {
+  const p = packet('2026-12-04', (e) => {
+    const industry = { ...e.stories[0], topic: 'industry', title: 'Synthetic industry update', id: 'news_' + '3'.repeat(20), intake_id: 'news_' + '3'.repeat(20) };
+    e.stories.unshift(industry);
+  });
+  assert.deepEqual(publish(p).edition.stories.map(s => s.topic), ['research', 'industry']);
+});
 
 test('only the exact frozen and sent edition can be projected; private intake and campaign fields are excluded', () => {
   const p = packet(); const r = publish(p);

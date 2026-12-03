@@ -5,12 +5,13 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assertEdition } from './daily-edition-model.mjs';
+import { assertEdition, TOPICS } from './daily-edition-model.mjs';
 import { contentDigest } from './daily-edition-render.mjs';
 import { dailyWebProblems } from './daily-web-model.mjs';
 
 export function publicationRecord(edition, manifest, receipt, frozen) {
   assertEdition(edition);
+  assert.equal(manifest.format, 'wh-daily-frozen'); assert.equal(manifest.version, 1);
   assert.equal(receipt.ok, true); assert.equal(receipt.command, 'status'); assert.equal(receipt.stage, 'sent'); assert.equal(receipt.frozen_integrity, 'ok');
   assert.equal(receipt.provider?.status, 'sent'); assert.ok(receipt.provider.sent_at);
   assert.equal(receipt.date, edition.date); assert.equal(manifest.date, edition.date); assert.equal(manifest.edition_id, edition.edition_id);
@@ -26,7 +27,7 @@ export function publicationRecord(edition, manifest, receipt, frozen) {
   const e = { format: edition.format, version: edition.version, date: edition.date, edition_id: edition.edition_id,
     subject: edition.subject, preheader: edition.preheader, review: edition.review,
     ...(edition.intro ? { intro: edition.intro } : {}), ...(edition.glance ? { glance: edition.glance } : {}),
-    lead: project(edition.lead, 0), stories: edition.stories.map((s, i) => project(s, i + 1)) };
+    lead: project(edition.lead, 0), stories: TOPICS.flatMap(([topic]) => edition.stories.filter((s) => s.topic === topic)).map((s, i) => project(s, i + 1)) };
   const record = { version: 1, source_digest: manifest.digest, edition: e };
   assert.deepEqual(dailyWebProblems(record), []);
   return record;
