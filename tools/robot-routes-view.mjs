@@ -14,7 +14,8 @@ export function renderPurchaseOptions(listings) {
     const seller = esc(marketplaceName(listing.target_url));
     const product = esc(listing.source_locator);
     const quote = listing.action === 'request_quote';
-    const label = quote ? `Request a quote from ${seller} for ${product}` : `Buy ${product} on ${seller}`;
+    const reserve = listing.action === 'reserve';
+    const label = quote ? `Request a quote from ${seller} for ${product}` : reserve ? `Reserve ${product} with ${seller}` : `Buy ${product} on ${seller}`;
     const price = observedPrice(listing.observed_price);
     const checked = `<time datetime="${esc(listing.reviewed_at)}">${fmt(listing.reviewed_at)}</time>`;
     const observation = price

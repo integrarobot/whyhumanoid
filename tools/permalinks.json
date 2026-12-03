@@ -668,6 +668,111 @@
     ],
     "221": [
       "pudu-flashbot-arm-221"
+    ],
+    "222": [
+      "aimoga-mornine-m1-222"
+    ],
+    "223": [
+      "astribot-t1-223"
+    ],
+    "224": [
+      "casbot-casbot-mini-224"
+    ],
+    "225": [
+      "faraday-future-master-225"
+    ],
+    "226": [
+      "faraday-future-master-mini-226"
+    ],
+    "227": [
+      "fourier-gr-3-227"
+    ],
+    "228": [
+      "fourier-grw-228"
+    ],
+    "229": [
+      "noetix-n2-229"
+    ],
+    "230": [
+      "noetix-bumi-230"
+    ],
+    "231": [
+      "noetix-e1-231"
+    ],
+    "232": [
+      "noetix-w1-hobbs-232"
+    ],
+    "233": [
+      "paxini-tech-tora-double-one-233"
+    ],
+    "234": [
+      "primebot-q1-234"
+    ],
+    "235": [
+      "primebot-t1-235"
+    ],
+    "236": [
+      "robotera-l7-236"
+    ],
+    "237": [
+      "robotera-m7-237"
+    ],
+    "238": [
+      "robotera-q5-238"
+    ],
+    "239": [
+      "ubtech-panda-239"
+    ],
+    "240": [
+      "ubtech-uworld-u1-pro-240"
+    ],
+    "241": [
+      "ubtech-uworld-u1-ultra-241"
+    ],
+    "242": [
+      "ubtech-walker-c-242"
+    ],
+    "243": [
+      "ubtech-walker-c1-243"
+    ],
+    "244": [
+      "ubtech-walker-tienkung-244"
+    ],
+    "245": [
+      "ubtech-cruzr-s2-245"
+    ],
+    "246": [
+      "unitree-h1-2-246"
+    ],
+    "247": [
+      "unitree-h2-plus-247"
+    ],
+    "248": [
+      "unix-panther-248"
+    ],
+    "249": [
+      "ubtech-yanshee-249"
+    ],
+    "250": [
+      "maxtronics-nao6-250"
+    ],
+    "251": [
+      "robotis-ai-worker-ffw-bg2-251"
+    ],
+    "252": [
+      "unitree-g1-252"
+    ],
+    "253": [
+      "robotis-darwin-mini-253"
+    ],
+    "254": [
+      "dobot-atom-w-254"
+    ],
+    "255": [
+      "dobot-lumo-l1-255"
+    ],
+    "256": [
+      "ubtech-cruzr-y1-256"
     ]
   },
   "companies": {
@@ -763,7 +868,8 @@
         "astribot"
       ],
       "robots": [
-        10
+        10,
+        223
       ],
       "organization_ids": []
     },
@@ -892,7 +998,9 @@
         "dobot"
       ],
       "robots": [
-        24
+        24,
+        254,
+        255
       ],
       "organization_ids": []
     },
@@ -967,7 +1075,9 @@
       ],
       "robots": [
         32,
-        218
+        218,
+        227,
+        228
       ],
       "organization_ids": []
     },
@@ -1217,7 +1327,11 @@
         "noetix"
       ],
       "robots": [
-        59
+        59,
+        229,
+        230,
+        231,
+        232
       ],
       "organization_ids": []
     },
@@ -1376,7 +1490,10 @@
         "robotera"
       ],
       "robots": [
-        76
+        76,
+        236,
+        237,
+        238
       ],
       "organization_ids": []
     },
@@ -1394,7 +1511,9 @@
         "robotis"
       ],
       "robots": [
-        78
+        78,
+        251,
+        253
       ],
       "organization_ids": []
     },
@@ -1516,7 +1635,16 @@
         91,
         142,
         219,
-        220
+        220,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        249,
+        256
       ],
       "organization_ids": []
     },
@@ -1538,7 +1666,10 @@
         138,
         139,
         140,
-        141
+        141,
+        246,
+        247,
+        252
       ],
       "organization_ids": [
         "org_unitree"
@@ -1549,7 +1680,8 @@
         "unix"
       ],
       "robots": [
-        94
+        94,
+        248
       ],
       "organization_ids": []
     },
@@ -1661,7 +1793,9 @@
         "faraday-future"
       ],
       "robots": [
-        106
+        106,
+        225,
+        226
       ],
       "organization_ids": []
     },
@@ -4349,7 +4483,9 @@
       "slugs": [
         "aimoga"
       ],
-      "robots": [],
+      "robots": [
+        222
+      ],
       "organization_ids": []
     },
     "org_aisin": {
@@ -5030,7 +5166,8 @@
       ],
       "robots": [
         167,
-        168
+        168,
+        224
       ],
       "organization_ids": []
     },
@@ -5851,6 +5988,34 @@
         "mecalux"
       ],
       "robots": [],
+      "organization_ids": []
+    },
+    "mfr_maxtronics": {
+      "slugs": [
+        "maxtronics"
+      ],
+      "robots": [
+        250
+      ],
+      "organization_ids": []
+    },
+    "mfr_paxini_tech": {
+      "slugs": [
+        "paxini-tech"
+      ],
+      "robots": [
+        233
+      ],
+      "organization_ids": []
+    },
+    "mfr_primebot": {
+      "slugs": [
+        "primebot"
+      ],
+      "robots": [
+        234,
+        235
+      ],
       "organization_ids": []
     },
     "mfg_primebot": {
@@ -9454,6 +9619,36 @@
     ],
     "OR-M-PNDBOTICS-ADAM-U": [
       "pndbotics-adam-u"
+    ],
+    "OR-M-UBTECH-UWORLD-U1-LITE": [
+      "ubtech-uworld-u1-lite"
+    ],
+    "OR-M-UNITREE-G1-D": [
+      "unitree-g1-d"
+    ],
+    "OR-M-UNITREE-H2-A": [
+      "unitree-h2-a"
+    ],
+    "OR-M-UNITREE-H2-D": [
+      "unitree-h2-d"
+    ],
+    "OR-M-UNITREE-R1-A5-D": [
+      "unitree-r1-a5-d"
+    ],
+    "OR-M-UNITREE-R1-A5": [
+      "unitree-r1-a5"
+    ],
+    "OR-M-UNITREE-R1-A7-D": [
+      "unitree-r1-a7-d"
+    ],
+    "OR-M-UNITREE-R1-A7": [
+      "unitree-r1-a7"
+    ],
+    "OR-M-ROBOTIS-AI-WORKER-FFW-SG2": [
+      "robotis-ai-worker-ffw-sg2"
+    ],
+    "OR-M-DOBOT-ATOM-D": [
+      "dobot-atom-d"
     ]
   },
   "other_robot_pages": [
@@ -9615,6 +9810,16 @@
     "/other-robots/models/xpeng-robotics-unicorn/",
     "/other-robots/models/limx-tron-1/",
     "/other-robots/models/limx-tron-2/",
-    "/other-robots/models/pndbotics-adam-u/"
+    "/other-robots/models/pndbotics-adam-u/",
+    "/other-robots/models/ubtech-uworld-u1-lite/",
+    "/other-robots/models/unitree-g1-d/",
+    "/other-robots/models/unitree-h2-a/",
+    "/other-robots/models/unitree-h2-d/",
+    "/other-robots/models/unitree-r1-a5-d/",
+    "/other-robots/models/unitree-r1-a5/",
+    "/other-robots/models/unitree-r1-a7-d/",
+    "/other-robots/models/unitree-r1-a7/",
+    "/other-robots/models/robotis-ai-worker-ffw-sg2/",
+    "/other-robots/models/dobot-atom-d/"
   ]
 }

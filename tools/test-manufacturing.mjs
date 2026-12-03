@@ -29,7 +29,7 @@ test('strict optional tab, exact headers, source readback export is lossless',()
  const bad=structuredClone(rows);bad[0][0]='ID';assert.throws(()=>fromWorkbook({'Manufacturing Evidence':bad},snap.exported_at));
 });
 test('company rendering separates production, disclosure and unverified claims; unknown coverage is explicit',()=>{
- const prime={id:'mfg_primebot',path:'/companies/primebot/'};
+ const prime={id:'mfr_primebot',path:'/companies/primebot/'};
  const html=renderManufacturing(prime,snap);
  assert.match(html,/Cumulative production: 10,000 robots/);
  assert.match(html,/Unsubstantiated third-party claim: at least 10,000 robots\/month/);

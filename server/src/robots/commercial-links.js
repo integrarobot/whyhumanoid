@@ -124,6 +124,16 @@ const STOREFRONTS = [
   ['PcComponentes', /^https:\/\/www\.pccomponentes\.com\/perro-robot-inteligente-loona-[a-z0-9-]+$/],
   ['KEYi Robot', /^https:\/\/keyirobot\.com\/es-es\/products\/petbot\?variant=\d+$/],
   ['Robotix Market', /^https:\/\/robotixmarket\.es\/products\/(?:agibot|booster|unitree)-[a-z0-9-]+$/],
+  ['MYBOTSHOP', /^https:\/\/www\.mybotshop\.de\/Unitree-[a-z0-9_-]+$/i],
+  ['Generation Robots', /^https:\/\/www\.generationrobots\.com\/en\/\d{6}-[\p{L}\p{N}%_-]+\.html$/u],
+  ['RobotShop', /^https:\/\/eu\.robotshop\.com\/products\/[a-z0-9-]+$/],
+  ['Robots Europa', /^https:\/\/www\.robotseuropa\.com\/eu-es\/[a-z0-9_-]+\.htm$/i],
+  ['Funduino', /^https:\/\/funduino\.com\/products\/[a-z0-9-]+$/],
+  ['Terra Robotics', /^https:\/\/terra-robotics\.de\/products\/[a-z0-9-]+$/],
+  ['RoboSavvy', /^https:\/\/robosavvy\.co\.uk\/[a-z0-9-]+\.html$/],
+  ['Synergy Tech', /^https:\/\/store\.synergytech\.es\/en\/[a-z0-9-]+\/\d+-[a-z0-9-]+$/],
+  ['RoboStore', /^https:\/\/robostore\.com\/products\/[a-z0-9-]+$/],
+  ['RobotLAB', /^https:\/\/www\.robotlab\.com\/store\/[a-z0-9-]+\/$/],
 ];
 
 export const marketplaceName = (url) => STOREFRONTS.find(([, productPath]) => productPath.test(url))?.[0] ?? null;
@@ -184,8 +194,9 @@ export function commercialProblems(rows, { catalogue, otherModels = new Map(), p
       if (r.provider_id) p(`${at}: a marketplace listing has no Integrators PROVIDER ID`);
       const seller = marketplaceName(r.target_url);
       const canOrder = r.action === 'buy' && r.availability === 'orderable';
-      const canRequestQuote = seller === 'Bipedal' && r.action === 'request_quote' && r.availability === 'sales_enquiry' && ['exact_model', 'model_family'].includes(r.scope);
-      if (!canOrder && !canRequestQuote) p(`${at}: a marketplace listing must support the stated order or quotation action`);
+      const canRequestQuote = seller && seller !== 'MediaMarkt Spain' && r.action === 'request_quote' && r.availability === 'sales_enquiry' && ['exact_model', 'model_family'].includes(r.scope);
+      const canReserve = seller && seller !== 'MediaMarkt Spain' && r.action === 'reserve' && r.availability === 'reservation' && r.scope === 'exact_model';
+      if (!canOrder && !canRequestQuote && !canReserve) p(`${at}: a marketplace listing must support the stated order, reservation or quotation action`);
       if (!seller || r.target_redirect || r.source_url !== r.target_url) p(`${at}: a marketplace listing needs a direct, canonical product URL as both source and target`);
     } else if (r.role) {
       if (!PROVIDER_ID.test(r.provider_id)) p(`${at}: a ${r.role} row needs a PROVIDER ID such as int_example`);
