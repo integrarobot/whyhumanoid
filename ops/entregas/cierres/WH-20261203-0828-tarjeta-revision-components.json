@@ -1,0 +1,57 @@
+{
+  "id": "WH-20261203-0828-tarjeta-revision-components",
+  "tarea": "Distinguir en Components los componentes revisados, parcialmente revisados y pendientes con cifras enlazadas, fecha de corte y fuentes",
+  "origen": "Javier, petición y autorización de publicación del 2026-12-03",
+  "fecha": "2026-12-03T08:28:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex/GPT-6",
+  "cambios": [
+    "Tarjeta de Component reviews en portada y en Components con tres listas que enlazan directamente las fichas públicas.",
+    "Corte del 2 de diciembre de 2026: 58 revisados contra fuentes primarias, 18 revisados parcialmente y un pendiente, BioTac SP, entre 77 componentes físicos.",
+    "Cada ficha enlazada conserva su fuente y su fecha individual de revisión cuando consta. La fuente del registro pendiente está identificada como fuente de la ficha."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Tarjeta de portada",
+      "url": "https://whyhumanoid.com/#component-reviews-h"
+    },
+    {
+      "etiqueta": "Tarjeta en Components",
+      "url": "https://whyhumanoid.com/components/#component-reviews-h"
+    },
+    {
+      "etiqueta": "Revisados",
+      "url": "https://whyhumanoid.com/components/#component-review-checked"
+    },
+    {
+      "etiqueta": "Parcialmente revisados",
+      "url": "https://whyhumanoid.com/components/#component-review-partial"
+    },
+    {
+      "etiqueta": "Pendientes",
+      "url": "https://whyhumanoid.com/components/#component-review-pending"
+    },
+    {
+      "etiqueta": "PR 474",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/474"
+    },
+    {
+      "etiqueta": "CI 1243",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47056674489"
+    },
+    {
+      "etiqueta": "Pages 464",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47057812746"
+    }
+  ],
+  "despliegue": [
+    "Javier autorizó la publicación, CI 1243 pasó en fff052e1f, el PR 474 se fusionó en 06feae0b3 y GitHub Pages 464 completó el despliegue."
+  ],
+  "verificaciones": [
+    "Reconciliados los 77 enlaces a fichas y fuentes y las 76 fechas registradas, sin productos duplicados. Generación reproducible, guardia de datos públicos y CSP correctas.",
+    "En producción, las tres cifras de portada y Components llevan a sus listas exactas, con corte del 2 de diciembre. Probados los recorridos y enlaces a fichas y fuentes en Chrome a 320, 390 y 1440 píxeles y también a 390 sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El proceso habitual de publicación actualiza grupos, recuentos y corte cuando cambia la instantánea pública de Components."
+}
