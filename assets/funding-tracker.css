@@ -13,7 +13,7 @@
 .fund-series h4{margin:2px 0 8px}
 .fund-bars{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .fund-bar{display:grid;grid-template-columns:4.6em minmax(40px,1fr);grid-template-areas:"q track" "v v";gap:2px 8px;align-items:center;padding:5px 6px;min-height:40px;color:var(--bone);text-decoration:none;border:1px solid transparent}
-@media (min-width:520px){.fund-bar{grid-template-columns:4.6em minmax(60px,1fr) auto;grid-template-areas:"q track v"}}
+@media (min-width:520px){.fund-bar{grid-template-columns:4.6em minmax(60px,1fr) 15em;grid-template-areas:"q track v"}}
 .fund-bar:hover,.fund-bar:focus-visible{border-color:var(--amber);outline:none;background:var(--ink-2)}
 .fund-bar[aria-current=true]{border-color:var(--amber);background:var(--ink-3)}
 .fund-bar-q{grid-area:q;font-family:var(--f-mono);font-size:13px;color:var(--bone-2);white-space:nowrap}
@@ -37,7 +37,7 @@
 .fund-date{font-family:var(--f-mono);white-space:nowrap}
 .fund-basis,.fund-mile{font-size:13px}
 .fund-mile{color:var(--bone-2)}
-.fund-amt{font-family:var(--f-mono);font-size:15px;color:var(--bone);white-space:nowrap}
+.fund-amt{font-family:var(--f-mono);font-size:15px;color:var(--bone)}
 .fund-src-text{font-style:italic}
 .fund-not{font-size:13px;color:var(--warn);margin-top:3px}
 .pill.fund-counted{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent);margin-top:4px;white-space:normal}
