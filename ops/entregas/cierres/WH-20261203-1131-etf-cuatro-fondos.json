@@ -1,0 +1,69 @@
+{
+  "id": "WH-20261203-1131-etf-cuatro-fondos",
+  "tarea": "Ampliar ETF Holdings & Overlap de Investment a cuatro fondos (KOID, BOTZ, ROBO y RBOT) con la cartera oficial común del 2026-12-01, conservando intacto el comparador de dos fondos del 2026-12-02",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex, con las cuatro carteras oficiales y la auditoría privada de Codex",
+  "fecha": "2026-12-03T11:31:56+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; auditoría de datos y fuentes, revisión y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "El comparador de /investment/#etf-comparator muestra cuatro fondos con la cartera oficial del 2026-12-01, fecha común de los cuatro: KOID, BOTZ y ROBO, cotizados en EE. UU., y RBOT, iShares Automation & Robotics UCITS ETF en la Bolsa de Londres, clase de acumulación en USD (IE00BYZK4552). Los pesos son los publicados por cada emisor, con su propia precisión (dos decimales en KOID, BOTZ y ROBO, cinco en RBOT), sin renormalizar.",
+    "Instantánea pública data/investment/etf-overlap/2026-12-01.json (esquema 2, SHA-256 9f3e4dbe9342bb33d968731b44953c5945c2008f506f2c57d8defa27f52427a8) y su índice data/investment/etf-overlap/index.json: 426 líneas de cartera, 367 de renta variable (KOID 50, BOTZ 80, ROBO 79, RBOT 158), 270 valores distintos clasificados (113 fuentes reutilizadas y 157 nuevas), seis parejas con 136 filas compartidas y 28 fichas de empresa. El warrant de RBOT CA21037X1345, con peso cero, se clasifica aparte y queda fuera del cálculo.",
+    "Solapamiento por suma de mínimos, sin renormalizar, con su número de valores compartidos: KOID/BOTZ 17 y 21,52000 %; KOID/ROBO 16 y 19,80000 %; KOID/RBOT 11 y 7,53859 %; BOTZ/ROBO 28 y 28,80000 %; BOTZ/RBOT 25 y 17,57023 %; ROBO/RBOT 39 y 26,04863 %.",
+    "Cada valor clasificado muestra junto a su cita principal su categoría y los fondos que lo tienen («Held by …»), incluidos los que están en un solo fondo, sin pesos y sin publicar los archivos completos de los emisores. SoftBank Group (solo en ROBO) figura en Humanoids por la plataforma Pepper, con fuente de SoftBank Robotics; en Humanoids, ROBO suma 10,83 % y RBOT 2,30 %.",
+    "Identidad: coincidencia exacta por ISIN o, si falta, por FIGI de clase de acción; las filas sin ISIN solo se admiten si son exclusivas de un fondo, la clasificación usa el FIGI como respaldo y un conflicto de ISIN o FIGI hace fallar la construcción. El generador (tools/etf-overlap-build.mjs, esquema en tools/etf-overlap-schema2.mjs) reproduce exactamente las seis líneas de control o se niega a escribir; las pruebas usan datos sintéticos.",
+    "El comparador anterior de KOID y BOTZ del 2026-12-02 pasa a /investment/etf-overlap/2026-12-02/ tal como se publicó, con su JSON data/investment/etf-overlap.json idéntico byte a byte (SHA-256 2a32b6a6a3d8352c09996d80fe0a7a6e42c3af273a348d32a02242b623de94ab; 17 coincidencias y 21,40 %), y nunca se combina con el nuevo.",
+    "Solo publicación estática en GitHub Pages: sin Worker, D1, importación ni libro maestro. La auditoría privada y los archivos completos de los emisores quedan fuera de Git."
+  ],
+  "urls": [
+    {
+      "etiqueta": "ETF Holdings & Overlap, cuatro fondos",
+      "url": "https://whyhumanoid.com/investment/#etf-comparator"
+    },
+    {
+      "etiqueta": "Archivo de dos fondos del 2026-12-02",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/2026-12-02/"
+    },
+    {
+      "etiqueta": "PR494",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/494"
+    },
+    {
+      "etiqueta": "CI requerida 47084755064",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47084755064"
+    },
+    {
+      "etiqueta": "Pages 47086376254",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47086376254"
+    },
+    {
+      "etiqueta": "KOID, posiciones oficiales del 2026-12-01",
+      "url": "https://kraneshares.com/csv/12_01_2026_koid_holdings.csv"
+    },
+    {
+      "etiqueta": "BOTZ, posiciones oficiales del 2026-12-01",
+      "url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261201.csv"
+    },
+    {
+      "etiqueta": "ROBO, página del emisor con su cartera",
+      "url": "https://www.roboglobaletfs.com/robo"
+    },
+    {
+      "etiqueta": "RBOT, página del fondo en iShares",
+      "url": "https://www.ishares.com/uk/individual/en/products/284219/fund"
+    }
+  ],
+  "despliegue": [
+    "PR494 head revisado dc443cf11df6f037961cabd966e29ec8d3634b71 (fusión normal de main 7e9e507f), CI requerida 47084755064 correcta (test y dependency-audit); marcada lista y fusionada con merge normal fijado a ese head; commit de fusión e6cfef426fd92d05413c581f6dd762eab0b04f2a. Pages 47086376254 correcto sobre esa fusión. Solo GitHub Pages: sin despliegue de Worker, migración ni importación."
+  ],
+  "verificaciones": [
+    "Auditoría privada de Codex (fuera de Git): archivo de entrada revisado con SHA-256 840a4b881f9c9d14337efba3ff213a320f2d6a80e8b186733ca9c9f7f8909738, que solo cambia la categoría de SoftBank respecto al original add24f25…860b. Comprobación independiente de Claude: 748 registros, 13 cierres de trozo, recuentos por fondo iguales a los publicados, 270 clases para 270 valores (59 por FIGI, todos exclusivos de un fondo), 0 conflictos de identidad, 28 perfiles y las seis líneas de control reproducidas.",
+    "Pruebas en el head: test-etf-overlap 21/21 (22/22 con la reconstrucción opcional desde la auditoría privada), test-etf-overlap-build 8/8, etf-overlap --check y etf-overlap-build --check sobre la instantánea real y sobre los datos sintéticos, los pasos de ci.yml, build-pages --check, build-site --check, check-public y check-csp sin problemas; verify-etf-overlap 484/484 con datos reales y 484/484 con datos sintéticos a 320, 390 y 1280 px, con y sin JavaScript.",
+    "Revisión independiente de Codex del head exacto: la construcción del repositorio reproduce la instantánea y el índice; revisión en Python de 367 posiciones, 270 claves de categoría, cita y fondos, seis parejas con 136 filas, totales por categoría, hashes de las carteras y 28 perfiles; Chromium 36/36 a 320, 390 y 1440 px, con y sin JavaScript, y las 28 secciones de empresa con sus 112 pesos y enlaces a carteras fechadas.",
+    "Producción (Codex, 2026-12-03, terminada a las 11:30 Europe/Madrid): whyhumanoid.com sirve la instantánea (SHA-256 9f3e4dbe9342bb33d968731b44953c5945c2008f506f2c57d8defa27f52427a8), el JSON histórico (SHA-256 2a32b6a6a3d8352c09996d80fe0a7a6e42c3af273a348d32a02242b623de94ab), la sección del comparador (SHA-256 7d7112262bb7cc6b65fadfa36350e2a71524f8a7d66588aa4e1a90a7fb551ed7), el archivo y la CSS idénticos al head aprobado; Chromium 36/36 a 320, 390 y 1440 px, con y sin JavaScript, con las 270 citas y sus fondos exactos, las 136 filas y todas las asignaciones por fondo; comprobación DOM aparte de las 28 fichas de empresa en vivo con sus 112 pesos y enlaces a carteras fechadas."
+  ],
+  "pendientes": [
+    "Ninguno."
+  ],
+  "siguiente_accion": "Renovar la instantánea solo con nuevos archivos oficiales de los cuatro emisores en una misma fecha y una auditoría independiente, como archivo fechado nuevo, sin modificar las instantáneas publicadas del 2026-12-01 ni del 2026-12-02."
+}
