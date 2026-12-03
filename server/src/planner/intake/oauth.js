@@ -68,10 +68,10 @@ export function oauthRoutes({db,config,requireSession}) {
   enabled(config);await budget(db,r,'authorize',n,100);const b={};for(const [k,v]of url.searchParams){if(k in b)bad();b[k]=v;}
   const c=await db.prepare('SELECT * FROM mcp_oauth_clients WHERE id=?').bind(b.client_id||'').first();
   if(!c||!JSON.parse(c.redirects_json).includes(b.redirect_uri))bad('invalid_redirect_uri');
-  const s=scopes(b.scope||SCOPES.join(' '));if(b.response_type!=='code'||b.code_challenge_method!=='S256'||!/^[A-Za-z0-9_-]{43}$/.test(b.code_challenge||'')||!b.state||b.state.length>1000||b.resource!==oauthUrls(config).resource)bad();
+  const s=scopes(b.scope||SCOPES.join(' '));if(b.response_type!=='code'||b.code_challenge_method!=='S256'||!/^[A-Za-z0-9_-]{43}$/.test(b.code_challenge||'')||(b.state||'').length>1000||b.resource!==oauthUrls(config).resource)bad();
   await db.prepare('DELETE FROM mcp_oauth_authorizations WHERE expires_at<?').bind(n-86400).run();
   if((await db.prepare('SELECT COUNT(*) AS n FROM mcp_oauth_authorizations').first()).n>=10000)bad('authorization_capacity',503);
-  const id=newId('moa');await db.prepare('INSERT INTO mcp_oauth_authorizations(id,client_id,redirect_uri,challenge,state,scope,resource,created_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,c.id,b.redirect_uri,b.code_challenge,b.state,s.join(' '),b.resource,n,n+900).run();
+  const id=newId('moa');await db.prepare('INSERT INTO mcp_oauth_authorizations(id,client_id,redirect_uri,challenge,state,scope,resource,created_at,expires_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,c.id,b.redirect_uri,b.code_challenge,b.state||'',s.join(' '),b.resource,n,n+900).run();
   return new Response(null,{status:302,headers:{location:oauthUrls(config).app+'#oauth/'+id,'cache-control':'no-store','referrer-policy':'no-referrer'}});
  }],
  ['GET',path('consent/(moa_[A-Za-z0-9_-]+)'),async(r,n,m)=>{
@@ -81,7 +81,7 @@ export function oauthRoutes({db,config,requireSession}) {
  }],
  ['POST',path('consent/(moa_[A-Za-z0-9_-]+)'),async(r,n,m)=>{
   enabled(config);const account=await requireSession(r,n),a=await pending(db,m[1],n),b=await readJson(r,4000);
-  const target=new URL(a.redirect_uri);target.searchParams.set('state',a.state);target.searchParams.set('iss',oauthUrls(config).issuer);
+  const target=new URL(a.redirect_uri);if(a.state)target.searchParams.set('state',a.state);target.searchParams.set('iss',oauthUrls(config).issuer);
   if(b.allow===false){await db.prepare('UPDATE mcp_oauth_authorizations SET consented_at=? WHERE id=? AND consented_at IS NULL').bind(n,a.id).run();target.searchParams.set('error','access_denied');return privateJson(200,{redirect:target.href});}
   if(b.allow!==true||!Array.isArray(b.scopes))bad();const s=scopes(b.scopes.join(' '));if(s.some(x=>!a.scope.split(' ').includes(x)))bad('invalid_scope');
   let caseId=null;if(s.some(x=>x.startsWith('planner:'))){const row=await findCase(db,b.case_id,account.accountId);if(row.archived_at)bad('case_archived',409);await requirePlanner(db,row,n,config);caseId=row.id;}

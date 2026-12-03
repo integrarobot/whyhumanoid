@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {setup,sendWebhook,subscriptionEvent} from './helpers.js';
 import {ownerWithCase,FIXTURES,getCase} from './planner-fixtures.js';
+import {auth} from '@modelcontextprotocol/sdk/client/auth.js';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 const resource='https://api.test/mcp/planner',prefix='/v1/mcp-oauth';
@@ -60,4 +61,17 @@ test('OAuth refresh rotates credentials, retains quotas and stops on owner revoc
  const g=await fixture();const token=await(await g.exchange((await g.consent()).searchParams.get('code'))).json();g.ctx.config.plannerIntakeEnabled=false;
  assert.equal((await g.ctx.call('POST','/mcp/planner',{token:token.access_token,body:{}})).status,401);
  assert.equal((await g.ctx.call('GET','/.well-known/oauth-authorization-server')).status,503);
+});
+
+test('official MCP SDK discovers OAuth, registers, authorizes with PKCE and refreshes without custom state',async()=>{
+ const ctx=await setup({plannerIntakeEnabled:true,mcpOAuthResource:resource});const o=await ownerWithCase(ctx,'sdk-oauth@example.com',FIXTURES.healthcare);await sendWebhook(ctx,subscriptionEvent({accountId:o.accountId}));
+ let info,tokens,verifier,authorization;
+ const provider={redirectUrl:'https://sdk-client.example.com/callback',clientMetadata:{client_name:'Official SDK fixture',redirect_uris:['https://sdk-client.example.com/callback'],token_endpoint_auth_method:'none',grant_types:['authorization_code','refresh_token'],response_types:['code']},clientInformation:()=>info,saveClientInformation:x=>{info=x;},tokens:()=>tokens,saveTokens:x=>{tokens=x;},codeVerifier:()=>verifier,saveCodeVerifier:x=>{verifier=x;},redirectToAuthorization:x=>{authorization=x;}};
+ const fetchFn=(url,init={})=>ctx.call(init.method||'GET',new URL(url).pathname+new URL(url).search,{body:init.body instanceof URLSearchParams?init.body.toString():init.body,headers:Object.fromEntries(new Headers(init.headers))});
+ assert.equal(await auth(provider,{serverUrl:resource,fetchFn}),'REDIRECT');assert.ok(info.client_id);assert.equal(authorization.searchParams.has('state'),false,'PKCE-only SDK clients need no custom state hook');
+ const begun=await fetchFn(authorization);assert.equal(begun.status,302,await begun.clone().text());const id=begun.headers.get('location').split('#oauth/')[1];
+ const consent=await ctx.call('POST',prefix+'/consent/'+id,{token:o.session,body:{allow:true,case_id:o.caseId,scopes:['planner:read','planner:write','planner:media','planner:request']}});assert.equal(consent.status,200,await consent.clone().text());const code=new URL((await consent.json()).redirect).searchParams.get('code');
+ assert.equal(await auth(provider,{serverUrl:resource,fetchFn,authorizationCode:code}),'AUTHORIZED');assert.ok(tokens.access_token&&tokens.refresh_token);
+ const old=tokens.access_token;assert.equal(await auth(provider,{serverUrl:resource,fetchFn}),'AUTHORIZED');assert.notEqual(tokens.access_token,old);
+ const client=await connected({ctx},tokens.access_token);assert.ok((await client.listTools()).tools.some(t=>t.name==='edit_deployment_plan'));await client.close();
 });
