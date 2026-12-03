@@ -148,6 +148,9 @@ export function checkGenerated(content,evidence) {
   for(const match of JSON.stringify(content).matchAll(/\[(S\d+)\]/g))if(!map.has(match[1]))throw new Error('unknown_citation');
   // No invented financial scenario: automated releases explain missing costs and provide measurement actions instead.
   if(content.economics?.scenario)throw new Error('unapproved_economic_inputs');
+  const byUrl=new Map(evidence.map(source=>[source.url,source]));
+  checked.content.sources=[...new Map(content.sources.map(source=>[source.id,{...source,checked_at:new Date(map.get(source.id).checked_at*1000).toISOString().slice(0,10)}])).values()];
+  checked.content.alternatives=(checked.content.alternatives??[]).map(option=>({...option,...(option.checked_at&&byUrl.has(option.purchase_url)?{checked_at:new Date(byUrl.get(option.purchase_url).checked_at*1000).toISOString().slice(0,10)}:{})}));
   return checked.content;
 }
 async function processJob(ctx,j) {
