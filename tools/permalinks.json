@@ -5822,6 +5822,22 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_hilton_foshan": {
+      "slugs": [
+        "hilton-foshan"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hilton_foshan"
+      ]
+    },
+    "mfr_oakdeer_robotics": {
+      "slugs": [
+        "oakdeer-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -7995,6 +8011,9 @@
     ],
     "dep_agibot_g2_dester_motion1_2026": [
       "agibot-g2-dester-motion1-2026"
+    ],
+    "dep_oakdeer_meishanshi_hilton_foshan": [
+      "oakdeer-meishanshi-hilton-foshan"
     ]
   },
   "software": [
