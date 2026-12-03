@@ -33,7 +33,7 @@
     }
   ],
   "despliegue": [
-    "PR478 head 90aa020d4ff4cc1f426b9ffcb6dfc64bfce78fcd, CI requerida 47063266711 correcta al primer intento; fusión normal fijada al head ebf4ce3bd39a20444a605d98350a0b392cb2786a; Pages 47064820435 correcto. Solo GitHub Pages: sin despliegue de Worker, migración ni importación."
+    "PR478 head 90aa020d4ff4cc1f426b9ffcb6dfc64bfce78fcd, CI requerida 47063266711 correcta al primer intento; commit de fusión ebf4ce3bd39a20444a605d98350a0b392cb2786a; Pages 47064820435 correcto. Solo GitHub Pages: sin despliegue de Worker, migración ni importación."
   ],
   "verificaciones": [
     "Pruebas locales en el head aceptado: test-etf-overlap 13/13 (anchos de barra iguales a pb/10.000 en los dos fondos y regiones accesibles), verify-etf-overlap 321/321 a 320, 390 y 1280 px, regresión de Investment (test-investment 14/14, test-fundamentals 11/11, test-humanoid-exposure 7/7, test-funding-tracker 23/23), test-coherence 10/10, test-seo-metadata 14/14, verify-humanoid-exposure 222/222, verify-funding-tracker 134/134, verify-site, verify-comparator, verify-pages, build-pages --check, build-site --check, check-public y check-csp (0 problemas).",
