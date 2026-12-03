@@ -9,6 +9,7 @@ import {researchBrief,sourceUrls,fetchEvidence} from '../src/reports/evidence.js
 import {readFileSync} from 'node:fs';
 import {releasePdf,releaseRecords} from '../src/planner/release.js';
 import {PDFDocument} from 'pdf-lib';
+import {INTAKE_OUTPUT_SCHEMA,releaseOutputSchema} from '../src/reports/output-schema.js';
 import {deliverOutbox} from '../src/orders/orders.js';
 const service='humanoid-adoption-assessment';
 const full=()=>Object.fromEntries(intakeQuestionnaireFor(service).fields.filter(f=>f.required).map(f=>[f.id,f.kind==='ack'?true:f.kind==='select'?f.options[0][0]:f.kind==='tasks'?['Inspect equipment at a fixed station; human review today.']:f.unknown?'Unknown':'Synthetic private '+f.id]));
@@ -88,3 +89,5 @@ test('public research drops private fields; unsafe destinations are rejected',as
 });
 
 test('historical analyst provenance remains unchanged; automatic releases identify the service',()=>{assert.equal(releaseRecords(content).find(r=>r.key==='decision').data.decided_by,'Why Humanoid? analyst');assert.equal(releaseRecords(content,'rel_synthetic',{automatic:true}).find(r=>r.key==='decision').data.decided_by,'Why Humanoid? automated diagnostic');});
+
+test('all model output objects use strict schemas, including nullable procurement fields',()=>{const schema=releaseOutputSchema();const visit=s=>{if(s.properties){assert.equal(s.additionalProperties,false);assert.deepEqual(s.required,Object.keys(s.properties));Object.values(s.properties).forEach(visit);}if(s.items)visit(s.items);};visit(schema);visit(INTAKE_OUTPUT_SCHEMA);assert.deepEqual(schema.properties.alternatives.items.properties.purchase_url.type,['string','null']);assert.ok(!schema.properties.alternatives.items.properties.task_ref);});

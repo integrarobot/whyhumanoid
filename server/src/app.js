@@ -816,7 +816,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     }],
     ['GET', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})$/, async (request,now,match) => {
       const account=await requireSession(request,now);
-      return privateJson(200,{request:await getRequest(db,match[1],account.accountId),automation:config.reportAutomation?.enabled?await automationView(db,match[1],account.accountId):null});
+      return privateJson(200,{request:await getRequest(db,match[1],account.accountId),automation:config.reportAutomation?.enabled?await automationView(db,match[1],account.accountId,{diagnostics:config.stripeMode==='test'&&config.importEnvironment==='test'}):null});
     }],
     ['POST', /^\/v1\/reports\/requests\/(req_[A-Za-z0-9_-]{6,64})\/accept-scope$/, async (request,now,match) => {
       const account=await requireSession(request,now),body=await readJson(request);

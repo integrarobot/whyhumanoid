@@ -72,7 +72,7 @@ export function plannerRoutes({ db, config, mailer, notify, requireSession, requ
     ['GET', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);
       const view=await diagnosticView(db, account, m[1], config, now);
-      return privateJson(200,{...view,automation:config.reportAutomation?.enabled&&view.request?await automationView(db,view.request.id,account.accountId):null});
+      return privateJson(200,{...view,automation:config.reportAutomation?.enabled&&view.request?await automationView(db,view.request.id,account.accountId,{diagnostics:config.stripeMode==='test'&&config.importEnvironment==='test'}):null});
     }],
     ['POST', new RegExp(`^/v1/planner/cases/${CASE}/diagnostic$`), async (request, now, m) => {
       const account = await requireSession(request, now);
