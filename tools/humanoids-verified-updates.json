@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-12-03T15:40:00Z",
-    "import_run": "workbook export of 2026-12-03T15:40:00Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
+    "snapshot": "2026-12-03T16:03:16.324211+00:00",
+    "import_run": "workbook export of 2026-12-03T16:03:16.324211+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
   },
   "updated": [
     {
@@ -1779,7 +1779,7 @@
     {
       "id": 86,
       "field": "Valuation",
-      "value": "1,682,372,859,960.00"
+      "value": "1,680,515,063,700.00"
     },
     {
       "id": 86,
@@ -6171,7 +6171,7 @@
       "values": {
         "Lab": "Astribot",
         "Robot": "T1",
-        "Web": "https://astribot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -6817,7 +6817,7 @@
       "values": {
         "Lab": "Ubtech",
         "Robot": "UWORLD U1 Pro",
-        "Web": "https://www.ubtrobot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -6855,7 +6855,7 @@
       "values": {
         "Lab": "Ubtech",
         "Robot": "UWORLD U1 Ultra",
-        "Web": "https://www.ubtrobot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -6893,7 +6893,7 @@
       "values": {
         "Lab": "Ubtech",
         "Robot": "Walker C",
-        "Web": "https://www.ubtrobot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -6931,7 +6931,7 @@
       "values": {
         "Lab": "Ubtech",
         "Robot": "Walker C1",
-        "Web": "https://www.ubtrobot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -6969,7 +6969,7 @@
       "values": {
         "Lab": "Ubtech",
         "Robot": "Walker Tienkung",
-        "Web": "https://www.ubtrobot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -7007,7 +7007,7 @@
       "values": {
         "Lab": "Ubtech",
         "Robot": "Cruzr S2",
-        "Web": "https://www.ubtrobot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -7121,7 +7121,7 @@
       "values": {
         "Lab": "UniX",
         "Robot": "Panther",
-        "Web": "https://www.unix-group.ai",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -7159,7 +7159,7 @@
       "values": {
         "Lab": "Ubtech",
         "Robot": "Yanshee",
-        "Web": "https://www.ubtrobot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -7349,7 +7349,7 @@
       "values": {
         "Lab": "Dobot",
         "Robot": "Atom-W",
-        "Web": "https://www.dobot-robots.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -7387,7 +7387,7 @@
       "values": {
         "Lab": "Dobot",
         "Robot": "LUMO L1",
-        "Web": "https://www.dobot-robots.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
@@ -7425,7 +7425,7 @@
       "values": {
         "Lab": "Ubtech",
         "Robot": "Cruzr Y1",
-        "Web": "https://www.ubtrobot.com/",
+        "Web": null,
         "X": null,
         "Linkedin": null,
         "Youtube": null,
