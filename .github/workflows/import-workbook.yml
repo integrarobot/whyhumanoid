@@ -16,7 +16,7 @@ on:
         default: all
         required: true
       operation:
-        description: 'import = the workbook import chosen by scope (default, unchanged); schema-0007 = only create the missing deployment history tables of migration 0007; schema-0010 = only create the missing Deployment Planner tables, indexes, triggers and report_requests columns of migration 0010; schema-0011 = only create the missing planning assistant usage tables and index of migration 0011 ; schema-0012 = only create the private operation evidence table and index of migration 0012 (all four: hardcoded statements, no workbook read; scope must stay all, no ids; dry_run reports existed or planned and writes nothing)'
+        description: 'import = the workbook import chosen by scope (default, unchanged); schema-0007 = only create the missing deployment history tables of migration 0007; schema-0010 = only create the missing Deployment Planner tables, indexes, triggers and report_requests columns of migration 0010; schema-0011 = only create the missing planning assistant usage tables and index of migration 0011 ; schema-0012 = only create the private operation evidence table and index of migration 0012; schema-0014 = only create the private Planner intake and OAuth tables of migration 0014 (all five: hardcoded statements, no workbook read; scope must stay all, no ids; dry_run reports existed or planned and writes nothing)'
         type: choice
         options: [import, schema-0007, schema-0010, schema-0011, schema-0012, schema-0014]
         default: import
