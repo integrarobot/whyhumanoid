@@ -1,5 +1,10 @@
 /* ETF Holdings & Overlap: the pair selector (tools/etf-overlap-view.mjs, assets/etf-selector.js) and the fund directory.
    Two labelled selects side by side from 640 px, stacked below; the result and its tables never overflow at 320 px. */
+/* The main Investment comparator's title (Javier, 3 Dec 2026): a golden yellow (a local tint of the amber palette; --amber
+   reads orange here and stays unchanged elsewhere), in the site serif, 28 to 38 px, title case without label tracking.
+   Only the heading with this class (on /investment/); dated cuts and groups keep the small heading. Clears the sticky
+   header on a jump. */
+.etf h3.etf-title{--etf-title-yellow:#FFD45C;font-family:var(--f-serif);font-weight:400;font-size:clamp(28px,4.2vw,38px);line-height:1.12;letter-spacing:0;text-transform:none;color:var(--etf-title-yellow);margin:30px 0 10px;overflow-wrap:anywhere;scroll-margin-top:100px}
 .etf-sel{margin:8px 0 14px}
 .etf-sel-form{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);background:var(--ink-1)}
 .etf-sel-form[hidden],.etf-sel-nojs[hidden]{display:none}
