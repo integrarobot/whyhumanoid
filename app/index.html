@@ -332,10 +332,12 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
 @media (min-width:761px){.pl-dlg{width:min(1180px,calc(100vw - 48px))}}
 .pl-dlg-split{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .pl-dlg-main{min-width:0}
-.pl-dlg .pl-ex{max-height:40dvh;overflow-y:auto;order:-1}
+.pl-dlg-split{grid-template-areas:"ex" "main"}
+.pl-dlg-main{grid-area:main}
+.pl-dlg .pl-ex{grid-area:ex;position:static;max-height:40dvh;overflow-y:auto}
 @media (min-width:900px){
-  .pl-dlg-split{grid-template-columns:minmax(0,1fr) minmax(260px,340px);column-gap:20px}
-  .pl-dlg .pl-ex{order:0;position:sticky;top:0;align-self:start;max-height:calc(100dvh - 220px)}
+  .pl-dlg-split{grid-template-columns:minmax(0,1fr) minmax(260px,340px);grid-template-areas:"main ex";column-gap:20px}
+  .pl-dlg .pl-ex{position:sticky;top:0;align-self:start;max-height:calc(100dvh - 220px)}
 }
 </style>
 <style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}@media(max-width:400px){.brand .sub{padding-left:42px}}</style>
