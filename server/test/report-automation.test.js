@@ -74,6 +74,7 @@ test('ambiguous upstream failure reserves budget; leases and backoff exclude dup
  const ctx=await setup(),o=await start(ctx),provider=createScriptedProvider(()=>{throw Error('private upstream body');});await Promise.all([process(ctx,provider),process(ctx,provider)]);assert.equal(provider.calls.length,1);
  const j=await ctx.db.prepare('SELECT * FROM report_automation_jobs WHERE request_id=?').bind(o.id).first();assert.equal(j.last_error,'automation_retry');assert.equal(j.calls,1);assert.ok(j.reserved_tokens>0);assert.ok(j.next_attempt_at>T0);
  await process(ctx,provider);assert.equal(provider.calls.length,1);assert.equal((await view(ctx,o)).automation.delayed,true);
+ ctx.setNow(j.next_attempt_at);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));assert.equal((await view(ctx,o)).request.status,'approved');assert.equal((await view(ctx,o)).automation.delayed,false);
 });
 test('unsupported source URLs, quotes and prices cannot reach delivery',()=>{
  assert.ok(checkGenerated(content,evidence));
