@@ -4,6 +4,7 @@
 //   node --no-warnings --test tools/test-etf-overlap.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CATEGORY_IDS, FUNDS, etfProblems, formatBp, isFigi, isIsin, isSedol, readEtf, repositoryProblems, weightedOverlap } from './etf-overlap.mjs';
 import { NO_POSITION, barWidth, renderEtfHoldings, renderEtfOverlap } from './etf-overlap-view.mjs';
@@ -32,18 +33,26 @@ test('data: the audited totals, exactly', () => {
   assert.equal(x.method.unit, 'bp');
   assert.equal(x.method.method_url, 'https://www.openfigi.com/api/documentation');
   assert.deepEqual(x.categories.map((c) => c.id), CATEGORY_IDS);
-  assert.deepEqual(x.funds.KOID.stats, { rows: 60, equity_rows: 50, weight_bp: 9998, equity_bp: 9955, shared_bp: 3319, unshared_equity_bp: 6636, excluded_bp: 43, derivative_bp: 0, unresolved_equity_bp: 0, top_five_bp: 1360, classified_rows: 37 });
-  assert.deepEqual(x.funds.BOTZ.stats, { rows: 87, equity_rows: 80, weight_bp: 9999, equity_bp: 9926, shared_bp: 3427, unshared_equity_bp: 6499, excluded_bp: 73, derivative_bp: 37, unresolved_equity_bp: 0, top_five_bp: 4130, classified_rows: 32 });
-  assert.deepEqual(x.funds.KOID.category_bp, { humanoids: 1488, components: 3384, compute: 1845, adjacent_automation: 344, other: 391, unclassified: 2503, cash_other: 43 });
-  assert.deepEqual(x.funds.BOTZ.category_bp, { humanoids: 913, components: 2390, compute: 758, adjacent_automation: 3942, other: 0, unclassified: 1923, cash_other: 73 });
+  assert.deepEqual(x.funds.KOID.stats, { rows: 60, equity_rows: 50, weight_bp: 9998, equity_bp: 9955, shared_bp: 3319, unshared_equity_bp: 6636, excluded_bp: 43, derivative_bp: 0, unresolved_equity_bp: 0, top_five_bp: 1360, classified_rows: 50 });
+  assert.deepEqual(x.funds.BOTZ.stats, { rows: 87, equity_rows: 80, weight_bp: 9999, equity_bp: 9926, shared_bp: 3427, unshared_equity_bp: 6499, excluded_bp: 73, derivative_bp: 37, unresolved_equity_bp: 0, top_five_bp: 4130, classified_rows: 80 });
+  assert.deepEqual(x.funds.KOID.category_bp, { humanoids: 1488, components: 5225, compute: 2023, adjacent_automation: 621, other: 598, unclassified: 0, cash_other: 43 });
+  assert.deepEqual(x.funds.BOTZ.category_bp, { humanoids: 1286, components: 2584, compute: 758, adjacent_automation: 5219, other: 79, unclassified: 0, cash_other: 73 });
   assert.equal(pair.overlap_bp, 2140);
   assert.equal(pair.shared.length, 17);
   assert.deepEqual(pair.shared.map((r) => r.min_bp), [243, 240, 222, 213, 186, 158, 154, 146, 125, 104, 94, 92, 77, 40, 25, 12, 9]);
   assert.equal(pair.shared.reduce((a, r) => a + r.weights_bp.KOID, 0), 3319);
   assert.equal(pair.shared.reduce((a, r) => a + r.weights_bp.BOTZ, 0), 3427);
   assert.equal(Object.keys(x.profile_weights).length, 28);
-  assert.equal(x.classification_sources.length, 52);
-  assert.deepEqual(Object.fromEntries(['humanoids', 'components', 'compute', 'adjacent_automation', 'other'].map((c) => [c, x.classification_sources.filter((s) => s.category === c).length])), { humanoids: 9, components: 20, compute: 10, adjacent_automation: 11, other: 2 });
+  assert.equal(x.classification_sources.length, 113);
+  // Full classification (3 Dec 2026): every equity row has one role; 113 labels support the 130 classified positions (17 shared).
+  for (const f of FUNDS) assert.equal(x.funds[f].stats.classified_rows, x.funds[f].stats.equity_rows);
+  assert.equal(x.funds.KOID.stats.equity_rows + x.funds.BOTZ.stats.equity_rows - pair.shared.length, 113);
+  // The 52 sources of the first release keep their place and their bytes; the 61 new ones follow.
+  assert.equal(createHash('sha256').update(JSON.stringify(x.classification_sources.slice(0, 52))).digest('hex'), 'e68ca4191304ed164a065f29be904b3e045a645a78d96b99765a55eabda3ac3e');
+  assert.equal(new Set(x.classification_sources.map((s) => s.label)).size, 113);
+  assert.equal(x.classification_sources.find((s) => s.label === '2252').url, 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032603342.pdf#page=1');
+  assert.match(x.method.classification, /verified business activity weighted at the full position, never a revenue allocation or a certification of commercial scale/);
+  assert.deepEqual(Object.fromEntries(['humanoids', 'components', 'compute', 'adjacent_automation', 'other'].map((c) => [c, x.classification_sources.filter((s) => s.category === c).length])), { humanoids: 18, components: 36, compute: 11, adjacent_automation: 43, other: 5 });
   assert.deepEqual(x.funds.KOID.top_five.map((r) => r.weight_bp), [341, 289, 246, 243, 241]);
   assert.deepEqual(x.funds.BOTZ.top_five.map((r) => r.weight_bp), [1009, 880, 861, 776, 604]);
   assert.equal(x.funds.KOID.holdings_sha256, 'cbd6a8baa12e15ae6f4f96bb923325851d0dc372835c746eb72c1bac0abea416');
@@ -58,7 +67,7 @@ test('data: excerpts only, every URL https, identifiers well formed', () => {
   const raw = read('data/investment/etf-overlap.json');
   for (const f of FUNDS) assert.equal(x.funds[f].top_five.length, 5);
   const urls = [...raw.matchAll(/"(https?:[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(urls.length, 2 * 2 + 1 + 52);
+  assert.equal(urls.length, 2 * 2 + 1 + 113);
   for (const u of urls) assert.match(u, /^https:\/\//);
   for (const r of pair.shared) { assert.ok(isIsin(r.isin), r.isin); assert.ok(isSedol(r.sedol), r.sedol); assert.ok(isFigi(r.figi), r.figi); }
   assert.doesNotMatch(raw, /docs\.google|drive\.google/);
@@ -182,7 +191,7 @@ test('investment page: the section, its nav link and the totals as the data give
     for (const id of [r.isin, r.sedol, r.figi]) assert.ok(row.includes(id), `${r.name}: ${id}`);
     assert.ok(row.includes(`href="/companies/${SLUGS[r.profile_key]}/#etf-holdings"`), `${r.name}: profile link`);
   }
-  for (const [f, s] of Object.entries({ KOID: ['60 rows · 50 equity', '99.98%', '99.55%', '13.60%', '37 of 50'], BOTZ: ['87 rows · 80 equity', '99.99%', '99.26%', '41.30%', '32 of 80'] })) {
+  for (const [f, s] of Object.entries({ KOID: ['60 rows · 50 equity', '99.98%', '99.55%', '13.60%', '50 of 50'], BOTZ: ['87 rows · 80 equity', '99.99%', '99.26%', '41.30%', '80 of 80'] })) {
     const card = sec.slice(sec.indexOf(`id="etf-fund-${f.toLowerCase()}"`), sec.indexOf('</article>', sec.indexOf(`id="etf-fund-${f.toLowerCase()}"`)));
     for (const v of s) assert.ok(card.includes(v), `${f}: ${v}`);
     assert.equal((card.match(/<tr class="etf-cat-/g) ?? []).length, 7);
@@ -195,7 +204,7 @@ test('investment page: the section, its nav link and the totals as the data give
   // Column headers: three in each category table, three in the coverage table, eight in the shared holdings table.
   assert.equal((sec.match(/<th scope="col"/g) ?? []).length, 3 + 3 + 3 + 8);
   const det = sec.slice(sec.indexOf('<details class="etf-sources"'), sec.indexOf('</details>'));
-  assert.equal((det.match(/<li><span class="etf-tk">/g) ?? []).length, 52);
+  assert.equal((det.match(/<li><span class="etf-tk">/g) ?? []).length, 113);
   assert.match(det, /not an identifier/);
   for (const u of [...sec.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) assert.ok(/^https:\/\//.test(u) || /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(u), u);
   assert.doesNotMatch(sec, /<script|recommend(?!ation)|return(s)? (of|on)|buy|sell|live feed|real-time/i);
@@ -238,7 +247,7 @@ test('category bars: one fixed scale, 0–100% of net assets, width = bp / 10000
     assert.match(card, /<p class="etf-scale">Bar scale: 0–100% of the fund's net assets, the same in both cards\.<\/p>/);
     assert.match(card, /<span class="etf-sr">Bar, 0–100% of net assets<\/span>/);
   }
-  assert.ok(sec.includes('style="width:33.84%" data-bp="3384"') && sec.includes('style="width:39.42%" data-bp="3942"'), 'KOID Components and BOTZ Adjacent automation are no longer both full');
+  assert.ok(sec.includes('style="width:52.25%" data-bp="5225"') && sec.includes('style="width:52.19%" data-bp="5219"'), 'KOID Components and BOTZ Adjacent automation drawn at their own weights on the shared scale');
   assert.doesNotMatch(sec, /style="width:100(\.00)?%"/);
   // One bp value draws the same width in both cards: give BOTZ KOID's Components weight and compare the two bars.
   const y = structuredClone(x);
@@ -246,7 +255,7 @@ test('category bars: one fixed scale, 0–100% of net assets, width = bp / 10000
   const html = renderEtfOverlap(y, { pathOf });
   const width = (f) => html.slice(html.indexOf(`id="etf-fund-${f}"`)).match(/<tr class="etf-cat-components">.*?style="width:([^"]+)"/)[1];
   assert.equal(width('koid'), width('botz'));
-  assert.equal(width('koid'), '33.84%');
+  assert.equal(width('koid'), '52.25%');
   assert.equal(barWidth(0), '0.00%');
   assert.equal(barWidth(10000), '100.00%');
 });
@@ -261,4 +270,32 @@ test('scrollable tables: focusable regions named by their captions', () => {
   const prof = between(read('companies/tesla/index.html'), '<section id="etf-holdings"');
   assert.ok(prof.includes('<div class="scroll" tabindex="0" role="region" aria-labelledby="etf-hold-cap"><table class="dir etf-hold"><caption id="etf-hold-cap">'));
   assert.match(read('assets/etf-overlap.css'), /\.etf \.scroll\[role=region\]:focus-visible\{outline:2px solid var\(--amber\)/);
+});
+
+test('coverage: every equity row classified, Unclassified 0 bp in both funds and still a valid category', () => {
+  for (const f of FUNDS) {
+    const s = x.funds[f].stats;
+    assert.equal(x.funds[f].category_bp.unclassified, 0);
+    assert.equal(s.classified_rows, s.equity_rows);
+    assert.equal(CATEGORY_IDS.slice(0, 5).reduce((a, k) => a + x.funds[f].category_bp[k], 0), s.equity_bp, `${f}: the five roles cover all equity`);
+    assert.equal(CATEGORY_IDS.reduce((a, k) => a + x.funds[f].category_bp[k], 0), s.weight_bp, `${f}: all groups sum to the reported total`);
+  }
+  const bad = (f) => { const y = structuredClone(x); f(y); return etfProblems(y, { deskKeys }); };
+  // One way only: complete coverage requires 0 bp Unclassified.
+  assert.ok(bad((y) => { y.funds.BOTZ.category_bp.adjacent_automation -= 4; y.funds.BOTZ.category_bp.unclassified += 4; }).some((p) => /Unclassified must be 0 bp when all 80 equity rows are classified/.test(p)));
+  // A partial release may still show 0 bp: one unreviewed position the issuer rounds to 0.00% (classified_rows 49, 0 bp).
+  assert.deepEqual(bad((y) => { y.funds.KOID.stats.classified_rows = 49; }), []);
+  assert.ok(bad((y) => { y.funds.KOID.category_bp.components -= 1; y.funds.KOID.category_bp.cash_other += 1; y.funds.KOID.stats.excluded_bp += 1; }).length > 0, 'equity weight cannot move into Cash & other lines');
+  // A later release with positions not yet reviewed stays valid: one 4 bp position back to Unclassified.
+  assert.deepEqual(bad((y) => { y.funds.BOTZ.category_bp.adjacent_automation -= 4; y.funds.BOTZ.category_bp.unclassified += 4; y.funds.BOTZ.stats.classified_rows = 79; }), []);
+  const sec = between(read('investment/index.html'), '<section id="etf-comparator"');
+  for (const [f, n] of [['koid', 50], ['botz', 80]]) {
+    const card = sec.slice(sec.indexOf(`id="etf-fund-${f}"`), sec.indexOf('</article>', sec.indexOf(`id="etf-fund-${f}"`)));
+    assert.ok(card.includes(`<dd>${n} of ${n} equity rows</dd>`), `${f}: complete coverage shown`);
+    assert.ok(card.includes('<tr class="etf-cat-unclassified"><th scope="row">Unclassified</th><td class="num">0.00%</td>'), `${f}: Unclassified 0.00%`);
+  }
+  // Every source is in the static disclosure, under its category, with its https link: no JavaScript needed.
+  const det = sec.slice(sec.indexOf('<details class="etf-sources"'), sec.indexOf('</details>'));
+  for (const s of x.classification_sources) assert.ok(det.includes(`<li><span class="etf-tk">${s.label.replace(/&/g, '&amp;')}</span> <a href="${s.url.replace(/&/g, '&amp;')}" rel="noopener noreferrer">`), `${s.label}: listed and linked`);
+  assert.match(det, /<summary>Classification sources <span class="dim">\(113 labels\)<\/span><\/summary>/);
 });
