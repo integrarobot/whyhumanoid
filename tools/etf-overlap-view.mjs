@@ -372,7 +372,7 @@ export function renderEtfOverlap4(x, { pathOf = () => null, archive = null, hist
   const others = FUNDS4.filter((f) => x.funds[f].listing !== 'US-listed');
   return `<section id="etf-comparator" class="etf etf4" aria-labelledby="etf-comparator-h"><h2 id="etf-comparator-h">${esc(x.title)} <span class="dim">(${esc(fundsList(FUNDS4))})</span></h2>
 <p class="etf-scope"><b>Portfolios at the ${esc(longDate(x.as_of))} close.</b> Four funds: ${esc(fundsList(us))}, US-listed; ${others.map((f) => `${esc(f)}, ${esc(x.funds[f].name)} (${esc(x.funds[f].listing)}; fund ISIN ${esc(x.funds[f].isin_fund)})`).join('; ')}. Weights are the issuers' as reported, in percent of net assets: not live, and not a recommendation.</p>
-${archive ? `<p class="key etf-archive-link">Earlier two-fund comparison: <a href="${esc(archive.path)}">${esc(fundsList(archive.x.pairs[0].funds))} at the ${esc(longDate(archive.x.as_of))} close</a>, archived as published and never combined with this one.</p>\n` : ''}${history ? `${renderEtfDates(history.cuts, { here: x.as_of, archive: history.archive ?? null, onPage: dated, groups: history.groups ?? [] })}\n${history.previous ? `${renderEtfChange(cutChange(history.previous, x), x)}\n` : ''}` : ''}${crossBody(x, pathOf, { selector: selector ?? snapshotSelector({ kind: 'weekly', as_of: x.as_of, x, path: cutPath(x.as_of), dataPath: dataPath ?? cutDataPath(x.as_of), previous: history?.previous ?? null }, pathOf, pairs) })}
+${archive ? `<p class="key etf-archive-link">Earlier two-fund comparison: <a href="${esc(archive.path)}">${esc(fundsList(archive.x.pairs[0].funds))} at the ${esc(longDate(archive.x.as_of))} close</a>, archived as published and never combined with this one.</p>\n` : ''}${history ? `${renderEtfDates(history.cuts, { here: x.as_of, archive: history.archive ?? null, onPage: dated, groups: history.groups ?? [] })}\n${history.previous ? `${renderEtfChange(cutChange(history.previous, x), x)}\n` : ''}` : ''}${crossBody(x, pathOf, { title: dated ? undefined : 'Compare Robotics ETFs', selector: selector ?? snapshotSelector({ kind: 'weekly', as_of: x.as_of, x, path: cutPath(x.as_of), dataPath: dataPath ?? cutDataPath(x.as_of), previous: history?.previous ?? null }, pathOf, pairs) })}
 <p class="key">Verified ${esc(x.verified_on)} against the four dated issuer portfolios linked above; only these excerpts and our own totals are published here, never the complete files.${dated ? ' This dated cut is kept as published; later cuts never change it.' : ' The “ETF membership” column of the directory above is a separate, older list from our research.'}</p>
 </section>`;
 }
@@ -380,13 +380,15 @@ ${archive ? `<p class="key etf-archive-link">Earlier two-fund comparison: <a hre
 // The funds, pair overlaps, shared securities, weight by role, five largest positions, categories, sources and method of
 // a snapshot: the weekly four-fund cross or an exact-date group, over the snapshot's own funds. pending: say, below the
 // weight by role, how much equity of each fund still awaits a reviewed role (a group shows it explicitly).
-function crossBody(x, pathOf, { pending = false, selector = '' } = {}) {
+// title: the heading of the pair selector; the main Investment page names its comparator (Javier, 3 Dec 2026), while
+// dated cuts and exact-date groups keep their published heading.
+function crossBody(x, pathOf, { pending = false, selector = '', title = 'Weighted overlap of two funds' } = {}) {
   const fs = fundsOf(x);
   return `<h3 id="etf-funds-h">The ${numberWord(fs.length)} funds</h3>
 <div class="etf-funds etf-funds4">
 ${fs.map((f) => fundCard4(x, f)).join('\n')}
 </div>
-<h3 id="etf-overlap">Weighted overlap of two funds</h3>
+<h3 id="etf-overlap">${esc(title)}</h3>
 <p class="key">For every security that two funds hold in the same listed share class, take the smaller of its two weights; a pair's overlap is the sum of those smaller weights. Weights are used exactly as reported, never rescaled to 100% of equity. Results are rounded to two decimals only for display. Where a fund publishes two decimals, each shared security carries up to 0.005 percentage point of issuer rounding, so each pair states that bound.</p>
 ${selector}
 <p class="key">Matched by identifier only: the ISIN of the exact listed share class and its instrument type, cross-checked with the FIGI where both funds give one of the same kind. Each fund's ticker is shown as the issuer gives it. A company's other share classes, ADRs and local listings are different securities and are never merged.</p>
