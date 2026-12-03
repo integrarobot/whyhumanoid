@@ -226,6 +226,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['POST', /^\/v1\/newsletter\/subscribe$/, (request, now) => subscribeNewsletter(request, { db, config, mailer, now })],
     ['POST', /^\/v1\/newsletter\/confirm$/, (request, now) => confirmNewsletter(request, { db, config, provider: newsletterProvider, now, waitUntil, log })],
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
+    ['GET', /^\/v1\/reports\/automation$/, async () => {
+      const schema=await db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('report_automation_jobs','report_automation_evidence')").first();
+      return json(200,{enabled:config.reportAutomation?.enabled===true,ready:config.reportAutomation?.enabled===true&&schema.n===2,schema_ready:schema.n===2,service:'humanoid-adoption-assessment',version:'autonomous-diagnostic-1'});
+    }],
     ['GET', /^\/v1\/site-visits$/, async (request, now) => readSiteVisits
       ? readSiteVisits(request, now)
       : json(503, { error: 'visit_data_unavailable' })],
