@@ -39,6 +39,7 @@ function llms(site, api, mcp) {
     reports: 'Research findings, differences and assumptions across published reports.',
   };
   const additional = [
+    { label: 'Manufacturing capacity and production', path: '/companies/#manufacturing-coverage', summary: 'Source-linked claims by manufacturer, facility and model: stated capacity, reported production and shipments, cadence and targets kept separate. Public HTTP /v1/atlases/manufacturing and MCP get_atlas with name manufacturing return the same dated claims, original units, qualifiers and limitations.' },
     { label: 'Structured Other Robots atlas', path: '/data/other-robots/atlas.json', summary: 'Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.' },
     { label: 'Commercial offers', path: '/offers/', summary: 'Purchase, rental, RaaS and robot-delivered service offers as their sources state them: charges, who owns, operates and maintains, territory basis, sources and gaps. Free; not quotations or recommendations. HTTP /v1/offers and MCP find_offers, get_offer, compare_offers, offer_changes.' },
     { label: 'Companies', path: '/companies/', summary: 'Public company profiles with links to robots and deployment evidence.' },
@@ -118,6 +119,7 @@ curl -fsS '${api}/v1/datasets/humanoids?q=Atlas&limit=10'
 curl -fsS '${api}/v1/datasets/deployments/preview'
 curl -fsS '${api}/v1/verification'
 curl -fsS '${api}/v1/atlases/other-robots'
+curl -fsS '${api}/v1/atlases/manufacturing'
 curl -fsS '${api}/v1/offers?modality=raas'
 ${fence}
 
@@ -136,6 +138,14 @@ ${fence}
 Read the complete public snapshot at \`${api}/v1/atlases/other-robots\`, or call MCP \`get_atlas\` with \`{"name":"other-robots"}\`. It contains models, cases, providers, links, families and scenarios, plus \`version\`, \`exported_at\`, \`counts\` and \`content_sha256\`. Web, API and MCP read the same reviewed public snapshot. The legacy \`get_rows\` table and \`/v1/datasets/other-robots\` remain the mixed archive; they are not a list of the structured models.
 
 The full atlas is returned without pagination or search filters. Check model versions, dated case status, control modes, sources and limitations. A case without a linked reviewed model stays family-only; its description can still name an unprofiled model. conceptual workflows are not deployments. Invalid or unavailable source content returns \`atlas_unavailable\` (HTTP 503 or MCP tool error). These data need no key; an invalid, expired or revoked credential is refused. Reconnect MCP clients to refresh the tool schema when adding this atlas.
+
+## Manufacturing capacity and production
+
+Read the same public source as the company profiles at \`${api}/v1/atlases/manufacturing\`, or MCP \`get_atlas\` with \`{"name":"manufacturing"}\`. The snapshot has \`version\`, \`exported_at\` and \`claims\`. It is returned in full without query filters or pagination; use \`company_id\` and \`company_path\` for exact company matching. CLI: \`node whyhumanoid.mjs atlas manufacturing\`.
+
+Each claim retains \`metric\`, \`value\`, \`qualifier\`, \`unit\`, \`period\`, \`facility\`, \`models\`, \`facility_status\`, \`as_of\`, \`target_period\`, \`evidence\`, source URL/publisher/date/locator, limitations and review date. \`capacity\` is stated capability; \`production_total\` and \`production_period\` are reported completed robots; \`production_rate\` is a reported rate; \`shipments_period\` is the source's deliveries. \`capacity_target\`, \`production_target\`, \`shipments_target\` and \`cycle_time_target\` are plans, never achieved results. \`cycle_time\` is a stated cadence, not sustained output. Source claims are not independently audited output; \`unverified_claim\` remains unsubstantiated, and \`identity\` is not a manufacturing quantity.
+
+Keep original annual, monthly or daily units and approximate qualifiers. Capacity in \`robots\` has no stated time denominator. Do not annualise, add capacities, infer model allocations or turn orders, sales, components or unfinished assembly into completed robots. Unknown quantities are \`null\`, never zero; undated fields remain empty, and a review date does not make an older figure current. Invalid or unavailable source content returns \`atlas_unavailable\`; credentials follow the existing access rules. Refresh an existing MCP connection's tools/list schema to discover this atlas.
 
 ## Commercial offers
 
