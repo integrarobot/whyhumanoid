@@ -1,0 +1,61 @@
+{
+  "id": "WH-20261203-1325-etf-historial-semanal",
+  "tarea": "Historial semanal de ETF Holdings & Overlap (KOID, BOTZ, ROBO y RBOT): añadido solo hacia delante e idempotente, páginas fechadas de cuatro fondos, selector de fechas, cambio desde el corte anterior y protección de escritura, lado del repositorio",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex",
+  "fecha": "2026-12-03T13:25:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión, comprobaciones independientes de añadido y verificación en producción por codex/gpt-6",
+  "cambios": [
+    "Historial de cortes de cuatro fondos: data/investment/etf-overlap/index.json (schema_version 1) es una lista solo de añadido {as_of, file, sha256} en orden de fecha, con una instantánea schema 2 inmutable por corte; el corte más reciente es la vista activa del comparador y de los pesos de los perfiles. Herramienta tools/etf-overlap-history.mjs: append --snapshot --sha256 [--dry-run] [--break-stale-lock] y --check [--base].",
+    "Reglas del añadido: la misma fecha con los mismos bytes no cambia nada; se rechazan reescribir una fecha publicada, una fecha no posterior a la más reciente, un lote parcial (un fondo con el SHA-256 de archivo del emisor de un corte anterior), un SHA-256 que no coincide y un contenido no canónico. Escritura atómica: la instantánea primero y el índice al final.",
+    "Protección de escritura: cada añadido toma un bloqueo exclusivo por directorio, comprueba antes el historial publicado y sus SHA-256 y rechaza un plan desfasado antes de escribir; un bloqueo de un proceso muerto en el mismo equipo solo se quita con --break-stale-lock; un añadido interrumpido con la instantánea idéntica se completa. El generador tools/etf-overlap-build.mjs escribe por el mismo camino.",
+    "Independencia del catálogo: cada corte publicado, el último incluido, se valida solo por bytes, SHA-256, forma canónica y esquema; el cruce con el catálogo actual (claves del desk e ISIN registrado) se exige al planificar un corte nuevo. En las páginas de hoy, un perfil cuya clave ya no está o cuyo ISIN registrado es otro pierde el enlace y la insignia, y el valor publicado conserva su etiqueta.",
+    "Páginas sin JavaScript: historial en /investment/etf-overlap/, un corte fechado por fecha en /investment/etf-overlap/four-funds/<fecha>/ con asignaciones, pesos, los seis solapamientos por pares, la lista de fechas y su JSON, y, en el comparador, la lista de fechas y «Change since <fecha>» desde el segundo corte. El archivo de dos fondos /investment/etf-overlap/2026-12-02/ sigue sin cambios en su propia ruta.",
+    "Sin cambios en data/: el corte activo sigue siendo el de 2026-12-01. Esta entrega publica el historial y la protección de añadido, no un corte nuevo de posiciones. La programación semanal local y los archivos de los emisores quedan fuera del repositorio."
+  ],
+  "urls": [
+    {
+      "etiqueta": "ETF Holdings & Overlap",
+      "url": "https://whyhumanoid.com/investment/#etf-comparator"
+    },
+    {
+      "etiqueta": "Historial fechado",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/"
+    },
+    {
+      "etiqueta": "Corte de cuatro fondos, 1 de diciembre de 2026",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/four-funds/2026-12-01/"
+    },
+    {
+      "etiqueta": "Archivo de dos fondos, 2 de diciembre de 2026 (sin cambios)",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/2026-12-02/"
+    },
+    {
+      "etiqueta": "PR497",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/497"
+    },
+    {
+      "etiqueta": "CI requerida 47101675187",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47101675187"
+    },
+    {
+      "etiqueta": "Pages 47103729437",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47103729437"
+    }
+  ],
+  "despliegue": [
+    "PR497 head aceptado ce0d0c044d3abd63369eecf7f96b96733075e5f3, CI requerida 47101675187 correcta en su intento 2 (test y dependency-audit). El intento 1 falló en tools/verify-history-mobile.mjs:72 con «Chrome did not start»: Chrome no anunció DevTools en 20 segundos y no salió con error; el mismo paso pasó en el head anterior y en el reintento, y ningún otro fallo de las últimas 60 ejecuciones de CI fue de arranque de Chrome. Se usó el único reintento permitido y la cobertura sigue siendo obligatoria.",
+    "Fusionado con merge normal fijado a ese head en 0ed4b6b31097b429ff1bcd8876f773571d0fcf46; Pages 47103729437 y CI de main 47103732167 correctos. Sitio estático: sin Worker, D1 ni importación."
+  ],
+  "verificaciones": [
+    "Pruebas de Claude en la rama: test-etf-overlap-history 13/13 (hashes congelados, añadido e idempotencia, rechazos, añadido interrumpido, añadido con bloqueo, plan desfasado, reglas del bloqueo, seis rondas de añadidos simultáneos por la CLI, edición del catálogo tras publicar, reglas del generador, inmutabilidad frente a una base, cambio exacto entre cortes y construcción en memoria con cortes sintéticos 2026-12-01, 2026-12-02 y 2026-12-09, incluida la ruta de cuatro fondos de 2026-12-02 junto al archivo de dos fondos de esa fecha), test-etf-overlap 21/21 y test-etf-overlap-build 8/8. Navegador: verify-etf-overlap.mjs 571/571, --fixtures 571/571 y --history 679/679 a 320, 390 y 1280 px con y sin JavaScript. check-public, check-public-text, check-csp, build-pages --check, build-site --check y etf-overlap-history --check --base origin/main sin problemas; data/ idéntico a main.",
+    "Revisión independiente de Codex en ce0d0c04: 24/24 comprobaciones de Chromium a 320, 390 y 1440 px con y sin JavaScript, y una ejecución aislada del código de añadido del repositorio: reintento idempotente, rechazo de un plan desfasado, añadido cronológico, bytes congelados y lectura tras un cambio del catálogo.",
+    "Producción (Codex, terminada el 2026-12-03 a las 13:17, hora de Madrid): 24 comprobaciones independientes de Chromium a 320, 390 y 1440 px con y sin JavaScript sobre el comparador, el historial, la página directa del corte del 1 de diciembre y el archivo de dos fondos del 2 de diciembre, más una comprobación independiente de bytes servidos y enlaces. Coinciden los seis solapamientos, las filas de asignación de los cuatro fondos y los 270 registros de fuentes de clasificación. SHA-256 congelados: corte activo 9f3e4dbe9342bb33d968731b44953c5945c2008f506f2c57d8defa27f52427a8 y conjunto de dos fondos 2a32b6a6a3d8352c09996d80fe0a7a6e42c3af273a348d32a02242b623de94ab.",
+    "Alcance: lo verificado en GitHub es historial del sitio estático y protección de añadido. La fecha activa de los datos sigue siendo 2026-12-01; la programación semanal local, la captura de fuentes y los archivos de los emisores los mantiene Codex fuera del repositorio y no forman parte de esta verificación."
+  ],
+  "pendientes": [
+    "Ninguno en el repositorio. El primer corte nuevo llegará por el flujo semanal de Codex como carga pública derivada con su SHA-256, en un PR aparte."
+  ],
+  "siguiente_accion": "Cuando los cuatro emisores publiquen un mismo cierre posterior, Codex entrega la carga pública derivada y su SHA-256; Claude la añade con tools/etf-overlap-history.mjs en un PR aparte, con revisión del head exacto antes de publicar."
+}
