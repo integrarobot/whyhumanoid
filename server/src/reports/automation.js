@@ -8,6 +8,7 @@ import {createRegistry,runTool} from '../planner/assistant/tools.js';
 import {researchBrief,sourceUrls,fetchEvidence,responseText,normalized,TASK_TAGS,SECTORS} from './evidence.js';
 
 export const AUTOMATION_VERSION='autonomous-diagnostic-1';
+export const EXECUTION_VERSION='autonomous-diagnostic-20261203-2';
 export const AUTOMATION_SERVICE='humanoid-adoption-assessment';
 export const REPORT_AUTOMATION_CRON='* * * * *';
 const PRINCIPAL=Object.freeze({operator:`service:${AUTOMATION_VERSION}`,system:true});
@@ -15,11 +16,11 @@ const parse=s=>JSON.parse(s||'{}');
 const eligible=(config,service)=>config.reportAutomation?.enabled===true && service===AUTOMATION_SERVICE;
 export {eligible as automaticDiagnostic};
 export function automationConfig(env) {
-  return {enabled:env.REPORT_AUTOMATION_ENABLED==='true',model:env.REPORT_AUTOMATION_MODEL||'gpt-6.2-sol',maxCalls:14,maxReservedTokens:2_000_000,dailyIntakes:100,accountDailyIntakes:5};
+  return {enabled:env.REPORT_AUTOMATION_ENABLED==='true',model:env.REPORT_AUTOMATION_MODEL||'gpt-6.2-sol',maxCalls:20,maxReservedTokens:2_000_000,dailyIntakes:100,accountDailyIntakes:5};
 }
 export function enqueueIntake(db,{requestId,revision,now,guard='',args=[]}) {
   return db.prepare(`INSERT OR IGNORE INTO report_automation_jobs(id,request_id,revision,kind,stage,payload_json,next_attempt_at,created_at,updated_at) SELECT ?,?,?,'intake','intake',?, ?,?,? WHERE EXISTS(SELECT 1 FROM report_requests WHERE id=? AND revision=? AND status='submitted')${guard?` AND ${guard}`:''}`)
-    .bind(newId('raj'),requestId,revision,JSON.stringify({version:AUTOMATION_VERSION}),now,now,now,requestId,revision,...args);
+    .bind(newId('raj'),requestId,revision,JSON.stringify({version:AUTOMATION_VERSION,execution_version:EXECUTION_VERSION}),now,now,now,requestId,revision,...args);
 }
 async function ownerRequest(db,id,accountId) {
   const r=await db.prepare('SELECT * FROM report_requests WHERE id=? AND account_id=?').bind(id,accountId).first();
@@ -31,7 +32,7 @@ export async function automationView(db,id,accountId,{diagnostics=false}={}) {
   if(!intake)return null;
   const report=await db.prepare("SELECT stage,next_attempt_at,last_error,updated_at,attempts,calls,reserved_tokens,payload_json FROM report_automation_jobs WHERE kind='report' AND request_id=? AND revision=?").bind(id,r.revision).first();
   const p=parse(intake.payload_json),current=report??intake,details=parse(current.payload_json);
-  return {version:p.version,stage:report?.stage??intake.stage,scope:p.assessment??null,scope_hash:intake.scope_hash,accepted_at:intake.accepted_at,next_attempt_at:report?.next_attempt_at??intake.next_attempt_at,delayed:Boolean(current.last_error&&!['done','clarification','superseded'].includes(current.stage)),updated_at:report?.updated_at??intake.updated_at,...(diagnostics?{diagnostics:{error_code:current.last_error,attempts:current.attempts,calls:current.calls,reserved_tokens:current.reserved_tokens,validation_errors:details.validation_errors??null}}:{})};
+  return {version:p.version,stage:report?.stage??intake.stage,scope:p.assessment??null,scope_hash:intake.scope_hash,accepted_at:intake.accepted_at,next_attempt_at:report?.next_attempt_at??intake.next_attempt_at,delayed:Boolean(current.last_error&&!['done','clarification','superseded'].includes(current.stage)),updated_at:report?.updated_at??intake.updated_at,...(diagnostics?{diagnostics:{execution_version:details.execution_version??null,error_code:current.last_error,attempts:current.attempts,calls:current.calls,reserved_tokens:current.reserved_tokens,validation_errors:details.validation_errors??null}}:{})};
 }
 export async function acceptScope(db,{id,accountId,revision,scopeHash,now}) {
   const r=await ownerRequest(db,id,accountId);
@@ -214,8 +215,10 @@ async function processJob(ctx,j) {
 export async function runReportAutomation(ctx) {
   if(!ctx.config.reportAutomation?.enabled)return {enabled:false};
   const {db,now}=ctx;
+  // A corrected execution version resumes interrupted work once, retaining every paid call, token reservation and deadline.
+  await db.prepare("UPDATE report_automation_jobs SET next_attempt_at=MIN(next_attempt_at,?),payload_json=json_set(payload_json,'$.execution_version',?) WHERE stage IN ('intake','research','draft','verify','deliver') AND last_error IS NOT NULL AND lease_until<=? AND COALESCE(json_extract(payload_json,'$.execution_version'),'')<>?").bind(now,EXECUTION_VERSION,now,EXECUTION_VERSION).run();
   // Sweeps are idempotent and only enrol the exact accepted revision, never historical/manual orders.
-  await db.prepare(`INSERT OR IGNORE INTO report_automation_jobs(id,request_id,revision,order_id,kind,stage,payload_json,next_attempt_at,created_at,updated_at) SELECT 'raj_order_'||o.id,r.id,r.approved_revision,o.id,'report','research',?, ?,?,? FROM report_orders o JOIN report_requests r ON r.id=o.request_id JOIN report_automation_jobs i ON i.request_id=r.id AND i.revision=r.approved_revision AND i.kind='intake' WHERE i.stage='done' AND i.accepted_at IS NOT NULL AND i.scope_hash IS NOT NULL AND o.paid_at IS NOT NULL AND r.status='paid' AND r.order_id=o.id AND o.status IN ('awaiting_report','in_progress') AND o.service=?`).bind(JSON.stringify({version:AUTOMATION_VERSION}),now,now,now,AUTOMATION_SERVICE).run();
+  await db.prepare(`INSERT OR IGNORE INTO report_automation_jobs(id,request_id,revision,order_id,kind,stage,payload_json,next_attempt_at,created_at,updated_at) SELECT 'raj_order_'||o.id,r.id,r.approved_revision,o.id,'report','research',?, ?,?,? FROM report_orders o JOIN report_requests r ON r.id=o.request_id JOIN report_automation_jobs i ON i.request_id=r.id AND i.revision=r.approved_revision AND i.kind='intake' WHERE i.stage='done' AND i.accepted_at IS NOT NULL AND i.scope_hash IS NOT NULL AND o.paid_at IS NOT NULL AND r.status='paid' AND r.order_id=o.id AND o.status IN ('awaiting_report','in_progress') AND o.service=?`).bind(JSON.stringify({version:AUTOMATION_VERSION,execution_version:EXECUTION_VERSION}),now,now,now,AUTOMATION_SERVICE).run();
   const due=(await db.prepare("SELECT * FROM report_automation_jobs WHERE stage IN ('intake','research','draft','verify','deliver') AND next_attempt_at<=? AND lease_until<=? ORDER BY CASE kind WHEN 'report' THEN 0 ELSE 1 END,next_attempt_at LIMIT 1").bind(now,now).all()).results;
   let advanced=0;
   // One job per invocation bounds cron wall time. A ten-minute lease exceeds the longest model deadline and excludes overlapping triggers.
