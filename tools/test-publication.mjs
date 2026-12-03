@@ -66,7 +66,7 @@ test('homepage operation figures link to the exact public cases at the same cuto
   for (const [id, members] of categories) {
     const ticket = card.querySelector(`a[href="/deployments/#${id}"]`);
     const section = page.window.document.getElementById(id).parentElement;
-    assert.equal(Number(ticket.querySelector('strong').textContent), members.length);
+    assert.equal(Number(ticket.querySelector('strong').textContent.replaceAll(',', '')), members.length);
     assert.equal(section.querySelector('time').dateTime, cutoff);
     assert.deepEqual([...section.querySelectorAll('li > a')].map((a) => a.getAttribute('href')).sort(),
       members.map((c) => `/deployments/${c.slug}/`).sort());

@@ -1063,7 +1063,7 @@ function benchmarksCategory(model) {
 ${emailOff(renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles, gapMap, featuredProfiles: benchmarkProfileSpecs().filter((p) => p.entry_label), dataUrl: `/data/benchmarks/atlas.json?v=${assetVersion('data/benchmarks/atlas.json')}` }))}`;
   return catPage(c, null, body, `Robotics Evaluation Atlas: what ${n.resources} robotics benchmark resources test, ${n.observations} source-reported model results from ${n.resources_with_results} of them, and where evidence is still missing. Free.`, {
     title: 'Robotics Evaluation Atlas: what robotics benchmarks test and what models achieve · Why Humanoid?',
-    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n<link rel="stylesheet" href="/assets/benchmark-gaps.css?v=${assetVersion('assets/benchmark-gaps.css')}">\n`,
+    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n<link rel="stylesheet" href="/assets/benchmark-gaps.css?v=${assetVersion('assets/benchmark-gaps.css')}">\n<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
     tail: `\n<script src="/assets/atlas-core.js?v=${assetVersion('assets/atlas-core.js')}" defer></script>\n<script src="/assets/atlas.js?v=${assetVersion('assets/atlas.js')}" defer></script>`,
     wide: true,
   });
@@ -1081,7 +1081,8 @@ function benchmarkResultsPages() {
   out.set('benchmarks/results/index.html', page({
     title: 'Benchmark results: every source-reported observation of the Robotics Evaluation Atlas · Why Humanoid?',
     description: clip(`All ${n.observations} source-reported robotics benchmark observations from ${n.resources_with_results} resources, with values on each source's scale, conditions, comparability groups and citations. Free.`),
-    path: '/benchmarks/results/', section: 'benchmarks', wide: true, head,
+    path: '/benchmarks/results/', section: 'benchmarks', wide: true,
+    head: `${head}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
     body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, 'Results']])}
 <article class="entity atlas-page results-page">
 ${emailOff(renderResultsIndex(atlas))}

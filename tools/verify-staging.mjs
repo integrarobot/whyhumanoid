@@ -115,9 +115,10 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   // Robotics Evaluation Atlas (23 Nov 2026): evidence near the top, the same detail for pointer and keyboard, honest
   // controls, shareable state and no sideways page scroll.
   await page.goto(`${BASE}/benchmarks/`, { waitUntil: 'networkidle' });
-  const at = await page.evaluate(() => ({ js: document.getElementById('atlas')?.classList.contains('js'), results: document.getElementById('results').getBoundingClientRect().top - ([...document.querySelectorAll('.evo-sec')].at(-1)?.getBoundingClientRect().bottom ?? 0), overflow: document.documentElement.scrollWidth - innerWidth, counts: [...document.querySelectorAll('.atlas-counts dd')].map((d) => d.textContent).join('/') }));
+  const at = await page.evaluate(() => ({ js: document.getElementById('atlas')?.classList.contains('js'), results: document.getElementById('results').getBoundingClientRect().top - ([...document.querySelectorAll('.evo-sec')].at(-1)?.getBoundingClientRect().bottom ?? 0), overflow: document.documentElement.scrollWidth - innerWidth, counts: [...document.querySelectorAll('.atlas-counts dd')].map((d) => d.textContent).join(' | ') }));
   const bc = BENCHMARK_ATLAS.counts;
-  const expectedBenchCounts = [bc.resources, bc.resources_with_results, bc.observations, bc.resources_awaiting_results].join('/');
+  const real = BENCHMARK_ATLAS.results.filter((r) => r.environment?.trim().toLowerCase() === 'real robot').length;
+  const expectedBenchCounts = [`${bc.resources_with_results} / ${bc.resources}`, bc.observations, real, bc.resources_awaiting_results].join(' | ');
   check(at.js && at.counts === expectedBenchCounts, `${label} benchmarks: coverage matches the published snapshot (${at.counts})`);
   check(at.results < (label === 'phone' ? 1100 : 900), `${label} benchmarks: results start near the top of the atlas, after the evolution charts (${Math.round(at.results)}px)`);
   check(at.overflow <= 1, `${label} benchmarks: no horizontal page scroll (${at.overflow}px)`);

@@ -1,10 +1,11 @@
-.deployment-operation {
+/* Shared by the homepage evidence cards and their public result lists. The Deployment classes keep cached HTML styled. */
+:is(.evidence-summary, .deployment-operation) {
   border: 1px solid var(--line);
   background: var(--ink-1);
   padding: clamp(14px, 2.6vw, 26px);
   margin: 16px 0;
 }
-.deployment-operation header {
+:is(.evidence-summary, .deployment-operation) header {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -12,17 +13,17 @@
   gap: 4px 16px;
   margin-bottom: 12px;
 }
-.deployment-operation h2 {
+:is(.evidence-summary, .deployment-operation) h2 {
   margin: 0;
   font: 400 clamp(22px, 3vw, 30px)/1.15 var(--f-serif);
   color: var(--bone);
 }
-.deployment-operation p {
+:is(.evidence-summary, .deployment-operation) p {
   margin: 0;
   font-size: 13px;
   color: var(--bone-2);
 }
-.deployment-operation-metrics {
+:is(.evidence-summary-metrics, .deployment-operation-metrics) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 14px 22px;
@@ -30,12 +31,12 @@
   padding: 0;
   list-style: none;
 }
-.deployment-operation-metrics li {
+:is(.evidence-summary-metrics, .deployment-operation-metrics) li {
   border-top: 1px solid var(--line);
   padding-top: 6px;
   min-width: 0;
 }
-.deployment-operation-metrics a {
+:is(.evidence-summary-metrics, .deployment-operation-metrics) a {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -43,19 +44,19 @@
   color: var(--bone);
   text-decoration: none;
 }
-.deployment-operation-metrics a:hover small,
-.deployment-operation-metrics a:focus-visible small {
+:is(.evidence-summary-metrics, .deployment-operation-metrics) a:hover small,
+:is(.evidence-summary-metrics, .deployment-operation-metrics) a:focus-visible small {
   text-decoration-thickness: 2px;
 }
-.deployment-operation-metrics a:focus-visible {
+:is(.evidence-summary-metrics, .deployment-operation-metrics) a:focus-visible {
   outline: 2px solid var(--amber-hi);
   outline-offset: 3px;
 }
-.deployment-operation-metrics strong {
+:is(.evidence-summary-metrics, .deployment-operation-metrics) strong {
   color: var(--amber-hi);
   font: 400 34px/1 var(--f-serif);
 }
-.deployment-operation-metrics small {
+:is(.evidence-summary-metrics, .deployment-operation-metrics) small {
   display: block;
   color: var(--amber-hi);
   text-decoration: underline;
@@ -74,4 +75,24 @@
 .deployment-operation-cases li .dim {
   display: block;
   font-size: 13px;
+}
+.benchmark-result-links {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+#real-robot-results {
+  scroll-margin-top: 88px;
+}
+.benchmark-result-links li {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.benchmark-result-links .fine {
+  margin: 4px 0 0;
+}
+.atlas-counts dd a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
