@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-03T08:27:07.000Z",
+  "base_readback": "../2026-12-02-batch4/publication-master-batch.json",
+  "values_file": "master-readback.json",
+  "values_sha256": "3acff53ea43de8ef3f2f730e065b6907b8da0be259f81f38e51385615911ebaf",
+  "added_counts": {
+    "Commercial Offers": 1,
+    "Offer Charges": 1,
+    "Offer Responsibilities": 6,
+    "Offer Evidence": 9
+  }
+}

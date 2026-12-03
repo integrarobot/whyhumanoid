@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-01T12:27:01.000Z",
+ "exported_at": "2026-12-03T08:27:07.000Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -14,10 +14,10 @@
   }
  },
  "counts": {
-  "capabilities": 82,
-  "projects": 19,
-  "providers_with_capabilities": 60,
-  "providers_in_projects": 17
+  "capabilities": 84,
+  "projects": 21,
+  "providers_with_capabilities": 61,
+  "providers_in_projects": 18
  },
  "vocab": {
   "evidence_stages": [
@@ -1061,6 +1061,48 @@
    },
    "checked_at": "2026-11-24",
    "limitations": "Company describes autonomous navigation and conversation, but no independent validation, task-success denominator, operating hours or ongoing production status was established. Simulator support is not a guarantee of physical autonomy."
+  },
+  {
+   "id": "cap_motion1_dester_g2_pilot",
+   "provider_id": "int_motion1",
+   "service": "On-line humanoid deployment and training",
+   "task": "Train robot on deSter sustainable-fork line",
+   "tasks": [],
+   "platform": "AGIBOT G2",
+   "service_territory": "Not disclosed for this specific site",
+   "delivery": "Customer-site pilot and training",
+   "delivery_kind": null,
+   "interfaces": "Exact line interfaces not disclosed",
+   "support": "Motion deployment team named by provider; support terms unknown",
+   "evidence_stage": "provider_documented",
+   "statement": "Motion reports bringing an AGIBOT G2 onto deSter's line to start training.",
+   "source": {
+    "url": "https://be.linkedin.com/company/motion-1-robotics",
+    "locator": "Motion1 company feed, A humanoid on deSter's production line"
+   },
+   "checked_at": "2026-12-03",
+   "limitations": "Vendor-reported pilot; task cycle, state of daily operations and results unverified."
+  },
+  {
+   "id": "cap_motion1_managed_humanoid_raas",
+   "provider_id": "int_motion1",
+   "service": "Humanoid systems integration and managed RaaS",
+   "task": "Task assessment, model selection, training, line integration and fleet management",
+   "tasks": [],
+   "platform": "Commercially assessed third-party humanoids",
+   "service_territory": "Benelux expansion focus stated; site-level availability to confirm",
+   "delivery": "Managed subscription; deployment and operating support",
+   "delivery_kind": "lead",
+   "interfaces": "Motion OS; ERP, MES and WMS connectivity described",
+   "support": "Remote monitoring and on-site maintenance advertised",
+   "evidence_stage": "offered",
+   "statement": "Motion advertises a monthly bundle of robot lease, software, insurance and maintenance, with integration and field support.",
+   "source": {
+    "url": "https://motion.one/en",
+    "locator": "How it works; Four services, one monthly fee"
+   },
+   "checked_at": "2026-12-03",
+   "limitations": "Public offering only. No site quotation, SLA, availability guarantee or acceptance terms established."
   },
   {
    "id": "cap_mybotshop_services",
@@ -2359,6 +2401,82 @@
    "checked_at": "2026-12-01",
    "limitations": "No inference of routine production or a specific physical task from a video label alone",
    "unknown": []
+  },
+  {
+   "id": "proj_motion1_belgian_pilot_cohort",
+   "name": "Motion1 Belgian humanoid pilot programme",
+   "customer": "Five unnamed industrial, warehousing and logistics customers reported in August",
+   "site": "Sites not disclosed; aggregate programme, not an individual site",
+   "country": "Belgium",
+   "platforms": "Third-party humanoids; models not tied to the August sites",
+   "task": "Crate handling, packing, and conveyor or line feed; current site also describes air-compressor line feeding, tableware packing and tote-box palletising.",
+   "tasks": [
+    "part_handling",
+    "tote_handling",
+    "kitting_packing"
+   ],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_motion1",
+     "role": "Humanoid systems integrator and managed RaaS operator",
+     "kind": "lead"
+    }
+   ],
+   "dates": "Five active pilots reported 2026-08-27; current use-case descriptions checked 2026-12-03.",
+   "results": "Provider reports five live pilots in August. Progression into full production was stated as a plan.",
+   "conditions": "Customer lines; counts, locations and individual statuses are not published.",
+   "sources": [
+    {
+     "url": "https://motion.one/en/blog/motion-raises-2m-europe",
+     "locator": "August announcement, Already on the factory floor; provider homepage, Already in motion; Extantia investment account"
+    },
+    {
+     "url": "https://motion.one/en",
+     "locator": "August announcement, Already on the factory floor; provider homepage, Already in motion; Extantia investment account"
+    },
+    {
+     "url": "https://www.extantia.com/stories/putting-humanoids-to-work-on-europes-factory-floors-why-we-invested-in-motion1",
+     "locator": "August announcement, Already on the factory floor; provider homepage, Already in motion; Extantia investment account"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "limitations": "Do not count this portfolio as another site. Current public examples and the named deSter case may overlap with the August cohort. Commercial operation and performance remain unconfirmed.",
+   "unknown": []
+  },
+  {
+   "id": "proj_motion1_dester_g2",
+   "name": "deSter fork-line AGIBOT G2 training pilot",
+   "customer": "deSter",
+   "site": "deSter line producing sustainable forks; plant not disclosed",
+   "country": "Not disclosed",
+   "platforms": "AGIBOT G2",
+   "task": "On-site training on a sustainable-fork production line; exact robot cycle not disclosed.",
+   "tasks": [],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_motion1",
+     "role": "Humanoid systems integrator and managed RaaS operator",
+     "kind": "lead"
+    }
+   ],
+   "dates": "Provider update checked 2026-12-03; delivery and training start dates undisclosed.",
+   "results": "Motion says the robot was brought onto the line to start training. No production output reported.",
+   "conditions": "Named customer and model; site, shift operation and contractual scope undisclosed.",
+   "sources": [
+    {
+     "url": "https://be.linkedin.com/company/motion-1-robotics",
+     "locator": "Motion1 company feed, A humanoid on deSter's production line"
+    }
+   ],
+   "checked_at": "2026-12-03",
+   "limitations": "Provider claim; no customer confirmation, pilot-to-production conversion, autonomy or reliability evidence located. Cohort overlap unknown.",
+   "unknown": [
+    "country",
+    "dates",
+    "conditions"
+   ]
   },
   {
    "id": "proj_pia_joyson_safety",

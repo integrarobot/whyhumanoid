@@ -1,27 +1,27 @@
 {
  "version": 1,
- "release_id": "b8b2abf24688c0659536a1aa91566dafad09449d4a7f03a1991798ce3a8012b6",
+ "release_id": "4e4885ad4ca5dd04eaf92d05506b60bde0467be89815d6f4e8bbfa7a7aa56cfc",
  "input_hashes": {
   "review": "361fc017aa65b41b890715bfc2f17a368c9fb93371c1e5447825c508f79df7ee",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
   "humanoids": "bf8be28212819a8a0a1e6379f660a631e27a0d1b5f568fc715ec943d3f5a27c6",
-  "deployments": "d4f305692e623a790fc153b7f0cee10c0416ac62b8c6874f1c2a1d13a9fe7fbc",
+  "deployments": "c48c26213bd113b3edd67f2a926bba28942c14f76f8990db04529589ff852dd5",
   "hardware": "2ccfd59fbcc3867a330c1de2e390ee6bff77bd23d0bed651a8d8a2ab70f0e6f8",
-  "integrators": "01bc41fe083fe8ac3e12a8e3965eca22673fac74a666ee9790b4c12fbfa0b359",
+  "integrators": "bf8ab27914b500c589040fea8253af78d7b44390ce7fe53afa504cc370546f9c",
   "datasets": "4c0508f39dd29e640d7c9f7aa2084b839373a758b0a843fb32a699decb5278cc",
   "benchmarks": "7f5be04e190a9d2b58044c4c60b9baa7e2647a0d10b68a47ba022d6b43004752",
   "reports": "6cccb212a95ad873b1d3e3187015de1b48bf541e5ba8cf64ac941c90e6c52bcc",
   "software": "654b3e854a686b01eb624e69d0bf87b6a2732a4d827b444b4e21b179db0ce2b1",
   "simulators": "4af6f92c7191a41369103ce02aa87bed693085133809ba8a0cc7d48d197d71e9",
-  "index": "08a341f30cde770af0d7b9e91a9e1958e6caf96371ff737d88b417581f313315",
+  "index": "c3d5b9848c75c36e22ee0f5de75628f66c6af52ef756b1781b7013dcbceefcf4",
   "otherRobots": "0d4b6594867871e44988d1982ba788157e31eeb160c348adc3c951d3bcc05734",
-  "offers": "733968c633602bc2bdd384ce1faf06b3328e16aa364d1a340e094a02548da9ec"
+  "offers": "e57b02733cda6a18bf39761d27a59e6a18bb945c2b92fd780bb105a09a631c60"
  },
  "counts": {
   "humanoids": 217,
-  "deployments": 140,
+  "deployments": 141,
   "components": 77,
-  "integrators": 60,
+  "integrators": 61,
   "software": 139,
   "simulators": 18,
   "datasets": 37,
@@ -31,10 +31,10 @@
   "reports": 14
  },
  "deployments": {
-  "cases": 140,
-  "records": 232,
+  "cases": 141,
+  "records": 233,
   "dated_cases": 134,
-  "undated_cases": 6,
+  "undated_cases": 7,
   "status": {
    "op": 8,
    "pilot": 66,
