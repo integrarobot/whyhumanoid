@@ -1,13 +1,14 @@
 // Real-browser check of the Deployment Planner in the subscriber app (2 Dec 2026), against a local server: the real app
 // (server/public), the real API (server/src/app.js) on Node's SQLite, synthetic data, a memory mailer and a synthetic
 // Stripe test-mode purchase and delivery. Nothing leaves this machine.
-//   node tools/verify-planner.mjs [--shots <dir>]
+//   node tools/verify-planner.mjs [--shots <dir>] [--example-shots <dir>]
 // Checks: sign-in, list and case views at 320, 390 and 1280 px without page overflow; status changes in list and board
 // persist across a reload; filters; a record added and edited with the keyboard only, Escape returning focus; a revision
 // conflict between two windows is shown and nothing is overwritten; a late refresh keeps what is being typed; a failed
 // save keeps a working Retry; a delayed save of one case never lands in another
 // case after navigating; a late same-case read never rolls the case back; a late read of one case never becomes the active case (tab entry and editor refresh); locked parts of a free case; an operator (virtual passkey) authors a release, attaches the PDF
-// and delivers both outputs; the owner pays an approved diagnostic from the case; agent read access is granted and
+// and delivers both outputs; a read-only fictional example in every section (delivered, pending and free cases, 320 to
+// 1440 px), absent from the print view and exports; the owner pays an approved diagnostic from the case; agent read access is granted and
 // revoked in the Export tab and MCP follows; no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -293,6 +294,152 @@ try {
     await page.click('.pl-vw[data-view="board"]');
     check((await overflow(page)) <= 0, `no page overflow at ${width}px on the board`);
     await page.click('.pl-vw[data-view="list"]');
+  }
+
+  // The fictional example: in every section, for delivered, pending and free cases; read-only; beside the controls on wide
+  // screens and before them on narrow ones; never in the print view or the exports.
+  {
+    const tabs = ['', '/context', '/tasks', '/requirements', '/diagnostic', '/plan', '/options', '/pilot', '/history', '/export'];
+    const exShots = arg('--example-shots');
+    if (exShots) mkdirSync(exShots, { recursive: true });
+    const pending = await signedIn('buyer@example.com', { width: 1280, height: 900 });
+    const freeOwner = await signedIn('free@example.com', { width: 1280, height: 900 });
+    for (const [label, pg, id] of [['delivered', page, A.caseId], ['pending', pending, buyer.caseId], ['free', freeOwner, free.caseId]]) {
+      const posts = [];
+      const onRequest = (r) => { if (r.method() === 'POST') posts.push(r.url()); };
+      for (const width of [1440, 1280, 390, 320]) {
+        await pg.setViewportSize({ width, height: 900 });
+        for (const tab of tabs) {
+          await go(pg, '#planner');
+          await go(pg, `#planner/${id}${tab}`);
+          const ex = pg.locator('#db-panel .pl-ex');
+          const name = `${label} ${width}px ${tab || '/overview'}`;
+          check((await ex.count()) === 1 && await ex.isVisible() && /Fictional example · for illustration/.test(await ex.textContent()), `${name}: the fictional example is visible and marked`);
+          check((await overflow(pg)) <= 0, `${name}: no page overflow`);
+          const [exBox, bodyBox] = [await ex.boundingBox(), await pg.locator('#pl-body').boundingBox()];
+          if (width >= 1280) check(exBox.x >= bodyBox.x + bodyBox.width && bodyBox.width >= 700, `${name}: the example sits beside room for the controls (${Math.round(bodyBox.width)}px)`);
+          else check(exBox.y < bodyBox.y, `${name}: the example comes before the controls`);
+          if (exShots && ['/context', '/plan'].includes(tab) && label !== 'pending') await pg.screenshot({ path: `${exShots}/${label}-${width}${tab.replace('/', '-')}.png`, fullPage: false });
+        }
+      }
+      // Reading and clicking in the example changes nothing in the case.
+      await pg.setViewportSize({ width: 390, height: 900 });
+      await go(pg, `#planner/${id}/tasks`);
+      const before = (await apiCase(id, label === 'delivered' ? A.session : label === 'pending' ? buyer.session : free.session)).case.revision;
+      pg.on('request', onRequest);
+      const route = await pg.evaluate(() => location.hash);
+      await pg.click('#db-panel [data-ex-jump="ex"]');
+      check(await pg.evaluate(() => location.hash) === route, `${label}: "See the example" keeps the address`);
+      check(await pg.evaluate(() => document.activeElement?.id === 'pl-ex'), `${label}: "See the example" moves to the example`);
+      await pg.click('#db-panel .pl-ex .pl-ex-h');
+      await pg.click('#db-panel .pl-ex dd >> nth=0');
+      await pg.click('#db-panel [data-ex-jump="body"]');
+      check(await pg.evaluate(() => document.activeElement?.id === 'pl-body'), `${label}: "Jump to the form" moves to the controls`);
+      check(await pg.evaluate(() => location.hash) === route, `${label}: "Jump to the form" keeps the address`);
+      await pg.waitForTimeout(400);
+      pg.off('request', onRequest);
+      const after = (await apiCase(id, label === 'delivered' ? A.session : label === 'pending' ? buyer.session : free.session)).case.revision;
+      check(posts.length === 0 && after === before, `${label}: using the example sends nothing and keeps revision ${before}`);
+    }
+    // On wide screens the example is a normal keyboard stop: reachable with Tab from the section menu, scrollable with
+    // the keyboard, and left again with Tab or Shift+Tab (no trap).
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await go(page, '#planner');
+    await go(page, `#planner/${A.caseId}/tasks`);
+    await page.focus('.pl-tabs a:last-child');
+    await page.keyboard.press('Tab');
+    check(await page.evaluate(() => document.activeElement?.classList.contains('pl-ex')), 'Tab from the last section link reaches the example');
+    const scrollable = await page.evaluate(() => { const e = document.querySelector('.pl-ex'); return e.scrollHeight > e.clientHeight; });
+    if (scrollable) {
+      const top0 = await page.evaluate(() => document.querySelector('.pl-ex').scrollTop);
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(500); // keyboard scrolling may be animated
+      const top1 = await page.evaluate(() => document.querySelector('.pl-ex').scrollTop);
+      await page.evaluate(() => { document.querySelector('.pl-ex').scrollTop = 0; });
+      await page.keyboard.press('PageDown');
+      await page.waitForTimeout(500);
+      const top2 = await page.evaluate(() => document.querySelector('.pl-ex').scrollTop);
+      check(top1 > top0, `ArrowDown scrolls the example (${top0} → ${top1})`);
+      check(top2 > 0, `PageDown scrolls the example (0 → ${top2})`);
+    } else check(true, 'the example fits without scrolling at this size');
+    await page.keyboard.press('Tab');
+    check(await page.evaluate(() => !document.activeElement?.closest('.pl-ex') && document.getElementById('pl-body').contains(document.activeElement)), 'Tab leaves the example for the section\'s controls');
+    await page.keyboard.press('Shift+Tab');
+    check(await page.evaluate(() => document.activeElement?.classList.contains('pl-ex')), 'Shift+Tab returns to the example');
+    await page.keyboard.press('Shift+Tab');
+    check(await page.evaluate(() => document.activeElement?.matches('.pl-tabs a:last-child')), 'Shift+Tab again returns to the section menu');
+    // The record editor shows the section's example beside the form (stacked on phones) and saves as before.
+    {
+      const scen = await (await ctx.call('POST', `/v1/planner/cases/${A.caseId}/items`, { token: A.session, body: { revision: (await apiCase(A.caseId)).case.revision, kind: 'scenario', data: { title: 'Layout check scenario' } } })).json();
+      const view = await apiCase(A.caseId);
+      const task = view.items.find((i) => i.kind === 'task'), req = view.items.find((i) => i.kind === 'requirement');
+      const editor = async (tab, itemId, width) => {
+        await page.setViewportSize({ width, height: width < 600 ? 800 : 900 });
+        await go(page, '#planner');
+        await go(page, `#planner/${A.caseId}/${tab}`);
+        await page.click(`[data-edit="${itemId}"]`);
+        await page.waitForSelector('dialog.pl-dlg[open] .pl-ex');
+        return page.evaluate(() => {
+          const d = document.querySelector('dialog.pl-dlg[open]'), ex = d.querySelector('.pl-ex'), form = d.querySelector('form'), body = d.querySelector('.db-dlg-body');
+          const [eb, fb, db] = [ex.getBoundingClientRect(), form.getBoundingClientRect(), d.getBoundingClientRect()];
+          const main = d.querySelector('.pl-dlg-main'), mb = main.getBoundingClientRect(), input = form.querySelector('input[type=text],textarea');
+          return { main: { w: mb.width, h: mb.height, top: mb.top, content: fb.height, input: input ? input.getBoundingClientRect().width : 0 }, bodyH: body.clientHeight, ex: { w: eb.width, h: eb.height, top: eb.top, left: eb.left }, clipped: d.scrollWidth > d.clientWidth + 1,
+            tag: /Fictional example · for illustration/.test(ex.textContent), ids: ['pl-ex', 'pl-ex-h', 'pl-body', 'pl-dlg-ex'].map((id) => document.querySelectorAll('#' + id).length),
+            exVisible: eb.width > 0 && eb.height > 0 && eb.top < innerHeight && eb.bottom > 0, beside: eb.left >= fb.right, inside: db.left >= 0 && db.right <= innerWidth + 0.5,
+            dlgOverflow: body.scrollWidth - body.clientWidth, pageOverflow: document.documentElement.scrollWidth - innerWidth, formWidth: fb.width };
+        });
+      };
+      for (const [tab, item, label] of [['options', scen.item.id, 'scenario'], ['requirements', req.id, 'requirement']]) {
+        for (const width of [1280, 390]) {
+          const r = await editor(tab, item, width);
+          check(r.tag && r.exVisible, `${label} editor at ${width}px shows the fictional example`);
+          check(r.inside && r.dlgOverflow <= 0 && r.pageOverflow <= 0, `${label} editor at ${width}px has no dialog or page overflow`);
+          check(r.ids[3] === 1 && r.ids[0] === 1 && r.ids[2] === 1, `${label} editor at ${width}px: the editor's example has its own id`);
+          if (width >= 1280) {
+            check(r.main.w >= 500 && r.main.input >= 400, `${label} editor at ${width}px: the form column is ${Math.round(r.main.w)}px with ${Math.round(r.main.input)}px fields`);
+            check(r.ex.w >= 260 && r.ex.left >= r.main.w && Math.abs(r.ex.top - r.main.top) <= 40, `${label} editor at ${width}px: the example (${Math.round(r.ex.w)}px) sits to the right, level with the form`);
+            // The form column is as tall as its own fields (a long scenario form is long), and the example fits the editor.
+            check(r.main.h <= r.main.content + 120 && r.ex.h <= r.bodyH && !r.clipped, `${label} editor at ${width}px: no empty tracks or clipping (form column ${Math.round(r.main.h)}px for ${Math.round(r.main.content)}px of fields, example ${Math.round(r.ex.h)}px in a ${Math.round(r.bodyH)}px editor)`);
+          } else check(r.main.w >= 250 && r.ex.top < r.main.top, `${label} editor at ${width}px: stacked, example first, form ${Math.round(r.main.w)}px wide`);
+          if (exShots) await page.screenshot({ path: `${exShots}/editor-${label}-${width}.png` });
+          await page.keyboard.press('Escape');
+          await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+        }
+      }
+      // A real detailed task edit with the example open beside it: saved, reloaded, the example unchanged.
+      const r = await editor('tasks', task.id, 1280);
+      check(r.tag && r.beside && r.main.w >= 500 && r.main.input >= 400 && r.ex.w >= 260 && Math.abs(r.ex.top - r.main.top) <= 40 && r.main.h <= r.main.content + 120 && r.ex.h <= r.bodyH && !r.clipped, `task editor at 1280px: example beside a ${Math.round(r.main.w)}px form, level with it`);
+      const exBefore = await page.textContent('dialog.pl-dlg[open] .pl-ex');
+      await page.fill('dialog.pl-dlg [name="accepted_result"]', 'Accepted result edited with the example in view');
+      await page.waitForFunction(() => /saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
+      check((await page.textContent('dialog.pl-dlg[open] .pl-ex')) === exBefore, 'editing does not change the example');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+      await page.reload();
+      await page.waitForSelector(`[data-edit="${task.id}"]`);
+      await page.click(`[data-edit="${task.id}"]`);
+      await page.waitForSelector('dialog.pl-dlg[open]');
+      check((await page.inputValue('dialog.pl-dlg [name="accepted_result"]')) === 'Accepted result edited with the example in view', 'the task edit persists across a reload');
+      await page.keyboard.press('Escape');
+      const stored = (await apiCase(A.caseId)).items.find((i) => i.id === task.id).data;
+      check(stored.accepted_result === 'Accepted result edited with the example in view' && !/Aster|Fictional example/.test(JSON.stringify(stored)), 'the stored task holds only what was typed');
+    }
+    await pending.close();
+    await freeOwner.close();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    // Printing a section shows only the real workspace, at full width.
+    await go(page, `#planner/${A.caseId}/plan`);
+    await page.emulateMedia({ media: 'print' });
+    const printed = await page.evaluate(() => ({ ex: getComputedStyle(document.querySelector('.pl-ex')).display, body: document.getElementById('pl-body').getBoundingClientRect().width, split: document.querySelector('.pl-split').getBoundingClientRect().width }));
+    check(printed.ex === 'none' && printed.body >= printed.split - 1, 'printing a section hides the example and gives the controls the full width');
+    await page.emulateMedia({ media: 'screen' });
+    await go(page, `#planner/${A.caseId}/print`);
+    check(!/Aster Components|Fictional example/.test(await page.textContent('#db-panel')), 'the print view has no example text');
+    for (const path of ['export.json', 'export/actions.csv', 'export/requirements.csv']) {
+      const text = await (await ctx.call('GET', `/v1/planner/cases/${A.caseId}/${path}`, { token: A.session })).text();
+      check(!/Aster Components|Fictional example/.test(text), `the ${path} export has no example text`);
+    }
   }
 
   // A free case: the plan explains how it opens; the context and the diagnostic request work.
