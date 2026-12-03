@@ -1,0 +1,55 @@
+{
+  "id": "WH-20261203-1733-tiendas-precios-y-portes-del-catalogo",
+  "tarea": "Extender a todo el catálogo los enlaces de tiendas verificadas y el precio, fecha y portes de cada compra",
+  "origen": "Javier, ampliación del encargo del 2026-12-03",
+  "fecha": "2026-12-03T17:33:22+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "498 compras con precio comprobado el 2026-12-03 en 91 fichas, 65 de Humanoids y 26 de Other Robots. Se documentan moneda, IVA y portes cuando constan.",
+    "422 precios incorporados a rutas existentes y 35 rutas nuevas, 34 con compra y precio y una de compra por presupuesto. Se conservan las 42 observaciones anteriores y se corrigen 127 acciones de tiendas con pedido directo.",
+    "606 rutas con destinos únicos en 107 modelos, incluidas 600 rutas de tienda en 104 fichas. Se conservan los estados específicos de compra, reserva y presupuesto."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Unitree G1",
+      "url": "https://whyhumanoid.com/humanoids/unitree-g1-138/#where-to-buy"
+    },
+    {
+      "etiqueta": "Unitree Go2",
+      "url": "https://whyhumanoid.com/other-robots/models/unitree-go2/#where-to-buy"
+    },
+    {
+      "etiqueta": "Pudu BellaBot",
+      "url": "https://whyhumanoid.com/other-robots/models/pudu-bellabot/#where-to-buy"
+    },
+    {
+      "etiqueta": "CHASING M2 Pro Max",
+      "url": "https://whyhumanoid.com/other-robots/models/chasing-m2-pro-max/#where-to-buy"
+    },
+    {
+      "etiqueta": "Publicación de fichas",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/520"
+    },
+    {
+      "etiqueta": "Comprobaciones del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47149374000"
+    },
+    {
+      "etiqueta": "Despliegue público",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47151562758"
+    }
+  ],
+  "despliegue": [
+    "PR 520 fusionada en 0568e0a313aaf3192e6b0cfb05007031380bda08 tras los dos controles de CI del cambio final.",
+    "GitHub Pages 47151562758 completó la compilación y el despliegue. Producción contrastada el 2026-12-03 a las 17:33 de Madrid."
+  ],
+  "verificaciones": [
+    "Maestro releído tras la actualización. Coinciden los 10.319 valores de 607 filas por 17 columnas de Robot Commercial Links, y el exportador reproduce el conjunto público.",
+    "Se comprueban en producción las 600 rutas de tienda de 104 fichas, con enlace único, acción y condiciones, y los 498 importes y fechas.",
+    "Seis fichas representativas comprobadas a 320 píxeles sin JavaScript y a 390 y 1440 píxeles con JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener la comprobación de precio, fecha y portes de cada tienda cuando se revise una oferta."
+}
