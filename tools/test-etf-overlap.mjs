@@ -281,8 +281,10 @@ test('coverage: every equity row classified, Unclassified 0 bp in both funds and
     assert.equal(CATEGORY_IDS.reduce((a, k) => a + x.funds[f].category_bp[k], 0), s.weight_bp, `${f}: all groups sum to the reported total`);
   }
   const bad = (f) => { const y = structuredClone(x); f(y); return etfProblems(y, { deskKeys }); };
-  assert.ok(bad((y) => { y.funds.KOID.stats.classified_rows = 49; }).some((p) => /Unclassified is 0 bp exactly when all 50 equity rows are classified/.test(p)));
-  assert.ok(bad((y) => { y.funds.BOTZ.category_bp.adjacent_automation -= 4; y.funds.BOTZ.category_bp.unclassified += 4; }).some((p) => /Unclassified is 0 bp exactly when/.test(p)));
+  // One way only: complete coverage requires 0 bp Unclassified.
+  assert.ok(bad((y) => { y.funds.BOTZ.category_bp.adjacent_automation -= 4; y.funds.BOTZ.category_bp.unclassified += 4; }).some((p) => /Unclassified must be 0 bp when all 80 equity rows are classified/.test(p)));
+  // A partial release may still show 0 bp: one unreviewed position the issuer rounds to 0.00% (classified_rows 49, 0 bp).
+  assert.deepEqual(bad((y) => { y.funds.KOID.stats.classified_rows = 49; }), []);
   assert.ok(bad((y) => { y.funds.KOID.category_bp.components -= 1; y.funds.KOID.category_bp.cash_other += 1; y.funds.KOID.stats.excluded_bp += 1; }).length > 0, 'equity weight cannot move into Cash & other lines');
   // A later release with positions not yet reviewed stays valid: one 4 bp position back to Unclassified.
   assert.deepEqual(bad((y) => { y.funds.BOTZ.category_bp.adjacent_automation -= 4; y.funds.BOTZ.category_bp.unclassified += 4; y.funds.BOTZ.stats.classified_rows = 79; }), []);

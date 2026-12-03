@@ -148,9 +148,10 @@ export function etfProblems(x, { deskKeys = null, isinOf = () => null } = {}) {
     for (const k of STATS) if (!isBp(s[k])) p.push(`${f}.stats.${k} must be a non-negative integer`);
     if (s.equity_rows > s.rows) p.push(`${f}: more equity rows than rows`);
     if (s.classified_rows > s.equity_rows) p.push(`${f}: more classified rows than equity rows`);
-    // Coverage: Unclassified is the weight of the equity rows without a role, so it is 0 exactly when every equity row is
-    // classified. It stays a valid category, at 0 or above, for releases with positions not yet reviewed.
-    if (isObj(fd.category_bp) && isBp(fd.category_bp.unclassified) && (fd.category_bp.unclassified === 0) !== (s.classified_rows === s.equity_rows)) p.push(`${f}: Unclassified is 0 bp exactly when all ${s.equity_rows} equity rows are classified (${s.classified_rows} classified, ${fd.category_bp.unclassified} bp unclassified)`);
+    // Coverage: Unclassified is the weight of the equity rows without a role. When every equity row is classified it must be
+    // 0 bp. The converse does not hold: an unreviewed position the issuer rounds to 0.00% leaves 0 bp unclassified, so a
+    // partial release may show 0 bp or more. Unclassified stays a valid category for releases with positions not yet reviewed.
+    if (isObj(fd.category_bp) && isBp(fd.category_bp.unclassified) && s.classified_rows === s.equity_rows && fd.category_bp.unclassified !== 0) p.push(`${f}: Unclassified must be 0 bp when all ${s.equity_rows} equity rows are classified (${fd.category_bp.unclassified} bp unclassified)`);
     if (isObj(fd.category_bp) && sum(ROLE_IDS.map((k) => fd.category_bp[k] ?? 0)) + (fd.category_bp.unclassified ?? 0) !== s.equity_bp) p.push(`${f}: the five roles and Unclassified must sum to equity_bp ${s.equity_bp}`);
     const shBp = sum(shared.map((r) => r?.weights_bp?.[f] ?? 0));
     if (s.shared_bp !== shBp) p.push(`${f}: shared_bp ${s.shared_bp} differs from the sum of its shared weights (${shBp})`);
