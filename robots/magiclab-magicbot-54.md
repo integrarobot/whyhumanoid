@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 4-5
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024
+- **Unveiled**: 2024 (MagicBot first-generation introduction)
 - **Platform and mobility**: Bipedal humanoid; MagicBot general-purpose platform, not MagicBot Z1.
 - **Software**: MagicNet multi-robot system; SDK
 - **Voice**: Not disclosed

@@ -16,7 +16,7 @@ Manufacturer claims throughout: confirm the exact configuration, duty cycle, pay
 - **Runtime (hours)**: Approx. 4–5 (company)
 - **Walking speed (km/h)**: Not applicable (wheeled)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-11-23 (iX public unveiling)
 - **Platform and mobility**: Wheeled humanoid; max speed 1.5 m/s (company)
 - **Degrees of freedom and grippers**: 24 active DoF excluding hands: 7 per arm, neck 2, waist/lifting 5, base 3; dexterous hands standard (company)
 - **Sensors and compute**: Head: 1 wide-angle camera and 3 fisheye cameras; chest: 1 RGB-D camera; wrists: 2 wide-angle cameras; 2 LiDAR; 8 ultrasonic sensors; IMU. Compute: NVIDIA Orin NX 16 GB, 157 TOPS (standard) or NVIDIA Thor 64 GB, 730 TOPS (Pro) (company)

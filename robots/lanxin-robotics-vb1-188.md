@@ -16,7 +16,7 @@ VB1-I and VB2 variants listed by Atlas not separately verified
 - **Runtime (hours)**: 2-3
 - **Walking speed (km/h)**: 0-4.3 (0-1.2 m/s, wheeled)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2024 (VB1 public product documentation)
 - **Platform and mobility**: Wheeled humanoid on four-wheel omnidirectional base; operating height 0.4-2 m
 - **Degrees of freedom and grippers**: 6 arm joints
 - **Sensors and compute**: Panoramic RGB-D vision; 3D laser SLAM

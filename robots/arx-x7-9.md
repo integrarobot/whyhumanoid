@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024-08 (ARX X7 public release)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Not found
 - **Voice**: Not disclosed

@@ -12,6 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 
 - **Weight (kg)**: 19.5
 - **Payload or carry (kg)**: 4 rated / 6.5 peak per arm
+- **Unveiled**: 2026-06-09 (Axol public introduction)
 - **Platform and mobility**: Arms for table / cart / optional Jelly Mobile base
 - **Degrees of freedom and grippers**: Two 7-DoF arms; 860 mm reach each
 - **Battery and charging**: Optional Jelly Mobile: 2.4 kWh

@@ -10,6 +10,7 @@ Extraction contains legal notices and design content; no usable technical parame
 
 ## Specifications
 
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 
 ## Company

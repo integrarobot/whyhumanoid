@@ -16,7 +16,7 @@ Specifications from official product page; not independently tested
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-08 (TianGong Omni public debut at WRC 2026)
 - **Platform and mobility**: Small bipedal humanoid research platform
 - **Degrees of freedom and grippers**: 31: legs 6×2, arms 7×2, waist 3, neck 2
 - **Sensors and compute**: 2070 TFLOPS domain controller (flagship version)

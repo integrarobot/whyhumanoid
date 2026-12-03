@@ -16,7 +16,7 @@ Research robot; specs not published on lab page
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2026 (KAIST Humanoid v0.9 public research demonstration)
 - **Platform and mobility**: Full-size bipedal research humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

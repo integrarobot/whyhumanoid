@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: &gt;8
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Dual-arm humanoid upper body (waist + neck) on mobile base
 - **Degrees of freedom and grippers**: Waist 2, neck 2; arm reach 683 mm
 - **Sensors and compute**: RGBD ×4, fisheye camera ×3

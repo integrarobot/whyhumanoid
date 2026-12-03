@@ -16,7 +16,7 @@ Company claims &gt;1,000 units deployed, a 106.286 km Guinness walk and CR/CE-MD
 - **Runtime (hours)**: Standing 3 (Ultra) / 4.5 (Lite); walking 1.5+
 - **Walking speed (km/h)**: Up to 4.3 (1.2 m/s, Ultra); 2.9 (0.8 m/s, Lite)
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024-08-18 (A2 launch, AgiBot launch event)
+- **Unveiled**: 2024-08-18 (A2 family launch)
 - **Platform and mobility**: Full-size bipedal humanoid for reception, guidance and performances
 - **Degrees of freedom and grippers**: 40 (Ultra: 2 neck, 7 per arm, 6 per leg, 6-DoF dexterous hands); 23 (Lite)
 - **Sensors and compute**: Ultra: 3D LiDAR, RGB-D, RGB and fisheye cameras; 16-core CPU + NVIDIA Jetson Orin 64G

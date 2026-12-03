@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: ≥4
 - **Walking speed (km/h)**: 7.2
 - **Running speed (km/h)**: 7.2
-- **Unveiled**: 2024
+- **Unveiled**: 2024-09 (D7 public unveiling)
 - **Platform and mobility**: Wheeled dual-arm humanoid on 360° omnidirectional chassis; 180° rotating waist; max 2 m/s; 8° slopes at full load
 - **Degrees of freedom and grippers**: 23 excl. end effectors; 7-DoF arms; optional gripper or three-/five-finger dexterous hands
 - **Sensors and compute**: Front and rear LiDAR, vision, tactile and audio sensing; NVIDIA Jetson Orin + RK3588 dual-chip, 275 TOPS (upgradeable)

@@ -16,7 +16,7 @@ Hyper-realistic social humanoid, not a work robot
 - **Runtime (hours)**: 8-10
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2026 (Moya public presentation)
 - **Platform and mobility**: Full-body tendon-driven bionic humanoid
 - **Degrees of freedom and grippers**: 100+
 - **Sensors and compute**: Not verified

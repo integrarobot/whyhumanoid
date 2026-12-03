@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024-11-20 (Proxie public introduction)
 - **Platform and mobility**: Wheeled mobile manipulator; Proxie uses a 360-degree swerve-drive base.
 - **Software**: Not found
 - **Voice**: Not disclosed

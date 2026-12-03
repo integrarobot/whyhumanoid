@@ -16,7 +16,7 @@ Distinguish hand speed from travel speed; repeat tests with specified load and r
 - **Runtime (hours)**: 4–6
 - **Walking speed (km/h)**: Not published (base)
 - **Running speed (km/h)**: Not applicable; ≥10 m/s is end-effector speed
-- **Unveiled**: 2024
+- **Unveiled**: 2024-04-25 (S1 public introduction)
 - **Platform and mobility**: Manipulation platform
 - **Degrees of freedom and grippers**: 7 DoF per arm; 194 cm span between hands
 - **Battery and charging**: 4–6 h claimed; tethered power supported

@@ -16,7 +16,7 @@ Research robot; specs not captured
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2024 (ARMAR-7 public demonstration)
 - **Platform and mobility**: Humanoid assistive robot (ARMAR family since 1998)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

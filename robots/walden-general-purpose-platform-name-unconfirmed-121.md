@@ -10,6 +10,7 @@ Separate funding, orders and customer-specific operational evidence
 
 ## Specifications
 
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: General-purpose industrial robotics; form unconfirmed in specifications
 
 ## Market

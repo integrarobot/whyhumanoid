@@ -16,7 +16,7 @@ Company calls it the first Russian anthropomorphic AI robot. No specifications o
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-11 (AIDOL walking robot public presentation)
 - **Platform and mobility**: Anthropomorphic walking robot for industrial and service use (company); desktop version for reception/medical/education
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

@@ -16,7 +16,7 @@ Pro weighs ~60 kg
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 5
 - **Running speed (km/h)**: Not published
-- **Unveiled**: 2023
+- **Unveiled**: 2023-07 (GR-1 public debut at WAIC 2023)
 - **Platform and mobility**: Research bipedal humanoid
 - **Degrees of freedom and grippers**: GR-1: 44 actuators; GR-1L: 34; hands depend on variant
 - **Sensors and compute**: Intel i7-13700H (specification sheet); confirm camera/configuration

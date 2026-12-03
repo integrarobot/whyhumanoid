@@ -67,7 +67,8 @@
             "https://www.techtimes.com/articles/322782/20260803/pokebot-lands-100m-four-months-to-attack-robotics-last-hard-problem-robot-manipulation.htm"
           ]
         },
-        "source_hash": "55386162a9816d2a"
+        "source_hash": "d870fe76ce86642e",
+        "reason": "Reviewed 3 Dec 2026: only an introduction-date audit note was appended to Sources / checked. Existing funding/specification evidence and curated facet value are unchanged; no robot presentation year is assigned."
       }
     }
   }

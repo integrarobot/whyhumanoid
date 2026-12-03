@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: 5
-- **Unveiled**: 2025
+- **Unveiled**: 2023-12 (Kuavo family public launch)
 - **Platform and mobility**: Bipedal; KUAVO 4 Pro: bipedal humanoid; walking 0.4 m/s, running 5 km/h (manual)
 - **Degrees of freedom and grippers**: KUAVO 4 Pro: 28 body DoF excl. end effectors (head 2, arms 7×2, legs 6×2); optional 6-DoF dexterous hands or 1-DoF gripper
 - **Sensors and compute**: KUAVO 4 Pro MaxA: Orbbec Gemini-335L head camera; 2× RealSense D405 wrist cameras; 6-mic array; Livox Mid-360 LiDAR; IMU; joint temperature sensors; Intel i9-13900 + NVIDIA AGX Orin

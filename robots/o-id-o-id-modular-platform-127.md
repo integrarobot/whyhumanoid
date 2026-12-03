@@ -13,6 +13,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Height (cm)**: 172
 - **Weight (kg)**: 70
 - **Payload or carry (kg)**: 16
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Wheeled; Modular manipulator; holonomic base indicated
 - **Degrees of freedom and grippers**: 30 DoF; more than 9 interchangeable modules
 - **Autonomy and supervision**: 24/7 availability advertised; battery/interventions unspecified

@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 8 (max speed, 2021 design target)
 - **Running speed (km/h)**: Not published
-- **Unveiled**: 2023-12 (Gen 2 hardware reveal)
+- **Unveiled**: 2023-12-13 (Optimus Gen 2 public introduction)
 - **Platform and mobility**: Bipedal general-purpose humanoid; stairs and uneven terrain (Oct 2024); articulated toes and foot force/torque sensors; 30% faster walk vs prior gen (Dec 2023); obstacle/person avoidance via onboard nets; max speed ~8 km/h (2021 design target)
 - **Degrees of freedom and grippers**: Neck 2 DoF (Dec 2023). Gen 2 hands (Dec 2023): 11 DoF, tactile sensing on all fingers. Later Optimus hand (Musk Jan 2025; patent Apr 2026): 22 DoF biomimetic, tendon-driven, actuators in the forearm, 25 actuators per arm (50 for both hands). Whole-body DoF not published.
 - **Sensors and compute**: Eight cameras and the same Autopilot computer as Tesla vehicles (2021 announcement); joint position encoders; force/torque sensors in the feet; tactile sensing in all fingers; actuators with integrated electronics (Dec 2023); rear camera used to dock at the charger

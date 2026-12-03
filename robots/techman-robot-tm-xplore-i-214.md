@@ -16,7 +16,7 @@ Specs not published in news pages
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Unveiled at NVIDIA GTC, 2026-03-18 (company)
+- **Unveiled**: 2026-03 (Current wheeled TM Xplore I introduction at GTC 2026)
 - **Platform and mobility**: Humanoid upper body on wheeled mobile base
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: NVIDIA Jetson Thor; built-in vision

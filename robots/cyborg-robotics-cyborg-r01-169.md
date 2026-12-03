@@ -16,7 +16,7 @@ Product page not reviewed; specifications not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-07-26 (CYBORG-R01 public debut at WAIC 2025)
 - **Platform and mobility**: Full-size bipedal humanoid; company focus on high-risk inspection and special operations
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

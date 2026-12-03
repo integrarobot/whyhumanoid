@@ -16,7 +16,7 @@ certifications/CE still planned
 - **Runtime (hours)**: 1.5
 - **Walking speed (km/h)**: Not published for Digit 5
 - **Running speed (km/h)**: Not published for Digit 5
-- **Unveiled**: 2026-09-15 (unveiling)
+- **Unveiled**: 2026-09-15 (Digit 5 unveiling)
 - **Platform and mobility**: Industrial bipedal humanoid
 - **Degrees of freedom and grippers**: Interchangeable tools; ISO flange mounting; DoF unpublished
 - **Sensors and compute**: Cameras, depth and IMU; NVIDIA IGX Thor / Halos collaboration

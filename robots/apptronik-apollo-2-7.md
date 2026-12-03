@@ -16,7 +16,7 @@ Request Apollo 2 specifications and configuration
 - **Runtime (hours)**: Not published per Apollo 2 battery
 - **Walking speed (km/h)**: Not published for Apollo 2
 - **Running speed (km/h)**: Not published for Apollo 2
-- **Unveiled**: Original Apollo: 2023; Apollo 2: date unverified
+- **Unveiled**: 2026-06-30 (Apollo 2 public unveiling)
 - **Platform and mobility**: Modular mobility: bipedal or wheeled base
 - **Degrees of freedom and grippers**: Dexterous manipulation; DoF count unpublished on page
 - **Sensors and compute**: Artemis perception and planning; chip unspecified

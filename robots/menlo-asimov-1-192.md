@@ -16,7 +16,7 @@ Kit assembled by the buyer
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-04 (Asimov 1 official launch)
 - **Platform and mobility**: Bipedal open-hardware humanoid kit
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

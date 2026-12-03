@@ -16,7 +16,7 @@ Verify K-Scale repositories and announcement before reserving; shop domain faile
 - **Runtime (hours)**: 4
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2025
+- **Unveiled**: 2025 (K-Bot public launch)
 - **Platform and mobility**: Bipedal open-hardware humanoid; K-Bot. Open-source status does not replace its locomotion category.
 - **Software**: K-OS open-source stack
 - **Voice**: Not disclosed

@@ -16,7 +16,7 @@ Specifications from official product page; not independently tested
 - **Runtime (hours)**: 6
 - **Walking speed (km/h)**: 0.4-3.6
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-09-16 (ugo Nova public announcement)
 - **Platform and mobility**: Wheeled humanoid upper body on 4 mecanum wheels
 - **Degrees of freedom and grippers**: Head 2 + arms 7×2 + 1-axis 2-finger hand ×2 + waist 4 + mecanum base 4; lifter
 - **Sensors and compute**: Stereo head camera; RGB camera in each hand; NVIDIA Jetson Thor main PC

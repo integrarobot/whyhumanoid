@@ -16,7 +16,7 @@ Pre-order stage; verify delivery terms
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-08 (ET1 public introduction at WRC)
 - **Platform and mobility**: Bipedal humanoid for entertainment and performance
 - **Degrees of freedom and grippers**: 26 (Standard); 26 + 12 dexterous-hand DoF (Pro, Flagship)
 - **Sensors and compute**: Stereo camera; RK3588 + RDK X5; Orin Nano 40 TOPS (Pro) / NX 100 TOPS (Flagship)

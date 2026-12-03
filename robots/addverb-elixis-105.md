@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 1-1.5
 - **Walking speed (km/h)**: 3.6
 - **Running speed (km/h)**: 3.6
-- **Unveiled**: 2025
+- **Unveiled**: 2025 (Elixis public introduction)
 - **Platform and mobility**: Bipedal humanoid; Elixis. Elixis-W is a separate wheeled variant.
 - **Software**: MPC + reinforcement learning; stereo depth, 3D LiDAR, IMU
 - **Voice**: Not disclosed

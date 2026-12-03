@@ -13,6 +13,7 @@ confirm deliveries and support
 - **Height (cm)**: 130
 - **Weight (kg)**: 40
 - **Runtime (hours)**: 2.5–3.5
+- **Unveiled**: 2026-08 (Lumi public introduction)
 - **Platform and mobility**: Bipedal humanoid based on G1 platform
 - **Degrees of freedom and grippers**: 34 total DoF; 29-DoF G1-compatible body
 - **Sensors and compute**: Jetson Thor 64 GiB; stereo 1920×1200/30 fps; 10 Gb network

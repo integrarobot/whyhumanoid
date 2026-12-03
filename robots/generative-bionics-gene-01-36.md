@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 4
 - **Walking speed (km/h)**: 4
 - **Running speed (km/h)**: 4
-- **Unveiled**: 2026
+- **Unveiled**: 2026-01-05 (GENE.01 concept unveiling at CES)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Custom robotics OS; AMD compute; tactile skin
 - **Voice**: Not disclosed

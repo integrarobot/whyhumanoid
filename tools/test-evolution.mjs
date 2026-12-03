@@ -38,8 +38,8 @@ test('Humanoids: introductions per year equal the dated Release values of the ca
   // Pinned decisions on the 25 Nov 2026 formats (Codex): dated release events in, everything else out with a reason.
   const byId = new Map(src.humanoids.records.map((r) => [r.id, `${r.Lab} ${r.Robot}`]));
   const at = (id) => c.columns.find((col) => col.items.includes(byId.get(id)))?.key;
-  for (const [id, year] of [[152, '2019'], [154, '2021'], [214, '2026'], [156, '2026'], [3, '2023']]) assert.equal(at(id), year, `${id}`);
-  for (const id of [44, 132, 135, 136, 137, 198]) assert.equal(at(id), undefined, `${id} is not dated`);
+  for (const [id, year] of [[152, '2019'], [154, '2021'], [214, '2026'], [156, '2026'], [3, '2023'], [44, '2013'], [135, '2026'], [136, '2026'], [198, '2026'], [7, '2026'], [35, '2024'], [51, '2025'], [215, '2024']]) assert.equal(at(id), year, `${id}`);
+  for (const id of [132, 134, 137, 220, 251]) assert.equal(at(id), undefined, `${id} is not dated`);
   for (const col of c.columns) assert.equal(col.value, years[col.key] ?? 0, col.key);
   assert.equal(c.columns.reduce((a, x) => a + x.value, 0), Object.values(years).reduce((a, b) => a + b, 0));
   // Software or AI models recorded in the Humanoids tab are outside the robot denominator (tools/catalogue-classification.json).
@@ -47,6 +47,23 @@ test('Humanoids: introductions per year equal the dated Release values of the ca
   assert.equal(c.coverage.total, src.humanoids.records.length - software);
   assert.equal(c.coverage.included + c.coverage.excluded.reduce((a, x) => a + x.count, 0), src.humanoids.records.length - software);
   assert.ok(!c.columns.some((x) => x.t > c.domain.end), 'nothing after the snapshot');
+  assert.equal(c.final.dated + c.undated.models, c.coverage.total, 'dated and undated reconcile the full robot denominator');
+  assert.equal(c.final.total, c.coverage.total);
+  assert.equal(c.final.undated, c.undated.models);
+  assert.equal(c.undated.items.length, c.undated.models, 'every undated entry is named');
+  assert.deepEqual(c.table.rows.at(-1).slice(0, 2), ['Total', String(c.coverage.total)]);
+  assert.equal(c.table.rows.at(-2)[0], 'Date unknown');
+  assert.match(c.summary, /dated \+ \d+ date unknown = \d+ catalogue entries/);
+});
+
+test('Humanoids: a future presentation never enters a historical year', () => {
+  const input = structuredClone(src);
+  input.humanoids.records.find((r) => r.id === 1).Release = '2099 (public introduction)';
+  const c = buildEvolution(input).charts.find((x) => x.id === 'humanoids');
+  assert.equal(c.final.dated, chart('humanoids').final.dated - 1);
+  assert.equal(c.undated.models, chart('humanoids').undated.models + 1);
+  assert.ok(c.coverage.excluded.some((x) => /after this snapshot/.test(x.reason)));
+  assert.equal(c.final.dated + c.undated.models, c.final.total);
 });
 
 test('Deployments: documented status by date, never projected back, undated kept apart, totals reconcile with today', () => {

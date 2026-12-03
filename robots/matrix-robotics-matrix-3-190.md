@@ -16,7 +16,7 @@ Technical specification table not captured
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Launched 2026-01-10 (company)
+- **Unveiled**: 2026-01-10 (MATRIX-3 public unveiling)
 - **Platform and mobility**: Bipedal humanoid with integrated linear actuators
 - **Degrees of freedom and grippers**: 27-DoF cable-driven hand
 - **Sensors and compute**: Fingertip tactile sensor arrays (down to 0.1 N); distributed sensing in biomimetic skin; vision system with spatial-perception foundation model (company)

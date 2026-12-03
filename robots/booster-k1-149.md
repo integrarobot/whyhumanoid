@@ -16,7 +16,7 @@ Runtime differs strongly by edition
 - **Runtime (hours)**: ~1.2 (1 h 10 min walking at 1.1 m/s; Geek Edition 20 min)
 - **Walking speed (km/h)**: 7.2 (2 m/s, manufacturer)
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2025-10-24 (K1 unveiling, company release)
+- **Unveiled**: 2025-10-24 (K1 unveiling)
 - **Platform and mobility**: Compact bipedal humanoid (education, competitions, research); carrying handle
 - **Degrees of freedom and grippers**: 22: 6 per leg, 4 per arm, 2 head
 - **Sensors and compute**: Binocular camera; 9-axis IMU; GPU 48 (Geek) / 117 (Education) / 200 (Professional) TOPS

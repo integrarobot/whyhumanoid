@@ -16,7 +16,7 @@ Specs not verified; Nova not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: 2026-09 (released)
+- **Unveiled**: 2026 (Flex public design introduction)
 - **Platform and mobility**: Foldable wheeled humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

@@ -16,7 +16,7 @@ Specs not verified for C1
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Humanoid for guided tours / reception
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

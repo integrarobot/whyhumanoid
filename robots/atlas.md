@@ -16,7 +16,7 @@ IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and spe
 - **Runtime (hours)**: 4; 2 with heavy lifting
 - **Walking speed (km/h)**: Not published in this specification sheet
 - **Running speed (km/h)**: Not published in this specification sheet
-- **Unveiled**: Industrial version: exact date unverified
+- **Unveiled**: 2026-01-05 (Industrial Atlas product-version unveiling)
 - **Platform and mobility**: Electric bipedal humanoid
 - **Degrees of freedom and grippers**: 56 DoF; tactile fingers and palms
 - **Sensors and compute**: 360° vision; tactile sensors

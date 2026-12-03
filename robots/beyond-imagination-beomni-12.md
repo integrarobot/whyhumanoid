@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2022-01 (Beomni public reveal at CES 2022)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Beomni AI brain; Arcana LLM-free synthetic brain / universal humanoid OS; Aura orchestration OS; Hive Mind fleet learning; learning by VR teleoperation (company)
 - **Voice**: Not disclosed

@@ -16,7 +16,7 @@ Company claims fastest ground humanoid; peak speed is a company claim
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: &gt;39.6 peak (&gt;11 m/s, company)
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-02-02 (Bolt public unveiling)
 - **Platform and mobility**: Full-size bipedal humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

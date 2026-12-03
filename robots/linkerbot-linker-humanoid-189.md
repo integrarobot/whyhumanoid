@@ -16,7 +16,7 @@ Company is mainly a dexterous-hand maker; LinkerArm A7 (arm) not added
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Wheeled humanoid: differential two-wheel base with lifting column
 - **Degrees of freedom and grippers**: Arms 2×7
 - **Sensors and compute**: Not verified

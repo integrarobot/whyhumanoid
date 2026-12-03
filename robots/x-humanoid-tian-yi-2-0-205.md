@@ -16,7 +16,7 @@ Specs not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2025 (Tian Yi 2.0 public exhibition at WRC 2025)
 - **Platform and mobility**: Humanoid form, remote operation supported
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

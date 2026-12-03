@@ -16,7 +16,7 @@ Z1 not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2025 (Zerith H1 public product presentation)
 - **Platform and mobility**: Wheeled humanoid
 - **Degrees of freedom and grippers**: 23 total
 - **Sensors and compute**: Not verified

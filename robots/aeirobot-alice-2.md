@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2024 (ALICE 4 public introduction at RobotWorld 2024)
 - **Platform and mobility**: Bipedal humanoid; ALICE 4/5 have two articulated legs. The robot generation is not specified; ALICE M1 is a separate mobile-base model.
 - **Software**: AI-based autonomous soccer robot
 - **Voice**: Not disclosed

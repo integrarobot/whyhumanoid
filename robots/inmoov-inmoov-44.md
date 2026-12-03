@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2012-01 (project initiated as open-source 3D-printed prosthetic hand; inmoov.fr)
+- **Unveiled**: 2013-01 (Integrated InMoov humanoid public presentation)
 - **Platform and mobility**: DIY project; assembly guide describes non-motorized legs
 - **Software**: MyRobotLab; construction resources and community integrations
 - **Voice**: Not disclosed

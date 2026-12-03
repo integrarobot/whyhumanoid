@@ -31,12 +31,14 @@ const gridX = (ticks) => ticks.map((t) => `<i class="gx${t.minor ? ' mn' : ''}" 
 
 // ---------- the seven chart bodies ----------
 function columnsBody(c, compactView) {
-  const max = Math.max(...c.columns.map((x) => x.value), 1);
+  const max = Math.max(...c.columns.map((x) => x.value), c.undated?.models ?? 0, 1);
   const n = c.columns.length;
   const map = c.columns.map((x, i) => `${dayNumber(`${x.key}-01-01`)}:${pct(i / n)}`).concat(`${dayNumber(c.domain.end)}:100%`).join(',');
   const cols = c.columns.map((x) => `<div class="ec" data-t="${dayNumber(x.t)}" data-n="${x.value}" title="${esc(`${x.label}${x.partial ? ' (to date)' : ''}: ${x.value} ${c.unit}`)}"><span class="ev" style="bottom:calc(${pct(x.value / max)} + 3px)">${x.value || ''}</span><span class="eb" style="height:${pct(x.value / max)}"></span></div>`).join('');
-  const labels = c.columns.map((x, i) => `<span class="${n > 8 && i % 2 ? 'mn' : ''}">${esc(x.label)}${x.partial ? '<sup>*</sup>' : ''}</span>`).join('');
-  return { plot: `<div class="evo-cols" style="--n:${n}">${cols}</div>`, after: `<div class="evo-cl" style="--n:${n}" aria-hidden="true">${labels}</div>${compactView ? '' : `<p class="evo-fn"><sup>*</sup>${esc(c.columns.at(-1).label)} counts to ${esc(fmtDay(c.domain.end))}.</p>`}`, map, readout: 'sum' };
+  const labels = c.columns.map((x, i) => `<span class="${n > 16 && (i % 4 || n - 1 - i < 3) && i !== n - 1 ? 'sparse' : n > 8 && i % 2 && i !== n - 1 ? 'mn' : ''}">${esc(x.label)}${x.partial ? '<sup>*</sup>' : ''}</span>`).join('');
+  const u = c.undated;
+  const side = u ? `<div class="evo-und" title="${esc(`${u.label}: ${u.models} catalogue entries. Outside the timeline; no year has been assigned.`)}"><div class="ec"><span class="ev" style="bottom:calc(${pct(u.models / max)} + 3px)">${u.models}</span><span class="eb unknown" style="height:${pct(u.models / max)}"></span></div><span class="ul">${esc(u.label)}</span></div>` : '';
+  return { plot: `<div class="evo-cols" style="--n:${n}">${cols}</div>`, after: `<div class="evo-cl" style="--n:${n}" aria-hidden="true">${labels}</div><div class="evo-recent">${c.columns.slice(-3).map((x) => `<span>${esc(x.label)}: <b>${x.value}</b></span>`).join('')}</div>${compactView ? '' : `<p class="evo-fn"><sup>*</sup>${esc(c.columns.at(-1).label)} counts to ${esc(fmtDay(c.domain.end))}. The grey bar has no date and does not participate in replay.</p>`}`, side, map, readout: 'sum' };
 }
 
 function stackBody(c, compactView) {
@@ -121,7 +123,7 @@ function chartHtml(c, { compactView = false, idp = '' } = {}) {
   return `<div class="evo-chart evo-type-${c.type}" data-chart="${esc(c.id)}" data-t0="${t0}" data-t1="${t1}" data-prec="${esc(c.precision)}"${b.map ? ` data-map="${b.map}"` : ''} data-readout="${b.readout}" data-one="${esc(unitOne(c))}" data-many="${esc(unitMany(c))}">
 <div class="evo-fig" role="img" aria-label="${esc(`${c.title}. ${c.summary}`)}"><div class="evo-main">${plot}${b.after ?? ''}</div>${b.side ?? ''}</div>
 ${b.legend}
-<div class="evo-read"><span class="evo-date" aria-hidden="true">${c.type === 'scatter' ? 'Published by ' : 'Through '}<b>${esc(fmtDay(c.domain.end))}</b></span><span class="evo-n" aria-hidden="true"><b>${final}</b> ${esc(final === 1 ? unitOne(c) : unitMany(c))}</span>${compactView ? '' : `<span class="evo-st">${esc(c.status === 'complete' ? 'Complete coverage' : 'Partial coverage')}</span>`}</div>
+<div class="evo-read"><span class="evo-date" aria-hidden="true">${c.type === 'scatter' ? 'Published by ' : 'Through '}<b>${esc(fmtDay(c.domain.end))}</b></span><span class="evo-n" aria-hidden="true"><b>${final}</b> ${esc(final === 1 ? unitOne(c) : unitMany(c))}</span>${c.type === 'columns' && c.undated ? `<span class="evo-unknown-n"><b>${c.undated.models}</b> date unknown · <b>${c.final.total}</b> catalogue total</span>` : ''}${compactView ? '' : `<span class="evo-st">${esc(c.status === 'complete' ? 'Complete coverage' : 'Partial coverage')}</span>`}</div>
 <div class="evo-track" aria-hidden="true"><i class="evo-prog" style="width:100%"></i></div>
 </div>`;
 }

@@ -16,7 +16,7 @@ Confirm 1S hardware, regional support and site navigation. Keep operating and st
 - **Runtime (hours)**: Up to 8 operation; 24 standby (OEM; workload not specified)
 - **Walking speed (km/h)**: Not applicable: wheeled platform; translational speed not verified
 - **Running speed (km/h)**: Not applicable: wheeled platform
-- **Unveiled**: Not verified for the 1S version
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Wheeled service humanoid with two articulated arms; greeting, guided tours, information and promotion (OEM)
 - **Degrees of freedom and grippers**: OEM diagram identifies 15 high-performance servo motors
 - **Sensors and compute**: OEM diagram: 13 MP camera, microphone array, ToF cliff sensing, obstacle sensors, soft skin on arms and infrared recharge sensor; compute not specified

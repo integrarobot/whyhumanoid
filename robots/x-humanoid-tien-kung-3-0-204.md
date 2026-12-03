@@ -16,7 +16,7 @@ Spec table is image-only; specs not verified. Tien Kung 2.0 treated as earlier e
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-02-10 (Embodied Tien Kung 3.0 launch)
 - **Platform and mobility**: General-purpose humanoid platform (guiding, security inspection, industrial logistics)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

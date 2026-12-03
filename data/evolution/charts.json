@@ -18,15 +18,117 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "Models in the free catalogue by the year of their recorded release or unveiling: 70 of 252 robots are dated.",
-   "meaning": "Release or unveiling date as recorded in the free Humanoids catalogue: when a model was introduced, not sales, deliveries or fleet size.",
+   "subtitle": "252 catalogue robot entries: 200 dated + 52 date unknown. Each entry counts once.",
+   "meaning": "Documented public introduction date of the model, version or family named by the catalogue entry, including prototype and design presentations. A family counts once. Dates do not indicate commercial availability, deliveries or operation. Company founding, funding, internal development, review dates and future targets are not introduction dates.",
    "unit": "models",
    "precision": "year",
    "domain": {
-    "start": "2016-01-01",
+    "start": "2004-01-01",
     "end": "2026-12-03"
    },
    "columns": [
+    {
+     "key": "2004",
+     "label": "2004",
+     "t": "2004-12-31",
+     "value": 1,
+     "partial": false,
+     "items": [
+      "Rainbow Hubo"
+     ]
+    },
+    {
+     "key": "2005",
+     "label": "2005",
+     "t": "2005-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
+    {
+     "key": "2006",
+     "label": "2006",
+     "t": "2006-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
+    {
+     "key": "2007",
+     "label": "2007",
+     "t": "2007-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
+    {
+     "key": "2008",
+     "label": "2008",
+     "t": "2008-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
+    {
+     "key": "2009",
+     "label": "2009",
+     "t": "2009-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
+    {
+     "key": "2010",
+     "label": "2010",
+     "t": "2010-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
+    {
+     "key": "2011",
+     "label": "2011",
+     "t": "2011-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
+    {
+     "key": "2012",
+     "label": "2012",
+     "t": "2012-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
+    {
+     "key": "2013",
+     "label": "2013",
+     "t": "2013-12-31",
+     "value": 1,
+     "partial": false,
+     "items": [
+      "InMoov InMoov"
+     ]
+    },
+    {
+     "key": "2014",
+     "label": "2014",
+     "t": "2014-12-31",
+     "value": 1,
+     "partial": false,
+     "items": [
+      "Robotis DARWIN-MINI"
+     ]
+    },
+    {
+     "key": "2015",
+     "label": "2015",
+     "t": "2015-12-31",
+     "value": 0,
+     "partial": false,
+     "items": []
+    },
     {
      "key": "2016",
      "label": "2016",
@@ -51,9 +153,13 @@
      "key": "2018",
      "label": "2018",
      "t": "2018-12-31",
-     "value": 0,
+     "value": 3,
      "partial": false,
-     "items": []
+     "items": [
+      "Diligent Moxi",
+      "Maxtronics NAO6",
+      "Ubtech Yanshee"
+     ]
     },
     {
      "key": "2019",
@@ -77,20 +183,26 @@
      "key": "2021",
      "label": "2021",
      "t": "2021-12-31",
-     "value": 2,
+     "value": 4,
      "partial": false,
      "items": [
       "Engineered Arts Ameca",
-      "PAL Kangaroo"
+      "Oversonic RoBee",
+      "PAL Kangaroo",
+      "Ubtech Walker X"
      ]
     },
     {
      "key": "2022",
      "label": "2022",
      "t": "2022-12-31",
-     "value": 1,
+     "value": 5,
      "partial": false,
      "items": [
+      "Beyond Imagination Beomni",
+      "Enchanted Mirokai",
+      "IHMC Robotics Nadia",
+      "Pib pib",
       "Xiaomi Cyber One"
      ]
     },
@@ -98,14 +210,17 @@
      "key": "2023",
      "label": "2023",
      "t": "2023-12-31",
-     "value": 6,
+     "value": 9,
      "partial": false,
      "items": [
       "Aeolus aeo",
       "Fourier GR-1",
+      "Kepler Forerunner K1",
+      "Leju Kuavo",
       "PAL TIAGo Pro",
       "Sanctuary AI Phoenix",
       "Tesla Optimus Gen 2",
+      "Ubtech Panda",
       "Unitree H1"
      ]
     },
@@ -113,140 +228,307 @@
      "key": "2024",
      "label": "2024",
      "t": "2024-12-31",
-     "value": 19,
+     "value": 41,
      "partial": false,
      "items": [
+      "ARX X7",
+      "AeiROBOT Alice",
       "Agibot A2 (A2 Ultra / A2 Lite)",
       "Agibot X1",
+      "Argon One",
       "Astribot S1",
+      "Boardwalk Alex",
       "Booster T1",
-      "Clone Clone",
+      "Borg Borg 01",
+      "Cobot Proxie",
+      "Deep DR01",
       "Engineai PM01",
       "Engineai SE01",
       "Fourier GR-2",
       "GAC Group GoMate",
-      "Kepler Forerunner K1",
-      "LimX Oli",
+      "Galaxea R1",
+      "Galbot G1",
+      "KIT H²T ARMAR-7",
+      "Kepler Forerunner K2",
+      "Lanxin Robotics VB1",
+      "Lumos LUS",
       "Magiclab Magicbot",
+      "Matrix Robotics MATRIX-1",
       "Mentee MenteeBot",
       "Noetix Dora",
+      "PNDbotics Adam",
+      "Pollen Reachy 2",
       "Pudu D7",
+      "Pudu D9",
       "Qinglong Qinglong",
+      "Rainbow RB-Y1",
+      "Realbotix Aria",
+      "Reflex Reflex",
       "Robotera Star 1",
+      "Svaya Robotics Bimanual Humanoid Robot",
+      "Tokyo Torobo",
       "Ubtech Walker S1",
-      "Unitree G1"
+      "UniX Wanda",
+      "Unitree G1",
+      "Weave Isaac",
+      "Westwood Themis"
      ]
     },
     {
      "key": "2025",
      "label": "2025",
      "t": "2025-12-31",
-     "value": 25,
+     "value": 65,
      "partial": false,
      "items": [
+      "1X NEO (Home Robot)",
+      "AIDOL AIDOL (walking version)",
       "Addverb Elixis",
       "Agibot G2",
       "Agibot X2 (X2 Neo / X2 Ultra)",
+      "Agile One",
       "Booster K1",
-      "Borg Borg 01",
+      "CASBOT CASBOT 02",
+      "CASBOT CASBOT W1",
+      "Cartwheel Yogi",
+      "Clone Clone",
+      "Cyborg Robotics CYBORG-R01",
+      "Cyborg Robotics CYBORG-W01",
+      "Deep DR02",
+      "Dexmate Vega",
       "Dobot Atom",
+      "Dobot Atom-W",
+      "Duatic DXTR",
       "Engineai T800",
       "Estun Codroid Codroid 02",
       "Figure Figure 03",
       "Foundation Phantom MK1",
-      "Galbot G1",
+      "Fourier GR-3",
+      "Heima A.D.A.M.",
       "Hexagon AEON",
+      "Holiday Friday",
+      "Igus Iggy Rob",
+      "IntBot Nylo",
+      "Jingchu Humanoid JingChu 1",
       "K-Scale Labs K-bot",
-      "Kepler Forerunner K2",
+      "KEENON Robotics XMAN-R1",
       "Kinisi Kinisi (Bear Robotics offering)",
-      "Leju Kuavo",
+      "LG KAPEX (co-developed with KIST and LG AI Research)",
+      "LimX Oli",
+      "Magiclab MagicBot Z1",
+      "Noetix Bumi",
+      "Noetix E1",
+      "Noetix N2",
+      "Noetix W1 (Hobbs)",
+      "PL-Universe ProWhite",
+      "Paxini Tech TORA DOUBLE ONE",
+      "Phybot M1",
+      "PrimeBOT Q1",
       "Pudu FlashBot Arm",
+      "Revobots Taskbot",
+      "Richtech Robotics Dex",
+      "Robotera L7",
+      "Robros Igris",
+      "Sunday Memo",
       "The Humanoid HMND 01 (Alpha Wheeled / Bipedal)",
+      "Ubtech Cruzr S2",
+      "Ubtech Walker C",
       "Ubtech Walker S2",
+      "Ubtech Walker Tienkung",
       "Unitree H2",
       "Unitree R1",
+      "Vanar Generation 1",
       "VinMotion Motion",
-      "Westwood Themis",
+      "Wandercraft Calvin-40",
+      "Wirobotics Allex",
       "X Square Quanta X2",
-      "Xpeng Next-Gen IRON"
+      "X-Humanoid Tian Yi 2.0",
+      "Xpeng Next-Gen IRON",
+      "ZJ Humanoid NAVIAI i3",
+      "Zerith Robotics Zerith H1"
      ]
     },
     {
      "key": "2026",
      "label": "2026",
      "t": "2026-12-03",
-     "value": 14,
+     "value": 67,
      "partial": true,
      "items": [
+      "ASUS Gallop",
       "Agibot A3",
-      "Agile One",
+      "Agibot A3 Ultra",
       "Agility Digit 5 (in development)",
+      "AheadForm Elf·Xuan 2.0",
+      "Almond Axol",
+      "Apptronik Apollo 2",
+      "Astribot T1",
       "Booster T2",
+      "Boston Dynamics Atlas (industrial electric)",
+      "Donut Robotics Cinnamon 1",
+      "DroidUp Moya",
+      "Elite Robots Centaur-G1",
+      "Enactic OpenArm 2.0 (arms)",
+      "Faraday Future FF Futurist",
+      "Faraday Future Master",
+      "Faraday Future Master Mini",
       "Fauna Sprout",
+      "Fourier GRW",
+      "Galaxea Kengo",
+      "Galbot ET1",
+      "Galbot S1",
+      "Geek+ Gino 1",
       "Generative Bionics GENE.01",
+      "Genesis Eno",
+      "Gento Robotics Gento Luna",
+      "JAKA Robotics JAKA π",
+      "KAIST DRCD Lab KAIST Humanoid",
+      "Kinetix Kaibot",
+      "LG CLOiD",
+      "Lightberry Lumi",
       "LimX Luna",
       "Mabel Mabel",
       "Matrix Robotics MATRIX-3",
+      "Menlo Asimov 1",
+      "MirrorMe Bolt",
       "Neura 4NE1 (Gen 4 announced)",
+      "Nori NORI A3",
+      "Pink Robotics P0",
+      "Plim Robotics Plim",
+      "PrimeBOT T1",
+      "RoboParty ROBOTO 01 / ROBOTO Origin",
+      "RoboScience REX G1",
+      "Robot.com R-Noid",
+      "Robotis K0",
+      "Sharpa Droid D01 / Wave (hands)",
+      "Simplexity Robotics iX",
       "StarBot StarBot Astra",
       "StarBot StarBot Flex",
+      "Sudo #sudo R1",
+      "Switch Onero H1",
       "Techman Robot TM Xplore I",
-      "Unitree H2-X"
+      "Twolabs Tobi",
+      "UMA Version 0",
+      "Ubtech Cruzr Y1",
+      "Ubtech UWORLD U1 Pro",
+      "Ubtech UWORLD U1 Ultra",
+      "Ubtech Walker C1",
+      "UniX Panther",
+      "Unitree G1+",
+      "Unitree H2 Plus",
+      "Unitree H2-X",
+      "Westlake Robotics Westlake o1",
+      "X-Humanoid TianGong Omni",
+      "X-Humanoid Tien Kung 3.0",
+      "XYZ Deux",
+      "ugo ugo Nova"
      ]
     }
    ],
+   "undated": {
+    "label": "Date unknown",
+    "models": 52,
+    "items": [
+     "Agibot G1",
+     "AiMOGA Mornine M1",
+     "Anigon FA-L Series",
+     "Avatar Robotics Avatar humanoid (model name not disclosed)",
+     "Axibo Not disclosed",
+     "CASBOT CASBOT Mini",
+     "Darwin Darwin-0",
+     "Digit Robotics XiaQi X02",
+     "Digit Robotics Xialan R03",
+     "Dobot LUMO L1",
+     "Eden (model not disclosed)",
+     "Feather Feather",
+     "Flourish Flourish robot (model name unconfirmed)",
+     "GENISOM NE01",
+     "Glroad Laborer C1",
+     "Glroad Laborer M1",
+     "Goblin GBLN-01",
+     "Guanggu Dongzhi Lumen H1",
+     "HIRO Industries Origin",
+     "Jingchu Humanoid Jingchu Elf",
+     "Khameleon Not disclosed",
+     "Linkerbot Linker Humanoid",
+     "Lux Not disclosed",
+     "Mind Industrial platform (model unconfirmed)",
+     "MindOn Not disclosed",
+     "Mirsee Robotics MH3",
+     "Model Not disclosed",
+     "Noble Machines Not disclosed",
+     "Nucleus Humanoid service (model unconfirmed)",
+     "O-ID O-ID modular platform",
+     "Perceptyne PR-OMNI",
+     "Peritas Peri",
+     "Persona Inc Not disclosed",
+     "Physical Robotics Pi (π)",
+     "PsiBot PsiBot V1",
+     "Rapid Not disclosed",
+     "Rhoda Not disclosed",
+     "Robotera M7",
+     "Robotera Q5",
+     "Robotis AI Worker FFW-BG2",
+     "Spirit Moz",
+     "Tangible Eggie",
+     "The Bot Company Not disclosed",
+     "Ti5robot T230A",
+     "Tlibot TLIBOT T1",
+     "Tuesday Labs Voxel Series-1",
+     "Ubtech Cruzr 1S",
+     "Unitree H1-2",
+     "Vibe Robotics Vibe 01",
+     "Walden General-purpose platform (name unconfirmed)",
+     "ZJ Humanoid NAVIAI WA2",
+     "Zeroth Robotics Jupiter"
+    ]
+   },
    "final": {
-    "dated": 70,
+    "dated": 200,
+    "undated": 52,
+    "total": 252,
     "by_year": {
+     "2004": 1,
+     "2005": 0,
+     "2006": 0,
+     "2007": 0,
+     "2008": 0,
+     "2009": 0,
+     "2010": 0,
+     "2011": 0,
+     "2012": 0,
+     "2013": 1,
+     "2014": 1,
+     "2015": 0,
      "2016": 1,
      "2017": 1,
-     "2018": 0,
+     "2018": 3,
      "2019": 1,
      "2020": 0,
-     "2021": 2,
-     "2022": 1,
-     "2023": 6,
-     "2024": 19,
-     "2025": 25,
-     "2026": 14
+     "2021": 4,
+     "2022": 5,
+     "2023": 9,
+     "2024": 41,
+     "2025": 65,
+     "2026": 67
     }
    },
-   "summary": "70 dated introductions from 2016 to 2026; 2025 has the most (25). 2026 counts to 2026-12-03.",
+   "summary": "200 dated introductions from 2004 to 2026; 2026 has the most (67). 200 dated + 52 date unknown = 252 catalogue entries. 2026 counts to 2026-12-03.",
    "coverage": {
-    "included": 70,
+    "included": 200,
     "total": 252,
-    "unit": "robots",
+    "unit": "catalogue entries",
     "excluded": [
      {
       "reason": "Release not disclosed or not verified",
-      "count": 123
+      "count": 50
      },
      {
       "reason": "Release field empty",
-      "count": 52
-     },
-     {
-      "reason": "InMoov InMoov: a project start, not a model release",
-      "count": 1
-     },
-     {
-      "reason": "ASUS Gallop: a project start, not a model release",
-      "count": 1
+      "count": 0
      },
      {
       "reason": "HIRO Industries Origin: access or reservations, not a release",
-      "count": 1
-     },
-     {
-      "reason": "LG CLOiD: the release date is written in prose or without a year; it is not read automatically",
-      "count": 1
-     },
-     {
-      "reason": "RoboScience REX G1: the release date is written in prose or without a year; it is not read automatically",
-      "count": 1
-     },
-     {
-      "reason": "Apptronik Apollo 2: The dated year belongs to the original Apollo; the Apollo 2 date is unverified.",
       "count": 1
      },
      {
@@ -254,10 +536,10 @@
       "count": 1
      }
     ],
-    "note": "Release dates as the records write them: 28 to the day, 6 to the month, 36 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
+    "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 73 to the day, 62 to the month, 65 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "Partial: 182 of 252 catalogue robots have no usable release date.",
+   "status_note": "200 of 252 entries have a documented introduction date (79%). 52 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
      "label": "Free Humanoids catalogue, snapshot 2026-12-03",
@@ -267,10 +549,25 @@
    "table": {
     "head": [
      "Year",
-     "Models introduced",
-     "Models"
+     "Catalogue entries",
+     "Models or platforms"
     ],
     "rows": [
+     [
+      "2004",
+      "1",
+      "Rainbow Hubo"
+     ],
+     [
+      "2013",
+      "1",
+      "InMoov InMoov"
+     ],
+     [
+      "2014",
+      "1",
+      "Robotis DARWIN-MINI"
+     ],
      [
       "2016",
       "1",
@@ -282,39 +579,54 @@
       "PAL Talos"
      ],
      [
+      "2018",
+      "3",
+      "Diligent Moxi; Maxtronics NAO6; Ubtech Yanshee"
+     ],
+     [
       "2019",
       "1",
       "PAL ARI"
      ],
      [
       "2021",
-      "2",
-      "Engineered Arts Ameca; PAL Kangaroo"
+      "4",
+      "Engineered Arts Ameca; Oversonic RoBee; PAL Kangaroo; Ubtech Walker X"
      ],
      [
       "2022",
-      "1",
-      "Xiaomi Cyber One"
+      "5",
+      "Beyond Imagination Beomni; Enchanted Mirokai; IHMC Robotics Nadia; Pib pib; Xiaomi Cyber One"
      ],
      [
       "2023",
-      "6",
-      "Aeolus aeo; Fourier GR-1; PAL TIAGo Pro; Sanctuary AI Phoenix; Tesla Optimus Gen 2; Unitree H1"
+      "9",
+      "Aeolus aeo; Fourier GR-1; Kepler Forerunner K1; Leju Kuavo; PAL TIAGo Pro; Sanctuary AI Phoenix; Tesla Optimus Gen 2; Ubtech Panda; Unitree H1"
      ],
      [
       "2024",
-      "19",
-      "Agibot A2 (A2 Ultra / A2 Lite); Agibot X1; Astribot S1; Booster T1; Clone Clone; Engineai PM01; Engineai SE01; Fourier GR-2; GAC Group GoMate; Kepler Forerunner K1; LimX Oli; Magiclab Magicbot; Mentee MenteeBot; Noetix Dora; Pudu D7; Qinglong Qinglong; Robotera Star 1; Ubtech Walker S1; Unitree G1"
+      "41",
+      "ARX X7; AeiROBOT Alice; Agibot A2 (A2 Ultra / A2 Lite); Agibot X1; Argon One; Astribot S1; Boardwalk Alex; Booster T1; Borg Borg 01; Cobot Proxie; Deep DR01; Engineai PM01; Engineai SE01; Fourier GR-2; GAC Group GoMate; Galaxea R1; Galbot G1; KIT H²T ARMAR-7; Kepler Forerunner K2; Lanxin Robotics VB1; Lumos LUS; Magiclab Magicbot; Matrix Robotics MATRIX-1; Mentee MenteeBot; Noetix Dora; PNDbotics Adam; Pollen Reachy 2; Pudu D7; Pudu D9; Qinglong Qinglong; Rainbow RB-Y1; Realbotix Aria; Reflex Reflex; Robotera Star 1; Svaya Robotics Bimanual Humanoid Robot; Tokyo Torobo; Ubtech Walker S1; UniX Wanda; Unitree G1; Weave Isaac; Westwood Themis"
      ],
      [
       "2025",
-      "25",
-      "Addverb Elixis; Agibot G2; Agibot X2 (X2 Neo / X2 Ultra); Booster K1; Borg Borg 01; Dobot Atom; Engineai T800; Estun Codroid Codroid 02; Figure Figure 03; Foundation Phantom MK1; Galbot G1; Hexagon AEON; K-Scale Labs K-bot; Kepler Forerunner K2; Kinisi Kinisi (Bear Robotics offering); Leju Kuavo; Pudu FlashBot Arm; The Humanoid HMND 01 (Alpha Wheeled / Bipedal); Ubtech Walker S2; Unitree H2; Unitree R1; VinMotion Motion; Westwood Themis; X Square Quanta X2; Xpeng Next-Gen IRON"
+      "65",
+      "1X NEO (Home Robot); AIDOL AIDOL (walking version); Addverb Elixis; Agibot G2; Agibot X2 (X2 Neo / X2 Ultra); Agile One; Booster K1; CASBOT CASBOT 02; CASBOT CASBOT W1; Cartwheel Yogi; Clone Clone; Cyborg Robotics CYBORG-R01; Cyborg Robotics CYBORG-W01; Deep DR02; Dexmate Vega; Dobot Atom; Dobot Atom-W; Duatic DXTR; Engineai T800; Estun Codroid Codroid 02; Figure Figure 03; Foundation Phantom MK1; Fourier GR-3; Heima A.D.A.M.; Hexagon AEON; Holiday Friday; Igus Iggy Rob; IntBot Nylo; Jingchu Humanoid JingChu 1; K-Scale Labs K-bot; KEENON Robotics XMAN-R1; Kinisi Kinisi (Bear Robotics offering); LG KAPEX (co-developed with KIST and LG AI Research); LimX Oli; Magiclab MagicBot Z1; Noetix Bumi; Noetix E1; Noetix N2; Noetix W1 (Hobbs); PL-Universe ProWhite; Paxini Tech TORA DOUBLE ONE; Phybot M1; PrimeBOT Q1; Pudu FlashBot Arm; Revobots Taskbot; Richtech Robotics Dex; Robotera L7; Robros Igris; Sunday Memo; The Humanoid HMND 01 (Alpha Wheeled / Bipedal); Ubtech Cruzr S2; Ubtech Walker C; Ubtech Walker S2; Ubtech Walker Tienkung; Unitree H2; Unitree R1; Vanar Generation 1; VinMotion Motion; Wandercraft Calvin-40; Wirobotics Allex; X Square Quanta X2; X-Humanoid Tian Yi 2.0; Xpeng Next-Gen IRON; ZJ Humanoid NAVIAI i3; Zerith Robotics Zerith H1"
      ],
      [
       "2026",
-      "14",
-      "Agibot A3; Agile One; Agility Digit 5 (in development); Booster T2; Fauna Sprout; Generative Bionics GENE.01; LimX Luna; Mabel Mabel; Matrix Robotics MATRIX-3; Neura 4NE1 (Gen 4 announced); StarBot StarBot Astra; StarBot StarBot Flex; Techman Robot TM Xplore I; Unitree H2-X"
+      "67",
+      "ASUS Gallop; Agibot A3; Agibot A3 Ultra; Agility Digit 5 (in development); AheadForm Elf·Xuan 2.0; Almond Axol; Apptronik Apollo 2; Astribot T1; Booster T2; Boston Dynamics Atlas (industrial electric); Donut Robotics Cinnamon 1; DroidUp Moya; Elite Robots Centaur-G1; Enactic OpenArm 2.0 (arms); Faraday Future FF Futurist; Faraday Future Master; Faraday Future Master Mini; Fauna Sprout; Fourier GRW; Galaxea Kengo; Galbot ET1; Galbot S1; Geek+ Gino 1; Generative Bionics GENE.01; Genesis Eno; Gento Robotics Gento Luna; JAKA Robotics JAKA π; KAIST DRCD Lab KAIST Humanoid; Kinetix Kaibot; LG CLOiD; Lightberry Lumi; LimX Luna; Mabel Mabel; Matrix Robotics MATRIX-3; Menlo Asimov 1; MirrorMe Bolt; Neura 4NE1 (Gen 4 announced); Nori NORI A3; Pink Robotics P0; Plim Robotics Plim; PrimeBOT T1; RoboParty ROBOTO 01 / ROBOTO Origin; RoboScience REX G1; Robot.com R-Noid; Robotis K0; Sharpa Droid D01 / Wave (hands); Simplexity Robotics iX; StarBot StarBot Astra; StarBot StarBot Flex; Sudo #sudo R1; Switch Onero H1; Techman Robot TM Xplore I; Twolabs Tobi; UMA Version 0; Ubtech Cruzr Y1; Ubtech UWORLD U1 Pro; Ubtech UWORLD U1 Ultra; Ubtech Walker C1; UniX Panther; Unitree G1+; Unitree H2 Plus; Unitree H2-X; Westlake Robotics Westlake o1; X-Humanoid TianGong Omni; X-Humanoid Tien Kung 3.0; XYZ Deux; ugo ugo Nova"
+     ],
+     [
+      "Date unknown",
+      "52",
+      "Agibot G1; AiMOGA Mornine M1; Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; CASBOT CASBOT Mini; Darwin Darwin-0; Digit Robotics XiaQi X02; Digit Robotics Xialan R03; Dobot LUMO L1; Eden (model not disclosed); Feather Feather; Flourish Flourish robot (model name unconfirmed); GENISOM NE01; Glroad Laborer C1; Glroad Laborer M1; Goblin GBLN-01; Guanggu Dongzhi Lumen H1; HIRO Industries Origin; Jingchu Humanoid Jingchu Elf; Khameleon Not disclosed; Linkerbot Linker Humanoid; Lux Not disclosed; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Mirsee Robotics MH3; Model Not disclosed; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Peritas Peri; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; Robotera M7; Robotera Q5; Robotis AI Worker FFW-BG2; Spirit Moz; Tangible Eggie; The Bot Company Not disclosed; Ti5robot T230A; Tlibot TLIBOT T1; Tuesday Labs Voxel Series-1; Ubtech Cruzr 1S; Unitree H1-2; Vibe Robotics Vibe 01; Walden General-purpose platform (name unconfirmed); ZJ Humanoid NAVIAI WA2; Zeroth Robotics Jupiter"
+     ],
+     [
+      "Total",
+      "252",
+      "Dated entries plus date unknown; each catalogue entry counted once."
      ]
     ]
    }

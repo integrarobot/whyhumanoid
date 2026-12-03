@@ -16,7 +16,7 @@ Payload is max carry and may need dynamic-model adjustment; endurance tested wal
 - **Runtime (hours)**: 2
 - **Walking speed (km/h)**: 5
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2025
+- **Unveiled**: 2024-05 (THEMIS first public appearance at ICRA 2024)
 - **Platform and mobility**: Full-size bipedal humanoid; BEAR proprioceptive actuators; optional liquid cooling on hip/knee
 - **Degrees of freedom and grippers**: 42 total: legs 6×2, arms 7×2, three-finger adaptive hands 7×2, head 2
 - **Sensors and compute**: Head ZED 2i stereo camera + Jetson Orin NX 16GB; optional body ZED X Mini + Orin NX; AMD Ryzen 7840HS main computer; tactical-grade 9-DoF IMU; up to 314 TOPS combined

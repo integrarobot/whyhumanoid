@@ -10,6 +10,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 
 ## Specifications
 
+- **Unveiled**: 2025-11-19 (Memo public introduction)
 - **Platform and mobility**: Household robot with wheeled base and passive stability
 - **Software**: Learning models and Skill Capture Glove data collection
 - **Autonomy and supervision**: Autonomy without in-home teleoperation, according to company; reliability improving

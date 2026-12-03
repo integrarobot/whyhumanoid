@@ -16,7 +16,7 @@ The available page extraction contains zero-valued counters; specifications rema
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2026 (OpenArm 02 public introduction)
 - **Platform and mobility**: Arms for fixed mounting or a lift-equipped cell
 - **Software**: Open CAD, firmware, control and simulation
 - **Voice**: Not disclosed

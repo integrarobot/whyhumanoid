@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 8
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2025
+- **Unveiled**: 2024-06 (G1 public introduction)
 - **Platform and mobility**: Wheeled humanoid on 4-wheel omnidirectional chassis (600×600 mm); 650 mm leg-lift travel; max 1.5 m/s; IP54
 - **Degrees of freedom and grippers**: 21 excl. chassis and end effectors: neck 2, arms 7×2, waist 3, legs 2; swappable dexterous hand / suction cup / gripper
 - **Sensors and compute**: Head binocular camera; 4 torso RGB cameras + IMU; 2 wrist depth cameras + 2 wrist 6-axis F/T sensors; chassis 3D LiDAR, 8 ultrasonic sensors, IMU; NVIDIA AGX Orin 64 GB (275 TOPS); 2× 4-mic arrays; 5.5" touchscreen

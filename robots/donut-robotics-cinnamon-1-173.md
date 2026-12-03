@@ -16,7 +16,7 @@ Specifications not published. Successor Cinnamon 2 announced
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-01-21 (Cinnamon 1 public announcement)
 - **Platform and mobility**: Humanoid (form details not published)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

@@ -16,7 +16,7 @@ RMB 1,000M registered capital is not a funding round
 - **Runtime (hours)**: 3
 - **Walking speed (km/h)**: 3.6
 - **Running speed (km/h)**: 3.6
-- **Unveiled**: 2024
+- **Unveiled**: 2024-07 (Qinglong unveiling at WAIC 2024)
 - **Platform and mobility**: Research bipedal humanoid
 - **Degrees of freedom and grippers**: 43 active DoF; claimed 400 TOPS computing (press, 2024)
 - **Software**: OpenLoong open-source stack; MPC/WBC; 400 TOPS compute

@@ -16,7 +16,7 @@ Arm span 168 cm; 300 Nm peak hip torque; tech demonstrator
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: 3.6
 - **Running speed (km/h)**: 3.6
-- **Unveiled**: 2022-08-11 (unveiled at Xiaomi launch event)
+- **Unveiled**: 2022-08-11 (CyberOne unveiling)
 - **Platform and mobility**: Full-size bipedal humanoid; curved OLED face display
 - **Degrees of freedom and grippers**: 21 whole-body DoF (0.5 ms response per DoF)
 - **Sensors and compute**: Mi-Sense depth vision module (99% depth accuracy within 8 m), AI interactive camera; dual microphones

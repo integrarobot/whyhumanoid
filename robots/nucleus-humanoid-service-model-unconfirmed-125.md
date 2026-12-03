@@ -10,6 +10,7 @@ Service rate is not robot price; verify robot, task, intervention and contract
 
 ## Specifications
 
+- **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Humanoid service; specific manufacturer/model unconfirmed
 
 ## Market

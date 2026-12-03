@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 8
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not disclosed
+- **Unveiled**: 2021 (RoBee public introduction)
 - **Platform and mobility**: Wheeled humanoid; RoBee industrial mobile-base configuration.
 - **Software**: Cognitive AI; autonomous navigation; swarm/fleet operation
 - **Voice**: Not disclosed

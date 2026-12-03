@@ -16,7 +16,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: 8
 - **Walking speed (km/h)**: 5.4 (1.5 m/s max chassis speed)
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: Not verified
+- **Unveiled**: 2026-01-29 (Galbot S1 public introduction)
 - **Platform and mobility**: Wheeled dual-arm robot on 4-wheel-steer omnidirectional chassis (730×730 mm); 750 mm lift; no legs
 - **Degrees of freedom and grippers**: 17: neck 2, arms 7×2, lift 1
 - **Sensors and compute**: Head stereo camera + 3D LiDAR; chest 2 depth cameras + 2 six-axis F/T sensors; chassis 2 3D LiDAR; NVIDIA AGX Orin 64 GB

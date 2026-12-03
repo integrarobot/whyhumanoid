@@ -10,6 +10,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Unveiled**: 2026-06-30 (UWORLD U1 Pro unveiling)
 - **Platform and mobility**: Full-body bionic humanoid; locomotion is not established for the selected hardware tier.
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 

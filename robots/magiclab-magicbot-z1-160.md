@@ -16,7 +16,7 @@ Torque, payload and battery figures measured in laboratory conditions (company)
 - **Runtime (hours)**: ~2
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified
+- **Unveiled**: 2025-07-08 (MagicBot Z1 unveiling)
 - **Platform and mobility**: Compact bipedal humanoid; foldable
 - **Degrees of freedom and grippers**: 24 (6 per leg, 1 head, 1 waist, 5 per arm); Development Version 24-50 with optional wrist DoF and 11-DoF tactile hand
 - **Sensors and compute**: 3D LiDAR + depth camera + binocular fisheye camera + head tactile sensor; 8-core CPU

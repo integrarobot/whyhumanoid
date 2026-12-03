@@ -16,7 +16,7 @@ Minimum path 65 cm (OEM); dimensions 539x515x1440 mm. Validate doors, access sys
 - **Runtime (hours)**: 8 with no load (OEM)
 - **Walking speed (km/h)**: Not applicable: wheeled platform; translational speed not established
 - **Running speed (km/h)**: Not applicable: wheeled platform
-- **Unveiled**: 2025-03-30 (Pudu official introduction video; not proof of delivery)
+- **Unveiled**: 2025-03 (FlashBot Arm public unveiling)
 - **Platform and mobility**: Wheeled semi-humanoid mobile manipulator with enclosed delivery compartment and two arms; humanoid classification follows architecture, not leg presence
 - **Degrees of freedom and grippers**: Per arm: 7 DoF; each DH11 hand: 6 active + 5 passive DoF (OEM)
 - **Sensors and compute**: RGB-D cameras, LiDAR, panoramic cameras and pressure-sensitive skin (OEM); compute module not stated

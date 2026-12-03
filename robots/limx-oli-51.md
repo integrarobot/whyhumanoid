@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2024
+- **Unveiled**: 2025-07-30 (Oli launch announcement)
 - **Platform and mobility**: Full-size general-purpose humanoid; foldable seated storage for transport
 - **Degrees of freedom and grippers**: 31 DoF (headline; configuration varies by version)
 - **Sensors and compute**: Self-developed 6-axis IMU; head- and chest-mounted depth cameras; USB / Ethernet / power interfaces for external LiDAR or cameras
