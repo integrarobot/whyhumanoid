@@ -1,6 +1,7 @@
-// ETF Holdings & Overlap (3 Dec 2026): the audited excerpt of KOID and BOTZ at the 2 December 2026 close, its validator,
-// the overlap formula on synthetic holdings, the section on /investment/#etf-comparator and the #etf-holdings section
-// on the 28 company profiles of the exact securities.
+// ETF Holdings & Overlap (3 Dec 2026): the four-fund snapshot of KOID, BOTZ, ROBO and RBOT at the 1 December 2026 close
+// on /investment/#etf-comparator and the #etf-holdings section of the 28 company profiles; the audited two-fund excerpt
+// of KOID and BOTZ at the 2 December 2026 close, its validator and its dated archive page; the overlap formula on
+// synthetic holdings; the four-fund validator, view and both paths of the build on synthetic fixtures.
 //   node --no-warnings --test tools/test-etf-overlap.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CATEGORY_IDS, FUNDS, etfProblems, formatBp, isFigi, isIsin, isSedol, readEtf, repositoryProblems, weightedOverlap } from './etf-overlap.mjs';
 import { NO_POSITION, barWidth, pairAnchor, renderEtfHoldings, renderEtfHoldings4, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
-import { FUNDS4, PAIRS4, boundPerPosition, etf2DirectoryProblems, etf2Problems, etf2RepositoryProblems, formatExactU, formatU, parsePct, readActiveEtf2 } from './etf-overlap-schema2.mjs';
+import { FUNDS4, PAIRS4, boundPerPosition, etf2DirectoryProblems, etf2Problems, etf2RepositoryProblems, formatExactU, formatU, parsePct, readActiveEtf2, serializeEtf2 } from './etf-overlap-schema2.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -17,6 +18,8 @@ const desk = JSON.parse(read('data/investment/desk.json'));
 const deskKeys = new Set(desk.securities.map((s) => s.key));
 const pair = x.pairs[0];
 const between = (html, start) => { const at = html.indexOf(start); return at < 0 ? '' : html.slice(at, html.indexOf('</section>', at) + 10); };
+// The four-fund section holds a section per pair: everything up to the next section of the page.
+const comparator4 = (html) => html.slice(html.indexOf('<section id="etf-comparator"'), html.indexOf('<section id="funding-history"'));
 // The 28 profiles: exact security → company page, as the directory of /investment/ maps them.
 const SLUGS = {
   'HKG:1810': 'xiaomi', 'HKG:2432': 'dobot', 'HKG:9660': 'horizon-robotics', 'HKG:9880': 'ubtech', 'KOSDAQ:108490': 'robotis', 'KOSDAQ:277810': 'rainbow-robotics',
@@ -171,13 +174,22 @@ test('validator: rejects unknown fields, non-integer weights and every broken to
   assert.ok(etfProblems(x, { deskKeys, isinOf: (k) => (k === 'NASDAQ:TSLA' ? 'US0000000002' : null) }).some((p) => /not the ISIN recorded for NASDAQ:TSLA/.test(p)));
 });
 
-test('investment page: the section, its nav link and the totals as the data give them', () => {
-  const html = read('investment/index.html');
+// ---------- the published site: the four-fund snapshot of 1 Dec 2026 and the dated two-fund archive ----------
+const FX = 'tools/fixtures/etf-overlap';
+const y4 = JSON.parse(read(`${FX}/site/2026-12-01.json`));
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+const ARCHIVE = 'investment/etf-overlap/2026-12-02/index.html';
+const x4 = readActiveEtf2()?.x;
+
+test('archive page: the two-fund section as published, its nav link on /investment/ and the totals as the data give them', () => {
+  const inv = read('investment/index.html');
+  assert.ok(inv.includes('<a href="#theses">Investment theses (') && inv.includes('</a><a href="#etf-comparator">ETF holdings &amp; overlap</a><a href="#funding-history">'));
+  assert.ok(inv.indexOf('<section id="theses">') < inv.indexOf('<section id="etf-comparator"') && inv.indexOf('<section id="etf-comparator"') < inv.indexOf('<section id="funding-history"'));
+  const html = read(ARCHIVE);
   const sec = between(html, '<section id="etf-comparator"');
   assert.ok(sec);
-  assert.equal(sec, renderEtfOverlap(x, { pathOf }));
-  assert.ok(html.includes('<a href="#theses">Investment theses (') && html.includes('</a><a href="#etf-comparator">ETF holdings &amp; overlap</a><a href="#funding-history">'));
-  assert.ok(html.indexOf('<section id="theses">') < html.indexOf('<section id="etf-comparator"') && html.indexOf('<section id="etf-comparator"') < html.indexOf('<section id="funding-history"'));
+  assert.equal(sec, renderEtfOverlap(x, { pathOf, archive: true }));
+  assert.match(html, /<title>ETF Holdings &amp; Overlap: KOID and BOTZ at the 2 December 2026 close \(archive\) · Why Humanoid\?<\/title>/);
   assert.match(sec, /<h2 id="etf-comparator-h">ETF Holdings &amp; Overlap/);
   assert.match(sec, /Portfolios at the 2 December 2026 close\./);
   assert.match(sec, /UCITS fund with the same BOTZ symbol is excluded/);
@@ -190,7 +202,7 @@ test('investment page: the section, its nav link and the totals as the data give
     assert.ok(row.includes(`<td class="num etf-min">${formatBp(r.min_bp)}</td>`), r.name);
     assert.ok(row.includes(`<td class="num">${formatBp(r.weights_bp.KOID)}</td><td class="num">${formatBp(r.weights_bp.BOTZ)}</td>`), r.name);
     for (const id of [r.isin, r.sedol, r.figi]) assert.ok(row.includes(id), `${r.name}: ${id}`);
-    assert.ok(row.includes(`href="/companies/${SLUGS[r.profile_key]}/#etf-holdings"`), `${r.name}: profile link`);
+    assert.ok(row.includes(`href="/companies/${SLUGS[r.profile_key]}/"`), `${r.name}: profile link`);
   }
   for (const [f, s] of Object.entries({ KOID: ['60 rows · 50 equity', '99.98%', '99.55%', '13.60%', '50 of 50'], BOTZ: ['87 rows · 80 equity', '99.99%', '99.26%', '41.30%', '80 of 80'] })) {
     const card = sec.slice(sec.indexOf(`id="etf-fund-${f.toLowerCase()}"`), sec.indexOf('</article>', sec.indexOf(`id="etf-fund-${f.toLowerCase()}"`)));
@@ -207,37 +219,40 @@ test('investment page: the section, its nav link and the totals as the data give
   const det = sec.slice(sec.indexOf('<details class="etf-sources"'), sec.indexOf('</details>'));
   assert.equal((det.match(/<li><span class="etf-tk">/g) ?? []).length, 113);
   assert.match(det, /not an identifier/);
-  for (const u of [...sec.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) assert.ok(/^https:\/\//.test(u) || /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(u), u);
+  for (const u of [...sec.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) assert.ok(/^https:\/\//.test(u) || /^\/companies\/[a-z0-9-]+\/$/.test(u) || u === '/investment/#etf-comparator', u);
   assert.doesNotMatch(sec, /<script|recommend(?!ation)|return(s)? (of|on)|buy|sell|live feed|real-time/i);
 });
 
-test('profiles: the 28 exact securities carry #etf-holdings with both weights or a dash, and no other page does', () => {
+test('profiles: the 28 exact securities carry #etf-holdings with the four weights or a dated dash, and no other page does', () => {
+  assert.deepEqual(Object.keys(x4.profile_weights).sort(), Object.keys(SLUGS).sort());
   for (const [key, slug] of Object.entries(SLUGS)) {
     const html = read(`companies/${slug}/index.html`);
     const sec = between(html, '<section id="etf-holdings"');
     assert.ok(sec, `${slug}: section`);
-    assert.match(sec, /<h2 id="etf-holdings-h">ETF holdings \(2 Dec 2026\)<\/h2>/);
-    assert.ok(sec.includes(`(${key})`) || sec.includes(`, ${key})`), `${slug}: names its security`);
+    assert.match(sec, /<h2 id="etf-holdings-h">ETF holdings \(1 Dec 2026\)<\/h2>/);
+    assert.ok(sec.includes(`, ${key}; ISIN ${x4.profile_weights[key].isin})`) || sec.includes(`(${key}; ISIN ${x4.profile_weights[key].isin})`), `${slug}: names its exact security`);
     assert.ok(html.includes('<a href="#etf-holdings">ETF holdings</a>'), `${slug}: jump link`);
     assert.ok(sec.includes('href="/investment/#etf-comparator"'));
     assert.match(sec, /separate, older list/);
-    for (const f of FUNDS) {
-      assert.ok(sec.includes(`href="${x.funds[f].holdings_url}"`), `${slug}: ${f} portfolio link`);
-      const w = x.profile_weights[key][f];
+    for (const f of FUNDS4) {
+      assert.ok(sec.includes(`href="${x4.funds[f].holdings_url.replace(/&/g, '&amp;')}"`), `${slug}: ${f} portfolio link`);
+      const w = x4.profile_weights[key][f];
       const row = sec.slice(sec.indexOf(`<span class="etf-tk">${f}</span>`), sec.indexOf('</tr>', sec.indexOf(`<span class="etf-tk">${f}</span>`)));
-      if (w === null) assert.ok(row.includes('—') && row.includes(NO_POSITION(x).replace("'", '&#39;')) && !/\d+\.\d\d%/.test(row), `${slug}: ${f} dash`);
-      else assert.ok(row.includes(`<td class="num">${formatBp(w)}</td>`), `${slug}: ${f} ${formatBp(w)}`);
+      if (w === null) assert.ok(row.includes('—') && row.includes(NO_POSITION(x4).replace("'", '&#39;')) && !/\d+\.\d\d+%/.test(row), `${slug}: ${f} dash`);
+      else assert.ok(row.includes(`<td class="num">${formatExactU(w)}</td>`), `${slug}: ${f} ${formatExactU(w)}`);
     }
-    assert.equal(sec, renderEtfHoldings(x, key, { name: sec.match(/exact security \(([^,]+), /)[1].replace(/&amp;/g, '&') }));
+    assert.equal(sec, renderEtfHoldings4(x4, key, { name: sec.match(/exact security \(([^,]+), /)[1].replace(/&amp;/g, '&') }));
   }
   const pages = readdirSync(new URL('companies/', root)).filter((s) => existsSync(new URL(`companies/${s}/index.html`, root)) && read(`companies/${s}/index.html`).includes('id="etf-holdings"'));
   assert.deepEqual(pages.sort(), Object.values(SLUGS).sort());
-  assert.equal(renderEtfHoldings(x, 'ETR:SHA0'), '', 'a security outside profile_weights gets no section');
+  assert.equal(renderEtfHoldings4(x4, 'ETR:SHA0'), '', 'a security outside profile_weights gets no section');
+  assert.equal(renderEtfHoldings(x, 'ETR:SHA0'), '');
+  assert.match(NO_POSITION(x4), /^no position in this exact security in that fund's 1 December 2026 portfolio$/);
   assert.match(NO_POSITION(x), /^no position in this exact security in that fund's 2 December 2026 portfolio$/);
 });
 
-test('category bars: one fixed scale, 0–100% of net assets, width = bp / 10000 in both cards', () => {
-  const sec = between(read('investment/index.html'), '<section id="etf-comparator"');
+test('category bars: one fixed scale, 0–100% of net assets, width = bp / 10000 in both archived cards', () => {
+  const sec = between(read(ARCHIVE), '<section id="etf-comparator"');
   for (const f of FUNDS) {
     const card = sec.slice(sec.indexOf(`id="etf-fund-${f.toLowerCase()}"`), sec.indexOf('</article>', sec.indexOf(`id="etf-fund-${f.toLowerCase()}"`)));
     const bars = [...card.matchAll(/<span class="etf-bar-fill" style="width:(\d+)\.(\d\d)%" data-bp="(\d+)"><\/span>/g)];
@@ -259,21 +274,32 @@ test('category bars: one fixed scale, 0–100% of net assets, width = bp / 10000
   assert.equal(width('koid'), '52.25%');
   assert.equal(barWidth(0), '0.00%');
   assert.equal(barWidth(10000), '100.00%');
+  // The four-fund cards draw u on the same 0–100% scale: width = u / 100000 %, from the published category totals.
+  const four = comparator4(read('investment/index.html'));
+  for (const f of FUNDS4) {
+    const card = four.slice(four.indexOf(`id="etf-fund-${f.toLowerCase()}"`), four.indexOf('</article>', four.indexOf(`id="etf-fund-${f.toLowerCase()}"`)));
+    const bars = [...card.matchAll(/<span class="etf-bar-fill(?: etf-neg)?" style="width:([^"]+)" data-u="(-?\d+)"><\/span>/g)];
+    assert.deepEqual(bars.map((m) => Number(m[2])), CATEGORY_IDS.map((k) => x4.funds[f].category_u[k]), `${f}: seven bars in category order`);
+    for (const m of bars) assert.equal(m[1], formatExactU(Math.max(0, Number(m[2]))), `${f}: ${m[0]}`);
+  }
 });
 
 test('scrollable tables: focusable regions named by their captions', () => {
-  const sec = between(read('investment/index.html'), '<section id="etf-comparator"');
+  const sec = between(read(ARCHIVE), '<section id="etf-comparator"');
   for (const id of ['etf-cov-cap', 'etf-shared-cap']) {
     assert.ok(sec.includes(`tabindex="0" role="region" aria-labelledby="${id}"`), id);
     assert.ok(sec.includes(`<caption id="${id}">`), `${id}: caption`);
   }
   assert.equal((sec.match(/class="scroll[^"]*"/g) ?? []).length, (sec.match(/class="scroll[^"]*" tabindex="0" role="region" aria-labelledby="/g) ?? []).length);
+  const four = comparator4(read('investment/index.html'));
+  assert.equal((four.match(/class="scroll[^"]*"/g) ?? []).length, 1 + 6 + 1);
+  assert.equal((four.match(/class="scroll[^"]*" tabindex="0" role="region" aria-labelledby="[^"]+"><table[^>]*><caption id="/g) ?? []).length, 1 + 6 + 1);
   const prof = between(read('companies/tesla/index.html'), '<section id="etf-holdings"');
   assert.ok(prof.includes('<div class="scroll" tabindex="0" role="region" aria-labelledby="etf-hold-cap"><table class="dir etf-hold"><caption id="etf-hold-cap">'));
   assert.match(read('assets/etf-overlap.css'), /\.etf \.scroll\[role=region\]:focus-visible\{outline:2px solid var\(--amber\)/);
 });
 
-test('coverage: every equity row classified, Unclassified 0 bp in both funds and still a valid category', () => {
+test('coverage of the archive: every equity row classified, Unclassified 0 bp in both funds and still a valid category', () => {
   for (const f of FUNDS) {
     const s = x.funds[f].stats;
     assert.equal(x.funds[f].category_bp.unclassified, 0);
@@ -289,7 +315,7 @@ test('coverage: every equity row classified, Unclassified 0 bp in both funds and
   assert.ok(bad((y) => { y.funds.KOID.category_bp.components -= 1; y.funds.KOID.category_bp.cash_other += 1; y.funds.KOID.stats.excluded_bp += 1; }).length > 0, 'equity weight cannot move into Cash & other lines');
   // A later release with positions not yet reviewed stays valid: one 4 bp position back to Unclassified.
   assert.deepEqual(bad((y) => { y.funds.BOTZ.category_bp.adjacent_automation -= 4; y.funds.BOTZ.category_bp.unclassified += 4; y.funds.BOTZ.stats.classified_rows = 79; }), []);
-  const sec = between(read('investment/index.html'), '<section id="etf-comparator"');
+  const sec = between(read(ARCHIVE), '<section id="etf-comparator"');
   for (const [f, n] of [['koid', 50], ['botz', 80]]) {
     const card = sec.slice(sec.indexOf(`id="etf-fund-${f}"`), sec.indexOf('</article>', sec.indexOf(`id="etf-fund-${f}"`)));
     assert.ok(card.includes(`<dd>${n} of ${n} equity rows</dd>`), `${f}: complete coverage shown`);
@@ -301,25 +327,93 @@ test('coverage: every equity row classified, Unclassified 0 bp in both funds and
   assert.match(det, /<summary>Classification sources <span class="dim">\(113 labels\)<\/span><\/summary>/);
 });
 
-// ---------- four funds (schema 2): the validator, the views and both paths of the build ----------
-// Synthetic fixtures only (tools/fixtures/etf-overlap/, outside the published site). Until data/investment/etf-overlap/
-// index.json lists a snapshot, the committed site keeps the two-fund comparator above, byte for byte.
-const FX = 'tools/fixtures/etf-overlap';
-const y4 = JSON.parse(read(`${FX}/site/2026-12-01.json`));
-const sha = (s) => createHash('sha256').update(s).digest('hex');
-
-test('schema 1 path: the committed site keeps the two-fund comparator while no four-fund snapshot is listed', () => {
+test('the published four-fund snapshot: listed, current, rendered on /investment/, with the 2 Dec 2026 file unchanged as its archive', () => {
   assert.equal(sha(read('data/investment/etf-overlap.json')), '2a32b6a6a3d8352c09996d80fe0a7a6e42c3af273a348d32a02242b623de94ab');
-  assert.equal(readActiveEtf2(), null);
+  const active = readActiveEtf2();
+  assert.equal(active.file, 'data/investment/etf-overlap/2026-12-01.json');
+  assert.equal(JSON.parse(read('data/investment/etf-overlap/index.json')).snapshots.at(-1).sha256, sha(read('data/investment/etf-overlap/2026-12-01.json')));
+  assert.deepEqual(etf2DirectoryProblems(), []);
   assert.equal(readActiveEtf2(`${FX}/empty`), null, 'an index with no snapshot');
   assert.equal(readActiveEtf2(`${FX}/blank`), null, 'a blank index');
   assert.deepEqual(etf2DirectoryProblems(`${FX}/empty`), []);
   const html = read('investment/index.html');
-  assert.doesNotMatch(html, /etf-overlap-funds\.css|\/investment\/etf-overlap\/|etf-pair-/);
-  assert.ok(!existsSync(new URL('investment/etf-overlap/', root)), 'no archive page before the four-fund snapshot');
-  assert.doesNotMatch(read('sitemap.xml'), /\/investment\/etf-overlap\//);
-  assert.ok(!Object.hasOwn(JSON.parse(read('tools/permalinks.json')), 'investment'));
+  assert.ok(html.includes(renderEtfOverlap4(x4, { pathOf, archive: { path: '/investment/etf-overlap/2026-12-02/', x } })));
+  assert.ok(html.includes('/assets/etf-overlap-funds.css?v='));
+  assert.doesNotMatch(comparator4(html), /data-overlap-bp|21\.40%/);
+  assert.ok(existsSync(new URL(ARCHIVE, root)));
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/whyhumanoid\.com\/investment\/etf-overlap\/2026-12-02\/<\/loc>/);
+  assert.deepEqual(JSON.parse(read('tools/permalinks.json')).investment, ['/investment/etf-overlap/2026-12-02/']);
   assert.match(read('_config.yml'), /^\s+- tools$/m, 'fixtures under tools/ are never served');
+  // The six pairs as the reviewer's cross-checks give them, reproduced exactly (Σ min, no renormalisation).
+  assert.deepEqual(x4.pairs.map((q) => [q.funds.join('–'), q.shared_count, formatU(q.overlap_u, 5)]), [
+    ['KOID–BOTZ', 17, '21.52000%'], ['KOID–ROBO', 16, '19.80000%'], ['KOID–RBOT', 11, '7.53859%'], ['BOTZ–ROBO', 28, '28.80000%'], ['BOTZ–RBOT', 25, '17.57023%'], ['ROBO–RBOT', 39, '26.04863%'],
+  ]);
+  assert.deepEqual(FUNDS4.map((f) => [x4.funds[f].stats.rows, x4.funds[f].stats.equity_rows]), [[60, 50], [85, 80], [80, 79], [201, 158]]);
+  assert.deepEqual([x4.funds.ROBO.category_u.humanoids, x4.funds.ROBO.category_u.adjacent_automation], [1083000, 5166000]);
+});
+
+test('the published four-fund snapshot: one primary citation per equity security, with its category and the funds that hold it', () => {
+  const srcs = x4.classification_sources;
+  // 367 equity rows of 270 securities, every one classified: one source each, keyed by ISIN or by share-class FIGI.
+  assert.equal(srcs.length, 270);
+  assert.equal(new Set(srcs.map((c) => c.isin ?? `FIGI ${c.figi}`)).size, 270);
+  for (const c of srcs) {
+    assert.deepEqual(Object.keys(c), ['isin', 'figi', 'label', 'category', 'url', 'locator', 'funds'], 'membership entries carry no weight');
+    assert.ok(['humanoids', 'components', 'compute', 'adjacent_automation', 'other'].includes(c.category));
+    assert.ok(c.url.startsWith('https://') && (c.locator === null || c.locator.length > 0));
+    assert.ok(c.funds.length > 0 && c.funds.every((f, i) => FUNDS4.includes(f) && (i === 0 || FUNDS4.indexOf(f) > FUNDS4.indexOf(c.funds[i - 1]))), `${c.label}: funds in the fixed order`);
+  }
+  // Membership summed over securities equals each fund's equity rows: KOID 50, BOTZ 80, ROBO 79, RBOT 158.
+  assert.deepEqual(FUNDS4.map((f) => srcs.filter((c) => c.funds.includes(f)).length), [50, 80, 79, 158]);
+  assert.deepEqual(FUNDS4.map((f) => x4.funds[f].stats.equity_rows), [50, 80, 79, 158]);
+  assert.deepEqual(FUNDS4.map((f) => x4.funds[f].stats.classified_rows), [50, 80, 79, 158]);
+  assert.ok(FUNDS4.every((f) => x4.funds[f].category_u.unclassified === 0 && x4.funds[f].stats.unresolved_equity_u === 0));
+  // No ISIN found for 59 securities (40 BOTZ, 19 ROBO): classified through the FIGI, each held by one fund only.
+  const figiOnly = srcs.filter((c) => c.isin === null);
+  assert.equal(figiOnly.length, 59);
+  assert.deepEqual([figiOnly.filter((c) => c.funds.join() === 'BOTZ').length, figiOnly.filter((c) => c.funds.join() === 'ROBO').length], [40, 19]);
+  // A security in two funds is in that pair's shared list, and the reverse.
+  for (const q of x4.pairs) assert.equal(srcs.filter((c) => q.funds.every((f) => c.funds.includes(f))).length, q.shared_count, q.funds.join('–'));
+  // The reviewed SoftBank Group citation (held by ROBO only).
+  const sb = srcs.find((c) => c.figi === 'BBG001S82FT2');
+  assert.deepEqual([sb.category, sb.url, sb.locator, sb.funds], ['humanoids', 'https://www.softbankrobotics.com/brand-strategy/', 'Pepper product and registered intellectual property', ['ROBO']]);
+  // The page lists every source with its citation and funds, as static HTML.
+  const det = comparator4(read('investment/index.html'));
+  const items = [...det.matchAll(/<li data-key="([^"]+)" data-funds="([^"]+)">(.*?)<\/li>/g)];
+  assert.equal(items.length, 270);
+  for (const [i, m] of items.entries()) {
+    const c = srcs.find((s) => (s.isin ?? `FIGI ${s.figi}`) === m[1]);
+    assert.ok(c, m[1]);
+    assert.equal(m[2], c.funds.join(' '));
+    assert.ok(m[3].includes(`<span class="etf-held">Held by ${c.funds.join(', ')}</span>`) && m[3].includes(`href="${c.url.replace(/&/g, '&amp;')}"`), `${c.label}: funds and citation`);
+    if (c.locator) assert.ok(m[3].includes(`, ${c.locator.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')}</span>`), `${c.label}: locator`);
+    if (i === 0) assert.match(m[3], /^<span class="etf-src-nm">/);
+  }
+  assert.doesNotMatch(det.slice(det.indexOf('<details class="etf-sources"')), /data-u=|weight_u/);
+});
+
+// The private audit is never in Git. When it is at hand (ETF_OVERLAP_AUDIT=<path>), the snapshot must be its exact build.
+test('the published four-fund snapshot is the exact build of the reviewed audit (when ETF_OVERLAP_AUDIT is set)', { skip: !process.env.ETF_OVERLAP_AUDIT }, async () => {
+  const { buildFromFiles } = await import('./etf-overlap-build.mjs');
+  assert.equal(sha(readFileSync(process.env.ETF_OVERLAP_AUDIT, 'utf8')), '840a4b881f9c9d14337efba3ff213a320f2d6a80e8b186733ca9c9f7f8909738');
+  assert.equal(serializeEtf2(buildFromFiles([process.env.ETF_OVERLAP_AUDIT])), read('data/investment/etf-overlap/2026-12-01.json'));
+});
+
+test('schema 1 path (in memory): with no four-fund snapshot listed, the comparator and the profiles show the two-fund snapshot', async () => {
+  process.env.ETF_OVERLAP_DIR = `${FX}/empty`;
+  const { buildPages } = await import('./build-pages.mjs?schema1');
+  const { files, registry } = buildPages();
+  delete process.env.ETF_OVERLAP_DIR;
+  const inv = files.get('investment/index.html');
+  assert.ok(inv.includes(renderEtfOverlap(x, { pathOf })));
+  assert.doesNotMatch(inv, /etf-overlap-funds\.css|etf-pair-/);
+  for (const [key, slug] of Object.entries(SLUGS)) {
+    const html = files.get(`companies/${slug}/index.html`);
+    assert.ok(html.includes(renderEtfHoldings(x, key, { name: between(html, '<section id="etf-holdings"').match(/exact security \(([^,]+), /)[1].replace(/&amp;/g, '&') })), slug);
+  }
+  // An archive address once published keeps answering.
+  assert.deepEqual(registry.investment, ['/investment/etf-overlap/2026-12-02/']);
+  assert.ok(files.get('investment/etf-overlap/2026-12-02/index.html').includes(renderEtfOverlap(x, { pathOf, archive: true })));
 });
 
 test('units: exact conversion from decimal strings, rounding only for display', () => {
@@ -373,7 +467,7 @@ test('four funds: the fixture snapshot validates, and every broken derived field
   has(bad((y) => { y.funds.KOID.stats.top_five_u -= 1000; }), /top_five_u .* differs from the sum of the five/);
   has(bad((y) => { y.funds.KOID.top_five.reverse(); }), /descending order of weight/);
   has(bad((y) => { y.funds.RBOT.isin_fund = 'US0000000002'; }), /isin_fund must be IE00BYZK4552/);
-  has(bad((y) => { y.funds.RBOT.listing = 'US-listed'; }), /listing must be London, USD line/);
+  has(bad((y) => { y.funds.RBOT.listing = 'US-listed'; }), /listing must be London Stock Exchange, USD accumulating share class/);
   has(bad((y) => { y.funds.KOID.holdings_url = 'http://example.com/x.csv'; }), /must be https/);
   has(bad((y) => { y.funds.KOID.holdings_retrieved_at = '2026-11-30T09:00:00Z'; }), /retrieved before the 2026-12-01 close/);
   // Coherence across the snapshot: a security shown in two funds is in that pair's list, with one identity everywhere.
@@ -390,7 +484,19 @@ test('four funds: the fixture snapshot validates, and every broken derived field
   has(bad((y) => { y.profile_weights['NYSE:NOPE'] = { isin: 'ZZ0FX0000080', KOID: 110000, BOTZ: null, ROBO: 330000, RBOT: 200000 }; }), /not a security of data\/investment\/desk\.json/);
   has(bad((y) => { y.profile_weights['NASDAQ:ISRG'].KOID = 1000; }), /is shown in KOID and in BOTZ but is not a shared security/);
   has(bad((y) => { y.classification_sources.reverse(); }), /ascending ISIN order/);
-  has(bad((y) => { y.classification_sources.push({ ...y.classification_sources[0] }); }), /a second source for one ISIN/);
+  has(bad((y) => { y.classification_sources.push({ ...y.classification_sources[0] }); }), /a second source for one security/);
+  // Fund membership of each source: the funds shown holding the security, in the fixed order, never a weight.
+  const src = (y, label) => y.classification_sources.find((c) => c.label === label);
+  has(bad((y) => { src(y, 'FXALP').funds = ['KOID', 'BOTZ', 'ROBO']; }), /ZZ0FX0000015 is shown in RBOT but its classification source does not list RBOT/);
+  has(bad((y) => { src(y, 'FXALP').funds = ['BOTZ', 'KOID', 'ROBO', 'RBOT']; }), /funds must be distinct, from KOID, BOTZ, ROBO, RBOT, in that order/);
+  has(bad((y) => { src(y, 'FXKAP').funds = []; }), /funds must list the funds that hold the security/);
+  has(bad((y) => { src(y, 'FXKAP').funds = ['KOID', 'BOTZ']; }), /held by KOID and BOTZ but not a shared security of that pair/);
+  has(bad((y) => { src(y, 'FXTAU').funds = ['BOTZ', 'ROBO']; }), /a security without an ISIN is never matched, so only one fund can hold it/);
+  has(bad((y) => { src(y, 'FXTAU').funds = ['KOID']; }), /2 classification sources list .*|classification sources list (KOID|BOTZ)/);
+  has(bad((y) => { src(y, 'FXKAP').weight_u = 4500000; }), /unknown field weight_u/);
+  has(bad((y) => { src(y, 'FXTAU').figi = null; }), /keyed by an ISIN or, without one, by a share-class FIGI/);
+  has(bad((y) => { src(y, 'FXALP').locator = ''; }), /locator must be text or null/);
+  has(bad((y) => { y.funds.KOID.top_five[0].isin = null; }), /a position without an ISIN is identified by its share-class FIGI and has no profile|category differs/);
   has(bad((y) => { y.classification_sources[0].url = 'http://example.com/'; }), /must be https/);
   has(bad((y) => { y.classification_sources[0].note = 'x'; }), /unknown field note/);
   has(bad((y) => { y.funds.KOID.top_five[0].weight_u = 4500001; }), /finer than/);
@@ -405,7 +511,7 @@ test('four funds: the view, without JavaScript, every pair present with its own 
   assert.doesNotMatch(html, /<script|recommend(?!ation)|buy|sell|live feed|real-time/i);
   assert.match(html, /<h2 id="etf-comparator-h">ETF Holdings &amp; Overlap <span class="dim">\(KOID, BOTZ, ROBO and RBOT\)<\/span><\/h2>/);
   assert.match(html, /Portfolios at the 1 December 2026 close\./);
-  assert.match(html, /RBOT, the London USD line of .* \(fund ISIN IE00BYZK4552\)/);
+  assert.match(html, /RBOT, Fixture fund RBOT \(synthetic\) \(London Stock Exchange, USD accumulating share class; fund ISIN IE00BYZK4552\)/);
   assert.match(html, /Earlier two-fund comparison: <a href="\/investment\/etf-overlap\/2026-12-02\/">KOID and BOTZ at the 2 December 2026 close<\/a>, archived as published and never combined with this one\./);
   // Four fund cards with dated portfolios and their published precision.
   for (const f of FUNDS4) {
@@ -442,7 +548,15 @@ test('four funds: the view, without JavaScript, every pair present with its own 
   assert.ok(html.includes('<td class="num">3.89001%</td>'), 'RBOT keeps its five decimals');
   assert.ok(html.includes('Issuer rounding bound: ±0.02 percentage points (up to 0.005 per shared security).'), 'ROBO and RBOT: four shared securities, 2000 u');
   // Method: precision, matching, exclusions, no renormalisation, one source per security, the role at the full position.
-  for (const re of [/never rescaled to 100% of equity/, /not renormalised to 100%/, /an ADR never matches the local share/, /two share classes of one company stay apart/, /one primary source per security keyed by its ISIN/, /weighted at the full position, not a revenue split/, /rounded to two decimals only for display/, /swaps, money market funds, collateral and margins/]) assert.match(html, re);
+  for (const re of [/never rescaled to 100% of equity/, /not renormalised to 100%/, /an ADR never matches the local share/, /two share classes of one company stay apart/, /one primary source per security keyed by its ISIN/, /weighted at the full position, not a revenue split/, /rounded to two decimals only for display/, /swaps, warrants, money market funds, collateral and margins/, /share-class FIGI where no ISIN was found/]) assert.match(html, re);
+  // Classification sources: every classified security once, its citation (address and locator) and its funds.
+  const det = html.slice(html.indexOf('<details class="etf-sources"'), html.indexOf('</details>', html.indexOf('<details class="etf-sources"')));
+  const items = [...det.matchAll(/<li data-key="([^"]+)" data-funds="([^"]+)">(.*?)<\/li>/g)];
+  assert.deepEqual(items.map((m) => [m[1], m[2]]).sort(), y4.classification_sources.map((c) => [c.isin ?? `FIGI ${c.figi}`, c.funds.join(' ')]).sort());
+  assert.ok(det.includes('<li data-key="FIGI BBGFX0000020" data-funds="BOTZ"><span class="etf-src-nm">FXTAU</span> <span class="dim etf-isin">FIGI BBGFX0000020</span> <span class="etf-held">Held by BOTZ</span> <span class="etf-cite"><a href="https://example.com/fixture/sources/fxtau" rel="noopener noreferrer">example.com ↗</a>, Fixture annual report, page 1</span></li>'));
+  assert.ok(det.includes('<span class="etf-held">Held by KOID, BOTZ, ROBO, RBOT</span>'));
+  assert.ok(det.includes('<span class="etf-cite"><a href="https://example.com/fixture/sources/fxups" rel="noopener noreferrer">example.com ↗</a></span>'), 'a source without a locator is cited by its address');
+  assert.match(det, /classified securities per fund: KOID 7, BOTZ 8, ROBO 8, RBOT 7/);
   assert.equal((html.match(/<section class="etf-pair"/g) ?? []).length, 6);
   // Every scroll wrapper is a focusable region named by its caption.
   assert.equal((html.match(/class="scroll[^"]*"/g) ?? []).length, (html.match(/class="scroll[^"]*" tabindex="0" role="region" aria-labelledby="[^"]+"><table[^>]*><caption id="/g) ?? []).length);
@@ -458,7 +572,7 @@ test('four funds: the view, without JavaScript, every pair present with its own 
 
 test('four funds: the build with a listed snapshot (fixture, in memory) switches the comparator, profiles and archive', async () => {
   process.env.ETF_OVERLAP_DIR = `${FX}/site`;
-  const { buildPages, ETF_ARCHIVE_PATH } = await import('./build-pages.mjs');
+  const { buildPages, ETF_ARCHIVE_PATH } = await import('./build-pages.mjs?fixture');
   const { files, registry } = buildPages();
   assert.equal(ETF_ARCHIVE_PATH, '/investment/etf-overlap/2026-12-02/');
   const inv = files.get('investment/index.html');

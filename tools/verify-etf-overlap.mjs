@@ -1,10 +1,13 @@
-// Real-browser check of ETF Holdings & Overlap (/investment/#etf-comparator and the #etf-holdings section of company
-// profiles), locally or in production.
+// Real-browser check of ETF Holdings & Overlap (/investment/#etf-comparator, the dated two-fund archive and the
+// #etf-holdings section of company profiles), locally or in production.
 //   node tools/verify-etf-overlap.mjs                          serves this checkout on 127.0.0.1
 //   node tools/verify-etf-overlap.mjs --base https://whyhumanoid.com [--shots <dir>]
 //   node tools/verify-etf-overlap.mjs --fixtures [--shots <dir>]   the four-fund view, from an in-memory build of the
 //     synthetic snapshot in tools/fixtures/etf-overlap/site (ETF_OVERLAP_DIR); nothing is written to the checkout
-// Checks: the section and its link in the page navigation; the category bars on one 0–100% scale; the totals shown equal the data; all 17 shared rows with
+// With a four-fund snapshot listed (data/investment/etf-overlap/index.json, or the fixture): the four cards, the six
+// pairs, the citations with their funds, keyboard order and three profiles on the four-fund weights; the two-fund
+// checks below then run on the dated archive page. Without one, the two-fund checks run on /investment/.
+// Two-fund checks: the section and its link in the page navigation; the category bars on one 0–100% scale; the totals shown equal the data; all 17 shared rows with
 // their minimums; the same page without JavaScript; keyboard access to every link and to the classification sources;
 // every source and portfolio link is https; and no horizontal overflow at 320, 390 and 1280 px on /investment/ and on
 // three profiles (both weights, KOID only, BOTZ only). Requests to other hosts are blocked. With --shots, the sticky
@@ -42,7 +45,9 @@ if (fixtures) {
   process.env.ETF_OVERLAP_DIR = 'tools/fixtures/etf-overlap/site';
   four = readActiveEtf2();
   built = (await import('./build-pages.mjs')).buildPages().files;
-}
+} else four = readActiveEtf2();
+// Where the two-fund snapshot is shown: its dated archive once a four-fund snapshot is current, else /investment/.
+const S1 = four ? ARCHIVE : '/investment/';
 if (!base) {
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
   server = createServer((req, res) => {
@@ -88,8 +93,8 @@ async function finish(message) {
   process.exit(0);
 }
 
-// 0. Four funds (--fixtures): the in-memory build of the synthetic snapshot, never the committed site.
-if (fixtures) {
+// 0. Four funds: the listed snapshot (committed, or with --fixtures the in-memory build of the synthetic one).
+if (four) {
   const y = four.x;
   const PAIR_IDS = y.pairs.map((q) => `etf-pair-${q.funds.map((f) => f.toLowerCase()).join('-')}`);
   for (const width of [320, 390, 1280]) {
@@ -107,7 +112,8 @@ if (fixtures) {
         const card = await text(p, `#etf-fund-${f.toLowerCase()}`);
         const s = y.funds[f].stats;
         check(card.includes(precisionText(y.funds[f].published_decimals)) && card.includes(`${s.rows} rows · ${s.equity_rows} equity · ${s.non_equity_rows} other lines`) && card.includes(formatU(s.weight_u)), `${tag}: ${f} card, precision and totals`);
-        check(await p.locator(`#etf-fund-${f.toLowerCase()} a[href="${y.funds[f].holdings_url}"]`).count() === 1, `${tag}: ${f} dated portfolio link`);
+        // ROBO's issuer page is also its dated portfolio: one "Full portfolio" link per card, whatever the address.
+        check(await p.locator(`#etf-fund-${f.toLowerCase()} a[href="${y.funds[f].holdings_url}"]`, { hasText: 'Full portfolio' }).count() === 1, `${tag}: ${f} dated portfolio link`);
         const cats = await p.$$eval(`#etf-fund-${f.toLowerCase()} .etf-cats tbody td.num`, (cs) => cs.map((c) => c.textContent));
         check(JSON.stringify(cats) === JSON.stringify(CATEGORY_IDS.map((k) => formatU(y.funds[f].category_u[k]))), `${tag}: ${f} seven category totals`);
       }
@@ -124,6 +130,19 @@ if (fixtures) {
       check(hrefs.every((h) => h.startsWith('https://') || h.startsWith('#etf-') || /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(h) || h === ARCHIVE), `${tag}: ${hrefs.length} links: https sources, in-page anchors, profiles and the archive`);
       if (shots && js && width !== 320) await p.addStyleTag({ content: '.top{position:static!important}' }).then(async () => { await p.locator('#etf-comparator').screenshot({ path: `${shots}/four-funds-comparator-${width}.png` }); await p.locator('#etf-matrix').screenshot({ path: `${shots}/four-funds-matrix-${width}.png` }); await p.locator(`#${PAIR_IDS[5]}`).screenshot({ path: `${shots}/four-funds-pair-robo-rbot-${width}.png` }); });
       if (shots && js && width === 320) await p.addStyleTag({ content: '.top{position:static!important}' }).then(() => p.locator('#etf-matrix').screenshot({ path: `${shots}/four-funds-matrix-320.png` }));
+      // Citations with fund membership: in the HTML, under the native disclosure, readable once open (no script needed).
+      await p.click('details.etf-sources summary');
+      const items = await p.$$eval('details.etf-sources ul.etf-src li', (ls) => ls.map((l) => { const r = l.getBoundingClientRect(); return { key: l.dataset.key, funds: l.dataset.funds, held: l.querySelector('.etf-held')?.textContent, href: l.querySelector('.etf-cite a')?.getAttribute('href'), cite: l.querySelector('.etf-cite')?.textContent, h: r.height, left: r.left, right: r.right, font: parseFloat(getComputedStyle(l.querySelector('.etf-held')).fontSize) }; }));
+      const cites = y.classification_sources;
+      const byKey = new Map(items.map((i) => [i.key, i]));
+      check(items.length === cites.length && cites.every((c) => { const i = byKey.get(c.isin ?? `FIGI ${c.figi}`); return i && i.funds === c.funds.join(' ') && i.held === `Held by ${c.funds.join(', ')}` && i.href === c.url && (c.locator === null || i.cite.endsWith(`, ${c.locator}`)); }), `${tag}: ${items.length} citations, each with its category list, funds and locator`);
+      check(items.every((i) => i.h > 0 && i.left >= -0.5 && i.right <= width + 0.5 && i.font >= 12), `${tag}: every citation visible inside the viewport, text at least 12 px`);
+      check(await overflow(p) <= 0, `${tag}: no horizontal overflow with the citations open (${await overflow(p)}px)`);
+      if (shots && js && width === 390) {
+        await p.addStyleTag({ content: '.top{position:static!important}' });
+        await p.locator('#etf-classification ul.etf-src').first().screenshot({ path: `${shots}/four-funds-citations-390.png` });
+      }
+      await p.click('details.etf-sources summary');
       await ctx.close();
     }
   }
@@ -180,21 +199,21 @@ if (fixtures) {
       await ctx.close();
     }
   }
-  await finish('ETF Holdings & Overlap, four funds (fixture) passed: the four cards with precision and dated portfolios, six pair overlaps rounded after calculation with their bounds, every pair\'s shared securities in its own section without JavaScript, keyboard order and anchors, the dated two-fund archive and three profiles, at 320, 390 and 1280 px without overflow.');
 }
 
 // 1. /investment/ with and without JavaScript, at the three widths.
 for (const width of [320, 390, 1280]) {
   for (const js of [true, false]) {
     const ctx = await context(width, js);
-    const { p, errors, status } = await open(ctx, '/investment/#etf-comparator');
-    const tag = `${width} /investment/${js ? '' : ' no-JS'}`;
+    const { p, errors, status } = await open(ctx, `${S1}#etf-comparator`);
+    const tag = `${width} ${S1}${js ? '' : ' no-JS'}`;
     check(status === 200, `${tag}: 200`);
     check(await overflow(p) <= 0, `${tag}: no horizontal overflow (${await overflow(p)}px)`);
     check(errors.length === 0, `${tag}: no JavaScript errors ${errors.join('; ')}`);
     check(await p.locator('section#etf-comparator h2').isVisible() && (await p.locator('section#etf-comparator h2').textContent()).startsWith('ETF Holdings & Overlap'), `${tag}: section visible with its title`);
     const nav = p.locator('nav.jump a[href="#etf-comparator"]');
-    check(await nav.count() === 1 && await nav.isVisible(), `${tag}: link in the page navigation`);
+    if (!four) check(await nav.count() === 1 && await nav.isVisible(), `${tag}: link in the page navigation`);
+    else check(await p.locator('nav.crumbs a[href="/investment/"]').count() === 1 && await p.locator('a[href="/investment/#etf-comparator"]').count() >= 1, `${tag}: breadcrumb and link back to the four-fund comparator`);
     check((await text(p, '.etf-scope')).includes('2 December 2026') && (await text(p, '.etf-scope')).includes('UCITS'), `${tag}: date and scope note`);
     check((await text(p, '.etf-headline')) === `Weighted overlap: ${formatBp(pair.overlap_bp)} of net assets`, `${tag}: headline ${formatBp(pair.overlap_bp)}`);
     const rows = await p.$$eval('#etf-shared tbody tr', (rs) => rs.map((r) => ({ figi: r.dataset.figi, cells: [...r.querySelectorAll('td.num')].map((c) => c.textContent) })));
@@ -233,9 +252,9 @@ for (const width of [320, 390, 1280]) {
     const hrefs = await p.$$eval('#etf-comparator a[href]', (as) => as.map((a) => a.getAttribute('href')));
     const external = hrefs.filter((h) => !h.startsWith('/'));
     check(external.length === 2 * 2 + x.classification_sources.length + 1 && external.every((h) => h.startsWith('https://')), `${tag}: ${external.length} source and portfolio links, all https`);
-    check(hrefs.filter((h) => h.startsWith('/')).every((h) => /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(h)), `${tag}: internal links go to company profiles`);
-    check(await p.locator('section#funding-history').count() === 1 && await p.locator('section#humanoid-exposure, #comparator').count() >= 1 && await p.locator('#inv-companies th', { hasText: 'ETF membership' }).count() === 1, `${tag}: the other Investment sections and the legacy ETF membership column remain`);
-    if (shots && js && width !== 320) await p.addStyleTag({ content: '.top{position:static!important}' }).then(() => p.locator('#etf-comparator').screenshot({ path: `${shots}/investment-etf-comparator-${width}.png` }));
+    check(hrefs.filter((h) => h.startsWith('/')).every((h) => (four ? /^\/companies\/[a-z0-9-]+\/$/.test(h) || h === '/investment/#etf-comparator' : /^\/companies\/[a-z0-9-]+\/#etf-holdings$/.test(h))), `${tag}: internal links go to company profiles`);
+    if (!four) check(await p.locator('section#funding-history').count() === 1 && await p.locator('section#humanoid-exposure, #comparator').count() >= 1 && await p.locator('#inv-companies th', { hasText: 'ETF membership' }).count() === 1, `${tag}: the other Investment sections and the legacy ETF membership column remain`);
+    if (shots && js && width !== 320 && !four) await p.addStyleTag({ content: '.top{position:static!important}' }).then(() => p.locator('#etf-comparator').screenshot({ path: `${shots}/investment-etf-comparator-${width}.png` }));
     await ctx.close();
   }
 }
@@ -247,11 +266,13 @@ for (const width of [320, 390, 1280]) {
 for (const width of [320, 390, 1280]) {
   const tag = `${width} keyboard`;
   const ctx = await context(width);
-  const { p } = await open(ctx, '/investment/');
+  const { p } = await open(ctx, S1);
   check(/width=device-width/.test(await p.getAttribute('meta[name="viewport"]', 'content') ?? ''), `${tag}: mobile viewport meta`);
-  await p.focus('nav.jump a[href="#etf-comparator"]');
-  await p.keyboard.press('Enter');
-  check(new URL(p.url()).hash === '#etf-comparator', `${tag}: the navigation link leads to the section`);
+  if (!four) {
+    await p.focus('nav.jump a[href="#etf-comparator"]');
+    await p.keyboard.press('Enter');
+    check(new URL(p.url()).hash === '#etf-comparator', `${tag}: the navigation link leads to the section`);
+  }
   const expected = await p.$$eval('#etf-comparator a[href], #etf-comparator summary, #etf-comparator [tabindex="0"]', (es) => es.filter((e) => !e.closest('details:not([open])') || e.tagName === 'SUMMARY').map((e) => e.outerHTML.slice(0, 160)));
   await p.focus('#etf-comparator .etf-links a');
   const seen = [await p.evaluate(() => document.activeElement.outerHTML.slice(0, 160))];
@@ -316,8 +337,9 @@ for (const width of [320, 390, 1280]) {
   await ctx.close();
 }
 
-// 3. Profiles: both weights, KOID only, BOTZ only; with and without JavaScript, at the three widths.
-for (const [slug, key] of PROFILES) {
+// 3. Profiles on the two-fund weights (only while no four-fund snapshot is current): both weights, KOID only, BOTZ only;
+// with and without JavaScript, at the three widths.
+for (const [slug, key] of four ? [] : PROFILES) {
   const w = x.profile_weights[key];
   for (const width of [320, 390, 1280]) {
     for (const js of [true, false]) {
@@ -342,5 +364,7 @@ for (const [slug, key] of PROFILES) {
 }
 
 // Without a four-fund snapshot the dated archive page does not exist yet.
-if (!fixtures && !readActiveEtf2()) { const ctx = await context(390); const a = await open(ctx, ARCHIVE); check(a.status === 404, `${ARCHIVE}: not published before the four-fund snapshot (${a.status})`); await ctx.close(); }
-await finish('ETF Holdings & Overlap check passed: section and navigation link, totals and 17 shared rows equal the data, no JavaScript, keyboard access to links and sources, https links, 320, 390 and 1280 px without overflow on /investment/ and three profiles.');
+if (!four) { const ctx = await context(390); const a = await open(ctx, ARCHIVE); check(a.status === 404, `${ARCHIVE}: not published before the four-fund snapshot (${a.status})`); await ctx.close(); }
+await finish(four
+  ? `ETF Holdings & Overlap check passed (${fixtures ? 'synthetic fixture' : four.file}): four cards with precision and dated portfolios, six pair overlaps rounded after calculation with their bounds, every pair's shared securities in its own section without JavaScript, ${four.x.classification_sources.length} citations with their funds, keyboard order and anchors, three profiles with four weights, and the two-fund archive at ${ARCHIVE} with its 17 shared rows, at 320, 390 and 1280 px without overflow.`
+  : 'ETF Holdings & Overlap check passed: section and navigation link, totals and 17 shared rows equal the data, no JavaScript, keyboard access to links and sources, https links, 320, 390 and 1280 px without overflow on /investment/ and three profiles.');
