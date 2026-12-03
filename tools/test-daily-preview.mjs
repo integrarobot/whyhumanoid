@@ -1,6 +1,7 @@
 // The daily briefing preview at the top of /news/ (Javier, 2 Dec 2026): the reviewed fixture, its rendering, and the
 // invariance of the dated archive. node --no-warnings --test tools/test-daily-preview.mjs
 import { test } from 'node:test';
+import './test-daily-web.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { madridToday, readStore } from './editorial-model.mjs';
@@ -127,17 +128,18 @@ test('the signup form: same-origin post, unchecked required consent with the rec
   assert.match(html, /<div class="ds-trap" aria-hidden="true">[\s\S]*name="website" tabindex="-1"/);
   assert.equal(html.split('<button').length - 1, 1, 'one call to action');
   assert.match(html, /<a href="\/privacy\/">privacy information<\/a>/);
-  assert.match(html, /Planned for Monday to Friday at 14:00, Madrid time\. It has not started yet/);
+  assert.match(html, /Free, Monday to Friday at 14:00, Madrid time\./);
   assert.doesNotMatch(html, /\u2014|crucial|@[a-z0-9-]+\.[a-z]/i, 'no long dash, no address');
 });
 
 test('the built /news/ page: the signup once, above the sample, with its script; the sample wording is truthful', () => {
   const news = read('news/index.html');
   assert.equal(news.split('<section class="ds" id="daily-signup"').length - 1, 1);
-  assert.ok(news.indexOf('id="daily-signup"') < news.indexOf('id="daily-briefing"'), 'signup above the sample');
+  assert.ok(news.indexOf('id="daily-briefing"') < news.indexOf('id="daily-signup"'), 'latest edition above signup');
   assert.ok(news.indexOf('<h1>') < news.indexOf('id="daily-signup"'), 'after the page heading');
   assert.match(news, /<script src="\/assets\/daily-signup\.js\?v=[0-9a-f]+" defer><\/script>/);
-  assert.match(news, /It is an illustrative sample, not a current issue: the daily briefing will be sent to confirmed subscribers once it starts/);
+  assert.match(news, /Latest briefing/);
+  assert.doesNotMatch(news, /It has not started yet|An email preview|Pilot edition/);
   assert.doesNotMatch(news, /nothing is sent|there is no subscription/i);
   for (const f of ['news/2026/index.html', 'blog/index.html', 'news/nl-2026-11-25-why-humanoid/01/index.html']) assert.doesNotMatch(read(f), /daily-signup/, `${f}: no signup`);
 });
@@ -163,9 +165,9 @@ test('the home variant shares the /news/ fields, consent and honeypot, and links
   assert.ok(news.includes('<button class="ds-submit" id="ds-submit" type="submit">Subscribe</button>'), '/news/: Subscribe');
   for (const html of [home, news]) assert.equal(html.split('<button').length - 1, 1, 'one call to action');
   assert.equal(SAMPLE_HREF, '/news/#daily-briefing');
-  assert.match(home, /<a class="ds-sample" href="\/news\/#daily-briefing">See a sample<\/a>/);
+  assert.match(home, /<a class="ds-sample" href="\/news\/#daily-briefing">Read the latest briefing<\/a>/);
   assert.match(home, /^<section class="ds ds-home" id="daily-signup" aria-labelledby="ds-h">\n<div class="ds-copy">\n<p class="ds-eyebrow">Why Humanoid\? Daily<\/p>\n<h2 id="ds-h">Robotics, in your inbox\.<\/h2>\n<p class="ds-about">[^\n]*<\/p>\n<\/div>\n<form class="ds-form"/, 'the copy, then the form');
-  assert.match(home, /Free, Monday to Friday at 14:00, Madrid time\. <span class="ds-first">The first issues are being prepared\.<\/span>/);
+  assert.match(home, /Free, Monday to Friday at 14:00, Madrid time\./);
   assert.doesNotMatch(home, /—|crucial|reading time|minutes? read|subscribers|readers|archive/i, 'no long dash, no readership or archive claim');
   assert.doesNotMatch(news, /ds-home|ds-sample/, '/news/ keeps its own form');
   assert.throws(() => renderDailySignup({ variant: 'popup' }), /unknown variant/);

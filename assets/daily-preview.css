@@ -20,7 +20,7 @@
 .dp-envelope dt{color:var(--bone-3);font-size:var(--fs-caption);letter-spacing:.1em;text-transform:uppercase;padding-top:.15em}
 .dp-envelope dd{margin:0;color:var(--bone);overflow-wrap:anywhere}
 .dp-mail{padding:26px clamp(18px,5vw,44px) 30px;background:var(--ink-1);color:var(--bone)}
-.dp-mast{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid var(--amber)}
+.dp-mast{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid var(--amber)}
 .dp-mast img{width:28px;height:28px;flex:0 0 28px}
 .dp-word{font-weight:600;font-size:17px;letter-spacing:.01em}
 .dp-ed{margin-left:auto;font-family:var(--f-mono);font-size:var(--fs-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--neon)}
@@ -52,6 +52,9 @@
 .dp-sec::before{content:"";position:absolute;left:0;top:-1px;width:64px;height:2px;background:var(--amber)}
 .dp-mail .dp-row{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
 .dp-mail .dp-row:last-child{border-bottom:0;padding-bottom:0}
+.dp-mail [data-daily-story]+[data-daily-story]{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.dp-mail .dp-sources{font-size:var(--fs-small)}
+.dp-mast+.dp-subject{margin-top:22px}
 .dp-foot{margin-top:30px;padding-top:18px;border-top:2px solid var(--amber)}
 .dp-foot p{color:var(--bone-2)}
 .dp-foot p:first-child strong{color:var(--bone)}

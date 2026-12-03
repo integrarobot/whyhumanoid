@@ -1,0 +1,80 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { renderEdition } from './daily-edition-render.mjs';
+import { publicationRecord, savePublication } from './publish-daily-web.mjs';
+import { dailyGroupId, dailyNewsGroup, dailyPath, readDailyWeb } from './daily-web-model.mjs';
+import { renderDailyWeb } from './daily-web-view.mjs';
+import { editorialPages, editorialUrls } from './editorial-view.mjs';
+
+const root = new URL('../', import.meta.url);
+const real = () => readDailyWeb(root)[0];
+function packet(date = '2026-12-04', transform = () => {}) {
+  const e = structuredClone(real().edition);
+  e.date = date; e.edition_id = `wh-daily-${date}`; e.review.reviewed_at = `${date}T10:00:00Z`;
+  e.lead.id = 'news_' + '1'.repeat(20); e.lead.intake_id = e.lead.id;
+  e.stories = [e.stories[0]]; e.stories[0].id = 'news_' + '2'.repeat(20); e.stories[0].intake_id = e.stories[0].id;
+  transform(e);
+  const r = renderEdition(e);
+  const frozen = { 'edition.json': r.json, 'email.html': r.html, 'email.txt': r.text };
+  const manifest = { format: 'wh-daily-frozen', version: 1, date, edition_id: e.edition_id, digest: r.digest, broadcast_name: 'synthetic-only', files: Object.fromEntries(Object.entries(frozen).map(([name, text]) => [name, { bytes: Buffer.byteLength(text), sha256: createHash('sha256').update(text).digest('hex') }])) };
+  const receipt = { ok: true, command: 'status', stage: 'sent', frozen_integrity: 'ok', date, digest: r.digest, broadcast_name: manifest.broadcast_name, broadcast_id: 'synthetic-only', provider: { status: 'sent', sent_at: `${date}T13:00:00Z` } };
+  return { e, frozen, manifest, receipt };
+}
+const publish = (p) => publicationRecord(p.e, p.manifest, p.receipt, p.frozen);
+
+test('public order follows the sent email topic order even when private input interleaves topics', () => {
+  const p = packet('2026-12-04', (e) => {
+    const industry = { ...e.stories[0], topic: 'industry', title: 'Synthetic industry update', id: 'news_' + '3'.repeat(20), intake_id: 'news_' + '3'.repeat(20) };
+    e.stories.unshift(industry);
+  });
+  assert.deepEqual(publish(p).edition.stories.map(s => s.topic), ['research', 'industry']);
+});
+
+test('only the exact frozen and sent edition can be projected; private intake and campaign fields are excluded', () => {
+  const p = packet(); const r = publish(p);
+  assert.equal(r.edition.lead.summary, p.e.lead.summary);
+  assert.deepEqual(r.edition.lead.sources, p.e.lead.sources);
+  assert.doesNotMatch(JSON.stringify(r), /news_[a-f0-9]{20}|intake_id|broadcast_id|segment_id|topic_id/);
+  for (const change of [p => { p.receipt.stage = 'scheduled'; }, p => { p.receipt.digest = '0'.repeat(64); }, p => { p.frozen['email.html'] += 'changed'; }, p => { p.e.lead.summary += 'changed'; }]) {
+    const bad = packet(); change(bad); assert.throws(() => publish(bad));
+  }
+});
+
+test('publication replay is idempotent and an older published edition cannot be overwritten', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'daily-web-'));
+  try { const file = join(dir, 'edition.json'); const r = publish(packet());
+    assert.equal(savePublication(r, file), true); const before = readFileSync(file, 'utf8');
+    assert.equal(savePublication(r, file), false); assert.equal(readFileSync(file, 'utf8'), before);
+    const changed = structuredClone(r); changed.edition.subject += ' changed'; assert.throws(() => savePublication(changed, file), /immutable/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('publishing the next edition moves the old stories below the archive without losing old URLs or order', () => {
+  const old = publish(packet('2026-12-03')); const next = publish(packet());
+  const editions = [next, old];
+  const store = { config: { published: true, embargo_until: '2026-11-27', scope: { years: [2025, 2026] } }, inventory: { editions: [] }, editions: new Map(), roundups: new Map(editions.map(r => [dailyGroupId(r.edition.date), dailyNewsGroup(r)])), daily: editions };
+  const options = { today: '2026-12-04', page: ({ body }) => body, crumbs: () => '', assetVersion: () => 'x' };
+  const make = (r) => editorialPages(store, { ...options, newsTop: { html: renderDailyWeb(r, { latest: true }) + '<h2 id="news-archive">News archive</h2>', omitGroupId: dailyGroupId(r.edition.date) } });
+  const before = make(old); const after = make(next); const html = after.get('news/index.html');
+  const cut = html.indexOf('<h2 id="news-archive">');
+  assert.ok(html.slice(0, cut).includes('datetime="2026-12-04"'));
+  assert.ok(html.slice(cut).includes('id="roundup-2026-12-03-why-humanoid-daily"'));
+  assert.ok(!html.slice(cut).includes('id="roundup-2026-12-04-why-humanoid-daily"'));
+  for (const [file, body] of before) if (file !== 'news/index.html') assert.equal(after.get(file), body, file);
+  assert.ok(editorialUrls(store, { today: '2026-12-04' }).includes(dailyPath('2026-12-03')));
+  assert.ok(html.indexOf('data-daily-story="daily-2026-12-04-01"') < html.indexOf('data-daily-story="daily-2026-12-04-02"'));
+});
+
+test('the real latest edition is complete, dated and escaped, with no email-only footer or pilot copy', () => {
+  const record = real(); const html = renderDailyWeb(record, { latest: true });
+  assert.equal((html.match(/data-daily-story=/g) ?? []).length, 1 + record.edition.stories.length);
+  assert.ok(html.includes('Latest briefing')); assert.ok(html.includes(record.edition.date));
+  assert.doesNotMatch(html, /Pilot edition|An email preview|\{\{|unsubscribe|<script|onsubmit=/i);
+  for (const s of [record.edition.lead, ...record.edition.stories]) for (const u of s.sources) assert.ok(html.includes(u.replaceAll('&', '&amp;')));
+  const hostile = structuredClone(record); hostile.edition.intro = '<script>alert(1)</script>';
+  assert.ok(renderDailyWeb(hostile).includes('&lt;script&gt;')); assert.doesNotMatch(renderDailyWeb(hostile), /<script>/);
+});

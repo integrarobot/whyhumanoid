@@ -6,6 +6,179 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-03-why-humanoid-daily/01": {
+      "content_sha256": "a081386638b1897eaf01f0644a0580bdb089123642f8ffb6b7f5261727419346",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "int_motion.one",
+          "company_path": "/companies/motion1/",
+          "relation": "subject"
+        },
+        {
+          "company": "org_dester",
+          "company_path": "/companies/dester/",
+          "relation": "participant"
+        },
+        {
+          "company": "mfr_agibot",
+          "company_path": "/companies/agibot/",
+          "relation": "platform_used",
+          "robot": 146
+        }
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/02": {
+      "content_sha256": "a7bbc3390e9db270a4e6d04805701a258be03c16da7e2770fdc13af4c19e5d91",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "subject"
+        },
+        {
+          "company": "org_foxconn",
+          "company_path": "/companies/foxconn/",
+          "relation": "participant"
+        },
+        {
+          "company": "org_siemens",
+          "company_path": "/companies/siemens/",
+          "relation": "participant"
+        }
+      ],
+      "unmatched_names": [
+        "Nexuni"
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/03": {
+      "content_sha256": "6991d101f28bfa1cd25269f7ed45994c817b92a9c9d80c503fe7c467076005b6",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "robot": 138
+        }
+      ],
+      "unmatched_names": [
+        "RoboColosseum"
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/04": {
+      "content_sha256": "3ab848ff9197f65e0736cc1f27560c0a3848ec11e152534f365dddae9d1e0044",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "University of Washington"
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/05": {
+      "content_sha256": "43d267a29d34fc984b84521694e87ec8b0a19e0a293f2ac484b6adbb9f521118",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "InSync"
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/06": {
+      "content_sha256": "975e01f0f8e16f6a63ca91c801923df33c2a983a534086b0d0eabb8ac0be8278",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Changhong"
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/07": {
+      "content_sha256": "28a4dfa5ce7ff6aafdf4194ca0c76cb3c4f67d0e83894358e6c8a8658a029a92",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Unsupervized"
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/08": {
+      "content_sha256": "a022ded636e545f852cbe30058fc4e38e229a42a64ce0a41bf007aa0f141dfda",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Viscous Robotics"
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/09": {
+      "content_sha256": "c864d37bb28c93b08c6f29bae5c1abcb4df000d2ffdbf5dde2f1e65969d89ec0",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "McKinsey"
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/10": {
+      "content_sha256": "0e12e576d57742f63d4a44489ab6cb4003ced00d61362451d80a1487b5ad51ee",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_oakdeer_robotics",
+          "company_path": "/companies/oakdeer-robotics/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/11": {
+      "content_sha256": "6dab465f8571fe9a7e00e214611f61826355f57e49ec376e6fa8371fda2022f3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_enchanted",
+          "company_path": "/companies/enchanted/",
+          "relation": "subject",
+          "robot": 26
+        }
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
+    "roundup-2026-12-03-why-humanoid-daily/12": {
+      "content_sha256": "d3a6a2a5b5d808d12ba590a307fcfb7d555bc8eff29fa4dddf9b5ac5869c3026",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-03",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_boston_dynamics",
+          "company_path": "/companies/boston-dynamics/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+    },
     "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/01": {
       "content_sha256": "ad0f3566ddf20957297d88468e06dee039654251b1e31faf2da075a17ca2f78d",
       "reviewer": "Codex",

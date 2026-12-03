@@ -37,10 +37,10 @@ export function renderDailySignup({ variant = 'news' } = {}) {
 <div class="ds-copy">
 <p class="ds-eyebrow">Why Humanoid? Daily</p>
 <h2 id="ds-h">Robotics, in your inbox.</h2>
-<p class="ds-about">A source-linked briefing on humanoid robotics and physical AI. Free, Monday to Friday at 14:00, Madrid time. <span class="ds-first">The first issues are being prepared.</span></p>
+<p class="ds-about">A source-linked briefing on humanoid robotics and physical AI. Free, Monday to Friday at 14:00, Madrid time.</p>
 </div>
 <form class="ds-form" id="ds-form" method="post" action="${SUBSCRIBE_API_PATH}">
-${fields(`<div class="ds-actions">${submit('Subscribe free')}<a class="ds-sample" href="${SAMPLE_HREF}">See a sample</a></div>`)}
+${fields(`<div class="ds-actions">${submit('Subscribe free')}<a class="ds-sample" href="${SAMPLE_HREF}">Read the latest briefing</a></div>`)}
 </form>
 </section>`;
   }
@@ -48,7 +48,7 @@ ${fields(`<div class="ds-actions">${submit('Subscribe free')}<a class="ds-sample
   return `<section class="ds" id="${SIGNUP_ID}" aria-labelledby="ds-h">
 <p class="ds-eyebrow">Email briefing</p>
 <h2 id="ds-h">Get Why Humanoid? Daily</h2>
-<p class="ds-about">A short email on humanoid robots and physical AI, with the source of every story. Planned for Monday to Friday at 14:00, Madrid time. It has not started yet: confirmed subscribers will receive it from the first issue.</p>
+<p class="ds-about">A short email on humanoid robots and physical AI, with the source of every story. Free, Monday to Friday at 14:00, Madrid time.</p>
 <form class="ds-form" id="ds-form" method="post" action="${SUBSCRIBE_API_PATH}">
 ${fields(submit())}
 </form>
