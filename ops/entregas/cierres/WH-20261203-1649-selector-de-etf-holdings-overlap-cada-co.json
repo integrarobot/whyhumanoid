@@ -1,0 +1,59 @@
+{
+  "id": "WH-20261203-1649-selector-de-etf-holdings-overlap-cada-co",
+  "tarea": "Selector de ETF Holdings & Overlap: cada comparación de dos fondos aparece solo cuando el visitante elige dos ETF distintos; registro ampliado con HUMN, WDRN e IBOT, esquema 3 con fondos de Form N-PORT y grupo de ocho fondos del 30 de septiembre de 2026",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex",
+  "fecha": "2026-12-03T16:49:21+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión del head exacto, auditoría independiente de los datos y verificación en producción por codex/gpt-6",
+  "cambios": [
+    "Selector de pares en /investment/, en el corte de cuatro fondos del 1 de diciembre, en el archivo de dos fondos, en las tres páginas de grupo y en el historial: dos desplegables etiquetados («First fund» y «Second fund») sustituyen a las matrices y secciones de pares. Ninguna cifra de par está en la página ni en su árbol de accesibilidad hasta elegir dos fondos distintos: cada resultado espera en una plantilla inerte y assets/etf-selector.js (externo, compatible con la CSP) lo muestra y lo anuncia en una línea de estado. El mismo fondo dos veces no muestra nada, y un par sin fecha común verificada lo dice, sin cifra.",
+    "En /investment/ y en el historial se ofrecen los diez fondos del registro; cada par sale de su fecha común verificada más reciente (en una misma fecha, corte semanal, después grupo y después archivo de dos fondos) y nunca se combinan fechas. El resultado conserva la fecha de la fuente, las dos fuentes de los emisores, el solapamiento de la misma clase con su cota, las posiciones compartidas y el peso por función de los dos fondos. Las páginas fechadas ofrecen solo los fondos de su fecha.",
+    "Enlaces antiguos #etf-pair-<a>-<b>: solo llevan al selector, con las dos opciones en blanco y sin comparación visible; elegir ya no escribe ningún fragmento en la dirección. Sin JavaScript, una nota y un directorio de los diez fondos con sus páginas fechadas sustituyen al selector, sin cifras de pares.",
+    "Esquema 3 (tools/etf-overlap-schema2.mjs y tools/etf-overlap-build.mjs): holdings_format xml (Form N-PORT) solo en grupos y con cinco decimales; cada porcentaje presentado se redondea una vez a 0,00001 puntos porcentuales, alejándose de cero en el medio, sin renormalizar. methodOf3 elige METHOD3_XML si algún fondo es xml, en el generador y en el validador; los cortes semanales rechazan xml y los métodos existentes no cambian.",
+    "Registro: HUMN (Roundhill), WDRN (WisdomTree) e IBOT (VanEck), añadidos al final; ahora diez fondos.",
+    "Datos: grupo 2026-09-30 de KOID, BOTZ, RBOT, BOTT, ROBT, HUMN, WDRN e IBOT, desde la carga pública derivada de Codex (SHA-256 e8807518518b909d43f769070d969abd99a9c46becad8373e336294d12c4aa84), llevado a la forma canónica con solo el texto del método cambiado; SHA-256 publicado 277d14ae58f10c63f2eee256a848ec2111bbdfaf39f8bd0ca2952cf7a69abe8b. Los archivos de los emisores, la auditoría privada y las posiciones completas siguen fuera de Git.",
+    "Sin cambios en los datos congelados: archivo de dos fondos 2a32b6a6…, corte de cuatro fondos de 2026-12-01 9f3e4dbe… y grupos 80dfdb76… y cc66f5ba…. Las páginas de empresa no cambian."
+  ],
+  "urls": [
+    {
+      "etiqueta": "ETF Holdings & Overlap",
+      "url": "https://whyhumanoid.com/investment/#etf-comparator"
+    },
+    {
+      "etiqueta": "Grupo de ocho fondos, 30 de septiembre de 2026",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/"
+    },
+    {
+      "etiqueta": "Historial fechado",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/"
+    },
+    {
+      "etiqueta": "PR513",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/513"
+    },
+    {
+      "etiqueta": "CI requerida 47140719330",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47140719330"
+    },
+    {
+      "etiqueta": "Pages 47142280520",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47142280520"
+    }
+  ],
+  "despliegue": [
+    "PR513 head aprobado ca66987007faeec44fdb1ef97545968ebe31cf43, CI requerida 47140719330 correcta (test y dependency-audit). El aviso transitorio de mergeable=false tras entrar #510 y #511 en main no era un conflicto: fusión de prueba limpia y salidas regeneradas sin cambios.",
+    "Fusionado con merge normal fijado a ese head en e8fda3d78528f5d8b11f387b4500ef317ad35b83. Su ejecución de Pages 47142124158 quedó cancelada al sustituirla la del descendiente e17ed6142368f25c3ffde03dfc9e6348f850662b (#512), Pages 47142280520 correcta, que conserva sin cambios el selector y los archivos ETF de la fusión. Sitio estático: sin Worker, D1 ni importación de datos."
+  ],
+  "verificaciones": [
+    "Pruebas de Claude en la rama: 57 pruebas ETF en verde (1 omitida previa) y 65 de Investment, financiación, exposición, coherencia, marco y títulos. Navegador con tools/verify-etf-overlap.mjs a 320, 390 y 1280 px, con y sin JavaScript: 1858/1858 con los datos reales, 709/709 con --fixtures y 1840/1840 con --history; build-pages, build-site, check-public, export-public y las comprobaciones de grupos e historial contra origin/main sin problemas.",
+    "Revisión independiente de Codex en ca66987: la auditoría oficial reconstruye byte a byte el grupo público de 375202 bytes (277d14ae…); coinciden los 28 pares, las 359 referencias de clasificación, los datos históricos congelados y cada identidad de fuente.",
+    "Producción: la pasada de Claude con verify-etf-overlap.mjs --base https://whyhumanoid.com dio 1858/1858, y el JSON servido del grupo tiene el SHA-256 277d14ae…. Codex terminó su verificación el 2026-12-03 a las 16:46:50, hora de Madrid, con 37 comprobaciones de navegador correctas en móvil y escritorio, con y sin JavaScript: diez fondos en ambos controles, resultados ocultos hasta dos elecciones explícitas, fecha común exacta más reciente, alcance de la fecha archivada, cobertura ausente y navegación con fragmentos antiguos. Datos históricos comprobados byte a byte.",
+    "Grupo del 30 de septiembre: 649 líneas de posiciones, 591 de renta variable, 359 clases documentadas distintas con 37 fuentes nuevas, ningún peso de renta variable sin clasificar y 28 pares verificados; por ejemplo HUMN/WDRN 35,67 % con 17 posiciones compartidas, HUMN/IBOT 14,70 % con 10 y WDRN/IBOT 19,85 % con 14. KOID/BOTZ muestra 21,40 % (grupo del 2 de diciembre) en el selector principal y 21,52 % en el corte del 1 de diciembre; HUMN/ROBO muestra el estado sin fecha común.",
+    "Alcance: lo verificado es el cambio del sitio estático. Los archivos de los emisores y la auditoría privada los mantiene Codex fuera del repositorio y no forman parte de esta entrega."
+  ],
+  "pendientes": [
+    "Ninguno en el repositorio. Cada grupo nuevo llegará como carga pública derivada con su SHA-256, en un PR aparte."
+  ],
+  "siguiente_accion": "Cuando los emisores publiquen un mismo día de posiciones para otro conjunto de fondos del registro, Codex entrega la carga pública derivada y su SHA-256; Claude la añade con tools/etf-overlap-groups.mjs en un PR aparte, con revisión del head exacto antes de publicar."
+}
