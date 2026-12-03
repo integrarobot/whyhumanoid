@@ -250,8 +250,10 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
   const d = doc('/benchmarks/');
   const p = '/benchmarks/';
   const c = atlas.counts;
-  const counts = [...d.querySelectorAll('.atlas-counts dd')].map((x) => Number(x.textContent));
-  if (JSON.stringify(counts) !== JSON.stringify([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results])) fail(`${p}: headline counts ${counts} differ from the snapshot`);
+  const real = atlas.results.filter((r) => r.environment?.trim().toLowerCase() === 'real robot').length;
+  const counts = [...d.querySelectorAll('.atlas-counts dd')].map((x) => x.textContent);
+  const expected = [`${c.resources_with_results} / ${c.resources}`, String(c.observations), String(real), String(c.resources_awaiting_results)];
+  if (JSON.stringify(counts) !== JSON.stringify(expected)) fail(`${p}: headline counts ${counts} differ from the snapshot`);
   if (d.querySelectorAll('#matrix tbody tr').length !== atlas.benchmarks.length) fail(`${p}: the landscape does not list every resource`);
   for (const b of atlas.benchmarks) {
     const card = d.getElementById(b.id);
