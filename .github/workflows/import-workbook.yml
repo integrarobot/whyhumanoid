@@ -1,5 +1,5 @@
 name: Import private workbook
-run-name: "${{ inputs.operation || 'import' }} / ${{ inputs.target || (github.event_name == 'push' && 'test') || 'production' }} / ${{ inputs.dry_run && 'dry' || 'apply' }}${{ inputs.planner_preview && ' / Planner preview' || '' }}"
+run-name: "${{ inputs.operation || 'import' }} / ${{ inputs.target || (github.event_name == 'push' && 'test') || 'production' }} / ${{ inputs.dry_run && 'dry' || 'apply' }}${{ inputs.planner_preview && ' / Planner preview' || '' }}${{ inputs.intake_preview && ' / Intake preview' || '' }}"
 
 on:
   workflow_dispatch:
@@ -28,6 +28,10 @@ on:
         default: false
       planner_preview:
         description: 'schema-0016 and TEST only: use the isolated rfq-560 version preview; never change the active TEST deployment'
+        type: boolean
+        default: false
+      intake_preview:
+        description: 'schema-0015 and TEST only: use the isolated planner-intake-561 version preview; never change the active TEST deployment'
         type: boolean
         default: false
       component_ids:
@@ -73,11 +77,15 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run == true }}
           TARGET: ${{ inputs.target || (github.event_name == 'push' && 'test') || 'production' }}
           PLANNER_PREVIEW: ${{ inputs.planner_preview == true }}
+          INTAKE_PREVIEW: ${{ inputs.intake_preview == true }}
           COMPONENT_IDS: ${{ inputs.component_ids }}
           BENCHMARK_IDS: ${{ inputs.benchmark_ids }}
         run: |
           if [ "$PLANNER_PREVIEW" = true ] && { [ "$TARGET" != test ] || [ "$OPERATION" != schema-0016 ]; }; then
             echo 'planner_preview only permits schema-0016 in TEST; nothing was run'; exit 1
+          fi
+          if [ "$INTAKE_PREVIEW" = true ] && { [ "$TARGET" != test ] || [ "$OPERATION" != schema-0015 ] || [ "$PLANNER_PREVIEW" = true ]; }; then
+            echo 'intake_preview only permits schema-0015 in TEST without planner_preview; nothing was run'; exit 1
           fi
           # The schema operation (1 Dec 2026) is never an import: it sends only {operation, dry_run} to its own route and
           # refuses any import input. Without OPERATION (or with import) the import below runs exactly as before.
@@ -177,6 +185,7 @@ jobs:
           OPERATION: ${{ inputs.operation || 'import' }}
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           PLANNER_PREVIEW: ${{ inputs.planner_preview == true }}
+          INTAKE_PREVIEW: ${{ inputs.intake_preview == true }}
         run: |
           case "$TARGET" in
             test) worker=whyhumanoid-premium-test ;;
@@ -186,6 +195,10 @@ jobs:
           if [ "$PLANNER_PREVIEW" = true ]; then
             test "$TARGET" = test && test "$OPERATION" = schema-0016 || exit 1
             worker=rfq-560-whyhumanoid-premium-test
+          fi
+          if [ "$INTAKE_PREVIEW" = true ]; then
+            test "$TARGET" = test && test "$OPERATION" = schema-0015 && test "$PLANNER_PREVIEW" != true || exit 1
+            worker=planner-intake-561-whyhumanoid-premium-test
           fi
           case "$OPERATION" in
             schema-0007) schema_route=deployment-history ;;
