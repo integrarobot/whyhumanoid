@@ -33,3 +33,22 @@ The report can cite independently retrieved primary sources even when those sour
 ## Acceptance
 
 Required checks: full backend suite, generated public pages and app parity, isolated payment/ownership/failure/replay tests, real-provider TEST run, PDF rendering, TEST delivery and email receipt, production runtime/bindings/cron verification and post-deployment checks. Production must not be declared complete on a mock-provider test alone. Never make a real production test charge or fabricate a production paid event.
+
+## Verified production activation, 4 December 2026
+
+PR553 installed the combined report, project-intake and supplier-planning source. Implementation commit `90a6f3369309296c48b20224d2162dbb4f029978` passed CI47219339211 and 591 backend tests. The final live Worker version is `7c331055-96f9-4f07-9552-e161ea7861d7`: report enrolment enabled, schema installation disabled, project intake and supplier planning enabled. The immutable delivery close records the live verification.
+
+The final synthetic Stripe TEST order produced a 22-page PDF and 22 native Planner records. The received email attachment matched the issued PDF SHA-256. A live production form was submitted through the UI and assessed by the real model; a fresh document navigation displayed the approved scope and payment option. This live probe created no order or charge. Private briefs, login material and test receipts stay outside the repository.
+
+### Active schedules and safe installation
+
+The account's five-trigger limit was reached during installation. TEST's dedicated report cron already runs the same outbox, so its redundant five-minute outbox trigger was consolidated. Active schedules are:
+
+| Environment | Schedules | Work |
+|---|---|---|
+| TEST | `*/15 * * * *`, `* * * * *` | Newsletter retry separately; reports and outbox each minute |
+| Production | `*/15 * * * *`, `*/5 * * * *`, `* * * * *` | Both original schedules retained; the new report cron also retries outbox |
+
+The prebuilt deployment keeps active runtime settings and explicitly supplies plaintext variables from the ACTIVE version. Inactive preview uploads can change the latest uploaded settings used by `--keep-vars`; those settings must not replace the active snapshot. Secret bindings are preserved by Wrangler's secret-preservation default and compared before activation.
+
+A new cron may take up to 15 minutes to propagate, according to [Cloudflare's Cron Triggers documentation](https://developers.cloudflare.com/workers/configuration/cron-triggers/). During installation, keep enrolment off and wait for `schema_ready:true` before enabling reports. Verify fixed migrations 0015 and 0016 before their flags. In TEST, the minute cron is also the outbox dispatcher: clear the schema-installation flag after verifying the schema so mail retries resume.

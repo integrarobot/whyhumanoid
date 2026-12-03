@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261204-0014-diagnostico-autonomo-publicado",
+  "tarea": "Automatizar y publicar el diagnóstico de integración y su Planner, desde el formulario hasta la entrega.",
+  "origen": "Javier: implementación completa en producción, sin reuniones ni intervención humana por pedido.",
+  "fecha": "2026-12-04T00:14:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Formulario, aclaraciones y alcance por IA; aceptación, pago de US$1,000, investigación, comprobación y entrega automática de PDF y Planner.",
+    "Proyectos, proveedores, evidencia de operaciones, física y catálogo publicados conservados en la activación integrada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Solicitar diagnóstico",
+      "url": "https://whyhumanoid.com/app/#requests"
+    },
+    {
+      "etiqueta": "Implementación y CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/553"
+    }
+  ],
+  "despliegue": [
+    "Código 90a6f3369309296c48b20224d2162dbb4f029978; producción 7c331055-96f9-4f07-9552-e161ea7861d7. Migraciones 0014, 0015 y 0016 verificadas; flags activos y secretos conservados. Producción mantiene sus dos cron anteriores; TEST consolida el correo en el cron del diagnóstico."
+  ],
+  "verificaciones": [
+    "591 pruebas de servidor, 17 de navegador de proveedores y 30 de alta de proyectos; CI correcto.",
+    "Stripe TEST: PDF de 22 páginas, 22 registros nativos y correo con adjunto idéntico. Producción: formulario y evaluación real de IA, sin abrir Checkout ni cobrar."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Disponible para nuevas solicitudes del diagnóstico automático."
+}
