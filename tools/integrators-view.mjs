@@ -64,8 +64,9 @@ function projectCountSentence(atlas) {
   const total = n.named_projects ?? atlas.projects.length;
   const reviewed = n.reviewed_projects ?? total;
   const linked = n.linked_projects ?? 0;
+  const overlap = atlas.projects.filter((p) => p.type !== 'linked' && p.dossier).length;
   const stages = (n.dossier_stages ?? []).filter((x) => x.count).map((x) => `${x.count} ${lower(x.label)}${x.count === 1 ? '' : x.id === 'deployment' ? 's' : x.id === 'announced' ? '' : 's'}`);
-  return `${total} named projects and collaborations, each listed once even when providers share it: ${reviewed} from our reviewed reading${linked ? ` and ${linked} project dossier${linked === 1 ? '' : 's'} from linked sources (${stages.join(', ')}), each with its stage and who reports it` : ''}.`;
+  return `${total} named projects and collaborations, each listed once even when providers share it: ${reviewed} from our reviewed reading${linked ? ` and ${linked} project dossier${linked === 1 ? '' : 's'} from linked sources (${stages.join(', ')}), each with its stage and who reports it` : ''}.${overlap ? ` ${overlap} project${overlap === 1 ? ' appears' : 's appear'} in both sets and ${overlap === 1 ? 'is' : 'are'} counted once.` : ''}`;
 }
 // Prices are of different kinds and are never compared.
 function pricingSentence(atlas) {
