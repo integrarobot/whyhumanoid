@@ -86,8 +86,9 @@ test('the route: import authentication, exactly {operation, dry_run}; mixed, SQL
   assert.equal((await mixed.json()).error, 'schema_operation_not_an_import');
 });
 
-// The workflow sends only the operation and dry-run flag for schema requests.
-test('workflow: each supported schema builds its own body and rejects workbook inputs; import remains the default', () => {
+// The workflow step that builds the request body (as GitHub runs it): the default stays the import; schema-0007 sends
+// only {operation, dry_run} and refuses any import input.
+test('workflow: the five listed schema operations build only their own body and refuse mixed inputs; the default import path is unchanged', () => {
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
   assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007, schema-0010, schema-0011, schema-0012, schema-0016\]\n {8}default: import/);
   assert.match(wf, /if: \(inputs\.operation \|\| 'import'\) == 'import'\n {8}id: auth/, 'no Google token for the schema operations');
@@ -110,7 +111,7 @@ test('workflow: each supported schema builds its own body and rejects workbook i
     const dir = mkdtempSync(join(tmpdir(), 'wf-'));
     mkdirSync(join(dir, 'tools'));
     writeFileSync(join(dir, 'tools', 'relations.mjs'), "console.log(JSON.stringify({ aliases: { makers: {}, robots: {} }, catalogue: [] }));\n");
-    const res = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script.join('\n')], { cwd: dir, env: { PATH: process.env.PATH, TARGET: 'production', PLANNER_PREVIEW: 'false', ...env }, encoding: 'utf8' });
+    const res = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script.join('\n')], { cwd: dir, env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
     const file = join(dir, 'relations-body.json');
     const out = { status: res.status, stdout: res.stdout, body: existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null };
     rmSync(dir, { recursive: true, force: true });

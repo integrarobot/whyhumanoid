@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261203-2257-planner-simulacion-fisica",
+  "tarea": "Integrar simulación física en el Planner, vinculada a los vídeos, para comparar alternativas antes del piloto.",
+  "origen": "Javier",
+  "fecha": "2026-12-03T22:57:49+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Comparación privada MuJoCo/Bullet con vídeo local, condiciones atribuidas, resultados inmutables y fallos visibles.",
+    "Exportación, contexto del asistente, evidencia congelada en el informe de marca y borrador revisable de piloto."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/572"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47208782995"
+    }
+  ],
+  "despliegue": [
+    "PR572 fusionado y Pages publicado. TEST verificado sin sustituir el tráfico compartido. Producción fd5a9112-1f5b-4c23-8b6b-d721a0ffaf0d activa y comprobada; secretos, permisos, precios y tareas programadas conservados."
+  ],
+  "verificaciones": [
+    "543 pruebas de servidor, 917 del Planner y 27 físicas; 22 controles reales en TEST y 23 en producción correctos.",
+    "Informe sintético de 14 páginas inspeccionado. Fuentes sintéticas retiradas, casos archivados y sesiones revocadas. Sin llamadas a OpenAI ni pagos.",
+    "Cobertura experimental de recogida y transporte; no certifica precisión industrial, estabilidad ni viabilidad de hardware."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Equipo cliente: contrastar masa, fricción y diferencias de escena y acordar las pruebas del piloto físico."
+}

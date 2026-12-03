@@ -35,7 +35,7 @@ export const REVIEW_LABELS = Object.freeze({
   unresolved: 'Unresolved',
 });
 export const ROLE_LABELS = Object.freeze({
-  customer_operator: 'Customer or operator', customer_investor: 'Customer and investor', technology_partner: 'Technology partner or integrator',
+  customer_operator: 'Customer or operator', manufacturer_operator: 'Manufacturer operating its own robots', customer_investor: 'Customer and investor', technology_partner: 'Technology partner or integrator',
 });
 export const taskLabel = (v) => (has(v) ? cap(human(v)) : 'Task not specified in the sources');
 export const CASE_CAVEAT = 'Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case\'s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown.';
