@@ -69,7 +69,7 @@ export async function diagnosticView(db, account, caseId) {
   const derived = await deriveAnswers(db, row, { acknowledgement: true });
   const open = await openRequest(db, account.accountId);
   return {
-    delivered_release: (await db.prepare("SELECT id FROM planner_releases WHERE case_id=? AND status='issued' ORDER BY issued_at DESC LIMIT 1").bind(caseId).first())?.id??null,
+    delivered_release: request&&!request.order_id?null:(await db.prepare("SELECT id FROM planner_releases WHERE case_id=? AND status='issued' AND (? IS NULL OR order_id=?) ORDER BY issued_at DESC LIMIT 1").bind(caseId,request?.order_id??null,request?.order_id??null).first())?.id??null,
     case_revision: row.revision,
     request: request ? { ...requestView(request, { answers: true }), case_revision: request.case_revision } : null,
     other_open_request: open && open.case_id !== caseId ? { id: open.id, status: open.status, case_id: open.case_id ?? null } : null,

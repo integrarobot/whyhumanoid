@@ -9,6 +9,7 @@ import {researchBrief,sourceUrls,fetchEvidence} from '../src/reports/evidence.js
 import {readFileSync} from 'node:fs';
 import {releasePdf} from '../src/planner/release.js';
 import {PDFDocument} from 'pdf-lib';
+import {deliverOutbox} from '../src/orders/orders.js';
 const service='humanoid-adoption-assessment';
 const full=()=>Object.fromEntries(intakeQuestionnaireFor(service).fields.filter(f=>f.required).map(f=>[f.id,f.kind==='ack'?true:f.kind==='select'?f.options[0][0]:f.kind==='tasks'?['Inspect equipment at a fixed station; human review today.']:f.unknown?'Unknown':'Synthetic private '+f.id]));
 const assessment={sufficient:true,coverage:'A bounded assessment with a PDF and populated Planner. AI generates and checks the report.',limits:'No on-site validation, meeting, guaranteed ROI or supplier commitment. Costs and deployment coverage need verification.',questions:[],country:'ES',sector:'manufacturing',task_tags:['inspection']};
@@ -56,6 +57,8 @@ test('form → automatic assessment → accepted scope → signed paid event →
  assert.equal((await ctx.db.prepare('SELECT COUNT(*) AS n FROM planner_items WHERE release_id=?').bind(release.id).first()).n,items.length);
  assert.equal((await ctx.db.prepare("SELECT COUNT(*) AS n FROM notification_outbox WHERE order_id=? AND kind='planner_ready'").bind(orderId).first()).n,1);
  assert.equal((await view(ctx,o)).automation.stage,'done');
+ await deliverOutbox({db:ctx.db,mailer:ctx.mailer,now:T0});const readyMail=ctx.mailer.outbox.find(m=>m.subject==='Your Robot integration diagnostic and Planner are ready');assert.ok(readyMail.attachments[0].content);assert.deepEqual(new Uint8Array(Buffer.from(readyMail.attachments[0].content,'base64')),await releasePdf(ctx.db,release.id));
+ const next=await ctx.call('POST',`/v1/planner/cases/${release.case_id}/diagnostic`,{token:o.session,body:{}});assert.equal(next.status,200);assert.equal((await next.json()).delivered_release,null,'An older report never fulfils the newly requested diagnostic');
  const other=await signIn(ctx,'outsider@example.com');assert.equal((await ctx.call('GET',`/v1/reports/requests/${o.id}`,{token:other.session})).status,404);
  assert.ok(!JSON.stringify(provider.calls[0]).includes('Synthetic private'));
 });
