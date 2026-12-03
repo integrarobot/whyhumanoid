@@ -65,6 +65,8 @@ import { readExposure, exposureIndex, exposureProblems } from './humanoid-exposu
 import { renderHumanoidExposure } from './humanoid-exposure-view.mjs';
 import { readFunding, fundingProblems } from './funding-tracker.mjs';
 import { renderFundingTracker } from './funding-tracker-view.mjs';
+import { readEtf, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
+import { renderEtfHoldings, renderEtfOverlap } from './etf-overlap-view.mjs';
 import { chartOffered, deskIndex, readDesk, readFundamentals, renderCompanyChart, renderInvestmentDesk, renderListingResearch, renderAgilityThesisSample, renderTheses, renderThesisOffer } from './investment-view.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { BRAND_HEAD, renderBrandMark } from './brand-view.mjs';
@@ -643,8 +645,8 @@ ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); r
     ...(x?.description ? [['Business description (our research, translated)', esc(x.description)]] : nz(l.description) ? [['Business description', shown(l, 'description')]] : []),
     ...(nz(l.url) ? [['Website', ext(l.url)]] : []),
   ])}<p class="key">From the Investment category (listed companies, snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}). The business description is our research note, translated into English; the theses below are publishers' opinions; deployment records are claims from public sources, with those sources.</p></section>
-${x ? `${renderListingResearch(l, x, DESK_INDEX.thesesOf(l.gf_symbol), { apiOrigin: API_ORIGIN, snapshot: model.previewSnapshot, chartAtTop: l === top, exposure: EXPOSURE_INDEX.of(l.gf_symbol).length })}\n${renderTheses(l.name, DESK_INDEX.thesesOf(l.gf_symbol), DESK)}` : ''}`; }).join('\n')}
-${exposureSection(c)}${c.listings?.some((l) => l.gf_symbol === 'NASDAQ:AGLT') ? renderAgilityThesisSample() + '\n' : ''}${c.listings?.length ? `<p class="cta"><a href="/investment/#investment-thesis">Explore the investment thesis service</a></p>\n` : ''}${c.components?.length ? `<section><h2>Components</h2><ul class="links">${c.components.map((r) => `<li><a href="/components/${esc(r.id.toLowerCase())}/">${esc(r.name)}</a> <span class="dim">${esc(r.role)}${r.software ? ' · related software' : ''}</span></li>`).join('')}</ul><p class="key">Public products of the <a href="/components/">Components</a> category, with the role their record states${c.directoryOnly ? '; the database records this name, not a legal name' : ''}.</p></section>` : ''}
+${x ? `${renderListingResearch(l, x, DESK_INDEX.thesesOf(l.gf_symbol), { apiOrigin: API_ORIGIN, snapshot: model.previewSnapshot, chartAtTop: l === top, exposure: EXPOSURE_INDEX.of(l.gf_symbol).length, etf: Object.hasOwn(ETF.profile_weights, l.gf_symbol) })}\n${renderTheses(l.name, DESK_INDEX.thesesOf(l.gf_symbol), DESK)}` : ''}`; }).join('\n')}
+${exposureSection(c)}${etfSection(c)}${c.listings?.some((l) => l.gf_symbol === 'NASDAQ:AGLT') ? renderAgilityThesisSample() + '\n' : ''}${c.listings?.length ? `<p class="cta"><a href="/investment/#investment-thesis">Explore the investment thesis service</a></p>\n` : ''}${c.components?.length ? `<section><h2>Components</h2><ul class="links">${c.components.map((r) => `<li><a href="/components/${esc(r.id.toLowerCase())}/">${esc(r.name)}</a> <span class="dim">${esc(r.role)}${r.software ? ' · related software' : ''}</span></li>`).join('')}</ul><p class="key">Public products of the <a href="/components/">Components</a> category, with the role their record states${c.directoryOnly ? '; the database records this name, not a legal name' : ''}.</p></section>` : ''}
 ${c.integrator ? renderIntegratorProfile(c.integrator, model.integrators, integratorLinks(model)) : ''}${renderNamedBy(model.integrators.providers.filter((p) => p.links.makers.some((m) => model.companyByName(m) === c)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name its robots', intro: `Providers in the Integrators category whose platform cell names ${c.name} robots.` })}
 ${c.robotList.length ? `<section><h2>Robots</h2><ul class="cards">${c.robotList.map((rb) => `<li><a href="${rb.path}"><b>${esc(rb.name)}</b></a><span>${esc(robotSummary(rb))}</span></li>`).join('')}</ul></section>` : ''}${makerModels ? `\n${makerModels}` : ''}
 <section id="deployment-records"><h2>Deployment records</h2>${c.directoryOnly ? '<p>No deployment record is linked to this company page. Records are linked to a company by the organisation identifier in our research or by the maker\'s name as recorded, so a record that names it differently is not linked here.</p>' : c.as_organisation || c.as_maker ? `${c.as_organisation ? summaryHtml(c.as_organisation, model, { head: `As organisation: ${c.as_organisation.records} record${c.as_organisation.records === 1 ? '' : 's'}.`, otherLabel: 'Maker' }) : ''}${c.as_maker ? summaryHtml(c.as_maker, model, { head: `As maker: ${c.as_maker.records} record${c.as_maker.records === 1 ? '' : 's'}.`, otherLabel: 'Organisation' }) : ''}${RECORDS_NOTE}` : '<p>No deployment record in the database names this company. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that it has none.</p>'}</section>
@@ -654,7 +656,7 @@ ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta
 <section><h2>Sources</h2>${sources.length ? `<ul class="sources">${sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 <p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot ${esc(model.snapshot)}), the public summary of every deployment case (snapshot ${esc(model.projSnapshot)}), the public identity register and the free Investment and Integrators categories${c.integrator ? ` (Integrators snapshot ${esc(String(model.integrators.snapshot ?? '').slice(0, 10))})` : ''}. No corporate data is added.</p>
 </article>`;
-  return page({ head: `${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
+  return page({ head: `${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${c.listings?.some((l) => Object.hasOwn(ETF.profile_weights, l.gf_symbol)) ? etfHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
 }
 
 // ---------- index pages, redirects, sitemap, 404 ----------
@@ -748,6 +750,22 @@ function fundingPathProblems(files) {
   const paths = [...Object.values(FUNDING.issuers).flatMap((i) => [i.company_path, i.catalogue_path]).filter(Boolean), ...FUNDING.events.flatMap((e) => e.related_paths)];
   return [...new Set(paths)].filter((p) => !page(p)).map((p) => `${p} is not a current page of this build`);
 }
+// ETF Holdings & Overlap (3 Dec 2026): data/investment/etf-overlap.json (tools/etf-overlap.mjs), on
+// /investment/#etf-comparator and, for each exact security in its profile weights, on that security's company profile
+// (#etf-holdings, tools/etf-overlap-view.mjs). Invalid data stops the build, and so does a weighted security left
+// without its section or a company page holding two of them.
+const ETF = readEtf();
+{ const p = etfRepositoryProblems(ETF); if (p.length) throw new Error(`ETF Holdings & Overlap: ${p.join('; ')}`); }
+const ETF_RENDERED = new Map();
+function etfSection(c) {
+  const keys = (c.listings || []).map((l) => l.gf_symbol).filter((k) => Object.hasOwn(ETF.profile_weights, k));
+  if (!keys.length) return '';
+  if (keys.length > 1) throw new Error(`ETF Holdings & Overlap: ${c.path} lists ${keys.join(' and ')}; one #etf-holdings section per page`);
+  ETF_RENDERED.set(keys[0], c.path);
+  return `${renderEtfHoldings(ETF, keys[0], { name: c.listings.find((l) => l.gf_symbol === keys[0]).name })}\n`;
+}
+const etfPathOf = (model) => { const m = new Map(model.companies.flatMap((co) => (co.listings || []).map((l) => [l.gf_symbol, co.path]))); return (k) => m.get(k) ?? null; };
+const etfHead = () => `<link rel="stylesheet" href="/assets/etf-overlap.css?v=${assetVersion('assets/etf-overlap.css')}">\n`;
 const fundingHead = () => `<link rel="stylesheet" href="/assets/funding-tracker.css?v=${assetVersion('assets/funding-tracker.css')}">\n`;
 const fundingTail = () => `\n<script src="/assets/funding-tracker.js?v=${assetVersion('assets/funding-tracker.js')}" defer></script>`;
 const investmentHead = () => `<link rel="stylesheet" href="/assets/investment.css?v=${assetVersion('assets/investment.css')}">\n`;
@@ -1151,12 +1169,13 @@ function investmentCategory(model) {
   const funded = model.robots.filter((rb) => known(rb.record.Valuation) || known(rb.record.Rounds) || known(rb.record.Investors));
   const body = `${categoryHead(c, model)}
 ${renderThesisOffer()}
-${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length })}
+${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length, etf: true })}
+${renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
 ${renderFundingTracker(FUNDING)}
 <section id="funding"><h2>Funding recorded for humanoid makers <span class="dim">(${funded.length} robots)</span></h2>${dirTable(funded.sort((a, b) => a.lab.localeCompare(b.lab)), [['Robot', (rb) => `<a href="${rb.path}">${esc(rb.name)}</a> <span class="dim">by ${esc(rb.lab)}</span>`], ['Valuation', (rb) => fundingValue(rb.record.Valuation)], ['Rounds', (rb) => text(rb.record.Rounds)], ['Investors', (rb) => text(rb.record.Investors)]])}
 <p class="key">From the free Humanoids catalogue, as recorded with its sources on each robot page.</p></section>
 <p class="meta">Snapshots: Stocks ${esc(String(model.previewSnapshot).slice(0, 10))}, Humanoids ${esc(model.snapshot)}.</p>`;
-  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `${investmentHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}`, wide: true });
+  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `${investmentHead()}${etfHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}`, wide: true });
 }
 
 // Other Robots (Javier, 1 Dec 2026, phase 1): once the reviewed atlas is published (data/other-robots/atlas.json,
@@ -1638,6 +1657,7 @@ export function buildPages(registry = readRegistry()) {
   model.news = companyNews(newsSidecar, newsItems, model, { live: editorialLive(editorialStore.config) });
   for (const c of model.companies) files.set(`${c.path.slice(1)}index.html`, companyPage(c, model));
   { const missing = Object.keys(EXPOSURE.securities).filter((k) => !EXPOSURE_RENDERED.has(k)); if (missing.length) throw new Error(`Documented Humanoid Exposure: no company page for ${missing.join(', ')}`); }
+  { const missing = Object.keys(ETF.profile_weights).filter((k) => !ETF_RENDERED.has(k)); if (missing.length) throw new Error(`ETF Holdings & Overlap: no company page for ${missing.join(', ')}`); }
   for (const r of model.otherRobots) files.set(`${r.path.slice(1)}index.html`, otherRobotPage(r, model));
   for (const [f, html] of offerPages(model)) files.set(f, html);
   // Blog and News (editorial/, tools/editorial-view.mjs): noindex and outside the sitemap until live; /newsletter/

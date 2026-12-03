@@ -1,0 +1,74 @@
+/* ETF Holdings & Overlap on /investment/#etf-comparator and the #etf-holdings section of company profiles
+   (tools/etf-overlap-view.mjs). Builds on assets/pages.css and assets/investment.css; readable without JavaScript.
+   Wide tables scroll inside their own container, so the page never overflows at 320 px. */
+.etf{min-width:0}
+.etf .key{font-size:14px;max-width:110ch}
+.etf h4{margin:14px 0 6px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase;color:var(--bone-2)}
+.etf .num{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+.etf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.etf-scope{margin:0 0 14px;padding:10px 12px;border:1px solid var(--amber);background:var(--ink-1);font-size:16px;color:var(--bone)}
+.etf-scope b{color:var(--amber-hi)}
+.etf-tk{font-family:var(--f-mono);font-size:13px;color:var(--bone-2);white-space:nowrap}
+.etf-funds{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 18px}
+@media (min-width:900px){.etf-funds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.etf-fund{min-width:0;border:1px solid var(--line-2);background:var(--ink-1);padding:14px}
+.etf-fund h4{margin:0 0 6px;font-family:var(--f-serif);font-weight:400;font-size:var(--fs-card-sub);line-height:1.2;letter-spacing:0;text-transform:none;color:var(--bone)}
+.etf-fund h4 .etf-tk{display:block;margin-bottom:2px;font-size:13px;letter-spacing:.06em;color:var(--amber-hi)}
+.etf-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font-size:14px}
+.etf-links a{overflow-wrap:anywhere}
+.etf-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0 14px;margin:0 0 12px}
+.etf-stats > div{padding:6px 0;border-bottom:1px solid var(--line);min-width:0}
+.etf-stats dt{font-family:var(--f-mono);font-size:var(--fs-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--bone-3)}
+.etf-stats dd{margin:2px 0 0;font-family:var(--f-mono);font-size:15px;color:var(--bone)}
+.etf-cats{width:100%;table-layout:fixed;font-size:14px}
+.etf-cats caption,.etf-cov caption,.etf-shared caption,.etf-hold caption{caption-side:top;text-align:left;padding:6px 8px;font-size:13px;color:var(--bone-3)}
+.etf-cats caption{padding-left:0}
+.etf-cats th,.etf-cats td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:middle}
+.etf-cats thead th{font-family:var(--f-mono);font-size:var(--fs-th);letter-spacing:.06em;text-transform:uppercase;color:var(--bone-3)}
+.etf-cats th[scope=row]{overflow-wrap:anywhere}
+.etf-cats thead th:nth-child(1){width:46%}.etf-cats thead th:nth-child(2){width:5.5em}
+.etf-cats .num{text-align:right;padding-right:10px}
+.etf-cats tfoot th,.etf-cats tfoot td{border-bottom:0;color:var(--bone-2)}
+.etf-bar{display:block;height:12px;background:var(--ink-3)}
+.etf-bar-fill{display:block;height:100%;background:var(--amber)}
+.etf-cat-unclassified .etf-bar-fill{background:var(--bone-3)}
+.etf-cat-cash_other .etf-bar-fill{background:var(--line-2)}
+.etf-headline{margin:4px 0 8px;font-size:clamp(20px,2.4vw,26px);font-family:var(--f-serif);color:var(--bone)}
+.etf-headline b{font-family:var(--f-mono);font-weight:600;color:var(--amber-hi)}
+.etf-cov{min-width:420px}
+.etf-cov th[scope=row]{font-weight:400}
+.etf-cov .dim{font-size:13px}
+.etf-sub{display:block}
+.etf-cov tfoot th,.etf-cov tfoot td,.etf-shared tfoot th,.etf-shared tfoot td{border-top:1px solid var(--line-2);color:var(--bone);font-weight:600}
+.etf-shared{min-width:980px}
+.etf-shared th[scope=row]{font-weight:400;white-space:normal;min-width:180px}
+.etf-shared td:first-child{white-space:normal}
+.etf-nm{display:block}
+.etf-co{display:inline-block;margin-top:2px;font-size:13px}
+.etf-ids{font-family:var(--f-mono);font-size:12px;color:var(--bone-2);white-space:nowrap}
+.etf-ids span{display:block}
+.etf-min{color:var(--amber-hi)}
+.etf-tops{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px}
+@media (min-width:760px){.etf-tops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.etf-top{min-width:0}
+.etf-top ol{margin:0;padding:0 0 0 22px;font-size:15px}
+.etf-top li + li{margin-top:6px}
+.etf-top li .num{margin-left:6px;color:var(--bone)}
+.etf-id{display:block;font-family:var(--f-mono);font-size:12px;overflow-wrap:anywhere}
+.etf-defs{display:grid;gap:0;margin:0 0 8px;border-top:1px solid var(--line)}
+.etf-defs > div{display:grid;grid-template-columns:minmax(140px,210px) minmax(0,1fr);gap:4px 16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.etf-defs dt{font-family:var(--f-mono);font-size:12.5px;color:var(--bone-2)}
+.etf-defs dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+@media (max-width:640px){.etf-defs > div{grid-template-columns:1fr}}
+.etf-sources{margin:12px 0;border:1px solid var(--line-2);background:var(--ink-1);padding:10px 12px}
+.etf-sources summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:14px;color:var(--bone)}
+.etf-sources summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.etf-src{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 18px;font-size:14px}
+.etf-src li{min-width:0;overflow-wrap:anywhere}
+.etf-src .etf-tk{display:inline-block;min-width:5.5em}
+.etf-hold{min-width:300px}
+.etf-hold th[scope=row]{font-weight:400;white-space:normal}
+.etf-hold th[scope=row] .dim{display:block;font-size:13px}
+.etf-none{display:block;font-family:var(--f-sans);font-size:13px;white-space:normal;text-align:left;max-width:30ch}
+.etf-hold td{vertical-align:top}
+.etf-hold td.num{min-width:7em}
