@@ -1891,7 +1891,7 @@ export function buildPages(registry = readRegistry()) {
       if (c && c.slug === s) continue;
       // A listed or directory company that the deployment records now name joins that company: its address still
       // serves the same company, so it is kept as the current page, not retired (24 Nov 2026).
-      if (!c && files.has(`companies/${s}/index.html`) && /^(lst|int|cmp)_/.test(id)) continue;
+      if (!c && files.has(`companies/${s}/index.html`) && /^(lst|int|cmp|mfg)_/.test(id)) continue;
       add(`companies/${s}/index.html`, c ? redirectPage(c.path, c.name) : gonePage(`/companies/${s}/`, 'company'));
     }
   }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-03T15:24:44.000Z",
+  "exported_at": "2026-12-03T15:49:00.000Z",
   "claims": [
     {
       "claim_id": "mfg_1x_hayward",
@@ -388,7 +388,7 @@
     },
     {
       "claim_id": "mfg_primebot_output",
-      "company_id": "mfg_primebot",
+      "company_id": "mfr_primebot",
       "company_name": "PrimeBOT",
       "company_path": "/companies/primebot/",
       "company_url": "https://www.primebot.cn",
@@ -412,7 +412,7 @@
     },
     {
       "claim_id": "mfg_primebot_monthly_unverified",
-      "company_id": "mfg_primebot",
+      "company_id": "mfr_primebot",
       "company_name": "PrimeBOT",
       "company_path": "/companies/primebot/",
       "company_url": "https://www.primebot.cn",
@@ -436,7 +436,7 @@
     },
     {
       "claim_id": "mfg_primebot_identity",
-      "company_id": "mfg_primebot",
+      "company_id": "mfr_primebot",
       "company_name": "PrimeBOT",
       "company_path": "/companies/primebot/",
       "company_url": "https://www.primebot.cn",
