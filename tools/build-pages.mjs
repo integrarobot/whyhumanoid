@@ -1453,7 +1453,7 @@ ${offerHtml({ heading: 'Two ways to go further', id: 'offer', showTrialNote: fal
 <section id="data"><h2>What the subscription includes</h2>${kv([
     ['Price', `${esc(price())}, billed annually. Taxes are not added at checkout: the charge is the price shown.`],
     ['Deployments', `All ${model.cases.length} cases in detail: where the robot works, the commercial relationship where documented, the task and workflow, integration, the timeline and every source claim, reported results with their conditions, how the evidence connects, confidence and open questions.`],
-    ['Deployment Planner', 'A private workspace to plan tasks, compare options and follow your deployment. Existing report-based access is preserved.'],
+    ['Deployment Planner', 'A private workspace to plan tasks, compare options and follow your deployment while your subscription is active. Access obtained through a delivered diagnostic report is preserved.'],
     ['Everything else', 'The other categories stay free for everyone, in full.'],
     ['What it is not', 'Research and data, not a personalised recommendation. Missing information stays missing. Custom reports are not included.'],
   ])}</section>
