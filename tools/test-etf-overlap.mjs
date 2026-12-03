@@ -10,6 +10,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CATEGORY_IDS, FUNDS, etfProblems, formatBp, isFigi, isIsin, isSedol, readEtf, repositoryProblems, weightedOverlap } from './etf-overlap.mjs';
 import { NO_POSITION, barWidth, pairAnchor, renderEtfHoldings, renderEtfHoldings4, renderEtfOverlap, renderEtfOverlap4 } from './etf-overlap-view.mjs';
 import { readHistory } from './etf-overlap-history.mjs';
+import { readGroups } from './etf-overlap-groups.mjs';
 import { FUNDS4, PAIRS4, boundPerPosition, etf2DirectoryProblems, etf2Problems, etf2RepositoryProblems, formatExactU, formatU, parsePct, readActiveEtf2, serializeEtf2 } from './etf-overlap-schema2.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -338,12 +339,12 @@ test('the published four-fund snapshot: listed, current, rendered on /investment
   assert.equal(readActiveEtf2(`${FX}/blank`), null, 'a blank index');
   assert.deepEqual(etf2DirectoryProblems(`${FX}/empty`), []);
   const html = read('investment/index.html');
-  assert.ok(html.includes(renderEtfOverlap4(x4, { pathOf, archive: { path: '/investment/etf-overlap/2026-12-02/', x }, history: { cuts: readHistory(), previous: null, archive: null } })));
+  assert.ok(html.includes(renderEtfOverlap4(x4, { pathOf, archive: { path: '/investment/etf-overlap/2026-12-02/', x }, history: { cuts: readHistory(), previous: null, archive: null, groups: readGroups() } })));
   assert.ok(html.includes('/assets/etf-overlap-funds.css?v='));
   assert.doesNotMatch(comparator4(html), /data-overlap-bp|21\.40%/);
   assert.ok(existsSync(new URL(ARCHIVE, root)));
   assert.match(read('sitemap.xml'), /<loc>https:\/\/whyhumanoid\.com\/investment\/etf-overlap\/2026-12-02\/<\/loc>/);
-  assert.deepEqual(JSON.parse(read('tools/permalinks.json')).investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/']);
+  assert.deepEqual(JSON.parse(read('tools/permalinks.json')).investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/']);
   assert.match(read('_config.yml'), /^\s+- tools$/m, 'fixtures under tools/ are never served');
   // The six pairs as the reviewer's cross-checks give them, reproduced exactly (Σ min, no renormalisation).
   assert.deepEqual(x4.pairs.map((q) => [q.funds.join('–'), q.shared_count, formatU(q.overlap_u, 5)]), [
@@ -414,7 +415,7 @@ test('schema 1 path (in memory): with no four-fund snapshot listed, the comparat
   }
   // An archive address once published keeps answering.
   // The registry is append-only: addresses published by the four-fund build stay registered (and keep answering).
-  assert.deepEqual(registry.investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/']);
+  assert.deepEqual(registry.investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/']);
   assert.ok(files.get('investment/etf-overlap/2026-12-02/index.html').includes(renderEtfOverlap(x, { pathOf, archive: true })));
 });
 
@@ -590,7 +591,7 @@ test('four funds: the build with a listed snapshot (fixture, in memory) switches
   assert.match(arch, /Weighted overlap: <b data-overlap-bp="2140">21\.40%<\/b>/);
   assert.doesNotMatch(arch, /#etf-holdings"/, 'archive links go to the profile, whose section shows the current snapshot');
   assert.doesNotMatch(sec, /21\.40%|data-overlap-bp/);
-  assert.deepEqual(registry.investment, [ETF_ARCHIVE_PATH, '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/']);
+  assert.deepEqual(registry.investment, [ETF_ARCHIVE_PATH, '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/']);
   assert.ok(files.get('sitemap.xml').includes(`<loc>https://whyhumanoid.com${ETF_ARCHIVE_PATH}</loc>`));
   // Profiles follow the four-fund snapshot: its three securities, all four weights or the dated dash.
   const withSection = [...files.keys()].filter((f) => /^companies\/[^/]+\/index\.html$/.test(f) && files.get(f).includes('id="etf-holdings"')).sort();

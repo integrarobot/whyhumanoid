@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "as_of": "2026-12-02",
+      "group_id": "koid-botz-robo-robt",
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ],
+      "file": "2026-12-02/koid-botz-robo-robt.json",
+      "sha256": "80dfdb76a31acb3f0c1205bc29330cf61fc0e3ad9aabd6303864facb37cef3fb"
+    },
+    {
+      "as_of": "2026-12-03",
+      "group_id": "bott-arkq",
+      "funds": [
+        "BOTT",
+        "ARKQ"
+      ],
+      "file": "2026-12-03/bott-arkq.json",
+      "sha256": "cc66f5ba2e990dc49d324d8259a9c09c8bafc5719571137b3b486223d003b44d"
+    }
+  ]
+}

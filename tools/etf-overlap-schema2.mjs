@@ -36,8 +36,9 @@ export const serializeEtf2 = (x) => `${JSON.stringify(x, null, 2)}\n`;
 export const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 
 export const FUNDS4 = ['KOID', 'BOTZ', 'ROBO', 'RBOT'];
-// The six pairs, always in this order and with the funds in FUNDS4 order.
-export const PAIRS4 = FUNDS4.flatMap((a, i) => FUNDS4.slice(i + 1).map((b) => [a, b]));
+// Every pair of a fund list, always in this order and with the funds in list order (for FUNDS4, the six pairs).
+export const pairsOf = (fs) => fs.flatMap((a, i) => fs.slice(i + 1).map((b) => [a, b]));
+export const PAIRS4 = pairsOf(FUNDS4);
 export const pairId = ([a, b]) => `${a.toLowerCase()}-${b.toLowerCase()}`;
 export const LISTING = { KOID: 'US-listed', BOTZ: 'US-listed', ROBO: 'US-listed', RBOT: 'London Stock Exchange, USD accumulating share class' };
 // The fund identity of the London USD line of iShares Automation & Robotics UCITS ETF (never the US-listed funds).
@@ -79,6 +80,48 @@ export const securityKey = (isin, figi) => isin ?? (figi ? `FIGI ${figi}` : null
 // Sources sorted by ISIN, then the FIGI-only securities by FIGI.
 export const cmpSource = (a, b) => (a.isin === b.isin ? (a.figi === b.figi ? 0 : (a.figi ?? '') < (b.figi ?? '') ? -1 : 1) : a.isin === null ? 1 : b.isin === null ? -1 : a.isin < b.isin ? -1 : 1);
 export const PROFILE2 = ['isin', ...FUNDS4];
+// ---------- exact-date comparison groups (schema 3, Javier and Codex, 3 Dec 2026) ----------
+// A group compares 2 funds or more of this reviewed register, up to all of it, all at one close, in register order. The register pins each
+// fund's public identity (name, issuer, listing and fund ISIN); a group snapshot must carry it exactly. The four funds of
+// the weekly cross keep the identity they published on 1 Dec 2026.
+export const FUND_REGISTRY = {
+  KOID: { name: 'KraneShares Global Humanoid Robotics and Physical AI Index ETF', issuer: 'KraneShares', listing: 'US-listed', isin_fund: 'US5007677512' },
+  BOTZ: { name: 'Global X Robotics & Artificial Intelligence ETF', issuer: 'Global X', listing: 'US-listed', isin_fund: 'US37954Y7159' },
+  ROBO: { name: 'ROBO Global Robotics & Automation Index ETF', issuer: 'Exchange Traded Concepts', listing: 'US-listed', isin_fund: 'US3015057074' },
+  RBOT: { name: 'iShares Automation & Robotics UCITS ETF', issuer: 'BlackRock', listing: LISTING.RBOT, isin_fund: RBOT_FUND_ISIN },
+  BOTT: { name: 'Themes Humanoid Robotics ETF', issuer: 'Themes ETFs', listing: 'Nasdaq (US)', isin_fund: 'US8829278337' },
+  ARKQ: { name: 'ARK Autonomous Technology & Robotics ETF', issuer: 'ARK Invest', listing: 'Cboe BZX (US)', isin_fund: 'US00214Q2030' },
+  ROBT: { name: 'First Trust Nasdaq Artificial Intelligence and Robotics ETF', issuer: 'First Trust', listing: 'Nasdaq (US)', isin_fund: 'US33738R7200' },
+};
+export const REGISTRY_ORDER = Object.keys(FUND_REGISTRY);
+export const REGISTRY_FIELDS = ['name', 'issuer', 'listing', 'isin_fund'];
+export const GROUP_MIN = 2;
+// The upper size is the register itself: every reviewed fund at one close (today seven funds, 21 pairs).
+export const GROUP_MAX = REGISTRY_ORDER.length;
+// The id of a group: its tickers in register order, lower case, joined by hyphens (KOID, BOTZ, ROBO, ROBT → koid-botz-robo-robt).
+export const groupIdOf = (fs) => fs.map((f) => f.toLowerCase()).join('-');
+// Problems of a group's fund list: known funds, distinct, in register order, from 2 to the whole register.
+export function groupFundsProblems(fs) {
+  if (!Array.isArray(fs) || !fs.every((f) => typeof f === 'string')) return ['a group lists its funds as tickers'];
+  const p = [];
+  const unknown = fs.filter((f) => !REGISTRY_ORDER.includes(f));
+  if (unknown.length) p.push(`${unknown.join(', ')} ${unknown.length === 1 ? 'is' : 'are'} not in the reviewed fund register (${REGISTRY_ORDER.join(', ')})`);
+  if (fs.length < GROUP_MIN || fs.length > GROUP_MAX) p.push(`a group compares ${GROUP_MIN} to ${GROUP_MAX} funds, not ${fs.length}`);
+  if (new Set(fs).size !== fs.length || !fs.every((f, i) => i === 0 || REGISTRY_ORDER.indexOf(f) > REGISTRY_ORDER.indexOf(fs[i - 1]))) p.push(`the funds of a group are distinct and in register order (${REGISTRY_ORDER.join(', ')})`);
+  return p;
+}
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one'];
+export const numberWord = (n) => NUMBER_WORDS[n] ?? String(n);
+export const TOP3 = ['schema_version', 'title', 'group_id', 'as_of', 'verified_on', 'unit', 'unit_definition', 'method', 'categories', 'funds', 'pairs', 'profile_weights', 'classification_sources'];
+// FUND2 with the date the issuer's own file states (holdings_as_of, always the group's as_of) and where it states it.
+export const FUND3 = [...FUND2.slice(0, FUND2.indexOf('published_decimals') + 1), 'holdings_as_of', 'holdings_date_locator', ...FUND2.slice(FUND2.indexOf('published_decimals') + 1)];
+// The reviewed method of a group: the weekly cross's text, with the date stated as each issuer's file reports it (the
+// same issuer-reported holdings date, not a market close) and the precision stated for any issuer precision.
+export const METHOD3 = {
+  ...METHOD2,
+  basis: 'Percent of net assets as reported by each issuer for the same issuer-reported holdings date, never rescaled: equity weights are not renormalised to 100%.',
+  precision: 'Weights keep the precision each issuer publishes, stated on each fund, and are converted exactly to units of 0.00001 percentage point before any calculation. Results are rounded to two decimals only for display. Where a fund publishes fewer than five decimals, each of its weights may be off by up to half of its last published decimal from issuer rounding (0.005 percentage point at two decimals), so a pair overlap carries a stated bound of half a step of the coarser of its two precisions per shared security.',
+};
 export const INDEX_FIELDS = ['schema_version', 'snapshots'];
 export const INDEX_ENTRY = ['as_of', 'file', 'sha256'];
 
@@ -177,11 +220,13 @@ export function readActiveEtf2(dir = etf2Dir()) {
 // ---------- validation ----------
 // deskKeys: the company-security identities of data/investment/desk.json; isinOf(key): the ISIN the Investment snapshot
 // records for that security (or null), so a profile weight cannot sit on another share class of the same company.
-export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
+function crossProblems(x, { deskKeys = null, isinOf = () => null } = {}, S) {
   const p = [];
   if (!isObj(x)) return ['not an object'];
-  p.push(...fieldProblems(x, TOP2, 'top level'));
-  if (x.schema_version !== 2) p.push('schema_version must be 2');
+  const F = S.funds;
+  const P = pairsOf(F);
+  p.push(...fieldProblems(x, S.top, 'top level'));
+  if (x.schema_version !== S.version) p.push(`schema_version must be ${S.version}`);
   if (x.title !== TITLE) p.push(`title must be ${TITLE}`);
   if (!isDate(x.as_of)) p.push('as_of must be a date (YYYY-MM-DD)');
   if (!isDate(x.verified_on)) p.push('verified_on must be a date (YYYY-MM-DD)');
@@ -191,14 +236,14 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
   const known = (key, where) => { if (deskKeys && !deskKeys.has(key)) p.push(`${where}: ${key} is not a security of data/investment/desk.json`); };
 
   p.push(...fieldProblems(x.method, METHOD_FIELDS, 'method'));
-  for (const k of METHOD_FIELDS) if (isObj(x.method) && x.method[k] !== METHOD2[k]) p.push(`method.${k} must be the reviewed text of tools/etf-overlap-schema2.mjs`);
+  for (const k of METHOD_FIELDS) if (isObj(x.method) && x.method[k] !== S.method[k]) p.push(`method.${k} must be the reviewed text of tools/etf-overlap-schema2.mjs`);
   const cats = Array.isArray(x.categories) ? x.categories : [];
   if (!Array.isArray(x.categories)) p.push('categories must be a list');
   cats.forEach((c, i) => p.push(...fieldProblems(c, ['id', 'label', 'definition'], `category ${i + 1}`)));
   if (JSON.stringify(cats) !== JSON.stringify(CATEGORIES2)) p.push(`categories must be ${CATEGORY_IDS.join(', ')}, in that order, with the reviewed labels and definitions`);
 
   // Classification sources: one per security, keyed by ISIN (or share-class FIGI), sorted by ISIN then FIGI, each with
-  // the funds that hold it in FUNDS4 order and no weight.
+  // the funds that hold it in fund order and no weight.
   const srcs = Array.isArray(x.classification_sources) ? x.classification_sources : [];
   if (!Array.isArray(x.classification_sources)) p.push('classification_sources must be a list');
   const srcByKey = new Map();
@@ -220,7 +265,7 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
     if (c.locator !== null && !text(c.locator)) p.push(`${where}: locator must be text or null`);
     const fs = Array.isArray(c.funds) ? c.funds : [];
     if (!Array.isArray(c.funds) || !fs.length) p.push(`${where}: funds must list the funds that hold the security`);
-    if (!fs.every((f, j) => FUNDS4.includes(f) && (j === 0 || FUNDS4.indexOf(f) > FUNDS4.indexOf(fs[j - 1])))) p.push(`${where}: funds must be distinct, from ${FUNDS4.join(', ')}, in that order`);
+    if (!fs.every((f, j) => F.includes(f) && (j === 0 || F.indexOf(f) > F.indexOf(fs[j - 1])))) p.push(`${where}: funds must be distinct, from ${F.join(', ')}, in that order`);
     if (c.isin === null && fs.length > 1) p.push(`${where}: a security without an ISIN is never matched, so only one fund can hold it`);
   });
   const roleOf = (k) => (k && srcByKey.has(k) ? srcByKey.get(k).category : 'unclassified');
@@ -272,11 +317,11 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
   const atPrecision = (f, w) => !isObj(x.funds?.[f]) || !Number.isInteger(x.funds[f].published_decimals) || w % stepU(x.funds[f].published_decimals) === 0;
 
   const funds = isObj(x.funds) ? x.funds : {};
-  if (JSON.stringify(Object.keys(funds)) !== JSON.stringify(FUNDS4)) p.push(`funds must be exactly ${FUNDS4.join(', ')}, in that order`);
-  for (const f of FUNDS4) {
+  if (JSON.stringify(Object.keys(funds)) !== JSON.stringify(F)) p.push(`funds must be exactly ${F.join(', ')}, in that order`);
+  for (const f of F) {
     const fd = funds[f];
     if (!fd) continue;
-    p.push(...fieldProblems(fd, FUND2, f));
+    p.push(...fieldProblems(fd, S.fund, f));
     if (!isObj(fd)) continue;
     for (const k of ['name', 'issuer']) if (!text(fd[k])) p.push(`${f}: ${k} required`);
     for (const k of ['issuer_url', 'holdings_url']) { const e = httpsProblem(fd[k]); if (e) p.push(`${f}.${k}: ${e}`); }
@@ -284,8 +329,7 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
     else if (isDate(x.as_of) && fd.holdings_retrieved_at.slice(0, 10) < x.as_of) p.push(`${f}: holdings retrieved before the ${x.as_of} close`);
     if (!/^[a-f0-9]{64}$/.test(fd.holdings_sha256 ?? '')) p.push(`${f}: holdings_sha256 must be a SHA-256 in lower-case hex`);
     if (!HOLDINGS_FORMATS.includes(fd.holdings_format)) p.push(`${f}: holdings_format must be one of ${HOLDINGS_FORMATS.join(', ')}`);
-    if (fd.listing !== LISTING[f]) p.push(`${f}: listing must be ${LISTING[f]}`);
-    if (f === 'RBOT' ? fd.isin_fund !== RBOT_FUND_ISIN : fd.isin_fund !== null && !isIsin(fd.isin_fund)) p.push(`${f}: isin_fund must be ${f === 'RBOT' ? RBOT_FUND_ISIN : 'a valid ISIN or null'}`);
+    p.push(...S.identity(f, fd, x));
     if (!Number.isInteger(fd.published_decimals) || fd.published_decimals < 0 || fd.published_decimals > 5) p.push(`${f}: published_decimals must be an integer from 0 to 5`);
     const s = fd.stats;
     p.push(...fieldProblems(s, STATS2, `${f}.stats`));
@@ -337,17 +381,17 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
     if (isU(s.top_five_u) && s.top_five_u !== sumU(t5.map((r) => r?.weight_u ?? 0))) p.push(`${f}: top_five_u ${s.top_five_u} differs from the sum of the five (${sumU(t5.map((r) => r?.weight_u ?? 0))})`);
   }
 
-  // The six pairs: distinct, in canonical order, each overlap the exact Σ min of its listed shared securities.
+  // The pairs: distinct, in canonical order, each overlap the exact Σ min of its listed shared securities.
   const pairs = Array.isArray(x.pairs) ? x.pairs : [];
-  if (!Array.isArray(x.pairs) || pairs.length !== 6) p.push('pairs must hold the six pairs of the four funds');
+  if (!Array.isArray(x.pairs) || pairs.length !== P.length) p.push(`pairs must hold the ${numberWord(P.length)} pairs of the ${numberWord(F.length)} funds`);
   const pairKeys = pairs.map((q) => (Array.isArray(q?.funds) ? q.funds.join('|') : ''));
   if (new Set(pairKeys).size !== pairKeys.length) p.push('pairs must be distinct');
-  if (JSON.stringify(pairKeys) !== JSON.stringify(PAIRS4.map((q) => q.join('|')))) p.push(`pairs must be ${PAIRS4.map((q) => q.join('–')).join(', ')}, in that order`);
+  if (JSON.stringify(pairKeys) !== JSON.stringify(P.map((q) => q.join('|')))) p.push(`pairs must be ${P.map((q) => q.join('–')).join(', ')}, in that order`);
   const sharedIn = new Map(); // 'A|B' → Set(isin)
   pairs.forEach((q, qi) => {
     const where = `pair ${qi + 1} (${Array.isArray(q?.funds) ? q.funds.join('–') : '?'})`;
     p.push(...fieldProblems(q, PAIR2, where));
-    if (!isObj(q) || !Array.isArray(q.funds) || q.funds.length !== 2 || !q.funds.every((f) => FUNDS4.includes(f)) || q.funds[0] === q.funds[1]) { p.push(`${where}: funds must be two of ${FUNDS4.join(', ')}`); return; }
+    if (!isObj(q) || !Array.isArray(q.funds) || q.funds.length !== 2 || !q.funds.every((f) => F.includes(f)) || q.funds[0] === q.funds[1]) { p.push(`${where}: funds must be two of ${F.join(', ')}`); return; }
     const [a, b] = q.funds;
     const shared = Array.isArray(q.shared) ? q.shared : [];
     if (!Array.isArray(q.shared)) p.push(`${where}: shared must be a list`);
@@ -394,15 +438,15 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
     for (const [key, w] of Object.entries(pw)) {
       const where = `profile_weights ${key}`;
       known(key, where);
-      p.push(...fieldProblems(w, PROFILE2, where));
+      p.push(...fieldProblems(w, ['isin', ...F], where));
       if (!isObj(w)) continue;
       if (!isIsin(w.isin)) { p.push(`${where}: invalid ISIN ${w.isin}`); continue; }
-      for (const f of FUNDS4) if (w[f] !== null && (!isU(w[f]) || !atPrecision(f, w[f]))) p.push(`${where}.${f} must be null or a non-negative integer at the fund's precision`);
-      if (FUNDS4.every((f) => w[f] === null)) p.push(`${where}: a security held by none of the funds does not belong here`);
+      for (const f of F) if (w[f] !== null && (!isU(w[f]) || !atPrecision(f, w[f]))) p.push(`${where}.${f} must be null or a non-negative integer at the fund's precision`);
+      if (F.every((f) => w[f] === null)) p.push(`${where}: a security held by none of the funds does not belong here`);
       profileLink(key, w.isin, where);
       const seen = holders.get(w.isin);
-      for (const f of FUNDS4) if (seen?.has(f) && w[f] !== seen.get(f)) p.push(`${where}: ${f} weight ${w[f]} differs from ${seen.get(f)} shown for ${w.isin}`);
-      for (const f of FUNDS4) if (w[f] !== null) hold(w.isin, f, w[f], where);
+      for (const f of F) if (seen?.has(f) && w[f] !== seen.get(f)) p.push(`${where}: ${f} weight ${w[f]} differs from ${seen.get(f)} shown for ${w.isin}`);
+      for (const f of F) if (w[f] !== null) hold(w.isin, f, w[f], where);
     }
     for (const [key] of profileIsin) if (!Object.hasOwn(pw, key)) p.push(`profile ${key} is linked to a security but has no profile_weights entry`);
     for (const isin of unlinked) if (keyOfIsin.has(isin)) p.push(`${isin} has the profile ${keyOfIsin.get(isin)} but is shown without it elsewhere`);
@@ -416,8 +460,8 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
   }
   // Coherence: a security that two funds are shown to hold is a shared security of that pair, and only then.
   for (const [k, m] of holders) {
-    const fs = FUNDS4.filter((f) => m.has(f));
-    for (const [a, b] of PAIRS4) {
+    const fs = F.filter((f) => m.has(f));
+    for (const [a, b] of P) {
       const listed = sharedIn.get(`${a}|${b}`)?.has(k) ?? false;
       if (fs.includes(a) && fs.includes(b) && !listed) p.push(`${k} is shown in ${a} and in ${b} but is not a shared security of that pair`);
     }
@@ -427,14 +471,46 @@ export function etf2Problems(x, { deskKeys = null, isinOf = () => null } = {}) {
   // Membership: the funds of each source agree with the pairs, and with each fund's count of classified rows.
   for (const [k, c] of srcByKey) {
     const fs = Array.isArray(c.funds) ? c.funds : [];
-    for (const [a, b] of PAIRS4) if (fs.includes(a) && fs.includes(b) && !(sharedIn.get(`${a}|${b}`)?.has(k) ?? false)) p.push(`classification source ${k}: held by ${a} and ${b} but not a shared security of that pair`);
+    for (const [a, b] of P) if (fs.includes(a) && fs.includes(b) && !(sharedIn.get(`${a}|${b}`)?.has(k) ?? false)) p.push(`classification source ${k}: held by ${a} and ${b} but not a shared security of that pair`);
   }
-  for (const f of FUNDS4) {
+  for (const f of F) {
     const s = funds[f]?.stats;
     const n = [...srcByKey.values()].filter((c) => Array.isArray(c.funds) && c.funds.includes(f)).length;
     if (isObj(s) && isU(s.classified_rows) && n !== s.classified_rows) p.push(`${f}: ${n} classification sources list ${f}, but ${f} has ${s.classified_rows} classified rows`);
   }
   return p;
+}
+
+// The weekly four-fund cross (schema 2).
+const SCHEMA2 = {
+  version: 2, funds: FUNDS4, top: TOP2, fund: FUND2, method: METHOD2,
+  identity: (f, fd) => {
+    const p = [];
+    if (fd.listing !== LISTING[f]) p.push(`${f}: listing must be ${LISTING[f]}`);
+    if (f === 'RBOT' ? fd.isin_fund !== RBOT_FUND_ISIN : fd.isin_fund !== null && !isIsin(fd.isin_fund)) p.push(`${f}: isin_fund must be ${f === 'RBOT' ? RBOT_FUND_ISIN : 'a valid ISIN or null'}`);
+    return p;
+  },
+};
+export function etf2Problems(x, opts = {}) { return crossProblems(x, opts, SCHEMA2); }
+
+// An exact-date comparison group (schema 3): the same checks over its own funds, with the register identity of each
+// fund, its group id, and the issuer's own statement of the close (holdings_as_of, which is the group's as_of: a group
+// never mixes dates).
+export function etf3Problems(x, opts = {}) {
+  if (!isObj(x)) return ['not an object'];
+  const fs = isObj(x.funds) ? Object.keys(x.funds) : [];
+  const gp = groupFundsProblems(fs).map((e) => `funds: ${e}`);
+  if (gp.length) return [...fieldProblems(x, TOP3, 'top level'), ...gp];
+  const p = [];
+  if (x.group_id !== groupIdOf(fs)) p.push(`group_id must be ${groupIdOf(fs)}, the funds' tickers in register order`);
+  const identity = (f, fd) => {
+    const q = [];
+    for (const k of REGISTRY_FIELDS) if (fd[k] !== FUND_REGISTRY[f][k]) q.push(`${f}: ${k} must be ${FUND_REGISTRY[f][k]} (the reviewed fund register)`);
+    if (fd.holdings_as_of !== x.as_of) q.push(`${f}: holdings_as_of ${fd.holdings_as_of} must be the group's as_of ${x.as_of}; a group never mixes dates`);
+    if (!text(fd.holdings_date_locator)) q.push(`${f}: holdings_date_locator required (where the issuer's file states its date)`);
+    return q;
+  };
+  return [...p, ...crossProblems(x, opts, { version: 3, funds: fs, top: TOP3, fund: FUND3, method: METHOD3, identity })];
 }
 
 // The checks a published snapshot must pass, against the Investment snapshot of this checkout. Fixture directories are

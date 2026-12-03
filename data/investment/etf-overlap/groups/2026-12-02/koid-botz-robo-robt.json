@@ -1,0 +1,5597 @@
+{
+  "schema_version": 3,
+  "title": "ETF Holdings & Overlap",
+  "group_id": "koid-botz-robo-robt",
+  "as_of": "2026-12-02",
+  "verified_on": "2026-12-03",
+  "unit": "u",
+  "unit_definition": "0.00001 percentage point of net assets",
+  "method": {
+    "basis": "Percent of net assets as reported by each issuer for the same issuer-reported holdings date, never rescaled: equity weights are not renormalised to 100%.",
+    "matching": "A security is shared only when two funds hold the same listed share class: the same ISIN and instrument type, cross-checked with the FIGI where both funds give one of the same kind. Names, tickers and issuers never match, so an ADR never matches the local share and two share classes of one company stay apart. Weighted overlap is the sum, over shared securities, of the smaller of the two weights.",
+    "excluded": "Cash, currency (FX), futures, swaps, warrants, money market funds, collateral and margins, receivables and payables are never matched; they are shown as Cash & other lines with their reported signs. An equity line for which no ISIN was found is identified by its share-class FIGI and never matched, so it is held by one fund only; an equity line with neither identifier is shown as unresolved.",
+    "classification": "Each classified security has one business role, with one primary source per security keyed by its ISIN, or by its share-class FIGI where no ISIN was found. The source list names the funds that hold each security, without weights. The role is a verified business activity weighted at the full position, not a revenue split or a certification of commercial scale.",
+    "precision": "Weights keep the precision each issuer publishes, stated on each fund, and are converted exactly to units of 0.00001 percentage point before any calculation. Results are rounded to two decimals only for display. Where a fund publishes fewer than five decimals, each of its weights may be off by up to half of its last published decimal from issuer rounding (0.005 percentage point at two decimals), so a pair overlap carries a stated bound of half a step of the coarser of its two precisions per shared security."
+  },
+  "categories": [
+    {
+      "id": "humanoids",
+      "label": "Humanoids",
+      "definition": "Companies with a documented humanoid or semi-humanoid robot platform, including diversified companies for which humanoids are one business among others."
+    },
+    {
+      "id": "components",
+      "label": "Components",
+      "definition": "Sensors, vision, motion and actuation: parts and subsystems that robots are built from."
+    },
+    {
+      "id": "compute",
+      "label": "Compute & electronics",
+      "definition": "Chips and electronics, from processors to power and signal electronics."
+    },
+    {
+      "id": "adjacent_automation",
+      "label": "Adjacent automation",
+      "definition": "Other robots and automation, such as industrial and surgical robots, warehouse and factory automation, and autonomous vehicles and machines."
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "definition": "Reviewed and placed outside the four roles above."
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "definition": "The remainder of equity: positions without a reviewed role in this snapshot, including any equity line whose exact security could not be identified. Not a finding that they are unrelated."
+    },
+    {
+      "id": "cash_other",
+      "label": "Cash & other lines",
+      "definition": "Cash, currency (FX), futures, swaps, money market funds, collateral and margins, receivables and payables. This total sums the reported lines with their signs, so it can be negative."
+    }
+  ],
+  "funds": {
+    "KOID": {
+      "name": "KraneShares Global Humanoid Robotics and Physical AI Index ETF",
+      "issuer": "KraneShares",
+      "issuer_url": "https://kraneshares.com/etf/koid/",
+      "holdings_url": "https://kraneshares.com/csv/12_02_2026_koid_holdings.csv",
+      "holdings_retrieved_at": "2026-12-03T11:32:42Z",
+      "holdings_sha256": "cbd6a8baa12e15ae6f4f96bb923325851d0dc372835c746eb72c1bac0abea416",
+      "holdings_format": "csv",
+      "listing": "US-listed",
+      "isin_fund": "US5007677512",
+      "published_decimals": 2,
+      "holdings_as_of": "2026-12-02",
+      "holdings_date_locator": "As of date on the KOID Holdings title line",
+      "stats": {
+        "rows": 60,
+        "equity_rows": 50,
+        "non_equity_rows": 10,
+        "weight_u": 9998000,
+        "equity_u": 9955000,
+        "non_equity_u": 43000,
+        "unresolved_equity_u": 0,
+        "classified_rows": 50,
+        "top_five_u": 1360000
+      },
+      "category_u": {
+        "humanoids": 1488000,
+        "components": 5225000,
+        "compute": 2023000,
+        "adjacent_automation": 621000,
+        "other": 598000,
+        "unclassified": 0,
+        "cash_other": 43000
+      },
+      "top_five": [
+        {
+          "name": "UNITREE ROBOTICS (YUSHU TECHNOLOGY CO LTD-A)",
+          "isin": "CNE100007WT4",
+          "figi": "BBG016XZ8379",
+          "figi_kind": "share_class",
+          "local_ticker": "688836",
+          "weight_u": 341000,
+          "category": "humanoids",
+          "profile_key": "SHA:688836"
+        },
+        {
+          "name": "RAINBOW ROBOTICS",
+          "isin": "KR7277810008",
+          "figi": "BBG00CGP9WD6",
+          "figi_kind": "share_class",
+          "local_ticker": "277810",
+          "weight_u": 289000,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:277810"
+        },
+        {
+          "name": "KELI SENSING TECHNOLOGY NI-A",
+          "isin": "CNE100003M02",
+          "figi": "BBG00H5KNX04",
+          "figi_kind": "share_class",
+          "local_ticker": "603662",
+          "weight_u": 246000,
+          "category": "components",
+          "profile_key": "SHA:603662"
+        },
+        {
+          "name": "TESLA INC",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "local_ticker": "TSLA",
+          "weight_u": 243000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "NINGBO TUOPU GROUP CO LTD-A",
+          "isin": "CNE1000023J3",
+          "figi": "BBG006DG2HY9",
+          "figi_kind": "share_class",
+          "local_ticker": "601689",
+          "weight_u": 241000,
+          "category": "components",
+          "profile_key": "SHA:601689"
+        }
+      ]
+    },
+    "BOTZ": {
+      "name": "Global X Robotics & Artificial Intelligence ETF",
+      "issuer": "Global X",
+      "issuer_url": "https://www.globalxetfs.com/funds/botz/",
+      "holdings_url": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_20261202.csv",
+      "holdings_retrieved_at": "2026-12-03T11:32:43Z",
+      "holdings_sha256": "1f4e7f25a81b9be24edc8b1f2dc5e2b97f86a6a2638c0fada0267717524fede0",
+      "holdings_format": "csv",
+      "listing": "US-listed",
+      "isin_fund": "US37954Y7159",
+      "published_decimals": 2,
+      "holdings_as_of": "2026-12-02",
+      "holdings_date_locator": "Fund Holdings Data as of line in the full holdings CSV",
+      "stats": {
+        "rows": 87,
+        "equity_rows": 80,
+        "non_equity_rows": 7,
+        "weight_u": 9999000,
+        "equity_u": 9926000,
+        "non_equity_u": 73000,
+        "unresolved_equity_u": 0,
+        "classified_rows": 80,
+        "top_five_u": 4130000
+      },
+      "category_u": {
+        "humanoids": 1286000,
+        "components": 2584000,
+        "compute": 758000,
+        "adjacent_automation": 5219000,
+        "other": 79000,
+        "unclassified": 0,
+        "cash_other": 73000
+      },
+      "top_five": [
+        {
+          "name": "INTUITIVE SURGICAL INC",
+          "isin": "US46120E6023",
+          "figi": "BBG001S7XR78",
+          "figi_kind": "share_class",
+          "local_ticker": "ISRG",
+          "weight_u": 1009000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:ISRG"
+        },
+        {
+          "name": "KEYENCE CORP",
+          "isin": "JP3236200006",
+          "figi": "BBG001S6JLS6",
+          "figi_kind": "share_class",
+          "local_ticker": "6861 JP",
+          "weight_u": 880000,
+          "category": "components",
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "FANUC CORP",
+          "isin": "JP3802400006",
+          "figi": "BBG001S6FRG0",
+          "figi_kind": "share_class",
+          "local_ticker": "6954 JP",
+          "weight_u": 861000,
+          "category": "adjacent_automation",
+          "profile_key": "TYO:6954"
+        },
+        {
+          "name": "ABB LTD-REG",
+          "isin": "CH0012221716",
+          "figi": "BBG001SCX147",
+          "figi_kind": "share_class",
+          "local_ticker": "ABBN SW",
+          "weight_u": 776000,
+          "category": "adjacent_automation",
+          "profile_key": "SWX:ABBN"
+        },
+        {
+          "name": "NVIDIA CORP",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "local_ticker": "NVDA",
+          "weight_u": 604000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        }
+      ]
+    },
+    "ROBO": {
+      "name": "ROBO Global Robotics & Automation Index ETF",
+      "issuer": "Exchange Traded Concepts",
+      "issuer_url": "https://www.roboglobaletfs.com/robo",
+      "holdings_url": "https://www.roboglobaletfs.com/robo",
+      "holdings_retrieved_at": "2026-12-03T11:32:42Z",
+      "holdings_sha256": "42b92b53eda468babd421439f6909674eeedc938af0fdbc7617d1fa758d58302",
+      "holdings_format": "html",
+      "listing": "US-listed",
+      "isin_fund": "US3015057074",
+      "published_decimals": 2,
+      "holdings_as_of": "2026-12-02",
+      "holdings_date_locator": "Holdings as of heading and full issuer holdings table",
+      "stats": {
+        "rows": 80,
+        "equity_rows": 79,
+        "non_equity_rows": 1,
+        "weight_u": 10003000,
+        "equity_u": 9978000,
+        "non_equity_u": 25000,
+        "unresolved_equity_u": 0,
+        "classified_rows": 79,
+        "top_five_u": 973000
+      },
+      "category_u": {
+        "humanoids": 1077000,
+        "components": 2212000,
+        "compute": 1173000,
+        "adjacent_automation": 5172000,
+        "other": 344000,
+        "unclassified": 0,
+        "cash_other": 25000
+      },
+      "top_five": [
+        {
+          "name": "INTUITIVE SURGICAL INC",
+          "isin": "US46120E6023",
+          "figi": "BBG001S7XR78",
+          "figi_kind": "share_class",
+          "local_ticker": "ISRG",
+          "weight_u": 230000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:ISRG"
+        },
+        {
+          "name": "PTC INC",
+          "isin": "US69370C1009",
+          "figi": "BBG001S6DNK6",
+          "figi_kind": "share_class",
+          "local_ticker": "PTC",
+          "weight_u": 200000,
+          "category": "other",
+          "profile_key": null
+        },
+        {
+          "name": "FANUC CORP",
+          "isin": "JP3802400006",
+          "figi": "BBG001S6FRG0",
+          "figi_kind": "share_class",
+          "local_ticker": "6954 JP",
+          "weight_u": 183000,
+          "category": "adjacent_automation",
+          "profile_key": "TYO:6954"
+        },
+        {
+          "name": "EMERSON ELECTRIC CO",
+          "isin": "US2910111044",
+          "figi": "BBG001S5QVT7",
+          "figi_kind": "share_class",
+          "local_ticker": "EMR",
+          "weight_u": 183000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "ROCKWELL AUTOMATION INC",
+          "isin": "US7739031091",
+          "figi": "BBG001S5VRF5",
+          "figi_kind": "share_class",
+          "local_ticker": "ROK",
+          "weight_u": 177000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        }
+      ]
+    },
+    "ROBT": {
+      "name": "First Trust Nasdaq Artificial Intelligence and Robotics ETF",
+      "issuer": "First Trust",
+      "issuer_url": "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=ROBT",
+      "holdings_url": "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=ROBT",
+      "holdings_retrieved_at": "2026-12-03T13:33:27Z",
+      "holdings_sha256": "d580ee820eee7f42c8d5ce2ea6efa411090e73fb93c033901d30b09c5a4e0f81",
+      "holdings_format": "html",
+      "listing": "Nasdaq (US)",
+      "isin_fund": "US33738R7200",
+      "published_decimals": 2,
+      "holdings_as_of": "2026-12-02",
+      "holdings_date_locator": "Holdings of the Fund as of heading",
+      "stats": {
+        "rows": 119,
+        "equity_rows": 111,
+        "non_equity_rows": 8,
+        "weight_u": 10003000,
+        "equity_u": 9988000,
+        "non_equity_u": 15000,
+        "unresolved_equity_u": 0,
+        "classified_rows": 111,
+        "top_five_u": 1067000
+      },
+      "category_u": {
+        "humanoids": 812000,
+        "components": 273000,
+        "compute": 1585000,
+        "adjacent_automation": 4097000,
+        "other": 3221000,
+        "unclassified": 0,
+        "cash_other": 15000
+      },
+      "top_five": [
+        {
+          "name": "Appian Corporation",
+          "isin": null,
+          "figi": "BBG001TWHH63",
+          "figi_kind": "share_class",
+          "local_ticker": "APPN",
+          "weight_u": 235000,
+          "category": "other",
+          "profile_key": null
+        },
+        {
+          "name": "RAINBOW ROBOTICS",
+          "isin": "KR7277810008",
+          "figi": "BBG00CGP9WD6",
+          "figi_kind": "share_class",
+          "local_ticker": "277810.KS",
+          "weight_u": 222000,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:277810"
+        },
+        {
+          "name": "Ocado Group Plc",
+          "isin": null,
+          "figi": "BBG001S890P2",
+          "figi_kind": "share_class",
+          "local_ticker": "OCDO.LN",
+          "weight_u": 211000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "SentinelOne, Inc. (Class A)",
+          "isin": null,
+          "figi": "BBG00B6F2F27",
+          "figi_kind": "share_class",
+          "local_ticker": "S",
+          "weight_u": 202000,
+          "category": "other",
+          "profile_key": null
+        },
+        {
+          "name": "Meta Platforms, Inc. (Class A)",
+          "isin": null,
+          "figi": "BBG001SQCQC5",
+          "figi_kind": "share_class",
+          "local_ticker": "META",
+          "weight_u": 197000,
+          "category": "other",
+          "profile_key": null
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "funds": [
+        "KOID",
+        "BOTZ"
+      ],
+      "overlap_u": 2140000,
+      "shared_count": 17,
+      "rounding_bound_u": 8500,
+      "shared": [
+        {
+          "name": "TESLA INC",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "TSLA",
+            "BOTZ": "TSLA"
+          },
+          "weights_u": {
+            "KOID": 243000,
+            "BOTZ": 266000
+          },
+          "min_u": 243000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "RAINBOW ROBOTICS",
+          "isin": "KR7277810008",
+          "figi": "BBG00CGP9WD6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "277810",
+            "BOTZ": "277810 KS"
+          },
+          "weights_u": {
+            "KOID": 289000,
+            "BOTZ": 240000
+          },
+          "min_u": 240000,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:277810"
+        },
+        {
+          "name": "SHENZHEN INOVANCE TECHNOLO-A",
+          "isin": "CNE100000V46",
+          "figi": "BBG001T8LB28",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "300124",
+            "BOTZ": "300124 C2"
+          },
+          "weights_u": {
+            "KOID": 222000,
+            "BOTZ": 300000
+          },
+          "min_u": 222000,
+          "category": "components",
+          "profile_key": "SHE:300124"
+        },
+        {
+          "name": "KEYENCE CORP",
+          "isin": "JP3236200006",
+          "figi": "BBG001S6JLS6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6861",
+            "BOTZ": "6861 JP"
+          },
+          "weights_u": {
+            "KOID": 213000,
+            "BOTZ": 880000
+          },
+          "min_u": 213000,
+          "category": "components",
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "COGNEX CORP",
+          "isin": "US1924221039",
+          "figi": "BBG001S5TC16",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "CGNX",
+            "BOTZ": "CGNX"
+          },
+          "weights_u": {
+            "KOID": 186000,
+            "BOTZ": 247000
+          },
+          "min_u": 186000,
+          "category": "components",
+          "profile_key": "NASDAQ:CGNX"
+        },
+        {
+          "name": "SYMBOTIC INC",
+          "isin": "US87151X1019",
+          "figi": "BBG00Z72HCX9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "SYM",
+            "BOTZ": "SYM"
+          },
+          "weights_u": {
+            "KOID": 212000,
+            "BOTZ": 158000
+          },
+          "min_u": 158000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:SYM"
+        },
+        {
+          "name": "HORIZON ROBOTICS INC",
+          "isin": "KYG4602S1057",
+          "figi": "BBG01Q9Y1CB7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "9660",
+            "BOTZ": "9660 HK"
+          },
+          "weights_u": {
+            "KOID": 161000,
+            "BOTZ": 154000
+          },
+          "min_u": 154000,
+          "category": "compute",
+          "profile_key": "HKG:9660"
+        },
+        {
+          "name": "NVIDIA CORP",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "NVDA",
+            "BOTZ": "NVDA"
+          },
+          "weights_u": {
+            "KOID": 146000,
+            "BOTZ": 604000
+          },
+          "min_u": 146000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        },
+        {
+          "name": "LEADER HARMONIOUS DRIVE SY-A",
+          "isin": "CNE1000043F9",
+          "figi": "BBG00PXCZSX5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "688017",
+            "BOTZ": "688017 C1"
+          },
+          "weights_u": {
+            "KOID": 222000,
+            "BOTZ": 125000
+          },
+          "min_u": 125000,
+          "category": "components",
+          "profile_key": "SHA:688017"
+        },
+        {
+          "name": "UBTECH ROBOTICS CORP LTD-H",
+          "isin": "CNE100006CQ4",
+          "figi": "BBG00J7PGM81",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "9880",
+            "BOTZ": "9880 HK"
+          },
+          "weights_u": {
+            "KOID": 178000,
+            "BOTZ": 104000
+          },
+          "min_u": 104000,
+          "category": "humanoids",
+          "profile_key": "HKG:9880"
+        },
+        {
+          "name": "ROBOTIS CO LTD",
+          "isin": "KR7108490004",
+          "figi": "BBG00JR8F3P1",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "108490",
+            "BOTZ": "108490 KS"
+          },
+          "weights_u": {
+            "KOID": 211000,
+            "BOTZ": 94000
+          },
+          "min_u": 94000,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:108490"
+        },
+        {
+          "name": "HIWIN TECHNOLOGIES CORP",
+          "isin": "TW0002049004",
+          "figi": "BBG001STLCP6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "2049",
+            "BOTZ": "2049 TT"
+          },
+          "weights_u": {
+            "KOID": 184000,
+            "BOTZ": 92000
+          },
+          "min_u": 92000,
+          "category": "components",
+          "profile_key": "TPE:2049"
+        },
+        {
+          "name": "HARMONIC DRIVE SYSTEMS INC",
+          "isin": "JP3765150002",
+          "figi": "BBG001S6RPL5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6324",
+            "BOTZ": "6324 JP"
+          },
+          "weights_u": {
+            "KOID": 151000,
+            "BOTZ": 77000
+          },
+          "min_u": 77000,
+          "category": "components",
+          "profile_key": "TYO:6324"
+        },
+        {
+          "name": "ALLIENT INC",
+          "isin": "US0193301092",
+          "figi": "BBG001S5RST3",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "ALNT",
+            "BOTZ": "ALNT"
+          },
+          "weights_u": {
+            "KOID": 159000,
+            "BOTZ": 40000
+          },
+          "min_u": 40000,
+          "category": "components",
+          "profile_key": "NASDAQ:ALNT"
+        },
+        {
+          "name": "MOOG INC-CLASS A",
+          "isin": "US6153942023",
+          "figi": "BBG001S5T922",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "MOG/A",
+            "BOTZ": "MOG/A"
+          },
+          "weights_u": {
+            "KOID": 200000,
+            "BOTZ": 25000
+          },
+          "min_u": 25000,
+          "category": "components",
+          "profile_key": "NYSE:MOG.A"
+        },
+        {
+          "name": "NOVANTA INC",
+          "isin": "CA67000B1040",
+          "figi": "BBG001S6MRJ9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "NOVT",
+            "BOTZ": "NOVT"
+          },
+          "weights_u": {
+            "KOID": 187000,
+            "BOTZ": 12000
+          },
+          "min_u": 12000,
+          "category": "components",
+          "profile_key": "NASDAQ:NOVT"
+        },
+        {
+          "name": "THK CO LTD",
+          "isin": "JP3539250005",
+          "figi": "BBG001S6J6T8",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6481",
+            "BOTZ": "6481 JP"
+          },
+          "weights_u": {
+            "KOID": 155000,
+            "BOTZ": 9000
+          },
+          "min_u": 9000,
+          "category": "components",
+          "profile_key": "TYO:6481"
+        }
+      ]
+    },
+    {
+      "funds": [
+        "KOID",
+        "ROBO"
+      ],
+      "overlap_u": 1981000,
+      "shared_count": 16,
+      "rounding_bound_u": 8000,
+      "shared": [
+        {
+          "name": "SYMBOTIC INC",
+          "isin": "US87151X1019",
+          "figi": "BBG00Z72HCX9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "SYM",
+            "ROBO": "SYM"
+          },
+          "weights_u": {
+            "KOID": 212000,
+            "ROBO": 167000
+          },
+          "min_u": 167000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:SYM"
+        },
+        {
+          "name": "NOVANTA INC",
+          "isin": "CA67000B1040",
+          "figi": "BBG001S6MRJ9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "NOVT",
+            "ROBO": "NOVT"
+          },
+          "weights_u": {
+            "KOID": 187000,
+            "ROBO": 162000
+          },
+          "min_u": 162000,
+          "category": "components",
+          "profile_key": "NASDAQ:NOVT"
+        },
+        {
+          "name": "HEXAGON AB-B SHS",
+          "isin": "SE0015961909",
+          "figi": "BBG001S6L3H5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "HEXAB",
+            "ROBO": "HEXAB SS"
+          },
+          "weights_u": {
+            "KOID": 226000,
+            "ROBO": 162000
+          },
+          "min_u": 162000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "KEYENCE CORP",
+          "isin": "JP3236200006",
+          "figi": "BBG001S6JLS6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6861",
+            "ROBO": "6861 JP"
+          },
+          "weights_u": {
+            "KOID": 213000,
+            "ROBO": 158000
+          },
+          "min_u": 158000,
+          "category": "components",
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "TESLA INC",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "TSLA",
+            "ROBO": "TSLA"
+          },
+          "weights_u": {
+            "KOID": 243000,
+            "ROBO": 149000
+          },
+          "min_u": 149000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "HARMONIC DRIVE SYSTEMS INC",
+          "isin": "JP3765150002",
+          "figi": "BBG001S6RPL5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6324",
+            "ROBO": "6324 JP"
+          },
+          "weights_u": {
+            "KOID": 151000,
+            "ROBO": 137000
+          },
+          "min_u": 137000,
+          "category": "components",
+          "profile_key": "TYO:6324"
+        },
+        {
+          "name": "HIWIN TECHNOLOGIES CORP",
+          "isin": "TW0002049004",
+          "figi": "BBG001STLCP6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "2049",
+            "ROBO": "2049 TT"
+          },
+          "weights_u": {
+            "KOID": 184000,
+            "ROBO": 131000
+          },
+          "min_u": 131000,
+          "category": "components",
+          "profile_key": "TPE:2049"
+        },
+        {
+          "name": "TERADYNE INC",
+          "isin": "US8807701029",
+          "figi": "BBG001S5WMZ3",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "TER",
+            "ROBO": "TER"
+          },
+          "weights_u": {
+            "KOID": 132000,
+            "ROBO": 119000
+          },
+          "min_u": 119000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "INFINEON TECHNOLOGIES AG",
+          "isin": "DE0006231004",
+          "figi": "BBG001S72847",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "IFX",
+            "ROBO": "IFX GR"
+          },
+          "weights_u": {
+            "KOID": 153000,
+            "ROBO": 117000
+          },
+          "min_u": 117000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "NABTESCO CORP",
+          "isin": "JP3651210001",
+          "figi": "BBG001SKCK95",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6268",
+            "ROBO": "6268 JP"
+          },
+          "weights_u": {
+            "KOID": 164000,
+            "ROBO": 116000
+          },
+          "min_u": 116000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "COGNEX CORP",
+          "isin": "US1924221039",
+          "figi": "BBG001S5TC16",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "CGNX",
+            "ROBO": "CGNX"
+          },
+          "weights_u": {
+            "KOID": 186000,
+            "ROBO": 116000
+          },
+          "min_u": 116000,
+          "category": "components",
+          "profile_key": "NASDAQ:CGNX"
+        },
+        {
+          "name": "UBTECH ROBOTICS CORP LTD-H",
+          "isin": "CNE100006CQ4",
+          "figi": "BBG00J7PGM81",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "9880",
+            "ROBO": "9880 HK"
+          },
+          "weights_u": {
+            "KOID": 178000,
+            "ROBO": 115000
+          },
+          "min_u": 115000,
+          "category": "humanoids",
+          "profile_key": "HKG:9880"
+        },
+        {
+          "name": "THK CO LTD",
+          "isin": "JP3539250005",
+          "figi": "BBG001S6J6T8",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6481",
+            "ROBO": "6481 JP"
+          },
+          "weights_u": {
+            "KOID": 155000,
+            "ROBO": 103000
+          },
+          "min_u": 103000,
+          "category": "components",
+          "profile_key": "TYO:6481"
+        },
+        {
+          "name": "SCHAEFFLER AG",
+          "isin": "DE000SHA0100",
+          "figi": "BBG00B8G2KV0",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "SHA",
+            "ROBO": "SHA0 GR"
+          },
+          "weights_u": {
+            "KOID": 156000,
+            "ROBO": 96000
+          },
+          "min_u": 96000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "NVIDIA CORP",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "NVDA",
+            "ROBO": "NVDA"
+          },
+          "weights_u": {
+            "KOID": 146000,
+            "ROBO": 96000
+          },
+          "min_u": 96000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        },
+        {
+          "name": "SHENZHEN INOVANCE TECHNOLO-A",
+          "isin": "CNE100000V46",
+          "figi": "BBG001T8LB28",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "300124",
+            "ROBO": "300124 C2"
+          },
+          "weights_u": {
+            "KOID": 222000,
+            "ROBO": 37000
+          },
+          "min_u": 37000,
+          "category": "components",
+          "profile_key": "SHE:300124"
+        }
+      ]
+    },
+    {
+      "funds": [
+        "KOID",
+        "ROBT"
+      ],
+      "overlap_u": 1392000,
+      "shared_count": 14,
+      "rounding_bound_u": 7000,
+      "shared": [
+        {
+          "name": "RAINBOW ROBOTICS",
+          "isin": "KR7277810008",
+          "figi": "BBG00CGP9WD6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "277810",
+            "ROBT": "277810.KS"
+          },
+          "weights_u": {
+            "KOID": 289000,
+            "ROBT": 222000
+          },
+          "min_u": 222000,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:277810"
+        },
+        {
+          "name": "SYMBOTIC INC",
+          "isin": "US87151X1019",
+          "figi": "BBG00Z72HCX9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "SYM",
+            "ROBT": "SYM"
+          },
+          "weights_u": {
+            "KOID": 212000,
+            "ROBT": 187000
+          },
+          "min_u": 187000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:SYM"
+        },
+        {
+          "name": "HEXAGON AB-B SHS",
+          "isin": "SE0015961909",
+          "figi": "BBG001S6L3H5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "HEXAB",
+            "ROBT": "HEXAB.SS"
+          },
+          "weights_u": {
+            "KOID": 226000,
+            "ROBT": 177000
+          },
+          "min_u": 177000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "UBTECH ROBOTICS CORP LTD-H",
+          "isin": "CNE100006CQ4",
+          "figi": "BBG00J7PGM81",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "9880",
+            "ROBT": "9880.HK"
+          },
+          "weights_u": {
+            "KOID": 178000,
+            "ROBT": 133000
+          },
+          "min_u": 133000,
+          "category": "humanoids",
+          "profile_key": "HKG:9880"
+        },
+        {
+          "name": "HORIZON ROBOTICS INC",
+          "isin": "KYG4602S1057",
+          "figi": "BBG01Q9Y1CB7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "9660",
+            "ROBT": "9660.HK"
+          },
+          "weights_u": {
+            "KOID": 161000,
+            "ROBT": 113000
+          },
+          "min_u": 113000,
+          "category": "compute",
+          "profile_key": "HKG:9660"
+        },
+        {
+          "name": "NXP SEMICONDUCTORS NV",
+          "isin": "NL0009538784",
+          "figi": "BBG001SF62F6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "NXPI",
+            "ROBT": "NXPI"
+          },
+          "weights_u": {
+            "KOID": 240000,
+            "ROBT": 95000
+          },
+          "min_u": 95000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "KEYENCE CORP",
+          "isin": "JP3236200006",
+          "figi": "BBG001S6JLS6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6861",
+            "ROBT": "6861.JP"
+          },
+          "weights_u": {
+            "KOID": 213000,
+            "ROBT": 76000
+          },
+          "min_u": 76000,
+          "category": "components",
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "COGNEX CORP",
+          "isin": "US1924221039",
+          "figi": "BBG001S5TC16",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "CGNX",
+            "ROBT": "CGNX"
+          },
+          "weights_u": {
+            "KOID": 186000,
+            "ROBT": 68000
+          },
+          "min_u": 68000,
+          "category": "components",
+          "profile_key": "NASDAQ:CGNX"
+        },
+        {
+          "name": "RENESAS ELECTRONICS CORP",
+          "isin": "JP3164720009",
+          "figi": "BBG001SKDHC7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6723",
+            "ROBT": "6723.JP"
+          },
+          "weights_u": {
+            "KOID": 180000,
+            "ROBT": 67000
+          },
+          "min_u": 67000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "NVIDIA CORP",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "NVDA",
+            "ROBT": "NVDA"
+          },
+          "weights_u": {
+            "KOID": 146000,
+            "ROBT": 56000
+          },
+          "min_u": 56000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        },
+        {
+          "name": "TERADYNE INC",
+          "isin": "US8807701029",
+          "figi": "BBG001S5WMZ3",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "TER",
+            "ROBT": "TER"
+          },
+          "weights_u": {
+            "KOID": 132000,
+            "ROBT": 56000
+          },
+          "min_u": 56000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "TESLA INC",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "TSLA",
+            "ROBT": "TSLA"
+          },
+          "weights_u": {
+            "KOID": 243000,
+            "ROBT": 53000
+          },
+          "min_u": 53000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "NIDEC CORP",
+          "isin": "JP3734800000",
+          "figi": "BBG001S6LFT5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "6594",
+            "ROBT": "6594.JP"
+          },
+          "weights_u": {
+            "KOID": 127000,
+            "ROBT": 51000
+          },
+          "min_u": 51000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "APTIV PLC",
+          "isin": "JE00BTDN8H13",
+          "figi": "BBG01R914M77",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "KOID": "APTV",
+            "ROBT": "APTV"
+          },
+          "weights_u": {
+            "KOID": 178000,
+            "ROBT": 38000
+          },
+          "min_u": 38000,
+          "category": "compute",
+          "profile_key": null
+        }
+      ]
+    },
+    {
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ],
+      "overlap_u": 2887000,
+      "shared_count": 28,
+      "rounding_bound_u": 14000,
+      "shared": [
+        {
+          "name": "INTUITIVE SURGICAL INC",
+          "isin": "US46120E6023",
+          "figi": "BBG001S7XR78",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "ISRG",
+            "ROBO": "ISRG"
+          },
+          "weights_u": {
+            "BOTZ": 1009000,
+            "ROBO": 230000
+          },
+          "min_u": 230000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:ISRG"
+        },
+        {
+          "name": "FANUC CORP",
+          "isin": "JP3802400006",
+          "figi": "BBG001S6FRG0",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6954 JP",
+            "ROBO": "6954 JP"
+          },
+          "weights_u": {
+            "BOTZ": 861000,
+            "ROBO": 183000
+          },
+          "min_u": 183000,
+          "category": "adjacent_automation",
+          "profile_key": "TYO:6954"
+        },
+        {
+          "name": "KEYENCE CORP",
+          "isin": "JP3236200006",
+          "figi": "BBG001S6JLS6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6861 JP",
+            "ROBO": "6861 JP"
+          },
+          "weights_u": {
+            "BOTZ": 880000,
+            "ROBO": 158000
+          },
+          "min_u": 158000,
+          "category": "components",
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "SYMBOTIC INC",
+          "isin": "US87151X1019",
+          "figi": "BBG00Z72HCX9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "SYM",
+            "ROBO": "SYM"
+          },
+          "weights_u": {
+            "BOTZ": 158000,
+            "ROBO": 167000
+          },
+          "min_u": 158000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:SYM"
+        },
+        {
+          "name": "AUTOSTORE HOLDINGS LTD",
+          "isin": "BMG0670A1099",
+          "figi": "BBG0130YK0F8",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "AUTO NO",
+            "ROBO": "AUTO NO"
+          },
+          "weights_u": {
+            "BOTZ": 164000,
+            "ROBO": 155000
+          },
+          "min_u": 155000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "SMC CORP",
+          "isin": "JP3162600005",
+          "figi": "BBG001S6FJ87",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6273 JP",
+            "ROBO": "6273 JP"
+          },
+          "weights_u": {
+            "BOTZ": 464000,
+            "ROBO": 151000
+          },
+          "min_u": 151000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "TESLA INC",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "TSLA",
+            "ROBO": "TSLA"
+          },
+          "weights_u": {
+            "BOTZ": 266000,
+            "ROBO": 149000
+          },
+          "min_u": 149000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "DEERE & CO",
+          "isin": "US2441991054",
+          "figi": "BBG001S5QFF7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "DE",
+            "ROBO": "DE"
+          },
+          "weights_u": {
+            "BOTZ": 206000,
+            "ROBO": 138000
+          },
+          "min_u": 138000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "ABB LTD-REG",
+          "isin": "CH0012221716",
+          "figi": "BBG001SCX147",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "ABBN SW",
+            "ROBO": "ABBN SW"
+          },
+          "weights_u": {
+            "BOTZ": 776000,
+            "ROBO": 137000
+          },
+          "min_u": 137000,
+          "category": "adjacent_automation",
+          "profile_key": "SWX:ABBN"
+        },
+        {
+          "name": "DAIFUKU CO LTD",
+          "isin": "JP3497400006",
+          "figi": "BBG001S6FL73",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6383 JP",
+            "ROBO": "6383 JP"
+          },
+          "weights_u": {
+            "BOTZ": 308000,
+            "ROBO": 130000
+          },
+          "min_u": 130000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "YASKAWA ELECTRIC CORP",
+          "isin": "JP3932000007",
+          "figi": "BBG001S6FMP1",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6506 JP",
+            "ROBO": "6506 JP"
+          },
+          "weights_u": {
+            "BOTZ": 175000,
+            "ROBO": 130000
+          },
+          "min_u": 130000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "XIAOMI CORP-CLASS B",
+          "isin": "KYG9830T1067",
+          "figi": "BBG00KVR9RT1",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "1810 HK",
+            "ROBO": "1810 HK"
+          },
+          "weights_u": {
+            "BOTZ": 169000,
+            "ROBO": 126000
+          },
+          "min_u": 126000,
+          "category": "humanoids",
+          "profile_key": "HKG:1810"
+        },
+        {
+          "name": "COGNEX CORP",
+          "isin": "US1924221039",
+          "figi": "BBG001S5TC16",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "CGNX",
+            "ROBO": "CGNX"
+          },
+          "weights_u": {
+            "BOTZ": 247000,
+            "ROBO": 116000
+          },
+          "min_u": 116000,
+          "category": "components",
+          "profile_key": "NASDAQ:CGNX"
+        },
+        {
+          "name": "OMRON CORP",
+          "isin": "JP3197800000",
+          "figi": "BBG001S6BFD3",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6645 JP",
+            "ROBO": "6645 JP"
+          },
+          "weights_u": {
+            "BOTZ": 179000,
+            "ROBO": 112000
+          },
+          "min_u": 112000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "ROCKWELL AUTOMATION INC",
+          "isin": "US7739031091",
+          "figi": "BBG001S5VRF5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "ROK",
+            "ROBO": "ROK"
+          },
+          "weights_u": {
+            "BOTZ": 111000,
+            "ROBO": 177000
+          },
+          "min_u": 111000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "UBTECH ROBOTICS CORP LTD-H",
+          "isin": "CNE100006CQ4",
+          "figi": "BBG00J7PGM81",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "9880 HK",
+            "ROBO": "9880 HK"
+          },
+          "weights_u": {
+            "BOTZ": 104000,
+            "ROBO": 115000
+          },
+          "min_u": 104000,
+          "category": "humanoids",
+          "profile_key": "HKG:9880"
+        },
+        {
+          "name": "NVIDIA CORP",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "NVDA",
+            "ROBO": "NVDA"
+          },
+          "weights_u": {
+            "BOTZ": 604000,
+            "ROBO": 96000
+          },
+          "min_u": 96000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        },
+        {
+          "name": "HIWIN TECHNOLOGIES CORP",
+          "isin": "TW0002049004",
+          "figi": "BBG001STLCP6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "2049 TT",
+            "ROBO": "2049 TT"
+          },
+          "weights_u": {
+            "BOTZ": 92000,
+            "ROBO": 131000
+          },
+          "min_u": 92000,
+          "category": "components",
+          "profile_key": "TPE:2049"
+        },
+        {
+          "name": "FUJI CORP/AICHI",
+          "isin": "JP3809200003",
+          "figi": "BBG001S6DNX2",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6134 JP",
+            "ROBO": "6134 JP"
+          },
+          "weights_u": {
+            "BOTZ": 90000,
+            "ROBO": 121000
+          },
+          "min_u": 90000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "HARMONIC DRIVE SYSTEMS INC",
+          "isin": "JP3765150002",
+          "figi": "BBG001S6RPL5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6324 JP",
+            "ROBO": "6324 JP"
+          },
+          "weights_u": {
+            "BOTZ": 77000,
+            "ROBO": 137000
+          },
+          "min_u": 77000,
+          "category": "components",
+          "profile_key": "TYO:6324"
+        },
+        {
+          "name": "OUSTER INC",
+          "isin": "US68989M2026",
+          "figi": "BBG00XRTSTS0",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "OUST",
+            "ROBO": "OUST"
+          },
+          "weights_u": {
+            "BOTZ": 69000,
+            "ROBO": 129000
+          },
+          "min_u": 69000,
+          "category": "components",
+          "profile_key": null
+        },
+        {
+          "name": "ATS CORP",
+          "isin": "CA00217Y1043",
+          "figi": "BBG001S5XWC5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "ATS CN",
+            "ROBO": "ATS CN"
+          },
+          "weights_u": {
+            "BOTZ": 51000,
+            "ROBO": 157000
+          },
+          "min_u": 51000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "ESTUN AUTOMATION CO LTD-A",
+          "isin": "CNE100001X35",
+          "figi": "BBG001TXYMH9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "002747 C2",
+            "ROBO": "002747 C2"
+          },
+          "weights_u": {
+            "BOTZ": 54000,
+            "ROBO": 44000
+          },
+          "min_u": 44000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "SHENZHEN INOVANCE TECHNOLO-A",
+          "isin": "CNE100000V46",
+          "figi": "BBG001T8LB28",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "300124 C2",
+            "ROBO": "300124 C2"
+          },
+          "weights_u": {
+            "BOTZ": 300000,
+            "ROBO": 37000
+          },
+          "min_u": 37000,
+          "category": "components",
+          "profile_key": "SHE:300124"
+        },
+        {
+          "name": "XPENG INC - ADR",
+          "isin": "US98422D1054",
+          "figi": "BBG00WKJG3N6",
+          "figi_kind": "share_class",
+          "instrument": "adr",
+          "tickers": {
+            "BOTZ": "XPEV",
+            "ROBO": "XPEV"
+          },
+          "weights_u": {
+            "BOTZ": 16000,
+            "ROBO": 131000
+          },
+          "min_u": 16000,
+          "category": "humanoids",
+          "profile_key": "NYSE:XPEV"
+        },
+        {
+          "name": "NOVANTA INC",
+          "isin": "CA67000B1040",
+          "figi": "BBG001S6MRJ9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "NOVT",
+            "ROBO": "NOVT"
+          },
+          "weights_u": {
+            "BOTZ": 12000,
+            "ROBO": 162000
+          },
+          "min_u": 12000,
+          "category": "components",
+          "profile_key": "NASDAQ:NOVT"
+        },
+        {
+          "name": "THK CO LTD",
+          "isin": "JP3539250005",
+          "figi": "BBG001S6J6T8",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6481 JP",
+            "ROBO": "6481 JP"
+          },
+          "weights_u": {
+            "BOTZ": 9000,
+            "ROBO": 103000
+          },
+          "min_u": 9000,
+          "category": "components",
+          "profile_key": "TYO:6481"
+        },
+        {
+          "name": "SERVE ROBOTICS INC",
+          "isin": "US81758H1068",
+          "figi": "BBG0123N71Z2",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "SERV",
+            "ROBO": "SERV"
+          },
+          "weights_u": {
+            "BOTZ": 6000,
+            "ROBO": 27000
+          },
+          "min_u": 6000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        }
+      ]
+    },
+    {
+      "funds": [
+        "BOTZ",
+        "ROBT"
+      ],
+      "overlap_u": 2084000,
+      "shared_count": 23,
+      "rounding_bound_u": 11500,
+      "shared": [
+        {
+          "name": "RAINBOW ROBOTICS",
+          "isin": "KR7277810008",
+          "figi": "BBG00CGP9WD6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "277810 KS",
+            "ROBT": "277810.KS"
+          },
+          "weights_u": {
+            "BOTZ": 240000,
+            "ROBT": 222000
+          },
+          "min_u": 222000,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:277810"
+        },
+        {
+          "name": "INTUITIVE SURGICAL INC",
+          "isin": "US46120E6023",
+          "figi": "BBG001S7XR78",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "ISRG",
+            "ROBT": "ISRG"
+          },
+          "weights_u": {
+            "BOTZ": 1009000,
+            "ROBT": 195000
+          },
+          "min_u": 195000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:ISRG"
+        },
+        {
+          "name": "AUTOSTORE HOLDINGS LTD",
+          "isin": "BMG0670A1099",
+          "figi": "BBG0130YK0F8",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "AUTO NO",
+            "ROBT": "AUTO.NO"
+          },
+          "weights_u": {
+            "BOTZ": 164000,
+            "ROBT": 168000
+          },
+          "min_u": 164000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "FANUC CORP",
+          "isin": "JP3802400006",
+          "figi": "BBG001S6FRG0",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6954 JP",
+            "ROBT": "6954.JP"
+          },
+          "weights_u": {
+            "BOTZ": 861000,
+            "ROBT": 160000
+          },
+          "min_u": 160000,
+          "category": "adjacent_automation",
+          "profile_key": "TYO:6954"
+        },
+        {
+          "name": "SYMBOTIC INC",
+          "isin": "US87151X1019",
+          "figi": "BBG00Z72HCX9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "SYM",
+            "ROBT": "SYM"
+          },
+          "weights_u": {
+            "BOTZ": 158000,
+            "ROBT": 187000
+          },
+          "min_u": 158000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:SYM"
+        },
+        {
+          "name": "HORIZON ROBOTICS INC",
+          "isin": "KYG4602S1057",
+          "figi": "BBG01Q9Y1CB7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "9660 HK",
+            "ROBT": "9660.HK"
+          },
+          "weights_u": {
+            "BOTZ": 154000,
+            "ROBT": 113000
+          },
+          "min_u": 113000,
+          "category": "compute",
+          "profile_key": "HKG:9660"
+        },
+        {
+          "name": "UBTECH ROBOTICS CORP LTD-H",
+          "isin": "CNE100006CQ4",
+          "figi": "BBG00J7PGM81",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "9880 HK",
+            "ROBT": "9880.HK"
+          },
+          "weights_u": {
+            "BOTZ": 104000,
+            "ROBT": 133000
+          },
+          "min_u": 104000,
+          "category": "humanoids",
+          "profile_key": "HKG:9880"
+        },
+        {
+          "name": "TECAN GROUP AG-REG",
+          "isin": "CH0012100191",
+          "figi": "BBG001S9RMP2",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "TECN SW",
+            "ROBT": "TECN.SW"
+          },
+          "weights_u": {
+            "BOTZ": 109000,
+            "ROBT": 98000
+          },
+          "min_u": 98000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "ROCKWELL AUTOMATION INC",
+          "isin": "US7739031091",
+          "figi": "BBG001S5VRF5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "ROK",
+            "ROBT": "ROK"
+          },
+          "weights_u": {
+            "BOTZ": 111000,
+            "ROBT": 77000
+          },
+          "min_u": 77000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "KEYENCE CORP",
+          "isin": "JP3236200006",
+          "figi": "BBG001S6JLS6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6861 JP",
+            "ROBT": "6861.JP"
+          },
+          "weights_u": {
+            "BOTZ": 880000,
+            "ROBT": 76000
+          },
+          "min_u": 76000,
+          "category": "components",
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "ALPHABET INC-CL A",
+          "isin": "US02079K3059",
+          "figi": "BBG009S39JY5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "GOOGL",
+            "ROBT": "GOOGL"
+          },
+          "weights_u": {
+            "BOTZ": 193000,
+            "ROBT": 70000
+          },
+          "min_u": 70000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "ABB LTD-REG",
+          "isin": "CH0012221716",
+          "figi": "BBG001SCX147",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "ABBN SW",
+            "ROBT": "ABBN.SW"
+          },
+          "weights_u": {
+            "BOTZ": 776000,
+            "ROBT": 69000
+          },
+          "min_u": 69000,
+          "category": "adjacent_automation",
+          "profile_key": "SWX:ABBN"
+        },
+        {
+          "name": "COGNEX CORP",
+          "isin": "US1924221039",
+          "figi": "BBG001S5TC16",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "CGNX",
+            "ROBT": "CGNX"
+          },
+          "weights_u": {
+            "BOTZ": 247000,
+            "ROBT": 68000
+          },
+          "min_u": 68000,
+          "category": "components",
+          "profile_key": "NASDAQ:CGNX"
+        },
+        {
+          "name": "DAIFUKU CO LTD",
+          "isin": "JP3497400006",
+          "figi": "BBG001S6FL73",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6383 JP",
+            "ROBT": "6383.JP"
+          },
+          "weights_u": {
+            "BOTZ": 308000,
+            "ROBT": 63000
+          },
+          "min_u": 63000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "YASKAWA ELECTRIC CORP",
+          "isin": "JP3932000007",
+          "figi": "BBG001S6FMP1",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6506 JP",
+            "ROBT": "6506.JP"
+          },
+          "weights_u": {
+            "BOTZ": 175000,
+            "ROBT": 62000
+          },
+          "min_u": 62000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "OMRON CORP",
+          "isin": "JP3197800000",
+          "figi": "BBG001S6BFD3",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "6645 JP",
+            "ROBT": "6645.JP"
+          },
+          "weights_u": {
+            "BOTZ": 179000,
+            "ROBT": 59000
+          },
+          "min_u": 59000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "NVIDIA CORP",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "NVDA",
+            "ROBT": "NVDA"
+          },
+          "weights_u": {
+            "BOTZ": 604000,
+            "ROBT": 56000
+          },
+          "min_u": 56000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        },
+        {
+          "name": "TESLA INC",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "TSLA",
+            "ROBT": "TSLA"
+          },
+          "weights_u": {
+            "BOTZ": 266000,
+            "ROBT": 53000
+          },
+          "min_u": 53000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "ATS CORP",
+          "isin": "CA00217Y1043",
+          "figi": "BBG001S5XWC5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "ATS CN",
+            "ROBT": "ATS.CN"
+          },
+          "weights_u": {
+            "BOTZ": 51000,
+            "ROBT": 77000
+          },
+          "min_u": 51000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "BAIDU INC - SPON ADR",
+          "isin": "US0567521085",
+          "figi": "BBG001SNBKD5",
+          "figi_kind": "share_class",
+          "instrument": "adr",
+          "tickers": {
+            "BOTZ": "BIDU",
+            "ROBT": "BIDU"
+          },
+          "weights_u": {
+            "BOTZ": 45000,
+            "ROBT": 121000
+          },
+          "min_u": 45000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "DEERE & CO",
+          "isin": "US2441991054",
+          "figi": "BBG001S5QFF7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "DE",
+            "ROBT": "DE"
+          },
+          "weights_u": {
+            "BOTZ": 206000,
+            "ROBT": 45000
+          },
+          "min_u": 45000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "OMNICELL INC",
+          "isin": "US68213N1090",
+          "figi": "BBG001SF6Z45",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "OMCL",
+            "ROBT": "OMCL"
+          },
+          "weights_u": {
+            "BOTZ": 43000,
+            "ROBT": 43000
+          },
+          "min_u": 43000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "MIRLE AUTOMATION CORP",
+          "isin": "TW0002464005",
+          "figi": "BBG001SJK4S4",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTZ": "2464 TT",
+            "ROBT": "2464.TT"
+          },
+          "weights_u": {
+            "BOTZ": 33000,
+            "ROBT": 74000
+          },
+          "min_u": 33000,
+          "category": "humanoids",
+          "profile_key": null
+        }
+      ]
+    },
+    {
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ],
+      "overlap_u": 2710000,
+      "shared_count": 32,
+      "rounding_bound_u": 16000,
+      "shared": [
+        {
+          "name": "INTUITIVE SURGICAL INC",
+          "isin": "US46120E6023",
+          "figi": "BBG001S7XR78",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "ISRG",
+            "ROBT": "ISRG"
+          },
+          "weights_u": {
+            "ROBO": 230000,
+            "ROBT": 195000
+          },
+          "min_u": 195000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:ISRG"
+        },
+        {
+          "name": "SYMBOTIC INC",
+          "isin": "US87151X1019",
+          "figi": "BBG00Z72HCX9",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "SYM",
+            "ROBT": "SYM"
+          },
+          "weights_u": {
+            "ROBO": 167000,
+            "ROBT": 187000
+          },
+          "min_u": 167000,
+          "category": "adjacent_automation",
+          "profile_key": "NASDAQ:SYM"
+        },
+        {
+          "name": "HEXAGON AB-B SHS",
+          "isin": "SE0015961909",
+          "figi": "BBG001S6L3H5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "HEXAB SS",
+            "ROBT": "HEXAB.SS"
+          },
+          "weights_u": {
+            "ROBO": 162000,
+            "ROBT": 177000
+          },
+          "min_u": 162000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "FANUC CORP",
+          "isin": "JP3802400006",
+          "figi": "BBG001S6FRG0",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "6954 JP",
+            "ROBT": "6954.JP"
+          },
+          "weights_u": {
+            "ROBO": 183000,
+            "ROBT": 160000
+          },
+          "min_u": 160000,
+          "category": "adjacent_automation",
+          "profile_key": "TYO:6954"
+        },
+        {
+          "name": "ILLUMINA INC",
+          "isin": "US4523271090",
+          "figi": "BBG001SF4NY1",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "ILMN",
+            "ROBT": "ILMN"
+          },
+          "weights_u": {
+            "ROBO": 157000,
+            "ROBT": 176000
+          },
+          "min_u": 157000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "AUTOSTORE HOLDINGS LTD",
+          "isin": "BMG0670A1099",
+          "figi": "BBG0130YK0F8",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "AUTO NO",
+            "ROBT": "AUTO.NO"
+          },
+          "weights_u": {
+            "ROBO": 155000,
+            "ROBT": 168000
+          },
+          "min_u": 155000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "CADENCE DESIGN SYSTEMS INC.",
+          "isin": "US1273871087",
+          "figi": "BBG001S65YK1",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "CDNS",
+            "ROBT": "CDNS"
+          },
+          "weights_u": {
+            "ROBO": 149000,
+            "ROBT": 158000
+          },
+          "min_u": 149000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "UBTECH ROBOTICS CORP LTD-H",
+          "isin": "CNE100006CQ4",
+          "figi": "BBG00J7PGM81",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "9880 HK",
+            "ROBT": "9880.HK"
+          },
+          "weights_u": {
+            "ROBO": 115000,
+            "ROBT": 133000
+          },
+          "min_u": 115000,
+          "category": "humanoids",
+          "profile_key": "HKG:9880"
+        },
+        {
+          "name": "SIEMENS AG",
+          "isin": "DE0007236101",
+          "figi": "BBG001S69GV4",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "SIE GR",
+            "ROBT": "SIE.GY"
+          },
+          "weights_u": {
+            "ROBO": 114000,
+            "ROBT": 149000
+          },
+          "min_u": 114000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "QUALCOMM INC.",
+          "isin": "US7475251036",
+          "figi": "BBG001S6VS70",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "QCOM",
+            "ROBT": "QCOM"
+          },
+          "weights_u": {
+            "ROBO": 144000,
+            "ROBT": 79000
+          },
+          "min_u": 79000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "ATS CORP",
+          "isin": "CA00217Y1043",
+          "figi": "BBG001S5XWC5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "ATS CN",
+            "ROBT": "ATS.CN"
+          },
+          "weights_u": {
+            "ROBO": 157000,
+            "ROBT": 77000
+          },
+          "min_u": 77000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "ROCKWELL AUTOMATION INC",
+          "isin": "US7739031091",
+          "figi": "BBG001S5VRF5",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "ROK",
+            "ROBT": "ROK"
+          },
+          "weights_u": {
+            "ROBO": 177000,
+            "ROBT": 77000
+          },
+          "min_u": 77000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "KEYENCE CORP",
+          "isin": "JP3236200006",
+          "figi": "BBG001S6JLS6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "6861 JP",
+            "ROBT": "6861.JP"
+          },
+          "weights_u": {
+            "ROBO": 158000,
+            "ROBT": 76000
+          },
+          "min_u": 76000,
+          "category": "components",
+          "profile_key": "TYO:6861"
+        },
+        {
+          "name": "ABB LTD-REG",
+          "isin": "CH0012221716",
+          "figi": "BBG001SCX147",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "ABBN SW",
+            "ROBT": "ABBN.SW"
+          },
+          "weights_u": {
+            "ROBO": 137000,
+            "ROBT": 69000
+          },
+          "min_u": 69000,
+          "category": "adjacent_automation",
+          "profile_key": "SWX:ABBN"
+        },
+        {
+          "name": "COGNEX CORP",
+          "isin": "US1924221039",
+          "figi": "BBG001S5TC16",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "CGNX",
+            "ROBT": "CGNX"
+          },
+          "weights_u": {
+            "ROBO": 116000,
+            "ROBT": 68000
+          },
+          "min_u": 68000,
+          "category": "components",
+          "profile_key": "NASDAQ:CGNX"
+        },
+        {
+          "name": "YOKOGAWA ELECTRIC CORPORATION",
+          "isin": "JP3955000009",
+          "figi": "BBG001S6FQT8",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "6841 JP",
+            "ROBT": "6841.JP"
+          },
+          "weights_u": {
+            "ROBO": 146000,
+            "ROBT": 67000
+          },
+          "min_u": 67000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "DAIFUKU CO LTD",
+          "isin": "JP3497400006",
+          "figi": "BBG001S6FL73",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "6383 JP",
+            "ROBT": "6383.JP"
+          },
+          "weights_u": {
+            "ROBO": 130000,
+            "ROBT": 63000
+          },
+          "min_u": 63000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "YASKAWA ELECTRIC CORP",
+          "isin": "JP3932000007",
+          "figi": "BBG001S6FMP1",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "6506 JP",
+            "ROBT": "6506.JP"
+          },
+          "weights_u": {
+            "ROBO": 130000,
+            "ROBT": 62000
+          },
+          "min_u": 62000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "SCHNEIDER ELECTRIC SE",
+          "isin": "FR0000121972",
+          "figi": "BBG001S67MN2",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "SU FP",
+            "ROBT": "SU.FP"
+          },
+          "weights_u": {
+            "ROBO": 114000,
+            "ROBT": 60000
+          },
+          "min_u": 60000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "OMRON CORP",
+          "isin": "JP3197800000",
+          "figi": "BBG001S6BFD3",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "6645 JP",
+            "ROBT": "6645.JP"
+          },
+          "weights_u": {
+            "ROBO": 112000,
+            "ROBT": 59000
+          },
+          "min_u": 59000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "PTC INC",
+          "isin": "US69370C1009",
+          "figi": "BBG001S6DNK6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "PTC",
+            "ROBT": "PTC"
+          },
+          "weights_u": {
+            "ROBO": 200000,
+            "ROBT": 58000
+          },
+          "min_u": 58000,
+          "category": "other",
+          "profile_key": null
+        },
+        {
+          "name": "GXO LOGISTICS INC.",
+          "isin": "US36262G1013",
+          "figi": "BBG00YDGX9Z1",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "GXO",
+            "ROBT": "GXO"
+          },
+          "weights_u": {
+            "ROBO": 135000,
+            "ROBT": 56000
+          },
+          "min_u": 56000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "NVIDIA CORP",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "NVDA",
+            "ROBT": "NVDA"
+          },
+          "weights_u": {
+            "ROBO": 96000,
+            "ROBT": 56000
+          },
+          "min_u": 56000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        },
+        {
+          "name": "TERADYNE INC",
+          "isin": "US8807701029",
+          "figi": "BBG001S5WMZ3",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "TER",
+            "ROBT": "TER"
+          },
+          "weights_u": {
+            "ROBO": 119000,
+            "ROBT": 56000
+          },
+          "min_u": 56000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "TESLA INC",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "TSLA",
+            "ROBT": "TSLA"
+          },
+          "weights_u": {
+            "ROBO": 149000,
+            "ROBT": 53000
+          },
+          "min_u": 53000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "EMERSON ELECTRIC CO",
+          "isin": "US2910111044",
+          "figi": "BBG001S5QVT7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "EMR",
+            "ROBT": "EMR"
+          },
+          "weights_u": {
+            "ROBO": 183000,
+            "ROBT": 51000
+          },
+          "min_u": 51000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "DELTA ELECTRONICS INC.",
+          "isin": "TW0002308004",
+          "figi": "BBG001S6KD57",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "2308 TT",
+            "ROBT": "2308.TT"
+          },
+          "weights_u": {
+            "ROBO": 85000,
+            "ROBT": 48000
+          },
+          "min_u": 48000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "DEERE & CO",
+          "isin": "US2441991054",
+          "figi": "BBG001S5QFF7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "DE",
+            "ROBT": "DE"
+          },
+          "weights_u": {
+            "ROBO": 138000,
+            "ROBT": 45000
+          },
+          "min_u": 45000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "AMBARELLA INC",
+          "isin": "KYG037AX1015",
+          "figi": "BBG001V1SN18",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "AMBA",
+            "ROBT": "AMBA"
+          },
+          "weights_u": {
+            "ROBO": 100000,
+            "ROBT": 44000
+          },
+          "min_u": 44000,
+          "category": "compute",
+          "profile_key": null
+        },
+        {
+          "name": "AUTODESK INC",
+          "isin": "US0527691069",
+          "figi": "BBG001S5SCD4",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "ADSK",
+            "ROBT": "ADSK"
+          },
+          "weights_u": {
+            "ROBO": 134000,
+            "ROBT": 44000
+          },
+          "min_u": 44000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "MITSUBISHI ELECTRIC CORP.",
+          "isin": "JP3902400005",
+          "figi": "BBG001S6B4W7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "6503 JP",
+            "ROBT": "6503.JP"
+          },
+          "weights_u": {
+            "ROBO": 127000,
+            "ROBT": 40000
+          },
+          "min_u": 40000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "SOFTBANK GROUP CORP.",
+          "isin": "JP3436100006",
+          "figi": "BBG001S82FT2",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "ROBO": "9984 JP",
+            "ROBT": "9984.JP"
+          },
+          "weights_u": {
+            "ROBO": 65000,
+            "ROBT": 28000
+          },
+          "min_u": 28000,
+          "category": "humanoids",
+          "profile_key": null
+        }
+      ]
+    }
+  ],
+  "profile_weights": {
+    "HKG:1810": {
+      "isin": "KYG9830T1067",
+      "KOID": null,
+      "BOTZ": 169000,
+      "ROBO": 126000,
+      "ROBT": null
+    },
+    "HKG:2432": {
+      "isin": "CNE100006QF7",
+      "KOID": null,
+      "BOTZ": 24000,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "HKG:9660": {
+      "isin": "KYG4602S1057",
+      "KOID": 161000,
+      "BOTZ": 154000,
+      "ROBO": null,
+      "ROBT": 113000
+    },
+    "HKG:9880": {
+      "isin": "CNE100006CQ4",
+      "KOID": 178000,
+      "BOTZ": 104000,
+      "ROBO": 115000,
+      "ROBT": 133000
+    },
+    "KOSDAQ:108490": {
+      "isin": "KR7108490004",
+      "KOID": 211000,
+      "BOTZ": 94000,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "KOSDAQ:277810": {
+      "isin": "KR7277810008",
+      "KOID": 289000,
+      "BOTZ": 240000,
+      "ROBO": null,
+      "ROBT": 222000
+    },
+    "KRX:000150": {
+      "isin": "KR7000150003",
+      "KOID": 99000,
+      "BOTZ": null,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "KRX:454910": {
+      "isin": "KR7454910001",
+      "KOID": null,
+      "BOTZ": 83000,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "NASDAQ:ALNT": {
+      "isin": "US0193301092",
+      "KOID": 159000,
+      "BOTZ": 40000,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "NASDAQ:CGNX": {
+      "isin": "US1924221039",
+      "KOID": 186000,
+      "BOTZ": 247000,
+      "ROBO": 116000,
+      "ROBT": 68000
+    },
+    "NASDAQ:ISRG": {
+      "isin": "US46120E6023",
+      "KOID": null,
+      "BOTZ": 1009000,
+      "ROBO": 230000,
+      "ROBT": 195000
+    },
+    "NASDAQ:NOVT": {
+      "isin": "CA67000B1040",
+      "KOID": 187000,
+      "BOTZ": 12000,
+      "ROBO": 162000,
+      "ROBT": null
+    },
+    "NASDAQ:NVDA": {
+      "isin": "US67066G1040",
+      "KOID": 146000,
+      "BOTZ": 604000,
+      "ROBO": 96000,
+      "ROBT": 56000
+    },
+    "NASDAQ:SYM": {
+      "isin": "US87151X1019",
+      "KOID": 212000,
+      "BOTZ": 158000,
+      "ROBO": 167000,
+      "ROBT": 187000
+    },
+    "NASDAQ:TSLA": {
+      "isin": "US88160R1014",
+      "KOID": 243000,
+      "BOTZ": 266000,
+      "ROBO": 149000,
+      "ROBT": 53000
+    },
+    "NYSE:MOG.A": {
+      "isin": "US6153942023",
+      "KOID": 200000,
+      "BOTZ": 25000,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "NYSE:XPEV": {
+      "isin": "US98422D1054",
+      "KOID": null,
+      "BOTZ": 16000,
+      "ROBO": 131000,
+      "ROBT": null
+    },
+    "SHA:601689": {
+      "isin": "CNE1000023J3",
+      "KOID": 241000,
+      "BOTZ": null,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "SHA:603662": {
+      "isin": "CNE100003M02",
+      "KOID": 246000,
+      "BOTZ": null,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "SHA:688017": {
+      "isin": "CNE1000043F9",
+      "KOID": 222000,
+      "BOTZ": 125000,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "SHA:688836": {
+      "isin": "CNE100007WT4",
+      "KOID": 341000,
+      "BOTZ": null,
+      "ROBO": null,
+      "ROBT": null
+    },
+    "SHE:300124": {
+      "isin": "CNE100000V46",
+      "KOID": 222000,
+      "BOTZ": 300000,
+      "ROBO": 37000,
+      "ROBT": null
+    },
+    "SWX:ABBN": {
+      "isin": "CH0012221716",
+      "KOID": null,
+      "BOTZ": 776000,
+      "ROBO": 137000,
+      "ROBT": 69000
+    },
+    "TPE:2049": {
+      "isin": "TW0002049004",
+      "KOID": 184000,
+      "BOTZ": 92000,
+      "ROBO": 131000,
+      "ROBT": null
+    },
+    "TYO:6324": {
+      "isin": "JP3765150002",
+      "KOID": 151000,
+      "BOTZ": 77000,
+      "ROBO": 137000,
+      "ROBT": null
+    },
+    "TYO:6481": {
+      "isin": "JP3539250005",
+      "KOID": 155000,
+      "BOTZ": 9000,
+      "ROBO": 103000,
+      "ROBT": null
+    },
+    "TYO:6861": {
+      "isin": "JP3236200006",
+      "KOID": 213000,
+      "BOTZ": 880000,
+      "ROBO": 158000,
+      "ROBT": 76000
+    },
+    "TYO:6954": {
+      "isin": "JP3802400006",
+      "KOID": null,
+      "BOTZ": 861000,
+      "ROBO": 183000,
+      "ROBT": 160000
+    }
+  },
+  "classification_sources": [
+    {
+      "isin": "AU000000LYC6",
+      "figi": "BBG001S9BVH8",
+      "label": "LYC",
+      "category": "other",
+      "url": "https://lynasrareearths.com/",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "BE0165385973",
+      "figi": "BBG001S5NHP5",
+      "label": "MELE",
+      "category": "compute",
+      "url": "https://www.melexis.com/en",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "BMG0670A1099",
+      "figi": "BBG0130YK0F8",
+      "label": "AUTO",
+      "category": "adjacent_automation",
+      "url": "https://www.autostoresystem.com/faq/general",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "CA00217Y1043",
+      "figi": "BBG001S5XWC5",
+      "label": "ATS",
+      "category": "adjacent_automation",
+      "url": "https://atsautomation.com/businesses/",
+      "locator": "Businesses",
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "CA67000B1040",
+      "figi": "BBG001S6MRJ9",
+      "label": "NOVT",
+      "category": "components",
+      "url": "https://novanta.com/capabilities/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "CH0012100191",
+      "figi": "BBG001S9RMP2",
+      "label": "TECN",
+      "category": "adjacent_automation",
+      "url": "https://www.tecan.com/automation-solutions",
+      "locator": "Automation Solutions",
+      "funds": [
+        "BOTZ",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "CH0012221716",
+      "figi": "BBG001SCX147",
+      "label": "ABBN",
+      "category": "adjacent_automation",
+      "url": "https://www.abb.com/gb/en/areas/robotics/products/equipment/vision-systems/integrated-vision",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "CH0100837282",
+      "figi": "BBG001S68S03",
+      "label": "KARDEX HOLDING AG",
+      "category": "adjacent_automation",
+      "url": "https://www.kardex.com/en-us/applications/storage-retrieval",
+      "locator": "Storage and retrieval",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "CNE000000T18",
+      "figi": "BBG001SB8LX1",
+      "label": "600111",
+      "category": "other",
+      "url": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-18/600111_20260418_EVT0.pdf#page=8",
+      "locator": "2025 annual report, principal business",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "CNE000001JQ1",
+      "figi": "BBG001SJPZK8",
+      "label": "HAN'S LASER TECHNOLOGY INDUSTRY GROUP CO LTD.",
+      "category": "adjacent_automation",
+      "url": "https://www.hanslaser.com/public/uploads/files/20230808/6ecd08f1c16237d076bb676551dba455.pdf#page=3",
+      "locator": "Industrial laser product catalogue",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "CNE000001M22",
+      "figi": "BBG001SK7WT3",
+      "label": "002050",
+      "category": "components",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401430.pdf#page=13",
+      "locator": "2025 annual report, business overview",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "CNE100000S90",
+      "figi": "BBG001T8R865",
+      "label": "300100",
+      "category": "components",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498971.PDF#page=15",
+      "locator": "2026 interim report, principal businesses and products",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "CNE100000TF4",
+      "figi": "BBG001T95ZW8",
+      "label": "002472",
+      "category": "components",
+      "url": "https://fundrive.gearsnet.com/EN/",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "CNE100000V46",
+      "figi": "BBG001T8LB28",
+      "label": "300124",
+      "category": "components",
+      "url": "https://www.inovance.eu/fr/india/products/servo-drives-motors",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "CNE1000019R4",
+      "figi": "BBG001V371X0",
+      "label": "601100",
+      "category": "components",
+      "url": "https://www.henglihydraulics.com/en/col630/106510",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "CNE100001X35",
+      "figi": "BBG001TXYMH9",
+      "label": "002747",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225458517.PDF#page=8",
+      "locator": "Issuer filing 2026-051, Estun Codroid product overview",
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "CNE1000023J3",
+      "figi": "BBG006DG2HY9",
+      "label": "601689",
+      "category": "components",
+      "url": "https://www.tuopu.com/en/about/aboutus/?language=en",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "CNE100003M02",
+      "figi": "BBG00H5KNX04",
+      "label": "603662",
+      "category": "components",
+      "url": "https://www.kelichina.com/news/keli_news/2757.html",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "CNE100003SM6",
+      "figi": "BBG006GVGTN4",
+      "label": "002979",
+      "category": "components",
+      "url": "https://www.leadshine.com/newsEvent/details/corporate-profile.html",
+      "locator": "Corporate Profile",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "CNE1000043F9",
+      "figi": "BBG00PXCZSX5",
+      "label": "688017",
+      "category": "components",
+      "url": "https://www.leaderdrive.com/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "CNE100006CQ4",
+      "figi": "BBG00J7PGM81",
+      "label": "9880",
+      "category": "humanoids",
+      "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "CNE100006QF7",
+      "figi": "BBG01R8FYKV1",
+      "label": "2432",
+      "category": "humanoids",
+      "url": "https://www.dobot-robots.com/about/about-dobot?lang=en",
+      "locator": null,
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "CNE1000070L0",
+      "figi": "BBG01VVF5541",
+      "label": "2590",
+      "category": "adjacent_automation",
+      "url": "https://ir.geekplus.com/hubfs/Annual%20Results%20Announcement%20for%20the%20Year%20Ended%20Dec%2031%2C%202025.pdf?hsLang=en#page=5",
+      "locator": "2025 annual results, business review",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "CNE100007WT4",
+      "figi": "BBG016XZ8379",
+      "label": "688836",
+      "category": "humanoids",
+      "url": "https://www.unitree.com/g1/",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "DE0005565204",
+      "figi": "BBG001S6VK86",
+      "label": "DUERR AG",
+      "category": "adjacent_automation",
+      "url": "https://www.durr-group.com/en/media/news/news-detail/view/open-house-duerr-presents-cutting-edge-technologies-for-painting-technology-to-customers-124751",
+      "locator": "Painting technology open house",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "DE0006231004",
+      "figi": "BBG001S72847",
+      "label": "IFX",
+      "category": "compute",
+      "url": "https://www.infineon.com/applications/industrial/robotics/humanoid-robots",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "DE0006335003",
+      "figi": "BBG001SB0LZ7",
+      "label": "KRONES AG",
+      "category": "adjacent_automation",
+      "url": "https://www.krones.com/en/company/press/press-releases/first-ever-use-of-robotics-for-container-distribution/",
+      "locator": "Container distribution case",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "DE0006602006",
+      "figi": "BBG001SB9X73",
+      "label": "GEA GROUP AG",
+      "category": "adjacent_automation",
+      "url": "https://www.gea.com/en/products/milking-farming-barn/milking-solutions/automatic-milking/",
+      "locator": "Automatic Milking Systems",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "DE0007236101",
+      "figi": "BBG001S69GV4",
+      "label": "SIEMENS AG",
+      "category": "adjacent_automation",
+      "url": "https://www.siemens.com/en-us/industries/industrial-machinery/robot-control-solutions/",
+      "locator": "Robot control solutions",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "DE000A2NB601",
+      "figi": "BBG001S89NJ9",
+      "label": "JENOPTIK AG",
+      "category": "components",
+      "url": "https://www.jenoptik.com/products/optical-systems/optical-precision-components/optical-components",
+      "locator": "High-Precision Optical Components",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "DE000KGX8881",
+      "figi": "BBG001SJHX59",
+      "label": "KION GROUP AG",
+      "category": "adjacent_automation",
+      "url": "https://www.kiongroup.com/en/Newsroom/Stories/Automation/The-KION-Group-modernizes-logistics-thanks-to-AMR-technology.html",
+      "locator": "Dematic material handling case",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "DE000SHA0100",
+      "figi": "BBG00B8G2KV0",
+      "label": "SHA",
+      "category": "components",
+      "url": "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "FI4000074984",
+      "figi": "BBG005PTLS75",
+      "label": "VALMET CORP",
+      "category": "adjacent_automation",
+      "url": "https://www.valmet.com/automation/control-systems/dna/",
+      "locator": "Valmet DNA Distributed Control System",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "FI4000571054",
+      "figi": "BBG01MC17LH2",
+      "label": "KALMAR OYJ",
+      "category": "adjacent_automation",
+      "url": "https://www.kalmarglobal.com/automation/",
+      "locator": "Automation solutions",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "FR0000121972",
+      "figi": "BBG001S67MN2",
+      "label": "SCHNEIDER ELECTRIC SE",
+      "category": "adjacent_automation",
+      "url": "https://www.se.com/ww/en/work/campaign/robotics/",
+      "locator": "Industrial robotic automation",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "FR0014003TT8",
+      "figi": "BBG001S62RL8",
+      "label": "DASSAULT SYSTEMES",
+      "category": "adjacent_automation",
+      "url": "https://www.3ds.com/products/delmia/",
+      "locator": "DELMIA Global Operations",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "GB0007323586",
+      "figi": "BBG001S634S1",
+      "label": "RENISHAW PLC",
+      "category": "components",
+      "url": "https://www.renishaw.com/en/position-encoders--6331",
+      "locator": "Position encoders",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "GB00BFMBMT84",
+      "figi": "BBG00JPGYWV3",
+      "label": "ST",
+      "category": "components",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477294/000147729426000007/st-20251231.htm",
+      "locator": "2025 Form 10-K, Item 1, Industrials",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "GB00BS3DYQ52",
+      "figi": "BBG0131553R8",
+      "label": "RASPBERRY PI HOLDINGS PLC",
+      "category": "compute",
+      "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+      "locator": "Compute Module hardware",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "IE000IVNQZ81",
+      "figi": "BBG01Q08MMX4",
+      "label": "TEL",
+      "category": "components",
+      "url": "https://www.te.com/en/industries/industrial-machinery/applications/robotics.html",
+      "locator": "Robotics for Factory Automation",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "JE00BTDN8H13",
+      "figi": "BBG01R914M77",
+      "label": "APTV",
+      "category": "compute",
+      "url": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000075/aptv-20260930.htm",
+      "locator": "Q3 2026 Form 10-Q, business segments",
+      "funds": [
+        "KOID",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3162600005",
+      "figi": "BBG001S6FJ87",
+      "label": "6273",
+      "category": "components",
+      "url": "https://www.smcworld.com/",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "JP3164720009",
+      "figi": "BBG001SKDHC7",
+      "label": "6723",
+      "category": "compute",
+      "url": "https://www.renesas.com/en/applications/industrial/robotics",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3197700002",
+      "figi": "BBG001S6S3Z8",
+      "label": "OPTEX GROUP COMPANY LTD",
+      "category": "components",
+      "url": "https://www.optexgroup.co.jp/en/corpprof/",
+      "locator": "Factory Automation segment",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "JP3197800000",
+      "figi": "BBG001S6BFD3",
+      "label": "6645",
+      "category": "adjacent_automation",
+      "url": "https://www.ia.omron.com/products/category/robotics/industrial-robots/index.html",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3236200006",
+      "figi": "BBG001S6JLS6",
+      "label": "6861",
+      "category": "components",
+      "url": "https://www.keyence.com/products/vision/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3436100006",
+      "figi": "BBG001S82FT2",
+      "label": "SOFTBANK GROUP CORP.",
+      "category": "humanoids",
+      "url": "https://www.softbankrobotics.com/brand-strategy/",
+      "locator": "Pepper product and registered intellectual property",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3497400006",
+      "figi": "BBG001S6FL73",
+      "label": "6383",
+      "category": "adjacent_automation",
+      "url": "https://www.daifuku.com/",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3539250005",
+      "figi": "BBG001S6J6T8",
+      "label": "6481",
+      "category": "components",
+      "url": "https://www.thk.com/us/en/products/lm_guide/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "JP3651210001",
+      "figi": "BBG001SKCK95",
+      "label": "6268",
+      "category": "components",
+      "url": "https://precision.nabtesco.com/en/products/introduction/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "JP3734800000",
+      "figi": "BBG001S6LFT5",
+      "label": "6594",
+      "category": "components",
+      "url": "https://www.nidec.com/en/technology/physical-ai/",
+      "locator": "Nidec's capabilities for humanoids",
+      "funds": [
+        "KOID",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3765150002",
+      "figi": "BBG001S6RPL5",
+      "label": "6324",
+      "category": "components",
+      "url": "https://www.hds.co.jp/english/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "JP3795300007",
+      "figi": "BBG001SS0C80",
+      "label": "6258",
+      "category": "adjacent_automation",
+      "url": "https://www.hirata.co.jp/en/corporate/summary",
+      "locator": "Company Profile",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "JP3802400006",
+      "figi": "BBG001S6FRG0",
+      "label": "6954",
+      "category": "adjacent_automation",
+      "url": "https://www.fanucamerica.com/products/robot",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3809200003",
+      "figi": "BBG001S6DNX2",
+      "label": "6134",
+      "category": "adjacent_automation",
+      "url": "https://www.fuji.co.jp/en/company/about.html",
+      "locator": "Fuji in 3 Minutes, Robotic Solutions Division",
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "JP3902400005",
+      "figi": "BBG001S6B4W7",
+      "label": "MITSUBISHI ELECTRIC CORP.",
+      "category": "adjacent_automation",
+      "url": "https://www.mitsubishielectric.com/fa/products/rbt/robot/",
+      "locator": "Industrial Robots MELFA",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3932000007",
+      "figi": "BBG001S6FMP1",
+      "label": "6506",
+      "category": "humanoids",
+      "url": "https://www.yaskawa-global.com/wp-content/uploads/2026/04/20260410_haifu_en.pdf#page=15",
+      "locator": "FY2025 results, acquisition of Tokyo Robotics",
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "JP3955000009",
+      "figi": "BBG001S6FQT8",
+      "label": "YOKOGAWA ELECTRIC CORPORATION",
+      "category": "adjacent_automation",
+      "url": "https://www.yokogawa.com/solutions/products-and-services/control/control-and-safety-system/distributed-control-systems-dcs/",
+      "locator": "Distributed control systems",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "KR7000150003",
+      "figi": "BBG001S6JX91",
+      "label": "000150",
+      "category": "adjacent_automation",
+      "url": "https://www.doosan.com/en/intro/business-highlights",
+      "locator": "Business Highlights, Doosan Robotics",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "KR7108490004",
+      "figi": "BBG00JR8F3P1",
+      "label": "108490",
+      "category": "humanoids",
+      "url": "https://robotis.com/en/product/ecosystem-aiworker.php",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "KR7277810008",
+      "figi": "BBG00CGP9WD6",
+      "label": "277810",
+      "category": "humanoids",
+      "url": "https://rainbowrobotics.com/en_pr/250320",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "KR7388720005",
+      "figi": "BBG011WLG6M9",
+      "label": "388720",
+      "category": "humanoids",
+      "url": "https://www.yuilrobotics.com/solutions/robot/humanoid/ymh-series",
+      "locator": "Y-MH Series product page",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "KR7454910001",
+      "figi": "BBG00CX1V036",
+      "label": "454910",
+      "category": "adjacent_automation",
+      "url": "https://www.doosanrobotics.com/en/about/promotion/blog/collaborative-robot-applications-by-industry",
+      "locator": null,
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "KYG014081064",
+      "figi": "BBG001TB8G25",
+      "label": "AIRTAC INTERNATIONAL GROUP",
+      "category": "components",
+      "url": "https://us-en.airtac.com/about.aspx?c_kind=1",
+      "locator": "About AirTAC",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "KYG037AX1015",
+      "figi": "BBG001V1SN18",
+      "label": "AMBARELLA INC",
+      "category": "compute",
+      "url": "https://www.ambarella.com/wp-content/uploads/2025-12-16_Ambarella-Fact-Sheet-Redesign_V7.3.pdf#page=1",
+      "locator": "Corporate fact sheet",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "KYG4602S1057",
+      "figi": "BBG01Q9Y1CB7",
+      "label": "9660",
+      "category": "compute",
+      "url": "https://www.horizon.auto/en/solutions/horizon-journey?tp=2",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "KYG9830T1067",
+      "figi": "BBG00KVR9RT1",
+      "label": "1810",
+      "category": "humanoids",
+      "url": "https://new.c.mi.com/global/post/103648",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "NL0000226223",
+      "figi": "BBG001S69DK3",
+      "label": "STMMI",
+      "category": "compute",
+      "url": "https://www.st.com/en/applications/robotics.html",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "NL0009538784",
+      "figi": "BBG001SF62F6",
+      "label": "NXPI",
+      "category": "compute",
+      "url": "https://www.nxp.com/company/about-nxp/newsroom/NW-NXP-DELIVERS-NEW-INNOVATIONS-AI-NVIDIA",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "NL0013056914",
+      "figi": "BBG00LWZDZ26",
+      "label": "ELASTIC",
+      "category": "other",
+      "url": "https://www.elastic.co/docs/products/elasticsearch",
+      "locator": "Elasticsearch",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "SE0015961909",
+      "figi": "BBG001S6L3H5",
+      "label": "HEXAB",
+      "category": "humanoids",
+      "url": "https://robotics.hexagon.com/hexagon-launches-aeon-a-humanoid-built-for-industry/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "TW0002049004",
+      "figi": "BBG001STLCP6",
+      "label": "2049",
+      "category": "components",
+      "url": "https://hiwin.com/about/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "TW0002308004",
+      "figi": "BBG001S6KD57",
+      "label": "DELTA ELECTRONICS INC.",
+      "category": "adjacent_automation",
+      "url": "https://www.deltaww.com/en-US/products/industrial-automation",
+      "locator": "Industrial Automation product portfolio",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "TW0002317005",
+      "figi": "BBG001S7BW08",
+      "label": "HON HAI PRECISION INDUSTRY CO LTD.",
+      "category": "humanoids",
+      "url": "https://www.honhai.com/en-us/press-center/press-releases/latest-news/1975-0",
+      "locator": "NVIDIA GTC exhibit: industrial humanoid robot",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "TW0002395001",
+      "figi": "BBG001SDL709",
+      "label": "ADVANTECH CO LTD.",
+      "category": "compute",
+      "url": "https://www.advantech.com/en-us/resources/news/advantech-launches-mic-760-compact-fanless-edge-controller-for-mobile-manipulator-robots",
+      "locator": "MIC-760 launch",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "TW0002464005",
+      "figi": "BBG001SJK4S4",
+      "label": "2464",
+      "category": "humanoids",
+      "url": "https://www.mirle.com.tw/en/news-detail/670/",
+      "locator": "SEMICON Taiwan 2026 announcement",
+      "funds": [
+        "BOTZ",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "TW0003443008",
+      "figi": "BBG001SGWL36",
+      "label": "GLOBAL UNICHIP CORP.",
+      "category": "compute",
+      "url": "https://www.guc-asic.com/en/about/us",
+      "locator": "About GUC",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "US0079031078",
+      "figi": "BBG001S5NN36",
+      "label": "ADVANCED MICRO DEVICES",
+      "category": "compute",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1271/amd-introduces-ryzen-ai-embedded-processor-portfolio-powering-ai-driven-immersive-experiences-in-automotive-industrial-and-physical-ai",
+      "locator": "Ryzen AI Embedded launch",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US0193301092",
+      "figi": "BBG001S5RST3",
+      "label": "ALNT",
+      "category": "components",
+      "url": "https://allient.com/press-releases/allient-inc-launches-pyxmos-servo-drive-flexible-high-speed-motion-control-for-oem-innovation/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "US02079K3059",
+      "figi": "BBG009S39JY5",
+      "label": "GOOGL",
+      "category": "adjacent_automation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "locator": "2025 Form 10-K, Item 1 and Other Bets",
+      "funds": [
+        "BOTZ",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US0320951017",
+      "figi": "BBG001S5NSK6",
+      "label": "APH",
+      "category": "components",
+      "url": "https://www.amphenol-cs.com/applications/industrial-automation.html",
+      "locator": "Industrial Automation applications",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US0326541051",
+      "figi": "BBG001S5ND38",
+      "label": "ADI",
+      "category": "compute",
+      "url": "https://www.analog.com/en/solutions/industrial-automation/industrial-robotics/humanoid-robotics.html",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US0517741072",
+      "figi": "BBG00Z92Y6Y0",
+      "label": "AUR",
+      "category": "adjacent_automation",
+      "url": "https://aurora.tech/newsroom/your-questions-about-our-latest-driverless-launch-answered",
+      "locator": null,
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "US0527691069",
+      "figi": "BBG001S5SCD4",
+      "label": "AUTODESK INC",
+      "category": "adjacent_automation",
+      "url": "https://www.autodesk.com/products/powermill/overview/",
+      "locator": "PowerMill features",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US0567521085",
+      "figi": "BBG001SNBKD5",
+      "label": "BIDU",
+      "category": "adjacent_automation",
+      "url": "https://ir.baidu.com/news-releases/news-release-details/baidu-announces-third-quarter-2026-results",
+      "locator": "Third Quarter 2026 Results, Robotaxi",
+      "funds": [
+        "BOTZ",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US08975B1098",
+      "figi": "BBG00Z4HKRY1",
+      "label": "BIGBEAR.AI HOLDINGS",
+      "category": "adjacent_automation",
+      "url": "https://ir.bigbear.ai/sec-filings/all-sec-filings/content/0001836981-26-000018/0001836981-26-000018.pdf#page=100",
+      "locator": "Form 10-K: Autonomous Systems Solutions",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US1273871087",
+      "figi": "BBG001S65YK1",
+      "label": "CADENCE DESIGN SYSTEMS INC.",
+      "category": "compute",
+      "url": "https://www.cadence.com/en_US/home/resources/factsheets/cadence-design-systems-inc-fs.html",
+      "locator": "Intelligent System Design",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US1924221039",
+      "figi": "BBG001S5TC16",
+      "label": "CGNX",
+      "category": "components",
+      "url": "https://www.cognex.com/en/products/machine-vision-solutions",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US2441991054",
+      "figi": "BBG001S5QFF7",
+      "label": "DE",
+      "category": "adjacent_automation",
+      "url": "https://www.deere.com/en-us/products-solutions/tractors/autonomous-tractor/",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US2910111044",
+      "figi": "BBG001S5QVT7",
+      "label": "EMERSON ELECTRIC CO",
+      "category": "adjacent_automation",
+      "url": "https://www.emerson.com/en/automation-systems/deltav",
+      "locator": "DeltaV Automation Platform",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US36262G1013",
+      "figi": "BBG00YDGX9Z1",
+      "label": "GXO LOGISTICS INC.",
+      "category": "adjacent_automation",
+      "url": "https://gxo.com/logistics-technology/robotics-in-logistics/",
+      "locator": "Intelligent robotics",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US44980X1090",
+      "figi": "BBG001SG95B8",
+      "label": "IPG PHOTONICS CORP",
+      "category": "adjacent_automation",
+      "url": "https://www.ipgphotonics.com/products/robotic-automation",
+      "locator": "Robotic Automation",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "US4523271090",
+      "figi": "BBG001SF4NY1",
+      "label": "ILLUMINA INC",
+      "category": "adjacent_automation",
+      "url": "https://assets-web.prd-web.illumina.com/techniques/sequencing/ngs-library-prep/automation.html",
+      "locator": "Automated NGS workflows",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US4581401001",
+      "figi": "BBG001S5SF65",
+      "label": "INTEL CORPORATION",
+      "category": "compute",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+      "locator": "Item 1: Business",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US46120E6023",
+      "figi": "BBG001S7XR78",
+      "label": "ISRG",
+      "category": "adjacent_automation",
+      "url": "https://www.intuitive.com/en-us/products-and-services/da-vinci",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US4663131039",
+      "figi": "BBG001S7RB70",
+      "label": "JBL",
+      "category": "adjacent_automation",
+      "url": "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx",
+      "locator": "Jabil and Apptronik announcement",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US4778391049",
+      "figi": "BBG001SQLKR2",
+      "label": "JBT MAREL CORP.",
+      "category": "adjacent_automation",
+      "url": "https://jbtmarel.com/en/prepared-foods/further-processing-systems-for-prepared-foods/",
+      "locator": "Prepared-food processing systems",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "US4824801009",
+      "figi": "BBG001S5SLM4",
+      "label": "KLA",
+      "category": "adjacent_automation",
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920125000024/klac-20250630.htm",
+      "locator": "Item 1: Semiconductor Process Control",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US5533681012",
+      "figi": "BBG00TJGL0T5",
+      "label": "MP",
+      "category": "other",
+      "url": "https://mpmaterials.com/",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US5738741041",
+      "figi": "BBG00ZXBJ162",
+      "label": "MARVELL TECHNOLOGY",
+      "category": "compute",
+      "url": "https://www.marvell.com/products/portfolio.html",
+      "locator": "Semiconductor portfolio",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US5950171042",
+      "figi": "BBG001S787B5",
+      "label": "MICROCHIP TECHNOLOGY INCORPORATED",
+      "category": "compute",
+      "url": "https://www.microchip.com/en-us/solutions/industrial/robotics",
+      "locator": "Industrial robotics solutions",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "US60741F1049",
+      "figi": "BBG019X46ZY3",
+      "label": "MOBILEYE GLOBAL INC CLASS A",
+      "category": "adjacent_automation",
+      "url": "https://www.mobileye.com/products/drive/",
+      "locator": "Mobileye Drive",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US6098391054",
+      "figi": "BBG001SDRGP6",
+      "label": "MPWR",
+      "category": "compute",
+      "url": "https://www.monolithicpower.com/media/investor-relations/events/MPS_Investor_Overview_-_Q2_2025.pdf#page=29",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US6153942023",
+      "figi": "BBG001S5T922",
+      "label": "MOG/A",
+      "category": "components",
+      "url": "https://www.moog.com/markets/industrial-automation/robotics.html",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": "US6556631025",
+      "figi": "BBG001S5TKK7",
+      "label": "NORDSON CORP",
+      "category": "adjacent_automation",
+      "url": "https://www.nordson.com/en/products/industries/automated-dispensing-systems",
+      "locator": "Automated Dispensing Systems",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "US67066G1040",
+      "figi": "BBG001S5TZJ6",
+      "label": "NVDA",
+      "category": "compute",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US68213N1090",
+      "figi": "BBG001SF6Z45",
+      "label": "OMCL",
+      "category": "adjacent_automation",
+      "url": "https://www.omnicell.com/central-pharmacy/",
+      "locator": "Central Pharmacy Dispensing",
+      "funds": [
+        "BOTZ",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US68236H2040",
+      "figi": "BBG009HYYCF7",
+      "label": "ONDAS INC.",
+      "category": "adjacent_automation",
+      "url": "https://www.ondas.com/ondas-autonomous-systems",
+      "locator": "Ondas Autonomous Systems",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "US68989M2026",
+      "figi": "BBG00XRTSTS0",
+      "label": "OUST",
+      "category": "components",
+      "url": "https://investors.ouster.com/news-releases/news-release-details/ouster-and-fieldai-collaborate-scale-autonomous-perception",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "US69370C1009",
+      "figi": "BBG001S6DNK6",
+      "label": "PTC INC",
+      "category": "other",
+      "url": "https://www.ptc.com/en/news/2026/ptc-completes-divestiture-of-kepware-and-thingworx-businesses",
+      "locator": "Divestiture and remaining portfolio",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US7437131094",
+      "figi": "BBG001SRZTG8",
+      "label": "PROTO LABS",
+      "category": "adjacent_automation",
+      "url": "https://www.protolabs.com/media/1021279/us_designing_for_cnc_automation.pdf#page=3",
+      "locator": "Designing for CNC Automation",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US7475251036",
+      "figi": "BBG001S6VS70",
+      "label": "QUALCOMM INC.",
+      "category": "compute",
+      "url": "https://www.qualcomm.com/news/releases/2026/01/qualcomm-introduces-a-full-suite-of-robotics-technologies-power",
+      "locator": "Robotics technology launch",
+      "funds": [
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US75524B1044",
+      "figi": "BBG001SNYTV1",
+      "label": "RBC",
+      "category": "components",
+      "url": "https://www.rbcbearings.com/Products",
+      "locator": "Precision Bearings product catalogue",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US7587501039",
+      "figi": "BBG001S5VL68",
+      "label": "RRX",
+      "category": "components",
+      "url": "https://investors.regalrexnord.com/investors/ir-news/press-release-details/2026/REGAL-REXNORD-REPORTS-SECOND-QUARTER-2026-FINANCIAL-RESULTS/default.aspx",
+      "locator": "About Regal Rexnord",
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US7739031091",
+      "figi": "BBG001S5VRF5",
+      "label": "ROK",
+      "category": "adjacent_automation",
+      "url": "https://www.rockwellautomation.com/content/dam/rockwell-automation/documents/pdf/company/about-us/ir/2026/fy26-form-10k.pdf#page=5",
+      "locator": "FY2026 Form 10-K, Item 1",
+      "funds": [
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US81758H1068",
+      "figi": "BBG0123N71Z2",
+      "label": "SERV",
+      "category": "adjacent_automation",
+      "url": "https://investors.serverobotics.com/news-releases/news-release-details/serve-robotics-opens-its-robot-delivery-network-anyone-build",
+      "locator": "Robot delivery network announcement",
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": "US81762P1021",
+      "figi": "BBG001T4JFC0",
+      "label": "SERVICENOW",
+      "category": "other",
+      "url": "https://www.servicenow.com/platform/workflow-automation.html",
+      "locator": "Workflow Automation",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US8334451098",
+      "figi": "BBG007DHGNK2",
+      "label": "SNOWFLAKE",
+      "category": "other",
+      "url": "https://www.snowflake.com/en/product/platform/",
+      "locator": "Snowflake platform overview",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US87151X1019",
+      "figi": "BBG00Z72HCX9",
+      "label": "SYM",
+      "category": "adjacent_automation",
+      "url": "https://ir.symbotic.com/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US8793601050",
+      "figi": "BBG001SDK336",
+      "label": "TDY",
+      "category": "components",
+      "url": "https://www.teledyne.com/en-us/digital-imaging",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US8807701029",
+      "figi": "BBG001S5WMZ3",
+      "label": "TER",
+      "category": "adjacent_automation",
+      "url": "https://www.teradyne.com/robotics/",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US88160R1014",
+      "figi": "BBG001SQKGD7",
+      "label": "TSLA",
+      "category": "humanoids",
+      "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf#page=19",
+      "locator": null,
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US8825081040",
+      "figi": "BBG001S5WYZ7",
+      "label": "TXN",
+      "category": "compute",
+      "url": "https://www.ti.com/en-us/applications/industrial/robotics/humanoid-robot",
+      "locator": null,
+      "funds": [
+        "KOID"
+      ]
+    },
+    {
+      "isin": "US88554D2053",
+      "figi": "BBG001S7FHX1",
+      "label": "3D SYSTEMS CORP",
+      "category": "adjacent_automation",
+      "url": "https://www.3dsystems.com/additive-manufacturing",
+      "locator": "Additive manufacturing",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US90364P1057",
+      "figi": "BBG00GKS1G12",
+      "label": "UIPATH INC CLASS A",
+      "category": "other",
+      "url": "https://www.uipath.com/platform/agentic-automation/rpa",
+      "locator": "Enterprise RPA",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": "US98422D1054",
+      "figi": "BBG00WKJG3N6",
+      "label": "XPEV",
+      "category": "humanoids",
+      "url": "https://www.xpeng.com/pressroom/news/01a080371029a057bc8e8a02a2c6012b",
+      "locator": null,
+      "funds": [
+        "BOTZ",
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5N8V8",
+      "label": "Apple Inc.",
+      "category": "other",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "locator": "Form 10-K, Item 1, products and services",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5NCQ5",
+      "label": "Adobe Incorporated",
+      "category": "other",
+      "url": "https://www.adobe.com/about-adobe.html",
+      "locator": "Adobe products and company",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5PQL7",
+      "label": "Amazon.com, Inc.",
+      "category": "adjacent_automation",
+      "url": "https://www.aboutamazon.com/news/operations/how-amazon-deploys-robots-in-its-operations-facilities",
+      "locator": "Amazon Robotics and warehouse deployment",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5S399",
+      "label": "International Business Machines Corporation",
+      "category": "other",
+      "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=overview-watsonx",
+      "locator": "watsonx overview",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5S6N6",
+      "label": "COHERENT CORP",
+      "category": "components",
+      "url": "https://www.coherent.com/lasers/machine-vision",
+      "locator": "Machine Vision Lasers",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5SHQ9",
+      "label": "Johnson & Johnson",
+      "category": "adjacent_automation",
+      "url": "https://www.jnj.com/innovation/inside-ottava-robotic-surgical-system-development",
+      "locator": "OTTAVA robotic surgical system development",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5STN6",
+      "label": "Cognizant Technology Solutions Corporation",
+      "category": "other",
+      "url": "https://www.cognizant.com/us/en/about-cognizant",
+      "locator": "Company overview",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5SW40",
+      "label": "Lam Research Corporation",
+      "category": "compute",
+      "url": "https://investor.lamresearch.com/content/dam/investor/image/LRCX%20%28Lam%20Research%20Corporation%29%20%20%2810-K%29%202026-08-07.pdf_.pdf",
+      "locator": "Form 10-K, Item 1, semiconductor wafer fabrication equipment",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5SY91",
+      "label": "Magna International Inc.",
+      "category": "components",
+      "url": "https://www.magna.com/docs/default-source/investor-event-documents/2026/20261108-magna-investor-day---supporting-material.pdf#page=74",
+      "locator": "Smart Automation and automotive product portfolio",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5SZP0",
+      "label": "TRIMBLE INC",
+      "category": "adjacent_automation",
+      "url": "https://www.trimble.com/en/solutions/technologies/machine-control",
+      "locator": "Machine control",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5T2S9",
+      "label": "Medtronic Plc",
+      "category": "adjacent_automation",
+      "url": "https://www.medtronic.com/en-us/healthcare-professionals/specialties/surgical-robotics/hugo-robotic-assisted-surgery.html",
+      "locator": "Hugo robotic-assisted surgery",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5TD05",
+      "label": "Microsoft Corporation",
+      "category": "other",
+      "url": "https://www.microsoft.com/investor/reports/ar25/",
+      "locator": "Business segments, cloud and productivity",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5TP26",
+      "label": "Northrop Grumman Corporation",
+      "category": "adjacent_automation",
+      "url": "https://www.northropgrumman.com/who-we-are/the-facts/autonomy",
+      "locator": "Autonomy applications",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5VTR8",
+      "label": "Synopsys, Inc.",
+      "category": "compute",
+      "url": "https://www.synopsys.com/silicon-design.html",
+      "locator": "Electronic Design Automation",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5WWW4",
+      "label": "Taiwan Semiconductor Manufacturing Company Limited (ADR)",
+      "category": "compute",
+      "url": "https://www.tsmc.com/english/aboutTSMC",
+      "locator": "About TSMC, foundry business",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S60LK4",
+      "label": "Kawasaki Heavy Industries, Ltd.",
+      "category": "humanoids",
+      "url": "https://global.kawasaki.com/en/corp/ir/library/pdf/qa_260212-1e.pdf#page=41",
+      "locator": "Robotics project topics, humanoids",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S629P4",
+      "label": "Sony Group Corp.",
+      "category": "adjacent_automation",
+      "url": "https://www.sony.com/en/SonyInfo/design/gallery/aibo/",
+      "locator": "aibo entertainment robot",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S69SH4",
+      "label": "Valeo S.A.",
+      "category": "components",
+      "url": "https://www.valeo.com/en/assistance-systems/",
+      "locator": "Advanced driving assistance systems",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S6BG50",
+      "label": "DENSO Corporation",
+      "category": "adjacent_automation",
+      "url": "https://www.densorobotics.com/about/",
+      "locator": "Industrial Robotics Company",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S6FNB4",
+      "label": "DAIHEN CORP",
+      "category": "adjacent_automation",
+      "url": "https://www.daihen.co.jp/en/products/robot/",
+      "locator": "Industrial Robot",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S6HC62",
+      "label": "Cisco Systems, Inc.",
+      "category": "compute",
+      "url": "https://www.cisco.com/site/us/en/products/networking/index.html",
+      "locator": "Enterprise networking products",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S6JKB6",
+      "label": "Hyundai Motor Company",
+      "category": "humanoids",
+      "url": "https://www.hyundai.com/worldwide/en/brand-journal/mobility-solution/ces-2026-robotics-mediaday",
+      "locator": "Hyundai Motor Group and Boston Dynamics, Atlas",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S6K037",
+      "label": "Samsung Electronics Co., Ltd.",
+      "category": "compute",
+      "url": "https://semiconductor.samsung.com/dram/hbm/",
+      "locator": "HBM products",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S6P675",
+      "label": "Micron Technology, Inc.",
+      "category": "compute",
+      "url": "https://www.micron.com/products/memory/hbm/hbm4",
+      "locator": "HBM4 products",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S6SX73",
+      "label": "ZEBRA TECHNOLOGIES CORPORATION",
+      "category": "components",
+      "url": "https://www.zebra.com/gb/en/products/industrial-machine-vision-fixed-scanners/machine-vision-solutions.html",
+      "locator": "Machine Vision Solutions",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S7FJW8",
+      "label": "EXA",
+      "category": "adjacent_automation",
+      "url": "https://www.exail.com/about-us",
+      "locator": "About Exail",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S7R298",
+      "label": "ELEKTA AB",
+      "category": "adjacent_automation",
+      "url": "https://www.elekta.com/products/radiation-therapy/unity/evolution/",
+      "locator": "Elekta Unity: integrated imaging and automated radiation delivery",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S7YHX0",
+      "label": "Akamai Technologies, Inc.",
+      "category": "other",
+      "url": "https://www.akamai.com/company",
+      "locator": "Company cloud and security services",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S890P2",
+      "label": "Ocado Group Plc",
+      "category": "adjacent_automation",
+      "url": "https://www.ocadogroup.com/about-us/our-technology",
+      "locator": "Ocado technology and robotics",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S8C4T6",
+      "label": "Tencent Holdings Limited",
+      "category": "other",
+      "url": "https://static.www.tencent.com/uploads/2026/04/09/62d786fcf3d3c8cb7e54791ee95439ac.pdf#page=9",
+      "locator": "2025 annual report, business segments",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S8FR03",
+      "label": "Stryker Corporation",
+      "category": "adjacent_automation",
+      "url": "https://www.stryker.com/us/en/about/news/2026/stryker-expands-mako-robotics-portfolio.html",
+      "locator": "Mako robotic surgery portfolio",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S90F76",
+      "label": "SK Hynix Inc.",
+      "category": "compute",
+      "url": "https://product.skhynix.com/products/dram/hbm/hbm4.go",
+      "locator": "HBM4 products",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S93CK5",
+      "label": "Pegasystems Inc.",
+      "category": "other",
+      "url": "https://www.pega.com/products/platform/workflow-automation",
+      "locator": "Workflow automation",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S9CXM7",
+      "label": "CELESTICA INC.",
+      "category": "compute",
+      "url": "https://www.celestica.com/our-expertise/platform-solutions/overview",
+      "locator": "Platform Solutions",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S9RK49",
+      "label": "NICE Ltd. (ADR)",
+      "category": "other",
+      "url": "https://www.nice.com/products/cxone",
+      "locator": "CXone",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SDGVB0",
+      "label": "Kakao Corp.",
+      "category": "other",
+      "url": "https://www.kakaocorp.com/page/?lang=ENG",
+      "locator": "Corporate services and businesses",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SDLP09",
+      "label": "Salesforce, Inc.",
+      "category": "other",
+      "url": "https://www.salesforce.com/products/what-is-salesforce/?bc=DB",
+      "locator": "Salesforce products and CRM",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SHP0T0",
+      "label": "QinetiQ Group Plc",
+      "category": "adjacent_automation",
+      "url": "https://www.qinetiq.com/en-gb/what-we-do/research-and-development/autonomous-systems/robotics/robotic-products",
+      "locator": "Robotic Products",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SKP843",
+      "label": "058610",
+      "category": "components",
+      "url": "https://www.spg.co.kr/",
+      "locator": "Company product lines",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SL9SX3",
+      "label": "NAVER Corporation",
+      "category": "adjacent_automation",
+      "url": "https://www.naverlabs.com/en/blogDetail?seq=34019",
+      "locator": "Multi-Robot, Multi-Service, Multi-Floor",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SLFYY2",
+      "label": "Seiko Epson Corporation",
+      "category": "adjacent_automation",
+      "url": "https://epson.com/about-robots",
+      "locator": "Epson robotics business",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SPPWP6",
+      "label": "AeroVironment, Inc.",
+      "category": "adjacent_automation",
+      "url": "https://www.avinc.com/capabilities/unmanned-systems/",
+      "locator": "Unmanned Systems",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SQCQC5",
+      "label": "Meta Platforms, Inc. (Class A)",
+      "category": "other",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "locator": "Form 10-K, Item 1, business segments",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SQPN65",
+      "label": "Space Exploration Technologies Corp. (Class A)",
+      "category": "other",
+      "url": "https://www.spacex.com/about/mission",
+      "locator": "Mission and launch systems",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001T2DFY6",
+      "label": "KOH YOUNG TECHNOLOGY INC.",
+      "category": "adjacent_automation",
+      "url": "https://geniant.kohyoung.com/",
+      "locator": "Geniant Cranial platform",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001T51KQ0",
+      "label": "Arista Networks, Inc.",
+      "category": "compute",
+      "url": "https://www.arista.com/en/company/company-overview/12-about",
+      "locator": "Data centre networking",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001T53796",
+      "label": "Palantir Technologies Inc. (Class A)",
+      "category": "other",
+      "url": "https://www.palantir.com/platforms/",
+      "locator": "AIP, Foundry, Gotham and Apollo",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001T5MZB0",
+      "label": "300024",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-26/1224567596.PDF#page=14",
+      "locator": "2025 interim report, embodied intelligence products",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001T9NWN5",
+      "label": "Palo Alto Networks, Inc.",
+      "category": "other",
+      "url": "https://www2.paloaltonetworks.com/resources/guides/security-operations-platform-overview",
+      "locator": "Security Operations Platform",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001TWHH63",
+      "label": "Appian Corporation",
+      "category": "other",
+      "url": "https://appian.com/products/platform/overview",
+      "locator": "Appian Platform",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001WMKHJ3",
+      "label": "Cloudflare, Inc. (Class A)",
+      "category": "other",
+      "url": "https://www.cloudflare.com/about/",
+      "locator": "Connectivity cloud and products",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001WNH048",
+      "label": "002896",
+      "category": "components",
+      "url": "https://en.zd-motor.com/about_more/1.html",
+      "locator": "Company Profile",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0021JDR80",
+      "label": "090360",
+      "category": "adjacent_automation",
+      "url": "https://www.robostar.com/en/company/about",
+      "locator": "Company profile",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0022FDRZ7",
+      "label": "MongoDB, Inc.",
+      "category": "other",
+      "url": "https://investors.mongodb.com/2026-annual-report-and-proxy-statement#page=98",
+      "locator": "Our Products, Atlas",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0029KJVD8",
+      "label": "BlackLine, Inc.",
+      "category": "other",
+      "url": "https://www.blackline.com/products/financial-close/",
+      "locator": "Financial close software",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG002S5ZS58",
+      "label": "STRATASYS LTD",
+      "category": "adjacent_automation",
+      "url": "https://www.stratasys.com/en/",
+      "locator": "Additive manufacturing portfolio",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG002V87T57",
+      "label": "GLOBUS MED INC",
+      "category": "adjacent_automation",
+      "url": "https://www.globusmedical.com/musculoskeletal-solutions/excelsiustechnology/",
+      "locator": "Excelsius Technology",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0032F49T2",
+      "label": "688160",
+      "category": "components",
+      "url": "https://www.kincoautomation.com/company-introduction",
+      "locator": "Company Overview",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG003NJHZW5",
+      "label": "Datadog, Inc. (Class A)",
+      "category": "other",
+      "url": "https://www.datadoghq.com/products/observability/",
+      "locator": "Observability platform",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG005YHY0R6",
+      "label": "JD.com, Inc. (ADR)",
+      "category": "adjacent_automation",
+      "url": "https://ir.jd.com/static-files/59161341-5e71-4da8-81c9-864836e00c0b#page=103",
+      "locator": "Form 20-F, Logistics and technology",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0060K92K5",
+      "label": "7779",
+      "category": "adjacent_automation",
+      "url": "https://www.cyberdyne.jp/en/products/about-hal",
+      "locator": "Wearable Cyborg HAL",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG006G2JWB1",
+      "label": "Alibaba Group Holding Limited (ADR)",
+      "category": "adjacent_automation",
+      "url": "https://home.alibabagroup.com/en-US/about-alibaba-businesses-1747836787297878016",
+      "locator": "Cainiao logistics and automation operations",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0099PW5Q0",
+      "label": "SAMSARA INC",
+      "category": "components",
+      "url": "https://www.samsara.com/uk/resources/connected-operations",
+      "locator": "Connected Operations",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG009KD84J2",
+      "label": "PRCT",
+      "category": "adjacent_automation",
+      "url": "https://ir.procept-biorobotics.com/corporate-profile",
+      "locator": "Corporate Profile",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00B6F2F27",
+      "label": "SentinelOne, Inc. (Class A)",
+      "category": "other",
+      "url": "https://www.sentinelone.com/platform/endpoint-security/",
+      "locator": "Endpoint security platform",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00CF6CHY5",
+      "label": "688277",
+      "category": "adjacent_automation",
+      "url": "https://en.tinavi.com/index.php?a=type&c=article&tid=1",
+      "locator": "TiRobot product family",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00FZFHJT3",
+      "label": "603486",
+      "category": "adjacent_automation",
+      "url": "https://www.ecovacs.com/global/newsroom/official-news/70",
+      "locator": "Company summary and 2024 sustainability report",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00GD9MHZ0",
+      "label": "603666",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223323138.PDF#page=27",
+      "locator": "2024 annual report, embodied humanoid robot",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00H2QSC41",
+      "label": "300757",
+      "category": "adjacent_automation",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059372.PDF#page=20",
+      "locator": "2025 annual report, principal businesses",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00J5B0686",
+      "label": "688165",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513884.PDF#page=16",
+      "locator": "2026 interim report, robot product portfolio",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00KHY5SY8",
+      "label": "Broadcom Inc.",
+      "category": "compute",
+      "url": "https://investors.broadcom.com/static-files/752e631c-b5f3-46af-9d67-bdeb658f5fa2#page=4",
+      "locator": "Annual report, semiconductor solutions for AI and data centres",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00M7RQCL6",
+      "label": "278A",
+      "category": "adjacent_automation",
+      "url": "https://terra-drone.net/global/company/",
+      "locator": "Company and Business Overview",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00NV8CCJ7",
+      "label": "688169",
+      "category": "adjacent_automation",
+      "url": "https://global.roborock.com/pages/about-us",
+      "locator": "About Roborock",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00PNN7CW9",
+      "label": "Dynatrace, Inc.",
+      "category": "other",
+      "url": "https://www.dynatrace.com/platform/observability/",
+      "locator": "Cloud Observability",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00PQ4XJ54",
+      "label": "Recursion Pharmaceuticals, Inc. (Class A)",
+      "category": "adjacent_automation",
+      "url": "https://recursion.com/our-story",
+      "locator": "Automated experimentation platform",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00QGLT612",
+      "label": "4585",
+      "category": "adjacent_automation",
+      "url": "https://www.tm-robot.com/en/company/news/Techman-Robot-Bridges-the-Sim-to-Real-Gap",
+      "locator": "August 2026 Automation Taipei announcement",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00QRFRR37",
+      "label": "EH",
+      "category": "adjacent_automation",
+      "url": "https://ir.ehang.com/corporate-profile/",
+      "locator": "Corporate Profile",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00V02GRM5",
+      "label": "688686",
+      "category": "components",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-04-03/1225078058.PDF#page=22",
+      "locator": "2025 annual report, machine vision for robots",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00X2MYTD1",
+      "label": "JOBY AVIATION INC.",
+      "category": "adjacent_automation",
+      "url": "https://www.jobyaviation.com/news/joby-completes-first-ever-fully-autonomous-flight-across-the-united-states",
+      "locator": "Autonomous flight programme",
+      "funds": [
+        "ROBO"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00Y6G6Y84",
+      "label": "C3.ai, Inc. (Class A)",
+      "category": "other",
+      "url": "https://www.c3.ai/company",
+      "locator": "Company and enterprise software",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG011DL0RF9",
+      "label": "2252",
+      "category": "adjacent_automation",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032603342.pdf#page=1",
+      "locator": "2025 annual results on HKEX, page 1",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG012PS1DV1",
+      "label": "688297",
+      "category": "other",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-17/1225012993.PDF#page=6",
+      "locator": "2025 annual report, company and business overview",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG015PBP4L6",
+      "label": "2498",
+      "category": "components",
+      "url": "https://www.robosense.ai/en/news-show-1996",
+      "locator": "H1 2026 LiDAR sales and robotics update",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG019FZVX08",
+      "label": "348340",
+      "category": "humanoids",
+      "url": "https://en.neuromeka.com/post/neuromeka-to-unveil-eir-a-physical-ai-humanoid-platform-at-ces-2026",
+      "locator": "CES 2026 EIR announcement",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01CCYDDZ3",
+      "label": "HSAI",
+      "category": "components",
+      "url": "https://www.hesaitech.com/hesai-unveils-mini-hyper-hemispherical-3d-lidar-series-for-robotics-at-ces-hesai/",
+      "locator": null,
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01GWQM3D5",
+      "label": "KDK",
+      "category": "adjacent_automation",
+      "url": "https://kodiak.ai/company",
+      "locator": "Company",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01HRPF7T3",
+      "label": "RR",
+      "category": "humanoids",
+      "url": "https://ir.richtechrobotics.com/news-releases/news-release-details/richtech-robotics-debuts-mobile-humanoid-robot-dex-ces-2026",
+      "locator": "CES 2026 Dex announcement",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01HWL3292",
+      "label": "455900",
+      "category": "adjacent_automation",
+      "url": "https://www.angel-robotics.com/en/company/overview",
+      "locator": "Company Overview",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01M9MT670",
+      "label": "UMAC",
+      "category": "components",
+      "url": "https://www.sec.gov/Archives/edgar/data/1956955/000168316826001730/umac_i10k-123125.htm",
+      "locator": "2025 Form 10-K, Item 1",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01MZQYK84",
+      "label": "Tempus AI, Inc. (Class A)",
+      "category": "other",
+      "url": "https://www.tempus.com/oncology/",
+      "locator": "Oncology and precision medicine offering",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01P0V71V0",
+      "label": "WRD",
+      "category": "adjacent_automation",
+      "url": "https://www.weride.ai/products",
+      "locator": "Products",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01QDDKKH3",
+      "label": "PONY",
+      "category": "adjacent_automation",
+      "url": "https://pony.ai/business/robotaxi?device=mobile&lang=en",
+      "locator": "Robotaxi product and operations",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01R9L51G8",
+      "label": "2431",
+      "category": "adjacent_automation",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000978.pdf#page=11",
+      "locator": "2025 annual report, business review",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01YZPF334",
+      "label": "3881",
+      "category": "adjacent_automation",
+      "url": "https://www.cidi.ai/en/about/company/index.html",
+      "locator": "Company Introduction",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01ZBD5XW7",
+      "label": "2675",
+      "category": "adjacent_automation",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042804709.pdf#page=21",
+      "locator": "2025 annual report, management discussion",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01ZBD6BV5",
+      "label": "Z AI Co., Ltd. (Class H)",
+      "category": "other",
+      "url": "https://z.ai/company",
+      "locator": "Company and GLM models",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01ZBQSMV8",
+      "label": "Minimax Group Inc",
+      "category": "other",
+      "url": "https://ir.minimax.io/corporate-information/company-profile",
+      "locator": "Company profile and foundation models",
+      "funds": [
+        "ROBT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG020NL8PX5",
+      "label": "2729",
+      "category": "adjacent_automation",
+      "url": "https://en.galaxis-tech.com/about-us/",
+      "locator": "About Us",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0214LKB07",
+      "label": "1021",
+      "category": "components",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042703294.pdf#page=14",
+      "locator": "2025 annual report, management discussion",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG021740MJ0",
+      "label": "AVEX",
+      "category": "other",
+      "url": "https://www.sec.gov/Archives/edgar/data/2096300/000119312526119150/d22113ds1.htm",
+      "locator": "Form S-1, Business",
+      "funds": [
+        "BOTZ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0219GQC69",
+      "label": "OCTAVE INTELLIGENCE PLC",
+      "category": "other",
+      "url": "https://www.octave.com/industries/manufacturing",
+      "locator": "Manufacturing industry software",
+      "funds": [
+        "ROBO"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1029 @@
+{
+  "schema_version": 3,
+  "title": "ETF Holdings & Overlap",
+  "group_id": "bott-arkq",
+  "as_of": "2026-12-03",
+  "verified_on": "2026-12-03",
+  "unit": "u",
+  "unit_definition": "0.00001 percentage point of net assets",
+  "method": {
+    "basis": "Percent of net assets as reported by each issuer for the same issuer-reported holdings date, never rescaled: equity weights are not renormalised to 100%.",
+    "matching": "A security is shared only when two funds hold the same listed share class: the same ISIN and instrument type, cross-checked with the FIGI where both funds give one of the same kind. Names, tickers and issuers never match, so an ADR never matches the local share and two share classes of one company stay apart. Weighted overlap is the sum, over shared securities, of the smaller of the two weights.",
+    "excluded": "Cash, currency (FX), futures, swaps, warrants, money market funds, collateral and margins, receivables and payables are never matched; they are shown as Cash & other lines with their reported signs. An equity line for which no ISIN was found is identified by its share-class FIGI and never matched, so it is held by one fund only; an equity line with neither identifier is shown as unresolved.",
+    "classification": "Each classified security has one business role, with one primary source per security keyed by its ISIN, or by its share-class FIGI where no ISIN was found. The source list names the funds that hold each security, without weights. The role is a verified business activity weighted at the full position, not a revenue split or a certification of commercial scale.",
+    "precision": "Weights keep the precision each issuer publishes, stated on each fund, and are converted exactly to units of 0.00001 percentage point before any calculation. Results are rounded to two decimals only for display. Where a fund publishes fewer than five decimals, each of its weights may be off by up to half of its last published decimal from issuer rounding (0.005 percentage point at two decimals), so a pair overlap carries a stated bound of half a step of the coarser of its two precisions per shared security."
+  },
+  "categories": [
+    {
+      "id": "humanoids",
+      "label": "Humanoids",
+      "definition": "Companies with a documented humanoid or semi-humanoid robot platform, including diversified companies for which humanoids are one business among others."
+    },
+    {
+      "id": "components",
+      "label": "Components",
+      "definition": "Sensors, vision, motion and actuation: parts and subsystems that robots are built from."
+    },
+    {
+      "id": "compute",
+      "label": "Compute & electronics",
+      "definition": "Chips and electronics, from processors to power and signal electronics."
+    },
+    {
+      "id": "adjacent_automation",
+      "label": "Adjacent automation",
+      "definition": "Other robots and automation, such as industrial and surgical robots, warehouse and factory automation, and autonomous vehicles and machines."
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "definition": "Reviewed and placed outside the four roles above."
+    },
+    {
+      "id": "unclassified",
+      "label": "Unclassified",
+      "definition": "The remainder of equity: positions without a reviewed role in this snapshot, including any equity line whose exact security could not be identified. Not a finding that they are unrelated."
+    },
+    {
+      "id": "cash_other",
+      "label": "Cash & other lines",
+      "definition": "Cash, currency (FX), futures, swaps, money market funds, collateral and margins, receivables and payables. This total sums the reported lines with their signs, so it can be negative."
+    }
+  ],
+  "funds": {
+    "BOTT": {
+      "name": "Themes Humanoid Robotics ETF",
+      "issuer": "Themes ETFs",
+      "issuer_url": "https://themesetfs.com/etfs/bott",
+      "holdings_url": "https://themesetfs.com/storage/holdings/Holdings-BOTT.csv",
+      "holdings_retrieved_at": "2026-12-03T13:34:49Z",
+      "holdings_sha256": "9d5ccd020646b34f10effc34e07e2ca027fa97f638225e6d8ff357aa178f549d",
+      "holdings_format": "csv",
+      "listing": "Nasdaq (US)",
+      "isin_fund": "US8829278337",
+      "published_decimals": 2,
+      "holdings_as_of": "2026-12-03",
+      "holdings_date_locator": "Date column and issuer Top Holdings heading",
+      "stats": {
+        "rows": 41,
+        "equity_rows": 30,
+        "non_equity_rows": 11,
+        "weight_u": 9998000,
+        "equity_u": 9950000,
+        "non_equity_u": 48000,
+        "unresolved_equity_u": 0,
+        "classified_rows": 30,
+        "top_five_u": 2922000
+      },
+      "category_u": {
+        "humanoids": 3416000,
+        "components": 890000,
+        "compute": 315000,
+        "adjacent_automation": 5329000,
+        "other": 0,
+        "unclassified": 0,
+        "cash_other": 48000
+      },
+      "top_five": [
+        {
+          "name": "Rainbow Robotics",
+          "isin": "KR7277810008",
+          "figi": "BBG00CGP9WD6",
+          "figi_kind": "share_class",
+          "local_ticker": "277810 KS",
+          "weight_u": 715000,
+          "category": "humanoids",
+          "profile_key": "KOSDAQ:277810"
+        },
+        {
+          "name": "Yijiahe Technology Co Ltd",
+          "isin": null,
+          "figi": "BBG00GD9MHZ0",
+          "figi_kind": "share_class",
+          "local_ticker": "603666 C1",
+          "weight_u": 582000,
+          "category": "humanoids",
+          "profile_key": null
+        },
+        {
+          "name": "Tesla Inc",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "local_ticker": "TSLA",
+          "weight_u": 555000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "Leader Harmonious Drive Systems Co Ltd",
+          "isin": "CNE1000043F9",
+          "figi": "BBG00PXCZSX5",
+          "figi_kind": "share_class",
+          "local_ticker": "688017 C1",
+          "weight_u": 536000,
+          "category": "components",
+          "profile_key": "SHA:688017"
+        },
+        {
+          "name": "EFORT Intelligent Robot Co Ltd",
+          "isin": null,
+          "figi": "BBG00J5B0686",
+          "figi_kind": "share_class",
+          "local_ticker": "688165 C1",
+          "weight_u": 534000,
+          "category": "humanoids",
+          "profile_key": null
+        }
+      ]
+    },
+    "ARKQ": {
+      "name": "ARK Autonomous Technology & Robotics ETF",
+      "issuer": "ARK Invest",
+      "issuer_url": "https://www.ark-funds.com/funds/arkq",
+      "holdings_url": "https://assets.ark-funds.com/fund-documents/funds-etf-csv/ARK_AUTONOMOUS_TECH._%26_ROBOTICS_ETF_ARKQ_HOLDINGS.csv",
+      "holdings_retrieved_at": "2026-12-03T13:34:34Z",
+      "holdings_sha256": "20d3ee12ca10b87e79d9a2aad4823b3ff8b1a14a79bbc838d2824b9bf5db22ba",
+      "holdings_format": "csv",
+      "listing": "Cboe BZX (US)",
+      "isin_fund": "US00214Q2030",
+      "published_decimals": 2,
+      "holdings_as_of": "2026-12-03",
+      "holdings_date_locator": "CSV Date column and separate PDF As of date",
+      "stats": {
+        "rows": 37,
+        "equity_rows": 36,
+        "non_equity_rows": 1,
+        "weight_u": 9999000,
+        "equity_u": 9989000,
+        "non_equity_u": 10000,
+        "unresolved_equity_u": 0,
+        "classified_rows": 36,
+        "top_five_u": 3851000
+      },
+      "category_u": {
+        "humanoids": 1444000,
+        "components": 0,
+        "compute": 1237000,
+        "adjacent_automation": 4476000,
+        "other": 2832000,
+        "unclassified": 0,
+        "cash_other": 10000
+      },
+      "top_five": [
+        {
+          "name": "Tesla Inc",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "local_ticker": "TSLA",
+          "weight_u": 1444000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "SPACE EXPLORATION TECHN-CL A",
+          "isin": null,
+          "figi": "BBG001SQPN65",
+          "figi_kind": "share_class",
+          "local_ticker": "SPCX",
+          "weight_u": 1014000,
+          "category": "other",
+          "profile_key": null
+        },
+        {
+          "name": "KRATOS DEFENSE & SECURITY",
+          "isin": null,
+          "figi": "BBG001SD5VL1",
+          "figi_kind": "share_class",
+          "local_ticker": "KTOS",
+          "weight_u": 476000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        },
+        {
+          "name": "ROCKET LAB CORP",
+          "isin": null,
+          "figi": "BBG01V7JN489",
+          "figi_kind": "share_class",
+          "local_ticker": "RKLB",
+          "weight_u": 466000,
+          "category": "other",
+          "profile_key": null
+        },
+        {
+          "name": "NVIDIA Corp",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "local_ticker": "NVDA",
+          "weight_u": 451000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "funds": [
+        "BOTT",
+        "ARKQ"
+      ],
+      "overlap_u": 1149000,
+      "shared_count": 3,
+      "rounding_bound_u": 1500,
+      "shared": [
+        {
+          "name": "Tesla Inc",
+          "isin": "US88160R1014",
+          "figi": "BBG001SQKGD7",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTT": "TSLA",
+            "ARKQ": "TSLA"
+          },
+          "weights_u": {
+            "BOTT": 555000,
+            "ARKQ": 1444000
+          },
+          "min_u": 555000,
+          "category": "humanoids",
+          "profile_key": "NASDAQ:TSLA"
+        },
+        {
+          "name": "NVIDIA Corp",
+          "isin": "US67066G1040",
+          "figi": "BBG001S5TZJ6",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTT": "NVDA",
+            "ARKQ": "NVDA"
+          },
+          "weights_u": {
+            "BOTT": 315000,
+            "ARKQ": 451000
+          },
+          "min_u": 315000,
+          "category": "compute",
+          "profile_key": "NASDAQ:NVDA"
+        },
+        {
+          "name": "Teradyne Inc",
+          "isin": "US8807701029",
+          "figi": "BBG001S5WMZ3",
+          "figi_kind": "share_class",
+          "instrument": "common",
+          "tickers": {
+            "BOTT": "TER",
+            "ARKQ": "TER"
+          },
+          "weights_u": {
+            "BOTT": 279000,
+            "ARKQ": 339000
+          },
+          "min_u": 279000,
+          "category": "adjacent_automation",
+          "profile_key": null
+        }
+      ]
+    }
+  ],
+  "profile_weights": {
+    "HKG:9880": {
+      "isin": "CNE100006CQ4",
+      "BOTT": 428000,
+      "ARKQ": null
+    },
+    "KOSDAQ:277810": {
+      "isin": "KR7277810008",
+      "BOTT": 715000,
+      "ARKQ": null
+    },
+    "NASDAQ:ISRG": {
+      "isin": "US46120E6023",
+      "BOTT": null,
+      "ARKQ": 183000
+    },
+    "NASDAQ:NVDA": {
+      "isin": "US67066G1040",
+      "BOTT": 315000,
+      "ARKQ": 451000
+    },
+    "NASDAQ:SYM": {
+      "isin": "US87151X1019",
+      "BOTT": null,
+      "ARKQ": 224000
+    },
+    "NASDAQ:TSLA": {
+      "isin": "US88160R1014",
+      "BOTT": 555000,
+      "ARKQ": 1444000
+    },
+    "SHA:688017": {
+      "isin": "CNE1000043F9",
+      "BOTT": 536000,
+      "ARKQ": null
+    }
+  },
+  "classification_sources": [
+    {
+      "isin": "CNE100001X35",
+      "figi": "BBG001TXYMH9",
+      "label": "002747",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225458517.PDF#page=8",
+      "locator": "Issuer filing 2026-051, Estun Codroid product overview",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": "CNE1000043F9",
+      "figi": "BBG00PXCZSX5",
+      "label": "688017",
+      "category": "components",
+      "url": "https://www.leaderdrive.com/",
+      "locator": null,
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": "CNE100006CQ4",
+      "figi": "BBG00J7PGM81",
+      "label": "9880",
+      "category": "humanoids",
+      "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+      "locator": null,
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": "JP3651210001",
+      "figi": "BBG001SKCK95",
+      "label": "6268",
+      "category": "components",
+      "url": "https://precision.nabtesco.com/en/products/introduction/",
+      "locator": null,
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": "JP3795300007",
+      "figi": "BBG001SS0C80",
+      "label": "6258",
+      "category": "adjacent_automation",
+      "url": "https://www.hirata.co.jp/en/corporate/summary",
+      "locator": "Company Profile",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": "KR7277810008",
+      "figi": "BBG00CGP9WD6",
+      "label": "277810",
+      "category": "humanoids",
+      "url": "https://rainbowrobotics.com/en_pr/250320",
+      "locator": null,
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": "KR7388720005",
+      "figi": "BBG011WLG6M9",
+      "label": "388720",
+      "category": "humanoids",
+      "url": "https://www.yuilrobotics.com/solutions/robot/humanoid/ymh-series",
+      "locator": "Y-MH Series product page",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": "US0079031078",
+      "figi": "BBG001S5NN36",
+      "label": "ADVANCED MICRO DEVICES",
+      "category": "compute",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1271/amd-introduces-ryzen-ai-embedded-processor-portfolio-powering-ai-driven-immersive-experiences-in-automotive-industrial-and-physical-ai",
+      "locator": "Ryzen AI Embedded launch",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": "US0517741072",
+      "figi": "BBG00Z92Y6Y0",
+      "label": "AUR",
+      "category": "adjacent_automation",
+      "url": "https://aurora.tech/newsroom/your-questions-about-our-latest-driverless-launch-answered",
+      "locator": null,
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": "US0567521085",
+      "figi": "BBG001SNBKD5",
+      "label": "BIDU",
+      "category": "adjacent_automation",
+      "url": "https://ir.baidu.com/news-releases/news-release-details/baidu-announces-third-quarter-2026-results",
+      "locator": "Third Quarter 2026 Results, Robotaxi",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": "US2441991054",
+      "figi": "BBG001S5QFF7",
+      "label": "DE",
+      "category": "adjacent_automation",
+      "url": "https://www.deere.com/en-us/products-solutions/tractors/autonomous-tractor/",
+      "locator": null,
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": "US46120E6023",
+      "figi": "BBG001S7XR78",
+      "label": "ISRG",
+      "category": "adjacent_automation",
+      "url": "https://www.intuitive.com/en-us/products-and-services/da-vinci",
+      "locator": null,
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": "US67066G1040",
+      "figi": "BBG001S5TZJ6",
+      "label": "NVDA",
+      "category": "compute",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world",
+      "locator": null,
+      "funds": [
+        "BOTT",
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": "US81758H1068",
+      "figi": "BBG0123N71Z2",
+      "label": "SERV",
+      "category": "adjacent_automation",
+      "url": "https://investors.serverobotics.com/news-releases/news-release-details/serve-robotics-opens-its-robot-delivery-network-anyone-build",
+      "locator": "Robot delivery network announcement",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": "US87151X1019",
+      "figi": "BBG00Z72HCX9",
+      "label": "SYM",
+      "category": "adjacent_automation",
+      "url": "https://ir.symbotic.com/",
+      "locator": null,
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": "US8807701029",
+      "figi": "BBG001S5WMZ3",
+      "label": "TER",
+      "category": "adjacent_automation",
+      "url": "https://www.teradyne.com/robotics/",
+      "locator": null,
+      "funds": [
+        "BOTT",
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": "US88160R1014",
+      "figi": "BBG001SQKGD7",
+      "label": "TSLA",
+      "category": "humanoids",
+      "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf#page=19",
+      "locator": null,
+      "funds": [
+        "BOTT",
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5PJ06",
+      "label": "CATERPILLAR INC",
+      "category": "adjacent_automation",
+      "url": "https://www.cat.com/en_US/by-industry/mining/minestar-solutions/solutions/command.html",
+      "locator": "MineStar Command",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5PQL7",
+      "label": "Amazon.com, Inc.",
+      "category": "adjacent_automation",
+      "url": "https://www.aboutamazon.com/news/operations/how-amazon-deploys-robots-in-its-operations-facilities",
+      "locator": "Amazon Robotics and warehouse deployment",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5S0N9",
+      "label": "L3HARRIS TECHNOLOGIES INC",
+      "category": "adjacent_automation",
+      "url": "https://www.l3harris.com/all-capabilities/autonomous-systems",
+      "locator": "Autonomous Systems",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5SZP0",
+      "label": "TRIMBLE INC",
+      "category": "adjacent_automation",
+      "url": "https://www.trimble.com/en/solutions/technologies/machine-control",
+      "locator": "Machine control",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5VTR8",
+      "label": "Synopsys, Inc.",
+      "category": "compute",
+      "url": "https://www.synopsys.com/silicon-design.html",
+      "locator": "Electronic Design Automation",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5WWW4",
+      "label": "Taiwan Semiconductor Manufacturing Company Limited (ADR)",
+      "category": "compute",
+      "url": "https://www.tsmc.com/english/aboutTSMC",
+      "locator": "About TSMC, foundry business",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S5Y5S6",
+      "label": "CAMECO CORP",
+      "category": "other",
+      "url": "https://www.cameco.com/about",
+      "locator": "About Cameco",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S8RMF5",
+      "label": "ELBIT SYSTEMS LTD",
+      "category": "adjacent_automation",
+      "url": "https://www.elbitsystems.com/autonomous/aerial",
+      "locator": "Unmanned Aerial Systems",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001S9Z160",
+      "label": "KOMATSU LTD -SPONS ADR",
+      "category": "adjacent_automation",
+      "url": "https://www.komatsu.jp/en/industries-we-support/mining",
+      "locator": "Mining automation and autonomous haulage",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SD5VL1",
+      "label": "KRATOS DEFENSE & SECURITY",
+      "category": "adjacent_automation",
+      "url": "https://www.kratosdefense.com/unmanned-systems",
+      "locator": "Unmanned Systems",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SDNGH9",
+      "label": "Yujin Robot Co Ltd",
+      "category": "adjacent_automation",
+      "url": "https://yujinrobot.com/en/",
+      "locator": "Autonomous Mobile Robot and Factory Assembly Automation",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SGJPH7",
+      "label": "BWX TECHNOLOGIES INC",
+      "category": "other",
+      "url": "https://www.bwxt.com/wp-content/uploads/2026/03/2026-BWXT-Sustainability-Report.pdf#page=5",
+      "locator": "BWXT at a glance and business segments",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SPPWP6",
+      "label": "AeroVironment, Inc.",
+      "category": "adjacent_automation",
+      "url": "https://www.avinc.com/capabilities/unmanned-systems/",
+      "locator": "Unmanned Systems",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SQPN65",
+      "label": "Space Exploration Technologies Corp. (Class A)",
+      "category": "other",
+      "url": "https://www.spacex.com/about/mission",
+      "locator": "Mission and launch systems",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001SRYJ80",
+      "label": "Hyulim ROBOT Co Ltd",
+      "category": "adjacent_automation",
+      "url": "https://www.hyulimrobot.com/eng/information/intro.html",
+      "locator": "Company introduction",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001T53796",
+      "label": "Palantir Technologies Inc. (Class A)",
+      "category": "other",
+      "url": "https://www.palantir.com/platforms/",
+      "locator": "AIP, Foundry, Gotham and Apollo",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001V0Y0C1",
+      "label": "CSG Smart Science&Technology Co Ltd",
+      "category": "adjacent_automation",
+      "url": "https://csgfuture.com/OurStory",
+      "locator": "Company history and business",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG001WT5X73",
+      "label": "KNR Systems Inc",
+      "category": "adjacent_automation",
+      "url": "https://kind.krx.co.kr/external/2026/03/13/001964/20260313004843/00591.htm",
+      "locator": "Annual filing, hydraulic robot systems",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG002Z0VGX0",
+      "label": "Cymechs Inc/Korea",
+      "category": "adjacent_automation",
+      "url": "https://cymechs.com/en/company/company-overview/",
+      "locator": "Company overview, product groups",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG005D7QCK1",
+      "label": "DOORDASH INC - A",
+      "category": "adjacent_automation",
+      "url": "https://ir.doordash.com/news/news-details/2025/DoorDash-Unveils-Dot-the-Delivery-Robot-Powered-by-its-Autonomous-Delivery-Platform-to-Accelerate-Local-Commerce/default.aspx",
+      "locator": "Dot autonomous delivery platform",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG005DX1RD6",
+      "label": "X-ENERGY INC",
+      "category": "other",
+      "url": "https://x-energy.com/news/nrc-completes-landmark-safety-review-of-x-energys-xe-100-smr/",
+      "locator": "Xe-100 small modular reactor",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG008K7TYP1",
+      "label": "Shanghai Kelai Mechatronics Engineering Co Ltd",
+      "category": "adjacent_automation",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225163336.PDF",
+      "locator": "2025 annual report, principal business",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG009K9JNB5",
+      "label": "Guangdong Topstar Technology Co Ltd",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225486558.PDF#page=17",
+      "locator": "2026 interim report, intelligent humanoid robot Xiaotuo",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG009S3NB21",
+      "label": "ALPHABET INC-CL C",
+      "category": "adjacent_automation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "locator": "Form 10-K, Item 1 and Other Bets",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00FZFHJT3",
+      "label": "603486",
+      "category": "adjacent_automation",
+      "url": "https://www.ecovacs.com/global/newsroom/official-news/70",
+      "locator": "Company summary and 2024 sustainability report",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00GD9MHZ0",
+      "label": "603666",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223323138.PDF#page=27",
+      "locator": "2024 annual report, embodied humanoid robot",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00J5B0686",
+      "label": "688165",
+      "category": "humanoids",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225513884.PDF#page=16",
+      "locator": "2026 interim report, robot product portfolio",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00KHY5SY8",
+      "label": "Broadcom Inc.",
+      "category": "compute",
+      "url": "https://investors.broadcom.com/static-files/752e631c-b5f3-46af-9d67-bdeb658f5fa2#page=4",
+      "locator": "Annual report, semiconductor solutions for AI and data centres",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00MC0CZ97",
+      "label": "T-Robotics Co Ltd",
+      "category": "adjacent_automation",
+      "url": "https://www.t-robotics.net/about/company.php",
+      "locator": "Company and robot systems",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00MK3JQ95",
+      "label": "Kudan Inc",
+      "category": "components",
+      "url": "https://www.kudan.io/robotics/",
+      "locator": "Robot Navigation Stack and Spatial Intelligence",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00X2MYTD1",
+      "label": "JOBY AVIATION INC.",
+      "category": "adjacent_automation",
+      "url": "https://www.jobyaviation.com/news/joby-completes-first-ever-fully-autonomous-flight-across-the-united-states",
+      "locator": "Autonomous flight programme",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00XDVJWV9",
+      "label": "Ningbo PIA Automation Holding Corp",
+      "category": "adjacent_automation",
+      "url": "https://www.piagroup.com/en/ningbo/",
+      "locator": "PIA Automation Ningbo operations",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00XRTC929",
+      "label": "ARCHER AVIATION INC-A",
+      "category": "other",
+      "url": "https://www.archer.com/company",
+      "locator": "Company and Midnight aircraft",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00YMWMLS9",
+      "label": "Palladyne AI Corp",
+      "category": "adjacent_automation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1826681/000095017025024148/pdyn-20241231.htm",
+      "locator": "Form 10-K, Item 1, Business",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00ZMYYP19",
+      "label": "INTUITIVE MACHINES INC",
+      "category": "adjacent_automation",
+      "url": "https://investors.intuitivemachines.com/news-releases/news-release-details/intuitive-machines-expands-lunar-surface-operations-1804-million",
+      "locator": "Lunar surface operations and robotic lander",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG00ZS4RR31",
+      "label": "MDA Space Ltd",
+      "category": "adjacent_automation",
+      "url": "https://mda.space/canadarm3",
+      "locator": "Canadarm3",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0112CBMQ8",
+      "label": "OKLO INC",
+      "category": "other",
+      "url": "https://oklo.com/regulatory",
+      "locator": "Aurora powerhouse and regulatory programme",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG0118LR3P8",
+      "label": "ANTHROPIC PBC-CL A",
+      "category": "other",
+      "url": "https://www.anthropic.com/",
+      "locator": "Claude and company research",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG014LTQVW1",
+      "label": "Clobot Co Ltd",
+      "category": "adjacent_automation",
+      "url": "https://en.clobot.co.kr/company",
+      "locator": "CHAMELEON and CROMS",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01GWQM3D5",
+      "label": "KDK",
+      "category": "adjacent_automation",
+      "url": "https://kodiak.ai/company",
+      "locator": "Company",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01HRPF7T3",
+      "label": "RR",
+      "category": "humanoids",
+      "url": "https://ir.richtechrobotics.com/news-releases/news-release-details/richtech-robotics-debuts-mobile-humanoid-robot-dex-ces-2026",
+      "locator": "CES 2026 Dex announcement",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01KBKCXJ1",
+      "label": "CMES Robotics Inc",
+      "category": "adjacent_automation",
+      "url": "https://kind.krx.co.kr/external/2025/11/14/003051/20251114007054/11013.htm",
+      "locator": "II. Business overview, robot and inspection solutions",
+      "funds": [
+        "BOTT"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01P0V71V0",
+      "label": "WRD",
+      "category": "adjacent_automation",
+      "url": "https://www.weride.ai/products",
+      "locator": "Products",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01QDDKKH3",
+      "label": "PONY",
+      "category": "adjacent_automation",
+      "url": "https://pony.ai/business/robotaxi?device=mobile&lang=en",
+      "locator": "Robotaxi product and operations",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01V7JN489",
+      "label": "ROCKET LAB CORP",
+      "category": "other",
+      "url": "https://rocketlabcorp.com/about/about-us/",
+      "locator": "About Rocket Lab",
+      "funds": [
+        "ARKQ"
+      ]
+    },
+    {
+      "isin": null,
+      "figi": "BBG01Z363N73",
+      "label": "OneRobotics Shenzhen Co Ltd",
+      "category": "adjacent_automation",
+      "url": "https://www.onerobot.com/investor",
+      "locator": "Issuer identity and business overview",
+      "funds": [
+        "BOTT"
+      ]
+    }
+  ]
+}

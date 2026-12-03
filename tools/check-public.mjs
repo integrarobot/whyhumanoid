@@ -18,6 +18,7 @@ import { exposureProblems } from './humanoid-exposure.mjs';
 import { FUNDING_FILE, fundingProblems, serializeFunding, sitePathExists } from './funding-tracker.mjs';
 import { ETF_FILE, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
 import { ETF2_DIR, etf2DirectoryProblems, readEtf2Index } from './etf-overlap-schema2.mjs';
+import { GROUPS_DIR, groupsDirectoryProblems } from './etf-overlap-groups.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -90,7 +91,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -150,11 +151,25 @@ if (tracked.includes(ETF_FILE)) {
 // recomputed pair overlaps and category totals, rounding bounds, https sources, canonical form, digests). A snapshot
 // file left out of the index, a field of the private audit or any fixture text fails too (tools/etf-overlap-schema2.mjs).
 {
-  const files = tracked.filter((f) => f.startsWith(`${ETF2_DIR}/`));
+  const files = tracked.filter((f) => f.startsWith(`${ETF2_DIR}/`) && !f.startsWith(`${GROUPS_DIR}/`));
   for (const problem of etf2DirectoryProblems(ETF2_DIR)) fail(`${ETF2_DIR}/`, problem);
   const listed = new Set((readEtf2Index(ETF2_DIR)?.index.snapshots ?? []).map((e) => `${ETF2_DIR}/${e.file}`));
   for (const f of files) if (f !== `${ETF2_DIR}/index.json` && !listed.has(f)) fail(f, 'a four-fund snapshot not listed in index.json');
   for (const f of files) if (/"(row|sedol|cusip|rationale|identity_url|identity_source|weight_pct)"\s*:/.test(read(f))) fail(f, 'holds a field of the private audit; only derived fields are published');
+}
+// Exact-date groups (schema 3, tools/etf-overlap-groups.mjs): the groups index and every group it lists (derived fields
+// only, one issuer-reported holdings date per group, the register identity of each fund, digests, canonical form, one
+// fact per fund, pair and security on a date). A group file left out of the index or a field of the private audit fails.
+{
+  const files = tracked.filter((f) => f.startsWith(`${GROUPS_DIR}/`));
+  for (const problem of groupsDirectoryProblems(GROUPS_DIR)) fail(`${GROUPS_DIR}/`, problem);
+  const listed = new Set(files.includes(`${GROUPS_DIR}/index.json`) ? JSON.parse(read(`${GROUPS_DIR}/index.json`)).groups.map((e) => `${GROUPS_DIR}/${e.file}`) : []);
+  for (const f of files) if (f !== `${GROUPS_DIR}/index.json` && !listed.has(f)) fail(f, 'an exact-date group not listed in groups/index.json');
+  for (const f of files) if (/"(row|sedol|cusip|rationale|identity_url|identity_source|weight_pct)"\s*:/.test(read(f))) fail(f, 'holds a field of the private audit; only derived fields are published');
+  for (const f of listed) {
+    const x = JSON.parse(read(f));
+    for (const [k, fd] of Object.entries(x.funds ?? {})) if ((fd.top_five ?? []).length > 5) fail(f, `${k}: more than five positions; the complete issuer file is never published`);
+  }
 }
 const exported = JSON.parse(read('data/humanoids-catalogue.json'));
 const manifest = JSON.parse(read('data/manifest.json'));
