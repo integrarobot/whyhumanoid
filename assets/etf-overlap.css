@@ -31,6 +31,7 @@
 .etf-cats tfoot th,.etf-cats tfoot td{border-bottom:0;color:var(--bone-2)}
 .etf-bar{display:block;height:12px;background:var(--ink-3)}
 .etf-bar-fill{display:block;height:100%;background:var(--amber)}
+.etf-scale{margin:6px 0 0;font-family:var(--f-mono);font-size:12px;color:var(--bone-3)}
 .etf-cat-unclassified .etf-bar-fill{background:var(--bone-3)}
 .etf-cat-cash_other .etf-bar-fill{background:var(--line-2)}
 .etf-headline{margin:4px 0 8px;font-size:clamp(20px,2.4vw,26px);font-family:var(--f-serif);color:var(--bone)}
@@ -72,3 +73,4 @@
 .etf-none{display:block;font-family:var(--f-sans);font-size:13px;white-space:normal;text-align:left;max-width:30ch}
 .etf-hold td{vertical-align:top}
 .etf-hold td.num{min-width:7em}
+.etf .scroll[role=region]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}

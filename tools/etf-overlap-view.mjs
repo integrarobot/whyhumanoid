@@ -13,16 +13,19 @@ export const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number);
 export const shortDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`; };
 export const NO_POSITION = (x) => `no position in this exact security in that fund's ${longDate(x.as_of)} portfolio`;
 export const PROFILE_HEADING = (x) => `ETF holdings (${shortDate(x.as_of)})`;
+// Every category bar in both cards is on one fixed scale, 0–100% of the fund's net assets: width = bp / 10000 × 100%,
+// written from the integer bp (243 bp → "2.43%"), so equal weights draw equal widths in the two cards.
+export const barWidth = (bp) => formatBp(bp);
+// A horizontally scrollable table: a focusable region named by its caption, so it can be scrolled from the keyboard.
+const scroller = (id, cls = '') => `<div class="scroll${cls}" tabindex="0" role="region" aria-labelledby="${id}">`;
 const label = (x, id) => x.categories.find((c) => c.id === id).label;
 
 function fundCard(x, f) {
   const fd = x.funds[f];
   const s = fd.stats;
-  const max = Math.max(...CATEGORY_IDS.map((k) => fd.category_bp[k]));
   const rows = CATEGORY_IDS.map((k) => {
     const v = fd.category_bp[k];
-    const w = v === 0 ? 0 : Math.max(1, Math.round((v / max) * 1000) / 10);
-    return `<tr class="etf-cat-${esc(k)}"><th scope="row">${esc(label(x, k))}</th><td class="num">${pct(v)}</td><td class="etf-bar-cell" aria-hidden="true"><span class="etf-bar"><span class="etf-bar-fill" style="width:${w}%"></span></span></td></tr>`;
+    return `<tr class="etf-cat-${esc(k)}"><th scope="row">${esc(label(x, k))}</th><td class="num">${pct(v)}</td><td class="etf-bar-cell" aria-hidden="true"><span class="etf-bar"><span class="etf-bar-fill" style="width:${barWidth(v)}" data-bp="${v}"></span></span></td></tr>`;
   }).join('');
   return `<article class="etf-fund" id="etf-fund-${esc(f.toLowerCase())}" aria-labelledby="etf-fund-${esc(f.toLowerCase())}-h">
 <h4 id="etf-fund-${esc(f.toLowerCase())}-h"><span class="etf-tk">${esc(f)}</span> ${esc(fd.name)}</h4>
@@ -34,7 +37,8 @@ function fundCard(x, f) {
 <div><dt>Top-five concentration</dt><dd>${pct(s.top_five_bp)}</dd></div>
 <div><dt>Classified rows</dt><dd>${s.classified_rows} of ${s.equity_rows} equity rows</dd></div>
 </dl>
-<table class="etf-cats"><caption>${esc(f)}: weight by business role, percent of net assets</caption><thead><tr><th scope="col">Category</th><th scope="col" class="num">Weight</th><th scope="col"><span class="etf-sr">Bar, scaled to the largest category</span></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th scope="row">Total</th><td class="num">${pct(s.weight_bp)}</td><td></td></tr></tfoot></table>
+<table class="etf-cats"><caption>${esc(f)}: weight by business role, percent of net assets</caption><thead><tr><th scope="col">Category</th><th scope="col" class="num">Weight</th><th scope="col"><span class="etf-sr">Bar, 0–100% of net assets</span></th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th scope="row">Total</th><td class="num">${pct(s.weight_bp)}</td><td></td></tr></tfoot></table>
+<p class="etf-scale">Bar scale: 0–100% of the fund's net assets, the same in both cards.</p>
 </article>`;
 }
 
@@ -42,7 +46,7 @@ function coverageTable(x) {
   const pair = x.pairs[0];
   const cell = (f, k) => `<td class="num">${pct(x.funds[f].stats[k])}</td>`;
   const row = (head, k, note = '') => `<tr><th scope="row">${head}${note}</th>${FUNDS.map((f) => cell(f, k)).join('')}</tr>`;
-  return `<div class="scroll"><table class="dir etf-cov"><caption>Coverage of the comparison, percent of each fund's net assets</caption><thead><tr><th scope="col">Weight</th>${pair.funds.map((f) => `<th scope="col" class="num">${esc(f)}</th>`).join('')}</tr></thead><tbody>
+  return `${scroller('etf-cov-cap')}<table class="dir etf-cov"><caption id="etf-cov-cap">Coverage of the comparison, percent of each fund's net assets</caption><thead><tr><th scope="col">Weight</th>${pair.funds.map((f) => `<th scope="col" class="num">${esc(f)}</th>`).join('')}</tr></thead><tbody>
 ${row('Shared equity <span class="dim">(held by both funds)</span>', 'shared_bp')}
 ${row('Unshared equity <span class="dim">(held by this fund only)</span>', 'unshared_equity_bp')}
 ${row('Unresolved equity <span class="dim">(no share-class FIGI)</span>', 'unresolved_equity_bp')}
@@ -58,7 +62,7 @@ function sharedTable(x, pathOf) {
     const path = pathOf(r.profile_key);
     return `<tr data-figi="${esc(r.figi)}"><th scope="row"><span class="etf-nm">${esc(r.name)}</span>${path ? `<a class="etf-co" href="${esc(path)}#etf-holdings">Company page</a>` : ''}</th><td class="etf-tk">${esc(r.tickers[a])}</td><td class="etf-tk">${esc(r.tickers[b])}</td><td class="etf-ids"><span><abbr title="International Securities Identification Number">ISIN</abbr> ${esc(r.isin)}</span><span>SEDOL ${esc(r.sedol)}</span><span>FIGI ${esc(r.figi)}</span></td><td>${esc(label(x, r.category))}</td><td class="num">${pct(r.weights_bp[a])}</td><td class="num">${pct(r.weights_bp[b])}</td><td class="num etf-min">${pct(r.min_bp)}</td></tr>`;
   };
-  return `<div class="scroll etf-scroll"><table class="dir etf-shared" id="etf-shared"><caption>The ${pair.shared.length} securities held by both ${esc(a)} and ${esc(b)}, by the smaller of the two weights (percent of net assets)</caption><thead><tr><th scope="col">Security</th><th scope="col">${esc(a)} ticker</th><th scope="col">${esc(b)} ticker</th><th scope="col">Identifiers</th><th scope="col">Category</th><th scope="col" class="num">${esc(a)} weight</th><th scope="col" class="num">${esc(b)} weight</th><th scope="col" class="num">Minimum</th></tr></thead><tbody>${pair.shared.map(row).join('')}</tbody><tfoot><tr class="etf-total"><th scope="row" colspan="5">Total, ${pair.shared.length} shared securities</th><td class="num" data-total="${esc(a)}">${pct(x.funds[a].stats.shared_bp)}</td><td class="num" data-total="${esc(b)}">${pct(x.funds[b].stats.shared_bp)}</td><td class="num etf-min" data-total="min">${pct(pair.overlap_bp)}</td></tr></tfoot></table></div>`;
+  return `${scroller('etf-shared-cap', ' etf-scroll')}<table class="dir etf-shared" id="etf-shared"><caption id="etf-shared-cap">The ${pair.shared.length} securities held by both ${esc(a)} and ${esc(b)}, by the smaller of the two weights (percent of net assets)</caption><thead><tr><th scope="col">Security</th><th scope="col">${esc(a)} ticker</th><th scope="col">${esc(b)} ticker</th><th scope="col">Identifiers</th><th scope="col">Category</th><th scope="col" class="num">${esc(a)} weight</th><th scope="col" class="num">${esc(b)} weight</th><th scope="col" class="num">Minimum</th></tr></thead><tbody>${pair.shared.map(row).join('')}</tbody><tfoot><tr class="etf-total"><th scope="row" colspan="5">Total, ${pair.shared.length} shared securities</th><td class="num" data-total="${esc(a)}">${pct(x.funds[a].stats.shared_bp)}</td><td class="num" data-total="${esc(b)}">${pct(x.funds[b].stats.shared_bp)}</td><td class="num etf-min" data-total="min">${pct(pair.overlap_bp)}</td></tr></tfoot></table></div>`;
 }
 
 function topFive(x, pathOf) {
@@ -120,7 +124,7 @@ export function renderEtfHoldings(x, key, { name = null } = {}) {
   };
   return `<section id="etf-holdings" class="etf etf-profile" aria-labelledby="etf-holdings-h"><h2 id="etf-holdings-h">${esc(PROFILE_HEADING(x))}</h2>
 <p class="key">Weight of this exact security${name ? ` (${esc(name)}, ${esc(key)})` : ` (${esc(key)})`} in two US-listed ETFs at the ${esc(longDate(x.as_of))} close, in percent of each fund's net assets as reported by the issuer. Not live, and not a recommendation.</p>
-<div class="scroll"><table class="dir etf-hold"><caption>Weight in each fund's full portfolio, ${esc(longDate(x.as_of))}</caption><thead><tr><th scope="col">Fund</th><th scope="col" class="num">Weight</th><th scope="col">Dated portfolio</th></tr></thead><tbody>${FUNDS.map(row).join('')}</tbody></table></div>
+${scroller('etf-hold-cap')}<table class="dir etf-hold"><caption id="etf-hold-cap">Weight in each fund's full portfolio, ${esc(longDate(x.as_of))}</caption><thead><tr><th scope="col">Fund</th><th scope="col" class="num">Weight</th><th scope="col">Dated portfolio</th></tr></thead><tbody>${FUNDS.map(row).join('')}</tbody></table></div>
 <p class="key">Compare both funds, their shared holdings and their weighted overlap in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>. The “ETF membership” tags in the listing above are a separate, older list from our research, not these weights.</p>
 </section>`;
 }

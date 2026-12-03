@@ -2,7 +2,7 @@
 // profiles), locally or in production.
 //   node tools/verify-etf-overlap.mjs                          serves this checkout on 127.0.0.1
 //   node tools/verify-etf-overlap.mjs --base https://whyhumanoid.com [--shots <dir>]
-// Checks: the section and its link in the page navigation; the totals shown equal the data; all 17 shared rows with
+// Checks: the section and its link in the page navigation; the category bars on one 0–100% scale; the totals shown equal the data; all 17 shared rows with
 // their minimums; the same page without JavaScript; keyboard access to every link and to the classification sources;
 // every source and portfolio link is https; and no horizontal overflow at 320, 390 and 1280 px on /investment/ and on
 // three profiles (both weights, KOID only, BOTZ only). Requests to other hosts are blocked. With --shots, the sticky
@@ -85,6 +85,12 @@ for (const width of [320, 390, 1280]) {
       const cats = await p.$$eval(`#etf-fund-${f.toLowerCase()} .etf-cats tbody tr`, (rs) => rs.map((r) => r.querySelector('td.num').textContent));
       check(JSON.stringify(cats) === JSON.stringify(x.categories.map((c) => formatBp(x.funds[f].category_bp[c.id]))), `${tag}: ${f} seven category weights`);
     }
+    if (js) {
+      // One fixed scale in both cards: each fill is bp / 10000 of its track (within a pixel).
+      const bars = await p.$$eval('.etf-fund .etf-bar-fill', (fs) => fs.map((f) => ({ bp: Number(f.dataset.bp), fill: f.getBoundingClientRect().width, track: f.parentElement.getBoundingClientRect().width })));
+      check(bars.length === 14 && bars.every((b) => Math.abs(b.fill - (b.track * b.bp) / 10000) <= 1), `${tag}: 14 bars drawn at bp / 10000 of the same 0–100% scale`);
+      check(await p.locator('.etf-scale').count() === 2 && (await p.locator('.etf-scale').first().innerText()).startsWith('Bar scale: 0–100%'), `${tag}: scale labelled in both cards`);
+    }
     const cov = await p.$$eval('table.etf-cov tr', (rs) => rs.map((r) => [...r.querySelectorAll('td')].map((c) => c.textContent)).filter((r) => r.length));
     check(JSON.stringify(cov) === JSON.stringify(['shared_bp', 'unshared_equity_bp', 'unresolved_equity_bp', 'excluded_bp', 'derivative_bp', 'weight_bp'].map((k) => FUNDS.map((f) => formatBp(x.funds[f].stats[k])))), `${tag}: coverage table`);
     check(await p.locator('.etf-top li').count() === 10, `${tag}: five largest per fund`);
@@ -99,31 +105,79 @@ for (const width of [320, 390, 1280]) {
   }
 }
 
-// 2. Keyboard: Tab reaches every link of the section in order, Enter opens the sources and Tab reaches them.
-{
-  const ctx = await context(1280);
+// 2. Keyboard and small screens, at the three widths: Tab reaches every link, scroll region and the sources summary in
+// order; the scroll regions take the keyboard (at 320 and 390 the shared table scrolls with ArrowRight until the KOID,
+// BOTZ and minimum weights have come into view); the native disclosure opens and closes by keyboard; each weight cell
+// sits under its own column header; and the page declares the mobile viewport.
+for (const width of [320, 390, 1280]) {
+  const tag = `${width} keyboard`;
+  const ctx = await context(width);
   const { p } = await open(ctx, '/investment/');
+  check(/width=device-width/.test(await p.getAttribute('meta[name="viewport"]', 'content') ?? ''), `${tag}: mobile viewport meta`);
   await p.focus('nav.jump a[href="#etf-comparator"]');
   await p.keyboard.press('Enter');
-  check(new URL(p.url()).hash === '#etf-comparator', 'keyboard: the navigation link leads to the section');
-  const expected = await p.$$eval('#etf-comparator a[href], #etf-comparator summary', (es) => es.filter((e) => !e.closest('details:not([open])') || e.tagName === 'SUMMARY').map((e) => e.outerHTML));
+  check(new URL(p.url()).hash === '#etf-comparator', `${tag}: the navigation link leads to the section`);
+  const expected = await p.$$eval('#etf-comparator a[href], #etf-comparator summary, #etf-comparator [tabindex="0"]', (es) => es.filter((e) => !e.closest('details:not([open])') || e.tagName === 'SUMMARY').map((e) => e.outerHTML.slice(0, 160)));
   await p.focus('#etf-comparator .etf-links a');
-  const seen = [await p.evaluate(() => document.activeElement.outerHTML)];
-  for (let i = 0; i < expected.length - 1; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => document.activeElement.outerHTML)); }
-  check(JSON.stringify(seen) === JSON.stringify(expected), `keyboard: Tab reaches the ${expected.length} links and the summary in order`);
-  // Back to the classification sources (the method link follows them in the page order).
-  await p.focus('details.etf-sources summary');
-  check(await p.evaluate(() => document.activeElement.tagName) === 'SUMMARY', 'keyboard: focus on the classification sources');
-  await p.keyboard.press('Enter');
-  check(await p.locator('details.etf-sources').evaluate((d) => d.open), 'keyboard: Enter opens the classification sources');
+  const seen = [await p.evaluate(() => document.activeElement.outerHTML.slice(0, 160))];
+  for (let i = 0; i < expected.length - 1; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => document.activeElement.outerHTML.slice(0, 160))); }
+  check(JSON.stringify(seen) === JSON.stringify(expected), `${tag}: Tab reaches the ${expected.length} links, scroll regions and the summary in order`);
+  // Scroll regions: focusable, named by their caption, with a visible focus outline.
+  const regions = await p.$$eval('#etf-comparator .scroll', (ds) => ds.map((d) => ({ tab: d.getAttribute('tabindex'), role: d.getAttribute('role'), name: document.getElementById(d.getAttribute('aria-labelledby') ?? '')?.tagName ?? null })));
+  check(regions.length === 2 && regions.every((r) => r.tab === '0' && r.role === 'region' && r.name === 'CAPTION'), `${tag}: ${regions.length} scroll wrappers are focusable regions named by their captions`);
+  await p.focus('#etf-comparator .scroll:has(> table.etf-cov)');
   await p.keyboard.press('Tab');
-  check(await p.evaluate(() => document.activeElement.closest('details.etf-sources') !== null && document.activeElement.tagName === 'A'), 'keyboard: Tab reaches the first source link');
-  check(await p.locator('details.etf-sources ul.etf-src li').count() === 52 && await p.locator('details.etf-sources ul.etf-src li').first().isVisible(), 'keyboard: 52 labelled sources visible when open');
+  const onShared = await p.evaluate(() => document.activeElement.matches('.scroll:has(> table.etf-shared)'));
+  check(onShared, `${tag}: Tab moves from the coverage table to the shared holdings region`);
+  const outline = await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; });
+  check(outline, `${tag}: the focused region shows its outline`);
+  const scrollable = await p.$eval('.scroll:has(> table.etf-shared)', (d) => d.scrollWidth > d.clientWidth);
+  if (width < 1000) {
+    check(scrollable, `${tag}: the shared table scrolls inside its region`);
+    const inView = () => p.$eval('.scroll:has(> table.etf-shared)', (d) => {
+      const box = d.getBoundingClientRect();
+      return [...d.querySelectorAll('tbody tr:first-child td.num')].map((c) => { const r = c.getBoundingClientRect(); return r.left >= box.left - 1 && r.right <= box.right + 1; });
+    });
+    const start = await p.$eval('.scroll:has(> table.etf-shared)', (d) => d.scrollLeft);
+    const came = [false, false, false];
+    let last = start;
+    for (let i = 0; i < 80; i++) {
+      await p.keyboard.press('ArrowRight');
+      (await inView()).forEach((v, k) => { if (v) came[k] = true; });
+      const now = await p.$eval('.scroll:has(> table.etf-shared)', (d) => d.scrollLeft);
+      if (came.every(Boolean) && now === last) break;
+      last = now;
+    }
+    const end = await p.$eval('.scroll:has(> table.etf-shared)', (d) => d.scrollLeft);
+    check(end > start, `${tag}: ArrowRight scrolls the shared table (scrollLeft ${start} → ${end})`);
+    check(came.every(Boolean), `${tag}: the KOID, BOTZ and minimum weight cells come into view (${came.join(', ')})`);
+    await p.keyboard.press('Home');
+  }
+  // Every weight cell sits under its own column header; every row has its row header.
+  const headers = await p.$$eval('#etf-comparator table', (ts) => ts.map((t) => {
+    const cols = [...t.tHead.rows[0].cells];
+    const scoped = cols.every((c) => c.getAttribute('scope') === 'col');
+    return { cls: t.className, scoped, rows: [...t.tBodies[0].rows].map((r) => ({ head: r.cells[0].tagName === 'TH' && r.cells[0].getAttribute('scope') === 'row', nums: [...r.cells].filter((c) => c.classList.contains('num')).map((c) => cols[c.cellIndex].textContent.trim()) })) };
+  }));
+  const want = { 'etf-cats': ['Weight'], 'dir etf-cov': ['KOID', 'BOTZ'], 'dir etf-shared': ['KOID weight', 'BOTZ weight', 'Minimum'] };
+  check(headers.length === 4 && headers.every((h) => h.scoped && h.rows.every((r) => r.head && JSON.stringify(r.nums) === JSON.stringify(want[h.cls]))), `${tag}: each weight cell under its column header (${headers.map((h) => `${h.cls}: ${h.rows.length} rows`).join('; ')})`);
+  // The native disclosure, by keyboard.
+  await p.focus('details.etf-sources summary');
+  check(await p.evaluate(() => document.activeElement.tagName) === 'SUMMARY', `${tag}: focus on the classification sources`);
+  await p.keyboard.press('Enter');
+  check(await p.locator('details.etf-sources').evaluate((d) => d.open), `${tag}: Enter opens the classification sources`);
+  await p.keyboard.press('Tab');
+  check(await p.evaluate(() => document.activeElement.closest('details.etf-sources') !== null && document.activeElement.tagName === 'A'), `${tag}: Tab reaches the first source link`);
+  check(await p.locator('details.etf-sources ul.etf-src li').count() === 52 && await p.locator('details.etf-sources ul.etf-src li').first().isVisible(), `${tag}: 52 labelled sources visible when open`);
+  check(await overflow(p) <= 0, `${tag}: no overflow with the sources open`);
   await p.focus('details.etf-sources summary');
   await p.keyboard.press('Space');
-  check(!(await p.locator('details.etf-sources').evaluate((d) => d.open)), 'keyboard: Space closes them again');
+  check(!(await p.locator('details.etf-sources').evaluate((d) => d.open)), `${tag}: Space closes them again`);
+  await p.keyboard.press('Enter');
+  await p.keyboard.press('Enter');
+  check(!(await p.locator('details.etf-sources').evaluate((d) => d.open)), `${tag}: Enter opens and closes them again`);
   const ring = await p.evaluate(() => { const a = document.querySelector('#etf-shared a'); a.focus(); const s = getComputedStyle(a); return s.outlineStyle !== 'none' || s.boxShadow !== 'none'; });
-  check(ring, 'keyboard: a focused link in the table shows a focus indicator');
+  check(ring, `${tag}: a focused link in the table shows a focus indicator`);
   await ctx.close();
 }
 

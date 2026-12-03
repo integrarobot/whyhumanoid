@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { CATEGORY_IDS, FUNDS, etfProblems, formatBp, isFigi, isIsin, isSedol, readEtf, repositoryProblems, weightedOverlap } from './etf-overlap.mjs';
-import { NO_POSITION, renderEtfHoldings, renderEtfOverlap } from './etf-overlap-view.mjs';
+import { NO_POSITION, barWidth, renderEtfHoldings, renderEtfOverlap } from './etf-overlap-view.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -191,7 +191,7 @@ test('investment page: the section, its nav link and the totals as the data give
   }
   assert.match(sec, /0\.37% of futures/);
   assert.match(sec, /Unresolved equity: 0 bp in both funds/);
-  assert.match(sec, /<caption>The 17 securities held by both KOID and BOTZ/);
+  assert.match(sec, /<caption id="etf-shared-cap">The 17 securities held by both KOID and BOTZ/);
   // Column headers: three in each category table, three in the coverage table, eight in the shared holdings table.
   assert.equal((sec.match(/<th scope="col"/g) ?? []).length, 3 + 3 + 3 + 8);
   const det = sec.slice(sec.indexOf('<details class="etf-sources"'), sec.indexOf('</details>'));
@@ -224,4 +224,41 @@ test('profiles: the 28 exact securities carry #etf-holdings with both weights or
   assert.deepEqual(pages.sort(), Object.values(SLUGS).sort());
   assert.equal(renderEtfHoldings(x, 'ETR:SHA0'), '', 'a security outside profile_weights gets no section');
   assert.match(NO_POSITION(x), /^no position in this exact security in that fund's 2 December 2026 portfolio$/);
+});
+
+test('category bars: one fixed scale, 0–100% of net assets, width = bp / 10000 in both cards', () => {
+  const sec = between(read('investment/index.html'), '<section id="etf-comparator"');
+  for (const f of FUNDS) {
+    const card = sec.slice(sec.indexOf(`id="etf-fund-${f.toLowerCase()}"`), sec.indexOf('</article>', sec.indexOf(`id="etf-fund-${f.toLowerCase()}"`)));
+    const bars = [...card.matchAll(/<span class="etf-bar-fill" style="width:(\d+)\.(\d\d)%" data-bp="(\d+)"><\/span>/g)];
+    assert.equal(bars.length, 7, `${f}: seven bars`);
+    assert.deepEqual(bars.map((m) => Number(m[3])), CATEGORY_IDS.map((k) => x.funds[f].category_bp[k]), `${f}: bars in category order with their audited bp`);
+    // width% × 100 = bp exactly, i.e. width = bp / 10000 of the full bar, from integers.
+    for (const m of bars) assert.equal(Number(m[1]) * 100 + Number(m[2]), Number(m[3]), `${f}: ${m[0]}`);
+    assert.match(card, /<p class="etf-scale">Bar scale: 0–100% of the fund's net assets, the same in both cards\.<\/p>/);
+    assert.match(card, /<span class="etf-sr">Bar, 0–100% of net assets<\/span>/);
+  }
+  assert.ok(sec.includes('style="width:33.84%" data-bp="3384"') && sec.includes('style="width:39.42%" data-bp="3942"'), 'KOID Components and BOTZ Adjacent automation are no longer both full');
+  assert.doesNotMatch(sec, /style="width:100(\.00)?%"/);
+  // One bp value draws the same width in both cards: give BOTZ KOID's Components weight and compare the two bars.
+  const y = structuredClone(x);
+  y.funds.BOTZ.category_bp.components = x.funds.KOID.category_bp.components;
+  const html = renderEtfOverlap(y, { pathOf });
+  const width = (f) => html.slice(html.indexOf(`id="etf-fund-${f}"`)).match(/<tr class="etf-cat-components">.*?style="width:([^"]+)"/)[1];
+  assert.equal(width('koid'), width('botz'));
+  assert.equal(width('koid'), '33.84%');
+  assert.equal(barWidth(0), '0.00%');
+  assert.equal(barWidth(10000), '100.00%');
+});
+
+test('scrollable tables: focusable regions named by their captions', () => {
+  const sec = between(read('investment/index.html'), '<section id="etf-comparator"');
+  for (const id of ['etf-cov-cap', 'etf-shared-cap']) {
+    assert.ok(sec.includes(`tabindex="0" role="region" aria-labelledby="${id}"`), id);
+    assert.ok(sec.includes(`<caption id="${id}">`), `${id}: caption`);
+  }
+  assert.equal((sec.match(/class="scroll[^"]*"/g) ?? []).length, (sec.match(/class="scroll[^"]*" tabindex="0" role="region" aria-labelledby="/g) ?? []).length);
+  const prof = between(read('companies/tesla/index.html'), '<section id="etf-holdings"');
+  assert.ok(prof.includes('<div class="scroll" tabindex="0" role="region" aria-labelledby="etf-hold-cap"><table class="dir etf-hold"><caption id="etf-hold-cap">'));
+  assert.match(read('assets/etf-overlap.css'), /\.etf \.scroll\[role=region\]:focus-visible\{outline:2px solid var\(--amber\)/);
 });
