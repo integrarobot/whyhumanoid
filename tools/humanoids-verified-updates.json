@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-12-03T20:18:38.752751+00:00",
-    "import_run": "workbook export of 2026-12-03T20:18:38.752751+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
+    "snapshot": "2026-12-03T21:11:45.211775+00:00",
+    "import_run": "workbook export of 2026-12-03T21:11:45.211775+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
   },
   "updated": [
     {
@@ -2224,7 +2224,7 @@
     {
       "id": 86,
       "field": "Valuation",
-      "value": "1,680,949,867,080.00"
+      "value": "1,678,973,488,080.00"
     },
     {
       "id": 86,
@@ -2993,6 +2993,11 @@
     },
     {
       "id": 109,
+      "field": "Robot",
+      "value": "Khameleon"
+    },
+    {
+      "id": 109,
       "field": "Linkedin",
       "value": "https://www.linkedin.com/company/khameleon/"
     },
@@ -3009,7 +3014,12 @@
     {
       "id": 109,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2026 (Khameleon commercial-space robot public introduction)"
+    },
+    {
+      "id": 109,
+      "field": "Model checked",
+      "value": "Khameleon multifunctional mobile dual-arm robot; named in original maker introduction and khameleonrobotics.com, checked 2026-12-03"
     },
     {
       "id": 109,
@@ -3019,7 +3029,7 @@
     {
       "id": 109,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.khameleonrobotics.com/\n2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.khameleonrobotics.com/\n2026-11-23 | Platform / mobility only reviewed: Official product describes two arms and mobile base | https://www.khameleonrobotics.com/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.khameleonrobotics.com/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.khameleonrobotics.com/\n2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.khameleonrobotics.com/\n2026-11-23 | Platform / mobility only reviewed: Official product describes two arms and mobile base | https://www.khameleonrobotics.com/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.khameleonrobotics.com/\n2026-12-03 | Introduction-date review | 2026 | Khameleon | Khameleon commercial-space robot public introduction | https://www.youtube.com/watch?v=_EJdqocrS8I | Scope: Original maker video Introducing khameleon explicitly presents the commercial-space robot and links the same maker domain as this row. Player metadata and official channel feed place publication in September 2026 (UTC 30 September, publisher offset 29 September); retain year precision. Earlier 2025 development clips do not establish this named product introduction. Same record, no new robot row. | Corroboration: https://www.khameleonrobotics.com/"
     },
     {
       "id": 110,
@@ -3103,13 +3113,23 @@
     },
     {
       "id": 114,
+      "field": "Robot",
+      "value": "Eden I"
+    },
+    {
+      "id": 114,
       "field": "Careers",
       "value": "https://edenrobotics.ai/about/careers"
     },
     {
       "id": 114,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2026-05-27 (Eden I original maker launch)"
+    },
+    {
+      "id": 114,
+      "field": "Model checked",
+      "value": "Eden I industrial semi-humanoid; original Eden Robotics launch video explicitly names the robot, checked 2026-12-03"
     },
     {
       "id": 114,
@@ -3119,7 +3139,7 @@
     {
       "id": 114,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://edenrobotics.ai/\n2026-11-19 | Added: Careers | https://edenrobotics.ai/about/careers\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://edenrobotics.ai/"
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://edenrobotics.ai/\n2026-11-19 | Added: Careers | https://edenrobotics.ai/about/careers\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://edenrobotics.ai/\n2026-12-03 | Introduction-date review | 2026-05-27 | Eden Robotics | Eden I original maker launch | https://www.youtube.com/watch?v=oKlgnHUq0jo | Scope: Original maker title Introducing Eden I and Theta and description explicitly state Today we are launching Eden I, our industrial semi-humanoid robot. Official YouTube channel matches this existing catalogue row; player metadata and feed confirm 27 May 2026. Theta is not treated as a second robot or inherited date. Other technical fields remain as recorded."
     },
     {
       "id": 115,
@@ -3214,7 +3234,7 @@
     {
       "id": 118,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2026 (Vibe 01 concept and public hotel presentation)"
     },
     {
       "id": 118,
@@ -3224,7 +3244,7 @@
     {
       "id": 118,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.viberobotics.co/\n2026-11-19 | Added: Careers | https://www.viberobotics.co/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.viberobotics.co/"
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.viberobotics.co/\n2026-11-19 | Added: Careers | https://www.viberobotics.co/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.viberobotics.co/\n2026-12-03 | Introduction-date review | 2026 | Vibe Robotics | Vibe 01 concept and public hotel presentation | https://www.youtube.com/watch?v=-z2jPElrakw | Scope: Original Vibe 01 Concept Film published 13 October 2026 names this exact product; it is a concept presentation, not evidence of physical performance. Same maker original Vibe 01 First Hotel Appearance title dates its public hotel appearance to 8 November 2026; video uploaded 9 November. Retain year only | Corroboration: https://www.youtube.com/watch?v=cuDjKApdbRY"
     },
     {
       "id": 119,
@@ -5357,7 +5377,7 @@
         "Valuation": "Not verified",
         "Investors": "Not verified",
         "Rounds": "Not verified",
-        "Release": "Not verified (no dated presentation source established for this model)",
+        "Release": "2025 (Jingchu Elf named product introduction year)",
         "Height (cm)": "165",
         "Weight (kg)": "~70 (spec table also says 80)",
         "Walk (km/h)": "Not verified",
@@ -5375,7 +5395,7 @@
         "Price / availability": "Price not disclosed",
         "Autonomy / supervision": "Not verified",
         "Buyer checks": "Page gives both 70 kg and 80 kg",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.jingchurobot.cn/product_detail/3.html\n2026-11-19 | Added: Careers | https://www.jingchurobot.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.jingchurobot.cn/product_detail/3.html\n2026-12-03 | Pending-introduction follow-up | Date remains unverified. The 2025 first-year family chronology names Jingchu Elf but does not expressly date this model introduction. It is not sufficient to transfer the biped prototype or family year to the wheeled Elf model. | Reviewed source: https://news.hubeidaily.net/pc/c_4739928.html"
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.jingchurobot.cn/product_detail/3.html\n2026-11-19 | Added: Careers | https://www.jingchurobot.cn/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.jingchurobot.cn/product_detail/3.html\n2026-12-03 | Pending-introduction follow-up | Date remains unverified. The 2025 first-year family chronology names Jingchu Elf but does not expressly date this model introduction. It is not sufficient to transfer the biped prototype or family year to the wheeled Elf model. | Reviewed source: https://news.hubeidaily.net/pc/c_4739928.html\n2026-12-03 | Introduction-date review | 2025 | Hubei Daily, on-site report by Bao Dongxi | Jingchu Elf named product introduction year | https://news.hubeidaily.net/pc/c_4591499.html | Scope: Report dated 26 September 2025 expressly says Jingchu 2, Jingchu Elf and Jingchu Xiaochu were developed and introduced during the preceding six months. It separately dates Jingchu No.1 to October 2024 and identifies Elf as wheeled. This exact named-product timeline establishes 2025; no first-day claim or inherited biped prototype date."
       }
     },
     {
@@ -6459,7 +6479,7 @@
         "Valuation": "Not verified",
         "Investors": "Not verified",
         "Rounds": "Not verified",
-        "Release": "Not verified (no dated presentation source established for this model)",
+        "Release": "2025 (MH3 public unveiling year)",
         "Height (cm)": "Not verified",
         "Weight (kg)": "Not verified",
         "Walk (km/h)": "Not verified",
@@ -6477,7 +6497,7 @@
         "Price / availability": "Price not disclosed; phased deployment with manufacturing partners",
         "Autonomy / supervision": "AI autonomy combined with remote teleoperation (company)",
         "Buyer checks": "Inherently stable design with power-off brakes (company). Payload not quantified",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.mirsee.com/\n2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.mirsee.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.mirsee.com/"
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official site; specifications as noted | Website captured\nhttps://www.mirsee.com/\n2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.mirsee.com/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.mirsee.com/\n2026-12-03 | Introduction-date review | 2025 | Mirsee Robotics | MH3 public unveiling year | https://www.youtube.com/watch?v=n177Zja4E4o | Scope: Original maker video published 3 October 2025 explicitly says its recent Humanoids, AI, and Drinks event in Waterloo unveiled MH3. This binds the third-generation record to a public unveiling in 2025. Retain year only because the exact earlier event day is not stated"
       }
     },
     {
@@ -6839,7 +6859,7 @@
         "Valuation": null,
         "Investors": null,
         "Rounds": null,
-        "Release": "Not verified (no dated presentation source established for this model)",
+        "Release": "2025-03 (Mornine M1 presentation at Chery intelligent strategy event)",
         "Height (cm)": null,
         "Weight (kg)": null,
         "Walk (km/h)": null,
@@ -6857,7 +6877,7 @@
         "Price / availability": "Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.",
         "Autonomy / supervision": "Autonomy and required human assistance were not assessed for this configuration.",
         "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
-        "Sources / checked": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://www.robotseuropa.com/eu-es/AiMOGA-Mornine-Multilingual-AI-Powered-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None"
+        "Sources / checked": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://www.robotseuropa.com/eu-es/AiMOGA-Mornine-Multilingual-AI-Powered-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None\n2026-12-03 | Introduction-date review | 2025-03 | Economic Observer via Phoenix Finance | Mornine M1 presentation at Chery intelligent strategy event | https://finance.ifeng.com/c/8sLX2u9FTYf | Scope: Economic Observer report dated 15 April 2026 explicitly names Mornine M1 shown at Chery intelligent strategy presentation in March 2025. Keep month precision; distinguish 2024 Mornine prototype, January 2025 company formation, April deliveries and April 2026 retail opening. Technical performance and exact retail hardware revision are not established by this chronology."
       }
     },
     {
@@ -7409,7 +7429,7 @@
         "Valuation": null,
         "Investors": null,
         "Rounds": null,
-        "Release": "Not verified (no dated presentation source established for this model)",
+        "Release": "2025-07 (M7 half-body module product introduction)",
         "Height (cm)": null,
         "Weight (kg)": null,
         "Walk (km/h)": null,
@@ -7427,7 +7447,7 @@
         "Price / availability": "Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.",
         "Autonomy / supervision": "Autonomy and required human assistance were not assessed for this configuration.",
         "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
-        "Sources / checked": "2026-12-03 | Manufacturer identity and commercial listing reviewed. Technical performance not graded.\nhttps://www.robotera.com/en/robotics/M7.html\nhttps://www.robotseuropa.com/eu-es/Robotera-M7-Upper-Body-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.robotera.com/en/robotics/M7.html"
+        "Sources / checked": "2026-12-03 | Manufacturer identity and commercial listing reviewed. Technical performance not graded.\nhttps://www.robotera.com/en/robotics/M7.html\nhttps://www.robotseuropa.com/eu-es/Robotera-M7-Upper-Body-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.robotera.com/en/robotics/M7.html\n2026-12-03 | Introduction-date review | 2025-07 | IPO Zaozhidao, Stone Jin, via Leju Finance | M7 half-body module product introduction | https://m.lejucaijing.com/news-7397095572492711186.html | Scope: Contemporaneous 20 November 2025 product chronology explicitly says July 2025 introduction of L7 and its half-body module M7. National Embodied Intelligence Pilot Base catalogue independently states M7 released in July 2025. This names M7 itself rather than inheriting L7 date or later deployment/firmware timestamps. Month precision retained. | Corroboration: https://www.jszn.cn/article/93741897247374849"
       }
     },
     {

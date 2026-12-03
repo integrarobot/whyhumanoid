@@ -23,7 +23,7 @@ const esbuild = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'esbui
 const out = staging ? 'worker.staging.js' : 'worker.dashboard.js';
 execFileSync(esbuild, [
   path(staging ? 'staging-entry.js' : 'dashboard-entry.js'),
-  '--bundle', '--format=esm', '--platform=browser', '--conditions=worker,browser', '--minify',
+  '--bundle', '--format=esm', '--platform=browser', '--conditions=worker,browser', '--minify', '--loader:.ttf=binary',
   `--outfile=${path(`../dist/${out}`)}`, '--log-level=warning',
 ], { stdio: 'inherit' });
 console.log(`built dist/${out}`);

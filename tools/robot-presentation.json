@@ -2436,7 +2436,7 @@
     "109": {
       "recorded": {
         "Lab": "Khameleon",
-        "Robot": "Not disclosed"
+        "Robot": "Khameleon"
       },
       "image": {
         "src": "/assets/robots/khameleon-platform/khameleon-platform-full-body.webp",
@@ -2481,14 +2481,14 @@
     "114": {
       "recorded": {
         "Lab": "Eden",
-        "Robot": null
+        "Robot": "Eden I"
       },
       "image": {
         "src": "/assets/robots/eden-prototype-platform/eden-prototype-platform-full-body.webp",
         "fallback": "/assets/robots/eden-prototype-platform/eden-prototype-platform-full-body.png",
         "width": 306,
         "height": 628,
-        "alt": "Eden Robotics prototype platform, full body, side view, two grippers on a column and caster base, still from the official demo",
+        "alt": "Eden Robotics prototype platform on a caster base, from an official demo; exact hardware revision not established",
         "credit": "Image: Eden Robotics, complete prototype platform on caster base, official demo still (2026)",
         "provenance": "ops/media/robots/eden-prototype-platform/PROVENANCE.md"
       }

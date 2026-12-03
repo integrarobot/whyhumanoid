@@ -313,7 +313,7 @@ export async function generateReleasePdf(db, releaseId, body, now) {
   const check = validateRelease(content, { final: true, audience: scope.answers?.report_audience });
   if (check.error) return { saved: false, problems: check.problems };
   const name = await agenteReportName(r.scope_json, r.content_json);
-  const bytes = await renderAgenteReport({ scope, content, releaseId, date: new Date(r.created_at * 1000).toISOString().slice(0, 10) });
+  const bytes = await renderAgenteReport({ scope, content, releaseId, caseId: r.case_id, date: new Date(r.created_at * 1000).toISOString().slice(0, 10) });
   if (bytes.length > PDF_MAX_BYTES) throw new HttpError(413, 'pdf_too_large');
   return storePdf(db, r, bytes, name, now);
 }
