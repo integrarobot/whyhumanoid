@@ -1178,10 +1178,8 @@ try {
   await op.fill('[data-sec="provider_scope_note"] textarea', 'Provider options deferred by written agreement until the lift study is done.');
   await op.waitForFunction(() => /Draft saved/.test(document.getElementById('opr-save')?.textContent || ''), null, { timeout: 10000 });
   check(/Done: Every required section is complete/.test(await op.textContent('#opr-check')), 'the operator checklist shows a complete release');
-  const pdf = Buffer.from('%PDF-1.4\n% synthetic browser check\n%%EOF\n');
-  await op.setInputFiles('#opr-pdf-file', { name: 'diagnostic-check.pdf', mimeType: 'application/pdf', buffer: pdf });
-  await op.waitForFunction(() => /Attached: diagnostic-check\.pdf/.test(document.body.textContent), null, { timeout: 10000 });
-  await op.fill('#opr-note', 'PDF emailed to the buyer (local check).');
+  await op.click('#opr-generate');
+  await op.waitForFunction(() => /Attached: agente-release-[a-f0-9]+\.pdf/.test(document.body.textContent), null, { timeout: 10000 });
   await op.click('#opr-deliver');
   await op.waitForFunction(() => /Issued and delivered/.test(document.getElementById('db-panel').textContent), null, { timeout: 10000 });
   const delivered = await (await ctx.call('GET', `/v1/planner/cases/${buyer.caseId}`, { token: buyer.session })).json();

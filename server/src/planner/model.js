@@ -75,6 +75,11 @@ export const KINDS = Object.freeze({
     label: 'Option', statusOptions: opts([['candidate', 'Candidate'], ['shortlisted', 'Shortlisted'], ['rejected', 'Rejected'], ['selected', 'Selected']]), defaultStatus: 'candidate',
     fields: [
       T('title', 'Option', { required: true }), S('approach', 'Approach', APPROACH), T('provider', 'Provider'),
+      S('commercial_mode', 'How the work would be provided', opts([['current_process', 'Current process'], ['process_improvement', 'Process improvement'], ['purchase', 'Purchase'], ['raas', 'Robots as a service'], ['managed_service', 'Operated service']])),
+      S('investment', 'Investment category', opts([['no_capex', 'No new capital investment'], ['capex', 'Capital investment'], ['recurring', 'Recurring commitment'], ['unknown', 'To establish']])),
+      P('proposal', 'What would change'), P('setup_scope', 'Setup, training and safety'), P('operating_scope', 'Operation, maintenance and exit'),
+      P('responsibility', 'Who provides, approves and supports it'), P('dependencies', 'Dependencies and overlap with other options'),
+      P('proof_needed', 'What must be tested or confirmed'),
       { id: 'source_urls', label: 'Sources', kind: 'urls' }, P('constraints', 'Constraints and conditions'), P('evidence', 'Evidence'),
       { id: 'quote_amount', label: 'Quote or cost value', kind: 'number' }, T('quote_currency', 'Currency', { hint: 'ISO code, for example EUR or USD.' }),
       T('quote_scope', 'What the value covers', { hint: 'For example equipment only, or a monthly RaaS fee.' }),

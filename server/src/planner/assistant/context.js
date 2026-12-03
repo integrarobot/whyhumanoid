@@ -10,6 +10,7 @@ import { CONTEXT_FIELDS } from '../service.js';
 
 export const SECTIONS = Object.freeze(['overview', 'context', 'tasks', 'requirements', 'diagnostic', 'plan', 'options', 'pilot', 'history', 'export']);
 const SECTION_KINDS = { overview: [], context: [], tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'], history: [], export: [] };
+const PRIVATE_MEDIA = new Set(['site_photos', 'site_videos', 'visual_evidence_notes']);
 export const MAX_CONTEXT_CHARS = 24_000;
 const cut = (v, n) => { const s = typeof v === 'string' ? v : JSON.stringify(v); return s.length > n ? `${s.slice(0, n - 1)}…` : s; };
 const CONTEXT_LABELS = Object.fromEntries(CONTEXT_FIELDS.flatMap((f) => (f.extra ? [[f.id, f.label], [f.extra.id, f.extra.label]] : [[f.id, f.label]])));
@@ -43,7 +44,7 @@ export function caseContext(view, { section, recordId }) {
   const record = recordId ? visible.find((i) => i.id === recordId) : null;
   const focus = new Set(SECTION_KINDS[section] ?? []);
   const ctx = view.case.context ?? {};
-  const filled = Object.fromEntries(Object.entries(ctx).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [CONTEXT_LABELS[k] ?? k, cut(Array.isArray(v) ? v.map((x) => contextOptionLabel(k, x)).join('; ') : contextOptionLabel(k, v), section === 'context' ? 1500 : 600)]));
+  const filled = Object.fromEntries(Object.entries(ctx).filter(([k, v]) => !PRIVATE_MEDIA.has(k) && v !== undefined && v !== '').map(([k, v]) => [CONTEXT_LABELS[k] ?? k, cut(Array.isArray(v) ? v.map((x) => contextOptionLabel(k, x)).join('; ') : contextOptionLabel(k, v), section === 'context' ? 1500 : 600)]));
   const empty = CONTEXT_FIELDS.filter((f) => ctx[f.id] === undefined || ctx[f.id] === '').map((f) => f.label);
   const locked = Object.keys(KINDS).filter((k) => !FREE_KINDS.includes(k) && !view.planner.active);
   const build = (detail) => ({
@@ -101,6 +102,7 @@ export function checkDraft(view, draft) {
   const out = {};
   for (const [k, v] of Object.entries(fields)) {
     if (!ids.has(k)) throw new HttpError(400, 'invalid_draft');
+    if (target === 'context' && PRIVATE_MEDIA.has(k)) continue;
     if (typeof v === 'string') { if (v.length > 4000) throw new HttpError(400, 'invalid_draft'); if (v.trim()) out[k] = v; }
     else if (typeof v === 'number' && Number.isFinite(v)) out[k] = v;
     else if (Array.isArray(v) && v.length <= 20 && v.every((x) => typeof x === 'string' && x.length <= 300)) out[k] = v;

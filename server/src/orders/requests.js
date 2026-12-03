@@ -78,7 +78,7 @@ export function submissionPlan({db,config,account,row,answers,now,link=null}) {
   const text=JSON.stringify(checked.answers);
   if(text.length>MAX_BYTES) throw new HttpError(413,'answers_too_large');
   const rev=row.revision+1,service=REPORT_SERVICES_BY_ID.get(row.service),form=intakeQuestionnaireFor(row.service);
-  const full=form.fields.flatMap(f=>f.extra?[f,f.extra]:[f]).filter(f=>checked.answers[f.id]!==undefined)
+  const full=form.fields.flatMap(f=>f.extra?[f,f.extra]:[f]).filter(f=>checked.answers[f.id]!==undefined && f.kind!=='media_links' && !['visual_evidence_notes','evidence_links'].includes(f.id))
     .map(f=>`${f.label}:\n${Array.isArray(checked.answers[f.id])?checked.answers[f.id].join('\n\n'):checked.answers[f.id]===true?'Yes':f.id==='sector'?sectorLabel(checked.answers[f.id]):checked.answers[f.id]}`).join('\n\n');
   const messages=[
     {id,kind:`request_operator_v${rev}`,to:SUPPORT_EMAIL,subject:`[Why Humanoid?] Information to review: ${service.name} (${id}, v${rev})`,body:`New company information for review BEFORE payment.\n\nCustomer email: ${account.email}\nRequest: ${id}\nRevision: ${rev}\nService: ${service.name}\n\n${full}\n\nReview the request, ask for missing information, or approve it to send the payment link.\nPrivate operator queue: ${config.appUrl}#ops/requests/${id}\nNo payment or delivery deadline has started.`},

@@ -1,0 +1,186 @@
+// The report is a projection of the approved intake and the same release used to populate the Planner.
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import E from '../../../assets/economics-core.js';
+import { sha256Hex } from '../crypto.js';
+
+export async function agenteReportName(scopeJson, contentJson) {
+  const digest = await sha256Hex(JSON.stringify([scopeJson, contentJson]));
+  return `agente-release-${digest}.pdf`;
+}
+
+const language = {
+  executive: {
+    title: 'Deployment decision', summary: 'Decision and business impact',
+    options: 'Choices and investment', economics: 'What each accepted unit could cost',
+    tests: 'What must be proven before committing', prepare: 'Changes to make first',
+  },
+  technical: {
+    title: 'Deployment engineering diagnostic', summary: 'Engineering assessment',
+    options: 'Technical alternatives and integration scope', economics: 'Unit economics and scenario inputs',
+    tests: 'Pilot protocol and acceptance', prepare: 'Prerequisites and dependencies',
+  },
+  mixed: {
+    title: 'Robot integration diagnostic', summary: 'Decision summary',
+    options: 'Alternatives and investment', economics: 'Cost per accepted task',
+    tests: 'Pilot and acceptance', prepare: 'Preparation and dependencies',
+  },
+};
+
+const choices = {
+  pilot: 'Run a first pilot', prepare: 'Prepare before a pilot', investigate: 'Investigate further first',
+  other_approach: 'Use another approach', postpone: 'Postpone the investment',
+};
+const investment = { no_capex: 'No new capital investment', capex: 'Capital investment', recurring: 'Recurring commitment', unknown: 'Investment to establish' };
+const mode = { current_process: 'Current process', process_improvement: 'Process improvement', purchase: 'Purchase', raas: 'Robots as a service', managed_service: 'Operated service' };
+const readable = (s) => String(s ?? '').replace(/_/g, ' ');
+const value = (o) => o?.status === 'ok' ? new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format(o.value) : 'Not estimable';
+
+function economicsLines(economics, technical) {
+  const file = economics?.scenario;
+  const lines = economics?.notes ? [['Basis and limits', economics.notes]] : [];
+  if (!file) return [...lines, ['Comparison pending', 'Add comparable task, workload and cost inputs to estimate the full cost.']];
+  const result = E.computeAll(file);
+  if (!result.ok || !result.results.length) return [...lines, ['Comparison pending', 'Comparable scenario results are not available.']];
+  const unit = file.task.unit || 'accepted task';
+  const fmt = (v) => v?.status === 'ok' ? `${file.currency} ${value(v)} per ${unit}` : 'Not estimable';
+  lines.push(['Comparable scope', [file.task.name, file.task.acceptance, file.task.demand?.value == null ? null : `${file.task.demand.value} units/year`, file.task.horizon_years?.value == null ? null : `${file.task.horizon_years.value} years`].filter(Boolean).join(' · ')]);
+  lines.push(['Current process', fmt(result.results[0].outputs.baseline_cost_per_accepted_task)]);
+  for (const entry of result.results) {
+    const output = entry.outputs.total_cost_per_accepted_task;
+    lines.push([entry.label, fmt(output)]);
+    if (technical && output?.missing?.length) lines.push(['Missing inputs', output.missing.map((path) => readable(path.split('.').at(-1))).join(', ')]);
+    if (technical && entry.outputs.support_and_rework_hours?.status === 'ok') {
+      lines.push(['Support and rework', `${value(entry.outputs.support_and_rework_hours)} hours/year`]);
+    }
+  }
+  lines.push(['How to read this', 'Scenario estimates use the same demand and quality target. A quote may cover only one part of the rollout. Taxes, financing and discounting are excluded.']);
+  return lines;
+}
+
+function reportBlocks(scope, content) {
+  const answers = scope.answers ?? {};
+  const audience = Object.hasOwn(language, answers.report_audience) ? answers.report_audience : 'mixed';
+  const copy = language[audience];
+  const blocks = [];
+  const block = (title, entries) => blocks.push({ title, entries: entries.filter((entry) => entry[1]) });
+  block(copy.summary, [['Recommendation', choices[content.recommendation]], ['', (audience === 'executive' ? content.business_summary : audience === 'technical' ? content.technical_summary : content.business_summary) || content.summary], ['Why', content.recommendation_rationale]]);
+  if (audience === 'executive') block(copy.economics, economicsLines(content.economics, false));
+  block('Current operation and evidence', [
+    ['Decision to support', answers.decision], ['Work described by the company', answers.tasks?.join('\n\n')],
+    ['Operating and quality conditions', answers.rules_and_exceptions], ['Line baseline and sources', answers.context_sources],
+    ['Visual evidence submitted', answers.site_photos || answers.site_videos ? `${(answers.site_photos || '').split('\n').filter(Boolean).length} photo link(s) and ${(answers.site_videos || '').split('\n').filter(Boolean).length} video link(s). References are in the private case.` : 'No photo or video links in the approved scope.'],
+    ['Reviewed observations', content.visual_findings || 'The release records no observations verified from photos or videos.'],
+  ]);
+  block(copy.prepare, (content.preparation ?? []).map((p) => [p.title, p.details || p.title]));
+  const alternatives = content.alternatives ?? [];
+  for (const group of [
+    { title: 'Changes without new capital investment', rows: alternatives.filter((x) => x.investment === 'no_capex') },
+    { title: copy.options, rows: alternatives.filter((x) => x.investment !== 'no_capex') },
+  ]) {
+    if (group.rows.length) block(group.title, group.rows.flatMap((o, i) => [
+      [`${i + 1}. ${o.title}`, [mode[o.commercial_mode], investment[o.investment], o.provider].filter(Boolean).join(' · ') || readable(o.approach) || 'Option under consideration'],
+      ['What changes', o.proposal], ['Evidence', o.evidence], ['Constraints', o.constraints],
+      ['Setup, training and safety', o.setup_scope], ['Operation, maintenance and exit', o.operating_scope],
+      ['Who is responsible', o.responsibility], ['Dependencies and overlap', o.dependencies], ['What to verify', o.proof_needed],
+      ['Quote', o.quote_amount != null ? [o.quote_amount, o.quote_currency, o.quote_scope, readable(o.quote_basis), o.quote_date].filter(Boolean).join(' · ') : 'Amount pending'],
+      ['Sources', o.source_urls?.join('\n')],
+    ]));
+  }
+  if (audience !== 'executive') block(copy.economics, economicsLines(content.economics, audience === 'technical'));
+  block('Task priorities and requirements', [
+    ...(content.priorities ?? []).map((p) => [p.task, `${readable(p.priority)} · ${p.rationale}`]),
+    ...(content.requirements ?? []).map((r) => [r.title, [r.level, r.evidence, r.unknowns, r.validation_questions].filter(Boolean).join(' · ')]),
+  ]);
+  block('Provider options', [
+    ...(content.providers ?? []).map((p) => [p.name, [p.role, p.coverage, p.rationale, p.source_urls?.join('\n')].filter(Boolean).join('\n')]),
+    ['Coverage of the shortlist', content.provider_scope_note],
+  ]);
+  if (content.pilot) block(copy.tests, [
+    ['Scope', content.pilot.scope], ['Measures', content.pilot.measures], ['Targets', content.pilot.targets],
+    ['Acceptance', content.pilot.acceptance], ['When to review', content.pilot.review_criteria],
+    ['Stop criteria', content.pilot.stop_criteria], ['Next decisions', content.pilot.next_decisions],
+  ]);
+  block('Actions and milestones', [
+    ...(content.actions ?? []).map((a) => [a.title, [a.owner_label, a.due_on, a.details, a.blocked_reason].filter(Boolean).join(' · ') || 'Details in the private Planner.']),
+    ...(content.milestones ?? []).map((m) => [m.title, [m.due_on, m.details].filter(Boolean).join(' · ') || 'See the private Planner.']),
+  ]);
+  return { copy, audience, blocks };
+}
+
+// Standard PDF fonts support all Western European characters in WinAnsi. Substitute only glyphs they cannot encode.
+function printable(text, font) {
+  const substitutions = { 'π': 'pi', '≥': '>=', '≤': '<=', '−': '-', '→': ' to ' };
+  return [...String(text).normalize('NFC')].map((c) => {
+    try { font.encodeText(c); return c; }
+    catch { return substitutions[c] || '?'; }
+  }).join('');
+}
+
+export async function renderAgenteReport({ scope, content, releaseId, date }) {
+  const document = await PDFDocument.create({ updateMetadata: false });
+  document.setTitle('Why Humanoid? | AGENTE');
+  document.setAuthor('Why Humanoid?');
+  document.setCreationDate(new Date(`${date}T00:00:00Z`));
+  const regular = await document.embedFont(StandardFonts.Helvetica);
+  const bold = await document.embedFont(StandardFonts.HelveticaBold);
+  const { copy, blocks } = reportBlocks(scope, content);
+  const width = 595, height = 842, margin = 52;
+  const ink = rgb(0.1, 0.13, 0.15), muted = rgb(0.34, 0.4, 0.43), accent = rgb(0.37, 0.28, 0.07);
+  let page, y;
+  function nextPage() {
+    page = document.addPage([width, height]);
+    page.drawRectangle({ x: 0, y: 0, width, height, color: rgb(1, 1, 1) });
+    page.drawText('WHY HUMANOID?  /  AGENTE', { x: margin, y: 799, font: bold, size: 10, color: accent });
+    page.drawLine({ start: { x: margin, y: 786 }, end: { x: width - margin, y: 786 }, color: accent, thickness: 0.7 });
+    y = 762;
+  }
+  function wrapLine(text, font, size) {
+    const max = width - margin * 2;
+    const rows = [];
+    let row = '';
+    for (const word of printable(text, font).trim().split(/\s+/)) {
+      const withWord = row ? row + ' ' + word : word;
+      if (font.widthOfTextAtSize(withWord, size) <= max) { row = withWord; continue; }
+      if (row) rows.push(row);
+      row = '';
+      for (const c of word) {
+        if (font.widthOfTextAtSize(row + c, size) > max) { rows.push(row); row = ''; }
+        row += c;
+      }
+    }
+    if (row) rows.push(row);
+    return rows;
+  }
+  function write(text, { font = regular, size = 10.5, color = ink } = {}) {
+    for (const paragraph of String(text).split(/\r?\n/)) {
+      if (!paragraph.trim()) { y -= size; continue; }
+      for (const row of wrapLine(paragraph, font, size)) {
+        if (y < 66) nextPage();
+        page.drawText(row, { x: margin, y, font, size, color });
+        y -= size * 1.37;
+      }
+    }
+  }
+  nextPage();
+  write(copy.title, { font: bold, size: 24 });
+  if (scope.answers?.company_name) write(scope.answers.company_name, { size: 15 });
+  write(`Private report · ${date} · ${releaseId}`, { color: muted });
+  if (scope.case_revision != null) write(`Approved case revision ${scope.case_revision}`, { color: muted });
+  for (const { title, entries } of blocks) {
+    if (!entries.length) continue;
+    if (y < 145) nextPage();
+    y -= 18;
+    write(title, { font: bold, size: 15, color: accent });
+    y -= 5;
+    for (const [label, text] of entries) {
+      if (label && y < 95) nextPage();
+      if (label) write(label, { font: bold, size: 10.5 });
+      write(text);
+      y -= 6;
+    }
+  }
+  for (const [index, sheet] of document.getPages().entries()) {
+    sheet.drawText(`Private deployment diagnostic   |   ${index + 1} / ${document.getPageCount()}`, { x: margin, y: 33, font: regular, size: 9, color: muted });
+  }
+  return document.save();
+}

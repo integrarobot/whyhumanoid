@@ -39,6 +39,7 @@ export async function deriveAnswers(db, row, { acknowledgement = false } = {}) {
   const inScope = tasks.filter((t) => t.status === 'in_scope');
   const chosen = (inScope.length ? inScope : tasks).slice(0, MAX_TASKS);
   const answers = { ...parse(row.context_json) };
+  answers.report_audience ??= 'mixed';
   if (chosen.length) answers.tasks = chosen.map(taskText);
   const reqs = items.filter((i) => i.kind === 'requirement' && i.status !== 'dropped');
   const qa = items.filter((i) => i.kind === 'question' && i.data.answer);

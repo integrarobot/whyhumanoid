@@ -22,7 +22,7 @@ const MAIN = {
 };
 const MAIN_INTEGRATION_INTAKE = 'e18aaa10289825f7b47e522d401bca1212d2fe031b926d0d8c7436fa4aa672aa';
 
-test('the other forms, the services and the plan are byte-identical to main; the integration intake only adds the sector', async () => {
+test('the other forms, the services and the plan are byte-identical to main; the integration intake adds the sector, report audience and visual evidence', async () => {
   const ctx = await setup();
   for (const [path, hash] of Object.entries(MAIN)) {
     const r = await ctx.call('GET', path);
@@ -40,8 +40,9 @@ test('the other forms, the services and the plan are byte-identical to main; the
   assert.deepEqual({ label: field.label, kind: field.kind, required: field.required, section: field.section }, { label: 'Company sector', kind: 'select', required: false, section: 'Company and decision' });
   assert.deepEqual(field.options.map(([k]) => k), SECTORS);
   assert.deepEqual(COMPANY_SECTORS.map(([k]) => k), SECTORS);
-  // Without the one added field, the served definition is main's, byte for byte.
-  assert.equal(sha(JSON.stringify({ ...served, fields: served.fields.filter((f) => f.id !== 'sector') })), MAIN_INTEGRATION_INTAKE);
+  // Without the added intake fields, the served definition matches the original hash.
+  const added = new Set(['sector', 'report_audience', 'site_photos', 'site_videos', 'visual_evidence_notes']);
+  assert.equal(sha(JSON.stringify({ ...served, fields: served.fields.filter((f) => !added.has(f.id)) })), MAIN_INTEGRATION_INTAKE);
   for (const service of ['component-manufacturing-study']) assert.equal(intakeQuestionnaireFor(service).fields.some((f) => f.id === 'sector'), false);
   // The Planner model offers it in the case context (the same definition).
   const model = await (await ctx.call('GET', '/v1/planner/model')).json();

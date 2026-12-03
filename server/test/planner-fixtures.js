@@ -184,7 +184,7 @@ export async function deliveredCase(ctx, email, fixture, { sendWebhook, T0, oper
   const { orderId } = await purchaseDiagnostic(ctx, o, op, { sendWebhook, T0 });
   const rel = (await (await ctx.call('POST', `/v1/ops/planner/orders/${orderId}/release`, { token: op, body: {} })).json()).release;
   const saved = await (await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}`, { token: op, body: { draft_revision: rel.draft_revision, content: RELEASE_CONTENT } })).json();
-  const pdf = await (await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}/pdf`, { token: op, body: { draft_revision: saved.draft_revision, name: 'diagnostic.pdf', data_base64: toBase64(syntheticPdf(2048)) } })).json();
+  const pdf = await (await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}/generate-pdf`, { token: op, body: { draft_revision: saved.draft_revision } })).json();
   const d = await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}/deliver`, { token: op, body: { content_sha256: saved.content_sha256, pdf_sha256: pdf.pdf.sha256, delivery_note: 'PDF emailed (test).' } });
   assert.equal(d.status, 200, await d.clone().text());
   o.revision = (await getCase(ctx, o)).body.case.revision;

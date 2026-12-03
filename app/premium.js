@@ -1004,8 +1004,15 @@
   }
 
   // The company sector shows its option label; every other answer shows as given.
-  const answerText = (f, v) => (f.id === 'sector' && f.kind === 'select' ? (f.options.find(([k]) => k === v)?.[1] ?? v) : v);
-  const requestAnswers = (form, values) => `<dl class="db-kv">${allFields(form).filter(f => answered(f,values[f.id])).map(f => `<dt>${esc(f.label)}</dt><dd>${esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : answerText(f, values[f.id]))}</dd>`).join('')}</dl>`;
+  const answerText = (f, v) => (f.kind === 'select' ? (f.options.find(([k]) => k === v)?.[1] ?? v) : v);
+  const mediaLinks = (value) => String(value || '').split('\n').flatMap((address) => {
+    try {
+      const u = new URL(address.trim());
+      return u.protocol === 'https:' && !u.username && !u.password ? [u.href] : [];
+    } catch { return []; }
+  });
+  const mediaAnswer = (value) => mediaLinks(value).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open private link ${i + 1}</a>`).join(' · ');
+  const requestAnswers = (form, values) => `<dl class="db-kv">${allFields(form).filter(f => answered(f,values[f.id])).map(f => `<dt>${esc(f.label)}</dt><dd>${f.kind === 'media_links' ? mediaAnswer(values[f.id]) : esc(Array.isArray(values[f.id]) ? values[f.id].join('\n\n') : values[f.id] === true ? 'Yes' : answerText(f, values[f.id]))}</dd>`).join('')}</dl>`;
   async function showRequest(id, {problems = {}, review = false} = {}) {
     mark('reports'); const t=claim('Company information before payment'), panel=$('db-panel');
     if(!state.session) { loaded(); panel.innerHTML='<h2 id="db-title">Your company information</h2><p>Sign in with the email address used for this request. No payment or subscription is needed to submit information.</p>'; return; }
@@ -1078,7 +1085,7 @@
     const aria = `${f.required ? ' aria-required="true"' : ''}${desc ? ` aria-describedby="${desc}"` : ''}${problems[f.id] ? ' aria-invalid="true"' : ''}`;
     const unknownBtn = f.unknown ? ` <button type="button" class="btn ghost q-unknown" data-for="${id}">Unknown</button>` : '';
     let input;
-    if (f.kind === 'paragraph') input = `<textarea id="${id}" rows="4" maxlength="4000"${aria}>${esc(v ?? '')}</textarea>`;
+    if (f.kind === 'paragraph' || f.kind === 'media_links') input = `<textarea id="${id}" rows="${f.kind === 'media_links' ? 3 : 4}" maxlength="4000"${aria}>${esc(v ?? '')}</textarea>`;
     else if (f.kind === 'select') input = `<select id="${id}"${aria}><option value="">Choose…</option>${f.options.map(([k, t]) => `<option value="${esc(k)}"${v === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
     else if (f.kind === 'multi') return `<fieldset class="q-f" data-f="${f.id}"><legend>${esc(f.label)}${req}</legend>${hint}<div class="q-multi">${f.options.map(([k, t]) => `<label><input type="checkbox" name="${id}" value="${esc(k)}"${(v || []).includes(k) ? ' checked' : ''}> ${esc(t)}</label>`).join('')}</div>${err}</fieldset>`;
     else if (f.kind === 'tasks') {
@@ -1797,7 +1804,7 @@
   const PL_PHASE = { exploring: 'Exploring', diagnostic_requested: 'Diagnostic requested', diagnostic_in_progress: 'Diagnostic in preparation', planning: 'Planning', pilot: 'Pilot', scaling: 'Scaling', paused: 'Paused' };
   const PL_COLUMNS = [['todo', 'To do'], ['in_progress', 'In progress'], ['blocked', 'Blocked'], ['done', 'Done']];
   const PL_ORIGIN = { professional: 'From the diagnosis', operator: 'From our analyst', owner: 'Added by your team' };
-  const PL_PROBLEM = { ...PROBLEM, not_a_number: 'Enter a number', not_a_date: 'Enter a date (YYYY-MM-DD)', not_a_reference: 'Choose one of the listed records', unknown_field: 'Not a field of this record', invalid_progress: 'Each entry needs a date and a measure', too_many: 'Too many entries', invalid_economics: 'Check the scenario inputs', self_reference: 'A record cannot depend on itself', too_large: 'Too long overall', choose_up_to_three_in_scope: 'Mark at most three tasks as in scope', requirements_and_answers_too_long: 'Requirements and answers are too long for one submission' };
+  const PL_PROBLEM = { ...PROBLEM, up_to_eight_https_links: 'Enter up to eight HTTPS links, one per line', not_a_number: 'Enter a number', not_a_date: 'Enter a date (YYYY-MM-DD)', not_a_reference: 'Choose one of the listed records', unknown_field: 'Not a field of this record', invalid_progress: 'Each entry needs a date and a measure', too_many: 'Too many entries', invalid_economics: 'Check the scenario inputs', self_reference: 'A record cannot depend on itself', too_large: 'Too long overall', choose_up_to_three_in_scope: 'Mark at most three tasks as in scope', requirements_and_answers_too_long: 'Requirements and answers are too long for one submission' };
   const plUrl = (tab, extra = '') => `#planner/${PL.id}${tab && tab !== 'overview' ? '/' + tab : ''}${extra}`;
   const plItems = (kind) => (PL.view?.items || []).filter((i) => i.kind === kind).sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
   const plTitle = (i) => i.data.title || i.data.question || PL.model.kinds[i.kind].label;
@@ -2508,7 +2515,7 @@
     else if (tab === 'requirements') body = `${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
     else if (tab === 'diagnostic') body = await plDiagnosticHtml();
     else if (tab === 'plan') body = plPlanHtml();
-    else if (tab === 'options') body = `<h3>Options</h3>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Results are scenarios based on your inputs, not measured ROI. A supplier charge is not the whole cost to your company.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
+    else if (tab === 'options') body = `${plAgenteComparison()}<h3>Options</h3>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Results are scenarios based on your inputs, not measured ROI. A supplier charge is not the whole cost to your company.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
     else if (tab === 'pilot') body = plPilotHtml();
     else if (tab === 'history') body = plHistoryHtml();
     else if (tab === 'export') body = plExportHtml();
@@ -2564,18 +2571,46 @@
   function plOverviewHtml() {
     const v = PL.view, o = v.overview, c = v.case, open = v.planner.active;
     const phases = PL.model.owner_phases.includes(c.phase) ? PL.model.owner_phases : [c.phase, ...PL.model.owner_phases];
-    return `<form id="pl-case" class="pl-form panel" novalidate><div class="q-f"><label for="pl-name">Project name</label><input id="pl-name" name="name" type="text" maxlength="200" value="${esc(c.name)}" required></div><div class="q-f"><label for="pl-obj">Objective</label><textarea id="pl-obj" name="objective" rows="2" maxlength="4000">${esc(c.objective)}</textarea></div>` +
+    return plAgenteSteps() + `<form id="pl-case" class="pl-form panel" novalidate><div class="q-f"><label for="pl-name">Project name</label><input id="pl-name" name="name" type="text" maxlength="200" value="${esc(c.name)}" required></div><div class="q-f"><label for="pl-obj">Objective</label><textarea id="pl-obj" name="objective" rows="2" maxlength="4000">${esc(c.objective)}</textarea></div>` +
       `<div class="q-f"><label for="pl-phase">Phase</label><select id="pl-phase" name="phase"${!PL.model.owner_phases.includes(c.phase) ? ' aria-describedby="pl-phase-hint"' : ''}>${phases.map((p) => `<option value="${p}"${p === c.phase ? ' selected' : ''}${!PL.model.owner_phases.includes(p) ? ' disabled' : ''}>${esc(PL_PHASE[p] || p)}</option>`).join('')}</select>${!PL.model.owner_phases.includes(c.phase) ? '<p class="q-hint" id="pl-phase-hint">Set by the diagnostic while it is in progress.</p>' : ''}</div></form>` +
       `<div class="pl-figs-grid">${open ? `<div><span class="lbl">Open actions</span><b>${o.actions.open}</b></div><div><span class="lbl">Overdue</span><b class="${o.actions.overdue ? 'bad' : ''}">${o.actions.overdue}</b>${o.actions.overdue ? ` <a href="${plUrl('plan', '?f=overdue')}">See them</a>` : ''}</div><div><span class="lbl">Blocked</span><b class="${o.actions.blocked ? 'warn' : ''}">${o.actions.blocked}</b>${o.actions.blocked ? ` <a href="${plUrl('plan', '?f=blocked')}">See them</a>` : ''}</div><div><span class="lbl">Done</span><b>${o.actions.done}</b></div><div><span class="lbl">Next milestone</span><b>${o.next_milestone ? esc(o.next_milestone.title) + ' · ' + esc(plFmtDate(o.next_milestone.due_on)) : 'None'}</b></div>` : ''}<div><span class="lbl">Open questions</span><b>${o.open_questions}</b></div><div><span class="lbl">Requirements with unknowns</span><b>${o.requirement_unknowns}</b></div></div>` +
       `<p class="rel-note">Completing an action is progress on your plan. It is not, by itself, readiness for a pilot or a verified deployment.</p>` +
       `<h3>Recent changes</h3>${v.history.length ? `<ul class="ord-list">${v.history.slice(0, 8).map((e) => `<li><span class="lbl">${when(e.at)}${e.actor !== 'owner' ? ' · ' + esc(e.actor === 'operator' ? 'our analyst' : 'system') : ''}</span> ${esc(e.summary)}</li>`).join('')}</ul><p><a href="${plUrl('history')}">Full history</a></p>` : '<p class="db-empty">No changes yet.</p>'}` +
       `<p class="row"><button class="btn ghost" type="button" id="pl-archive">${c.archived ? 'Restore this case' : 'Archive this case'}</button></p>`;
   }
+  function plAgenteComparison() {
+    const options = plItems('option').filter((item) => item.status !== 'rejected');
+    const scenarios = plItems('scenario').filter((item) => item.data.economics);
+    const optionRows = options.map((item) => {
+      const o = item.data;
+      const terms = [o.commercial_mode, o.investment].filter(Boolean).map(human).join(' · ');
+      const quote = o.quote_amount == null ? 'Amount pending' : [o.quote_amount, o.quote_currency, o.quote_scope, o.quote_basis ? human(o.quote_basis) : '', o.quote_date].filter(Boolean).join(' · ');
+      return `<tr><th scope="row">${plEditBtn(item)}<small>${esc(terms || human(o.approach || 'scope pending'))}</small></th><td>${esc(quote)}</td><td>${esc([o.setup_scope, o.operating_scope].filter(Boolean).join(' / ') || 'Scope to confirm')}</td><td>${esc(o.responsibility || 'Owner to assign')}</td><td>${esc([o.dependencies, o.proof_needed].filter(Boolean).join(' / ') || 'Validation to define')}</td></tr>`;
+    }).join('');
+    const tables = scenarios.map((item) => {
+      const file = item.data.economics;
+      const rows = item.economics_results?.results || [];
+      const unit = file.task?.unit || 'accepted task';
+      const metric = (out) => out?.status === 'ok'
+        ? `${file.currency} ${Number(out.value).toLocaleString('en-GB', { maximumFractionDigits: 2 })} / ${unit}`
+        : 'Not estimable' + (out?.missing?.length ? ' · ' + out.missing.map((x) => human(x.split('.').at(-1))).join(', ') : '');
+      const basis = [file.task?.name, file.task?.acceptance, file.task?.demand?.value == null ? '' : `${file.task.demand.value} units/year`, file.task?.horizon_years?.value == null ? '' : `${file.task.horizon_years.value} years`].filter(Boolean).join(' · ');
+      return `<h4>${plEditBtn(item)}</h4><p class="rel-note">${esc(basis || 'Define a common task, acceptance criteria and period.')}</p>${rows.length ? `<div class="pl-compare" tabindex="0" role="region" aria-label="Cost comparison"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Full cost per accepted unit</th></tr></thead><tbody><tr><th scope="row">Current process</th><td>${esc(metric(rows[0].outputs.baseline_cost_per_accepted_task))}</td></tr>${rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(metric(r.outputs.total_cost_per_accepted_task))}</td></tr>`).join('')}</tbody></table></div>` : '<p class="rel-note">Add a scenario and its cost inputs to compare it with the current process.</p>'}`;
+    }).join('');
+    return `<section class="panel" aria-labelledby="pl-agente-compare"><p class="lbl">AGENTE</p><h3 id="pl-agente-compare">Compare deployment options</h3><p>Keep supplier quotes separate from the cost of the whole rollout. Compare the same accepted work against today’s process, and record who owns each part.</p>${optionRows ? `<div class="pl-compare" tabindex="0" role="region" aria-label="Options and responsibilities"><table><thead><tr><th scope="col">Option</th><th scope="col">Quote</th><th scope="col">Setup and operation</th><th scope="col">Responsible</th><th scope="col">Dependencies and proof</th></tr></thead><tbody>${optionRows}</tbody></table></div>` : '<p class="rel-note">Add the relevant options below, including process improvements, purchase, rental or an operated service.</p>'}${tables || '<p class="rel-note">Add an economic scenario below to compare unit costs on a shared basis.</p>'}</section>`;
+  }
+  function plAgenteSteps() {
+    const steps = [['A','Align the goal','overview'],['G','Gather context','context'],['E','Equip the agent','options'],['N','Navigate in loops','pilot'],['T','Tie agents together','plan'],['E','Evaluate and evolve','pilot']];
+    return `<section class="panel"><h3>AGENTE</h3><p>Move from the task and evidence to a deployment decision.</p><ol class="pl-agente-steps">${steps.map(([letter, name, tab]) => `<li><a href="${plUrl(tab)}"><b aria-hidden="true">${letter}</b> ${name}</a></li>`).join('')}</ol></section>`;
+  }
   function plContextHtml() {
     const ctx = PL.view.case.context || {};
     const groups = new Map();
     for (const f of PL.model.context_fields) { const k = f.section || 'Company'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
-    return `<form id="q-form" class="pl-ctx" novalidate>${[...groups].map(([name, fields]) => `<section class="panel"><h4>${esc(name)}</h4>${fields.map((f) => fieldHtml(f, ctx[f.id], {}) + (f.extra ? fieldHtml(f.extra, ctx[f.extra.id], {}) : '')).join('')}</section>`).join('')}</form>`;
+    const photos = groups.get('Photos and video');
+    groups.delete('Photos and video');
+    const fieldsHtml = (fields) => fields.map((f) => fieldHtml(f, ctx[f.id], {}) + (f.extra ? fieldHtml(f.extra, ctx[f.extra.id], {}) : '')).join('');
+    return `<form id="q-form" class="pl-ctx" novalidate>${photos ? `<section id="pl-visual-evidence" class="panel"><h4>Show us the work</h4><p>Photos and short videos help us understand the equipment, layout, normal cycle and exceptions before comparing solutions. Share only material you are authorised to share. Use private links, avoid identifiable people or confidential details, and tell us when recording is unavailable.</p>${fieldsHtml(photos)}</section>` : ''}${[...groups].map(([name, fields]) => `<section class="panel"><h4>${esc(name)}</h4>${fieldsHtml(fields)}</section>`).join('')}</form>`;
   }
   async function plDiagnosticHtml() {
     const r = await api(`/v1/planner/cases/${PL.id}/diagnostic`);
@@ -2593,7 +2628,10 @@
     else if (q.status === 'approved') state_ = `<div class="notice">Your information was reviewed and approved. Pay US$1,000 once, with no subscription; the report deadline starts at confirmed payment. The approved scope is fixed: later edits here do not change it.</div><button class="btn" type="button" id="pl-diag-pay" data-request="${esc(q.id)}">Pay US$1,000 for this diagnostic</button>`;
     else state_ = `<p>${esc(human(q.status))}</p>`;
     const preview = q && ['draft', 'needs_information'].includes(q.status) ? `<details class="pl-preview"><summary>What will be sent (from this case)</summary>${form ? requestAnswers(form, d.derived) : ''}</details>` : q?.answers ? `<details class="pl-preview"><summary>What was submitted (revision ${q.revision})</summary>${form ? requestAnswers(form, q.answers) : ''}</details>` : '';
-    return `${steps}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
+    const answers = q && !['draft', 'needs_information'].includes(q.status) ? q.answers || {} : d.derived || {};
+    const visuals = mediaLinks(answers.site_photos).length + mediaLinks(answers.site_videos).length;
+    const brief = `<div class="notice"><b>Report audience</b> ${esc(answers.report_audience ? answerText((form?.fields || []).find((f) => f.id === 'report_audience') || {}, answers.report_audience) : 'Mixed audience')}. <b>Process evidence</b> ${visuals ? `${visuals} private visual reference${visuals === 1 ? '' : 's'}` : 'No photos or videos yet'}. <a href="${plUrl('context')}">Review audience, photos and videos</a>.</div>`;
+    return `${steps}${brief}${q ? `<p class="lbl">Request ${esc(q.id)} · ${esc(human(q.status))} · revision ${q.revision}</p>` : ''}${state_}${preview}${qs}`;
   }
   function plFilterItems(items) {
     const f = PL.filters, q = f.q.trim().toLowerCase();
@@ -2799,7 +2837,10 @@
       return;
     }
     const cv = d.case;
-    const ctxSummary = `<details class="pl-preview"><summary>The buyer's case: context, tasks and requirements (revision ${cv.case.revision})</summary><dl class="db-kv">${PL.model.context_fields.filter((f) => nz(cv.case.context[f.id])).map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(answerText(f, cv.case.context[f.id]))}</dd>`).join('')}</dl><h4>Tasks</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'task').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc(i.status)}</span></li>`).join('')}</ul><h4>Requirements</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'requirement').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc([i.data.level, i.data.fit, i.data.unknowns ? 'unknowns: ' + i.data.unknowns : ''].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></details>`;
+    const approved = rel?.scope?.answers;
+    const approvedAudience = { executive: 'Business decision-maker', technical: 'Engineering or operations', mixed: 'Mixed audience' }[approved?.report_audience] || 'Mixed audience';
+    const approvedVisuals = approved ? `<section class="panel"><h3>Approved evidence and audience</h3><p>${esc(approvedAudience)}</p><dl class="db-kv"><dt>Photos</dt><dd>${mediaAnswer(approved.site_photos) || 'None supplied'}</dd><dt>Videos</dt><dd>${mediaAnswer(approved.site_videos) || 'None supplied'}</dd><dt>What to inspect</dt><dd>${esc(approved.visual_evidence_notes || 'No notes supplied')}</dd></dl></section>` : '';
+    const ctxSummary = `<details class="pl-preview"><summary>The buyer's case: context, tasks and requirements (revision ${cv.case.revision})</summary><dl class="db-kv">${PL.model.context_fields.filter((f) => f.kind !== 'media_links' && nz(cv.case.context[f.id])).map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(answerText(f, cv.case.context[f.id]))}</dd>`).join('')}</dl><h4>Tasks</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'task').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc(i.status)}</span></li>`).join('')}</ul><h4>Requirements</h4><ul class="ord-list">${cv.items.filter((i) => i.kind === 'requirement').map((i) => `<li>${esc(i.data.title)} <span class="lbl">${esc([i.data.level, i.data.fit, i.data.unknowns ? 'unknowns: ' + i.data.unknowns : ''].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></details>`;
     if (!rel) {
       panel.innerHTML = head + ctxSummary + '<p>No release yet. The release holds the structured diagnosis that populates the buyer\'s Planner, bound to the approved information and to the PDF.</p><button class="btn" type="button" id="opr-rel">Start the professional release</button>';
       $('opr-rel').onclick = async () => { const c = await opsAction(`/v1/ops/planner/orders/${orderId}/release`, { method: 'POST', body: {} }); if (c.status !== 200) notice('Not started: ' + (c.data.error || 'error'), true); showOpsPlanner(orderId); };
@@ -2810,18 +2851,24 @@
       $('opr-pdf').onclick = () => plDownload(`/v1/ops/planner/releases/${rel.id}/pdf`, rel.pdf.name);
       return;
     }
-    panel.innerHTML = head + ctxSummary + `<p>Author the substantive diagnosis: priorities and rationale, evidence-backed alternatives, economics, preparation, provider options (three, or a written scope agreement for fewer; never invented) and the first pilot. Customer input is context, not the diagnosis. Drafts save as you go.</p><p id="opr-save" class="lbl pl-save" role="status" aria-live="polite">Draft revision ${rel.draft_revision}</p><form id="opr-form" class="pl-form" novalidate>${d.sections.map((s) => oprSectionHtml(s, rel.content[s.id])).join('')}</form>` +
-      `<section class="panel"><h3>Professional PDF</h3><p>${rel.pdf ? `Attached: ${esc(rel.pdf.name)}, ${Math.round(rel.pdf.bytes / 1024)} KB, sha256 ${esc(rel.pdf.sha256.slice(0, 12))}…` : 'No PDF attached.'}</p><label>PDF file (up to 10 MB) <input type="file" id="opr-pdf-file" accept="application/pdf"></label></section>` +
-      `<section class="panel" id="opr-deliver-box"><h3>Deliver both outputs</h3><div id="opr-check"></div><label>Delivery note (when and to which address the PDF was emailed) <textarea id="opr-note" rows="2" maxlength="2000"></textarea></label><div class="row"><button class="btn" type="button" id="opr-deliver">Deliver the PDF and the populated Planner</button></div><p class="lbl">Delivery issues the release (it cannot change afterwards), seeds the buyer's Planner, opens it and records the order as delivered, in one step. If anything is missing, nothing is delivered.</p></section>`;
+    panel.innerHTML = head + approvedVisuals + ctxSummary + `<p>Author the substantive diagnosis: priorities and rationale, evidence-backed alternatives, economics, preparation, provider options (three, or a written scope agreement for fewer; never invented) and the first pilot. Customer input is context, not the diagnosis. Drafts save as you go.</p><p id="opr-save" class="lbl pl-save" role="status" aria-live="polite">Draft revision ${rel.draft_revision}</p><form id="opr-form" class="pl-form" novalidate>${d.sections.map((s) => oprSectionHtml(s, rel.content[s.id])).join('')}</form>` +
+      `<section class="panel"><h3>Professional PDF</h3><p>${rel.pdf ? `Attached: ${esc(rel.pdf.name)}, ${Math.round(rel.pdf.bytes / 1024)} KB, sha256 ${esc(rel.pdf.sha256.slice(0, 12))}…` : 'No PDF attached.'}</p><p>The PDF uses the approved case scope, the selected audience and the current structured release.</p><div class="row"><button class="btn" type="button" id="opr-generate">Generate AGENTE PDF</button>${rel.pdf ? '<button class="btn ghost" type="button" id="opr-pdf">Preview current PDF</button>' : ''}</div>${approved?.report_audience ? '' : '<details><summary>Attach a PDF for a legacy request</summary><label>PDF file (up to 10 MB) <input type="file" id="opr-pdf-file" accept="application/pdf"></label></details>'}</section>` +
+      `<section class="panel" id="opr-deliver-box"><h3>Deliver both outputs</h3><div id="opr-check"></div><label>Delivery note (optional for an AGENTE PDF) <textarea id="opr-note" rows="2" maxlength="2000"></textarea></label><div class="row"><button class="btn" type="button" id="opr-deliver">Deliver the PDF and the populated Planner</button></div><p class="lbl">Delivery issues the release (it cannot change afterwards), seeds the buyer's Planner, opens it and records the order as delivered, in one step. If anything is missing, nothing is delivered.</p></section>`;
     oprCheck(d.check, rel);
     const form = $('opr-form');
     oprWire(form);
-    const save = async () => {
+    let saving = Promise.resolve();
+    const save = () => {
       const content = oprCollect(form, d.sections);
+      const next = saving.then(async () => {
       const s = await opsAction(`/v1/ops/planner/releases/${rel.id}`, { method: 'POST', body: { draft_revision: rel.draft_revision, content } });
-      if (s.status === 200) { rel.draft_revision = s.data.draft_revision; rel.content = content; $('opr-save').textContent = `Draft saved (revision ${s.data.draft_revision}).`; oprCheck({ complete: s.data.complete, problems: s.data.problems, content_sha256: s.data.content_sha256, pdf: Boolean(rel.pdf) }, rel); }
+      if (s.status === 200) { rel.draft_revision = s.data.draft_revision; rel.content = content; $('opr-save').textContent = `Draft saved (revision ${s.data.draft_revision}).`; oprCheck({ complete: s.data.complete, problems: s.data.problems, content_sha256: s.data.content_sha256, pdf: s.data.pdf_current }, rel); return true; }
       else if (s.status === 409) { $('opr-save').textContent = 'Not saved: the draft changed elsewhere. Reload this page.'; }
       else $('opr-save').textContent = 'Not saved: ' + ((s.data.problems || []).map((p) => `${p.field} (${p.problem})`).join(', ') || s.data.error || 'error');
+      return false;
+      });
+      saving = next.catch(() => false);
+      return saving;
     };
     const queue = () => { clearTimeout(OPR.timer); $('opr-save').textContent = 'Unsaved changes…'; OPR.timer = setTimeout(save, 1500); };
     form.addEventListener('input', queue); form.addEventListener('change', queue);
@@ -2831,22 +2878,35 @@
       const del = e.target.closest('[data-opr-del]');
       if (del) { del.closest('.opr-entry').remove(); queue(); }
     });
-    $('opr-pdf-file').onchange = async (e) => {
+    $('opr-pdf')?.addEventListener('click', () => plDownload(`/v1/ops/planner/releases/${rel.id}/pdf`, rel.pdf.name));
+    $('opr-generate').onclick = async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      clearTimeout(OPR.timer);
+      if (!await save()) { button.disabled = false; return; }
+      const result = await opsAction(`/v1/ops/planner/releases/${rel.id}/generate-pdf`, { method: 'POST', body: { draft_revision: rel.draft_revision } });
+      if (result.status === 200) { await showOpsPlanner(orderId); notice('AGENTE PDF generated from the saved release.'); return; }
+      button.disabled = false;
+      if (result.status === 422) oprCheck({ ...OPR.check, complete: false, problems: result.data.problems }, rel);
+      notice(result.status === 422 ? 'Complete the report sections listed below.' : 'PDF generation failed: ' + (result.data.error || 'connection'), true);
+    };
+    $('opr-pdf-file')?.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       if (file.size > 10 * 1024 * 1024) { notice('The PDF is over 10 MB.', true); return; }
       const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(file); });
-      clearTimeout(OPR.timer); await save();
+      clearTimeout(OPR.timer); if (!await save()) return;
       const u = await opsAction(`/v1/ops/planner/releases/${rel.id}/pdf`, { method: 'POST', body: { draft_revision: rel.draft_revision, name: file.name, data_base64: b64 } });
       if (u.status !== 200) { notice('The PDF was not attached: ' + (u.data.error || 'error'), true); return; }
       showOpsPlanner(orderId);
-    };
+    });
     $('opr-deliver').onclick = async () => {
-      clearTimeout(OPR.timer); await save();
+      clearTimeout(OPR.timer); if (!await save()) return;
       const c = OPR.check || {};
+      if (!c.complete || !c.pdf) { notice('Complete the release and generate a PDF for the current version.', true); return; }
       const out = await opsAction(`/v1/ops/planner/releases/${rel.id}/deliver`, { method: 'POST', body: { content_sha256: c.content_sha256, pdf_sha256: rel.pdf?.sha256, delivery_note: $('opr-note').value } });
       if (out.status === 200) { notice('Delivered: the release is issued and the buyer\'s Planner is open.'); showOpsPlanner(orderId); return; }
-      const why = { release_pdf_missing: 'Attach the PDF first.', release_changed: 'The draft or PDF changed: reload and review again.', scope_mismatch: 'The release does not match the approved information of the paid order.', delivery_note_required: 'Write the delivery note.', planner_right_missing: 'The buyer has no Planner right for this order.', order_not_open: 'The order is not open for delivery.', delivery_incomplete_retry: 'The delivery did not complete. Nothing was delivered; try again.' };
+      const why = { release_pdf_missing: 'Generate the PDF first.', generated_pdf_stale: 'Generate the PDF again from the current release.', release_changed: 'The draft or PDF changed: reload and review again.', scope_mismatch: 'The release does not match the approved information of the paid order.', delivery_note_required: 'Write the delivery note.', planner_right_missing: 'The buyer has no Planner right for this order.', order_not_open: 'The order is not open for delivery.', delivery_incomplete_retry: 'The delivery did not complete. Nothing was delivered; try again.' };
       notice(out.status === 422 ? 'Not delivered: the release is incomplete (see the checklist).' : (why[out.data.error] || 'Not delivered: ' + (out.data.error || 'error')), true);
       if (out.status === 422) oprCheck({ ...c, complete: false, problems: out.data.problems }, rel);
     };
@@ -2855,7 +2915,7 @@
     OPR.check = check;
     const host = $('opr-check');
     if (!host) return;
-    const items = [[check?.complete, 'Every required section is complete'], [Boolean(rel.pdf), 'The PDF is attached'], [true, 'Bound to the approved information of the paid order (checked at delivery)']];
+    const items = [[check?.complete, 'Every required section is complete'], [Boolean(check?.pdf), 'The current release has its PDF'], [true, 'Bound to the approved information of the paid order (checked at delivery)']];
     host.innerHTML = `<ul class="opr-check">${items.map(([ok, t]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? 'Done' : 'Missing'}: ${esc(t)}</li>`).join('')}</ul>${(check?.problems || []).length ? `<p class="q-err">Still needed: ${check.problems.map((p) => esc(`${p.field} (${human(p.problem)})`)).join('; ')}</p>` : ''}<p class="lbl">Content ${esc((check?.content_sha256 || '').slice(0, 12))} · PDF ${esc((rel.pdf?.sha256 || '').slice(0, 12))}</p>`;
   }
   const oprFields = (s) => (s.record ? PL.model.kinds[s.record].fields.filter((f) => !['ref', 'progress'].includes(f.kind)).concat(s.dated ? [{ id: 'due_on', label: s.record === 'milestone' ? 'Date' : 'Due date', kind: 'date' }] : []) : s.entry);
