@@ -16,6 +16,7 @@ import { checkPublicEntities, assertAppendOnly } from './verification-ledger.mjs
 import { buildReport as verificationReport } from './export-verification-report.mjs';
 import { exposureProblems } from './humanoid-exposure.mjs';
 import { FUNDING_FILE, fundingProblems, serializeFunding, sitePathExists } from './funding-tracker.mjs';
+import { FILE as MANUFACTURING_FILE, manufacturingProblems } from './manufacturing.mjs';
 import { ETF_FILE, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
 import { ETF2_DIR, etf2DirectoryProblems, readEtf2Index } from './etf-overlap-schema2.mjs';
 import { GROUPS_DIR, groupsDirectoryProblems } from './etf-overlap-groups.mjs';
@@ -91,7 +92,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -132,6 +133,13 @@ if (tracked.includes('data/investment/fundamentals.json')) {
 if (tracked.includes('data/investment/humanoid-exposure.json')) for (const problem of exposureProblems(JSON.parse(read('data/investment/humanoid-exposure.json')))) fail('data/investment/humanoid-exposure.json', problem);
 // Humanoid Funding Tracker (3 Dec 2026): exact fields, closed vocabularies, https sources without credentials, the
 // counting rule, current internal pages and canonical form (tools/funding-tracker.mjs). Never a synthetic fixture.
+if (tracked.includes(MANUFACTURING_FILE)) {
+  const raw = read(MANUFACTURING_FILE);
+  const snapshot = JSON.parse(raw);
+  for (const problem of manufacturingProblems(snapshot)) fail(MANUFACTURING_FILE, problem);
+  if (`${JSON.stringify(snapshot, null, 2)}\n` !== raw) fail(MANUFACTURING_FILE, 'non-canonical manufacturing snapshot');
+  for (const c of snapshot.claims) if (!existsSync(new URL(`${c.company_path.slice(1)}index.html`, root))) fail(MANUFACTURING_FILE, `missing company page ${c.company_path}`);
+}
 if (tracked.includes(FUNDING_FILE)) {
   const raw = read(FUNDING_FILE);
   const x = JSON.parse(raw);

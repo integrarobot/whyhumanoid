@@ -1,0 +1,24 @@
+# Manufacturing capacity and production
+
+Requested by Javier on 3 December 2026. Public company profiles document manufacturing claims separately from robot specifications and deployment records. The first coverage is ten manufacturers and 18 manufacturing claims, plus one sourced manufacturer identity. It is selective, not a census or a ranking.
+
+The editable source is the optional native tab `Manufacturing Evidence`. Its exact 22 headers and closed vocabularies are in `tools/manufacturing.mjs`. Each row is one claim, with a stable ID, exact company ID and path, manufacturer website, factory or network, models, metric, value, qualifier, original unit, period, facility status at the source date, event date, target period, evidence class, source URL, publisher, source date, locator, limitations and review date. Unknown quantities are blank in the sheet and null in the public snapshot, never zero. Dates can preserve month precision. Never infer a factory city from a headquarters address.
+
+Refresh only this projection from a private export, then rebuild:
+
+```sh
+node tools/manufacturing.mjs --from /private/export.json --exported-at <ISO>
+node tools/manufacturing.mjs --check --from /private/export.json
+node tools/build-pages.mjs
+node tools/build-site.mjs
+node --test tools/test-manufacturing.mjs tools/test-news-companies.mjs tools/test-csp.mjs
+node tools/check-csp.mjs
+```
+
+The snapshot is `data/companies/manufacturing.json`. An absent tab produces an empty snapshot, never a fabricated capacity. Invalid headers, duplicate claims, inconsistent identities, changed company routes, unsupported units, invalid URLs or dates and missing provenance stop publication. New manufacturer-only profiles require an explicit `identity` record, a new `mfg_` company ID and no name, host or path collision with an existing company. Existing company claims bind by exact ID and path, never name matching. PrimeBOT's identity release supports Q1/T1 attribution, not production volume.
+
+Review every source in full before updating a claim. A review date does not make an older figure current. Preserve dated historical claims when useful; reconcile differing definitions before replacing them. Cycle time is design or demonstrated cadence as its source states, never automatically annualised. Network capacity, one line's design ceiling, cumulative production, annual production, shipments and commissioned robots are different scopes. No sum of factory capacities or market share is published. A manufacturer's statement, including one filed with the SEC, is not independent output verification. Third-party claims remain explicitly unsubstantiated and do not enter the directory's capacity summary.
+
+The company directory links to all ten reviewed profiles and explains coverage. Maker profiles without reviewed figures say so without implying zero capacity. The company-only PrimeBOT profile does not create robot specification rows or deployment records. This is a static public-web projection; no Worker, D1, access rules, API or MCP schema changes are part of this release.
+
+After CI and Pages succeed, verify every company's exact source links and original units, the PrimeBOT caveats and unknown quantities on desktop and mobile, with and without JavaScript. Retain the private source readback and production receipts outside Git. A sheet write or a green build alone is not a completed publication.

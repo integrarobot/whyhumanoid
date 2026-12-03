@@ -207,3 +207,7 @@ Cada trabajo que termina, se bloquea o acaba sin novedades:
 4. No marques el aviso de Codex ni la entrega a Javier: los confirman ellos en `ops/entregas/confirmaciones/`. No prometas avisos instantáneos: Codex revisa el registro cada hora.
 
 Detalle, campos y comandos para Codex: `ops/entregas/README.md`. Procedimiento en el skill, sección «Cierre obligatorio de cada entrega».
+
+## Manufacturing capacity and production (Javier, 3 December 2026)
+
+Public company profiles include sourced manufacturing evidence, with original units, qualifiers, factory/network and model scope, dates and limitations. The optional master tab `Manufacturing Evidence` is the editable source (22 exact headers in `tools/manufacturing.mjs`); `data/companies/manufacturing.json` is its public projection. Capacity, targets, output, shipments and cycle time remain separate. Unknown quantities are null, never zero. Third-party claims remain unsubstantiated unless supported. Refresh with `node tools/manufacturing.mjs --from <private export> --exported-at <ISO>`, verify with `--check --from`, then rebuild pages and site. Company identity and path must match exactly; a new manufacturer-only profile needs an explicit identity source. No D1, Worker, API or MCP change in this release. Procedure: `ops/manufacturing/README.md`. CI: `node tools/manufacturing.mjs --check && node --test tools/test-manufacturing.mjs`.

@@ -5852,6 +5852,13 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "mfg_primebot": {
+      "slugs": [
+        "primebot"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

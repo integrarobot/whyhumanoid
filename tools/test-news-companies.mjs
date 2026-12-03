@@ -1,3 +1,5 @@
+// Manufacturing evidence is part of the company-profile publication contract.
+import './test-manufacturing.mjs';
 // Company news histories (Javier, 2 Dec 2026): the reviewed sidecar editorial/news-companies.json, its release guard,
 // the canonical company resolution, the company page section, the directory columns and Related companies on item
 // pages. Synthetic stores and companies in memory (never written to editorial/ or the site), plus checks of the
