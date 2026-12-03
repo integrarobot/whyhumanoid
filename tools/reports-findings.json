@@ -342,6 +342,33 @@
     "locator": "Page header and \"Methodology\"",
     "checked_on": "2026-11-26"
    }
+  },
+  {
+   "id": "RPT-014",
+   "page_id": "rpt_mckinsey_2026_physical-ai-breaking-out",
+   "slug": "mckinsey-physical-ai-breaking-out-of-the-box-2026",
+   "title": "Physical AI is breaking out of the box",
+   "short": "McKinsey · Physical AI is breaking out of the box",
+   "publisher": "McKinsey & Company",
+   "authors": "Ani Kelkar, Bernd Heid, Christian Jansen and Mark Patel, with Marie Houdou and Paul Rotman",
+   "published": "2026-11-20",
+   "format": "Web article with three exhibits",
+   "url": "https://www.mckinsey.com/industries/industrials/our-insights/physical-ai-is-breaking-out-of-the-box",
+   "access": "public",
+   "scope": "An Industrials Practice analysis of adoption, funding and the 2035 outlook for physical AI across seven domains, including vehicles, robots, factories and buildings. Funding figures use PitchBook data as of 2 September 2026. The article gives McKinsey’s own forecasts but does not publish the model or a sensitivity analysis.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "authors",
+     "publisher",
+     "date",
+     "scope",
+     "original source"
+    ],
+    "locator": "Article header, author byline and Exhibits 1–3",
+    "checked_on": "2026-12-03"
+   }
   }
  ],
  "findings": [
@@ -4219,6 +4246,221 @@
    "attribution": "Playground (Robot Intelligence Index)",
    "assumptions": "Either the two-year pace or the pace since September 2026 continues; time and cost per attempt stay at today's values.",
    "limits": "Conditional projections. The publisher calls them uncertain: the faster pace rests only on releases since September 2026, and the shaded ranges do not include that uncertainty. Values shown only in the figure's image text are not used."
+  },
+  {
+   "id": "head-rpt-014",
+   "report": "RPT-014",
+   "theme": "headline",
+   "metric": "headline",
+   "kind": "qualitative",
+   "statement": "McKinsey expects physical AI to scale across more than vehicles and robots. Deployment and field operations together could create more value in 2035 than hardware or software individually.",
+   "cell": {
+    "column": "Headline conclusion",
+    "excerpt": "McKinsey expects physical AI to scale across more than vehicles and robots. Deployment and field operations together could create more value in 2035 than hardware or software individually."
+   },
+   "locator": "Concluding section",
+   "check": {
+    "status": "verified",
+    "phrase": "shift toward deployment",
+    "page": null
+   },
+   "attribution": "McKinsey & Company"
+  },
+  {
+   "id": "mckinsey-economic-value-2035",
+   "report": "RPT-014",
+   "theme": "market",
+   "metric": "broad_opportunity",
+   "kind": "forecast",
+   "statement": "McKinsey estimates that physical AI could generate more than US$1 trillion in economic value by 2035.",
+   "cell": {
+    "column": "Market size / revenue forecast",
+    "excerpt": "McKinsey estimates that physical AI could generate more than US$1 trillion in economic value by 2035."
+   },
+   "locator": "Introduction, opening estimate",
+   "check": {
+    "status": "verified",
+    "phrase": "economic value",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "value": 1000000000000,
+   "qualifier": "more than",
+   "unit": "USD",
+   "currency": "USD",
+   "target_year": 2035,
+   "geography": "Global",
+   "scope": "All seven physical AI domains in the article",
+   "limits": "Includes benefits such as productivity, quality and throughput. Economic value is a different measure from supplier revenue."
+  },
+  {
+   "id": "mckinsey-passenger-av-revenue-2035",
+   "report": "RPT-014",
+   "theme": "market",
+   "metric": "physical_ai_segment_revenue",
+   "kind": "forecast",
+   "statement": "McKinsey projects about US$470 billion in revenue from autonomous passenger vehicles in 2035.",
+   "cell": {
+    "column": "Market size / revenue forecast",
+    "excerpt": "McKinsey projects about US$470 billion in revenue from autonomous passenger vehicles in 2035."
+   },
+   "locator": "Exhibit 2 and preceding paragraph",
+   "check": {
+    "status": "verified",
+    "phrase": "$470 billion",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "value": 470000000000,
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "target_year": 2035,
+   "geography": "Global",
+   "scope": "Autonomous passenger vehicles"
+  },
+  {
+   "id": "mckinsey-general-purpose-robot-revenue-2035",
+   "report": "RPT-014",
+   "theme": "market",
+   "metric": "physical_ai_segment_revenue",
+   "kind": "forecast",
+   "statement": "McKinsey projects about US$30 billion in revenue from general-purpose robots in 2035.",
+   "cell": {
+    "column": "Market size / revenue forecast",
+    "excerpt": "McKinsey projects about US$30 billion in revenue from general-purpose robots in 2035."
+   },
+   "locator": "Exhibit 2 and preceding paragraph",
+   "check": {
+    "status": "verified",
+    "phrase": "$30 billion",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "value": 30000000000,
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "target_year": 2035,
+   "geography": "Global",
+   "scope": "General-purpose robots, including humanoids and mobile manipulators",
+   "limits": "The article provides no separate humanoid revenue figure."
+  },
+  {
+   "id": "mckinsey-structured-adoption",
+   "report": "RPT-014",
+   "theme": "adoption",
+   "metric": "sequence",
+   "kind": "qualitative",
+   "statement": "McKinsey describes physical AI already scaling in structured settings such as warehouses, factories, mines and ports, with adoption varying by application. It recommends starting with repetitive workflows and clear payback.",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "McKinsey describes physical AI already scaling in structured settings such as warehouses, factories, mines and ports, with adoption varying by application. It recommends starting with repetitive workflows and clear payback."
+   },
+   "locator": "Where physical AI is already scaling; Implications for users, providers, and investors",
+   "check": {
+    "status": "verified",
+    "phrase": "warehouses, factories, mines",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "limits": "Selected examples and a recommendation from the authors."
+  },
+  {
+   "id": "mckinsey-robotics-funding-2026",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "McKinsey puts external investment in general-purpose robotics at about US$21 billion from January through August 2026, following about US$9 billion in all of 2025.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey puts external investment in general-purpose robotics at about US$21 billion from January through August 2026, following about US$9 billion in all of 2025."
+   },
+   "locator": "Funding trends for physical AI, Exhibit 1",
+   "check": {
+    "status": "verified",
+    "phrase": "first eight months",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "value": 21000000000,
+   "qualifier": "about",
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "reference_year": 2026,
+   "scope": "External capital for general-purpose robotics, January–August 2026",
+   "limits": "Excludes autonomous vehicles. The 2026 figure covers eight months and is not annualised."
+  },
+  {
+   "id": "mckinsey-china-funding-2026",
+   "report": "RPT-014",
+   "theme": "regions",
+   "metric": "china_vs_west",
+   "kind": "estimate",
+   "statement": "Of the approximately US$21 billion invested globally in general-purpose robotics through August 2026, McKinsey attributes about US$11 billion to China, US$7 billion to the United States and US$3 billion to Europe.",
+   "cell": {
+    "column": "China vs US / regional view",
+    "excerpt": "Of the approximately US$21 billion invested globally in general-purpose robotics through August 2026, McKinsey attributes about US$11 billion to China, US$7 billion to the United States and US$3 billion to Europe."
+   },
+   "locator": "Funding trends for physical AI, regional breakdown",
+   "check": {
+    "status": "verified",
+    "phrase": "China accounted",
+    "page": null
+   },
+   "attribution": "McKinsey analysis of PitchBook",
+   "geography": "Global",
+   "reference_year": 2026,
+   "scope": "External capital for general-purpose robotics, January–August 2026",
+   "limits": "Regional figures are rounded. The period is the first eight months of 2026."
+  },
+  {
+   "id": "mckinsey-deployment-operations-value",
+   "report": "RPT-014",
+   "theme": "investment",
+   "metric": "value_chain",
+   "kind": "forecast",
+   "statement": "McKinsey expects hardware to account for 30–40% of physical AI value in 2035 and software for 25–35%. Deployment and field operations combined could exceed either segment on its own.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "McKinsey expects hardware to account for 30–40% of physical AI value in 2035 and software for 25–35%. Deployment and field operations combined could exceed either segment on its own."
+   },
+   "locator": "Physical AI’s emerging value pools, Exhibit 3",
+   "check": {
+    "status": "verified",
+    "phrase": "30 to 40 percent",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "target_year": 2035,
+   "scope": "Value across embodied and embedded applications",
+   "limits": "Projected value shares. Exhibit 3 draws each segment at the midpoint of its range."
+  },
+  {
+   "id": "mckinsey-integration-data",
+   "report": "RPT-014",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "McKinsey identifies workflow redesign, fleet orchestration, safety validation and ongoing support as requirements for scaling. The authors also flag access to operational data and rights to reuse it.",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "McKinsey identifies workflow redesign, fleet orchestration, safety validation and ongoing support as requirements for scaling. The authors also flag access to operational data and rights to reuse it."
+   },
+   "locator": "Data management; Systems integration and implementation",
+   "check": {
+    "status": "verified",
+    "phrase": "workflow redesign",
+    "page": null
+   },
+   "attribution": "McKinsey & Company",
+   "constraint": "integration",
+   "constraints_also": [
+    "safety_regulation",
+    "data"
+   ]
   }
  ]
 }
