@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261203-2101-acceso-comunidad-doce-meses",
+  "tarea": "Implementar y probar el acceso gratuito de doce meses para la comunidad Integrarobot mediante un enlace común",
+  "origen": "Javier",
+  "fecha": "2026-12-03T21:01:32+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Página común /community/ con inicio de sesión por correo y activación del regalo solo para direcciones autorizadas en una lista privada.",
+    "Permiso de cortesía separado, con doce meses desde la primera activación y sin tarjeta, pago ni renovación automática; fechas inmutables ante repetición y concurrencia.",
+    "Preparación privada de la futura lista, con validación y deduplicación; no hay personas reales dadas de alta.",
+    "Migración aditiva 0013 independiente de la migración 0012 del Planner; conserva sus funciones, las suscripciones existentes, permisos y cuotas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Invitación común",
+      "url": "https://whyhumanoid.com/community/"
+    },
+    {
+      "etiqueta": "PR 550",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/550"
+    },
+    {
+      "etiqueta": "CI del código revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47187454085"
+    }
+  ],
+  "despliegue": [
+    "PR 550 fusionada en 8fe22358bd395adb4c1f37bfea0b192d64cb1482; CI del commit revisado 47187454085 correcta.",
+    "TEST: versión 4df1cfd1-aeb0-4c6b-a7fd-5db2dbc98842, despliegue 00c43b6c-57c8-4175-9d74-aad6958404ec; producción: versión de69a3cf-229a-4dbf-aaa1-63dbc4d7616f, despliegue 8202e7f5-760a-49a2-b4ba-5d9d16477f60.",
+    "Los bundles del código revisado coinciden con la salida seca enviada; runtime y todos los bindings y secretos anteriores conservados. Lista de elegibilidad sin configurar.",
+    "La versión conjunta con el Planner ya había instalado el bundle revisado; se reconcilió su recibo y se comprobó su versión activa, sin realizar un redespliegue redundante. Javier autorizó expresamente desplegar en producción antes de esta verificación."
+  ],
+  "verificaciones": [
+    "527 pruebas de servidor y 10 comprobaciones de invitación, API, MCP y CLI correctas, con cuentas sintéticas y sin correos ni pagos reales.",
+    "Recorrido completo en navegador a 390 y 1440 píxeles: correo verificado, activación, fechas, estado Community gift y checkout oculto; sin desbordamiento ni errores de página.",
+    "Probadas expiración, repetición, concurrencia, direcciones no autorizadas, revocación y coexistencia con una suscripción de pago sin modificar su renovación.",
+    "Ocho comprobaciones del backend por entorno y cuatro de páginas/scripts; scripts de producción coinciden exactamente con los revisados. Controles de datos públicos, CSP y generadores correctos.",
+    "Página real de producción comprobada en Chromium a 390 y 1440 píxeles: formulario listo, sin desbordamiento ni errores de JavaScript. Sin enviar correos ni activar cuentas reales. Plan de suscripción y servicios de informes idénticos a la comprobación anterior."
+  ],
+  "pendientes": [
+    "Recibir de Javier los 44 correos, validar y cargar la lista privada, comprobar su aplicación y realizar una activación de miembro real. No se han enviado invitaciones."
+  ],
+  "siguiente_accion": "Javier facilita los correos; Codex prepara y aplica la lista privada conservando el enlace común."
+}
