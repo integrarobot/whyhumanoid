@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261203-0747-exposicion-humanoide-inversion",
+  "tarea": "Publicar la exposición humanoide documentada (Documented Humanoid Exposure) en 12 fichas de empresa y en el comparador de Investment",
+  "origen": "Javier, encargo del 2026-12-02 transmitido por Codex",
+  "fecha": "2026-12-03T07:47:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "Fuente única revisada data/investment/humanoid-exposure.json: 12 valores con clave exacta de mercado y ficha, 17 relaciones y 16 fuentes, revisada el 2026-12-03; validador tools/humanoid-exposure.mjs dentro de check-public.",
+    "Sección «Documented Humanoid Exposure» (#humanoid-exposure, una tarjeta por relación con ancla propia) en las 12 fichas de empresa: rol, programa o contraparte, etapa tal como la informa la fuente, alcance económico revelado o «not disclosed in the cited source», y fuente fechada con localizador.",
+    "Resumen compacto en cada hueco del comparador de /investment/ que conserva las etapas, muestra el alcance económico y enlaza la sección de la ficha; el resto de valores muestra «Not yet reviewed».",
+    "Excluidas por diseño las métricas operativas de casos (flota de tres unidades de Schaeffler, recuento de cajas de GXO y las «at least 1,000» unidades previstas de Hexagon), las puntuaciones y los ingresos supuestos. Solo GitHub Pages: sin app, Worker, D1 ni libro."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR464",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/464"
+    },
+    {
+      "etiqueta": "Investment",
+      "url": "https://whyhumanoid.com/investment/"
+    },
+    {
+      "etiqueta": "Agility Robotics",
+      "url": "https://whyhumanoid.com/companies/agility-robotics/#humanoid-exposure"
+    }
+  ],
+  "despliegue": [
+    "PR464 head 559baed1479ec32dfe2281cd228ff0ea42dbe694, CI requerida 47049493916 correcta; fusión normal 6e3970c1bcc9345f32d4c22089525e442f075c47; Pages 47050342955 y CI de main 47050343279 correctas. Solo GitHub Pages: sin despliegue de Worker ni migración."
+  ],
+  "verificaciones": [
+    "Pruebas del agente 222/222, incluidas tools/test-humanoid-exposure.mjs en CI (12 claves, 17 relaciones, enlaces de fuente, las 12 fichas, «not disclosed in the cited source» y ausencia de las cifras excluidas) y tools/verify-humanoid-exposure.mjs en navegador (selección mixta, teclado, 320/390 px sin desbordamiento y enlace al ancla).",
+    "Revisión independiente de Codex: 19/19 comprobaciones de navegador y 32/32 pruebas sobre el head aceptado, incluido el alcance económico en el comparador.",
+    "Producción: comprobación en vivo 88/88 en las 12 anclas de ficha y el comparador; whyhumanoid.com sirve investment.js con hash 91ec32b50457, idéntico al de main."
+  ],
+  "pendientes": [
+    "Ninguno."
+  ],
+  "siguiente_accion": "Sin acción adicional; ampliar la exposición documentada solo con una nueva revisión de fuentes."
+}
