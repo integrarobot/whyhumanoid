@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261203-2127-profundizacion-clientes-deployments",
+  "tarea": "Profundizar en confirmaciones históricas o parciales y buscar fuentes de clientes más recientes.",
+  "origen": "Javier",
+  "fecha": "2026-12-03T21:27:38+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Revisados siete ámbitos. Northwestern/Moxi pasa a operación según una publicación propia del hospital del 15 de diciembre de 2024; el grupo pasa de 14 a 15.",
+    "ASD se precisa como prueba comercial de tres días, recogida en una pieza empresarial de octubre de 2026. El grupo de fabricante pasa de 19 a 17: uno hacia operación y otro hacia piloto.",
+    "Dos filas nuevas, sin alterar las 251 anteriores ni crear casos por extrapolación; conservadas fechas, atribuciones y límites."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Casos publicados",
+      "url": "https://whyhumanoid.com/deployments/#latest-operation-cases"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/563"
+    },
+    {
+      "etiqueta": "Fuente propia de Northwestern",
+      "url": "https://www.linkedin.com/posts/northwestern-medicine_a-day-in-the-life-of-moxi-activity-7274045768468951040-m7tx"
+    }
+  ],
+  "despliegue": [
+    "PR563, commit ab94d22b8a614fe6ab3b6f4046cf1e17fe3f53f7; CI47193614491 y Pages47195572078 correctos.",
+    "Importación acotada 47193150478 correcta: dos revisiones nuevas, sin registros cambiados o borrados ni hitos retenidos."
+  ],
+  "verificaciones": [
+    "Maestro: dos filas exactas y 251 anteriores intactas. Auditoría de 253 filas y 47 columnas con cero diferencias; opciones nativas válidas.",
+    "Web/API: 253 filas coincidentes. MCP: 36 valores nuevos sin diferencias. Listas 15/17 comprobadas en 390 y 1280 píxeles, sin JavaScript y sin desbordamiento; 36 pruebas locales correctas."
+  ],
+  "pendientes": [
+    "Longcheer, redes de Galbot, GoMate y ST conservan sus límites de tarea, sede, red o fase. No queda publicación pendiente."
+  ],
+  "siguiente_accion": "Reclasificar más casos solo cuando una fuente posterior y de alcance suficiente cierre esas lagunas."
+}
