@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261203-2127-demo-planner-paletizado",
+  "tarea": "Publicar una demo de paletizado del Planner y el Custom Report de muestra del mismo expediente",
+  "origen": "Javier",
+  "fecha": "2026-12-03T21:27:05+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "La página del Planner permite recorrer un expediente ficticio de paletizado con contexto, evidencias, opciones y coste por palé aceptado, piloto y próximos pasos.",
+    "El PDF público de cuatro páginas se genera desde ese mismo expediente con el generador de AGENTE. Incluye enlaces al expediente de muestra y a la explicación del método."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Demo de paletizado",
+      "url": "https://whyhumanoid.com/deployment-planner/#planner-example"
+    },
+    {
+      "etiqueta": "Custom Report de muestra",
+      "url": "https://whyhumanoid.com/assets/palletising-custom-report-sample.pdf?v=ab4bad5b56"
+    },
+    {
+      "etiqueta": "PR 562",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/562"
+    }
+  ],
+  "despliegue": [
+    "CI 47193148744 correcto. PR 562 fusionada en 782292709891cec802cff2122be2d59eaa17fe97.",
+    "Publicación de Pages 47195572078 sobre ab94d22b8a614fe6ab3b6f4046cf1e17fe3f53f7 con los mismos archivos de la demo."
+  ],
+  "verificaciones": [
+    "En producción, un navegador móvil anónimo recorrió las opciones y el piloto con JavaScript deshabilitado. El enlace devolvió HTTP 200 y application/pdf, y el documento coincide byte por byte con la muestra revisada.",
+    "532 pruebas de servidor. Navegación con teclado en 320, 390 y 1280 píxeles. Revisadas las cuatro páginas y comprobados los enlaces mediante las anotaciones del PDF."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Cierre de la entrega."
+}
