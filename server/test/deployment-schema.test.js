@@ -90,7 +90,9 @@ test('the route: import authentication, exactly {operation, dry_run}; mixed, SQL
 // only {operation, dry_run} and refuses any import input.
 test('workflow: schema-0007, schema-0010, schema-0011 and schema-0012 build only their own body and refuses mixed inputs; the default import path is unchanged', () => {
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007, schema-0010, schema-0011, schema-0012\]\n {8}default: import/);
+  // The isolated schema-0016 preview is covered by tools/test-planner-preview-workflow.mjs; the existing operations
+  // below must keep their original bodies and refusal of mixed inputs when that explicit choice is added.
+  assert.match(wf, /operation:\n {8}description: 'import = the workbook import chosen by scope \(default, unchanged\)[^\n]*\n {8}type: choice\n {8}options: \[import, schema-0007, schema-0010, schema-0011, schema-0012, schema-0016\]\n {8}default: import/);
   assert.match(wf, /if: \(inputs\.operation \|\| 'import'\) == 'import'\n {8}id: auth/, 'no Google token for the schema operations');
   // Each schema operation posts to its own route, and the schema branch ends before the import's Google token check.
   const google = wf.indexOf('test -n "$GOOGLE_ACCESS_TOKEN"');
