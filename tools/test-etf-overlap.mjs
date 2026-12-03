@@ -634,3 +634,25 @@ test('four funds: the build with a listed snapshot (fixture, in memory) switches
   assert.doesNotMatch(files.get('companies/nvidia/index.html'), /id="etf-holdings"/, 'a two-fund profile without a four-fund weight has no section');
   delete process.env.ETF_OVERLAP_DIR;
 });
+
+// Javier, 3 Dec 2026: the comparator on /investment/ is titled "Compare Robotics ETFs", with the pair selector right below
+// and both choices blank; dated cuts and exact-date groups keep their published heading.
+test('the main Investment comparator: titled "Compare Robotics ETFs", selector blank; dated pages keep their heading', () => {
+  const inv = read('investment/index.html');
+  const heads = [...inv.matchAll(/<h3 id="etf-overlap">([^<]*)<\/h3>/g)].map((m) => m[1]);
+  assert.deepEqual(heads, ['Compare Robotics ETFs'], 'one comparator heading, renamed');
+  assert.doesNotMatch(inv, /Weighted overlap of two funds/);
+  const after = inv.slice(inv.indexOf('<h3 id="etf-overlap">'));
+  const sel = after.indexOf('<div class="etf-sel" id="etf-selector" data-etf-selector>');
+  assert.ok(sel > 0 && !after.slice(0, sel).includes('<h3', 4), 'the selector sits under the new heading, before the next heading');
+  for (const n of ['a', 'b']) {
+    const m = new RegExp(`<select id="etf-selector-${n}" name="${n}">(.*?)</select>`).exec(inv);
+    assert.ok(m, `selector ${n}`);
+    assert.match(m[1], /^<option value="">Choose a fund<\/option>/, `selector ${n}: blank first choice`);
+    assert.doesNotMatch(m[1], /\sselected\b/, `selector ${n}: nothing preselected`);
+  }
+  assert.match(inv, /<p class="etf-sel-status" role="status" aria-atomic="true">Choose two different funds to compare them\.<\/p>/);
+  const dated = ['investment/etf-overlap/four-funds/', 'investment/etf-overlap/groups/'].flatMap((d) => readdirSync(new URL(d, root), { recursive: true }).filter((f) => String(f).endsWith('index.html')).map((f) => `${d}${f}`));
+  assert.ok(dated.length >= 2, 'dated cut and group pages exist');
+  for (const p of dated) assert.match(read(p), /<h3 id="etf-overlap">Weighted overlap of two funds<\/h3>/, p);
+});
