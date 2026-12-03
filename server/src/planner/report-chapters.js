@@ -179,6 +179,28 @@ export function reportChapters(scope, content) {
       ...entries(o, [['notes', 'Notes']]), sources(o.source_urls),
     ], options.length <= 6 && [o.proposal, o.setup_scope, o.operating_scope, o.proof_needed, o.dependencies, o.constraints].filter(Boolean).join('').length > 330);
   }
+  const physical = recorded.filter(r => r.data?.schema === 'whyhumanoid.physical-comparison/1');
+  if (physical.length) chapter(3, 'Physical comparisons in the approved evidence', [
+    callout('Experimental evidence', 'Team-recorded browser computation, not hardware acceptance. Scene geometry, controller and grasp assumptions must be calibrated before the physical pilot. Simulated elapsed time is not a production cycle measurement.'),
+    ...physical.slice(0, 4).flatMap(({data: d, source_changed, runtime_changed}) => [
+      [d.inputs.title, join(d.summary, source_changed ? 'Linked evidence had changed: revisit the comparison.' : '', runtime_changed ? 'The runtime had changed: revisit the comparison.' : '')],
+      ['Load and provenance', `${pretty(d.inputs.mass.value)} kg; bounds ${pretty(d.inputs.mass.low)} to ${pretty(d.inputs.mass.high)} kg. ${human(d.inputs.mass.basis)}: ${d.inputs.mass.source_note}`],
+      ['Friction and provenance', `${pretty(d.inputs.friction.value)}; bounds ${pretty(d.inputs.friction.low)} to ${pretty(d.inputs.friction.high)}. ${human(d.inputs.friction.basis)}: ${d.inputs.friction.source_note}`],
+      ['Scene differences', d.inputs.scene_note],
+      ...d.results.flatMap(run => {
+        const alternative = d.inputs.alternatives.find(a => a.id === run.alternative_id);
+        return [
+          [join(alternative.label, human(run.condition)), join(human(run.status), alternative.model.name, alternative.engine, run.reported_engine_version)],
+          ['Source configuration and gaps', alternative.mapping_note],
+          ['Recorded numerical outcome', run.metrics ? `Travel ${run.metrics.maximumObjectTravelM.toFixed(3)} m; lift ${run.metrics.maximumLiftM.toFixed(3)} m; elapsed ${run.metrics.elapsed_s.toFixed(2)} simulated seconds.` : run.error],
+          sources([alternative.model.source]),
+        ];
+      }),
+      ['Comparison limits', join(d.comparability.note, d.fall_detection_note)],
+      ['Recorded runtime revision', d.runtime_revision],
+    ]),
+    ...(physical.length > 4 ? [['Additional comparisons', 'The complete private approved scope preserves the remaining comparisons; this chapter shows the first four.']] : []),
+  ], true);
   if (audience !== 'executive') economics();
   chapter(5, costs.inputTitle ?? edition.basis, costs.inputs, true);
   for (const scenario of costs.scenarios ?? []) {

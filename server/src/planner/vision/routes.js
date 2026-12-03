@@ -5,6 +5,8 @@ import { assistantSettings } from '../assistant/budget.js';
 import { evidenceRecords, saveEvidence, removeSource } from './service.js';
 import { capacityScenario, VISION_LIMITS } from './model.js';
 import { analyzeEvidence } from './analyze.js';
+import { PHYSICS_CATALOGUE } from '../physics/catalogue.js';
+import { prepareComparison, evaluateComparison, saveComparison, comparisonPilot } from '../physics/service.js';
 
 export function visionRoutes({db,config,provider,requireSession}) {
   const pattern = suffix => new RegExp(`^/v1/planner/cases/(case_[A-Za-z0-9_-]{6,64})/vision${suffix}$`);
@@ -15,6 +17,13 @@ export function visionRoutes({db,config,provider,requireSession}) {
     return {account,row};
   };
   return [
+    ['GET',pattern('/physics'),async(request,now,m)=>{await access(request,now,m);if(!config.plannerPhysicsEnabled)throw new HttpError(503,'physics_unavailable');return privateJson(200,PHYSICS_CATALOGUE);}],
+    ...['prepare','evaluate','results','pilot','pilot-preview'].map(step=>['POST',pattern('/physics/'+step),async(request,now,m)=>{
+      const {account,row}=await access(request,now,m);if(!config.plannerPhysicsEnabled)throw new HttpError(503,'physics_unavailable');
+      const body=await readJson(request,['results','evaluate'].includes(step)?160000:32000);
+      const out=step==='prepare'?await prepareComparison(db,row,body):step==='evaluate'?await evaluateComparison(db,row,body):step==='results'?await saveComparison(db,account,row,body,now):await comparisonPilot(db,account,row,body,now,config,step==='pilot-preview');
+      return privateJson(step==='pilot'?201:200,out);
+    }]),
     ['GET',pattern(''),async(request,now,m)=>{const {row}=await access(request,now,m);return privateJson(200,{case_id:row.id,revision:row.revision,records:await evidenceRecords(db,row.id),analysis_available:Boolean(assistantSettings(config).enabled && provider),limits:VISION_LIMITS});}],
     ['POST',pattern('/records'),async(request,now,m)=>{const {account,row}=await access(request,now,m);const out=await saveEvidence(db,account,row,await readJson(request,16000),now);return privateJson(200,out);}],
     ['POST',pattern('/remove-source'),async(request,now,m)=>{const {account,row}=await access(request,now,m);return privateJson(200,await removeSource(db,account,row,await readJson(request,2000),now));}],

@@ -234,6 +234,7 @@ export async function setup({
   mcpOAuthResource = undefined,
   plannerAssistant = undefined,
   plannerVisionEnabled = false,
+  plannerPhysicsEnabled = false,
   assistantProvider = null,
   plannerFileFetch = undefined,
   // Internal access (server/src/access/internal.js): exact synthetic addresses, as INTERNAL_ACCESS_EMAILS would give.
@@ -298,6 +299,7 @@ export async function setup({
     mcpOAuthResource,
     ...(plannerAssistant ? { plannerAssistant } : {}),
     plannerVisionEnabled,
+    plannerPhysicsEnabled,
     ...(internalAccessEmails ? { internalAccessEmails } : {}),
   };
   const publicFiles = new Map();
