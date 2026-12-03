@@ -1,8 +1,10 @@
 # Enforced browser policy
 
-Updated: 2026-12-02. `csp-policy.json` records the Cloudflare response policy verified in production during the security remediation. It contains public policy values only. This directory is excluded from GitHub Pages.
+Updated: 2026-12-03. `csp-policy.json` records the Cloudflare response policy. It contains public policy values only. This directory is excluded from GitHub Pages.
 
 The general response-header rule covers whyhumanoid.com and www.whyhumanoid.com. The next rule matches the same hosts and `/simulators/` only, replacing CSP with the same policy plus `unsafe-eval`. Emscripten needs that exception for the MuJoCo experiments. Do not broaden it globally. The two existing discovery MIME-type rules precede these rules and are preserved.
+
+The market rule follows those rules and replaces the same header on `/companies/<slug>/`, `/companies/<slug>/index.html`, `/investment/` and `/investment/index.html`. It adds five specific TradingView script URLs and their matching frame paths. The market pages use those widgets for charts, quotes, fundamentals, company profiles and news. After a policy change, open a listed company and verify that its chart plots candles and that its quote displays the same symbol. Select that company in the investment comparator to verify its quote there too. Check the company directory at `/companies/` and confirm it receives the general policy.
 
 `node tools/check-csp.mjs` checks tracked, published HTML against approved inline hashes, handlers and external script origins. It parses HTML, including template contents and entity-decoded attributes. Non-executable JSON data can change without approval or frozen catalogue counts. New executable inline code fails until its policy change is reviewed. `node --test tools/test-csp.mjs` exercises both compatible changes and rejected weakenings. The existing CI command `node tools/verify-pages.mjs` runs both after installing the site tooling; no workflow change is needed. parse5 is declared at the exact version already in the jsdom dependency tree; no installed dependency version changes.
 

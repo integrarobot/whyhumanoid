@@ -49,3 +49,21 @@ test('self and reviewed analytics sources work; foreign, insecure and data scrip
   for (const src of ['https://unreviewed.example/script.js', '//unreviewed.example/script.js', 'http://whyhumanoid.com/a.js', 'data:text/javascript,steal()', 'javascript:steal()']) assert.ok(htmlProblems(`<script src="${src}"></script>`, policy).problems.length);
   assert.ok(htmlProblems('<base href="https://unreviewed.example/">', policy).problems.length);
 });
+
+test('only the reviewed TradingView scripts and frames are allowed on market routes', () => {
+  const script = '<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"></script>';
+  for (const file of ['companies/tesla/index.html', 'investment/index.html']) {
+    assert.deepEqual(htmlProblems(script, policy, file).problems, []);
+    assert.ok(htmlProblems(script.replace('advanced-chart', 'other'), policy, file).problems.length);
+  }
+  for (const file of ['index.html', 'app/index.html', 'simulators/index.html', 'companies/index.html', 'companies/tesla/research/index.html', 'investment/research/index.html']) {
+    assert.ok(htmlProblems(script, policy, file).problems.length);
+  }
+  for (const market of [
+    { ...policy.market, company_path_prefix: '/' },
+    { ...policy.market, investment_paths: ['/investment/'] },
+    { ...policy.market, policy: policy.market.policy.replace('script-src ', "script-src 'unsafe-eval' ") },
+    { ...policy.market, policy: policy.market.policy.replace('frame-src ', 'frame-src https: ') },
+    { ...policy.market, policy: policy.market.policy.replace('/embed-widget/timeline/', '/') },
+  ]) assert.ok(policyProblems({ ...policy, market }).length);
+});
