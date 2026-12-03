@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2026 (Peri public presentation at SRS 2026)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Not found
 - **Voice**: Not disclosed

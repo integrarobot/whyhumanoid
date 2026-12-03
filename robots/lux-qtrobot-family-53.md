@@ -1,6 +1,6 @@
-# Undisclosed model by Lux
+# QTrobot (family) by Lux
 
-[Canonical robot page](https://whyhumanoid.com/humanoids/lux-undisclosed-model-53/) · [Method](https://whyhumanoid.com/method/)
+[Canonical robot page](https://whyhumanoid.com/humanoids/lux-qtrobot-family-53/) · [Method](https://whyhumanoid.com/method/)
 
 Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2017 (QTrobot family public presentation at ETIS 2017)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Not found
 - **Voice**: Not disclosed
@@ -41,7 +41,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
-- **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
+- **Model identity**: LuxAI S.A. QTrobot product family; legacy maker label Lux, same luxai.com identity and existing maker-sourced QTrobot image; hardware revision unspecified, checked 2026-12-03
 - <https://luxai.com/>
 
 ## Per-attribute verification
